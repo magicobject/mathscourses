@@ -3,7 +3,7 @@
 // Both are lesson pictures, so they may give the numbers. Every number is computed here from the function that defines the picture, and
 // test-unit/further-numerical-methods.test.mjs draws the same pictures' numbers again from its own formulas.
 //   1. The mid-ordinate rule: y = 1/x from 1 to 3 in four strips, each rectangle as tall as the curve at the middle of its strip.
-//   2. Euler's method for y' = y, y(0) = 1, with h = 0.5: five points joined by straight pieces, above the dashed curve y = e^x.
+//   2. Euler's method for y' = y, y(0) = 1, with h = 0.5: five points joined by straight pieces, below the dashed curve y = e^x.
 import { plane } from '../../alevel/figure-lib.mjs';
 
 const reciprocal = (x) => 1 / x;

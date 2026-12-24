@@ -91,6 +91,12 @@ const improvedEuler = (gradient, x0, y0, h, steps) => {
   }
   return ys;
 };
+/** AQA's improved Euler method: y_1 by an ordinary Euler step, then double steps with the gradient in the middle. */
+const doubleStepEuler = (gradient, x0, y0, h, steps) => {
+  const ys = euler(gradient, x0, y0, h, 1);
+  for (let r = 1; r < steps; r += 1) ys.push(ys[r - 1] + 2 * h * gradient(x0 + r * h, ys[r]));
+  return ys;
+};
 const round4 = (value) => roundTo(value, 4);
 /** Simpson's rule from ordinates rounded to 4 places, as the page displays them. */
 const shownSimpson = (fn, from, to, strips) => simpson(ordinates(fn, from, to, strips).map(round4), (to - from) / strips);
@@ -149,13 +155,13 @@ check(23, 'y_2', euler((x, y) => 3 - 2 * y, 0, 1, 0.25, 2)[2], { '1.500': 1.25 +
 check(24, 'estimate {m:y(2)}', euler((x, y) => x * y, 1, 2, 0.5, 2)[2], { 4.5: 3 + 0.5 * (1 * 3) });
 check(25, 'y(0.3)', euler((x, y) => Math.sqrt(x + y), 0, 2, 0.1, 3)[3], { 2.459: (() => { let y = 2; for (let r = 0; r < 3; r += 1) y += 0.1 * Math.sqrt(0.1 * (r + 1) + y); return y; })() }, roundedEuler((x, y) => Math.sqrt(x + y), 0, 2, 0.1, 3, 3)[3]);
 check(26, 'How many steps', (1.4 - 1) / 0.05, { 9: (1.4 - 1) / 0.05 + 1 });
-check(27, 'exact value minus', 3 * Math.exp(2) - euler((x, y) => 2 * y, 0, 3, 0.5, 2)[2], { 22.17: 3 * Math.exp(2) });
+check(27, 'find the error', euler((x, y) => 2 * y, 0, 3, 0.5, 2)[2] - 3 * Math.exp(2), { 22.17: 3 * Math.exp(2), 10.17: 3 * Math.exp(2) - 12 });
 // lesson 4: the improved Euler method
 check(30, 'h=0.1', improvedEuler((x, y) => 2 * y, 0, 1, 0.1, 1)[1], { 1.44: 1 + 0.2 + 0.24, 1.2: 1 + 0.2 });
 check(31, 'h=0.2', improvedEuler((x, y) => x + y, 0, 1, 0.2, 1)[1], { 1.22: 1 + (0.2 + 0.2 * (0.2 + 1)) / 2, 1.48: 1 + 0.2 + 0.28 });
 check(32, 'Find {m:k_2}', 0.5 * ((1.5 ** 2) - (2 + 0.5 * (1 - 2))), { 0.125: 0.5 * (1.5 ** 2 - 2), '-0.25': 0.5 * (1 - 1.5) });
 check(33, 'y(1.2)', improvedEuler((x, y) => x - y * y, 1, 1, 0.1, 2)[2], { '1.0100': euler((x, y) => x - y * y, 1, 1, 0.1, 2)[2] }, roundedImprovedEuler((x, y) => x - y * y, 1, 1, 0.1, 2, 4)[2]);
-check(34, 'one step', improvedEuler((x) => 6 * x, 0, 1, 0.5, 1)[1], { 1: 1 + 0 });
+check(34, 'one step', improvedEuler((x) => 8 * x - 1, 1, 2, 0.5, 1)[1], { 5.5: euler((x) => 8 * x - 1, 1, 2, 0.5, 1)[1], 11: 2 + 0.5 * 7 + 0.5 * 11 });
 check(35, 'How many times', 2, { 1: 1 });
 // lesson 5: finite differences
 check(38, 'forward difference', (cube(2.5) - cube(2)) / 0.5, { 7.625: (cube(2.5) - cube(2)) / 1 });
@@ -165,14 +171,18 @@ check(41, 'y_2=y_0+2h', 2 + 2 * 0.1 * (0.1 - 1.8), { 1.6: 2 + 0.2 * (0 - 2), 1.8
 check(42, 'y\'\'=-9y', (2 - 9 * 0.01) * 0.99 - 1, { '0.0890': (2 - 9 * 0.1) * 0.99 - 1, 1.8909: (2 - 9 * 0.01) * 0.99 });
 check(43, 'y_1=y_0+h y', 1 + 0.2 * 0.5 + 0.5 * 0.2 ** 2 * -1, { 1.1: 1 + 0.2 * 0.5, 1.12: 1 + 0.2 * 0.5 + 0.5 * 0.2 ** 2 });
 // flip it
-check(50, 'Find {m:q}', (2.3 - 2) / (0.1 * 2), { 0.15: (2.3 - 2) / 2 });
+check(50, 'Find {m:h}', (() => {
+  const steps = [0.05, 0.1, 0.125, 0.2, 0.25].filter((h) => close(euler((x, y) => 5 * y, 0, 10, h, 2)[2], 22.5));
+  assert.deepEqual(steps, [0.1], 'one positive step length');
+  return steps[0];
+})(), { 0.25: (22.5 / 10 - 1) / 5, 0.125: (22.5 / 10 - 1) / 10 });
 check(51, 'Find {m:h}', (2.6 - 2) / (5 - 2), { 0.6: 2.6 - 2 });
 check(52, 'Find {m:p}', ((14 * 3) / 1 - (4 + 10)) / 4, { 14: ((14 * 3) - (4 + 10)) / 2, 0: 14 - 14 });
 check(53, 'Find the third', 21 / 2 - (3.5 + 4.5), { 13: 21 - (3.5 + 4.5) });
 check(54, 'Find {m:k_2}', 2 * (2.5 - 1) - 1, { 0.5: 2.5 - 1 - 1 });
 // mixed review
 check(61, 'e^(-x^2)', simpson(ordinates(gaussian, 0, 2, 4), 0.5), { 0.5871: (0.5 / 3) * (1 + gaussian(2) + 2 * (gaussian(0.5) + gaussian(1) + gaussian(1.5))) }, shownSimpson(gaussian, 0, 2, 4));
-check(62, 'exact value minus', Math.exp(1) - euler((x, y) => 2 * y, 0, 1, 0.25, 2)[2], { 2.718: Math.exp(1) });
+check(62, 'find the error', euler((x, y) => 2 * y, 0, 1, 0.25, 2)[2] - Math.exp(1), { 2.718: Math.exp(1), 0.468: Math.exp(1) - 2.25 });
 check(63, 'How many ordinates are needed', (3 - 1) / 0.05 + 1, { 40: (3 - 1) / 0.05 });
 check(64, 'second difference', (4.5 - 2 * 4 + 3.6) / 0.01, { 1: (4.5 - 8 + 3.6) / 0.1, 410: (4.5 - 4 + 3.6) / 0.01 });
 check(65, 'one step', improvedEuler((x, y) => 2 * x + y, 0, 1, 0.5, 1)[1], { 1.5: 1 + 0.5 * (0 + 1) });
@@ -183,12 +193,12 @@ const lnOrdinates = ordinates(Math.log, 1, 3, 4);
 const exactLnIntegral = 3 * Math.log(3) - 2;
 check(69, 'the ordinate', Math.log(2.5), { 0.3979: Math.log10(2.5) });
 check(70, 'Simpson', simpson(lnOrdinates, 0.5), { 1.2821: trapezium(lnOrdinates, 0.5) }, shownSimpson(Math.log, 1, 3, 4));
-check(72, 'exact value minus the Simpson', exactLnIntegral - simpson(lnOrdinates, 0.5), { '-0.0005': simpson(lnOrdinates, 0.5) - exactLnIntegral });
+check(72, 'Find the error', simpson(lnOrdinates, 0.5) - exactLnIntegral, { 0.0005: exactLnIntegral - simpson(lnOrdinates, 0.5) });
 // exam question 2: y' = 2xy, y(0) = 1, h = 0.25
 const twoXY = (x, y) => 2 * x * y;
 check(73, 'Euler', euler(twoXY, 0, 1, 0.25, 2)[2], { 1: euler(twoXY, 0, 1, 0.25, 2)[1] });
 check(74, 'improved Euler', improvedEuler(twoXY, 0, 1, 0.25, 2)[2], { '1.1250': euler(twoXY, 0, 1, 0.25, 2)[2] }, roundedImprovedEuler(twoXY, 0, 1, 0.25, 2, 4)[2]);
-check(76, 'exact value of', Math.exp(0.25) - improvedEuler(twoXY, 0, 1, 0.25, 2)[2], { '0.1590': Math.exp(0.25) - euler(twoXY, 0, 1, 0.25, 2)[2] });
+check(76, 'Find the error', improvedEuler(twoXY, 0, 1, 0.25, 2)[2] - Math.exp(0.25), { '-0.1590': euler(twoXY, 0, 1, 0.25, 2)[2] - Math.exp(0.25), 0.0057: Math.exp(0.25) - improvedEuler(twoXY, 0, 1, 0.25, 2)[2] });
 // exam question 3: y'' + 4y' + 5y = 0 with h = 0.1. The recurrence is derived here: multiply by h^2 and collect the terms.
 const SECOND_ORDER = { a: 4, b: 5, h: 0.1 };
 const recurrence = { next: 1 + (SECOND_ORDER.a * SECOND_ORDER.h) / 2, now: 2 - SECOND_ORDER.b * SECOND_ORDER.h ** 2, previous: 1 - (SECOND_ORDER.a * SECOND_ORDER.h) / 2 };
@@ -196,48 +206,61 @@ const stepSecondOrder = (now, previous) => (recurrence.now * now - recurrence.pr
 const secondOrderValues = (() => { const ys = [1, 0.81]; ys.push(stepSecondOrder(ys[1], ys[0])); ys.push(stepSecondOrder(ys[2], ys[1])); return ys; })();
 check(78, 'Find {m:y_2}', secondOrderValues[2], { 0.7795: recurrence.now * 0.81 - recurrence.previous * 1 });
 check(79, 'Find {m:y_3}', secondOrderValues[3], { 0.3889: (recurrence.now * secondOrderValues[2] - recurrence.previous * 1) / recurrence.next }, stepSecondOrder(round4(secondOrderValues[2]), 0.81));
-check(80, 'exact solution', Math.exp(-0.6) * Math.cos(0.3) - secondOrderValues[3], { '-0.0087': secondOrderValues[3] - Math.exp(-0.6) * Math.cos(0.3) });
+check(80, 'exact solution', secondOrderValues[3] - Math.exp(-0.6) * Math.cos(0.3), { 0.0087: Math.exp(-0.6) * Math.cos(0.3) - secondOrderValues[3] });
 // exam question 4: J = int(0, 1) 6 / sqrt(4 - x^2) dx, which is pi (x = 2 sin(theta)), 4 strips
 const sixOverRoot = (x) => 6 / Math.sqrt(4 - x * x);
 const oneOverRoot = (x) => 1 / Math.sqrt(4 - x * x);
 check(81, 'Simpson', simpson(ordinates(sixOverRoot, 0, 1, 4), 0.25), { 0.5236: simpson(ordinates(oneOverRoot, 0, 1, 4), 0.25) }, shownSimpson(sixOverRoot, 0, 1, 4));
 check(82, 'mid-ordinate', midOrdinate(sixOverRoot, 0, 1, 4), { 0.5231: midOrdinate(oneOverRoot, 0, 1, 4) }, shownMidOrdinate(sixOverRoot, 0, 1, 4));
-check(84, 'mid-ordinate estimate from part (b)', midOrdinate(sixOverRoot, 0, 1, 4) - Math.PI, { '-0.0014': midOrdinate(sixOverRoot, 0, 1, 4) - 3.14 }, round4(shownMidOrdinate(sixOverRoot, 0, 1, 4)) - 3.14159);
+check(84, 'mid-ordinate estimate from part (b)', midOrdinate(sixOverRoot, 0, 1, 4) - Math.PI, { '-0.0014': midOrdinate(sixOverRoot, 0, 1, 4) - 3.14, '0.0030': Math.PI - midOrdinate(sixOverRoot, 0, 1, 4) }, round4(shownMidOrdinate(sixOverRoot, 0, 1, 4)) - 3.14159);
+// more practice on earlier sections
+const squarePlusTwoY = (x, y) => x * x + 2 * y;
+check(85, 'to find {m:y_2}', doubleStepEuler(squarePlusTwoY, 0, 1, 0.2, 2)[2], { 1.968: euler(squarePlusTwoY, 0, 1, 0.2, 2)[2], 1.8: 1 + 0.4 * squarePlusTwoY(0, 1), 2.536: 1.4 + 0.4 * squarePlusTwoY(0.2, 1.4) });
+const fifthOfSum = (x, y) => (x + y) / 5;
+check(86, 'to find {m:y_3}', 2.05 + 2 * 0.1 * fifthOfSum(1.2, 2.11), { 2.2424: 2.11 + 0.2 * fifthOfSum(1.2, 2.11), 2.1162: 2.05 + 0.1 * fifthOfSum(1.2, 2.11) });
+check(88, 'Find {m:p}', (3.1 + 8.3) / 2, { 11.4: 3.1 + 8.3 });
+assert.ok(close(simpson([3.1, 5.7, 8.3], 1), trapezium([3.1, 5.7, 8.3], 1)), 'the two rules agree when the points are on a line');
 
 // ---- multiple choice: the claims, in the order the options are written (the first is the true one) ----
 const MC_CHECKS = [];
 const mc = (number, fragment, claims) => MC_CHECKS.push({ number, fragment, claims });
 const oneOverX = (x) => 1 / x;
 const lessThanExact = [2, 4, 8].every((strips) => midOrdinate(oneOverX, 1, 3, strips) < Math.log(3));
-mc(12, 'bends upwards', [lessThanExact, [2, 4, 8].every((strips) => midOrdinate(oneOverX, 1, 3, strips) > Math.log(3)), [2, 4, 8].some((strips) => close(midOrdinate(oneOverX, 1, 3, strips), Math.log(3), 1e-6))]);
+assert.ok(lessThanExact, 'the lesson: 1/x bends upwards, so the mid-ordinate rule under-estimates');
+assert.ok([2, 4, 8].every((strips) => midOrdinate(Math.sin, 0, Math.PI, strips) > 2), 'the lesson: sin x bends downwards, so it over-estimates');
+const rootIntegral = 14 / 3; // the integral of sqrt(x) from 1 to 4
+mc(12, 'What kind of estimate', [[2, 3, 8].every((strips) => midOrdinate(Math.sqrt, 1, 4, strips) > rootIntegral), [2, 3, 8].every((strips) => midOrdinate(Math.sqrt, 1, 4, strips) < rootIntegral), [2, 3, 8].some((strips) => close(midOrdinate(Math.sqrt, 1, 4, strips), rootIntegral, 1e-6))]);
 mc(13, 'How many ordinates does it need', [midOrdinates(oneOverX, 1, 3, 6).length === 6, midOrdinates(oneOverX, 1, 3, 6).length === 7, midOrdinates(oneOverX, 1, 3, 6).length === 5]);
 const simpsonCanUse = (strips) => strips >= 2 && strips % 2 === 0;
 mc(20, 'Which numbers of strips', [[2, 4, 6, 8, 10].every(simpsonCanUse) && [3, 5, 7].every((strips) => !simpsonCanUse(strips)), simpsonCanUse(3), [3, 5, 7].every(simpsonCanUse)]);
 const quadratic = (x) => 3 * x * x + 1;
 mc(21, 'exact area', [close(simpson(ordinates(quadratic, 0, 2, 2), 1), 10), close(trapezium(ordinates(quadratic, 0, 2, 2), 1), 10), close(midOrdinate(quadratic, 0, 2, 2), 10)]);
-const eulerExp = euler((x, y) => y, 0, 1, 0.1, 10);
-mc(28, 'too big or too small', [eulerExp[10] < Math.E, eulerExp[10] > Math.E, close(eulerExp[10], Math.E)]);
+const eulerFalling = euler((x, y) => -y, 0, 1, 0.1, 10);
+mc(28, 'too big or too small', [eulerFalling[10] < Math.exp(-1), eulerFalling[10] > Math.exp(-1), close(eulerFalling[10], Math.exp(-1))]);
 const eulerError = (h) => Math.abs(Math.E - euler((x, y) => y, 0, 1, h, Math.round(1 / h))[Math.round(1 / h)]);
 mc(29, 'step length', [eulerError(0.05) < eulerError(0.1) && Math.round(1 / 0.05) === 2 * Math.round(1 / 0.1), close(eulerError(0.05), eulerError(0.1), 1e-6), eulerError(0.05) < eulerError(0.1) && Math.round(1 / 0.05) === Math.round(1 / 0.1)]);
 const forwardLnError = Math.abs((Math.log(2.1) - Math.log(2)) / 0.1 - 0.5);
 const centralLnError = Math.abs((Math.log(2.1) - Math.log(1.9)) / 0.2 - 0.5);
 const improvedStep = improvedEuler((x, y) => x + y, 0, 1, 0.1, 1)[1];
-mc(36, 'What does the improved', [close(improvedStep, 1 + (0.1 * 1 + 0.1 * (0.1 + 1.1)) / 2), false /* it uses the same step length as Euler's method */, !close(improvedStep, 1 + 0.1 * (0.1 + 1.1))]);
+mc(36, 'What does the averaging form of the improved', [close(improvedStep, 1 + (0.1 * 1 + 0.1 * (0.1 + 1.1)) / 2), false /* it uses the same step length as Euler's method */, !close(improvedStep, 1 + 0.1 * (0.1 + 1.1))]);
 mc(37, 'why is {m:k_2}', [close(improvedEuler((x, y) => y, 0, 1, 0.5, 1)[1], 1.625) && !close(1 + (0.5 * 1 + 0.5 * 1) / 2, 1.625), false /* y_r is the starting value, so it is known */, false /* k_1 is a rise, not something added to every gradient */]);
 mc(44, 'more accurate', [centralLnError < forwardLnError, forwardLnError < centralLnError, close(forwardLnError, centralLnError, 1e-3)]);
 const secondDifference = (before, now, after) => before - 2 * now + after;
 mc(45, 'multiplied by {m:-2}', [secondDifference(1, 2, 3) === 0 && secondDifference(2, 3, 4) === 0, close(1 - 2 + 1, 1), secondDifference(-1, -4, -9) > 0]);
 const derivedRule = { next: 1 + (2 * 0.1) / 2, now: 2 - 2 * 0.1 ** 2, previous: 1 - (2 * 0.1) / 2 };
 const ruleIs = (next, now, previous) => close(derivedRule.next, next) && close(derivedRule.now, now) && close(derivedRule.previous, previous);
-mc(55, 'Which rule', [ruleIs(1.1, 1.98, 0.9), ruleIs(1.1, 2.02, 0.9), ruleIs(0.9, 1.98, 1.1)]);
+assert.ok(ruleIs(1.1, 1.98, 0.9), "the lesson's rule for y'' + 2y' + 2y = 0");
+const givesTheStatedRule = (q) => close(1 + (q * 0.1) / 2, 1.3) && close(2 - 3 * 0.1 ** 2, 1.97) && close(1 - (q * 0.1) / 2, 0.7);
+mc(55, 'What is {m:q}', [6, 3, 60].map(givesTheStatedRule));
 const constantOne = () => 1;
 mc(56, 'Ana says', [3 % 2 === 1, close((0.5 / 3) * (1 + 2 + 4 + 2 + 1), simpson(ordinates(constantOne, 0, 2, 4), 0.5)), close((1 / 2) * (1 + 4 + 1), simpson(ordinates(constantOne, 0, 2, 2), 1))]);
 const fourStripsExactSquares = midOrdinate((x) => x * x, 0, 4, 4);
 mc(57, 'Ben says', [sum([1, 2, 3, 4].map((x) => x * x)) !== fourStripsExactSquares, close(sum([1, 2, 3, 4].map((x) => x * x)) / 2, fourStripsExactSquares), close(midOrdinate((x) => x * x, 0, 4, 5), fourStripsExactSquares)]);
 mc(58, 'Cleo says', [close(1 + 0.1 * (0 + 2), 1.2) && !close(1 + 0.1 * (0.1 + 2), 1.2), false /* an 'always better' claim: no number can make it true */, close(1 + 0.1 * (0 + 2 * 1.2), 1.2)]);
-mc(59, 'Dan says', [close(1 + (0.2 + 0.28) / 2, 1.24) && !close(1 + 0.2 + 0.28, 1.24), close(1 + 0.28, 1.24), close(1 + 0.2, 1.24)]);
+mc(59, 'Dan says', [close(2 + (0.3 + 0.36) / 2, 2.33) && !close(2 + 0.3 + 0.36, 2.33), close(2 + 0.36, 2.33), close(2 + 0.3, 2.33)]);
 const exactCubeGradient = 3 * 2 * 2;
 mc(60, 'Eve says', [close((cube(2.1) - cube(1.9)) / 0.2, exactCubeGradient, 1e-3), close((cube(2.2) - cube(1.8)) / 0.1, exactCubeGradient, 1e-3), close((cube(2.1) - cube(1.9)) / 0.01, exactCubeGradient, 1e-3)]);
+mc(87, 'Why is the gradient taken', [close((3 + 5) / 2, 4), false /* the step starts at x_3 */, false /* y_3 and the earlier values are known too */]);
 mc(67, 'equally spaced values', [(6 - 1) % 2 === 1, simpsonCanUse(6 - 1), false]);
 
 // ---- worked-example numbers the page prints, recomputed ----
@@ -259,6 +282,16 @@ const FACTS = [
   ['central gradient of ln x at 2', roundTo((Math.log(2.1) - Math.log(1.9)) / 0.2, 4).toFixed(4), '0.5004'],
   ['forward gradient of ln x at 2', roundTo((Math.log(2.1) - Math.log(2)) / 0.1, 4).toFixed(4), '0.4879'],
   ['sin 0.3', roundTo(Math.sin(0.3), 5).toFixed(5), '0.29552'],
+  ['AQA form, y_2 for y - x^2', doubleStepEuler((x, y) => y - x * x, 0, 1, 0.2, 3)[2].toFixed(3), '1.464'],
+  ['AQA form, y_3 for y - x^2', doubleStepEuler((x, y) => y - x * x, 0, 1, 0.2, 3)[3].toFixed(4), '1.7216'],
+  ['the exact x^2 + 2x + 2 - e^x at 0.6', (0.36 + 1.2 + 2 - Math.exp(0.6)).toFixed(4), '1.7379'],
+  ['Euler, three steps for y - x^2', euler((x, y) => y - x * x, 0, 1, 0.2, 3)[3].toFixed(4), '1.6864'],
+  ['its error', (euler((x, y) => y - x * x, 0, 1, 0.2, 3)[3] - 3.56 + Math.exp(0.6)).toFixed(4), '-0.0515'],
+  ['the error of the AQA form', (doubleStepEuler((x, y) => y - x * x, 0, 1, 0.2, 3)[3] - 3.56 + Math.exp(0.6)).toFixed(4), '-0.0163'],
+  ['the trapezium error with e^x and 4 strips', (trapezium(ordinates(Math.exp, 0, 2, 4), 0.5) - Math.exp(2) + 1).toFixed(4), '0.1326'],
+  ['Simpson with e^x and 4 strips: the error', (simpsonExp - Math.exp(2) + 1).toFixed(4), '0.0022'],
+  ['Euler error for y = y at h = 0.05', (1.05 ** 20 - Math.E).toFixed(4), '-0.0650'],
+  ['mid-ordinate estimate of sqrt(x), 1 to 4, 3 strips', midOrdinate(Math.sqrt, 1, 4, 3).toFixed(3), '4.677'],
   ['e^(-x) cos x at 0.2', roundTo(Math.exp(-0.2) * Math.cos(0.2), 4).toFixed(4), '0.8024'],
 ];
 
@@ -337,7 +370,7 @@ test('every multiple-choice question has one true option, written first, and the
 });
 
 test('the false options are tested false with numbers, where a number can decide', () => {
-  const decidable = [12, 13, 20, 21, 28, 29, 44, 45, 55, 56, 57, 59, 60];
+  const decidable = [12, 13, 20, 21, 28, 29, 44, 45, 55, 56, 57, 59, 60, 87];
   for (const entry of MC_CHECKS.filter((item) => decidable.includes(item.number))) {
     entry.claims.slice(1).forEach((claim, index) => assert.equal(claim, false, `question ${entry.number}: option ${index + 1} is false`));
   }
@@ -374,7 +407,9 @@ test('the prove-it and exam show-that statements are true: tested with numbers',
     const second = (Math.sin(1 + h) - 2 * Math.sin(1) + Math.sin(1 - h)) / (h * h);
     assert.ok(Math.abs(second - (-Math.sin(1) + (h * h * Math.sin(1)) / 12)) < h ** 4);
   }
-  // exam 1(c): the integral of ln x from 1 to 3 is 3 ln 3 - 2, by a fine mid-ordinate sum
+  // exam 1(c): the trapezium estimate is 1.282 and is less than I. Exam 1(d): I is 3 ln 3 - 2, by a fine mid-ordinate sum
+  assert.equal(roundTo(trapezium(lnOrdinates, 0.5), 3), 1.282);
+  assert.ok(trapezium(lnOrdinates, 0.5) < exactLnIntegral);
   assert.ok(close(midOrdinate(Math.log, 1, 3, 20000), exactLnIntegral, 1e-8));
   // exam 2(c): y = e^(x^2) solves y' = 2xy with y(0) = 1
   for (const x of [0.2, 0.7, 1.3]) assert.ok(close((Math.exp((x + 1e-6) ** 2) - Math.exp((x - 1e-6) ** 2)) / 2e-6, 2 * x * Math.exp(x * x), 1e-6));
@@ -389,7 +424,16 @@ test('the prove-it and exam show-that statements are true: tested with numbers',
     assert.ok(Math.abs(second + 4 * first + 5 * exactSolution(x)) < 1e-4);
   }
   assert.ok(Math.abs(exactSolution(0.1) - 0.81) < 0.01, 'the given y_1 is a rounded starting value near the exact solution');
-  // exam 4(c): the integral of 6 / sqrt(4 - x^2) from 0 to 1 is pi (x = 2 sin(theta), limits 0 and pi / 6, integrand 6)
+  // exam 4(c): T = 3.1476, and (T + 2M) / 3 is Simpson's rule with 8 strips, 3.1416
+  const wideTrapezium = trapezium(ordinates(sixOverRoot, 0, 1, 4), 0.25);
+  assert.equal(roundTo(wideTrapezium, 4), 3.1476);
+  assert.ok(close((wideTrapezium + 2 * midOrdinate(sixOverRoot, 0, 1, 4)) / 3, simpson(ordinates(sixOverRoot, 0, 1, 8), 0.125)));
+  assert.equal(roundTo(simpson(ordinates(sixOverRoot, 0, 1, 8), 0.125), 4), 3.1416);
+  // "Why it works": the parabola through (-h, y0), (0, y1), (h, y2) has area (h/3)(y0 + 4y1 + y2)
+  for (const [h, y0, y1, y2] of [[0.5, 1, 3, 2], [2, -1, 4, 7]]) assert.ok(close((((y0 + y2) / 2 - y1) / h ** 2) * (2 * h ** 3) / 3 + 2 * h * y1, (h / 3) * (y0 + 4 * y1 + y2)));
+  // the first step of a second-order equation, y_1 = y_0 + h y'_0 + h^2 y''_0 / 2, on y = sin x + cos x
+  assert.ok(Math.abs(1 + 0.01 * 1 + (0.01 ** 2 / 2) * -1 - (Math.sin(0.01) + Math.cos(0.01))) < 1e-6);
+  // exam 4(d): the integral of 6 / sqrt(4 - x^2) from 0 to 1 is pi
   assert.ok(close(midOrdinate(sixOverRoot, 0, 1, 20000), Math.PI, 1e-8));
 });
 
@@ -401,8 +445,8 @@ test('the worked-example numbers are right', () => {
 });
 
 test('the page has the planned shape: questions, check sets, help and mark schemes', () => {
-  assert.equal(QUESTIONS.length, 84, 'questions');
-  assert.equal(choices.length, 17, 'multiple-choice questions');
+  assert.equal(QUESTIONS.length, 88, 'questions');
+  assert.equal(choices.length, 18, 'multiple-choice questions');
   assert.equal(written.length, 8, 'written show-that questions');
   assert.equal(typed.length, CHECKS.length, 'every typed question is in the table');
   assert.equal(choices.length, MC_CHECKS.length, 'every multiple-choice question is in the table');
@@ -419,6 +463,7 @@ test('the page has the planned shape: questions, check sets, help and mark schem
   assert.equal(inSet('Spot the mistake'), 5);
   assert.equal(inSet('Check your knowledge: mixed'), 8);
   assert.equal(inSet('Exam style'), 16);
+  assert.equal(inSet('Check your knowledge: more practice on earlier sections'), 4);
   assert.ok((SOURCE.match(/class="worked/g) ?? []).length >= 30, 'worked examples');
 });
 
@@ -520,11 +565,12 @@ test('every intermediate value listed in a solution is recomputed, and the old w
 test('one letter has one meaning: the integration constant is C, the growth constant g, the unknown in x + q y is q', () => {
   const shorthand = [...SOURCE.matchAll(/\{m:((?:[^{}]|\{[^{}]*\})*)\}/g)].map((found) => found[1]);
   const uses = (pattern) => shorthand.filter((text) => pattern.test(text));
-  assert.equal(uses(/(^|[^a-zA-Z_])[ABD]([^a-zA-Z_(]|$)/).length, 0, 'no A, B or D as a constant');
+  assert.equal(uses(/(^|[^a-zA-Z_])[BD]([^a-zA-Z_(]|$)/).length, 0, 'no B or D as a constant');
+  assert.equal(uses(/(^|[^a-zA-Z_])A([^a-zA-Z_(]|$)/).filter((text) => !/^y=A e\^\(2x\)$|^A(?:=e\^C|=3)?$/.test(text)).length, 0, 'A is only the multiplier of the exponential, a second constant that must not also be called C');
   assert.equal(uses(/(^|[^a-zA-Z_])c([^a-zA-Z_(]|$)/).length, 0, 'no lowercase c');
   assert.equal(uses(/(^|[^a-zA-Z_])k([^a-zA-Z_0-9(]|$)/).length, 0, 'k is only ever written with a subscript');
   assert.ok(uses(/ln y=2x\+C/).length >= 1 && uses(/ln y=x\^2\+C/).length >= 1, 'the integration constant is C');
   assert.ok(uses(/frac\(dy, dx\)=g y/).length >= 1, 'the growth constant is g');
   assert.equal(uses(/(^|[^a-zA-Z_])a([^a-zA-Z_(]|$)/).filter((text) => !/^a$|^a\+|int\(a|b-a/.test(text)).length, 0, 'the letter a is only the lower limit of an integral');
-  assert.ok(uses(/x\+q y/).length >= 3, 'the unknown in x + q y is q');
+  assert.ok(uses(/x\+q y/).length >= 2 && uses(/\+q y'/).length >= 1, 'the unknown coefficient of y or of its derivative is q');
 });

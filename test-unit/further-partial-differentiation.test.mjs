@@ -141,7 +141,7 @@ number('y=x^3-6x^2}', () => slope((x) => slope((u) => u ** 3 - 6 * u * u, x), 1)
 const LESSON_1 = 'Check your knowledge: partial derivatives';
 number('f(x, y)=3x^2 y^3}', () => partialX((x, y) => 3 * x * x * y ** 3)(2, 1), { 48: () => partialX((x, y) => 3 * x * x * y ** 3)(2, 1) + partialY((x, y) => 3 * x * x * y ** 3)(2, 1) }, LESSON_1);
 number('x^3-5xy+2y^2}', () => partialY((x, y) => x ** 3 - 5 * x * y + 2 * y * y)(3, -1), { 8: () => 3 * 3 * 3 - 5 * 3 + 4 * -1, '-11': () => -5 * 3 + 4 * 1 }, LESSON_1);
-number('f(x, y)=x^2 e^(3y)}', () => partialY((x, y) => x * x * exp(3 * y))(2, 0), { 4: () => 2 * 2 * exp(0) }, LESSON_1);
+number('f(x, y)=x^2 e^(-2y)}', () => partialY((x, y) => x * x * exp(-2 * y))(3, 0), { 9: () => 3 * 3 * exp(0), 18: () => 2 * 3 * 3 }, LESSON_1);
 number('f(x, y)=frac(x, y)}', () => partialY((x, y) => x / y)(2, 4), { '-1/16': () => -1 / 4 ** 2, '1/8': () => 2 / 4 ** 2 }, LESSON_1);
 number('f(x, y)=sin(xy)}', () => partialX((x, y) => sin(x * y))(1, 3), { 2.996: () => 3 * cos((3 * PI) / 180), '-0.990': () => cos(3) }, LESSON_1);
 number('6x-x^2 y^2}', () => partialX((x, y) => 6 * x - x * x * y * y)(1, 2), { 2: () => 6 - 2 * 2 * 1 ** 2 }, LESSON_1);
@@ -149,7 +149,7 @@ number('6x-x^2 y^2}', () => partialX((x, y) => 6 * x - x * x * y * y)(1, 2), { 2
 const LESSON_2 = 'Check your knowledge: second derivatives';
 number('x^2 y^4-3xy}', () => fyy((x, y) => x * x * y ** 4 - 3 * x * y)(2, 1), { 10: () => partialY((x, y) => x * x * y ** 4 - 3 * x * y)(2, 1) }, LESSON_2);
 number('x^3-6x y^2}', () => fxy((x, y) => x ** 3 - 6 * x * y * y)(1, 2), { 6: () => fxx((x, y) => x ** 3 - 6 * x * y * y)(1, 2), 24: () => 6 * 2 * 2 }, LESSON_2);
-number('e^(3x) cos(2y)}', () => fyy((x, y) => exp(3 * x) * cos(2 * y))(0, 0), { 4: () => 2 * 2, '-2': () => -2 * cos(0) }, LESSON_2);
+number('e^(4x) cos(3y)}', () => fyy((x, y) => exp(4 * x) * cos(3 * y))(0, 0), { 9: () => 3 * 3, '-3': () => -3 * cos(0) }, LESSON_2);
 /** The k for which f_xx + f_yy is zero everywhere: it is linear in k, so test it at one awkward point and solve. */
 const laplaceSum = (f, x, y) => fxx(f)(x, y) + fyy(f)(x, y);
 number('k x y^2}', () => rootOf((k) => laplaceSum((x, y) => x ** 3 + k * x * y * y, 1.3, 0.7), -10, 10), { 3: () => 3, '-6': () => rootOf((k) => fxx((x, y) => x ** 3 + k * x * y * y)(1.3, 0.7) + partialY(partialY((x, y) => x ** 3 + k * x * y * y))(1.3, 0.7) / 2, -10, 10) }, LESSON_2);
@@ -176,7 +176,7 @@ const FLIP = 'Check your knowledge: flip it';
 const flipOne = (x, y) => 3 * x * x * y * y + 2 * y; // f_x = 6 x y^2 and f(0, y) = 2y
 number('f_x=6x y^2}', () => { assert.ok(close(partialX(flipOne)(1.3, 0.7), 6 * 1.3 * 0.7 ** 2) && close(flipOne(0, 0.7), 2 * 0.7)); return flipOne(2, 1); }, { 12: () => 3 * 2 * 2 * 1 * 1 }, FLIP);
 const flipTwo = (x, y) => x * x - 4 * x * y + 3 * y * y + 3; // f_x = 2x - 4y, f_y = -4x + 6y, f(0, 0) = 3
-number('f_x=2x-4y}', () => { assert.ok(close(partialX(flipTwo)(0.9, 1.4), 2 * 0.9 - 4 * 1.4) && close(partialY(flipTwo)(0.9, 1.4), -4 * 0.9 + 6 * 1.4) && close(flipTwo(0, 0), 3)); return flipTwo(1, 1); }, { 0: () => flipTwo(1, 1) - 3 }, FLIP);
+number('f_x=2x-4y}', () => { assert.ok(close(partialX(flipTwo)(0.9, 1.4), 2 * 0.9 - 4 * 1.4) && close(partialY(flipTwo)(0.9, 1.4), -4 * 0.9 + 6 * 1.4) && close(flipTwo(0, 0), 3)); return flipTwo(1, 2); }, { 5: () => flipTwo(1, 2) - 3 }, FLIP);
 number('2x^2+x y+k y}', () => { const f = (k) => (x, y) => 2 * x * x + x * y + k * y; const k = rootOf((value) => partialY(f(value))(1, -4), -10, 10); assert.ok(close(partialX(f(k))(1, -4), 0)); return k; }, { 1: () => -rootOf((value) => partialY((x, y) => 2 * x * x + x * y + value * y)(1, -4), -10, 10) }, FLIP);
 number('3x^2+k x y+3y^2} has {m:D=11}', () => rootOf((k) => discriminant((x, y) => 3 * x * x + k * x * y + 3 * y * y, 0.4, 0.6) - 11, 0, 10), { 25: () => 36 - 11 }, FLIP);
 // mixed review
@@ -185,7 +185,7 @@ number('2x^3-6x y+y^2}', () => { const f = (x, y) => 2 * x ** 3 - 6 * x * y + y 
 number('x^4-2x^2 y^2}', () => fxx((x, y) => x ** 4 - 2 * x * x * y * y)(1, 1), { 12: () => 12 * 1 }, MIXED);
 number('f(x, y)=sqrt(x y)}', () => tangentHeight((x, y) => sqrt(x * y), 4, 9)(4.04, 8.97), { 0.02: () => tangentHeight((x, y) => sqrt(x * y), 4, 9)(4.04, 8.97) - 6 }, MIXED);
 number('2x^2+3x y+y^2}', () => discriminant((x, y) => 2 * x * x + 3 * x * y + y * y, 0, 0), { 17: () => 4 * 2 + 3 ** 2, 8: () => 4 * 2 }, MIXED);
-number('(x+2y)^3}', () => partialY((x, y) => (x + 2 * y) ** 3)(1, 1), { 27: () => 3 * 3 ** 2 }, MIXED);
+number('(x+2y)^3}', () => partialY((x, y) => (x + 2 * y) ** 3)(2, 1), { 48: () => 3 * 4 ** 2 }, MIXED);
 // exam style
 const EXAM = 'Exam style';
 const examOne = (x, y) => x ** 3 + 3 * x * y * y - 12 * x;
@@ -194,7 +194,7 @@ number('Find the number of stationary points', () => allStationary(examOne).leng
 number('Find {m:D=f_(xx) f_(yy)-f_(xy)^2} at the stationary point {m:(0, 2)}', () => discriminant(examOne, 0, 2), { 144: () => 12 ** 2 }, EXAM);
 const examTwo = (x, y) => x * x * y + y ** 3;
 number('Find the value of {m:f_y} at the point {m:(2, 1)}', () => partialY(examTwo)(2, 1), { 4: () => 2 ** 2 }, EXAM);
-number('can be written {m:4x+7y-z=k}', () => planeConstant(examTwo, 2, 1), { '-10': () => -10 }, EXAM);
+number('Write the tangent plane at {m:(2, 1)}', () => planeConstant(examTwo, 2, 1), { '-10': () => -10 }, EXAM);
 number('to estimate {m:f(2.02, 0.97)}', () => tangentHeight(examTwo, 2, 1)(2.02, 0.97), { '-0.13': () => tangentHeight(examTwo, 2, 1)(2.02, 0.97) - examTwo(2, 1) }, EXAM);
 const examThree = (x, y) => exp(-y) * cos(2 * x);
 number('Find the value of {m:f_(xx)} at the origin', () => fxx(examThree)(0, 0), { '-2': () => -2 * cos(0) }, EXAM);
@@ -204,6 +204,11 @@ const examFour = (x, y) => x * x - 2 * x * y + 3 * y * y + 4 * x - 8 * y;
 number('Find the value of {m:f_y} at the origin', () => partialY(examFour)(0, 0), { 4: () => partialX(examFour)(0, 0) }, EXAM);
 number('Find its {m:x}-coordinate', () => stationaryNear(examFour, 0.2, 0.3)[0], { 1: () => stationaryNear(examFour, 0.2, 0.3)[1] }, EXAM);
 number('at the stationary point. Type', () => discriminant(examFour, -1, 1), { 16: () => 2 * 6 + 2 ** 2 }, EXAM);
+
+// more practice: two questions run backwards
+const MORE = 'Check your knowledge: more practice on earlier sections';
+number('frac(x^4, y^3)}', () => rootOf((percent) => percentChange((x, y) => x ** 4 / y ** 3, 1.7, 2.3, 1.5, percent), 0, 10), { 6: () => 4 * 1.5, 1.5: () => 1.5 }, MORE);
+number('f(x, y)=x^2+m x y+4y^2}', () => rootOf((m) => discriminant((x, y) => x * x + m * x * y + 4 * y * y, 0, 0), 0.5, 10), { 16: () => 2 * 8 }, MORE);
 
 // ---- multiple choice: the claims each option makes, in the order the page lists them (the correct option first). null = a claim in words only ----
 const MC_CHECKS = [];
@@ -285,7 +290,7 @@ formula('finish it, lesson 1', (x, y) => 2 * x ** 3 * y - 5 * x * y * y, { x: (x
 // lesson 1 solutions
 formula('check 1', (x, y) => 3 * x * x * y ** 3, { x: (x, y) => 6 * x * y ** 3 });
 formula('check 2', (x, y) => x ** 3 - 5 * x * y + 2 * y * y, { y: (x, y) => -5 * x + 4 * y });
-formula('check 3', (x, y) => x * x * exp(3 * y), { y: (x, y) => 3 * x * x * exp(3 * y) });
+formula('check 3', (x, y) => x * x * exp(-2 * y), { y: (x, y) => -2 * x * x * exp(-2 * y) });
 formula('check 4', (x, y) => x / y, { y: (x, y) => -x / (y * y) });
 formula('check 5', (x, y) => sin(x * y), { x: (x, y) => y * cos(x * y) });
 formula('check 6', (x, y) => 6 * x - x * x * y * y, { x: (x, y) => 6 - 2 * x * y * y });
@@ -298,12 +303,13 @@ formula('laplace, logarithm', (x, y) => log(x * x + y * y), { x: (x, y) => (2 * 
 formula('finish it, lesson 2', (x, y) => x * x * y ** 3, { x: (x, y) => 2 * x * y ** 3, y: (x, y) => 3 * x * x * y * y, xy: (x, y) => 6 * x * y * y, yx: (x, y) => 6 * x * y * y, yy: (x, y) => 6 * x * x * y });
 formula('second check 1', (x, y) => x * x * y ** 4 - 3 * x * y, { y: (x, y) => 4 * x * x * y ** 3 - 3 * x, yy: (x, y) => 12 * x * x * y * y });
 formula('second check 2', (x, y) => x ** 3 - 6 * x * y * y, { x: (x, y) => 3 * x * x - 6 * y * y, xx: (x) => 6 * x, xy: (x, y) => -12 * y });
-formula('second check 3', (x, y) => exp(3 * x) * cos(2 * y), { y: (x, y) => -2 * exp(3 * x) * sin(2 * y), yy: (x, y) => -4 * exp(3 * x) * cos(2 * y) });
+formula('second check 3', (x, y) => exp(4 * x) * cos(3 * y), { y: (x, y) => -3 * exp(4 * x) * sin(3 * y), yy: (x, y) => -9 * exp(4 * x) * cos(3 * y) });
 formula('second check 4', (x, y) => x ** 3 - 3 * x * y * y, { xx: (x) => 6 * x, yy: (x) => -6 * x });
 formula('second check 5', (x, y) => x ** 3 * y * y + 2 * x * y, { x: (x, y) => 3 * x * x * y * y + 2 * y, xy: (x, y) => 6 * x * x * y + 2 });
 formula('second check 6', (x, y) => exp(-2 * y) * sin(2 * x), { xx: (x, y) => -4 * exp(-2 * y) * sin(2 * x), yy: (x, y) => 4 * exp(-2 * y) * sin(2 * x) });
 formula('second check mc', twistSurface, { x: (x, y) => 3 * x * x * y, y: (x, y) => x ** 3 + 4 * y ** 3, xy: (x) => 3 * x * x, yx: (x) => 3 * x * x });
-formula('prove it 1', (x, y) => x ** 3 - 3 * x * y * y, { x: (x, y) => 3 * x * x - 3 * y * y, y: (x, y) => -6 * x * y, xx: (x) => 6 * x, yy: (x) => -6 * x });
+formula('prove it 1', (x, y) => x ** 3 * y - x * y ** 3, { x: (x, y) => 3 * x * x * y - y ** 3, y: (x, y) => x ** 3 - 3 * x * y * y, xx: (x, y) => 6 * x * y, yy: (x, y) => -6 * x * y });
+formula('flip, both slopes', (x, y) => x * x + 3 * x * y + 4 * y * y + 1, { x: (x, y) => 2 * x + 3 * y, y: (x, y) => 3 * x + 8 * y });
 formula('prove it 3', (x, y) => x * x + 0.6 * x * y + y * y, { xx: () => 2, yy: () => 2, xy: () => 0.6 });
 // lesson 3
 formula('stationary, minimum', (x, y) => x * x + y * y - 4 * x + 6 * y, { x: (x) => 2 * x - 4, y: (x, y) => 2 * y + 6 });
@@ -496,7 +502,7 @@ test('the mixed derivatives agree wherever the page claims they do', () => {
 });
 
 test('Laplace\'s equation holds for the functions the page says satisfy it, and fails for one that it does not', () => {
-  for (const f of [(x, y) => x * x - y * y, (x, y) => log(x * x + y * y), (x, y) => x ** 3 - 3 * x * y * y, (x, y) => exp(-2 * y) * sin(2 * x), (x, y) => x ** 3 - 3 * x * y * y]) {
+  for (const f of [(x, y) => x * x - y * y, (x, y) => log(x * x + y * y), (x, y) => x ** 3 - 3 * x * y * y, (x, y) => exp(-2 * y) * sin(2 * x), (x, y) => x ** 3 * y - x * y ** 3]) {
     for (const [x, y] of POINTS) assert.ok(close(laplaceSum(f, x, y), 0, 1e-5));
   }
   assert.ok(!close(laplaceSum((x, y) => x * x + y * y, 1, 1), 0, 1e-5), 'x^2 + y^2 is not harmonic');
@@ -544,8 +550,16 @@ test('every tangent plane and estimate on the page is the plane built from the h
   assert.equal(roundTo(cos(3), 3), -0.99);
   // the percentage: x squared times y, 1% and 2% gives 4%
   assert.ok(close(percentChange((x, y) => x * x * y, 1.7, 2.3, 1, 2), 4));
-  // exam two (d): the distance from the origin to 4x + 7y - z = 10 is 10 over the root of 66
-  assert.ok(close(sqrt(4 * 4 + 7 * 7 + 1), sqrt(66)));
+  // exam two (d): the normal (f_x, f_y, -1) at (2, 1) is perpendicular to (2, -1, 1), the normal of 2x - y + z = 5
+  assert.ok(close(partialX(examTwo)(2, 1) * 2 + partialY(examTwo)(2, 1) * -1 + -1 * 1, 0));
+  // the reverse question on small changes: 1.5% and 2% nearly cancel
+  assert.equal(roundTo(1.015 ** 4 / 1.02 ** 3, 5), 1.00015);
+  // "Why it works": the two completed squares, and the level valley floor of the last question
+  for (const [x, y] of POINTS) {
+    assert.ok(close(x * x + x * y + y * y, (x + y / 2) ** 2 + 0.75 * y * y) && close(x * x + 4 * x * y + y * y, (x + 2 * y) ** 2 - 3 * y * y));
+    assert.ok(close((-2 * y) ** 2 + 4 * (-2 * y) * y + 4 * y * y, 0));
+  }
+  assert.ok(close(discriminant((x, y) => x * x + x * y + y * y, 0, 0), 3) && close(discriminant((x, y) => x * x + 4 * x * y + y * y, 0, 0), -12));
   // the estimate for the root of a product: the exact value is 6.01988, so the estimate 6.02 is close
   assert.ok(Math.abs(sqrt(4.04 * 8.97) - 6.02) < 1e-3);
 });
@@ -624,7 +638,7 @@ test('no check question repeats a worked example, an exam question or a function
   const isFunction = (text) => /^(f\(x,y\)|z|y)=.{6,}/.test(text) && text !== 'z=f(x,y)';
   const functionsIn = (html) => shorthandIn(html).filter(isFunction);
   // the prerequisite pages, read from disk: every question and every worked example on them
-  const PREREQUISITES = ['a-level/differentiation-rules.html', 'further-pure/vector-planes.html', 'further-pure/determinants.html'];
+  const PREREQUISITES = ['a-level/differentiation-rules.html', 'a-level/integration-basics.html', 'further-pure/vector-planes.html', 'further-pure/determinants.html'];
   const prerequisiteFunctions = new Set();
   const prerequisiteQuestions = [];
   for (const file of PREREQUISITES) {
@@ -635,7 +649,7 @@ test('no check question repeats a worked example, an exam question or a function
       for (const text of functionsIn(question.text)) prerequisiteFunctions.add(text);
     }
   }
-  assert.ok(prerequisiteQuestions.length > 40, 'the three prerequisite pages were read and have many questions');
+  assert.ok(prerequisiteQuestions.length > 40, 'the four prerequisite pages were read and have many questions');
   assert.ok(prerequisiteFunctions.size > 20, `${prerequisiteFunctions.size} functions found on the prerequisite pages`);
   // this page: the function of each worked example, each exam question, and each check question
   const workedFunctions = SOURCE.split(/(?=<div class="worked)/).slice(1).flatMap((worked) => functionsIn(/<\/h3>\s*<p>([\s\S]*?)<\/p>/.exec(worked)?.[1] ?? ''));
@@ -687,10 +701,11 @@ test('the page has the planned shape: questions, check sets, help and mark schem
     'Spot the mistake': 4,
     'Check your knowledge: mixed review': 7,
     'Exam style': 16,
+    'Check your knowledge: more practice on earlier sections': 2,
   };
   for (const [heading, count] of Object.entries(counts)) assert.equal(QUESTIONS.filter((question) => question.heading === heading).length, count, `${heading}: ${count} questions`);
   assert.equal(QUESTIONS.length, Object.values(counts).reduce((sum, count) => sum + count, 0), 'no question sits outside a counted section');
-  assert.equal(SOURCE.match(/class="worked"/g).length + SOURCE.match(/class="worked faded"/g).length, 31, 'worked examples (including 4 faded ones)');
+  assert.equal(SOURCE.match(/class="worked"/g).length + SOURCE.match(/class="worked faded"/g).length, 32, 'worked examples (including 4 faded ones)');
   assert.equal(SOURCE.match(/class="worked faded"/g).length, 4);
   assert.equal(SOURCE.split('<div').length, SOURCE.split('</div>').length, 'every div is closed');
 });
@@ -754,17 +769,17 @@ test('the maths shorthand follows the rules', () => {
 
 test('one letter has one meaning on the page: the letters the Names box gives are not used for anything else', () => {
   const names = /<b>Names\.<\/b>([\s\S]*?)<\/p>/.exec(SOURCE)[1];
-  for (const explained of ['{m:f}', '{m:x}', '{m:y}', '{m:z=f(x, y)}', '{m:(a, b)}', '{m:k}', '{m:delta x}', '{m:D}', '{m:n}', '{m:P}']) assert.ok(names.includes(explained), `the Names box explains ${explained}`);
+  for (const explained of ['{m:f}', '{m:x}', '{m:y}', '{m:z=f(x, y)}', '{m:(a, b)}', '{m:k}', '{m:delta x}', '{m:D}', '{m:n}', '{m:h}']) assert.ok(names.includes(explained), `the Names box explains ${explained}`);
   // each named letter is used for that one thing: n only ever names a normal vector, and D only the number f_xx f_yy - f_xy^2
   const uses = (letter) => [...SOURCE.matchAll(/\{m:((?:[^{}]|\{[^{}]*\})*)\}/g)].map((found) => found[1]).filter((text) => new RegExp(`(^|[^A-Za-z_])${letter}([^A-Za-z(]|$)`).test(text));
-  for (const text of uses('n')) assert.ok(/n=col|n"\."r|abs\(n\)|^n$/.test(text.replace(/\s+/g, '')), `n is only a normal vector: ${text}`);
+  for (const text of uses('n')) assert.ok(/n=col|r"\."n|^n$/.test(text.replace(/\s+/g, '')), `n is only a normal vector: ${text}`);
 });
 
-test('the page builds on its three prerequisites, and the topic row and extras are in place', () => {
+test('the page builds on its four prerequisites, and the topic row and extras are in place', () => {
   const firstKeyBox = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
-  assert.deepEqual([...firstKeyBox.matchAll(/href="([^"#]*)(?:#[^"]*)?"/g)].map((found) => found[1]).filter((link) => link.endsWith('.html')).sort(), ['../a-level/differentiation-rules.html', 'determinants.html', 'vector-planes.html']);
+  assert.deepEqual([...firstKeyBox.matchAll(/href="([^"#]*)(?:#[^"]*)?"/g)].map((found) => found[1]).filter((link) => link.endsWith('.html')).sort(), ['../a-level/differentiation-rules.html', '../a-level/integration-basics.html', 'determinants.html', 'vector-planes.html']);
   const topics = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics.mjs'), 'utf8');
-  assert.match(topics, /t\('partial-differentiation', 'Surfaces and partial differentiation', 'options', 3, \['al:differentiation-rules', 'vector-planes', 'determinants'\]/);
+  assert.match(topics, /t\('partial-differentiation', 'Surfaces and partial differentiation', 'options', 3, \['al:differentiation-rules', 'al:integration-basics', 'vector-planes', 'determinants'\]/);
   const extras = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics', 'partial-differentiation.mjs'), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(extras), 'the extras file is plain ASCII');
   assert.match(extras, /tangent plane/);
