@@ -249,7 +249,7 @@ function startPaper(main) {
       const words = 'This paper was cleared in another tab.';
       summary.replaceChildren(el('p', { text: words }));
       resetTimerWords();
-      timerStatus.textContent = words; // said aloud; the summary is not a live region
+      say(words);
     }
     keepFocus(focused);
   }
@@ -259,8 +259,17 @@ function startPaper(main) {
     if (focused.isConnected && !focused.disabled && focused.getClientRects().length) {
       if (document.activeElement !== focused) focused.focus({ preventScroll: true });
     } else {
-      summary.focus({ preventScroll: true });
+      // The summary, unless it has nothing to say (an unchecked paper): then the count of answers in the bar.
+      (summary.childElementCount ? summary : barWords).focus({ preventScroll: true });
     }
+  }
+  /**
+   * Say something to a screen reader. The words are put in a moment after the screen has changed, so they are not lost in
+   * that change (nor in the focus moving), and the region is emptied first, so the same words are said a second time.
+   */
+  function say(words) {
+    announcer.textContent = '';
+    window.setTimeout(() => { announcer.textContent = words; }, 100);
   }
   /** Apply one thing the student has done to the attempt as it is saved now, never writing back what this tab was showing. */
   function commit(change) {
@@ -308,6 +317,9 @@ function startPaper(main) {
   const startHome = el('div', { class: 'paper-timer-controls' }, startBtn, hideBtn);
   const barWords = el('div', { class: 'paper-bar-words', tabindex: '-1' }, progress, clock);
   const bar = el('div', { class: 'paper-timer-bar' }, barWords, pauseBtn);
+  // For what another tab did. On the page from the start and never hidden, unlike the timer box and the bar.
+  const announcer = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
+  main.append(announcer);
   timerBox?.append(startHome, timerStatus);
   timerBox?.after(strip, bar);
   // The page's scroll padding is the bar's height, so a focused answer or a linked question never stops underneath it.

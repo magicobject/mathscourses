@@ -795,4 +795,46 @@ test.describe('an exam-conditions paper open in two tabs', () => {
     await expect(page.locator('.paper-summary')).toBeFocused();
     await expect(page.getByRole('status').filter({ hasText: 'This paper was cleared in another tab.' })).toBeVisible();
   });
+
+  test(`${OPEN}: when another tab's clock runs out and takes "Carry on" away, the focus goes to the count of answers, not an empty box`, async ({ page, context }) => {
+    await context.clock.install();
+    await page.goto(OPEN);
+    await press(page, `Start the ${open.minutes}-minute timer`);
+    await context.clock.runFor(2_000);
+    await press(page, 'Pause');
+    const carryOn = page.getByRole('button', { name: 'Carry on with the timer' });
+    await expect(carryOn).toBeFocused();
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN);
+    await press(otherTab, 'Carry on with the timer');
+    await context.clock.runFor(open.minutes * 60_000);
+    await expect(carryOn).toBeHidden();
+    await expect(page.locator('.paper-bar-words')).toBeFocused();
+  });
+
+  test(`${OPEN}: when another tab removes the blank-questions warning, the focus on its link goes to the count of answers`, async ({ page, context }) => {
+    await page.goto(OPEN);
+    await radio(page, 0, 0).check();
+    await press(page, 'Check my paper');
+    await page.locator('.paper-summary a').first().focus();
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN);
+    await radio(otherTab, 1, 0).check();
+    await expect(page.locator('.paper-summary')).toBeEmpty();
+    await expect(page.locator('.paper-bar-words')).toBeFocused();
+  });
+
+  test(`${OPEN}: a clear made in another tab is said by a live region that was on the page, showing, while the results were`, async ({ page, context }) => {
+    await page.goto(OPEN);
+    await press(page, 'Check my paper');
+    await press(page, 'Check my paper');
+    const announcer = await page.locator('main > [role="status"].sr-only').elementHandle();
+    if (!announcer) throw new Error('no announcer on the page');
+    expect(await announcer.evaluate((node) => ({ words: node.textContent, isHidden: node.closest('[hidden]') !== null }))).toEqual({ words: '', isHidden: false });
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN);
+    await clearIn(otherTab, 'Try the paper again');
+    await expect.poll(() => announcer.evaluate((node) => node.textContent)).toBe('This paper was cleared in another tab.');
+    expect(await announcer.evaluate((node) => node.isConnected)).toBe(true);
+  });
 });
