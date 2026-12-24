@@ -29,11 +29,23 @@ const ONLY_A_NUDGE_ABOUT_FORM = /^(right value|correct)/i;
 
 const titleWithoutChip = (inner) => plainText(inner.replace(/<span class="chip[^"]*">[\s\S]*?<\/span>/g, ''));
 
+const COLUMN_VECTOR = /<span role="img" aria-label="column vector[^"]*"[^>]*>\s*<span aria-hidden="true">([\s\S]*?)<\/span>\s*<span aria-hidden="true">([\s\S]*?)<\/span>\s*<\/span>/g;
+
+/** Page source whose stacked column vectors still read as vectors once the layout is gone: "(4 over -1)". */
+export const spellVectors = (html) => html.replace(COLUMN_VECTOR, '($1 over $2)');
+
 /** The wrong-answer messages of one question: its "wrong" list and the reasons behind its wrong choices. */
 function wrongMessagesOf(questionHtml) {
   const fromTypedAnswers = [...questionHtml.matchAll(/<li data-if="[^"]*">([\s\S]*?)<\/li>/g)].map((m) => plainText(m[1]));
   const fromChoices = [...questionHtml.matchAll(/<li data-why="([^"]*)"/g)].map((m) => plainText(m[1]));
   return [...fromTypedAnswers, ...fromChoices].filter(Boolean);
+}
+
+/** The wrong answers a teacher can expect to one question, each with what to say back: [{ answer, reply }]. */
+function responsesOf(questionHtml) {
+  const choices = [...questionHtml.matchAll(/<li data-why="([^"]*)"[^>]*>([\s\S]*?)<\/li>/g)].map((m) => ({ answer: plainText(m[2]), reply: plainText(m[1]) }));
+  const typed = [...questionHtml.matchAll(/<li data-if="([^"]*)">([\s\S]*?)<\/li>/g)].map((m) => ({ answer: plainText(m[1].split(';')[0]), reply: plainText(m[2]) }));
+  return [...choices, ...typed].filter((r) => r.answer && r.reply && !ONLY_A_NUDGE_ABOUT_FORM.test(r.reply));
 }
 
 /** What a question asks, as plain text without its "[2 marks]" prefix (as the answer key reads it), or ''. */
@@ -49,13 +61,24 @@ export function shortStem(text) {
   return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:]+$/, '')}\u2026`;
 }
 
+const listItems = (html) => [...html.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => plainText(m[1])).filter(Boolean);
+
+/** The topic's "Explain the idea" prompt and checklist (each point naming the section that teaches it), or null. */
+function explainOf(sectionHtml) {
+  const prompt = plainText(/<p class="explain-prompt">([\s\S]*?)<\/p>/.exec(sectionHtml)?.[1] ?? '');
+  if (!prompt) return null;
+  const list = /<ul class="explain-points">([\s\S]*?)<\/ul>/.exec(sectionHtml)?.[1] ?? '';
+  const points = [...list.matchAll(/<li>([\s\S]*?)<a class="explain-back" href="#([^"]+)"/g)].map((m) => ({ text: plainText(m[1]), back: m[2] }));
+  return { prompt, points };
+}
+
 /**
  * The sections (every h2), question numbers, wrong-answer messages and "I can" list of a topic page's source.
  * Heading ids are the ones the build gives the page (addHeadingIds), so a lesson can link to them.
  * @returns {PageOutline}
  */
 export function outlineTopicPage(raw) {
-  const source = addHeadingIds(raw);
+  const source = addHeadingIds(spellVectors(raw));
   const heads = [...source.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)];
   const sections = heads.map((head, i) => {
     const html = source.slice(head.index, i + 1 < heads.length ? heads[i + 1].index : source.length);
@@ -69,13 +92,18 @@ export function outlineTopicPage(raw) {
       keyIdea: plainText(/<div class="key">\s*<p>([\s\S]*?)<\/p>/.exec(html)?.[1] ?? ''),
       firstQuestion: questionsBefore + 1,
       lastQuestion: questionsBefore + questionHtml.length,
-      questions: questionHtml.map((part, k) => ({ n: questionsBefore + k + 1, stem: questionStemOf(part), wrong: wrongMessagesOf(part) })),
+      questions: questionHtml.map((part, k) => ({ n: questionsBefore + k + 1, stem: questionStemOf(part), wrong: wrongMessagesOf(part), responses: responsesOf(part) })),
+      html,
     };
   });
   const checklistHtml = /<ul class="checklist"[^>]*>([\s\S]*?)<\/ul>/.exec(source)?.[1] ?? '';
+  const sectionTitled = (pattern) => sections.find((s) => pattern.test(s.title));
   return {
     questionCount: countQuestions(source),
     sections,
+    explain: explainOf(sectionTitled(/^explain the idea/i)?.html ?? ''),
+    traps: listItems(/<ul class="tick traps">([\s\S]*?)<\/ul>/.exec(source)?.[1] ?? ''),
+    whyItWorks: listItems(sectionTitled(/^why it works/i)?.html ?? ''),
     checklist: [...checklistHtml.matchAll(/<li>\s*<label>\s*<input[^>]*>([\s\S]*?)<\/label>/g)].map((m) => plainText(m[1])).filter(Boolean),
   };
 }
@@ -163,6 +191,76 @@ export function checkLessonLinks(plan, { graph, extension }) {
   }
 }
 
+// ---------- coverage ----------
+
+/** Sections a lesson plan does not have to teach in class: stretch, and extra practice to come back to later. */
+const COME_BACK_LATER = /^(going further|push it|check your knowledge: (on (the|a) |more practice))/i;
+
+/**
+ * Every question and every "I can" statement of a topic is in its plans. Class questions are those a lesson lists and the
+ * warm-up (lesson 1's starter). The rest may only be in the sections named by COME_BACK_LATER: they are returned, grouped
+ * by section, for the last lesson to set as homework and stretch. Anything else left out stops the build.
+ * @returns {{ id: string, title: string, spec: string }[]}
+ */
+export function checkCoverage(topicId, entries, outline) {
+  const set = new Set(entries.flatMap((lesson) => parseRanges(lesson.questions)));
+  const taught = new Set(entries.flatMap((lesson) => lesson.sections));
+  const later = [];
+  for (const section of outline.sections) {
+    if (/^warm-up/i.test(section.title)) continue;
+    const left = section.questions.map((q) => q.n).filter((n) => !set.has(n));
+    if (!left.length) continue;
+    if (!COME_BACK_LATER.test(section.title)) throw new Error(`lessons: ${topicId} has no lesson for question ${left[0]} ("${section.title}")`);
+    later.push({ id: section.id, title: section.title.replace(/^check your knowledge:\s*/i, ''), spec: rangesOf(left) });
+  }
+  const untaught = outline.sections.find((s) => /^\d+\w?\./.test(s.title) && !taught.has(s.id));
+  if (untaught) throw new Error(`lessons: ${topicId} has no lesson for the section "${untaught.title}"`);
+  const can = new Set(entries.flatMap((lesson) => lesson.can ?? outline.checklist.map((_, i) => i + 1)));
+  const missed = outline.checklist.findIndex((_, i) => !can.has(i + 1));
+  if (missed >= 0) throw new Error(`lessons: ${topicId} has no lesson for "I can" statement ${missed + 1}`);
+  return later;
+}
+
+/** "3-5,9" for [3, 4, 5, 9]. */
+export function rangesOf(numbers) {
+  const parts = [];
+  for (let i = 0; i < numbers.length; i += 1) {
+    let j = i;
+    while (numbers[j + 1] === numbers[j] + 1) j += 1;
+    parts.push(i === j ? `${numbers[i]}` : `${numbers[i]}-${numbers[j]}`);
+    i = j;
+  }
+  return parts.join(',');
+}
+
+// ---------- the moments inside a lesson ----------
+
+/**
+ * One question to ask the whole class before independent work, with a planned reply to each likely wrong answer: the first
+ * multiple-choice question of the lesson with two or more, else the first typed one.
+ */
+export function pickHinge(sections, questionNumbers) {
+  const wanted = new Set(questionNumbers);
+  const inLesson = sections.flatMap((s) => s.questions).filter((q) => wanted.has(q.n) && q.responses.length >= 2);
+  const question = inLesson[0];
+  return question ? { n: question.n, stem: shortStem(question.stem), responses: question.responses.slice(0, 3) } : null;
+}
+
+/** Up to two questions from the previous lesson to answer from memory: its first and its last. */
+const recallFrom = (previousLesson) => {
+  if (!previousLesson) return null;
+  const numbers = parseRanges(previousLesson.questions);
+  return rangesOf([...new Set([numbers[0], numbers.at(-1)])]);
+};
+
+/** What students explain in their own words: the whole topic in the last lesson, else the points this lesson taught. */
+function explainFor(explain, sectionIds, isLast) {
+  if (!explain) return null;
+  if (isLast) return { prompt: explain.prompt, points: explain.points.map((p) => p.text), whole: true };
+  const points = explain.points.filter((p) => sectionIds.includes(p.back)).map((p) => p.text);
+  return points.length ? { prompt: explain.prompt, points, whole: false } : null;
+}
+
 // ---------- timings ----------
 
 const MINUTES_STEP = 5;
@@ -242,9 +340,10 @@ export function planLessons(lessons, { graph, glossaryById, extensions, outlineO
     if (!Array.isArray(entries) || entries.length === 0) throw new Error(`lessons: "${topicId}" has no lessons`);
     const outline = outlineOf(topicId);
     const extension = extensions[topicId];
+    entries.forEach((lesson, index) => checkLesson(topicId, index + 1, lesson, { graph, outline, extension }));
+    const later = checkCoverage(topicId, entries, outline);
     const topicPlans = entries.map((lesson, index) => {
-      checkLesson(topicId, index + 1, lesson, { graph, outline, extension });
-      return planOneLesson({ topic, topicId, lesson, number: index + 1, count: entries.length, entries, graph, glossaryById, extension, outline, alevelTitles, outlineOf });
+      return planOneLesson({ later: index === entries.length - 1 ? later : [], topic, topicId, lesson, number: index + 1, count: entries.length, entries, graph, glossaryById, extension, outline, alevelTitles, outlineOf });
     });
     for (const plan of topicPlans) checkLessonLinks(plan, { graph, extension });
     plans.push(...topicPlans);
@@ -252,7 +351,7 @@ export function planLessons(lessons, { graph, glossaryById, extensions, outlineO
   return plans;
 }
 
-function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, glossaryById, extension, outline, alevelTitles, outlineOf }) {
+function planOneLesson({ later, topic, topicId, lesson, number, count, entries, graph, glossaryById, extension, outline, alevelTitles, outlineOf }) {
   const bySectionId = new Map(outline.sections.map((s) => [s.id, s]));
   const sections = outline.sections.filter((s) => lesson.sections.includes(s.id));
   const wanted = parseRanges(lesson.questions);
@@ -269,7 +368,8 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
     const spec = needWarmUp && needWarmUp.lastQuestion >= needWarmUp.firstQuestion ? `${needWarmUp.firstQuestion}-${needWarmUp.lastQuestion}` : null;
     return { topicId: id, title: knownLink(id).title, href: `../${id}.html`, warmUpHref: spec ? questionsHref(id, spec) : null, warmUpLabel: spec };
   });
-  const previous = number > 1 ? { title: entries[number - 2].title, href: `${lessonSlug(topicId, number - 1)}.html` } : null;
+  const recall = recallFrom(entries[number - 2]);
+  const previous = number > 1 ? { title: entries[number - 2].title, href: `${lessonSlug(topicId, number - 1)}.html`, recall, recallHref: questionsHref(topicId, recall) } : null;
   const ownWarmUp = number === 1 && warmUp && warmUp.lastQuestion >= warmUp.firstQuestion
     ? { href: questionsHref(topicId, `${warmUp.firstQuestion}-${warmUp.lastQuestion}`), label: `${warmUp.firstQuestion}-${warmUp.lastQuestion}` }
     : null;
@@ -305,7 +405,7 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
   const canIndexes = lesson.can ?? outline.checklist.map((_, i) => i + 1);
   const next = number < count ? { title: entries[number].title, href: `${lessonSlug(topicId, number + 1)}.html` } : null;
 
-  const words = topic.words.map((id) => glossaryById.get(id)).filter(Boolean).map((g) => ({ term: g.term, def: plainText(g.def) }));
+  const words = topic.words.map((id) => glossaryById.get(id)).filter(Boolean).map((g) => ({ term: plainText(g.term), def: plainText(g.def) }));
   const prior = topic.needs.map((id) => ({ topicId: id, title: knownLink(id).title, href: `../${id}.html` }));
 
   const links = [];
@@ -322,6 +422,7 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
   if (flip) addLink(flip.title, `../${topicId}.html#${flip.id}`);
   addLink('"I can" checklist', `../${topicId}.html#${outline.sections.find((s) => /^i can/i.test(s.title))?.id ?? ''}`);
   for (const l of leads) addLink(l.title, l.href);
+  for (const l of later) addLink(`${l.title}: questions ${l.spec}`, questionsHref(topicId, l.spec));
   addLink('All the lesson plans', 'index.html');
 
   return {
@@ -341,13 +442,16 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
       questions: lesson.questions,
     },
     starter: { hook: lesson.hook, links: [...starterLinks], previous, ownWarmUp },
-    main: { sections: mainSections, misconceptions, notes: lesson.notes, questions: lesson.questions, higherSections: mainSections.filter((s) => s.isHigher).map((s) => s.title), hasGoingFurther: bySectionId.has('s-going-further') },
+    main: { traps: outline.traps, hinge: pickHinge(sections, wanted), sections: mainSections, misconceptions, notes: lesson.notes, questions: lesson.questions, higherSections: mainSections.filter((s) => s.isHigher).map((s) => s.title), hasGoingFurther: bySectionId.has('s-going-further') },
     plenary: {
       exitCheck: canIndexes.map((i) => outline.checklist[i - 1]),
       flip: { text: topic.flip, href: flip ? `../${topicId}.html#${flip.id}` : `../${topicId}.html` },
       links: leads,
       alevel,
       next,
+      explain: explainFor(outline.explain, lesson.sections, number === count),
+      later: later.map((l) => ({ ...l, href: questionsHref(topicId, l.spec) })),
+      whyItWorks: number === count ? outline.whyItWorks : [],
     },
     links,
   };
@@ -377,7 +481,7 @@ export function renderLessonPage(plan) {
     <p>Pick one or two. Each earlier topic has warm-up questions students can try cold.</p>
     ${list(starter.links.map((l) => `<a href="${l.href}">${esc(l.title)}</a>${l.warmUpHref ? `: <a href="${l.warmUpHref}">warm-up questions ${l.warmUpLabel}</a>` : ''}`))}`
     : '';
-  const lastLesson = starter.previous ? `<p><b>Last lesson:</b> <a href="${starter.previous.href}">${esc(starter.previous.title)}</a>. Ask students what they remember before you start.</p>` : '';
+  const lastLesson = starter.previous ? `<p><b>Last lesson:</b> <a href="${starter.previous.href}">${esc(starter.previous.title)}</a>. Without notes, students try <a href="${starter.previous.recallHref}">questions ${starter.previous.recall}</a> again.</p>` : '';
   const ownWarmUp = starter.ownWarmUp ? `<p><b>Warm-up:</b> students try <a href="${starter.ownWarmUp.href}">questions ${starter.ownWarmUp.label}</a> on this topic page before any teaching.</p>` : '';
 
   const sequence = main.sections.map((s) => {
@@ -389,8 +493,25 @@ export function renderLessonPage(plan) {
   const misconceptions = main.misconceptions.length
     ? `<h3>Watch for these slips</h3>
     <p>From the wrong-answer messages students see on the page.</p>
-    ${list(main.misconceptions.map((m) => `<b><a href="${m.href}">Question ${m.n}</a>:</b>${m.stem ? ` <span class="lesson-stem">${esc(m.stem)}</span>` : ''} <b>Slip:</b> ${esc(m.text)} <a href="${m.keyHref}" aria-label="Question ${m.n} answer">(answer)</a>`))}`
+    ${list(main.misconceptions.map((m) => `<b><a href="${m.href}">Question ${m.n}</a>:</b>${m.stem ? ` <span class="lesson-stem">${esc(m.stem)}</span>` : ''} <b>Slip:</b> ${esc(m.text)} <a href="${m.keyHref}" aria-label="Question ${m.n} answer">(answer)</a>`), 'lesson-slips')}`
     : '';
+  const hinge = main.hinge
+    ? `<h3>Hinge question</h3>
+    <p>Before independent work, everyone answers <a href="${questionsHref(plan.topicId, String(main.hinge.n))}">question ${main.hinge.n}</a> on a whiteboard: ${esc(main.hinge.stem)}</p>
+    ${list(main.hinge.responses.map((r) => `<b>${esc(r.answer)}:</b> ${esc(r.reply)}`), 'lesson-hinge')}`
+    : '';
+  const traps = main.traps.length ? `<p class="lesson-traps"><b>Common traps on this topic:</b> ${main.traps.map((t) => esc(t.replace(/\.$/, ''))).join('; ')}.</p>` : '';
+  const explain = plenary.explain
+    ? `<h3>Explain the idea</h3>
+    <p>In pairs, out loud${plenary.explain.whole ? '' : ' (the part this lesson covers)'}: ${esc(plenary.explain.prompt)}</p>
+    <p>Listen for: ${plenary.explain.points.map((p) => esc(p.replace(/\.$/, ''))).join('; ')}.</p>`
+    : '';
+  const later = plenary.later.length
+    ? `<h3>Homework and stretch</h3>
+    <p>To come back to after a few days: ${plenary.later.map((l) => `<a href="${l.href}">${esc(l.title)} (questions ${l.spec})</a>`).join(', ')}.</p>`
+    : '';
+  const why = plenary.whyItWorks.length ? `<p class="lesson-why"><a href="../${plan.topicId}.html#s-why-it-works">Why it works</a> pulls the topic together.</p>` : '';
+  const slides = `<a class="btn btn-ghost" href="${plan.slug}.pptx" download>Slides (PowerPoint)</a>`;
   const higher = main.higherSections.length ? `<p>Higher tier only: ${main.higherSections.map(esc).join('; ')}.</p>` : '';
   const stretch = main.hasGoingFurther ? ` For stretch, use <a href="../${plan.topicId}.html#s-going-further">Going further</a>.` : '';
 
@@ -419,7 +540,7 @@ export function renderLessonPage(plan) {
     <p class="lead">Lesson ${plan.number} of ${plan.count}. About ${minutes.starter + minutes.main + minutes.plenary} minutes: ${minutes.starter} to start, ${minutes.main} for the main lesson, ${minutes.plenary} to finish.</p>
     <p class="lesson-address">Topic page: ${SITE_HOST}/courses/gcse/${plan.topicId}.html &middot; Answer key: ${SITE_HOST}/courses/gcse/key/${plan.topicId}.html</p>
     ${pager}
-    <p class="hero-actions"><a class="btn btn-navy" href="../${plan.topicId}.html">Open the topic page</a> <a class="btn btn-ghost" href="index.html">All lesson plans</a></p>
+    <p class="hero-actions"><a class="btn btn-navy" href="../${plan.topicId}.html">Open the topic page</a> ${slides} <a class="btn btn-ghost" href="index.html">All lesson plans</a></p>
   </div>
 </section>
 
@@ -452,7 +573,9 @@ export function renderLessonPage(plan) {
     <h3>Teaching sequence</h3>
     <p>The sections of the topic page, in order. Work through them with the class, then set <a href="${questionsHref(plan.topicId, main.questions)}">questions ${esc(main.questions)}</a> (<a href="../key/${plan.topicId}.html">answers</a>).</p>
     <ol class="lesson-sequence">${sequence.join('')}</ol>
+    ${hinge}
     ${misconceptions}
+    ${traps}
     <h3>Teacher notes</h3>
     <div class="key"><p>${esc(main.notes)}</p></div>
     <h3>Support and stretch</h3>
@@ -467,12 +590,15 @@ export function renderLessonPage(plan) {
     <h3>Exit check</h3>
     <p>Ask students to tick what they can do now, then show you one example of each.</p>
     ${list(plenary.exitCheck.map(esc), 'lesson-checks')}
+    ${explain}
     <h3>Flip it</h3>
     <p>Turn the topic round: <a href="${plenary.flip.href}">${esc(plenary.flip.text)}</a>.</p>
     <h3>Where this leads</h3>
     ${nextLesson}
     ${leads}
     ${alevel}
+    ${why}
+    ${later}
   </div>
 </section>
 
@@ -498,7 +624,7 @@ export function renderLessonIndex(plans) {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">GCSE Maths Course</a> <span aria-hidden="true">/</span> <a href="../teachers.html">For teachers</a> <span aria-hidden="true">/</span> <span>Lesson plans</span></nav>
     <span class="eyebrow">For teachers &middot; pilot</span>
     <h1>Lesson plans</h1>
-    <p class="lead">A ready-to-teach plan for each lesson: a starter that looks back, a main lesson that follows the topic page, and a plenary that looks ahead. Each plan prints on two sides of A4. There are ${plans.length} lesson plans, for ${byTopic.size} topics.</p>
+    <p class="lead">A ready-to-teach plan for each lesson: a starter that looks back, a main lesson that follows the topic page, and a plenary that looks ahead. Each plan prints on two sides of A4 and comes with a set of PowerPoint slides. There are ${plans.length} lesson plans, for ${byTopic.size} topics.</p>
   </div>
 </section>
 <section>

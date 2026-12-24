@@ -85,7 +85,7 @@ const PILOT_LESSON_COUNTS: Record<string, number> = {
   ratio: 7, 'percentage-change': 5, 'direct-inverse-proportion': 7, 'compound-measures': 13,
   'shapes-angles': 9, 'area-perimeter': 9, circles: 8, similarity: 8, trigonometry: 11,
   transformations: 12, vectors: 10, 'constructions-loci': 10, bearings: 9, 'sine-cosine-rules': 10, solids: 11, 'circle-theorems': 12,
-  'probability-basics': 19, averages: 17, 'histograms-cumulative-frequency': 11, 'conditional-probability': 9, 'three-d-pythagoras-trig': 5, 'circle-equation': 5, proof: 9, 'rates-of-change': 5,
+  'probability-basics': 19, averages: 17, 'histograms-cumulative-frequency': 11, 'conditional-probability': 9, 'three-d-pythagoras-trig': 6, 'circle-equation': 6, proof: 9, 'rates-of-change': 6,
 };
 const PILOT_TOPIC_NAMES: Record<string, string> = {
   pythagoras: 'Pythagoras', fractions: 'Fractions', sequences: 'Sequences',
