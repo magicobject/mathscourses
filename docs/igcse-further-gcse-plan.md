@@ -1,6 +1,6 @@
 # Plan: International GCSE and the AQA Level 2 Further Maths qualification
 
-Status: plan only (owner, 17 Dec 2026). Not started. Nothing here about a specification's content counts as fact until step 1 has checked it at source. Write "to confirm" until then.
+Status: plan (owner, 17 Dec 2026). Step 1, the syllabus check, was done on 24 Dec 2026; steps 2 to 4 are not started. The record is `igcse-syllabus.md` (and the AQA and OCR files named under step 1). A second, separate reading of the two International GCSEs is in `igcse-edexcel-mapping.md` and `igcse-cambridge-mapping.md`. It disagrees with the record: it finds more content only partly covered, and estimates about 20 to 22 lessons and about 21 small additions, well above the 3 to 8 guessed under step 2 and "Order and effort" below. The two have not been compared row by row: do that before planning lessons. Nothing here about a specification's content counts as fact until step 1 has checked it at source. Write "to confirm" until then.
 
 ## Goal
 
@@ -12,6 +12,7 @@ Students sitting an International GCSE (IGCSE) in maths, or the AQA Level 2 Cert
 - **Cambridge IGCSE Mathematics** (0580, graded A* to G, and 0980, graded 9 to 1): Core and Extended.
 - **Possibly Pearson Edexcel International GCSE Further Pure Mathematics** (4PM1). This is an owner decision: it is a separate qualification, close to AS Pure in places.
 - **AQA Level 2 Certificate in Further Mathematics** (8365).
+- **OCR Level 3 Free Standing Mathematics Qualification: Additional Mathematics** (code to confirm). Added 24 Dec 2026 for the check only: no book is planned for it.
 
 ## Step 1: syllabus check (verified at source, like `docs/further-statistics-syllabus.md`)
 
@@ -21,7 +22,7 @@ For each qualification:
 3. Map each statement to an existing topic and lesson here: GCSE, A-level Pure (some Further Maths content is AS-level work), or KS3. Record "covered", "partly covered" or "gap".
 4. Check what each formula sheet gives, so the pages never claim a formula is given when it is not (the clarity review found that claim made without a source).
 
-Output: `docs/igcse-syllabus.md` and `docs/l2-further-maths-syllabus.md`. An independent reviewer checks each mapping against the specification.
+Output: `docs/igcse-syllabus.md`, `docs/l2-further-maths-syllabus.md` and `docs/ocr-additional-maths-syllabus.md`. An independent reviewer checks each mapping against the specification.
 
 ## Step 2: IGCSE: extend the GCSE book, with no new book
 
