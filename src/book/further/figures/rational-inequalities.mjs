@@ -6,7 +6,58 @@
 //   1. y = (x + 1)(x - 2)(x - 4), with its three roots marked: the curve is above the axis for -1 < x < 2 and for x > 4.
 //   2. y = 6/(x - 1) and y = x, with the asymptote x = 1 and the two points where they meet, (-2, -2) and (3, 3).
 //   3. (question figure) y = 4/x and y = 5 - x.
+//   4. The sign diagram of (x + 1)(x - 2)(x - 4), and 5. of (x + 2)(x - 3)/(x(x - 1)): every sign in them is worked out from the
+//      factor's own function, never typed.
 import { plane } from '../../alevel/figure-lib.mjs';
+
+/** The factors of the two sign diagrams, in the order of their rows. `isInDenominator` factors make an undefined value. */
+export const PRODUCT_FACTORS = [
+  { name: 'x + 1', value: (x) => x + 1, root: -1 },
+  { name: 'x - 2', value: (x) => x - 2, root: 2 },
+  { name: 'x - 4', value: (x) => x - 4, root: 4 },
+];
+export const FRACTION_FACTORS = [
+  { name: 'x + 2', value: (x) => x + 2, root: -2 },
+  { name: 'x', value: (x) => x, root: 0, isInDenominator: true },
+  { name: 'x - 1', value: (x) => x - 1, root: 1, isInDenominator: true },
+  { name: 'x - 3', value: (x) => x - 3, root: 3 },
+];
+
+/** A value of x inside each gap that the sorted critical values make, from the left-hand end to the right-hand end. */
+export const gapTestValues = (criticalValues) => [
+  criticalValues[0] - 1,
+  ...criticalValues.slice(1).map((value, index) => (criticalValues[index] + value) / 2),
+  criticalValues.at(-1) + 1,
+];
+
+const signText = (value) => (value > 0 ? '+' : '\u2212');
+
+/** A sign diagram: a row of signs for each factor, a last row for the whole expression, and the critical values on a number line. */
+function signDiagram({ factors, wholeName, id, title, desc }) {
+  const criticalValues = factors.map((factor) => factor.root).sort((first, second) => first - second);
+  const testValues = gapTestValues(criticalValues);
+  const rowCount = factors.length + 1;
+  const diagram = plane({
+    xmin: 0, xmax: testValues.length, ymin: 0, ymax: rowCount, height: 90 + rowCount * 48, left: 150, right: 40, top: 16, bottom: 62,
+    grid: false, axes: false, ticks: false,
+  });
+  criticalValues.forEach((_, index) => diagram.vline(index + 1));
+  const drawRow = (height, name, valueAt, cls) => {
+    diagram.text(0, height, name, { anchor: 'end', dx: -18, dy: 8, cls });
+    testValues.forEach((x, gap) => diagram.text(gap + 0.5, height, signText(valueAt(x)), { dy: 8, cls }));
+  };
+  factors.forEach((factor, index) => drawRow(rowCount - index - 0.5, factor.name, factor.value, ''));
+  // a product and a quotient of the same factors have the same sign, so the last row multiplies them all
+  drawRow(0.5, wholeName, (x) => factors.reduce((total, factor) => total * factor.value(x), 1), 'alt');
+  diagram.line(0, 1, testValues.length, 1);
+  diagram.line(0, 0, testValues.length, 0, { cls: 'axis' });
+  criticalValues.forEach((value, index) => {
+    diagram.point(index + 1, 0, { open: factors.some((factor) => factor.root === value && factor.isInDenominator) });
+    diagram.text(index + 1, 0, String(value), { dy: 40 });
+  });
+  diagram.text(testValues.length, 0, 'x', { anchor: 'start', dx: 14, dy: 8 });
+  return diagram.svg({ id, title, desc });
+}
 
 /** The cubic of lesson 1. */
 export const cubicCurve = (x) => (x + 1) * (x - 2) * (x - 4);
@@ -37,6 +88,21 @@ export const FIGURES = {
       desc: 'A graph with x from minus 2 to 5 and y from minus 8 to 12. A smooth curve comes up from the bottom left, crosses the x-axis at the dot at minus 1, 0, rises to a small peak above the axis, comes down and crosses the axis at the dot at 2, 0, dips to a small trough below the axis, and then rises and crosses the axis for the last time at the dot at 4, 0. The curve is above the axis between minus 1 and 2 and to the right of 4, and below it to the left of minus 1 and between 2 and 4.',
     });
   },
+  // ---- lesson 1 and lesson 3: the two sign diagrams ----
+  'rational-inequalities-sign-diagram-product': () => signDiagram({
+    factors: PRODUCT_FACTORS,
+    wholeName: 'product',
+    id: 'rational-inequalities-sign-diagram-product',
+    title: 'A sign diagram for (x plus 1)(x minus 2)(x minus 4), with the critical values minus 1, 2 and 4 on a number line',
+    desc: 'A table of signs above a number line. The critical values minus 1, 2 and 4 are marked with solid dots and cut the line into four gaps. Reading each row from left to right: x plus 1 is negative, positive, positive, positive. x minus 2 is negative, negative, positive, positive. x minus 4 is negative, negative, negative, positive. The last row, the product, is negative, positive, negative, positive.',
+  }),
+  'rational-inequalities-sign-diagram-fraction': () => signDiagram({
+    factors: FRACTION_FACTORS,
+    wholeName: 'fraction',
+    id: 'rational-inequalities-sign-diagram-fraction',
+    title: 'A sign diagram for (x plus 2)(x minus 3) over x(x minus 1), with the critical values minus 2, 0, 1 and 3 on a number line',
+    desc: 'A table of signs above a number line. The critical values minus 2 and 3 are marked with solid dots, and 0 and 1 with open circles. They cut the line into five gaps. Reading each row from left to right: x plus 2 is negative, then positive four times. x is negative twice, then positive three times. x minus 1 is negative three times, then positive twice. x minus 3 is negative four times, then positive. The last row, the fraction, is positive, negative, positive, negative, positive.',
+  }),
   // ---- lesson 4: a hyperbola above a line ----
   'rational-inequalities-above-line': () => {
     // The curve runs through the usual tick-number positions, so the numbers are placed here, where nothing crosses them:
