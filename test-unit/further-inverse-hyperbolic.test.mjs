@@ -550,7 +550,7 @@ test('the values and the solutions the lessons work out are right', () => {
   assert.ok(close(artanh(2 / 3), Math.log(5) / 2) && roundTo3(artanh(2 / 3)) === 0.805 && countSolutions(tanh, 4 / 3) === 0 && close(3 * tanh(artanh(2 / 3)), 2));
   assert.ok(roundTo3(tanh(2)) === 0.964 && close(Math.exp(2), 7.389, 1e-3) && close(Math.exp(-2), 0.135, 1e-2) && close((7.389 - 0.135) / (7.389 + 0.135), 0.964, 1e-3));
   assert.ok(roundTo3(arcosh(8)) === 2.769 && close(arcosh(8), Math.log(8 + Math.sqrt(63))));
-  assert.ok(close(tanh(Math.log(3)), 4 / 5) && close(Math.exp(2 * Math.log(3)), 9) && close((9 - 1) / (9 + 1), 4 / 5));
+  assert.ok(close(tanh(Math.log(6)), 35 / 37) && close(Math.exp(2 * Math.log(6)), 36) && close((36 - 1) / (36 + 1), 35 / 37));
   // the proofs, the three in the "prove it" set last: arsinh(x/3), artanh(x) + artanh(-x) and cosh(arsinh(x))
   for (const x of [-2, -0.5, 0.3, 1.5, 6]) assert.ok(close(arsinh(x), Math.log(x + Math.sqrt(x * x + 1))));
   for (const x of [1, 1.2, 2, 9]) assert.ok(close(arcosh(x), Math.log(x + Math.sqrt(x * x - 1))));
@@ -635,6 +635,12 @@ test('the figures are drawn from the inverse functions: the curves, the guides a
 });
 
 // ---- structure ----
+// {m:e^1.5} is drawn as e^1 (the decimal part is lost), so a decimal power needs brackets: {m:e^(1.5)}
+test('every decimal power is in brackets', () => {
+  const unbracketed = [...SOURCE.matchAll(/\{md?:([^{}]*)\}/g)].map((found) => found[1]).filter((text) => /\^-?\d+\.\d/.test(text));
+  assert.deepEqual(unbracketed, []);
+});
+
 test('every question has hints and a worked solution', () => {
   const problems = [];
   for (const question of QUESTIONS) {

@@ -843,7 +843,8 @@ test('the integral results of lessons 3 to 5 hold, and the definite integrals th
   near(simpson(cosh, 0, Math.log(2)), 3 / 4);
   near(simpson((x) => sinh(x / 2), 0, 2), 2 * cosh(1) - 2);
   near(simpson((x) => cosh(x) ** 2, 0, Math.log(2)), Math.log(2) / 2 + 15 / 32);
-  near(simpson((x) => cosh(5 * x), 0, Math.log(2) / 5), 3 / 20);
+  near(simpson((x) => cosh(5 * x), 0, Math.log(6) / 5), 7 / 12);
+  assert.ok(close(sinh(Math.log(6)), 35 / 12));
   near(simpson(asFunction('frac(1, sqrt(x^2+9))'), 0, 4), Math.log(3));
   near(simpson(asFunction('frac(1, sqrt(x^2-9))'), 15 / 4, 5), Math.log(3 / 2));
   near(simpson(asFunction('frac(1, sqrt(x^2+49))'), 0, 24), Math.log(7));
@@ -878,6 +879,12 @@ test('the integral results of lessons 3 to 5 hold, and the definite integrals th
 });
 
 // ---- structure ----
+// {m:e^1.5} is drawn as e^1 (the decimal part is lost), so a decimal power needs brackets: {m:e^(1.5)}
+test('every decimal power is in brackets', () => {
+  const unbracketed = [...SOURCE.matchAll(/\{md?:([^{}]*)\}/g)].map((found) => found[1]).filter((text) => /\^-?\d+\.\d/.test(text));
+  assert.deepEqual(unbracketed, []);
+});
+
 test('every question has hints and a worked solution', () => {
   const problems = [];
   for (const question of QUESTIONS) {

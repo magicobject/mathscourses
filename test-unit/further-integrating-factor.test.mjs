@@ -708,6 +708,12 @@ test('the figures are drawn from curves that satisfy their equations, with the d
 });
 
 // ---- structure ----
+// {m:e^1.5} is drawn as e^1 (the decimal part is lost), so a decimal power needs brackets: {m:e^(1.5)}
+test('every decimal power is in brackets', () => {
+  const unbracketed = [...SOURCE.matchAll(/\{md?:([^{}]*)\}/g)].map((found) => found[1]).filter((text) => /\^-?\d+\.\d/.test(text));
+  assert.deepEqual(unbracketed, []);
+});
+
 test('every question has hints and a worked solution', () => {
   const problems = [];
   for (const question of QUESTIONS) {

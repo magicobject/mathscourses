@@ -311,7 +311,7 @@ number('-2 frac(dy, dx)+y=0}, with', () => particularSolution(ode(1, -2, 1), 3, 
 number('+4 frac(dy, dx)+5y=0}, with', () => constantsFor(basisOf(ode(1, 4, 5)), 3, 1)[1], { '-5': () => constantsFor([(x) => Math.exp(2 * x) * Math.cos(x), (x) => Math.exp(2 * x) * Math.sin(x)], 3, 1)[1] });
 number('-frac(dy, dx)-2y=0}, with', () => particularSolution(ode(1, -1, -2), 0, 3)(Math.LN2), { '21/2': () => { const [constantA, constantB] = solveTwo([[1, 1], [2, 1]], [0, 3]); return constantA * Math.exp(2 * Math.LN2) + constantB * Math.exp(-Math.LN2); } });
 number('+6 frac(dy, dx)+5y=0}, with', () => { const solution = solutionFrom(ode(1, 6, 5), 0, 4); return zeroBetween((x) => derivative(solution, x), 0.05, 1.5); }, { 0.805: () => Math.log(5) / 2 });
-number('-6 frac(dy, dx)+9y=0}, with', () => { const solution = solutionFrom(ode(1, -6, 9), 2, -1); return zeroBetween(solution, 0.01, 1); }, { '-2/5': () => zeroBetween((x) => (2 + 5 * x) * Math.exp(3 * x), -1, 0) });
+number('{m:16 frac(d^2y, dx^2)-8 frac(dy, dx)+y=0}, with', () => { const solution = solutionFrom(ode(16, -8, 1), 4, -6); return zeroBetween(solution, 0.01, 2); }, { '4/5': () => zeroBetween((x) => (4 - 5 * x) * Math.exp(x / 4), 0, 2) });
 formula('+2 frac(dy, dx)+2y=0}, with', ode(1, 2, 2), { y0: 2, v0: -2 }, { 'e^(-x)(2cos(x)-2sin(x))': (x) => Math.exp(-x) * (2 * Math.cos(x) - 2 * Math.sin(x)) });
 number('{m:k>0}, has a repeated root', () => { const k = Math.sqrt(4 * 121); assert.equal(rootsOf(ode(1, k, 121)).kind, 'repeated'); return k; }, { 484: () => 4 * 121, 11: () => Math.sqrt(121) });
 // exam style
@@ -736,7 +736,7 @@ test('the exam solutions and the mixed-review values the page states are right',
   // mixed review: y'' - 2y' + y = 0 with (3, 2) is (3 - x)e^x; y'' + 4y' + 5y = 0 gives B = 7; y'' + 6y' + 5y = 0 gives e^(-x) - e^(-5x) with its peak at ln(5)/4
   assert.ok(close(particularSolution(ode(1, -2, 1), 3, 2)(2), Math.exp(2), 1e-6) && roundTo3(Math.exp(2)) === 7.389 && roundTo3(7 * Math.exp(2)) === 51.723);
   assert.ok(close(particularSolution(ode(1, 6, 5), 0, 4)(0.9), Math.exp(-0.9) - Math.exp(-4.5), 1e-6) && roundTo3(Math.log(5) / 4) === 0.402);
-  assert.ok(close(particularSolution(ode(1, -6, 9), 2, -1)(0.2), (2 - 1.4) * Math.exp(0.6), 1e-6));
+  assert.ok(close(particularSolution(ode(16, -8, 1), 4, -6)(0.2), (4 - 1.4) * Math.exp(0.05), 1e-6));
   assert.ok(close(particularSolution(ode(1, -1, -2), 0, 3)(Math.LN2), 3.5, 1e-6));
   assert.ok(close(particularSolution(ode(1, 2, 2), 2, -2)(0.8), 2 * Math.exp(-0.8) * Math.cos(0.8), 1e-6));
 });
@@ -819,6 +819,12 @@ test('the figures are drawn from curves that satisfy their equations, with the d
 });
 
 // ---- structure ----
+// {m:e^1.5} is drawn as e^1 (the decimal part is lost), so a decimal power needs brackets: {m:e^(1.5)}
+test('every decimal power is in brackets', () => {
+  const unbracketed = [...SOURCE.matchAll(/\{md?:([^{}]*)\}/g)].map((found) => found[1]).filter((text) => /\^-?\d+\.\d/.test(text));
+  assert.deepEqual(unbracketed, []);
+});
+
 test('every question has hints and a worked solution', () => {
   const problems = [];
   for (const question of QUESTIONS) {

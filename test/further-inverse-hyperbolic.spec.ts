@@ -195,7 +195,7 @@ test.describe('the page is accessible in the states a student sees', () => {
       await answer(page, q, '45/14');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
-      await answer(page, q, '4/3');
+      await answer(page, q, '45/28');
       await expect(q).toHaveClass(/q-correct/);
       expect(await violations(page), `${scheme}: right answer`).toEqual([]);
     }
