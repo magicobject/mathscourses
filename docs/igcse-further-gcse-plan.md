@@ -1,6 +1,6 @@
 # Plan: International GCSE and the AQA Level 2 Further Maths qualification
 
-Status: plan only (owner, 17 Dec 2026). Not started. Nothing here about a specification's content counts as fact until step 1 has checked it at source. Write "to confirm" until then.
+Status: plan (owner, 17 Dec 2026). Step 1 is done for the two International GCSEs (24 Dec 2026): see `igcse-edexcel-mapping.md` and `igcse-cambridge-mapping.md`. Together they need about 20 to 22 lessons (a differentiation topic among them) and about 21 small additions, well above the 3 to 8 guessed under step 2 and "Order and effort" below. Step 1 for AQA Level 2 Further Maths, and steps 2 to 4, are not started. Nothing here about a specification's content counts as fact until step 1 has checked it at source. Write "to confirm" until then.
 
 ## Goal
 
