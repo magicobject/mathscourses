@@ -119,7 +119,6 @@ const isKnown = (known, file, text) => known.some((entry) => entry.file === file
 const KNOWN_TYPE_IT_LIKE_SAMPLES_THAT_ARE_THE_ANSWER = [
   { file: 'further-pure/complex-equations.html', questionStartsWith: '1+2i, 1-2i' },
   { file: 'further-pure/complex-equations.html', questionStartsWith: '-1+sqrt(2)i, -1-sqrt(2)i' },
-  { file: 'further-pure/groups.html', questionStartsWith: '3 or 6' },
   { file: 'a-level/vectors-2d.html', questionStartsWith: '1/2(a+b)' },
   { file: 'a-level/vectors-2d.html', questionStartsWith: 'a+1/2c' },
 ];

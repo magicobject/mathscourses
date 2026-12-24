@@ -16,10 +16,10 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Subgroups, Lagrange and isomorphism</span></nav>
     {roadmap}
     {prereqs}
-    <div class="key"><p>This page builds on the topic <a href="groups.html">Groups</a>. You need the four group rules, the order of a group and of an element, cyclic groups and generators, the {term:inverse-of-a-product|inverse of a product}, and arithmetic modulo a number. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on the topic <a href="groups.html">Groups</a>, and lesson 6 also uses A-level <a href="../a-level/exponentials-logs.html">Exponentials and logarithms</a>. You need the four group rules, the order of a group and of an element, cyclic groups and generators, the {term:inverse-of-a-product|inverse of a product}, and arithmetic modulo a number. For lesson 6 you need {m:e^x}, its inverse {m:ln x}, and the laws of logarithms. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-subgroups-and-the-subgroup-test">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Several Further Maths specifications include subgroups, Lagrange&rsquo;s theorem and isomorphism, as an option or as an extra topic. Boards differ over how far they go: some stop at groups of order up to 8, and some also set groups with infinitely many elements, so check your own specification.</p>
-    <p><b>Names.</b> {m:G} is a group and {m:e} is its identity element. {m:H} and {m:K} are subgroups of {m:G}. In lessons 5 to 7, {m:G} and {m:L} are two groups and {m:f} is a map from one to the other; {m:u} and {m:v} are elements of {m:L}, and in lesson 7 {m:u} is a generator of the second group. The letters {m:a}, {m:b} and {m:c} are elements of a group, {m:h} is an element of a subgroup, {m:g} is a generator, and {m:x} and {m:y} are numbers or elements to find. The letter {m:n} is the order of a group, {m:d} is the order of a subgroup or a divisor, {m:k} is a whole-number power or a count, {m:i} and {m:j} are whole-number powers in the proofs, and {m:p} is a prime. In lessons 2 to 4, lesson 7, the mixed review and exam question 2, {m:r} is a quarter turn of a square and {m:s} is a reflection of it. {m:I} is the {term:identity-matrix|identity matrix}. In lesson 6 and exam question 4, {m:M} is a group of matrices, {m:P} is the positive real numbers under multiplication, {m:R} is the real numbers under addition, and {m:e^x} is the exponential function, so there the letter {m:e} is the number 2.718 and the identity is written 1 or 0. The combined element {m:ab} means the element {m:a} combined with the element {m:b}, whatever the operation is.</p>
+    <p><b>Names.</b> {m:G} is a group and {m:e} is its identity element. {m:H} and {m:K} are subgroups of {m:G}. In lessons 5 to 7, {m:G} and {m:L} are two groups and {m:f} is a map from one to the other; {m:u} and {m:v} are elements of {m:L}, and in lesson 7 {m:u} is a generator of the second group. The letters {m:a}, {m:b} and {m:c} are elements of a group, {m:h} is an element of a subgroup, {m:g} is a generator, and {m:x} and {m:y} are numbers or elements to find. The letter {m:n} is the order of a group, {m:d} is the order of a subgroup or a divisor, {m:k} is a whole-number power or a count, {m:i} and {m:j} are whole-number powers in the proofs, and {m:p} is a prime. In lessons 2 to 4, lesson 7 and the mixed review, {m:r} is a quarter turn of a square and {m:s} is a reflection of it. In exam question 2 they are a turn and a reflection of a regular hexagon. {m:I} is the {term:identity-matrix|identity matrix}. In lesson 6 and exam question 4, {m:M} is a group of matrices, {m:P} is the positive real numbers under multiplication, {m:R} is the real numbers under addition, and {m:e^x} is the exponential function, so there the letter {m:e} is the number 2.718 and the identity is written 1 or 0. The combined element {m:ab} means the element {m:a} combined with the element {m:b}, whatever the operation is.</p>
     <p><b>Calculator or by hand?</b> Every number here is small, and the working is short. Do it by hand. A calculator&rsquo;s remainder key can check a power modulo a number, but it will not tell you whether a set is a subgroup or a map is an isomorphism.</p></div>
   </div>
 </section>
@@ -195,13 +195,13 @@
       <div class="solution"><p>{m:36*36=1296=35*37+1=1}, so &lbrace;1, 36&rbrace; is closed. 1 is the identity, and each element is its own inverse. So it is a subgroup.</p></div>
     </div>
     <div class="q" data-answers="-6" data-mode="value">
-      <p class="qtext">The matrices {m:mat(1, k; 0, 1)}, with {m:k} a whole number, form a subgroup under multiplication. The inverse of {m:mat(1, 6; 0, 1)} is {m:mat(1, k; 0, 1)} for one value of {m:k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Multiplying two matrices of this form adds their top-right entries.</li><li>You need {m:6+k=0}.</li></ol>
+      <p class="qtext">The matrices {m:mat(1, x; 0, 1)}, with {m:x} a whole number, form a subgroup under multiplication. The inverse of {m:mat(1, 6; 0, 1)} is {m:mat(1, x; 0, 1)} for one value of {m:x}. Find {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>Multiplying two matrices of this form adds their top-right entries.</li><li>You need {m:6+x=0}.</li></ol>
       <ul class="wrong">
         <li data-if="6">That is the matrix itself. Its square has top-right entry {m:6+6=12}, not 0, so it is not the inverse.</li>
-        <li data-if="1/6">That is the reciprocal. The top-right entries add, so you need {m:6+k=0}, which gives {m:k=-6}, not {m:frac(1, 6)}.</li>
+        <li data-if="1/6">That is the reciprocal. The top-right entries add, so you need {m:6+x=0}, which gives {m:x=-6}, not {m:frac(1, 6)}.</li>
       </ul>
-      <div class="solution"><p>{m:mat(1, 6; 0, 1) mat(1, -6; 0, 1)=mat(1, 0; 0, 1)=I}, so the inverse has {m:k=-6}.</p></div>
+      <div class="solution"><p>{m:mat(1, 6; 0, 1) mat(1, -6; 0, 1)=mat(1, 0; 0, 1)=I}, so the inverse has {m:x=-6}.</p></div>
     </div>
     <div class="q" data-answers="1, 3 | 0, 1" data-mode="matrix" data-rows="2" data-cols="2">
       <p class="qtext">Work out {m:mat(1, 5; 0, 1) mat(1, -2; 0, 1)}.</p>
@@ -219,8 +219,12 @@
     <h2>2. Subgroups made from one element</h2>
     <p>Take any element {m:a} of finite order {m:k}. Its powers are {m:a, a^2, a^3}, &hellip;, and they reach {m:a^k=e} and then repeat. The set &lbrace;{m:e, a, a^2}, &hellip;, {m:a^(k-1)}&rbrace; is a subgroup. It contains {m:e}. It is closed, because {m:a^i a^j=a^(i+j)} and a power beyond {m:a^k} is the same as an earlier one. The inverse of {m:a^i} is {m:a^(k-i)}. It is called the <b>{term:subgroup-generated|subgroup generated by} {m:a}</b>, and {m:a} is a <b>{term:generator|generator}</b> of it. Its order is {m:k}, the order of {m:a}. Any subgroup that contains {m:a} must contain all these powers, so it is the smallest subgroup that contains {m:a}.</p>
     <p>In a group written with addition, the powers are multiples: {m:a, 2a, 3a}, &hellip;. In the group of addition modulo {m:n}, the subgroup generated by {m:a} is found by adding {m:a} to itself, modulo {m:n}, until you reach 0. You can always list the elements to find the order. There is also a shortcut: its order is {m:n} divided by the highest common factor of {m:a} and {m:n}.</p>
+    <p><b>Why the shortcut works.</b> Take 8 modulo 20. The highest common factor of 8 and 20 is 4, so every multiple of 8, and what is left after taking away 20, is a multiple of 4. The number 4 itself is reached, because {m:3*8=24=4} modulo 20, and then every multiple of 4 is reached by adding 4s. So 8 generates exactly the multiples of 4 below 20, and there are {m:20/4=5} of them. The highest common factor of {m:a} and {m:n} can always be reached in this way (the topic Divisibility proves it).</p>
     <p>Subgroups of a cyclic group have a special form. If {m:g} generates a cyclic group of order {m:n}, and {m:d} divides {m:n}, then {m:g^(n/d)} has order {m:d}. (The powers {m:g^(n/d), g^(2n/d)}, &hellip; reach {m:g^n=e} after exactly {m:d} steps, and not before.) So the subgroup generated by {m:g^(n/d)} has order {m:d}. This gives a subgroup of every order that divides {m:n}. Lesson 4 shows that it is the only one.</p>
-    <p>A group that is not cyclic has other subgroups too. The symmetries of a square are a good example. Let {m:r} be the quarter turn, and {m:s} the reflection in a line through two opposite corners. In a product, the right-hand symmetry is done first, as in the Groups topic. Then {m:r^4=e}, {m:s^2=e} and {m:rs=sr^3}. The eight symmetries are {m:e}, {m:r}, {m:r^2}, {m:r^3}, {m:s}, {m:sr}, {m:sr^2} and {m:sr^3}. Because {m:r^3=r^(-1)}, the rule {m:rs=sr^(-1)} says that moving {m:s} to the left of an {m:r} turns the {m:r} into {m:r^(-1)}, so {m:r^k s=s r^(-k)}.</p>
+    <p>A group that is not cyclic has other subgroups too. The symmetries of a square are a good example. Number its corners 1 to 4. Let {m:r} be the quarter turn anticlockwise, and {m:s} the reflection in the line through the top left and bottom right corners. In a product, the right-hand symmetry is done first, as in the Groups topic. Four quarter turns bring every corner back, and so do two reflections, so {m:r^4=e} and {m:s^2=e}.</p>
+    <figure class="figure-lg">{fig:subgroups-isomorphism-square-moves}<figcaption>Row 1 reflects, then turns: that is {m:rs}. Row 2 turns three times, then reflects: that is {m:sr^3}. Both rows end with the corners in the same places, so {m:rs=sr^3}.</figcaption></figure>
+    <p>The eight symmetries are {m:e}, {m:r}, {m:r^2}, {m:r^3}, {m:s}, {m:sr}, {m:sr^2} and {m:sr^3}. You can move an {m:s} to the left past several turns, one turn at a time. For example, {m:r^2 s=r(rs)=r(sr^3)=(rs)r^3}, and {m:(rs)r^3=sr^3 r^3=sr^6=sr^2}.</p>
+    <p>There is a quicker way to write this. Because {m:r^3=r^(-1)}, the rule is {m:rs=sr^(-1)}. Each time an {m:r} passes {m:s} it becomes {m:r^(-1)}, so {m:k} of them become {m:r^(-k)}: {m:r^k s=s r^(-k)}. With {m:k=2} this gives {m:r^2 s=sr^(-2)=sr^2}, as above.</p>
     <div class="key">
       <p><b>Key idea:</b> the powers of one element {m:a} form a subgroup, of the same order as {m:a}. In a cyclic group of order {m:n}, the element {m:g^(n/d)} generates a subgroup of order {m:d} for each divisor {m:d} of {m:n}.</p>
     </div>
@@ -240,7 +244,7 @@
       <h3>Worked example: orders in the symmetries of a square</h3>
       <p>Find the order of {m:r}, of {m:r^2} and of {m:sr}, and the subgroups they generate.</p>
       <ol class="steps"><li>{m:r} has {m:r^4=e}, and no smaller power is {m:e}, so it has order 4. It generates &lbrace;{m:e, r, r^2, r^3}&rbrace;.</li><li>{m:r^2} has {m:(r^2)^2=r^4=e}, so it has order 2 and generates &lbrace;{m:e, r^2}&rbrace;.</li><li>For {m:sr}: {m:(sr)^2=s r s r=s(rs)r=s(sr^3)r=s^2 r^4=e}. So {m:sr} has order 2 and generates &lbrace;{m:e, sr}&rbrace;.</li></ol>
-      <p>The same working shows that every {m:sr^k} has order 2, because {m:(sr^k)^2=s(r^k s)r^k=s(s r^(-k))r^k=e}. So the group has one element of order 1, five of order 2 ({m:r^2, s, sr, sr^2, sr^3}) and two of order 4 ({m:r} and {m:r^3}). No element has order 8, so the group is not cyclic.</p>
+      <p>So one element can generate a subgroup of 2 elements or of 4 here. The questions below ask you for the orders of some of the others.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a subgroup of the symmetries of a square</h3>
@@ -286,7 +290,7 @@
     </div>
     <div class="q" data-answers="11" data-mode="value">
       <p class="qtext">The numbers 1 to 22 form a group under multiplication modulo 23. How many elements does the subgroup generated by 2 have? Type only the number.</p>
-      <ol class="ladder"><li>The order of 2 is the order of the subgroup it generates.</li><li>The order of an element is the smallest power that gives 1. Find {m:2^11=2048}, and divide by 23.</li></ol>
+      <ol class="ladder"><li>The order of 2 is the order of the subgroup it generates.</li><li>The order of an element is the smallest power that gives 1. The powers start 2, 4, 8, 16, {m:32=9}, {m:18}. Keep doubling, and take away 23 when you can, until you reach 1.</li></ol>
       <ul class="wrong">
         <li data-if="22">That is the order of the whole group, 22. But {m:2^11=2048=89*23+1=1}, so 2 reaches 1 after only 11 steps, and the subgroup has 11 elements.</li>
       </ul>
@@ -350,11 +354,12 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Cosets and Lagrange&rsquo;s theorem</h2>
-    <p>Let {m:H} be a subgroup of a group {m:G}, and let {m:a} be any element of {m:G}. The <b>{term:left-coset|left coset}</b> {m:aH} is the set of all products {m:ah}, where {m:h} runs through every element of {m:H}. In a group written with addition, the coset is written {m:a+H}.</p>
+    <p>Start with the subgroup &lbrace;0, 6, 12, 18&rbrace; of addition modulo 24. Add 1 to each of its elements and you get &lbrace;1, 7, 13, 19&rbrace;. Add 2 instead and you get &lbrace;2, 8, 14, 20&rbrace;. Each new set has 4 elements, as the subgroup does, and no two of the three sets share an element. A set made like this is called a coset.</p>
+    <p>Let {m:H} be a subgroup of a group {m:G}, and let {m:a} be any element of {m:G}. The <b>{term:left-coset|left coset}</b> {m:aH} is the set of all products {m:ah}, where {m:h} runs through every element of {m:H}. In a group written with addition, the coset is written {m:a+H}, so the two sets above are {m:1+H} and {m:2+H}.</p>
     <p>Four facts about cosets do all the work.</p>
     <ol>
       <li><b>{m:a} is in {m:aH}</b>, because {m:a=ae} and {m:e} is in {m:H}.</li>
-      <li><b>{m:aH} has the same number of elements as {m:H}.</b> If {m:ah_1=ah_2}, then cancelling {m:a} gives {m:h_1=h_2}, so different elements of {m:H} give different products.</li>
+      <li><b>{m:aH} has the same number of elements as {m:H}.</b> You show this in the prove-it section.</li>
       <li><b>{m:aH=H} when {m:a} is in {m:H}.</b> Every {m:ah} is in {m:H}, because {m:H} is closed. Every {m:h} in {m:H} is {m:a(a^(-1)h)}, a product of {m:a} and an element of {m:H}.</li>
       <li><b>Two left cosets are either equal or share no element.</b> The proof is in the prove-it section.</li>
     </ol>
@@ -469,7 +474,7 @@
     <p>Lagrange&rsquo;s theorem answers questions about a group from its order alone. Let {m:G} have order {m:n}.</p>
     <ol>
       <li><b>Subgroup orders.</b> The order of any subgroup of {m:G} is a divisor of {m:n}. So you can rule out any other order at once.</li>
-      <li><b>Element orders.</b> The order of any element {m:a} divides {m:n}. The reason is that the subgroup generated by {m:a} has order equal to the order of {m:a}, and that order divides {m:n} by Lagrange.</li>
+      <li><b>Element orders.</b> The order of any element {m:a} divides {m:n}. For example, in a group of order 15 every element has order 1, 3, 5 or 15. The reason is in lesson 2: think about the subgroup that {m:a} generates. You write out the proof in the prove-it section.</li>
       <li><b>Powers.</b> For every element {m:a}, {m:a^n=e}. If {m:a} has order {m:d} and {m:n=dk}, then {m:a^n=(a^d)^k=e^k=e}.</li>
       <li><b>Prime order.</b> A group of prime order {m:p} is cyclic, and every element other than {m:e} is a generator. Its only subgroups are &lbrace;{m:e}&rbrace; and {m:G}.</li>
       <li><b>Cyclic groups.</b> A cyclic group of order {m:n} has exactly one subgroup of order {m:d} for each divisor {m:d} of {m:n}, and no others. (Lesson 2 found one subgroup of each such order. The proof that there is no other is in the prove-it section.)</li>
@@ -519,12 +524,12 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: what Lagrange&rsquo;s theorem tells you</h2>
     <div class="q" data-answers="12" data-mode="value">
-      <p class="qtext">A group has order 60. How many different orders could a subgroup of it have, according to Lagrange&rsquo;s theorem? Type only the number.</p>
-      <ol class="ladder"><li>The order of a subgroup divides 60. List the divisors in pairs.</li><li>{m:1*60}, {m:2*30}, {m:3*20}, {m:4*15}, {m:5*12} and {m:6*10}.</li></ol>
+      <p class="qtext">A group has order 126. How many different orders could a subgroup of it have, according to Lagrange&rsquo;s theorem? Type only the number.</p>
+      <ol class="ladder"><li>The order of a subgroup divides 126. List the divisors in pairs.</li><li>The pairs start {m:1*126}, {m:2*63} and {m:3*42}.</li></ol>
       <ul class="wrong">
-        <li data-if="10">You left out 1 and 60. The trivial subgroup (order 1) and the whole group (order 60) are subgroups too, so the list is 12 numbers long, not 10.</li>
+        <li data-if="10">You left out 1 and 126. The trivial subgroup (order 1) and the whole group (order 126) are subgroups too, so the list is 12 numbers long, not 10.</li>
       </ul>
-      <div class="solution"><p>The divisors are 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30 and 60. That is 12 numbers.</p></div>
+      <div class="solution"><p>The pairs are {m:1*126}, {m:2*63}, {m:3*42}, {m:6*21}, {m:7*18} and {m:9*14}. The divisors are 1, 2, 3, 6, 7, 9, 14, 18, 21, 42, 63 and 126. That is 12 numbers.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these cannot be the order of an element of a group of order 40?</p>
@@ -605,13 +610,14 @@
   <div class="wrap narrow">
     <h2>5. Isomorphisms and what they keep</h2>
     <p>Suppose you rename the elements of a Cayley table, and the table keeps exactly the same pattern. You still have the same group, under different names. An <b>{term:isomorphism|isomorphism}</b> is a renaming of this kind.</p>
+    <p>First, a word you need. A <b>map</b> {m:f} from {m:G} to {m:L} is a rule that gives, for each element {m:a} of {m:G}, one element {m:f(a)} of {m:L}. For example, {m:f(k)=3^k} modulo 17 is a map from the numbers 0 to 15 to the numbers 1 to 16: it sends 2 to {m:3^2=9}, and 3 to {m:3^3=27=10}.</p>
     <p>Let {m:G} and {m:L} be groups. A map {m:f} from {m:G} to {m:L} is an <b>isomorphism</b> if it has three properties.</p>
     <ol>
       <li><b>One-to-one.</b> If {m:f(a)=f(b)}, then {m:a=b}.</li>
       <li><b>Onto.</b> Every element of {m:L} is {m:f(a)} for some {m:a} in {m:G}.</li>
       <li><b>It keeps products.</b> {m:f(ab)=f(a)f(b)} for all {m:a} and {m:b} in {m:G}.</li>
     </ol>
-    <p>The product {m:ab} on the left is worked out in {m:G}, and the product {m:f(a)f(b)} on the right is worked out in {m:L}. The two groups may use different operations, such as addition in one and multiplication in the other. If an isomorphism exists, the groups are <b>isomorphic</b>. For two finite groups with the same number of elements, a one-to-one map is automatically onto, so you need not check the second property.</p>
+    <p>The product {m:ab} on the left is worked out in {m:G}, and the product {m:f(a)f(b)} on the right is worked out in {m:L}. The two groups may use different operations, such as addition in one and multiplication in the other. If an isomorphism exists, the groups are <b>isomorphic</b>. For two finite groups with the same number of elements, a one-to-one map is automatically onto, so you need not check the second property. The reason is a count: if {m:G} and {m:L} both have 16 elements, a one-to-one map takes 16 different values in {m:L}, and those fill all 16 places.</p>
     <p>An isomorphism keeps everything that depends on the group structure. Write {m:e} for the identity of {m:G} and {m:e'} for the identity of {m:L}. Then:</p>
     <ul class="tick">
       <li>{m:f(e)=e'}. The reason: {m:f(e)=f(ee)=f(e)f(e)}, and cancelling one {m:f(e)} leaves {m:e'=f(e)}.</li>
@@ -863,7 +869,7 @@
       <li>The <b>number of elements of each order</b>: a group with five elements of order 2 cannot be isomorphic to one with three.</li>
     </ul>
     <p>Matching one property is never enough to prove that groups are isomorphic. Two abelian groups of the same order need not be isomorphic. To prove that two groups are isomorphic you must build the map.</p>
-    <p>Cyclic groups are quick to compare: any two cyclic groups with the same order are isomorphic (the worked example below proves it). You may also need the groups of small order. Every group of prime order is cyclic, so there is only one group of each prime order, up to isomorphism. For the other orders up to 8, the groups are as follows. You can use this list, but you are not asked to prove it for orders 6 and 8.</p>
+    <p>Cyclic groups are quick to compare: any two cyclic groups with the same order are isomorphic (the worked example below proves it). You may also need the groups of small order. Every group of prime order is cyclic, so there is only one group of each prime order, up to isomorphism. The words <b>up to isomorphism</b> mean that isomorphic groups are counted as one group. For the other orders up to 8, the groups are as follows. You can use this list, but you are not asked to prove it for orders 6 and 8.</p>
     <table class="key-table">
       <caption>The groups of order 4, 6 and 8, up to isomorphism</caption>
       <thead><tr><th scope="col">Order</th><th scope="col">Number of groups</th><th scope="col">Which groups</th></tr></thead>
@@ -901,7 +907,7 @@
     <div class="worked">
       <h3>Worked example: two abelian groups of the same order</h3>
       <p>The numbers that share no factor with 21 form a group of order 12 under multiplication modulo 21, and those that share no factor with 26 form a group of order 12 under multiplication modulo 26. Both groups are abelian. Are they isomorphic?</p>
-      <ol class="steps"><li>Modulo 26 the elements are 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23 and 25. The powers of 7 are 7, 23, 5, 9, 11, 25, 19, 3, 21, 17, 15 and {m:7^12=1}. These are 12 different elements, so 7 has order 12 and the group is cyclic.</li><li>Modulo 21 the elements are 1, 2, 4, 5, 8, 10, 11, 13, 16, 17, 19 and 20. Their orders are 1, 6, 3, 6, 2, 6, 6, 2, 3, 6, 6 and 2, in that order. No element has order 12, so the group is not cyclic.</li></ol>
+      <ol class="steps"><li>Modulo 26 the elements are 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23 and 25. The powers of 7 are 7, 23, 5, 9, 11, 25, 19, 3, 21, 17, 15 and {m:7^12=1}. These are 12 different elements, so 7 has order 12 and the group is cyclic.</li><li>Modulo 21 the elements are 1, 2, 4, 5, 8, 10, 11, 13, 16, 17, 19 and 20. Find the order of each by taking powers. For example, the powers of 2 are 2, 4, 8, 16, {m:32=11} and {m:22=1}, so 2 has order 6. The orders are 1, 6, 3, 6, 2, 6, 6, 2, 3, 6, 6 and 2, in the order of the list. No element has order 12, so the group is not cyclic.</li></ol>
       <p>One group is cyclic and the other is not, and an isomorphism keeps this property. So they are not isomorphic.</p>
     </div>
     <div class="worked">
@@ -1128,11 +1134,11 @@
     </div>
     <div class="q" data-answers="16" data-mode="value">
       <p class="qtext">A cyclic group has exactly 5 subgroups, and its order is between 10 and 50. Find its order. Type only the number.</p>
-      <ol class="ladder"><li>The order has exactly 5 divisors.</li><li>A number with a prime number of divisors is a power of a prime: {m:p^4} has divisors 1, {m:p}, {m:p^2}, {m:p^3} and {m:p^4}.</li></ol>
+      <ol class="ladder"><li>The order {m:n} has exactly 5 divisors. Divisors come in pairs, {m:d} and {m:n/d}, so when can their number be odd?</li><li>One divisor must be paired with itself, so {m:n=d^2}. List the square numbers between 10 and 50, and count the divisors of each.</li></ol>
       <ul class="wrong">
-        <li data-if="5">That is 5, the number of subgroups, not the order. The order is {m:p^4} for a prime {m:p}, and {m:2^4=16} is the only such number between 10 and 50.</li>
+        <li data-if="5">That is 5, the number of subgroups, not the order. The order is the number between 10 and 50 that has exactly 5 divisors.</li>
       </ul>
-      <div class="solution"><p>An order with exactly 5 divisors must be {m:p^4}, because 5 is prime and divisors of {m:p^a q^b} would number {m:(a+1)(b+1)}. The fourth powers of primes are 16, 81, &hellip;, and only 16 is between 10 and 50. Its divisors are 1, 2, 4, 8 and 16.</p></div>
+      <div class="solution"><p>Divisors come in pairs {m:d} and {m:n/d}. The number of divisors is odd only when one divisor is paired with itself, so {m:n=d^2} is a square. The squares between 10 and 50 are 16, 25, 36 and 49. The divisors of 16 are 1, 2, 4, 8 and 16, which is 5. The number 25 has 3 divisors (1, 5, 25), 36 has 9 (1, 2, 3, 4, 6, 9, 12, 18, 36) and 49 has 3 (1, 7, 49). So the order is 16.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">The element {m:g} generates a cyclic group of order 40. How many elements of the group have order 8? Type only the number.</p>
@@ -1204,14 +1210,14 @@
       <div class="solution"><p>If {m:H} is a subgroup, then its order divides the order of {m:G}. That does not mean that every divisor is the order of a subgroup. The rotations of a regular tetrahedron form a group of order 12 with no subgroup of order 6.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dev says:</b> &ldquo;{m:f(x)=x+3} is an isomorphism from the rational numbers under addition to itself, because it is one-to-one and onto.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Dev says:</b> &ldquo;{m:f(x)=x^3} is an isomorphism from the rational numbers under addition to itself, because it sends the identity 0 to the identity 0.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>It does not keep sums: {m:f(1+1)=5}, but {m:f(1)+f(1)=8}</li>
-        <li data-why="It is one-to-one: if x + 3 = y + 3 then x = y. So the first property holds, and it is not the error.">It is not one-to-one</li>
-        <li data-why="It is onto: every rational number y is f(y - 3). So the second property holds.">It is not onto, because 3 is added to every number and so some numbers are missed</li>
+        <li data-correct>It does not keep sums: {m:f(1+2)=27}, but {m:f(1)+f(2)=9}</li>
+        <li data-why="0 cubed is 0, so the identity does go to the identity. That part is true. It is not enough to make f an isomorphism.">It sends the identity 0 to 1</li>
+        <li data-why="The two groups here are the same group, so they have the same size. The fault is in the rule for the map.">The two groups have different sizes, so no map between them can be an isomorphism</li>
       </ul>
-      <ol class="ladder"><li>An isomorphism has three properties. Dev checked two of them.</li><li>Test the product rule on {m:1} and {m:1}.</li></ol>
-      <div class="solution"><p>{m:f(1+1)=f(2)=5}, and {m:f(1)+f(1)=4+4=8}. The sums are not kept, so {m:f} is not an isomorphism, however well it matches up the elements. (Also {m:f(0)=3}, not 0.)</p></div>
+      <ol class="ladder"><li>An isomorphism has three properties, and Dev has not checked any of them.</li><li>Test the product rule on {m:1} and {m:2}. The operation is addition.</li></ol>
+      <div class="solution"><p>{m:f(1+2)=f(3)=27}, and {m:f(1)+f(2)=1+8=9}. The sums are not kept, so {m:f} is not an isomorphism. Every isomorphism sends the identity to the identity, but so do many maps that are not isomorphisms.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> &ldquo;The groups {m:G} and {m:L} are both abelian and both have 8 elements, so they must be isomorphic.&rdquo; What went wrong?</p>
@@ -1396,72 +1402,73 @@
       </div>
     </div>
     <h3>Question 2 (10 marks)</h3>
-    <p>The symmetries of a square form a group {m:G} of order 8. The element {m:r} is a quarter turn and {m:s} is a reflection, with {m:r^4=e}, {m:s^2=e} and {m:rs=sr^3}. The set {m:H=} &lbrace;{m:e, r^2, sr, sr^3}&rbrace;.</p>
+    <p>The symmetries of a regular hexagon form a group {m:G} of order 12. The element {m:r} is a turn by 60 degrees and {m:s} is a reflection, with {m:r^6=e}, {m:s^2=e} and {m:rs=sr^5}. The elements are the six turns {m:e, r, r^2, r^3, r^4, r^5} and the six reflections {m:s, sr, sr^2, sr^3, sr^4, sr^5}. The set {m:H=} &lbrace;{m:e, r^3, sr, sr^4}&rbrace;.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Show that {m:H} is a subgroup of {m:G}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:H} is finite and not empty, so it is enough to show that it is closed.</li><li>Use {m:r^k s=s r^(-k)} to move {m:s} to the left. For example, {m:(sr)(sr)=s(rs)r=s(sr^3)r=r^4=e}.</li></ol>
+      <ol class="ladder"><li>{m:H} is finite and not empty, so it is enough to show that it is closed.</li><li>{m:r^5=r^(-1)}, so {m:r^k s=s r^(-k)}, as for a square. Use this to move {m:s} to the left. For example, {m:(sr)(sr)=s(rs)r=s(sr^5)r=r^6=e}.</li></ol>
       <div class="solution">
-        <p>The set is not empty and has finitely many elements, so it is enough to show that it is closed. We have {m:r^2 r^2=r^4=e} and {m:r^2 s=s r^(-2)=sr^2}. Then {m:r^2(sr)=(r^2 s)r=sr^3}, {m:r^2(sr^3)=(r^2 s)r^3=sr^5=sr}, {m:(sr)r^2=sr^3} and {m:(sr^3)r^2=sr^5=sr}. Next {m:(sr)(sr)=e} and {m:(sr^3)(sr^3)=e}, since every element {m:sr^k} has order 2. Finally {m:(sr)(sr^3)=s(rs)r^3=s(sr^3)r^3=r^6=r^2} and {m:(sr^3)(sr)=s(r^3 s)r=s(sr^(-3))r=r^(-2)=r^2}. All products are in {m:H}, so {m:H} is closed, and a subgroup.</p>
+        <p>The set is not empty and has finitely many elements, so it is enough to show that it is closed. We have {m:r^3 r^3=r^6=e} and {m:r^3 s=s r^(-3)=sr^3}. Then {m:r^3(sr)=(r^3 s)r=sr^4}, {m:r^3(sr^4)=(r^3 s)r^4=sr^7=sr}, {m:(sr)r^3=sr^4} and {m:(sr^4)r^3=sr^7=sr}. Next {m:(sr)(sr)=s(rs)r=s(sr^(-1))r=e} and {m:(sr^4)(sr^4)=s(r^4 s)r^4=s(sr^(-4))r^4=e}. Finally {m:(sr)(sr^4)=s(rs)r^4=s(sr^(-1))r^4=r^3} and {m:(sr^4)(sr)=s(r^4 s)r=s(sr^(-4))r=r^(-3)=r^3}. All products are in {m:H}, so {m:H} is closed, and a subgroup.</p>
         <ul class="markscheme"><li><b>B1</b> for the finite shortcut: {m:H} is not empty, finite, and only closure is needed</li><li><b>M1</b> for using {m:r^k s=sr^(-k)} to work out the products</li><li><b>A1</b> for all products in {m:H}, so it is a subgroup</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="2" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(b)</b> [1 mark] Find the order of {m:sr^2}. Type only the number.</p>
-      <ol class="ladder"><li>Work out {m:(sr^2)^2}.</li><li>{m:r^2 s=sr^2}.</li></ol>
+    <div class="q" data-answers="3" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] Find the order of {m:r^4}. Type only the number.</p>
+      <ol class="ladder"><li>Work out {m:(r^4)^2} and {m:(r^4)^3}.</li><li>Use {m:r^6=e} to reduce each power.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That is the order of a turn such as {m:r}. The element {m:sr^2} is a reflection, and {m:(sr^2)^2=s(r^2 s)r^2=s(sr^2)r^2=r^4=e}, so its order is 2.</li>
+        <li data-if="4">That is the power 4, not the order. The powers of {m:r^4} are {m:r^4}, {m:r^8=r^2} and {m:r^12=e}, so the order is 3.</li>
       </ul>
       <div class="solution">
-        <p>{m:(sr^2)^2=s(r^2 s)r^2=s(sr^2)r^2=r^4=e}, and {m:sr^2 != e}, so the order is 2.</p>
-        <ul class="markscheme"><li><b>B1</b> for 2</li></ul>
+        <p>{m:(r^4)^2=r^8=r^2} and {m:(r^4)^3=r^12=e}. The third power is the first to give {m:e}, so the order is 3.</p>
+        <ul class="markscheme"><li><b>B1</b> for 3</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] How many left cosets does {m:H} have in {m:G}? Type only the number.</p>
-      <ol class="ladder"><li>{m:H} has 4 elements, and so does each coset.</li><li>Divide 8 by 4.</li></ol>
+      <ol class="ladder"><li>{m:H} has 4 elements, and so does each coset.</li><li>Divide 12 by 4.</li></ol>
       <ul class="wrong">
-        <li data-if="4">That is the order of {m:H}, which is the size of each coset. The number of cosets is {m:8/4=2}.</li>
+        <li data-if="4">That is the order of {m:H}, which is the size of each coset. The number of cosets is {m:12/4=3}.</li>
       </ul>
       <div class="solution">
-        <p>{m:8/4=2}. The two cosets are {m:H} and &lbrace;{m:r, r^3, s, sr^2}&rbrace;.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:8/4}</li><li><b>A1</b> for 2</li></ul>
+        <p>{m:12/4=3}. The three cosets are {m:H}, {m:rH=} &lbrace;{m:r, r^4, s, sr^3}&rbrace; and {m:r^2 H=} &lbrace;{m:r^2, r^5, sr^5, sr^2}&rbrace;.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:12/4}</li><li><b>A1</b> for 3</li></ul>
       </div>
     </div>
     <div class="q" data-type="mc" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Which statement explains why {m:G} has no element of order 8?</p>
+      <p class="qtext"><b>(d)</b> [2 marks] Which statement explains why {m:G} has no element of order 12?</p>
       <ul class="options">
-        <li data-correct>Each turn has order 1, 2 or 4, and every reflection has order 2</li>
-        <li data-why="8 does divide the order of the group, which is 8 itself, so Lagrange&rsquo;s theorem does not rule out order 8. The reason is in the orders of the actual elements.">By Lagrange&rsquo;s theorem, because 8 does not divide the order of the group</li>
-        <li data-why="A group that is not abelian can have an element of order 8, for example the symmetries of a regular octagon. So this is not the reason.">A group that is not abelian has no element of order 8</li>
+        <li data-correct>Six turns bring every corner back, and a reflection has order 2</li>
+        <li data-why="12 does divide the order of the group, which is 12 itself, so Lagrange&rsquo;s theorem does not rule out order 12. The reason is in the orders of the actual elements.">By Lagrange&rsquo;s theorem, because 12 does not divide the order of the group</li>
+        <li data-why="A group that is not abelian can have an element of order 12, for example the symmetries of a regular polygon with 12 sides. So this is not the reason.">A group that is not abelian has no element of order 12</li>
       </ul>
-      <ol class="ladder"><li>List the orders of the elements: the turns and the reflections.</li><li>Is 8 among them?</li></ol>
+      <ol class="ladder"><li>Think about the turns first. Every turn is a power of {m:r}, and {m:r^6=e}.</li><li>Then think about the reflections. What happens when you do one twice?</li></ol>
       <div class="solution">
-        <p>The turns {m:e, r, r^2, r^3} have orders 1, 4, 2 and 4, and each of the four reflections {m:sr^k} has order 2. No element has order 8.</p>
-        <ul class="markscheme"><li><b>B1</b> for the turns having order at most 4</li><li><b>B1</b> for the reflections having order 2, so none has order 8</li></ul>
+        <p>For every turn {m:r^k}, {m:(r^k)^6=(r^6)^k=e}, so its order is at most 6. Each of the six reflections {m:sr^k} has order 2, because {m:(sr^k)^2=s(r^k s)r^k=s(sr^(-k))r^k=e}. No element has order 12.</p>
+        <ul class="markscheme"><li><b>B1</b> for the turns having order at most 6</li><li><b>B1</b> for the reflections having order 2, so none has order 12</li></ul>
       </div>
     </div>
     <div class="q" data-answers="2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(e)</b> [2 marks] How many elements of {m:G} have order 4? Type only the number.</p>
-      <ol class="ladder"><li>The reflections have order 2.</li><li>Check the turns {m:r}, {m:r^2} and {m:r^3}.</li></ol>
+      <p class="qtext"><b>(e)</b> [2 marks] How many elements of {m:G} have order 6? Type only the number.</p>
+      <ol class="ladder"><li>The reflections have order 2.</li><li>The turns form a cyclic group of order 6. Which powers {m:r^k} are generators of it?</li></ol>
       <ul class="wrong">
-        <li data-if="1">You counted 1 element, {m:r}. Its inverse {m:r^3} also has order 4, because {m:(r^3)^2=r^6=r^2 != e}, and {m:(r^3)^4=e}. So there are 2.</li>
+        <li data-if="1">You counted 1 element, {m:r}. Its inverse {m:r^5} also has order 6, because its powers are those of {m:r} in reverse order. So there are 2.</li>
+        <li data-if="5">You counted all 5 turns other than {m:e}. But {m:r^2} and {m:r^4} have order 3, and {m:r^3} has order 2. So only {m:r} and {m:r^5} have order 6.</li>
       </ul>
       <div class="solution">
-        <p>The element {m:r^2} has order 2, and the reflections have order 2. The elements {m:r} and {m:r^3} each have order 4. So 2 elements have order 4.</p>
-        <ul class="markscheme"><li><b>M1</b> for checking the turns {m:r, r^2, r^3}, and the reflections</li><li><b>A1</b> for 2</li></ul>
+        <p>The reflections have order 2. Of the turns, {m:r^2} and {m:r^4} have order 3 and {m:r^3} has order 2. The elements {m:r} and {m:r^5} each have order 6, because 1 and 5 share no factor with 6. So 2 elements have order 6.</p>
+        <ul class="markscheme"><li><b>M1</b> for checking the turns {m:r} to {m:r^5}, and the reflections</li><li><b>A1</b> for 2</li></ul>
       </div>
     </div>
     <h3>Question 3 (10 marks)</h3>
     <p>The group {m:G} is cyclic of order 12, generated by {m:g}, so {m:g^12=e}. The group {m:L} is the set of the 12 numbers from 1 to 25 that share no factor with 26, under multiplication modulo 26. A map {m:f} is defined by {m:f(g^k)=11^k}, worked out modulo 26. The powers of 11 modulo 26 are 11, 17, 5, 3, 7, 25, 15, 9, 21, 23, 19 and 1, for {m:k=1} to 12.</p>
     <div class="q" data-answers="7" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Find {m:f(g^5)}. Type only the number.</p>
-      <ol class="ladder"><li>{m:f(g^5)=11^5}, modulo 26.</li><li>Use the list of powers: the fifth number.</li></ol>
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:f(g^29)}. Type only the number.</p>
+      <ol class="ladder"><li>The list stops at the 12th power, so reduce the power first. Use {m:g^12=e}.</li><li>Find the remainder when 29 is divided by 12.</li></ol>
       <ul class="wrong">
-        <li data-if="5">That is {m:11^3=5}, the third power. The fifth power is the fifth number in the list, which is 7.</li>
+        <li data-if="5">You reduced the power 29 modulo 26 to get 3, and {m:11^3=5}. The numbers are taken modulo 26, but powers repeat every 12: {m:29=2*12+5}, so use the fifth power, not the third.</li>
       </ul>
       <div class="solution">
-        <p>{m:11^2=121=4*26+17=17}, {m:11^3=11*17=187=7*26+5=5}, {m:11^4=11*5=55=2*26+3=3} and {m:11^5=11*3=33=1*26+7=7}, modulo 26. So {m:f(g^5)=7}.</p>
-        <ul class="markscheme"><li><b>M1</b> for working out powers of 11 modulo 26</li><li><b>A1</b> for 7</li></ul>
+        <p>{m:29=2*12+5} and {m:g^12=e}, so {m:g^29=g^5}. The fifth number in the list is 7, so {m:f(g^29)=11^5=7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:g^29=g^5}, using {m:g^12=e}</li><li><b>A1</b> for 7</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
@@ -1495,49 +1502,49 @@
       </div>
     </div>
     <h3>Question 4 (10 marks)</h3>
-    <p>The positive real numbers form a group {m:P} under multiplication, and the real numbers form a group {m:R} under addition. The map {m:f} from {m:P} to {m:R} is {m:f(x)=ln x}.</p>
+    <p>The positive real numbers form a group {m:P} under multiplication, and the real numbers form a group {m:R} under addition. The map {m:f} from {m:P} to {m:R} is {m:f(x)=2 ln x}.</p>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Show that {m:f} is an isomorphism. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>The product rule is a law of logarithms.</li><li>For one-to-one, use the exponential function to undo {m:ln}. For onto, find which number {m:ln} sends to a given real number {m:y}.</li></ol>
+      <ol class="ladder"><li>The product rule is a law of logarithms.</li><li>For one-to-one, use the exponential function to undo {m:ln}. For onto, solve {m:2 ln x=y} for {m:x}, where {m:y} is any real number.</li></ol>
       <div class="solution">
-        <p>Products: {m:f(ab)=ln(ab)=ln a+ln b=f(a)+f(b)}. One-to-one: if {m:ln a=ln b}, then {m:a=e^(ln a)=e^(ln b)=b}. Onto: for any real {m:y}, the number {m:e^y} is positive and {m:f(e^y)=ln(e^y)=y}.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:ln(ab)=ln a+ln b}</li><li><b>B1</b> for one-to-one</li><li><b>B1</b> for onto, using {m:e^y}</li></ul>
+        <p>Products: {m:f(ab)=2 ln(ab)=2 ln a+2 ln b=f(a)+f(b)}. One-to-one: if {m:2 ln a=2 ln b}, then {m:ln a=ln b}, so {m:a=e^(ln a)=e^(ln b)=b}. Onto: for any real {m:y}, the number {m:x=e^(frac(y, 2))} is positive, and {m:f(x)=2*frac(y, 2)=y}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:2 ln(ab)=2 ln a+2 ln b}</li><li><b>B1</b> for one-to-one</li><li><b>B1</b> for onto, using {m:e^(frac(y, 2))}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="5" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Use {m:f} to solve {m:x*x*x=125} in {m:P}. Type only the number.</p>
-      <ol class="ladder"><li>Apply {m:ln} to both sides.</li><li>{m:ln(x*x*x)=3 ln x}.</li></ol>
+      <ol class="ladder"><li>Apply {m:f} to both sides.</li><li>{m:f} turns products into sums, so {m:f(x*x*x)=f(x)+f(x)+f(x)}.</li></ol>
       <ul class="wrong">
         <li data-if="125">That is the number on the right of the equation. The question asks for the {m:x} whose cube is 125, which is 5, because {m:5*5*5=125}.</li>
-        <li data-if="41">You divided 125 by 3 and rounded down to 41. The equation is {m:x^3=125}, and {m:ln} gives {m:3 ln x=ln 125=3 ln 5}, so {m:x=5}.</li>
+        <li data-if="41">You divided 125 by 3 and rounded down to 41. The equation is {m:x^3=125}, and {m:f} gives {m:3f(x)=f(125)=3f(5)}, so {m:x=5}.</li>
       </ul>
       <div class="solution">
-        <p>{m:ln(x*x*x)=ln x+ln x+ln x=3 ln x}, and {m:ln 125=ln(5^3)=3 ln 5}. So {m:3 ln x=3 ln 5}, {m:ln x=ln 5}, and since {m:ln} is one-to-one, {m:x=5}.</p>
-        <ul class="markscheme"><li><b>M1</b> for applying {m:ln} to get {m:3 ln x=ln 125}</li><li><b>M1</b> for {m:ln 125=3 ln 5}</li><li><b>A1</b> for {m:x=5}</li></ul>
+        <p>{m:f(x*x*x)=f(x)+f(x)+f(x)=3f(x)}, and {m:125=5*5*5}, so {m:f(125)=3f(5)}. So {m:3f(x)=3f(5)}, {m:f(x)=f(5)}, and since {m:f} is one-to-one, {m:x=5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for applying {m:f} to get {m:3f(x)=f(125)}</li><li><b>M1</b> for {m:f(125)=3f(5)}</li><li><b>A1</b> for {m:x=5}</li></ul>
       </div>
     </div>
     <div class="q" data-type="mc" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Which statement shows that there is no isomorphism from the non-zero real numbers under multiplication to {m:R}?</p>
+      <p class="qtext"><b>(c)</b> [2 marks] Another map sends each non-zero real number {m:x} to {m:ln(x^2)} in {m:R}. The non-zero real numbers form a group under multiplication. Which statement shows that this map is not an isomorphism?</p>
       <ul class="options">
-        <li data-correct>The element {m:-1} has order 2, and no element of {m:R} has order 2</li>
-        <li data-why="Both groups have infinitely many elements, and having the same size does not make them isomorphic or not. This is not the reason.">One group has infinitely many elements and the other has finitely many</li>
-        <li data-why="Both groups are abelian, since multiplication and addition of real numbers commute. So this does not separate them.">One of the groups is abelian and the other is not</li>
+        <li data-correct>It is not one-to-one: 3 and {m:-3} both go to {m:ln 9}</li>
+        <li data-why="It does keep products: ln((ab)^2) = ln(a^2 b^2) = ln(a^2) + ln(b^2). So this is not the reason.">It does not keep products, because the square of {m:ab} is not the product of the squares</li>
+        <li data-why="It does take negative values. For example, x = 1/2 goes to ln(1/4), which is negative because 1/4 is less than 1.">It is not onto, since it is never negative</li>
       </ul>
-      <ol class="ladder"><li>Look for an order that occurs in one group and not the other.</li><li>What is {m:(-1)^2}? What is {m:a+a} in {m:R}?</li></ol>
+      <ol class="ladder"><li>Check the three properties in turn: products, one-to-one, onto.</li><li>Squaring loses the sign of {m:x}. What does that do to two numbers such as {m:x} and {m:-x}?</li></ol>
       <div class="solution">
-        <p>In {m:R}, {m:a+a=2a=0} only for {m:a=0}, which has order 1, so no element has order 2. In the non-zero real numbers under multiplication, {m:(-1)^2=1} and {m:-1 != 1}, so {m:-1} has order 2. An isomorphism keeps orders, so none exists.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:-1} having order 2</li><li><b>B1</b> for no element of {m:R} having order 2, and an isomorphism keeping orders</li></ul>
+        <p>The map keeps products, because {m:ln((ab)^2)=ln(a^2)+ln(b^2)}. But {m:3^2=9} and {m:(-3)^2=9}, so 3 and {m:-3} both go to {m:ln 9}. Two different elements have the same value, so the map is not one-to-one, and it is not an isomorphism.</p>
+        <ul class="markscheme"><li><b>B1</b> for two different elements with the same value, such as 3 and {m:-3}</li><li><b>B1</b> for the map not being one-to-one, so it is not an isomorphism</li></ul>
       </div>
     </div>
     <div class="q" data-answers="-2" data-mode="value" data-marks="2">
       <p class="qtext"><b>(d)</b> [2 marks] The inverse of 4 in {m:P} is {m:frac(1, 4)}. Find the value of {m:f(frac(1, 4))} divided by {m:f(2)}. Type only the number.</p>
       <ol class="ladder"><li>{m:f} sends the inverse of an element to the inverse (the negative) in {m:R}.</li><li>{m:4=2^2}, so {m:f(4)=2 f(2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That has the wrong sign. {m:f(frac(1, 4))=ln(frac(1, 4))=-ln 4}, which is negative, because {m:frac(1, 4)} is less than 1. So the answer is {m:-2}.</li>
+        <li data-if="2">That has the wrong sign. {m:f(frac(1, 4))=2 ln(frac(1, 4))=-2 ln 4}, which is negative, because {m:frac(1, 4)} is less than 1. So the answer is {m:-2}.</li>
       </ul>
       <div class="solution">
-        <p>{m:f(frac(1, 4))=ln(frac(1, 4))=-ln 4=-2 ln 2=-2 f(2)}. So the number is {m:-2}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:ln(frac(1, 4))=-ln 4=-2 ln 2}</li><li><b>A1</b> for {m:-2}</li></ul>
+        <p>{m:f(frac(1, 4))=-f(4)}, and {m:f(4)=f(2*2)=f(2)+f(2)=2 f(2)}. So {m:f(frac(1, 4))=-2 f(2)}, and the number is {m:-2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f(frac(1, 4))=-f(4)=-2 f(2)}</li><li><b>A1</b> for {m:-2}</li></ul>
       </div>
     </div>
   </div>

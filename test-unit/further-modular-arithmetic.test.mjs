@@ -104,10 +104,10 @@ function evaluateNumbers(text) {
   };
   const parseProduct = () => {
     let total = parseFactor();
-    for (let sign = peek(); sign === '*' || sign === '/'; sign = peek()) {
-      at += 1;
+    for (let sign = peek(); sign === '*' || sign === '/' || sign === '('; sign = peek()) { // a number next to a bracket multiplies it
+      if (sign !== '(') at += 1;
       const next = parseFactor();
-      if (sign === '*') total *= next; else { assert.equal(total % next, 0n, `an exact division in ${text}`); total /= next; }
+      if (sign !== '/') total *= next; else { assert.equal(total % next, 0n, `an exact division in ${text}`); total /= next; }
     }
     return total;
   };
@@ -163,6 +163,7 @@ const L4 = 'Check your knowledge: linear congruences';
 const L5 = 'Check your knowledge: simultaneous';
 const FLIP = 'Check your knowledge: flip it';
 const MIXED = 'Check your knowledge: mixed review';
+const MORE = 'Check your knowledge: more practice';
 const EXAM = 'Exam style';
 const only = (list, message) => { assert.equal(list.length, 1, message); return list[0]; };
 
@@ -191,7 +192,7 @@ number('remainder when 7391568 is divided by 9', () => mod(7391568, 9), { 39: ()
 number('52?83', () => only(range(0, 9).filter((digit) => (50000 + 2000 + digit * 100 + 83) % 11 === 0), 'one digit'), { 4: () => only(range(0, 9).filter((digit) => (5 + 2 + digit + 8 + 3) % 11 === 0), 'one digit passes the wrong test'), 9: () => { assert.equal(52983 % 9, 0); return 9; } }, L3);
 number('How many of the numbers {m:m=0}, 1, 2, 3, 4, 5, 6, 7', () => range(0, 7).filter((m) => (m * m) % 8 === 1).length, { 2: () => range(0, 7).filter((m) => (m * m) % 8 === 1 && (m === 1 || m === 7)).length, 1: () => 1 }, L3);
 number('How many different remainders can a square number leave when it is divided by 7', () => new Set(range(0, 6).map((m) => (m * m) % 7)).size, { 3: () => { assert.ok(range(0, 6).some((m) => (m * m) % 7 === 0)); return new Set(range(1, 6).map((m) => (m * m) % 7)).size; }, 7: () => 7 }, L3);
-number('smallest positive whole number {m:m} such that {m:m^2=2~"(mod 7)"}', () => range(1, 20).find((m) => (m * m) % 7 === 2), { 4: () => { assert.equal((4 * 4) % 7, 2); return 4; }, 9: () => 3 * 3 }, L3);
+number('smallest positive whole number {m:m} such that {m:m^2=3~"(mod 11)"}', () => range(1, 20).find((m) => (m * m) % 11 === 3), { 6: () => { assert.equal((6 * 6) % 11, 3); return 6; }, 25: () => 5 * 5 }, L3);
 number('from 1 to 30 is {m:m^2+1} divisible by 5', () => range(1, 30).filter((m) => (m * m + 1) % 5 === 0).length, { 6: () => range(1, 30).filter((m) => m % 5 === 2).length }, L3);
 number('{m:10^50+1} is divided by 11', () => mod(powMod(10, 50, 11) + 1, 11), { 1: () => powMod(10, 50, 11), 0: () => mod(-1 + 1, 11) }, L3);
 // lesson 4
@@ -199,7 +200,7 @@ number('inverse of 9 modulo 17', () => inverseOf(9, 17), { 15: () => { assert.eq
 number('{m:4x=7~"(mod 13)"}', () => only(solveLinear(4, 7, 13), 'one solution'), { 10: () => inverseOf(4, 13), 70: () => inverseOf(4, 13) * 7 }, L4);
 number('{m:11x=4~"(mod 30)"}', () => only(solveLinear(11, 4, 30), 'one solution'), { 11: () => inverseOf(11, 30), 44: () => inverseOf(11, 30) * 4 }, L4);
 number('from 0 to 34 satisfy {m:14x=21~"(mod 35)"}', () => solveLinear(14, 21, 35).length, { 1: () => 1, 5: () => 35 / hcf(14, 35) }, L4);
-number('such that {m:6x=9~"(mod 15)"}', () => solveLinear(6, 9, 15).find((x) => x > 0), { 9: () => { assert.ok(solveLinear(6, 9, 15).includes(9)); return 9; }, 3: () => { assert.ok(!solveLinear(6, 9, 15).includes(3)); return 9 / 3; } }, L4);
+number('such that {m:9x=12~"(mod 21)"}', () => solveLinear(9, 12, 21).find((x) => x > 0), { 4: () => { assert.ok(!solveLinear(9, 12, 21).includes(4)); return 12 / 3; }, 13: () => { assert.ok(solveLinear(9, 12, 21).includes(13)); return 13; } }, L4);
 number('from 0 to 11 does {m:9x=b~"(mod 12)"} have a solution', () => range(0, 11).filter((b) => solveLinear(9, b, 12).length > 0).length, { 12: () => 12, 3: () => range(1, 11).filter((b) => solveLinear(9, b, 12).length > 0).length }, L4);
 // lesson 5
 number('{m:x=4~"(mod 7)"} and {m:x=3~"(mod 8)"}', () => leastPositive([[4, 7], [3, 8]]), { 52: () => leastPositive([[3, 7], [4, 8]]), 1: () => (11 - 3) / 8 }, L5);
@@ -214,7 +215,7 @@ number('find {m:b}, from 0 to 12', () => range(0, 12).find((b) => mod(4 * 9 - b,
 number('has a solution for exactly those whole numbers {m:b} that are multiples of a number', () => { const solvable = range(0, 41).filter((b) => solveLinear(6, mod(b, 21), 21).length > 0); assert.deepEqual(solvable, range(0, 41).filter((b) => b % 3 === 0)); return solvable[1]; }, { 6: () => 6, 21: () => 21 }, FLIP);
 number('leaves remainder 2 when divided by 3, by 5 and by 8', () => leastPositive([[2, 3], [2, 5], [2, 8]], 3), { 120: () => lcm(lcm(3, 5), 8), 2: () => 2 }, FLIP);
 number('is prime and bigger than 10', () => only(range(11, 300).filter((n) => isPrime(n) && (7 * 9) % n === 1), 'one prime'), { 62: () => { assert.ok(!isPrime(62)); return 7 * 9 - 1; }, 63: () => 7 * 9 }, FLIP);
-number('such that {m:3^k} ends in the digit 7', () => range(1, 20).find((k) => powMod(3, k, 10) === 7), { 7: () => 7, 4: () => cycleLength(3, 10) }, FLIP);
+number('such that {m:7^k} leaves remainder 2 when divided by 11', () => range(1, 20).find((k) => powMod(7, k, 11) === 2), { 2: () => 2, 343: () => 7 ** 3 }, FLIP);
 // mixed review
 number('last digit of {m:8^2025}', () => powMod(8, 2025, 10), { 6: () => powMod(8, 4, 10), 1: () => 2025 % 4 }, MIXED);
 number('{m:13x=5~"(mod 40)"}', () => only(solveLinear(13, 5, 40), 'one solution'), { 37: () => inverseOf(13, 40), 185: () => inverseOf(13, 40) * 5 }, MIXED);
@@ -227,15 +228,18 @@ number('{m:2^34+3^34} is divided by 11', () => mod(powMod(2, 34, 11) + powMod(3,
 number('{m:31u+77v=1}', () => only(range(1, 76).filter((u) => (31 * u - 1) % 77 === 0), 'one u from 1 to 76'), { '-2': () => (1 - 31 * 5) / 77, 15: () => 77 - 2 * 31 }, EXAM);
 number('Hence solve {m:31x=12~"(mod 77)"}', () => only(solveLinear(31, 12, 77), 'one solution'), { 5: () => inverseOf(31, 77), '-17': () => 60 - 77 }, EXAM);
 number('from 0 to 76 satisfy {m:21x=14~"(mod 77)"}', () => solveLinear(21, 14, 77).length, { 1: () => 1, 11: () => 77 / hcf(21, 77) }, EXAM);
-number('Fermat&rsquo;s little theorem to find the remainder when {m:6^100}', () => powMod(6, 100, 13), { 4: () => 100 % 12, 1296: () => 6 ** 4 }, EXAM);
+number('Fermat&rsquo;s little theorem to find the remainder when {m:6^89}', () => powMod(6, 89, 13), { 5: () => 89 % 12, 7776: () => 6 ** 5 }, EXAM);
 number('such that {m:4^k=1~"(mod 13)"}', () => cycleLength(4, 13), { 12: () => { assert.equal(powMod(4, 12, 13), 1); return 12; }, 3: () => powMod(4, 2, 13) }, EXAM);
-number('{m:4^42+6^100} is divided by 13', () => mod(powMod(4, 42, 13) + powMod(6, 100, 13), 13), { 9: () => powMod(6, 100, 13), 1: () => powMod(4, 42, 13) }, EXAM);
+number('{m:4^42+6^89} is divided by 13', () => mod(powMod(4, 42, 13) + powMod(6, 89, 13), 13), { 2: () => powMod(6, 89, 13), 1: () => powMod(4, 42, 13) }, EXAM);
 number('{m:x=4~"(mod 5)"} and {m:x=5~"(mod 8)"}. Type', () => leastPositive([[4, 5], [5, 8]]), { 3: () => (29 - 5) / 8, 40: () => 5 * 8 }, EXAM);
-number('that also satisfies {m:x=1~"(mod 3)"}', () => leastPositive([[29, 40], [1, 3]]), { 69: () => 29 + 40, 120: () => 40 * 3 }, EXAM);
+number('satisfies both congruences in part (a) and also {m:x=1~"(mod 3)"}', () => leastPositive([[29, 40], [1, 3]]), { 69: () => 29 + 40, 120: () => 40 * 3 }, EXAM);
 number('from 1 to 1000 satisfy both congruences', () => range(1, 1000).filter((x) => x % 5 === 4 && x % 8 === 5).length, { 24: () => range(1, 1000).filter((x) => x % 5 === 4 && x % 8 === 5).length - 1, 26: () => { assert.ok(29 + 40 * 25 > 1000); return range(1, 1000).filter((x) => x % 5 === 4 && x % 8 === 5).length + 1; } }, EXAM);
 number('4?735', () => only(range(0, 9).filter((digit) => (40000 + digit * 1000 + 735) % 9 === 0), 'one digit'), { 2: () => only(range(0, 9).filter((digit) => (40000 + digit * 1000 + 735) % 11 === 0), 'one digit passes the test for 11'), 27: () => 27 }, EXAM);
 number('123456789 is divided by 11', () => 123456789 % 11, { 45: () => digitSum(123456789), 1: () => mod(digitSum(123456789), 11) }, EXAM);
-number('does {m:m^2+2} leave remainder 3', () => range(1, 100).filter((m) => (m * m + 2) % 4 === 3).length, { 25: () => range(1, 100).filter((m) => m % 4 === 1).length, 100: () => 100 }, EXAM);
+number('does {m:m^2+m+2} leave remainder 4', () => range(1, 100).filter((m) => (m * m + m + 2) % 5 === 4).length, { 20: () => range(1, 100).filter((m) => m % 5 === 1).length, 2: () => range(0, 4).filter((m) => (m * m + m + 2) % 5 === 4).length }, EXAM);
+// more practice on earlier sections: two questions that run the idea backwards
+number('Now swap the two remainders', () => { assert.equal(leastPositive([[92 % 9, 9], [92 % 11, 11]]), 92); return leastPositive([[92 % 11, 9], [92 % 9, 11]]); }, { 92: () => 92, 1: () => (13 - 2) / 11 }, MORE);
+number('{m:7^k} leaves remainder 4 when divided by 17', () => range(1, 40).filter((k) => powMod(7, k, 17) === 4).length, { 1: () => 1, 4: () => range(1, 40).find((k) => powMod(7, k, 17) === 4), 5: () => { assert.equal(powMod(7, 8, 17), 16); return range(1, 40).filter((k) => k % 8 === 4).length; } }, MORE);
 
 // ---- multiple choice: each option is a claim, and exactly the first (the correct one) is true ----
 const MC_CHECKS = [];
@@ -498,11 +502,15 @@ test('the Ben spot-the-mistake question: dividing needs the modulus divided too'
 test('the written proofs and the worked facts say what they claim', () => {
   // prove it 1: congruent exactly when the same remainder
   for (let n = 2; n <= 12; n += 1) for (let a = -30; a <= 30; a += 1) for (let b = -30; b <= 30; b += 1) assert.equal((a - b) % n === 0, mod(a, n) === mod(b, n));
-  // prove it 2 and exam 4(c): a square leaves 0 or 1 modulo 4, so a sum of two squares never leaves 3, and m^2 + 2 is never a multiple of 4
+  // prove it 2: a square leaves 0 or 1 modulo 4, so a sum of two squares never leaves 3, and 1999 is not one
   assert.deepEqual([...new Set(range(0, 3).map((m) => (m * m) % 4))].sort(), [0, 1]);
   for (let first = 0; first < 60; first += 1) for (let second = 0; second < 60; second += 1) assert.notEqual((first * first + second * second) % 4, 3);
-  for (let m = 0; m < 400; m += 1) assert.notEqual((m * m + 2) % 4, 0);
-  assert.deepEqual(range(0, 3).map((m) => (m * m + 2) % 4), [2, 3, 2, 3]);
+  assert.equal(1999 % 4, 3);
+  assert.ok(range(0, 44).every((first) => range(0, 44).every((second) => first * first + second * second !== 1999)));
+  // exam 4(c): m^2 + m + 2 is never a multiple of 5
+  for (let m = 0; m < 400; m += 1) assert.notEqual((m * m + m + 2) % 5, 0);
+  assert.deepEqual(range(0, 4).map((m) => m * m + m + 2), [2, 4, 8, 14, 22]);
+  assert.deepEqual(range(0, 4).map((m) => (m * m + m + 2) % 5), [2, 4, 3, 4, 2]);
   // prove it 3: 5 divides m^5 - m (Fermat), both when 5 divides m and when it does not
   for (let m = 0; m < 300; m += 1) assert.equal((m ** 5 - m) % 5, 0);
   assert.ok(range(1, 300).filter((m) => m % 5 !== 0).every((m) => powMod(m, 4, 5) === 1));
@@ -548,6 +556,12 @@ test('the written proofs and the worked facts say what they claim', () => {
   assert.equal((powMod(2, 100, 5) + powMod(3, 100, 5)) % 5, 2);
   assert.deepEqual(range(1, 6).map((k) => powMod(2, k, 9)), [2, 4, 8, 7, 5, 1]);
   assert.equal(powMod(2, 8, 9), 4);
+  // the block length always divides p - 1
+  for (const p of [3, 5, 7, 11, 13, 17]) for (const a of range(1, p - 1)) assert.equal((p - 1) % cycleLength(a, p), 0, a + ' modulo ' + p);
+  assert.equal(cycleLength(3, 13), 3);
+  // the powers of 4 modulo 10 never reach 1
+  assert.deepEqual(range(1, 6).map((k) => powMod(4, k, 10)), [4, 6, 4, 6, 4, 6]);
+  assert.equal(powMod(4, 2027, 10), 4);
   assert.equal(powMod(2, 50, 7), 4);
   assert.equal(cycleLength(2, 7), 3);
   assert.equal(powMod(8, 47, 11), powMod(8, 7, 11));

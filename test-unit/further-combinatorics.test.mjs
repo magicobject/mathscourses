@@ -115,6 +115,8 @@ function ringsOf(count) {
   ringsAlreadyListed.set(count, [...rings.values()]);
   return ringsAlreadyListed.get(count);
 }
+/** The same rings, made by seating person 0 first and everyone else in order: quick enough for nine or ten people. */
+const ringsFromFixedPerson = (count) => sequences(range(1, count - 1), count - 1);
 const nextTo = (order, first, second, isRound = false) => order.some((person, at) => {
   const after = at + 1 < order.length ? order[at + 1] : (isRound ? order[0] : undefined);
   return after !== undefined && ((person === first && after === second) || (person === second && after === first));
@@ -167,7 +169,7 @@ const CHECKS = [
   { starts: '5-digit odd numbers', compute: () => countWhere(sequences(range(1, 7), 5), (digits) => digits[4] % 2 === 1), slips: { 2520: product(7, 6, 5, 4, 3) } },
   { starts: 'A 4-digit code uses the digits 0 to 9', compute: () => countWhere(sequences(range(0, 9), 4), (digits) => digits[0] !== 0), slips: { 5040: product(10, 9, 8, 7) } },
   // lesson 2
-  { starts: 'A panel of 4 is chosen from 9', compute: () => countWhere(combinations(range(1, 9), 4)), slips: { 3024: product(9, 8, 7, 6), 6561: 9 ** 4 } },
+  { starts: 'A panel of 6 is chosen from 13', compute: () => countWhere(combinations(range(1, 13), 6)), slips: { 1235520: product(13, 12, 11, 10, 9, 8), 4826809: 13 ** 6 } },
   { starts: 'Three prizes of the same kind', compute: () => countWhere(combinations(range(1, 14), 3)), slips: { 2184: product(14, 13, 12), 2744: 14 ** 3 } },
   { starts: 'A group has 4 boys and 3 girls', compute: () => countWhere(combinations(range(1, 7), 4)) * countWhere(combinations(range(1, 6), 3)), slips: { 55: 35 + 20 } },
   { starts: 'A team of 3 is chosen from 5 men and 4 women', compute: () => committeeWhere(3, range(0, 4), range(100, 103), (group) => womenIn(group) < 3), slips: { 140: 5 * chooseByFormula(8, 2), 84: chooseByFormula(9, 3) } },
@@ -179,33 +181,33 @@ const CHECKS = [
   { starts: 'Eight people sit at a round table', compute: () => ringsOf(8).length, slips: { 40320: factorial(8) } },
   { starts: '5 boys and 3 girls stand in a row', compute: () => countWhere(rows(8), (order) => order.every((person, at) => !(person >= 5 && at > 0 && order[at - 1] >= 5))), slips: { 2400: factorial(5) * chooseByFormula(6, 3) } },
   { starts: 'TRIANGLE', compute: () => wordsWhere('TRIANGLE', (word) => /[IAE]{3}/.test(word)), slips: { 720: factorial(6) } },
-  { starts: 'Six people sit at a round table. Two particular people must not', compute: () => ringsOf(6).filter((ring) => !nextTo(ring, 0, 1, true)).length, slips: { 48: 2 * factorial(4) } },
+  { starts: 'Ten people sit at a round table. Two particular people must not', compute: () => countWhere(ringsFromFixedPerson(10), (others) => !nextTo([0, ...others], 0, 1, true)), slips: { 80640: 2 * factorial(8) } },
   // lesson 4
-  { starts: 'divisible by 4 or by 6', compute: () => integersWhere(200, (value) => value % 4 === 0 || value % 6 === 0), slips: { 83: 50 + 33 } },
+  { starts: 'divisible by 4 or by 6', compute: () => integersWhere(200, (value) => value % 4 === 0 || value % 6 === 0), slips: { 83: 50 + 33, 75: 50 + 33 - Math.floor(200 / (4 * 6)) } },
   { starts: 'Of 60 people, 35 drink tea', compute: () => range(0, 35).find((both) => new Set([...range(0, 34), ...range(35 - both, 35 - both + 27)]).size === 50), slips: { 3: 35 + 28 - 60 } },
   { starts: 'divisible by 3, 5 or 7', compute: () => integersWhere(150, (value) => value % 3 === 0 || value % 5 === 0 || value % 7 === 0), slips: { 101: 50 + 30 + 21, 80: 101 - 21 } },
   { starts: 'at least one 0 and at least one 9', compute: () => countWhere(products(Array(4).fill(range(0, 9))), (code) => code.includes(0) && code.includes(9)), slips: { 3439: 10 ** 4 - 9 ** 4 } },
   { starts: 'divisible by 2 but not by 3', compute: () => integersWhere(500, (value) => value % 2 === 0 && value % 3 !== 0), slips: { 84: 250 - 166 } },
   // lesson 5
   { starts: 'In how many ways can 12 identical sweets be shared between 4 children, if', compute: () => sharingsAnyNumber(12, 4), slips: { 220: chooseByFormula(12, 3) } },
-  { starts: 'In how many ways can 11 identical sweets', compute: () => sharings(11, [1, 1, 1]), slips: { 78: chooseByFormula(13, 2) } },
-  { starts: 'a+b+c=9', compute: () => sharingsAnyNumber(9, 3), slips: { 36: chooseByFormula(9, 2) } },
+  { starts: 'In how many ways can 14 identical sweets', compute: () => sharings(14, [1, 1, 1, 1, 1]), slips: { 3060: chooseByFormula(18, 4) } },
+  { starts: 'a+b+c=15', compute: () => sharingsAnyNumber(15, 3), slips: { 105: chooseByFormula(15, 2) } },
   { starts: 'a+b+c+d=12', compute: () => sharings(12, [1, 1, 1, 1]), slips: { 455: chooseByFormula(15, 3) } },
   { starts: 'x+y+z=17', compute: () => sharings(17, [4, 3, 0]), slips: { 171: chooseByFormula(19, 2) } },
-  { starts: 'no child gets more than 6', compute: () => sharings(10, [0, 0, 0], [6, 6, 6]), slips: { 56: 66 - 10 } },
+  { starts: 'no child gets more than 5', compute: () => sharings(9, [0, 0, 0, 0], [5, 5, 5, 5]), slips: { 200: 220 - 20, 220: chooseByFormula(12, 3) } },
   // flip it: search for the number of items
-  { starts: 'A committee of 2 can be chosen from', compute: () => range(2, 30).filter((people) => countWhere(combinations(range(1, people), 2)) === 66).join(), slips: { 11: 11 } },
+  { starts: 'A committee of 2 can be chosen from', compute: () => range(2, 30).filter((people) => countWhere(combinations(range(1, people), 2)) === 190).join(), slips: { 19: 19 } },
   { starts: 'A president and a secretary', compute: () => range(2, 30).filter((people) => countWhere(sequences(range(1, people), 2)) === 156).join(), slips: { 12: 12 } },
-  { starts: 'circular table in 720 ways', compute: () => range(2, 8).filter((people) => ringsOf(people).length === 720).join(), slips: { 6: 6 } },
+  { starts: 'circular table in 40320 ways', compute: () => range(2, 10).filter((people) => countWhere(ringsFromFixedPerson(people)) === 40320).join(), slips: { 8: 8 } },
   { starts: 'A team of 3 can be chosen from', compute: () => range(3, 20).filter((people) => countWhere(combinations(range(1, people), 3)) === 120).join(), slips: { 5: 5 } },
-  { starts: 'sharing', compute: () => range(0, 20).filter((sweets) => sharingsAnyNumber(sweets, 3) === 36).join(), slips: { 9: 9 } },
+  { starts: 'sharing', compute: () => range(0, 20).filter((sweets) => sharingsAnyNumber(sweets, 3) === 153).join(), slips: { 18: 18 } },
   { starts: 'Choosing 3 items from', compute: () => range(4, 30).filter((people) => countWhere(combinations(range(1, people), 3)) === countWhere(combinations(range(1, people), 4))).join(), slips: { 12: 3 * 4 } },
   // mixed review
   { starts: 'COMMITTEE', compute: () => countWhere(distinctWords([...'COMMITTEE'])), slips: { 181440: factorial(9) / 2, 362880: factorial(9) } },
   { starts: 'A committee of 3 is chosen at random from 8 people', compute: () => new Fraction(BigInt(countWhere(combinations(range(1, 8), 3), (group) => group.includes(1) && group.includes(2))), BigInt(countWhere(combinations(range(1, 8), 3)))), slips: { 6: 6 } },
   { starts: 'A password is 3 letters', compute: () => countWhere(products([range(1, 6), range(1, 6), range(1, 6), range(1, 9), range(1, 9)])), slips: { 8640: product(6, 5, 4, 9, 8) } },
-  { starts: 'each child gets at least 2', compute: () => sharings(12, [2, 2, 2]), slips: { 91: chooseByFormula(14, 2) } },
-  { starts: 'divisible by 6 or by 10', compute: () => integersWhere(300, (value) => value % 6 === 0 || value % 10 === 0), slips: { 80: 50 + 30 } },
+  { starts: 'each child gets at least 2', compute: () => sharings(21, [2, 2, 2, 2]), slips: { 2024: chooseByFormula(24, 3) } },
+  { starts: 'divisible by 6 or by 10', compute: () => integersWhere(300, (value) => value % 6 === 0 || value % 10 === 0), slips: { 80: 50 + 30, 75: 50 + 30 - 300 / (6 * 10) } },
   { starts: 'with at most 2 women', compute: () => committeeWhere(5, MEN, range(100, 104), (group) => womenIn(group) <= 2), slips: { 200: chooseByFormula(5, 2) * chooseByFormula(6, 3) } },
   // exam 1
   { starts: 'Find the number of different committees', compute: () => committeeWhere(5, MEN, WOMEN, () => true), slips: { 30240: product(10, 9, 8, 7, 6) } },
@@ -227,6 +229,9 @@ const CHECKS = [
   { starts: 'divisible by 5 or by 7', compute: () => integersWhere(210, (value) => value % 5 === 0 || value % 7 === 0), slips: { 72: 42 + 30 } },
   { starts: 'divisible by 3, 5 or 7', compute: () => integersWhere(210, (value) => value % 3 === 0 || value % 5 === 0 || value % 7 === 0), slips: { 112: 142 - 30 } },
   { starts: 'divisible by none of 3, 5 and 7', compute: () => integersWhere(210, (value) => value % 3 !== 0 && value % 5 !== 0 && value % 7 !== 0), slips: { 114: 114 } },
+  // more practice on earlier sections: two questions that run the idea backwards
+  { starts: 'A word has 8 letters', compute: () => range(2, 8).filter((times) => wordsWhere('A'.repeat(times) + 'BCDEFGH'.slice(0, 8 - times)) === 6720).join(), slips: { 6: factorial(8) / 6720, 2: 2 } },
+  { starts: 'A team of 2 is chosen from 8 men and some women', compute: () => range(1, 40).filter((women) => committeeWhere(2, range(0, 7), range(100, 99 + women), (group) => womenIn(group) >= 1) === 203).join(), slips: { 22: 14 + 8 } },
 ];
 
 test('every typed question has a truth found by listing, and the keys are that truth', () => {
@@ -431,6 +436,8 @@ test('the worked examples are true', () => {
     ['{m:frac(5040, 24)=210}', countWhere(combinations(range(1, 10), 4))],
     ['{m:35*10=350}', countWhere(combinations(range(0, 6), 3)) * countWhere(combinations(range(0, 4), 2))],
     ['{m:330-15=315}', committeeWhere(4, range(0, 5), range(100, 104), (group) => womenIn(group) >= 1)],
+    ['{m:80+5=85}', committeeWhere(4, range(0, 7), range(100, 104), (group) => womenIn(group) > 2)],
+    ['{m:15+10-5=20}', integersWhere(90, (value) => value % 6 === 0 || value % 9 === 0)],
     ['{m:nCr(8, 4)=70}', countWhere(combinations(range(0, 8), 5), (group) => group.includes(0))],
     ['{m:nCr(8, 5)=56}', countWhere(combinations(range(0, 8), 5), (group) => !group.includes(0))],
     ['{m:64-1-6=57}', countWhere(subsetsOf(6), (toppings) => toppings.length >= 2)],
@@ -470,6 +477,7 @@ test('the identities proved on the page are true for every small case, found by 
       if (chosen < items) assert.equal(countWhere(combinations(range(1, items), chosen)) + countWhere(combinations(range(1, items), chosen + 1)), countWhere(combinations(range(1, items + 1), chosen + 1)), `Pascal's rule at ${items}, ${chosen}`);
     }
     assert.equal(subsetsOf(items).length, 2 ** items, `${items} items have 2^${items} selections`);
+    if (items > 1) assert.equal(ringsOf(items).length, countWhere(ringsFromFixedPerson(items)), 'both ways of listing rings agree');
     assert.equal(ringsOf(items).length, countWhere(rows(Math.max(items - 1, 0))), `${items} people round a table sit in (n-1)! ways`);
   }
   assert.equal(chooseByFormula(7, 3), countWhere(combinations(range(1, 7), 3)), 'the slip formula agrees with listing');
@@ -508,6 +516,7 @@ test('every question has hints and a worked solution, and the page has the plann
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Spot the mistake').length, 5);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: mixed review').length, 8);
   assert.equal(QUESTIONS.filter((question) => question.heading === EXAM).length, 20);
+  assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: more practice on earlier sections').length, 2);
   assert.equal(written.length, 9, 'written show-that questions');
   assert.ok(choices.length >= 15, 'multiple-choice questions');
   // each worked example is followed by its check set: a lesson heading is followed, in order, by its worked examples and then the set

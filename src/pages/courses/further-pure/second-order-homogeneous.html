@@ -5,7 +5,7 @@
       <span class="eyebrow">Differential equations &middot; Part 2</span>
       <h1>Second-order equations: the auxiliary equation</h1>
       <p class="lead">A {term:order-of-differential-equation|second-order} equation has {m:frac(d^2y, dx^2)} in it, as well as {m:frac(dy, dx)} and {m:y}. When the three coefficients are plain numbers and the right-hand side is zero, there is a lovely shortcut. Try {m:y=e^(m x)}, and the whole differential equation collapses into an ordinary quadratic in {m:m}, called the <b>{term:auxiliary-equation|auxiliary equation}</b>. The roots of that quadratic tell you the solution. This page shows the three cases (two different real roots, a repeated root and a pair of complex roots), why the complex case gives sines and cosines, how to find the two constants from starting values, and what the roots tell you about the shape of the graph.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topic, where the right-hand side is not zero; in the later topic on oscillations and damping, where the roots decide whether a motion dies away, repeats or grows; and in exam questions that give an equation and ask for a general or particular solution.</p>
+      <p class="where-use"><b>Where you will use this:</b> in second-order equations whose right-hand side is not zero; in oscillations and damping, where the roots decide whether a motion dies away, repeats or grows; and in exam questions that give an equation and ask for a general or particular solution.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -19,7 +19,7 @@
     <div class="key"><p>This page builds on the topics <a href="integrating-factor.html">First-order linear equations</a> and <a href="complex-exponential-form.html">Euler&rsquo;s formula</a>, and on A-level <a href="../a-level/quadratics.html">Quadratics</a>. You need to know what a general solution and an initial condition are, how to solve a quadratic (by factorising or with the formula, including when the roots are complex), and how to write {m:e^(i theta)} as {m:cos theta+i sin theta}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-auxiliary-equation-with-two-real-r">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications generally include second-order equations with {term:constant-coefficients|constant coefficients}, solved through the auxiliary equation, with real, repeated and complex roots, and with the constants found from starting values. Boards differ over how much of the reasoning for the complex case you must show, so check your own specification for what is given and what you must learn.</p>
-    <p><b>Names.</b> This page writes the equation as {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}, with {m:a}, {m:b} and {m:c} real numbers and {m:a!=0}. The quadratic {m:a m^2+b m+c=0} is the <b>auxiliary equation</b>. Its roots are {m:m_1} and {m:m_2}. When they are complex they are written {m:p plusminus q i}, with {m:q>0}. The equation with zero on the right is also called <b>{term:homogeneous-linear-equation|homogeneous}</b>.</p>
+    <p><b>Names.</b> This page writes the equation as {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}, with {m:a}, {m:b} and {m:c} real numbers and {m:a!=0}. The quadratic {m:a m^2+b m+c=0} is the <b>auxiliary equation</b>. Its roots are {m:m_1} and {m:m_2}. When they are complex they are written {m:p plusminus q i}, with {m:q>0}. Here {m:p} and {m:q} are the real and imaginary parts of one root, not two different roots. The arbitrary constants on this page are {m:A} and {m:B}; the letter {m:c} is the coefficient of {m:y}. The equation with zero on the right is also called <b>{term:homogeneous-linear-equation|homogeneous}</b>.</p>
     <p><b>Calculator or by hand?</b> The algebra is done by hand, and most answers are exact. Use a calculator only for decimal answers, and keep the exact form until the last line.</p></div>
   </div>
 </section>
@@ -96,9 +96,11 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The auxiliary equation with two real roots</h2>
-    <p>Look for a solution of {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0} that is an exponential, {m:y=e^(m x)}. Differentiating gives {m:frac(dy, dx)=m e^(m x)} and {m:frac(d^2y, dx^2)=m^2 e^(m x)}. Put them in:</p>
+    <p>The first-order equation {m:frac(dy, dx)+2y=0} has the solution {m:y=A e^(-2x)}, with {m:A} an arbitrary constant (<a href="integrating-factor.html">First-order linear equations</a>). So try an exponential here too.</p>
+    <p>Start with numbers: {m:frac(d^2y, dx^2)-8 frac(dy, dx)+15y=0}. Try {m:y=e^(m x)}, where {m:m} is a number to find. Differentiating gives {m:frac(dy, dx)=m e^(m x)} and {m:frac(d^2y, dx^2)=m^2 e^(m x)}. Put them in and take out the common factor: {m:(m^2-8m+15)e^(m x)=0}. An exponential is never zero, so {m:m^2-8m+15=0}. That is {m:(m-3)(m-5)=0}, so {m:m=3} or {m:m=5}. Both {m:y=e^(3x)} and {m:y=e^(5x)} are solutions.</p>
+    <p>The same steps work for any coefficients. Put {m:y=e^(m x)} into {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}:</p>
     <p>{md:a m^2 e^(m x)+b m e^(m x)+c e^(m x)=(a m^2+b m+c)e^(m x)=0}</p>
-    <p>An exponential is never zero, so the bracket must be zero. That is the <b>{term:auxiliary-equation|auxiliary equation}</b>. Every root {m:m} of it gives a solution {m:e^(m x)}.</p>
+    <p>Again the exponential is never zero, so the bracket must be zero. That is the <b>{term:auxiliary-equation|auxiliary equation}</b>. Every root {m:m} of it gives a solution {m:e^(m x)}.</p>
     <div class="key">
       <p><b>Key idea:</b> to solve {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}, write the auxiliary equation {m:a m^2+b m+c=0} (the coefficients keep their signs) and solve it. If it has two different real roots {m:m_1} and {m:m_2}, the <b>general solution</b> is {m:y=A e^(m_1 x)+B e^(m_2 x)}. A second-order equation has two {term:arbitrary-constant|arbitrary constants}, {m:A} and {m:B}, one for each root. {term:principle-of-superposition|A sum of two solutions}, and a number times a solution, are also solutions.</p>
     </div>
@@ -162,8 +164,8 @@
       <h3>Now you finish it</h3>
       <p>Find the general solution of {m:frac(d^2y, dx^2)+3 frac(dy, dx)-10y=0}.</p>
       <ol class="steps">
-        <li>The auxiliary equation {m:m^2+3m-10=0} factorises as {m:(m+k)(m-2)=0}, where {m:k=}<span class="blank" data-answers="5">___</span>.</li>
-        <li>So the roots are {m:m=2} and {m:m=-n}, where {m:n=}<span class="blank" data-answers="5">___</span>, and {m:y=A e^(2x)+B e^(-n x)}.</li>
+        <li>The auxiliary equation is {m:m^2+3m-10=0}. Two numbers with product {m:-10} and sum {m:3} are {m:-2} and <span class="blank" data-answers="5">___</span>.</li>
+        <li>So one root is {m:m=2} and the other is {m:m=}<span class="blank" data-answers="-5">___</span>. Each root is an exponent in {m:y}.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:m^2+3m-10=(m+5)(m-2)}, so {m:m=-5} or {m:m=2}, and {m:y=A e^(2x)+B e^(-5x)}.</p></details>
     </div>
@@ -198,13 +200,13 @@
       <div class="solution"><p>{m:m^2-m-12=(m-4)(m+3)=0}, so {m:m=4} or {m:m=-3}. The larger root is 4.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The general solution of {m:frac(d^2y, dx^2)-16y=0} is {m:y=A e^(k x)+B e^(-k x)} with {m:k>0}. Find {m:k}. Type only the number.</p>
+      <p class="qtext">The general solution of {m:frac(d^2y, dx^2)-16y=0} is {m:y=A e^(n x)+B e^(-n x)} with {m:n>0}. Find {m:n}. Type only the number.</p>
       <ol class="ladder"><li>There is no {m:frac(dy, dx)} term, so the auxiliary equation is {m:m^2-16=0}.</li><li>{m:m^2=16} has two roots.</li></ol>
       <ul class="wrong">
-        <li data-if="16">You used {m:m^2=16} as if it said {m:m=16}. Take the square root: {m:m=plusminus 4}, so {m:k=4}.</li>
-        <li data-if="8">You halved 16 to get 8 instead of taking its square root. {m:m^2=16} gives {m:m=plusminus 4}, so {m:k=4}.</li>
+        <li data-if="16">You used {m:m^2=16} as if it said {m:m=16}. Take the square root: {m:m=plusminus 4}, so {m:n=4}.</li>
+        <li data-if="8">You halved 16 to get 8 instead of taking its square root. {m:m^2=16} gives {m:m=plusminus 4}, so {m:n=4}.</li>
       </ul>
-      <div class="solution"><p>{m:m^2-16=0} gives {m:m=plusminus 4}, so {m:y=A e^(4x)+B e^(-4x)} and {m:k=4}.</p></div>
+      <div class="solution"><p>{m:m^2-16=0} gives {m:m=plusminus 4}, so {m:y=A e^(4x)+B e^(-4x)} and {m:n=4}.</p></div>
     </div>
     <div class="q" data-answers="-1/2" data-mode="value">
       <p class="qtext">{m:2 frac(d^2y, dx^2)-5 frac(dy, dx)-3y=0} has one root that is not a whole number. Find it. Type it as a fraction, like <span class="typed">2/9</span>.</p>
@@ -420,11 +422,13 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Complex roots</h2>
-    <p>When {m:b^2-4a c<0} the quadratic formula has the square root of a negative number, and the roots are a conjugate pair {m:p plusminus q i}. Here {m:p=-frac(b, 2a)} and {m:q=frac(sqrt(4a c-b^2), 2a)}, with {m:a>0} so that {m:q>0}. The {term:complex-number|complex numbers} {m:e^((p+q i)x)} and {m:e^((p-q i)x)} are solutions, but the equation has {term:real-coefficients|real coefficients} and a real solution is wanted. Euler&rsquo;s formula, {m:e^(i theta)=cos theta+i sin theta}, turns them into real ones. Put {m:theta=q x}:</p>
+    <p>When {m:b^2-4a c<0} the quadratic formula has the square root of a negative number, and the roots are a conjugate pair {m:p plusminus q i}. Here {m:p=-frac(b, 2a)} and {m:q=frac(sqrt(4a c-b^2), 2a)}, with {m:a>0} so that {m:q>0}. The {term:complex-number|complex numbers} {m:e^((p+q i)x)} and {m:e^((p-q i)x)} are solutions, because the rule for differentiating {m:e^(m x)} also holds when {m:m} is complex (a fact used here without proof). But the equation has {term:real-coefficients|real coefficients} and a real solution is wanted. Euler&rsquo;s formula, {m:e^(i theta)=cos theta+i sin theta}, turns them into real ones. Put {m:theta=q x}:</p>
     <p>{md:e^((p+q i)x)=e^(p x) e^(i q x)=e^(p x)(cos q x+i sin q x)}</p>
-    <p>The equation is {term:linear-differential-equation|linear} with real coefficients, so the {term:real-part|real part} and the {term:imaginary-part|imaginary part} of a solution are each a solution. That gives two real solutions, {m:e^(p x)cos q x} and {m:e^(p x)sin q x}, and the general solution is a combination of them.</p>
+    <p>Now separate the {term:real-part|real part} and the {term:imaginary-part|imaginary part}. Write a complex solution as {m:y=u+i v}, with {m:u} and {m:v} real functions of {m:x}. The equation is {term:linear-differential-equation|linear}, so (with a dash for each differentiation):</p>
+    <p>{md:a y''+b y'+c y=(a u''+b u'+c u)+i(a v''+b v'+c v)}</p>
+    <p>The left side is 0. The numbers {m:a}, {m:b} and {m:c} are real, so both brackets on the right are real. A complex number is 0 only when its real part and its imaginary part are both 0. So both brackets are 0, and {m:u} and {m:v} each satisfy the equation. That gives two real solutions, {m:e^(p x)cos q x} and {m:e^(p x)sin q x}, and the general solution is a combination of them. A worked example below checks one of them by differentiating, with no complex numbers at all.</p>
     <div class="key">
-      <p><b>Key idea:</b> if the auxiliary equation has complex roots {m:p plusminus q i} (with {m:q>0}), the general solution is {m:y=e^(p x)(A cos q x+B sin q x)}. The real part {m:p} of the roots is the exponent. The imaginary part {m:q} is the frequency inside the cosine and the sine. If {m:p=0} (that is, {m:b=0}), there is no exponential: the solution is {m:y=A cos q x+B sin q x}. The constants {m:A} and {m:B} are real.</p>
+      <p><b>Key idea:</b> if the auxiliary equation has complex roots {m:p plusminus q i} (with {m:q>0}), the general solution is {m:y=e^(p x)(A cos q x+B sin q x)}. The real part {m:p} of the roots is the exponent. The imaginary part {m:q} is the number that multiplies {m:x} inside the cosine and the sine. If {m:p=0} (that is, {m:b=0}), there is no exponential: the solution is {m:y=A cos q x+B sin q x}. The constants {m:A} and {m:B} are real.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the standard case</h3>
@@ -487,13 +491,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: complex roots</h2>
-    <div class="q" data-answers="-3" data-mode="value">
-      <p class="qtext">The roots of the auxiliary equation of {m:frac(d^2y, dx^2)+6 frac(dy, dx)+25y=0} are {m:p plusminus q i} with {m:q>0}. Find {m:p}. Type only the number.</p>
-      <ol class="ladder"><li>{m:p=-frac(b, 2a)}.</li><li>Here {m:b=6} and {m:a=1}.</li></ol>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">The roots of the auxiliary equation of {m:frac(d^2y, dx^2)+10 frac(dy, dx)+41y=0} are {m:p plusminus q i} with {m:q>0}. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>{m:p=-frac(b, 2a)}.</li><li>Here {m:b=10} and {m:a=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">The sign is wrong. {m:p=-frac(b, 2a)=-frac(6, 2)=-3}. The formula has {m:-b}, and {m:b=6}.</li>
+        <li data-if="5">The sign is wrong. {m:p=-frac(b, 2a)=-frac(10, 2)=-5}, not 5. The formula has {m:-b}, and {m:b=10}.</li>
       </ul>
-      <div class="solution"><p>{m:m=frac(-6 plusminus sqrt(36-100), 2)=frac(-6 plusminus 8i, 2)=-3 plusminus 4i}. So {m:p=-3}.</p></div>
+      <div class="solution"><p>{m:m=frac(-10 plusminus sqrt(100-164), 2)=frac(-10 plusminus 8i, 2)=-5 plusminus 4i}. So {m:p=-5}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">The roots of the auxiliary equation of {m:frac(d^2y, dx^2)-2 frac(dy, dx)+10y=0} are {m:p plusminus q i} with {m:q>0}. Find {m:q}. Type only the number.</p>
@@ -513,11 +517,11 @@
       <div class="solution"><p>{m:p=-frac(4, 8)=-frac(1, 2)}. The discriminant is {m:16-272=-256}, so {m:q=frac(16, 8)=2}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The general solution of {m:frac(d^2y, dx^2)+16y=0} is {m:y=A cos k x+B sin k x} with {m:k>0}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The auxiliary equation is {m:m^2+16=0}.</li><li>{m:m=plusminus k i}.</li></ol>
+      <p class="qtext">The general solution of {m:frac(d^2y, dx^2)+16y=0} is {m:y=A cos q x+B sin q x} with {m:q>0}. Find {m:q}. Type only the number.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2+16=0}.</li><li>{m:m=plusminus q i}.</li></ol>
       <ul class="wrong">
-        <li data-if="16">You used {m:m^2=-16} as if it gave {m:k=16}. The roots are {m:m=plusminus sqrt(-16)=plusminus 4i}, so {m:k=4}.</li>
-        <li data-if="8">You stopped at the square root of the discriminant: {m:sqrt(0-4*1*16)=sqrt(-64)=8i}. The formula then divides by {m:2a=2}, giving {m:frac(8i, 2)=4i}, so {m:k=4}.</li>
+        <li data-if="16">You used {m:m^2=-16} as if it gave {m:q=16}. The roots are {m:m=plusminus sqrt(-16)=plusminus 4i}, so {m:q=4}.</li>
+        <li data-if="8">You stopped at the square root of the discriminant: {m:sqrt(0-4*1*16)=sqrt(-64)=8i}. The formula then divides by {m:2a=2}, giving {m:frac(8i, 2)=4i}, so {m:q=4}.</li>
       </ul>
       <div class="solution"><p>{m:m^2=-16}, so {m:m=plusminus 4i} and {m:y=A cos 4x+B sin 4x}.</p></div>
     </div>
@@ -539,12 +543,12 @@
       <div class="solution"><p>{m:m=frac(-1 plusminus sqrt(-11), 2)=-frac(1, 2) plusminus frac(sqrt(11), 2)i}. So {m:q=1.658}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:e^((2+3i)x)=e^(2x)(cos k x+i sin k x)}. Find {m:k}. Type only the number.</p>
+      <p class="qtext">{m:e^((2+3i)x)=e^(2x)(cos q x+i sin q x)}. Find {m:q}. Type only the number.</p>
       <ol class="ladder"><li>Split the power: {m:e^((2+3i)x)=e^(2x) e^(3i x)}.</li><li>Use {m:e^(i theta)=cos theta+i sin theta} with {m:theta=3x}.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You added the real and imaginary parts, {m:2+3=5}. The real part 2 stays in the exponential, and only the imaginary part goes in the angle: {m:e^(3i x)=cos 3x+i sin 3x}, so {m:k=3}.</li>
+        <li data-if="5">You added the real and imaginary parts, {m:2+3=5}. The real part 2 stays in the exponential, and only the imaginary part goes in the angle: {m:e^(3i x)=cos 3x+i sin 3x}, so {m:q=3}.</li>
       </ul>
-      <div class="solution"><p>{m:e^((2+3i)x)=e^(2x) e^(3i x)=e^(2x)(cos 3x+i sin 3x)}, so {m:k=3}.</p></div>
+      <div class="solution"><p>{m:e^((2+3i)x)=e^(2x) e^(3i x)=e^(2x)(cos 3x+i sin 3x)}, so {m:q=3}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the general solution of {m:frac(d^2y, dx^2)-4 frac(dy, dx)+8y=0}?</p>
@@ -582,11 +586,11 @@
 <section>
   <div class="wrap narrow">
     <h2>4. A and B from starting values</h2>
-    <p>The general solution has two constants, so it takes two facts to fix them. The usual pair are the <b>initial conditions</b>: the value of {m:y} and the value of {m:frac(dy, dx)} at {m:x=0}. You differentiate the general solution once, put {m:x=0} into both it and its derivative, and solve the two equations for {m:A} and {m:B}. At {m:x=0}, {m:e^0=1}, {m:cos 0=1} and {m:sin 0=0}, so the equations are short.</p>
+    <p>The general solution has two constants, so it takes two facts to fix them. The usual pair are the <b>initial conditions</b>, also called starting values: the value of {m:y} and the value of {m:frac(dy, dx)} at {m:x=0}. You differentiate the general solution once, put {m:x=0} into both it and its derivative, and solve the two equations for {m:A} and {m:B}. At {m:x=0}, {m:e^0=1}, {m:cos 0=1} and {m:sin 0=0}, so the equations are short. The short form {m:y(0)} means the value of {m:y} at {m:x=0}, and {m:y'(0)} means the value of {m:frac(dy, dx)} at {m:x=0}.</p>
     <div class="key">
       <p><b>Key idea:</b> put {m:x=0} into {m:y} and into {m:frac(dy, dx)}. For two different real roots, {m:y(0)=A+B} and {m:y'(0)=m_1 A+m_2 B}. For a repeated root, {m:y(0)=A} and {m:y'(0)=B+m A}. For complex roots, {m:y(0)=A} and {m:y'(0)=p A+q B}. Solve for {m:A} and {m:B}, then write the <b>particular solution</b> with the numbers in.</p>
     </div>
-    <p>Here {m:y'(0)} means {m:frac(dy, dx)} at {m:x=0}. The repeated-root case needs the product rule: {m:frac(d, dx)((A+B x)e^(m x))=(B+m(A+B x))e^(m x)}. Forgetting it, and taking {m:y'(0)=B}, is the most common slip in this topic.</p>
+    <p>The repeated-root case needs the product rule: {m:frac(d, dx)((A+B x)e^(m x))=(B+m(A+B x))e^(m x)}. Forgetting it, and taking {m:y'(0)=B}, is the most common slip in this topic.</p>
     <div class="worked">
       <h3>Worked example: two different real roots</h3>
       <p>Solve {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=0} given that {m:y=3} and {m:frac(dy, dx)=5} when {m:x=0}.</p>
@@ -729,24 +733,24 @@
       <div class="solution"><p>{m:A} and {m:B} are two unknowns, so two equations are needed. The two starting values give them.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">For {m:y=(A+B x)e^(m x)}, which is {m:frac(dy, dx)} at {m:x=0}?</p>
+      <p class="qtext">For {m:y=(A+B x)e^(6x)}, which is {m:frac(dy, dx)} at {m:x=0}?</p>
       <ul class="options">
-        <li data-correct>{m:B+m A}</li>
-        <li data-why="That leaves out the second part of the product rule. The derivative of the exponential is m times itself, so the term m times A is there as well as B.">{m:B}</li>
-        <li data-why="The factor m belongs with A, which sits inside the bracket with the exponential. The derivative of the exponential gives m times the whole bracket, and at zero the bracket is A.">{m:m B+A}</li>
+        <li data-correct>{m:B+6A}</li>
+        <li data-why="That leaves out the second part of the product rule. The derivative of the exponential is 6 times itself, so the term 6 times A is there as well as B.">{m:B}</li>
+        <li data-why="The factor 6 belongs with A. The derivative of the exponential gives 6 times the whole bracket, and at zero the bracket is A, so 6 multiplies A and not B.">{m:6B+A}</li>
       </ul>
-      <ol class="ladder"><li>Use the product rule on {m:(A+B x)} and {m:e^(m x)}.</li><li>At {m:x=0} the bracket is {m:A}.</li></ol>
-      <div class="solution"><p>{m:frac(dy, dx)=B e^(m x)+m(A+B x)e^(m x)}, which is {m:B+m A} at {m:x=0}.</p></div>
+      <ol class="ladder"><li>Use the product rule on {m:(A+B x)} and {m:e^(6x)}.</li><li>At {m:x=0} the bracket is {m:A}.</li></ol>
+      <div class="solution"><p>{m:frac(dy, dx)=B e^(6x)+6(A+B x)e^(6x)}, which is {m:B+6A} at {m:x=0}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">For {m:y=e^(p x)(A cos q x+B sin q x)}, which is {m:frac(dy, dx)} at {m:x=0}?</p>
+      <p class="qtext">For {m:y=e^(-2x)(A cos 5x+B sin 5x)}, which is {m:frac(dy, dx)} at {m:x=0}?</p>
       <ul class="options">
-        <li data-correct>{m:p A+q B}</li>
-        <li data-why="That leaves out the derivative of the exponential, which adds p times the bracket. At zero the bracket is A, so there is a term p times A as well.">{m:q B}</li>
-        <li data-why="The constants are paired with the wrong numbers. The sine term carries B, and its derivative brings q times B. The cosine term carries A and the exponential brings p, so A goes with p.">{m:p B+q A}</li>
+        <li data-correct>{m:-2A+5B}</li>
+        <li data-why="That leaves out the derivative of the exponential, which adds minus 2 times the bracket. At zero the bracket is A, so there is a term minus 2 times A as well.">{m:5B}</li>
+        <li data-why="The constants are paired with the wrong numbers. The sine term carries B, and its derivative brings 5 times B. The exponential brings minus 2, which multiplies A at zero.">{m:-2B+5A}</li>
       </ul>
-      <ol class="ladder"><li>Use the product rule on {m:e^(p x)} and the bracket.</li><li>At {m:x=0}: {m:cos 0=1} and {m:sin 0=0}.</li></ol>
-      <div class="solution"><p>{m:frac(dy, dx)=p e^(p x)(A cos q x+B sin q x)+e^(p x)(-q A sin q x+q B cos q x)}, which is {m:p A+q B} at {m:x=0}.</p></div>
+      <ol class="ladder"><li>Use the product rule on {m:e^(-2x)} and the bracket.</li><li>At {m:x=0}: {m:cos 0=1} and {m:sin 0=0}.</li></ol>
+      <div class="solution"><p>By the product rule {m:frac(dy, dx)} is {m:-2e^(-2x)(A cos 5x+B sin 5x)} {m:+e^(-2x)(-5A sin 5x+5B cos 5x)}, which is {m:-2A+5B} at {m:x=0}.</p></div>
     </div>
   </div>
 </section>
@@ -757,8 +761,15 @@
     <p class="aim">Read from the roots whether a solution oscillates, grows or dies away, and how often it crosses the x-axis.</p>
     <p>The roots tell you what the graph does before you find {m:A} and {m:B}. The first question is whether it wiggles. Complex roots give a cosine and a sine, so the graph oscillates. Real roots give exponentials, which never oscillate.</p>
     <div class="key">
-      <p><b>Key idea:</b> <b>Two different real roots.</b> The graph does not oscillate and crosses the {m:x}-axis at most once. For large {m:x} the term with the larger root {term:dominant-term|dominates}. <b>A repeated root {m:m}.</b> The graph crosses the axis at most once, where {m:A+B x=0}. If {m:m<0}, the solution tends to 0 as {m:x} grows, because {m:e^(m x)} shrinks faster than {m:x} grows. <b>Complex roots {m:p plusminus q i}.</b> The graph oscillates with period {m:frac(2 pi, q)}, crossing the axis every {m:frac(pi, q)}. Its height is held between the curves {m:plusminus C e^(p x)}: shrinking if {m:p<0}, constant if {m:p=0}, growing if {m:p>0}.</p>
+      <p><b>Key idea:</b> <b>Two different real roots.</b> The graph does not oscillate and crosses the {m:x}-axis at most once. For large {m:x} the term with the larger root {term:dominant-term|dominates}. <b>A repeated root {m:m}.</b> The graph crosses the axis at most once, where {m:A+B x=0}. If {m:m<0}, the solution tends to 0 as {m:x} grows, because {m:e^(m x)} shrinks faster than {m:x} grows. <b>Complex roots {m:p plusminus q i}.</b> The graph oscillates with period {m:frac(2 pi, q)}, crossing the axis every {m:frac(pi, q)}. Its height is held between the curves {m:y=plusminus(abs(A)+abs(B))e^(p x)}: shrinking if {m:p<0}, constant if {m:p=0}, growing if {m:p>0}.</p>
     </div>
+    <p>The reasons, one at a time:</p>
+    <ul class="tick">
+      <li><b>The larger root dominates.</b> Compare two terms by dividing. For the roots 3 and {m:-2}, {m:frac(e^(3x), e^(-2x))=e^(5x)}, which grows without limit. So the first term becomes as many times larger than the second as you like.</li>
+      <li><b>The crossings are {m:frac(pi, q)} apart.</b> The exponential is never zero, so {m:y=0} when {m:A cos q x+B sin q x=0}. If {m:B} is not zero, that is {m:tan q x=-frac(A, B)}. The tangent repeats every {m:pi}, so {m:q x} goes up by {m:pi} from one crossing to the next, and {m:x} goes up by {m:frac(pi, q)}. If {m:B=0}, the crossings are the zeros of {m:cos q x}, which have the same spacing.</li>
+      <li><b>The height is held in.</b> A cosine and a sine lie between {m:-1} and 1, so {m:A cos q x+B sin q x} is never larger in size than {m:abs(A)+abs(B)}. Multiply by {m:e^(p x)} to get the two curves.</li>
+      <li><b>A repeated negative root.</b> That {m:e^(m x)} shrinks faster than {m:x} grows, for {m:m<0}, is a fact used here without proof.</li>
+    </ul>
     <p>If {m:a}, {m:b} and {m:c} are all positive, every solution tends to 0 as {m:x} grows. For real roots, their sum {m:-frac(b, a)} is negative and their product {m:frac(c, a)} is positive, so both are negative. For complex roots, {m:p=-frac(b, 2a)} is negative.</p>
     <div class="worked">
       <h3>Worked example: two real roots</h3>
@@ -766,7 +777,7 @@
       <ol class="steps">
         <li>The auxiliary equation {m:m^2+3m+2=(m+1)(m+2)=0} has the roots {m:-1} and {m:-2}.</li>
         <li>{m:y=A e^(-x)+B e^(-2x)}. Both roots are negative, so {m:y} tends to 0.</li>
-        <li>It crosses the axis only if {m:A e^(-x)+B e^(-2x)=0}, that is {m:e^(-x)=-frac(B, A)}. That has at most one solution, because {m:e^(-x)} takes each positive value once.</li>
+        <li>It crosses the axis only if {m:A e^(-x)+B e^(-2x)=0}, that is {m:e^x=-frac(B, A)}. That has at most one solution, because {m:e^x} takes each positive value once. For the dashed curve below, {m:-frac(B, A)=3}, so it crosses at {m:x=ln 3}.</li>
       </ol>
       <figure class="figure-lg">{fig:second-order-homogeneous-real-roots}<figcaption>Two solutions of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=0} that both start at {m:(0, 2)}. The solid curve is {m:y=4e^(-x)-2e^(-2x)}, which stays above the axis. The dashed curve is {m:y=-e^(-x)+3e^(-2x)}, which crosses the axis once, at {m:x=ln 3}.</figcaption></figure>
     </div>
@@ -820,7 +831,7 @@
       <h3>Now you finish it</h3>
       <p>Describe the solutions of {m:frac(d^2y, dx^2)-4 frac(dy, dx)+29y=0}.</p>
       <ol class="steps">
-        <li>The roots are {m:2 plusminus 5i}, so {m:p=2}. The height grows like {m:e^(k x)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>The roots are {m:2 plusminus 5i}. The height grows like {m:e^(n x)}, where {m:n=}<span class="blank" data-answers="2">___</span>.</li>
         <li>The period is {m:frac(2 pi, q)} where {m:q=}<span class="blank" data-answers="5">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:m=frac(4 plusminus sqrt(-100), 2)=2 plusminus 5i}. The height grows like {m:e^(2x)}, and the period is {m:frac(2 pi, 5)}.</p></details>
@@ -840,21 +851,21 @@
       </ul>
       <div class="solution"><p>{m:q=3}, so the period is {m:frac(2 pi, 3)=2.094}.</p></div>
     </div>
-    <div class="q" data-answers="0.785" data-mode="value">
-      <p class="qtext">A solution of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+17y=0} crosses the {m:x}-axis, and then crosses it again a little later. Find the gap in {m:x} between two successive crossings. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>The roots are {m:-1 plusminus 4i}.</li><li>Crossings are half a period apart.</li></ol>
+    <div class="q" data-answers="0.524" data-mode="value">
+      <p class="qtext">A solution of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+37y=0} crosses the {m:x}-axis, and then crosses it again a little later. Find the gap in {m:x} between two successive crossings. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The roots are {m:-1 plusminus 6i}.</li><li>Crossings are half a period apart.</li></ol>
       <ul class="wrong">
-        <li data-if="1.571">That is a whole period, {m:frac(2 pi, 4)=1.571}. A graph crosses the axis twice in each period, so successive crossings are {m:frac(pi, 4)=0.785} apart.</li>
+        <li data-if="1.047">That is a whole period, {m:frac(2 pi, 6)=1.047}. A graph crosses the axis twice in each period, so successive crossings are {m:frac(pi, 6)=0.524} apart.</li>
       </ul>
-      <div class="solution"><p>{m:q=4}. Successive crossings are {m:frac(pi, q)=frac(pi, 4)=0.785} apart.</p></div>
+      <div class="solution"><p>The discriminant is {m:4-148=-144}, so {m:q=frac(12, 2)=6}. Successive crossings are {m:frac(pi, q)=frac(pi, 6)=0.524} apart.</p></div>
     </div>
-    <div class="q" data-answers="0.208" data-mode="value">
-      <p class="qtext">The solutions of {m:4 frac(d^2y, dx^2)+4 frac(dy, dx)+17y=0} oscillate with a height that shrinks like {m:e^(p x)}. By what factor is the height multiplied over one period? Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>The roots are {m:-frac(1, 2) plusminus 2i}, so the period is {m:pi}.</li><li>The factor is {m:e^(p pi)}.</li></ol>
+    <div class="q" data-answers="0.456" data-mode="value">
+      <p class="qtext">The solutions of {m:4 frac(d^2y, dx^2)+4 frac(dy, dx)+65y=0} oscillate with a height that shrinks like {m:e^(p x)}. By what factor is the height multiplied over one period? Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>The roots are {m:-frac(1, 2) plusminus 4i}, so the period is {m:frac(2 pi, 4)=frac(pi, 2)}.</li><li>The factor is {m:e^(p x)} with {m:x} equal to one period.</li></ol>
       <ul class="wrong">
-        <li data-if="0.043">You used {m:p=-1}, which is {m:-frac(b, a)}, so {m:e^(-pi)=0.043}. The real part is {m:-frac(b, 2a)=-frac(1, 2)}, so the factor is {m:e^(-pi/2)=0.208}.</li>
+        <li data-if="0.208">You used {m:p=-1}, which is {m:-frac(b, a)}, so {m:e^(-pi/2)=0.208}. The real part is {m:-frac(b, 2a)=-frac(1, 2)}, so the factor is {m:e^(-pi/4)=0.456}.</li>
       </ul>
-      <div class="solution"><p>{m:p=-frac(1, 2)} and the period is {m:pi}. The factor is {m:e^(-pi/2)=0.208}.</p></div>
+      <div class="solution"><p>The discriminant is {m:16-1040=-1024}, and {m:sqrt(1024)=32}. So {m:p=-frac(4, 8)=-frac(1, 2)} and {m:q=frac(32, 8)=4}, and the period is {m:frac(pi, 2)}. The factor is {m:e^(-pi/4)=0.456}.</p></div>
     </div>
     <div class="q" data-answers="2/5" data-mode="value">
       <p class="qtext">The solution {m:y=(2-5x)e^(-3x)} crosses the {m:x}-axis once. Find the value of {m:x} there. Type it as a fraction, like <span class="typed">2/9</span>.</p>
@@ -874,13 +885,13 @@
       <div class="solution"><p>The discriminant {m:k^2-100} must be negative, so {m:k<10}. The largest whole number is 9.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The solutions of {m:frac(d^2y, dx^2)-6 frac(dy, dx)+34y=0} oscillate with a height that grows like {m:e^(k x)}. Find {m:k}. Type only the number.</p>
+      <p class="qtext">The solutions of {m:frac(d^2y, dx^2)-6 frac(dy, dx)+34y=0} oscillate with a height that grows like {m:e^(n x)}. Find {m:n}. Type only the number.</p>
       <ol class="ladder"><li>The height grows like {m:e^(p x)}, where {m:p} is the real part of the roots.</li><li>{m:p=-frac(b, 2a)}.</li></ol>
       <ul class="wrong">
         <li data-if="-3">The sign is wrong. {m:p=-frac(b, 2a)=-frac(-6, 2)=3}. A positive {m:p} means the height grows.</li>
         <li data-if="5">That is {m:q=5}, the imaginary part, which sets the period. The growth is set by the real part, {m:p=3}.</li>
       </ul>
-      <div class="solution"><p>{m:m=frac(6 plusminus sqrt(36-136), 2)=3 plusminus 5i}. So {m:k=3}.</p></div>
+      <div class="solution"><p>{m:m=frac(6 plusminus sqrt(36-136), 2)=3 plusminus 5i}. So {m:n=3}.</p></div>
     </div>
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">The auxiliary equation of {m:frac(d^2y, dx^2)+7 frac(dy, dx)+10y=0} has two roots. For large {m:x}, which of the two terms {m:e^(m x)} is larger? Type its root {m:m}.</p>
@@ -902,12 +913,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which equation has solutions that oscillate with a growing height?</p>
       <ul class="options">
-        <li data-correct>{m:frac(d^2y, dx^2)-2 frac(dy, dx)+5y=0}</li>
-        <li data-why="The roots are minus 1 plus or minus 2i. They have a negative real part, so the oscillation shrinks towards zero instead of growing.">{m:frac(d^2y, dx^2)+2 frac(dy, dx)+5y=0}</li>
-        <li data-why="The roots are plus or minus the square root of 5 times i, with zero real part. The oscillation continues at the same height and neither shrinks nor grows.">{m:frac(d^2y, dx^2)+5y=0}</li>
+        <li data-correct>{m:frac(d^2y, dx^2)-4 frac(dy, dx)+40y=0}</li>
+        <li data-why="The roots are minus 2 plus or minus 6i. They have a negative real part, so the oscillation shrinks towards zero instead of growing.">{m:frac(d^2y, dx^2)+4 frac(dy, dx)+40y=0}</li>
+        <li data-why="The roots are plus or minus the square root of 40 times i, with zero real part. The oscillation continues at the same height and neither shrinks nor grows.">{m:frac(d^2y, dx^2)+40y=0}</li>
       </ul>
       <ol class="ladder"><li>Growth needs a positive real part {m:p=-frac(b, 2a)}.</li><li>Oscillation needs a negative discriminant.</li></ol>
-      <div class="solution"><p>{m:m^2-2m+5=0} gives {m:m=1 plusminus 2i}, with {m:p=1>0}. The height grows like {m:e^x}.</p></div>
+      <div class="solution"><p>{m:m^2-4m+40=0} has the discriminant {m:16-160=-144}, so {m:m=2 plusminus 6i}, with {m:p=2>0}. The height grows like {m:e^(2x)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The auxiliary equation of an equation has the repeated root {m:m=-1}. For {m:x>0}, how many times can a solution {m:(A+B x)e^(-x)} cross the {m:x}-axis?</p>
@@ -937,19 +948,19 @@
     <h2>Check your knowledge: prove it</h2>
     <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that {m:y=e^(m x)} satisfies {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0} exactly when {m:a m^2+b m+c=0}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Differentiate {m:e^(m x)} twice.</li><li>Substitute, then take out the common factor.</li></ol>
+      <p class="qtext">[4 marks] Show that {m:y=A e^(2x)+B e^(-3x)} satisfies {m:frac(d^2y, dx^2)+frac(dy, dx)-6y=0} for all values of {m:A} and {m:B}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate twice. {m:A} and {m:B} are constants, so they stay as multipliers.</li><li>Substitute, then collect the terms with {m:e^(2x)} and the terms with {m:e^(-3x)}.</li></ol>
       <div class="solution">
-        <p>{m:frac(dy, dx)=m e^(m x)} and {m:frac(d^2y, dx^2)=m^2 e^(m x)}. Substituting, the left side is {m:a m^2 e^(m x)+b m e^(m x)+c e^(m x)=(a m^2+b m+c)e^(m x)}. The exponential is never zero, so the left side is zero for every {m:x} exactly when {m:a m^2+b m+c=0}.</p>
-        <ul class="markscheme"><li><b>M1</b> for the two derivatives</li><li><b>M1</b> for substituting into the equation</li><li><b>A1</b> for {m:(a m^2+b m+c)e^(m x)}</li><li><b>A1</b> for saying that {m:e^(m x)} is never zero, so the bracket must be zero</li></ul>
+        <p>{m:frac(dy, dx)=2A e^(2x)-3B e^(-3x)} and {m:frac(d^2y, dx^2)=4A e^(2x)+9B e^(-3x)}. Substituting, the terms with {m:e^(2x)} have the coefficient {m:4A+2A-6A=0}. The terms with {m:e^(-3x)} have the coefficient {m:9B-3B-6B=0}. So the left side is 0 for every {m:x}, whatever the values of {m:A} and {m:B}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=2A e^(2x)-3B e^(-3x)}</li><li><b>A1</b> for {m:frac(d^2y, dx^2)=4A e^(2x)+9B e^(-3x)}</li><li><b>M1</b> for substituting and collecting the two kinds of term</li><li><b>A1</b> for showing that both coefficients are zero for all {m:A} and {m:B}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] The auxiliary equation {m:a m^2+b m+c=0} has a repeated root {m:m=-frac(b, 2a)}, so {m:b^2=4a c}. Show that {m:y=x e^(m x)} satisfies {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Use the product rule twice.</li><li>Collect the terms with {m:x} and the terms without.</li></ol>
+      <p class="qtext">[4 marks] Show that {m:y=x e^(-2x)} satisfies {m:frac(d^2y, dx^2)+4 frac(dy, dx)+4y=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the product rule twice.</li><li>Take out the factor {m:e^(-2x)}. Collect the terms with {m:x} and the terms without.</li></ol>
       <div class="solution">
-        <p>{m:frac(dy, dx)=(1+m x)e^(m x)} and {m:frac(d^2y, dx^2)=(2m+m^2 x)e^(m x)}. So the left side is {m:e^(m x)} times {m:a(2m+m^2 x)+b(1+m x)+c x}, which is {m:e^(m x)} times {m:x(a m^2+b m+c)+(2a m+b)}. The first bracket is zero because {m:m} is a root, and the second is zero because {m:m=-frac(b, 2a)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=(1+m x)e^(m x)}</li><li><b>M1</b> for {m:frac(d^2y, dx^2)=(2m+m^2 x)e^(m x)}</li><li><b>M1</b> for substituting and collecting the terms in {m:x}</li><li><b>A1</b> for showing that both brackets are zero</li></ul>
+        <p>{m:frac(dy, dx)=e^(-2x)-2x e^(-2x)=(1-2x)e^(-2x)}. Then {m:frac(d^2y, dx^2)=-2e^(-2x)-2(1-2x)e^(-2x)=(-4+4x)e^(-2x)}. So the left side is {m:e^(-2x)} times {m:(-4+4x)+4(1-2x)+4x}. The numbers give {m:-4+4=0} and the terms in {m:x} give {m:4x-8x+4x=0}, so the left side is 0 for every {m:x}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the product rule, {m:frac(dy, dx)=(1-2x)e^(-2x)}</li><li><b>A1</b> for {m:frac(d^2y, dx^2)=(-4+4x)e^(-2x)}</li><li><b>M1</b> for substituting and taking out {m:e^(-2x)}</li><li><b>A1</b> for showing that the bracket is zero</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
@@ -1033,23 +1044,23 @@
       </ul>
       <div class="solution"><p>{m:(m-3)(m+4)=m^2+m-12}, so {m:c=-12} and {m:b=1}.</p></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">{m:y=(A+B x)e^(-3x)} is the general solution of {m:frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}. Find {m:b}. Type only the number.</p>
-      <ol class="ladder"><li>The repeated root is {m:-3}.</li><li>The quadratic is {m:(m+3)^2}.</li></ol>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">{m:y=(A+B x)e^(-9x)} is the general solution of {m:frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}. Find {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>The repeated root is {m:-9}.</li><li>The quadratic is {m:(m+9)^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="-6">The sign is wrong. The root is {m:-3}, so the quadratic is {m:(m+3)^2=m^2+6m+9}, and {m:b=6}.</li>
-        <li data-if="3">You gave the root with its sign changed, not the coefficient. {m:(m+3)^2=m^2+6m+9}, and the middle coefficient is {m:2*3=6}.</li>
+        <li data-if="9">You gave the root with its sign changed, 9, not the coefficient. {m:(m+9)^2=m^2+18m+81}, and the middle coefficient is {m:2*9=18}.</li>
+        <li data-if="-18">The sign is wrong. The root is {m:-9}, so the quadratic is {m:(m+9)^2=m^2+18m+81}, and {m:b} is 18, not {m:-18}.</li>
       </ul>
-      <div class="solution"><p>{m:(m+3)^2=m^2+6m+9}, so {m:b=6} and {m:c=9}.</p></div>
+      <div class="solution"><p>{m:(m+9)^2=m^2+18m+81}, so {m:b=18} and {m:c=81}.</p></div>
     </div>
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">{m:y=e^(-x)(A cos 2x+B sin 2x)} is the general solution of {m:frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}. Find {m:c}. Type only the number.</p>
-      <ol class="ladder"><li>The roots are {m:-1 plusminus 2i}.</li><li>{m:(m+1-2i)(m+1+2i)=(m+1)^2+4}.</li></ol>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">{m:y=e^(-4x)(A cos 2x+B sin 2x)} is the general solution of {m:frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}. Find {m:c}. Type only the number.</p>
+      <ol class="ladder"><li>The roots are {m:-4 plusminus 2i}.</li><li>{m:(m+4-2i)(m+4+2i)=(m+4)^2+4}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You took {m:q^2-p^2=4-1=3}. The product of the roots is {m:p^2+q^2=1+4=5}, because {m:(-1+2i)(-1-2i)=1+4}.</li>
-        <li data-if="4">You took {m:q^2} alone. The product of the roots is {m:p^2+q^2=1+4=5}, so the constant term is 5.</li>
+        <li data-if="4">You took {m:q^2=4} alone. The product of the roots is {m:p^2+q^2=16+4=20}, so the constant term is 20.</li>
+        <li data-if="12">You took {m:p^2-q^2=16-4=12}. The product of the roots is {m:p^2+q^2=16+4=20}, because {m:(-4+2i)(-4-2i)=16+4}.</li>
       </ul>
-      <div class="solution"><p>{m:(m+1)^2+4=m^2+2m+5}, so {m:c=5} and {m:b=2}.</p></div>
+      <div class="solution"><p>{m:(m+4)^2+4=m^2+8m+20}, so {m:c=20} and {m:b=8}.</p></div>
     </div>
     <div class="q" data-answers="25" data-mode="value">
       <p class="qtext">{m:y=A cos 5x+B sin 5x} is the general solution of {m:frac(d^2y, dx^2)+c y=0}. Find {m:c}. Type only the number.</p>
@@ -1087,14 +1098,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ana says:</b> {m:frac(d^2y, dx^2)+frac(dy, dx)-12y=0}, so {m:m^2+m-12=0}, so {m:m=-3} or {m:m=4}, and {m:y=A e^(-3x)+B e^(4x)}. What went wrong?</p>
+      <p class="qtext"><b>Ana says:</b> {m:frac(d^2y, dx^2)+frac(dy, dx)-30y=0}, so {m:m^2+m-30=0}, so {m:m=-5} or {m:m=6}, and {m:y=A e^(-5x)+B e^(6x)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>{m:m^2+m-12=(m+4)(m-3)}, so the roots are {m:-4} and {m:3}. Check {m:m=4}: {m:16+4-12=8}, which is not 0</li>
-        <li data-why="The auxiliary equation is right, since the coefficients keep their signs. The error is in solving it: the brackets were read with the wrong signs, so the roots are swapped in sign.">The auxiliary equation should be {m:m^2-m-12=0}</li>
-        <li data-why="The method of two exponentials is the right one when the discriminant is positive, and here it is 49. The difficulty is only with the values of the roots.">Two different real roots cannot give a solution of this form</li>
+        <li data-correct>{m:m^2+m-30=(m+6)(m-5)}, so the roots are {m:-6} and {m:5}. Check {m:m=6}: {m:36+6-30=12}, which is not 0</li>
+        <li data-why="The auxiliary equation is right, since the coefficients keep their signs. The error is in solving it: the roots were read from the brackets with the wrong signs.">The auxiliary equation should be {m:m^2-m-30=0}</li>
+        <li data-why="The method of two exponentials is the right one when the discriminant is positive, and here it is 121. The difficulty is only with the values of the roots.">Two different real roots cannot give a solution of this form</li>
       </ul>
-      <ol class="ladder"><li>Put {m:m=4} into {m:m^2+m-12}.</li><li>Is the result 0?</li></ol>
-      <div class="solution"><p>{m:(m+4)(m-3)=m^2+m-12}, so {m:m=-4} or {m:m=3}. The solution is {m:y=A e^(3x)+B e^(-4x)}.</p></div>
+      <ol class="ladder"><li>Put {m:m=6} into {m:m^2+m-30}.</li><li>Is the result 0?</li></ol>
+      <div class="solution"><p>{m:(m+6)(m-5)=m^2+m-30}, so {m:m=-6} or {m:m=5}. The solution is {m:y=A e^(5x)+B e^(-6x)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> {m:frac(d^2y, dx^2)+6 frac(dy, dx)+9y=0}, so {m:(m+3)^2=0}, so {m:m=-3}, and {m:y=A e^(-3x)}. What went wrong?</p>
@@ -1107,14 +1118,14 @@
       <div class="solution"><p>{m:y=A e^(-3x)} has one constant. The second solution is {m:x e^(-3x)}, so {m:y=(A+B x)e^(-3x)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cleo says:</b> {m:frac(d^2y, dx^2)+2 frac(dy, dx)+5y=0} has the roots {m:-1 plusminus 2i}, so {m:y=e^(2x)(A cos x+B sin x)}. What went wrong?</p>
+      <p class="qtext"><b>Cleo says:</b> {m:frac(d^2y, dx^2)+4 frac(dy, dx)+29y=0} has the roots {m:-2 plusminus 5i}, so {m:y=e^(5x)(A cos 2x+B sin 2x)}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The real part {m:-1} goes in the exponential and the imaginary part {m:2} goes in the angle: {m:y=e^(-x)(A cos 2x+B sin 2x)}</li>
-        <li data-why="The roots are right. The discriminant is 4 minus 20, which is minus 16, and the square root of that is 4i, which the formula halves to 2i. So the imaginary part is 2.">The roots should be {m:-1 plusminus i}</li>
-        <li data-why="An exponential factor is present whenever the real part of the roots is not zero, and here it is minus 1. It is missing only when the real part is zero.">There should be no exponential factor</li>
+        <li data-correct>The real part {m:-2} goes in the exponential and the imaginary part {m:5} goes in the angle: {m:y=e^(-2x)(A cos 5x+B sin 5x)}</li>
+        <li data-why="The roots are right. The discriminant is 16 minus 116, which is minus 100, and the square root of that is 10i, which the formula halves to 5i. So the imaginary part is 5.">The roots should be {m:-2 plusminus 10i}</li>
+        <li data-why="An exponential factor is present whenever the real part of the roots is not zero, and here it is minus 2. It is missing only when the real part is zero.">There should be no exponential factor</li>
       </ul>
       <ol class="ladder"><li>The roots are {m:p plusminus q i}.</li><li>Which of {m:p} and {m:q} goes with the exponential?</li></ol>
-      <div class="solution"><p>{m:p=-1} and {m:q=2}, so {m:y=e^(-x)(A cos 2x+B sin 2x)}.</p></div>
+      <div class="solution"><p>{m:p=-2} and {m:q=5}, so {m:y=e^(-2x)(A cos 5x+B sin 5x)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> {m:y=(A+B x)e^(-x)} with {m:y=2} and {m:frac(dy, dx)=5} when {m:x=0}. So {m:A=2} and {m:B=5}. What went wrong?</p>
@@ -1127,14 +1138,14 @@
       <div class="solution"><p>{m:frac(dy, dx)=(B-(A+B x))e^(-x)}, so {m:y'(0)=B-A=5} and {m:B=7}. Check: {m:y=(2+7x)e^(-x)} has {m:y'(0)=7-2=5}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> {m:frac(d^2y, dx^2)+4y=0} has the auxiliary equation {m:m^2+4=0}, which has no real roots, so there is no solution. What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> {m:frac(d^2y, dx^2)+100y=0} has the auxiliary equation {m:m^2+100=0}, which has no real roots, so there is no solution. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The roots are complex, {m:m=plusminus 2i}, and they give the real solution {m:y=A cos 2x+B sin 2x}</li>
+        <li data-correct>The roots are complex, {m:m=plusminus 10i}, and they give the real solution {m:y=A cos 10x+B sin 10x}</li>
         <li data-why="The equation has solutions for every choice of real coefficients. A lack of real roots only changes the form of the answer, which then has a cosine and a sine.">There is no solution, but the equation can be changed to give one</li>
-        <li data-why="The exponential form does not work with a plus sign here, since the roots are not real. The solution comes from the complex roots and is written with a cosine and a sine.">The solution is {m:y=A e^(2x)+B e^(-2x)}</li>
+        <li data-why="The exponential form does not work with a plus sign here, since the roots are not real. The solution comes from the complex roots and is written with a cosine and a sine.">The solution is {m:y=A e^(10x)+B e^(-10x)}</li>
       </ul>
-      <ol class="ladder"><li>Solve {m:m^2=-4} using {m:i}.</li><li>Complex roots give a cosine and a sine.</li></ol>
-      <div class="solution"><p>{m:m^2=-4} gives {m:m=plusminus 2i}, with {m:p=0} and {m:q=2}. Check: {m:y=cos 2x} has {m:frac(d^2y, dx^2)=-4cos 2x}, so {m:frac(d^2y, dx^2)+4y=0}.</p></div>
+      <ol class="ladder"><li>Solve {m:m^2=-100} using {m:i}.</li><li>Complex roots give a cosine and a sine.</li></ol>
+      <div class="solution"><p>{m:m^2=-100} gives {m:m=plusminus 10i}, with {m:p=0} and {m:q=10}. Check: {m:y=cos 10x} has {m:frac(d^2y, dx^2)=-100cos 10x}, so {m:frac(d^2y, dx^2)+100y=0}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Faye says:</b> {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=0} has the roots 1 and 2, so {m:A e^x+B e^(2x)=(A+B)e^(3x)}. What went wrong?</p>
@@ -1203,13 +1214,13 @@
       </ul>
       <div class="solution"><p>{m:A+B=0} and {m:-A-5B=4} give {m:A=1}, {m:B=-1}. {m:frac(dy, dx)=-e^(-x)+5e^(-5x)=0} gives {m:e^(4x)=5}, so {m:x=frac(ln 5, 4)=0.402}.</p></div>
     </div>
-    <div class="q" data-answers="1/3" data-mode="value">
-      <p class="qtext">{m:frac(d^2y, dx^2)-6 frac(dy, dx)+9y=0}, with {m:y=1} and {m:frac(dy, dx)=0} when {m:x=0}. Find the value of {m:x} where the solution is 0. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>The repeated root is 3, so {m:y=(A+B x)e^(3x)}.</li><li>{m:A=1} and {m:B+3A=0}.</li></ol>
+    <div class="q" data-answers="4/7" data-mode="value">
+      <p class="qtext">{m:16 frac(d^2y, dx^2)-8 frac(dy, dx)+y=0}, with {m:y=4} and {m:frac(dy, dx)=-6} when {m:x=0}. Find the value of {m:x} where the solution is 0. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The auxiliary equation is {m:16m^2-8m+1=(4m-1)^2=0}, so {m:y=(A+B x)e^(x/4)}.</li><li>{m:A=4} and {m:y'(0)=B+frac(A, 4)=-6}.</li></ol>
       <ul class="wrong">
-        <li data-if="-1/3">You used {m:B=+3}, which comes from {m:B-3A=0}. The product rule gives {m:y'(0)=B+3A=0}, so {m:B=-3} and {m:y=(1-3x)e^(3x)}, which is 0 at {m:x=frac(1, 3)}.</li>
+        <li data-if="4/5">You used {m:B=-5}, which comes from {m:B-1=-6}, and that gives {m:x=frac(4, 5)}. The product rule gives {m:y'(0)=B+frac(A, 4)=B+1}, so {m:B=-7} and the solution is 0 at {m:x=frac(4, 7)}.</li>
       </ul>
-      <div class="solution"><p>{m:B=-3A=-3}, so {m:y=(1-3x)e^(3x)}. It is 0 when {m:1-3x=0}, that is {m:x=frac(1, 3)}.</p></div>
+      <div class="solution"><p>The repeated root is {m:frac(1, 4)}, so {m:y=(A+B x)e^(x/4)} and {m:A=4}. Then {m:B+1=-6}, so {m:B=-7} and {m:y=(4-7x)e^(x/4)}. It is 0 when {m:4-7x=0}, that is {m:x=frac(4, 7)}.</p></div>
     </div>
     <div class="q" data-answers="2e^(-x)cos(x);2cos(x)e^(-x);e^(-x)2cos(x);e^(-x)cos(x)2" data-mode="exact">
       <p class="qtext">{m:frac(d^2y, dx^2)+2 frac(dy, dx)+2y=0}, with {m:y=2} and {m:frac(dy, dx)=-2} when {m:x=0}. Find {m:y}. Type it like <span class="typed">3e^(2x)sin(5x)</span>.</p>
@@ -1219,24 +1230,24 @@
       </ul>
       <div class="solution"><p>{m:A=2} and {m:B-2=-2}, so {m:B=0}. So {m:y=2e^(-x)cos x}.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">{m:frac(d^2y, dx^2)+k frac(dy, dx)+4y=0}, with {m:k>0}, has a repeated root. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The discriminant is {m:k^2-16}.</li><li>It is zero.</li></ol>
+    <div class="q" data-answers="22" data-mode="value">
+      <p class="qtext">{m:frac(d^2y, dx^2)+k frac(dy, dx)+121y=0}, with {m:k>0}, has a repeated root. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The discriminant is {m:k^2-484}.</li><li>It is zero.</li></ol>
       <ul class="wrong">
-        <li data-if="16">You stopped at {m:k^2=16}. Take the square root: {m:k=4}, since {m:k>0}.</li>
-        <li data-if="2">The root of the auxiliary equation is {m:-frac(k, 2)=-2}. That is the root, not {m:k}. The condition {m:k^2=16} gives {m:k=4}.</li>
+        <li data-if="11">You took {m:k=sqrt(121)=11}. The discriminant is {m:k^2-4*121}, so {m:k^2=484} and {m:k=22}. The root of the auxiliary equation is {m:-frac(k, 2)=-11}.</li>
+        <li data-if="484">You stopped at {m:k^2=484}. Take the square root: {m:k=22}, since {m:k>0}.</li>
       </ul>
-      <div class="solution"><p>{m:k^2-4*1*4=0} gives {m:k^2=16}, so {m:k=4}. The root is {m:-2}.</p></div>
+      <div class="solution"><p>{m:k^2-4*1*121=0} gives {m:k^2=484}, so {m:k=22}. The root is {m:-11}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which equation has the general solution {m:y=A cos 3x+B sin 3x}?</p>
+      <p class="qtext">Which equation has the general solution {m:y=A cos 8x+B sin 8x}?</p>
       <ul class="options">
-        <li data-correct>{m:frac(d^2y, dx^2)+9y=0}</li>
-        <li data-why="The auxiliary equation m squared minus 9 equals zero has the roots 3 and minus 3, which give two exponentials and not a cosine and a sine.">{m:frac(d^2y, dx^2)-9y=0}</li>
-        <li data-why="The auxiliary equation m squared plus 3 equals zero has the roots plus and minus i times root 3. The angle would be the square root of 3 times x, not 3x.">{m:frac(d^2y, dx^2)+3y=0}</li>
+        <li data-correct>{m:frac(d^2y, dx^2)+64y=0}</li>
+        <li data-why="The auxiliary equation m squared minus 64 equals zero has the roots 8 and minus 8, which give two exponentials and not a cosine and a sine.">{m:frac(d^2y, dx^2)-64y=0}</li>
+        <li data-why="The auxiliary equation m squared plus 8 equals zero has the roots plus and minus i times root 8. The angle would be the square root of 8 times x, not 8x.">{m:frac(d^2y, dx^2)+8y=0}</li>
       </ul>
-      <ol class="ladder"><li>The roots are {m:plusminus 3i}.</li><li>{m:(m-3i)(m+3i)=m^2+9}.</li></ol>
-      <div class="solution"><p>The roots {m:plusminus 3i} give {m:m^2+9=0}, which is {m:frac(d^2y, dx^2)+9y=0}.</p></div>
+      <ol class="ladder"><li>The roots are {m:plusminus 8i}.</li><li>{m:(m-8i)(m+8i)=m^2+64}.</li></ol>
+      <div class="solution"><p>The roots {m:plusminus 8i} give {m:m^2+64=0}, which is {m:frac(d^2y, dx^2)+64y=0}.</p></div>
     </div>
   </div>
 </section>
@@ -1258,13 +1269,13 @@
       </div>
     </div>
     <div class="q" data-answers="1/2" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] The general solution is {m:y=A e^(5x)+B e^(-3x)}. Given that {m:y=4} and {m:frac(dy, dx)=-8} when {m:x=0}, find {m:A}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>{m:A+B=4} and {m:y'(0)=5A-3B}.</li><li>Eliminate {m:B}.</li></ol>
+      <p class="qtext"><b>(b)</b> [3 marks] Use your roots from part (a) to write the general solution. Given that {m:y=4} and {m:frac(dy, dx)=-8} when {m:x=0}, find the constant that multiplies the exponential that grows as {m:x} increases. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The larger root gives the growing exponential. Call its constant {m:A} and the other {m:B}.</li><li>{m:A+B=4} and {m:y'(0)=5A-3B}.</li><li>Eliminate {m:B}.</li></ol>
       <ul class="wrong">
         <li data-if="7/2">You paired the factors the wrong way round, with {m:-3} on {m:A} and 5 on {m:B}, which gives {m:A=frac(7, 2)}. The term {m:A e^(5x)} has the 5, so {m:5A-3B=-8}. With {m:B=4-A}, {m:8A=4} and {m:A=frac(1, 2)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:A+B=4} and {m:5A-3B=-8}. Then {m:5A-3(4-A)=-8}, so {m:8A=4} and {m:A=frac(1, 2)}. So {m:B=frac(7, 2)}.</p>
+        <p>The general solution is {m:y=A e^(5x)+B e^(-3x)}, and {m:e^(5x)} is the one that grows. {m:A+B=4} and {m:5A-3B=-8}. Then {m:5A-3(4-A)=-8}, so {m:8A=4} and {m:A=frac(1, 2)}. So {m:B=frac(7, 2)}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:A+B=4}</li><li><b>M1</b> for {m:5A-3B=-8}</li><li><b>A1</b> for {m:A=frac(1, 2)}</li></ul>
       </div>
     </div>
@@ -1300,25 +1311,25 @@
       </div>
     </div>
     <div class="q" data-answers="4/3" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] The general solution is {m:y=(A+B x)e^(x/3)}. Given that {m:y=2} and {m:frac(dy, dx)=2} when {m:x=0}, find {m:B}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <p class="qtext"><b>(b)</b> [3 marks] Use your root from part (a) to write the general solution in the form {m:y=(A+B x)e^(m x)}. Given that {m:y=2} and {m:frac(dy, dx)=2} when {m:x=0}, find {m:B}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>{m:A=2}.</li><li>{m:y'(0)=B+frac(A, 3)}.</li></ol>
       <ul class="wrong">
         <li data-if="2">You took {m:B=y'(0)=2}. The product rule gives {m:y'(0)=B+frac(1, 3)A=B+frac(2, 3)}, so {m:B=frac(4, 3)}.</li>
         <li data-if="8/3">The sign of the {m:frac(A, 3)} term is wrong: {m:B-frac(2, 3)=2} gives {m:B=frac(8, 3)}. The derivative of {m:e^(x/3)} is {m:frac(1, 3)e^(x/3)}, so {m:y'(0)=B+frac(2, 3)=2} and {m:B=frac(4, 3)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:A=2}. {m:frac(dy, dx)=(B+frac(1, 3)(A+B x))e^(x/3)}, so {m:y'(0)=B+frac(2, 3)=2} and {m:B=frac(4, 3)}.</p>
+        <p>The general solution is {m:y=(A+B x)e^(x/3)}, and {m:A=2}. {m:frac(dy, dx)=(B+frac(1, 3)(A+B x))e^(x/3)}, so {m:y'(0)=B+frac(2, 3)=2} and {m:B=frac(4, 3)}.</p>
         <ul class="markscheme"><li><b>B1</b> for {m:A=2}</li><li><b>M1</b> for {m:y'(0)=B+frac(1, 3)A}</li><li><b>A1</b> for {m:B=frac(4, 3)}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="-3/2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] The solution is {m:y=(2+frac(4, 3)x)e^(x/3)}. Find the value of {m:x} where it crosses the {m:x}-axis. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <p class="qtext"><b>(c)</b> [2 marks] Find the value of {m:x} where your solution from part (b) crosses the {m:x}-axis. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>The exponential is never zero.</li><li>Solve {m:2+frac(4, 3)x=0}.</li></ol>
       <ul class="wrong">
         <li data-if="3/2">The sign is wrong. {m:frac(4, 3)x=-2}, so {m:x=-2*frac(3, 4)=-frac(3, 2)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:2+frac(4, 3)x=0} gives {m:x=-frac(3, 2)}.</p>
+        <p>The solution is {m:y=(2+frac(4, 3)x)e^(x/3)}. {m:2+frac(4, 3)x=0} gives {m:x=-frac(3, 2)}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:2+frac(4, 3)x=0}</li><li><b>A1</b> for {m:x=-frac(3, 2)}</li></ul>
       </div>
     </div>
@@ -1386,7 +1397,7 @@
       </div>
     </div>
     <div class="q" data-answers="(3+8x)e^(-4x);e^(-4x)(3+8x);(8x+3)e^(-4x);e^(-4x)(8x+3)" data-mode="exact" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] With {m:k=8}, {m:y=3} and {m:frac(dy, dx)=-4} when {m:x=0}. Find {m:y}. Type it like <span class="typed">(2+5x)e^(-3x)</span>.</p>
+      <p class="qtext"><b>(b)</b> [3 marks] Use your value of {m:k} from part (a). Given that {m:y=3} and {m:frac(dy, dx)=-4} when {m:x=0}, find {m:y}. Type it like <span class="typed">(2+5x)e^(-3x)</span>.</p>
       <ol class="ladder"><li>The repeated root is {m:m=-4}, so {m:y=(A+B x)e^(-4x)}.</li><li>{m:A=3}, and {m:y'(0)=B-4A=-4}.</li></ol>
       <ul class="wrong">
         <li data-if="(3-4x)e^(-4x);e^(-4x)(3-4x)">You took {m:B=y'(0)=-4}. The product rule gives {m:y'(0)=B-4A=B-12=-4}, so {m:B=8}.</li>
@@ -1409,11 +1420,11 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Show that {m:y} is decreasing for every {m:x>=0}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Differentiate {m:(3+8x)e^(-4x)} with the product rule.</li><li>Is the result negative for {m:x>=0}?</li></ol>
+      <p class="qtext"><b>(d)</b> [3 marks] Show that the graph of {m:y} has exactly one stationary point, at {m:x=-frac(1, 8)}, and that {m:y=2sqrt(e)} there. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Differentiate your solution from part (b) with the product rule.</li><li>The exponential is never zero, so the bracket must be zero.</li></ol>
       <div class="solution">
-        <p>{m:frac(dy, dx)=8e^(-4x)-4(3+8x)e^(-4x)=(-4-32x)e^(-4x)}. For {m:x>=0} the bracket is at most {m:-4} and the exponential is positive, so {m:frac(dy, dx)} is negative.</p>
-        <ul class="markscheme"><li><b>M1</b> for the product rule</li><li><b>A1</b> for {m:frac(dy, dx)=(-4-32x)e^(-4x)}</li><li><b>A1</b> for saying that it is negative for every {m:x>=0}</li></ul>
+        <p>{m:frac(dy, dx)=8e^(-4x)-4(3+8x)e^(-4x)=(-4-32x)e^(-4x)}. The exponential is never zero, so {m:frac(dy, dx)=0} only when {m:-4-32x=0}, that is {m:x=-frac(1, 8)}. There {m:y=(3-1)e^(1/2)=2sqrt(e)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dy, dx)=(-4-32x)e^(-4x)} by the product rule</li><li><b>A1</b> for saying that {m:e^(-4x)} is never zero, so {m:x=-frac(1, 8)} is the only stationary point</li><li><b>A1</b> for {m:y=2sqrt(e)}</li></ul>
       </div>
     </div>
   </div>
@@ -1424,9 +1435,9 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why the equation becomes a quadratic.</b> The derivative of {m:e^(m x)} is {m:m} times itself, so each derivative multiplies by another {m:m}. The equation is a sum of terms that all have {m:e^(m x)} in them, and dividing it out leaves a polynomial in {m:m}.</li>
-      <li><b>Why two constants.</b> A second-order equation is a second integration undone, and each integration brings one constant. The quadratic has two roots, and each gives a solution to multiply by a constant.</li>
+      <li><b>Why two constants.</b> In a second-order equation {m:y} has been differentiated twice, and each integration back brings one constant. The quadratic has two roots, and each gives a solution to multiply by a constant.</li>
       <li><b>Why the factor {m:x} for a repeated root.</b> One root gives only one exponential, so a second solution is needed. The product {m:x e^(m x)} works because the derivative of {m:e^(m x)} brings down {m:m} once and {m:x} brings down a 1, and the leftover term {m:2a m+b} is zero for the repeated root {m:-frac(b, 2a)}.</li>
-      <li><b>Why complex roots give cosines and sines.</b> Euler&rsquo;s formula says {m:e^(i theta)=cos theta+i sin theta}, so a complex exponential is a cosine and a sine in disguise. The equation has real coefficients, so the real and imaginary parts are solutions on their own.</li>
+      <li><b>Why complex roots give cosines and sines.</b> Euler&rsquo;s formula says {m:e^(i theta)=cos theta+i sin theta}, so a complex exponential is a cosine and a sine in disguise. Put a complex solution into an equation with real coefficients and the result is 0, so its real part and its imaginary part are each 0. That is why the real and imaginary parts of the solution are solutions on their own.</li>
       <li><b>Why the real part sets the size and the imaginary part sets the wiggle.</b> In {m:e^((p+q i)x)=e^(p x)e^(i q x)}, the first factor grows or shrinks and the second turns round a circle at a steady rate {m:q}.</li>
       <li><b>Why a sum of solutions is a solution.</b> The equation is linear: differentiating, and multiplying by numbers, are both unchanged by adding. So a combination of two solutions satisfies the equation too.</li>
     </ul>

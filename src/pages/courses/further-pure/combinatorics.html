@@ -16,10 +16,10 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Counting</span></nav>
     {roadmap}
     {prereqs}
-    <div class="key"><p>This page builds on the A-level topic <a href="../a-level/binomial-positive.html">Binomial expansion: positive integer powers</a>. You need factorials, such as {m:4! =24}, and the number of ways to choose {m:r} items from {m:n}, written {m:nCr(n, r)} and worked out as {m:frac(n!, r!*(n-r)!)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on the A-level topic <a href="../a-level/binomial-positive.html">Binomial expansion: positive integer powers</a>. You need factorials, such as {m:4! =24}, and the number of ways to choose {m:r} items from {m:n}, written {m:nCr(n, r)} and worked out as {m:frac(n!, r!(n-r)!)}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-arranging-things-in-a-line">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Counting is part of the Further Maths pure options of some boards, and of the discrete and decision options of others. Boards differ over how far they go (identical objects and overlapping groups are not on every specification), so check your own specification for what is needed.</p>
-    <p><b>Names.</b> {m:n} is the number of different items, {m:r} is the number you pick or place, {m:s} is the number of identical items to share out and {m:k} is the number of people or boxes that share them. A factorial {m:n!} is the product of all the whole numbers from {m:n} down to 1. In lesson 4, {m:P}, {m:Q} and {m:T} are sets, and {m:abs(P)} means the number of elements in {m:P}.</p>
+    <p><b>Which exam boards need this?</b> Counting is in Edexcel&rsquo;s Further Pure 2. It is also in some options outside pure maths: OCR A has it in Discrete Mathematics, which includes the rule for three groups, and uses it in Statistics. The round tables in lesson 3, the rule for three groups in lesson 4 and sharing identical objects in lesson 5 go further than Edexcel&rsquo;s list. Check your own specification.</p>
+    <p><b>Names.</b> {m:n} is the number of items, {m:r} is the number you pick or place, {m:s} is the number of identical items to share out and {m:k} is the number of people or boxes that share them. A factorial {m:n!} is the product of all the whole numbers from {m:n} down to 1. A <b>set</b> is a collection of different things, and each thing in it is an <b>element</b>. In lesson 4, {m:P}, {m:Q} and {m:T} are sets, and {m:abs(P)} means the number of elements in {m:P}.</p>
     <p><b>Calculator or by hand?</b> Every answer is a whole number or a fraction. The numbers get large, so use the factorial and {m:nCr} keys to check your arithmetic, but write the product that you are using, so that the method is visible.</p></div>
   </div>
 </section>
@@ -30,7 +30,7 @@
     <div class="key" id="how-to-type">
       <p><b>How to type the answers on this page.</b></p>
       <ul>
-        <li>Type a whole number like <span class="typed">120</span>, with no commas, or a fraction like <span class="typed">3/28</span>.</li>
+        <li>Type a whole number like <span class="typed">385</span>, with no commas, or a fraction like <span class="typed">5/12</span>.</li>
         <li>Questions where you choose between statements are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
         <li>Every count on this page is a whole number of ways, so no rounding is ever needed.</li>
       </ul>
@@ -102,6 +102,7 @@
         <li>Gold can go to any of 8 runners, silver to any of the other 7, and bronze to any of the other 6.</li>
         <li>{m:8*7*6=336}. This is {m:frac(8!, 5!)}, because {m:frac(8!, 5!)=frac(8*7*6*5!, 5!)=336}.</li>
       </ol>
+      <p>A choice in which the order matters, like this one, is called a <b>permutation</b>. The nPr key on your calculator counts permutations: with 8 and 3 it gives 336.</p>
     </div>
     <div class="worked">
       <h3>Worked example: repeats allowed, and repeats not allowed</h3>
@@ -214,9 +215,9 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Choosing a group</h2>
-    <p>When you pick a team, the order you pick in does not matter: the same four people are the same team. So choosing is arranging with the order thrown away. Each group of {m:r} items can be put in order in {m:r!} ways, and arranging counts every group that many times, so divide by {m:r!}. Selections are built from smaller selections by multiplying (this <em>and</em> that) and adding (this <em>or</em> that).</p>
+    <p>When you pick a team, the order you pick in does not matter: the same four people are the same team. A choice in which the order does not matter is called a <b>combination</b>. So choosing is arranging with the order thrown away. Each group of {m:r} items can be put in order in {m:r!} ways, and arranging counts every group that many times, so divide by {m:r!}. Selections are built from smaller selections by multiplying (this <em>and</em> that) and adding (this <em>or</em> that).</p>
     <div class="key">
-      <p><b>Key idea:</b> the number of ways to choose {m:r} items from {m:n} different items, when the order does not matter, is {m:nCr(n, r)=frac(n!, r!*(n-r)!)}. Choosing {m:r} to take is the same as choosing {m:n-r} to leave behind, so {m:nCr(n, r)=nCr(n, n-r)}. When a choice has several parts, multiply the counts for the parts. For &ldquo;at least one&rdquo;, count all the selections and {term:counting-the-complement|subtract the selections that have none}.</p>
+      <p><b>Key idea:</b> the number of ways to choose {m:r} items from {m:n} different items, when the order does not matter, is {m:nCr(n, r)=frac(n!, r!(n-r)!)}. Choosing {m:r} to take is the same as choosing {m:n-r} to leave behind, so {m:nCr(n, r)=nCr(n, n-r)}. When a choice has several parts, multiply the counts for the parts. When it splits into cases that cannot happen together, add the counts for the cases. For &ldquo;at least one&rdquo;, count all the selections and {term:counting-the-complement|subtract the selections that have none}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a committee</h3>
@@ -244,6 +245,16 @@
       </ol>
     </div>
     <div class="worked">
+      <h3>Worked example: adding separate cases</h3>
+      <p>A committee of 4 is chosen from 8 men and 5 women, with more women than men. How many committees are there?</p>
+      <ol class="steps">
+        <li>More women than men means 3 women and 1 man, or 4 women.</li>
+        <li>3 women and 1 man: {m:nCr(5, 3)*nCr(8, 1)=10*8=80}.</li>
+        <li>4 women: {m:nCr(5, 4)=5}.</li>
+        <li>No committee is in both cases, so nothing is counted twice, and you can add: {m:80+5=85}.</li>
+      </ol>
+    </div>
+    <div class="worked">
       <h3>Worked example: a person who must be in, or out</h3>
       <p>A team of 5 is chosen from 9 people, who include Jo. How many teams (a) include Jo, and (b) do not include Jo?</p>
       <ol class="steps">
@@ -256,7 +267,7 @@
       <h3>Worked example: a selection of any size</h3>
       <p>A pizza can have any of 6 toppings, in any number, including none. (a) How many different pizzas are there? (b) How many have at least 2 toppings?</p>
       <ol class="steps">
-        <li>(a) Each topping is either on or off, 2 choices each time: {m:2*2*2*2*2*2=64}.</li>
+        <li>(a) Each topping is either on or off, 2 choices each time: {m:2*2*2*2*2*2=64}. Each pizza is a <b>subset</b> of the 6 toppings, which means a set made from some, all or none of them. So a set of 6 things has 64 subsets.</li>
         <li>(b) Remove the pizzas with no topping, {m:nCr(6, 0)=1}, and with one topping, {m:nCr(6, 1)=6}: {m:64-1-6=57}.</li>
       </ol>
     </div>
@@ -275,14 +286,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: choosing a group</h2>
-    <div class="q" data-answers="126" data-mode="value">
-      <p class="qtext">A panel of 4 is chosen from 9 people. How many panels are there? Type only the number.</p>
-      <ol class="ladder"><li>The order of the panel does not matter.</li><li>{m:nCr(9, 4)=frac(9*8*7*6, 4*3*2*1)}.</li></ol>
+    <div class="q" data-answers="1716" data-mode="value">
+      <p class="qtext">A panel of 6 is chosen from 13 people. How many panels are there? Type only the number.</p>
+      <ol class="ladder"><li>Does the order of the panel matter?</li><li>Work out {m:nCr(13, 6)=frac(13*12*11*10*9*8, 6!)}.</li></ol>
       <ul class="wrong">
-        <li data-if="3024">You counted the panels in order: {m:9*8*7*6=3024}. Divide by {m:4! =24} because the order does not matter, to get {m:126}.</li>
-        <li data-if="6561">You allowed the same person to be picked more than once: {m:9^4=6561}. Each person can be picked once, and the order does not matter, so {m:nCr(9, 4)=frac(3024, 24)=126}.</li>
+        <li data-if="1235520">You counted the panels in order: {m:13*12*11*10*9*8=1235520}. Divide by {m:6! =720} because the order does not matter, to get {m:1716}.</li>
+        <li data-if="4826809">You allowed the same person to be picked more than once: {m:13^6=4826809}. Each person can be picked once, and the order does not matter, so {m:nCr(13, 6)=1716}.</li>
       </ul>
-      <div class="solution"><p>{m:nCr(9, 4)=frac(3024, 24)=126}.</p></div>
+      <div class="solution"><p>{m:nCr(13, 6)=frac(1235520, 720)=1716}.</p></div>
     </div>
     <div class="q" data-answers="364" data-mode="value">
       <p class="qtext">Three prizes of the same kind are given to 3 of 14 entrants. In how many ways can the three winners be chosen? Type only the number.</p>
@@ -353,9 +364,9 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Arrangements with conditions</h2>
-    <p>Most counting questions add a rule: two people must sit together, two must be apart, one must be at the end, or the seats are round a table. There is a standard move for each. To keep items together, <em>glue</em> them into one block, arrange the blocks, then arrange inside the block. To keep items apart, count every arrangement and subtract the ones with them together, or place the other items first and put the awkward items in the gaps. For a {term:circular-arrangement|circle}, there is no first seat, so fix one person.</p>
+    <p>Most counting questions add a rule: two people must sit together, two must be apart, one must be at the end, or the seats are round a table. There is a standard move for each. To keep items together, <em>glue</em> them into one block, arrange the blocks, then arrange inside the block. To keep items apart, count every arrangement and subtract the ones with them together, or place the other items first and put the awkward items in the gaps. For a {term:circular-arrangement|circle}, there is no first seat, so fix one person. For example, with 4 people at a round table, fix one of them. The other 3 can fill the seats going round in {m:3! =6} ways.</p>
     <div class="key">
-      <p><b>Key idea:</b> items that must be together are one block, and the block can be arranged inside itself. Items that must not be together: all arrangements minus the arrangements with them together. {m:n} different people round a table can sit in {m:(n-1)!} ways, because turning everyone round one seat does not change who sits next to whom. A mirror image of a seating counts as a different seating. When there is a rule about one place, fill that place first.</p>
+      <p><b>Key idea:</b> items that must be together are one block, and the block can be arranged inside itself. Items that must not be together: all arrangements minus the arrangements with them together. {m:n} different people round a table can sit in {m:(n-1)!} ways, because turning everyone round one seat does not change the order of the people going round. A mirror image of a seating counts as a different seating: the order going round is reversed. When there is a rule about one place, fill that place first.</p>
     </div>
     <div class="worked">
       <h3>Worked example: two people together</h3>
@@ -458,22 +469,22 @@
       </ul>
       <div class="solution"><p>{m:6! *3! =720*6=4320}.</p></div>
     </div>
-    <div class="q" data-answers="72" data-mode="value">
-      <p class="qtext">Six people sit at a round table. Two particular people must not sit next to each other. How many seatings are there? A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating. Type only the number.</p>
-      <ol class="ladder"><li>All the seatings of 6 people round the table.</li><li>With the two together, they form a block that can be turned either way.</li></ol>
+    <div class="q" data-answers="282240" data-mode="value">
+      <p class="qtext">Ten people sit at a round table. Two particular people must not sit next to each other. How many seatings are there? A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating. Type only the number.</p>
+      <ol class="ladder"><li>Count all the seatings of 10 people round the table.</li><li>Take away the seatings with the two together. They form a block that can be turned either way.</li></ol>
       <ul class="wrong">
-        <li data-if="48">You gave the seatings with the two next to each other. Subtract them from the total of 120: {m:120-48=72}.</li>
+        <li data-if="80640">You gave the seatings with the two next to each other. Subtract them from the total of 362880: {m:362880-80640=282240}.</li>
       </ul>
-      <div class="solution"><p>{m:5! -4! *2! =120-48=72}.</p></div>
+      <div class="solution"><p>{m:9! -8! *2! =362880-80640=282240}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why are there {m:(n-1)!} seatings round a table and not {m:n!}? (A mirror image counts as a different seating.)</p>
       <ul class="options">
         <li data-correct>Moving everyone along one seat gives the same seating, so one person can be fixed</li>
-        <li data-why="The seats are different places, but only who sits next to whom matters at a round table, and that does not depend on where the circle starts.">The seats round the table are all the same, so nobody has a different seat to sit in at all</li>
+        <li data-why="People can still sit in many different orders going round the table. The count is smaller because a turn of the table keeps that order the same.">The seats round the table are all the same, so nobody has a different seat to sit in at all</li>
         <li data-why="Every person is counted. One person is fixed so as to avoid counting the same ring of people again for each turn of the table.">One person is left out of the seating so that there is one place fewer</li>
       </ul>
-      <ol class="ladder"><li>Turn the whole table round by one seat.</li><li>Who is next to whom afterwards?</li></ol>
+      <ol class="ladder"><li>Turn the whole table round by one seat.</li><li>Has the order of the people going round changed?</li></ol>
       <div class="solution"><p>A linear count of {m:n!} counts each ring {m:n} times, once for each turn, so the number of rings is {m:frac(n!, n)=(n-1)!}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -494,7 +505,9 @@
     <h2>4. Overlapping groups</h2>
     <p>Some counts are of the form &ldquo;this or that&rdquo; where a thing can be both. Adding the two counts then counts the things that are both <em>twice</em>, so one copy has to be taken away. This is the {term:inclusion-exclusion|inclusion-exclusion rule}. With three groups there are overlaps of pairs and an overlap of all three, and the rule corrects each in turn.</p>
     <div class="key">
-      <p><b>Key idea:</b> for two sets, {m:abs(P union Q)=abs(P)+abs(Q)-abs(P intersect Q)}. For three sets, add the three separate counts, subtract the three counts of pairs, and add back the count of all three together. The number in none of the sets is the total minus the number in at least one. The number in exactly one of two sets is {m:abs(P)+abs(Q)-2*abs(P intersect Q)}.</p>
+      <p><b>Key idea:</b> {m:P union Q} is the set of things in {m:P} or in {m:Q} or in both. {m:P intersect Q} is the set of things in both. For two sets, {m:abs(P union Q)=abs(P)+abs(Q)-abs(P intersect Q)}.</p>
+      <p>For three sets, add the three separate counts, subtract the three counts of pairs, and add back the count of all three together. So {m:abs(P union Q union T)} is {m:abs(P)+abs(Q)+abs(T)}, then {m:-abs(P intersect Q)-abs(P intersect T)-abs(Q intersect T)}, then {m:+abs(P intersect Q intersect T)}. (&ldquo;Why inclusion-exclusion corrects itself&rdquo;, in &ldquo;Why it works&rdquo;, gives the reason.)</p>
+      <p>The number in none of the sets is the total minus the number in at least one. The number in exactly one of two sets is {m:abs(P)+abs(Q)-2abs(P intersect Q)}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: two groups in a class</h3>
@@ -510,8 +523,18 @@
       <p>How many of the integers from 1 to 100 are divisible by 3 or by 5?</p>
       <ol class="steps">
         <li>Multiples of 3: the largest is {m:3*33=99}, so there are 33. Multiples of 5: the largest is {m:5*20=100}, so there are 20.</li>
-        <li>A number divisible by both is divisible by 15. The largest multiple of 15 up to 100 is {m:15*6=90}, so there are 6.</li>
+        <li>3 and 5 share no factor, so the smallest number that both divide is {m:3*5=15}, and a number divisible by both is a multiple of 15. The largest multiple of 15 up to 100 is {m:15*6=90}, so there are 6.</li>
         <li>{m:33+20-6=47}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two divisors that share a factor</h3>
+      <p>How many of the integers from 1 to 90 are divisible by 6 or by 9?</p>
+      <ol class="steps">
+        <li>Multiples of 6: {m:frac(90, 6)=15}. Multiples of 9: {m:frac(90, 9)=10}.</li>
+        <li>For the overlap, do not multiply 6 by 9. The number 18 is divisible by both, and so is 36, but neither is a multiple of 54.</li>
+        <li>Use the smallest number that both divide, the lowest common multiple. The multiples of 9 are 9, 18, 27 and so on, and the first that 6 divides is 18. So a number divisible by both is a multiple of 18, and there are {m:frac(90, 18)=5}.</li>
+        <li>{m:15+10-5=20}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -520,7 +543,7 @@
       <ol class="steps">
         <li>Singles: {m:frac(60, 2)=30}, {m:frac(60, 3)=20} and {m:frac(60, 5)=12}.</li>
         <li>Pairs: by 6 there are {m:frac(60, 6)=10}, by 10 there are {m:frac(60, 10)=6} and by 15 there are {m:frac(60, 15)=4}.</li>
-        <li>All three, divisible by 30: {m:frac(60, 30)=2}.</li>
+        <li>All three, divisible by 30: {m:frac(60, 30)=2}. These 2 numbers are in all three lists, so they were counted 3 times and then taken away 3 times. Add them back once.</li>
         <li>{m:30+20+12-10-6-4+2=44}.</li>
       </ol>
     </div>
@@ -559,9 +582,10 @@
     <h2>Check your knowledge: overlapping groups</h2>
     <div class="q" data-answers="67" data-mode="value">
       <p class="qtext">How many of the integers from 1 to 200 are divisible by 4 or by 6? Type only the number.</p>
-      <ol class="ladder"><li>A number divisible by both 4 and 6 is divisible by 12, not by 24.</li><li>Count the multiples of 4, of 6 and of 12.</li></ol>
+      <ol class="ladder"><li>4 and 6 share a factor. What is the smallest number that both divide?</li><li>Count the multiples of 4, of 6 and of 12.</li></ol>
       <ul class="wrong">
         <li data-if="83">You added {m:50+33=83} and left out the overlap. The multiples of 12 are counted twice, so subtract {m:16}: {m:83-16=67}.</li>
+        <li data-if="75">You took off the 8 multiples of 24: {m:83-8=75}. But 4 and 6 both divide 12, so take off the 16 multiples of 12: {m:83-16=67}.</li>
       </ul>
       <div class="solution"><p>Multiples of 4: 50. Multiples of 6: 33. Multiples of 12: 16. {m:50+33-16=67}.</p></div>
     </div>
@@ -625,8 +649,9 @@
   <div class="wrap narrow">
     <h2>5. Sharing out identical objects</h2>
     <p>When the objects are identical, only <em>how many</em> each person gets matters, not which object. Picture the objects as {term:stars-and-bars|stars in a line, and draw bars} to cut the line into one share for each person. A share can be empty, so two bars can sit next to each other. A sharing is the same as a choice of where to put the bars among the symbols, and that is a selection, so it is a count of the kind in lesson 2.</p>
+    <p>For example, share 5 sweets between 3 children. Draw 5 stars and 2 bars. The line <span role="img" aria-label="two stars, bar, one star, bar, two stars">&#9733;&#9733;|&#9733;|&#9733;&#9733;</span> means that the children get 2, 1 and 2. The line <span role="img" aria-label="three stars, bar, bar, two stars">&#9733;&#9733;&#9733;||&#9733;&#9733;</span> means 3, 0 and 2: there is nothing between the two bars, so the second child gets none. Every sharing has its own line, and every line of 7 symbols with 2 bars is one sharing. So you count the ways to choose 2 of the 7 places for the bars.</p>
     <div class="key">
-      <p><b>Key idea:</b> sharing {m:s} identical items between {m:k} people, when anyone may get none, can be done in {m:nCr(s+k-1, k-1)} ways, because a line of {m:s} stars and {m:k-1} bars has {m:s+k-1} symbols, and you choose which {m:k-1} places are bars. If everyone must get at least one, give one to each first and share the rest: {m:nCr(s-1, k-1)} ways. The same count gives the whole-number solutions of {m:x+y+z=s}. A lower limit is dealt with by giving that amount first. An upper limit is dealt with by subtracting the sharings that break it.</p>
+      <p><b>Key idea:</b> sharing {m:s} identical items between {m:k} people, when anyone may get none, can be done in {m:nCr(s+k-1, k-1)} ways, because a line of {m:s} stars and {m:k-1} bars has {m:s+k-1} symbols, and you choose which {m:k-1} places are bars. If everyone must get at least one, give one to each first and share the rest. That leaves {m:s-k} stars and {m:k-1} bars, which is {m:s-1} symbols, so there are {m:nCr(s-1, k-1)} ways. The same count gives the whole-number solutions of {m:x+y+z=s}. A lower limit is dealt with by giving that amount first. An upper limit is dealt with by subtracting the sharings that break it.</p>
     </div>
     <div class="worked">
       <h3>Worked example: sweets with anyone allowed none</h3>
@@ -693,21 +718,21 @@
       </ul>
       <div class="solution"><p>{m:nCr(15, 3)=frac(15*14*13, 6)=455}.</p></div>
     </div>
-    <div class="q" data-answers="45" data-mode="value">
-      <p class="qtext">In how many ways can 11 identical sweets be shared between 3 children so that every child gets at least one? Type only the number.</p>
-      <ol class="ladder"><li>Give each child one sweet first.</li><li>Share what is left with no condition.</li></ol>
+    <div class="q" data-answers="715" data-mode="value">
+      <p class="qtext">In how many ways can 14 identical sweets be shared between 5 children so that every child gets at least one? Type only the number.</p>
+      <ol class="ladder"><li>Give each child one sweet first.</li><li>Share what is left with no condition. How many bars do 5 children need?</li></ol>
       <ul class="wrong">
-        <li data-if="78">You allowed a child to get none: {m:nCr(13, 2)=78}. Give one to each first, which leaves 8 sweets, and use {m:nCr(10, 2)=45}.</li>
+        <li data-if="3060">You allowed a child to get none: {m:nCr(18, 4)=3060}. Give one to each first, which leaves 9 sweets, and use {m:nCr(13, 4)=715}.</li>
       </ul>
-      <div class="solution"><p>{m:11-3=8} sweets are left, with 2 bars: {m:nCr(10, 2)=45}.</p></div>
+      <div class="solution"><p>{m:14-5=9} sweets are left, with 4 bars: {m:nCr(13, 4)=715}.</p></div>
     </div>
-    <div class="q" data-answers="55" data-mode="value">
-      <p class="qtext">How many solutions in whole numbers are there to {m:a+b+c=9}, where each of {m:a}, {m:b} and {m:c} is 0 or more? Solutions with the same numbers in a different order count as different. Type only the number.</p>
-      <ol class="ladder"><li>This is sharing 9 identical items between 3 unknowns.</li><li>The line has 9 stars and 2 bars.</li></ol>
+    <div class="q" data-answers="136" data-mode="value">
+      <p class="qtext">How many solutions in whole numbers are there to {m:a+b+c=15}, where each of {m:a}, {m:b} and {m:c} is 0 or more? Solutions with the same numbers in a different order count as different. Type only the number.</p>
+      <ol class="ladder"><li>This is sharing 15 identical items between 3 unknowns.</li><li>How many stars and how many bars does the line have?</li></ol>
       <ul class="wrong">
-        <li data-if="36">You chose the places for the bars from 9 symbols: {m:nCr(9, 2)=36}. There are {m:9+2=11} symbols, so {m:nCr(11, 2)=55}.</li>
+        <li data-if="105">You chose the places for the bars from 15 symbols: {m:nCr(15, 2)=105}. There are {m:15+2=17} symbols, so {m:nCr(17, 2)=136}.</li>
       </ul>
-      <div class="solution"><p>{m:nCr(11, 2)=55}.</p></div>
+      <div class="solution"><p>{m:nCr(17, 2)=136}.</p></div>
     </div>
     <div class="q" data-answers="165" data-mode="value">
       <p class="qtext">How many solutions in whole numbers are there to {m:a+b+c+d=12}, where each of {m:a}, {m:b}, {m:c} and {m:d} is at least 1? Solutions with the same numbers in a different order count as different. Type only the number.</p>
@@ -725,13 +750,14 @@
       </ul>
       <div class="solution"><p>{m:17-4-3=10}, so there are {m:nCr(12, 2)=66}.</p></div>
     </div>
-    <div class="q" data-answers="36" data-mode="value">
-      <p class="qtext">In how many ways can 10 identical sweets be shared between 3 children so that no child gets more than 6? (A child may get none.) Type only the number.</p>
-      <ol class="ladder"><li>Count the sharings with no limit, then take away those where a child gets 7 or more.</li><li>Give that child 7 first. Two children cannot both have 7.</li></ol>
+    <div class="q" data-answers="140" data-mode="value">
+      <p class="qtext">In how many ways can 9 identical sweets be shared between 4 children so that no child gets more than 5? (A child may get none.) Type only the number.</p>
+      <ol class="ladder"><li>Count the sharings with no limit, then take away those where a child gets 6 or more.</li><li>Give one child 6 first. How many sweets are left to share, and how many children could be that child?</li></ol>
       <ul class="wrong">
-        <li data-if="56">You subtracted the sharings for one child only: {m:66-10=56}. Any of the 3 children could break the limit, so subtract {m:3*10=30}: {m:66-30=36}.</li>
+        <li data-if="200">You subtracted the sharings for one child only: {m:220-20=200}. Any of the 4 children could break the limit, so subtract {m:4*20=80}: {m:220-80=140}.</li>
+        <li data-if="220">You counted every sharing, with no limit: {m:nCr(12, 3)=220}. Take away the ones where a child gets 6 or more.</li>
       </ul>
-      <div class="solution"><p>No limit: {m:nCr(12, 2)=66}. One child with 7 first, 3 left to share: {m:nCr(5, 2)=10}. Three children: {m:3*10=30}. {m:66-30=36}.</p></div>
+      <div class="solution"><p>No limit: {m:nCr(12, 3)=220}. One child with 6 first, 3 left to share between 4: {m:nCr(6, 3)=20}. Four children: {m:4*20=80}. Two children cannot both have 6, so nothing is counted twice. {m:220-80=140}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Sharing 7 identical sweets between 3 children is drawn as stars and bars. How many bars are there?</p>
@@ -741,7 +767,7 @@
         <li data-why="The number of sweets is the number of stars, not of bars. A bar is a divider between two children, and there are far fewer dividers than sweets.">Seven bars, so that there is one bar for each sweet that is shared</li>
       </ul>
       <ol class="ladder"><li>How many shares are there? Draw the bars needed to cut a line into that many pieces.</li><li>One bar cuts a line into two pieces.</li></ol>
-      <div class="solution"><p>{m:k=3} shares need {m:k-1=2} bars. The line has {m:7+2=9} symbols and the number of ways is {m:nCr(9, 2)=36}.</p></div>
+      <div class="solution"><p>{m:k=3} shares need {m:k-1=2} bars. The line has {m:7+2=9} symbols.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the correct method for giving 8 different toys to 3 children, with any child allowed none?</p>
@@ -764,16 +790,16 @@
       <p class="qtext">[3 marks] Show, using factorials, that {m:nCr(n, r)=nCr(n, n-r)}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Write {m:nCr(n, n-r)} using the formula with {m:n-r} in place of {m:r}.</li><li>Simplify {m:n-(n-r)}.</li></ol>
       <div class="solution">
-        <p>{m:nCr(n, n-r)=frac(n!, (n-r)!*(n-(n-r))!)}. Now {m:n-(n-r)=r}, so this is {m:frac(n!, (n-r)!*r!)}, which is {m:nCr(n, r)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:nCr(n, n-r)=frac(n!, (n-r)!*(n-(n-r))!)}</li><li><b>M1</b> for simplifying {m:n-(n-r)=r}</li><li><b>A1</b> for {m:frac(n!, (n-r)!*r!)=nCr(n, r)}, with the factors in either order</li></ul>
+        <p>{m:nCr(n, n-r)=frac(n!, (n-r)!(n-(n-r))!)}. Now {m:n-(n-r)=r}, so this is {m:frac(n!, (n-r)!r!)}, which is {m:nCr(n, r)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nCr(n, n-r)=frac(n!, (n-r)!(n-(n-r))!)}</li><li><b>M1</b> for simplifying {m:n-(n-r)=r}</li><li><b>A1</b> for {m:frac(n!, (n-r)!r!)=nCr(n, r)}, with the factors in either order</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Show that {m:nCr(n, r)+nCr(n, r+1)=nCr(n+1, r+1)} for whole numbers {m:0<=r<n}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write each term with factorials. The common denominator is {m:(r+1)! *(n-r)!}.</li><li>{m:(r+1)! =(r+1)r!} and {m:(n-r)! =(n-r)(n-r-1)!}.</li></ol>
+      <ol class="ladder"><li>Write each term with factorials. The common denominator is {m:(r+1)!(n-r)!}.</li><li>{m:(r+1)! =(r+1)r!} and {m:(n-r)! =(n-r)(n-r-1)!}.</li></ol>
       <div class="solution">
-        <p>{m:nCr(n, r)=frac(n!*(r+1), (r+1)! *(n-r)!)} and {m:nCr(n, r+1)=frac(n!*(n-r), (r+1)! *(n-r)!)}. Adding the numerators gives {m:n! *(r+1+n-r)=n! *(n+1)=(n+1)!}. So the sum is {m:frac((n+1)!, (r+1)! *(n-r)!)}, and since {m:(n+1)-(r+1)=n-r} this is {m:nCr(n+1, r+1)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for a common denominator {m:(r+1)! *(n-r)!}</li><li><b>A1</b> for the two numerators {m:n!*(r+1)} and {m:n!*(n-r)}</li><li><b>M1</b> for adding to get {m:n! *(n+1)=(n+1)!}</li><li><b>A1</b> for {m:frac((n+1)!, (r+1)! *(n-r)!)=nCr(n+1, r+1)}</li></ul>
+        <p>{m:nCr(n, r)=frac(n!(r+1), (r+1)!(n-r)!)} and {m:nCr(n, r+1)=frac(n!(n-r), (r+1)!(n-r)!)}. Adding the numerators gives {m:n!(r+1+n-r)=n!(n+1)=(n+1)!}. So the sum is {m:frac((n+1)!, (r+1)!(n-r)!)}, and since {m:(n+1)-(r+1)=n-r} this is {m:nCr(n+1, r+1)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for a common denominator {m:(r+1)!(n-r)!}</li><li><b>A1</b> for the two numerators {m:n!(r+1)} and {m:n!(n-r)}</li><li><b>M1</b> for adding to get {m:n!(n+1)=(n+1)!}</li><li><b>A1</b> for {m:frac((n+1)!, (r+1)!(n-r)!)=nCr(n+1, r+1)}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
@@ -843,13 +869,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="12" data-mode="value">
-      <p class="qtext">A committee of 2 can be chosen from {m:n} people in 66 ways. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:nCr(n, 2)=frac(n(n-1), 2)=66}.</li><li>So {m:n(n-1)=132}. Which two numbers one apart multiply to 132?</li></ol>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A committee of 2 can be chosen from {m:n} people in 190 ways. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>{m:nCr(n, 2)=frac(n(n-1), 2)=190}.</li><li>So {m:n(n-1)=380}. Which two numbers one apart multiply to 380?</li></ol>
       <ul class="wrong">
-        <li data-if="11">You gave the smaller of the two numbers. {m:n(n-1)=12*11=132}, so {m:n} is the larger one, 12, not 11.</li>
+        <li data-if="19">You gave the smaller of the two numbers. {m:n(n-1)=20*19=380}, so {m:n} is the larger one, 20, not 19.</li>
       </ul>
-      <div class="solution"><p>{m:n(n-1)=132=12*11}, so {m:n=12}.</p></div>
+      <div class="solution"><p>{m:n(n-1)=380=20*19}, so {m:n=20}.</p></div>
     </div>
     <div class="q" data-answers="13" data-mode="value">
       <p class="qtext">A president and a secretary are chosen from {m:n} members of a club, and there are 156 ways to do it. Find {m:n}. Type only the number.</p>
@@ -859,29 +885,29 @@
       </ul>
       <div class="solution"><p>{m:n(n-1)=156=13*12}, so {m:n=13}.</p></div>
     </div>
-    <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">{m:n} people can sit round a circular table in 720 ways. A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>The count is {m:(n-1)! =720}.</li><li>Find the number whose factorial is 720, then add 1.</li></ol>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">{m:n} people can sit round a circular table in 40320 ways. A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>The count is {m:(n-1)! =40320}.</li><li>Find the number whose factorial is 40320, then add 1.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You gave {m:n-1=6}. The factorial is {m:6! =720}, and it is of one fewer than the number of people, so {m:n=7}.</li>
+        <li data-if="8">You gave {m:n-1=8}. The factorial is {m:8! =40320}, and it is of one fewer than the number of people, so {m:n=9}.</li>
       </ul>
-      <div class="solution"><p>{m:6! =720}, so {m:n-1=6} and {m:n=7}.</p></div>
+      <div class="solution"><p>{m:8! =40320}, so {m:n-1=8} and {m:n=9}.</p></div>
     </div>
     <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">A team of 3 can be chosen from {m:n} people in 120 ways. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:nCr(n, 3)=frac(n(n-1)(n-2), 6)=120}.</li><li>So {m:n(n-1)(n-2)=720}. Try 9, 10 and 11.</li></ol>
+      <ol class="ladder"><li>{m:nCr(n, 3)=frac(n(n-1)(n-2), 6)=120}.</li><li>So {m:n(n-1)(n-2)=720}. Three whole numbers in a row multiply to 720. Which three?</li></ol>
       <ul class="wrong">
         <li data-if="5">You solved {m:n! =120}, which gives {m:n=5}. The count is {m:nCr(n, 3)}, not {m:n!}, so {m:n(n-1)(n-2)=720=10*9*8}.</li>
       </ul>
       <div class="solution"><p>{m:n(n-1)(n-2)=720=10*9*8}, so {m:n=10}.</p></div>
     </div>
-    <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">The number of ways of sharing {m:s} identical sweets between 3 children, with a child allowed none, is 36. Find {m:s}. Type only the number.</p>
-      <ol class="ladder"><li>The count is {m:nCr(s+2, 2)=36}.</li><li>Find the {m:n} with {m:nCr(n, 2)=36}, then subtract 2.</li></ol>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">The number of ways of sharing {m:s} identical sweets between 3 children, with a child allowed none, is 153. Find {m:s}. Type only the number.</p>
+      <ol class="ladder"><li>The count is {m:nCr(s+2, 2)=153}.</li><li>Find how many symbols the line has, then take off the 2 bars.</li></ol>
       <ul class="wrong">
-        <li data-if="9">You gave the total number of symbols. {m:nCr(9, 2)=36}, and that is {m:s+2}, so {m:s=9-2=7}.</li>
+        <li data-if="18">You gave the total number of symbols. {m:nCr(18, 2)=153}, and that is {m:s+2}, so {m:s=18-2=16}.</li>
       </ul>
-      <div class="solution"><p>{m:nCr(9, 2)=36}, so {m:s+2=9} and {m:s=7}.</p></div>
+      <div class="solution"><p>{m:nCr(18, 2)=frac(18*17, 2)=153}, so {m:s+2=18} and {m:s=16}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">Choosing 3 items from {m:n} different items can be done in as many ways as choosing 4 items from them, where {m:n>=4}. Find {m:n}. Type only the number.</p>
@@ -963,6 +989,7 @@
       </ul>
       <div class="solution"><p>{m:frac(9!, 2! *2! *2!)=frac(362880, 8)=45360}.</p></div>
     </div>
+    <p>The next question is about probability. When every outcome is equally likely, the probability of an event is the number of outcomes that fit it (the favourable outcomes) divided by the number of all the outcomes. For example, if 3 cards out of 10 are red and you take one card at random, the probability that it is red is {m:frac(3, 10)}.</p>
     <div class="q" data-answers="3/28" data-mode="value">
       <p class="qtext">A committee of 3 is chosen at random from 8 people. Find the probability that two particular people are both on it. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Count all the committees, and the committees that contain both people.</li><li>If both are on the committee, only one more member is chosen, from the other 6.</li></ol>
@@ -979,19 +1006,20 @@
       </ul>
       <div class="solution"><p>{m:6*6*6*9*9=216*81=17496}.</p></div>
     </div>
-    <div class="q" data-answers="28" data-mode="value">
-      <p class="qtext">In how many ways can 12 identical sweets be shared between 3 children so that each child gets at least 2? Type only the number.</p>
-      <ol class="ladder"><li>Give each child 2 sweets first.</li><li>Share the {m:12-6=6} sweets that are left with no condition.</li></ol>
+    <div class="q" data-answers="560" data-mode="value">
+      <p class="qtext">In how many ways can 21 identical sweets be shared between 4 children so that each child gets at least 2? Type only the number.</p>
+      <ol class="ladder"><li>Give each child 2 sweets first. How many are left?</li><li>Share the sweets that are left with no condition.</li></ol>
       <ul class="wrong">
-        <li data-if="91">You used no minimum: {m:nCr(14, 2)=91}. Give 2 to each first, which leaves 6, and share them: {m:nCr(8, 2)=28}.</li>
+        <li data-if="2024">You used no minimum: {m:nCr(24, 3)=2024}. Give 2 to each first, which leaves 13, and share them: {m:nCr(16, 3)=560}.</li>
       </ul>
-      <div class="solution"><p>{m:12-3*2=6}, then {m:nCr(6+2, 2)=nCr(8, 2)=28}.</p></div>
+      <div class="solution"><p>{m:21-4*2=13}, then {m:nCr(13+3, 3)=nCr(16, 3)=560}.</p></div>
     </div>
     <div class="q" data-answers="70" data-mode="value">
       <p class="qtext">How many of the integers from 1 to 300 are divisible by 6 or by 10? Type only the number.</p>
-      <ol class="ladder"><li>A number divisible by both 6 and 10 is divisible by 30.</li><li>Count the multiples of 6, of 10 and of 30.</li></ol>
+      <ol class="ladder"><li>What is the smallest number that 6 and 10 both divide?</li><li>Count the multiples of 6, of 10 and of 30.</li></ol>
       <ul class="wrong">
         <li data-if="80">You added {m:50+30=80} without the overlap. The 10 multiples of 30 are counted twice, so {m:80-10=70}.</li>
+        <li data-if="75">You took off the 5 multiples of 60: {m:80-5=75}. But 6 and 10 both divide 30, so take off the 10 multiples of 30: {m:80-10=70}.</li>
       </ul>
       <div class="solution"><p>{m:50+30-10=70}.</p></div>
     </div>
@@ -1029,7 +1057,7 @@
 <section class="exam-section">
   <div class="wrap narrow">
     <h2>Exam style</h2>
-    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give a whole number for every count, and show enough working in a &ldquo;show that&rdquo; part for each mark.</p>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Questions 3 to 5 go further than Edexcel&rsquo;s Further Pure 2. Give a whole number for every count, and show enough working in a &ldquo;show that&rdquo; part for each mark.</p>
     <h3>Question 1 (10 marks)</h3>
     <p>A committee of 5 is chosen from 6 men and 4 women.</p>
     <div class="q" data-answers="252" data-mode="value" data-marks="2">
@@ -1252,7 +1280,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why you multiply.</b> If the first step can be done in a ways and, whichever way it is done, the second step can be done in b ways, there are a groups of b ways, so a*b in all. This is why every count in this topic is a product, and why a count that follows from steps never needs the steps listed.</li>
+      <li><b>Why you multiply.</b> If the first step can be done in 3 ways and, whichever way it is done, the second step can be done in 5 ways, there are 3 groups of 5 ways, so {m:3*5=15} in all. Any other two numbers work in the same way. This is why every count in this topic is a product, and why a count that follows from steps never needs the steps listed.</li>
       <li><b>Why you divide for repeats and for order.</b> A count of ordered lists treats lists that differ only by swapping equal things as different. If every group is counted the same number of times, dividing by that number gives the count of groups. That is the whole reason for {m:r!} in {m:nCr(n, r)}, and for {m:2!} when a letter is repeated twice.</li>
       <li><b>Why subtracting works for &ldquo;at least one&rdquo; and &ldquo;not together&rdquo;.</b> Every arrangement either has the property or has not, and never both. So the count with the property is the total less the count without it, and the count you subtract is usually a single, simple case.</li>
       <li><b>Why a round table has {m:(n-1)!} seatings.</b> A row of {m:n} labelled seats has {m:n!} arrangements, but a circle has no first seat. Each seating shows up {m:n} times, once for each turn, so the count is {m:n} times too large.</li>
@@ -1278,13 +1306,13 @@
     <h2>Push it!</h2>
     <div class="q" data-answers="5120" data-mode="value">
       <p class="qtext">A club of 10 people chooses a committee of any size from 1 to 10, and one member of the committee is its chair. Two choices are different if the committee or the chair is different. In how many ways can this be done? Look for a way that avoids adding ten numbers. Type only the number.</p>
-      <ol class="ladder"><li>If you choose the committee first, you need {m:r*nCr(10, r)} for each size {m:r}, and then a long sum. What else could you choose first?</li><li>Choose the chair first. Then each of the other 9 people is either on the committee or not.</li></ol>
+      <ol class="ladder"><li>If you choose the committee first, you need {m:r nCr(10, r)} for each size {m:r}, and then a long sum. What else could you choose first?</li><li>Choose the chair first. Then each of the other 9 people is either on the committee or not.</li></ol>
       <ul class="wrong">
         <li data-if="1023">That counts the committees without a chair, {m:2^10-1=1023}. Each committee can have any of its members as the chair.</li>
         <li data-if="10240">You let all 10 people be in or out after choosing the chair, which gives {m:10*2^10=10240}. The chair is already on the committee, so only 9 people are left to decide.</li>
         <li data-if="5110">You left out the committees with only one person, which gives {m:10*(2^9-1)=5110}. A committee of size 1 is allowed, and its only member is the chair.</li>
       </ul>
-      <div class="solution"><p>There are 10 ways to choose the chair. Each of the other 9 people is in or out, which gives {m:2^9=512} choices. The total is {m:10*512=5120}.</p><p>Choosing the committee first gives the same total as a long sum: {m:r*nCr(10, r)} for every {m:r} from 1 to 10, all added up. Both ways count the same thing, so the long sum is 5120 as well.</p><p>The same argument for {m:n} people shows that the sum of {m:r*nCr(n, r)} is {m:n*2^(n-1)}. Counting one thing in two ways has proved a formula without any algebra.</p></div>
+      <div class="solution"><p>There are 10 ways to choose the chair. Each of the other 9 people is in or out, which gives {m:2^9=512} choices. The total is {m:10*512=5120}.</p><p>Choosing the committee first gives the same total as a long sum: {m:r nCr(10, r)} for every {m:r} from 1 to 10, all added up. Both ways count the same thing, so the long sum is 5120 as well.</p><p>The same argument for {m:n} people shows that the sum of {m:r nCr(n, r)} is {m:n 2^(n-1)}. Counting one thing in two ways has proved a formula without any algebra.</p></div>
     </div>
     <div class="q" data-answers="42" data-mode="value">
       <p class="qtext">A path goes from {m:(0, 0)} to {m:(5, 5)} on a grid. Each step moves 1 right or 1 up. The path may touch the line {m:y=x}, but it must never go above it. How many paths are there? Type only the number.</p>
@@ -1296,6 +1324,29 @@
         <li data-if="14">You counted only the paths that stay below the line between the two ends, which gives 14. Touching the line is allowed.</li>
       </ul>
       <div class="solution"><p>A path has 10 steps, and 5 of them go up. So there are {m:nCr(10, 5)=252} paths altogether.</p><p>A bad path touches the line {m:y=x+1}. Reflect the part before the first touch in that line. The start {m:(0, 0)} moves to {m:(-1, 1)}, and the rest of the path stays the same. The result is a path from {m:(-1, 1)} to {m:(5, 5)}, with 6 steps right and 4 up.</p><p>Every path from {m:(-1, 1)} to {m:(5, 5)} starts above the line {m:y=x+1} and ends below it, so it must touch it. Reflecting its first part back gives one bad path. So bad paths and these paths match one to one, and there are {m:nCr(10, 4)=210} of each.</p><p>The number of good paths is {m:252-210=42}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: more practice on earlier sections</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A word has 8 letters. One letter appears more than once, and all the other letters are different. The word has 6720 different arrangements. How many times does the repeated letter appear? Type only the number.</p>
+      <ol class="ladder"><li>How many arrangements would there be if all 8 letters were different?</li><li>What do you have to divide that by to get 6720? The answer is a factorial.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You gave the number you divided by. {m:frac(40320, 6720)=6}, and {m:3! =6}, so the letter appears 3 times.</li>
+        <li data-if="2">A letter that appears 2 times gives {m:frac(40320, 2)=20160} arrangements, which is too many.</li>
+      </ul>
+      <div class="solution"><p>{m:8! =40320} and {m:frac(40320, 6720)=6}. The repeated letter divides the count by the factorial of the number of times that it appears, and {m:3! =6}, so it appears 3 times. Check: {m:frac(8!, 3!)=6720}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A team of 2 is chosen from 8 men and some women. 203 of the possible teams have at least one woman. How many women are there? Type only the number.</p>
+      <ol class="ladder"><li>How many teams have no woman? Add them to find the number of all the teams.</li><li>Now you know how many teams of 2 there are altogether. Find the number of people {m:n} from {m:frac(n(n-1), 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">You gave the number of people. Take off the 8 men: {m:22-8=14}.</li>
+      </ul>
+      <div class="solution"><p>Teams with no woman: {m:nCr(8, 2)=28}. So there are {m:203+28=231} teams altogether. {m:frac(n(n-1), 2)=231} gives {m:n(n-1)=462=22*21}, so there are 22 people, and {m:22-8=14} of them are women. Check: {m:nCr(22, 2)-nCr(8, 2)=231-28=203}.</p></div>
     </div>
   </div>
 </section>

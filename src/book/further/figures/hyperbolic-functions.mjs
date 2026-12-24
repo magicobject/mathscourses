@@ -33,7 +33,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'hyperbolic-functions-sinh-cosh-graph',
       title: 'The graphs of y equals cosh x and y equals sinh x, with the curve y equals e to the x over 2',
-      desc: 'A graph with x along the bottom, from minus 2.5 to 2.5, and y up the side, from minus 4 to 6. The cosh curve is a U shape, symmetric about the y-axis, with its lowest point at 0, 1. The sinh curve is an S shape through the origin that rises all the way, with rotational symmetry about the origin. For large positive x both curves lie just under the dotted curve e to the x over 2 and join it. Two dots at x equals ln 2 mark sinh at 3 over 4 and cosh at 5 over 4.',
+      desc: 'A graph with x along the bottom, from minus 2.5 to 2.5, and y up the side, from minus 4 to 6. The cosh curve is a U shape, symmetric about the y-axis, with its lowest point at 0, 1. The sinh curve is an S shape through the origin that rises all the way, with rotational symmetry about the origin. For large positive x the cosh curve lies just above the dotted curve e to the x over 2 and the sinh curve just under it, and both close in on it. Two dots at x equals ln 2 mark sinh at 3 over 4 and cosh at 5 over 4.',
     });
   },
   // ---- lesson 2: tanh between its asymptotes ----

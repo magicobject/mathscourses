@@ -1,0 +1,86 @@
+// Figures for the Further Pure "Groups" page (src/pages/courses/further-pure/groups.html).
+//
+// One lesson picture, drawn for lesson 6: two rows of triangles that show why rs = sr^2. Row 1 starts, reflects, then turns. Row 2
+// starts, turns twice, then reflects. The corner numbers are not typed in: each move is applied to the corners here, and the unit
+// test checks them against its own independent version. Both rows must end the same way, or the build stops.
+//
+// movesPicture() draws the rows, and figures/subgroups-isomorphism.mjs uses it for the same picture of a square.
+import { plane } from '../../alevel/figure-lib.mjs';
+
+/** Which corner (1, 2 or 3) sits at each place of the triangle. */
+export const START = { highest: 1, left: 2, right: 3 };
+/** Turn by 120 degrees anticlockwise: the corner at the highest place goes to the left, left goes to the right, right goes to the highest. */
+export const turn = (corners) => ({ highest: corners.right, left: corners.highest, right: corners.left });
+/** Reflect in the vertical line through the highest place: left and right swap. */
+export const reflect = (corners) => ({ highest: corners.highest, left: corners.right, right: corners.left });
+
+const afterReflecting = reflect(START);
+const afterTurningTwice = turn(turn(START));
+/** The three pictures of each row, and the name of the move on each arrow. */
+export const ROWS = [
+  { corners: [START, afterReflecting, turn(afterReflecting)], moves: ['s', 'r'] },
+  { corners: [START, afterTurningTwice, reflect(afterTurningTwice)], moves: ['r\u00b2', 's'] },
+];
+
+const COLUMN_X = [105, 360, 615];
+const ROW_Y = [130, 385];
+const CORNER_RADIUS = 78; // from the centre of a shape to each corner
+const LABEL_RADIUS = 104; // from the centre to the middle of each corner number
+const ARROW_START = 96; // how far from the centre of a shape its arrow starts, and how far short of the next it stops
+const ARROWHEAD_LENGTH = 15;
+const ARROWHEAD_HALF_WIDTH = 7;
+
+/** The point at a distance from a centre, at an angle in degrees measured clockwise from the right (the screen's y runs down). */
+const pointAt = (centreX, centreY, radius, degrees) => {
+  const angle = (degrees * Math.PI) / 180;
+  return [centreX + radius * Math.cos(angle), centreY + radius * Math.sin(angle)].map((value) => Number(value.toFixed(1)));
+};
+
+/**
+ * Rows of three shapes with numbered corners, joined by arrows that name the moves. A dotted mirror line crosses a shape that is
+ * about to be reflected (a move called "s").
+ * placeAngles: the angle of each place, going round the shape. mirrorAngles: the angles of the two ends of the mirror line.
+ */
+export function movesPicture({ rows, placeAngles, mirrorAngles, mirrorRadius, id, title, desc }) {
+  if (JSON.stringify(rows[0].corners.at(-1)) !== JSON.stringify(rows[1].corners.at(-1))) throw new Error(`${id}: the two rows must end with the corners in the same places`);
+  const graph = plane({ width: 720, height: 490, axes: false, grid: false, ticks: false });
+  rows.forEach(({ corners, moves }, row) => {
+    corners.forEach((cornerAtPlace, column) => {
+      const [x, y] = [COLUMN_X[column], ROW_Y[row]];
+      const outline = Object.values(placeAngles).map((degrees) => pointAt(x, y, CORNER_RADIUS, degrees).join(',')).join(' ');
+      graph.raw(`<polygon class="shade" points="${outline}"/><polygon class="line" points="${outline}"/>`);
+      if (moves[column] === 's') {
+        const [[x1, y1], [x2, y2]] = mirrorAngles.map((degrees, end) => pointAt(x, y, mirrorRadius[end], degrees));
+        graph.raw(`<line class="guide-dot" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
+      }
+      for (const [place, degrees] of Object.entries(placeAngles)) {
+        const [labelX, labelY] = pointAt(x, y, LABEL_RADIUS, degrees);
+        graph.note(labelX, labelY + 10, String(cornerAtPlace[place]), { cls: 'big', anchor: 'middle' });
+      }
+    });
+    moves.forEach((move, column) => {
+      const y = ROW_Y[row] - 10;
+      const [from, tip] = [COLUMN_X[column] + ARROW_START, COLUMN_X[column + 1] - ARROW_START];
+      const neck = tip - ARROWHEAD_LENGTH;
+      graph.raw(`<line class="line" x1="${from}" y1="${y}" x2="${neck}" y2="${y}"/>`);
+      graph.raw(`<polygon class="arrowhead" points="${tip},${y} ${neck},${y - ARROWHEAD_HALF_WIDTH} ${neck},${y + ARROWHEAD_HALF_WIDTH}"/>`);
+      graph.note((from + tip) / 2, y - 18, move, { cls: 'big alt', anchor: 'middle' });
+    });
+  });
+  return graph.svg({ id, title, desc });
+}
+
+const inWords = ({ highest, left, right }) => `${highest} is highest, ${left} is at the left and ${right} is at the right`;
+
+export const FIGURES = {
+  // ---- lesson 6: reflect then turn, against turn twice then reflect ----
+  'groups-triangle-moves': () => movesPicture({
+    rows: ROWS,
+    placeAngles: { highest: -90, left: 150, right: 30 },
+    mirrorAngles: [-90, 90],
+    mirrorRadius: [CORNER_RADIUS, 61],
+    id: 'groups-triangle-moves',
+    title: 'Two ways to move a triangle that end with the corners in the same places',
+    desc: `Two rows of three triangles with numbered corners, joined by arrows. Both rows start with the same triangle: ${inWords(START)}. In row 1 the first arrow is the reflection s: ${inWords(ROWS[0].corners[1])}. The second arrow is the turn r: ${inWords(ROWS[0].corners[2])}. In row 2 the first arrow is two turns, r squared: ${inWords(ROWS[1].corners[1])}. The second arrow is the reflection s: ${inWords(ROWS[1].corners[2])}. The last triangles of the two rows match.`,
+  }),
+};
