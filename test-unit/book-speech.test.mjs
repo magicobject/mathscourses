@@ -313,3 +313,11 @@ test('a number grouped with a no-break or thin space is one number', () => {
   assert.equal(toSpoken('2.5\u00a0100'), 'two point five one hundred');
   assert.equal(toSpoken('6\u00a045'), 'six forty-five');
 });
+
+test('\u2261 is "is congruent to" in a text that works modulo a number, and an identity everywhere else', () => {
+  assert.equal(toSpoken('17 \u2261 3 (mod 7)'), 'seventeen is congruent to three (mod seven)');
+  assert.equal(toSpoken('Modulo 7, 9 \u2261 2.'), 'Modulo seven, nine is congruent to two.');
+  assert.equal(toSpoken('x \u2261 1 (mod 4). Then x \u2261 5.'), 'x is congruent to one (mod four). Then x is congruent to five.');
+  assert.equal(toSpoken('2(x + 1) \u2261 2x + 2'), 'two times (x plus one) is identically equal to two x plus two');
+  assert.match(toSpoken('The modulus of x: |x| \u2261 |\u2212x|'), /is identically equal to/);
+});

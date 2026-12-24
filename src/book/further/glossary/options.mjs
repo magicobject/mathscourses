@@ -1,7 +1,7 @@
 // Further Pure glossary: the pure options strand (fp-options). Groups, subgroups and isomorphism; divisibility and congruences;
 // counting; recurrence relations; surfaces and partial differentiation. Entry shape: docs/glossary-structure.md, section 2.
 // A term the A-level glossary already defines (factorial, nCr, recurrence relation, convergent, stationary point, prime number,
-// conjecture, one-to-one) is not repeated here. Congruences are written as on the topic pages: {m:a=b~"(mod n)"}.
+// conjecture, one-to-one) is not repeated here. Congruences are written as on the topic pages: {m:a==b~"(mod n)"}.
 export const GLOSSARY_ENTRIES = [
   // ---------- Groups ----------
   {
@@ -11,7 +11,7 @@ export const GLOSSARY_ENTRIES = [
     def: 'A set together with one operation that combines any two of its elements, obeying four rules: closure, associativity, an identity element, and an inverse for every element.',
     example: [
       'The integers under addition form a group: the sum of two integers is an integer, the identity is 0, and the inverse of 5 is -5.',
-      'The numbers 1 to 10 under multiplication modulo 11 form a group of order 10. For example, {m:6*9=54=10~"(mod 11)"}.',
+      'The numbers 1 to 10 under multiplication modulo 11 form a group of order 10. For example, {m:6*9=54==10~"(mod 11)"}.',
     ],
     watch: 'The same set can be a group under one operation and not under another. The integers are a group under addition, but not under multiplication, because 2 has no integer inverse.',
     see: ['binary-operation', 'closure', 'identity-element', 'inverse-element'],
@@ -23,7 +23,7 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-options',
     def: 'A rule that combines any two elements of a set, in order, to give a single result. In a group it might be addition, multiplication, doing one symmetry after another, or multiplying matrices.',
     example: [
-      'Addition modulo 5 is a binary operation on 0, 1, 2, 3, 4. It combines 3 and 4 to give {m:3+4=7=2~"(mod 5)"}.',
+      'Addition modulo 5 is a binary operation on 0, 1, 2, 3, 4. It combines 3 and 4 to give {m:3+4=7==2~"(mod 5)"}.',
       'Matrix multiplication combines two {m:2*2} matrices to give a {m:2*2} matrix.',
     ],
     watch: 'In a group, {m:ab} does not mean ordinary multiplication. It means {m:a} combined with {m:b} by whatever the operation is, so in a group under addition it stands for {m:a+b}.',
@@ -62,8 +62,8 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-options',
     def: 'For an element a of a group, the element that combines with a, on either side, to give the identity. It is written a to the power -1, and each element has exactly one inverse.',
     example: [
-      'Under addition modulo 10 the inverse of 3 is 7, because {m:3+7=10=0~"(mod 10)"}.',
-      'Under multiplication modulo 11 the inverse of 2 is 6, because {m:2*6=12=1~"(mod 11)"}.',
+      'Under addition modulo 10 the inverse of 3 is 7, because {m:3+7=10==0~"(mod 10)"}.',
+      'Under multiplication modulo 11 the inverse of 2 is 6, because {m:2*6=12==1~"(mod 11)"}.',
     ],
     watch: 'In a group written with addition, the inverse of {m:a} is {m:-a}, not a reciprocal. The inverse of a product reverses the order: {m:(ab)^(-1)=b^(-1)a^(-1)}.',
     see: ['identity-element', 'group'],
@@ -114,8 +114,8 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-options',
     def: 'Working modulo n means keeping only the remainder on division by the whole number n, which is called the modulus. A 12-hour clock works modulo 12.',
     example: [
-      '{m:6+5=4~"(mod 7)"}, because {m:6+5=11}, and 11 leaves remainder 4 on division by 7.',
-      'On a clock, 7 hours after 8 o\'clock is 3 o\'clock: {m:8+7=15=3~"(mod 12)"}.',
+      '{m:6+5==4~"(mod 7)"}, because {m:6+5=11}, and 11 leaves remainder 4 on division by 7.',
+      'On a clock, 7 hours after 8 o\'clock is 3 o\'clock: {m:8+7=15==3~"(mod 12)"}.',
     ],
     watch: 'Modulo {m:n} the possible values are 0 to {m:n-1}, never {m:n} itself: modulo 7, the number 7 is 0.',
     see: ['congruent-modulo-n', 'modular-inverse'],
@@ -128,7 +128,7 @@ export const GLOSSARY_ENTRIES = [
     def: 'The smallest positive whole number k for which combining the element with itself k times gives the identity. If there is no such k, the element has infinite order. The identity is the only element of order 1.',
     example: [
       'Under multiplication modulo 11 the powers of 3 are 3, 9, 5, 4, 1, so 3 has order 5.',
-      'Under addition modulo 9, the element 6 has order 3: {m:6+6=12=3~"(mod 9)"}, which is not 0, and {m:6+6+6=18=0~"(mod 9)"}.',
+      'Under addition modulo 9, the element 6 has order 3: {m:6+6=12==3~"(mod 9)"}, which is not 0, and {m:6+6+6=18==0~"(mod 9)"}.',
     ],
     watch: 'Count the powers until you first reach the identity, not until you get back to the element. If {m:a} has order {m:k}, then {m:a^k=e} and {m:a^(k+1)=a}.',
     see: ['order-of-a-group', 'infinite-order', 'cyclic-group'],
@@ -190,7 +190,7 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-options',
     def: 'A subset of a group that is itself a group under the same operation. It contains the identity, it is closed, and it contains the inverse of each of its elements.',
     example: [
-      'Under addition modulo 12, the set 0, 4, 8 is a subgroup: for example {m:4+8=12=0~"(mod 12)"}, and 4 and 8 are inverses of each other.',
+      'Under addition modulo 12, the set 0, 4, 8 is a subgroup: for example {m:4+8=12==0~"(mod 12)"}, and 4 and 8 are inverses of each other.',
       'The set 0, 1, 2 is not a subgroup modulo 12, because {m:2+2=4} is not in it.',
     ],
     watch: 'A subgroup uses the same operation as the group. The set 1, -1 is a group under multiplication, but it is not a subgroup of the integers under addition.',
@@ -389,12 +389,12 @@ export const GLOSSARY_ENTRIES = [
     id: 'congruent-modulo-n',
     term: 'Congruent modulo n',
     strand: 'fp-options',
-    def: 'Two whole numbers are congruent modulo n when n divides their difference. That is the same as leaving the same remainder on division by n.',
+    def: 'Two whole numbers are congruent modulo n when n divides their difference. That is the same as leaving the same remainder on division by n. The sign for it is \u2261.',
     example: [
-      '{m:23=2~"(mod 7)"}, because {m:23-2=21=3*7}.',
-      '{m:-4=6~"(mod 10)"}, because {m:-4-6=-10}.',
+      '{m:23==2~"(mod 7)"}, because {m:23-2=21=3*7}.',
+      '{m:-4==6~"(mod 10)"}, because {m:-4-6=-10}.',
     ],
-    watch: 'You can add, subtract, multiply and take powers of congruences, but there is no general rule for dividing. {m:2*3=2*8~"(mod 10)"}, but 3 and 8 are not congruent modulo 10.',
+    watch: 'You can add, subtract, multiply and take powers of congruences, but there is no general rule for dividing. {m:2*3==2*8~"(mod 10)"}, but 3 and 8 are not congruent modulo 10.',
     see: ['modulo', 'linear-congruence', 'modular-inverse'],
     aka: ['congruence', 'congruent', 'congruent mod n'],
   },
@@ -404,10 +404,10 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-options',
     def: 'If p is a prime and p does not divide the whole number a, then a to the power p - 1 leaves remainder 1 on division by p.',
     example: [
-      'With {m:p=7}: {m:3^6=729=104*7+1}, so {m:3^6=1~"(mod 7)"}.',
-      'So {m:3^100=(3^6)^16*3^4=3^4=81=4~"(mod 7)"}.',
+      'With {m:p=7}: {m:3^6=729=104*7+1}, so {m:3^6==1~"(mod 7)"}.',
+      'So {m:3^100=(3^6)^16*3^4==3^4=81==4~"(mod 7)"}.',
     ],
-    watch: 'It needs a prime modulus: modulo 15, {m:2^14=4~"(mod 15)"}, not 1. It also needs {m:p} not to divide {m:a}: {m:7^6=0~"(mod 7)"}.',
+    watch: 'It needs a prime modulus: modulo 15, {m:2^14==4~"(mod 15)"}, not 1. It also needs {m:p} not to divide {m:a}: {m:7^6==0~"(mod 7)"}.',
     see: ['congruent-modulo-n', 'order-of-an-element'],
     aka: ['Fermat theorem', 'FLT'],
   },
@@ -417,8 +417,8 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-options',
     def: 'A quick check, made from the digits of a number, of whether a small number divides it. Each test works because of the remainders that the powers of 10 leave.',
     example: [
-      'Because {m:10=1~"(mod 9)"}, a number leaves the same remainder on division by 9 as the sum of its digits. 5823 has digit sum 18, so 9 divides 5823.',
-      'Because {m:10=-1~"(mod 11)"}, the alternating sum of the digits works for 11. For 5823 it is {m:3-2+8-5=4}, so 5823 leaves remainder 4 on division by 11.',
+      'Because {m:10==1~"(mod 9)"}, a number leaves the same remainder on division by 9 as the sum of its digits. 5823 has digit sum 18, so 9 divides 5823.',
+      'Because {m:10==-1~"(mod 11)"}, the alternating sum of the digits works for 11. For 5823 it is {m:3-2+8-5=4}, so 5823 leaves remainder 4 on division by 11.',
     ],
     watch: 'The alternating sum starts with a plus sign on the units digit. Starting from the other end can give the negative of the right answer.',
     see: ['congruent-modulo-n', 'divides'],
@@ -430,7 +430,7 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-options',
     def: 'A whole number u for which au leaves remainder 1 on division by n. It acts as one over a in arithmetic modulo n, and it exists exactly when a and n are coprime.',
     example: [
-      'The inverse of 3 modulo 11 is 4, because {m:3*4=12=1~"(mod 11)"}.',
+      'The inverse of 3 modulo 11 is 4, because {m:3*4=12==1~"(mod 11)"}.',
       '6 has no inverse modulo 9, because 6 and 9 share the factor 3.',
     ],
     watch: 'An inverse modulo {m:n} is a whole number, not a fraction. For larger numbers, find it by working back up Euclid\'s algorithm.',
@@ -450,10 +450,10 @@ export const GLOSSARY_ENTRIES = [
     id: 'linear-congruence',
     term: 'Linear congruence',
     strand: 'fp-options',
-    def: 'A congruence ax = b (mod n) in which x is an unknown whole number. It has a solution exactly when the highest common factor of a and n divides b.',
+    def: 'A congruence ax \u2261 b (mod n) in which x is an unknown whole number. It has a solution exactly when the highest common factor of a and n divides b.',
     example: [
-      'To solve {m:3x=5~"(mod 11)"}, multiply both sides by 4, the inverse of 3: {m:x=20=9~"(mod 11)"}.',
-      'Check: {m:3*9=27=5~"(mod 11)"}.',
+      'To solve {m:3x==5~"(mod 11)"}, multiply both sides by 4, the inverse of 3: {m:x==20==9~"(mod 11)"}.',
+      'Check: {m:3*9=27==5~"(mod 11)"}.',
     ],
     watch: 'When the HCF {m:d} of {m:a} and {m:n} is bigger than 1 and divides {m:b}, there are {m:d} solutions from 0 to {m:n-1}, not one.',
     see: ['modular-inverse', 'simultaneous-congruences'],
@@ -464,8 +464,8 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-options',
     def: 'Two or more congruences that one whole number must satisfy at the same time, each with its own modulus.',
     example: [
-      '{m:x=1~"(mod 4)"} and {m:x=2~"(mod 5)"}: write {m:x=1+4t}, so {m:1+4t=2~"(mod 5)"} and {m:4t=1~"(mod 5)"}.',
-      'The inverse of 4 modulo 5 is 4, so {m:t=4~"(mod 5)"}, and {m:x=1+16=17~"(mod 20)"}.',
+      '{m:x==1~"(mod 4)"} and {m:x==2~"(mod 5)"}: write {m:x=1+4t}, so {m:1+4t==2~"(mod 5)"} and {m:4t==1~"(mod 5)"}.',
+      'The inverse of 4 modulo 5 is 4, so {m:t==4~"(mod 5)"}, and {m:x==1+16=17~"(mod 20)"}.',
     ],
     watch: 'The answer is a whole family of numbers. When the moduli are coprime there is one in every block the size of their product: here 17, 37, 57, and so on.',
     see: ['chinese-remainder-theorem', 'linear-congruence'],
@@ -476,7 +476,7 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-options',
     def: 'If two moduli are coprime, a pair of congruences with those moduli has exactly one solution modulo their product, whatever the two remainders are.',
     example: 'The moduli 3 and 4 are coprime, so each pair of remainders belongs to exactly one number from 0 to 11. Remainder 2 modulo 3 and remainder 1 modulo 4 belong to 5.',
-    watch: 'When the moduli share a factor there may be no solution: {m:x=1~"(mod 4)"} and {m:x=2~"(mod 6)"} cannot both hold, because the first makes {m:x} odd and the second makes it even.',
+    watch: 'When the moduli share a factor there may be no solution: {m:x==1~"(mod 4)"} and {m:x==2~"(mod 6)"} cannot both hold, because the first makes {m:x} odd and the second makes it even.',
     see: ['simultaneous-congruences', 'coprime'],
     aka: ['CRT'],
   },

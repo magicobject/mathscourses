@@ -31,6 +31,10 @@ const PRONOUNCE = [
   [/(?<![A-Za-z0-9])([fgh])( inverse)?\(([^()]*)\)/g, (match, name, inverse = '', arg) => `${name}${inverse} of ${bracketed(arg)}`],
 ];
 
+// The sign \u2261 is a congruence in a text that works modulo a number ("17 \u2261 3 (mod 7)"); anywhere else it is an identity (SYMBOLS).
+const WORKS_MODULO = /\b(?:mod|modulo)\b/i;
+const congruencesToWords = (text) => (WORKS_MODULO.test(text) ? text.replace(/\u2261/g, ' is congruent to ') : text);
+
 const SYMBOLS = [
   [/−|–/g, ' minus '],
   [/(^|[\s(=])-(?=\d)/g, '$1 minus '],
@@ -292,7 +296,7 @@ export function toSpoken(text) {
     if (m === 0) return `${hourWords} o'clock`;
     return `${hourWords} ${m < 10 ? `oh ${numberToWords(String(m))}` : numberToWords(String(m))}`;
   });
-  out = ratiosToWords(coordinatesToWords(out));
+  out = congruencesToWords(ratiosToWords(coordinatesToWords(out)));
   // The pronunciation table runs twice so a function inside a function, f(g(x)), is reached from the inside out.
   for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...SYMBOLS, ...UNITS, ...BARE_UNITS]) out = out.replace(pattern, say);
   out = sayLetterNames(out);

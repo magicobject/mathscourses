@@ -6,6 +6,7 @@
 //   words              sin cos tan sec cosec cot arcsin arccos arctan sinh cosh tanh sech cosech coth arsinh arcosh artanh (and arcsinh arccosh arctanh) ln log exp lim   (upright)
 //   greek              pi theta alpha beta gamma delta Delta lambda mu sigma phi omega
 //   operators          + - * = < > <= >= != ~= -> , ; : /     ("-" is drawn as a true minus, "*" as a times sign)
+//   congruence         17==3~"(mod 7)"        (drawn as \u2261, read "is congruent to"; "=" stays for numbers that are exactly equal)
 //   powers, subscripts x^2   x^(n+1)   e^(2x)   u_n   u_(n+1)   (a power binds to the thing just before it)
 //   brackets           ( ) [ ]
 //   fraction           frac(a, b)             square root   sqrt(x)         nth root   root(3, x)
@@ -51,7 +52,8 @@ const SPOKEN_SIGNS = {
 const SPOKEN_NAMED = { mapsto: 'maps to', implies: 'implies', iff: 'if and only if', plusminus: 'plus or minus', sim: 'is distributed as', given: 'given' };
 const IS_COMPARISON = new Set(['<=', '>=']);
 const IS_INEQUALITY = new Set(['<', '>', '<=', '>=']);
-const OPS = [['<=>', '⇔', '<=>'], ['=>', '⇒', '=>'], ['+-', '±', '+-'], ['<=', '≤', '<='], ['>=', '≥', '>='], ['!=', '≠', '!='], ['~=', '≈', '≈'], ['->', '→', '->'], ['+', '+', '+'], ['-', '−', '-'], ['*', '×', '*'], ['=', '=', '='], ['<', '&lt;', '<'], ['>', '&gt;', '>'], [',', ',', ','], [';', ';', ';'], [':', ':', ':'], ['/', '/', '/'], ['!', '!', '!']];
+const CONGRUENT = '\u2261'; // typed "=="
+const OPS = [['==', CONGRUENT, CONGRUENT], ['<=>', '⇔', '<=>'], ['=>', '⇒', '=>'], ['+-', '±', '+-'], ['<=', '≤', '<='], ['>=', '≥', '>='], ['!=', '≠', '!='], ['~=', '≈', '≈'], ['->', '→', '->'], ['+', '+', '+'], ['-', '−', '-'], ['*', '×', '*'], ['=', '=', '='], ['<', '&lt;', '<'], ['>', '&gt;', '>'], [',', ',', ','], [';', ';', ';'], [':', ':', ':'], ['/', '/', '/'], ['!', '!', '!']];
 
 function fail(src, msg) {
   throw new Error(`maths shorthand {m:${src}}: ${msg}`);
@@ -382,7 +384,7 @@ function lin(n) {
     case 'deg': return '°';
     case 'partial': return 'partial';
     case 'space': return ' ';
-    case 'op': if (n.lin === '*' && speaking) return '×'; return n.lin === '&lt;' ? '<' : n.lin === '&gt;' ? '>' : n.lin === '-' ? '-' : n.lin;
+    case 'op': if (n.lin === '*' && speaking) return '×'; if (n.lin === CONGRUENT && speaking) return 'is congruent to'; return n.lin === '&lt;' ? '<' : n.lin === '&gt;' ? '>' : n.lin === '-' ? '-' : n.lin;
     case 'group': return `${n.open}${linSeq(n.body)}${n.close}`;
     case 'row': return linSeq(n.body);
     case 'sup': return speaking ? spokenPower(n) : `${lin(n.base)}^${scriptLin(n.arg)}`;
@@ -473,7 +475,7 @@ function mathElement(tree, display = false, continuation = false) {
 }
 
 /**
- * Inline maths for running text. A formula with equals signs is cut before each top-level "=" into separate <math>
+ * Inline maths for running text. A formula with equals or congruence signs is cut before each one at the top level into separate <math>
  * elements joined by a space, so a long chain such as a = b = c wraps at an equals sign on a narrow screen instead of
  * running off the line (a <math> element never breaks inside itself). Punctuation straight after the formula goes
  * inside a no-break .mw span with the last piece, so it can never land alone on a line.
@@ -490,7 +492,7 @@ export function toInlineMathML(src, punct = '') {
   const pieces = [];
   let current = [];
   for (const node of tree) {
-    if (node.k === 'op' && node.v === '=' && current.length) { pieces.push(current); current = []; }
+    if (node.k === 'op' && (node.v === '=' || node.v === CONGRUENT) && current.length) { pieces.push(current); current = []; }
     current.push(node);
   }
   pieces.push(current);

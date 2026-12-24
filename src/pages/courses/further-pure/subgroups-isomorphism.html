@@ -19,6 +19,7 @@
     <div class="key"><p>This page builds on the topic <a href="groups.html">Groups</a>, and lesson 6 also uses A-level <a href="../a-level/exponentials-logs.html">Exponentials and logarithms</a>. You need the four group rules, the order of a group and of an element, cyclic groups and generators, the {term:inverse-of-a-product|inverse of a product}, and arithmetic modulo a number. For lesson 6 you need {m:e^x}, its inverse {m:ln x}, and the laws of logarithms. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-subgroups-and-the-subgroup-test">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Several Further Maths specifications include subgroups, Lagrange&rsquo;s theorem and isomorphism, as an option or as an extra topic. Boards differ over how far they go: some stop at groups of order up to 8, and some also set groups with infinitely many elements, so check your own specification.</p>
+    <p><b>The sign &equiv;.</b> As in Groups, &equiv; means &ldquo;is congruent to&rdquo; in arithmetic modulo a number, as in {m:5*5=25==9~"(mod 16)"}, and = means exactly equal. You never have to type &equiv; on this page.</p>
     <p><b>Names.</b> {m:G} is a group and {m:e} is its identity element. {m:H} and {m:K} are subgroups of {m:G}. In lessons 5 to 7, {m:G} and {m:L} are two groups and {m:f} is a map from one to the other; {m:u} and {m:v} are elements of {m:L}, and in lesson 7 {m:u} is a generator of the second group. The letters {m:a}, {m:b} and {m:c} are elements of a group, {m:h} is an element of a subgroup, {m:g} is a generator, and {m:x} and {m:y} are numbers or elements to find. The letter {m:n} is the order of a group, {m:d} is the order of a subgroup or a divisor, {m:k} is a whole-number power or a count, {m:i} and {m:j} are whole-number powers in the proofs, and {m:p} is a prime. In lessons 2 to 4, lesson 7 and the mixed review, {m:r} is a quarter turn of a square and {m:s} is a reflection of it. In exam question 2 they are a turn and a reflection of a regular hexagon. {m:I} is the {term:identity-matrix|identity matrix}. In lesson 6 and exam question 4, {m:M} is a group of matrices, {m:P} is the positive real numbers under multiplication, {m:R} is the real numbers under addition, and {m:e^x} is the exponential function, so there the letter {m:e} is the number 2.718 and the identity is written 1 or 0. The combined element {m:ab} means the element {m:a} combined with the element {m:b}, whatever the operation is.</p>
     <p><b>Calculator or by hand?</b> Every number here is small, and the working is short. Do it by hand. A calculator&rsquo;s remainder key can check a power modulo a number, but it will not tell you whether a set is a subgroup or a map is an isomorphism.</p></div>
   </div>
@@ -45,12 +46,12 @@
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">The numbers 1, 3, 5, 7, 9, 11, 13 and 15 form a group under multiplication modulo 16. Find the order of 5. Type only the number.</p>
-      <ol class="ladder"><li>Take powers of 5 modulo 16 until you reach 1.</li><li>{m:5^2=25=9~"(mod 16)"}. Multiply by 5 again to get each next power.</li></ol>
+      <ol class="ladder"><li>Take powers of 5 modulo 16 until you reach 1.</li><li>{m:5^2=25==9~"(mod 16)"}. Multiply by 5 again to get each next power.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You stopped at {m:5^3}. {m:5^3=5*9=45=13~"(mod 16)"}, not 1. One more step gives {m:5^4=5*13=65=1}, so the order is 4.</li>
-        <li data-if="8">That is the order of the group, which has 8 elements. The order of 5 is the number of powers needed to reach 1, and {m:5^4=5*13=65=4*16+1=1}, so it is 4.</li>
+        <li data-if="3">You stopped at {m:5^3}. {m:5^3==5*9=45==13~"(mod 16)"}, not 1. One more step gives {m:5^4==5*13=65==1}, so the order is 4.</li>
+        <li data-if="8">That is the order of the group, which has 8 elements. The order of 5 is the number of powers needed to reach 1, and {m:5^4==5*13=65=4*16+1==1}, so it is 4.</li>
       </ul>
-      <div class="solution"><p>{m:5^2=25=9}, {m:5^3=5*9=45=13} and {m:5^4=5*13=65=1}, all modulo 16. The fourth power is the first to equal 1, so 5 has order 4.</p></div>
+      <div class="solution"><p>{m:5^2=25==9}, {m:5^3==5*9=45==13} and {m:5^4==5*13=65==1}, all modulo 16. The fourth power is the first to equal 1, so 5 has order 4.</p></div>
     </div>
     <div class="q" data-answers="17" data-mode="value">
       <p class="qtext">In the group of addition modulo 26, find the inverse of 9. Type only the number.</p>
@@ -59,7 +60,7 @@
         <li data-if="-9">That is the inverse in the whole numbers. The elements here are 0 to 25, and {m:-9} is the same as {m:26-9=17}.</li>
         <li data-if="9">That is the element itself. {m:9+9=18}, not 0, so 9 is not its own inverse. The inverse is {m:26-9=17}.</li>
       </ul>
-      <div class="solution"><p>{m:9+17=26=0~"(mod 26)"}, so the inverse of 9 is 17.</p></div>
+      <div class="solution"><p>{m:9+17=26==0~"(mod 26)"}, so the inverse of 9 is 17.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="6" data-mode="value">
@@ -108,7 +109,7 @@
     <div class="worked">
       <h3>Worked example: a subgroup of an additive group</h3>
       <p>Show that &lbrace;0, 6, 12, 18&rbrace; is a subgroup of the group of addition modulo 24.</p>
-      <ol class="steps"><li>Identity: 0 is in the set.</li><li>Closure: {m:6+6=12}, {m:6+12=18}, {m:6+18=24=0}, {m:12+12=24=0}, {m:12+18=30=6} and {m:18+18=36=12}, all modulo 24. Adding 0 changes nothing. Every sum is in the set.</li><li>Inverses: 0 is its own inverse, 6 and 18 are inverses of each other because {m:6+18=0}, and 12 is its own inverse because {m:12+12=0}.</li></ol>
+      <ol class="steps"><li>Identity: 0 is in the set.</li><li>Closure: {m:6+6=12}, {m:6+12=18}, {m:6+18=24==0}, {m:12+12=24==0}, {m:12+18=30==6} and {m:18+18=36==12}, all modulo 24. Adding 0 changes nothing. Every sum is in the set.</li><li>Inverses: 0 is its own inverse, 6 and 18 are inverses of each other because {m:6+18==0}, and 12 is its own inverse because {m:12+12==0}.</li></ol>
       <p>All three checks hold, so it is a subgroup, and it has order 4.</p>
     </div>
     <div class="worked">
@@ -138,8 +139,8 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Show that &lbrace;0, 8, 16&rbrace; is a subgroup of the group of addition modulo 24. It contains the identity 0. Work out these sums modulo 24.</p>
-      <ol class="steps"><li>{m:8+16=24=}<span class="blank" data-answers="0">___</span>.</li><li>{m:16+16=32=}<span class="blank" data-answers="8">___</span>.</li><li>The inverse of 8 is <span class="blank" data-answers="16">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:8+16=24=0} and {m:16+16=32=24+8=8}. The other sum is {m:8+8=16}. Every sum is in the set, so it is closed. The inverse of 8 is 16, the inverse of 16 is 8, and 0 is its own inverse. All three checks hold.</p></details>
+      <ol class="steps"><li>{m:8+16=24==}<span class="blank" data-answers="0">___</span>.</li><li>{m:16+16=32==}<span class="blank" data-answers="8">___</span>.</li><li>The inverse of 8 is <span class="blank" data-answers="16">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:8+16=24==0} and {m:16+16=32=24+8==8}. The other sum is {m:8+8=16}. Every sum is in the set, so it is closed. The inverse of 8 is 16, the inverse of 16 is 8, and 0 is its own inverse. All three checks hold.</p></details>
     </div>
   </div>
 </section>
@@ -163,16 +164,16 @@
         <li data-if="-10">That is the inverse in the whole numbers, and {m:-10} is not an element of this group. Add 35 to bring it back: {m:-10+35=25}.</li>
         <li data-if="10">That is the element itself. {m:10+10=20}, not 0, so 10 is not its own inverse. The inverse is {m:35-10=25}.</li>
       </ul>
-      <div class="solution"><p>{m:10+25=35=0~"(mod 35)"}, and 25 is in the set, so the inverse of 10 is 25.</p></div>
+      <div class="solution"><p>{m:10+25=35==0~"(mod 35)"}, and 25 is in the set, so the inverse of 10 is 25.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">The multiples of 9 form a subgroup of the group of addition modulo 63. How many elements does this subgroup have? Type only the number.</p>
       <ol class="ladder"><li>List the multiples of 9, starting from 0, until the next one would be 63.</li><li>63 is the same as 0 modulo 63, so it is not a new element.</li></ol>
       <ul class="wrong">
         <li data-if="6">You left out 0, which gives 6 elements. The identity 0 is in every subgroup, so the list is 0, 9, 18, 27, 36, 45, 54, which is 7.</li>
-        <li data-if="8">You counted 63 as well, which gives 8. But {m:63=0~"(mod 63)"} is the same element as 0, so the list stops at 54, and there are 7 elements.</li>
+        <li data-if="8">You counted 63 as well, which gives 8. But {m:63==0~"(mod 63)"} is the same element as 0, so the list stops at 54, and there are 7 elements.</li>
       </ul>
-      <div class="solution"><p>The elements are 0, 9, 18, 27, 36, 45 and 54, because {m:7*9=63=0}. That is 7 elements.</p></div>
+      <div class="solution"><p>The elements are 0, 9, 18, 27, 36, 45 and 54, because {m:7*9=63==0}. That is 7 elements.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these is a subgroup of the group of addition modulo 21?</p>
@@ -182,7 +183,7 @@
         <li data-why="The identity is 0, and 0 is not in this set, so it cannot be a subgroup, whatever else holds.">&lbrace;1, 8, 15, 20&rbrace;</li>
       </ul>
       <ol class="ladder"><li>Check that 0 is in the set, then check closure.</li><li>Add two elements and take the remainder modulo 21.</li></ol>
-      <div class="solution"><p>{m:7+7=14}, {m:7+14=21=0} and {m:14+14=28=7}, all modulo 21, so &lbrace;0, 7, 14&rbrace; is closed. It has 0, and the inverses are 14 for 7, 7 for 14 and 0 for 0.</p></div>
+      <div class="solution"><p>{m:7+7=14}, {m:7+14=21==0} and {m:14+14=28==7}, all modulo 21, so &lbrace;0, 7, 14&rbrace; is closed. It has 0, and the inverses are 14 for 7, 7 for 14 and 0 for 0.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The numbers 1 to 36 form a group under multiplication modulo 37. Which of these is a subgroup?</p>
@@ -192,7 +193,7 @@
         <li data-why="It is not closed: 3*9=27, and 27 is not in the set.">&lbrace;1, 3, 9&rbrace;</li>
       </ul>
       <ol class="ladder"><li>The set must contain 1, and every product of two elements must be in the set.</li><li>Try {m:36*36=1296}. Divide by 37.</li></ol>
-      <div class="solution"><p>{m:36*36=1296=35*37+1=1}, so &lbrace;1, 36&rbrace; is closed. 1 is the identity, and each element is its own inverse. So it is a subgroup.</p></div>
+      <div class="solution"><p>{m:36*36=1296=35*37+1==1}, so &lbrace;1, 36&rbrace; is closed. 1 is the identity, and each element is its own inverse. So it is a subgroup.</p></div>
     </div>
     <div class="q" data-answers="-6" data-mode="value">
       <p class="qtext">The matrices {m:mat(1, x; 0, 1)}, with {m:x} a whole number, form a subgroup under multiplication. The inverse of {m:mat(1, 6; 0, 1)} is {m:mat(1, x; 0, 1)} for one value of {m:x}. Find {m:x}. Type only the number.</p>
@@ -219,7 +220,7 @@
     <h2>2. Subgroups made from one element</h2>
     <p>Take any element {m:a} of finite order {m:k}. Its powers are {m:a, a^2, a^3}, &hellip;, and they reach {m:a^k=e} and then repeat. The set &lbrace;{m:e, a, a^2}, &hellip;, {m:a^(k-1)}&rbrace; is a subgroup. It contains {m:e}. It is closed, because {m:a^i a^j=a^(i+j)} and a power beyond {m:a^k} is the same as an earlier one. The inverse of {m:a^i} is {m:a^(k-i)}. It is called the <b>{term:subgroup-generated|subgroup generated by} {m:a}</b>, and {m:a} is a <b>{term:generator|generator}</b> of it. Its order is {m:k}, the order of {m:a}. Any subgroup that contains {m:a} must contain all these powers, so it is the smallest subgroup that contains {m:a}.</p>
     <p>In a group written with addition, the powers are multiples: {m:a, 2a, 3a}, &hellip;. In the group of addition modulo {m:n}, the subgroup generated by {m:a} is found by adding {m:a} to itself, modulo {m:n}, until you reach 0. You can always list the elements to find the order. There is also a shortcut: its order is {m:n} divided by the highest common factor of {m:a} and {m:n}.</p>
-    <p><b>Why the shortcut works.</b> Take 8 modulo 20. The highest common factor of 8 and 20 is 4, so every multiple of 8, and what is left after taking away 20, is a multiple of 4. The number 4 itself is reached, because {m:3*8=24=4} modulo 20, and then every multiple of 4 is reached by adding 4s. So 8 generates exactly the multiples of 4 below 20, and there are {m:20/4=5} of them. The highest common factor of {m:a} and {m:n} can always be reached in this way (the topic Divisibility proves it).</p>
+    <p><b>Why the shortcut works.</b> Take 8 modulo 20. The highest common factor of 8 and 20 is 4, so every multiple of 8, and what is left after taking away 20, is a multiple of 4. The number 4 itself is reached, because {m:3*8=24==4} modulo 20, and then every multiple of 4 is reached by adding 4s. So 8 generates exactly the multiples of 4 below 20, and there are {m:20/4=5} of them. The highest common factor of {m:a} and {m:n} can always be reached in this way (the topic Divisibility proves it).</p>
     <p>Subgroups of a cyclic group have a special form. If {m:g} generates a cyclic group of order {m:n}, and {m:d} divides {m:n}, then {m:g^(n/d)} has order {m:d}. (The powers {m:g^(n/d), g^(2n/d)}, &hellip; reach {m:g^n=e} after exactly {m:d} steps, and not before.) So the subgroup generated by {m:g^(n/d)} has order {m:d}. This gives a subgroup of every order that divides {m:n}. Lesson 4 shows that it is the only one.</p>
     <p>A group that is not cyclic has other subgroups too. The symmetries of a square are a good example. Number its corners 1 to 4. Let {m:r} be the quarter turn anticlockwise, and {m:s} the reflection in the line through the top left and bottom right corners. In a product, the right-hand symmetry is done first, as in the Groups topic. Four quarter turns bring every corner back, and so do two reflections, so {m:r^4=e} and {m:s^2=e}.</p>
     <figure class="figure-lg">{fig:subgroups-isomorphism-square-moves}<figcaption>Row 1 reflects, then turns: that is {m:rs}. Row 2 turns three times, then reflects: that is {m:sr^3}. Both rows end with the corners in the same places, so {m:rs=sr^3}.</figcaption></figure>
@@ -231,13 +232,13 @@
     <div class="worked">
       <h3>Worked example: a subgroup of an additive group</h3>
       <p>Find the subgroup of the group of addition modulo 20 generated by 8.</p>
-      <ol class="steps"><li>Add 8 repeatedly, modulo 20: 8, {m:16}, {m:24=4}, {m:12} and {m:20=0}.</li><li>The multiples are 8, 16, 4, 12 and 0, so the fifth multiple is 0 and 8 has order 5.</li></ol>
+      <ol class="steps"><li>Add 8 repeatedly, modulo 20: 8, {m:16}, {m:24==4}, {m:12} and {m:20==0}.</li><li>The multiples are 8, 16, 4, 12 and 0, so the fifth multiple is 0 and 8 has order 5.</li></ol>
       <p>The subgroup is &lbrace;0, 4, 8, 12, 16&rbrace;, of order 5. Check with the shortcut: the highest common factor of 8 and 20 is 4, and {m:20/4=5}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a subgroup of a multiplicative group</h3>
       <p>The numbers 1 to 16 form a group under multiplication modulo 17. Find the subgroup generated by 4.</p>
-      <ol class="steps"><li>The powers of 4 modulo 17 are {m:4}, {m:4^2=16}, {m:4^3=64=3*17+13=13} and {m:4^4=4*13=52=3*17+1=1}.</li></ol>
+      <ol class="steps"><li>The powers of 4 modulo 17 are {m:4}, {m:4^2=16}, {m:4^3=64=3*17+13==13} and {m:4^4==4*13=52=3*17+1==1}.</li></ol>
       <p>The subgroup is &lbrace;1, 4, 13, 16&rbrace;, of order 4. Its elements are the powers 4, 16, 13 and 1.</p>
     </div>
     <div class="worked">
@@ -265,13 +266,13 @@
     <div class="worked">
       <h3>Worked example: the subgroup of a given order</h3>
       <p>Find the subgroup of order 5 in the group of addition modulo 30, which is cyclic with generator 1.</p>
-      <ol class="steps"><li>The order is 5, and {m:30/5=6}, so take the element 6.</li><li>Its multiples are 6, 12, 18, 24 and {m:30=0}. The fifth is 0, so 6 has order 5.</li></ol>
+      <ol class="steps"><li>The order is 5, and {m:30/5=6}, so take the element 6.</li><li>Its multiples are 6, 12, 18, 24 and {m:30==0}. The fifth is 0, so 6 has order 5.</li></ol>
       <p>The subgroup is &lbrace;0, 6, 12, 18, 24&rbrace;.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find the subgroup of the group of addition modulo 36 generated by 9.</p>
-      <ol class="steps"><li>The multiples of 9 are 9, 18 and {m:3*9=}<span class="blank" data-answers="27">___</span>.</li><li>The next one is {m:4*9=36=}<span class="blank" data-answers="0">___</span> modulo 36, so 9 has order <span class="blank" data-answers="4">___</span>.</li></ol>
+      <ol class="steps"><li>The multiples of 9 are 9, 18 and {m:3*9=}<span class="blank" data-answers="27">___</span>.</li><li>The next one is {m:4*9=36==}<span class="blank" data-answers="0">___</span> modulo 36, so 9 has order <span class="blank" data-answers="4">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>The subgroup is &lbrace;0, 9, 18, 27&rbrace;, of order 4. The shortcut agrees: the highest common factor of 9 and 36 is 9, and {m:36/9=4}.</p></details>
     </div>
   </div>
@@ -284,17 +285,17 @@
       <ol class="ladder"><li>Add 15 repeatedly, modulo 40, until you reach 0.</li><li>Keep adding 15, and take away 40 whenever the total is 40 or more.</li></ol>
       <ul class="wrong">
         <li data-if="40">That is the order of the whole group, 40. The element 15 reaches 0 after only 8 steps, so it generates a smaller subgroup of order 8.</li>
-        <li data-if="5">That is the smallest non-zero element of the subgroup, which is {m:45=5}, not the number of elements. The subgroup is the multiples of 5, which is 8 elements.</li>
+        <li data-if="5">That is the smallest non-zero element of the subgroup, which is {m:45==5}, not the number of elements. The subgroup is the multiples of 5, which is 8 elements.</li>
       </ul>
       <div class="solution"><p>The multiples of 15 modulo 40 are 15, 30, 5, 20, 35, 10, 25 and 0. The eighth is 0, so the order is 8. Check: the highest common factor of 15 and 40 is 5, and {m:40/5=8}.</p></div>
     </div>
     <div class="q" data-answers="11" data-mode="value">
       <p class="qtext">The numbers 1 to 22 form a group under multiplication modulo 23. How many elements does the subgroup generated by 2 have? Type only the number.</p>
-      <ol class="ladder"><li>The order of 2 is the order of the subgroup it generates.</li><li>The order of an element is the smallest power that gives 1. The powers start 2, 4, 8, 16, {m:32=9}, {m:18}. Keep doubling, and take away 23 when you can, until you reach 1.</li></ol>
+      <ol class="ladder"><li>The order of 2 is the order of the subgroup it generates.</li><li>The order of an element is the smallest power that gives 1. The powers start 2, 4, 8, 16, {m:32==9}, {m:18}. Keep doubling, and take away 23 when you can, until you reach 1.</li></ol>
       <ul class="wrong">
-        <li data-if="22">That is the order of the whole group, 22. But {m:2^11=2048=89*23+1=1}, so 2 reaches 1 after only 11 steps, and the subgroup has 11 elements.</li>
+        <li data-if="22">That is the order of the whole group, 22. But {m:2^11=2048=89*23+1==1}, so 2 reaches 1 after only 11 steps, and the subgroup has 11 elements.</li>
       </ul>
-      <div class="solution"><p>The powers are 2, 4, 8, 16, 9, 18, 13, 3, 6, 12 and {m:2^11=1}, all modulo 23. None before the eleventh is 1, so 2 has order 11, and the subgroup has 11 elements.</p></div>
+      <div class="solution"><p>The powers are 2, 4, 8, 16, 9, 18, 13, 3, 6, 12 and {m:2^11==1}, all modulo 23. None before the eleventh is 1, so 2 has order 11, and the subgroup has 11 elements.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these elements is in the subgroup of the group of addition modulo 33 generated by 6?</p>
@@ -303,8 +304,8 @@
         <li data-why="Every element of the subgroup is a multiple of 3, because 6 and 33 both are, and 16 is not a multiple of 3.">16, because it is a multiple of 2 and 6 is a multiple of 2</li>
         <li data-why="The subgroup is the multiples of 3, and 10 is not a multiple of 3, so no number of 6s added together modulo 33 reaches 10.">10, because 6 and 4 make a total of 10</li>
       </ul>
-      <ol class="ladder"><li>Add 6 to itself modulo 33 and write down the first few elements.</li><li>6, 12, 18, 24, 30, {m:36=3}.</li></ol>
-      <div class="solution"><p>The multiples of 6 modulo 33 include 3 (as {m:36=3}), so the subgroup is the multiples of 3: 0, 3, 6, &hellip;, 30. Of the options, only 21 is a multiple of 3.</p></div>
+      <ol class="ladder"><li>Add 6 to itself modulo 33 and write down the first few elements.</li><li>6, 12, 18, 24, 30, {m:36==3}.</li></ol>
+      <div class="solution"><p>The multiples of 6 modulo 33 include 3 (as {m:36==3}), so the subgroup is the multiples of 3: 0, 3, 6, &hellip;, 30. Of the options, only 21 is a multiple of 3.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">In the symmetries of a square, what is the order of {m:sr^3}? Type only the number.</p>
@@ -337,7 +338,7 @@
       <ul class="wrong">
         <li data-if="6">You used the order as the generator. The element 6 has order {m:48/6=8}, not 6. The subgroup of order 6 is generated by {m:48/6=8}.</li>
       </ul>
-      <div class="solution"><p>{m:48/6=8}, and {m:6*8=48=0}, so 8 has order 6. The subgroup is &lbrace;0, 8, 16, 24, 32, 40&rbrace;, and its generators are 8 and its inverse {m:48-8=40}. The smaller is 8.</p></div>
+      <div class="solution"><p>{m:48/6=8}, and {m:6*8=48==0}, so 8 has order 6. The subgroup is &lbrace;0, 8, 16, 24, 32, 40&rbrace;, and its generators are 8 and its inverse {m:48-8=40}. The smaller is 8.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The element {m:a} of a group has finite order. Which description fits the smallest subgroup that contains {m:a}?</p>
@@ -383,7 +384,7 @@
     <div class="worked">
       <h3>Worked example: a coset that equals the subgroup</h3>
       <p>With {m:H=} &lbrace;0, 6, 12, 18&rbrace; in the group of addition modulo 24, work out {m:18+H}.</p>
-      <ol class="steps"><li>{m:18+0=18}, {m:18+6=24=0}, {m:18+12=30=6} and {m:18+18=36=12}.</li></ol>
+      <ol class="steps"><li>{m:18+0=18}, {m:18+6=24==0}, {m:18+12=30==6} and {m:18+18=36==12}.</li></ol>
       <p>So {m:18+H=} &lbrace;18, 0, 6, 12&rbrace; {m:=H}. This is fact 3: when {m:a} is in {m:H}, the coset {m:aH} is {m:H} itself.</p>
     </div>
     <div class="worked">
@@ -407,10 +408,10 @@
       <p class="qtext">{m:H=} &lbrace;0, 10, 20, 30&rbrace; is a subgroup of the group of addition modulo 40. Find the smallest element of the coset {m:14+H}. Type only the number.</p>
       <ol class="ladder"><li>Add 14 to each element of {m:H}.</li><li>Take the remainder modulo 40 where a sum is 40 or more.</li></ol>
       <ul class="wrong">
-        <li data-if="14">That is {m:14+0}, but it is not the smallest element. The coset also holds {m:14+30=44}, and {m:44=4~"(mod 40)"}, which is smaller.</li>
-        <li data-if="44">That is {m:14+30=44}, which you did not reduce. Modulo 40, {m:44=4}, so the elements are 14, 24, 34 and 4.</li>
+        <li data-if="14">That is {m:14+0}, but it is not the smallest element. The coset also holds {m:14+30=44}, and {m:44==4~"(mod 40)"}, which is smaller.</li>
+        <li data-if="44">That is {m:14+30=44}, which you did not reduce. Modulo 40, {m:44==4}, so the elements are 14, 24, 34 and 4.</li>
       </ul>
-      <div class="solution"><p>{m:14+0=14}, {m:14+10=24}, {m:14+20=34} and {m:14+30=44=4}, modulo 40. The coset is &lbrace;14, 24, 34, 4&rbrace;, and the smallest element is 4.</p></div>
+      <div class="solution"><p>{m:14+0=14}, {m:14+10=24}, {m:14+20=34} and {m:14+30=44==4}, modulo 40. The coset is &lbrace;14, 24, 34, 4&rbrace;, and the smallest element is 4.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">A group {m:G} has order 84, and {m:H} is a subgroup of order 12. How many different left cosets of {m:H} are there? Type only the number.</p>
@@ -503,8 +504,8 @@
     <div class="worked">
       <h3>Worked example: using the order of the group to find a power</h3>
       <p>The numbers 1 to 18 form a group of order 18 under multiplication modulo 19. What orders can their elements have, and what is {m:7^18}?</p>
-      <ol class="steps"><li>The order of an element divides 18, so it is 1, 2, 3, 6, 9 or 18. No element has order 4, 5 or 8, for example.</li><li>By point 3, every element {m:a} has {m:a^18=e}, and here {m:e=1}. So {m:7^18=1}.</li><li>Check: {m:7^2=49=11} and {m:7^3=77=1}, modulo 19, so 7 has order 3, and {m:7^18=(7^3)^6=1^6=1}.</li></ol>
-      <p>{m:7^18=1~"(mod 19)"}.</p>
+      <ol class="steps"><li>The order of an element divides 18, so it is 1, 2, 3, 6, 9 or 18. No element has order 4, 5 or 8, for example.</li><li>By point 3, every element {m:a} has {m:a^18=e}, and here {m:e=1}. So {m:7^18==1}.</li><li>Check: {m:7^2=49==11} and {m:7^3==77==1}, modulo 19, so 7 has order 3, and {m:7^18=(7^3)^6==1^6=1}.</li></ol>
+      <p>{m:7^18==1~"(mod 19)"}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: subgroups of a cyclic group</h3>
@@ -555,7 +556,7 @@
       <ul class="wrong">
         <li data-if="28">That is the order of the group, not the value of the power. The rule says {m:6^28} is the identity, and the identity under multiplication is 1.</li>
       </ul>
-      <div class="solution"><p>The order of 6 divides 28, so {m:6^28} is the identity, which is 1. So {m:6^28=1~"(mod 29)"}.</p></div>
+      <div class="solution"><p>The order of 6 divides 28, so {m:6^28} is the identity, which is 1. So {m:6^28==1~"(mod 29)"}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A group has order 12. Which statement must be true?</p>
@@ -610,7 +611,7 @@
   <div class="wrap narrow">
     <h2>5. Isomorphisms and what they keep</h2>
     <p>Suppose you rename the elements of a Cayley table, and the table keeps exactly the same pattern. You still have the same group, under different names. An <b>{term:isomorphism|isomorphism}</b> is a renaming of this kind.</p>
-    <p>First, a word you need. A <b>map</b> {m:f} from {m:G} to {m:L} is a rule that gives, for each element {m:a} of {m:G}, one element {m:f(a)} of {m:L}. For example, {m:f(k)=3^k} modulo 17 is a map from the numbers 0 to 15 to the numbers 1 to 16: it sends 2 to {m:3^2=9}, and 3 to {m:3^3=27=10}.</p>
+    <p>First, a word you need. A <b>map</b> {m:f} from {m:G} to {m:L} is a rule that gives, for each element {m:a} of {m:G}, one element {m:f(a)} of {m:L}. For example, {m:f(k)=3^k} modulo 17 is a map from the numbers 0 to 15 to the numbers 1 to 16: it sends 2 to {m:3^2=9}, and 3 to {m:3^3=27==10}.</p>
     <p>Let {m:G} and {m:L} be groups. A map {m:f} from {m:G} to {m:L} is an <b>isomorphism</b> if it has three properties.</p>
     <ol>
       <li><b>One-to-one.</b> If {m:f(a)=f(b)}, then {m:a=b}.</li>
@@ -652,7 +653,7 @@
         <thead><tr><th scope="col">{m:k}</th><th scope="col">12</th><th scope="col">13</th><th scope="col">14</th><th scope="col">15</th></tr></thead>
         <tbody><tr><th scope="row">{m:f(k)}</th><td>4</td><td>12</td><td>2</td><td>6</td></tr></tbody>
       </table>
-      <ol class="steps"><li>One-to-one: the 16 values 1, 3, 9, 10, 13, 5, 15, 11, 16, 14, 8, 7, 4, 12, 2, 6 are all different.</li><li>Onto: the group {m:L} has only 16 elements, and {m:f} takes 16 different values in {m:L}, so every element of {m:L} is a value.</li><li>Products: the next power, {m:3^16=3*6=18=1~"(mod 17)"}. So {m:3^k} is the same whether {m:k} is replaced by {m:k+16} or not, and {m:f(j+k)=3^(j+k)=3^j*3^k=f(j)f(k)}, where {m:j+k} is taken modulo 16.</li></ol>
+      <ol class="steps"><li>One-to-one: the 16 values 1, 3, 9, 10, 13, 5, 15, 11, 16, 14, 8, 7, 4, 12, 2, 6 are all different.</li><li>Onto: the group {m:L} has only 16 elements, and {m:f} takes 16 different values in {m:L}, so every element of {m:L} is a value.</li><li>Products: the next power, {m:3^16==3*6=18==1~"(mod 17)"}. So {m:3^k} is the same whether {m:k} is replaced by {m:k+16} or not, and {m:f(j+k)=3^(j+k)=3^j*3^k=f(j)f(k)}, where {m:j+k} is taken modulo 16.</li></ol>
       <p>All three properties hold, so {m:f} is an isomorphism, and the two groups are isomorphic.</p>
     </div>
     <div class="worked">
@@ -670,7 +671,7 @@
     <div class="worked">
       <h3>Worked example: orders under an isomorphism</h3>
       <p>For the isomorphism {m:f(k)=3^k} above, find the order of 4 in the group of addition modulo 16, and the order of {m:f(4)} in the group {m:L}.</p>
-      <ol class="steps"><li>In {m:G}: 4, 8, 12 and {m:16=0}. The fourth multiple is 0, so 4 has order 4.</li><li>{m:f(4)=3^4=81=4*17+13=13}. In {m:L}, which uses multiplication modulo 17: {m:13^2=169=9*17+16=16}, {m:13^3=13*16=208=12*17+4=4} and {m:13^4=13*4=52=3*17+1=1}.</li></ol>
+      <ol class="steps"><li>In {m:G}: 4, 8, 12 and {m:16==0}. The fourth multiple is 0, so 4 has order 4.</li><li>{m:f(4)==3^4=81=4*17+13==13}. In {m:L}, which uses multiplication modulo 17: {m:13^2=169=9*17+16==16}, {m:13^3==13*16=208=12*17+4==4} and {m:13^4==13*4=52=3*17+1==1}.</li></ol>
       <p>So 13 has order 4. The orders are equal, as an isomorphism requires.</p>
     </div>
     <div class="worked faded">
@@ -696,12 +697,12 @@
     </div>
     <div class="q" data-answers="25" data-mode="value">
       <p class="qtext">The map {m:f(k)=2^k}, worked out modulo 29, is an isomorphism from the group of addition modulo 28 to the group of the numbers 1 to 28 under multiplication modulo 29. Find {m:f(16)}. Type only the number.</p>
-      <ol class="ladder"><li>{m:f(16)=2^16}, taken modulo 29.</li><li>{m:2^10=1024=35*29+9=9~"(mod 29)"}, and {m:2^6=64}.</li></ol>
+      <ol class="ladder"><li>{m:f(16)==2^16}, taken modulo 29.</li><li>{m:2^10=1024=35*29+9==9~"(mod 29)"}, and {m:2^6=64}.</li></ol>
       <ul class="wrong">
-        <li data-if="31">You added the images: {m:f(7)+f(9)=12+19=31}. The operation in the second group is multiplication, so {m:f(7)f(9)=12*19=228=7*29+25=25~"(mod 29)"}.</li>
-        <li data-if="16">That is {m:k} itself. The map sends {m:k} to {m:2^k}, so {m:f(16)=2^16=65536}, and the remainder modulo 29 is 25.</li>
+        <li data-if="31">You added the images: {m:f(7)+f(9)=12+19=31}. The operation in the second group is multiplication, so {m:f(7)f(9)=12*19=228=7*29+25==25~"(mod 29)"}.</li>
+        <li data-if="16">That is {m:k} itself. The map sends {m:k} to {m:2^k}, so {m:f(16)==2^16=65536}, and the remainder modulo 29 is 25.</li>
       </ul>
-      <div class="solution"><p>Here {m:2^6=64=2*29+6=6}, so {m:2^16=2^10*2^6=9*6=54=1*29+25=25}, modulo 29. So {m:f(16)=25}. Check: {m:f(7)=2^7=128=4*29+12=12} and {m:f(9)=2^9=512=17*29+19=19}, modulo 29, and {m:12*19=228=7*29+25=25}.</p></div>
+      <div class="solution"><p>Here {m:2^6=64=2*29+6==6}, so {m:2^16=2^10*2^6==9*6=54=1*29+25==25}, modulo 29. So {m:f(16)=25}. Check: {m:f(7)==2^7=128=4*29+12==12} and {m:f(9)==2^9=512=17*29+19==19}, modulo 29, and {m:12*19=228=7*29+25==25}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The map {m:f} is an isomorphism from {m:G} to {m:L}, and the element {m:a} of {m:G} has order 9. What is true of {m:f(a)}?</p>
@@ -907,7 +908,7 @@
     <div class="worked">
       <h3>Worked example: two abelian groups of the same order</h3>
       <p>The numbers that share no factor with 21 form a group of order 12 under multiplication modulo 21, and those that share no factor with 26 form a group of order 12 under multiplication modulo 26. Both groups are abelian. Are they isomorphic?</p>
-      <ol class="steps"><li>Modulo 26 the elements are 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23 and 25. The powers of 7 are 7, 23, 5, 9, 11, 25, 19, 3, 21, 17, 15 and {m:7^12=1}. These are 12 different elements, so 7 has order 12 and the group is cyclic.</li><li>Modulo 21 the elements are 1, 2, 4, 5, 8, 10, 11, 13, 16, 17, 19 and 20. Find the order of each by taking powers. For example, the powers of 2 are 2, 4, 8, 16, {m:32=11} and {m:22=1}, so 2 has order 6. The orders are 1, 6, 3, 6, 2, 6, 6, 2, 3, 6, 6 and 2, in the order of the list. No element has order 12, so the group is not cyclic.</li></ol>
+      <ol class="steps"><li>Modulo 26 the elements are 1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23 and 25. The powers of 7 are 7, 23, 5, 9, 11, 25, 19, 3, 21, 17, 15 and {m:7^12==1}. These are 12 different elements, so 7 has order 12 and the group is cyclic.</li><li>Modulo 21 the elements are 1, 2, 4, 5, 8, 10, 11, 13, 16, 17, 19 and 20. Find the order of each by taking powers. For example, the powers of 2 are 2, 4, 8, 16, {m:32==11} and {m:22==1}, so 2 has order 6. The orders are 1, 6, 3, 6, 2, 6, 6, 2, 3, 6, 6 and 2, in the order of the list. No element has order 12, so the group is not cyclic.</li></ol>
       <p>One group is cyclic and the other is not, and an isomorphism keeps this property. So they are not isomorphic.</p>
     </div>
     <div class="worked">
@@ -925,7 +926,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>The numbers 1, 5, 7, 11, 13, 17, 19 and 23 form a group of order 8 under multiplication modulo 24. Is it isomorphic to a cyclic group of order 8?</p>
-      <ol class="steps"><li>{m:5^2=25=}<span class="blank" data-answers="1">___</span>, and {m:7^2=49=}<span class="blank" data-answers="1">___</span>, modulo 24. Every element squares to 1.</li><li>So the number of elements of order 2 is <span class="blank" data-answers="7">___</span>, and a cyclic group of order 8 has only <span class="blank" data-answers="1">___</span> element of order 2.</li></ol>
+      <ol class="steps"><li>{m:5^2=25==}<span class="blank" data-answers="1">___</span>, and {m:7^2=49==}<span class="blank" data-answers="1">___</span>, modulo 24. Every element squares to 1.</li><li>So the number of elements of order 2 is <span class="blank" data-answers="7">___</span>, and a cyclic group of order 8 has only <span class="blank" data-answers="1">___</span> element of order 2.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>The squares of 11, 13, 17, 19 and 23 are also 1 modulo 24. So every element other than 1 has order 2: seven elements. A cyclic group of order 8 has exactly one element of order 2, so the two groups are not isomorphic.</p></details>
     </div>
   </div>
@@ -935,7 +936,7 @@
     <h2>Check your knowledge: telling groups apart</h2>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">The numbers 1, 3, 5, 9, 11, 13, 15, 17, 19, 23, 25 and 27 form a group of order 12 under multiplication modulo 28. How many of them have order 6? Type only the number.</p>
-      <ol class="ladder"><li>The order of an element divides 12. An element has order 6 if its square and its cube are not 1, but its sixth power is.</li><li>For example, {m:3^2=9}, {m:3^3=27} and {m:3^6=27*27=729=26*28+1=1}, so 3 has order 6.</li></ol>
+      <ol class="ladder"><li>The order of an element divides 12. An element has order 6 if its square and its cube are not 1, but its sixth power is.</li><li>For example, {m:3^2=9}, {m:3^3=27} and {m:3^6=27*27=729=26*28+1==1}, so 3 has order 6.</li></ol>
       <ul class="wrong">
         <li data-if="3">That is the number of elements of order 2 (13, 15 and 27). The elements of order 6 are 3, 5, 11, 17, 19 and 23, which is 6 of them.</li>
         <li data-if="2">That is the number of elements of order 3: there are 2 of them, 9 and 25. The elements of order 6 are 3, 5, 11, 17, 19 and 23, which is 6 of them.</li>
@@ -1108,9 +1109,9 @@
     </div>
     <div class="worked">
       <h3>Worked example: from a value back to the exponent</h3>
-      <p>In the group of the numbers 1 to 18 under multiplication modulo 19, the powers of 2 run through every element: 2, 4, 8, 16, 13, 7, 14, 9, 18, 17, 15, 11, 3, 6, 12, 5, 10, 1. Find {m:k} with {m:2^k=15}.</p>
+      <p>In the group of the numbers 1 to 18 under multiplication modulo 19, the powers of 2 run through every element: 2, 4, 8, 16, 13, 7, 14, 9, 18, 17, 15, 11, 3, 6, 12, 5, 10, 1. Find {m:k} with {m:2^k==15}.</p>
       <ol class="steps"><li>Count along the list: 2 is the first power, 4 the second, 8 the third, 16 the fourth, 13 the fifth, 7 the sixth, 14 the seventh, 9 the eighth, 18 the ninth, 17 the tenth.</li><li>The eleventh number in the list is 15.</li></ol>
-      <p>So {m:k=11}. Check: {m:2^10=1024=53*19+17=17}, and {m:17*2=34=15~"(mod 19)"}.</p>
+      <p>So {m:k=11}. Check: {m:2^10=1024=53*19+17==17}, and {m:17*2=34==15~"(mod 19)"}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: from an order back to the element</h3>
@@ -1149,12 +1150,12 @@
       <div class="solution"><p>The elements of order 8 are {m:(g^5)^j} for {m:j=1, 3, 5, 7}, the values of {m:j} with no common factor with 8: {m:g^5}, {m:g^15}, {m:g^25} and {m:g^35}. That is 4 elements.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">The numbers 1 to 22 form a group under multiplication modulo 23, and the powers of 5 are 5, 2, 10, 4, 20, 8, 17, and so on. Find {m:k} with {m:5^k=17}. Type only the number.</p>
-      <ol class="ladder"><li>Work out the powers of 5 modulo 23, one after another, each from the last.</li><li>{m:5^2=25=2}, {m:5^3=5*2=10}, {m:5^4=5*10=50=4}.</li></ol>
+      <p class="qtext">The numbers 1 to 22 form a group under multiplication modulo 23, and the powers of 5 are 5, 2, 10, 4, 20, 8, 17, and so on. Find {m:k} with {m:5^k==17}. Type only the number.</p>
+      <ol class="ladder"><li>Work out the powers of 5 modulo 23, one after another, each from the last.</li><li>{m:5^2=25==2}, {m:5^3==5*2=10}, {m:5^4==5*10=50==4}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">{m:5^6=15625=8~"(mod 23)"}, not 17. The list is 5, 2, 10, 4, 20, 8, and then 17, so the value 17 is the seventh power, not the sixth.</li>
+        <li data-if="6">{m:5^6=15625==8~"(mod 23)"}, not 17. The list is 5, 2, 10, 4, 20, 8, and then 17, so the value 17 is the seventh power, not the sixth.</li>
       </ul>
-      <div class="solution"><p>{m:5^5=5*4=20}, {m:5^6=5*20=100=4*23+8=8} and {m:5^7=5*8=40=23+17=17}. So {m:k=7}.</p></div>
+      <div class="solution"><p>{m:5^5==5*4=20}, {m:5^6==5*20=100=4*23+8==8} and {m:5^7==5*8=40=23+17==17}. So {m:k=7}.</p></div>
     </div>
     <div class="q" data-answers="45" data-mode="value">
       <p class="qtext">A group has order 90. A subgroup of it has an order greater than 40 and less than 60. Find the order of the subgroup. Type only the number.</p>
@@ -1237,12 +1238,12 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="15" data-mode="value">
       <p class="qtext">Find the order of the subgroup of the group of addition modulo 45 generated by 12. Type only the number.</p>
-      <ol class="ladder"><li>Add 12 repeatedly, modulo 45, until you reach 0.</li><li>12, 24, 36, {m:48=3}, 15, 27, 39, {m:51=6}, &hellip;</li></ol>
+      <ol class="ladder"><li>Add 12 repeatedly, modulo 45, until you reach 0.</li><li>12, 24, 36, {m:48==3}, 15, 27, 39, {m:51==6}, &hellip;</li></ol>
       <ul class="wrong">
         <li data-if="45">That is the order of the whole group, 45. The element 12 reaches 0 after only 15 steps, so it generates a smaller subgroup.</li>
-        <li data-if="3">That is the smallest non-zero element of the subgroup, which is {m:48=3}, not the number of elements. The subgroup is the multiples of 3, and there are 15 of them.</li>
+        <li data-if="3">That is the smallest non-zero element of the subgroup, which is {m:48==3}, not the number of elements. The subgroup is the multiples of 3, and there are 15 of them.</li>
       </ul>
-      <div class="solution"><p>The highest common factor of 12 and 45 is 3, so the subgroup is the multiples of 3 modulo 45: 0, 3, 6, &hellip;, 42. That is {m:45/3=15} elements. Check: {m:15*12=180=4*45=0}, and no smaller multiple of 12 is a multiple of 45.</p></div>
+      <div class="solution"><p>The highest common factor of 12 and 45 is 3, so the subgroup is the multiples of 3 modulo 45: 0, 3, 6, &hellip;, 42. That is {m:45/3=15} elements. Check: {m:15*12=180=4*45==0}, and no smaller multiple of 12 is a multiple of 45.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these cannot be the order of a subgroup of a group of order 45?</p>
@@ -1295,9 +1296,9 @@
       <p class="qtext">The map {m:f(k)=5^k}, worked out modulo 23, is an isomorphism from the group of addition modulo 22 to the group of numbers 1 to 22 under multiplication modulo 23. You are given {m:f(3)=10} and {m:f(5)=20}. Find {m:f(8)}. Type only the number.</p>
       <ol class="ladder"><li>{m:8=3+5}, and {m:f} keeps products: {m:f(3+5)=f(3)f(5)}.</li><li>The product in the second group is a multiplication, then a remainder modulo 23.</li></ol>
       <ul class="wrong">
-        <li data-if="30">That is the sum {m:10+20=30}. The second group uses multiplication, so the product is {m:10*20=200=8*23+16=16}.</li>
+        <li data-if="30">That is the sum {m:10+20=30}. The second group uses multiplication, so the product is {m:10*20=200=8*23+16==16}.</li>
       </ul>
-      <div class="solution"><p>{m:f(8)=f(3)f(5)=10*20=200=8*23+16=16}, modulo 23. Check: {m:5^8=390625}, and {m:390625=16983*23+16}, so the remainder is 16.</p></div>
+      <div class="solution"><p>{m:f(8)==f(3)f(5)=10*20=200=8*23+16==16}, modulo 23. Check: {m:5^8=390625}, and {m:390625=16983*23+16}, so the remainder is 16.</p></div>
     </div>
     <div class="q" data-answers="1, 9 | 0, 1" data-mode="matrix" data-rows="2" data-cols="2">
       <p class="qtext">Work out the cube {m:mat(1, 3; 0, 1) mat(1, 3; 0, 1) mat(1, 3; 0, 1)}.</p>
@@ -1329,7 +1330,7 @@
       <p class="qtext">In the group of addition modulo 50, how many elements have order 10? Type only the number.</p>
       <ol class="ladder"><li>An element has order 10 if 10 copies of it make 0 modulo 50, and no fewer do.</li><li>It is a multiple of 5.</li></ol>
       <ul class="wrong">
-        <li data-if="10">There are 10 multiples of 5, but not all of them have order 10. The element 10 has order 5, because {m:5*10=50=0}. The elements of order 10 are 5, 15, 35 and 45, which is 4.</li>
+        <li data-if="10">There are 10 multiples of 5, but not all of them have order 10. The element 10 has order 5, because {m:5*10=50==0}. The elements of order 10 are 5, 15, 35 and 45, which is 4.</li>
       </ul>
       <div class="solution"><p>The elements of order 10 are the generators of the subgroup of order 10, which is the multiples of 5. A multiple {m:5j} generates all of it when {m:j} shares no factor with 10, so {m:j=1, 3, 7, 9}: the elements are 5, 15, 35 and 45. That is 4.</p></div>
     </div>
@@ -1344,7 +1345,7 @@
     <p>The group {m:G} is the group of addition modulo 60, which is cyclic with generator 1.</p>
     <div class="q" data-answers="10" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Find the order of 42. Type only the number.</p>
-      <ol class="ladder"><li>Add 42 repeatedly, modulo 60, until you reach 0.</li><li>42, {m:84=24}, {m:66=6}, &hellip;</li></ol>
+      <ol class="ladder"><li>Add 42 repeatedly, modulo 60, until you reach 0.</li><li>42, {m:84==24}, {m:66==6}, &hellip;</li></ol>
       <ul class="wrong">
         <li data-if="60">That is the order of {m:G}. The element 42 reaches 0 sooner: the multiples of 42 modulo 60 are 42, 24, 6, 48, 30, 12, 54, 36, 18 and 0, which is 10 steps.</li>
         <li data-if="6">That is the highest common factor of 42 and 60, and it is the smallest non-zero element of the subgroup, not the order. The order is {m:60/6=10}.</li>
@@ -1464,19 +1465,19 @@
       <p class="qtext"><b>(a)</b> [2 marks] Find {m:f(g^29)}. Type only the number.</p>
       <ol class="ladder"><li>The list stops at the 12th power, so reduce the power first. Use {m:g^12=e}.</li><li>Find the remainder when 29 is divided by 12.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You reduced the power 29 modulo 26 to get 3, and {m:11^3=5}. The numbers are taken modulo 26, but powers repeat every 12: {m:29=2*12+5}, so use the fifth power, not the third.</li>
+        <li data-if="5">You reduced the power 29 modulo 26 to get 3, and {m:11^3==5}. The numbers are taken modulo 26, but powers repeat every 12: {m:29=2*12+5}, so use the fifth power, not the third.</li>
       </ul>
       <div class="solution">
-        <p>{m:29=2*12+5} and {m:g^12=e}, so {m:g^29=g^5}. The fifth number in the list is 7, so {m:f(g^29)=11^5=7}.</p>
+        <p>{m:29=2*12+5} and {m:g^12=e}, so {m:g^29=g^5}. The fifth number in the list is 7, so {m:f(g^29)==11^5==7}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:g^29=g^5}, using {m:g^12=e}</li><li><b>A1</b> for 7</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext"><b>(b)</b> [4 marks] Show that {m:f} is an isomorphism from {m:G} to {m:L}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>You need the product rule, one-to-one and onto.</li><li>{m:11^12=1}, so exponents can be taken modulo 12.</li></ol>
+      <ol class="ladder"><li>You need the product rule, one-to-one and onto.</li><li>{m:11^12==1}, so exponents can be taken modulo 12.</li></ol>
       <div class="solution">
-        <p>Products: {m:11^12=1~"(mod 26)"} (the list ends with 1 at {m:k=12}), so exponents can be reduced modulo 12 and {m:f(g^j g^k)=f(g^(j+k))=11^(j+k)=11^j*11^k=f(g^j)f(g^k)}. One-to-one: the 12 values in the list are all different. Onto: {m:L} has 12 elements and {m:f} takes 12 different values, so every element of {m:L} is a value of {m:f}.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:11^12=1}, so the map is well defined</li><li><b>M1</b> for {m:f(g^j g^k)=11^(j+k)=11^j*11^k=f(g^j)f(g^k)}</li><li><b>A1</b> for one-to-one: the 12 values are all different</li><li><b>A1</b> for onto: 12 different values in a group of 12 elements</li></ul>
+        <p>Products: {m:11^12==1~"(mod 26)"} (the list ends with 1 at {m:k=12}), so exponents can be reduced modulo 12 and {m:f(g^j g^k)=f(g^(j+k))=11^(j+k)=11^j*11^k=f(g^j)f(g^k)}. One-to-one: the 12 values in the list are all different. Onto: {m:L} has 12 elements and {m:f} takes 12 different values, so every element of {m:L} is a value of {m:f}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:11^12==1}, so the map is well defined</li><li><b>M1</b> for {m:f(g^j g^k)=11^(j+k)=11^j*11^k=f(g^j)f(g^k)}</li><li><b>A1</b> for one-to-one: the 12 values are all different</li><li><b>A1</b> for onto: 12 different values in a group of 12 elements</li></ul>
       </div>
     </div>
     <div class="q" data-answers="4" data-mode="value" data-marks="2">
@@ -1486,7 +1487,7 @@
         <li data-if="3">That is the power of {m:g}, not the order. The order of {m:g^3} is {m:12/3=4}, since {m:(g^3)^4=g^12=e}, and {m:f} keeps orders, so the order of {m:f(g^3)} is 4.</li>
       </ul>
       <div class="solution">
-        <p>{m:(g^3)^4=g^12=e}, and {m:(g^3)^2=g^6 != e}, {m:g^3 != e}, so {m:g^3} has order 4. An isomorphism keeps orders, so {m:f(g^3)} has order 4. Check: {m:f(g^3)=11^3=5}, and {m:5^2=25}, {m:5^3=125=21}, {m:5^4=105=1}, modulo 26.</p>
+        <p>{m:(g^3)^4=g^12=e}, and {m:(g^3)^2=g^6 != e}, {m:g^3 != e}, so {m:g^3} has order 4. An isomorphism keeps orders, so {m:f(g^3)} has order 4. Check: {m:f(g^3)==11^3==5}, and {m:5^2=25}, {m:5^3=125==21}, {m:5^4==105==1}, modulo 26.</p>
         <ul class="markscheme"><li><b>M1</b> for the order of {m:g^3} being 4, or for the powers of {m:f(g^3)}</li><li><b>A1</b> for 4</li></ul>
       </div>
     </div>
@@ -1494,10 +1495,10 @@
       <p class="qtext"><b>(d)</b> [2 marks] {m:L} has exactly one subgroup of order 3. Find the largest of its elements. Type only the number.</p>
       <ol class="ladder"><li>The subgroup of order 3 is the image of the subgroup of {m:G} of order 3.</li><li>That subgroup of {m:G} is generated by {m:g^4}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">The elements of the subgroup are 1, 3 and 9, and 9 is the largest, not 3. The subgroup is generated by {m:f(g^4)=11^4=3}, and {m:3^2=9}.</li>
+        <li data-if="3">The elements of the subgroup are 1, 3 and 9, and 9 is the largest, not 3. The subgroup is generated by {m:f(g^4)==11^4==3}, and {m:3^2=9}.</li>
       </ul>
       <div class="solution">
-        <p>The subgroup of order 3 in {m:G} is generated by {m:g^4}, so the subgroup of {m:L} is generated by {m:f(g^4)=11^4=3}. The powers are {m:3}, {m:3^2=9} and {m:3^3=27=1}, modulo 26. The subgroup is &lbrace;1, 3, 9&rbrace;, and the largest element is 9.</p>
+        <p>The subgroup of order 3 in {m:G} is generated by {m:g^4}, so the subgroup of {m:L} is generated by {m:f(g^4)==11^4==3}. The powers are {m:3}, {m:3^2=9} and {m:3^3=27==1}, modulo 26. The subgroup is &lbrace;1, 3, 9&rbrace;, and the largest element is 9.</p>
         <ul class="markscheme"><li><b>M1</b> for the subgroup being generated by {m:f(g^4)=3}</li><li><b>A1</b> for 9</li></ul>
       </div>
     </div>

@@ -58,7 +58,7 @@ function cayleyTable() {
   body += ring(x0 + (columnPicked + 1.5) * cell, y0 + (rowPicked + 1.5) * cell, 24, { cls: 'tangent' });
   body += text(x0 + (columnPicked + 1.5) * cell, y0 - 16, 'column 3', { cls: 'small' });
   body += text(x0 - 12, y0 + (rowPicked + 1.5) * cell + 8, 'row 2', { cls: 'small', anchor: 'end' });
-  body += text(260, 392, 'row 2, column 3: 2 + 3 = 1 (mod 4)', { cls: 'tangent-t' });
+  body += text(260, 392, 'row 2, column 3: 2 + 3 \u2261 1 (mod 4)', { cls: 'tangent-t' });
   return frame('cayley-table', 'A Cayley table', 'The Cayley table of addition modulo 4. The elements 0, 1, 2 and 3 head the rows and the columns, in the same order, with a plus sign in the corner. Row 2 and column 3 are outlined with dashes, and the entry where they cross is circled: it is 1, because 2 plus 3 is 5, which is 1 modulo 4. Every element appears once in each row and once in each column.', body, { height: 410 });
 }
 
@@ -72,7 +72,7 @@ function moduloClock() {
   });
   for (const k of [5, 6, 0, 1]) body += chordArrow(points[k], points[(k + 1) % 7], 16, { colour: 'strand', width: 4 });
   body += text(cx, cy - 6, 'start at 5,', { cls: 'small' }) + text(cx, cy + 22, 'count on 4', { cls: 'small' });
-  body += text(cx, 380, '5 + 4 = 2 (mod 7)', { cls: 'alt' });
+  body += text(cx, 380, '5 + 4 \u2261 2 (mod 7)', { cls: 'alt' });
   return frame('modulo', 'Arithmetic modulo 7 on a clock', 'A clock face with the seven numbers 0 to 6 round a circle, 0 at the top and going clockwise. Four arrows step on from 5 to 6, to 0, to 1 and to 2, which is circled. After 6 the count goes back to 0, so 5 plus 4 is 2 modulo 7.', body, { height: 400 });
 }
 
@@ -82,7 +82,7 @@ function orderOfAnElement() {
   for (const [value, [x, y]] of Object.entries(spots)) body += box(x, y, 76, 62, value, { fill: value === '1' ? TINT : '', cls: 'big' });
   body += arrow(300, 112, 368, 232, { colour: 'strand' }) + arrow(358, 270, 162, 270, { colour: 'strand' }) + arrow(152, 232, 220, 112, { colour: 'strand' });
   body += text(372, 160, `${TIMES} 2`, { cls: 'alt', anchor: 'start' }) + text(260, 302, `${TIMES} 2`, { cls: 'alt' }) + text(148, 160, `${TIMES} 2`, { cls: 'alt', anchor: 'end' });
-  body += text(260, 34, '2^1 = 2', { cls: 'small' }) + text(400, 330, '2^2 = 4', { cls: 'small' }) + text(120, 330, '2^3 = 1', { cls: 'small' });
+  body += text(260, 34, '2^1 = 2', { cls: 'small' }) + text(400, 330, '2^2 = 4', { cls: 'small' }) + text(120, 330, '2^3 \u2261 1', { cls: 'small' });
   body += text(260, 196, 'modulo 7', { cls: 'small' });
   body += text(260, 380, 'three steps back to 1: order 3', { cls: 'tangent-t' });
   return frame('order-of-an-element', 'The order of an element', 'The powers of 2 under multiplication modulo 7, drawn as a loop of three boxes. An arrow marked times 2 goes from 2 to 4, another from 4 to 1, and a third from 1 back to 2. The box for 1, the identity, is shaded. It takes three steps to reach the identity, so 2 has order 3.', body, { height: 400 });

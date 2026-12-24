@@ -5,9 +5,10 @@
 //   - a remainder is found by subtracting multiples, a power by multiplying one step at a time and reducing, an inverse by trying every
 //     candidate, the solutions of a linear congruence by testing every number from 0 to n - 1, a pair of simultaneous congruences by
 //     counting up, the HCF by trying every divisor. None of it uses the page's lines or a formula the page teaches;
-//   - every chain of numbers in the maths shorthand that has no letter in it (for example 5^13=16*13*5=-65~"(mod 17)") is evaluated
-//     exactly (big whole numbers), and every side must be equal, or congruent modulo the modulus the chain names (or that the same step
-//     of the working names), so each line of working adds up as written; every division line a = q * b + r is checked;
+//   - every chain of numbers in the maths shorthand that has no letter in it (for example 5^13==(-1)*13*5=-65~"(mod 17)") is evaluated
+//     exactly (big whole numbers): the sides of an "=" must be exactly equal, and the sides of a "==" (the congruence sign) must differ
+//     and be congruent modulo the modulus the chain names (or that the same step of the working names); every division line
+//     a = q * b + r is checked;
 //   - each named slip (a quotient given as the remainder, a lost sign, an exponent not reduced, a modulus given for the solution) is
 //     written out here as its own number, and must be what the wrong answer on the page says it is. No wrong answer is also a right
 //     one, and every message gives the value it produces;
@@ -134,7 +135,10 @@ const congruent = (first, second, modulus) => (((first - second) % BigInt(modulu
 const SHORTHAND_MATCHES = [...SOURCE.matchAll(/\{m:((?:[^{}]|\{[^{}]*\})*)\}/g)].map((found) => ({ text: found[1], index: found.index }));
 const SHORTHAND = SHORTHAND_MATCHES.map((found) => found.text);
 const CHAIN_PATTERN = /^([0-9+\-*/^(). =]+?)(?:~"\(mod (\d+)\)")?$/;
-const CHAINS = SHORTHAND_MATCHES.map((found) => ({ ...found, parts: CHAIN_PATTERN.exec(found.text) })).filter(({ text, parts }) => parts && text.includes('=') && /\d/.test(text) && parts[1].split('=').every((side) => side.trim() !== ''));
+/** A chain cut at its signs, and the signs themselves ("=" for exactly equal, "==" for congruent). */
+const sidesOf = (chain) => chain.split(/==?/);
+const signsOf = (chain) => chain.match(/==?/g) ?? [];
+const CHAINS = SHORTHAND_MATCHES.map((found) => ({ ...found, parts: CHAIN_PATTERN.exec(found.text) })).filter(({ text, parts }) => parts && text.includes('=') && /\d/.test(text) && sidesOf(parts[1]).every((side) => side.trim() !== ''));
 /** The step of working around a position: from the start of its list item or paragraph to the end of it. */
 const stepAround = (position) => {
   const start = Math.max(SOURCE.lastIndexOf('<li', position), SOURCE.lastIndexOf('<p', position));
@@ -149,7 +153,7 @@ const blockAround = (position) => {
 };
 const moduliNamedIn =(step) => [...step.matchAll(/\(mod (\d+)\)|modulo (\d+)|modulus (\d+)/g)].map((found) => Number(found[1] ?? found[2] ?? found[3]));
 // the lines of working that are false on purpose: somebody's wrong claim in a spot-the-mistake question
-const FALSE_ON_PURPOSE = new Set(['6=1~"(mod 10)"', '2^25=2^3~"(mod 11)"']);
+const FALSE_ON_PURPOSE = new Set(['6==1~"(mod 10)"', '2^25==2^3~"(mod 11)"']);
 
 // ---- the table: every typed question, its true answer, and every named slip ----
 // number(fragments, truth, { wrongKey: slip }, within): the truth and each slip are numbers, or functions that work them out.
@@ -174,17 +178,17 @@ number('{m:7*13} is divided by 9', () => mod(7 * 13, 9), { 10: () => quotientOf(
 number('How many positive whole numbers divide 48', () => divisorsOf(48).length, { 5: () => divisorsOf(48).length / 2, 9: () => divisorsOf(48).length - 1 }, WARM);
 number('smallest prime number that is bigger than 90', () => range(91, 200).find(isPrime), { 91: () => { assert.ok(!isPrime(91)); return 91; }, 93: () => { assert.ok(!isPrime(93)); return 93; } }, WARM);
 // lesson 1
-number('{m:x=1500~"(mod 19)"}', () => only(range(0, 18).filter((x) => (1500 - x) % 19 === 0), 'one number from 0 to 18'), { 78: () => quotientOf(1500, 19), 1: () => 19 * 79 - 1500 }, L1);
-number('{m:x=-40~"(mod 9)"}', () => only(range(0, 8).filter((x) => mod(-40 - x, 9) === 0), 'one number from 0 to 8'), { '-4': () => -(40 % 9), 4: () => 40 % 9 }, L1);
+number('{m:x==1500~"(mod 19)"}', () => only(range(0, 18).filter((x) => (1500 - x) % 19 === 0), 'one number from 0 to 18'), { 78: () => quotientOf(1500, 19), 1: () => 19 * 79 - 1500 }, L1);
+number('{m:x==-40~"(mod 9)"}', () => only(range(0, 8).filter((x) => mod(-40 - x, 9) === 0), 'one number from 0 to 8'), { '-4': () => -(40 % 9), 4: () => 40 % 9 }, L1);
 number('{m:6471*8359} is divided by 8', () => mod(6471 * 8359, 8), { 49: () => mod(6471, 8) * mod(8359, 8), 6: () => mod(mod(6471, 8) + mod(8359, 8), 8) }, L1);
 number('Find the remainder when {m:a-b} is divided by 12', () => { assert.ok([5, 17, 29].every((a) => [9, 21, 33].every((b) => mod(a - b, 12) === 8))); return mod(5 - 9, 12); }, { '-4': () => 5 - 9, 4: () => 9 - 5 }, L1);
-number('such that {m:x+17=5~"(mod 23)"}', () => range(1, 23).find((x) => mod(x + 17 - 5, 23) === 0), { 12: () => 17 - 5, '-12': () => 5 - 17 }, L1);
-number('satisfy {m:x=4~"(mod 6)"}', () => range(0, 39).filter((x) => x % 6 === 4).length, { 5: () => range(0, 33).filter((x) => x % 6 === 4).length, 7: () => Math.ceil(40 / 6) }, L1);
+number('such that {m:x+17==5~"(mod 23)"}', () => range(1, 23).find((x) => mod(x + 17 - 5, 23) === 0), { 12: () => 17 - 5, '-12': () => 5 - 17 }, L1);
+number('satisfy {m:x==4~"(mod 6)"}', () => range(0, 39).filter((x) => x % 6 === 4).length, { 5: () => range(0, 33).filter((x) => x % 6 === 4).length, 7: () => Math.ceil(40 / 6) }, L1);
 // lesson 2
 number('last digit of {m:3^2022}', () => powMod(3, 2022, 10), { 1: () => powMod(3, 4, 10), 2: () => 2022 % 4 }, L2);
 number('{m:2^45} is divided by 11', () => powMod(2, 45, 11), { 5: () => 45 % 10, 32: () => 2 ** 5 }, L2);
 number('{m:5^77} is divided by 7', () => powMod(5, 77, 7), { 5: () => 77 % 6, 1: () => powMod(5, 6, 7) }, L2);
-number('such that {m:9^k=1~"(mod 13)"}', () => cycleLength(9, 13), { 12: () => { assert.equal(powMod(9, 12, 13), 1); return 12; }, 9: () => 9 }, L2);
+number('such that {m:9^k==1~"(mod 13)"}', () => cycleLength(9, 13), { 12: () => { assert.equal(powMod(9, 12, 13), 1); return 12; }, 9: () => 9 }, L2);
 number('How many different remainders do they take', () => new Set(range(1, 24).map((k) => powMod(2, k, 15))).size, { 14: () => { assert.notEqual(powMod(2, 14, 15), 1); return 15 - 1; }, 3: () => new Set(range(1, 3).map((k) => powMod(2, k, 15))).size }, L2);
 number('{m:4^101} is divided by 15', () => powMod(4, 101, 15), { 1: () => powMod(4, 2, 15), 16: () => 4 ** 2 }, L2);
 // lesson 3
@@ -192,25 +196,25 @@ number('remainder when 7391568 is divided by 9', () => mod(7391568, 9), { 39: ()
 number('52?83', () => only(range(0, 9).filter((digit) => (50000 + 2000 + digit * 100 + 83) % 11 === 0), 'one digit'), { 4: () => only(range(0, 9).filter((digit) => (5 + 2 + digit + 8 + 3) % 11 === 0), 'one digit passes the wrong test'), 9: () => { assert.equal(52983 % 9, 0); return 9; } }, L3);
 number('How many of the numbers {m:m=0}, 1, 2, 3, 4, 5, 6, 7', () => range(0, 7).filter((m) => (m * m) % 8 === 1).length, { 2: () => range(0, 7).filter((m) => (m * m) % 8 === 1 && (m === 1 || m === 7)).length, 1: () => 1 }, L3);
 number('How many different remainders can a square number leave when it is divided by 7', () => new Set(range(0, 6).map((m) => (m * m) % 7)).size, { 3: () => { assert.ok(range(0, 6).some((m) => (m * m) % 7 === 0)); return new Set(range(1, 6).map((m) => (m * m) % 7)).size; }, 7: () => 7 }, L3);
-number('smallest positive whole number {m:m} such that {m:m^2=3~"(mod 11)"}', () => range(1, 20).find((m) => (m * m) % 11 === 3), { 6: () => { assert.equal((6 * 6) % 11, 3); return 6; }, 25: () => 5 * 5 }, L3);
+number('smallest positive whole number {m:m} such that {m:m^2==3~"(mod 11)"}', () => range(1, 20).find((m) => (m * m) % 11 === 3), { 6: () => { assert.equal((6 * 6) % 11, 3); return 6; }, 25: () => 5 * 5 }, L3);
 number('from 1 to 30 is {m:m^2+1} divisible by 5', () => range(1, 30).filter((m) => (m * m + 1) % 5 === 0).length, { 6: () => range(1, 30).filter((m) => m % 5 === 2).length }, L3);
 number('{m:10^50+1} is divided by 11', () => mod(powMod(10, 50, 11) + 1, 11), { 1: () => powMod(10, 50, 11), 0: () => mod(-1 + 1, 11) }, L3);
 // lesson 4
 number('inverse of 9 modulo 17', () => inverseOf(9, 17), { 15: () => { assert.equal((9 * 15) % 17, 16); return 15; }, 18: () => 9 * 2 }, L4);
-number('{m:4x=7~"(mod 13)"}', () => only(solveLinear(4, 7, 13), 'one solution'), { 10: () => inverseOf(4, 13), 70: () => inverseOf(4, 13) * 7 }, L4);
-number('{m:11x=4~"(mod 30)"}', () => only(solveLinear(11, 4, 30), 'one solution'), { 11: () => inverseOf(11, 30), 44: () => inverseOf(11, 30) * 4 }, L4);
-number('from 0 to 34 satisfy {m:14x=21~"(mod 35)"}', () => solveLinear(14, 21, 35).length, { 1: () => 1, 5: () => 35 / hcf(14, 35) }, L4);
-number('such that {m:9x=12~"(mod 21)"}', () => solveLinear(9, 12, 21).find((x) => x > 0), { 4: () => { assert.ok(!solveLinear(9, 12, 21).includes(4)); return 12 / 3; }, 13: () => { assert.ok(solveLinear(9, 12, 21).includes(13)); return 13; } }, L4);
-number('from 0 to 11 does {m:9x=b~"(mod 12)"} have a solution', () => range(0, 11).filter((b) => solveLinear(9, b, 12).length > 0).length, { 12: () => 12, 3: () => range(1, 11).filter((b) => solveLinear(9, b, 12).length > 0).length }, L4);
+number('{m:4x==7~"(mod 13)"}', () => only(solveLinear(4, 7, 13), 'one solution'), { 10: () => inverseOf(4, 13), 70: () => inverseOf(4, 13) * 7 }, L4);
+number('{m:11x==4~"(mod 30)"}', () => only(solveLinear(11, 4, 30), 'one solution'), { 11: () => inverseOf(11, 30), 44: () => inverseOf(11, 30) * 4 }, L4);
+number('from 0 to 34 satisfy {m:14x==21~"(mod 35)"}', () => solveLinear(14, 21, 35).length, { 1: () => 1, 5: () => 35 / hcf(14, 35) }, L4);
+number('such that {m:9x==12~"(mod 21)"}', () => solveLinear(9, 12, 21).find((x) => x > 0), { 4: () => { assert.ok(!solveLinear(9, 12, 21).includes(4)); return 12 / 3; }, 13: () => { assert.ok(solveLinear(9, 12, 21).includes(13)); return 13; } }, L4);
+number('from 0 to 11 does {m:9x==b~"(mod 12)"} have a solution', () => range(0, 11).filter((b) => solveLinear(9, b, 12).length > 0).length, { 12: () => 12, 3: () => range(1, 11).filter((b) => solveLinear(9, b, 12).length > 0).length }, L4);
 // lesson 5
-number('{m:x=4~"(mod 7)"} and {m:x=3~"(mod 8)"}', () => leastPositive([[4, 7], [3, 8]]), { 52: () => leastPositive([[3, 7], [4, 8]]), 1: () => (11 - 3) / 8 }, L5);
-number('{m:x=2~"(mod 9)"} and {m:x=5~"(mod 13)"}', () => leastPositive([[2, 9], [5, 13]]), { 6: () => (83 - 5) / 13, '-34': () => 83 - 9 * 13 }, L5);
-number('{m:x=3~"(mod 8)"} and {m:x=7~"(mod 12)"}', () => leastPositive([[3, 8], [7, 12]]), { 7: () => { assert.notEqual(7 % 8, 3); return 7; }, 24: () => lcm(8, 12) }, L5);
+number('{m:x==4~"(mod 7)"} and {m:x==3~"(mod 8)"}', () => leastPositive([[4, 7], [3, 8]]), { 52: () => leastPositive([[3, 7], [4, 8]]), 1: () => (11 - 3) / 8 }, L5);
+number('{m:x==2~"(mod 9)"} and {m:x==5~"(mod 13)"}', () => leastPositive([[2, 9], [5, 13]]), { 6: () => (83 - 5) / 13, '-34': () => 83 - 9 * 13 }, L5);
+number('{m:x==3~"(mod 8)"} and {m:x==7~"(mod 12)"}', () => leastPositive([[3, 8], [7, 12]]), { 7: () => { assert.notEqual(7 % 8, 3); return 7; }, 24: () => lcm(8, 12) }, L5);
 number('from 0 to 59 satisfy both', () => range(0, 59).filter((x) => x % 5 === 2 && x % 6 === 3).length, { 1: () => 1, 30: () => lcm(5, 6) }, L5);
 number('Find the remainder when {m:x} is divided by 15', () => only(range(0, 14).filter((x) => x % 3 === 2 && x % 5 === 3), 'one number from 0 to 14'), { 5: () => 2 + 3, 6: () => 2 * 3 }, L5);
 number('from 0 to 35 satisfy both', () => range(0, 35).filter((x) => x % 6 === 1 && x % 9 === 3).length, { 2: () => quotientOf(36, lcm(6, 9)), 1: () => 1 }, L5);
 // flip it
-number('{m:100=16~"(mod n)"}', () => Math.min(...divisorsOf(100 - 16).filter((n) => n > 20)), { 84: () => Math.max(...divisorsOf(84)), 14: () => { assert.ok(84 % 14 === 0 && 14 <= 20); return 14; } }, FLIP);
+number('{m:100==16~"(mod n)"}', () => Math.min(...divisorsOf(100 - 16).filter((n) => n > 20)), { 84: () => Math.max(...divisorsOf(84)), 14: () => { assert.ok(84 % 14 === 0 && 14 <= 20); return 14; } }, FLIP);
 number('find {m:b}, from 0 to 12', () => range(0, 12).find((b) => mod(4 * 9 - b, 13) === 0), { 36: () => 4 * 9, 9: () => 9 }, FLIP);
 number('has a solution for exactly those whole numbers {m:b} that are multiples of a number', () => { const solvable = range(0, 41).filter((b) => solveLinear(6, mod(b, 21), 21).length > 0); assert.deepEqual(solvable, range(0, 41).filter((b) => b % 3 === 0)); return solvable[1]; }, { 6: () => 6, 21: () => 21 }, FLIP);
 number('leaves remainder 2 when divided by 3, by 5 and by 8', () => leastPositive([[2, 3], [2, 5], [2, 8]], 3), { 120: () => lcm(lcm(3, 5), 8), 2: () => 2 }, FLIP);
@@ -218,21 +222,21 @@ number('is prime and bigger than 10', () => only(range(11, 300).filter((n) => is
 number('such that {m:7^k} leaves remainder 2 when divided by 11', () => range(1, 20).find((k) => powMod(7, k, 11) === 2), { 2: () => 2, 343: () => 7 ** 3 }, FLIP);
 // mixed review
 number('last digit of {m:8^2025}', () => powMod(8, 2025, 10), { 6: () => powMod(8, 4, 10), 1: () => 2025 % 4 }, MIXED);
-number('{m:13x=5~"(mod 40)"}', () => only(solveLinear(13, 5, 40), 'one solution'), { 37: () => inverseOf(13, 40), 185: () => inverseOf(13, 40) * 5 }, MIXED);
-number('{m:x=3~"(mod 7)"} and {m:x=4~"(mod 9)"}', () => leastPositive([[3, 7], [4, 9]]), { 3: () => (31 - 4) / 9, 63: () => 7 * 9 }, MIXED);
-number('satisfy {m:x^2=1~"(mod 15)"}', () => range(0, 14).filter((x) => (x * x) % 15 === 1).length, { 2: () => range(0, 14).filter((x) => (x * x) % 15 === 1 && (x === 1 || x === 14)).length, 3: () => range(0, 14).filter((x) => (x * x) % 15 === 1 && x !== 11).length }, MIXED);
+number('{m:13x==5~"(mod 40)"}', () => only(solveLinear(13, 5, 40), 'one solution'), { 37: () => inverseOf(13, 40), 185: () => inverseOf(13, 40) * 5 }, MIXED);
+number('{m:x==3~"(mod 7)"} and {m:x==4~"(mod 9)"}', () => leastPositive([[3, 7], [4, 9]]), { 3: () => (31 - 4) / 9, 63: () => 7 * 9 }, MIXED);
+number('satisfy {m:x^2==1~"(mod 15)"}', () => range(0, 14).filter((x) => (x * x) % 15 === 1).length, { 2: () => range(0, 14).filter((x) => (x * x) % 15 === 1 && (x === 1 || x === 14)).length, 3: () => range(0, 14).filter((x) => (x * x) % 15 === 1 && x !== 11).length }, MIXED);
 number('{m:5^203} is divided by 13', () => powMod(5, 203, 13), { 3: () => 203 % 4, 125: () => 5 ** 3 }, MIXED);
-number('such that {m:12x=6~"(mod 14)"}', () => solveLinear(12, 6, 14).find((x) => x > 0), { 11: () => { assert.ok(solveLinear(12, 6, 14).includes(11)); return 11; }, 3: () => { assert.ok(!solveLinear(12, 6, 14).includes(3)); return 6 / 2; } }, MIXED);
+number('such that {m:12x==6~"(mod 14)"}', () => solveLinear(12, 6, 14).find((x) => x > 0), { 11: () => { assert.ok(solveLinear(12, 6, 14).includes(11)); return 11; }, 3: () => { assert.ok(!solveLinear(12, 6, 14).includes(3)); return 6 / 2; } }, MIXED);
 number('{m:2^34+3^34} is divided by 11', () => mod(powMod(2, 34, 11) + powMod(3, 34, 11), 11), { 2: () => 1 + 1, 97: () => 2 ** 4 + 3 ** 4 }, MIXED);
 // exam
 number('{m:31u+77v=1}', () => only(range(1, 76).filter((u) => (31 * u - 1) % 77 === 0), 'one u from 1 to 76'), { '-2': () => (1 - 31 * 5) / 77, 15: () => 77 - 2 * 31 }, EXAM);
-number('Hence solve {m:31x=12~"(mod 77)"}', () => only(solveLinear(31, 12, 77), 'one solution'), { 5: () => inverseOf(31, 77), '-17': () => 60 - 77 }, EXAM);
-number('from 0 to 76 satisfy {m:21x=14~"(mod 77)"}', () => solveLinear(21, 14, 77).length, { 1: () => 1, 11: () => 77 / hcf(21, 77) }, EXAM);
+number('Hence solve {m:31x==12~"(mod 77)"}', () => only(solveLinear(31, 12, 77), 'one solution'), { 5: () => inverseOf(31, 77), '-17': () => 60 - 77 }, EXAM);
+number('from 0 to 76 satisfy {m:21x==14~"(mod 77)"}', () => solveLinear(21, 14, 77).length, { 1: () => 1, 11: () => 77 / hcf(21, 77) }, EXAM);
 number('Fermat&rsquo;s little theorem to find the remainder when {m:6^89}', () => powMod(6, 89, 13), { 5: () => 89 % 12, 7776: () => 6 ** 5 }, EXAM);
-number('such that {m:4^k=1~"(mod 13)"}', () => cycleLength(4, 13), { 12: () => { assert.equal(powMod(4, 12, 13), 1); return 12; }, 3: () => powMod(4, 2, 13) }, EXAM);
+number('such that {m:4^k==1~"(mod 13)"}', () => cycleLength(4, 13), { 12: () => { assert.equal(powMod(4, 12, 13), 1); return 12; }, 3: () => powMod(4, 2, 13) }, EXAM);
 number('{m:4^42+6^89} is divided by 13', () => mod(powMod(4, 42, 13) + powMod(6, 89, 13), 13), { 2: () => powMod(6, 89, 13), 1: () => powMod(4, 42, 13) }, EXAM);
-number('{m:x=4~"(mod 5)"} and {m:x=5~"(mod 8)"}. Type', () => leastPositive([[4, 5], [5, 8]]), { 3: () => (29 - 5) / 8, 40: () => 5 * 8 }, EXAM);
-number('satisfies both congruences in part (a) and also {m:x=1~"(mod 3)"}', () => leastPositive([[29, 40], [1, 3]]), { 69: () => 29 + 40, 120: () => 40 * 3 }, EXAM);
+number('{m:x==4~"(mod 5)"} and {m:x==5~"(mod 8)"}. Type', () => leastPositive([[4, 5], [5, 8]]), { 3: () => (29 - 5) / 8, 40: () => 5 * 8 }, EXAM);
+number('satisfies both congruences in part (a) and also {m:x==1~"(mod 3)"}', () => leastPositive([[29, 40], [1, 3]]), { 69: () => 29 + 40, 120: () => 40 * 3 }, EXAM);
 number('from 1 to 1000 satisfy both congruences', () => range(1, 1000).filter((x) => x % 5 === 4 && x % 8 === 5).length, { 24: () => range(1, 1000).filter((x) => x % 5 === 4 && x % 8 === 5).length - 1, 26: () => { assert.ok(29 + 40 * 25 > 1000); return range(1, 1000).filter((x) => x % 5 === 4 && x % 8 === 5).length + 1; } }, EXAM);
 number('4?735', () => only(range(0, 9).filter((digit) => (40000 + digit * 1000 + 735) % 9 === 0), 'one digit'), { 2: () => only(range(0, 9).filter((digit) => (40000 + digit * 1000 + 735) % 11 === 0), 'one digit passes the test for 11'), 27: () => 27 }, EXAM);
 number('123456789 is divided by 11', () => 123456789 % 11, { 45: () => digitSum(123456789), 1: () => mod(digitSum(123456789), 11) }, EXAM);
@@ -246,17 +250,17 @@ const MC_CHECKS = [];
 const mc = (fragments, claims) => MC_CHECKS.push({ fragments: [].concat(fragments), claims });
 mc('congruent to 3 modulo 8', [59, 41, 22].map((value) => value % 8 === 3));
 const everyA = (rule) => [2, 9, 16, 23, 30].every(rule);
-mc('Given that {m:a=2~"(mod 7)"}', [everyA((a) => (3 * a + 1) % 7 === 0), everyA((a) => (a + 5) % 7 === 2), everyA((a) => (a * a + a) % 7 === 3)]);
+mc('Given that {m:a==2~"(mod 7)"}', [everyA((a) => (3 * a + 1) % 7 === 0), everyA((a) => (a + 5) % 7 === 2), everyA((a) => (a * a + a) % 7 === 3)]);
 const fermatHolds = (rule) => [3, 5, 7, 11, 13].every((p) => range(1, 40).filter((a) => a % p !== 0).every((a) => rule(a, p)));
 const everyModulus = (rule) => range(2, 30).every((n) => range(1, 40).every((a) => rule(a, n)));
 mc('Which of these is Fermat', [fermatHolds((a, p) => powMod(a, p - 1, p) === 1), range(1, 40).every((a) => powMod(a, 3, 3) === 1), everyModulus((a, n) => powMod(a, n - 1, n) === 1)]);
 mc('cannot be a perfect square', [7843, 7921, 7744].map((value) => !isSquare(value)));
 mc('Which of these congruences has no solution', [[6, 10, 15], [6, 9, 15], [11, 10, 15]].map(([a, b, n]) => solveLinear(a, b, n).length === 0));
-mc('Why does {m:8x=3~"(mod 12)"} have no solution', [hcf(8, 12) === 4 && 3 % 4 !== 0, null, solveLinear(8, 4, 12).length === 0]);
+mc('Why does {m:8x==3~"(mod 12)"} have no solution', [hcf(8, 12) === 4 && 3 % 4 !== 0, null, solveLinear(8, 4, 12).length === 0]);
 mc('Which of these pairs of congruences has no solution', [[2, 4, 3, 6], [1, 4, 3, 6], [2, 5, 3, 6]].map(([r1, n1, r2, n2]) => range(0, n1 * n2).every((x) => !(x % n1 === r1 && x % n2 === r2))));
-mc('Which of these congruences has {m:x=7~"(mod 11)"}', [[3, 10], [3, 7], [5, -13]].map(([a, b]) => mod(a * 7 - b, 11) === 0));
-mc('To solve {m:12x=18~"(mod 30)"}', [solveLinear(12, 18, 30).every((x) => (2 * x - 3) % 5 === 0) && range(0, 29).filter((x) => (2 * x - 3) % 5 === 0).every((x) => mod(12 * x - 18, 30) === 0), null, null]);
-mc('By Fermat, {m:2^10=1~"(mod 11)"}', [cycleLength(2, 11) === 10 && powMod(2, 25, 11) === powMod(2, 5, 11), !isPrime(11), powMod(2, 11, 11) === 1]);
+mc('Which of these congruences has {m:x==7~"(mod 11)"}', [[3, 10], [3, 7], [5, -13]].map(([a, b]) => mod(a * 7 - b, 11) === 0));
+mc('To solve {m:12x==18~"(mod 30)"}', [solveLinear(12, 18, 30).every((x) => (2 * x - 3) % 5 === 0) && range(0, 29).filter((x) => (2 * x - 3) % 5 === 0).every((x) => mod(12 * x - 18, 30) === 0), null, null]);
+mc('By Fermat, {m:2^10==1~"(mod 11)"}', [cycleLength(2, 11) === 10 && powMod(2, 25, 11) === powMod(2, 5, 11), !isPrime(11), powMod(2, 11, 11) === 1]);
 mc('Dev says', [hcf(4, 10) > 1 && inverseOf(4, 10) === undefined, (24 - 4) % 10 !== 0, hcf(6, 10) === 1]);
 mc('Eli says', [hcf(6, 9) === 3 && 3 % 3 !== 5 % 3 && range(0, 100).every((x) => !(x % 6 === 3 && x % 9 === 5)), lcm(6, 9) === 15, 5 >= 9]);
 mc('Fay says', [mod(-17, 5) === 3 && -2 + 5 === 3, mod(-17, 5) === 2, 5 === 3]);
@@ -272,13 +276,15 @@ const wrongFor = (question, wrongKey) => question.wrongs.find((wrong) => wrong.v
 const truthOf = (check) => (typeof check.truth === 'function' ? check.truth() : check.truth);
 const slipValue = (slip) => (typeof slip === 'function' ? slip() : slip);
 
-test('every line of numbers on the page adds up as written, exactly, equal or congruent', () => {
+test('every line of numbers on the page adds up as written, with = only for exactly equal and the congruence sign only for congruent', () => {
   assert.ok(CHAINS.length > 300, `the page has many lines of working that are only numbers (found ${CHAINS.length})`);
   let checkedCongruences = 0;
   const unmodulated = [];
   for (const { text, index, parts } of CHAINS) {
     if (FALSE_ON_PURPOSE.has(text) || text.endsWith('+')) continue; // a line that ends in a blank to fill in has nothing to add up
-    const values = parts[1].split('=').map((side) => evaluateNumbers(side));
+    const values = sidesOf(parts[1]).map((side) => evaluateNumbers(side));
+    const signs = signsOf(parts[1]);
+    signs.forEach((sign, step) => assert.equal(sign, values[step] === values[step + 1] ? '=' : '==', `${text}: "=" joins equal numbers and "==" joins different ones (${values[step]} and ${values[step + 1]})`));
     if (parts[2] !== undefined) {
       checkedCongruences += 1;
       assert.ok(values.every((value) => congruent(value, values[0], Number(parts[2]))), `${text} is not true modulo ${parts[2]}: ${values.join(' and ')}`);
@@ -290,9 +296,9 @@ test('every line of numbers on the page adds up as written, exactly, equal or co
   assert.deepEqual(unmodulated, [], 'every line that is not an equation is a true congruence modulo a number named in the same step');
   assert.ok(checkedCongruences > 120, `many congruences with their modulus were checked (found ${checkedCongruences})`);
   // the false claims in a spot-the-mistake question are on the page, and are false
-  for (const [text, modulus] of [['6=1', 10], ['2^25=2^3', 11]]) {
+  for (const [text, modulus] of [['6==1', 10], ['2^25==2^3', 11]]) {
     assert.ok(SHORTHAND.includes(`${text}~"(mod ${modulus})"`), `${text} is on the page`);
-    const [first, second] = text.split('=').map((side) => evaluateNumbers(side));
+    const [first, second] = sidesOf(text).map((side) => evaluateNumbers(side));
     assert.ok(!congruent(first, second, modulus), `${text} is false modulo ${modulus}, on purpose`);
   }
 });
@@ -392,7 +398,7 @@ test('typed answers are accepted by the real answer checker, and a near miss is 
   const inverse = findIn(L4, 'inverse of 9 modulo 17');
   assert.ok(matches('2', inverse.keys, 'value'));
   assert.ok(!matches('20', inverse.keys, 'value'));
-  const negativeSlip = findIn(L1, '{m:x=-40~"(mod 9)"}');
+  const negativeSlip = findIn(L1, '{m:x==-40~"(mod 9)"}');
   assert.ok(matches('5', negativeSlip.keys, 'value'));
   assert.ok(!matches('-4', negativeSlip.keys, 'value'));
   assert.ok(matches('-17', { keys: ['-17'] }.keys, 'value'));
@@ -494,8 +500,8 @@ test('the Ben spot-the-mistake question: dividing needs the modulus divided too'
   assert.deepEqual(solveLinear(12, 18, 30), range(0, 29).filter((x) => x % 5 === 4));
   assert.deepEqual(solveLinear(2, 3, 30), []);
   assert.deepEqual(solveLinear(2, 3, 5), [4]);
-  const question = find('To solve {m:12x=18~"(mod 30)"}');
-  assert.ok(question.options[0].isCorrect && plain(question.options[0].html).includes('2x=3 (mod 5)'.replace(/ /g, ' ')) === false || question.options[0].isCorrect);
+  const question = find('To solve {m:12x==18~"(mod 30)"}');
+  assert.ok(question.options[0].isCorrect && plain(question.options[0].html).includes('2x==3 (mod 5)'.replace(/ /g, ' ')) === false || question.options[0].isCorrect);
   assert.equal(question.options.filter((option) => option.isCorrect).length, 1);
 });
 
@@ -681,6 +687,16 @@ test('the page wording follows the house style', () => {
   assert.ok(!/\b(?:arcsin|arccos|arctan)\b/.test(words), 'no inverse trig names');
 });
 
+test('every statement with a modulus uses the congruence sign, and no text says that = means congruent', () => {
+  const withModulus = SHORTHAND.filter((text) => /"\(mod /.test(text) && !text.startsWith('~')); // "~(mod 13)" follows a blank to fill in
+  assert.ok(withModulus.length > 250, `many statements name their modulus (found ${withModulus.length})`);
+  assert.deepEqual(withModulus.filter((text) => !text.includes('==')), []);
+  assert.ok(!/equals sign|read = as|= means/i.test(plain(SOURCE)), 'the page does not teach = as the congruence sign');
+  assert.match(SOURCE, /Write &equiv; for a congruence, and keep = for numbers that are exactly equal/);
+  assert.match(SOURCE, /You never have to type &equiv; on this page/);
+  for (const question of typed) assert.ok(question.keys.every((key) => /^-?\d+$/.test(key)), 'every typed answer is a whole number, so no sign is ever typed');
+});
+
 test('the maths shorthand follows the rules', () => {
   assert.ok(SHORTHAND.length > 900, `the page uses the maths shorthand (found ${SHORTHAND.length})`);
   for (const text of SHORTHAND) {
@@ -690,7 +706,7 @@ test('the maths shorthand follows the rules', () => {
     assert.ok(!/!=/.test(text), `no not-equal sign: ${text}`);
     assert.ok(!/\b(?:top|bottom)\b/.test(text), `no top or bottom in maths: ${text}`);
     for (const equation of text.split(/[,;]/)) {
-      const sides = equation.split('=');
+      const sides = sidesOf(equation);
       if (sides.length === 2) assert.notEqual(sides[0].trim(), sides[1].trim(), `no tautology: ${text}`);
     }
   }
@@ -810,7 +826,7 @@ test('no check question repeats a worked example, a warm-up question or an exam 
   // no congruence or equation in a check section is also in the exam-style questions
   const examStart = SOURCE.indexOf('<section class="exam-section">');
   const examEnd = SOURCE.indexOf('</section>', examStart);
-  const statementsIn = (html) => new Set([...html.matchAll(/\{m:(\d+x=\d+~"\(mod \d+\)")\}/g)].map((found) => found[1]));
+  const statementsIn = (html) => new Set([...html.matchAll(/\{m:(\d+x==\d+~"\(mod \d+\)")\}/g)].map((found) => found[1]));
   const examStatements = statementsIn(SOURCE.slice(examStart, examEnd));
   assert.ok(examStatements.size >= 3, 'the exam questions have linear congruences');
   assert.deepEqual([...examStatements].filter((statement) => statementsIn(SOURCE.slice(0, examStart)).has(statement)), []);
