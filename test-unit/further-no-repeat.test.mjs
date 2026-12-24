@@ -71,6 +71,10 @@ const EXPRESSION_CHECK_DOES_NOT_FIT = new Map([
     'maclaurin',
     "nearly every question gives its own function and asks for f''(0), f'''(0) or y''(0), so the first expression after the verb is that notation, not data",
   ],
+  [
+    'series-solutions-de',
+    "nearly every question gives its own equation and asks for y''(0), y'''(0) or y''''(0), so the first expression after the verb is that notation, not data",
+  ],
 ]);
 
 /** Which comparisons run on a page: matrices everywhere, sums on the wide-check pages, main expressions where they fit. */
@@ -195,6 +199,60 @@ const ALLOWED_REUSE = [
     reused: 'theta=0',
     question: 'Find the area of the part of the loop between {m:theta=0} and {m:theta=frac(pi, 6)}',
     reason: 'theta = 0 is only the lower limit; the lemniscate r^2 = 8cos(2theta) and the limit pi/6 are new data',
+  },
+  {
+    page: 'second-order-particular',
+    reused: 'y=P cos 2x+Q sin 2x',
+    question: 'into {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y} gives',
+    reason: "it is the standard trial, in letters; the question substitutes it into y''+3y'+2y, where the worked examples have other equations",
+  },
+  {
+    page: 'shm-damping',
+    reused: 'v^2=omega^2(R^2-x^2)',
+    question: 'Given that {m:frac(d^2x, dt^2)=-omega^2 x} and that',
+    reason: 'the worked example uses the result with numbers; the question proves it from the differential equation, a different route from the lesson',
+  },
+  {
+    page: 'shm-damping',
+    reused: 'Omega^2',
+    question: 'where {m:F} is fixed and {m:Omega>0} can be chosen',
+    reason: 'Omega^2 is only the name of the unknown; the equation (4 and 13) and the question, greatest amplitude, are new',
+  },
+  {
+    page: 'coupled-systems',
+    reused: "x''-(a+d)x'+(a d-b c)x=0",
+    question: 'with {m:b!=0}, show that',
+    reason: 'the worked example puts numbers into the general equation; the question proves it in letters',
+  },
+  {
+    page: 'taylor-series-limits',
+    reused: '(x-1)^2',
+    question: 'in the Taylor series of {m:f(x)=x^4}',
+    reason: '(x-1)^2 only names the term wanted; the function x^4 is new',
+  },
+  {
+    page: 'taylor-series-limits',
+    reused: '(x-1)^2',
+    question: 'in the Taylor series of {m:e^(2x)}',
+    reason: '(x-1)^2 only names the term wanted; the function e^(2x) is new',
+  },
+  {
+    page: 'taylor-series-limits',
+    reused: '(x-1)^2',
+    question: 'in the Taylor series of {m:f(x)=x ln x}',
+    reason: '(x-1)^2 only names the term wanted; the function x ln x is new',
+  },
+  {
+    page: 'taylor-series-limits',
+    reused: '(x-1)^3',
+    question: 'Find the coefficient of {m:(x-1)^3} in the series',
+    reason: '(x-1)^3 only names the term wanted; the function 1/(1+x) is new',
+  },
+  {
+    page: 'taylor-series-limits',
+    reused: '(x-1)^3',
+    question: 'Write out the series up to the term in {m:(x-1)^3}',
+    reason: '(x-1)^3 only names the last term wanted; the function 1/(1+x) is new',
   },
 ];
 

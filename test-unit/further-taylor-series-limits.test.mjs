@@ -183,12 +183,12 @@ const CHECKS = [
   { where: [HEADINGS.about, 'coefficient of {m:(x-frac(pi, 2))^2} in the Taylor series of {m:sin x}'], truth: () => coefficientOf(sin, PI / 2, 2), slips: { '1/2': () => -coefficientOf(sin, PI / 2, 2), '-1': () => derivativeOf(sin, PI / 2, 2) } },
   // ---- lesson 2: estimating ----
   { where: [HEADINGS.estimating, 'to estimate {m:ln 0.9}'], truth: () => polynomialValue(ln, 1, 3, -0.1), slips: { '-0.1': () => polynomialValue(ln, 1, 1, -0.1), 0.095: () => polynomialValue(ln, 1, 3, 0.1) } },
-  { where: [HEADINGS.estimating, 'to estimate {m:sqrt(3.8)}'], truth: () => polynomialValue(sqrt, 4, 2, -0.2), slips: { 2.049: () => polynomialValue(sqrt, 4, 2, 0.2), 1.95: () => polynomialValue(sqrt, 4, 1, -0.2) } },
+  { where: [HEADINGS.estimating, 'to estimate {m:sqrt(4.6)}'], truth: () => polynomialValue(sqrt, 4, 2, 0.6), slips: { 1.844: () => polynomialValue(sqrt, 4, 2, -0.6), 2.15: () => polynomialValue(sqrt, 4, 1, 0.6) } },
   { where: [HEADINGS.estimating, 'Find the size of the first term left out'], truth: () => Math.abs(coefficientOf(ln, 1, 3) * 0.3 ** 3), slips: { 0.027: () => 0.3 ** 3, 0.0135: () => 0.3 ** 3 / 2 } },
   { where: [HEADINGS.estimating, 'to estimate {m:cos 1.6}'], truth: () => polynomialValue(cos, PI / 2, 3, 1.6 - PI / 2), slips: { 0.029: () => -polynomialValue(cos, PI / 2, 3, 1.6 - PI / 2) } },
   { where: [HEADINGS.estimating, 'coefficient of {m:(x-3)^3} in the Taylor series of {m:ln x} about {m:x=3}'], truth: () => coefficientOf(ln, 3, 3), slips: { '1/27': () => (1 / 3) ** 3, '1/3': () => coefficientOf((u) => ln(1 + u), 0, 3) } },
   // ---- lesson 3: limits with series ----
-  { where: [HEADINGS.limitsWithSeries, 'frac(1-cos x, x^2)}'], truth: () => limitAt((x) => (1 - cos(x)) / (x * x), 0), slips: { 0: () => 1 - cos(0), 1: () => -coefficientOf(cos, 0, 2) * factorial(2) } },
+  { where: [HEADINGS.limitsWithSeries, 'frac(1-cos 5x, x^2)}'], truth: () => limitAt((x) => (1 - cos(5 * x)) / (x * x), 0), slips: { 0: () => 1 - cos(0), 25: () => 5 ** 2, '5/2': () => 5 / 2 } },
   { where: [HEADINGS.limitsWithSeries, 'frac(e^(3x)-1-3x, x^2)}'], truth: () => limitAt((x) => (exp(3 * x) - 1 - 3 * x) / (x * x), 0), slips: { 9: () => 3 ** 2, '3/2': () => 3 / 2 } },
   { where: [HEADINGS.limitsWithSeries, 'frac(sin 2x-2x, x^3)}'], truth: () => limitAt((x) => (sin(2 * x) - 2 * x) / x ** 3, 0), slips: { '-1/6': () => coefficientOf(sin, 0, 3), '-8': () => coefficientOf(sin, 0, 3) * factorial(3) * 2 ** 3 } },
   { where: [HEADINGS.limitsWithSeries, 'frac(x-sin x, x-tan x)}'], truth: () => limitAt((x) => (x - sin(x)) / (x - tan(x)), 0), slips: { '1/2': () => -limitAt((x) => (x - sin(x)) / (x - tan(x)), 0), '-2': () => limitAt((x) => (x - tan(x)) / (x - sin(x)), 0) } },
@@ -200,7 +200,7 @@ const CHECKS = [
   { where: [HEADINGS.lHopital, 'frac(1-cos 4x, x^2)}'], truth: () => limitAt((x) => (1 - cos(4 * x)) / (x * x), 0), slips: { 16: () => (16 * cos(0)) / 1, 2: () => (4 * cos(0)) / 2 } },
   { where: [HEADINGS.lHopital, 'frac(4x^2+3, x^2-5x)}'], truth: () => limitAtInfinity((x) => (4 * x * x + 3) / (x * x - 5 * x), [1e6, 1e9]), slips: { 8: () => limitAtInfinity((x) => (8 * x) / (x - 5), [1e6, 1e9]) } },
   { where: [HEADINGS.lHopital, 'frac(e^x-e^(-x)-2x, x^3)} by'], truth: () => limitAt((x) => (exp(x) - exp(-x) - 2 * x) / x ** 3, 0), slips: { 0: () => exp(0) + exp(-0) - 2, '2/3': () => limitAt((x) => (exp(x) + exp(-x)) / 3, 0) } },
-  { where: [HEADINGS.lHopital, 'frac(x^4-1, ln x)}'], truth: () => limitAt((x) => (x ** 4 - 1) / ln(x), 1), slips: { '1/4': () => limitAt((x) => ln(x) / (x ** 4 - 1), 1), 0: () => 1 ** 4 - 1 } },
+  { where: [HEADINGS.lHopital, 'frac(ln x, x^2-x)}'], truth: () => limitAt((x) => ln(x) / (x * x - x), 1), slips: { '1/2': () => (1 / 1) / (2 * 1), 0: () => ln(1) } },
   // ---- lesson 5: powers, logarithms and exponentials ----
   { where: [HEADINGS.powers, 'frac(5x^2+3 ln x, x^2+e^(-x))}'], truth: () => limitAtInfinity((x) => (5 * x * x + 3 * ln(x)) / (x * x + exp(-x)), [1e4, 1e8]), slips: { 8: () => 5 + 3 } },
   { where: [HEADINGS.powers, 'frac(2x ln x+3, x ln x+1)}'], truth: () => limitFromAbove((x) => (2 * x * ln(x) + 3) / (x * ln(x) + 1)), slips: { '5/2': () => (2 + 3) / (1 + 1), 2: () => 2 } },
@@ -218,14 +218,14 @@ const CHECKS = [
   {
     where: [HEADINGS.flipIt, 'is a finite number'],
     truth: () => {
-      const p = coefficientOf((x) => sin(3 * x), 0, 1);
-      assert.ok(close(limitAt((x) => (sin(3 * x) - p * x) / x ** 3, 0), -9 / 2, 1e-4), 'with that p the limit is finite');
-      assert.ok(Math.abs((sin(0.03) - 1 * 0.01) / 0.01 ** 3) > 1000, 'with any other p the fraction grows without bound');
-      return p;
+      const m = (ln(1 + 4e-6) - ln(1 - 4e-6)) / 2e-6; // the gradient at 0, by a central difference
+      assert.ok(close(m, 4, 1e-4) && close((ln(1 + 4e-4) - 4 * 1e-4) / 1e-4 ** 2, -8, 1e-3), 'with that m the limit is finite');
+      for (const other of [1, 3, 5]) assert.ok(Math.abs((ln(1 + 4e-4) - other * 1e-4) / 1e-4 ** 2) > 1000, 'with any other m the fraction grows without bound');
+      return m;
     },
-    slips: { 1: () => coefficientOf(sin, 0, 1) },
+    slips: { 1: () => coefficientOf((x) => ln(1 + x), 0, 1) },
   },
-  { where: [HEADINGS.flipIt, 'frac(sin 3x-3x, x^3)}'], truth: () => limitAt((x) => (sin(3 * x) - 3 * x) / x ** 3, 0), slips: { '-27': () => coefficientOf(sin, 0, 3) * factorial(3) * 27, '-1/6': () => coefficientOf(sin, 0, 3) } },
+  { where: [HEADINGS.flipIt, 'frac(ln(1+2x)-2x, x^2)}'], truth: () => limitAt((x) => (ln(1 + 2 * x) - 2 * x) / (x * x), 0), slips: { '-4': () => -(2 ** 2), '-1/2': () => coefficientOf((x) => ln(1 + x), 0, 2) } },
   // ---- mixed review ----
   { where: [HEADINGS.mixed, 'coefficient of {m:(x-1)^2} in the Taylor series of {m:f(x)=x ln x}'], truth: () => coefficientOf((x) => x * ln(x), 1, 2), slips: { 1: () => derivativeOf((x) => x * ln(x), 1, 2) } },
   { where: [HEADINGS.mixed, 'frac(e^x-1-x-frac(x^2, 2), x^3)}'], truth: () => limitAt((x) => (exp(x) - 1 - x - (x * x) / 2) / x ** 3, 0), slips: { 0: () => coefficientOf(exp, 0, 0) - 1 + 0, '1/3': () => 1 / 3 } },
@@ -304,7 +304,7 @@ const tendsToZero = (fn, farPoints) => Math.abs(fn(farPoints.at(-1))) < 1e-6 && 
 const isZeroOverZero = (numerator, denominator, a) => Math.abs(numerator(a)) < 1e-12 && Math.abs(denominator(a)) < 1e-12;
 const growsAsXShrinks = (fn) => fn(1e-4) > 1000 && fn(1e-4) > fn(1e-3) && fn(1e-3) > fn(1e-2);
 const ratioOfExpMinusOne = (x) => (exp(x) - 1 - x) / x ** 3;
-const cosineRemainderLimit = () => limitAt((x) => (cos(x) - 1 + (x * x) / 2) / x ** 4, 0);
+const logarithmRemainderLimit = () => limitAt((x) => (ln(1 + x) - x + (x * x) / 2) / x ** 3, 0);
 
 const MC_CHECKS = [
   { heading: HEADINGS.about, fragments: ['{m:f(x)=x^2}. Which is its Taylor series'], claims: [(x) => 1 + 2 * (x - 1) + (x - 1) ** 2, (x) => 1 + 2 * x + x ** 2, (x) => 1 + 2 * (x - 1) + 2 * (x - 1) ** 2].map((candidate) => sameFunction(candidate, (x) => x * x)) },
@@ -332,7 +332,7 @@ const MC_CHECKS = [
   {
     heading: HEADINGS.lHopital,
     fragments: ['rule not be used at the first step'],
-    claims: [[cos, (x) => x + 1, 0], [(x) => exp(2 * x) - 1, (x) => x + x * x, 0], [(x) => x * x - 1, (x) => x - 1, 1]].map(([numerator, denominator, a]) => !isZeroOverZero(numerator, denominator, a)),
+    claims: [[(x) => sin(x) + 2, (x) => x + 4, 0], [(x) => exp(2 * x) - 1, (x) => x + x * x, 0], [(x) => x * x - 1, (x) => x - 1, 1]].map(([numerator, denominator, a]) => !isZeroOverZero(numerator, denominator, a)),
   },
   {
     heading: HEADINGS.powers,
@@ -358,9 +358,9 @@ const MC_CHECKS = [
     heading: HEADINGS.spot,
     fragments: ['Ana says'],
     claims: [
-      close(cos(0), 1) && close(0 + 1, 1) && close(limitAt((x) => cos(x) / (x + 1), 0), 1, 1e-6),
-      Math.abs(-cos(0) / 0 - 1) < 1e-9, // a second differentiation puts 0 in the denominator
-      close((-sin(0) * (0 + 1) - cos(0)) / (0 + 1) ** 2, 1), // the quotient rule gives the slope of the fraction, -1, not its limit
+      close(2 * 0 + 3, 3) && close(exp(0) + 1, 2) && close(limitAt((x) => (2 * x + 3) / (exp(x) + 1), 0), 3 / 2, 1e-6) && close(limitAt((x) => 2 / exp(x), 0), 2, 1e-6),
+      close(0 / exp(0), 3 / 2), // a second differentiation puts 0 in the numerator
+      close((2 * (exp(0) + 1) - 3 * exp(0)) / (exp(0) + 1) ** 2, 3 / 2), // the quotient rule gives the slope of the fraction, 1/4, not its limit
     ],
   },
   {
@@ -372,15 +372,15 @@ const MC_CHECKS = [
     heading: HEADINGS.spot,
     fragments: ['Cleo says'],
     claims: [
-      close(cosineRemainderLimit(), 1 / 24, 1e-4),
-      !(close(coefficientOf(cos, 0, 0), 1, 1e-6) && close(coefficientOf(cos, 0, 2), -1 / 2, 1e-6)),
-      !Number.isFinite(cosineRemainderLimit()),
+      close(logarithmRemainderLimit(), 1 / 3, 1e-4),
+      !(close(coefficientOf((x) => ln(1 + x), 0, 1), 1, 1e-5) && close(coefficientOf((x) => ln(1 + x), 0, 2), -1 / 2, 1e-4)),
+      !Number.isFinite(logarithmRemainderLimit()),
     ],
   },
   {
     heading: HEADINGS.spot,
     fragments: ['Dan says'],
-    claims: [tendsToZero((x) => x * x * exp(-x), [10, 40, 80]), close(80 * 80 * exp(-80), 1, 1e-3), !(exp(-80) < 1e-30)],
+    claims: [tendsToZero((x) => x ** 4 * exp(-x), [10, 40, 80]), close(80 ** 4 * exp(-80), 1, 1e-3), !(exp(-80) < 1e-30)],
   },
   {
     heading: HEADINGS.spot,
@@ -505,6 +505,16 @@ test('the limits in the worked examples are what the page says, and the warnings
   // the warnings: the rule on a fraction that is not 0 over 0 gives 0, which is not the limit; one step too many gives 1/2
   assert.ok(close(limitAt((x) => -sin(x) / 1, 0), 0, 1e-6) && !close(limitAt((x) => cos(x) / (x + 1), 0), 0, 1e-3));
   assert.ok(close(limitAt((x) => cos(x) / 2, 0), 1 / 2, 1e-6) && !close(limitAt((x) => (1 - cos(x)) / (x + x * x), 0), 1 / 2, 1e-3));
+  // the numbers printed before the rules: (3x^2+x)/(x^2+5), (x+2)/(x-1), and x ln x
+  const quadraticRatio = (x) => (3 * x * x + x) / (x * x + 5);
+  assert.deepEqual([10, 100, 1000].map((x) => quadraticRatio(x).toFixed(4)), ['2.9524', '3.0085', '3.0010']);
+  assert.ok(close((1.01 + 2) / (1.01 - 1), 301, 1e-9) && (1.001 + 2) / (1.001 - 1) > 3000);
+  assert.deepEqual([0.1, 0.001].map((x) => (x * ln(x)).toFixed(4)), ['-0.2303', '-0.0069']);
+  for (const phrase of ['2.9524', '3.0085', '3.0010', 'is 301 when', '-0.2303', '-0.0069']) assert.ok(SOURCE.includes(phrase), `the page prints ${phrase}`);
+  // x^2 in powers of (x-3), and the two standard limits given with their first terms
+  assert.ok(sameFunction((x) => 9 + 6 * (x - 3) + (x - 3) ** 2, (x) => x * x));
+  assert.ok(close(coefficientOf((x) => x * x, 3, 1), 6, 1e-5) && close(coefficientOf((x) => x * x, 3, 2), 1, 1e-5));
+  assert.ok(close(limitAt((x) => (exp(x) - 1) / x, 0), 1, 1e-4) && close(limitAt((x) => ln(1 + x) / x, 0), 1, 1e-4));
   // x ln x = ln x / (1/x) and the derivative ratio is -x
   for (const x of [0.2, 0.05]) assert.ok(close((1 / x) / (-1 / (x * x)), -x, 1e-9));
   // the constant that makes a limit exist: only 1/2 works
@@ -541,12 +551,12 @@ test('the figure shows the true Taylor polynomials of ln x about 1', () => {
 });
 
 test('every show-that and proof statement is true: tested with numbers', () => {
-  // prove-it 1: the coefficient of (x-a)^3 is f'''(a) / 3!, tested on a quartic whose third derivative is measured by a stencil exact for quartics
+  // prove-it 1: the coefficient of (x-a)^4 is f''''(a) / 4!, tested on a quintic whose fourth derivative is measured by a stencil exact for quintics
   const step = 0.05;
-  for (const [c3, c4, a] of [[2, 1, 0.5], [-3, 0.5, 2], [0.25, -2, -1]]) {
-    const g = (x) => 7 - x + 3 * (x - a) ** 2 + c3 * (x - a) ** 3 + c4 * (x - a) ** 4;
-    const third = (g(a + 2 * step) - 2 * g(a + step) + 2 * g(a - step) - g(a - 2 * step)) / (2 * step ** 3);
-    assert.ok(close(third / factorial(3), c3, 1e-6), `f'''(a)/3! is the coefficient ${c3}`);
+  for (const [c4, c5, a] of [[2, 1, 0.5], [-3, 0.5, 2], [0.25, -2, -1]]) {
+    const g = (x) => 7 - x + 3 * (x - a) ** 2 - 2 * (x - a) ** 3 + c4 * (x - a) ** 4 + c5 * (x - a) ** 5;
+    const fourth = (g(a + 2 * step) - 4 * g(a + step) + 6 * g(a) - 4 * g(a - step) + g(a - 2 * step)) / step ** 4;
+    assert.ok(close(fourth / factorial(4), c4, 1e-6), `f''''(a)/4! is the coefficient ${c4}`);
   }
   // prove-it 2: the coefficient of (x-1)^2 in the series of e^(2x) about 1 is 2e^2
   assert.ok(close(coefficientOf((x) => exp(2 * x), 1, 2), 2 * exp(2), 1e-5));

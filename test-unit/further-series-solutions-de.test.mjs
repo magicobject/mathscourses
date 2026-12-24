@@ -212,14 +212,14 @@ const SERIES_CASES = [
   { name: 'lesson 3: y\'\' = x^2 y, c0 = 1', order: 2, centre: 0, start: [1, 0], rhs: (x, y) => x * x * y, series: (x, y) => multiply(power(x, 2), y), printed: ['1', '0', '0', '0', '1/12', '0', '0', '0', '1/672'] },
   { name: 'lesson 3: y\'\' = x^2 y, c1 = 1', order: 2, centre: 0, start: [0, 1], rhs: (x, y) => x * x * y, series: (x, y) => multiply(power(x, 2), y), printed: ['0', '1', '0', '0', '0', '1/20'] },
   { name: 'exam 1: y\' = 2x y - 1', order: 1, centre: 0, start: [1], rhs: (x, y) => 2 * x * y - 1, series: (x, y) => subtract(scale(multiply(x, y), 2), constant(1)), printed: ['1', '-1', '1', '-2/3', '1/2'], derivatives: ['1', '-1', '2', '-4', '12'] },
-  { name: 'exam 2: y\'\' = y\' + x y about 2', order: 2, centre: 2, start: [1, 1], rhs: (x, y, v) => v + x * y, series: (x, y, v) => add(v, multiply(x, y)), printed: ['1', '1', '3/2', '1'], derivatives: ['1', '1', '3', '6', '14'] },
+  { name: 'exam 2: y\'\' = x y - 2y\' about 2', order: 2, centre: 2, start: [3, 1], rhs: (x, y, v) => x * y - 2 * v, series: (x, y, v) => subtract(multiply(x, y), scale(v, 2)), printed: ['3', '1', '2', '-1/2'], derivatives: ['3', '1', '4', '-3', '16'] },
   { name: 'exam 3: y\'\' + x y\' + 2y = 0, y = 3 and y\' = -2', order: 2, centre: 0, start: [3, -2], rhs: (x, y, v) => -(x * v + 2 * y), series: (x, y, v) => scale(add(multiply(x, v), scale(y, 2)), -1), printed: ['3', '-2', '-3', '1', '1'] },
   { name: 'mixed: y\' = x y + 2', order: 1, centre: 0, start: [1], rhs: (x, y) => x * y + 2, series: (x, y) => add(multiply(x, y), constant(2)), printed: ['1', '2', '1/2', '2/3'], derivatives: ['1', '2', '1', '4'] },
   { name: 'mixed: y\'\' = y y\'', order: 2, centre: 0, start: [1, 2], rhs: (x, y, v) => y * v, series: (x, y, v) => multiply(y, v), printed: ['1', '2', '1', '1'], derivatives: ['1', '2', '2', '6'] },
   { name: 'mixed: y\'\' = -x y', order: 2, centre: 0, start: [1, 1], rhs: (x, y) => -x * y, series: (x, y) => scale(multiply(x, y), -1), printed: ['1', '1', '0', '-1/6', '-1/12'], derivatives: ['1', '1', '0', '-1', '-2'] },
   { name: 'mixed: y\' = -x y', order: 1, centre: 0, start: [6], rhs: (x, y) => -x * y, series: (x, y) => scale(multiply(x, y), -1), printed: ['6', '0', '-3', '0', '3/4', '0', '-1/8'] },
   { name: 'mixed: y\'\' = 2y\' + x', order: 2, centre: 0, start: [0, 1], rhs: (x, y, v) => 2 * v + x, series: (x, y, v) => add(scale(v, 2), x), printed: ['0', '1', '1', '5/6', '5/12'], derivatives: ['0', '1', '2', '5', '10'] },
-  { name: 'mixed: y\' = 2x y', order: 1, centre: 0, start: [1], rhs: (x, y) => 2 * x * y, series: (x, y) => scale(multiply(x, y), 2), printed: ['1', '0', '1', '0', '1/2', '0', '1/6'] },
+  { name: 'mixed: y\' = 4x y', order: 1, centre: 0, start: [1], rhs: (x, y) => 4 * x * y, series: (x, y) => scale(multiply(x, y), 4), printed: ['1', '0', '2', '0', '2', '0', '4/3'] },
   { name: 'check: y\'\' = 3y, c0 = 2', order: 2, centre: 0, start: [2, 0], rhs: (x, y) => 3 * y, series: (x, y) => scale(y, 3), printed: ['2', '0', '3', '0', '3/4'] },
   { name: 'check: y\' = 3x^2 y, c0 = 5', order: 1, centre: 0, start: [5], rhs: (x, y) => 3 * x * x * y, series: (x, y) => scale(multiply(power(x, 2), y), 3), printed: ['5', '0', '0', '5', '0', '0', '5/2'] },
   { name: 'check: y\'\' + x y = 0, c1 = 6', order: 2, centre: 0, start: [0, 6], rhs: (x, y) => -x * y, series: (x, y) => scale(multiply(x, y), -1), printed: ['0', '6', '0', '0', '-1/2'] },
@@ -259,7 +259,8 @@ number('has a particular integral {m:y=k}', () => 12 / (secondDerivative(() => 1
 // lesson 1
 const sixSolution = () => solveFirstOrder(0, 2, (x, y) => add(scale(x, 3), multiply(y, y)));
 number('with {m:y=2} when {m:x=0}. Find {m:y\'\'(0)}', () => derivativeValue(sixSolution(), 2), { 7: () => 3 + 2 * 2, 11: () => 3 + 2 * 4 }, L1);
-number('you have {m:y\'\'=3+2y y\'}', () => derivativeValue(sixSolution(), 3), { 76: () => 2 * 2 * 19, 228: () => 2 * 4 * 19 + 2 * 2 * 19 }, L1);
+const sevenSolution = () => solveFirstOrder(0, -1, (x, y) => add(scale(x, 4), multiply(y, y)));
+number('you have {m:y\'\'=4+2y y\'}', () => { assert.deepEqual([1, 2].map((order) => derivativeValue(sevenSolution(), order).toString()), ['1', '2'], 'the values the question gives'); return derivativeValue(sevenSolution(), 3); }, { '-4': () => 2 * -1 * 2, 0: () => 2 * 1 * 2 + 2 * -1 * 2 }, L1);
 const eightSolution = () => solveFirstOrder(0, 1, (x, y) => subtract(x, scale(y, 3)));
 number('Find the coefficient of {m:x^3} in the Taylor series of {m:y}', () => eightSolution()[3], { '-30': () => derivativeValue(eightSolution(), 3).toNumber(), '-10': () => derivativeValue(eightSolution(), 3).toNumber() / 3 }, L1);
 const nineSolution = () => solveFirstOrder(0, 2, (x, y) => add(y, scale(x, 2)));
@@ -269,10 +270,12 @@ number('begins {m:5+2x-3x^2}', () => secondDerivative((x) => 5 + 2 * x - 3 * x *
 // lesson 2
 const fourteenSolution = () => solveSecondOrder(0, 2, 1, (x, y, v) => subtract(multiply(x, v), scale(y, 3)));
 number('when {m:x=0}. Find {m:y\'\'\'(0)}', () => derivativeValue(fourteenSolution(), 3), { 1: () => 1 + 0 * -6, '-3': () => 0 * -6 - 3 * 1 }, L2);
-number('Find {m:y\'\'\'\'(0)}', () => derivativeValue(fourteenSolution(), 4), { 12: () => -2 * -6, '-6': () => -6 }, L2);
+const fifteenSolution = () => solveSecondOrder(0, 1, 3, (x, y, v) => add(multiply(x, v), scale(y, 4)));
+number('Find {m:y\'\'\'\'(0)}', () => { assert.equal(derivativeValue(fifteenSolution(), 2).toString(), '4', 'the value the question gives'); return derivativeValue(fifteenSolution(), 4); }, { 20: () => 5 * 4, 15: () => derivativeValue(fifteenSolution(), 3).toNumber() }, L2);
 const sixteenSolution = () => solveSecondOrder(0, 3, -1, (x, y, v) => add(scale(v, 4), y));
 number('Find the coefficient of {m:x^2} in the Taylor series of {m:y}', () => sixteenSolution()[2], { '-1': () => derivativeValue(sixteenSolution(), 2).toNumber(), '11/2': () => (4 * 3 - 1) / 2 }, L2);
-number('Find the coefficient of {m:x^3}', () => sixteenSolution()[3], { '-5': () => derivativeValue(sixteenSolution(), 3).toNumber(), '-2/3': () => (4 * -1) / 6 }, L2);
+const seventeenSolution = () => solveSecondOrder(0, 1, -1, (x, y, v) => subtract(scale(v, 3), scale(y, 2)));
+number('Find the coefficient of {m:x^3}', () => { assert.equal(derivativeValue(seventeenSolution(), 2).toString(), '-5', 'the value the question gives'); return seventeenSolution()[3]; }, { '-13': () => derivativeValue(seventeenSolution(), 3).toNumber(), '-5/2': () => (3 * -5) / 6 }, L2);
 number('coefficient of {m:(x-2)^3}', () => solveSecondOrder(2, 1, 0, (x, y) => add(y, x))[3], { 1: () => derivativeValue(solveSecondOrder(2, 1, 0, (x, y) => add(y, x)), 3).toNumber(), 0: () => 0 + 0 }, L2);
 const nineteenSolution = () => solveSecondOrder(0, 1, 1, (x, y, v) => add(power(x, 2), v));
 decimal('Use the terms up to {m:x^4}', 3, (round) => sumTerms(nineteenSolution(), 0.4, 5)(round), { 1.491: () => sumTerms(nineteenSolution(), 0.4, 4)(keepAll) }, L2);
@@ -305,15 +308,15 @@ const separatedCoefficient = (rhs, constantNumerator) => [[1.3, 0.7], [2.1, 1.9]
 number('becomes {m:x z\'=alpha z+z^2}', () => { const found = separatedCoefficient((x, y) => (2 * y) / x + (y * y) / (x * x)); assert.ok(close(found[0], found[1], 1e-9)); return found[0]; }, { 2: () => 2, 3: () => 2 + 1 }, L5);
 number('becomes {m:x z\'=frac(1+alpha z^2, z)}', () => { const found = separatedCoefficient((x, y) => (x * x + 4 * y * y) / (x * y), 1); assert.ok(close(found[0], found[1], 1e-9)); return found[0]; }, { 4: () => 4, 5: () => 4 + 1 }, L5);
 // flip it
-number('{m:y\'=x^2+P y}', () => (6 - 0 * 0) / 3, { 6: () => 6, '1/2': () => 3 / 6 }, FLIP);
-number('{m:y\'\'=P y+2y\'}', () => (5 - 2 * 1) / 1, { 5: () => 5, 7: () => 5 + 2 }, FLIP);
+number('{m:y\'=x^2+h y}', () => (6 - 0 * 0) / 3, { 6: () => 6, '1/2': () => 3 / 6 }, FLIP);
+number('{m:y\'\'=h y+2y\'}', () => (5 - 2 * 1) / 1, { 5: () => 5, 7: () => 5 + 2 }, FLIP);
 number('general solution of {m:x^2 y\'\'+p x y\'+q y=0}', () => {
   const fitting = [];
   for (let p = -8; p <= 8; p += 1) for (let q = -8; q <= 8; q += 1) if ([(x) => x ** 3, (x) => x ** -2].every((y) => vanishes((x) => x * x * secondDerivative(y, x) + p * x * derivative(y, x) + q * y(x), [0.9, 1.4, 2.2]))) fitting.push([p, q]);
   assert.deepEqual(fitting, [[0, -6]]);
   return fitting[0][1];
 }, { 6: () => 6 }, FLIP);
-number('is a solution of {m:x^2 y\'\'-4x y\'+q y=0}', () => { const y = (x) => x ** 3; const x = 1.4; return -(x * x * secondDerivative(y, x) - 4 * x * derivative(y, x)) / y(x); }, { '-6': () => -6, 18: () => 6 + 12 }, FLIP);
+number('is a solution of {m:x^2 y\'\'-2x y\'+q y=0}', () => { const y = (x) => x ** 5; const x = 1.4; return -(x * x * secondDerivative(y, x) - 2 * x * derivative(y, x)) / y(x); }, { 10: () => 10, '-30': () => -(20 + 10) }, FLIP);
 number('begins {m:y=4+2x+3x^2}', () => { const y = (x) => 4 + 2 * x + 3 * x * x; return (secondDerivative(y, 0) - y(0)) / derivative(y, 0); }, { '-1/2': () => (3 - 4) / 2 }, FLIP);
 // mixed review
 const sixtyTwoSolution = () => solveFirstOrder(0, 1, (x, y) => add(multiply(x, y), constant(2)));
@@ -324,22 +327,27 @@ number('Find the coefficient of {m:x^4} in the Taylor series', () => exactOf('mi
 number('solves {m:y\'=-x y}', () => exactOf('mixed: y\' = -x y')[6], { '1/8': () => 1 / 8, '-3/4': () => -exactOf('mixed: y\' = -x y')[4].toNumber() }, MIXED);
 number('repeated root {m:m}', () => { const alpha = eulerLinearCoefficient(5, 4); assert.ok(Math.abs(alpha * alpha - 4 * eulerConstantTerm(5, 4)) < 1e-6, 'a repeated root'); return -alpha / 2; }, { 2: () => 2 }, MIXED);
 decimal('Use the terms up to {m:x^4}', 3, (round) => sumTerms(exactOf('mixed: y\'\' = 2y\' + x'), 0.4, 5)(round), { 0.613: () => sumTerms(exactOf('mixed: y\'\' = 2y\' + x'), 0.4, 4)(keepAll) }, MIXED);
-number('{m:x y\'\'+2y\'+36x y=0}', () => { const found = omegasFor(36); assert.equal(found.length, 1); return found[0]; }, { 36: () => 36 }, MIXED);
+number('{m:y=frac(sin 8x, x)}', () => {
+  const y = (x) => Math.sin(8 * x) / x;
+  const [first, second] = [0.6, 0.95].map((x) => -(x * secondDerivative(y, x) + 2 * derivative(y, x)) / (x * y(x)));
+  assert.ok(close(first, 64, 1e-4) && close(second, 64, 1e-4), `h is the same at both points (${first} and ${second})`);
+  return frac(64);
+}, { 8: () => 8 }, MIXED);
 number('find {m:C}', () => {
-  // y' = y / x + 2y^2 / x^2 with y = x z gives x z' = y' - z = 2z^2, whatever x and z are
-  for (const [x, z] of [[1.3, 0.7], [2.1, 1.9]]) assert.ok(close(((x * z) / x + (2 * (x * z) ** 2) / (x * x)) - z, 2 * z * z, 1e-12), 'x z\' = 2 z^2');
-  // -1 / z = 2 ln x + C at x = 1, where z = y / x = 2
-  return -1 / (2 / 1) - 2 * Math.log(1);
-}, { '1/2': () => 1 / 2, '-2': () => -2 }, MIXED);
+  // y' = y / x + 3y^2 / x^2 with y = x z gives x z' = y' - z = 3z^2, whatever x and z are
+  for (const [x, z] of [[1.3, 0.7], [2.1, 1.9]]) assert.ok(close(((x * z) / x + (3 * (x * z) ** 2) / (x * x)) - z, 3 * z * z, 1e-12), 'x z\' = 3 z^2');
+  // -1 / z = 3 ln x + C at x = 1, where z = y / x = 5
+  return -1 / (5 / 1) - 3 * Math.log(1);
+}, { '1/5': () => 1 / 5, '-5': () => -5 }, MIXED);
 // exam style
 const examOne = () => solveFirstOrder(0, 1, (x, y) => subtract(scale(multiply(x, y), 2), constant(1)));
 number('Differentiate the equation to find', () => derivativeValue(examOne(), 2), { 0: () => 2 * 0 * -1 }, EXAM);
 number('Find {m:y\'\'\'(0)}', () => derivativeValue(examOne(), 3), { '-2': () => 2 * -1, 4: () => 4 * 1 }, EXAM);
 decimal('The fourth derivative at {m:x=0}', 3, (round) => sumTerms(examOne(), 0.3, 5)(round), { 0.772: () => sumTerms(examOne(), 0.3, 4)(keepAll) }, EXAM);
-const examTwo = () => solveSecondOrder(2, 1, 1, (x, y, v) => add(v, multiply(x, y)));
-number('Find {m:y\'\'(2)}', () => derivativeValue(examTwo(), 2), { 2: () => 1 + 1 }, EXAM);
-number('Find {m:y\'\'\'(2)}', () => derivativeValue(examTwo(), 3), { 4: () => 3 + 1, 5: () => 3 + 2 * 1 }, EXAM);
-number('coefficient of {m:(x-2)^3}', () => examTwo()[3], { 6: () => derivativeValue(examTwo(), 3).toNumber(), 3: () => 6 / 2 }, EXAM);
+const examTwo = () => solveSecondOrder(2, 3, 1, (x, y, v) => subtract(multiply(x, y), scale(v, 2)));
+number('Find {m:y\'\'(2)}', () => derivativeValue(examTwo(), 2), { 1: () => 3 - 2 }, EXAM);
+number('Find {m:y\'\'\'(2)}', () => derivativeValue(examTwo(), 3), { '-5': () => 3 - 2 * 4, '-6': () => 2 * 1 - 2 * 4 }, EXAM);
+number('coefficient of {m:(x-2)^3}', () => examTwo()[3], { '-3': () => derivativeValue(examTwo(), 3).toNumber(), '-3/2': () => -3 / 2 }, EXAM);
 const examThree = () => solveSecondOrder(0, 3, -2, (x, y, v) => scale(add(multiply(x, v), scale(y, 2)), -1));
 number('Use {m:n=0} to find {m:c_2}', () => examThree()[2], { 3: () => 3, '-3/2': () => -3 / 2 }, EXAM);
 number('Find {m:c_4}', () => examThree()[4], { 3: () => 3, '3/2': () => 3 / 2 }, EXAM);
@@ -350,8 +358,8 @@ const examFourBasis = [(x) => x * x * Math.cos(Math.log(x)), (x) => x * x * Math
 number('find {m:B}', () => {
   for (const y of examFourBasis) assert.ok(vanishes((x) => x * x * secondDerivative(y, x) - 3 * x * derivative(y, x) + 5 * y(x), [0.8, 1.3, 2]), 'a solution of the equation with 0 on the right');
   assert.ok(vanishes((x) => x * x * secondDerivative((u) => 3 * u, x) - 3 * x * derivative((u) => 3 * u, x) + 5 * 3 * x - 6 * x), '3x is a particular integral');
-  return constantsFor(examFourBasis, 1, 5 - 3, 9 - 3)[1];
-}, { '-1': () => constantsFor(examFourBasis, 1, 5, 9)[1] }, EXAM);
+  return constantsFor(examFourBasis, 1, 5 - 3, 8 - 3)[1];
+}, { '-2': () => constantsFor(examFourBasis, 1, 5, 8)[1] }, EXAM);
 number('is {m:z=k x}', () => { const x = 0.5; return (18 * x) / (secondDerivative((u) => u, x) - 9 * x); }, { 2: () => 2, '-1/2': () => -9 / 18 }, EXAM);
 number('find {m:A}', () => {
   const particular = -2;
@@ -361,7 +369,11 @@ number('find {m:A}', () => {
   const limitOfQuotient = (exp(3 * h) - exp(-3 * h)) / h;
   return (4 - particular) / limitOfQuotient;
 }, { 2: () => 6 / 3, '2/3': () => 4 / 6 }, EXAM);
-decimal('With {m:A=1} and {m:B=-1}', 2, (round) => (round(exp(1.5)) - round(exp(-1.5))) / 0.5 - 2, { 8.52: () => (exp(1.5) - exp(-1.5)) / 0.5 }, EXAM);
+decimal('With your values of {m:k}, {m:A} and {m:B}', 2, (round) => (round(exp(1.5)) - round(exp(-1.5))) / 0.5 - 2, { 8.52: () => (exp(1.5) - exp(-1.5)) / 0.5 }, EXAM);
+
+// more practice on earlier sections: the recurrence run backwards
+const MORE = 'Check your knowledge: more practice on earlier sections';
+number('solves {m:y\'\'=h x y}', () => { const h = 4; assert.equal(solveSecondOrder(0, 3, 0, (x, y) => scale(multiply(x, y), h))[3].toString(), '2', 'h = 4 gives c_3 = 2'); return frac(h); }, { '2/3': () => 2 / 3, '1/4': () => 3 / 12 }, MORE);
 
 // ---- multiple choice: the claims each option makes, in the order the page lists them (the correct option first). null = a claim in words only ----
 const MC_CHECKS = [];
@@ -395,23 +407,21 @@ mc('What is {m:t} in terms of {m:x}', [close(exp(Math.log(3)), 3), close(exp(exp
 mc('{m:x^2 y\'\'+6x y\'+6y=0} becomes which equation', [5, 6, 7].map((alpha) => close(eulerLinearCoefficient(6, 6), alpha, 1e-6) && close(eulerConstantTerm(6, 6), 6, 1e-6)));
 mc('Why does the substitution {m:x=e^t} help', [null, null, null]);
 mc('Which substitution turns', (() => {
-  const functions = [(x) => exp(0.7 * x), (x) => Math.sin(1.3 * x) + x * x, (x) => x ** 3 + 1];
-  const reduces = (zOf) => functions.every((y) => [0.8, 1.2].every((x) => {
-    const z = zOf(y);
-    return close(secondDerivative(z, x) + 4 * z(x), x * secondDerivative(y, x) + 2 * derivative(y, x) + 4 * x * y(x), 1e-5);
-  }));
-  return [reduces((y) => (x) => x * y(x)), reduces((y) => (x) => y(x) / x), reduces((y) => (x) => derivative(y, x))];
+  // the substitution works when both solutions of z'' + z = 0, turned back into y, solve the printed equation
+  const solvesWith = (yFrom) => [Math.cos, Math.sin].every((z) => vanishes((x) => { const y = (u) => yFrom(u, z(u)); return x * x * secondDerivative(y, x) - 2 * x * derivative(y, x) + (2 + x * x) * y(x); }));
+  return [solvesWith((x, z) => x * z), solvesWith((x, z) => z / x), solvesWith((x, z) => x * x * z)];
 })());
 mc('what is the last step', [null, null, null]);
-mc('Which equation has the general solution {m:y=frac(A e^(3x)+B e^(-3x), x)}', (() => {
-  const basis = [(x) => exp(3 * x) / x, (x) => exp(-3 * x) / x];
-  const solvesWith = (plainCoefficient, lastCoefficient) => basis.every((y) => vanishes((x) => x * secondDerivative(y, x) + plainCoefficient * derivative(y, x) + lastCoefficient * x * y(x), [0.6, 0.9, 1.4]));
-  return [solvesWith(2, -9), solvesWith(2, 9), solvesWith(1, -9)];
+mc('Which equation has the general solution {m:y=frac(A e^(7x)+B e^(-7x), x)}', (() => {
+  const basis = [(x) => exp(7 * x) / x, (x) => exp(-7 * x) / x];
+  // the size of the left side is measured against its largest term, because e^(7x) is large
+  const solvesWith = (plainCoefficient, lastCoefficient) => basis.every((y) => [0.6, 0.9, 1.4].every((x) => Math.abs(x * secondDerivative(y, x) + plainCoefficient * derivative(y, x) + lastCoefficient * x * y(x)) < 1e-4 * Math.abs(49 * x * y(x))));
+  return [solvesWith(2, -49), solvesWith(2, 49), solvesWith(1, -49)];
 })());
-mc('Which equation has the general solution {m:y=A x+B x^2}', (() => {
-  const basis = [(x) => x, (x) => x * x];
-  const solvesWith = (middle) => basis.every((y) => vanishes((x) => x * x * secondDerivative(y, x) + middle * x * derivative(y, x) + 2 * y(x), [0.6, 0.9, 1.4]));
-  return [solvesWith(-2), solvesWith(2), solvesWith(-3)];
+mc('Which equation has the general solution {m:y=frac(A, x)+B x^3}', (() => {
+  const basis = [(x) => 1 / x, (x) => x ** 3];
+  const solvesWith = (middle) => basis.every((y) => vanishes((x) => x * x * secondDerivative(y, x) + middle * x * derivative(y, x) - 3 * y(x), [0.6, 0.9, 1.4]));
+  return [solvesWith(-1), solvesWith(1), solvesWith(-2)];
 })());
 mc('Ana says', (() => {
   const solution = solveFirstOrder(0, 3, (x, y) => multiply(x, y));
@@ -431,11 +441,11 @@ mc('Eve says', (() => {
   return [evenStart[3].equals(frac(1, 6)) && oddStart[3].isZero(), null, null];
 })());
 mc('Which function is it', (() => {
-  const printed = [1, 0, 1, 0, 0.5, 0, 1 / 6];
-  const exactSeries = exactOf("mixed: y' = 2x y");
+  const printed = [1, 0, 2, 0, 2, 0, 4 / 3];
+  const exactSeries = exactOf("mixed: y' = 4x y");
   const matchesSeries = () => printed.every((value, index) => close(exactSeries[index].toNumber(), value, 1e-12));
-  const satisfiesEquation = (f) => close(f(0), 1) && [0.3, 0.6].every((x) => close(derivative(f, x), 2 * x * f(x), 1e-6));
-  return [satisfiesEquation((x) => exp(x * x)) && matchesSeries(), satisfiesEquation((x) => 1 / (1 - x * x)), satisfiesEquation((x) => exp(2 * x))];
+  const satisfiesEquation = (f) => close(f(0), 1) && [0.3, 0.6].every((x) => close(derivative(f, x), 4 * x * f(x), 1e-6));
+  return [satisfiesEquation((x) => exp(2 * x * x)) && matchesSeries(), satisfiesEquation((x) => 1 / (1 - 2 * x * x)), satisfiesEquation((x) => exp(4 * x))];
 })());
 mc('Which function is a solution of {m:x^2 y\'\'-5x y\'+8y=0}', [(x) => x ** 4, (x) => x ** 3, (x) => x ** -2].map((y) => vanishes((x) => x * x * secondDerivative(y, x) - 5 * x * derivative(y, x) + 8 * y(x), [0.9, 1.3, 1.9])));
 // ================= the tests =================
@@ -481,6 +491,8 @@ test('the worked examples of lesson 1 are true', () => {
   assert.equal(roundTo(terms.reduce((total, term) => total + term, 0), 3), 1.273);
   const nextTerm = lessonOne[5].toNumber() * 0.2 ** 5;
   assert.ok(nextTerm > 0.0004 && nextTerm < 0.0006, `the next term of the series is about 0.0005 (it is ${nextTerm})`);
+  assert.equal(derivativeValue(lessonOne, 5).toString(), '186', 'the fifth derivative the page gives');
+  assert.equal(derivativeValue(exactOf('lesson 2: y\'\' = e^x - y'), 5).toString(), '2', 'the series of y\'\' = e^x - y does not stop at x^4');
   // the checks the examples make: y = cosh 2x, and the dashed and dotted curves of the figure
   assert.ok(sameSeries(scale(add(expSeries(2), expSeries(-2)), frac(1, 2)), exactOf('lesson 2: y\'\' = 4y')), 'cosh 2x is the solution of y\'\' = 4y with y = 1 and y\' = 0');
   assert.equal(frac(2, 3).toString(), exactOf('lesson 2: y\'\' = 4y')[4].toString());
@@ -565,14 +577,19 @@ test('the proofs are true: tested with numbers and with exact series', () => {
   for (const t of [-0.3, 0.2, 0.6]) assert.ok(close(exp(2 * t) * secondDerivative(y, exp(t)), secondDerivative(inTime, t) - derivative(inTime, t), 1e-5), `x^2 y'' = y_tt - y_t at t = ${t}`);
   // x y' = dy/dt
   for (const t of [-0.3, 0.2, 0.6]) assert.ok(close(exp(t) * derivative(y, exp(t)), derivative(inTime, t), 1e-6));
-  // z = x y: z'' = x y'' + 2y'
+  // z = x^2 y: z'' = x^2 y'' + 4x y' + 2y, and (lesson 5) z = x y: z'' = x y'' + 2y'
   const other = (x) => exp(x) + x * x;
+  for (const x of [0.4, 0.9, 1.5]) assert.ok(close(secondDerivative((u) => u * u * other(u), x), x * x * secondDerivative(other, x) + 4 * x * derivative(other, x) + 2 * other(x), 1e-6));
   for (const x of [0.4, 0.9, 1.5]) assert.ok(close(secondDerivative((u) => u * other(u), x), x * secondDerivative(other, x) + 2 * derivative(other, x), 1e-6));
-  // y'' = x y' + y gives y''' = 2y' + x y'' and y'''' = 3y'' + x y''' (exactly)
-  const proofThree = solveSecondOrder(0, 1, 2, (x, y2, v) => add(multiply(x, v), y2));
+  // y'' = x y' + 5y gives y''' = 6y' + x y'' and y'''' = 7y'' + x y''' (exactly)
+  const proofThree = solveSecondOrder(0, 1, 2, (x, y2, v) => add(multiply(x, v), scale(y2, 5)));
   const D = (order) => derivativeSeries(proofThree, order);
-  assert.ok(sameSeries(D(3), add(scale(D(1), 2), multiply(variable(0), D(2)))));
-  assert.ok(sameSeries(D(4), add(scale(D(2), 3), multiply(variable(0), D(3)))));
+  assert.ok(sameSeries(D(3), add(scale(D(1), 6), multiply(variable(0), D(2)))));
+  assert.ok(sameSeries(D(4), add(scale(D(2), 7), multiply(variable(0), D(3)))));
+  // y'' = 2x y': c_2 = 0 and (n+2)(n+1) c_(n+2) = 2n c_n
+  const proofFour = solveSecondOrder(0, 2, 3, (x, y2, v) => scale(multiply(x, v), 2));
+  assert.ok(proofFour[2].isZero());
+  for (let n = 1; n <= 9; n += 1) assert.ok(frac((n + 2) * (n + 1)).times(proofFour[n + 2]).equals(frac(2 * n).times(proofFour[n])), `(n+2)(n+1)c_(n+2) = 2n c_n at n = ${n}`);
   // y'' = x y: c_2 = 0 and (n+2)(n+1) c_(n+2) = c_(n-1), already tested for both starting values above; and the coefficients of y'' and x y
   const sample = series(3, -2, 5, 7, -4, 6, 1, 2, -1);
   const sampleSecond = differentiate(differentiate(sample));
@@ -588,13 +605,13 @@ test('the proofs are true: tested with numbers and with exact series', () => {
 });
 
 test('every worked example and show-that part in "flip it" and the exam is true', () => {
-  // flip it: forwards y' = 2x + y, y = 1; backwards P = 1 and P = 3/2
+  // flip it: forwards y' = 2x + y, y = 1; backwards h = 1 and h = 3/2
   const forwards = solveFirstOrder(0, 1, (x, y) => add(scale(x, 2), y));
   assert.deepEqual([1, 2, 3, 4].map((order) => derivativeValue(forwards, order - 1).toString()), ['1', '1', '3', '3']);
   assert.equal(forwards[3].toString(), '1/2');
   assert.equal(((1 - 0) / 1), 1);
   assert.equal((3 - 0) / 2, 1.5);
-  // y'' = P y + Q y' with y = 1, y' = 2, y'' = 7, y''' = 23 gives P = 1 and Q = 3
+  // y'' = h y + j y' with y = 1, y' = 2, y'' = 7, y''' = 23 gives h = 1 and j = 3
   const [firstP, firstQ] = solveLinear2([[1, 2], [2, 7]], [7, 23]);
   assert.ok(close(firstP, 1) && close(firstQ, 3));
   // Ax^2 + B/x is the general solution of x^2 y'' + p x y' + q y = 0 with p = 0 and q = -2, and the equation is x^2 y'' - 2y = 0
@@ -607,10 +624,10 @@ test('every worked example and show-that part in "flip it" and the exam is true'
   assert.ok(sameSeries(derivativeSeries(one, 4), add(scale(derivativeSeries(one, 2), 6), scale(multiply(variable(0), derivativeSeries(one, 3)), 2))));
   assert.ok(sameSeries(derivativeSeries(one, 3), add(scale(derivativeSeries(one, 1), 4), scale(multiply(variable(0), derivativeSeries(one, 2)), 2))));
   assert.equal(derivativeValue(one, 4).toString(), '12');
-  // exam 2(d): y'''' = y''' + 2y' + x y'' and y''''(2) = 14, exactly
-  const two = solveSecondOrder(2, 1, 1, (x, y, v) => add(v, multiply(x, y)));
-  assert.ok(sameSeries(derivativeSeries(two, 4), add(add(derivativeSeries(two, 3), scale(derivativeSeries(two, 1), 2)), multiply(variable(2), derivativeSeries(two, 2)))));
-  assert.equal(derivativeValue(two, 4).toString(), '14');
+  // exam 2(d): y'''' = 2y' + x y'' - 2y''' and y''''(2) = 16, exactly
+  const two = examTwo();
+  assert.ok(sameSeries(derivativeSeries(two, 4), add(subtract(scale(derivativeSeries(two, 1), 2), scale(derivativeSeries(two, 3), 2)), multiply(variable(2), derivativeSeries(two, 2)))));
+  assert.equal(derivativeValue(two, 4).toString(), '16');
   // exam 3(a): the recurrence for y'' + x y' + 2y = 0, with both starting values
   for (const [firstValue, secondValue] of [[1, 0], [0, 1], [3, -2]]) {
     const solution = solveSecondOrder(0, firstValue, secondValue, (x, y, v) => scale(add(multiply(x, v), scale(y, 2)), -1));
@@ -629,11 +646,11 @@ test('every worked example and show-that part in "flip it" and the exam is true'
   assert.ok(close(limit(1), 4, 1e-6));
   const unmatched = (a, b) => { const x = 1e-5; return (a * exp(3 * x) + b * exp(-3 * x)) / x - 2; };
   assert.ok(Math.abs(unmatched(1, -0.9)) > 1000, 'y is not finite as x tends to 0 unless B = -A');
-  // mixed review: y' = 2x y has the solution e^(x^2), and y = x z turns y' = y/x + 2y^2/x^2 into x z' = 2z^2
-  assert.ok(close(derivative((x) => exp(x * x), 0.7), 2 * 0.7 * exp(0.49), 1e-6));
-  const zSolution = (x) => -1 / (2 * Math.log(x) - 0.5);
-  assert.ok(close(zSolution(1), 2));
-  assert.ok(vanishes((x) => x * derivative(zSolution, x) - 2 * zSolution(x) ** 2, [0.9, 1.0, 1.1]));
+  // mixed review: y' = 4x y has the solution e^(2x^2), and y = x z turns y' = y/x + 3y^2/x^2 into x z' = 3z^2
+  assert.ok(close(derivative((x) => exp(2 * x * x), 0.7), 4 * 0.7 * exp(0.98), 1e-6));
+  const zSolution = (x) => -1 / (3 * Math.log(x) - 0.2);
+  assert.ok(close(zSolution(1), 5));
+  assert.ok(vanishes((x) => x * derivative(zSolution, x) - 3 * zSolution(x) ** 2, [0.6, 0.7, 0.8]));
 });
 
 test('the figure is drawn from the solution and its Taylor polynomials, with the dot where the page says', () => {
@@ -785,6 +802,7 @@ test('every question has hints and a worked solution, and the page has the plann
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: prove it').length, 4);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: flip it').length, 7);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Spot the mistake').length, 5);
+  assert.equal(QUESTIONS.filter((question) => question.heading === MORE).length, 1);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: mixed review').length, 10);
   assert.equal(QUESTIONS.filter((question) => question.heading === EXAM).length, 20);
   assert.equal(written.length, 9, 'written show-that questions');
