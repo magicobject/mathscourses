@@ -1160,6 +1160,28 @@
   </div>
 </section>
 
+<section class="explain-idea" id="explain-the-idea" data-explain="further-numerical-methods">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why Euler&rsquo;s method drifts away from the true curve, and why averaging two gradients does better. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Take {m:frac(dy, dx)=4x^3} with {m:y=16} when {m:x=2}, and one step of {m:h=0.1}. {term:eulers-method|Euler&rsquo;s method} uses the gradient at the start, 32, for the whole step, so {m:y=16+0.1*32=19.2}. The true curve is {m:y=x^4}, which gives {m:19.4481}. The estimate is too small because the curve gets steeper during the step, and the tangent does not.</p>
+      <p>The {term:improved-euler-method|improved Euler method} also finds the gradient at the end of the step, {m:4*2.1^3=37.044}. The average of the two gradients is {m:34.522}, so {m:y=16+0.1*34.522=19.4522}. This is much closer, because the average is nearer to the typical gradient over the step.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that Euler&rsquo;s method follows the tangent at the start of the step <a class="explain-back" href="#s-3-euler-s-method">Look again: Euler&rsquo;s method</a></li>
+        <li>says why the tangent leaves the curve: the gradient changes during the step <a class="explain-back" href="#s-3-euler-s-method">Look again: Euler&rsquo;s method</a></li>
+        <li>averages the gradients at the start and at the predicted end of the step <a class="explain-back" href="#s-4-the-improved-euler-method">Look again: The improved Euler method</a></li>
+        <li>compares both estimates with the true value, using numbers <a class="explain-back" href="#s-4-the-improved-euler-method">Look again: The improved Euler method</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

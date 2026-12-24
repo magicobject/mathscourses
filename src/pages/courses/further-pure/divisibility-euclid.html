@@ -1373,6 +1373,28 @@
   </div>
 </section>
 
+<section class="explain-idea" id="explain-the-idea" data-explain="divisibility-euclid">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why Euclid&rsquo;s algorithm gives the highest common factor of two numbers, and how running it backwards writes the HCF as a combination of them. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Take 248 and 93. The first line is {m:248=2*93+62}. Any number that divides 248 and 93 also divides {m:62=248-2*93}. Any number that divides 93 and 62 also divides {m:248=2*93+62}. So the two pairs have the same common divisors, and the same HCF. {term:euclids-algorithm|Euclid&rsquo;s algorithm} repeats this: {m:93=1*62+31}, then {m:62=2*31+0}. The remainders shrink, so it must stop. As 31 divides 62, the HCF is 31.</p>
+      <p>Backwards, each remainder is a combination of the two numbers before it: {m:31=93-62=93-(248-2*93)=3*93-248}. This is {term:bezouts-identity|Bezout&rsquo;s identity}. Check: {m:279-248=31}.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says why the HCF stays the same when you replace the bigger number by the remainder <a class="explain-back" href="#s-2-the-euclidean-algorithm">Look again: The Euclidean algorithm</a></li>
+        <li>says why the algorithm stops, and that the last non-zero remainder is the HCF <a class="explain-back" href="#s-2-the-euclidean-algorithm">Look again: The Euclidean algorithm</a></li>
+        <li>uses the fact that a common divisor of two numbers divides any whole-number combination of them <a class="explain-back" href="#s-1-divisibility-and-the-division-algorith">Look again: Divisibility and the division algorithm</a></li>
+        <li>works back through the lines to write the HCF as a combination of the two numbers, and checks it <a class="explain-back" href="#s-3-bezout-s-identity">Look again: Bezout&rsquo;s identity</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

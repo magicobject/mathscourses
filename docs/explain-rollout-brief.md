@@ -30,3 +30,9 @@ Insert one `<section class="explain-idea" id="explain-the-idea" data-explain="<t
 - Exact-value style: leave answers as the page does (surds, fractions, multiples of pi), and give a full justification where a method has a condition (for example, why the denominator is not zero, or why a root lies in an interval).
 - No `just`, `simply`, `easy`, `easily`, `obviously` or `clearly` anywhere in the box (a unit test fails on them).
 - Models should be 60 to 100 words; keep them shorter than the lesson. Three or four checklist points.
+
+## Differences for the Further Pure book
+- Pages are in `src/pages/courses/further-pure/<topic-id>.html`; the book builds with `scripts/build-further.mjs` (same `addHeadingIds` and `expandInline`). Glossary ids come from `src/book/further/glossary.mjs` (and the shared ones in `src/book/glossary.mjs`); the build fails on an unknown `{term:...}`.
+- Everything in the A-level section above applies. The student is doing A-level Further Maths. Write matrices, complex numbers, vectors and series the way that page's own worked examples do (look at them first), including the page's choice of `i` / `j`, `arg`, `mod` and matrix notation.
+- Give the reasoning, not only the recipe: why the method works, and the condition it needs (for example det not 0 for an inverse, convergence for a series, what makes a set a group). On the proof-style topics (induction, groups, divisibility, method of differences, series solutions) ask for the idea of the proof in a few lines.
+- Never use a times sign between letters or brackets (write `ab`, `(x+1)(x-2)`); where the page itself uses `*` in a calculation with a number, match the page.
