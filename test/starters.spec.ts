@@ -200,7 +200,17 @@ test('a starter diagram is a labelled image under the question, and a photo load
   await expect(page.locator('.st-task figure figcaption')).toContainText('CC BY-SA');
 });
 
-for (const path of ['/starters/', '/starters/1.html', '/starters/2.html', '/starters/5.html', '/starters/7.html', `/starters/${COUNT}.html`, `${WALTZ_PAGE}?waltz=7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7`]) {
+test('"Push it!" is an extra after the task, with its answer folded away until it is opened', async ({ page }) => {
+  await page.goto('/starters/197.html');
+  const push = page.locator('.st-push');
+  await expect(push.getByRole('heading', { level: 2 })).toHaveText('Push it!');
+  await expect(push.locator('.st-push-badge')).toHaveText('Extra');
+  await expect(push.locator('.st-answer p')).toBeHidden();
+  await push.getByText('Show the answer').click();
+  await expect(push.locator('.st-answer p')).toBeVisible();
+});
+
+for (const path of ['/starters/', '/starters/1.html', '/starters/2.html', '/starters/5.html', '/starters/7.html', '/starters/197.html', `/starters/${COUNT}.html`, `${WALTZ_PAGE}?waltz=7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7`]) {
   test(`${path} has no axe violations, light and dark, at 320px and with the answer and notes open`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     for (const scheme of ['light', 'dark'] as const) {

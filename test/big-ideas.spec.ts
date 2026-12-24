@@ -124,6 +124,26 @@ test.describe('Polish (Stage 5)', () => {
   }
 });
 
+test.describe('Push it!', () => {
+  for (const id of ['pythagoras-picture', 'hex-colours', 'triangle-consequences', 'root-two', 'two-dice']) {
+    test(`/big-ideas/${id}.html: the optional extra fits 320px and has no axe violations with its folds open, in light and dark`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      for (const scheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme: scheme });
+        await page.goto(`/big-ideas/${id}.html`);
+        const push = page.locator('[data-push]');
+        await expect(push.getByRole('heading', { level: 2, name: 'Push it!' })).toBeVisible();
+        await expect(push.locator('.push-badge')).toHaveText('Extra');
+        for (const summary of await push.locator('summary').all()) await summary.click();
+        await expect(push.locator('details:not([open])')).toHaveCount(0);
+        const results = await new AxeBuilder({ page }).include('[data-push]').withTags(TAGS).analyze();
+        expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`), scheme).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+      }
+    });
+  }
+});
+
 test.describe('the Big idea line on course topics', () => {
   const topics = [...new Set(BIG_IDEAS_DATA.flatMap((candidate) => candidate.courseTopics ?? []))];
   test('the page list is available to the tests', () => {

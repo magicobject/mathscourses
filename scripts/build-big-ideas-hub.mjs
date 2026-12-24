@@ -1,6 +1,7 @@
 // Fills the two tokens of the Big Ideas hub (src/pages/big-ideas/index.html) from the one list of pages
 // (src/pages/big-ideas/pages.mjs): {big-ideas-map} (the six big ideas, each with its pages or "coming soon") and
 // {big-ideas-by-age} (the pages grouped for a parent choosing by age). A new page is therefore one entry in the list.
+import { markPushSection } from './book-build-lib.mjs';
 import { AGE_BANDS, BIG_IDEAS, BIG_IDEAS_PAGES } from '../src/pages/big-ideas/pages.mjs';
 
 const TOKENS = ['{big-ideas-map}', '{big-ideas-by-age}'];
@@ -67,13 +68,16 @@ export function renderKeepExploring(pageId, pages = BIG_IDEAS_PAGES) {
   return `<h3>Keep exploring</h3>\n    <ul>\n      ${items.join('\n      ')}\n    </ul>`;
 }
 
-/** The source of a strand page with its tokens filled: the hub's map and age list, or a page's "Keep exploring" block. */
+/**
+ * The source of a strand page with its tokens filled: the hub's map and age list, or a page's "Keep exploring" block.
+ * A page's optional "Push it!" section is marked as in the course books.
+ */
 export function fillBigIdeasHub(content, slug = 'big-ideas/index') {
   if (slug === 'big-ideas/what-do-you-like') return content; // filled after the courses are built (build-big-ideas-doors.mjs)
   if (slug !== 'big-ideas/index') {
     const filled = content.replace('{big-ideas-next}', () => renderKeepExploring(slug.replace(/^big-ideas\//, '')));
     if (filled.includes('{big-ideas-next}')) throw new Error(`Big Ideas ${slug}: {big-ideas-next} was not filled`);
-    return filled;
+    return markPushSection(filled, `Big Ideas ${slug}`);
   }
   const filled = content.replace('{big-ideas-map}', () => renderIdeaMap()).replace('{big-ideas-by-age}', () => renderByAge());
   for (const token of TOKENS) if (filled.includes(token)) throw new Error(`Big Ideas hub: ${token} was not filled`);

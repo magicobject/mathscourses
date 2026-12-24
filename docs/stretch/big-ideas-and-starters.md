@@ -1,6 +1,13 @@
 # Big Ideas and lesson starters: where to push further
 
-Read [README.md](README.md) first for the tags, the entry format and the rules. Nothing here is built.
+Read [README.md](README.md) first for the tags, the entry format and the rules.
+
+Status (23 Dec 2026): built as the "Push it!" sections on the 34 Big Ideas pages below and on 19 lesson starters. Where a page and this list differ, the page is right. Not built:
+
+- Ideas a page of the strand already covers: `fifteen-game` item 2 (on `magic-square`), `hilbert-hotel` item 2 (on `bigger-infinities`), `sieve-of-eratosthenes` item 2 (on `hundred-lockers`) and `triangle-angles` item 2 (on `euclid-axioms`).
+- The answers for "Where next?".
+- The new starters, which each need a true story with checked sources. Two of their ideas are used on Big Ideas pages instead: "When 31 equals 25" on `three-ways-one-number` and "Three dice with no best die" on `two-dice`.
+- The 14 Big Ideas pages added since this list was written, which it has no ideas for.
 
 ## Summary
 

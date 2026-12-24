@@ -87,3 +87,7 @@ The notes for readers say "adult" and "pupil" (not "grown-up" and "child"). The 
 
 ## Eight more pages (23 Dec 2026, owner's go-ahead)
 Tiling shapes (proof), the race to 21 (pattern), colouring maps (proof), the hundred lockers (pattern), the number trap (pattern), dividing by zero (generalisation), halve or treble, the open Collatz question (infinity), and sizes of infinity (infinity). Most have a question that runs the idea backwards. The strand now has 48 pages.
+
+## "Push it!" (23 Dec 2026)
+
+A page may end with an optional section headed "Push it!", after "Keep exploring": one to three questions with a twist, each a short story or challenge with two closed folds, "Give me a clue" and "Check my answer". Write it in the page's source as a `<section class="ckw">` holding a `<div class="wrap narrow">` that opens with `<h2>Push it!</h2>`; the build adds the "Extra" badge and the note, as in the course books. `test-unit/big-ideas-push.test.mjs` checks the shape and works out the longer answers again. The ideas are in [stretch/big-ideas-and-starters.md](stretch/big-ideas-and-starters.md).

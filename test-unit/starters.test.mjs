@@ -114,3 +114,90 @@ test('with a class chosen, today\'s starter stays within the 365 calendar starte
   assert.equal(todaysNumberFor(new Date(2026, 11, 31), levels, 'gcse'), 365);
   assert.equal(todaysNumberFor(new Date(2026, 5, 1), levels, ''), 152);
 });
+
+// ---------- "Push it!": the optional extra for anyone who finishes (the `push` field, docs/starters.md) ----------
+
+const pushed = starters.filter((starter) => starter.push);
+const pageOf = (starter) => readFileSync(new URL(`../public/starters/${starter.number}.html`, import.meta.url), 'utf8');
+
+test('the starters named in the stretch list have a "Push it!"', () => {
+  assert.equal(pushed.length, 19);
+});
+
+for (const starter of pushed) {
+  test(`starter ${starter.number} (${starter.slug}): "Push it!" is marked as optional and its answer is folded away`, () => {
+    const html = pageOf(starter);
+    const section = html.split('<section class="st-panel st-push" aria-labelledby="st-push-h">')[1]?.split('</section>')[0];
+    assert.ok(section, 'the page has the section');
+    assert.ok(html.indexOf('st-push-h') > html.indexOf('st-task-h'), 'it comes after the main task');
+    assert.match(section, /<h2 id="st-push-h">Push it!<\/h2>/);
+    assert.match(section, /<span class="st-push-badge">Extra<\/span> [^<]*optional\./);
+    assert.match(section, /<details class="st-answer">\s*<summary>Show the answer<\/summary>/);
+    const words = `${starter.push.prompt} ${starter.push.answer}`;
+    assert.doesNotMatch(words, /!|\b(just|simply|easy|easily|obviously|clearly)\b/i);
+  });
+}
+
+test('a starter without a push has no such section, and the validator checks the text of one that has', () => {
+  const plainStarter = starters.find((starter) => !starter.push);
+  assert.doesNotMatch(pageOf(plainStarter), /st-push/);
+  assert.doesNotThrow(() => checkStarter({ ...plainStarter, push: { prompt: 'Turn it round.', answer: '7' } }, 'test'));
+  assert.throws(() => checkStarter({ ...plainStarter, push: { prompt: 'Turn it round.' } }, 'test'), /push\.answer/);
+  assert.throws(() => checkStarter({ ...plainStarter, push: { prompt: '<a href="/x">x</a>', answer: '7' } }, 'test'), /not allowed/);
+});
+
+// The "Push it!" answers that need a search, worked out again here.
+
+const wholeNumbers = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const answerSays = (slug, text) => assert.ok(starters.find((starter) => starter.slug === slug)?.push?.answer.includes(text), `${slug} says "${text}"`);
+
+test('darts: the scores from 2 to 170 that three darts cannot finish', () => {
+  const singles = wholeNumbers(1, 20);
+  const doubles = [...singles.map((n) => 2 * n), 50];
+  const anyDart = [0, 25, ...singles, ...doubles, ...singles.map((n) => 3 * n)];
+  const finishes = new Set(anyDart.flatMap((first) => anyDart.flatMap((second) => doubles.map((last) => first + second + last))));
+  assert.deepEqual(wholeNumbers(2, 170).filter((score) => !finishes.has(score)), [159, 162, 163, 165, 166, 168, 169]);
+  answerSays('darts-board-and-the-170-finish', '168, 166, 165, 163, 162 and 159');
+});
+
+test('Collatz: the starting numbers that take 5, 6 and 7 steps', () => {
+  const stepsToOne = (start) => {
+    let steps = 0;
+    for (let n = start; n !== 1; n = n % 2 ? 3 * n + 1 : n / 2) steps++;
+    return steps;
+  };
+  assert.deepEqual([5, 6, 7].map((steps) => wholeNumbers(1, 2 ** 7).filter((n) => stepsToOne(n) === steps)), [[5, 32], [10, 64], [3, 20, 21, 128]]);
+  answerSays('collatz-3n-plus-1', '7 steps: 3, 20, 21 and 128');
+});
+
+test('the bouncing ball: every table with sides up to 10 that gives 3 bounces', () => {
+  const bounces = (width, height) => {
+    let [x, y, stepX, stepY, count] = [0, 0, 1, 1, 0];
+    for (;;) {
+      x += stepX;
+      y += stepY;
+      const atSide = x === 0 || x === width;
+      const atEnd = y === 0 || y === height;
+      if (atSide && atEnd) return count;
+      if (atSide) stepX = -stepX;
+      if (atEnd) stepY = -stepY;
+      if (atSide || atEnd) count++;
+    }
+  };
+  const tables = wholeNumbers(1, 10).flatMap((a) => wholeNumbers(a, 10).filter((b) => bounces(a, b) === 3).map((b) => `${a} by ${b}`));
+  assert.deepEqual(tables, ['1 by 4', '2 by 3', '2 by 8', '4 by 6', '6 by 9']);
+  answerSays('celtic-knot-bouncing-ball', '1 by 4, 2 by 3, 2 by 8 and 6 by 9');
+});
+
+test('counting out: the circles that leave person 7', () => {
+  const lastLeft = (size) => {
+    const circle = wholeNumbers(1, size);
+    while (circle.length > 1) {
+      circle.push(circle.shift());
+      circle.shift();
+    }
+    return circle[0];
+  };
+  assert.deepEqual(wholeNumbers(1, 50).filter((size) => lastLeft(size) === 7), [7, 11, 19, 35]);
+  answerSays('josephus-counting-out', '7, 11, 19 and 35');
+});
