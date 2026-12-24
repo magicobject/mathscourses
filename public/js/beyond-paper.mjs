@@ -249,6 +249,7 @@ function startPaper(main) {
       const words = 'This paper was cleared in another tab.';
       summary.replaceChildren(el('p', { text: words }));
       resetTimerWords();
+      elsewhereNote.textContent = words; // for those who see the page: by the timer, near the top
       say(words);
     }
     keepFocus(focused);
@@ -256,7 +257,8 @@ function startPaper(main) {
   /** What another tab did may have moved, hidden or disabled the control that had the focus: do not let it drop silently. */
   function keepFocus(focused) {
     if (!focused || focused === document.body || !main.contains(focused) && focused.isConnected) return;
-    if (focused.isConnected && !focused.disabled && focused.getClientRects().length) {
+    const isEmptiedSummary = focused === summary && !summary.childElementCount; // still there, with nothing in it
+    if (focused.isConnected && !focused.disabled && focused.getClientRects().length && !isEmptiedSummary) {
       if (document.activeElement !== focused) focused.focus({ preventScroll: true });
     } else {
       // The summary, unless it has nothing to say (an unchecked paper): then the count of answers in the bar.
@@ -273,6 +275,8 @@ function startPaper(main) {
   }
   /** Apply one thing the student has done to the attempt as it is saved now, never writing back what this tab was showing. */
   function commit(change) {
+    elsewhereNote.textContent = ''; // the student has moved on from what another tab did
+    announcer.textContent = '';
     sync();
     change(attempt);
     try {
@@ -320,7 +324,8 @@ function startPaper(main) {
   // For what another tab did. On the page from the start and never hidden, unlike the timer box and the bar.
   const announcer = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
   main.append(announcer);
-  timerBox?.append(startHome, timerStatus);
+  const elsewhereNote = el('p', { class: 'paper-elsewhere' }); // not live: the announcer says it
+  timerBox?.append(startHome, timerStatus, elsewhereNote);
   timerBox?.after(strip, bar);
   // The page's scroll padding is the bar's height, so a focused answer or a linked question never stops underneath it.
   const root = document.documentElement;

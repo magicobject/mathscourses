@@ -794,6 +794,13 @@ test.describe('an exam-conditions paper open in two tabs', () => {
     await clearIn(otherTab, 'Try the paper again');
     await expect(page.locator('.paper-summary')).toBeFocused();
     await expect(page.getByRole('status').filter({ hasText: 'This paper was cleared in another tab.' })).toBeVisible();
+    // and it is written where it can be seen, by the timer, until the student does something
+    const note = page.locator('[data-paper-timer] .paper-elsewhere');
+    await expect(note).toHaveText('This paper was cleared in another tab.');
+    expect((await note.boundingBox())?.width).toBeGreaterThan(100); // not the 1px box that only a screen reader reads
+    await radio(page, 0, 0).check();
+    await expect(note).toBeEmpty();
+    await expect(page.locator('main > [role="status"].sr-only')).toBeEmpty();
   });
 
   test(`${OPEN}: when another tab's clock runs out and takes "Carry on" away, the focus goes to the count of answers, not an empty box`, async ({ page, context }) => {
@@ -817,6 +824,18 @@ test.describe('an exam-conditions paper open in two tabs', () => {
     await radio(page, 0, 0).check();
     await press(page, 'Check my paper');
     await page.locator('.paper-summary a').first().focus();
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN);
+    await radio(otherTab, 1, 0).check();
+    await expect(page.locator('.paper-summary')).toBeEmpty();
+    await expect(page.locator('.paper-bar-words')).toBeFocused();
+  });
+
+  test(`${OPEN}: when another tab empties the blank-questions warning, the focus does not stay on the empty box`, async ({ page, context }) => {
+    await page.goto(OPEN);
+    await radio(page, 0, 0).check();
+    await press(page, 'Check my paper');
+    await expect(page.locator('.paper-summary')).toBeFocused();
     const otherTab = await context.newPage();
     await otherTab.goto(OPEN);
     await radio(otherTab, 1, 0).check();
