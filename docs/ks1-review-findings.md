@@ -23,7 +23,7 @@ Words added to the list (owner to confirm): **hear** (the Listen button), **clea
 - **The Count in 1s / 2s / 5s buttons sit below the grid, Count forwards sits above it**, so one instruction spans the whole screen.
 - **The balance tool has two columns of identical "Add one" and "Take one" buttons.** Only the column says which side. Pages say "under Left side" / "under Right side".
 - **The "duck" in clues is not on the screen**, so "Tell the duck" means nothing to a child who has not met it. Idea: show the duck on the clue.
-- **Clips already stale on `main`:** about 2,300 recordings in `public/audio/book/` match no sentence on the site (found 21 Dec 2026 while pruning). Not touched here; worth a separate clean-up.
+- **Clips already stale on `main`:** cleared on 24 Dec 2026 (3,256 recordings whose sentence was on no page).
 
 ## Fixed after the review (23 Dec 2026)
 - **"Make 17" and "Make 18"** can now be got wrong. Each part has its own Add one and Take one buttons, the parts start short of the number, and a wrong pair says "Those make 15, not 18."
