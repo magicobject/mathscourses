@@ -178,18 +178,24 @@ number('Make zeros in column 1', det3([[3, 2, 1], [6, 5, 3], [9, 4, 8]]), { 7: d
 list('dmat(1, x, x^2; 1, 2, 4; 1, 3, 9)', integerRootsOf((x) => det3([[1, x, x * x], [1, 2, 4], [1, 3, 9]])), { '-2, -3': [-2, -3] });
 number('to find {m:dmat(1, 1, 1; 1, 3, 7; 1, 9, 49)}', det3([[1, 1, 1], [1, 3, 7], [1, 9, 49]]), { '-48': (1 - 3) * (1 - 7) * (3 - 7), 12: (3 - 1) * (7 - 1) });
 number('find {m:k}', () => { const ratio = (x) => det3([[x, 4, 1], [x * x, 16, 1], [x ** 3, 64, 1]]) / (x * (x - 1) * (x - 4)); assert.ok(close(ratio(2), ratio(3)) && close(ratio(2), ratio(7)), 'the ratio is a constant'); return ratio(2); }, { 12: 16 - 4, 4: 4 });
-formula('dmat(1, 1, 1; a, b, c; b+c, c+a, a+b)', withLetters((v) => [[1, 1, 1], [v.a, v.b, v.c], [v.b + v.c, v.c + v.a, v.a + v.b]]), { 'a+b+c': (v) => v.a + v.b + v.c });
+number('Two of them are {m:2} and {m:3}. Find the third', (() => { const zeros = integerRootsOf((x) => det3([[1, 1, 1], [x, 2, 3], [x ** 3, 8, 27]])); assert.deepEqual(zeros, [-5, 2, 3]); return zeros[0]; })(), { 5: 2 + 3 });
 number('Find {m:dmat(1, 1, 1; 2, 3, 5; 4, 9, 25)}', det3([[1, 1, 1], [2, 3, 5], [4, 9, 25]]), { '-6': (2 - 3) * (2 - 5) * (3 - 5), 3: (3 - 2) * (5 - 2) });
 // lesson 5
 formula('dmat(x, 5, 5; 5, x, 5; 5, 5, x)', withLetters((v) => [[v.x, 5, 5], [5, v.x, 5], [5, 5, v.x]]), { '(x+5)(x-5)^2': (v) => (v.x + 5) * (v.x - 5) ** 2, '(x+10)(x-5)': (v) => (v.x + 10) * (v.x - 5) });
 list('Solve {m:dmat(5-x, 2, 2', integerRootsOf((x) => det3([[5 - x, 2, 2], [2, 5 - x, 2], [2, 2, 5 - x]])), { '2, -4': [2, -4] });
-list('dmat(x, 7, 7; 7, x, 7; 7, 7, x)} zero', integerRootsOf((x) => det3([[x, 7, 7], [7, x, 7], [7, 7, x]])), { '7, 14': [7, 14] });
+list('dmat(x, 1, 6; 1, x, 6; 1, 6, x)} zero', integerRootsOf((x) => det3([[x, 1, 6], [1, x, 6], [1, 6, x]])), { '1, 6, 7': [1, 6, 7] });
 formula('dmat(a+3, a, a', withLetters((v) => [[v.a + 3, v.a, v.a], [v.a, v.a + 3, v.a], [v.a, v.a, v.a + 3]]), { '9(a+1)': (v) => 9 * (v.a + 1) });
 number('Find {m:dmat(2, 5, 9; 4, 25, 81; 1, 1, 1)}', det3([[2, 5, 9], [4, 25, 81], [1, 1, 1]]), { '-84': -(5 - 2) * (9 - 2) * (9 - 5) });
 // flip it
 list('dmat(1, 1, 1; 1, 5, k; 1, 25, k^2)', integerRootsOf((k) => det3([[1, 1, 1], [1, 5, k], [1, 25, k * k]])), { '1, 25': [1, 25] });
 number('Find {m:k} so that {m:dmat(2, 4, 6; 1, 3, 5; 7, 9, k)=0}', quadraticRoot((k) => det3([[2, 4, 6], [1, 3, 5], [7, 9, k]])), { 9: 9 });
-list('dmat(x, 4, 4; 4, x, 4; 4, 4, x)=(x+8)(x-4)^2}', integerRootsOf((x) => det3([[x, 4, 4], [4, x, 4], [4, 4, x]])), { '4, 8': [4, 8] });
+number('Find {m:b}. Type only the number', (() => {
+  const fits = (b, c) => [-4, 0, 1, 2, 5].every((x) => det3([[x + c, b, b], [b, x + c, b], [b, b, x + c]]) === (x + 9) * (x - 3) ** 2);
+  const pairs = [];
+  for (let b = -20; b <= 20; b += 1) for (let c = -20; c <= 20; c += 1) if (fits(b, c)) pairs.push([b, c]);
+  assert.deepEqual(pairs, [[4, 1]], 'one pair of numbers fits');
+  return pairs[0][0];
+})(), { 1: 9 - 2 * 4, 2: (9 - 3) / 3 });
 number('its value is {m:-18} when {m:x=0}', -18 / ((0 - 1) * (0 - 2) * (0 - 3)), { '-3': -18 / ((1 - 0) * (2 - 0) * (3 - 0)), 108: 18 * 6 });
 list('make the determinant equal to 6', integerRootsOf((c) => det3([[1, 1, 1], [1, 2, c], [1, 4, c * c]]) - 6), { '7, 8': [7, 8] });
 // mixed review
@@ -197,7 +203,7 @@ number('Find {m:dmat(2, 1, 3; 0, 4, 1; 0, 0, 5)}', det3([[2, 1, 3], [0, 4, 1], [
 number('after rows 1 and 2 are swapped', -det3([[3, 1, 2], [1, 0, 4], [2, 5, 1]]), { '-43': det3([[3, 1, 2], [1, 0, 4], [2, 5, 1]]) });
 number('What is the determinant of {m:3A}', det3(scaleAll(diagonalMatrix(3, 1, 1), 3)), { 9: 3 * 3 });
 formula('dmat(x+1, 2, 2; 2, x+1, 2; 2, 2, x+1)', withLetters((v) => [[v.x + 1, 2, 2], [2, v.x + 1, 2], [2, 2, v.x + 1]]), { '(x+4)(x-2)^2': (v) => (v.x + 4) * (v.x - 2) ** 2 });
-list('dmat(1, x, x^2; 1, 6, 36; 1, 7, 49)', integerRootsOf((x) => det3([[1, x, x * x], [1, 6, 36], [1, 7, 49]])), { '-6, -7': [-6, -7] });
+list('dmat(x, x^2, x^3; 1, 6, 36; 1, 7, 49)', integerRootsOf((x) => det3([[x, x * x, x ** 3], [1, 6, 36], [1, 7, 49]])), { '6, 7': [6, 7] });
 number('Find {m:dmat(1, 1, 1; 2, 3, 6; 4, 9, 36)}', det3([[1, 1, 1], [2, 3, 6], [4, 9, 36]]), { '-12': (2 - 3) * (2 - 6) * (3 - 6) });
 number('Find {m:dmat(1, 1, 1; 1, 2, 3; 1, 8, 27)}', det3([[1, 1, 1], [1, 2, 3], [1, 8, 27]]), { 2: (2 - 1) * (3 - 1) * (3 - 2) });
 number('Use {m:dmat(a, b, c; b, c, a; c, a, b)', det3([[2, 1, 0], [1, 0, 2], [0, 2, 1]]), { 9: (2 + 1 + 0) * ((2 * 2 + 1 * 1 + 0 * 0) - (2 * 1 + 1 * 0 + 0 * 2)) });
@@ -206,11 +212,11 @@ formula('dmat(a, a, a; 1, 2, 3; 4, 5, 7)', withLetters((v) => [[v.a, v.a, v.a], 
 formula('Find the new entry in row 2, column 3', (v) => addMultiple(M_EXAM(v), 1, 0, -2)[1][2], { 'k-2': (v) => v.k - 2 });
 formula('Hence find {m:det M} in terms of {m:k}', withLetters(M_EXAM), { '3-k': (v) => -1 - (v.k - 4) });
 number('Find the value of {m:k} for which {m:M} is singular', quadraticRoot((k) => det3(M_EXAM({ k }))), { 4: quadraticRoot((k) => addMultiple(M_EXAM({ k }), 1, 0, -2)[1][2]) });
-const POWERS = (v) => [[v.a, v.b, v.c], [v.a ** 2, v.b ** 2, v.c ** 2], [v.a ** 3, v.b ** 3, v.c ** 3]];
+const POWERS = (v) => [1, 2, 3].map((power) => [v.a ** power, (2 * v.b) ** power, (3 * v.c) ** power]);
 const BASIC = (v) => [[1, 1, 1], [v.a, v.b, v.c], [v.a ** 2, v.b ** 2, v.c ** 2]];
-formula('so that {m:D=p*dmat(1, 1, 1; a, b, c; a^2, b^2, c^2)}', (v) => det3(POWERS(v)) / det3(BASIC(v)), { 'a+b+c': (v) => v.a + v.b + v.c });
-formula('Fully factorise {m:D}. Type it like TYPED', withLetters(POWERS), { '(b-a)(c-a)(c-b)': (v) => (v.b - v.a) * (v.c - v.a) * (v.c - v.b), 'abc(a-b)(a-c)(b-c)': (v) => v.a * v.b * v.c * (v.a - v.b) * (v.a - v.c) * (v.b - v.c) });
-number('Find {m:D} when {m:a=1}, {m:b=2} and {m:c=4}', det3(POWERS({ a: 1, b: 2, c: 4 })), { 6: (2 - 1) * (4 - 1) * (4 - 2) });
+formula('so that {m:D=p*dmat(1, 1, 1; a, 2b, 3c; a^2, 4b^2, 9c^2)}', (v) => det3(POWERS(v)) / det3(BASIC({ a: v.a, b: 2 * v.b, c: 3 * v.c })), { 'a+2b+3c': (v) => v.a + 2 * v.b + 3 * v.c, abc: (v) => v.a * v.b * v.c });
+formula('Fully factorise {m:D}. Type it like TYPED', withLetters(POWERS), { '(2b-a)(3c-a)(3c-2b)': (v) => (2 * v.b - v.a) * (3 * v.c - v.a) * (3 * v.c - 2 * v.b), '6abc(b-a)(c-a)(c-b)': (v) => 6 * v.a * v.b * v.c * (v.b - v.a) * (v.c - v.a) * (v.c - v.b) });
+number('Find {m:D} when {m:a=1}, {m:b=2} and {m:c=1}', det3(POWERS({ a: 1, b: 2, c: 1 })), { '-6': (4 - 1) * (3 - 1) * (3 - 4), 72: 12 * 3 * 2 * 1 });
 const SYMMETRIC_SIX = (v) => [[v.x, 6, 6], [6, v.x, 6], [6, 6, v.x]];
 formula('Find {m:p}. Type it like TYPED', (v) => SYMMETRIC_SIX(v).reduce((total, row) => total + row[0], 0), { 'x+6': (v) => v.x + 6 });
 formula('Hence fully factorise {m:D}. Type it like TYPED', withLetters(SYMMETRIC_SIX), { '(x+12)(x+6)^2': (v) => (v.x + 12) * (v.x + 6) ** 2 });
@@ -255,9 +261,9 @@ mc('is to have zeros made below the 1 in column 1', (() => {
 })());
 mc('Why is {m:(a-b)} a factor', [null, null, null]);
 mc('What else is there?', (() => {
-  const full = (v) => det3([[1, v.a, v.a ** 2], [1, v.b, v.b ** 2], [1, v.c, v.c ** 2]]);
+  const full = (v) => det3([0, 2, 3].map((power) => [v.a ** power, v.b ** power, v.c ** power]));
   const three = (v) => (v.a - v.b) * (v.b - v.c) * (v.c - v.a);
-  return [LETTER_SETS.every((v) => close(full(v) / three(v), full(LETTER_SETS[0]) / three(LETTER_SETS[0]))), LETTER_SETS.every((v) => close(full(v) / three(v), v.a + v.b + v.c)), LETTER_SETS.every((v) => close(full(v) / three(v), v.a * v.b * v.c))];
+  return [LETTER_SETS.every((v) => close(full(v) / three(v), v.a * v.b + v.b * v.c + v.c * v.a)), LETTER_SETS.every((v) => close(full(v) / three(v), full(LETTER_SETS[0]) / three(LETTER_SETS[0]))), LETTER_SETS.every((v) => close(full(v) / three(v), v.a + v.b + v.c))];
 })());
 mc('What is the best first step?', [null, null, null]);
 mc('What is {m:dmat(x+2, 2, 2; 2, x+2, 2; 2, 2, x+2)}?', (() => {
@@ -433,8 +439,8 @@ test('the claims in the proof questions are true: tested with numbers', () => {
 test('every exam-style show-that part is true', () => {
   // Q1(d): doubling row 2 doubles the determinant, det N = 2(k-5), which is zero at k = 5
   for (const v of LETTER_SETS) assert.ok(close(det3(scaleRow(M_EXAM(v), 1, 2)), 2 * v.k - 10));
-  // Q2(d): for a, b, c = n-1, n, n+1 the determinant is 2n(n-1)(n+1)
-  for (const n of [-3, 2, 5, 10.5]) assert.ok(close(det3(POWERS({ a: n - 1, b: n, c: n + 1 })), 2 * n * (n - 1) * (n + 1)));
+  // Q2(d): for a, 2b, 3c = n-1, n, n+1 the determinant is 2n(n-1)(n+1)
+  for (const n of [-3, 2, 5, 10.5]) assert.ok(close(det3(POWERS({ a: n - 1, b: n / 2, c: (n + 1) / 3 })), 2 * n * (n - 1) * (n + 1)));
   // Q3(d): for x > 6 each factor is positive
   for (const x of [6.01, 7, 10, 100]) assert.ok(det3(SYMMETRIC_SIX({ x })) > 0 && x + 12 > 18 && (x - 6) > 0);
   // Q4(d): D is zero exactly when two of a, b, c are equal, and its value is -2(b-a)(c-a)(c-b)
@@ -449,6 +455,8 @@ test('every worked example and result stated in a lesson is true', () => {
   // lesson 4: the three-factor Vandermonde-type results
   for (const v of LETTER_SETS) {
     assert.ok(close(det3([[1, v.a, v.a ** 2], [1, v.b, v.b ** 2], [1, v.c, v.c ** 2]]), (v.a - v.b) * (v.b - v.c) * (v.c - v.a)));
+    assert.ok(close(det3(BASIC(v)), (v.b - v.a) * (v.c - v.a) * (v.c - v.b)));
+    assert.ok(close(det3([[1, v.a, v.a ** 2], [1, v.b, v.b ** 2], [1, v.c, v.c ** 2]]), v.b * v.c ** 2 - v.b ** 2 * v.c - v.a * v.c ** 2 + v.a * v.b ** 2 + v.a ** 2 * v.c - v.a ** 2 * v.b), 'the six terms in full');
     assert.ok(close(det3([[1, 1, 1], [v.a, v.b, v.c], [v.a ** 3, v.b ** 3, v.c ** 3]]), (v.b - v.a) * (v.c - v.a) * (v.c - v.b) * (v.a + v.b + v.c)));
     assert.ok(close(det3([[1, 1, 1], [v.a, v.b, v.c], [v.b * v.c, v.c * v.a, v.a * v.b]]), (v.a - v.b) * (v.b - v.c) * (v.c - v.a)));
     assert.ok(close(det3([[1, v.a, v.b + v.c], [1, v.b, v.c + v.a], [1, v.c, v.a + v.b]]), 0));
@@ -468,6 +476,7 @@ test('every worked example and result stated in a lesson is true', () => {
   // lesson 3: the worked numbers
   assert.equal(det3([[2, 0, 1], [3, 5, 0], [1, 4, 6]]), 67);
   assert.equal(det3([[1, 2, 3], [4, 5, 6], [7, 8, 10]]), -3);
+  assert.equal(det3([[2, 5, 7], [0, 3, 4], [0, 0, 6]]), 36);
   assert.equal(det3([[4, 1, 7], [5, 1, 9], [6, 1, 8]]), 3);
   assert.equal(det3([[2, 1, 3], [4, 5, 2], [6, 4, 9]]), 8);
   assert.equal(det3([[2, 1, 4], [3, 2, 5], [5, 3, 9]]), 0);
@@ -484,6 +493,10 @@ test('every worked example and result stated in a lesson is true', () => {
   assert.equal(det3([[2, 4, 6], [3, 9, 3], [1, 5, 7]]), 60);
   assert.equal(det3([[2, 4, 6], [4, 2, 8], [6, 10, 2]]), 176);
   assert.equal(det3([[4, 8, 12], [2, 1, 5], [3, 0, 2]]), 60);
+  // lesson 1: the column changes to M
+  assert.equal(det3([[2, 1, 3], [1, 3, 2], [4, 0, 1]]), -23);
+  assert.equal(det3([[2, -1, 3], [1, 2, 2], [4, -4, 1]]), -23);
+  assert.equal(det3([[1, 2, 3], [3, 1, 2], [0, 4, 1]]), 23);
   // lesson 1: the box area
   assert.equal(det2([[3, 1], [1, 2]]), 5);
   assert.equal(det2([[3, -2], [1, 1]]), 5);

@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
+import { FIGURES, START, ROWS } from '../src/book/further/figures/groups.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure', 'groups.html');
 const SOURCE = readFileSync(PAGE, 'utf8');
@@ -214,8 +215,8 @@ test('the typed answer of every number question equals what the question asks fo
     'There is exactly one element of order 2': () => { const found = range(1, 17).filter((a) => orderOf(a, 0, addition(18)) === 2); assert.equal(found.length, 1); return found[0]; },
     '[1 mark] State the order of {m:P}': () => matOrder(namedMatrix(SOURCE, 'P')),
     'The inverse of {m:P} is {m:P^k}': () => { const P = namedMatrix(SOURCE, 'P'); return [1, 2].filter((k) => matSame(matMul(P, matPower(P, k)), IDENTITY2))[0]; },
-    'how many elements {m:x} satisfy {m:x^2=1}': () => [1, 5, 7, 11].filter((x) => (x * x) % 12 === 1).length,
-    'How many elements of this group have order exactly 2': () => [1, 5, 7, 11].filter((x) => orderOf(x, 1, multiplication(12)) === 2).length,
+    'how many elements {m:x} satisfy {m:x^2=1}': () => [1, 9, 11, 19].filter((x) => (x * x) % 20 === 1).length,
+    'How many elements of this group have order exactly 2': () => [1, 9, 11, 19].filter((x) => orderOf(x, 1, multiplication(20)) === 2).length,
   };
   const checked = new Set();
   for (const [fragment, compute] of Object.entries(answers)) {
@@ -260,7 +261,7 @@ test('the blanks in the "Now you finish it" examples hold the right numbers', ()
   assert.deepEqual(answersOf(faded[3]), [String(0), String(orderOf(6, 0, addition(10)))]);
   assert.deepEqual(answersOf(faded[4]), ['5', '7', String(range(1, 7).filter((a) => gcd(a, 8) === 1).length)]);
   assert.deepEqual(answersOf(faded[5]), ['6', '2']); // R^3 R^3 = R^6 = R^2
-  assert.deepEqual(answersOf(faded[6]), [String(inverseOf(4, range(1, 10), multiplication(11), 1)), String((inverseOf(4, range(1, 10), multiplication(11), 1) * 9) % 11)]);
+  assert.deepEqual(answersOf(faded[6]), [String(inverseOf(6, range(1, 10), multiplication(11), 1)), String(range(1, 10).find((x) => (6 * x) % 11 === 5))]);
   assert.ok(blanksOf('Is the set of even integers a group').length >= 2);
   // R has order 4, so R^6 = R^2
   const R = [[0, -1], [1, 0]];
@@ -308,7 +309,10 @@ test('the options of the multiple-choice questions about sets, rows and orders a
   assert.match(correct('Is the group abelian?'), /^Yes/);
   // spot the mistake: closure fails in Ana's set, the numbers given are right
   assert.equal((2 * 3) % 6, 0);
-  assert.equal((3 * 3) % 9, 0);
+  assert.equal((2 * 5) % 10, 0);
+  assert.match(correct('Ana says'), /^\{m:2\*5=10=0\}/);
+  assert.ok(!isGroup(range(1, 9), multiplication(10)));
+  assert.ok(isGroup([1, 3, 7, 9], multiplication(10)));
   assert.ok(!isGroup(range(1, 8), multiplication(9)));
   assert.ok(isGroup([1, 2, 4, 5, 7, 8], multiplication(9)));
   assert.ok(isGroup([1, 5], multiplication(6)));
@@ -319,6 +323,9 @@ test('the options of the multiple-choice questions about sets, rows and orders a
   assert.ok(isGroup([1, 5, 7, 11], multiplication(12)));
   assert.ok([1, 5, 7, 11].every((a) => orderOf(a, 1, multiplication(12)) <= 2), 'every element squares to 1, so none has order 4');
   assert.deepEqual([1, 5, 7, 11].filter((a) => orderOf(a, 1, multiplication(12)) === 2), [5, 7, 11]);
+  // exam question 4: the group modulo 20 has no element of order 4, and three of order 2
+  assert.ok(isGroup([1, 9, 11, 19], multiplication(20)));
+  assert.deepEqual([1, 9, 11, 19].map((a) => orderOf(a, 1, multiplication(20))), [1, 2, 2, 2]);
   // Eve: 5 times 0 is 0, times 1 is 5
   assert.equal(5 * 0, 0);
   assert.equal(5 * 1, 5);
@@ -415,6 +422,29 @@ test('the Cayley tables in the lessons are the tables of the groups they name', 
   }
 });
 
+test('the picture of the triangle moves shows rs and sr^2 ending with the corners in the same places', () => {
+  // places are numbered 0 (highest), 1 (left), 2 (right); a symmetry sends the corner at place i to place TRIANGLE[name][i]
+  const placeNames = ['highest', 'left', 'right'];
+  const cornersAfter = (name) => {
+    const moved = {};
+    placeNames.forEach((place, i) => { moved[placeNames[TRIANGLE[name][i]]] = START[place]; });
+    return moved;
+  };
+  assert.deepEqual(ROWS[0].corners, [cornersAfter('e'), cornersAfter('s'), cornersAfter(triangleOperation('r', 's'))]);
+  assert.deepEqual(ROWS[1].corners, [cornersAfter('e'), cornersAfter('r^2'), cornersAfter('sr^2')]);
+  assert.deepEqual(ROWS[0].corners[2], ROWS[1].corners[2]);
+  const svg = FIGURES['groups-triangle-moves']();
+  const numbersDrawn = [...svg.matchAll(/<text class="svg-t big"[^>]*>(\d)<\/text>/g)].map((found) => Number(found[1]));
+  assert.deepEqual(numbersDrawn, ROWS.flatMap(({ corners }) => corners.flatMap((places) => placeNames.map((place) => places[place]))));
+  assert.ok(SOURCE.includes('{fig:groups-triangle-moves}'));
+});
+
+test('the two table entries worked out from rs = sr^2 are the entries of the table', () => {
+  assert.equal(triangleOperation('r', 'sr'), 's');
+  assert.equal(triangleOperation('r^2', 's'), 'sr');
+  assert.equal(new Set(Object.values(TRIANGLE).map(String)).size, 3 * 2, 'six arrangements of the corners');
+});
+
 test('the body of the table given in the questions is the table of the group it comes from', () => {
   const body = matsIn(find('The body of the Cayley table of a group with elements 0, 1, 2, 3').text)[0];
   const xor = range(0, 3).map((a) => range(0, 3).map((b) => a ^ b));
@@ -475,6 +505,8 @@ test('every list of powers or multiples printed on the page is the list the grou
     [powersOf(7, 0, addition(18)), 'add 18 multiples of 7'],
     [powersOf(4, 0, addition(9)), 'add 9 multiples of 4'],
     [powersOf(5, 0, addition(6)), 'add 6 multiples of 5'],
+    [powersOf(3, 0, addition(16)), 'add 16 multiples of 3'],
+    [powersOf(6, 0, addition(16)), 'add 16 multiples of 6'],
     [powersOf(3, 0, addition(9)), 'add 9 multiples of 3'],
     [powersOf(6, 0, addition(9)), 'add 9 multiples of 6'],
   ];

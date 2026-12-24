@@ -86,7 +86,7 @@ const closest = (value, other) => Math.abs(value - other) < 1e-9;
 /** A combination written as [number of a, number of b]: the first remainder of a line is a - q b, and so on. */
 const combine = (first, second, factor) => [first[0] - factor * second[0], first[1] - factor * second[1]];
 
-// ---- a small calculator for chains of numbers: + - * / and brackets only ----
+// ---- a small calculator for chains of numbers: + - * / and brackets only (a number next to a bracket multiplies it) ----
 function evaluateNumbers(text) {
   let at = 0;
   const peek = () => { while (text[at] === ' ') at += 1; return text[at]; };
@@ -97,7 +97,7 @@ function evaluateNumbers(text) {
   };
   const parseProduct = () => {
     let total = parseUnary();
-    for (let sign = peek(); sign === '*' || sign === '/'; sign = peek()) { at += 1; const next = parseUnary(); total = sign === '*' ? total * next : total / next; }
+    for (let sign = peek(); sign === '*' || sign === '/' || sign === '('; sign = peek()) { if (sign !== '(') at += 1; const next = parseUnary(); total = sign === '/' ? total / next : total * next; }
     return total;
   };
   const parseUnary = () => {
@@ -173,7 +173,7 @@ number('For how many whole numbers {m:c} from 1 to 100', () => Array.from({ leng
 const highestHcf = (first, second) => Math.max(...Array.from({ length: 400 }, (_, index) => hcf(first(index + 1), second(index + 1))));
 number('Find the largest possible value of the HCF of {m:n+3} and {m:n+7}', () => highestHcf((n) => n + 3, (n) => n + 7), { 7: () => 7, 1: () => { assert.equal(hcf(1 + 3, 1 + 7), 4); return 1; } }, L5);
 number('Simplify {m:3(4n+3)-2(6n+5)} to a number', () => { const values = [1, 2, 7, 30].map((n) => 3 * (4 * n + 3) - 2 * (6 * n + 5)); assert.equal(new Set(values).size, 1, 'the same for every n'); return values[0]; }, { 1: () => 1, 19: () => 9 + 10 }, L5);
-number('Find the largest possible value of the HCF of {m:3n+6} and {m:5n+9}', () => highestHcf((n) => 3 * n + 6, (n) => 5 * n + 9), { 1: () => 1, 27: () => 27 }, L5);
+number('Find the largest possible value of the HCF of {m:4n+6} and {m:7n+9}', () => highestHcf((n) => 4 * n + 6, (n) => 7 * n + 9), { 1: () => 1, 36: () => 4 * 9 }, L5);
 number('7 divides {m:12n}', () => { const smallest = Array.from({ length: 100 }, (_, index) => index + 1).find((n) => (12 * n) % 7 === 0); return smallest; }, { 84: () => { assert.equal((12 * 84) % 7, 0); return 84; }, 12: () => { assert.notEqual((12 * 12) % 7, 0); return 12; } }, L5);
 number('Find the smallest positive whole number {m:n} for which the HCF of {m:2n+5} and {m:4n+13} is 3', () => Array.from({ length: 100 }, (_, index) => index + 1).find((n) => hcf(2 * n + 5, 4 * n + 13) === 3), { 3: () => { assert.equal(hcf(2 * 3 + 5, 4 * 3 + 13), 1); return 3; }, 5: () => { assert.equal(hcf(15, 33), 3); return 5; } }, L5);
 number('Write {m:frac(2310, 1365)} in lowest terms', () => 1365 / hcf(2310, 1365), { 1365: () => 1365, 105: () => hcf(2310, 1365) }, L5);
@@ -203,16 +203,9 @@ number('Simplify {m:5(3n+8)-3(5n+9)} to a number', () => { const values = [1, 2,
 number('Find the smallest positive value of {m:n} for which {m:d=13}', () => Array.from({ length: 100 }, (_, index) => index + 1).find((n) => hcf(3 * n + 8, 5 * n + 9) === 13), { 13: () => { assert.equal(hcf(3 * 13 + 8, 5 * 13 + 9), 1); return 13; }, 19: () => { assert.equal(hcf(3 * 19 + 8, 5 * 19 + 9), 13); return 19; } }, EXAM);
 number('Use Euclid&rsquo;s algorithm to find {m:d}', () => hcf(231, 84), { 63: () => remainderOf(231, 84) }, EXAM);
 number('Work back through the lines to write 21 as {m:231x+84y}', () => { const first = [1, -2]; const second = combine([0, 1], first, 1); assert.equal(231 * second[0] + 84 * second[1], 21); return second[0]; }, { 1: () => 1, 3: () => combine([0, 1], [1, -2], 1)[1] }, EXAM);
-const matrixEntries = () => { assert.equal(231 / 21, 11); assert.equal(84 / 21, 4); return [-1, 3, -4, 11]; };
-number('Find its determinant', () => { const [A, B, C, D] = matrixEntries(); return A * D - B * C; }, { '-23': () => { const [A, B, C, D] = matrixEntries(); return A * D - Math.abs(B * C); }, '-1': () => matrixEntries()[0] }, EXAM);
-number('Find the entry in its first row and first column', () => {
-  const [A, B, C, D] = matrixEntries();
-  const determinant = A * D - B * C;
-  const inverse = [[D / determinant, -B / determinant], [-C / determinant, A / determinant]];
-  // the inverse must undo the matrix
-  assert.deepEqual([[A * inverse[0][0] + B * inverse[1][0], A * inverse[0][1] + B * inverse[1][1]], [C * inverse[0][0] + D * inverse[1][0], C * inverse[0][1] + D * inverse[1][1]]], [[1, 0], [0, 1]]);
-  return inverse[0][0];
-}, { '-1': () => matrixEntries()[0], '-11': () => -matrixEntries()[3] }, EXAM);
+/** Every solution of 231x + 84y = 105 with x between -20 and 20, found by trying each x. */
+const solutionsOfPartC = () => Array.from({ length: 41 }, (_, index) => index - 20).filter((x) => (105 - 231 * x) % 84 === 0).map((x) => [x, (105 - 231 * x) / 84]);
+number('that has the smallest positive value of {m:x}', () => solutionsOfPartC().find(([x]) => x > 0)[0], { '-5': () => 5 * -1, '-7': () => solutionsOfPartC().find(([x]) => x > 0)[1], 6: () => 5 * -1 + 11 }, EXAM);
 
 const MC_CHECKS = [];
 const mc = (fragments, claims) => MC_CHECKS.push({ fragments: [].concat(fragments), claims });
@@ -233,7 +226,7 @@ mc('Which pair of expressions is coprime for every positive whole number', [ever
 mc('Which pair of whole numbers has HCF 6 and LCM 60', [[12, 30], [15, 24], [20, 18]].map(([a, b]) => hcf(a, b) === 6 && lcm(a, b) === 60));
 mc('To find HCF(462, 168)', [hcf(462, 168) === 42 && euclidLines(462, 168)[0].r === 126, !isDivisionStatement(462, 2, 168, 126), null]);
 mc('From {m:18=1*14+4}', [4 * 14 - 3 * 18 === 2 && -2 * 14 - 3 * 18 !== 2, 4 === 14 - 18, 14 === 4]);
-mc('{m:6x+9y=20} has solutions', [hcf(6, 9) === 3 && 20 % 3 !== 0, hcf(6, 9) === 6, null]);
+mc('{m:10x+25y=32} has solutions', [hcf(10, 25) === 5 && 32 % 5 !== 0, hcf(10, 25) === 10, null]);
 mc('{m:5x+8y=1} has the solution', (() => {
   const family = (xStep, yStep) => [-2, -1, 0, 1, 2].every((t) => 5 * (-3 + xStep * t) + 8 * (2 - yStep * t) === 1);
   return [family(8, 5) && !family(5, 8), 5 * -3 + 8 * 2 !== 1, null];
@@ -256,7 +249,7 @@ const slipValue = (slip) => (typeof slip === 'function' ? slip() : slip);
 test('every line of numbers on the page adds up as written', () => {
   assert.ok(NUMBER_CHAINS.length > 150, `the page has many lines of working that are only numbers (found ${NUMBER_CHAINS.length})`);
   // Ben's slip in a spot-the-mistake question: the last step drops the sign on purpose
-  const wrongOnPurpose = ['2=14-3*4=14-3*(18-14)=14-3*18-3*14', '2=-2*14-3*18'];
+  const wrongOnPurpose = ['2=14-3*4=14-3(18-14)=14-3*18-3*14', '2=-2*14-3*18'];
   assert.ok(wrongOnPurpose.every((chain) => NUMBER_CHAINS.includes(chain)));
   assert.ok(evaluateNumbers('14-3*18-3*14') !== 2 && evaluateNumbers('-2*14-3*18') !== 2);
   for (const text of NUMBER_CHAINS.filter((chain) => !wrongOnPurpose.includes(chain))) {
@@ -414,7 +407,7 @@ test('every question has hints and a worked solution, and the page has the plann
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Spot the mistake').length, 5);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: mixed review').length, 8);
   assert.equal(QUESTIONS.filter((question) => question.heading === EXAM).length, 16);
-  assert.equal(written.length, 4 + 5, 'written show-that questions: four proofs and five exam parts');
+  assert.equal(written.length, 4 + 6, 'written show-that questions: four proofs and six exam parts');
   // each lesson heading is followed, in order, by its worked examples and then its check set
   const headings = [...SOURCE.matchAll(/<h2>([^<]*)<\/h2>/g)].map((found) => found[1]);
   for (const [lesson, set] of [['1. Divisibility and the division algorithm', lessonSets[0]], ['2. The Euclidean algorithm', lessonSets[1]], ['3. Bezout&rsquo;s identity', lessonSets[2]], ['4. Equations in whole numbers', lessonSets[3]], ['5. Coprime numbers and HCFs of expressions', lessonSets[4]]]) {

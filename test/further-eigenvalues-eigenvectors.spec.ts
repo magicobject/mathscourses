@@ -32,12 +32,12 @@ async function fillColumn(q: Locator, entries: string[]) {
   await q.getByRole('button', { name: 'Check' }).click();
 }
 
-// "Find the larger eigenvalue of the matrix with rows 5, 6 and 1, 4" has the key 7; the exam eigenvalue question has the keys "1, 5" and
-// "1 or 5"; the exam eigenvector for the eigenvalue 1 of the matrix with rows 2, 3 and 1, 4 is (3, -1) and every listed multiple of it;
+// "Find the larger eigenvalue of the matrix with rows 5, 6 and 1, 4" has the key 7; the exam eigenvalue question has the keys "2, 9" and
+// "2 or 9"; the exam eigenvector for the eigenvalue 2 of the matrix with rows 11, 3 and -6, 0 is (1, -3) and every listed multiple of it;
 // the first multiple-choice question asks which vector is an eigenvector
 const NUMBER_QUESTION = '.q[data-answers="7"][data-mode="value"]';
-const LIST_QUESTION = '.q[data-answers="1, 5;5, 1;1 or 5;5 or 1"]';
-const VECTOR_QUESTION = '.q[data-mode="matrix"][data-rows="2"][data-cols="1"][data-answers^="3 | -1;"]';
+const LIST_QUESTION = '.q[data-answers="2, 9;9, 2;2 or 9;9 or 2"]';
+const VECTOR_QUESTION = '.q[data-mode="matrix"][data-rows="2"][data-cols="1"][data-answers^="1 | -3;"]';
 const CHOICE_QUESTION = '.q[data-type="mc"]';
 const CHOICE_TEXT = 'Which of these is an eigenvector';
 
@@ -57,10 +57,10 @@ test.describe('the Eigenvalues and eigenvectors page marks answers as it promise
   test('two eigenvalues are right in either order, and their opposites get their own message', async ({ page }) => {
     const q = page.locator(LIST_QUESTION);
     await expect(q).toHaveCount(1);
-    await answer(page, q, '-1, -5');
+    await answer(page, q, '-2, -9');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('the sign it has inside its bracket');
-    for (const typed of ['1, 5', '5, 1', '1 or 5', '5 or 1']) {
+    for (const typed of ['2, 9', '9, 2', '2 or 9', '9 or 2']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await reloadFresh(page);
@@ -70,10 +70,10 @@ test.describe('the Eigenvalues and eigenvectors page marks answers as it promise
   test('an eigenvector is right in any listed multiple, and the numbers of the equation as the vector are named', async ({ page }) => {
     const q = page.locator(VECTOR_QUESTION);
     await expect(q).toHaveCount(1);
-    await fillColumn(q, ['1', '3']);
+    await fillColumn(q, ['3', '1']);
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('do not satisfy it');
-    for (const entries of [['3', '-1'], ['-6', '2'], ['9', '-3'], ['3/2', '-1/2']]) {
+    for (const entries of [['1', '-3'], ['-2', '6'], ['3', '-9'], ['1/2', '-3/2']]) {
       await fillColumn(q, entries);
       await expect(q, entries.join(',')).toHaveClass(/q-correct/);
       await reloadFresh(page);
@@ -275,26 +275,26 @@ test.describe('the page is accessible in the states a student sees', () => {
 });
 
 // Owner decision, 9 Dec 2026: a grid entry exactly equal to the key is right whichever way it is written.
-// The eigenvector of (5, -2; 1, 2) for the eigenvalue 4 is (2, 1), so (1, 1/2) is a listed multiple.
-const HALF_MULTIPLE_QUESTION = '.q[data-mode="matrix"][data-rows="2"][data-cols="1"][data-answers^="2 | 1;4 | 2;"]';
+// The eigenvector of (9, -6; 4, -1) for the eigenvalue 5 is (3, 2), so (3/4, 1/2) is a listed multiple.
+const HALF_MULTIPLE_QUESTION = '.q[data-mode="matrix"][data-rows="2"][data-cols="1"][data-answers^="3 | 2;6 | 4;"]';
 
 test.describe('the Eigenvalues and eigenvectors grid accepts an exactly equal decimal', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
-  test('0.5 is right where the key is 1/2, and so is 2/4, with no "different form" message', async ({ page }) => {
+  test('0.75 and 0.5 are right where the key is 3/4 and 1/2, and so is 2/4, with no "different form" message', async ({ page }) => {
     const q = page.locator(HALF_MULTIPLE_QUESTION);
     await expect(q).toHaveCount(1);
-    await fillColumn(q, ['1', '0.5']);
+    await fillColumn(q, ['0.75', '0.5']);
     await expect(q).toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).not.toContainText('different form');
     await reloadFresh(page);
-    await fillColumn(page.locator(HALF_MULTIPLE_QUESTION), ['1', '2/4']);
+    await fillColumn(page.locator(HALF_MULTIPLE_QUESTION), ['3/4', '2/4']);
     await expect(page.locator(HALF_MULTIPLE_QUESTION)).toHaveClass(/q-correct/);
   });
 
   test('a rounded decimal is not right', async ({ page }) => {
     const q = page.locator(HALF_MULTIPLE_QUESTION);
-    await fillColumn(q, ['1', '0.51']);
+    await fillColumn(q, ['0.75', '0.51']);
     await expect(q).not.toHaveClass(/q-correct/);
   });
 });

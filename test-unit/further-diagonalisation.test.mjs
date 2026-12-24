@@ -201,7 +201,7 @@ const DIAG_LESSON = diagonal(3, 5);
 const SQUARE_ROOT_MATRIX = [[-1, 5], [-10, 14]];
 const MARKOV = [[0.7, 0.4], [0.3, 0.6]];
 const FRACTION_MARKOV = scaleM([[8, 3], [2, 7]], 1 / 10);
-const SYMMETRIC_FIVE = [[5, 2], [2, 2]];
+const EXAM_FOUR = [[10, 3], [3, 2]];
 const ALL_ONES_OFF = [[3, -1, -1], [-1, 3, -1], [-1, -1, 3]];
 const MIXED_TWO = [[-1, 4], [-2, 5]];
 const EXAM_ONE = [[4, 3], [1, 2]];
@@ -258,8 +258,8 @@ number('M^-1=cM+dI}. Find {c}', (() => {
 // flip it
 grid('Find {M=U D U^-1}', fromEigenpairs([[1, 2], [1, 3]], [2, 5]), { '2, 5 | 4, 15': mulMM([[1, 1], [2, 3]], diagonal(2, 5)) });
 number('Find the real eigenvalue of {M} that goes with it', Math.cbrt(64), { 8: Math.sqrt(64) });
-number('Find the larger eigenvalue', (() => { const M = fromEigenpairs([[1, 1], [1, 2]], [4, 6]); for (let n = 1; n <= 5; n += 1) assert.ok(close(power(M, n)[0][0], 2 * 4 ** n - 6 ** n)); return Math.max(...integerEigenvalues(M)); })(), { 2: 2 });
-number('Find {t}', (() => { const t = linearRoot((candidate) => det2([[4, candidate], [1, 3]]) - 1 * 6); assert.ok(hasEigenvaluesExactly([[4, t], [1, 3]], [1, 6])); return t; })(), { '-6': linearRoot((t) => 12 + t - 6) });
+number('Find the trace of {M}. Type only the number', (() => { const M = fromEigenpairs([[3, 2], [1, 1]], [2, 7]); for (let n = 1; n <= 5; n += 1) assert.ok(close(power(M, n)[0][0], 3 * 2 ** n - 2 * 7 ** n)); assert.ok(close(M[1][1], 17)); return trace(M); })(), { '-8': 3 * 2 - 2 * 7, 1: 3 - 2, 14: 2 * 7 });
+number('Find {t}', (() => { const t = linearRoot((candidate) => det2([[4, candidate], [1, 5]]) - 3 * 6); assert.ok(hasEigenvaluesExactly([[4, t], [1, 5]], [3, 6])); return t; })(), { '-2': linearRoot((t) => 20 + t - 18) });
 grid('Find {S}. Type it in the grid', (() => { const U = scaleM([[3, -4], [4, 3]], 1 / 5); assert.ok(sameMatrix(mulMM(transpose(U), U), identity(2))); return mulMM(mulMM(U, diagonal(50, 0)), transpose(U)); })(), { '30, 0 | 40, 0': mulMM(scaleM([[3, -4], [4, 3]], 1 / 5), diagonal(50, 0)) });
 // mixed review
 list('Find the eigenvalues of {mat(-1, 4; -2, 5)}', integerEigenvalues(MIXED_TWO), { '-1, -3': integerEigenvalues(MIXED_TWO).map((value) => -value) });
@@ -278,15 +278,16 @@ number('Find the bottom-left entry of {m:M^6}', power(EXAM_TWO, 6)[1][0], { 729:
 number('Find its eigenvalue', (() => { assert.ok(isEigenvector(ALL_ONES_OFF, [1, 1, 1], 1)); return mulMV(ALL_ONES_OFF, [1, 1, 1])[0]; })(), { 3: 3 });
 number('Use the trace of {m:M} to find them', (() => { assert.ok(hasEigenvaluesExactly(ALL_ONES_OFF, [1, 4, 4])); return (trace(ALL_ONES_OFF) - 1) / 2; })(), { 8: trace(ALL_ONES_OFF) - 1, 16: det3(ALL_ONES_OFF) });
 number('Find the trace of {m:M^5}', trace(power(ALL_ONES_OFF, 5)), { 59049: trace(ALL_ONES_OFF) ** 5, 1025: 1 + 4 ** 5 });
-list('(a) [2 marks] Find the eigenvalues of {m:S}', integerEigenvalues(SYMMETRIC_FIVE), { '5, 2': [5, 2] });
-grid('Use the Cayley-Hamilton equation to find', inverse(SYMMETRIC_FIVE), { '2, -2 | -2, 5': [[2, -2], [-2, 5]] });
-number('Given that {m:S^3=aS+bI}', (() => { const { linear, constant } = reduceByCayleyHamilton(7, 6, 3); const S3 = power(SYMMETRIC_FIVE, 3); assert.ok(sameMatrix(S3, addMM(scaleM(SYMMETRIC_FIVE, linear), scaleM(identity(2), constant)))); return linear; })(), { 49: 49, 7: 7 });
+list('(a) [2 marks] Find the eigenvalues of {m:S}', integerEigenvalues(EXAM_FOUR), { '10, 2': [10, 2] });
+grid('Use the Cayley-Hamilton equation to find', inverse(EXAM_FOUR), { '2, -3 | -3, 10': [[2, -3], [-3, 10]] });
+number('Given that {m:S^3=aS+bI}', (() => { const { linear, constant } = reduceByCayleyHamilton(12, 11, 3); const S3 = power(EXAM_FOUR, 3); assert.ok(sameMatrix(S3, addMM(scaleM(EXAM_FOUR, linear), scaleM(identity(2), constant)))); return linear; })(), { 144: 12 * 12, 12: 12 });
 
 // ---- every multiple-choice claim, in the order the page lists the options (the correct option first). null = a claim in words only ----
 const MC_CHECKS = [];
 const mc = (fragment, claims) => MC_CHECKS.push({ fragment, claims });
 const SYMMETRIC_SAMPLES = [
-  [[[5, 2], [2, 2]], [[2, 1], [1, -2]]],
+  [[[10, 3], [3, 2]], [[3, 1], [1, -3]]],
+  [[[10, 6], [6, 5]], [[3, 2], [2, -3]]],
   [[[2, 2], [2, -1]], [[2, 1], [-1, 2]]],
   [[[3, -1], [-1, 3]], [[1, 1], [1, -1]]],
 ];
@@ -504,6 +505,8 @@ test('the claims in the proof questions are true: tested with numbers', () => {
     const D = diagonal(...eigenvalues);
     const M = mulMM(mulMM(U, D), inverse(U));
     assert.ok(sameMatrix(mulMM(M, U), mulMM(U, D)), 'M U = U D');
+    assert.ok(close(det2(M), det2(D)), 'det M = det D');
+    assert.ok(sameMatrix(mulMM(mulMM(U, scaleM(identity(2), 7)), inverse(U)), scaleM(identity(2), 7)), 'U (7I) U^-1 = 7I');
     for (const n of [1, 2, 3, 4, 5, 6]) assert.ok(sameMatrix(power(M, n), mulMM(mulMM(U, power(D, n)), inverse(U))), `M^${n} = U D^${n} U^-1`);
   }
   // symmetric matrices: eigenvectors for different eigenvalues are at right angles, and (S v1) . v2 is lambda1 (v1 . v2) and lambda2 (v1 . v2)
@@ -534,14 +537,14 @@ test('the claims in the proof questions are true: tested with numbers', () => {
   assert.ok(isEigenvector(ALL_ONES_OFF, [1, -1, 0], 4) && isEigenvector(ALL_ONES_OFF, [1, 0, -1], 4) && isEigenvector(ALL_ONES_OFF, [1, 1, 1], 1));
   assert.notEqual(det3([[1, 1, 1], [-1, 0, 1], [0, -1, 1]]), 0);
   // exam 4(b)
-  assert.ok(isEigenvector(SYMMETRIC_FIVE, [2, 1], 6) && isEigenvector(SYMMETRIC_FIVE, [1, -2], 1) && dot([2, 1], [1, -2]) === 0);
+  assert.ok(isEigenvector(EXAM_FOUR, [3, 1], 11) && isEigenvector(EXAM_FOUR, [1, -3], 1) && dot([3, 1], [1, -3]) === 0);
   // the size of eigenvalues decides: 5^n beats 4^n and 3^n for large n, and 0.3^n goes to zero
   assert.ok(5 ** 20 > 1000 * 3 ** 20 && 0.3 ** 30 < 1e-15);
   // the real eigenvalue of M with M^3 eigenvalue 64, and Cayley-Hamilton's c and d
   assert.equal(Math.cbrt(64), 4);
   assert.deepEqual(reduceByCayleyHamilton(4, 3, 3), { constant: -12, linear: 13 });
   assert.deepEqual(reduceByCayleyHamilton(4, 3, 4), { constant: -39, linear: 40 });
-  assert.deepEqual(reduceByCayleyHamilton(7, 6, 3), { constant: -42, linear: 43 });
+  assert.deepEqual(reduceByCayleyHamilton(12, 11, 3), { constant: -132, linear: 133 });
   assert.deepEqual(reduceByCayleyHamilton(5, 4, 3), { constant: -20, linear: 21 });
   const inverseOfSix = { c: -1 / 8, d: 6 / 8 };
   const M = [[2, 0], [0, 4]];
