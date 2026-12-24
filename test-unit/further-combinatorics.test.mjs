@@ -436,7 +436,7 @@ test('the worked examples are true', () => {
     ['{m:frac(5040, 24)=210}', countWhere(combinations(range(1, 10), 4))],
     ['{m:35*10=350}', countWhere(combinations(range(0, 6), 3)) * countWhere(combinations(range(0, 4), 2))],
     ['{m:330-15=315}', committeeWhere(4, range(0, 5), range(100, 104), (group) => womenIn(group) >= 1)],
-    ['{m:28+1=29}', committeeWhere(4, range(0, 6), range(100, 103), (group) => womenIn(group) > 2)],
+    ['{m:80+5=85}', committeeWhere(4, range(0, 7), range(100, 104), (group) => womenIn(group) > 2)],
     ['{m:15+10-5=20}', integersWhere(90, (value) => value % 6 === 0 || value % 9 === 0)],
     ['{m:nCr(8, 4)=70}', countWhere(combinations(range(0, 8), 5), (group) => group.includes(0))],
     ['{m:nCr(8, 5)=56}', countWhere(combinations(range(0, 8), 5), (group) => !group.includes(0))],
