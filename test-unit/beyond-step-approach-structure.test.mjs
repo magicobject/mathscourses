@@ -3,10 +3,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { withoutPushIt } from './support/beyond-push-it.mjs';
 
 const PAGE = 'step-approach-structure';
 
-const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', `${PAGE}.html`), 'utf8');
+// The optional "Push it!" section is checked in beyond-push-it.test.mjs; the house rules below still read the whole page.
+const WHOLE_PAGE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', `${PAGE}.html`), 'utf8');
+const SOURCE = withoutPushIt(WHOLE_PAGE);
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const questions = SOURCE.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
   const opening = block.slice(0, block.indexOf('>') + 1);
@@ -106,8 +109,8 @@ function checkStructure({ mcCount, examMarks }) {
   assert.match(SOURCE, /\{unlocks\}/);
   assert.match(SOURCE, /<p><b>Next:<\/b>/, 'a Next link');
   assert.deepEqual([...SOURCE.matchAll(/<h2>(\d+)\. ([^<]+)<\/h2>/g)].map((m) => Number(m[1])), [1, 2, 3]);
-  assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(SOURCE)), false, 'a banned word');
-  assert.equal(/https?:\/\//.test(SOURCE), false, 'no external link');
+  assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(WHOLE_PAGE)), false, 'a banned word');
+  assert.equal(/https?:\/\//.test(WHOLE_PAGE), false, 'no external link');
   assert.equal(/[\u21d2\u21d4]|\{m:[^}]*\b(implies|iff)\b/.test(SOURCE), false, 'no arrow symbols (owner decision, 21 Dec 2026)');
   assert.equal(/\btop\b|\bbottom\b/i.test(plain(SOURCE)), false, 'numerator and denominator, never top and bottom');
 }

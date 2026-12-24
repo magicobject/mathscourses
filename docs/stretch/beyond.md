@@ -1,5 +1,7 @@
 # Beyond A-level: where to push further
 
+Status (24 Dec 2026): built as the "Push it!" sections on the topic pages. Where a page and this list differ, the page is right.
+
 Read [README.md](README.md) first for the tags, the entry format and the rules. Nothing here is built.
 
 ## Summary

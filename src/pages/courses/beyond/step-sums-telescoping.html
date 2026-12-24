@@ -547,6 +547,29 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">For a positive whole number {m:a}, the sum {m:sum(r=a, infinity) frac(1, r(r+2))} is equal to {m:frac(11, 60)}. Find {m:a}.</p>
+      <ol class="ladder"><li>{m:frac(1, r(r+2))=frac(1, 2)(frac(1, r)-frac(1, r+2))}. Starting at {m:r=a}, which pieces survive at the front?</li><li>{m:frac(1, a)+frac(1, a+1)=frac(11, 30)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">The two fractions are {m:frac(1, 5)} and {m:frac(1, 6)}. The sum starts at the smaller of 5 and 6.</li>
+      </ul>
+      <div class="solution"><p>The gap is 2, so two pieces survive at the front: the sum is {m:frac(1, 2)(frac(1, a)+frac(1, a+1))}. So {m:frac(1, a)+frac(1, a+1)=frac(11, 30)}, and {m:frac(1, 5)+frac(1, 6)=frac(11, 30)}, so {m:a=5}. The left side gets smaller as {m:a} grows, so no other value works.</p></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">The product {m:(1-frac(1, 2^2))(1-frac(1, 3^2))} and so on up to {m:(1-frac(1, n^2))} is equal to 0.51. Find {m:n}.</p>
+      <ol class="ladder"><li>Products can cancel too. Factorise each bracket: {m:1-frac(1, r^2)=frac((r-1)(r+1), r^2)}.</li><li>Write it as {m:frac(r-1, r)frac(r+1, r)}, and multiply the two kinds of fraction separately.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">The second kind of fraction multiplies to {m:frac(n+1, 2)}, so {m:n+1=51}.</li>
+        <li data-if="100">The product is {m:frac(1, 2)+frac(1, 2n)}, not {m:frac(1, 2)+frac(1, n)}.</li>
+      </ul>
+      <div class="solution"><p>{m:1-frac(1, r^2)=frac(r-1, r)frac(r+1, r)}. The first kind of fraction, {m:frac(1, 2)frac(2, 3)} and so on up to {m:frac(n-1, n)}, multiplies to {m:frac(1, n)}. The second kind, {m:frac(3, 2)frac(4, 3)} and so on up to {m:frac(n+1, n)}, multiplies to {m:frac(n+1, 2)}. So the product is {m:frac(n+1, 2n)=frac(1, 2)+frac(1, 2n)}. This is 0.51 when {m:frac(1, 2n)=0.01}, so {m:n=50}. The product never falls to {m:frac(1, 2)}, however many brackets there are.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

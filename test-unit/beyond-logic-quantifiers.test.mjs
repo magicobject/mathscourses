@@ -13,8 +13,11 @@ import {
   readBeyondPage, checkCases, checkEveryQuestion, checkExamStyle, checkLogicPageParts,
   range, isPrime, isEven, isMultipleOf, REAL_GRID,
 } from './support/beyond-logic-checks.mjs';
+import { withoutPushIt } from './support/beyond-push-it.mjs';
 
-const SOURCE = readBeyondPage('logic-quantifiers');
+// The optional "Push it!" section is checked in beyond-push-it.test.mjs; the house rules below still read the whole page.
+const WHOLE_PAGE = readBeyondPage('logic-quantifiers');
+const SOURCE = withoutPushIt(WHOLE_PAGE);
 const WHOLE = range(1, 2000);
 const forAll = (list, holds) => list.every(holds);
 const exists = (list, holds) => list.some(holds);
@@ -235,7 +238,7 @@ test('the exam-style questions are lettered multiple choice with at least five o
 });
 
 test('the page has the parts a logic page needs, no banned word and no arrow', () => {
-  checkLogicPageParts(SOURCE, { id: 'logic-quantifiers', nextId: 'logic-judging-proofs', nextTitle: 'Judging a proof', numberedSections: 3 });
+  checkLogicPageParts(WHOLE_PAGE, { id: 'logic-quantifiers', nextId: 'logic-judging-proofs', nextTitle: 'Judging a proof', numberedSections: 3 });
   assert.doesNotMatch(SOURCE, /how many values of \{m:k\}/i, 'no finite-list counting drills');
 });
 

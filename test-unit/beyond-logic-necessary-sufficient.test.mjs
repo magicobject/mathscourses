@@ -12,8 +12,11 @@ import {
   readBeyondPage, checkCases, checkEveryQuestion, checkExamStyle, checkLogicPageParts,
   range, isEven, isMultipleOf, REAL_GRID,
 } from './support/beyond-logic-checks.mjs';
+import { withoutPushIt } from './support/beyond-push-it.mjs';
 
-const SOURCE = readBeyondPage('logic-necessary-sufficient');
+// The optional "Push it!" section is checked in beyond-push-it.test.mjs; the house rules below still read the whole page.
+const WHOLE_PAGE = readBeyondPage('logic-necessary-sufficient');
+const SOURCE = withoutPushIt(WHOLE_PAGE);
 const WHOLE = range(1, 2000);
 const FINE_GRID = range(-4000, 4000).map((i) => i / 400); // -10 to 10 in steps of 0.0025
 const BOTH = 'necessary and sufficient';
@@ -157,7 +160,7 @@ test('the exam-style questions are lettered multiple choice with at least five o
 });
 
 test('the page has the parts a logic page needs, no banned word and no arrow', () => {
-  checkLogicPageParts(SOURCE, { id: 'logic-necessary-sufficient', nextId: 'logic-quantifiers', nextTitle: 'For all, for some, there exists', numberedSections: 3 });
+  checkLogicPageParts(WHOLE_PAGE, { id: 'logic-necessary-sufficient', nextId: 'logic-quantifiers', nextTitle: 'For all, for some, there exists', numberedSections: 3 });
   assert.doesNotMatch(SOURCE, /code 1|codes? 1 to 4|a code is used/i, 'no number codes for the four answers');
   assert.match(SOURCE, /href="habit-work-backwards.html"/, 'squaring both sides is cross-referred, not retold');
   assert.doesNotMatch(SOURCE, /sqrt\(x\+2\)/, 'the square-root example is told once, in Work backwards');

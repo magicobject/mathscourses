@@ -11,8 +11,11 @@ import {
   readBeyondPage, checkCases, checkEveryQuestion, checkExamStyle, checkLogicPageParts,
   range, isPrime, isEven, REAL_GRID,
 } from './support/beyond-logic-checks.mjs';
+import { withoutPushIt } from './support/beyond-push-it.mjs';
 
-const SOURCE = readBeyondPage('logic-judging-proofs');
+// The optional "Push it!" section is checked in beyond-push-it.test.mjs; the house rules below still read the whole page.
+const WHOLE_PAGE = readBeyondPage('logic-judging-proofs');
+const SOURCE = withoutPushIt(WHOLE_PAGE);
 const INTEGERS = range(-1000, 1000);
 const close = (a, b) => Math.abs(a - b) < 1e-9;
 
@@ -128,7 +131,7 @@ test('the exam-style questions are lettered multiple choice with at least five o
 });
 
 test('the page has the parts a logic page needs, no banned word and no arrow', () => {
-  checkLogicPageParts(SOURCE, { id: 'logic-judging-proofs', nextId: 'logic-ordering-proofs', nextTitle: 'Putting the lines of a proof in order', numberedSections: 2 });
+  checkLogicPageParts(WHOLE_PAGE, { id: 'logic-judging-proofs', nextId: 'logic-ordering-proofs', nextTitle: 'Putting the lines of a proof in order', numberedSections: 2 });
   assert.doesNotMatch(SOURCE, /answer 0 if/i, 'no number codes for "no error"');
   assert.match(SOURCE, /href="habit-write-up.html"/, 'writing steps with reasons is cross-referred to the habit page');
 });

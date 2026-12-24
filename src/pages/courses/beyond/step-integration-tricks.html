@@ -550,6 +550,37 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Evaluate {m:int(-3, 3) frac(x^2, 1+e^x) d x}.</p>
+      <ol class="ladder"><li>The integrand is not odd and not even. Pair the value at {m:x} with the value at {m:-x} and add.</li><li>{m:frac(1, 1+e^x)+frac(1, 1+e^(-x))=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The integrand is positive except at {m:x=0}, so the integral is more than 0.</li>
+        <li data-if="18">That is {m:int(-3, 3) x^2 d x}, which is the integral added to its partner. Halve it.</li>
+      </ul>
+      <div class="solution"><p>The substitution {m:u=-x} gives {m:I=int(-3, 3) frac(x^2, 1+e^(-x)) d x} as well. Now {m:frac(1, 1+e^(-x))=frac(e^x, e^x+1)}, so the two fractions {m:frac(1, 1+e^x)} and {m:frac(e^x, 1+e^x)} add to 1. So {m:2I=int(-3, 3) x^2 d x=18} and {m:I=9}. Any even function in place of {m:x^2} works in the same way.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:int(0, infinity) frac(1, (1+x^2)(1+x^5)) d x=frac(pi, N)}. Find {m:N}. You may use the Further Pure result {m:int(0, infinity) frac(1, 1+x^2) d x=frac(pi, 2)}, and treat the limit infinity like any other limit.</p>
+      <ol class="ladder"><li>The limits 0 and infinity swap over when {m:x} is replaced by {m:frac(1, x)}. Try {m:u=frac(1, x)}.</li><li>The new integrand is {m:frac(u^5, (1+u^2)(1+u^5))}. Add it to the old one.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">{m:frac(pi, 2)} is {m:2I}, the integral added to its partner. Halve it.</li>
+      </ul>
+      <div class="solution"><p>Let {m:u=frac(1, x)}, so {m:d x=-frac(1, u^2)d u}. The limits swap, and the minus sign swaps them back. Multiplying out, {m:I=int(0, infinity) frac(u^5, (1+u^2)(1+u^5)) d u}. Add the two forms of {m:I}: the factor {m:1+x^5} cancels, so {m:2I=int(0, infinity) frac(1, 1+x^2) d x=frac(pi, 2)}. So {m:I=frac(pi, 4)} and {m:N=4}. The power 5 never mattered: any positive power gives the same answer.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Let {m:I(a)=int(0, 1) frac(x^a-1, ln x) d x} for {m:a>=0}. You may take it that {m:I} can be differentiated with respect to {m:a} by differentiating the integrand with respect to {m:a}. Then {m:I(3)=ln N}. Find {m:N}.</p>
+      <ol class="ladder"><li>{m:x} is a constant when you differentiate with respect to {m:a}. The derivative of {m:x^a} is {m:x^a ln x}.</li><li>So {m:I'(a)=int(0, 1) x^a d x}. What is {m:I(0)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">{m:int(0, 1) x^a d x} is {m:frac(1, a+1)}, not {m:frac(1, a)}.</li>
+      </ul>
+      <div class="solution"><p>Differentiating with respect to {m:a}, the {m:ln x} cancels: {m:I'(a)=int(0, 1) x^a d x=frac(1, a+1)}. So {m:I(a)=ln(a+1)+C}. At {m:a=0} the integrand is 0, so {m:I(0)=0} and {m:C=0}. So {m:I(3)=ln 4} and {m:N=4}. With the number 3 fixed there was nothing to differentiate. Letting it vary turned a hard integral into a short one.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

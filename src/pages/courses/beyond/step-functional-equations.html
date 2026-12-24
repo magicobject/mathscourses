@@ -560,6 +560,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="7/4" data-mode="value">
+      <p class="qtext">{m:f(x)+f(frac(1, 1-x))=x} for every {m:x} except 0 and 1. Find {m:f(2)}. Give the answer as a fraction.</p>
+      <ol class="ladder"><li>Put {m:x=2}. The other input is a new number. Put that in for {m:x}, and keep going.</li><li>The inputs go from 2 to {m:-1}, then to {m:frac(1, 2)}, then back to 2: three equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="3/4">That is {m:f(2)+f(-1)+f(frac(1, 2))}. Now take away {m:f(-1)+f(frac(1, 2))}.</li>
+        <li data-if="1/4">That is {m:f(-1)}. The question asks for {m:f(2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x=2} gives {m:f(2)+f(-1)=2}. {m:x=-1} gives {m:f(-1)+f(frac(1, 2))=-1}. {m:x=frac(1, 2)} gives {m:f(frac(1, 2))+f(2)=frac(1, 2)}. Add all three: twice the total is {m:frac(3, 2)}, so the total is {m:frac(3, 4)}. Take away the second equation: {m:f(2)=frac(3, 4)+1=frac(7, 4)}, that is 7/4. One swap was not enough here, because swapping three times is what brings {m:x} back.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A function {m:f} takes each integer to an integer, and {m:f(f(n))=n+1} for every integer {m:n}. How many such functions are there?</p>
+      <ul class="options">
+        <li data-correct>None: the rule forces {m:f(n)=n+c} for some integer {m:c}, and then {m:2c=1}</li>
+        <li data-why="This works for real numbers, but here f must take an integer to an integer.">One: {m:f(n)=n+frac(1, 2)}</li>
+        <li data-why="Then applying f twice adds 2, not 1.">One: {m:f(n)=n+1}</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:f(f(f(n)))} in two ways.</li><li>One way it is {m:f(n+1)}. The other way it is {m:f(n)+1}. What does that say about the steps of {m:f}?</li></ol>
+      <div class="solution"><p>Put {m:f(n)} in for {m:n} in the rule: {m:f(f(f(n)))=f(n)+1}. Apply {m:f} to both sides of the rule: {m:f(f(f(n)))=f(n+1)}. So {m:f(n+1)=f(n)+1} for every {m:n}, and {m:f(n)=n+c}, where {m:c=f(0)} is an integer. Then {m:f(f(n))=n+2c}, so {m:2c=1}, which no integer satisfies. None: the rule forces {m:f(n)=n+c} for some integer {m:c}, and then {m:2c=1}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
