@@ -42,6 +42,12 @@ const SERIES_AND_COMPLEX_PAGES = [
 const CLARITY_BATCH_PAGES = [
   'scalar-product',
   'vector-lines-3d',
+  // clarity review batch 1
+  'hyperbolic-functions',
+  'inverse-hyperbolic',
+  'hyperbolic-calculus',
+  'integrating-factor',
+  'second-order-homogeneous',
   'induction-further',
   'complex-roots',
   'vector-planes',
@@ -49,11 +55,23 @@ const CLARITY_BATCH_PAGES = [
   'vector-product',
   'vector-distances',
   'maclaurin',
+  // clarity review batch 3
+  'eigenvalues-eigenvectors',
+  'diagonalisation',
+  'determinant-factorisation',
+  'vector-product-applications',
+  'further-loci-transformations',
   'volumes-of-revolution',
   'improper-integrals-mean-value',
   'inverse-trig-calculus',
   'partial-fractions-quadratic',
   'polar-coordinates',
+  // clarity review batch 6
+  'groups',
+  'subgroups-isomorphism',
+  'divisibility-euclid',
+  'modular-arithmetic',
+  'combinatorics',
   'polar-area',
   'rational-inequalities',
   'rational-graphs',
@@ -77,6 +95,10 @@ const EXPRESSION_CHECK_DOES_NOT_FIT = new Map([
     'maclaurin',
     "nearly every question gives its own function and asks for f''(0), f'''(0) or y''(0), so the first expression after the verb is that notation, not data",
   ],
+  [
+    'hyperbolic-functions',
+    'the questions give new values of sinh(x), cosh(x) or tanh(x) and ask for sinh(2x), cosh(2x), tanh(2x) or cosh(3x), so the first expression after the verb is that notation; one proof, cosh^2(x) - sinh^2(x) = 1, is repeated on purpose as bookwork',
+  ],
 ]);
 
 /** Which comparisons run on a page: matrices everywhere, sums on the wide-check pages, main expressions where they fit. */
@@ -89,10 +111,58 @@ const checksFor = (page) => ({
 // text that may set it again, and why that question asks something new.
 const ALLOWED_REUSE = [
   {
+    page: 'determinant-factorisation',
+    reused: 'mat(1, 1, 1; a, b, c; a^2, b^2, c^2)',
+    question: 'to find {m:dmat(1, 1, 1; 1, 3, 7; 1, 9, 49)}',
+    reason: 'the worked result is quoted as a given, and the question uses it for a determinant of numbers',
+  },
+  {
+    page: 'determinant-factorisation',
+    reused: 'mat(1, 1, 1; a, b, c; a^2, b^2, c^2)',
+    question: '<b>Dan says:</b>',
+    reason: 'spot the mistake: Dan gives only two of the three factors, and the student finds what is missing',
+  },
+  {
+    page: 'determinant-factorisation',
+    reused: 'mat(1, 1, 1; a, b, c; a^3, b^3, c^3)',
+    question: 'Find {m:dmat(1, 1, 1; 1, 2, 3; 1, 8, 27)}',
+    reason: 'the worked result is quoted as a given, and the question uses it for a determinant of numbers',
+  },
+  {
+    page: 'determinant-factorisation',
+    reused: 'mat(1, 1, 1; a, b, c; a^2, b^2, c^2)',
+    question: 'Rows 1 and 2 of {m:dmat(a, b, c; 1, 1, 1; a^2, b^2, c^2)} are swapped',
+    reason: 'the question asks what the swap does to the sign, not for the value of the worked determinant',
+  },
+  {
     page: 'matrix-transformations',
     reused: 'mat(0, -1; -1, 0)',
     question: 'Which transformation has matrix {m:mat(0, -1; -1, 0)}?',
     reason: 'a standard reflection matrix: the worked example uses it to move a point, the question asks which reflection it is',
+  },
+  {
+    page: 'inverse-hyperbolic',
+    reused: 'cosh^(-1)(x)=ln(x+sqrt(x^2-1))',
+    question: '[4 marks] Show that {m:cosh^(-1)(x)=ln(x+sqrt(x^2-1))}',
+    reason: 'bookwork kept on purpose: deriving a log form is a skill the exam asks for, and it is the one log-form proof the questions repeat',
+  },
+  {
+    page: 'integrating-factor',
+    reused: 'y=x^2+c x',
+    question: 'Show that {m:y=x^2+c x} satisfies',
+    reason: 'the worked example reaches y = x^2 + cx with an integrating factor; the question checks it by differentiating and substituting, which that example does not do',
+  },
+  {
+    page: 'second-order-homogeneous',
+    reused: 'y=A e^(2x)+B e^(-3x)',
+    question: 'Show that {m:y=A e^(2x)+B e^(-3x)} satisfies',
+    reason: 'the worked example finds this solution from the roots; the question checks it by differentiating twice, for every A and B, which the page does not do',
+  },
+  {
+    page: 'second-order-homogeneous',
+    reused: 'frac(d^2y, dx^2)',
+    question: 'Find the coefficient of {m:frac(d^2y, dx^2)}',
+    reason: 'only the name of the second derivative: the question is about a third-order equation, which no worked example uses',
   },
   {
     page: 'matrix-transformations',
@@ -129,6 +199,18 @@ const ALLOWED_REUSE = [
     reused: '2^(k+1)',
     question: '{m:2^k=64}. Work out {m:2^(k+1)}',
     reason: 'the worked proof writes 2^(k+1) in letters; the question gives a value of 2^k and asks for a number',
+  },
+  {
+    page: 'subgroups-isomorphism',
+    reused: 'mat(1, x; 0, 1)',
+    question: 'The inverse of {m:mat(1, 6; 0, 1)} is {m:mat(1, x; 0, 1)}',
+    reason: 'it is the general matrix of the group, named so that the question can be asked; the matrix to invert has a 6, which the page does not work',
+  },
+  {
+    page: 'modular-arithmetic',
+    reused: 'x=1~"(mod 3)"',
+    question: 'satisfies both congruences in part (a) and also {m:x=1~"(mod 3)"}',
+    reason: 'the worked example joins x = 1 (mod 3) to other moduli; the exam part joins it to the answer of its own part (a), so the working and the answer are new',
   },
   {
     page: 'induction-further',

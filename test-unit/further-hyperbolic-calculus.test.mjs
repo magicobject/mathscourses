@@ -7,7 +7,7 @@
 //     so a wrong derivative or a wrong logarithm form cannot agree with itself;
 //   - a derivative answer is compared with the numerical derivative of the printed function, at many points;
 //   - an integral answer is differentiated numerically and compared with the printed integrand;
-//   - a definite integral is added up by Simpson's rule, then rounded to 3 decimal places (or turned into the k of ln(k));
+//   - a definite integral is added up by Simpson's rule, then rounded to 3 decimal places (or turned into the N of ln(N));
 //   - each named slip (a missing factor, a lost sign, the wrong function) is written out here as its own number or function, and must
 //     be what the wrong answer on the page says it is.
 // No wrong answer is also a right one, every formula multiple-choice question has exactly one true option and no two options are the
@@ -182,12 +182,12 @@ const simpson = (fn, low, high) => {
   for (let index = 1; index < steps; index += 1) total += fn(low + index * width) * (index % 2 === 1 ? 4 : 2);
   return (total * width) / 3;
 };
-const SAMPLE_POINTS = [-0.55, -0.4, -0.25, -0.2, -0.15, -0.1, 0.05, 0.1, 0.15, 0.2, 0.35, 0.5, 0.6, 0.9, 1.3, 2.2, 3.5, 4.2, 5.5, 6.5, 8, 11, 15, 20, 35, 60];
+const SAMPLE_POINTS = [-0.55, -0.4, -0.25, -0.2, -0.15, -0.1, 0.05, 0.1, 0.15, 0.2, 0.35, 0.5, 0.6, 0.9, 1.3, 2.2, 3.5, 4.2, 5.5, 6.5, 8, 11, 15, 20, 35, 45, 55, 60, 75, 90];
 const close = (a, b, tolerance = 1e-6) => Math.abs(a - b) <= tolerance * (1 + Math.abs(a) + Math.abs(b));
 /** The sample points where every function is defined, with a defined derivative. */
 const usablePoints = (...fns) => SAMPLE_POINTS.filter((x) => fns.every((fn) => Number.isFinite(fn(x)) && Number.isFinite(derivativeAt(fn, x))));
 const roundTo3 = (value) => Math.round(value * 1000) / 1000;
-/** The k in "= ln(k)" for a value. */
+/** The N in "= ln(N)" for a value. */
 const asLnArgument = (value) => Math.exp(value);
 /** The value, as a number, of a key such as "4", "-5/6" or "0.285". */
 const keyNumber = (key) => { const found = /^(-?[\d.]+)(?:\/(\d+))?$/.exec(key); assert.ok(found, `not a plain number or fraction: ${key}`); return Number(found[1]) / Number(found[2] ?? 1); };
@@ -246,23 +246,25 @@ const VALUE_OF_DERIVATIVE = /^\{m:y=(.+?)\}\. Find the value of \{m:frac\(dy, dx
 const INDEFINITE = /^Find \{m:(int\(\).+?)\}(?: as a logarithm| for \{m:x>\d+\})?\. Leave out the \{m:\+c\}\. Type your answer on one line, like TYPED\.$/;
 const DECIMAL_INTEGRAL = /^(?:Work out|Hence work out) \{m:(int\([^{}]*)\}.*?to 3 decimal places\.$/;
 // "Let f(x) = ... Hence work out the integral of f(x)": the integral is read back with f written out, because the page keeps each line of maths short
-const DECIMAL_INTEGRAL_OF_NAMED_FUNCTION = /^Let \{m:f\(x\)=(.+?)\}\. Hence work out \{m:int\((.+?)\)f\(x\)dx\}.*?to 3 decimal places\.$/;
+const DECIMAL_INTEGRAL_OF_NAMED_FUNCTION = /^Let \{m:f\(x\)=(.+?)\}\. Use parts \(a\) and \(b\) to work out \{m:int\((.+?)\)f\(x\)dx\}.*?to 3 decimal places\.$/;
 const FRACTION_VALUE = /^Work out \{m:(.+?)\}\. Type it as a fraction, like TYPED\.$/;
-const LN_OF_PRINTED = /^\{m:([^{}]+?)=ln\(k\)\}\. Find \{m:k\}\./;
+const LN_OF_PRINTED = /^\{m:([^{}]+?)=ln\(N\)\}\. Find \{m:N\}\./;
 const COMPLETE_THE_SQUARE = /^\{m:(.+?)=\(x([+-])(\d+)\)\^2\+k\}\. Find \{m:k\}\. Type only the number\.$/;
 const STATIONARY_DECIMAL = /^\{m:y=(.+?)\}\. Find the value of \{m:x\} at which \{m:frac\(dy, dx\)=0\}, to 3 decimal places\.$/;
-const STATIONARY_K = /^\{m:y=(.+?)\}\. The stationary point has \{m:x=frac\(1, 2\)ln\(k\)\}\. Find \{m:k\}\. Type only the number\.$/;
+const STATIONARY_K = /^\{m:y=(.+?)\}\. The stationary point has \{m:x=frac\(1, 2\)ln\(N\)\}\. Find \{m:N\}\. /;
 const COSH_FROM_SINH = /^\{m:sinh\(x\)=frac\((\d+), (\d+)\)\} and \{m:x>0\}\. Find \{m:cosh\(x\)\}\. /;
 const SINH_SUBSTITUTION = /^With \{m:x=(\d+)sinh\(u\)\}, \{m:sqrt\(x\^2\+(\d+)\)=k cosh\(u\)\}\. Find \{m:k\}\. Type only the number\.$/;
 const CURVE_THROUGH_POINT = /^A curve has gradient \{m:frac\(dy, dx\)=(.+?)\} and passes through the point \{m:\((.+?), (.+?)\)\}\. Find \{m:y\} in terms of \{m:x\}\. /;
-const FLIP_LN = /^\{m:f'\(x\)=(.+?)\} and \{m:f\(0\)=0\}\. Then \{m:f\((\d+)\)=ln\(k\)\}\. Find \{m:k\}\./;
+const FLIP_LN = /^\{m:f'\(x\)=(.+?)\} and \{m:f\(0\)=0\}\. Then \{m:f\((\d+)\)=ln\(N\)\}\. Find \{m:N\}\./;
 const FLIP_VALUE = /^\{m:f'\(x\)=(.+?)\} and \{m:f\(0\)=(\d+)\}\. Find \{m:f\((.+?)\)\}\. /;
-const CURVE_LN = /^\{m:frac\(dy, dx\)=(.+?)\} for \{m:x>3\}, and the curve passes through \{m:\((\d+), ln (\d+)\)\}\. When \{m:x=(.+?)\}, \{m:y=ln\(k\)\}\. Find \{m:k\}\./;
+const CURVE_LN = /^\{m:frac\(dy, dx\)=(.+?)\} for \{m:x>\d+\}, and the curve passes through \{m:\((\d+), ln (\d+)\)\}\. When \{m:x=(.+?)\}, \{m:y=ln\(N\)\}\. Find \{m:N\}\./;
 const CURVE_VALUE = /^\{m:frac\(dy, dx\)=(.+?)\} and the curve passes through \{m:\((\d+), (\d+)\)\}\. Find \{m:y\} when \{m:x=(.+?)\}\. /;
-const EXAM_STATIONARY_K = /^\[2 marks\] The stationary point has|^The stationary point has \{m:x=frac\(1, 2\)ln\(k\)\}\. Find \{m:k\}\. Type only the number\.$/;
+const EXAM_STATIONARY_K = /^\[2 marks\] The stationary point has|^The stationary point has \{m:x=frac\(1, 2\)ln\(N\)\}\. Find \{m:N\}\. Type only the number\.$/;
 const EXAM_VALUE_AT_STATIONARY = /^Find the value of \{m:y\} at the stationary point, to 3 decimal places\.$/;
 const EXAM_GRADIENT = /^Find the gradient of the curve at the point where \{m:x=ln 2\}\. /;
-const EXAM_LIMIT = /^With \{m:x=2cosh\(u\)\}, the limit \{m:x=frac\(5, 2\)\} becomes \{m:u=ln\(k\)\}\. Find \{m:k\}\. /;
+const EXAM_LIMIT = /^With \{m:x=2cosh\(u\)\}, the limit \{m:x=frac\(29, 10\)\} becomes \{m:u=ln\(N\)\}\. Find \{m:N\}\. /;
+const LIMIT_FROM_VALUE = /^\{m:int\(0, b\)(.+?)dx=ln (\d+)\}\. Find \{m:b\}\. /;
+const COEFFICIENT_FROM_STATIONARY = /^The curve \{m:y=a cosh\(x\)-(\d+)sinh\(x\)\} has its stationary point at \{m:x=(.+?)\}\. Find \{m:a\}\. /;
 
 const KIND_TESTS = [
   ['derivative', DERIVATIVE], ['gradient', GRADIENT], ['gradient', VALUE_OF_DERIVATIVE], ['indefinite', INDEFINITE], ['decimal-integral', DECIMAL_INTEGRAL], ['decimal-integral', DECIMAL_INTEGRAL_OF_NAMED_FUNCTION],
@@ -270,6 +272,7 @@ const KIND_TESTS = [
   ['stationary-k', STATIONARY_K], ['cosh-from-sinh', COSH_FROM_SINH], ['sinh-substitution', SINH_SUBSTITUTION], ['curve-through-point', CURVE_THROUGH_POINT],
   ['flip-ln', FLIP_LN], ['flip-value', FLIP_VALUE], ['curve-ln', CURVE_LN], ['curve-value', CURVE_VALUE], ['exam-stationary-k', EXAM_STATIONARY_K],
   ['exam-value-at-stationary', EXAM_VALUE_AT_STATIONARY], ['exam-gradient', EXAM_GRADIENT], ['exam-limit', EXAM_LIMIT],
+  ['limit-from-value', LIMIT_FROM_VALUE], ['coefficient-from-stationary', COEFFICIENT_FROM_STATIONARY],
 ];
 const kindOf = (question) => KIND_TESTS.find(([, pattern]) => pattern.test(readableText(question)))?.[0] ?? 'other';
 const KINDS = new Map(typed.map((question) => [question, kindOf(question)]));
@@ -342,9 +345,9 @@ test('every exact value asked as a fraction is the printed expression or integra
   for (const question of questions) assert.ok(close(valueOfPrinted(FRACTION_VALUE.exec(readableText(question))[1]), keyNumber(question.keys[0]), 1e-7), readableText(question));
 });
 
-test('every "ln(k)" answer is the number k whose logarithm is the printed value or integral', () => {
+test('every "ln(N)" answer is the number N whose logarithm is the printed value or integral', () => {
   const questions = ofKind('ln-of-printed');
-  assert.ok(questions.length >= 6, `${questions.length} ln(k) questions`);
+  assert.ok(questions.length >= 6, `${questions.length} ln(N) questions`);
   for (const question of questions) {
     const k = asLnArgument(valueOfPrinted(LN_OF_PRINTED.exec(readableText(question))[1]));
     assert.equal(question.keys.length, 1);
@@ -368,7 +371,7 @@ test('the stationary points are found where the printed gradient changes sign', 
   assert.equal(roundTo3(singleRoot((x) => derivativeAt(curve, x), 0.01, 5)), Number(decimal.keys[0]));
   const [mixedReview] = ofKind('stationary-k');
   const mixedCurve = asFunction(STATIONARY_K.exec(readableText(mixedReview))[1]);
-  assert.ok(close(asLnArgument(2 * singleRoot((x) => derivativeAt(mixedCurve, x), 0.01, 5)), keyNumber(mixedReview.keys[0]), 1e-6));
+  assert.ok(close(asLnArgument(2 * singleRoot((x) => derivativeAt(mixedCurve, x), -5, 5)), keyNumber(mixedReview.keys[0]), 1e-6));
   const [exam] = ofKind('exam-stationary-k');
   const examCurve = asFunction(EXAM_CURVE.slice(2));
   const stationary = singleRoot((x) => derivativeAt(examCurve, x), 0.01, 5);
@@ -391,8 +394,18 @@ test('cosh from sinh, the sinh substitution and the cosh limit are right for eve
   const [, factor, number] = SINH_SUBSTITUTION.exec(readableText(substitution)).map(Number);
   for (const u of [0.2, 0.9, 1.7]) assert.ok(close(Math.sqrt((factor * sinh(u)) ** 2 + number) / cosh(u), keyNumber(substitution.keys[0]), 1e-9));
   const [limit] = ofKind('exam-limit');
-  assert.ok(close(2 * cosh(Math.log(keyNumber(limit.keys[0]))), 5 / 2, 1e-9), 'x = 2cosh(ln k) = 5/2');
+  assert.ok(close(2 * cosh(Math.log(keyNumber(limit.keys[0]))), 29 / 10, 1e-9), 'x = 2cosh(ln N) = 29/10');
   assert.ok(Math.log(keyNumber(limit.keys[0])) >= 0, 'u is not negative on the inverse cosh branch');
+});
+
+test('the two reverse questions: the limit gives the printed integral, and the number in front gives the printed stationary point', () => {
+  const [limit] = ofKind('limit-from-value');
+  const [, integrand, argument] = LIMIT_FROM_VALUE.exec(readableText(limit));
+  assert.ok(close(simpson(asFunction(integrand), 0, keyNumber(limit.keys[0])), Math.log(Number(argument)), 1e-6));
+  const [coefficient] = ofKind('coefficient-from-stationary');
+  const [, sinhCoefficient, at] = COEFFICIENT_FROM_STATIONARY.exec(readableText(coefficient));
+  const curve = (x) => keyNumber(coefficient.keys[0]) * cosh(x) - Number(sinhCoefficient) * sinh(x);
+  assert.ok(close(singleRoot((x) => derivativeAt(curve, x), -5, 5), constant(at), 1e-6));
 });
 
 test('a curve through a point: the key has the printed gradient and passes through the printed point, and a curve through a second point is built from its integral', () => {
@@ -415,7 +428,7 @@ test('a curve through a point: the key has the printed gradient and passes throu
   const [flipValue] = ofKind('flip-value');
   const [, flipDerivative, start, point] = FLIP_VALUE.exec(readableText(flipValue));
   assert.ok(close(Number(start) + simpson(asFunction(flipDerivative), 0, constant(point)), keyNumber(flipValue.keys[0]), 1e-6));
-  // a curve through (5, ln 6): y at 15/4 is ln 6 plus the integral from 5 to 15/4 of the gradient
+  // a curve through (17, ln 2): y at 39 is ln 2 plus the integral from 17 to 39 of the gradient
   const [curveLn] = ofKind('curve-ln');
   const [, lnGradient, startX, startLn, endX] = CURVE_LN.exec(readableText(curveLn));
   assert.ok(close(asLnArgument(Math.log(Number(startLn)) + simpson(asFunction(lnGradient), Number(startX), constant(endX))), keyNumber(curveLn.keys[0]), 1e-6));
@@ -485,8 +498,8 @@ const FORMULA_SLIPS = [
   { find: 'Differentiate {m:cosh^(-1)(3x)}', wrong: '3/sqrt(9x^2+1)', slip: (x) => 3 / Math.sqrt(9 * x * x + 1), word: /plus sign/ },
   { find: 'Differentiate {m:tanh^(-1)(4x)}', wrong: '4/(1+16x^2)', slip: (x) => 4 / (1 + 16 * x * x), word: /plus sign/ },
   { find: 'Differentiate {m:tanh^(-1)(4x)}', wrong: '1/(1-16x^2)', slip: (x) => 1 / (1 - 16 * x * x), word: /forgot the factor/ },
-  { find: 'Differentiate {m:sinh^(-1)(frac(x, 2))}', wrong: '1/sqrt(1+x^2/4)', slip: (x) => 1 / Math.sqrt(1 + x * x / 4), word: /forgot the factor/ },
-  { find: 'Differentiate {m:sinh^(-1)(frac(x, 2))}', wrong: '1/(2sqrt(1+x^2))', slip: (x) => 1 / (2 * Math.sqrt(1 + x * x)), word: /did not divide/ },
+  { find: 'Differentiate {m:sinh^(-1)(frac(x, 6))}', wrong: '1/sqrt(1+x^2/36)', slip: (x) => 1 / Math.sqrt(1 + x * x / 36), word: /forgot the factor/ },
+  { find: 'Differentiate {m:sinh^(-1)(frac(x, 6))}', wrong: '1/(6sqrt(1+x^2))', slip: (x) => 1 / (6 * Math.sqrt(1 + x * x)), word: /did not divide/ },
   { find: 'Differentiate {m:sinh^(-1)(x^2)}', wrong: '1/sqrt(1+x^4)', slip: (x) => 1 / Math.sqrt(1 + x ** 4), word: /forgot the factor/ },
   { find: 'Differentiate {m:sinh^(-1)(x^2)}', wrong: '2x/sqrt(1+x^2)', slip: (x) => (2 * x) / Math.sqrt(1 + x * x), word: /not \{m:x\^2\}/ },
   { find: 'Differentiate {m:ln(cosh(x))}', wrong: '1/cosh(x)', slip: (x) => 1 / Math.cosh(x), word: /forgot to multiply/ },
@@ -497,21 +510,22 @@ const FORMULA_SLIPS = [
   // integrals
   { find: 'Find {m:int()frac(1, sqrt(4-x^2))dx}', wrong: 'arcsin(x)', slip: (x) => Math.asin(x), word: /forgot the 2/ },
   { find: 'Find {m:int()frac(1, sqrt(4-x^2))dx}', wrong: 'arcsin(x/4)', slip: (x) => Math.asin(x / 4), word: /instead of \{m:a=2\}/ },
-  { find: 'Find {m:int()sinh(3x)dx}', wrong: '3cosh(3x)', slip: (x) => 3 * Math.cosh(3 * x), word: /multiplied by 3/ },
-  { find: 'Find {m:int()sinh(3x)dx}', wrong: 'cosh(3x)', slip: (x) => Math.cosh(3 * x), word: /forgot the/ },
-  { find: 'Find {m:int()sinh(3x)dx}', wrong: '-cosh(3x)/3', slip: (x) => -Math.cosh(3 * x) / 3, word: /minus sign that belongs/ },
+  { find: 'Find {m:int()sinh(8x)dx}', wrong: '8cosh(8x)', slip: (x) => 8 * Math.cosh(8 * x), word: /multiplied by 8/ },
+  { find: 'Find {m:int()sinh(8x)dx}', wrong: 'cosh(8x)', slip: (x) => Math.cosh(8 * x), word: /forgot the/ },
+  { find: 'Find {m:int()sinh(8x)dx}', wrong: '-cosh(8x)/8', slip: (x) => -Math.cosh(8 * x) / 8, word: /minus sign that belongs/ },
   { find: 'Find {m:int()cosh(frac(x, 2))dx}', wrong: 'sinh(x/2)/2', slip: (x) => Math.sinh(x / 2) / 2, word: /divided by 2/ },
   { find: 'Find {m:int()cosh(frac(x, 2))dx}', wrong: 'sinh(x/2)', slip: (x) => Math.sinh(x / 2), word: /forgot the factor 2/ },
   { find: 'Find {m:int()frac(1, cosh^2(2x))dx}', wrong: 'tanh(2x)', slip: (x) => Math.tanh(2 * x), word: /forgot the/ },
   { find: 'Find {m:int()frac(1, cosh^2(2x))dx}', wrong: '2tanh(2x)', slip: (x) => 2 * Math.tanh(2 * x), word: /multiplied by 2/ },
-  { find: 'Find {m:int()tanh(x)dx}', wrong: 'ln(sinh(x))', slip: (x) => Math.log(Math.sinh(x)), word: /put \{m:sinh\} inside/ },
-  { find: 'Find {m:int()tanh(x)dx}', wrong: '1/cosh^2(x)', slip: (x) => 1 / Math.cosh(x) ** 2, word: /differentiated instead/ },
+  { find: 'Find {m:int()tanh(6x)dx}', wrong: 'ln(cosh(6x))', slip: (x) => Math.log(Math.cosh(6 * x)), word: /forgot the/ },
+  { find: 'Find {m:int()tanh(6x)dx}', wrong: 'ln(sinh(6x))/6', slip: (x) => Math.log(Math.sinh(6 * x)) / 6, word: /put \{m:sinh\} inside/ },
+  { find: 'Find {m:int()tanh(6x)dx}', wrong: '6/cosh^2(6x)', slip: (x) => 6 / Math.cosh(6 * x) ** 2, word: /differentiated instead/ },
   { find: 'Find {m:int()sinh(x)cosh^2(x)dx}', wrong: 'cosh^3(x)', slip: (x) => Math.cosh(x) ** 3, word: /forgot the/ },
   { find: 'Find {m:int()sinh(x)cosh^2(x)dx}', wrong: 'sinh^3(x)/3', slip: (x) => Math.sinh(x) ** 3 / 3, word: /wrong function/ },
   { find: 'Find {m:int()frac(1, sqrt(x^2+4))dx}', wrong: 'sinh^-1(x)', slip: (x) => Math.asinh(x), word: /forgot the 2/ },
   { find: 'Find {m:int()frac(1, sqrt(x^2+4))dx}', wrong: 'sinh^-1(x/4)', slip: (x) => Math.asinh(x / 4), word: /instead of \{m:a=2\}/ },
-  { find: 'Find {m:int()frac(1, sqrt(x^2-9))dx}', wrong: 'cosh^-1(x/9)', slip: (x) => Math.acosh(x / 9), word: /instead of \{m:a=3\}/ },
-  { find: 'Find {m:int()frac(1, sqrt(x^2-9))dx}', wrong: 'sinh^-1(x/3)', slip: (x) => Math.asinh(x / 3), word: /sign inside the root/ },
+  { find: 'Find {m:int()frac(1, sqrt(x^2-36))dx}', wrong: 'cosh^-1(x/36)', slip: (x) => Math.acosh(x / 36), word: /instead of \{m:a=6\}/ },
+  { find: 'Find {m:int()frac(1, sqrt(x^2-36))dx}', wrong: 'sinh^-1(x/6)', slip: (x) => Math.asinh(x / 6), word: /sign inside the root/ },
   { find: 'Find {m:int()frac(5, sqrt(x^2+1))dx}', wrong: 'sinh^-1(5x)', slip: (x) => Math.asinh(5 * x), word: /put the 5 inside/ },
   { find: 'Find {m:int()frac(5, sqrt(x^2+1))dx}', wrong: 'sinh^-1(x)', slip: (x) => Math.asinh(x), word: /dropped the 5/ },
   { find: 'Find {m:int()frac(1, sqrt(9x^2+16))dx}', wrong: 'sinh^-1(3x/4)', slip: (x) => Math.asinh((3 * x) / 4), word: /forgot the factor/ },
@@ -566,8 +580,8 @@ const NUMERIC_SLIPS = [
   ['{m:y=e^(3x)}', '1', () => Math.exp(0)],
   ['Work out {m:cosh(ln 2)}', '5/2', () => 2 + 1 / 2],
   ['Work out {m:cosh(ln 2)}', '3/4', () => sinh(Math.log(2))],
-  ['{m:sinh^(-1)(frac(3, 4))=ln(k)}', '3/4', () => 3 / 4],
-  ['{m:sinh^(-1)(frac(3, 4))=ln(k)}', '1/2', () => asLnArgument(arsinh(-3 / 4))],
+  ['{m:sinh^(-1)(frac(3, 4))=ln(N)}', '3/4', () => 3 / 4],
+  ['{m:sinh^(-1)(frac(3, 4))=ln(N)}', '1/2', () => asLnArgument(arsinh(-3 / 4))],
   ['{m:x^2-6x+13=(x-3)^2+k}', '13', () => 13],
   ['{m:x^2-6x+13=(x-3)^2+k}', '22', () => 13 + 9],
   ['{m:sinh(x)=frac(3, 4)} and', '7/4', () => 1 + 3 / 4],
@@ -586,37 +600,37 @@ const NUMERIC_SLIPS = [
   ['{m:int(0, ln 3)sinh(x)dx}', '4/3', () => sinh(Math.log(3))],
   ['{m:int(0, 1)sinh^2(x)dx}', '0.907', () => sinh(2) / 4],
   ['{m:int(0, 1)sinh^2(x)dx}', '1.407', () => sinh(2) / 4 + 0.5],
-  ['{m:int(0, 3)frac(1, sqrt(x^2+16))dx=ln(k)}', '3/4', () => 3 / 4],
-  ['{m:int(0, 3)frac(1, sqrt(x^2+16))dx=ln(k)}', '5/4', () => Math.sqrt((3 / 4) ** 2 + 1)],
-  ['{m:int(13, 15)frac(1, sqrt(x^2-144))dx=ln(k)}', '2', () => asLnArgument(arcosh(15 / 12))],
-  ['{m:int(13, 15)frac(1, sqrt(x^2-144))dx=ln(k)}', '15/13', () => 15 / 13],
+  ['{m:int(0, 8)frac(1, sqrt(x^2+225))dx=ln(N)}', '8/15', () => 8 / 15],
+  ['{m:int(0, 8)frac(1, sqrt(x^2+225))dx=ln(N)}', '17/15', () => Math.sqrt((8 / 15) ** 2 + 1)],
+  ['{m:int(13, 15)frac(1, sqrt(x^2-144))dx=ln(N)}', '2', () => asLnArgument(arcosh(15 / 12))],
+  ['{m:int(13, 15)frac(1, sqrt(x^2-144))dx=ln(N)}', '15/13', () => 15 / 13],
   ['{m:int(5, 10)frac(1, sqrt(x^2-16))dx}', '1.567', () => arcosh(10 / 4)],
   ['{m:int(5, 10)frac(1, sqrt(x^2-16))dx}', '0.693', () => arcosh(5 / 4)],
   ['{m:x^2+2x+10=(x+1)^2+k}', '10', () => 10],
   ['{m:x^2+2x+10=(x+1)^2+k}', '11', () => 10 + 1],
-  ['{m:int(-3, 0)frac(1, sqrt(x^2+6x+25))dx=ln(k)}', '3/4', () => 3 / 4],
-  ['{m:int(-3, 0)frac(1, sqrt(x^2+6x+25))dx=ln(k)}', '5/4', () => Math.sqrt((3 / 4) ** 2 + 1)],
-  ['{m:int(0, frac(3, 2))sqrt(x^2+4)dx}', '1.631', () => Math.log(2) + 15 / 16],
-  ['{m:int(0, frac(3, 2))sqrt(x^2+4)dx}', '13.018', () => 2 * 1.5 + sinh(3)],
-  ['{m:int(3, 5)sqrt(x^2-9)dx}', '1.685', () => 3 * (sinh(2 * Math.log(3)) / 4 - Math.log(3) / 2)],
-  ['{m:int(3, 5)sqrt(x^2-9)dx}', '14.944', () => 9 * (sinh(2 * Math.log(3)) / 4 + Math.log(3) / 2)],
+  ['{m:int(-3, 2)frac(1, sqrt(x^2+6x+153))dx=ln(N)}', '5/12', () => 5 / 12],
+  ['{m:int(-3, 2)frac(1, sqrt(x^2+6x+153))dx=ln(N)}', '13/12', () => Math.sqrt((5 / 12) ** 2 + 1)],
+  ['{m:int(0, frac(8, 3))sqrt(x^2+4)dx}', '3.321', () => Math.log(3) + 20 / 9],
+  ['{m:int(0, frac(8, 3))sqrt(x^2+4)dx}', '108.895', () => 2 * (8 / 3) + sinh(16 / 3)],
+  ['{m:int(3, frac(51, 8))sqrt(x^2-9)dx}', '3.897', () => 3 * (sinh(2 * Math.log(4)) / 4 - Math.log(4) / 2)],
+  ['{m:int(3, frac(51, 8))sqrt(x^2-9)dx}', '24.168', () => 9 * (sinh(2 * Math.log(4)) / 4 + Math.log(4) / 2)],
   ['{m:x=3sinh(u)}', '9', () => 9],
-  ['{m:f\'(x)=frac(1, sqrt(x^2+25))}', '12/5', () => 12 / 5],
-  ['{m:f\'(x)=frac(1, sqrt(x^2+25))}', '13/5', () => Math.sqrt((12 / 5) ** 2 + 1)],
+  ['{m:f\'(x)=frac(1, sqrt(x^2+81))}', '40/9', () => 40 / 9],
+  ['{m:f\'(x)=frac(1, sqrt(x^2+81))}', '41/9', () => Math.sqrt((40 / 9) ** 2 + 1)],
   ['{m:f\'(x)=frac(6, cosh^2(2x))}', '12/5', () => 3 * tanh(Math.log(3))],
   ['{m:f\'(x)=frac(6, cosh^2(2x))}', '4/5', () => tanh(Math.log(3))],
-  ['{m:frac(dy, dx)=frac(1, sqrt(x^2-9))}', '2', () => 2],
-  ['{m:frac(dy, dx)=frac(1, sqrt(x^2-9))}', '12', () => 6 * 2],
-  ['{m:frac(dy, dx)=5cosh(5x)}', '3/4', () => sinh(Math.log(2))],
-  ['{m:frac(dy, dx)=5cosh(5x)}', '13/4', () => cosh(Math.log(2)) + 2],
+  ['{m:frac(dy, dx)=frac(1, sqrt(x^2-225))}', '5', () => asLnArgument(arcosh(39 / 15))],
+  ['{m:frac(dy, dx)=frac(1, sqrt(x^2-225))}', '10', () => 2 * asLnArgument(arcosh(39 / 15))],
+  ['{m:frac(dy, dx)=4cosh(4x)}', '15/8', () => sinh(Math.log(4))],
+  ['{m:frac(dy, dx)=4cosh(4x)}', '33/8', () => cosh(Math.log(4)) + 2],
   ['{m:y=3tanh(x)}', '12/5', () => 3 / cosh(Math.log(2))],
   ['{m:y=3tanh(x)}', '75/16', () => 3 * cosh(Math.log(2)) ** 2],
   ['{m:int(0, 1)sinh(2x)dx}', '2.762', () => cosh(2) - 1],
   ['{m:int(0, 1)sinh(2x)dx}', '1.813', () => sinh(2) / 2],
-  ['{m:int(0, 15)frac(1, sqrt(x^2+64))dx=ln(k)}', '15/8', () => 15 / 8],
-  ['{m:int(0, 15)frac(1, sqrt(x^2+64))dx=ln(k)}', '17/8', () => Math.sqrt((15 / 8) ** 2 + 1)],
-  ['{m:y=5cosh(x)-4sinh(x)}', '4/5', () => 4 / 5],
-  ['{m:y=5cosh(x)-4sinh(x)}', '1/9', () => asLnArgument(-2 * artanh(4 / 5))],
+  ['{m:int(0, 15)frac(1, sqrt(x^2+64))dx=ln(N)}', '15/8', () => 15 / 8],
+  ['{m:int(0, 15)frac(1, sqrt(x^2+64))dx=ln(N)}', '17/8', () => Math.sqrt((15 / 8) ** 2 + 1)],
+  ['{m:y=5cosh(x)+3sinh(x)}', '-3/5', () => -3 / 5],
+  ['{m:y=5cosh(x)+3sinh(x)}', '4', () => asLnArgument(2 * artanh(3 / 5))],
   ['{m:y=cosh^(-1)(frac(x, 5))} at the point', '5/12', () => 1 / Math.sqrt(169 / 25 - 1)],
   ['{m:y=cosh^(-1)(frac(x, 5))} at the point', '1/60', () => (1 / 5) / 12],
   ['The stationary point has', '7/4', () => 1 + 3 / 4],
@@ -629,14 +643,18 @@ const NUMERIC_SLIPS = [
   ['{m:int(0, ln 3)sinh(x)cosh(x)dx}', '25/18', () => cosh(Math.log(3)) ** 2 / 2],
   ['{m:int(0, ln 3)f(x)dx}', '2', () => 10 / 9 + 8 / 9],
   ['{m:int(0, ln 3)f(x)dx}', '0.772', () => Math.log(3) / 2 + 10 / 9 - 8 / 9],
-  ['{m:int(0, 12)frac(1, sqrt(x^2+25))dx=ln(k)}', '12/5', () => 12 / 5],
-  ['{m:int(0, 12)frac(1, sqrt(x^2+25))dx=ln(k)}', '13/5', () => Math.sqrt((12 / 5) ** 2 + 1)],
+  ['{m:int(0, 20)frac(1, sqrt(x^2+441))dx=ln(N)}', '20/21', () => 20 / 21],
+  ['{m:int(0, 20)frac(1, sqrt(x^2+441))dx=ln(N)}', '29/21', () => Math.sqrt((20 / 21) ** 2 + 1)],
   ['{m:int(-2, 4)frac(1, sqrt(x^2+4x+8))dx}', '1.099', () => Math.log(3)],
   ['{m:int(-2, 4)frac(1, sqrt(x^2+4x+8))dx}', '1.763', () => arcosh(3)],
-  ['the limit {m:x=frac(5, 2)}', '5/4', () => 5 / 4],
-  ['the limit {m:x=frac(5, 2)}', '1/2', () => asLnArgument(-arcosh(5 / 4))],
-  ['{m:int(2, frac(5, 2))sqrt(x^2-4)dx}', '0.244', () => 0.5 * (15 / 8 - 2 * Math.log(2))],
-  ['{m:int(2, frac(5, 2))sqrt(x^2-4)dx}', '3.261', () => 15 / 8 + 2 * Math.log(2)],
+  ['the limit {m:x=frac(29, 10)}', '29/20', () => 29 / 20],
+  ['the limit {m:x=frac(29, 10)}', '2/5', () => asLnArgument(-arcosh(29 / 20))],
+  ['{m:int(2, frac(29, 10))sqrt(x^2-4)dx}', '0.606', () => 0.5 * (sinh(2 * Math.log(2.5)) - 2 * Math.log(2.5))],
+  ['{m:int(2, frac(29, 10))sqrt(x^2-4)dx}', '4.878', () => sinh(2 * Math.log(2.5)) + 2 * Math.log(2.5)],
+  ['{m:int(0, b)frac(1, sqrt(x^2+16))dx=ln 3}', '4/3', () => sinh(Math.log(3))],
+  ['{m:int(0, b)frac(1, sqrt(x^2+16))dx=ln 3}', '12', () => 4 * 3],
+  ['{m:y=a cosh(x)-5sinh(x)}', '4', () => 5 * tanh(Math.log(3))],
+  ['{m:y=a cosh(x)-5sinh(x)}', '4/5', () => tanh(Math.log(3))],
   // exam question 4: integration by parts. x sinh(x) with the wrong sign, or with cosh(x) integrated as cosh(x); x^2 cosh(x) stopped early, or with x sinh(x) integrated with the wrong sign; and part (a) alone, or with the second integral subtracted
   ['{m:int(0, ln 2)x sinh(x)dx}', '1.616', () => cosh(Math.log(2)) * Math.log(2) + sinh(Math.log(2))],
   ['{m:int(0, ln 2)x sinh(x)dx}', '0.616', () => Math.log(2) * cosh(Math.log(2)) - (cosh(Math.log(2)) - cosh(0))],
@@ -674,7 +692,7 @@ const optionFunction = (option) => asFunction(FIRST_MATH.exec(option.html)[1]);
 const FORMULA_CHOICES = [
   { pattern: /^Which of these is the derivative of \{m:(.+?)\}\?$/, rule: (printed, option, points) => points.every((x) => close(derivativeAt(printed, x), option(x))) },
   { pattern: /^Which of these functions has derivative \{m:(.+?)\}\?$/, rule: (printed, option, points) => points.every((x) => close(derivativeAt(option, x), printed(x))) },
-  { pattern: /^Which of these is \{m:int\(\)(.+?)dx\}\?$/, rule: (printed, option, points) => points.every((x) => close(derivativeAt(option, x), printed(x))) },
+  { pattern: /^Which of these is \{m:int\(\)(.+?)dx\}(?: for \{m:x>frac\(3, 4\)\})?\?$/, rule: (printed, option, points) => points.every((x) => close(derivativeAt(option, x), printed(x))) },
 ];
 test('in each formula multiple-choice question exactly the right option is true, checked numerically, and no two options are the same function', () => {
   let formulaQuestions = 0;
@@ -776,6 +794,8 @@ test('the derivative results of lessons 1 and 2 hold for many values of x, for e
     for (const x of [0.4, 1.1, 2.3]) assert.ok(close(derivativeAt((value) => arsinh(value / a), x), 1 / Math.sqrt(x * x + a * a)), `sinh^-1(x/${a})`);
     for (const x of [a + 0.4, a + 1.1, a + 3.3]) assert.ok(close(derivativeAt((value) => arcosh(value / a), x), 1 / Math.sqrt(x * x - a * a)), `cosh^-1(x/${a})`);
   }
+  for (const a of [2, 5]) for (const x of at) assert.ok(close(derivativeAt((value) => artanh(value / a), x), a / (a * a - x * x)), `the proof: tanh^-1(x/${a})`);
+  for (const x of at) assert.ok(close(derivativeAt((value) => 1 / cosh(value), x), -tanh(x) / cosh(x)), 'the proof: sech(x)');
   // the worked derivatives and gradients
   for (const x of at) {
     assert.ok(close(derivativeAt((value) => value * sinh(value), x), sinh(x) + x * cosh(x)));
@@ -798,6 +818,7 @@ test('the integral results of lessons 3 to 5 hold, and the definite integrals th
   for (const x of at) {
     assert.ok(close(derivativeAt((value) => cosh(2 * value) / 2, x), sinh(2 * x)) && close(derivativeAt((value) => 3 * sinh(value / 3), x), cosh(x / 3)));
     assert.ok(close(derivativeAt((value) => 2 * tanh(5 * value), x), 10 / cosh(5 * x) ** 2));
+    assert.ok(close(derivativeAt((value) => (value / 2) * cosh(2 * value) - sinh(2 * value) / 4, x), x * sinh(2 * x)), 'the worked integration by parts');
     assert.ok(close(derivativeAt((value) => sinh(value) ** 4 / 4, x), cosh(x) * sinh(x) ** 3));
     assert.ok(close(derivativeAt((value) => value / 2 + sinh(2 * value) / 4, x), cosh(x) ** 2) && close(derivativeAt((value) => sinh(2 * value) / 4 - value / 2, x), sinh(x) ** 2));
     assert.ok(close(cosh(x) ** 2, (1 + cosh(2 * x)) / 2) && close(sinh(x) ** 2, (cosh(2 * x) - 1) / 2) && close(cosh(2 * x), 2 * cosh(x) ** 2 - 1) && close(cosh(2 * x), 1 + 2 * sinh(x) ** 2));
@@ -822,7 +843,8 @@ test('the integral results of lessons 3 to 5 hold, and the definite integrals th
   near(simpson(cosh, 0, Math.log(2)), 3 / 4);
   near(simpson((x) => sinh(x / 2), 0, 2), 2 * cosh(1) - 2);
   near(simpson((x) => cosh(x) ** 2, 0, Math.log(2)), Math.log(2) / 2 + 15 / 32);
-  near(simpson((x) => cosh(5 * x), 0, Math.log(2) / 5), 3 / 20);
+  near(simpson((x) => cosh(5 * x), 0, Math.log(6) / 5), 7 / 12);
+  assert.ok(close(sinh(Math.log(6)), 35 / 12));
   near(simpson(asFunction('frac(1, sqrt(x^2+9))'), 0, 4), Math.log(3));
   near(simpson(asFunction('frac(1, sqrt(x^2-9))'), 15 / 4, 5), Math.log(3 / 2));
   near(simpson(asFunction('frac(1, sqrt(x^2+49))'), 0, 24), Math.log(7));
@@ -841,8 +863,9 @@ test('the integral results of lessons 3 to 5 hold, and the definite integrals th
   near(simpson(asFunction('cosh^2(x)'), 0, Math.log(3)), Math.log(3) / 2 + 10 / 9);
   near(simpson(asFunction('sinh(x)cosh(x)'), 0, Math.log(3)), 8 / 9);
   near(simpson(asFunction('frac(1, sqrt(x^2+4x+8))'), -2, 4), arsinh(3));
-  near(simpson(asFunction('sqrt(x^2-4)'), 2, 5 / 2), 15 / 8 - 2 * Math.log(2));
-  near(simpson(asFunction('frac(1, sqrt(x^2+25))'), 0, 12), Math.log(5));
+  near(simpson(asFunction('sqrt(x^2-4)'), 2, 29 / 10), (25 / 4 - 4 / 25) / 2 - 2 * Math.log(5 / 2));
+  near(simpson(asFunction('frac(1, sqrt(x^2+441))'), 0, 20), Math.log(7 / 3));
+  near(simpson(asFunction('frac(1, sqrt(x^2+1))'), 0, 7 / 24), Math.log(4 / 3));
   // exam question 4: the by-parts antiderivatives, each checked by differentiating, and the exact value of part (a) and its follow-ups
   for (const x of at) {
     assert.ok(close(derivativeAt((value) => value * sinh(value) - cosh(value), x), x * cosh(x)) && close(derivativeAt((value) => value * cosh(value) - sinh(value), x), x * sinh(x)));
@@ -856,6 +879,12 @@ test('the integral results of lessons 3 to 5 hold, and the definite integrals th
 });
 
 // ---- structure ----
+// {m:e^1.5} is drawn as e^1 (the decimal part is lost), so a decimal power needs brackets: {m:e^(1.5)}
+test('every decimal power is in brackets', () => {
+  const unbracketed = [...SOURCE.matchAll(/\{md?:([^{}]*)\}/g)].map((found) => found[1]).filter((text) => /\^-?\d+\.\d/.test(text));
+  assert.deepEqual(unbracketed, []);
+});
+
 test('every question has hints and a worked solution', () => {
   const problems = [];
   for (const question of QUESTIONS) {
@@ -947,7 +976,7 @@ test('the maths is split so it can wrap at 320px: no single piece of shorthand i
 test('the first Key box links the topics the page builds on, and each exists', () => {
   const firstKey = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
   const links = [...firstKey.matchAll(/href="([^"]+)"/g)].map((found) => found[1]);
-  assert.deepEqual(links, ['hyperbolic-functions.html', 'inverse-hyperbolic.html', 'inverse-trig-calculus.html']);
+  assert.deepEqual(links, ['hyperbolic-functions.html', 'inverse-hyperbolic.html', 'inverse-trig-calculus.html', '../a-level/differentiation-implicit-param.html', '../a-level/integration-parts.html']);
   for (const link of links) assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', link), 'utf8').length > 0, link);
 });
 

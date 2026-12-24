@@ -216,8 +216,8 @@ const e = Math.E;
 const EQUATIONS = {
   sevenMinusThreeY: standardForm((x, y, yp) => yp - (7 - 3 * y)),
   minusFourY: standardForm((x, y, yp) => yp - 4 * y - Math.exp(x)),
-  threeOverX: standardForm((x, y, yp) => yp + (3 / x) * y - x),
-  oneOverXMinus: standardForm((x, y, yp) => yp - y / x - x * x),
+  sevenOverX: standardForm((x, y, yp) => yp + (7 / x) * y - x),
+  minusTwoOverX: standardForm((x, y, yp) => yp - (2 * y) / x - x * x),
   twoYPrime: standardForm((x, y, yp) => 2 * yp + 6 * y - Math.exp(-2 * x)),
   sixY: standardForm((x, y, yp) => yp + 6 * y - x),
   twoYExpX: standardForm((x, y, yp) => yp + 2 * y - Math.exp(x)),
@@ -232,7 +232,7 @@ const EQUATIONS = {
   threeYExpX: standardForm((x, y, yp) => yp + 3 * y - Math.exp(x)),
   xTimesTwoY: standardForm((x, y, yp) => x * yp + 2 * y - 8 * x * x),
   fourYPrime: standardForm((x, y, yp) => 4 * yp + 8 * y - 20 * Math.exp(x)),
-  xYMinusY: standardForm((x, y, yp) => x * yp - y - x ** 3),
+  xMinusTwoY: standardForm((x, y, yp) => x * yp - 2 * y - x ** 4),
   minusTwoXY: standardForm((x, y, yp) => yp - 2 * x * y - 4 * x),
   sixMinusThreeYOverX: standardForm((x, y, yp) => yp - (6 - (3 * y) / x)),
   infusionHalf: standardForm((x, y, yp) => yp + 0.5 * y - 4),
@@ -241,13 +241,13 @@ const EQUATIONS = {
   xTwoSix: standardForm((x, y, yp) => x * yp + 2 * y - 6 * x),
   expDecayTwo: standardForm((x, y, yp) => yp + y - 2 * Math.exp(-x)),
   xMinusThree: standardForm((x, y, yp) => x * yp - 3 * y - x * x),
-  twoYSixX: standardForm((x, y, yp) => yp + 2 * y - 6 * x),
+  threeYNineX: standardForm((x, y, yp) => yp + 3 * y - 9 * x),
   cooling: standardForm((t, y, yp) => yp - -0.1 * (y - 15)),
   twoXY: standardForm((x, y, yp) => yp + 2 * x * y - 4 * x),
   xFourY: standardForm((x, y, yp) => x * yp + 4 * y - 8 * x),
   oneOverXTwo: standardForm((x, y, yp) => yp - y / x - 2 * x * x),
-  examOne: standardForm((x, y, yp) => x * yp + 2 * y - 4 * x * x),
-  infusionFour: standardForm((t, y, yp) => yp + 0.4 * y - 6),
+  examOne: standardForm((x, y, yp) => x * yp + 8 * y - 20 * x * x),
+  infusionFour: standardForm((t, y, yp) => yp + 0.4 * y - 10),
   examThree: standardForm((x, y, yp) => yp + 2 * y - 3 * Math.exp(-2 * x)),
   examFour: standardForm((x, y, yp) => x * yp + y - Math.log(x)),
 };
@@ -270,15 +270,15 @@ number('Find {m:frac(d, dx)(e^(x^2))}', () => derivative((x) => Math.exp(x * x),
 // lesson 1
 number('{m:frac(dy, dx)=7-3y}', () => EQUATIONS.sevenMinusThreeY.P(0.5), { '-3': () => -3 });
 number('{m:frac(dy, dx)-4y=e^x}. The integrating factor is', () => Math.log(factorOf(EQUATIONS.minusFourY, 0)(1)), { 4: () => 4 });
-number('The integrating factor is {m:x^n}', () => Math.log(factorOf(EQUATIONS.threeOverX, 1)(2)) / Math.log(2), { '1/3': () => 1 / 3 });
-number('Find its value when {m:x=4}', () => factorOf(EQUATIONS.oneOverXMinus, 1)(4), { 4: () => 4 });
+number('The integrating factor is {m:x^n}', () => Math.log(factorOf(EQUATIONS.sevenOverX, 1)(2)) / Math.log(2), { '1/7': () => 1 / 7 });
+number('Find its value when {m:x=4}', () => factorOf(EQUATIONS.minusTwoOverX, 1)(4), { 16: () => 4 ** 2 });
 number('{m:2 frac(dy, dx)+6y=e^(-2x)}', () => EQUATIONS.twoYPrime.P(0.5), { 6: () => 6 });
 formula('Find the integrating factor of {m:frac(dy, dx)+6y=x}', 'factor', () => EQUATIONS.sixY, { 'e^6': () => () => Math.exp(6), 'e^(6x+c)': () => (x, c) => Math.exp(6 * x + c) });
 // lesson 2
 number('Multiplying by {m:e^(2x)} gives', () => parameterThatSolves(EQUATIONS.twoYExpX, (x, a) => a * Math.exp(x)), { 3: () => 3, 1: () => 1 });
 number('{m:frac(dy, dx)+2y=x}. The general solution is', () => parameterThatSolves(EQUATIONS.twoYX, (x, b) => 0.5 * x + b), { '1/4': () => 1 / 4, 0: () => 0 });
 formula('general solution of {m:frac(dy, dx)+5y=15}', 'solution', () => EQUATIONS.fiveYFifteen, { '3+c': () => (x, c) => 3 + c, '3+ce^(5x)': () => (x, c) => 3 + c * Math.exp(5 * x) });
-number('the right-hand side is {m:x^k}', () => Math.log(factorOf(EQUATIONS.twoOverXX, 1)(2) * EQUATIONS.twoOverXX.Q(2)) / Math.log(2), { 1: () => 1, 4: () => 4 });
+number('the right-hand side is {m:x^n}', () => Math.log(factorOf(EQUATIONS.twoOverXX, 1)(2) * EQUATIONS.twoOverXX.Q(2)) / Math.log(2), { 1: () => 1, 4: () => 4 });
 number('{m:frac(d, dx)(e^(-2x) y)=4e^x}', () => integrate((t) => 4 * Math.exp(t), -30, Math.LN2) * Math.exp(2 * Math.LN2), { 8: () => integrate((t) => 4 * Math.exp(t), -30, Math.LN2), 2: () => integrate((t) => 4 * Math.exp(t), -30, Math.LN2) * Math.exp(-2 * Math.LN2) });
 formula('general solution of {m:frac(dy, dx)+y=e^(-2x)}', 'solution', () => EQUATIONS.yPlusExpMinusTwo, { 'e^(-2x)+ce^(-x)': () => (x, c) => Math.exp(-2 * x) + c * Math.exp(-x), '-e^(-2x)+c': () => (x, c) => -Math.exp(-2 * x) + c });
 // lesson 3
@@ -290,37 +290,37 @@ number('{m:frac(dy, dx)+3y=e^x}, and {m:y=2}', () => constantThatFits((x, c) => 
 // lesson 4
 formula('Dividing by {m:x} gives', 'coefficient', () => (x) => EQUATIONS.xTimesTwoY.Q(x), { '8x^2': () => (x) => 8 * x * x, '8x^3': () => (x) => 8 * x ** 3 });
 number('{m:4 frac(dy, dx)+8y=20e^x}', () => EQUATIONS.fourYPrime.Q(1) / Math.exp(1), { 20: () => 20 });
-formula('general solution of {m:x frac(dy, dx)-y=x^3}', 'solution', () => EQUATIONS.xYMinusY, { 'x^3/2+c': () => (x, c) => x ** 3 / 2 + c, 'x^4/3+cx': () => (x, c) => x ** 4 / 3 + c * x });
+formula('general solution of {m:x frac(dy, dx)-2y=x^4}', 'solution', () => EQUATIONS.xMinusTwoY, { 'x^4/2+c': () => (x, c) => x ** 4 / 2 + c, 'x^5/3+cx^2': () => (x, c) => x ** 5 / 3 + c * x * x });
 number('{m:frac(dy, dx)-2x y=4x}, and', () => solveFrom(EQUATIONS.minusTwoXY, 0, 5, 1), { 6.155: () => -2 + 3 * e, 11.591: () => -2 + 5 * e });
 number('{m:frac(dy, dx)=6-frac(3y, x)}', () => parameterThatSolves(EQUATIONS.sixMinusThreeYOverX, (x, a) => a * x), { 6: () => 6, '-3': () => -3 });
 // lesson 5
-number('{m:frac(dC, dt)+0.5C=4}, with', () => solveFrom(EQUATIONS.infusionHalf, 0, 0, 40), { 4: () => 4, 2: () => 4 * 0.5 });
-number('Find {m:C} when {m:t=2}', () => solveFrom(EQUATIONS.infusionHalf, 0, 0, 2), { 2.943: () => 8 * Math.exp(-1), 7.632: () => 8 - Math.exp(-1) });
-number('find the time {m:t} at which {m:C=6}', () => crossing(solutionFrom(EQUATIONS.infusionHalf, 0, 0), 6, 0.1, 20), { 1.386: () => Math.log(4) });
+number('{m:frac(dm, dt)+0.5m=4}, with', () => solveFrom(EQUATIONS.infusionHalf, 0, 0, 40), { 4: () => 4, 2: () => 4 * 0.5 });
+number('Find {m:m} when {m:t=2}', () => solveFrom(EQUATIONS.infusionHalf, 0, 0, 2), { 2.943: () => 8 * Math.exp(-1), 7.632: () => 8 - Math.exp(-1) });
+number('find the time {m:t} at which {m:m=6}', () => crossing(solutionFrom(EQUATIONS.infusionHalf, 0, 0), 6, 0.1, 20), { 1.386: () => Math.log(4) });
 number('A bowl of soup', () => solveFrom(EQUATIONS.soup, 0, 80, 10), { 68.522: () => 20 + 80 * Math.exp(-0.5) });
 number('In a tank', () => solveFrom(EQUATIONS.tank, 0, 0, 200), { 500: () => 2.5 * 400 - 500 });
 // flip it
-number('satisfies {m:frac(dy, dx)+4y=k}', () => { const y = (x, c) => c * Math.exp(-4 * x) + 3; const k = (c, x) => derivative((t) => y(t, c), x) + 4 * y(x, c); assert.ok(close(k(1.37, 0.4), k(-2, 1.1), 1e-6)); return k(1.37, 0.4); }, { 3: () => 3, '-12': () => -12 });
-number('The integrating factor of the equation is {m:e^(k x)}', () => { const homogeneous = (x) => Math.exp(-3 * x); return -(Math.log(homogeneous(1)) - Math.log(homogeneous(0))); }, { '-3': () => -3 });
-number('{m:e^(5x) frac(dy, dx)+a e^(5x) y=', () => { const y = Math.sin; const x = 0.7; return (derivative((t) => Math.exp(5 * t) * y(t), x) - Math.exp(5 * x) * Math.cos(x)) / (Math.exp(5 * x) * y(x)); }, { 1: () => 1 });
+number('satisfies {m:frac(dy, dx)+4y=b}', () => { const y = (x, c) => c * Math.exp(-4 * x) + 3; const k = (c, x) => derivative((t) => y(t, c), x) + 4 * y(x, c); assert.ok(close(k(1.37, 0.4), k(-2, 1.1), 1e-6)); return k(1.37, 0.4); }, { 3: () => 3, '-12': () => -12 });
+number('The integrating factor of the equation is {m:e^(n x)}', () => { const homogeneous = (x) => Math.exp(-7 * x); return -(Math.log(homogeneous(1)) - Math.log(homogeneous(0))); }, { '-7': () => -7 });
+number('{m:e^(5x) frac(dy, dx)+b e^(5x) y=', () => { const y = Math.sin; const x = 0.7; return (derivative((t) => Math.exp(5 * t) * y(t), x) - Math.exp(5 * x) * Math.cos(x)) / (Math.exp(5 * x) * y(x)); }, { 1: () => 1 });
 number('{m:x^4 frac(dy, dx)+4x^3 y=', () => { const x = 1.3; const wanted = x ** 4 * Math.cos(x) + 4 * x ** 3 * Math.sin(x); return [1, 2, 3, 4, 5, 6].find((power) => close(derivative((t) => t ** power * Math.sin(t), x), wanted, 1e-6)); }, { 3: () => 3 });
-formula('The integrating factor of {m:frac(dy, dx)+P y=Q} is {m:x^3}', 'coefficient', () => (x) => derivative((t) => t ** 3, x) / x ** 3, { '3x^2': () => (x) => 3 * x * x, '3ln(x)': () => (x) => 3 * Math.log(x) });
+formula('The integrating factor of {m:frac(dy, dx)+P y=Q} is {m:frac(1, x^4)}', 'coefficient', () => (x) => derivative((s) => s ** -4, x) / x ** -4, { '-4/x^5': () => (x) => -4 / x ** 5, '-4ln(x)': () => (x) => -4 * Math.log(x), '4/x': () => (x) => 4 / x });
 // mixed review
 number('{m:x frac(dy, dx)+2y=6x} for {m:x>0}, with', () => solveFrom(EQUATIONS.xTwoSix, 1, 3, 2), { 5: () => 4 + 1, '19/4': () => 4 + 3 / 4 });
 number('{m:frac(dy, dx)+y=2e^(-x)}, and', () => solveFrom(EQUATIONS.expDecayTwo, 0, 3, 1), { 3.104: () => 2 + 3 * Math.exp(-1) });
 formula('Find the integrating factor of {m:x frac(dy, dx)-3y=x^2}', 'factor', () => EQUATIONS.xMinusThree, { 'x^3': () => (x) => x ** 3, 'e^(-3x)': () => (x) => Math.exp(-3 * x) });
-number('The general solution is {m:y=3x+b+c e^(-2x)}', () => parameterThatSolves(EQUATIONS.twoYSixX, (x, b) => 3 * x + b), { '3/2': () => 3 / 2, '-3': () => -3 });
+number('The general solution is {m:y=3x+b+c e^(-3x)}', () => parameterThatSolves(EQUATIONS.threeYNineX, (x, b) => 3 * x + b), { 1: () => 1, '-3': () => -3 });
 number('A drink at 80', () => crossing(solutionFrom(EQUATIONS.cooling, 0, 80), 40, 0, 60), { 4.855: () => 10 * Math.log(65 / 40) });
 number('{m:frac(dy, dx)+2x y=4x}, and', () => solveFrom(EQUATIONS.twoXY, 0, 4, 1), { 4: () => 2 + 2 });
 number('{m:x frac(dy, dx)+4y=8x} for', () => parameterThatSolves(EQUATIONS.xFourY, (x, a) => a * x), { 8: () => 8, 2: () => 8 / 4 });
 number('{m:frac(dy, dx)-frac(1, x) y=2x^2} for', () => solveFrom(EQUATIONS.oneOverXTwo, 1, 4, 2), { 11: () => 8 + 3, '23/4': () => 4 + (4 - 1 / 2) / 2 });
 // exam style
-formula('Write it as {m:frac(dy, dx)+frac(2, x) y=Q}', 'coefficient', () => (x) => EQUATIONS.examOne.Q(x), { '4x^2': () => (x) => 4 * x * x });
-formula('Find the general solution. Type it like', 'solution', () => EQUATIONS.examOne, { 'x^2+c': () => (x, c) => x * x + c });
-number('{m:y=6} when {m:x=1}. Find {m:y} when {m:x=2}', () => solveFrom(EQUATIONS.examOne, 1, 6, 2), { 9: () => 4 + 5 });
-number('Find {m:C} when {m:t=5}', () => solveFrom(EQUATIONS.infusionFour, 0, 0, 5), { '2.030': () => 15 * Math.exp(-2) });
-number('Find the time at which the concentration reaches 9', () => crossing(solutionFrom(EQUATIONS.infusionFour, 0, 0), 9, 0.1, 20), { 0.916: () => Math.log(2.5) });
-number('Find the value that {m:C} approaches', () => solveFrom(EQUATIONS.infusionFour, 0, 0, 60), { 6: () => 6 });
+formula('Write it as {m:frac(dy, dx)+frac(8, x) y=Q}', 'coefficient', () => (x) => EQUATIONS.examOne.Q(x), { '20x^2': () => (x) => 20 * x * x });
+formula('Find the general solution. Type it like', 'solution', () => EQUATIONS.examOne, { '2x^2+c': () => (x, c) => 2 * x * x + c });
+number('{m:y=258} when {m:x=1}. Find {m:y} when {m:x=2}', () => solveFrom(EQUATIONS.examOne, 1, 258, 2), { 264: () => 8 + 256 });
+number('Find {m:m} when {m:t=5}', () => solveFrom(EQUATIONS.infusionFour, 0, 0, 5), { 3.383: () => 25 * Math.exp(-2) });
+number('Find the time at which the concentration reaches 10', () => crossing(solutionFrom(EQUATIONS.infusionFour, 0, 0), 10, 0.1, 20), { 0.511: () => Math.log(5 / 3) });
+number('Find the value that {m:m} approaches', () => solveFrom(EQUATIONS.infusionFour, 0, 0, 60), { 10: () => 10 });
 formula('{m:frac(dy, dx)+2y=3e^(-2x)}. Find the integrating factor', 'factor', () => EQUATIONS.examThree, { 'e^(-2x)': () => (x) => Math.exp(-2 * x) });
 number('{m:y=1} when {m:x=0}. Find {m:y} when {m:x=1}', () => solveFrom(EQUATIONS.examThree, 0, 1, 1), { 1.406: () => 3 * Math.exp(-2) + 1 });
 number('has a stationary point', () => crossing((x) => EQUATIONS.examThree.Q(x) - EQUATIONS.examThree.P(x) * solveFrom(EQUATIONS.examThree, 0, 1, x), 0, 0.01, 1), { '2/3': () => 2 / 3 });
@@ -333,6 +333,10 @@ number('{m:y=2} when {m:x=1}. Find {m:c}', () => {
   return c;
 }, { 1: () => 2 - 1, 2: () => 2 });
 number('Find the {m:x}-coordinate of the stationary point of this curve', () => crossing((x) => EQUATIONS.examFour.Q(x) - EQUATIONS.examFour.P(x) * solveFrom(EQUATIONS.examFour, 1, 2, x), 0, 1.01, 8), { '1/3': () => 1 / 3, 2: () => 3 - 1 });
+
+// the reverse question: the rate constant k that takes the pie from 95 to 50 in 10 minutes, found by trying values of k in the printed equation
+const pieAfterTenMinutes = (k) => solveFrom(standardForm((t, y, yp) => yp - -k * (y - 20)), 0, 95, 10);
+number('A pie at 95', () => crossing(pieAfterTenMinutes, 50, 0.01, 1), { 0.916: () => 10 * crossing(pieAfterTenMinutes, 50, 0.01, 1), 0.064: () => Math.log(95 / 50) / 10 });
 
 const questionFor = (check) => find(...check.fragments);
 const isDecimal = (question) => /decimal places/.test(readableText(question));
@@ -483,12 +487,12 @@ test('the facts the multiple-choice questions rely on are true', () => {
   const family = standardForm((t, y, yp) => yp + 2 * y - 4);
   assert.ok(close(constantThatFits((t, c) => 2 + c * Math.exp(-2 * t), 0, 5), 3));
   assert.ok(solves(family, (t) => 2 + 3 * Math.exp(-2 * t), POINTS) && !solves(family, () => 2 + 1, POINTS) && close(missBy(family, () => 3, 1), 2, 1e-6));
-  // non-linear: y^2 breaks the straight-line rule, and the other two equations keep it
+  // non-linear: y times y-prime breaks the straight-line rule, and the other two equations keep it
   const isLinear = (residual) => [0.4, 1.3].every((s) => close(residual(1.1, s * 2, s * 3) - residual(1.1, 0, 0), s * (residual(1.1, 2, 3) - residual(1.1, 0, 0)), 1e-9));
-  assert.ok(!isLinear((t, y, yp) => yp + y * y - t) && isLinear((t, y, yp) => t * yp + y - t * t) && isLinear((t, y, yp) => yp - (3 - (2 * y) / t)));
-  // x dy/dx + 3y = x^2: the true right-hand side is x^4, and the student's x^5 is not
-  const divided = standardForm((t, y, yp) => t * yp + 3 * y - t * t);
-  assert.ok(close(divided.Q(2), 2) && close(factorOf(divided, 1)(2) * divided.Q(2), 2 ** 4) && !close(factorOf(divided, 1)(2) * divided.Q(2), 2 ** 5));
+  assert.ok(!isLinear((t, y, yp) => y * yp + 3 * y - t) && isLinear((t, y, yp) => t * yp + y - t * t) && isLinear((t, y, yp) => yp - (3 - (2 * y) / t)));
+  // x dy/dx + 6y = x^3: the true right-hand side is x^8, and the student's x^9 is not
+  const divided = standardForm((t, y, yp) => t * yp + 6 * y - t ** 3);
+  assert.ok(close(divided.Q(2), 4) && close(factorOf(divided, 1)(2) * divided.Q(2), 2 ** 8) && !close(factorOf(divided, 1)(2) * divided.Q(2), 2 ** 9));
   // the integrating factor of y' + y/x = x^2 is x (not e^x, not ln x)
   const oneOverX = standardForm((t, y, yp) => yp + y / t - t * t);
   assert.ok(close(factorOf(oneOverX, 1)(3), 3) && !close(factorOf(oneOverX, 1)(3), Math.exp(3), 1e-3) && !close(factorOf(oneOverX, 1)(3), Math.log(3), 1e-3));
@@ -524,10 +528,10 @@ test('the multiple-choice questions have one right option, first, and a plain re
 test('each spot-the-mistake claim is true: the wrong working fails a check, and the correction passes', () => {
   const spotSection = SOURCE.split('<h2>Spot the mistake</h2>')[1].split('</section>')[0];
   for (const name of ['Ana', 'Ben', 'Cleo', 'Dan', 'Eve', 'Faye']) assert.equal((spotSection.match(new RegExp(`<b>${name} says:</b>`, 'g')) ?? []).length, 1, name);
-  // Ana: y = 2 + c does not solve y' + 2y = 4 (it gives 6 when c = 1); y = 2 + c e^(-2x) does, for every c
-  const ana = standardForm((x, y, yp) => yp + 2 * y - 4);
-  assert.ok(close(missBy(ana, () => 3, 0.5), 2, 1e-6) && !solves(ana, () => 2 + 1, POINTS) && CONSTANTS.every((c) => solves(ana, (x) => 2 + c * Math.exp(-2 * x), POINTS)));
-  assert.ok(close(2 * (2 + 1), 6));
+  // Ana: y = 4 + c does not solve y' + 5y = 20 (it gives 25 when c = 1); y = 4 + c e^(-5x) does, for every c
+  const ana = standardForm((x, y, yp) => yp + 5 * y - 20);
+  assert.ok(close(missBy(ana, () => 5, 0.5), 5, 1e-6) && !solves(ana, () => 4 + 1, POINTS) && CONSTANTS.every((c) => solves(ana, (x) => 4 + c * Math.exp(-5 * x), POINTS)));
+  assert.ok(close(5 * (4 + 1), 25));
   // Ben: for x y' + 2y = 6x^2 the integrating factor x^2 makes the right side 6x^3, not 6x^4 (found from the solution itself)
   const ben = standardForm((x, y, yp) => x * yp + 2 * y - 6 * x * x);
   const benSolution = solutionFrom(ben, 1, 2);
@@ -605,7 +609,9 @@ test('the values and the solutions the lessons work out are right', () => {
   assert.ok(close(cold.Q(0), 5) && close(cold.P(0), 0.2));
   accept(cold, (t) => 25 - 20 * Math.exp(-0.2 * t));
   assert.ok(close(solveFrom(cold, 0, 5, 0.0001), 5, 1e-3));
-  // the proofs: d/dx(I y) = I (y' + P y) for a sample P and y; the general solution of y' + k y = a; y = x^2 + c x; a constant multiple of I
+  // the proof: e^(sin x) is an integrating factor for y' + y cos x
+  for (const x of [0.4, 1.7]) assert.ok(close(derivative((s) => Math.exp(Math.sin(s)) * s ** 2, x), Math.exp(Math.sin(x)) * (2 * x + x ** 2 * Math.cos(x)), 1e-6));
+  // the general argument: d/dx(I y) = I (y' + P y) for a sample P and y; the general solution of y' + k y = a; y = x^2 + c x; a constant multiple of I
   for (const x of [0.5, 1.2, 2.1]) {
     const P = (t) => Math.sin(t) + 2;
     const factor = factorOf({ P }, 0);
@@ -615,17 +621,17 @@ test('the values and the solutions the lessons work out are right', () => {
   }
   assert.ok(solves(standardForm((x, y, yp) => yp + 0.7 * y - 1.9), (x) => 1.9 / 0.7 + 1.37 * Math.exp(-0.7 * x), POINTS));
   assert.ok(solves(standardForm((x, y, yp) => x * yp - y - x * x), (x) => x * x + 1.37 * x, POINTS) && CONSTANTS.every((c) => solves(standardForm((x, y, yp) => x * yp - y - x * x), (x) => x * x + c * x, POINTS)));
-  // exam question 1: I = x^2, I Q = 4x^3, y = x^2 + c/x^2, c = 5, y(2) = 21/4
-  const examOne = standardForm((x, y, yp) => x * yp + 2 * y - 4 * x * x);
-  assert.ok(close(factorOf(examOne, 1)(3), 9) && close(factorOf(examOne, 1)(3) * examOne.Q(3), 4 * 27) && solves(examOne, (x) => x * x + 5 / (x * x), POINTS));
+  // exam question 1: I = x^8, I Q = 20x^9, y = 2x^2 + c/x^8, c = 256, y(2) = 9
+  const examOne = standardForm((x, y, yp) => x * yp + 8 * y - 20 * x * x);
+  assert.ok(close(factorOf(examOne, 1)(3), 3 ** 8, 1e-6) && close(factorOf(examOne, 1)(3) * examOne.Q(3), 20 * 3 ** 9, 1e-6) && solves(examOne, (x) => 2 * x * x + 0.4 / x ** 8, [0.9, 1.3, 1.8, 2.4]) && close(2 * 4 + 256 / 2 ** 8, 9));
   // exam question 3: (3x + c) e^(-2x), with y(0) = 1 giving c = 1 and the stationary point at x = 1/6
   const examThree = standardForm((x, y, yp) => yp + 2 * y - 3 * Math.exp(-2 * x));
   accept(examThree, (x) => (3 * x + 1.37) * Math.exp(-2 * x));
   assert.ok(close(derivative((x) => (3 * x + 1) * Math.exp(-2 * x), 1 / 6), 0, 1e-6) && roundTo3(4 * Math.exp(-2)) === 0.541);
-  // exam question 2: C = 15(1 - e^(-0.4t)); C(5) = 12.970; C = 9 at t = 2.291
-  const exam2 = standardForm((t, y, yp) => yp + 0.4 * y - 6);
-  accept(exam2, (t) => 15 * (1 - Math.exp(-0.4 * t)));
-  assert.ok(roundTo3(15 * (1 - Math.exp(-2))) === 12.97 && roundTo3(Math.log(2.5) / 0.4) === 2.291);
+  // exam question 2: m = 25(1 - e^(-0.4t)); m(5) = 21.617; m = 10 at t = 1.277
+  const exam2 = standardForm((t, y, yp) => yp + 0.4 * y - 10);
+  accept(exam2, (t) => 25 * (1 - Math.exp(-0.4 * t)));
+  assert.ok(roundTo3(25 * (1 - Math.exp(-2))) === 21.617 && roundTo3(Math.log(5 / 3) / 0.4) === 1.277);
   // exam question 4: y = ln x - 1 + c/x for every c, the factor is x, int ln x = x ln x - x, and with c = 3 the minimum is at x = 3
   const examFour = standardForm((x, y, yp) => x * yp + y - Math.log(x));
   assert.ok(close(factorOf(examFour, 1)(3), 3) && CONSTANTS.every((c) => solves(examFour, (x) => Math.log(x) - 1 + c / x, POINTS)));
@@ -634,7 +640,7 @@ test('the values and the solutions the lessons work out are right', () => {
   // the worked integrations by parts and the recap values
   assert.ok(close(integrate((x) => x * Math.exp(x), 0, 1.3), 1.3 * Math.exp(1.3) - Math.exp(1.3) + 1, 1e-6));
   assert.ok(close(integrate((x) => x * Math.exp(2 * x), 0, 1.1), 0.5 * 1.1 * Math.exp(2.2) - 0.25 * Math.exp(2.2) + 0.25, 1e-6));
-  assert.ok(close(integrate((x) => 6 * x * Math.exp(2 * x), 0, 0.9), 3 * 0.9 * Math.exp(1.8) - 1.5 * Math.exp(1.8) + 1.5, 1e-6));
+  assert.ok(close(integrate((x) => 9 * x * Math.exp(3 * x), 0, 0.9), 3 * 0.9 * Math.exp(2.7) - Math.exp(2.7) + 1, 1e-6));
   assert.ok(close(integrate((x) => x * Math.exp(-x * x), 0, 1.2), 0.5 * (1 - Math.exp(-1.44)), 1e-6));
 });
 
@@ -683,7 +689,7 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   assert.ok(Math.abs(firstDots[0][0] - a.x(0)) < 0.01 && Math.abs(firstDots[0][1] - a.y(5)) < 0.01, 'the dot at (0, 5)');
   const guideY = /<line class="guide" x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"/.exec(first);
   assert.ok(guideY && Math.abs(Number(guideY[1]) - a.y(2)) < 0.05 && Math.abs(Number(guideY[2]) - a.y(2)) < 0.05, 'a dotted line at y = 2');
-  for (const stated of ['solid curve is the one with A equal to 3', 'dot at 0, 5', 'y equals 2', 'none crosses it']) assert.ok(descOf(first).includes(stated), stated);
+  for (const stated of ['solid curve is the one with c equal to 3', 'dot at 0, 5', 'y equals 2', 'none crosses it']) assert.ok(descOf(first).includes(stated), stated);
 
   const second = FIGURES['integrating-factor-infusion-graph']();
   assert.match(second, /role="img" aria-labelledby="integrating-factor-infusion-graph-t integrating-factor-infusion-graph-d"/);
@@ -695,13 +701,19 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   assert.equal(secondDots.length, 1);
   assert.ok(Math.abs(secondDots[0][0] - b.x(MARKED_TIME)) < 0.01 && Math.abs(secondDots[0][1] - b.y(infusionCurve(MARKED_TIME))) < 0.01, 'the dot at (5, 9.48)');
   const guideTwo = /<line class="guide" x1="[\d.]+" y1="([\d.]+)"/.exec(second);
-  assert.ok(guideTwo && Math.abs(Number(guideTwo[1]) - b.y(15)) < 0.05, 'a dotted line at C = 15');
+  assert.ok(guideTwo && Math.abs(Number(guideTwo[1]) - b.y(15)) < 0.05, 'a dotted line at m = 15');
   for (const stated of ['starts at the origin', 'dot at 5, 9.48', 'without reaching it']) assert.ok(descOf(second).includes(stated), stated);
 
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `the page places ${id} once`);
 });
 
 // ---- structure ----
+// {m:e^1.5} is drawn as e^1 (the decimal part is lost), so a decimal power needs brackets: {m:e^(1.5)}
+test('every decimal power is in brackets', () => {
+  const unbracketed = [...SOURCE.matchAll(/\{md?:([^{}]*)\}/g)].map((found) => found[1]).filter((text) => /\^-?\d+\.\d/.test(text));
+  assert.deepEqual(unbracketed, []);
+});
+
 test('every question has hints and a worked solution', () => {
   const problems = [];
   for (const question of QUESTIONS) {
@@ -795,8 +807,8 @@ test('the maths is split so it can wrap at 320px: no single piece of shorthand i
 test('the first Key box links the topics the page builds on, and each exists', () => {
   const firstKey = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
   const links = [...firstKey.matchAll(/href="([^"]+)"/g)].map((found) => found[1]);
-  assert.deepEqual(links, ['../a-level/differential-equations.html', '../a-level/differentiation-rules.html']);
-  for (const page of ['differential-equations', 'differentiation-rules']) assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', `${page}.html`), 'utf8').length > 0);
+  assert.deepEqual(links, ['../a-level/differential-equations.html', '../a-level/differentiation-rules.html', '../a-level/integration-parts.html']);
+  for (const page of ['differential-equations', 'differentiation-rules', 'integration-parts']) assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', `${page}.html`), 'utf8').length > 0);
 });
 
 test('the five lessons each have a Key idea, a worked example, a "Now you finish it" example and a check set, and the page covers what the topic row lists', () => {
@@ -826,5 +838,5 @@ test('the topic row, the search words and the figure file all name this topic', 
   assert.match(extras, /integrating factor/);
   assert.doesNotMatch(extras, /[^\x00-\x7f]/); // eslint-disable-line no-control-regex
   const topics = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics.mjs'), 'utf8');
-  assert.match(topics, /t\('integrating-factor', 'First-order linear equations', 'diffeq', 2, \['al:differential-equations', 'al:differentiation-rules'\]/);
+  assert.match(topics, /t\('integrating-factor', 'First-order linear equations', 'diffeq', 2, \['al:differential-equations', 'al:differentiation-rules', 'al:integration-parts'\]/);
 });

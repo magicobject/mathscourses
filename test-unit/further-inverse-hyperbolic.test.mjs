@@ -180,7 +180,7 @@ const asFunction = (source) => { const compiled = compile(source); return (x) =>
 const constant = (source) => compile(source)(asVariables(Number.NaN));
 /** Equal to within a relative tolerance. Two values that are both undefined (NaN) count as the same, so "no value here" can be compared. */
 const close = (a, b, tolerance = 1e-9) => (Number.isNaN(a) && Number.isNaN(b)) || Math.abs(a - b) <= tolerance * (1 + Math.abs(a) + Math.abs(b));
-const POINTS = [-1.7, -0.9, -0.3, 0.15, 0.6, 1.1, 1.8];
+const POINTS = [-1.7, -0.9, -0.3, 0.15, 0.6, 1.1, 1.8, 3.6, 7.5]; // the last two are inside the domain of arcosh(x/3)
 const roundTo3 = (value) => Math.round(value * 1000) / 1000;
 
 /** Every {m:...} in some text, in order. */
@@ -237,64 +237,64 @@ number('Find {m:g^(-1)(7)}', () => 2, { 7: () => 7 });
 // lesson 1
 number('Work out {m:sinh^(-1)(0)}', () => arsinh(0), { 1: () => cosh(0) });
 number('Work out {m:cosh^(-1)(1)}', () => arcosh(1), { 1: () => 1 });
-number('{m:sinh^(-1)(frac(4, 3))=ln(k)}', () => asLnArgument(arsinh(4 / 3)), { '4/3': () => 4 / 3, '1/3': () => asLnArgument(arsinh(-4 / 3)) });
-number('{m:cosh^(-1)(frac(17, 8))=ln(k)}', () => asLnArgument(arcosh(17 / 8)), { '1/4': () => asLnArgument(-arcosh(17 / 8)), '17/8': () => 17 / 8 });
+number('{m:sinh^(-1)(frac(63, 16))=ln(k)}', () => asLnArgument(arsinh(63 / 16)), { '63/16': () => 63 / 16, '1/8': () => asLnArgument(arsinh(-63 / 16)) });
+number('{m:cosh^(-1)(frac(41, 9))=ln(k)}', () => asLnArgument(arcosh(41 / 9)), { '1/9': () => asLnArgument(-arcosh(41 / 9)), '41/9': () => 41 / 9 });
 number('{m:tanh^(-1)(frac(4, 5))=ln(k)}', () => asLnArgument(artanh(4 / 5)), { 9: () => asLnArgument(2 * artanh(4 / 5)), '4/5': () => 4 / 5 });
 number('The domain of {m:cosh^(-1)(x)}', () => Math.min(...Array.from({ length: 4001 }, (_, index) => cosh((index - 2000) / 200))), { 0: () => arcosh(1), '-1': () => tanh(-18) });
 // lesson 2
 number('Work out {m:sinh^(-1)(0.5)}', () => arsinh(0.5), { 1.618: () => 0.5 + Math.sqrt(0.25 + 1), '-0.481': () => -arsinh(0.5) });
 number('{m:sinh^(-1)(frac(8, 15))=ln(k)}', () => asLnArgument(arsinh(8 / 15)), { '17/15': () => Math.sqrt((8 / 15) ** 2 + 1), '3/5': () => Math.sqrt((8 / 15) ** 2 + 1) - 8 / 15 });
-number('you solve {m:u^2-4u-1=0}', () => positiveRoot('you solve {m:u^2-4u-1=0}'), { '-0.236': () => negativeRoot('you solve {m:u^2-4u-1=0}') });
+number('you solve {m:u^2-10u-1=0}', () => Math.exp(arsinh(5)), { '-0.099': () => -Math.exp(-arsinh(5)) });
 number('{m:sinh^(-1)(-frac(4, 3))=ln(k)}', () => asLnArgument(arsinh(-4 / 3)), { 3: () => asLnArgument(arsinh(4 / 3)), '-3': () => -3 });
-number('{m:sinh^(-1)(x)=ln 3}. Find', () => constant('sinh(ln 3)'), { '5/3': () => cosh(Math.log(3)), '8/3': () => 3 - 1 / 3 });
+number('{m:sinh^(-1)(x)=ln(frac(7, 2))}', () => constant('sinh(ln(frac(7, 2)))'), { '53/28': () => cosh(Math.log(7 / 2)), '45/14': () => 7 / 2 - 2 / 7 });
 // lesson 3
-number('{m:cosh^(-1)(frac(5, 4))=ln(k)}', () => asLnArgument(arcosh(5 / 4)), { '1/2': () => asLnArgument(-arcosh(5 / 4)) });
+number('{m:cosh^(-1)(frac(29, 20))=ln(k)}', () => asLnArgument(arcosh(29 / 20)), { '2/5': () => asLnArgument(-arcosh(29 / 20)), '21/20': () => sinh(arcosh(29 / 20)) });
 number('{m:cosh^(-1)(frac(37, 12))=ln(k)}', () => asLnArgument(arcosh(37 / 12)), { '35/12': () => Math.sqrt((37 / 12) ** 2 - 1), '1/6': () => asLnArgument(-arcosh(37 / 12)) });
 number('Work out {m:cosh^(-1)(3)}', () => arcosh(3), { 1.099: () => Math.log(3), '-1.763': () => -arcosh(3) });
-number('{m:tanh^(-1)(frac(1, 3))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(1 / 3)), { '4/3': () => 1 + 1 / 3, '1/2': () => asLnArgument(-2 * artanh(1 / 3)) });
+number('{m:tanh^(-1)(frac(2, 7))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(2 / 7)), { '9/7': () => 1 + 2 / 7, '5/9': () => asLnArgument(-2 * artanh(2 / 7)) });
 number('{m:tanh^(-1)(frac(5, 13))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(5 / 13)), { '4/9': () => asLnArgument(-2 * artanh(5 / 13)), '18/13': () => 1 + 5 / 13 });
 number('{m:tanh^(-1)(x)=frac(1, 2)ln 5}', () => tanh(Math.log(5) / 2), { '12/13': () => tanh(Math.log(5)), '4/5': () => (5 - 1) / 5 });
 // lesson 4
 number('Work out {m:sinh^(-1)(sqrt(35))}', () => arsinh(Math.sqrt(35)), { 1.778: () => Math.log(Math.sqrt(35)) });
 number('Work out {m:cosh^(-1)(1.5)}', () => arcosh(1.5), { 0.405: () => Math.log(1.5) });
-number('Work out {m:tanh^(-1)(0.8)}', () => artanh(0.8), { 2.197: () => Math.log(9) });
-number('{m:cosh^(-1)(frac(5, 4))=sinh^(-1)(k)}', () => sinh(arcosh(5 / 4)), { '9/16': () => (5 / 4) ** 2 - 1, '-3/4': () => -sinh(arcosh(5 / 4)) });
-number('{m:sinh^(-1)(x)=cosh^(-1)(2)}', () => sinh(arcosh(2)), { 3: () => cosh(arcosh(2)) ** 2 - 1 });
-number('{m:sinh^(-1)(2)=ln(2+sqrt(b))}', () => (asLnArgument(arsinh(2)) - 2) ** 2, { 3: () => 2 ** 2 - 1, 4: () => 2 ** 2 });
+number('Work out {m:tanh^(-1)(0.9)}', () => artanh(0.9), { 2.944: () => Math.log(19) });
+number('{m:cosh^(-1)(frac(61, 60))=sinh^(-1)(k)}', () => sinh(arcosh(61 / 60)), { '121/3600': () => (61 / 60) ** 2 - 1, '-11/60': () => -sinh(arcosh(61 / 60)) });
+number('{m:sinh^(-1)(x)=cosh^(-1)(7)}', () => sinh(arcosh(7)), { 48: () => cosh(arcosh(7)) ** 2 - 1 });
+number('{m:sinh^(-1)(6)=ln(6+sqrt(b))}', () => (asLnArgument(arsinh(6)) - 6) ** 2, { 35: () => 6 ** 2 - 1, 36: () => 6 ** 2 });
 // lesson 5
 number('{m:sinh^(-1)(x)=ln 4}', () => constant('sinh(ln 4)'), { '17/8': () => cosh(Math.log(4)), '15/4': () => 4 - 1 / 4 });
-number('{m:cosh^(-1)(x)=ln 6}', () => constant('cosh(ln 6)'), { '37/6': () => 6 + 1 / 6, '35/12': () => sinh(Math.log(6)) });
-number('{m:tanh^(-1)(x)=ln 2}', () => constant('tanh(ln 2)'), { '5/3': () => 1 / tanh(Math.log(2)), '3/4': () => sinh(Math.log(2)) });
+number('{m:cosh^(-1)(x)=ln 8}', () => constant('cosh(ln 8)'), { '65/8': () => 8 + 1 / 8, '63/16': () => sinh(Math.log(8)) });
+number('{m:tanh^(-1)(x)=ln 4}', () => constant('tanh(ln 4)'), { '17/15': () => 1 / tanh(Math.log(4)), '3/5': () => (4 - 1) / (4 + 1), '15/8': () => sinh(Math.log(4)) });
 number('{m:sinh^(-1)(2x)=ln 3}', () => sinh(Math.log(3)) / 2, { '4/3': () => sinh(Math.log(3)), '8/3': () => 2 * sinh(Math.log(3)) });
 number('Solve {m:sinh(x)=4}', () => onlyRoot('Solve {m:sinh(x)=4}'), { 1.386: () => Math.log(4) });
 number('Solve {m:cosh(x)=frac(5, 2)} for', () => positiveRoot('Solve {m:cosh(x)=frac(5, 2)} for'), { 0.916: () => Math.log(2.5) });
-number('{m:3cosh^2(x)-10cosh(x)+3=0}', () => positiveRoot('{m:3cosh^2(x)-10cosh(x)+3=0}'), { 1.099: () => Math.log(3) });
+number('{m:3cosh^2(x)-28cosh(x)+9=0}', () => positiveRoot('{m:3cosh^2(x)-28cosh(x)+9=0}'), { 2.197: () => Math.log(9) });
 // flip it
-number('Work out {m:sinh(ln(1+sqrt(2)))}', () => constant('sinh(ln(1+sqrt(2)))'), { 2: () => (1 + Math.sqrt(2)) - 1 / (1 + Math.sqrt(2)), 1.414: () => cosh(Math.log(1 + Math.sqrt(2))) });
-number('Work out {m:cosh(ln(2+sqrt(3)))}', () => constant('cosh(ln(2+sqrt(3)))'), { 4: () => (2 + Math.sqrt(3)) + 1 / (2 + Math.sqrt(3)), 1.732: () => sinh(Math.log(2 + Math.sqrt(3))) });
-number('Work out {m:tanh(frac(1, 2)ln 3)}', () => constant('tanh(frac(1, 2)ln 3)'), { 2: () => 1 / constant('tanh(frac(1, 2)ln 3)'), '4/5': () => tanh(Math.log(3)) });
-number('has {m:y=ln 3}. Find its', () => cosh(Math.log(3)), { '4/3': () => sinh(Math.log(3)), '10/3': () => 3 + 1 / 3 });
-formula('{m:x=sinh(t)}. Write {m:t} in terms of {m:x}', () => arsinh, { 'cosh^-1(x)': () => arcosh, '1/sinh(x)': () => (x) => 1 / sinh(x) });
+number('Work out {m:sinh(ln(8+sqrt(65)))}', () => constant('sinh(ln(8+sqrt(65)))'), { 16: () => (8 + Math.sqrt(65)) - 1 / (8 + Math.sqrt(65)), 8.062: () => cosh(Math.log(8 + Math.sqrt(65))) });
+number('Work out {m:cosh(ln(10+3sqrt(11)))}', () => constant('cosh(ln(10+3sqrt(11)))'), { 20: () => (10 + 3 * Math.sqrt(11)) + 1 / (10 + 3 * Math.sqrt(11)), '9.950': () => sinh(Math.log(10 + 3 * Math.sqrt(11))) });
+number('Work out {m:tanh(frac(1, 2)ln 11)}', () => constant('tanh(frac(1, 2)ln 11)'), { '6/5': () => 1 / constant('tanh(frac(1, 2)ln 11)'), '60/61': () => tanh(Math.log(11)) });
+number('has {m:y=ln 12}. Find its', () => cosh(Math.log(12)), { '143/24': () => sinh(Math.log(12)), '145/12': () => 12 + 1 / 12 });
+formula('{m:x=3cosh(t)} and {m:t>=0}. Write {m:t} in terms of {m:x}', () => (x) => arcosh(x / 3), { 'cosh^-1(x)': () => arcosh, 'cosh^-1(x)/3': () => (x) => arcosh(x) / 3, 'sinh^-1(x/3)': () => (x) => arsinh(x / 3), '1/cosh(x/3)': () => (x) => 1 / cosh(x / 3) });
 // mixed review
 number('{m:sinh^(-1)(frac(5, 12))=ln(k)}', () => asLnArgument(arsinh(5 / 12)), { '2/3': () => Math.sqrt((5 / 12) ** 2 + 1) - 5 / 12, '13/12': () => Math.sqrt((5 / 12) ** 2 + 1) });
 number('{m:cosh^(-1)(frac(41, 40))=ln(k)}', () => asLnArgument(arcosh(41 / 40)), { '4/5': () => 41 / 40 - Math.sqrt((41 / 40) ** 2 - 1), '9/40': () => Math.sqrt((41 / 40) ** 2 - 1) });
-number('{m:tanh^(-1)(frac(1, 2))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(1 / 2)), { '3/2': () => 1 + 1 / 2, '1/3': () => asLnArgument(-2 * artanh(1 / 2)) });
+number('{m:tanh^(-1)(frac(3, 8))=frac(1, 2)ln(k)}', () => asLnArgument(2 * artanh(3 / 8)), { '11/8': () => 1 + 3 / 8, '5/11': () => asLnArgument(-2 * artanh(3 / 8)) });
 number('How many real solutions does {m:tanh(x)=frac(3, 2)}', () => countSolutions(tanh, 3 / 2), { 1: () => countSolutions(tanh, 1 / 2), 2: () => countSolutions(cosh, 3 / 2) });
-number('{m:sinh^(-1)(x)=ln 2}. Find', () => constant('sinh(ln 2)'), { '5/4': () => cosh(Math.log(2)), '3/2': () => 2 - 1 / 2 });
-number('Solve {m:tanh(x)=frac(3, 5)}', () => onlyRoot('Solve {m:tanh(x)=frac(3, 5)}'), { 1.386: () => Math.log(4), 0.6: () => 3 / 5 });
-number('{m:cosh(x)=frac(13, 5)} and {m:x>0}. Write', () => asLnArgument(positiveRoot('{m:cosh(x)=frac(13, 5)} and {m:x>0}. Write')), { '1/5': () => asLnArgument(negativeRoot('{m:cosh(x)=frac(13, 5)} and {m:x>0}. Write')), '12/5': () => Math.sqrt((13 / 5) ** 2 - 1) });
-number('Solve {m:sinh^(-1)(x)=1}', () => constant('sinh(1)'), { 0.881: () => arsinh(1), 1.543: () => cosh(1) });
-number('{m:sinh^(-1)(-frac(3, 4))=ln(k)}', () => asLnArgument(arsinh(-3 / 4)), { 2: () => asLnArgument(arsinh(3 / 4)), '-2': () => -2 });
+number('{m:sinh^(-1)(x)=ln(frac(4, 3))}', () => constant('sinh(ln(frac(4, 3)))'), { '25/24': () => cosh(Math.log(4 / 3)), '7/12': () => 4 / 3 - 3 / 4 });
+number('Solve {m:tanh(x)=frac(20, 29)}', () => onlyRoot('Solve {m:tanh(x)=frac(20, 29)}'), { 1.695: () => Math.log(49 / 9), '0.690': () => 20 / 29 });
+number('{m:cosh(x)=frac(85, 36)} and {m:x>0}. Write', () => asLnArgument(positiveRoot('{m:cosh(x)=frac(85, 36)} and {m:x>0}. Write')), { '2/9': () => asLnArgument(negativeRoot('{m:cosh(x)=frac(85, 36)} and {m:x>0}. Write')), '77/36': () => Math.sqrt((85 / 36) ** 2 - 1) });
+number('Solve {m:sinh^(-1)(x)=1.5}', () => constant('sinh(1.5)'), { 1.195: () => arsinh(1.5), 2.352: () => cosh(1.5) });
+number('{m:sinh^(-1)(-frac(33, 56))=ln(k)}', () => asLnArgument(arsinh(-33 / 56)), { '7/4': () => asLnArgument(arsinh(33 / 56)), '-7/4': () => -asLnArgument(arsinh(33 / 56)) });
 number('How many real solutions does {m:2cosh(x)=3} have', () => countSolutions((x) => 2 * cosh(x), 3), { 1: () => countSolutions(sinh, 3 / 2), 0: () => countSolutions(cosh, 1 / 2) });
 // exam style
 number('{m:cosh^(-1)(frac(25, 7))=ln(k)}', () => asLnArgument(arcosh(25 / 7)), { '1/7': () => asLnArgument(-arcosh(25 / 7)), '24/7': () => Math.sqrt((25 / 7) ** 2 - 1) });
 number('{m:cosh(y)=frac(25, 7)} and {m:y>0}. Find {m:sinh(y)}', () => sinh(arcosh(25 / 7)), { '576/49': () => sinh(arcosh(25 / 7)) ** 2, '18/7': () => 25 / 7 - 1 });
-number('Hence write {m:sinh^(-1)(frac(24, 7))=ln(k)}', () => asLnArgument(arsinh(24 / 7)), { '1/7': () => asLnArgument(arsinh(-24 / 7)), '24/7': () => 24 / 7 });
+number('Hence write {m:sinh^(-1)(s)=ln(k)}', () => asLnArgument(arsinh(sinh(arcosh(25 / 7)))), { '1/7': () => asLnArgument(arsinh(-24 / 7)), '24/7': () => 24 / 7 }); // s is part (c), sinh(y) for cosh(y) = 25/7
 number('How many real solutions does {m:2cosh^2(x)-9cosh(x)+4=0}', () => rootsOfPrinted('How many real solutions does {m:2cosh^2(x)-9cosh(x)+4=0}').length, { 4: () => 2 * 2, 1: () => 1 });
 number('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}', () => positiveRoot('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}'), { 1.386: () => Math.log(4) });
 number('Find the sum of all the real solutions', () => rootsOfPrinted('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}').reduce((total, root) => total + root, 0), { 2.063: () => positiveRoot('Find the positive solution of {m:2cosh^2(x)-9cosh(x)+4=0}') });
 number('{m:tanh^(-1)(x)=frac(1, 2)ln 7}', () => tanh(Math.log(7) / 2), { '6/7': () => 6 / 7, '4/3': () => (7 + 1) / (7 - 1) });
-number('{m:sinh^(-1)(x)=ln 5}. Find', () => constant('sinh(ln 5)'), { '13/5': () => cosh(Math.log(5)), '24/5': () => 5 - 1 / 5 });
+number('{m:sinh^(-1)(x)=ln 9}. Find', () => constant('sinh(ln 9)'), { '41/9': () => cosh(Math.log(9)), '80/9': () => 9 - 1 / 9 });
 // exam question 4: f(x) = 3sinh(2x) + 1, read from the printed question, and its inverse found by searching (never from the formula in part (a))
 /** The function printed as {m:f(x)=...} in a question, as a function of x. */
 const printedF = (fragment) => asFunction(mathIn(find(fragment).text).find((found) => found.startsWith('f(x)=')).slice('f(x)='.length));
@@ -305,6 +305,9 @@ const FIND_X_AXIS_CROSSING = 'The graph of {m:y=f(x)} crosses the {m:x}-axis';
 number(FIND_F_INVERSE_10, () => inverseOfPrintedF(FIND_F_INVERSE_10)(10), { 1.818: () => arsinh(3), 0.959: () => arsinh(10 / 3) / 2 });
 number(FIND_X_FOR_HALF_LN_3, () => printedF(FIND_X_FOR_HALF_LN_3)(Math.log(3) / 2), { 4: () => 3 * sinh(Math.log(3)), '7/3': () => sinh(Math.log(3)) + 1 });
 number(FIND_X_AXIS_CROSSING, () => inverseOfPrintedF(FIND_X_AXIS_CROSSING)(0), { 0.164: () => -inverseOfPrintedF(FIND_X_AXIS_CROSSING)(0), '-0.327': () => 2 * inverseOfPrintedF(FIND_X_AXIS_CROSSING)(0) });
+
+// turn it round: arcosh(97/72) is a number y, and x is tanh(y)
+number('{m:tanh^(-1)(x)=cosh^(-1)(frac(97, 72))}', () => tanh(arcosh(97 / 72)), { '65/72': () => sinh(arcosh(97 / 72)), '97/65': () => 1 / tanh(arcosh(97 / 72)) });
 
 // The question for a table entry: a fragment that is matched against the readable text. "TYPED" stands for the hidden typed example.
 const questionFor = (check) => find(...check.fragments);
@@ -391,9 +394,9 @@ test('every accepted answer is accepted by the checker, in the mode the question
 });
 
 test('the name question accepts each spelling of the inverse, and not the reciprocal or another inverse', () => {
-  const question = find('{m:x=sinh(t)}. Write {m:t} in terms of {m:x}');
-  for (const typedAnswer of ['arsinh(x)', 'arcsinh(x)', 'sinh^-1(x)', 'sinh^(-1)(x)', 'arsinh x']) assert.ok(matches(typedAnswer, question.keys, question.mode), typedAnswer);
-  for (const typedAnswer of ['arcosh(x)', 'cosh^-1(x)', 'artanh(x)', 'sinh(x)', '1/sinh(x)', 'arsinh(2x)', 'arcsin(x)']) assert.ok(!matches(typedAnswer, question.keys, question.mode), typedAnswer);
+  const question = find('{m:x=3cosh(t)} and {m:t>=0}. Write {m:t} in terms of {m:x}');
+  for (const typedAnswer of ['arcosh(x/3)', 'arccosh(x/3)', 'cosh^-1(x/3)', 'cosh^(-1)(x/3)', 'cosh^-1 (x/3)']) assert.ok(matches(typedAnswer, question.keys, question.mode), typedAnswer);
+  for (const typedAnswer of ['arsinh(x/3)', 'sinh^-1(x/3)', 'artanh(x/3)', 'cosh(x/3)', '1/cosh(x/3)', 'arcosh(x)', 'arcosh(3x)', 'arccos(x/3)', 'cosh^-1(x)/3']) assert.ok(!matches(typedAnswer, question.keys, question.mode), typedAnswer);
 });
 
 test('a message for a wrong number states the value that slip gives, not only the method', () => {
@@ -450,8 +453,8 @@ test('the facts the other multiple-choice questions rely on are true', () => {
   for (const x of [-2, -0.5, 0, 1.5, 4]) { const root = Math.sqrt(x * x + 1); assert.ok(close((x + root) * (x - root), -1) && x + root > 0 && x - root < 0); }
   // arcosh: the roots of u^2 - 2xu + 1 multiply to 1, both are positive, the larger gives a logarithm that is not negative and the smaller one that is not positive
   for (const x of [1, 1.5, 3, 12]) { const root = Math.sqrt(x * x - 1); assert.ok(close((x + root) * (x - root), 1) && x - root > 0 && Math.log(x + root) >= 0 && Math.log(x - root) <= 0); }
-  // arsinh(sqrt 3) is arcosh(2), and not arcosh(3); artanh(sqrt 3) does not exist
-  assert.ok(close(arsinh(Math.sqrt(3)), arcosh(2), 1e-9) && !close(arsinh(Math.sqrt(3)), arcosh(3), 1e-3) && Number.isNaN(artanh(Math.sqrt(3))));
+  // arsinh(sqrt 80) is arcosh(9), and not arcosh(81); artanh(sqrt 80) does not exist
+  assert.ok(close(arsinh(Math.sqrt(80)), arcosh(9), 1e-9) && !close(arsinh(Math.sqrt(80)), arcosh(81), 1e-3) && Number.isNaN(artanh(Math.sqrt(80))));
   // cosh(x) = 1/2 has no solution, sinh(x) = 5 has one and tanh(x) = 1/2 has one
   assert.equal(countSolutions(cosh, 0.5), 0); assert.equal(countSolutions(sinh, 5), 1); assert.equal(countSolutions(tanh, 0.5), 1);
   // arcosh(x) = -2 has no solution: cosh(-2) = cosh(2) = 3.76 but arcosh of it is +2, and -cosh(2) is below 1
@@ -511,10 +514,13 @@ test('the values and the solutions the lessons work out are right', () => {
   assert.ok(close(cosh(Math.log(3)), 5 / 3) && close(arcosh(5 / 3), Math.log(3)) && close(cosh(-Math.log(3)), 5 / 3));
   assert.ok(close(sinh(Math.log(3)), 4 / 3) && close(arsinh(4 / 3), Math.log(3)) && close(artanh(4 / 5), Math.log(3)));
   assert.ok(close(cosh(Math.log(4)), 17 / 8) && close(arcosh(17 / 8), Math.log(4)));
+  for (const u of [1 / 4, 4]) assert.ok(close(4 * u * u - 17 * u + 4, 0));
+  for (const k of [1 / 9, 9]) assert.ok(close(9 * k * k - 82 * k + 9, 0));
   assert.equal(roundTo3(arsinh(2)), 1.444);
   assert.ok(close(arsinh(2), 1.4436, 1e-4) && close(Math.exp(1.4436), 4.2361, 1e-4) && close(Math.exp(-1.4436), 0.2361, 1e-3));
   assert.ok(close(arsinh(100), arsinh(100)) && Number.isNaN(arcosh(0.5)) && Number.isNaN(artanh(2)));
-  // lesson 2
+  // lesson 2: the number example, arsinh(7), whose e^y solves u^2 - 14u - 1 = 0
+  assert.ok(roundTo3(arsinh(7)) === 2.644 && roundTo3(7 + Math.sqrt(50)) === 14.071 && 7 - Math.sqrt(50) < 0 && close(Math.exp(arsinh(7)), 7 + Math.sqrt(50)));
   assert.equal(roundTo3(arsinh(1)), 0.881);
   assert.ok(close(1 + Math.sqrt(2), 2.4142, 1e-4) && close(Math.log(2.4142), 0.8814, 1e-3));
   assert.ok(close(Math.sqrt(9 / 16 + 1), 5 / 4) && close(arsinh(3 / 4), Math.log(3 / 4 + 5 / 4)));
@@ -543,11 +549,15 @@ test('the values and the solutions the lessons work out are right', () => {
   assert.ok(countSolutions((x) => 2 * cosh(x) ** 2 - 5 * cosh(x) + 2, 0) === 2 && roundTo3(arcosh(2)) === 1.317);
   assert.ok(close(artanh(2 / 3), Math.log(5) / 2) && roundTo3(artanh(2 / 3)) === 0.805 && countSolutions(tanh, 4 / 3) === 0 && close(3 * tanh(artanh(2 / 3)), 2));
   assert.ok(roundTo3(tanh(2)) === 0.964 && close(Math.exp(2), 7.389, 1e-3) && close(Math.exp(-2), 0.135, 1e-2) && close((7.389 - 0.135) / (7.389 + 0.135), 0.964, 1e-3));
-  assert.ok(close(tanh(Math.log(3)), 4 / 5) && close(Math.exp(2 * Math.log(3)), 9) && close((9 - 1) / (9 + 1), 4 / 5));
-  // the proofs
+  assert.ok(roundTo3(arcosh(8)) === 2.769 && close(arcosh(8), Math.log(8 + Math.sqrt(63))));
+  assert.ok(close(tanh(Math.log(6)), 35 / 37) && close(Math.exp(2 * Math.log(6)), 36) && close((36 - 1) / (36 + 1), 35 / 37));
+  // the proofs, the three in the "prove it" set last: arsinh(x/3), artanh(x) + artanh(-x) and cosh(arsinh(x))
   for (const x of [-2, -0.5, 0.3, 1.5, 6]) assert.ok(close(arsinh(x), Math.log(x + Math.sqrt(x * x + 1))));
   for (const x of [1, 1.2, 2, 9]) assert.ok(close(arcosh(x), Math.log(x + Math.sqrt(x * x - 1))));
   for (const x of [-0.9, -0.3, 0.2, 0.7]) assert.ok(close(artanh(x), Math.log((1 + x) / (1 - x)) / 2) && close(tanh(2 * artanh(x)), (2 * x) / (1 + x * x)));
+  for (const x of [-7, -0.5, 0, 1.5, 6]) assert.ok(close(arsinh(x / 3), Math.log((x + Math.sqrt(x * x + 9)) / 3)) && close(cosh(arsinh(x)), Math.sqrt(x * x + 1)));
+  for (const x of [-0.9, -0.3, 0.2, 0.7]) assert.ok(Math.abs(artanh(x) + artanh(-x)) < 1e-9);
+  for (const x of [-7, 0.5, 6]) { const u = Math.exp(arsinh(x / 3)); assert.ok(Math.abs(3 * u * u - 2 * x * u - 3) < 1e-7); }
   assert.ok(close(3 + 2 * Math.SQRT2 + 3 - 2 * Math.SQRT2, 6) && close((3 + 2 * Math.SQRT2) * (3 - 2 * Math.SQRT2), 1) && close(cosh(Math.log(3 + 2 * Math.SQRT2)), 3));
   assert.ok(close(sinh(Math.log(1 + Math.SQRT2)), 1) && close(cosh(Math.log(1 + Math.SQRT2)), Math.SQRT2) && close(cosh(Math.log(2 + Math.sqrt(3))), 2));
   assert.ok(close(tanh(Math.log(3) / 2), 1 / 2) && close(tanh(Math.log(7) / 2), 3 / 4) && close(tanh(Math.log(5) / 2), 2 / 3));
@@ -556,7 +566,7 @@ test('the values and the solutions the lessons work out are right', () => {
   for (const c of [-2, 0, 1.5, 3, 5]) assert.ok(close(2 * c * c - 9 * c + 4, (2 * c - 1) * (c - 4)));
   assert.equal(roundTo3(arcosh(4)), 2.063);
   assert.ok(close(artanh(1 / 3), Math.log(2) / 2) && close((1 + 1 / 3) / (1 - 1 / 3), 2));
-  assert.ok(close(arsinh(3 / 4), arcosh(5 / 4)) && close(Math.sqrt(9 / 16 + 1), 5 / 4) && close(Math.sqrt(25 / 16 - 1), 3 / 4));
+  assert.ok(close(arsinh(28 / 45), arcosh(53 / 45)) && close(arcosh(53 / 45), Math.log(9 / 5)) && close(Math.sqrt((28 / 45) ** 2 + 1), 53 / 45) && 45 ** 2 === 2025 && 53 ** 2 === 2809 && 28 ** 2 === 784);
   // arcosh(41/40) = ln(5/4), arsinh(5/12) = ln(3/2)
   assert.ok(close(arcosh(41 / 40), Math.log(5 / 4)) && close(arsinh(5 / 12), Math.log(3 / 2)) && close(arcosh(13 / 5), Math.log(5)) && close(arcosh(37 / 12), Math.log(6)));
   // exam question 4: the inverse of f(x) = 3sinh(2x) + 1 is (1/2)arsinh((x - 1)/3), checked at several points against the search for the inverse,
@@ -625,6 +635,12 @@ test('the figures are drawn from the inverse functions: the curves, the guides a
 });
 
 // ---- structure ----
+// {m:e^1.5} is drawn as e^1 (the decimal part is lost), so a decimal power needs brackets: {m:e^(1.5)}
+test('every decimal power is in brackets', () => {
+  const unbracketed = [...SOURCE.matchAll(/\{md?:([^{}]*)\}/g)].map((found) => found[1]).filter((text) => /\^-?\d+\.\d/.test(text));
+  assert.deepEqual(unbracketed, []);
+});
+
 test('every question has hints and a worked solution', () => {
   const problems = [];
   for (const question of QUESTIONS) {

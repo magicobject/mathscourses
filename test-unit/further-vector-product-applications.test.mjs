@@ -388,16 +388,20 @@ test('4. direction ratios and direction cosines: every answer and slip', () => {
   const report = roundingReport(directionCosines(six)[1]);
   assert.ok(report.stable && report.distanceToBoundary > 0.0003, JSON.stringify(report));
   check('A line has direction ratios {m:6:7:6}', report.answer, [radiansSlip(toArccos(7 / 11)), [/angle with the x-axis/, oneDecimal(toArccos(directionCosines(six)[0]))]]);
-  const [l, m] = [1 / 3, 2 / 3];
-  assert.ok(near(l * l + m * m + (2 / 3) ** 2, 1));
-  check('A line has direction cosines {m:l=frac(1, 3)}', Math.sqrt(1 - l * l - m * m), [[/stopped at/, 1 - l * l - m * m], [/added the cosines/, 1 - l - m]]);
+  const [l, m] = [8 / 17, 9 / 17];
+  assert.ok(near(l * l + m * m + (12 / 17) ** 2, 1));
+  check('A line has direction cosines {m:l=frac(8, 17)}', Math.sqrt(1 - l * l - m * m), [[/stopped at/, 1 - l * l - m * m], [/added the cosines/, 1 - l - m]]);
   const [A, B] = [[0, 1, -2], [2, 10, 4]];
   check('{m:A(0, 1, -2)} and {m:B(2, 10, 4)}', minus(B, A), [[/A minus B/, minus(A, B)], [/added the coordinates/, plus(A, B)]]);
   const [P, Q] = [[-2, 3, 1], [10, -1, 4]];
   check('{m:A(-2, 3, 1)} and {m:B(10, -1, 4)}', directionCosines(minus(Q, P))[0], [[/gave the direction ratio 12/, 12], [/x-coordinate of/, 10 / 13]]);
-  // 60 degrees with both x and y: n^2 = 1 - 1/4 - 1/4
-  const n = Math.sqrt(1 - Math.cos(toRadians(60)) ** 2 * 2);
-  check('A line makes angles of {m:60deg} with the x-axis and with the y-axis', oneDecimal(toArccos(n)), [[/assumed all three angles are equal/, 60], [/added the cosines/, 90]]);
+  // 50 degrees with x and 75 degrees with y
+  const [cos50, cos75] = [50, 75].map((degrees) => Math.cos(toRadians(degrees)));
+  const n = Math.sqrt(1 - cos50 ** 2 - cos75 ** 2);
+  const thirdAngle = roundingReport(n);
+  assert.ok(thirdAngle.stable && thirdAngle.distanceToBoundary > 0.0003, JSON.stringify(thirdAngle));
+  assert.ok(near(Number((n * n).toFixed(3)), 0.52) && near(Number(n.toFixed(3)), 0.721));
+  check('A line makes angles of {m:50deg} with the x-axis', thirdAngle.answer, [[/add up to 180/, 180 - 50 - 75], [/added the cosines/, oneDecimal(toArccos(1 - cos50 - cos75))]]);
 });
 
 test('5. height and putting it together: every answer and slip', () => {
@@ -416,17 +420,17 @@ test('5. height and putting it together: every answer and slip', () => {
 });
 
 test('flip it: every answer and slip', () => {
-  // a = (3, -4, k), b = (-1, 3, 4), c = (0, -1, -3): the volume is 11 and k > 0
-  const f1 = (k) => tripleProduct([3, -4, k], [-1, 3, 4], [0, -1, -3]);
-  const roots1 = [(11 - f1(0)) / (f1(1) - f1(0)), (-11 - f1(0)) / (f1(1) - f1(0))];
-  assert.deepEqual(roots1.sort((x, y) => x - y), [-8, 14]);
-  check('{m:a=col(3, -4, k)}, {m:b=col(-1, 3, 4)} and {m:c=col(0, -1, -3)} make a box of volume 11', 14, [[/took 3 from 11/, 11 + f1(0)], [/used k-3=-11/, roots1[0]]]);
-  // the tetrahedron ABCD with D(-1, 2, k) has volume 2
-  const f2 = (k) => tetraTriple([-2, 2, 1], [3, 4, 2], [2, 4, 1], [-1, 2, k]);
+  // d = p a + b on a sample with a . (b x c) = 6: the box on d, b and c has volume 30
+  const [sa, sb, sc] = [[1, 2, 3], [0, 2, 1], [0, 0, 3]];
+  assert.equal(tripleProduct(sa, sb, sc), 6);
+  const boxOn = (p, repeated = 0) => tripleProduct(plus(scaled(p, sa), sb), sb, sc) + repeated;
+  check('The box on {m:d}, {m:b} and {m:c} has volume 30', linearRoot((p) => boxOn(p) - 30), [[/as 6/, linearRoot((p) => boxOn(p, 6) - 30)], [/took 6 away/, 30 - 6]]);
+  // the tetrahedron ABCD with D(-1, 2, p) has volume 2
+  const f2 = (p) => tetraTriple([-2, 2, 1], [3, 4, 2], [2, 4, 1], [-1, 2, p]);
   const roots2 = [(12 - f2(0)) / (f2(1) - f2(0)), (-12 - f2(0)) / (f2(1) - f2(0))].sort((x, y) => x - y);
   assert.deepEqual(roots2, [-4, 8]);
-  const sloppy = (k) => f2(k) - 2 * f2(0) + 0;
-  check('The tetrahedron {m:ABCD} has {m:A(-2, 2, 1)}', 8, [[/set the triple product equal to 2/, (2 - f2(0)) / (f2(1) - f2(0))], [/used 2k\+4=12/, (12 - 4) / 2 + 0 * sloppy(0)]]);
+  const sloppy = (p) => f2(p) - 2 * f2(0) + 0;
+  check('The tetrahedron {m:ABCD} has {m:A(-2, 2, 1)}', 8, [[/set the triple product equal to 2/, (2 - f2(0)) / (f2(1) - f2(0))], [/used 2p\+4=12/, (12 - 4) / 2 + 0 * sloppy(0)]]);
   check('{m:a"."(b*c)=-18}. Find', 2 * 3 * -18, [[/gave the volume/, 108], [/added the factors/, (2 + 3) * -18]]);
   // direction cosines (2/7, 3/7, n < 0) at length 14
   const nn = -Math.sqrt(1 - (2 / 7) ** 2 - (3 / 7) ** 2);
@@ -475,35 +479,41 @@ test('exam style: every part worked out again', () => {
   const topWrong = linearRoot((p) => tripleProduct(AB, AC, [p, 0, -2]));
   const bottomWrong = linearRoot((p) => tripleProduct(AB, AC, [p - 4, 0, 2]));
   check('The point {m:E(p, 3, 2)} lies in the plane', rootE, [[/top entry of .* to be p/, topWrong], [/bottom entry of .* to be \+2/, bottomWrong]]);
-  // question 2: the line through A(-2, -3, 2) and B(4, -5, 11)
-  const [P, Q] = [[-2, -3, 2], [4, -5, 11]];
+  // question 2: the line through A(-2, -3, 2) and B(4, -13, 17)
+  const [P, Q] = [[-2, -3, 2], [4, -13, 17]];
   const direction = minus(Q, P);
   check('Find direction ratios for {m:L}', direction, [[/A minus B/, minus(P, Q)]]);
   check('Find the direction cosine {m:m}, for the y-axis, of the direction', directionCosines(direction)[1], [[/gave the direction ratio/, direction[1]], [/lost the minus sign/, -directionCosines(direction)[1]]]);
   const report = roundingReport(directionCosines(direction)[2]);
   assert.ok(report.stable && report.distanceToBoundary > 0.0003, JSON.stringify(report));
-  check('Find the angle between the direction from {m:A} to {m:B} and the positive z-axis', report.answer, [radiansSlip(toArccos(9 / 11)), [/sin\^\(-1\)/, oneDecimal(toArcsin(9 / 11))]]);
-  // question 3: a = (k, -2, -3), b = (4, -2, -1), c = (3, -3, -2)
+  check('Find the angle between the direction from {m:A} to {m:B} and the positive z-axis', report.answer, [radiansSlip(toArccos(15 / 19)), [/sin\^\(-1\)/, oneDecimal(toArcsin(15 / 19))]]);
+  // question 3: a = (p, -2, -3), b = (4, -2, -1), c = (3, -3, -2)
   const [b, c] = [[4, -2, -1], [3, -3, -2]];
   check('[2 marks] Find {m:b*c}. Type it in the grid', crossProduct(b, c), [[/c\*b/, crossProduct(c, b)], [/lost the sign of the middle entry/, flipMiddle(crossProduct(b, c))]]);
-  const tOfK = (k) => tripleProduct([k, -2, -3], b, c);
-  assert.deepEqual([tOfK(0), tOfK(1) - tOfK(0)], [8, 1]);
-  const kRoots = [12 - 8, -12 - 8].sort((x, y) => x - y);
-  const kQuestion = find('The parallelepiped has volume 12');
-  covered.add(kQuestion);
-  assert.deepEqual(kQuestion.keys.map((key) => key.replace(/ (or|and) /, ', ').split(',').map(Number).sort((x, y) => x - y)), Array(6).fill(kRoots));
-  assert.deepEqual(kQuestion.wrongs.map((wrong) => keyEntry(wrong.value)), [4, -20]);
-  check('find the volume of the tetrahedron that has {m:a}, {m:b} and {m:c}', Math.abs(tOfK(4)) / 6, [[/gave the volume of the box/, tOfK(4)], [/used one third/, tOfK(4) / 3]]);
-  const coplanarK = linearRoot(tOfK);
-  check('Find the value of {m:k} for which {m:a}, {m:b} and {m:c} are coplanar', coplanarK, [[/lost a sign/, -coplanarK], [/last term of the triple product -18/, linearRoot((k) => k - 10 - 18)]]);
-  // question 4: the matrix with rows (1, 1, -3), (1, -2, 0), (4, -3, k)
-  const detOfK = (k) => determinant3([[1, 1, -3], [1, -2, 0], [4, -3, k]]);
-  check('Find {m:det M} when {m:k=2}', detOfK(2), [[/size of the determinant/, Math.abs(detOfK(2))], [/last term/, detOfK(2) + 12]]);
-  check('With {m:k=2}, {m:M} transforms a solid of volume 4', Math.abs(detOfK(2)) * 4, [[/volume cannot be negative/, detOfK(2) * 4], [/scale factor\. The image/, Math.abs(detOfK(2))]]);
-  const singularK = linearRoot(detOfK);
-  check('for which {m:M} is singular', singularK, [[/lost a sign/, -singularK], [/constant term/, detOfK(0)]]);
-  check('Find {m:r_1*r_2}', crossProduct([1, 1, -3], [1, -2, 0]), [[/r_2\*r_1/, crossProduct([1, -2, 0], [1, 1, -3])], [/lost the sign of the middle entry/, flipMiddle(crossProduct([1, 1, -3], [1, -2, 0]))]]);
-  assert.equal(dotProduct([4, -3, singularK], crossProduct([1, 1, -3], [1, -2, 0])), 0);
+  const tOfP = (p) => tripleProduct([p, -2, -3], b, c);
+  assert.deepEqual([tOfP(0), tOfP(1) - tOfP(0)], [8, 1]);
+  const pRoots = [12 - 8, -12 - 8].sort((x, y) => x - y);
+  const pQuestion = find('The parallelepiped has volume 12');
+  covered.add(pQuestion);
+  assert.deepEqual(pQuestion.keys.map((key) => key.replace(/ (or|and) /, ', ').split(',').map(Number).sort((x, y) => x - y)), Array(6).fill(pRoots));
+  assert.deepEqual(pQuestion.wrongs.map((wrong) => keyEntry(wrong.value)), [4, -20]);
+  check('find the volume of the tetrahedron that has {m:a}, {m:b} and {m:c}', Math.abs(tOfP(10)) / 6, [[/gave the volume of the box/, tOfP(10)], [/used one third/, tOfP(10) / 3]]);
+  const coplanarP = linearRoot(tOfP);
+  check('Find the value of {m:p} for which {m:a}, {m:b} and {m:c} are coplanar', coplanarP, [[/lost a sign/, -coplanarP], [/last term of the triple product -18/, linearRoot((p) => p - 10 - 18)]]);
+  // question 4: the matrix with rows (1, 1, -3), (1, -2, 0), (4, -3, p)
+  const detOfP = (p) => determinant3([[1, 1, -3], [1, -2, 0], [4, -3, p]]);
+  check('Find {m:det M} when {m:p=2}', detOfP(2), [[/size of the determinant/, Math.abs(detOfP(2))], [/last term/, detOfP(2) + 12]]);
+  check('With {m:p=2}, {m:M} transforms a solid of volume 4', Math.abs(detOfP(2)) * 4, [[/volume cannot be negative/, detOfP(2) * 4], [/scale factor\. The image/, Math.abs(detOfP(2))]]);
+  const singularP = linearRoot(detOfP);
+  check('for which {m:M} is singular', singularP, [[/lost a sign/, -singularP], [/constant term/, detOfP(0)]]);
+  check('With {m:p=2}, a tetrahedron has {m:r_1}', Math.abs(detOfP(2)) / 6, [[/volume of the box/, Math.abs(detOfP(2))], [/kept the minus sign/, detOfP(2) / 6]]);
+  // the third row is lambda times the first plus mu times the second, at the singular value
+  const [r1, r2, r3] = [[1, 1, -3], [1, -2, 0], [4, -3, singularP]];
+  const lambda = r3[2] / r1[2];
+  const mu = r3[0] - lambda;
+  assert.ok(sameVector(plus(scaled(lambda, r1), scaled(mu, r2)), r3));
+  assert.ok(near(lambda, 5 / 3) && near(mu, 7 / 3));
+  assert.equal(dotProduct([4, -3, singularP], crossProduct([1, 1, -3], [1, -2, 0])), 0);
 });
 
 test('every typed question on the page was checked above', () => {
@@ -673,7 +683,15 @@ test('the worked examples: every vector, volume and angle quoted is right', () =
   assert.equal(tripleProduct([4, 0, 0], [0, 5, 0], [0, 0, 2]), 40);
   assert.equal(tripleProduct([-2, -1, -2], [-3, -1, -1], [-3, 1, -2]), 9);
   assert.equal(tripleProduct([-2, 1, 0], [-2, -2, 1], [5, 4, -1]), 7);
-  assert.ok(near(1 - (3 / 13) ** 2 - (4 / 13) ** 2, (12 / 13) ** 2));
+  assert.equal(oneDecimal(toArccos(Math.sqrt(3 / 8))), 52.2);
+  assert.ok(near(2 * (3 / 8) + Math.cos(toRadians(60)) ** 2, 1));
+  // lesson 1: doubling a vector doubles the triple product
+  assert.equal(tripleProduct([2, 4, -6], [-3, -2, 4], [1, 4, -2]), 28);
+  // prove it: (2a + 3b) . (c x a) = 3 a . (b x c)
+  for (const [a, b, c] of [[[1, 2, -3], [-3, -2, 4], [1, 4, -2]], [[2, 1, 0], [1, 3, 1], [0, 2, 4]]]) assert.equal(tripleProduct(plus(scaled(2, a), scaled(3, b)), c, a), 3 * tripleProduct(a, b, c));
+  // prove it: adding b to a changes nothing, and the angles 45, 45, 90 and 135, 135, 90 are possible
+  assert.equal(tripleProduct(plus([1, 2, -3], [-3, -2, 4]), [-3, -2, 4], [1, 4, -2]), 14);
+  for (const angle of [45, 135]) assert.ok(near(2 * Math.cos(toRadians(angle)) ** 2, 1));
 });
 
 test('every blank in a "Now you finish it" example is right', () => {
