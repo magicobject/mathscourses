@@ -49,6 +49,12 @@ const CLARITY_BATCH_PAGES = [
   'vector-product',
   'vector-distances',
   'maclaurin',
+  // clarity review batch 3
+  'eigenvalues-eigenvectors',
+  'diagonalisation',
+  'determinant-factorisation',
+  'vector-product-applications',
+  'further-loci-transformations',
   'volumes-of-revolution',
   'improper-integrals-mean-value',
   'inverse-trig-calculus',
@@ -88,6 +94,30 @@ const checksFor = (page) => ({
 // Intended reuse: the page, what is reused as the page writes it (spaces ignored), a piece of the one question's
 // text that may set it again, and why that question asks something new.
 const ALLOWED_REUSE = [
+  {
+    page: 'determinant-factorisation',
+    reused: 'mat(1, 1, 1; a, b, c; a^2, b^2, c^2)',
+    question: 'to find {m:dmat(1, 1, 1; 1, 3, 7; 1, 9, 49)}',
+    reason: 'the worked result is quoted as a given, and the question uses it for a determinant of numbers',
+  },
+  {
+    page: 'determinant-factorisation',
+    reused: 'mat(1, 1, 1; a, b, c; a^2, b^2, c^2)',
+    question: '<b>Dan says:</b>',
+    reason: 'spot the mistake: Dan gives only two of the three factors, and the student finds what is missing',
+  },
+  {
+    page: 'determinant-factorisation',
+    reused: 'mat(1, 1, 1; a, b, c; a^3, b^3, c^3)',
+    question: 'Find {m:dmat(1, 1, 1; 1, 2, 3; 1, 8, 27)}',
+    reason: 'the worked result is quoted as a given, and the question uses it for a determinant of numbers',
+  },
+  {
+    page: 'determinant-factorisation',
+    reused: 'mat(1, 1, 1; a, b, c; a^2, b^2, c^2)',
+    question: 'Rows 1 and 2 of {m:dmat(a, b, c; 1, 1, 1; a^2, b^2, c^2)} are swapped',
+    reason: 'the question asks what the swap does to the sign, not for the value of the worked determinant',
+  },
   {
     page: 'matrix-transformations',
     reused: 'mat(0, -1; -1, 0)',
