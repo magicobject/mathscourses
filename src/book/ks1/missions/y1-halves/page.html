@@ -1,0 +1,109 @@
+<section class="ks1-step" data-step-label="Hook" data-contents="Pip cuts 1 cake into halves.">
+  <h2>Pip has a cake</h2>
+  <p class="say">Pip has 1 cake.</p>
+  <p class="say">Pip cuts the cake into 2 parts.</p>
+  {parts:circle:2:1}
+  <p class="say">The parts are the same size.</p>
+  <p class="say">Press Next to go on.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first" data-contents="Share 16 counters into 2 groups.">
+  <h2>Make 2 equal groups</h2>
+  <p class="say">Press Add one under Group 1.</p>
+  <p class="say">Then press Add one under Group 2.</p>
+  <p class="say">Share all the counters.</p>
+  <div class="manip" data-manip="counters" data-total="16" data-groups="2">
+    <p class="manip-fallback">A tray of 16 counters and 2 boxes. With scripts on, you can add counters to each box until both boxes have the same.</p>
+  </div>
+  <p class="say">Play as long as you like. Then press Next.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look" data-contents="Halves are the same size.">
+  <h2>Look and think</h2>
+  <p class="say">Look at this shape.</p>
+  {parts:square:2:1}
+  <p class="say">The 2 parts are the same size.</p>
+  <p class="say">Now look at this shape.</p>
+  {parts:square:2:1:unequal}
+  <p class="say">These 2 parts are not equal.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you" data-contents="A half is 1 of 2 equal parts.">
+  <h2>Pip shows you</h2>
+  <p class="say">A half is 1 of 2 equal parts.</p>
+  <p class="say">Share 6 apples into 2 equal groups.</p>
+  {objects:apple:6:groups:2}
+  <p class="say">Half of 6 is 3.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 half questions.">
+  <h2>Try it</h2>
+  <p class="say">Answer each question.</p>
+  <p class="say">Type the number, or tap the answer.</p>
+  <p class="say">Then press Check.</p>
+  <p class="say">Need help? Press Give me a clue.</p>
+  <div class="q" data-type="mc">
+    {parts:square:2:1:unequal}
+    <p class="qtext">Is the pink part a half?</p>
+    <ul class="options">
+      <li data-why="Look at the sizes. The parts are not equal.">Yes, it is a half</li>
+      <li data-correct>No, the parts are not equal</li>
+    </ul>
+    <ol class="ladder"><li>Look at both parts.</li><li>Are they the same size?</li></ol>
+    <div class="solution"><p>The parts are not equal. It is not a half.</p></div>
+  </div>
+  <div class="q" data-answers="2" data-mode="value">
+    <p class="qtext">How many halves make 1 whole?</p>
+    <ol class="ladder"><li>Think of Pip and the cake.</li><li>Count the equal parts.</li></ol>
+    <ul class="wrong"><li data-if="1">That is 1 half. A whole needs more.</li><li data-if="4">Count again. A half is 1 of 2.</li></ul>
+    <div class="solution"><p>2 halves make 1 whole.</p></div>
+  </div>
+  <div class="q" data-answers="5" data-mode="value">
+    <p class="qtext">What is half of 10?</p>
+    <ol class="ladder"><li>Think of 10 counters.</li><li>Make 2 equal groups.</li><li>Count 1 group.</li></ol>
+    <ul class="wrong"><li data-if="10">That is the whole. Count 1 group.</li><li data-if="2">That is the number of groups. Count 1 group.</li></ul>
+    <div class="solution"><p>5 and 5 make 10. Half of 10 is 5.</p></div>
+  </div>
+  <div class="q" data-answers="4" data-mode="value">
+    {objects:star:8}
+    <p class="qtext">Dot gets half of the stars. How many stars is that?</p>
+    <ol class="ladder"><li>Count all the stars.</li><li>Make 2 equal groups.</li></ol>
+    <ul class="wrong"><li data-if="8">That is all of the stars. Dot gets half.</li><li data-if="2">Count again. Make 2 equal groups.</li></ul>
+    <div class="solution"><p>4 and 4 make 8. Half of 8 is 4.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which is half of 12?</p>
+    <ul class="options">
+      <li data-correct>6</li>
+      <li data-why="That is the number of groups. Count 1 group.">2</li>
+      <li data-why="That is the whole. Make 2 equal groups.">12</li>
+    </ul>
+    <ol class="ladder"><li>Think of 12 counters.</li><li>Make 2 equal groups.</li></ol>
+    <div class="solution"><p>6 and 6 make 12. Half of 12 is 6.</p></div>
+  </div>
+  <div class="q" data-answers="14" data-mode="value">
+    <p class="qtext">Half of a number is 7. What is the number?</p>
+    <ol class="ladder"><li>A number has 2 halves.</li><li>Add 7 and 7.</li></ol>
+    <ul class="wrong"><li data-if="7">That is 1 half. Add 1 more half.</li><li data-if="9">That is 7 and 2. Add 7 and 7.</li></ul>
+    <div class="solution"><p>7 and 7 make 14. Half of 14 is 7.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Do 2 parts always make halves?">
+  <h2>What do you think?</h2>
+  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Then press Check.</p>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Is it true? A shape cut into 2 parts shows halves.</p>
+    <ul class="ks1-examples"><li data-fits="true">2 parts the same size</li><li data-fits="false">1 big part and 1 little part</li></ul>
+    <ul class="wrong"><li data-if="yes">Think of a big and a little part.</li><li data-if="no">Think of 2 equal parts.</li></ul>
+    <ol class="ladder"><li>Halves are equal parts.</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution"><p>Equal parts are halves. Parts that are not equal are not halves.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You know halves.">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You know halves.</p>
+</section>
