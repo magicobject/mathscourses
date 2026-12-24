@@ -92,5 +92,8 @@ Tiling shapes (proof), the race to 21 (pattern), colouring maps (proof), the hun
 
 A page may end with an optional section headed "Push it!", after "Keep exploring": one to three questions with a twist, each a short story or challenge with two closed folds, "Give me a clue" and "Check my answer". Write it in the page's source as a `<section class="ckw">` holding a `<div class="wrap narrow">` that opens with `<h2>Push it!</h2>`; the build adds the "Extra" badge and the note, as in the course books. `test-unit/big-ideas-push.test.mjs` checks the shape and works out the longer answers again. The ideas are in [stretch/big-ideas-and-starters.md](stretch/big-ideas-and-starters.md).
 
+## Eight more pages (24 Dec 2026, owner's go-ahead)
+Fair shares (modelling and chance), one loop of string (generalisation), squares on a chessboard (pattern), the height of a tree (representation), secret messages (representation), real or made-up coin tosses (modelling and chance), minus times minus (generalisation) and the five perfect solids (proof). Each has a "Push it!" question. The strand now has 56 pages.
+
 ## Four hook pages (24 Dec 2026, owner's go-ahead to publish)
-Hooks from philosophy, literature, horse riding and football: doubling a square (Plato's *Meno*), Alice's times tables, horse heights in hands, and the football's twelve pentagons. The strand now has 52 pages.
+Hooks from philosophy, literature, horse riding and football: doubling a square (Plato's *Meno*), Alice's times tables, horse heights in hands, and the football's twelve pentagons. The strand now has 60 pages.
