@@ -66,6 +66,12 @@ const CLARITY_BATCH_PAGES = [
   'inverse-trig-calculus',
   'partial-fractions-quadratic',
   'polar-coordinates',
+  // clarity review batch 6
+  'groups',
+  'subgroups-isomorphism',
+  'divisibility-euclid',
+  'modular-arithmetic',
+  'combinatorics',
   'polar-area',
   'rational-inequalities',
   'rational-graphs',
@@ -193,6 +199,18 @@ const ALLOWED_REUSE = [
     reused: '2^(k+1)',
     question: '{m:2^k=64}. Work out {m:2^(k+1)}',
     reason: 'the worked proof writes 2^(k+1) in letters; the question gives a value of 2^k and asks for a number',
+  },
+  {
+    page: 'subgroups-isomorphism',
+    reused: 'mat(1, x; 0, 1)',
+    question: 'The inverse of {m:mat(1, 6; 0, 1)} is {m:mat(1, x; 0, 1)}',
+    reason: 'it is the general matrix of the group, named so that the question can be asked; the matrix to invert has a 6, which the page does not work',
+  },
+  {
+    page: 'modular-arithmetic',
+    reused: 'x=1~"(mod 3)"',
+    question: 'satisfies both congruences in part (a) and also {m:x=1~"(mod 3)"}',
+    reason: 'the worked example joins x = 1 (mod 3) to other moduli; the exam part joins it to the answer of its own part (a), so the working and the answer are new',
   },
   {
     page: 'induction-further',
