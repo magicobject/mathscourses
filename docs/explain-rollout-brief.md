@@ -20,3 +20,13 @@ Insert one `<section class="explain-idea" id="explain-the-idea" data-explain="<t
 - Foundation topics: keep the maths at that tier. Higher topics: keep the proof or reasoning honest and complete; say "because", not only "so".
 - Edit only the page files named in your assignment. Do not edit tests, `public/`, or other pages. Do not commit or push. Do not run the browser test suite (it is far too slow); do not run any build or test command.
 - Finish by listing, for each topic: the prompt, the model's numbers, and the chosen back-link ids.
+
+## Differences for the A-level Pure book (and other books after it)
+- Pages are in `src/pages/courses/a-level/<topic-id>.html`; the box goes in the same place (directly before the `<section>` holding `<h2>I can&hellip;</h2>`). The pilot boxes in `src/pages/courses/gcse/` are the model for the markup.
+- The student is 16 to 18. The prompt may be about the reasoning, not only the method ("Explain why ... " / "Explain how you know ..."). On the proof-heavy topics (the proof pages, `modulus`, `algebraic-fractions`, `binomial-general`, `integration-*`, `differential-equations`, `iteration`, `roots-change-of-sign`) ask for the idea of the proof or justification in a few lines.
+- Write maths the way that page does (plain text and HTML entities; look at its worked examples). Use the page's own glossary words with `{term:id|label}` (ids from `src/book/alevel/glossary.mjs` and `src/book/glossary.mjs`; the build fails on an unknown one).
+- **Heading ids are not the h2 text alone:** the build adds `s-`, the section number and a slug cut at 40 characters, and a "Higher"/"Year 2" style tag can change the text. Do not guess. In a scratch script OUTSIDE the repo (in your own temp folder), import `addHeadingIds` from `scripts/book-lib.mjs` (an absolute `file:///` import), run it over the page source, and list the `id`s it makes; link only to those. Check every link before you finish.
+- The numbers in the model explanation must not appear in any question, hint, answer or worked example on the page (these pages are long: search the whole file for each number and for the expression).
+- Exact-value style: leave answers as the page does (surds, fractions, multiples of pi), and give a full justification where a method has a condition (for example, why the denominator is not zero, or why a root lies in an interval).
+- No `just`, `simply`, `easy`, `easily`, `obviously` or `clearly` anywhere in the box (a unit test fails on them).
+- Models should be 60 to 100 words; keep them shorter than the lesson. Three or four checklist points.
