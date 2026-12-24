@@ -31,6 +31,11 @@ Insert one `<section class="explain-idea" id="explain-the-idea" data-explain="<t
 - No `just`, `simply`, `easy`, `easily`, `obviously` or `clearly` anywhere in the box (a unit test fails on them).
 - Models should be 60 to 100 words; keep them shorter than the lesson. Three or four checklist points.
 
+## Differences for the Further Pure book
+- Pages are in `src/pages/courses/further-pure/<topic-id>.html`; the book builds with `scripts/build-further.mjs` (same `addHeadingIds` and `expandInline`). Glossary ids come from `src/book/further/glossary.mjs` (and the shared ones in `src/book/glossary.mjs`); the build fails on an unknown `{term:...}`.
+- Everything in the A-level section above applies. The student is doing A-level Further Maths. Write matrices, complex numbers, vectors and series the way that page's own worked examples do (look at them first), including the page's choice of `i` / `j`, `arg`, `mod` and matrix notation.
+- Give the reasoning, not only the recipe: why the method works, and the condition it needs (for example det not 0 for an inverse, convergence for a series, what makes a set a group). On the proof-style topics (induction, groups, divisibility, method of differences, series solutions) ask for the idea of the proof in a few lines.
+- Never use a times sign between letters or brackets (write `ab`, `(x+1)(x-2)`); where the page itself uses `*` in a calculation with a number, match the page.
 ## Differences for the KS3 book (Years 7 to 9)
 - Pages are `src/book/ks3/units/<unit-id>/page.html` (not `src/pages/`). The box goes in the same place: directly before the `<section>` that holds `<h2>I can&hellip;</h2>` (the last section, which ends with `{know-more}` and `{unlocks}`; leave those alone). The two "Ready" check-ups (`y7-ready`, `y9-ready-gcse`) get no box. The box uses `data-explain="<unit-id>"`.
 - The pupil is 11 to 14. Use short sentences, everyday words and the unit's own terms, introduced with an example. A friendly voice ("you"), no jargon beyond the unit's glossary words. No invented statistics, no personal references, no external links. Models of 40 to 80 words.

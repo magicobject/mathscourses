@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
+import { TOPICS as FURTHER_TOPICS } from '../src/book/further/topics.mjs';
 import { addHeadingIds } from '../scripts/book-lib.mjs';
 
 // Every live topic of the books below has one "Explain the idea" box (plan: docs/explain-it-plan.md, roll-out stage; owner, 23 Dec 2026).
@@ -13,6 +14,8 @@ const ks3UnitIds = readdirSync(new URL('../src/book/ks3/units/', import.meta.url
 const BOOKS = [
   { name: 'GCSE', folder: 'gcse', topicIds: liveTopicIds(GCSE_TOPICS), minimumTopics: 47 },
   { name: 'A-level Pure', folder: 'a-level', topicIds: liveTopicIds(ALEVEL_TOPICS), minimumTopics: 48 },
+  // Every Further Pure topic has a page (its status is worked out by the build from the page, not stored).
+  { name: 'Further Pure', folder: 'further-pure', topicIds: FURTHER_TOPICS.map((topic) => topic.id), minimumTopics: 62 },
   { name: 'KS3', folder: 'ks3', topicIds: ks3UnitIds, minimumTopics: 92, sourcePath: (topicId) => `../src/book/ks3/units/${topicId}/page.html` },
 ];
 
@@ -58,10 +61,12 @@ for (const book of BOOKS) {
   });
 }
 
-test('the A-level front page has the button that clears ticks, answers and notes', () => {
-  const index = readFileSync(new URL('../src/pages/courses/a-level/index.html', import.meta.url), 'utf8');
-  assert.match(index, /<button type="button" class="btn btn-navy" data-reset-progress>Clear my ticks on this device<\/button>/);
-});
+for (const folder of ['a-level', 'further-pure']) {
+  test(`the ${folder} front page has the button that clears ticks, answers and notes`, () => {
+    const index = readFileSync(new URL(`../src/pages/courses/${folder}/index.html`, import.meta.url), 'utf8');
+    assert.match(index, /<button type="button" class="btn btn-navy" data-reset-progress>Clear my ticks on this device<\/button>/);
+  });
+}
 
 test('the KS3 hub has the button that clears ticks, answers and notes', () => {
   const build = readFileSync(new URL('../scripts/build-ks3.mjs', import.meta.url), 'utf8');

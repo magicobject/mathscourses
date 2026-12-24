@@ -799,7 +799,7 @@
         <li>{m:7+25cos(theta)=frac(32-18t^2, 1+t^2)}, so the integrand is {m:frac(2, 32-18t^2)=frac(1, 16-9t^2)}.</li>
         <li>Factorise: {m:16-9t^2=(4-3t)(4+3t)}. Partial fractions as before give {m:frac(1, 16-9t^2)=frac(1, 8)(frac(1, 4-3t)+frac(1, 4+3t))}.</li>
         <li>Integrate each part. The derivative of {m:4+3t} is 3, so {m:int() frac(1, 4+3t) dt=frac(1, 3)ln(4+3t)}. In the same way, {m:int() frac(1, 4-3t) dt=-frac(1, 3)ln(4-3t)}.</li>
-        <li>So the integral is {m:frac(1, 24)[ln(4+3t)-ln(4-3t)]_0^1=frac(1, 24)(ln(7)-ln(1))=frac(1, 24)ln(7)}.</li>
+        <li>So the integral is {m:frac(1, 24)[ln(frac(4+3t, 4-3t))]_0^1}, which is {m:frac(1, 24)(ln(7)-ln(1))=frac(1, 24)ln(7)}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -1455,6 +1455,28 @@
         <li data-if="6">You stopped at {m:2n=11-5=6}. Halve it: {m:n=3}.</li>
       </ul>
       <div class="solution"><p>{m:m+n=11} and {m:m-n=5}, so {m:2n=6}, {m:n=3} and {m:m=8}. Check: {m:8+3cos(theta)=frac(8+8t^2+3-3t^2, 1+t^2)=frac(11+5t^2, 1+t^2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="t-formulae">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why {m:t=tan(theta/2)} helps you to solve an equation with both {m:sin(theta)} and {m:cos(theta)}, and why you must test {m:180deg} yourself. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Take {m:2cos(theta)+7sin(theta)=-2} for {m:0<=theta<360deg}. By the {term:t-formulae|t-formulae}, sine and cosine are both fractions with denominator {m:1+t^2}. Multiplying by {m:1+t^2} clears them and leaves one unknown: {m:2(1-t^2)+14t=-2(1+t^2)}. The {m:t^2} terms cancel, so {m:14t=-4} and {m:t=-frac(2, 7)}. Then {m:theta/2=180deg-tan^(-1)(frac(2, 7))}, so {m:theta=360deg-2 tan^(-1)(frac(2, 7))}, which is about {m:328deg}.</p>
+      <p>There is another solution. At {m:theta=180deg}, {m:theta/2=90deg} and {m:tan(90deg)} is undefined, so no value of {m:t} stands for that angle. Test it in the original equation: {m:2*(-1)+7*0=-2}. It works, so {m:180deg} is a solution that the method lost.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that sine and cosine become fractions in {m:t} with the same denominator, {m:1+t^2} <a class="explain-back" href="#s-1-writing-sin-cos-and-tan-using-t">Look again: Writing sin, cos and tan using t</a></li>
+        <li>multiplies by {m:1+t^2} to get an equation in {m:t} alone, and solves it <a class="explain-back" href="#s-3-equations">Look again: Equations {m:a cos(theta)+b sin(theta)=c}</a></li>
+        <li>turns {m:t} back into an angle, adding {m:180deg} to {m:theta/2} when {m:t} is negative <a class="explain-back" href="#s-3-equations">Look again: Equations {m:a cos(theta)+b sin(theta)=c}</a></li>
+        <li>says why {m:180deg} is lost ({m:t} is undefined there) and tests it in the original equation <a class="explain-back" href="#s-3-equations">Look again: Equations {m:a cos(theta)+b sin(theta)=c}</a></li>
+      </ul>
     </div>
   </div>
 </section>
