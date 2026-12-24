@@ -14,6 +14,9 @@
 //    summary under the button has the score and a list of links to every question with its result, and takes the focus
 //    (it is not a live region as well, so it is read once);
 //  - "Try the paper again" asks first, then clears it.
+// The same paper may be open in two tabs, so no tab writes back its whole attempt: each action is applied to the attempt
+// as it is saved now, and the screen then shows that. A clear raises the saved `round`, so a clock left running in
+// another tab stops instead of putting the cleared time back.
 // Privacy: the attempt (the options chosen, the answers said to be written, the time left, the marks ticked) is kept in this browser's localStorage only,
 // under one key, so a reload does not lose it. Nothing is sent anywhere. Every storage call is wrapped, because storage can
 // be blocked. Without JavaScript the page shows every question, option and worked solution, like every book page.
@@ -110,12 +113,17 @@ function loadAll() {
   } catch { return {}; }
 }
 
-function saveAttempt(paperId, attempt) {
+/**
+ * The attempt saved for this paper, cleaned, with the number of times it has been cleared; null when storage cannot be read.
+ * @param {string} paperId
+ * @param {Parameters<typeof cleanAttempt>[1]} paper
+ */
+function readSaved(paperId, paper) {
   try {
-    const all = loadAll();
-    all[paperId] = attempt;
-    window.localStorage.setItem(STORE_KEY, JSON.stringify(all));
-  } catch { /* storage unavailable: the attempt lasts until the page closes */ }
+    window.localStorage.getItem(STORE_KEY); // throws when storage is blocked, which loadAll would hide
+  } catch { return null; }
+  const raw = loadAll()[paperId];
+  return { ...cleanAttempt(raw, paper), round: Number.isInteger(raw?.round) && raw.round > 0 ? raw.round : 0 };
 }
 
 /** An option's words and formulas in order, for naming it: each is {text} or {drawn, alt} (as book.mjs names its buttons). */
@@ -173,30 +181,28 @@ function startPaper(main) {
         if (words.querySelector('math[alttext]')) radio.setAttribute('aria-label', mixedOptionName(optionParts(words)));
         set.append(el('label', { class: 'paper-choice' }, radio, ' ', words));
         radio.addEventListener('change', () => {
-          attempt.picks[qid] = LETTERS[i];
           confirmBlanks = false;
-          saveAttempt(paperId, attempt);
-          showAnswered();
+          commit((saved) => { if (!saved.checked) saved.picks[qid] = LETTERS[i]; });
         });
         return radio;
       });
       (optionList ?? text ?? q).after(set);
       set.after(item.clearBtn, result);
       item.clearBtn.addEventListener('click', () => {
-        delete attempt.picks[qid];
         item.radios.forEach((radio) => { radio.checked = false; });
         confirmBlanks = false;
-        saveAttempt(paperId, attempt);
         item.radios[0].focus(); // before its button goes, so the focus is never lost
-        showAnswered();
+        commit((saved) => { if (!saved.checked) delete saved.picks[qid]; });
       });
     } else {
       item.writtenBox = el('input', { type: 'checkbox' });
       item.writtenBox.addEventListener('change', () => {
-        attempt.written = attempt.written.filter((written) => written !== qid);
-        if (item.writtenBox.checked) attempt.written.push(qid);
-        saveAttempt(paperId, attempt);
-        showAnswered();
+        const isWritten = item.writtenBox.checked; // read before the screen is brought up to date
+        commit((saved) => {
+          if (saved.checked) return;
+          saved.written = saved.written.filter((written) => written !== qid);
+          if (isWritten) saved.written.push(qid);
+        });
       });
       item.writtenLabel = el('label', { class: 'paper-choice paper-written' }, item.writtenBox, el('span', {}, 'I have written my answer', el('span', { class: 'sr-only', text: ` to question ${item.number}` })));
       (q.querySelector(':scope > .qfig, :scope > .qfig-lg') ?? text ?? q).after(
@@ -207,8 +213,68 @@ function startPaper(main) {
   });
   const optionCounts = Object.fromEntries(items.filter((i) => i.radios).map((i) => [i.qid, i.radios.length]));
   const markCounts = Object.fromEntries(items.filter((i) => i.scheme).map((i) => [i.qid, i.scheme.length]));
-  let attempt = cleanAttempt(loadAll()[paperId], { optionCounts, markCounts, totalSeconds });
+  const paper = { optionCounts, markCounts, totalSeconds };
+  const emptyAttempt = () => cleanAttempt(null, paper);
+  let attempt = readSaved(paperId, paper) ?? { ...emptyAttempt(), round: 0 };
   let confirmBlanks = false;
+
+  // ---------- saving, when the paper may be open in another tab too ----------
+  let storedRound = attempt.round; // the round last read from storage or written to it (a refused clear is ahead of it)
+  let unsaved = []; // changes the browser refused to save (its storage was full, say): tried again with the next one
+  let shown = ''; // what the screen was last painted from
+  const answersKey = () => JSON.stringify([attempt.picks, attempt.written, attempt.marks, attempt.checked, attempt.round]);
+  /** Bring this tab up to date with what is saved: another tab may have answered, checked or cleared the paper. */
+  function sync() {
+    const before = attempt;
+    const saved = readSaved(paperId, paper);
+    if (!saved) return;
+    const isCleared = saved.round !== storedRound;
+    storedRound = saved.round;
+    const focused = document.activeElement;
+    if (isCleared) unsaved = []; // what was cleared is not tried again
+    for (const change of unsaved) change(saved);
+    attempt = saved;
+    // A warning about blank questions is out of date once another tab has changed the answers.
+    if (confirmBlanks && (isCleared || JSON.stringify(attempt.picks) !== JSON.stringify(before.picks))) {
+      confirmBlanks = false;
+      summary.replaceChildren();
+    }
+    if (deadline !== null && (isCleared || (attempt.checked && !before.checked))) haltClock();
+    if (answersKey() !== shown) paintAnswers();
+    if (deadline === null && (isCleared || attempt.left !== before.left || attempt.checked !== before.checked)) {
+      showSavedTimer();
+      timerStatus.textContent = ''; // "Paused with 29:00 left" is out of date; the clock itself shows the time
+    }
+    if (isCleared) {
+      const words = 'This paper was cleared in another tab.';
+      summary.replaceChildren(el('p', { text: words }));
+      resetTimerWords();
+      timerStatus.textContent = words; // said aloud; the summary is not a live region
+    }
+    keepFocus(focused);
+  }
+  /** What another tab did may have moved, hidden or disabled the control that had the focus: do not let it drop silently. */
+  function keepFocus(focused) {
+    if (!focused || focused === document.body || !main.contains(focused) && focused.isConnected) return;
+    if (focused.isConnected && !focused.disabled && focused.getClientRects().length) {
+      if (document.activeElement !== focused) focused.focus({ preventScroll: true });
+    } else {
+      summary.focus({ preventScroll: true });
+    }
+  }
+  /** Apply one thing the student has done to the attempt as it is saved now, never writing back what this tab was showing. */
+  function commit(change) {
+    sync();
+    change(attempt);
+    try {
+      const all = loadAll();
+      all[paperId] = attempt;
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(all));
+      storedRound = attempt.round;
+      unsaved = [];
+    } catch { unsaved.push(change); /* storage unavailable or full: the attempt lasts until the page closes */ }
+    if (answersKey() !== shown) paintAnswers();
+  }
 
   // ---------- what has been answered ----------
   // A link to each question, filled in when it is answered, and the count in the bar. Not live regions: a screen reader
@@ -252,25 +318,34 @@ function startPaper(main) {
   let lastSaved = 0;
   const secondsLeft = () => (deadline === null ? (attempt.left ?? totalSeconds) : Math.max(0, Math.round((deadline - Date.now()) / 1000)));
   const paint = () => { clock.textContent = secondsLeft() > 0 ? `${clockText(secondsLeft())} left of ${minutes} min` : 'Time is up'; };
-  function stopTicking() {
+  /** Keep the time left, unless the paper has since been cleared or checked. Time used in another tab is never given back. */
+  function saveTime(left) {
+    const { round } = attempt;
+    commit((saved) => {
+      if (saved.round === round && !saved.checked) saved.left = saved.left === null ? left : Math.min(saved.left, left);
+    });
+  }
+  function haltClock() {
     window.clearInterval(ticker);
     ticker = null;
-    if (deadline !== null) attempt.left = secondsLeft();
     deadline = null;
-    saveAttempt(paperId, attempt);
+  }
+  function stopTicking() {
+    const left = deadline === null ? null : secondsLeft();
+    haltClock();
+    if (left !== null) saveTime(left);
   }
   function tick() {
     paint();
     const left = secondsLeft();
     if (Math.abs(lastSaved - left) >= SAVE_EVERY_SECONDS) {
-      attempt.left = left;
       lastSaved = left;
-      saveAttempt(paperId, attempt);
+      saveTime(left);
+      if (deadline === null) return; // cleared or checked in another tab
     }
     if (left <= 0) {
       stopTicking();
-      attempt.left = 0;
-      saveAttempt(paperId, attempt);
+      if (attempt.checked) return;
       // The Pause button goes. If it had the focus, the words beside it take it, and the page does not move: a student who
       // started the timer by mouse still has the focus there while writing further down.
       if (document.activeElement === pauseBtn) barWords.focus({ preventScroll: true });
@@ -303,7 +378,18 @@ function startPaper(main) {
     hideBtn.hidden = !started;
     paint();
   }
+  function showSavedTimer() {
+    showTimerAt(attempt.checked ? 'checked' : attempt.left === null ? 'new' : 'paused');
+  }
+  function resetTimerWords() {
+    timerStatus.textContent = '';
+    hideBtn.dataset.hidden = '';
+    hideBtn.textContent = 'Hide the clock';
+    if (deadline === null) showSavedTimer();
+  }
   startBtn.addEventListener('click', () => {
+    sync(); // carry on from the newest time
+    if (attempt.checked) return;
     const resumed = (attempt.left ?? totalSeconds) < totalSeconds;
     run();
     showTimerAt('running');
@@ -380,23 +466,31 @@ function startPaper(main) {
   function addTickBoxes(item) {
     if (!item.scheme?.length || item.solution.querySelector('.mark-box')) return;
     const tally = el('p', { class: 'mark-total', role: 'status', 'aria-live': 'polite' });
-    const update = () => {
-      const ticked = item.boxes.map((box, i) => (box.checked ? i : -1)).filter((i) => i >= 0);
-      if (ticked.length) attempt.marks[item.qid] = ticked; else delete attempt.marks[item.qid];
-      saveAttempt(paperId, attempt);
-      tally.textContent = `Marks: ${ticked.length} of ${item.scheme.length}.`;
-      const line = [...summary.querySelectorAll('p')].find((p) => p.textContent.startsWith('Written answers'));
-      if (line) line.textContent = writtenMarksLine();
+    const update = (box, i) => {
+      const isTicked = box.checked; // read before the screen is brought up to date
+      const { round } = attempt;
+      commit((saved) => {
+        if (!saved.checked || saved.round !== round) return;
+        const ticked = new Set(saved.marks[item.qid]);
+        if (isTicked) ticked.add(i); else ticked.delete(i);
+        if (ticked.size) saved.marks[item.qid] = [...ticked].sort((a, b) => a - b); else delete saved.marks[item.qid];
+      });
     };
     item.boxes = item.scheme.map((li, i) => {
       const box = el('input', { type: 'checkbox', class: 'mark-box', 'aria-label': `Question ${item.number}: I earned mark ${i + 1} of ${item.scheme.length}` });
-      box.checked = attempt.marks[item.qid]?.includes(i) ?? false;
-      box.addEventListener('change', update);
+      box.addEventListener('change', () => update(box, i));
       li.prepend(box, ' ');
       return box;
     });
     item.solution.append(tally);
-    tally.textContent = `Marks: ${attempt.marks[item.qid]?.length ?? 0} of ${item.scheme.length}.`;
+  }
+  /** The ticks and their count, as saved. The count is a live region, so it is only rewritten when it changes. */
+  function showTicks(item) {
+    if (!item.boxes) return;
+    item.boxes.forEach((box, i) => { box.checked = attempt.marks[item.qid]?.includes(i) ?? false; });
+    const tally = item.solution.querySelector('.mark-total');
+    const words = `Marks: ${attempt.marks[item.qid]?.length ?? 0} of ${item.scheme.length}.`;
+    if (tally.textContent !== words) tally.textContent = words;
   }
   function showResults() {
     for (const item of items) {
@@ -423,6 +517,7 @@ function startPaper(main) {
         item.result.className = 'q-feedback paper-result';
         item.result.replaceChildren(el('p', { text: 'Compare your written answer with the mark scheme, and tick each mark you earned.' }));
         addTickBoxes(item);
+        showTicks(item);
       }
       const word = resultWord(item);
       item.status.textContent = word;
@@ -435,6 +530,8 @@ function startPaper(main) {
     showAnswered();
   }
   checkBtn.addEventListener('click', () => {
+    sync();
+    if (attempt.checked) { summary.focus(); return; } // checked in another tab: the results are now showing here
     // The unanswered items themselves (not their numbers): a part's number can be a label such as "2(i)".
     const blanks = items.filter((i) => i.radios && !attempt.picks[i.qid]);
     if (blanks.length && !confirmBlanks) {
@@ -454,25 +551,20 @@ function startPaper(main) {
       return;
     }
     const timerWasUsed = attempt.left !== null || deadline !== null;
+    const { round } = attempt;
     if (deadline !== null) stopTicking();
-    const timeUsed = timerWasUsed ? totalSeconds - (attempt.left ?? totalSeconds) : null;
-    attempt.checked = true;
-    attempt.timeUsed = timeUsed;
-    saveAttempt(paperId, attempt);
+    commit((saved) => {
+      if (saved.round !== round || saved.checked) return;
+      saved.checked = true;
+      saved.timeUsed = timerWasUsed ? totalSeconds - (saved.left ?? totalSeconds) : null;
+    });
+    if (!attempt.checked) return; // cleared in another tab in the meantime
     timerStatus.textContent = '';
     showTimerAt('checked');
-    showResults();
-    writeSummary(timeUsed);
     summary.focus();
   });
-  /** Clear the paper, before or after it is checked, once the student has confirmed it. */
-  function clearPaper() {
-    // The same plain confirm the book's "Clear my progress" button uses.
-    if (!window.confirm('Clear your answers, marks and time on this paper, and start again?')) return;
-    if (deadline !== null) stopTicking();
-    attempt = { picks: {}, written: [], left: null, checked: false, marks: {}, timeUsed: null };
-    confirmBlanks = false;
-    saveAttempt(paperId, attempt);
+  /** Show the questions unmarked, as on a fresh or unfinished paper. */
+  function hideResults() {
     for (const item of items) {
       item.solution?.classList.remove('open');
       item.result.hidden = true;
@@ -481,42 +573,52 @@ function startPaper(main) {
       item.status.textContent = '';
       item.radios?.forEach((radio) => {
         radio.disabled = false;
-        radio.checked = false;
         radio.closest('label').classList.remove('is-right', 'is-wrong');
       });
-      if (item.writtenBox) item.writtenBox.checked = false;
-      item.boxes?.forEach((box) => { box.checked = false; });
-      item.solution?.querySelector('.mark-total')?.replaceChildren(`Marks: 0 of ${item.scheme?.length ?? 0}.`);
+      showTicks(item);
     }
-    summary.replaceChildren(el('p', { text: 'The paper is clear. Your answers and the timer have been reset.' }));
     checkBtn.hidden = false;
     clearAllBtn.hidden = false;
     againBtn.hidden = true;
-    showAnswered();
-    timerStatus.textContent = '';
-    hideBtn.dataset.hidden = '';
-    hideBtn.textContent = 'Hide the clock';
-    showTimerAt('new');
+  }
+  /** Make the whole screen (but not the timer) show the attempt. */
+  function paintAnswers() {
+    const wasShowingResults = !againBtn.hidden;
+    shown = answersKey();
+    for (const item of items) {
+      item.radios?.forEach((radio) => { radio.checked = radio.value === attempt.picks[item.qid]; });
+      if (item.writtenBox) item.writtenBox.checked = attempt.written.includes(item.qid);
+    }
+    if (attempt.checked) {
+      showResults();
+      writeSummary(attempt.timeUsed);
+    } else {
+      hideResults();
+      if (wasShowingResults) summary.replaceChildren();
+      showAnswered();
+    }
+  }
+  /** Clear the paper, before or after it is checked, once the student has confirmed it. */
+  function clearPaper() {
+    // The same plain confirm the book's "Clear my progress" button uses.
+    if (!window.confirm('Clear your answers, marks and time on this paper, and start again?')) return;
+    haltClock();
+    confirmBlanks = false;
+    commit((saved) => { Object.assign(saved, emptyAttempt(), { round: saved.round + 1 }); });
+    summary.replaceChildren(el('p', { text: 'The paper is clear. Your answers and the timer have been reset.' }));
+    resetTimerWords();
     (items[0]?.radios?.[0] ?? items[0]?.writtenBox ?? startBtn).focus();
   }
   againBtn.addEventListener('click', clearPaper);
   clearAllBtn.addEventListener('click', clearPaper);
 
   // ---------- coming back to a paper ----------
-  for (const item of items) {
-    const picked = attempt.picks[item.qid];
-    if (picked && item.radios) item.radios[LETTERS.indexOf(picked)].checked = true;
-    if (item.writtenBox) item.writtenBox.checked = attempt.written.includes(item.qid);
-  }
-  showAnswered();
-  if (attempt.checked) {
-    showTimerAt('checked');
-    showResults();
-    writeSummary(attempt.timeUsed);
-  } else {
-    showTimerAt(attempt.left === null ? 'new' : 'paused');
-    if (attempt.left !== null && attempt.left > 0) timerStatus.textContent = `The timer is paused with ${clockText(attempt.left)} left.`;
-  }
+  paintAnswers();
+  showSavedTimer();
+  if (!attempt.checked && attempt.left !== null && attempt.left > 0) timerStatus.textContent = `The timer is paused with ${clockText(attempt.left)} left.`;
+  // What another tab does to this paper shows here too. A page brought back by the Back button missed those events.
+  window.addEventListener('storage', (event) => { if (event.key === STORE_KEY || event.key === null) sync(); });
+  window.addEventListener('pageshow', (event) => { if (event.persisted) sync(); });
 }
 
 // No document: a unit test has imported the module for its exported functions.
