@@ -185,14 +185,16 @@ const B_ONE = [[3, -1], [2, 0]];
 const B_TWO = [[2, 1], [4, 5]];
 const B_SHEAR = [[1, 3], [0, 1]];
 const B_ZERO = [[2, 4], [1, 2]];
-const MIXED_TWO = [[5, -2], [1, 2]];
+const MIXED_TWO = [[9, -6], [4, -1]];
+const MIXED_THREE = [[1, 2, 0], [3, 1, 1], [1, -2, 2]];
+const FACTOR_THEOREM_EXAMPLE = [[3, 1, 0], [-2, 1, 2], [1, 2, 4]];
 const TRIANGLE_THREE = [[4, 1, 2], [0, -3, 5], [0, 0, 2]];
 const ALL_TWOS = [[2, 1, 1], [1, 2, 1], [1, 1, 2]];
 const UPPER_THREE = [[2, 0, 0], [0, 3, 4], [0, 0, 5]];
 const BLOCK_THREE = [[3, 2, 0], [2, 3, 0], [0, 0, 5]];
-const EXAM_ONE = [[2, 3], [1, 4]];
+const EXAM_ONE = [[11, 3], [-6, 0]];
 const EXAM_TWO = [[1, 2, 2], [2, 1, 2], [2, -2, 1]];
-const EXAM_FOUR = [[3, -1], [-1, 3]];
+const EXAM_FOUR = [[5, -2], [-2, 5]];
 /** The matrix with the eigenvalue mu1 for the vector p1 and mu2 for p2, built as P D P^-1 with exact arithmetic on a 2 by 2. */
 const fromEigenpairs = ([lambda1, p1], [lambda2, p2]) => {
   const determinant = p1[0] * p2[1] - p2[0] * p1[1];
@@ -242,31 +244,31 @@ number('has the eigenvalue {m:5}. Find {m:k}', (() => { const k = linearRoot((ca
 grid('Find {m:A}. Type it in the grid', A_FLIP, { '2, 0 | 0, 5': [[2, 0], [0, 5]], '3, -2 | -1, 4': transpose(A_FLIP) });
 number('has the eigenvalue {m:3}. Find {m:k}', (() => { const k = linearRoot((candidate) => characteristic([[candidate, 2], [4, 1]], 3)); assert.ok(hasEigenvaluesExactly([[k, 2], [4, 1]], [3, -3])); return k; })(), { 1: -linearRoot((k) => characteristic([[k, 2], [4, 1]], 3)) });
 number('is an eigenvector of {m:mat(2, 1; k, 3)}', (() => { const lambda = mulMV([[2, 1], [0, 3]], [1, 2])[0]; const k = linearRoot((candidate) => mulMV([[2, 1], [candidate, 3]], [1, 2])[1] - 2 * lambda); assert.ok(isEigenvector([[2, 1], [k, 3]], [1, 2], lambda)); return k; })(), { 4: mulMV([[2, 1], [0, 3]], [1, 2])[0] });
-number('Find its determinant. Type only the number', (() => { const roots = [4, 5]; assert.ok(roots.every((x) => x * x - 9 * x + 20 === 0)); return roots[0] * roots[1]; })(), { 9: 4 + 5, '-20': -(4 * 5) });
+number('has one repeated eigenvalue. Find {m:k}', (() => { const each = trace([[5, 0], [1, 1]]) / 2; const k = linearRoot((candidate) => det2([[5, candidate], [1, 1]]) - each * each); assert.ok(hasEigenvaluesExactly([[5, k], [1, 1]], [each, each])); return k; })(), { 4: 9 - 5, '-1': linearRoot((k) => det2([[5, k], [1, 1]]) - 6) });
 number('has the eigenvalues {m:2} and {m:3}. Find {m:k}', (() => { const k = linearRoot((candidate) => det2([[1, candidate], [2, 4]]) - 2 * 3); assert.ok(hasEigenvaluesExactly([[1, k], [2, 4]], [2, 3])); return k; })(), { 1: 1 });
 // mixed review
-list('Find the eigenvalues of {m:mat(5, -2; 1, 2)}', integerEigenvalues(MIXED_TWO), { '-3, -4': integerEigenvalues(MIXED_TWO).map((value) => -value) });
-vector('has the eigenvalue {m:4}. Find an eigenvector', MIXED_TWO, 4, { '1 | 2': [1, 2] });
-number('Find its determinant. Type only the number', (-2) * 3 * 5, { 6: -2 + 3 + 5 });
+list('Find the eigenvalues of {m:mat(9, -6; 4, -1)}', integerEigenvalues(MIXED_TWO), { '-3, -5': integerEigenvalues(MIXED_TWO).map((value) => -value) });
+vector('Find an eigenvector of {m:mat(9, -6; 4, -1)} for its larger eigenvalue', MIXED_TWO, Math.max(...integerEigenvalues(MIXED_TWO)), { '2 | 3': [2, 3] });
+list('Find the eigenvalues of {m:mat(1, 2, 0; 3, 1, 1; 1, -2, 2)}', (() => { const found = integerEigenvalues(MIXED_THREE); assert.ok(hasEigenvaluesExactly(MIXED_THREE, found)); return found; })(), { '1, -2, -3': integerEigenvalues(MIXED_THREE).map((value) => -value), '1, 1, 2': MIXED_THREE.map((row, at) => row[at]) });
 number('Find the larger eigenvalue of {m:2A-I}', Math.max(...[3, 6].map((lambda) => 2 * lambda - 1)), { 12: 2 * 6, 10: 2 * (6 - 1) });
 number('Find the largest eigenvalue of {m:mat(1, 9, 3', Math.max(...integerEigenvalues([[1, 9, 3], [0, 4, 5], [0, 0, 2]])), { 9: 9 });
 vector('has the eigenvalue {m:1}. Find an eigenvector', BLOCK_THREE, 1, { '1 | 1 | 0': [1, 1, 0] });
 number('How many real eigenvalues', roots2([[2, -5], [1, -2]]).length, { 2: 2 });
 // exam style
-list('Find the eigenvalues of {m:A}. Type them like', integerEigenvalues(EXAM_ONE), { '-1, -5': integerEigenvalues(EXAM_ONE).map((value) => -value) });
-vector('Find an eigenvector of {m:A} for the smaller eigenvalue', EXAM_ONE, Math.min(...integerEigenvalues(EXAM_ONE)), { '1 | 3': [1, 3] });
-vector('Find an eigenvector of {m:A} for the larger eigenvalue', EXAM_ONE, Math.max(...integerEigenvalues(EXAM_ONE)), { '1 | -1': [1, -1] });
-number('is sent by {m:A^3} to the point {m:(k, k)}', (() => { const image = mulMV(mulMM(EXAM_ONE, mulMM(EXAM_ONE, EXAM_ONE)), [1, 1]); assert.equal(image[0], image[1]); return image[0]; })(), { 15: 3 * 5, 5: 5 });
+list('Find the eigenvalues of {m:A}. Type them like', integerEigenvalues(EXAM_ONE), { '-2, -9': integerEigenvalues(EXAM_ONE).map((value) => -value) });
+vector('Find an eigenvector of {m:A} for the smaller eigenvalue', EXAM_ONE, Math.min(...integerEigenvalues(EXAM_ONE)), { '3 | 1': [3, 1] });
+vector('Find an eigenvector of {m:A} for the larger eigenvalue', EXAM_ONE, Math.max(...integerEigenvalues(EXAM_ONE)), { '3 | 2': [3, 2] });
+number('Then {m:A^3 v=k v}. Find {m:k}', (() => { const image = mulMV(mulMM(EXAM_ONE, mulMM(EXAM_ONE, EXAM_ONE)), [3, -2]); assert.equal(image[0] / 3, image[1] / -2); return image[0] / 3; })(), { 27: 3 * 9, 9: 9 });
 number('use the trace to find the third eigenvalue', (() => { assert.ok(hasEigenvaluesExactly(EXAM_TWO, [-1, 1, 3])); return trace(EXAM_TWO) - 1 - 3; })(), { 0: trace(EXAM_TWO) - 3 });
 vector('Find an eigenvector of {m:M} for the eigenvalue {m:3}', EXAM_TWO, 3, { '1 | 1 | 1': [1, 1, 1] });
 number('Find {m:det M}', det3(EXAM_TWO), { 3: trace(EXAM_TWO) });
 grid('Find the top row {m:(a, b)} of {m:B}', [B_EXAM[0]], { '4, 1': [[4, 1]] });
 grid('Find the bottom row {m:(c, d)} of {m:B}', [B_EXAM[1]], { '6, 7': [[-B_EXAM[1][0], B_EXAM[1][1]]] });
 list('Find the eigenvalues of {m:B^2-3B}', (() => { const found = integerEigenvalues(matrixPolynomial(B_EXAM, [0, -3, 1])); assert.ok(hasEigenvaluesExactly(matrixPolynomial(B_EXAM, [0, -3, 1]), found)); return found; })(), { '16, 1': [16, 1] });
-list('Find the eigenvalues of {m:T}', integerEigenvalues(EXAM_FOUR), { '6, 8': [trace(EXAM_FOUR), det2(EXAM_FOUR)] });
-vector('Find an eigenvector of {m:T} for the eigenvalue {m:4}', EXAM_FOUR, 4, { '1 | 1': [1, 1] });
-number('A point on it is sent to a point {m:k} times as far', (() => { assert.ok(isEigenvector(EXAM_FOUR, [1, 1], 2)); return mulMV(EXAM_FOUR, [1, 1])[0]; })(), { 4: 4 });
-number('Find the area of its image', Math.abs(det2(EXAM_FOUR)) * 5, { 10: 2 * 5, 20: 4 * 5 });
+list('Find the eigenvalues of {m:T}', integerEigenvalues(EXAM_FOUR), { '10, 21': [trace(EXAM_FOUR), det2(EXAM_FOUR)] });
+vector('Find an eigenvector of {m:T} for the larger eigenvalue', EXAM_FOUR, 7, { '1 | 1': [1, 1] });
+number('A point on it is sent to a point {m:k} times as far', (() => { assert.ok(isEigenvector(EXAM_FOUR, [1, 1], 3)); return mulMV(EXAM_FOUR, [1, 1])[0]; })(), { 7: 7 });
+number('Find the area of its image', Math.abs(det2(EXAM_FOUR)) * 5, { 15: 3 * 5, 35: 7 * 5 });
 
 // ---- every multiple-choice claim, in the order the page lists the options (the correct option first). null = a claim in words only ----
 const MC_CHECKS = [];
@@ -412,12 +414,12 @@ test('some slips tell a story that the numbers confirm', () => {
   assert.deepEqual(mulMV(UPPER_THREE, [0, 1, 2]), [0, 11, 10]);
   assert.deepEqual(mulMV(BLOCK_THREE, [1, 1, 0]), [5, 5, 0]);
   assert.deepEqual(mulMV(EXAM_TWO, [1, 1, 1]), [5, 5, 1]);
-  assert.deepEqual(mulMV(EXAM_ONE, [1, -1]), [-1, -3]);
-  assert.deepEqual(mulMV(EXAM_FOUR, [1, 1]), [2, 2]);
+  assert.equal(2 * 3 + 3 * 2, 12); // exam 1(c): (3, 2) does not satisfy 2x + 3y = 0
+  assert.deepEqual(mulMV(EXAM_FOUR, [1, 1]), [3, 3]);
   assert.deepEqual(mulMV([[2, 0], [0, 5]], [1, 1]), [2, 5]);
   assert.deepEqual(mulMV([[3, -2], [-1, 4]], [1, 1]), [1, 3]);
   // the equations whose roots the messages quote
-  assert.equal(1 - 2 * 2, -3);
+  assert.equal(2 * 2 - 3 * 3, -5);
   assert.equal(1 + 3 * 3, 10);
   assert.equal(2 * 2 + 1 * 1, 5);
   assert.equal(3 * 2 + 4 * 1, 10);
@@ -432,7 +434,7 @@ test('some slips tell a story that the numbers confirm', () => {
   // each flip-it matrix really has its eigenpairs
   assert.ok(sameMatrix(A_FLIP.map((row) => row.map(Math.round)), [[3, -1], [-2, 4]]) && isEigenvector(A_FLIP, [1, 1], 2) && isEigenvector(A_FLIP, [1, -2], 5));
   // the area scale factor is the product of the eigenvalues
-  assert.equal(det2(EXAM_FOUR), 2 * 4);
+  assert.equal(det2(EXAM_FOUR), 3 * 7);
   // the figure vector and the worked A^2, A^-1 and polynomial
   assert.deepEqual(mulMM(A_LESSON, A_LESSON), [[18, 7], [14, 11]]);
   assert.deepEqual(addMM(addMM(mulMM(A_LESSON, A_LESSON), A_LESSON, -3), identity(2)), [[7, 4], [8, 3]]);
@@ -523,6 +525,14 @@ test('the claims in the proof questions are true: tested with numbers', () => {
     assert.equal(p * q, det2(m));
     for (const lambda of [-2, 0, 3, 8]) assert.equal(characteristic(m, lambda), lambda * lambda - trace(m) * lambda + det2(m));
   }
+  // prove it: a shared eigenvector of A and B is an eigenvector of AB, with the product of the eigenvalues
+  const SHARED = [[3, 1], [0, 4]]; // (1, 1) has the eigenvalue 4 here, and 5 for the lesson matrix
+  assert.ok(isEigenvector(SHARED, [1, 1], 4) && isEigenvector(mulMM(A_LESSON, SHARED), [1, 1], 5 * 4));
+  // prove it: a matrix with A squared equal to A has no eigenvalue but 0 and 1
+  for (const m of [[[1, 0], [0, 0]], [[2, -2], [1, -1]], [[4, -6], [2, -3]]]) {
+    assert.deepEqual(mulMM(m, m), m);
+    assert.deepEqual(integerEigenvalues(m), [0, 1]);
+  }
   // the inverse has the reciprocal eigenvalue and the same eigenvector, and 0 is never an eigenvalue of a matrix with an inverse
   for (const [m, v, lambda] of [[B_EXAM, [1, 2], 4], [A_LESSON, [1, 1], 5], [A_LESSON, [1, -2], 2]]) {
     const determinant = det2(m);
@@ -544,6 +554,12 @@ test('every exam-style show-that part, and every worked statement about eigenval
   // exam 3(d)
   assert.equal(det2(B_EXAM), 4);
   // lesson 4: the worked 3 by 3 matrices
+  assert.ok(hasEigenvaluesExactly(FACTOR_THEOREM_EXAMPLE, [1, 2, 5]));
+  for (const lambda of [-2, 0, 1, 3, 7]) {
+    assert.equal(characteristic(FACTOR_THEOREM_EXAMPLE, lambda), -(lambda ** 3) + 8 * lambda ** 2 - 17 * lambda + 10);
+    assert.ok(close((3 - lambda) * (lambda ** 2 - 5 * lambda), -(lambda ** 3) + 8 * lambda ** 2 - 15 * lambda), 'the first term of the expansion');
+    assert.equal(characteristic(MIXED_THREE, lambda), -(lambda ** 3) + 4 * lambda ** 2 - lambda - 6);
+  }
   assert.ok(hasEigenvaluesExactly([[2, 5, 1], [0, 3, 4], [0, 0, -1]], [2, 3, -1]));
   assert.ok(hasEigenvaluesExactly([[2, 1, 0], [1, 2, 0], [0, 0, 3]], [1, 3, 3]));
   assert.ok(isEigenvector([[2, 1, 0], [1, 2, 0], [0, 0, 3]], [1, -1, 0], 1));
@@ -585,6 +601,7 @@ test('every exam-style show-that part, and every worked statement about eigenval
   assert.deepEqual(integerEigenvalues([[2, 6], [1, 3]]), [0, 5]);
   assert.ok(close(roots2([[3, 1], [1, 1]])[0], 2 - Math.sqrt(2)) && close(roots2([[3, 1], [1, 1]])[1], 2 + Math.sqrt(2)));
   assert.deepEqual(integerEigenvalues([[2, 1], [-2, 5]]), [3, 4]);
+  assert.deepEqual(integerEigenvalues(scaleM(A_LESSON, 2)), [4, 10]);
   // lesson 5: the worked unknown entry, the shifted matrix and the missing eigenvalue
   assert.ok(hasEigenvaluesExactly([[5, 2], [6, 1]], [7, -1]));
   assert.deepEqual(integerEigenvalues(addMM(A_LESSON, identity(2), 3)), [5, 8]);

@@ -247,7 +247,7 @@ number(HEADINGS.inverse, 'when {m:z=3-4i}', () => reciprocal(c(3, -4)).re, { '3/
 number(HEADINGS.inverse, 'abs(z)=5', () => imageOfCircle(reciprocal, c(0), 5).radius, { 5: () => 5, '1/25': () => 1 / 25 });
 angle(HEADINGS.inverse, 'frac(2pi, 3)', () => argument(reciprocal(polar(2, (2 * PI) / 3))), { '2pi/3': () => (2 * PI) / 3, 'pi/3': () => PI - (2 * PI) / 3 });
 number(HEADINGS.inverse, 'y=3x', () => imageOfLine(reciprocal, c(0), c(1, 3)).gradient, { 3: () => 3, '-1/3': () => -1 / 3 });
-number(HEADINGS.inverse, 'x=4', () => imageOfLine(reciprocal, c(4), c(0, 1)).radius, { '1/4': () => 2 * imageOfLine(reciprocal, c(4), c(0, 1)).radius, 8: () => 1 / imageOfLine(reciprocal, c(4), c(0, 1)).radius });
+complexNumber(HEADINGS.inverse, 'x+y=1', () => imageOfLine(reciprocal, c(1), c(1, -1)).centre, { '1/2+i/2': () => conj(imageOfLine(reciprocal, c(1), c(1, -1)).centre), '1-i': () => scale(imageOfLine(reciprocal, c(1), c(1, -1)).centre, 2) });
 complexNumber(HEADINGS.inverse, 'y=-2', () => imageOfLine(reciprocal, c(0, -2), c(1)).centre, { '-i/4': () => neg(imageOfLine(reciprocal, c(0, -2), c(1)).centre) });
 number(HEADINGS.inverse, 'abs(z-4)=4', () => { const line = imageOfCircle(reciprocal, c(4), 4); assert.ok(line.line, 'a line'); assert.ok(near(line.from.re, line.to.re), 'a vertical line'); return line.from.re; }, { 8: () => 8, '1/4': () => 1 / 4 });
 number(HEADINGS.inverse, 'abs(z-3)=1', () => imageOfCircle(reciprocal, c(3), 1).centre.re, { '1/3': () => 1 / 3, '3/4': () => 1 / 4 + 1 / 2 });
@@ -261,10 +261,11 @@ number(HEADINGS.mobius, 'abs(z+1)=5', () => imageOfCircle(mobius(2, 3, 1, 1), c(
 // lesson 4
 number(HEADINGS.loci, '{m:abs(z-12)=3abs(z)} is a circle of radius', () => apolloniusCircle(c(12), 3, c(0)).radius, { 9: () => 2 * apolloniusCircle(c(12), 3, c(0)).radius, '3/2': () => modulus(apolloniusCircle(c(12), 3, c(0)).centre) });
 complexNumber(HEADINGS.loci, 'abs(z-15)=4abs(z)', () => apolloniusCircle(c(15), 4, c(0)).centre, { 1: () => neg(apolloniusCircle(c(15), 4, c(0)).centre), '-5': () => apolloniusCircle(c(15), 4, c(0)).ends.find((end) => end.re < 0) });
-number(HEADINGS.loci, 'abs(z-1)=2abs(z-4)', () => apolloniusCircle(c(1), 2, c(4)).radius, { 4: () => 2 * apolloniusCircle(c(1), 2, c(4)).radius, 5: () => apolloniusCircle(c(1), 2, c(4)).centre.re });
+number(HEADINGS.loci, 'w=frac(z+4, z-1)', () => imageOfCircle(mobius(1, 4, 1, -1), c(0), 2).radius, { '20/3': () => 2 * imageOfCircle(mobius(1, 4, 1, -1), c(0), 2).radius, '8/3': () => imageOfCircle(mobius(1, 4, 1, -1), c(0), 2).centre.re });
 complexNumber(HEADINGS.loci, 'abs(z-9i)=2abs(z)', () => apolloniusCircle(c(0, 9), 2, c(0)).centre, { '3i': () => neg(apolloniusCircle(c(0, 9), 2, c(0)).centre), '-9i': () => apolloniusCircle(c(0, 9), 2, c(0)).ends.find((end) => end.im < 0) });
-number(HEADINGS.loci, 'crosses the positive real axis', () => apolloniusCircle(c(12), 3, c(0)).ends.find((end) => end.re > 0).re, { '-6': () => apolloniusCircle(c(12), 3, c(0)).ends.find((end) => end.re < 0).re, 4: () => 12 / 3 });
-number(HEADINGS.loci, 'frac(pi, 2)} is a semicircle', () => arcCircle(3, PI / 2).radius, { 6: () => 2 * arcCircle(3, PI / 2).radius });
+number(HEADINGS.loci, 'crosses the positive real axis', () => apolloniusCircle(c(10), 4, c(0)).ends.find((end) => end.re > 0).re, { '-10/3': () => apolloniusCircle(c(10), 4, c(0)).ends.find((end) => end.re < 0).re, '5/2': () => 10 / 4 });
+// 4i and -4i are the points 4 and -4 turned through a right angle, so the radius is the one for 4 and -4
+number(HEADINGS.loci, 'frac(pi, 2)} is a semicircle', () => arcCircle(4, PI / 2).radius, { 8: () => 2 * arcCircle(4, PI / 2).radius });
 number(HEADINGS.loci, 'frac(pi, 4)} is an arc', () => arcCircle(3, PI / 4).radius, { 3: () => 3, 6: () => 6 });
 // lesson 5
 complexNumber(HEADINGS.square, 'z=2-3i', () => squaring(c(2, -3)), { '13-12i': () => multiplyWithIsquaredPlusOne(c(2, -3), c(2, -3)), '-5+12i': () => conj(squaring(c(2, -3))) });
@@ -276,7 +277,8 @@ complexNumber(HEADINGS.square, 'z^2=8+6i', () => principalRoot(c(8, 6)), { '-3-i
 // flip it
 complexNumber(HEADINGS.flip, 'z=0} to {m:1+i', () => sub(c(2, 3), c(1, 1)), { '2+3i': () => c(2, 3), '-1-2i': () => sub(c(1, 1), c(2, 3)) });
 number(HEADINGS.flip, 'abs(z-1)=r', () => 15 / modulus(c(3, -4)), { 75: () => 15 * modulus(c(3, -4)), 15: () => 15 });
-number(HEADINGS.flip, 'u=frac(1, 10)', () => imageOfLine(reciprocal, c(0.1), c(0, 1)).radius, { 10: () => 2 * imageOfLine(reciprocal, c(0.1), c(0, 1)).radius, '1/10': () => 0.1 });
+const radiusForP = (p) => apolloniusCircle(c(p), 2, c(0)).radius; // the radius is in proportion to p
+number(HEADINGS.flip, 'is a circle of radius 8', () => 8 / radiusForP(1), { 6: () => (8 / 2) / radiusForP(1), 24: () => 16 / (1 - 1 / 3) });
 number(HEADINGS.flip, 'abs(w)=3', () => imageOfCircle(mobius(1, 1, -1, 1), c(0), 3).radius, { '5/4': () => modulus(imageOfCircle(mobius(1, 1, -1, 1), c(0), 3).centre), 3: () => 3 });
 number(HEADINGS.flip, 'w=2i z', () => 3 / (affine(c(0, 2), c(0))(c(1)).im), { 3: () => 3, 6: () => 3 * affine(c(0, 2), c(0))(c(1)).im });
 // mixed review
@@ -300,10 +302,10 @@ number(HEADINGS.exam, 'passes through the origin', () => { const line = imageOfC
 angle(HEADINGS.exam, 'frac(3pi, 8)} goes', () => argument(reciprocal(polar(1, (3 * PI) / 8))), { '3pi/8': () => (3 * PI) / 8, '5pi/8': () => PI - (3 * PI) / 8 });
 const examLocus = apolloniusCircle(c(-6), 2, c(3));
 number(HEADINGS.exam, 'larger of their imaginary', () => bisect((y) => modulus(c(3 + 6, y)) - 2 * modulus(c(0, y)), 1e-6, 1e3), { 27: () => examLocus.radius ** 2 - 3 ** 2, 6: () => examLocus.radius });
-number(HEADINGS.exam, 'frac(z-5, z+5)', () => arcCircle(5, PI / 2).radius, { 10: () => 2 * arcCircle(5, PI / 2).radius });
+complexNumber(HEADINGS.exam, 'frac(z-5, z+5)', () => arcCircle(5, (3 * PI) / 4).centre, { '5i': () => arcCircle(5, PI / 4).centre, 0: () => arcCircle(5, PI / 2).centre });
 exactNumber(HEADINGS.exam, 'The region {m:R}', () => PI * examLocus.radius ** 2, { '6pi': () => PI * examLocus.radius, '12pi': () => 2 * PI * examLocus.radius });
 complexNumber(HEADINGS.exam, 'z=3-2i', () => squaring(c(3, -2)), { '13-12i': () => multiplyWithIsquaredPlusOne(c(3, -2), c(3, -2)), '5+12i': () => conj(squaring(c(3, -2))) });
-number(HEADINGS.exam, 'focus', () => bisect((f) => hypot(0 - f, 8) - (0 - (-8 - f)), -1, 10), { '-4': () => -4, 4: () => 4 });
+number(HEADINGS.exam, 'meets the line {m:u=12}', () => bisect((x) => squaring(c(x, 2)).re - 12, 1e-6, 100) * 2 * 2, { 256: () => 16 * (12 + 4), '8sqrt(3)': () => sqrt(16 * 12) });
 exactNumber(HEADINGS.exam, 'The region {m:S}', () => areaOfSquaredSector(2, PI / 6), { 'pi/3': () => (1 / 2) * 2 * 2 * (PI / 6), '16pi/3': () => 4 * 4 * ((2 * PI) / 6) });
 
 const readExpected = (mode, key) => (mode === 'complex' ? complexOfKey(key) : valueOfKey(key));
@@ -491,13 +493,13 @@ test('the show-that parts are true: tested with numbers', () => {
   }
   // prove it 3: w = (z - 1)/(z + 1) sends e^(i theta) to i tan(theta / 2), a point of the imaginary axis
   for (const theta of [0.4, 1.3, 2.2, -1.1, -2.6]) assert.ok(same(mobius(1, -1, 1, 1)(polar(1, theta)), c(0, Math.tan(theta / 2)), 1e-9), `theta = ${theta}`);
-  // prove it 4: w = z^2 sends Re z = h to u = h^2 - v^2 / (4 h^2)
-  for (const h of [1, -2, 0.5, 3]) for (const y of [-2, 0.3, 1.7, 4]) { const w = squaring(c(h, y)); assert.ok(near(w.re, h * h - (w.im * w.im) / (4 * h * h), 1e-9), `h = ${h}, y = ${y}`); }
+  // prove it 4: w = z^2 sends Im z = g and Im z = -g to the same parabola u = v^2 / (4 g^2) - g^2
+  for (const g of [1, -2, 0.5, -3]) for (const x of [-2, 0.3, 1.7, 4]) { const w = squaring(c(x, g)); assert.ok(near(w.re, (w.im * w.im) / (4 * g * g) - g * g, 1e-9), `g = ${g}, x = ${x}`); }
   // exam 1(d): the map leaves 3/2 + 2i unchanged
   assert.ok(same(examMap(c(3 / 2, 2)), c(3 / 2, 2)), 'the fixed point');
-  // exam 2(c): Re z = 1/4 goes to |w - 2| = 2
-  const quarter = imageOfLine(reciprocal, c(0.25), c(0, 1));
-  assert.ok(same(quarter.centre, c(2)) && near(quarter.radius, 2), 'Re z = 1/4');
+  // exam 2(c): Im z = 1/6 goes to |w + 3i| = 3
+  const sixth = imageOfLine(reciprocal, c(0, 1 / 6), c(1));
+  assert.ok(same(sixth.centre, c(0, -3)) && near(sixth.radius, 3), 'Im z = 1/6');
   // exam 3(a): |z + 6| = 2|z - 3| is the circle |z - 6| = 6
   assert.ok(same(examLocus.centre, c(6)) && near(examLocus.radius, 6), 'the locus is |z - 6| = 6');
   // exam 4(b): Im z = 2 goes to u = v^2/16 - 4
@@ -552,6 +554,13 @@ test('every number printed in the lessons (the worked examples and the faded bla
   assert.ok(same(semicircle.centre, c(0)) && near(semicircle.radius, 2), 'arg = pi/2 gives |z| = 2');
   const arc = arcCircle(2, PI / 4);
   assert.ok(same(arc.centre, c(0, 2)) && near(arc.radius, 2 * sqrt(2)), 'arg = pi/4 gives centre 2i, radius 2 sqrt 2');
+  assert.ok(same(div(c(-2, 10), c(2, 10)), c(96 / 104, 40 / 104)) && same(div(c(-2, -10), c(2, -10)), c(96 / 104, -40 / 104)), 'the two test points 10i and -10i');
+  const smallerArc = arcCircle(2, (3 * PI) / 4);
+  assert.ok(same(smallerArc.centre, c(0, -2)) && near(smallerArc.radius, 2 * sqrt(2)), 'arg = 3pi/4 gives centre -2i, radius 2 sqrt 2');
+  assert.ok(near(smallerArc.height, 2 * sqrt(2) - 2) && abs(smallerArc.height - 0.83) < 0.005, 'its highest point');
+  const bothSections = imageOfCircle(mobius(1, 3, 1, -1), c(0), 3);
+  assert.ok(same(bothSections.centre, c(3 / 2)) && near(bothSections.radius, 3 / 2), '|z| = 3 goes to centre 3/2, radius 3/2');
+  assert.ok(same(div(c(-4, -4), c(-4, 4)), c(0, 1)), 'the semicircle on 4i and -4i is to the left of the imaginary axis');
   const fadedFour = apolloniusCircle(c(8), 3, c(0));
   assert.ok(same(fadedFour.centre, c(-1)) && near(fadedFour.radius, 3), '(x + 1)^2 + y^2 = 9');
   // (x - 8)^2 + y^2 = 9(x^2 + y^2) is x^2 + 2x + y^2 = 8: adding 1 to both sides gives (x + 1)^2 + y^2 = 9
