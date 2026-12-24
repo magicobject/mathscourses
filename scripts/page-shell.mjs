@@ -2,6 +2,7 @@
 // scripts/build.mjs (the site and the GCSE course) and scripts/build-alevel.mjs (the A-level course) both use it,
 // so a change to the header or footer is made once.
 
+import { CONTACT_SENDING_APPROVED } from '../worker/contact-sending-approved.mjs';
 import { readFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
@@ -74,8 +75,11 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
   // The YouTube channel (owner's request, 9 Dec 2026). Left off pages that must link only inside the site (privacy, contact).
   // The logo is drawn inline so nothing is fetched from YouTube; the share-tracking "?si=" part is left off the address.
   const social = merged.insideLinksOnly ? '' : '      <p><a class="social" href="https://www.youtube.com/@mathscoursesuk" rel="noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 28 20" width="28" height="20"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>Watch us on YouTube</a></p>\n';
+  // The contact page (owner, 24 Dec 2026), only while its gate is open: see worker/contact-sending-approved.mjs.
+  const contactLink = CONTACT_SENDING_APPROVED ? `      <p><a href="${base}contact.html">Contact us</a></p>\n` : '';
   const footer = footerTemplate
     .replace('{{SOCIAL}}', () => social)
+    .replace('{{CONTACT_LINK}}', () => contactLink)
     .replace('{{FOOTER_NAV_ITEMS}}', () =>
       nav.map(({ href, label }) => `        <li><a href="${withBase(href, base)}">${label}</a></li>`).join('\n'),
     );

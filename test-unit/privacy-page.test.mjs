@@ -1,3 +1,4 @@
+import { CONTACT_SENDING_APPROVED } from '../worker/contact-sending-approved.mjs';
 // The privacy page (/privacy.html), the go-live check on its placeholders, and the privacy wording on the other pages
 // (docs/specs/page-feedback-form.md, AC22 and AC75). These read the built pages in public/, so run `npm run build` first.
 import { FEEDBACK_SENDING_APPROVED } from '../worker/sending-approved.mjs';
@@ -104,5 +105,19 @@ test('the parents pages no longer say a note goes "nowhere else", and point to t
     assert.ok(text.includes('mailbox provider'), `${course}: names who stores the emailed notes`);
     assert.ok(text.includes('designed not to collect personal data'), `${course}: says what the form is designed to do`);
     assert.ok(html.includes('href="../../privacy.html"'), `${course}: links to the privacy page`);
+  }
+});
+
+test('every page footer links to the contact page while its gate is open, and not otherwise', () => {
+  const walk = (directory) => readdirSync(directory).flatMap((name) => {
+    const full = join(directory, name);
+    return statSync(full).isDirectory() ? walk(full) : full.endsWith('.html') ? [full] : [];
+  });
+  for (const file of walk(join(root, 'public'))) {
+    const page = relative(join(root, 'public'), file).split(sep).join('/');
+    const footer = /<footer[\s\S]*<\/footer>/.exec(readFileSync(file, 'utf8'))?.[0];
+    if (!footer || page === '404.html') continue;
+    const link = `<a href="${'../'.repeat(page.split('/').length - 1)}contact.html">Contact us</a>`;
+    assert.equal(footer.includes(link), CONTACT_SENDING_APPROVED, page);
   }
 });
