@@ -317,7 +317,7 @@ Settled from the repo since the first draft: the controller, the ICO fee, the ma
 
 ## 12. Addendum: the contact page (5 Dec 2026)
 
-The contact page (`/contact.html`, `POST /api/contact`) is a second way for a visitor to send us words, so this assessment covers it too. Design: security-architect PASS with conditions C1 to C9. It collects a topic, a message, an optional reply address typed by the visitor, and the hour it arrived. It asks for no name, age, phone number or school. It is emailed to the controller named on the privacy page and stored nowhere on the site. It has its own go-live gate, so it sends nothing until the security-engineer release check passes.
+The contact page (`/contact.html`, `POST /api/contact`) is a second way for a visitor to send us words, so this assessment covers it too. Design: security-architect PASS with conditions C1 to C9. It collects a topic, a message, an optional reply address typed by the visitor, and the hour it arrived. It asks for no name, age, phone number or school. It is emailed to the controller named on the privacy page and stored nowhere on the site. It has its own go-live gate, so it sends nothing until the security-engineer release check passes. Since 24 Dec 2026 (owner decision) every page footer links to it as "Contact us"; before that it was reached from the privacy page. The fields, processing and limits are unchanged, but more visitors, children among them, may find it, so more messages may arrive.
 
 Lawful basis: Article 6(1)(c) for a request about the sender's own information (a rights request); Article 6(1)(f) for any other message. Retention: general messages 90 days after the last message either way; rights requests and our replies 12 months after closing.
 
