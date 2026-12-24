@@ -97,7 +97,7 @@ export const PAGES = [
     insideLinksOnly: true, // no outside link on the page, so no footer YouTube link (test-unit/privacy-page.test.mjs)
   },
   {
-    // The contact page: not in the menu or the footer. It is kept out of search results until its own go-live gate opens.
+    // The contact page: not in the menu; every footer links to it while its gate is open (scripts/page-shell.mjs). It is kept out of search results until its own go-live gate opens.
     slug: 'contact',
     title: 'Contact Us | Maths Courses',
     description: 'Send a message to the person who runs Maths Courses: a question or request about privacy, a problem with the site, or anything else.',

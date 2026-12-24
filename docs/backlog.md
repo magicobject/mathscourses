@@ -303,6 +303,8 @@ Every online game gives a clear, positive reaction when it is completed. For exa
 
 Add a general feedback form, reached from the main menu. It is separate from the per-page "Tell us about this page" box. The site already has a contact form at `/contact.html` (open since 5 Dec 2026), so first decide whether this is a new form or a new entry point and topic for that one. Any form that sends data needs `security-architect` and `security-engineer` review first, and the same privacy rules as the contact form apply (nothing stored, no personal data asked for).
 
+Partly met (24 Dec 2026, owner decision): every page footer now links to the existing contact page as "Contact us". The main menu has no link.
+
 ## Plan: "Explain it", the Feynman technique, in every course (owner, 17 Dec 2026)
 
 The plan is in [explain-it-plan.md](explain-it-plan.md). At the end of each topic, the student explains the big idea, either out loud to a friend, carer or parent, or as notes for their future self. They then check it against a model explanation and a short checklist, and each gap links back to the lesson that covers it. Notes stay on the device, and nothing is marked or sent anywhere. It needs `security-architect` and `security-engineer` first, because the notes are a child's own words. Pilot on five GCSE topics, then roll it out course by course. Waiting on the owner's priority call.

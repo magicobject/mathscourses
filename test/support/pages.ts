@@ -55,7 +55,7 @@ export const PRIVACY_PAGE: SitePage = {
   heading: /What we keep/i,
 };
 
-/** The contact page: reached from the privacy page once its own go-live gate is open, not from the main menu. */
+/** The contact page: reached from the footer and the privacy page once its own go-live gate is open, not from the main menu. */
 export const CONTACT_PAGE: SitePage = {
   path: '/contact.html',
   navLabel: 'Contact',

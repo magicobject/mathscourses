@@ -35,3 +35,10 @@ test('the footer says the courses run from KS2 to A level', async ({ page }) => 
   await page.goto('/');
   await expect(page.locator('footer')).toContainText('Free online maths courses for KS2, KS3, GCSE and A level, with a page for teachers on every course.');
 });
+
+// Owner's decision (24 Dec 2026): a way to the contact page from every footer.
+test('the footer\u2019s Contact us link opens the contact page', async ({ page }) => {
+  await page.goto('/courses/');
+  await page.locator('footer').getByRole('link', { name: 'Contact us' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Contact us/i);
+});
