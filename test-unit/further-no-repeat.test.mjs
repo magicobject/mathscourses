@@ -55,6 +55,11 @@ const CLARITY_BATCH_PAGES = [
   'partial-fractions-quadratic',
   'polar-coordinates',
   'polar-area',
+  'rational-inequalities',
+  'rational-graphs',
+  'graphs-modulus-reciprocal',
+  'conics',
+  'conics-focus-directrix',
   // The Part 3 pages of the clarity review of Dec 2026, batch 3.
   'eigenvalues-eigenvectors',
   'diagonalisation',

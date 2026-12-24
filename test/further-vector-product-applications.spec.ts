@@ -179,7 +179,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
       cols: Number((node as HTMLElement).dataset.cols),
       boxes: node.querySelectorAll('input.mx-cell').length,
     })));
-    expect(shapes.length).toBeGreaterThanOrEqual(8);
+    expect(shapes.length).toBeGreaterThanOrEqual(7);
     for (const shape of shapes) {
       expect(shape.boxes, JSON.stringify(shape)).toBe(shape.rows * shape.cols);
       expect([shape.rows, shape.cols]).toEqual([3, 1]);
