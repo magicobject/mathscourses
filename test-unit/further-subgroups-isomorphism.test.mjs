@@ -182,7 +182,7 @@ const TYPED = [
   ['has 11 left cosets in a group G. Find the order of G', () => 6 * 11, () => [6 + 11]],
   ['A cyclic group has exactly 5 subgroups', () => range(11, 49).filter((n) => divisorsOf(n).length === 5)[0], () => [5]],
   ['generates a cyclic group of order 40. How many elements of the group have order 8', () => totient(8), () => [1]],
-  ['Find k with 5^k=17', () => powersOf(5, 1, multiplication(23)).indexOf(17) + 1, () => [6]],
+  ['Find k with 5^k==17', () => powersOf(5, 1, multiplication(23)).indexOf(17) + 1, () => [6]],
   ['A group has order 90. A subgroup of it has an order greater than 40 and less than 60', () => divisorsOf(90).filter((d) => d > 40 && d < 60)[0], () => [60]],
   ['f(x)=5x is an isomorphism from the rational numbers under addition to itself', () => '-3/5', () => [-3 * 5]],
   // mixed review
@@ -482,9 +482,12 @@ test('every chain of arithmetic in a worked line or solution is true, or true mo
     for (const found of block.matchAll(/\{m:([^{}]*)\}/g)) {
       const formula = found[1].replace(/~"[^"]*"/g, '');
       if (!formula.includes('=') || /[<>]/.test(formula) || /mat\(|frac\(|[a-zA-Z]/.test(formula.replace(/\bmod\b/g, ''))) continue;
-      const sides = formula.split('=').map((side) => evaluateSegment(side));
+      const sides = formula.split(/==?/).map((side) => evaluateSegment(side));
+      const signs = formula.match(/==?/g);
       if (sides.some((value) => value === null)) continue;
       chains += 1;
+      // "=" joins numbers that are exactly equal, and "==" (the congruence sign) joins different ones
+      signs.forEach((sign, step) => { if (sign !== (sides[step] === sides[step + 1] ? '=' : '==')) failures.push(`{m:${found[1]}}: "${sign}" between ${sides[step]} and ${sides[step + 1]}`); });
       // each "=" is exact, or "is the same as, modulo n" for a modulus the same question names; the last value is the reduced one
       const congruentSteps = [];
       for (let i = 1; i < sides.length; i += 1) if (sides[i] !== sides[i - 1]) congruentSteps.push(i);

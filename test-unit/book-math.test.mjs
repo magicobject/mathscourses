@@ -70,6 +70,20 @@ test('column vectors, nCr, set symbols, arrows and primes', () => {
   assert.equal(toLinear('S_(infinity)'), 'S_infinity');
 });
 
+test('== is the congruence sign: drawn and searched as \u2261, read as "is congruent to"', () => {
+  assert.match(toMathML('17==3~"(mod 7)"'), /^<math alttext="17 is congruent to 3 \(mod 7\)"><mn>17<\/mn><mo>\u2261<\/mo><mn>3<\/mn>/);
+  assert.equal(toLinear('17==3~"(mod 7)"'), '17 \u2261 3 (mod 7)');
+  assert.match(toMathML('a x==-b'), /alttext="ax is congruent to -b"/, 'a minus after the sign belongs to the number');
+  assert.match(toMathML('3^2=9==2'), /alttext="3 squared = 9 is congruent to 2"/, 'an equality in the same line stays an equality');
+  assert.match(toMathML('293=='), /alttext="293 is congruent to"/, 'a line that ends at a blank to fill in');
+  assert.match(toMathML('a<=b, c>=d, e!=f, x=1'), /alttext="a is less than or equal to b, c is greater than or equal to d, e is not equal to f, x = 1"/, 'the other signs are unchanged');
+});
+
+test('a long line of congruences breaks at each congruence sign as at an equals sign, and is still read in words', () => {
+  const alternatives = [...expandMath('{m:5^13=5^8*5^4*5==16*13*5==3~"(mod 17)"}.').matchAll(/alttext="([^"]*)"/g)].map((found) => found[1]);
+  assert.deepEqual(alternatives, ['5 to the power of 13', '= 5 to the power of 8 \u00d7 5 to the power of 4 \u00d7 5', 'is congruent to 16 \u00d7 13 \u00d7 5', 'is congruent to 3 (mod 17)']);
+});
+
 test('a fraction next to other terms is bracketed in the plain-text form', () => {
   assert.equal(toLinear('27^(frac(2, 3))'), '27^(2/3)');
   assert.equal(toLinear('frac(1, 2) x'), '(1/2)x');
