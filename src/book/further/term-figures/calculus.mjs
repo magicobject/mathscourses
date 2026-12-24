@@ -329,7 +329,7 @@ function improvedEuler() {
   p.text(1, y1, `averaged step: ${round(y1, 2)}`, { cls: 'small alt', anchor: 'start', dx: 14, dy: 12 });
   p.text(1, Math.E, `exact: e = ${round(Math.E, 3)}`, { cls: 'small tangent-t', anchor: 'start', dx: 14, dy: -10 });
   p.text(0.75, 1.5, 'slope 2 here', { cls: 'small tangent-t', anchor: 'end', dx: 40, dy: 40 });
-  return p.svg(opts('improved-euler-method', 'One step of the improved Euler method', 'One step of size 1 for dy by dx equals y, starting at the point (0, 1). A dashed line follows the starting gradient, 1, to the Euler point (1, 2). A short red line shows the gradient there, 2. The step actually taken, a solid arrow, uses the average of the two rises, 1.5, and lands at (1, 2.5). The dotted curve, the exact solution e to the x, reaches about 2.718, so the averaged step lands much closer than the Euler point.'));
+  return p.svg(opts('improved-euler-method', 'One step of the improved Euler method (averaging form)', 'One step of size 1 for dy by dx equals y, starting at the point (0, 1). A dashed line follows the starting gradient, 1, to the Euler point (1, 2). A short red line shows the gradient there, 2. The step actually taken, a solid arrow, uses the average of the two rises, 1.5, and lands at (1, 2.5). The dotted curve, the exact solution e to the x, reaches about 2.718, so the averaged step lands much closer than the Euler point.'));
 }
 
 function differenceFigure(id, title, desc, from, to) {
