@@ -17,7 +17,7 @@ test('KS2-only and KS3-only changes run that course\'s tests', () => {
 
 test('the KS3 fast tier and its lints are KS3 files: they run the KS3 unit tests (including the lints) and the KS3 browser specs, nothing more', () => {
   const files = ['test/ks3-fast.spec.ts', 'test/support/ks3-pages.ts', 'test-unit/ks3-lints.test.mjs', 'test-unit/ks3-lints-known.json', 'test-unit/support/ks3-lints.mjs', 'src/book/ks3/units/y7-ready/page.html'];
-  assert.deepEqual(testScopeFor(files), { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['ks3', SMOKE_SPEC] });
+  assert.deepEqual(testScopeFor(files), { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['test/ks3-', SMOKE_SPEC] });
 });
 
 test('the Playwright config and the package scripts are shared, so they run everything', () => {
@@ -297,4 +297,14 @@ test('anything beyond named topics keeps the wider scope', () => {
   assert.equal(topicScopeFor(['test-unit/fixtures/question-ids.json']), null);
   assert.equal(topicScopeFor(['docs/backlog.md']), null);
   assert.equal(topicScopeFor([]), null);
+});
+
+// Playwright matches a filter against the whole path of a spec, so a filter a folder name can contain selects everything.
+test('no course filter can be matched by the name of the folder the repo is in', () => {
+  const courseFiles = ['ks1', 'ks2', 'ks3'].map((course) => `src/book/${course}/load.mjs`).concat(['further', 'stats', 'fstats', 'fmech', 'beyond', 'university', 'mech'].map((course) => `src/book/${course}/topics.mjs`), ['src/starters/calendar.mjs', 'src/pages/big-ideas/index.html']);
+  for (const file of courseFiles) {
+    const { playwrightFilters } = testScopeFor([file], { otherSpecs: [] });
+    assert.ok(Array.isArray(playwrightFilters), file);
+    for (const filter of playwrightFilters) assert.ok(filter.startsWith('test/'), `${file}: the filter ${filter} must start with test/`);
+  }
 });
