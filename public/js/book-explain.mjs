@@ -9,6 +9,9 @@
 
 export const NOTE_MAX_CHARACTERS = 1500;
 export const POINTS_MAX = 8;
+// Books for younger children: spoken only. No notes box, nothing typed and nothing stored (owner decision, 22 Dec 2026).
+const SPOKEN_ONLY_BOOKS = new Set(['ks2']);
+export const isSpokenOnly = (bookId) => SPOKEN_ONLY_BOOKS.has(bookId);
 const TOPIC_ID = /^[a-z0-9-]{1,60}$/;
 const TOPICS_MAX = 200;
 const SAVE_DELAY_MS = 400;
@@ -106,12 +109,39 @@ export function enhanceExplain(section, bookId) {
   const pointItems = [...section.querySelectorAll('.explain-points > li')].slice(0, POINTS_MAX);
   const model = section.querySelector('.explain-model');
   if (!TOPIC_ID.test(topic) || !model || pointItems.length === 0) return;
-  const storage = browserStorage();
+  const spokenOnly = isSpokenOnly(bookId);
+  const storage = spokenOnly ? null : browserStorage();
   const checkBody = el('div', { class: 'explain-check-body', id: `explain-check-${topic}` });
   checkBody.hidden = true;
   model.before(checkBody);
   checkBody.append(model, section.querySelector('.explain-points-wrap') ?? section.querySelector('.explain-points'));
 
+  const checkButton = el('button', { type: 'button', class: 'btn btn-navy explain-check-button', 'aria-expanded': 'false', 'aria-controls': checkBody.id, text: 'Check my explanation' });
+  if (spokenOnly) wireSpokenOnly(section, checkBody, checkButton, pointItems);
+  else wireWithNotes(section, checkBody, checkButton, pointItems, topic, bookId, storage);
+}
+
+function wireSpokenOnly(section, checkBody, checkButton, pointItems) {
+  checkBody.before(checkButton);
+  const boxes = pointItems.map((item) => {
+    const back = item.querySelector('.explain-back');
+    const text = el('span', { class: 'explain-point-text' });
+    for (const node of [...item.childNodes]) if (node !== back) text.append(node);
+    const box = el('input', { type: 'checkbox' });
+    item.prepend(el('label', {}, box, text));
+    // An unticked point shows its "Look again" link from the start.
+    return { box, back };
+  });
+  boxes.forEach(({ box, back }) => box.addEventListener('change', () => { if (back) back.hidden = box.checked; }));
+  checkButton.addEventListener('click', () => {
+    const opening = checkBody.hidden;
+    checkBody.hidden = !opening;
+    checkButton.setAttribute('aria-expanded', String(opening));
+    checkButton.textContent = opening ? 'Hide my check' : 'Check my explanation';
+  });
+}
+
+function wireWithNotes(section, checkBody, checkButton, pointItems, topic, bookId, storage) {
   // Notes for future me
   const areaId = `explain-notes-${topic}`;
   const area = el('textarea', {
@@ -124,7 +154,6 @@ export function enhanceExplain(section, bookId) {
   const deleteButton = el('button', { type: 'button', class: 'btn btn-ghost explain-delete', text: 'Delete this note' });
   const notes = el('details', { class: 'duck-typed explain-notes' }, el('summary', { text: 'Notes for future me' }), label, area, privacyNote, deleteButton, status);
 
-  const checkButton = el('button', { type: 'button', class: 'btn btn-navy explain-check-button', 'aria-expanded': 'false', 'aria-controls': checkBody.id, text: 'Check my explanation' });
   checkBody.before(notes, checkButton);
 
   // The checklist: a tick box on each point. An unticked point shows a link back to the lesson.
