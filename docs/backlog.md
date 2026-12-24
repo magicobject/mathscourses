@@ -47,7 +47,7 @@ Lists of stretch questions for every course (reverse, clever choice, find every 
 7b. **Small content fixes:** sine and cosine figure proportions, circle equation Q56, A-level figure COULD items, KS3 `y7-angles-parallel` labels, GCSE `td24`, KS2 parents page Listen claim, the course-map card width.
 8. **KS1:** the remaining 29 missions, then the owner's review and the links stage.
 9. **Beyond A-level and Further Pure follow-ups:** board claims against specifications and formula booklets (owner to open the booklets by hand). While there, note whether any of them writes the vector product as a ∧ b: the Further Pure `vector-product` page says only that some books, mostly older ones, do.
-10. **New work, each needs the owner's priority call first:** "Explain it", International GCSE and AQA Level 2 Further Maths, general feedback form (security gates), "Where you will see this", more for parents (six items), reward and enjoyment design, logic course, syllabuses outside England, Discrete Maths book (low).
+10. **New work, each needs the owner's priority call first:** "Explain it", International GCSE and AQA Level 2 Further Maths (syllabus check started 24 Dec 2026), general feedback form (security gates), "Where you will see this", more for parents (six items), reward and enjoyment design, logic course, syllabuses outside England, Discrete Maths book (low).
 - **Cloudflare preview builds:** switched off by the owner (21 Dec 2026): the "Builds for Preview branches" toggle under the Previews Base tab of the Worker's Builds settings. Check that the next `claude/` PR shows no "Workers Builds" check.
 - **Owner only:** loosen `secret-guard`; open the AQA and Edexcel formula booklets.
 - **Not verified in this check:** whether the flaky timing test or the 40 worktrees still exist beyond what `git worktree list` shows.
@@ -305,12 +305,14 @@ Add a general feedback form, reached from the main menu. It is separate from the
 
 The plan is in [explain-it-plan.md](explain-it-plan.md). At the end of each topic, the student explains the big idea, either out loud to a friend, carer or parent, or as notes for their future self. They then check it against a model explanation and a short checklist, and each gap links back to the lesson that covers it. Notes stay on the device, and nothing is marked or sent anywhere. It needs `security-architect` and `security-engineer` first, because the notes are a child's own words. Pilot on five GCSE topics, then roll it out course by course. Waiting on the owner's priority call.
 
-## Plan: International GCSE and AQA Level 2 Further Maths (owner, 17 Dec 2026)
+## Plan: International GCSE, AQA Level 2 Further Maths and OCR Additional Maths (owner, 17 and 24 Dec 2026)
 
 The plan is in [igcse-further-gcse-plan.md](igcse-further-gcse-plan.md).
-1. A syllabus check, verified at source, of the Edexcel International GCSE (4MA1), Cambridge IGCSE (0580 and 0980) and AQA Level 2 Further Maths (8365) specifications. The codes are still to be confirmed.
+1. A syllabus check, verified at source, of the Edexcel International GCSE (4MA1), Cambridge IGCSE (0580 and 0980) AQA Level 2 Further Maths (8365) and OCR Level 3 Additional Maths (FSMQ) specifications. Started 24 Dec 2026 (owner). OCR was added to the check only: no OCR book is planned; decide afterwards whether to label topics that already cover it.
 2. Fill the International GCSE gaps inside the GCSE book, labelled by qualification, and add a GCSE Boards page.
 3. Build a new short book for AQA Level 2 Further Maths.
+
+Result of step 1 (24 Dec 2026, independently reviewed; coverage rests on headings and searches, not full page reads). Statements covered / partly / gap: AQA 8365 54 / 3 / 0; OCR Additional Maths 58 / 2 / 2 (linear programming); Edexcel 4MA1 222 / 13 / 7; Cambridge 107 / 18 / 0. Main gaps: differentiation, arithmetic series, domain and range, intersecting chords. Many AQA items are covered only by pages pitched above Level 2. Records: [l2-further-maths-syllabus.md](l2-further-maths-syllabus.md), [ocr-additional-maths-syllabus.md](ocr-additional-maths-syllabus.md), [igcse-syllabus.md](igcse-syllabus.md).
 
 Owner decisions: whether to include Edexcel Further Pure (4PM1), the public names, and whether the International GCSE content goes in the GCSE book or a separate book. Waiting on the owner's priority call.
 
