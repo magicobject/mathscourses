@@ -2,6 +2,8 @@
 // (docs/ks1-plan.md section 10). `desc` gives the counts a blind child needs and never the answer to a question:
 // a picture that is the question's own count says how many, a picture that is the answer is not used in a question.
 // Page tokens (used in a mission's page.html):  {ten-frame:N}  {objects:KIND:N}  {objects:KIND:N:hide}
+// {parts:SHAPE:N:K}  {parts:SHAPE:N:K:unequal}  a circle, square or rectangle cut into N parts with K shaded (fractions).
+// {objects:KIND:N:groups:G}  N shared into G equal rows.
 // KIND is apple, star, bird or counter. `hide` gives a desc that does not say how many (for "How many?" questions).
 
 import { tenFrameSvg } from './preview/figures.mjs';
@@ -25,19 +27,57 @@ function shape(kind, cx, cy) {
 }
 
 /** `count` objects of one kind, five to a row (so the child can see 5 and a bit), as a titled, described picture. */
-export function objectsSvg(kind, count, id, { hideCount = false } = {}) {
+export function objectsSvg(kind, count, id, { hideCount = false, groups = 0 } = {}) {
   if (!OBJECT_KINDS[kind]) throw new Error(`objects: unknown kind "${kind}"`);
   if (!Number.isInteger(count) || count < 0 || count > 20) throw new Error(`objects: count must be 0 to 20, got ${count}`);
-  const rows = Math.max(1, Math.ceil(count / PER_ROW));
+  if (groups && (count % groups !== 0 || count / groups > PER_ROW)) throw new Error(`objects: ${count} does not make ${groups} equal rows`);
+  // With groups, each row is one equal group, so a picture of sharing shows equal shares.
+  const perRow = groups ? count / groups : PER_ROW;
+  const rows = Math.max(1, Math.ceil(count / perRow));
   const parts = [];
-  for (let i = 0; i < count; i += 1) parts.push(shape(kind, 6 + (i % PER_ROW) * CELL + CELL / 2, 6 + Math.floor(i / PER_ROW) * CELL + CELL / 2));
+  for (let i = 0; i < count; i += 1) parts.push(shape(kind, 6 + (i % perRow) * CELL + CELL / 2, 6 + Math.floor(i / perRow) * CELL + CELL / 2));
   const names = OBJECT_KINDS[kind];
   const title = hideCount ? `Some ${names.many}` : `${count} ${count === 1 ? names.one : names.many}`;
-  const desc = hideCount
+  const desc = groups ? `${count} ${names.many}, in ${groups} equal rows of ${perRow}.` : hideCount
     ? `Some ${names.many} in rows of five. Count them.`
     : `${count} ${count === 1 ? names.one : names.many}, in rows of five${count > 5 ? `. ${rows - 1} full ${rows - 1 === 1 ? 'row' : 'rows'}${count % 5 ? ` and ${count % 5} more` : ''}` : ''}.`;
   return `<svg class="ks1-figure ks1-objects" viewBox="0 0 ${PER_ROW * CELL + 12} ${rows * CELL + 12}" role="img" aria-labelledby="${id}-title ${id}-desc">`
     + `<title id="${id}-title">${title}</title><desc id="${id}-desc">${desc}</desc>${parts.join('')}</svg>`;
+}
+
+export const PART_SHAPES = ['circle', 'square', 'rectangle'];
+// Widths of unequal upright strips, as shares of the whole: plainly different, so "not equal" can be seen at a glance.
+const UNEQUAL = { 2: [3, 1], 3: [4, 1, 1], 4: [5, 1, 1, 1] };
+
+/** A shape cut into `parts`, the first `shaded` of them filled. `unequal` cuts a square or rectangle into strips of
+ *  clearly different widths. The description says what can be seen and never names a fraction. */
+export function partsSvg(shapeName, parts, shaded, id, { unequal = false } = {}) {
+  if (!PART_SHAPES.includes(shapeName)) throw new Error(`parts: unknown shape "${shapeName}"`);
+  if (![2, 3, 4].includes(parts)) throw new Error(`parts: parts must be 2, 3 or 4, got ${parts}`);
+  if (!Number.isInteger(shaded) || shaded < 0 || shaded > parts) throw new Error(`parts: shaded must be 0 to ${parts}, got ${shaded}`);
+  if (unequal && shapeName === 'circle') throw new Error('parts: a circle has equal parts only');
+  const cls = (index) => (index < shaded ? 'ks1-part ks1-part-shaded' : 'ks1-part');
+  let width = 172;
+  const shapes = [];
+  if (shapeName === 'circle') {
+    const point = (index) => { const angle = (-90 + index * 360 / parts) * Math.PI / 180; return `${(86 + 80 * Math.cos(angle)).toFixed(1)} ${(86 + 80 * Math.sin(angle)).toFixed(1)}`; };
+    for (let i = 0; i < parts; i += 1) shapes.push(`<path class="${cls(i)}" d="M86 86 L${point(i)} A80 80 0 0 1 ${point(i + 1)} Z"/>`);
+  } else {
+    const total = shapeName === 'square' ? 160 : 260;
+    width = total + 12;
+    const shares = unequal ? UNEQUAL[parts] : Array.from({ length: parts }, () => 1);
+    const sum = shares.reduce((a, b) => a + b, 0);
+    let x = 6;
+    shares.forEach((share, i) => {
+      const w = total * share / sum;
+      shapes.push(`<rect class="${cls(i)}" x="${x.toFixed(1)}" y="6" width="${w.toFixed(1)}" height="160"/>`);
+      x += w;
+    });
+  }
+  const shadedWords = shaded === 0 ? 'No part is shaded' : `${shaded} ${shaded === 1 ? 'part is' : 'parts are'} shaded`;
+  const sizes = unequal ? `The first part is much wider than the ${parts === 2 ? 'other' : 'others'}` : 'The parts are the same size';
+  return `<svg class="ks1-figure ks1-parts" viewBox="0 0 ${width} 172" role="img" aria-labelledby="${id}-title ${id}-desc">`
+    + `<title id="${id}-title">A ${shapeName} in ${parts} parts</title><desc id="${id}-desc">${sizes}. ${shadedWords}.</desc>${shapes.join('')}</svg>`;
 }
 
 /** Replaces the figure tokens in a page's source. `prefix` keeps the ids unique on the page. */
@@ -45,5 +85,6 @@ export function expandFigures(html, prefix) {
   let n = 0;
   return html
     .replace(/\{ten-frame:(\d+)\}/g, (_, count) => { n += 1; return tenFrameSvg(Number(count), `${prefix}-f${n}`); })
-    .replace(/\{objects:([a-z]+):(\d+)(:hide)?\}/g, (_, kind, count, hide) => { n += 1; return objectsSvg(kind, Number(count), `${prefix}-f${n}`, { hideCount: Boolean(hide) }); });
+    .replace(/\{parts:([a-z]+):(\d+):(\d+)(:unequal)?\}/g, (_, shapeName, parts, shaded, unequal) => { n += 1; return partsSvg(shapeName, Number(parts), Number(shaded), `${prefix}-f${n}`, { unequal: Boolean(unequal) }); })
+    .replace(/\{objects:([a-z]+):(\d+)(:hide)?(?::groups:(\d+))?\}/g, (_, kind, count, hide, groups) => { n += 1; return objectsSvg(kind, Number(count), `${prefix}-f${n}`, { hideCount: Boolean(hide), groups: Number(groups ?? 0) }); });
 }

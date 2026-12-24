@@ -9,7 +9,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, loadMissions } from '../src/book/ks1/load.mjs';
-import { buildGraph } from './book-lib.mjs';
+import { buildGraph, renderFraction } from './book-lib.mjs';
 import { writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { loadShell } from './page-shell.mjs';
 import { readFileSync } from 'node:fs';
@@ -93,6 +93,7 @@ ${entries.map(([, id, teaches, heading]) => `    <li><a href="#${id}"><span clas
 function renderMission(mission) {
   let stepNumber = 0;
   const steps = expandFigures(readFileSync(mission.pageFile, 'utf8').trimEnd(), mission.id)
+    .replace(/\{frac:([^}]+)\}/g, (_, body) => renderFraction(body))
     .replace(/<section class="ks1-step"/g, () => { stepNumber += 1; return `<section class="ks1-step" id="step-${stepNumber}"`; });
   return `<main class="book ks1 ks1-y${mission.year} ks1-stage" data-book-page="topic" data-topic="${mission.id}" data-ks1-stage>
 <header class="ks1-stage-bar">
