@@ -222,7 +222,7 @@
     <h2>2. Simpson&rsquo;s rule</h2>
     <p>The trapezium rule replaces the curve on each strip by a straight line. <b>{term:simpsons-rule|Simpson&rsquo;s rule}</b> does better: it takes the curve on <em>two</em> strips at a time and replaces it with a parabola through three ordinates. A parabola bends, so it follows a curve more closely than a straight line. For example, take the parabola {m:y=x^2} on two strips of width 1, from 0 to 2. The ordinates are 0, 1 and 4. Count the middle one four times: {m:frac(1, 3)(0+4*1+4)=frac(8, 3)}, which is the exact area. The weights 1, 4, 1 and the factor {m:frac(h, 3)} work for every parabola (&ldquo;Why it works&rdquo;, near the end of the page, shows why). Because the strips go in pairs, Simpson&rsquo;s rule needs an <em>even</em> number of strips, which means an odd number of ordinates.</p>
     <div class="key">
-      <p><b>Key idea:</b> with {m:n} strips ({m:n} even) of width {m:h}, and ordinates {m:y_0, y_1, "...", y_n}, {m:S=frac(h, 3)[y_0+y_n+4(y_1+y_3+"...")+2(y_2+y_4+"...")]}. The first and last ordinates are counted once. The <b>odd-numbered</b> ordinates ({m:y_1, y_3, y_5} and so on) are multiplied by 4. The other <b>even-numbered</b> ordinates ({m:y_2, y_4, y_6} and so on) are multiplied by 2. The numbering starts at 0, so in a table the ordinates multiplied by 4 are the 2nd, 4th, 6th and so on in the list.</p>
+      <p><b>Key idea:</b> with {m:n} strips ({m:n} even) of width {m:h}, and ordinates {m:y_0, y_1, "...", y_n}, {m:S=frac(h, 3)(y_0+y_n+4P+2Q)}, where {m:P=y_1+y_3+"..."} and {m:Q=y_2+y_4+"..."} (stopping before {m:y_n}). The first and last ordinates are counted once. The <b>odd-numbered</b> ordinates ({m:y_1, y_3, y_5} and so on) are multiplied by 4. The other <b>even-numbered</b> ordinates ({m:y_2, y_4, y_6} and so on) are multiplied by 2. The numbering starts at 0, so in a table the ordinates multiplied by 4 are the 2nd, 4th, 6th and so on in the list.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a formula with 4 strips</h3>
@@ -1069,7 +1069,7 @@
       <p class="qtext">[3 marks] <b>(c)</b> Show that the trapezium rule with the same 4 strips gives {m:1.282} to 3 decimal places, and explain why this must be less than {m:I}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>The trapezium rule is {m:frac(h, 2)} times (first plus last plus twice the others).</li><li>Sketch {m:y=ln x}. Are the straight edges of the strips above the curve or below it?</li></ol>
       <div class="solution">
-        <p>{m:T=frac(0.5, 2)(0+1.0986+2(0.4055+0.6931+0.9163))=0.25*5.1284=1.282}. The curve {m:y=ln x} bends downwards, so the straight line that joins two points on it lies below the curve. Every strip misses a little of the area, so {m:T} is less than {m:I}.</p>
+        <p>The three middle ordinates add to {m:2.0149}. So {m:T=frac(0.5, 2)(0+1.0986+2*2.0149)}, which is {m:0.25*5.1284=1.282}. The curve {m:y=ln x} bends downwards, so the straight line that joins two points on it lies below the curve. Every strip misses a little of the area, so {m:T} is less than {m:I}.</p>
         <ul class="markscheme"><li><b>M1</b> for the trapezium rule with {m:h=0.5} and the five ordinates</li><li><b>A1</b> for {m:0.25*5.1284=1.282}</li><li><b>B1</b> for saying that {m:y=ln x} bends downwards, so the straight edges lie below the curve</li></ul>
       </div>
     </div>
@@ -1169,7 +1169,7 @@
       <p class="qtext">[3 marks] <b>(c)</b> Show that the trapezium rule with the same 4 strips gives {m:T=3.1476} to 4 decimal places. Then use {m:T} and your answer to part (b) to find the Simpson&rsquo;s rule estimate with 8 strips, to 4 decimal places. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>{m:T} uses the five ordinates from part (a), with {m:frac(h, 2)=0.125}.</li><li>If {m:T} and {m:M} use the same strips, then {m:frac(T+2M, 3)} is Simpson&rsquo;s rule with twice as many strips.</li></ol>
       <div class="solution">
-        <p>{m:T=0.125(3.0000+3.4641+2(3.0237+3.0984+3.2362))=0.125*25.1807=3.1476}. Then {m:S=frac(T+2M, 3)=frac(3.1476+2*3.1386, 3)=frac(9.4248, 3)=3.1416}.</p>
+        <p>The three middle ordinates add to {m:9.3583}. So {m:T=0.125(6.4641+18.7166)}, which is {m:0.125*25.1807=3.1476}. Then {m:S=frac(T+2M, 3)=frac(3.1476+2*3.1386, 3)=frac(9.4248, 3)=3.1416}.</p>
         <ul class="markscheme"><li><b>A1</b> for {m:T=0.125*25.1807=3.1476}</li><li><b>M1</b> for {m:frac(T+2M, 3)} with {m:M} from part (b)</li><li><b>A1</b> for 3.1416</li></ul>
       </div>
     </div>
