@@ -30,3 +30,13 @@ Insert one `<section class="explain-idea" id="explain-the-idea" data-explain="<t
 - Exact-value style: leave answers as the page does (surds, fractions, multiples of pi), and give a full justification where a method has a condition (for example, why the denominator is not zero, or why a root lies in an interval).
 - No `just`, `simply`, `easy`, `easily`, `obviously` or `clearly` anywhere in the box (a unit test fails on them).
 - Models should be 60 to 100 words; keep them shorter than the lesson. Three or four checklist points.
+
+## Differences for the KS3 book (Years 7 to 9)
+- Pages are `src/book/ks3/units/<unit-id>/page.html` (not `src/pages/`). The box goes in the same place: directly before the `<section>` that holds `<h2>I can&hellip;</h2>` (the last section, which ends with `{know-more}` and `{unlocks}`; leave those alone). The two "Ready" check-ups (`y7-ready`, `y9-ready-gcse`) get no box. The box uses `data-explain="<unit-id>"`.
+- The pupil is 11 to 14. Use short sentences, everyday words and the unit's own terms, introduced with an example. A friendly voice ("you"), no jargon beyond the unit's glossary words. No invented statistics, no personal references, no external links. Models of 40 to 80 words.
+- Maths is written the way the KS3 pages write it: a calculation goes inside `{nb:...}` with HTML entities (`&times;`, `&divide;`, `&minus;`, `&pound;`, `&deg;`), and fractions are `{frac:n/d}`. Copy the markup from the unit's own worked examples. Never use a times sign between letters or brackets.
+- Glossary words use `{term:id|label}` with ids from `src/book/ks3/glossary/` (one file per term) or the shared GCSE glossary; the build fails on an unknown one. Check the id exists before you use it.
+- Heading ids: the KS3 build uses `addHeadingIds` from `scripts/book-lib.mjs` as the other books do. Do not guess: in a scratch script OUTSIDE the repo, import it (absolute `file:///` import), run it over the page source, list the ids it makes, and link only to numbered sections (`s-1-...`). The "Warm-up" and "Check:" sections are not numbered; do not link to them.
+- The numbers in the model must not appear in any question, hint, answer or worked example on the page. Search the whole file for each number and expression; pick fresh numbers and contexts.
+- Where it fits, one prompt or checklist point should run the idea backwards ("Turn the maths on its head").
+- Do not edit anything but the unit pages named in your assignment. Do not build, test or commit.

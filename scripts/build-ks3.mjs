@@ -104,6 +104,11 @@ function renderHub() {
   </nav>
   ${renderLegend(units)}
   ${YEARS.map((y) => (y === YEARS[0] ? renderYear(y) + '\n  ' + `<p class="ks3-glossary-callout ks3-glossary-narrow"><a href="glossary.html">Glossary: all the language you need to know for this course.</a> Read it alongside the course, and tap any dotted word for a reminder.</p>` : renderYear(y))).join('\n  ')}
+  <section class="ks3-clear" aria-labelledby="clear-title">
+    <h2 id="clear-title">Your ticks, answers and notes</h2>
+    <p class="ks3-clear-note">Your ticks, answers and any notes you write in an &ldquo;Explain the idea&rdquo; box stay in this browser. A single note has its own &ldquo;Delete this note&rdquo; button.</p>
+    <p id="clear-ticks"><button type="button" class="btn btn-navy" data-reset-progress>Clear my ticks on this device</button></p>
+  </section>
   <p class="ks3-adults" id="grown-ups">Parent, carer or teacher? <a href="parents.html">Guide for parents and carers</a> &middot; <a href="teachers.html">Guide for teachers</a> &middot; <a href="scheme.html">Scheme of work</a></p>
   <section class="ks3-onward" aria-labelledby="onward-title">
     <h2 id="onward-title">After Year 9</h2>

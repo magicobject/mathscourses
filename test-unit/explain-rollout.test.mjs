@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import { addHeadingIds } from '../scripts/book-lib.mjs';
@@ -8,12 +8,15 @@ import { addHeadingIds } from '../scripts/book-lib.mjs';
 // Every live topic of the books below has one "Explain the idea" box (plan: docs/explain-it-plan.md, roll-out stage; owner, 23 Dec 2026).
 // Add a book here when its roll-out batch merges.
 const liveTopicIds = (topics) => (Array.isArray(topics) ? topics : Object.values(topics)).filter((topic) => topic.status === 'live').map((topic) => topic.id);
+// KS3 units are folders (src/book/ks3/units/<id>/page.html); the two "Ready" check-ups are checks, not lessons, and have no box.
+const ks3UnitIds = readdirSync(new URL('../src/book/ks3/units/', import.meta.url)).filter((id) => existsSync(new URL(`../src/book/ks3/units/${id}/page.html`, import.meta.url)) && !/^y\d-ready(-|$)/.test(id));
 const BOOKS = [
   { name: 'GCSE', folder: 'gcse', topicIds: liveTopicIds(GCSE_TOPICS), minimumTopics: 47 },
   { name: 'A-level Pure', folder: 'a-level', topicIds: liveTopicIds(ALEVEL_TOPICS), minimumTopics: 48 },
+  { name: 'KS3', folder: 'ks3', topicIds: ks3UnitIds, minimumTopics: 92, sourcePath: (topicId) => `../src/book/ks3/units/${topicId}/page.html` },
 ];
 
-const readSource = (book, topicId) => readFileSync(new URL(`../src/pages/courses/${book.folder}/${topicId}.html`, import.meta.url), 'utf8');
+const readSource = (book, topicId) => readFileSync(new URL(book.sourcePath ? book.sourcePath(topicId) : `../src/pages/courses/${book.folder}/${topicId}.html`, import.meta.url), 'utf8');
 const boxOf = (html) => html.slice(html.indexOf('<section class="explain-idea"'), html.indexOf('</section>', html.indexOf('<section class="explain-idea"')));
 
 for (const book of BOOKS) {
@@ -58,4 +61,9 @@ for (const book of BOOKS) {
 test('the A-level front page has the button that clears ticks, answers and notes', () => {
   const index = readFileSync(new URL('../src/pages/courses/a-level/index.html', import.meta.url), 'utf8');
   assert.match(index, /<button type="button" class="btn btn-navy" data-reset-progress>Clear my ticks on this device<\/button>/);
+});
+
+test('the KS3 hub has the button that clears ticks, answers and notes', () => {
+  const build = readFileSync(new URL('../scripts/build-ks3.mjs', import.meta.url), 'utf8');
+  assert.match(build, /<button type="button" class="btn btn-navy" data-reset-progress>Clear my ticks on this device<\/button>/);
 });
