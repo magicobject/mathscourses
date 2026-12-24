@@ -205,17 +205,18 @@ function placeBarLabels(row) {
   else row.after(make('p', { class: 'bm-note', text }));
 }
 
-// Bar model (a picture, not a tool). data-bars: "label:value|label:value" one bar per row. Every part in the picture is
+// Bar model (a picture, not a tool). data-bars: "label:value|label:value" one bar per row
+// ("label:value:shaded" shades that part). Every part in the picture is
 // drawn to one scale, with the longest row as the full width. The words are in a visually hidden sentence.
 function barModel(box) {
   const bars = (box.dataset.bars ?? '').split('|').filter(Boolean).map((row) => row.split(',').map((p) => {
-    const [label, v] = p.split(':');
-    return { label: label.trim(), value: num(v, 1) };
+    const [label, v, shading] = p.split(':');
+    return { label: label.trim(), value: num(v, 1), shaded: shading === 'shaded' };
   }));
   const longestTotal = Math.max(...bars.map((r) => r.reduce((s, p) => s + p.value, 0)));
   const wrap = make('div', { class: 'bm', 'aria-hidden': 'true' });
   const rows = bars.map((row) => make('div', { class: 'bm-row' }, ...row.map((p) =>
-    make('span', { class: 'bm-part', style: `flex-basis:${(p.value / longestTotal) * 100}%` }, make('span', { text: p.label })))));
+    make('span', { class: p.shaded ? 'bm-part bm-shaded' : 'bm-part', style: `flex-basis:${(p.value / longestTotal) * 100}%` }, make('span', { text: p.label })))));
   wrap.append(...rows);
   const words = make('p', { class: 'sr-only', text: box.dataset.say ?? bars.map((r) => r.map((p) => p.label).join(' and ')).join('; ') });
   box.replaceChildren(wrap, words);
