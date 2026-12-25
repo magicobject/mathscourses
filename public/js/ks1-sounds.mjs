@@ -33,6 +33,11 @@ export function effectSeconds(name) {
   return effectPlan(name).reduce((longest, note) => Math.max(longest, note.start + note.seconds), 0);
 }
 
+/** This device's storage, or one that keeps nothing when the browser refuses it (asking can itself throw). */
+export function deviceStorage() {
+  try { return window.localStorage; } catch { return { getItem: () => null, setItem() {} }; }
+}
+
 /** @param {{ getItem(key: string): string | null }} storage */
 export function readSoundOff(storage) {
   try { return storage.getItem(SOUND_KEY) === 'off'; } catch { return false; }
@@ -151,5 +156,5 @@ export function initSounds(doc, env) {
 }
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
-  initSounds(document, { storage: window.localStorage, AudioContextClass: window.AudioContext ?? window.webkitAudioContext });
+  initSounds(document, { storage: deviceStorage(), AudioContextClass: window.AudioContext ?? window.webkitAudioContext });
 }

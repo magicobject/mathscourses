@@ -2,8 +2,8 @@ import { test, expect } from './support/fixtures';
 import { violations } from './support/axe-violations';
 import { readFileSync } from 'node:fs';
 
-// What a KS1 mission says to a right and a wrong answer (public/js/book-praise.mjs), said aloud once the child has asked
-// for the voice (public/js/ks1-voice.mjs), and how a mission ends: a medal and the way on (src/book/ks1/ending.mjs).
+// What a KS1 mission says to a right and a wrong answer (public/js/book-praise.mjs), said aloud unless Play is off
+// (public/js/ks1-voice.mjs), and how a mission ends: a medal and the way on (src/book/ks1/ending.mjs).
 const MISSION = '/courses/ks1/y1-bonds-10.html';
 const PREVIEW = '/courses/ks1/feedback-preview.html';
 
@@ -104,6 +104,16 @@ test('/courses/ks1/y1-bonds-10.html: feedback is said aloud from the start, and 
 
   await page.reload(); // the choice is kept on this device
   await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();
+});
+
+test('/courses/ks1/y1-bonds-10.html: turning Play off does not stop a step that Listen is reading', async ({ page }) => {
+  await page.goto(MISSION);
+  const listen = page.locator('section.ks1-step:not([hidden]) .ks1-listen');
+  await listen.click();
+  await expect(listen).toHaveText('Stop');
+  await page.getByRole('button', { name: 'Play: on' }).click();
+  await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();
+  await expect(listen, 'the child asked for this reading').toHaveText('Stop');
 });
 
 test('/courses/ks1/y1-bonds-10.html: the last step shows a medal and leads on to the next mission', async ({ page }) => {
