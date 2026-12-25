@@ -81,6 +81,10 @@ for (const mission of live) {
       const picture = lead.search(/^  (\{[a-z-]+:[^}]*\}|<div class="manip")/m);
       const words = lead.indexOf('<p class="say"');
       if (picture !== -1 && words !== -1) assert.ok(picture < words, section.match(/<h2[^>]*>([^<]*)/)[1]);
+      // The step's instructions go under the first question's picture too, not above its box.
+      if (/^  <div class="(?:q|ks1-q)"[^\n]*\n\s*(\{[a-z-]+:|<div class="manip")/m.exec(section)?.index === lead.length) {
+        assert.equal(words, -1, section.match(/<h2[^>]*>([^<]*)/)[1]);
+      }
     }
   });
   test(`${mission.id}: a multiple-choice question has exactly one right option and a reason for each wrong one`, () => {
