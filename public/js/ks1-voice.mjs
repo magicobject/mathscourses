@@ -2,9 +2,10 @@
 // another, in the recorded Scottish voice (public/audio/book/, the same clips and the same lookup as the other courses'
 // Listen buttons, recorded slowly: docs/ks1-plan.md D3). A line with no recording is read by an on-device browser voice, exactly
 // as the other courses do; if there is none, that line is skipped. Nothing is fetched except this site's own clips.
-import { unitText, playClip, stopClip } from './book-audio.mjs';
+import { unitText, playClip, stopClip, loadManifest } from './book-audio.mjs';
 import { splitSentences, toSpoken } from './book-speech.mjs';
 import { bestVoice } from './book-voice.mjs';
+import { readSoundOff, deviceStorage } from './ks1-sounds.mjs';
 
 const READ_KEY = 'mc-ks1-read';
 
@@ -35,10 +36,20 @@ function speakOnDevice(text) {
   });
 }
 
-/** Plays one line: its recording, else the on-device voice. Resolves when the line has ended or was stopped. */
-function playLine(text) {
+/**
+ * Plays one line: its recording, else the on-device voice. Resolves when the line has ended or was stopped.
+ * `isStillWanted` is asked once the list of recordings has arrived (that can take a moment on a slow network) and again
+ * if the recording did not play: a line stopped in the meantime is not started late, in either voice.
+ */
+function playLine(text, isStillWanted = () => true) {
   return new Promise((done) => {
-    playClip(text, 0.92, done).then((played) => { if (!played) speakOnDevice(text).then(done); });
+    loadManifest().then(() => {
+      if (!isStillWanted()) { done(); return; }
+      playClip(text, 0.92, done).then((played) => {
+        if (played) return;
+        if (isStillWanted()) speakOnDevice(text).then(done); else done();
+      });
+    });
   });
 }
 
@@ -93,25 +104,29 @@ export function addStepListenButtons(root = document) {
     (step.querySelector(':scope > h2') ?? step.firstElementChild)?.after(button);
   }
 
-  // What the page says to an answer ("Yes! You did it first go.", "Have another go.") is said aloud too, because many of
-  // these children cannot read it yet. Only once a Listen button has been pressed on this visit: that press is the child
-  // (or the grown-up) asking for the voice, so a page nobody asked to speak stays quiet. Each sentence is looked up on
-  // its own, so the page's own praise (public/js/book-praise.mjs, recorded a sentence at a time) plays in the recorded
-  // voice; a mission's own message for a slip is read by the on-device voice until it has a recording.
-  let hasAskedForVoice = false;
-  root.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('.listen')) hasAskedForVoice = true;
-  }, true);
+  // What the page says to an answer ("Yes! You did it first go.", "Have another go.") is said aloud too, from the start,
+  // because many of these children cannot read it yet (owner decision, 25 Dec 2026). The Play switch is how a classroom
+  // keeps the page quiet: with Play off the page never speaks by itself, and a Listen button still reads its step when
+  // pressed. Each sentence is looked up on its own, so the page's own praise (public/js/book-praise.mjs, recorded a
+  // sentence at a time) plays in the recorded voice; a mission's own message for a slip is read by the on-device voice
+  // until it has a recording.
+  let feedbackRun = -1; // the run that is saying feedback; any other speech moves `run` on
   const sayFeedback = async (feedback) => {
     const text = feedbackWords(feedback.className, feedback.textContent);
-    if (!hasAskedForVoice || !text) return;
+    if (!text || isPlayOff(root, deviceStorage)) return;
     stopAll();
     const mine = run;
+    feedbackRun = mine;
     for (const sentence of splitSentences(toSpoken(text))) {
       if (run !== mine) return;
-      await playLine(sentence.text);
+      await playLine(sentence.text, () => run === mine);
     }
   };
+  // Turning Play off stops the page's own talk at once (a step being read by its Listen button carries on).
+  root.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('.ks1-sound-switch')) return;
+    if (feedbackRun === run && isPlayOff(root, deviceStorage)) stopAll();
+  });
   const main = root.querySelector('main.ks1');
   if (!main) return;
   // Moving to another step ends whatever is being said.
@@ -125,6 +140,16 @@ export function addStepListenButtons(root = document) {
     }
     changed.forEach(sayFeedback);
   }).observe(main, { subtree: true, childList: true, characterData: true });
+}
+
+/**
+ * Whether the Play switch is off. The switch on the page is asked first (it keeps the choice even when the browser will
+ * not store it); a page with no switch falls back to what this device remembers.
+ * @param {ParentNode} root @param {() => { getItem(key: string): string | null }} getStorage asked for only when needed
+ */
+export function isPlayOff(root, getStorage) {
+  const playSwitch = root.querySelector('.ks1-sound-switch');
+  return playSwitch ? playSwitch.getAttribute('aria-pressed') === 'false' : readSoundOff(getStorage());
 }
 
 /** The words of a feedback message worth saying: one that marks an answer (right, another go, nearly), not an empty box. */

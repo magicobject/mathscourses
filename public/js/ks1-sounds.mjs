@@ -2,6 +2,7 @@
 // nothing sent anywhere. Rules, all tested:
 //  - nothing plays on page load, and nothing plays until the child has tapped, pressed a key or clicked (a gesture first);
 //  - every effect is quiet (peak level EFFECT_PEAK, far below a spoken voice) and short (at most EFFECT_MAX_SECONDS);
+//  - the Play switch also stops the page saying its answers aloud by itself (ks1-voice.mjs reads the switch);
 //  - there is a Play switch next to Calm (its label uses only words on the KS1 word list: docs/ks1-word-list.md), remembered on this device (key mc-ks1-sound-v1), and when it is off nothing plays;
 //  - right answer: a rising two-note chime; have another go: one soft low note (never a buzzer); a star: a little "ting";
 //  - a sound is never the only cue: the words, the icon and the star on the page say the same thing (design section 9).
@@ -32,6 +33,11 @@ export function effectSeconds(name) {
   return effectPlan(name).reduce((longest, note) => Math.max(longest, note.start + note.seconds), 0);
 }
 
+/** This device's storage, or one that keeps nothing when the browser refuses it (asking can itself throw). */
+export function deviceStorage() {
+  try { return window.localStorage; } catch { return { getItem: () => null, setItem() {} }; }
+}
+
 /** @param {{ getItem(key: string): string | null }} storage */
 export function readSoundOff(storage) {
   try { return storage.getItem(SOUND_KEY) === 'off'; } catch { return false; }
@@ -43,13 +49,15 @@ export function saveSoundOff(storage, off) {
 }
 
 /** What Play means, in plain words (shown on hover, focus and tap; docs/ks1-design.md section 11). */
-export const PLAY_HELP = 'Play makes a small sound when you get it right. Tap it to stop the sound.';
+export const PLAY_HELP = 'Play makes a small sound when you get it right. It says the words to you too. Tap it to stop.';
 
-/** The words the switch shows and the screen reader hears. It says what it controls: the little sounds, not the voice. */
+/**
+ * The words the switch shows and the screen reader hears. It says what it controls: the little sounds and the
+ * page talking by itself (public/js/ks1-voice.mjs). A Listen button still reads when it is pressed. */
 export function soundSwitchWords(off) {
   return off
-    ? { label: 'Play: off', announcement: 'Play is off. The voice is not changed.' }
-    : { label: 'Play: on', announcement: 'Play is on. The voice is not changed.' };
+    ? { label: 'Play: off', announcement: 'Play is off. Press Listen to hear the words.' }
+    : { label: 'Play: on', announcement: 'Play is on. You will hear the words.' };
 }
 
 /**
@@ -148,5 +156,5 @@ export function initSounds(doc, env) {
 }
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined') {
-  initSounds(document, { storage: window.localStorage, AudioContextClass: window.AudioContext ?? window.webkitAudioContext });
+  initSounds(document, { storage: deviceStorage(), AudioContextClass: window.AudioContext ?? window.webkitAudioContext });
 }
