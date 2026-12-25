@@ -3,7 +3,7 @@
 // Listen buttons, recorded slowly: docs/ks1-plan.md D3). A line with no recording is read by an on-device browser voice, exactly
 // as the other courses do; if there is none, that line is skipped. Nothing is fetched except this site's own clips.
 import { unitText, playClip, stopClip } from './book-audio.mjs';
-import { splitSentences } from './book-speech.mjs';
+import { splitSentences, toSpoken } from './book-speech.mjs';
 import { bestVoice } from './book-voice.mjs';
 
 const READ_KEY = 'mc-ks1-read';
@@ -92,6 +92,43 @@ export function addStepListenButtons(root = document) {
     new MutationObserver(() => { if (step.hidden && playing === button) stopAll(); }).observe(step, { attributes: true, attributeFilter: ['hidden'] });
     (step.querySelector(':scope > h2') ?? step.firstElementChild)?.after(button);
   }
+
+  // What the page says to an answer ("Yes! You did it first go.", "Have another go.") is said aloud too, because many of
+  // these children cannot read it yet. Only once a Listen button has been pressed on this visit: that press is the child
+  // (or the grown-up) asking for the voice, so a page nobody asked to speak stays quiet. Each sentence is looked up on
+  // its own, so the page's own praise (public/js/book-praise.mjs, recorded a sentence at a time) plays in the recorded
+  // voice; a mission's own message for a slip is read by the on-device voice until it has a recording.
+  let hasAskedForVoice = false;
+  root.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('.listen')) hasAskedForVoice = true;
+  }, true);
+  const sayFeedback = async (feedback) => {
+    const text = feedbackWords(feedback.className, feedback.textContent);
+    if (!hasAskedForVoice || !text) return;
+    stopAll();
+    const mine = run;
+    for (const sentence of splitSentences(toSpoken(text))) {
+      if (run !== mine) return;
+      await playLine(sentence.text);
+    }
+  };
+  const main = root.querySelector('main.ks1');
+  if (!main) return;
+  new MutationObserver((records) => {
+    const changed = new Set();
+    for (const record of records) {
+      const element = record.target instanceof Element ? record.target : record.target.parentElement;
+      const feedback = element?.closest('.q-feedback');
+      if (feedback) changed.add(feedback);
+    }
+    changed.forEach(sayFeedback);
+  }).observe(main, { subtree: true, childList: true, characterData: true });
+}
+
+/** The words of a feedback message worth saying: one that marks an answer (right, another go, nearly), not an empty box. */
+export function feedbackWords(className, text) {
+  const words = String(text ?? '').trim();
+  return /(^|\s)(ok|oops|nearly)(\s|$)/.test(String(className ?? '')) ? words : '';
 }
 
 addStepListenButtons();

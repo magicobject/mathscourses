@@ -50,3 +50,56 @@ test('a bad turn or seed still gives a line', () => {
   const attempt = { wrongAnswers: 0, usedClue: true, sawAnswer: false };
   for (const [turn, seed] of [[-1, 0], [Number.NaN, 3], [2.5, -9]]) assert.ok(KS2_PRAISE['after-clues'].includes(ks2Praise(attempt, turn, seed)));
 });
+
+// ---- KS1 ----
+import { readFileSync } from 'node:fs';
+import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK, KS1_CLUE_AFTER_WRONG, ks1Praise, ks1Nudge, ks1OpensClue, ks1SpokenLines } from '../public/js/book-praise.mjs';
+import { lintLine, allowedWordsFrom } from '../src/book/ks1/lint-lib.mjs';
+
+const ks1Lines = Object.values(KS1_PRAISE).flat();
+const ks1Words = allowedWordsFrom(readFileSync(new URL('../docs/ks1-word-list.md', import.meta.url), 'utf8'));
+
+test('KS1: every route has at least two different lines', () => {
+  assert.deepEqual(Object.keys(KS1_PRAISE).sort(), [...ROUTES].sort());
+  for (const route of ROUTES) assert.ok(KS1_PRAISE[route].length >= 2, `${route} needs at least two lines to vary`);
+  assert.equal(new Set(ks1Lines).size, ks1Lines.length, 'a line appears twice');
+});
+
+test('KS1: every line a child can be told passes the readability lint (word list, 8 words a sentence)', () => {
+  for (const line of [...ks1Lines, ...KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK]) {
+    assert.deepEqual(lintLine(line, { year: 1, allowedWords: ks1Words }), [], line);
+    assert.doesNotMatch(line, /\b(clever|genius|smart)\b/i, `praise what the child did, not the child: ${line}`);
+  }
+});
+
+test('KS1: praise is true of the route, and two right answers in a row never get the same line', () => {
+  const firstGo = { wrongAnswers: 0, usedClue: false, sawAnswer: false };
+  for (const seed of [0, 1, 7, 1234567]) {
+    assert.ok(KS1_PRAISE['first-go'].includes(ks1Praise(firstGo, 0, seed)));
+    assert.notEqual(ks1Praise(firstGo, 0, seed), ks1Praise(firstGo, 1, seed));
+  }
+  for (const line of KS1_PRAISE['after-a-slip']) assert.doesNotMatch(line, /first go/i, line);
+  for (const line of KS1_PRAISE['after-clues']) assert.match(line, /clue/i, line);
+  assert.ok(KS1_PRAISE['after-a-slip'].includes(ks1Praise({ wrongAnswers: 2, usedClue: true, sawAnswer: false }, 0, 3)));
+});
+
+test('KS1: a wrong answer is never "Not yet"; the second one says a clue is here, and the page opens it once', () => {
+  for (const line of KS1_NUDGES) assert.match(line, /^Have another go\./, line);
+  assert.equal(ks1Nudge(1, true), 'Have another go.');
+  assert.equal(ks1Nudge(2, true), 'Have another go. Here is a clue.');
+  assert.equal(ks1Nudge(9, true), 'Have another go. Look at the clues.');
+  assert.equal(ks1Nudge(2, false), 'Have another go.', 'no clue is promised where the question has none');
+  assert.equal(KS1_CLUE_AFTER_WRONG, 2);
+  assert.equal(ks1OpensClue(1, 0, 2), false);
+  assert.equal(ks1OpensClue(2, 0, 2), true);
+  assert.equal(ks1OpensClue(2, 1, 2), false, 'the child already opened one');
+  assert.equal(ks1OpensClue(3, 0, 2), false, 'only once');
+  assert.equal(ks1OpensClue(2, 0, 0), false, 'nothing to open');
+});
+
+test('KS1: the list for the recordings is every sentence, one each', () => {
+  const spoken = ks1SpokenLines();
+  assert.equal(new Set(spoken).size, spoken.length);
+  for (const sentence of spoken) assert.equal(sentence.match(/[.!?]/g).length, 1, sentence);
+  for (const expected of ['Yes!', 'You did it first go.', 'Here is why.', 'Have another go.', 'Here is a clue.', 'Need more help?', 'Ask a friend.']) assert.ok(spoken.includes(expected), expected);
+});

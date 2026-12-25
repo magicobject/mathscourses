@@ -72,3 +72,71 @@ export function ks2Praise(attempt, turn, seed) {
   const safeSeed = Number.isInteger(seed) && seed >= 0 ? seed : 0;
   return lines[(safeSeed + safeTurn) % lines.length];
 }
+
+// ---- KS1 (ages 5 to 7): the same four routes, in words from the KS1 word list (docs/ks1-word-list.md), at most 8 words
+// a sentence, each sentence recorded on its own so the voice can say it (public/js/ks1-voice.mjs). The praise is for what
+// the child did (first go, used a clue, kept trying), never for being clever. test-unit/book-praise.test.mjs lints every line.
+
+/** The lines for each route. Each must stay true whatever the question was. */
+export const KS1_PRAISE = Object.freeze({
+  'first-go': Object.freeze([
+    'Yes! You did it first go.',
+    'That is right. Good thinking.',
+    'Yes! You got it.',
+    'Right first go. Well done!',
+  ]),
+  'after-clues': Object.freeze([
+    'Yes! You used a clue.',
+    'That is right. You used a clue well.',
+    'Well done. A clue is good help.',
+  ]),
+  'after-a-slip': Object.freeze([
+    'You did it! You did not stop.',
+    'Yes! You had another go. Well done.',
+    'That is right now. Good work.',
+  ]),
+  'after-the-answer': Object.freeze([
+    'That is right.',
+    'Yes. Now you know how.',
+  ]),
+});
+
+/** Said after the praise when the question has a worked answer to show. */
+export const KS1_HERE_IS_WHY = 'Here is why.';
+
+/**
+ * What KS1 says to a wrong answer that the page has no message of its own for: by how many wrong answers so far (1, 2, ...).
+ * The second one comes with the first clue, which the page opens for the child (KS1_CLUE_AFTER_WRONG).
+ */
+export const KS1_NUDGES = Object.freeze(['Have another go.', 'Have another go. Here is a clue.', 'Have another go. Look at the clues.']);
+
+/** After this many wrong answers with no clue opened, KS1 opens the first clue itself: help arrives before the child gives up. */
+export const KS1_CLUE_AFTER_WRONG = 2;
+
+/** @param {number} wrongAnswers how many wrong answers, this one included @param {boolean} hasClues the question has clues */
+export function ks1Nudge(wrongAnswers, hasClues) {
+  if (!hasClues) return KS1_NUDGES[0];
+  return KS1_NUDGES[Math.min(Math.max(wrongAnswers, 1), KS1_NUDGES.length) - 1];
+}
+
+/** Whether KS1 opens a clue for the child now. */
+export function ks1OpensClue(wrongAnswers, cluesShown, clueCount) {
+  return wrongAnswers === KS1_CLUE_AFTER_WRONG && cluesShown === 0 && clueCount > 0;
+}
+
+/** The KS1 line after a right answer: as ks2Praise, from the KS1 lines. */
+export function ks1Praise(attempt, turn, seed) {
+  const lines = KS1_PRAISE[routeTo(attempt)];
+  const safeTurn = Number.isInteger(turn) && turn >= 0 ? turn : 0;
+  const safeSeed = Number.isInteger(seed) && seed >= 0 ? seed : 0;
+  return lines[(safeSeed + safeTurn) % lines.length];
+}
+
+/** Every sentence KS1 feedback can say from this file, one sentence each: the list the recordings are made from. */
+export function ks1SpokenLines() {
+  const sentences = [...Object.values(KS1_PRAISE).flat(), KS1_HERE_IS_WHY, ...KS1_NUDGES, KS1_STILL_STUCK].flatMap((line) => line.match(/[^.!?]+[.!?]/g).map((sentence) => sentence.trim()));
+  return [...new Set(sentences)];
+}
+
+/** The last line under a KS1 question's clues: not a clue itself, so book.mjs gives it no letter. */
+export const KS1_STILL_STUCK = 'Need more help? Ask a friend.';

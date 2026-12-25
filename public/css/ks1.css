@@ -396,3 +396,21 @@ html.ks1-calm .ks1-sparkle { display: none; }
 }
 @media (forced-colors:active){.ks1-print-btn{border-color:ButtonText;}}
 @media print{.ks1-print-tools{display:none !important;}}
+
+/* The end of a mission (src/book/ks1/ending.mjs): a medal, then the way on. Colours are pairings already in
+   docs/ks1-design.md section 2: ink on paper, ink on the year tint, and star gold with the thick ink outline. */
+.ks1-ending { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 3px solid var(--ks1-ink); border-radius: 1.5rem; background: var(--ks1-paper); color: var(--ks1-ink); }
+.ks1-medal { display: block; margin: 0 auto .75rem; }
+.ks1-medal path, .ks1-medal circle, .ks1-medal polygon { stroke: var(--ks1-ink); stroke-width: 4; stroke-linejoin: round; }
+.ks1-medal-ribbon { fill: var(--ks1-tint, var(--y1-tint)); }
+.ks1-medal-disc { fill: #ffc400; }
+.ks1-medal-star { fill: var(--ks1-paper); }
+.ks1 .ks1-ending-lead { font-size: 1.5rem; font-weight: 700; margin: 0 0 .25rem; color: var(--ks1-ink); }
+.ks1-ending-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
+.ks1 .ks1-ending-go { display: inline-flex; align-items: center; min-height: 56px; padding: .75rem 1.5rem; border-radius: 999px; border: 3px solid var(--ks1-ink); background: var(--ks1-tint, var(--y1-tint)); color: var(--ks1-ink); font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+.ks1 .ks1-ending-go:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+/* The medal pops once when the last step is shown; never in Calm or with reduced motion (design section 5). */
+@keyframes ks1-medal-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.ks1-step:not([hidden]) .ks1-medal { animation: ks1-medal-pop .4s ease-out 1; }
+.ks1-calm .ks1-medal { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ks1-medal { animation: none !important; } }
