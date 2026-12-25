@@ -108,8 +108,8 @@ export function addStepListenButtons(root = document) {
   // because many of these children cannot read it yet (owner decision, 25 Dec 2026). The Play switch is how a classroom
   // keeps the page quiet: with Play off the page never speaks by itself, and a Listen button still reads its step when
   // pressed. Each sentence is looked up on its own, so the page's own praise (public/js/book-praise.mjs, recorded a
-  // sentence at a time) plays in the recorded voice; a mission's own message for a slip is read by the on-device voice
-  // until it has a recording.
+  // sentence at a time) plays in the recorded voice, and so does a mission's own message for a slip (the build lists those
+  // for recording: src/book/ks1/slip-messages.mjs). A sentence with no recording is read by the on-device voice.
   let feedbackRun = -1; // the run that is saying feedback; any other speech moves `run` on
   const sayFeedback = async (feedback) => {
     const text = feedbackWords(feedback.className, feedback.textContent);

@@ -132,7 +132,7 @@ test('/courses/ks1/y1-bonds-10.html: the last step shows a medal and leads on to
   await expect(page.locator('section.ks1-step:not([hidden])')).toHaveCount(1); // the next mission's stage, at its first step
 });
 
-test('/courses/ks1/y1-bonds-10.html: a wrong answer is never shown in red, and the question is as big as the design says', async ({ page }) => {
+test('/courses/ks1/y1-bonds-10.html: a wrong typed answer is shown in ink with an arrow, not red, and the question is as big as the design says', async ({ page }) => {
   await goToStep(page, 'Try it');
   const question = page.locator('section.ks1-step:not([hidden]) .q').first();
   await question.getByLabel('Your answer').fill('5');
