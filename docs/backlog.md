@@ -2,17 +2,31 @@
 
 Everything still to do, in the order I would do it. "PR" numbers are `magicobject/mathscourses`. Items marked **The owner** need a decision or a merge from the owner. Where something has a plan document, the plan is the detail and this is only the list.
 
-## Current list, checked against `main` on 21 Dec 2026 (start here)
+## Current list, checked against `main` on 25 Dec 2026 (start here)
 
-This section replaces the older priority order below where they differ. The sections further down keep their detail and are marked **Done (21 Dec)** where the check found the work merged.
+This is the only list of what is left. The sections below it are kept for their detail and history: where they differ from this list, this list is right.
 
-### Checked and done since 17 Dec
-- **A-level Mechanics book (16 topics): live.** All 16 topic pages, the glossary and the route exist, and the Courses page, the home page and the A-level home page link to it. (The "skeleton" wording in `CLAUDE.md` was stale and is fixed in this PR.) Its 16 topic pages are now in `public/sitemap.xml` too, and `test/mech-book.spec.ts` checks the exact list (21 Dec 2026).
-- **Further Mechanics (31 topics), Beyond A-level book, Big Ideas strand pilot, route through the course for every book, glossary diagrams for every book:** merged (#297, #351 to #403, #333, #334 to #338, #342 to #356).
-- **KS1:** engine stages 1 to 12 and 37 of 66 missions are merged; the course is live as a work in progress, the Courses card says "Coming January 2027", and it stays `noindex` until the owner has reviewed it.
-- **Games:** word search (hover meanings, glossary links, print, all directions), Target Number (30, 60 or 90 second rounds) and the finish celebration for every game are built (#294, #299, #320, #326, #327, #340).
-- **Clarity review progress:** A-level batches 1 to 9 merged; Further Pure batches 1 to 6 merged (#206 to #216, #240); GCSE batches 1 to 11 merged; KS2 batches 1a, 1b, 2a, 2b merged (#300, #301, #312, #313).
-- **Decisions of 17 Dec:** the seven new prerequisites (#311), the course map "foundations first" step 1 (#302), the "Parents & Carers" menu label and its phone spacing (#292, #410).
+### Next, in the order I would do it
+1. **Record the missing GCSE narration.** 1,124 of 4,401 GCSE Listen sentences have no recording, so a device voice reads them. KS1, KS2 and KS3 are complete. `npm run book:audio -- todo --books=gcse` writes the script; it needs a speech engine, and none was found on the path of the machine this was checked on. 32 old recordings can be pruned at the same time.
+2. **Small content fixes** (not rechecked one by one; see "Small content fixes" and section 1 below): the A-level `iteration` page uses "continuous" without linking its glossary entry; sine and cosine figure proportions; circle equation Q56; the A-level figure COULD items; KS3 `y7-angles-parallel` labels; GCSE `td24`; the KS2 parents and teachers pages' Listen wording.
+3. **Notation sweep leftovers:** the pages still pinned in `test-unit/course-notation-sweep.test.mjs` (a plain x for times, "top" and "bottom" of a fraction). Delete each pin as it is fixed.
+4. **Tests and tooling:** the personal-details timing test (`test-unit/personal-details.test.mjs`, "became") is unchanged and has failed on its own before; browser tests time out on a busy laptop; many old worktrees sit beside the repo (85 entries in `git worktree list`, some in use).
+5. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
+
+### Waiting on the owner
+- **KS1 review.** All 66 missions are built. The course stays "Work in progress", `noindex` and unlinked from the home page until the owner has reviewed it; then the links stage.
+- **Formula booklets:** open the AQA and Edexcel booklets by hand, to check the board claims on A-level and Further Pure pages (and whether any writes the vector product as a wedge b).
+- **`secret-guard`:** loosen it, or leave it.
+- **Draft pull requests from other sessions:** GCSE lesson plans (#580) and syncing progress across devices (#572).
+- **Priority calls before new work:** International GCSE, AQA Level 2 Further Maths and OCR Additional Maths ([plan](igcse-further-gcse-plan.md)); "Where you will see this" ([plan](maths-everywhere-plan.md)); the "My notes" page and the rest of [Explain it](explain-it-plan.md); more for parents; reward and enjoyment; a logic course; a Discrete Maths book (low).
+
+### Checked and finished (no further work)
+- **Maths checks owed**, and the answer keys, which now show the whole question (25 Dec).
+- **Stretch questions** ("Push it!"): built for KS2, KS3, GCSE, A-level, Further Pure, Statistics, Mechanics and Big Ideas. Not built: KS1, and the KS3 scatter graphs idea, which needs an optional section.
+- **"Explain the idea"** box: GCSE, A-level, Further Pure, KS2, KS3, Statistics and Mechanics. The Beyond A-level and KS1 pages do not have it.
+- **Clarity review:** the KS2 and KS3 batches are merged, as are the A-level and Further Pure batches recorded before. Whether any A-level or Further Pure page was never reviewed was not checked.
+- **Owner decisions of 22 Dec:** optional marking, the trigonometry question and memory aid, bar models to scale, numerator and denominator by position, and the "a prime" reading. Figures: KS3 and the KS2 fraction bars are drawn; the other courses' proposed figures were not checked.
+- **Housekeeping:** unused narration clips removed (#570).
 
 ### Owner decisions, 22 Dec 2026 (clarity review questions)
 1. A section marked optional stays optional, and every later question that relies on it is marked optional too.
@@ -23,35 +37,6 @@ This section replaces the older priority order below where they differ. The sect
 6. Reword the KS2 and KS3 numerator and denominator glossary entries by position (above and below the line), not "top number" and "bottom number".
 7. Fix the Listen voice reading "a prime" as "eigh prime" and grouped thousands digit by digit.
 8. Keep the other defaults (xy and πr² with no times sign, standard form times signs, C and c, 0.1 drawing tolerance, two-question Flip sections, revision repeats). Add a sine, cosine and tangent memory aid to the finding-sides page.
-
-### Pushing the maths further (decision, 23 Dec 2026)
-Lists of stretch questions for every course (reverse, clever choice, find every case, break the claim and so on), with answers checked by a second agent, are in [stretch/](stretch/README.md). Nothing is built. Start from each file's "Start here" list.
-
-### Added 23 Dec 2026 (from the review of how the site is built)
-
-- **Turn the maths on its head (owner, 23 Dec 2026):** add questions that run an idea backwards, course by course, as `course-lessons.md` section 2 describes. Do it inside the clarity batches; new questions go at the end of a set so saved progress does not move.
-- **Times signs and slanted letters:** × between letters or brackets in the Further books; "dθ", "2kπ" and "√D" set wrongly; "k ln a a^(kx)" to read "k a^(kx) ln a".
-- ~~Answer keys leave out a question's facts list~~ **Done (25 Dec 2026):** the keys now show the facts, lead-in lines, tables and numbered statements of each question (`renderKeyQuestion` in `scripts/book-lib.mjs`).
-- **Contexts and cast:** a short guide to varied contexts (sport, music, games, animals, building, money, art, nature, space) and character names, added to `course-lessons.md`.
-- **Housekeeping:** the untracked `pr-body-*.md` files in the main checkout; browser tests that time out on a busy laptop.
-
-- **"Explain the idea" roll-out (owner, 23 Dec 2026: "I really like that!"):** the five GCSE pilot pages are live (#514). Roll the box out to every topic of every course, in batches, in this order: **GCSE** (the other 42 live topics: in progress, 23 Dec 2026), A-level Pure, Further Pure, KS3, KS2 (spoken only, no typing), then Statistics and Mechanics (A-level and Further). Each batch: written by one agent, every model explanation and checklist point checked by another (the maths accuracy gate), and no example that matches a question or worked example on the page. Still to do after the roll-out: the "My notes" page, printing notes (needs its own security review), counting the box towards "Secure", and the pair activity in the lesson plans. Plan: [explain-it-plan.md](explain-it-plan.md); design: [explain-the-idea-design.md](explain-the-idea-design.md).
-
-### Priority order now
-1. **Clarity review (still the top priority):** KS2 is done, Years 3 to 6 (22 Dec 2026: Year 4 #448 to #450, Year 5 #456, #457, #459, Year 6 #461 to #463), and KS3 Year 7 is done (#470, #472, #473). KS3 Year 8 is in: #483 and #484 merged, #481 (8a) open at the time of writing; Year 9 (30 units, batches 9a to 9c) was in progress. Every batch is reviewed by Fable, fixed by Opus and independently maths-checked. Next: the rest of Further Pure (batch 6 onwards, then re-check polar-area); any A-level batches not yet merged. Fold in each batch's banned-word allowances and the page header. Apply the 17 Dec owner decisions inside the batches: GCSE histogram and conditional probability wording, unsourced-claim wording. Owner questions collected from the KS2 and KS3 PRs (each PR body lists its own): (1) keep adding an existing unit to `needs` when a page uses an untaught skill, or teach the step on the page (the fixers did the first where the graph stayed acyclic); (2) the shared `barModel` in `public/js/ks2.mjs` computes `widest` but never uses it, so ratio bars are not drawn to scale (its own PR: shared code runs the whole suite); (3) widen `ks2-answer-nearby.test.mjs`, which skips `data-say` questions; (4) the speech code reads "a prime" as "eigh prime" and a thousands number grouped with a non-breaking space as "ten zero zero zero" (`public/js/book-speech.mjs`; shared, needs re-recordings); (5) Flip sections with only two questions (adding a third would shift saved progress); (6) the glossary entries for numerator and denominator say "top number" and "bottom number", which is why the notation-sweep pin list cannot shrink to empty: reword them in their own PR; (7) KS3: standard form keeps times signs between brackets, the `power` glossary entry defines the index only, and the letters C and c mean several things in formulae; (8) new figures proposed but not drawn (angle names, area reasons, Venn diagram, factor trees, kite, circle slices, grouped bar chart, plan and elevations).
-2. ~~Maths-accuracy checks owed~~ **Done (25 Dec 2026):** independent checkers recomputed the A-level mixed questions (`modulus`, `algebraic-fractions`), the batch 3 pages (`sequences`, both series pages, `iteration`, `trig-identities`), five GCSE Higher pages, the faded-example changes and the late A-level Year 2 corrections. No wrong marked answers; the wrong explanations and small faults found were fixed. Not covered: rendered figures and exam-board claims.
-3. ~~Sitemap, A-level Mechanics topic pages~~ **Done (21 Dec 2026).**
-4. **Narration:** re-record changed sentences (GCSE batches 3 to 11, KS2 batches 1 and 2) and prune about 1,100 unused recordings, per page.
-5. **Tests and tooling:** the flaky personal-details timing test; the 90 s local web-server limit; remove about 40 merged worktrees; the two local-only failures at 320px.
-6. **Course map step 2 ("Secure", due-for-review badges)**; the decided rule is in "Owner decisions, 17 Dec".
-7. **Notation sweep leftovers (22 Dec 2026, `test-unit/course-notation-sweep.test.mjs`):** the pinned pages still say top/bottom for a fraction (KS2 and KS3 glossary entries and the pages that carry them, a few GCSE, A-level and Further Mechanics pages) or write a plain x for times (KS2 glossary, two KS3 pages); fixing the narrated ones needs re-recording, so do them with the next KS2 and KS3 clarity batches and delete each pin as you go. Not yet checked: × between letters and brackets (`x×x`, `k×ln a`) in A-level and Further, which is a judgement call per page.
-7b. **Small content fixes:** sine and cosine figure proportions, circle equation Q56, A-level figure COULD items, KS3 `y7-angles-parallel` labels, GCSE `td24`, KS2 parents page Listen claim, the course-map card width.
-8. **KS1:** the remaining 29 missions, then the owner's review and the links stage.
-9. **Beyond A-level and Further Pure follow-ups:** board claims against specifications and formula booklets (owner to open the booklets by hand). While there, note whether any of them writes the vector product as a ∧ b: the Further Pure `vector-product` page says only that some books, mostly older ones, do.
-10. **New work, each needs the owner's priority call first:** "Explain it", International GCSE and AQA Level 2 Further Maths (syllabus check started 24 Dec 2026), general feedback form (security gates), "Where you will see this", more for parents (six items), reward and enjoyment design, logic course, syllabuses outside England, Discrete Maths book (low).
-- **Cloudflare preview builds:** switched off by the owner (21 Dec 2026): the "Builds for Preview branches" toggle under the Previews Base tab of the Worker's Builds settings. Check that the next `claude/` PR shows no "Workers Builds" check.
-- **Owner only:** loosen `secret-guard`; open the AQA and Edexcel formula booklets.
-- **Not verified in this check:** whether the flaky timing test or the 40 worktrees still exist beyond what `git worktree list` shows.
 
 ## Priority order (owner, 7 Dec 2026; revised 9 Dec 2026; top item added 11 Dec 2026)
 

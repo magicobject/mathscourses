@@ -1,6 +1,6 @@
 # Pushing the maths further: work for future sessions
 
-Decision (23 Dec 2026): every course should push its students a bit further. These files list, course by course, where to do that. Nothing here is built yet.
+Decision (23 Dec 2026): every course should push its students a bit further. These files list, course by course, where to do that. Most lists have since been built as the "Push it!" sections; each file's "Status" line says so. KS1 is not built.
 
 The two models the owner gave:
 

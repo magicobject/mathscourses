@@ -2,7 +2,7 @@
 
 Status (23 Dec 2026): built as the "Push it!" sections on the topic pages. Where a page and this list differ, the page is right.
 
-Reviewed 23 Dec 2026 against the 62 topic pages in `src/pages/courses/further-pure` (order as in `src/book/further/topics.mjs`). Nothing here is built. Read [README.md](README.md) first for the tags and rules.
+Reviewed 23 Dec 2026 against the 62 topic pages in `src/pages/courses/further-pure` (order as in `src/book/further/topics.mjs`). Read [README.md](README.md) first for the tags and rules.
 
 ## Summary
 
