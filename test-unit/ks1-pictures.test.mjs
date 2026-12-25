@@ -6,6 +6,7 @@ import { coinChoices, added, totalOf, purseWords, MOST_COINS } from '../public/j
 import { startingMinutes, stepChoices, moved, faceOf } from '../public/js/ks1-clock.mjs';
 import { FLAT, SOLIDS, shapeRow, mirrorLine, sceneShapes } from '../public/js/ks1-shapes.mjs';
 import { turned, startingDirection } from '../public/js/ks1-turn.mjs';
+import { tallyWords, chartShapes } from '../public/js/ks1-charts.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
 
 test('amounts are written as a child writes them', () => {
@@ -82,4 +83,14 @@ test('shape pictures describe what can be counted and never name the shape', () 
   assert.equal(turned('left', 2), 'right');
   assert.equal(startingDirection('north'), 'up');
   assert.doesNotMatch(expandFigures('{shapes:square} {solids:cone,sphere} {mirror:square:down} {scene:cat=1.3} {arrow:down}', 'm'), /\{/);
+});
+
+test('charts are drawn from their counts and describe what is drawn', () => {
+  assert.equal(tallyWords(7), '1 bundle of 5 and 2 single lines');
+  assert.equal(tallyWords(0), 'no lines');
+  assert.equal(chartShapes('tally', [['cats', 7]]).body.match(/class="ks1-tally"/g).length, 7);
+  assert.equal(chartShapes('blocks', [['red', 3]]).desc, 'A block diagram. red: 3 blocks.');
+  assert.throws(() => chartShapes('pie', [['a', 1]]));
+  assert.throws(() => chartShapes('table', [['a', 11]]));
+  assert.doesNotMatch(expandFigures('{chart:pictogram:cats=2,dogs=4}', 'm'), /\{/);
 });

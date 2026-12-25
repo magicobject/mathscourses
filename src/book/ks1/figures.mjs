@@ -9,10 +9,12 @@
 // {seesaw:apple,leaf,left}  a balance, naming what is on each side and which side is down.
 // {shapes:circle,square}  {solids:cube,cone}  lettered shapes.  {mirror:triangle:down}  a shape and a dashed line.
 // {scene:cat=2.2,box=2.1}  named things, column.row.  {arrow:up}  an arrow.
+// {chart:tally|pictogram|blocks|table:cats=3,dogs=5}  a chart drawn from its counts.
 // KIND is apple, star, bird or counter. `hide` gives a desc that does not say how many (for "How many?" questions).
 
 import { tenFrameSvg } from './preview/figures.mjs';
 export { tenFrameSvg };
+import { chartShapes } from '../../../public/js/ks1-charts.mjs';
 import { shapeRow, mirrorLine, sceneShapes, arrowShapes } from '../../../public/js/ks1-shapes.mjs';
 import { moneyShapes, clockShapes, handWords, checkTime, gaugeShapes, gaugeWords, stripShapes, seesawShapes } from '../../../public/js/ks1-draw.mjs';
 
@@ -128,10 +130,17 @@ export function sceneSvg(list, id) {
   return pictureSvg('ks1-scene', drawn, id, 'Where things are', drawn.desc);
 }
 
+export function chartSvg(kind, list, id) {
+  const rows = list.split(',').map((entry) => { const [name, count] = entry.split('='); return [name, Number(count)]; });
+  const drawn = chartShapes(kind, rows);
+  return pictureSvg('ks1-chart', drawn, id, 'A chart', drawn.desc);
+}
+
 /** Replaces the figure tokens in a page's source. `prefix` keeps the ids unique on the page. */
 export function expandFigures(html, prefix) {
   let n = 0;
   return html
+    .replace(/\{chart:([a-z]+):([^}]+)\}/g, (_, kind, list) => { n += 1; return chartSvg(kind, list, `${prefix}-f${n}`); })
     .replace(/\{(shapes|solids):([a-z,]+)\}/g, (_, kind, list) => { n += 1; return shapesSvg(list, `${prefix}-f${n}`, kind === 'solids'); })
     .replace(/\{mirror:([a-z]+):([a-z]+)\}/g, (_, name, direction) => { n += 1; return mirrorSvg(name, direction, `${prefix}-f${n}`); })
     .replace(/\{scene:([^}]+)\}/g, (_, list) => { n += 1; return sceneSvg(list, `${prefix}-f${n}`); })
