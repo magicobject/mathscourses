@@ -4,6 +4,10 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import { TOPICS as FURTHER_TOPICS } from '../src/book/further/topics.mjs';
+import { TOPICS as STATS_TOPICS } from '../src/book/stats/topics.mjs';
+import { TOPICS as FSTATS_TOPICS } from '../src/book/fstats/topics.mjs';
+import { TOPICS as MECH_TOPICS } from '../src/book/mech/topics.mjs';
+import { TOPICS as FMECH_TOPICS } from '../src/book/fmech/topics.mjs';
 import { addHeadingIds } from '../scripts/book-lib.mjs';
 
 // Every live topic of the books below has one "Explain the idea" box (plan: docs/explain-it-plan.md, roll-out stage; owner, 23 Dec 2026).
@@ -20,6 +24,11 @@ const BOOKS = [
   { name: 'Further Pure', folder: 'further-pure', topicIds: FURTHER_TOPICS.map((topic) => topic.id), minimumTopics: 62 },
   { name: 'KS3', folder: 'ks3', topicIds: ks3UnitIds, minimumTopics: 92, sourcePath: (topicId) => `../src/book/ks3/units/${topicId}/page.html` },
   { name: 'KS2', folder: 'ks2', topicIds: ks2MissionIds, minimumTopics: 113, minimumPoints: 2, maximumPoints: 3, sourcePath: (topicId) => `../src/book/ks2/missions/${topicId}/page.html` },
+  // The Statistics and Mechanics books: every topic has a page (the list is the topic list; glossary, boards, tables and data-set pages are not topics).
+  { name: 'A-level Statistics', folder: 'a-level-statistics', topicIds: STATS_TOPICS.map((topic) => topic.id), minimumTopics: 16 },
+  { name: 'Further Statistics', folder: 'further-statistics', topicIds: FSTATS_TOPICS.map((topic) => topic.id), minimumTopics: 33 },
+  { name: 'A-level Mechanics', folder: 'a-level-mechanics', topicIds: MECH_TOPICS.map((topic) => topic.id), minimumTopics: 16 },
+  { name: 'Further Mechanics', folder: 'further-mechanics', topicIds: FMECH_TOPICS.map((topic) => topic.id), minimumTopics: 31 },
 ];
 
 const readSource = (book, topicId) => readFileSync(new URL(book.sourcePath ? book.sourcePath(topicId) : `../src/pages/courses/${book.folder}/${topicId}.html`, import.meta.url), 'utf8');
@@ -66,7 +75,7 @@ for (const book of BOOKS) {
   });
 }
 
-for (const folder of ['a-level', 'further-pure']) {
+for (const folder of ['a-level', 'further-pure', 'a-level-statistics', 'further-statistics', 'a-level-mechanics', 'further-mechanics']) {
   test(`the ${folder} front page has the button that clears ticks, answers and notes`, () => {
     const index = readFileSync(new URL(`../src/pages/courses/${folder}/index.html`, import.meta.url), 'utf8');
     assert.match(index, /<button type="button" class="btn btn-navy" data-reset-progress>Clear my ticks on this device<\/button>/);

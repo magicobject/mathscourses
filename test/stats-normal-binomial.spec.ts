@@ -159,7 +159,7 @@ test.describe('the figures and the notation are drawn', () => {
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
     await expect(page).toHaveURL(/#s-1-the-variance-of-a-binomial-distributio$/);
     await expect(page.locator('#s-1-the-variance-of-a-binomial-distributio')).toBeVisible();
-    await page.locator('a[href="#s-why-it-works"]:not(.roadmap a)').click(); // the in-text link, not the plan's "Also on this page" copy
+    await page.locator('a[href="#s-why-it-works"]:not(.roadmap a):not(.explain-back)').click(); // the in-text link, not the plan's "Also on this page" copy or the Explain the idea box's "Look again" links
     await expect(page.locator('#s-why-it-works')).toBeVisible();
   });
 

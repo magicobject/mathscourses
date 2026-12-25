@@ -828,6 +828,28 @@
   </div>
 </section>
 
+<section class="explain-idea" id="explain-the-idea" data-explain="goodness-of-fit-continuous">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain how a chi-squared test can check a continuous model when there is no list of values to count, and why each estimated parameter costs a degree of freedom. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>A continuous variable hits any one exact value with probability 0, so count the values in each class. Suppose 140 gaps between deliveries have a mean of 40 minutes. For an exponential model, {m:lambda=frac(1, 40)=0.025}. The class from 10 to 30 minutes has probability {m:F(30)-F(10)=e^(-0.25)-e^(-0.75)=0.3064}, so it expects {m:140*0.3064=42.9} gaps.</p>
+      <p>The rate came from the same data, so the model is pulled towards the data and {m:X^2} tends to be smaller. To allow for that, take off one more degree of freedom. With 10 classes, {m:nu=10-1-1=8}. If the rate had been given, {m:nu} would be 9.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says why the values must be sorted into classes: any one exact value has probability 0 <a class="explain-back" href="#s-1-classes-for-a-continuous-variable">Look again: Classes for a continuous variable</a></li>
+        <li>finds a class probability as {m:F(b)-F(a)}, then multiplies by the total to get an expected frequency <a class="explain-back" href="#s-2-expected-frequencies-from-a-density">Look again: Expected frequencies from a density</a></li>
+        <li>says that an estimate makes the model fit the data more closely, so it costs a degree of freedom <a class="explain-back" href="#s-4-estimated-parameters-and-degrees-of-fr">Look again: Estimated parameters and degrees of freedom</a></li>
+        <li>counts the degrees of freedom: the number of classes, minus 1, minus 1 for each estimated parameter <a class="explain-back" href="#s-4-estimated-parameters-and-degrees-of-fr">Look again: Estimated parameters and degrees of freedom</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
