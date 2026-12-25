@@ -54,7 +54,7 @@ export function renderByAge(pages = BIG_IDEAS_PAGES, bands = AGE_BANDS) {
       const bandPages = pages.filter((page) => page.band === band.id);
       if (!bandPages.length) return '';
       const items = bandPages.map((page) => `<li><a href="${page.id}.html">${page.title.replace(/ \| Maths Courses$/, '')}</a></li>`).join('\n        ');
-      return `<details class="card">\n    <summary>${band.name} (${band.ages}): ${bandPages.length} pages</summary>\n    <p>${band.note}</p>\n    <ul>\n        ${items}\n    </ul>\n    </details>`;
+      return `<details class="card">\n    <summary>${band.name} (${band.ages}): <span style="white-space:nowrap;">${bandPages.length} pages</span></summary>\n    <p>${band.note}</p>\n    <ul>\n        ${items}\n    </ul>\n    </details>`;
     })
     .filter(Boolean)
     .join('\n    ');
