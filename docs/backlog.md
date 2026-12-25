@@ -7,11 +7,10 @@ Everything still to do, in the order I would do it. "PR" numbers are `magicobjec
 This is the only list of what is left. The sections below it are kept for their detail and history: where they differ from this list, this list is right.
 
 ### Next, in the order I would do it
-1. **Record the missing GCSE narration.** 1,124 of 4,401 GCSE Listen sentences have no recording, so a device voice reads them. KS1, KS2 and KS3 are complete. `npm run book:audio -- todo --books=gcse` writes the script; it needs a speech engine, and none was found on the path of the machine this was checked on. 32 old recordings can be pruned at the same time.
-2. **Small content fixes** (not rechecked one by one; see "Small content fixes" and section 1 below): the A-level `iteration` page uses "continuous" without linking its glossary entry; sine and cosine figure proportions; circle equation Q56; the A-level figure COULD items; KS3 `y7-angles-parallel` labels; GCSE `td24`; the KS2 parents and teachers pages' Listen wording.
-3. **Notation sweep leftovers:** the pages still pinned in `test-unit/course-notation-sweep.test.mjs` (a plain x for times, "top" and "bottom" of a fraction). Delete each pin as it is fixed.
-4. **Tests and tooling:** the personal-details timing test (`test-unit/personal-details.test.mjs`, "became") is unchanged and has failed on its own before; browser tests time out on a busy laptop; many old worktrees sit beside the repo (85 entries in `git worktree list`, some in use).
-5. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
+1. **Small content fixes** (not rechecked one by one; see "Small content fixes" and section 1 below): the A-level `iteration` page uses "continuous" without linking its glossary entry; sine and cosine figure proportions; circle equation Q56; the A-level figure COULD items; KS3 `y7-angles-parallel` labels; GCSE `td24`; the KS2 parents and teachers pages' Listen wording.
+2. **Notation sweep leftovers:** the pages still pinned in `test-unit/course-notation-sweep.test.mjs` (a plain x for times, "top" and "bottom" of a fraction). Delete each pin as it is fixed.
+3. **Tests and tooling:** the personal-details timing test (`test-unit/personal-details.test.mjs`, "became") is unchanged and has failed on its own before; browser tests time out on a busy laptop; many old worktrees sit beside the repo (85 entries in `git worktree list`, some in use).
+4. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
 
 ### Waiting on the owner
 - **KS1 review.** All 66 missions are built. The course stays "Work in progress", `noindex` and unlinked from the home page until the owner has reviewed it; then the links stage.
@@ -26,6 +25,7 @@ This is the only list of what is left. The sections below it are kept for their 
 - **"Explain the idea"** box: GCSE, A-level, Further Pure, KS2, KS3, Statistics and Mechanics. The Beyond A-level and KS1 pages do not have it.
 - **Clarity review:** the KS2 and KS3 batches are merged, as are the A-level and Further Pure batches recorded before. Whether any A-level or Further Pure page was never reviewed was not checked.
 - **Owner decisions of 22 Dec:** optional marking, the trigonometry question and memory aid, bar models to scale, numerator and denominator by position, and the "a prime" reading. Figures: KS3 and the KS2 fraction bars are drawn; the other courses' proposed figures were not checked.
+- **GCSE narration** (25 Dec): every GCSE Listen sentence has a recording again, and 32 out-of-date clips are removed. All four recorded courses are complete.
 - **Housekeeping:** unused narration clips removed (#570).
 
 ### Owner decisions, 22 Dec 2026 (clarity review questions)
