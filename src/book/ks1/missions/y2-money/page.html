@@ -1,0 +1,120 @@
+<section class="ks1-step" data-step-label="Hook" data-contents="Pip wants a 30p apple.">
+  <h2>Pip wants an apple</h2>
+  <p class="say">An apple costs 30p.</p>
+  {objects:apple:1}
+  <p class="say">Pip has lots of coins.</p>
+  <p class="say">Which coins can Pip use?</p>
+  <p class="say">Press Next to go on.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first" data-contents="Make amounts with coins.">
+  <h2>Fill the purse</h2>
+  <p class="say">Try to make 30p.</p>
+  <div class="manip" data-manip="coins" data-coins="1p,2p,5p,10p,20p,50p,£1">
+    <p class="manip-fallback">A purse and 7 coins. With scripts on, you can add coins and see the total.</p>
+  </div>
+  <p class="say">Empty the purse. Make it a new way.</p>
+  <p class="say">Play as long as you like. Then press Next.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look" data-contents="100p makes £1.">
+  <h2>Pounds and pence</h2>
+  <p class="say">£1 is the same as 100p.</p>
+  {coins:£1}
+  <p class="say">Two 50p coins make £1.</p>
+  {coins:50p,50p}
+  {coins:£1,20p}
+  <p class="say">We say 1 pound and 20 pence.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you" data-contents="Make 25p in two ways.">
+  <h2>Pip shows you</h2>
+  <p class="say">Pip makes 25p.</p>
+  {coins:20p,5p}
+  <p class="say">Start big. 20, then 25.</p>
+  <p class="say">Pip makes 25p a new way.</p>
+  {coins:10p,10p,5p}
+  <p class="say">10, 20, then 25.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 money questions.">
+  <h2>Try it</h2>
+  <p class="say">Answer each question.</p>
+  <p class="say">Type the number, or tap the answer.</p>
+  <p class="say">Then press Check.</p>
+  <p class="say">Need help? Press Give me a clue.</p>
+  <div class="q" data-answers="37" data-mode="value">
+    {coins:20p,10p,5p,2p}
+    <p class="qtext">How many pence is this all together?</p>
+    <ol class="ladder"><li>Start with the biggest coin.</li><li>Count 20, 30, then go on.</li></ol>
+    <ul class="wrong"><li data-if="4">That is how many coins. Count the pence.</li><li data-if="35">Now add the 2p.</li></ul>
+    <div class="solution"><p>20, 30, 35, 37. It is 37p.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which coins make 60p?</p>
+    <ul class="options">
+      <li data-correct>50p and 10p</li>
+      <li data-why="50p and 5p make 55p.">50p and 5p</li>
+      <li data-why="20p and 10p and 10p make 40p.">20p, 10p and 10p</li>
+    </ul>
+    <ol class="ladder"><li>Add the coins in each one.</li><li>Find the one that makes 60.</li></ol>
+    <div class="solution"><p>50 and 10 make 60.</p></div>
+  </div>
+  <div class="q" data-answers="100" data-mode="value">
+    <p class="qtext">How many pence make £1?</p>
+    <ol class="ladder"><li>Think of two 50p coins.</li><li>Add 50 and 50.</li></ol>
+    <ul class="wrong"><li data-if="10">That is 10p. £1 is more.</li><li data-if="1">That is 1 penny. £1 is more.</li></ul>
+    <div class="solution"><p>100p makes £1.</p></div>
+  </div>
+  <div class="q" data-answers="4" data-mode="value">
+    <p class="qtext">How many 5p coins make 20p?</p>
+    <ol class="ladder"><li>Count in 5s.</li><li>Stop at 20.</li></ol>
+    <ul class="wrong"><li data-if="5">That is what 1 coin is worth.</li><li data-if="15">That takes away. Count in 5s.</li><li data-if="20">Count the coins, not the pence.</li></ul>
+    <div class="solution"><p>5, 10, 15, 20. That is 4 coins.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which is the most money?</p>
+    <ul class="options">
+      <li data-correct>£1</li>
+      <li data-why="£1 is 100p. That is more than 90p.">90p</li>
+      <li data-why="50p and 20p make 70p.">50p and 20p</li>
+    </ul>
+    <ol class="ladder"><li>Think of £1 as pence.</li><li>Find the biggest amount.</li></ol>
+    <div class="solution"><p>£1 is 100p. That is the most.</p></div>
+  </div>
+  <div class="q" data-answers="2" data-mode="value">
+    <p class="qtext">What is the fewest coins that make 70p?</p>
+    <ol class="ladder"><li>Use the biggest coin you can.</li><li>Then make the rest.</li></ol>
+    <ul class="wrong"><li data-if="7">Seven 10p coins work. Can you use fewer?</li><li data-if="3">Good try. Can one coin be 50p?</li></ul>
+    <div class="solution"><p>50p and 20p. That is 2 coins.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which is another way to make 50p?</p>
+    <ul class="options">
+      <li data-correct>20p, 20p and 10p</li>
+      <li data-why="20p and 20p make 40p.">20p and 20p</li>
+      <li data-why="Three 10p coins make 30p.">10p, 10p and 10p</li>
+    </ul>
+    <ol class="ladder"><li>Add the coins in each one.</li><li>Find the one that makes 50.</li></ol>
+    <div class="solution"><p>20, 40, 50. It is 50p.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Does more coins mean more money?">
+  <h2>What do you think?</h2>
+  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Then press Check.</p>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Is it true? More coins means more money.</p>
+    <ul class="ks1-examples"><li data-fits="true">Three 10p coins, or one 10p</li><li data-fits="true">Two £1 coins, or one £1</li><li data-fits="false">Three 1p coins, or one 50p</li></ul>
+    <ul class="wrong"><li data-if="yes">Look at the 1p coins.</li><li data-if="no">Look at the 10p coins.</li></ul>
+    <ol class="ladder"><li>Count the pence, not the coins.</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution"><p>It depends on what each coin is worth.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You make amounts with coins.">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You can make amounts with coins.</p>
+</section>
