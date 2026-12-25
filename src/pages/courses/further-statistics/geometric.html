@@ -948,6 +948,28 @@
   </div>
 </section>
 
+<section class="explain-idea" id="explain-the-idea" data-explain="geometric">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why a geometric probability is a run of failures and then one success, and why the most likely wait is 1 trial even when the average wait is long. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Each time you play a game, you win a rare badge with probability 0.02, independently. {m:X} is the number of plays up to and including the first badge, so {m:X sim "Geo"(0.02)}. For {m:X=3} you need no badge, no badge, then a badge: {m:0.98*0.98*0.02=0.0192} to 4 decimal places.</p>
+      <p>Each extra failure multiplies the probability by 0.98, so every value is less likely than the one before, and 1 is the most likely. But long waits can happen, and they pull the average up. In the long run one play in 50 wins a badge, so the mean wait is {m:E(X)=frac(1, 0.02)=50} plays.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says the {term:trial|trials} are independent, with the same probability of success every time <a class="explain-back" href="#s-1-waiting-for-the-first-success">Look again: Waiting for the first success</a></li>
+        <li>says that {m:X=x} means {m:x-1} failures and then a success, so the probabilities multiply <a class="explain-back" href="#s-2-the-formula">Look again: The formula</a></li>
+        <li>says each probability is {m:1-p} times the one before, so the most likely value is 1 <a class="explain-back" href="#s-2-the-formula">Look again: The formula</a></li>
+        <li>says why the mean is {m:frac(1, p)}: in the long run a fraction {m:p} of the trials are successes, so successes are {m:frac(1, p)} trials apart on average <a class="explain-back" href="#s-4-mean-and-variance">Look again: Mean and variance</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

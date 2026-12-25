@@ -951,6 +951,28 @@
   </div>
 </section>
 
+<section class="explain-idea" id="explain-the-idea" data-explain="exponential-distribution">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why the chance of waiting longer than a time {m:x} is {m:e^(-lambda x)}, and what it means to say that the wait has no memory. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>A detector clicks at random, independently, at a constant average rate of 1.7 a second. The wait is longer than 2 seconds exactly when there are no clicks in that time. The rate is per second and the time is in seconds, so the number of clicks is Poisson with mean {m:1.7*2=3.4}, so the chance of none is {m:e^(-3.4)=0.0334}. For any time {m:x}, the mean count is {m:lambda x} and the chance of none is {m:e^(-lambda x)}.</p>
+      <p>Now suppose 3 seconds pass with no click. The chance of at least 2 seconds more is {m:frac(e^(-1.7*5), e^(-1.7*3))=e^(-3.4)}, the same as before. That is {term:lack-of-memory|lack of memory}: the clicks are independent, so a click is never overdue.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>gives the conditions: events at random, independent, at a constant average rate <a class="explain-back" href="#s-1-waiting-for-the-next-event">Look again: Waiting for the next event</a></li>
+        <li>says that waiting longer than {m:x} means no events in the time {m:x}, a Poisson count of 0 <a class="explain-back" href="#s-5-from-poisson-counts-to-exponential-wai">Look again: From Poisson counts to exponential waits</a></li>
+        <li>matches the unit of the wait to the unit of the rate <a class="explain-back" href="#s-5-from-poisson-counts-to-exponential-wai">Look again: From Poisson counts to exponential waits</a></li>
+        <li>says that the time already waited does not change the chance of a further wait <a class="explain-back" href="#s-6-no-memory">Look again: No memory</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
