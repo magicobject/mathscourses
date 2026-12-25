@@ -813,7 +813,7 @@ const STATED: Record<string, Stated> = {
   'series-geometric-settle': { terms: withN(runningSums(8, 0.5, 8)), labelled: [1, 2, 3], hline: 16, key: 'Sn for 8 + 4 + 2 + ...', words: 'Eight', yLetter: 'Sn' },
   'series-geometric-jump': { terms: withN(runningSums(12, -0.5, 8)), labelled: [1, 2, 3, 4], hline: 8, key: 'Sn for 12 - 6 + 3 - ...', words: 'Eight', yLetter: 'Sn' },
   'series-geometric-target': { terms: withN(terms(3, 2, 7)), labelled: [5, 6, 7], hline: 150, key: 'un = 3 \u00d7 2n-1', words: 'Seven', yLetter: 'un' },
-  'series-geometric-machine': { terms: withN(terms(7500, 0.75, 4)), labelled: [1, 2, 3], hline: 5000, key: 'V = 10000 \u00d7 0.75n', words: 'Four', yLetter: 'V' },
+  'series-geometric-machine': { terms: withN(terms(7500, 0.75, 4)), labelled: [1, 2, 3, 4], hline: 5000, key: 'V = 10000 \u00d7 0.75n', words: 'Four', yLetter: 'V' },
   'series-geometric-q-terms': { terms: withN(terms(16, 0.5, 4)), labelled: [1, 2, 3, 4], words: 'Four', yLetter: 'un' },
   'series-geometric-q-sums': { terms: withN(runningSums(10, 0.5, 4)), labelled: [1, 2, 3, 4], words: 'Four', yLetter: 'Sn' },
 };

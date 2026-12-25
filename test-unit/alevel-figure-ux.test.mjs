@@ -12,6 +12,7 @@ import { FIGURES as BINOMIAL, LINES as BINOMIAL_LINES } from '../src/book/alevel
 import { FIGURES as ITERATION, GEOM as ITERATION_GEOM, ARROWS } from '../src/book/alevel/figures/iteration.mjs';
 import { FIGURES as VECTORS } from '../src/book/alevel/figures/vectors-3d.mjs';
 import { FIGURES as FUNCTIONS } from '../src/book/alevel/figures/functions.mjs';
+import { FIGURES as SERIES } from '../src/book/alevel/figures/series-geometric.mjs';
 
 const CSS = readFileSync(new URL('../public/css/book-alevel.css', import.meta.url), 'utf8');
 const PAPER = '#f8f5ee'; // the page colour behind every figure
@@ -219,4 +220,68 @@ test('chain: each caption is centred directly under the value it names', () => {
   const values = ['input', 'mid', 'out'].map((name) => centreOf(new RegExp(`data-at="${name}" x="([\\d.-]+)"[^>]*text-anchor="middle"`)));
   const captions = [...svg.matchAll(/data-role="caption" x="([\d.-]+)" y="[\d.-]+" text-anchor="middle"/g)].map(([, x]) => Number(x));
   assert.deepEqual(captions, values);
+});
+
+// ---- 11: the small findings left over from the design review ----
+const labelTagFor = (svg, name) => new RegExp(`<text[^>]*data-for="${name}" x="([\\d.-]+)" y="([\\d.-]+)" text-anchor="(\\w+)">([\\s\\S]*?)</text>`).exec(svg);
+const plainText = (markup) => markup.replace(/<[^>]+>/g, '').replace(/\u200b/g, '');
+
+test('sec-gradient: the label of the marked point stays clear of both asymptotes', () => {
+  const svg = RULES['differentiation-rules-sec-gradient']();
+  const [, x, , anchor, content] = labelTagFor(svg, 'q');
+  const width = plainText(content).length * 13;
+  const left = anchor === 'start' ? +x : anchor === 'end' ? +x - width : +x - width / 2;
+  for (const asymptote of rulesLines(svg).filter((line) => line.className === 'guide')) {
+    assert.ok(asymptote.x1 < left || asymptote.x1 > left + width, `the label (${left} to ${left + width}) is crossed at ${asymptote.x1}`);
+  }
+});
+
+test('sec-gradient: each asymptote is named on its outer side, so the curve does not come between a name and its line', () => {
+  const svg = RULES['differentiation-rules-sec-gradient']();
+  const [left, right] = rulesLines(svg).filter((line) => line.className === 'guide').map((line) => line.x1).sort((a, b) => a - b);
+  assert.ok(Number(labelTagFor(svg, 'asymR')[1]) > right, 'x = pi/2 is to the right of its line');
+  assert.ok(Number(labelTagFor(svg, 'asymL')[1]) < left, 'x = -pi/2 is to the left of its line');
+});
+
+test('product-gradient: the flat tangent is drawn clearly below the x-axis, not on it', () => {
+  const svg = RULES['differentiation-rules-product-gradient']();
+  const axis = rulesLines(svg).find((line) => line.className === 'axis' && line.y1 === line.y2);
+  const tangent = rulesLines(svg).find((line) => line.className === 'tangent');
+  assert.ok(tangent.y1 - axis.y1 >= 20, `only ${(tangent.y1 - axis.y1).toFixed(1)} units apart`);
+});
+
+test('rates-area and product-gradient: a superscript starts clear of its letter, so its halo does not cut it', () => {
+  for (const id of ['differentiation-rules-rates-area', 'differentiation-rules-product-gradient']) {
+    const superscripts = [...RULES[id]().matchAll(/<tspan[^>]*dy="-0\.5em"[^>]*>/g)].map(([tag]) => Number(attribute(tag, 'dx') ?? 0));
+    assert.ok(superscripts.length >= 1 && superscripts.every((dx) => dx >= 4), `${id}: ${superscripts}`);
+  }
+});
+
+test('strips-line: the x-axis has a numbered tick at each strip edge', () => {
+  const svg = AREA[stripFigureId('strips-line')]();
+  assert.equal((svg.match(/<line class="tick"/g) ?? []).length, 4);
+  const texts = textsOf(svg).map(({ text }) => text);
+  for (const edge of ['0.5', '1', '1.5', '2']) assert.ok(texts.includes(edge), `${edge} is written under the axis`);
+});
+
+test('series-geometric machine: the n-axis is numbered 1 to 4 and all four dots are named', () => {
+  const svg = SERIES['series-geometric-machine']();
+  assert.equal((svg.match(/<line class="tick"/g) ?? []).length, 4);
+  const texts = textsOf(svg).map(({ text }) => text);
+  for (const wanted of ['1', '2', '3', '4', '(4, 3164.0625)']) assert.ok(texts.includes(wanted), `"${wanted}" is written`);
+});
+
+test('the cuboid of the lesson shows its edge lengths, and the question cuboid is not drawn like a cube', () => {
+  const svg = VECTORS['vectors-3d-cuboid']();
+  const lengthOn = (edgeName) => plainText(labelTagFor(svg, edgeName)?.[4] ?? '');
+  assert.deepEqual(['DE', 'AB', 'BF'].map(lengthOn), ['4', '3', '2']);
+  const question = VECTORS['vectors-3d-q-cuboid']();
+  const widthAndHeight = ['A', 'D'].map((name) => new RegExp(`data-name="${name}" cx="([\\d.]+)" cy="([\\d.]+)"`).exec(question).slice(1).map(Number));
+  const origin = /data-name="O" cx="([\d.]+)" cy="([\d.]+)"/.exec(question).slice(1).map(Number);
+  assert.ok(widthAndHeight[0][0] - origin[0] >= 1.5 * (origin[1] - widthAndHeight[1][1]), 'much wider than it is tall');
+});
+
+test('pyramid: the worked example uses the vector c that the figure labels', () => {
+  const page = readFileSync(new URL('../src/pages/courses/a-level/vectors-3d.html', import.meta.url), 'utf8');
+  assert.ok(page.includes('{m:vec(VB)=a+c-v=col(2, 2, -5)}'));
 });

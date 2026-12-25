@@ -155,17 +155,24 @@ function place(p, id) {
     const step = Math.max(1, Math.floor(l.pts.length / 40));
     const anchors = l.pts.filter((_, i) => i % step === 0);
     const want = l.prefer ? { x: p.X(l.prefer[0]), y: p.Y(l.prefer[1]) } : null;
-    const cands = [];
-    const dys = [-10, -14, -20, -28, -38, -50, -64, 0, 6, 12, 20, 28, 38, 50, 66, 84];
-    for (const a of anchors) {
-      const away = want ? Math.hypot(a.x - want.x, a.y - want.y) * 0.6 : 0;
-      for (const [anchor, dxs] of [['start', [10, 16, 24, 34, 46, 60]], ['end', [-10, -16, -24, -34, -46, -60]], ['middle', [-60, -48, -36, -24, -12, 0, 12, 24, 36, 48, 60]]]) {
-        for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: a.x + dx, y: a.y + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 + away });
+    // the spots round the thing, cheapest first, as boxes
+    const spots = (dys, middleDxs) => {
+      const cands = [];
+      for (const a of anchors) {
+        const away = want ? Math.hypot(a.x - want.x, a.y - want.y) * 0.6 : 0;
+        for (const [anchor, dxs] of [['start', [10, 16, 24, 34, 46, 60]], ['end', [-10, -16, -24, -34, -46, -60]], ['middle', middleDxs]]) {
+          for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: a.x + dx, y: a.y + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 + away });
+        }
       }
-    }
-    cands.sort((u, v) => u.cost - v.cost);
-    const boxes = cands.map((c) => ({ ...c, b: boxOf(width, c.x, c.y, c.anchor) }));
-    const best = boxes.find((c) => clear(c.b, l)) ?? boxes.find((c) => clear(c.b, l, true));
+      cands.sort((u, v) => u.cost - v.cost);
+      return cands.map((c) => ({ ...c, b: boxOf(width, c.x, c.y, c.anchor) }));
+    };
+    const boxes = spots([-10, -14, -20, -28, -38, -50, -64, 0, 6, 12, 20, 28, 38, 50, 66, 84], [-60, -48, -36, -24, -12, 0, 12, 24, 36, 48, 60]);
+    // a point's label never crosses an asymptote: when the usual spots are all taken it is searched for on a finer grid. Only a
+    // label for a line may fall back to crossing one
+    const everyOther = (from, to) => Array.from({ length: (to - from) / 2 + 1 }, (_, i) => from + 2 * i);
+    const best = boxes.find((c) => clear(c.b, l))
+      ?? (l.kind === 'point' ? spots(everyOther(-90, 90), everyOther(-60, 60)).find((c) => clear(c.b, l)) : boxes.find((c) => clear(c.b, l, true)));
     if (!best) throw new Error(`${id}: no place for the label of "${l.name}"`);
     placed.push(best.b);
     out.push(`<text style="${HALO}" class="svg-t${l.tone}" data-for="${l.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${label(l.text)}</text>`);
@@ -182,9 +189,11 @@ const start = (id, opts) => {
   PENDING[id].curves = {};
   return p;
 };
+/** A superscript starts a little to the right of its letter: its halo is painted over the letter and would cut it. */
+const spaceSuperscripts = (svg) => svg.replaceAll('<tspan dy="-0.5em"', '<tspan dx="4" dy="-0.5em"');
 const finish = (p, meta) => {
   place(p, meta.id);
-  return p.svg(meta);
+  return spaceSuperscripts(p.svg(meta));
 };
 
 
@@ -246,11 +255,11 @@ export const FIGURES = {
     const id = `${P}product-gradient`;
     const fn = (x) => x * Math.exp(x);
     const dfn = (x) => (1 + x) * Math.exp(x);
-    const p = start(id, { xmin: -4.6, xmax: 1.7, ymin: -1.2, ymax: 8.5, height: 480 });
+    const p = start(id, { xmin: -4.6, xmax: 1.7, ymin: -1.2, ymax: 4.4, height: 480 });
     curve(p, id, 'xex', fn);
     tangentAt(p, id, 'flat', fn, dfn, -1, 1.1, { text: 'gradient 0', prefer: [-1.9, -0.6] });
     dot(p, id, 'low', -1, -1 / E, '(-1, -1/e)');
-    tag(p, id, 'eq', 'xex', 1.2, fn(1.2), 'y = x e^x');
+    tag(p, id, 'eq', 'xex', 0.9, fn(0.9), 'y = x e^x');
     return finish(p, {
       id,
       title: 'The curve y = x e to the x, with its lowest point at (minus 1, minus 1 over e)',
@@ -280,11 +289,11 @@ export const FIGURES = {
     const id = `${P}sec-gradient`;
     const fn = (x) => 1 / Math.cos(x);
     const dfn = (x) => Math.sin(x) / Math.cos(x) ** 2;
-    const p = start(id, { xmin: -2.2, xmax: 2.2, ymin: -0.7, ymax: 4.6, height: 480 });
+    const p = start(id, { xmin: -2.2, xmax: 2.2, ymin: -0.7, ymax: 4.6, height: 560 });
     curve(p, id, 'sec', fn, { from: -1.55, to: 1.55 });
     seg(p, id, 'asymR', Math.PI / 2, -0.7, Math.PI / 2, 4.6, { cls: 'guide', text: `x = ${PIC}/2`, prefer: [Math.PI / 2, 3.6] });
     seg(p, id, 'asymL', -Math.PI / 2, -0.7, -Math.PI / 2, 4.6, { cls: 'guide', text: `x = ${MINUS}${PIC}/2`, prefer: [-Math.PI / 2, 3.6] });
-    tangentAt(p, id, 't1', fn, dfn, Math.PI / 4, 0.5, { text: `gradient ${ROOT}2`, prefer: [1.2, 1.4] });
+    tangentAt(p, id, 't1', fn, dfn, Math.PI / 4, 0.25, { text: `gradient ${ROOT}2`, prefer: [1.2, 1.4] });
     dot(p, id, 'q', Math.PI / 4, Math.SQRT2, `(${PIC}/4, ${ROOT}2)`);
     tag(p, id, 'eq', 'sec', 0, 1, 'y = sec(x)');
     return finish(p, {
