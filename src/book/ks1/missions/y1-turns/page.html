@@ -9,7 +9,7 @@
 <section class="ks1-step" data-step-label="Play first" data-contents="Turn an arrow by quarters.">
   <h2>Turn the arrow</h2>
   <p class="say">Press Quarter turn right.</p>
-  <p class="say">Press it 4 times. What happens?</p>
+  <p class="say">Keep going. When does it point up?</p>
   <div class="manip" data-manip="turn" data-start="up">
     <p class="manip-fallback">An arrow pointing up. With scripts on, you can turn it.</p>
   </div>
@@ -63,38 +63,43 @@
     <div class="solution"><p>From right it goes down.</p></div>
   </div>
   <div class="q" data-type="mc">
-    {arrow:down}
-    <p class="qtext">The arrow points down. Whole turn. Now?</p>
+    {arrow:left}
+    <p class="qtext">The arrow points left. Whole turn. Now?</p>
     <ul class="options">
-      <li data-correct>Down</li>
-      <li data-why="That is a half turn.">Up</li>
-      <li data-why="That is a quarter turn right.">Left</li>
+      <li data-correct>Left</li>
+      <li data-why="That is a half turn.">Right</li>
+      <li data-why="That is a quarter turn right.">Up</li>
     </ul>
     <ol class="ladder"><li>A whole turn goes all round.</li><li>Where do you end up?</li></ol>
     <div class="solution"><p>A whole turn ends where it began.</p></div>
   </div>
   <div class="q" data-type="mc">
-    {arrow:left}
-    <p class="qtext">The arrow points left. Quarter turn left. Now?</p>
+    {arrow:right}
+    <p class="qtext">The arrow points right. Quarter turn left. Now?</p>
     <ul class="options">
-      <li data-correct>Down</li>
-      <li data-why="That is a quarter turn right.">Up</li>
-      <li data-why="That is a half turn.">Right</li>
+      <li data-correct>Up</li>
+      <li data-why="That is a quarter turn right.">Down</li>
+      <li data-why="That is a half turn.">Left</li>
     </ul>
     <ol class="ladder"><li>Turn the other way.</li><li>Go back like a backwards clock.</li></ol>
-    <div class="solution"><p>From left, turning left, is down.</p></div>
+    <div class="solution"><p>From right, turning left, is up.</p></div>
   </div>
   <div class="q" data-answers="4" data-mode="value">
     <p class="qtext">How many quarter turns make a whole turn?</p>
     <ol class="ladder"><li>Turn and count.</li><li>Stop when you are back.</li></ol>
-    <ul class="wrong"><li data-if="2">That is a half turn.</li><li data-if="1">That is one short way.</li></ul>
+    <ul class="wrong"><li data-if="2">That is a half turn.</li><li data-if="1">That is 1 quarter turn.</li></ul>
     <div class="solution"><p>4 quarter turns make a whole turn.</p></div>
   </div>
-  <div class="q" data-answers="2" data-mode="value">
-    <p class="qtext">How many quarter turns make a half turn?</p>
-    <ol class="ladder"><li>Half a whole turn.</li><li>Half of 4 quarter turns.</li></ol>
-    <ul class="wrong"><li data-if="4">That is a whole turn.</li><li data-if="1">That is one quarter turn.</li></ul>
-    <div class="solution"><p>2 quarter turns make a half turn.</p></div>
+  <div class="q" data-type="mc">
+    {arrow:up}
+    <p class="qtext">The arrow points up. 3 quarter turns right. Now?</p>
+    <ul class="options">
+      <li data-correct>Left</li>
+      <li data-why="That is 1 quarter turn.">Right</li>
+      <li data-why="That is 2 quarter turns.">Down</li>
+    </ul>
+    <ol class="ladder"><li>Turn 1, 2, 3.</li><li>Stop after 3.</li></ol>
+    <div class="solution"><p>Up, right, down, then left.</p></div>
   </div>
 </section>
 

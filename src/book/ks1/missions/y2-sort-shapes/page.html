@@ -9,15 +9,15 @@
 
 <section class="ks1-step" data-step-label="Play first" data-contents="Sort counters into 2 groups.">
   <h2>Sort them</h2>
-  <p class="say">Put some counters on the left.</p>
-  <p class="say">Put some on the right.</p>
+  <p class="say">Put some counters in Group 1.</p>
+  <p class="say">Put some in Group 2.</p>
   <div class="manip" data-manip="counters" data-total="10" data-groups="2">
     <p class="manip-fallback">A tray of 10 counters and 2 boxes. With scripts on, you can add counters.</p>
   </div>
   <p class="say">Play as long as you like. Then press Next.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Look" data-contents="Sort by corners, faces or shape.">
+<section class="ks1-step" data-step-label="Look" data-contents="Sort by sides, corners or rolling.">
   <h2>Ways to sort</h2>
   <p class="say">We can sort by the sides.</p>
   <p class="say">We can sort by the corners.</p>
@@ -39,16 +39,16 @@
   <p class="say">Type the number, or tap the answer.</p>
   <p class="say">Then press Check.</p>
   <p class="say">Need help? Press Give me a clue.</p>
-  <div class="q" data-type="mc">
-    {shapes:circle,square,triangle,hexagon}
-    <p class="qtext">Which one does not belong?</p>
+  <div class="q" data-type="mc" data-fixed-order>
+    {shapes:hexagon,triangle,circle}
+    <p class="qtext">Pip sorts by straight sides. Which one does not belong?</p>
     <ul class="options">
-      <li data-correct>A</li>
+      <li data-why="That shape has straight sides.">A</li>
       <li data-why="That shape has straight sides.">B</li>
-      <li data-why="That shape has straight sides.">C</li>
+      <li data-correct>C</li>
     </ul>
-    <ol class="ladder"><li>Look for corners.</li><li>Which one has none?</li></ol>
-    <div class="solution"><p>A has no corners. The rest do.</p></div>
+    <ol class="ladder"><li>Look at each side.</li><li>Which one has a curved side?</li></ol>
+    <div class="solution"><p>C has a curved side.</p></div>
   </div>
   <div class="q" data-answers="2" data-mode="value">
     {shapes:square,triangle,rectangle,circle}
@@ -70,7 +70,7 @@
   </div>
   <div class="q" data-answers="2" data-mode="value">
     {solids:cube,sphere,cuboid}
-    <p class="qtext">How many of these shapes are solid and can stack?</p>
+    <p class="qtext">How many of these can stack?</p>
     <ol class="ladder"><li>Stacking needs flat faces.</li><li>A ball cannot stack.</li></ol>
     <ul class="wrong"><li data-if="3">A ball will roll off.</li><li data-if="1">A cube and a box both stack.</li></ul>
     <div class="solution"><p>The cube and cuboid can stack.</p></div>
@@ -82,7 +82,7 @@
       <li data-why="A sphere is round.">A sphere</li>
       <li data-why="A cone has a point.">A cone</li>
     </ul>
-    <ol class="ladder"><li>Picture a shoe box.</li><li>Is it long like a box?</li></ol>
+    <ol class="ladder"><li>Picture a shoe box.</li><li>Count its flat faces.</li></ol>
     <div class="solution"><p>A shoe box is a cuboid.</p></div>
   </div>
   <div class="q" data-answers="3" data-mode="value">
@@ -99,7 +99,7 @@
   <p class="say">Then press Check.</p>
   <div class="ks1-q" data-ks1-answer="claim" data-verdict="no">
     <p class="qtext">Is it true? You can only sort shapes one way.</p>
-    <ul class="ks1-examples"><li data-fits="false">By corners or by rolling</li><li data-fits="true">One rule every time</li></ul>
+    <ul class="ks1-examples"><li data-fits="false">Pip sorts by corners, then by sides</li><li data-fits="true">Pip sorts by corners</li></ul>
     <ul class="wrong"><li data-if="yes">Try sorting by rolling.</li><li data-if="depends">You can always pick a new rule.</li></ul>
     <ol class="ladder"><li>Think of 2 different rules.</li><li>Tell the duck why you think so.</li></ol>
     <div class="solution"><p>No. You can pick many rules.</p></div>

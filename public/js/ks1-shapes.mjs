@@ -73,8 +73,8 @@ export function mirrorLine(name, direction) {
   if (!Object.hasOwn(FLAT, name)) throw new Error(`mirror: unknown shape "${name}"`);
   if (!['down', 'across', 'slant'].includes(direction)) throw new Error(`mirror: line must be down, across or slant, got "${direction}"`);
   const [x1, y1, x2, y2] = direction === 'down' ? [55, 4, 55, 106] : direction === 'across' ? [4, 55, 106, 55] : [8, 8, 102, 102];
-  const way = direction === 'down' ? 'straight down' : direction === 'across' ? 'straight across' : 'from corner to corner';
-  return { body: `${flatShape(name, 55, 55)}<line class="ks1-mirror" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`, width: 110, height: 110, desc: `A shape with ${FLAT[name].words}. A dashed line goes ${way} through it.` };
+  const way = direction === 'down' ? 'straight down' : direction === 'across' ? 'straight across' : 'on a slant';
+  return { body: `${flatShape(name, 55, 55)}<line class="ks1-mirror" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`, width: 110, height: 110, desc: `A shape with ${FLAT[name].words}. A dashed line goes ${way} through the middle of it.` };
 }
 
 const ROWS = ['Top', 'Middle', 'Bottom'];

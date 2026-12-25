@@ -119,7 +119,7 @@ export function seesawSvg(left, right, down, id) {
   return pictureSvg('ks1-seesaw', seesawShapes(left, right, down), id, 'A balance', desc);
 }
 
-export const shapesSvg = (list, id, solid) => { const shapes = shapeRow(list.split(','), { solid }); return pictureSvg('ks1-shapes', shapes, id, shapes.body.includes('<text') ? 'Shapes' : 'A shape', shapes.desc); };
+export const shapesSvg = (list, id, solid) => { const shapes = shapeRow(list.split(','), { solid }); return pictureSvg(shapes.body.includes('<text') ? 'ks1-shapes' : 'ks1-arrow-picture', shapes, id, shapes.body.includes('<text') ? 'Shapes' : 'A shape', shapes.desc); };
 export const mirrorSvg = (name, direction, id) => { const drawn = mirrorLine(name, direction); return pictureSvg('ks1-arrow-picture', drawn, id, 'A shape and a line', drawn.desc); };
 export const arrowSvg = (direction, id) => { const drawn = arrowShapes(direction); return pictureSvg('ks1-arrow-picture', drawn, id, 'An arrow', drawn.desc); };
 export function sceneSvg(list, id) {
