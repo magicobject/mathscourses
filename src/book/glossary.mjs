@@ -864,7 +864,7 @@ export const GLOSSARY = [
   },
   {
     id: 'tangent', term: 'Tangent', strand: 'g', level: 'F',
-    def: 'A straight line that touches a curve at a point, with the same steepness as the curve there. A tangent to a circle touches it at exactly one point and is perpendicular to the radius.',
+    def: 'A straight line that touches a curve at a point, as steep as the curve there. On a circle, it is perpendicular to the radius.',
     example: 'A bike wheel resting on flat ground: the ground is a tangent to the wheel.',
     see: ['radius', 'perpendicular'],
   },
