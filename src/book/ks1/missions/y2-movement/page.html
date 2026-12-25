@@ -1,0 +1,115 @@
+<section class="ks1-step" data-step-label="Hook" data-contents="Which way does the hand turn?">
+  <h2>Pip watches a clock</h2>
+  <p class="say">The long hand goes round.</p>
+  <p class="say">Which way does it go?</p>
+  {clock:3:00}
+  <p class="say">Press Next to go on.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first" data-contents="Turn an arrow and watch.">
+  <h2>Turn the arrow</h2>
+  <p class="say">Press to turn the arrow.</p>
+  <p class="say">Which button goes like a clock?</p>
+  <div class="manip" data-manip="turn" data-start="up">
+    <p class="manip-fallback">An arrow pointing up. With scripts on, you can turn it.</p>
+  </div>
+  <p class="say">Play as long as you like. Then press Next.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look" data-contents="Clockwise, anticlockwise, right angle.">
+  <h2>New words</h2>
+  <p class="say">Clockwise goes like clock hands.</p>
+  <p class="say">Anticlockwise goes the other way.</p>
+  <p class="say">A quarter turn is a right angle.</p>
+  {arrow:up}
+  <p class="say">From up, clockwise comes to right.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you" data-contents="A half turn is 2 right angles.">
+  <h2>Pip shows you</h2>
+  {arrow:up}
+  <p class="say">Pip turns 1 right angle clockwise.</p>
+  {arrow:right}
+  <p class="say">Pip turns 1 more right angle.</p>
+  {arrow:down}
+  <p class="say">That is a half turn.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+  <h2>Try it</h2>
+  <p class="say">Answer each question.</p>
+  <p class="say">Type the number, or tap the answer.</p>
+  <p class="say">Then press Check.</p>
+  <p class="say">Need help? Press Give me a clue.</p>
+  <div class="q" data-type="mc">
+    {arrow:up}
+    <p class="qtext">Arrow up. Quarter turn anticlockwise. Now?</p>
+    <ul class="options">
+      <li data-correct>Left</li>
+      <li data-why="That is clockwise.">Right</li>
+      <li data-why="That is a half turn.">Down</li>
+    </ul>
+    <ol class="ladder"><li>Anticlockwise goes the other way.</li><li>From up, go left.</li></ol>
+    <div class="solution"><p>It points left.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {arrow:down}
+    <p class="qtext">Arrow down. 1 right angle clockwise. Now?</p>
+    <ul class="options">
+      <li data-correct>Left</li>
+      <li data-why="That is anticlockwise.">Right</li>
+      <li data-why="That is a half turn.">Up</li>
+    </ul>
+    <ol class="ladder"><li>Think of 6 on a clock.</li><li>What comes after it?</li></ol>
+    <div class="solution"><p>From down it goes to left.</p></div>
+  </div>
+  <div class="q" data-answers="2" data-mode="value">
+    <p class="qtext">How many right angles make a half turn?</p>
+    <ol class="ladder"><li>A quarter turn is 1.</li><li>Half is 2 quarters.</li></ol>
+    <ul class="wrong"><li data-if="1">That is a quarter turn.</li><li data-if="4">That is a whole turn.</li></ul>
+    <div class="solution"><p>2 right angles make a half turn.</p></div>
+  </div>
+  <div class="q" data-answers="3" data-mode="value">
+    <p class="qtext">How many right angles are in 3 quarter turns?</p>
+    <ol class="ladder"><li>1 quarter turn is 1.</li><li>Count 3 of them.</li></ol>
+    <ul class="wrong"><li data-if="4">That is a whole turn.</li><li data-if="2">That is a half turn.</li></ul>
+    <div class="solution"><p>3 quarter turns are 3 right angles.</p></div>
+  </div>
+  <div class="q" data-answers="1" data-mode="value">
+    {clock:3:15}
+    <p class="qtext">The long hand moves from 12 to 3. Right angles?</p>
+    <ol class="ladder"><li>12 to 3 is a quarter turn.</li><li>A quarter turn is one.</li></ol>
+    <ul class="wrong"><li data-if="3">That is the number, not the turns.</li><li data-if="15">That is minutes. Count right angles.</li></ul>
+    <div class="solution"><p>It is 1 right angle.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {arrow:right}
+    <p class="qtext">Arrow right. Turn 3 quarters clockwise. Now?</p>
+    <ul class="options">
+      <li data-correct>Up</li>
+      <li data-why="That is 1 quarter.">Down</li>
+      <li data-why="That is 2 quarters.">Left</li>
+    </ul>
+    <ol class="ladder"><li>Turn 1, 2, 3.</li><li>Stop after 3.</li></ol>
+    <div class="solution"><p>Right, down, left, up.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Do 2 ways ever end the same?">
+  <h2>What do you think?</h2>
+  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Then press Check.</p>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Is it true? Clockwise and anticlockwise end the same.</p>
+    <ul class="ks1-examples"><li data-fits="true">A half turn each way</li><li data-fits="true">A whole turn each way</li><li data-fits="false">A quarter turn each way</li></ul>
+    <ul class="wrong"><li data-if="yes">Try a quarter turn each way.</li><li data-if="no">Try a half turn each way.</li></ul>
+    <ol class="ladder"><li>Try turns of different sizes.</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution"><p>It depends how far you turn.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can turn both ways.">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You know clockwise and anticlockwise.</p>
+</section>

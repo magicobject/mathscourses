@@ -1,0 +1,112 @@
+<section class="ks1-step" data-step-label="Hook" data-contents="Can a shape fold in half?">
+  <h2>Pip folds paper</h2>
+  <p class="say">Pip folds a paper shape in half.</p>
+  <p class="say">Will the 2 halves match?</p>
+  {mirror:square:down}
+  <p class="say">Press Next to go on.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first" data-contents="Put the counters in 2 halves.">
+  <h2>Make both sides match</h2>
+  <p class="say">Put counters on the left side.</p>
+  <p class="say">Make the right side match.</p>
+  <div class="manip" data-manip="ten-frame" data-start="0">
+    <p class="manip-fallback">A ten frame with 10 empty places. With scripts on, you can add counters.</p>
+  </div>
+  <p class="say">Play as long as you like. Then press Next.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look" data-contents="Sides, corners and a mirror line.">
+  <h2>Words for flat shapes</h2>
+  {shapes:pentagon,hexagon}
+  <p class="say">A pentagon has 5 sides.</p>
+  <p class="say">A hexagon has 6 sides.</p>
+  <p class="say">A line of symmetry cuts a shape.</p>
+  <p class="say">Both halves match, like a mirror.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you" data-contents="Check a line of symmetry.">
+  <h2>Pip shows you</h2>
+  {mirror:triangle:down}
+  <p class="say">Pip looks at both halves.</p>
+  <p class="say">Fold along the line in your head.</p>
+  <p class="say">The halves match.</p>
+  <p class="say">So it is a line of symmetry.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+  <h2>Try it</h2>
+  <p class="say">Answer each question.</p>
+  <p class="say">Type the number, or tap the answer.</p>
+  <p class="say">Then press Check.</p>
+  <p class="say">Need help? Press Give me a clue.</p>
+  <div class="q" data-answers="5" data-mode="value">
+    {shapes:pentagon}
+    <p class="qtext">How many sides does this shape have?</p>
+    <ol class="ladder"><li>Put a finger on one side.</li><li>Count all the way round.</li></ol>
+    <ul class="wrong"><li data-if="4">Count again. Go all the way round.</li><li data-if="6">You counted one side twice.</li></ul>
+    <div class="solution"><p>It has 5 sides.</p></div>
+  </div>
+  <div class="q" data-answers="6" data-mode="value">
+    <p class="qtext">How many corners does a hexagon have?</p>
+    <ol class="ladder"><li>A hexagon has 6 sides.</li><li>Corners and sides match.</li></ol>
+    <ul class="wrong"><li data-if="5">That is a pentagon.</li><li data-if="8">A hexagon has 6, not 8.</li></ul>
+    <div class="solution"><p>A hexagon has 6 corners.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {mirror:rectangle:down}
+    <p class="qtext">Is the dashed line a line of symmetry?</p>
+    <ul class="options">
+      <li data-correct>Yes</li>
+      <li data-why="Fold it. The 2 halves match.">No</li>
+    </ul>
+    <ol class="ladder"><li>Fold along the line.</li><li>Do the halves match?</li></ol>
+    <div class="solution"><p>Yes. Both halves are the same.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {mirror:rectangle:slant}
+    <p class="qtext">Is this dashed line a line of symmetry?</p>
+    <ul class="options">
+      <li data-correct>No</li>
+      <li data-why="Fold it. The corners do not meet.">Yes</li>
+    </ul>
+    <ol class="ladder"><li>Fold along the line.</li><li>Would the corners meet?</li></ol>
+    <div class="solution"><p>No. The halves do not sit on each other.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {mirror:triangle:across}
+    <p class="qtext">Is this a line of symmetry?</p>
+    <ul class="options">
+      <li data-correct>No</li>
+      <li data-why="The top is thin. The bottom is wide.">Yes</li>
+    </ul>
+    <ol class="ladder"><li>Look at the top half.</li><li>Look at the bottom half.</li></ol>
+    <div class="solution"><p>No. Top and bottom are not the same.</p></div>
+  </div>
+  <div class="q" data-answers="7" data-mode="value">
+    {shapes:triangle,square}
+    <p class="qtext">A triangle and a square. How many sides all together?</p>
+    <ol class="ladder"><li>Count the sides of each.</li><li>Add 3 and 4.</li></ol>
+    <ul class="wrong"><li data-if="6">A square has 4 sides, not 3.</li><li data-if="8">A triangle has 3 sides, not 4.</li></ul>
+    <div class="solution"><p>3 and 4 make 7.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Do sides and corners match?">
+  <h2>What do you think?</h2>
+  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Then press Check.</p>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes">
+    <p class="qtext">Is it true? A shape has as many corners as sides.</p>
+    <ul class="ks1-examples"><li data-fits="true">A triangle: 3 sides, 3 corners</li><li data-fits="true">A hexagon: 6 sides, 6 corners</li><li data-fits="false">A circle has no straight sides</li></ul>
+    <ul class="wrong"><li data-if="no">Count a square: sides and corners.</li><li data-if="depends">Try any shape with straight sides.</li></ul>
+    <ol class="ladder"><li>Count a square both ways.</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution"><p>Yes, for shapes with straight sides.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You know sides and symmetry.">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You can count sides and find symmetry.</p>
+</section>

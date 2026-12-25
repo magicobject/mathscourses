@@ -1,0 +1,119 @@
+<section class="ks1-step" data-step-label="Hook" data-contents="Where did the toy go?">
+  <h2>Where is the toy?</h2>
+  <p class="say">Dot hides a toy.</p>
+  <p class="say">Pip looks on top. Pip looks below.</p>
+  <p class="say">Where can it be?</p>
+  <p class="say">Press Next to go on.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first" data-contents="Turn an arrow to point.">
+  <h2>Point the arrow</h2>
+  <p class="say">Press to turn the arrow.</p>
+  <p class="say">Make it point left. Then right.</p>
+  <div class="manip" data-manip="turn" data-start="up">
+    <p class="manip-fallback">An arrow pointing up. With scripts on, you can turn it.</p>
+  </div>
+  <p class="say">Play as long as you like. Then press Next.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look" data-contents="Left, right, above and below.">
+  <h2>Where words</h2>
+  {scene:box=2.2,cat=1.2,hat=3.2,sun=2.1,dog=2.3}
+  <p class="say">The cat is left of the box.</p>
+  <p class="say">The hat is right of the box.</p>
+  <p class="say">The sun is above the box.</p>
+  <p class="say">The dog is below the box.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you" data-contents="Forwards and backwards.">
+  <h2>Pip shows you</h2>
+  <p class="say">Pip walks forwards: 3 steps.</p>
+  <p class="say">Pip walks backwards: 3 steps.</p>
+  <p class="say">Pip is back at the start.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+  <h2>Try it</h2>
+  <p class="say">Answer each question.</p>
+  <p class="say">Type the number, or tap the answer.</p>
+  <p class="say">Then press Check.</p>
+  <p class="say">Need help? Press Give me a clue.</p>
+  <div class="q" data-type="mc">
+    {scene:ball=2.2,cup=2.1,pen=2.3,sock=1.2}
+    <p class="qtext">What is above the ball?</p>
+    <ul class="options">
+      <li data-correct>cup</li>
+      <li data-why="The pen is below the ball.">pen</li>
+      <li data-why="The sock is left of the ball.">sock</li>
+    </ul>
+    <ol class="ladder"><li>Above means higher up.</li><li>Look over the ball.</li></ol>
+    <div class="solution"><p>The cup is above the ball.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {scene:tree=2.2,bird=1.2,frog=3.2,boat=2.3}
+    <p class="qtext">What is left of the tree?</p>
+    <ul class="options">
+      <li data-correct>bird</li>
+      <li data-why="The frog is on the right.">frog</li>
+      <li data-why="The boat is below.">boat</li>
+    </ul>
+    <ol class="ladder"><li>Hold up your left hand.</li><li>Which side is that?</li></ol>
+    <div class="solution"><p>The bird is on the left.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {scene:hen=2.2,pig=2.3,cow=2.1,duck=3.2}
+    <p class="qtext">What is below the hen?</p>
+    <ul class="options">
+      <li data-correct>pig</li>
+      <li data-why="The cow is above the hen.">cow</li>
+      <li data-why="The duck is right of the hen.">duck</li>
+    </ul>
+    <ol class="ladder"><li>Below means lower down.</li><li>Look under the hen.</li></ol>
+    <div class="solution"><p>The pig is below the hen.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {scene:shoe=2.2,hat=1.2,flower=3.2,apple=2.1}
+    <p class="qtext">What is right of the shoe?</p>
+    <ul class="options">
+      <li data-correct>flower</li>
+      <li data-why="The hat is on the left.">hat</li>
+      <li data-why="The apple is above.">apple</li>
+    </ul>
+    <ol class="ladder"><li>Hold up your right hand.</li><li>Look that way.</li></ol>
+    <div class="solution"><p>The flower is on the right.</p></div>
+  </div>
+  <div class="q" data-answers="3" data-mode="value">
+    <p class="qtext">Pip goes forwards 5 steps, back 2. How far on?</p>
+    <ol class="ladder"><li>Back takes steps away.</li><li>Take 2 from 5.</li></ol>
+    <ul class="wrong"><li data-if="7">That adds them. Back takes away.</li><li data-if="2">That is the way back.</li></ul>
+    <div class="solution"><p>5 take away 2 is 3.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Dot looks at you. Is their left on your left?</p>
+    <ul class="options">
+      <li data-correct>No</li>
+      <li data-why="Facing you, it swaps over.">Yes</li>
+    </ul>
+    <ol class="ladder"><li>Stand face to face.</li><li>Lift your hands and look.</li></ol>
+    <div class="solution"><p>No. Their left is on your right.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Is left always the same side?">
+  <h2>What do you think?</h2>
+  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Then press Check.</p>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Is it true? Your left is the same as my left.</p>
+    <ul class="ks1-examples"><li data-fits="true">We both look the same way</li><li data-fits="true">We sit side by side</li><li data-fits="false">We look at each other</li></ul>
+    <ul class="wrong"><li data-if="yes">Look at each other.</li><li data-if="no">Stand side by side.</li></ul>
+    <ol class="ladder"><li>Think of the way you face.</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution"><p>It depends which way we face.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can say where things are.">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You know left, right, above and below.</p>
+</section>

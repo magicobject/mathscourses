@@ -7,10 +7,13 @@
 // {coins:1p,10p,£1}  coins and notes in rows.  {clock:3:30}  a clock face, five minute steps.
 // {gauge:ruler|jug|thermometer|dial:N}  a measuring picture.  {strips:Pip=10,Dot=6}  strips to compare.
 // {seesaw:apple,leaf,left}  a balance, naming what is on each side and which side is down.
+// {shapes:circle,square}  {solids:cube,cone}  lettered shapes.  {mirror:triangle:down}  a shape and a dashed line.
+// {scene:cat=2.2,box=2.1}  named things, column.row.  {arrow:up}  an arrow.
 // KIND is apple, star, bird or counter. `hide` gives a desc that does not say how many (for "How many?" questions).
 
 import { tenFrameSvg } from './preview/figures.mjs';
 export { tenFrameSvg };
+import { shapeRow, mirrorLine, sceneShapes, arrowShapes } from '../../../public/js/ks1-shapes.mjs';
 import { moneyShapes, clockShapes, handWords, checkTime, gaugeShapes, gaugeWords, stripShapes, seesawShapes } from '../../../public/js/ks1-draw.mjs';
 
 export const OBJECT_KINDS = {
@@ -116,10 +119,23 @@ export function seesawSvg(left, right, down, id) {
   return pictureSvg('ks1-seesaw', seesawShapes(left, right, down), id, 'A balance', desc);
 }
 
+export const shapesSvg = (list, id, solid) => { const shapes = shapeRow(list.split(','), { solid }); return pictureSvg('ks1-shapes', shapes, id, shapes.body.includes('<text') ? 'Shapes' : 'A shape', shapes.desc); };
+export const mirrorSvg = (name, direction, id) => { const drawn = mirrorLine(name, direction); return pictureSvg('ks1-arrow-picture', drawn, id, 'A shape and a line', drawn.desc); };
+export const arrowSvg = (direction, id) => { const drawn = arrowShapes(direction); return pictureSvg('ks1-arrow-picture', drawn, id, 'An arrow', drawn.desc); };
+export function sceneSvg(list, id) {
+  const things = list.split(',').map((entry) => { const found = /^([^=]+)=(\d)\.(\d)$/.exec(entry); if (!found) throw new Error(`scene: write name=column.row, got "${entry}"`); return [found[1], Number(found[2]), Number(found[3])]; });
+  const drawn = sceneShapes(things);
+  return pictureSvg('ks1-scene', drawn, id, 'Where things are', drawn.desc);
+}
+
 /** Replaces the figure tokens in a page's source. `prefix` keeps the ids unique on the page. */
 export function expandFigures(html, prefix) {
   let n = 0;
   return html
+    .replace(/\{(shapes|solids):([a-z,]+)\}/g, (_, kind, list) => { n += 1; return shapesSvg(list, `${prefix}-f${n}`, kind === 'solids'); })
+    .replace(/\{mirror:([a-z]+):([a-z]+)\}/g, (_, name, direction) => { n += 1; return mirrorSvg(name, direction, `${prefix}-f${n}`); })
+    .replace(/\{scene:([^}]+)\}/g, (_, list) => { n += 1; return sceneSvg(list, `${prefix}-f${n}`); })
+    .replace(/\{arrow:([a-z]+)\}/g, (_, direction) => { n += 1; return arrowSvg(direction, `${prefix}-f${n}`); })
     .replace(/\{gauge:([a-z]+):(\d+)\}/g, (_, kind, value) => { n += 1; return gaugeSvg(kind, Number(value), `${prefix}-f${n}`); })
     .replace(/\{strips:([^}]+)\}/g, (_, list) => { n += 1; return stripsSvg(list, `${prefix}-f${n}`); })
     .replace(/\{seesaw:([^,}]+),([^,}]+),([a-z]+)\}/g, (_, left, right, down) => { n += 1; return seesawSvg(left, right, down, `${prefix}-f${n}`); })
