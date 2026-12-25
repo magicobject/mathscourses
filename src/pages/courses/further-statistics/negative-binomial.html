@@ -821,6 +821,28 @@
   </div>
 </section>
 
+<section class="explain-idea" id="explain-the-idea" data-explain="negative-binomial">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain where each part of the formula for {m:P(X=x)} comes from when {m:X sim "NB"(r, p)}, and why the last trial is treated differently from the others. Say how this differs from a binomial count. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>An archer shoots until she has hit the centre 6 times. Each shot hits with probability 0.6, independently. The number of hits is fixed and the shots are counted, so the number of shots is {m:X sim "NB"(6, 0.6)}. A binomial model would fix the number of shots and count the hits.</p>
+      <p>For {m:X=9}, shot 9 must be the 6th hit, because that is what makes her stop. So the first 8 shots hold exactly 5 hits, in {m:nCr(8, 5)=56} orders. Each order has 6 hits and 3 misses, and the shots are independent, so its probability is {m:0.6^6*0.4^3}. Then {m:P(X=9)=56*0.6^6*0.4^3=0.1672}. Choosing from all 9 shots would let the 6th hit come too early.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that the number of successes is fixed and the number of trials is counted, with independent trials and the same {m:p} <a class="explain-back" href="#s-1-waiting-for-the-r-th-success">Look again: Waiting for the r-th success</a></li>
+        <li>says that the last trial must be a success, so the other {m:r-1} successes are chosen from the first {m:x-1} trials <a class="explain-back" href="#s-2-building-the-formula">Look again: Building the formula</a></li>
+        <li>says why every order has the same probability, {m:p^r (1-p)^(x-r)} <a class="explain-back" href="#s-2-building-the-formula">Look again: Building the formula</a></li>
+        <li>says how this differs from a binomial count, where the number of trials is fixed <a class="explain-back" href="#s-4-binomial-geometric-or-negative-binomia">Look again: Binomial, geometric or negative binomial?</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
