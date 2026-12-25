@@ -4,10 +4,12 @@
 // Page tokens (used in a mission's page.html):  {ten-frame:N}  {objects:KIND:N}  {objects:KIND:N:hide}
 // {parts:SHAPE:N:K}  {parts:SHAPE:N:K:unequal}  a circle, square or rectangle cut into N parts with K shaded (fractions).
 // {objects:KIND:N:groups:G}  N shared into G equal rows.
+// {coins:1p,10p,£1}  coins and notes in rows.  {clock:3:30}  a clock face, five minute steps.
 // KIND is apple, star, bird or counter. `hide` gives a desc that does not say how many (for "How many?" questions).
 
 import { tenFrameSvg } from './preview/figures.mjs';
 export { tenFrameSvg };
+import { moneyShapes, clockShapes, handWords, checkTime } from '../../../public/js/ks1-draw.mjs';
 
 export const OBJECT_KINDS = {
   apple: { one: 'apple', many: 'apples' },
@@ -80,10 +82,27 @@ export function partsSvg(shapeName, parts, shaded, id, { unequal = false } = {})
     + `<title id="${id}-title">A ${shapeName} in ${parts} parts</title><desc id="${id}-desc">${sizes}. ${shadedWords}.</desc>${shapes.join('')}</svg>`;
 }
 
+/** Coins and notes. Each has its value written on it, so the description may list them. */
+export function coinsSvg(names, id) {
+  if (!names.length || names.length > 12) throw new Error(`coins: 1 to 12 coins or notes, got ${names.length}`);
+  const { body, width, height } = moneyShapes(names);
+  return `<svg class="ks1-figure ks1-money" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-title ${id}-desc">`
+    + `<title id="${id}-title">Money</title><desc id="${id}-desc">${names.join(', ')}.</desc>${body}</svg>`;
+}
+
+/** A clock face. The description says where the hands point and never the time. */
+export function clockSvg(hour, minute, id) {
+  checkTime(hour, minute);
+  return `<svg class="ks1-figure ks1-clock" viewBox="0 0 200 200" role="img" aria-labelledby="${id}-title ${id}-desc">`
+    + `<title id="${id}-title">A clock</title><desc id="${id}-desc">${handWords(hour, minute)}</desc>${clockShapes(hour, minute)}</svg>`;
+}
+
 /** Replaces the figure tokens in a page's source. `prefix` keeps the ids unique on the page. */
 export function expandFigures(html, prefix) {
   let n = 0;
   return html
+    .replace(/\{coins:([^}]+)\}/g, (_, names) => { n += 1; return coinsSvg(names.split(','), `${prefix}-f${n}`); })
+    .replace(/\{clock:(\d+):(\d\d)\}/g, (_, hour, minute) => { n += 1; return clockSvg(Number(hour), Number(minute), `${prefix}-f${n}`); })
     .replace(/\{ten-frame:(\d+)\}/g, (_, count) => { n += 1; return tenFrameSvg(Number(count), `${prefix}-f${n}`); })
     .replace(/\{parts:([a-z]+):(\d+):(\d+)(:unequal)?\}/g, (_, shapeName, parts, shaded, unequal) => { n += 1; return partsSvg(shapeName, Number(parts), Number(shaded), `${prefix}-f${n}`, { unequal: Boolean(unequal) }); })
     .replace(/\{objects:([a-z]+):(\d+)(:hide)?(?::groups:(\d+))?\}/g, (_, kind, count, hide, groups) => { n += 1; return objectsSvg(kind, Number(count), `${prefix}-f${n}`, { hideCount: Boolean(hide), groups: Number(groups ?? 0) }); });

@@ -1,0 +1,55 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { moneyWords, moneyShapes, timeWords, handWords, clockShapes } from '../public/js/ks1-draw.mjs';
+import { coinChoices, added, totalOf, purseWords, MOST_COINS } from '../public/js/ks1-coins.mjs';
+import { startingMinutes, stepChoices, moved, faceOf } from '../public/js/ks1-clock.mjs';
+import { expandFigures } from '../src/book/ks1/figures.mjs';
+
+test('amounts are written as a child writes them', () => {
+  assert.deepEqual([7, 99, 100, 120, 250].map(moneyWords), ['7p', '99p', '£1', '£1 and 20p', '£2 and 50p']);
+});
+
+test('the purse adds coins, totals them and stops when full', () => {
+  assert.deepEqual(coinChoices('1p, 10p,£1,£9,3p'), ['1p', '10p', '£1']);
+  let purse = added(added([], '10p'), '5p');
+  assert.equal(totalOf(purse), 15);
+  assert.equal(purseWords(purse), '2 coins. 15p in the purse.');
+  assert.equal(purseWords([]), 'The purse is empty.');
+  assert.deepEqual(added(purse, '3p'), purse);
+  for (let i = 0; i < 20; i += 1) purse = added(purse, '1p');
+  assert.equal(purse.length, MOST_COINS);
+});
+
+test('money pictures wrap into rows and refuse coins there are not', () => {
+  assert.equal(moneyShapes(['1p']).height, 76);
+  assert.ok(moneyShapes(Array(8).fill('2p')).height > 76);
+  assert.throws(() => moneyShapes(['3p']));
+});
+
+test('times are said as a child says them', () => {
+  assert.deepEqual([[3, 0], [3, 15], [3, 30], [3, 45], [12, 45], [3, 20], [3, 50]].map(([h, m]) => timeWords(h, m)),
+    ['3 o’clock', 'quarter past 3', 'half past 3', 'quarter to 4', 'quarter to 1', '20 minutes past 3', '10 minutes to 4']);
+});
+
+test('the words for the hands never name the time', () => {
+  assert.equal(handWords(3, 0), 'The short hand points at 3. The long hand points at 12.');
+  assert.equal(handWords(3, 30), 'The short hand is half way between 3 and 4. The long hand points at 6.');
+  assert.equal(handWords(12, 45), 'The short hand is nearly at 1. The long hand points at 9.');
+  assert.throws(() => clockShapes(13, 0));
+  assert.throws(() => clockShapes(3, 7));
+});
+
+test('the play clock goes round the twelve hours both ways', () => {
+  assert.equal(startingMinutes('12:00'), 0);
+  assert.equal(startingMinutes('nonsense'), 180);
+  assert.deepEqual(stepChoices('60,7,5'), [60, 5]);
+  assert.deepEqual(faceOf(moved(0, -5)), { hour: 11, minute: 55 });
+  assert.deepEqual(faceOf(moved(715, 5)), { hour: 12, minute: 0 });
+});
+
+test('the page tokens draw pictures with a title and a description', () => {
+  const html = expandFigures('{coins:10p,£1,£5} {clock:7:30}', 'm');
+  assert.match(html, /<desc id="m-f1-desc">10p, £1, £5\.<\/desc>/);
+  assert.match(html, /The short hand is half way between 7 and 8\./);
+  assert.doesNotMatch(html, /\{/);
+});
