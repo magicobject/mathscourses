@@ -75,7 +75,7 @@ test('/courses/ks1/y1-bonds-10.html: the clues end with "Ask a friend", in words
   await expect(question.getByText(/take a photo|Talk it through/)).toHaveCount(0);
 });
 
-test('/courses/ks1/y1-bonds-10.html: feedback is said aloud only after a Listen button has been pressed', async ({ page }) => {
+test('/courses/ks1/y1-bonds-10.html: feedback is said aloud from the start, and not at all with Play off', async ({ page }) => {
   const clips: string[] = [];
   page.on('request', (request) => { if (/\/audio\/book\/[0-9a-f]+\.ogg$/.test(request.url())) clips.push(request.url()); });
   await goToStep(page, 'Try it');
@@ -85,17 +85,25 @@ test('/courses/ks1/y1-bonds-10.html: feedback is said aloud only after a Listen 
     await question.getByLabel('Your answer').fill((await question.getAttribute('data-answers'))!.split(';')[0]);
     await question.getByRole('button', { name: 'Check' }).click();
     await expect(question).toHaveClass(/q-correct/);
+    await expect(question.locator('.q-feedback')).toHaveText(/Here is why\.$/);
   };
-  await answerRight(0);
-  await page.waitForTimeout(500);
-  expect(clips, 'nobody asked for the voice').toEqual([]);
+  await answerRight(0); // no Listen button has been pressed
+  await expect.poll(() => clips.length, 'the praise is said without being asked').toBeGreaterThan(0);
 
-  const listen = page.locator('section.ks1-step:not([hidden]) .ks1-listen');
-  await listen.click(); // asks for the voice
-  await listen.click(); // and stops the step being read
-  const before = clips.length;
+  await page.getByRole('button', { name: 'Play: on' }).click(); // the classroom's quiet switch
+  await expect(page.getByRole('button', { name: 'Play: off' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('status').filter({ hasText: 'Play is off. Press Listen to hear the words.' })).toHaveCount(1);
+  await page.waitForTimeout(300); // anything already asked for has been asked for by now
+  const whenTurnedOff = clips.length;
   await answerRight(1);
-  await expect.poll(() => clips.length).toBeGreaterThan(before);
+  await page.waitForTimeout(500);
+  expect(clips.length, 'a quiet page stays quiet').toBe(whenTurnedOff);
+
+  await page.locator('section.ks1-step:not([hidden]) .ks1-listen').click(); // Listen still reads when it is pressed
+  await expect.poll(() => clips.length).toBeGreaterThan(whenTurnedOff);
+
+  await page.reload(); // the choice is kept on this device
+  await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();
 });
 
 test('/courses/ks1/y1-bonds-10.html: the last step shows a medal and leads on to the next mission', async ({ page }) => {
