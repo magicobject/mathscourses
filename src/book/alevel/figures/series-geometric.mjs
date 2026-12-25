@@ -73,6 +73,16 @@ function guide(p, id, { name, y, text, at }) {
   PENDING[id].lines.push({ name, y, text, at });
 }
 
+/** A short tick across the n-axis at each whole number from 1 to `count`, with the number under it. */
+function numberNAxis(p, id, count) {
+  const axisY = p.Y(0);
+  for (let n = 1; n <= count; n += 1) {
+    p.raw(`<line class="tick" x1="${f2(p.X(n))}" y1="${f2(axisY - 6)}" x2="${f2(p.X(n))}" y2="${f2(axisY + 6)}"/>`);
+    p.note(p.X(n), axisY + 32, String(n), { anchor: 'middle' });
+    PENDING[id].taken.push({ x0: p.X(n) - CHAR / 2, x1: p.X(n) + CHAR / 2, y0: axisY + 6, y1: axisY + 40 });
+  }
+}
+
 /**
  * Place every label. A label is a box (14px a character, 34px tall) that must: stay inside the picture; keep clear of every
  * dot, key line and other label; and sit nearer its own dot (or line) than any other dot. Candidates are tried from the
@@ -253,12 +263,13 @@ export const FIGURES = {
     const id = 'series-geometric-machine';
     const p = sketch(id, { xmin: 0, xmax: 6, ymin: -400, ymax: 8600, height: 700, ylabel: 'V' });
     keyRow(p, id, 0, 'V = 10000 × 0.75^n');
-    dots(id, geometric(7500, 0.75, 4), { label: [1, 2, 3] });
+    dots(id, geometric(7500, 0.75, 4), { label: [1, 2, 3, 4] });
+    numberNAxis(p, id, 4);
     guide(p, id, { name: 'limit', y: 5000, text: 'y = 5000', at: [4.8, 5000] });
     return finish(p, {
       id,
       title: 'The value V of a machine after n years for n = 1 to 4, drawn as four dots that fall, with a dashed line at y = 5000',
-      desc: 'Four separate dots at n = 1 to 4 that fall from left to right. A dashed horizontal line, labelled y = 5000, runs across the picture. The first two dots are above the line and the last two are below it. The marked dots are (1, 7500), (2, 5625) and (3, 4218.75).',
+      desc: 'Four separate dots at n = 1 to 4 that fall from left to right. A dashed horizontal line, labelled y = 5000, runs across the picture. The first two dots are above the line and the last two are below it. The marked dots are (1, 7500), (2, 5625), (3, 4218.75) and (4, 3164.0625). The n-axis is numbered 1 to 4.',
     });
   },
 

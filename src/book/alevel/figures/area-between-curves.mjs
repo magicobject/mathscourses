@@ -120,6 +120,16 @@ function rectY(p, id, { name, left, right, from, to, hatch = true }) {
   polygon(p, [[left, from], [right, from], [right, to], [left, to]], hatch, true);
 }
 
+/** A short tick across the x-axis at each of `values`, with the number under it. */
+function numberXAxis(p, id, values) {
+  const axisY = p.Y(0);
+  for (const x of values) {
+    p.raw(`<line class="tick" x1="${f2(p.X(x))}" y1="${f2(axisY - 6)}" x2="${f2(p.X(x))}" y2="${f2(axisY + 6)}"/>`);
+    p.note(p.X(x), axisY + 32, String(x), { anchor: 'middle' });
+    PENDING[id].taken.push({ x0: p.X(x) - widthOf(String(x)) / 2, x1: p.X(x) + widthOf(String(x)) / 2, y0: axisY + 6, y1: axisY + 40 });
+  }
+}
+
 /** A marked point (a filled dot). With `text`, its label is placed by finish(), at the nearest clear spot. */
 function mark(p, id, { name, x, y, text = '' }) {
   ITEMS[id].push({ name, kind: 'point', x, y, text });
@@ -359,6 +369,7 @@ export const FIGURES = {
     keyRow(p, id, 2, 'hatch-strip', 'the extra in the upper strips');
     strips(p, id, { fn: (x) => x, a: 0, b: 2, n: 4, kind: 'both' });
     draw(p, id, [{ name: 'f', fn: (x) => x, from: 0, to: 2.1 }]);
+    numberXAxis(p, id, [0.5, 1, 1.5, 2]); // the edges of the four strips
     mark(p, id, { name: 'end', x: 2, y: 2, text: '(2, 2)' });
     return finish(p, {
       id,

@@ -360,9 +360,9 @@ export const FIGURES = {
  * It is drawn with O at the front, bottom, left (a goes right, c goes back, d goes up), so the hidden corner is C.
  */
 function cuboid(id, { labelled }) {
-  const lx = labelled ? 4 : 3; // the length of OA
-  const lc = labelled ? 3 : 2; // the length of OC
-  const ld = labelled ? 2 : 3; // the length of OD
+  const lx = 4; // the length of OA
+  const lc = 3; // the length of OC
+  const ld = 2; // the length of OD
   const O = r(0, 0, 0);
   const A = r(0, lx, 0);
   const C = r(-lc, 0, 0);
@@ -372,12 +372,14 @@ function cuboid(id, { labelled }) {
   const F = r(-lc, lx, ld);
   const G = r(-lc, 0, ld);
   const st = scene(id, {});
-  for (const [name, from, to, hidden] of [['AB', A, B], ['AE', A, E], ['BF', B, F], ['DE', D, E], ['EF', E, F], ['FG', F, G], ['GD', G, D], ['CB', C, B, true], ['CG', C, G, true]]) edge(st, { name, from, to, hidden });
+  // the labelled cuboid writes each of its three lengths on an edge parallel to the arrow of that length
+  const lengths = labelled ? { DE: String(lx), AB: String(lc), BF: String(ld) } : {};
+  for (const [name, from, to, hidden] of [['AB', A, B], ['AE', A, E], ['BF', B, F], ['DE', D, E], ['EF', E, F], ['FG', F, G], ['GD', G, D], ['CB', C, B, true], ['CG', C, G, true]]) edge(st, { name, from, to, hidden, text: lengths[name] });
   arrow(st, { name: 'a', from: O, vec: sub3(A, O), text: 'a' });
   arrow(st, { name: 'c', from: O, vec: sub3(C, O), text: 'c', hidden: true });
   arrow(st, { name: 'd', from: O, vec: sub3(D, O), text: 'd' });
   for (const [name, at] of Object.entries({ O, A, B, C, D, E, F, G })) mark(st, { name, at, text: name });
-  const dims = labelled ? 'OA is 4 long, OC is 3 long and OD is 2 long. ' : '';
+  const dims = labelled ? 'OA is 4 long, OC is 3 long and OD is 2 long, and the lengths 4, 3 and 2 are written on the edges DE, AB and BF. ' : '';
   return finish(st, { title: labelled ? 'A cuboid OABCDEFG, 4 by 3 by 2' : 'A cuboid OABCDEFG with the arrows a, c and d', desc: `A cuboid drawn with the corner O at the front, bottom, left. The corners O, A, B and C go round the bottom face, and D, E, F and G are straight above them. ${dims}The arrow a goes from O to A, along the bottom front edge. The arrow c goes from O to C, along the bottom left edge, away from you. The arrow d goes from O to D, straight up. The corner C is hidden at the back, so the three edges that meet at C, including the arrow c, are dashed.` });
 }
 

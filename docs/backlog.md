@@ -7,7 +7,7 @@ Everything still to do, in the order I would do it. "PR" numbers are `magicobjec
 This is the only list of what is left. The sections below it are kept for their detail and history: where they differ from this list, this list is right.
 
 ### Next, in the order I would do it
-1. **Small content fixes** (not rechecked one by one; see "Small content fixes" and section 1 below): the A-level `iteration` page uses "continuous" without linking its glossary entry; sine and cosine figure proportions; circle equation Q56; the A-level figure COULD items; KS3 `y7-angles-parallel` labels; GCSE `td24`; the KS2 parents and teachers pages' Listen wording.
+1. **Small content fixes left over** (the rest were done or found already fixed, 25 Dec): the A-level `area-between-curves` strip hatch at 375px (not reproduced in Chromium; Firefox and Safari not tried); two sine and cosine figures said to be in old proportions (not identified: the labelled triangles measured match their numbers, the bearing drawings were not measured); and the course map and banned-word items under "Small content fixes" below, which were not rechecked.
 2. **Notation sweep leftovers:** the pages still pinned in `test-unit/course-notation-sweep.test.mjs` (a plain x for times, "top" and "bottom" of a fraction). Delete each pin as it is fixed.
 3. **Tests and tooling:** the personal-details timing test (`test-unit/personal-details.test.mjs`, "became") is unchanged and has failed on its own before; browser tests time out on a busy laptop; many old worktrees sit beside the repo (85 entries in `git worktree list`, some in use).
 4. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
@@ -85,27 +85,27 @@ Next programme item: **challenge and extension material on the topic pages**, wh
 
 ### Known gaps in finished Year 2 pages (small follow-up PRs, not blockers)
 
-- `iteration`: the word "continuous" is used as a condition (lessons and Why it works) but is not defined on the page or in its needs chain apart from `roots-change-of-sign`. Define it in plain words at first use and link `{term:continuous-function}` (found in the batch 4 clarity review, PR 200; `definite-integrals` and `area-between-curves` are covered by batch 5).
+- ~~`iteration`: the word "continuous" is used as a condition (lessons and Why it works) but is not defined on the page or in its needs chain apart from `roots-change-of-sign`. Define it in plain words at first use and link `{term:continuous-function}` (found in the batch 4 clarity review, PR 200; `definite-integrals` and `area-between-curves` are covered by batch 5).~~ **Done (25 Dec 2026).**
 - ~~Corrections applied after the last independent look and not independently re-checked.~~ **Done (25 Dec 2026).**
 - **Board claims rest on the syllabus doc, not the booklets.** The AQA and Edexcel formula booklets could not be downloaded in any session (URLs return HTML or 404). Every `[Given]` claim for those two boards is inferred from the specification's "formulae to learn" lists. Someone should open both booklets by hand and check: sum formulae, tan kx, sec/cosec/cot, quotient rule, Newton-Raphson, addition formulae, trapezium rule, sec² kx. Record the answers in `docs/alevel-pure-syllabus.md` section 5.
 - ~~`parametric`: the lesson 4 text says to draw the direction arrow, but no figure has arrowheads. Add them to `parametric-sketch` (and the points, circle and wheel figures).~~ **Done (10 Dec 2026), branch `claude/alevel-parametric-arrows`:** direction arrowheads (increasing t) on `parametric-points`, `parametric-circle`, `parametric-sketch`, `parametric-wheel` and `parametric-ellipse`; titles and descriptions say so. `test-unit/alevel-parametric-arrows.test.mjs` recomputes the curve at t and just after it for every arrowhead and checks it points that way, sits on the curve and clears every label and marked point.
-- `differentiation-rules` sec-gradient: the "(π/4, √2)" label crosses the right asymptote (found in the PR 191 designer re-check). Move it left of the point or below it.
+- ~~`differentiation-rules` sec-gradient: the "(π/4, √2)" label crosses the right asymptote (found in the PR 191 designer re-check). Move it left of the point or below it.~~ **Done (25 Dec 2026).**
 - `area-between-curves` strip-between: at 375px the thin strip draws its hatch as "\" while the swatch beside it shows "/" (PR 191 designer re-check). Draw the hatch as a diagonal line inside the tile instead of using `patternTransform` rotate(45).
 - ~~`differentiation-rules`: figure marks were dropped so automatic label placement could succeed (flat tangent on the sec figure, asymptotes drawn only in their upper part). Check by eye.~~ **Done (11 Dec 2026), branch `claude/alevel-figure-ux`:** the flat tangent at the origin is back on `combine-stationary`, the sec asymptotes run the full height of the plot, and every tangent and its "gradient" label share the tangent colour.
 - ~~New figure styles that no `ux-designer` has seen: mapping diagrams, the function-machine chain, number-line validity pictures in binomial-general, cobweb-out with an asymptote, hatched strip figures, the 3D cuboid and pyramid.~~ **Reviewed (11 Dec 2026), with fixes in branch `claude/alevel-figure-ux`:** hatch contrast (2.78:1 to 4.12:1 on its fill, 4.43:1 on the paper) and a 1.5px outline and stronger fill on every strip, three labelled bars on the `line-both` validity line, arrowheads on `cobweb-out` and `stair-out`, the pyramid's dimensions and foot M, spread arrowheads on the mapping diagram and captions under their values on the function machine. `test-unit/alevel-figure-ux.test.mjs` checks each. The review's smaller findings are the open items below.
 - **Figure review, still open (the designer's COULD items):**
-  - `series-geometric`: tick labels on the machine figure, and the label on the fourth dot.
-  - `area-between-curves` `strips-line`: the x-axis has no ticks.
-  - `differentiation-rules` `product-gradient`: the flat tangent overlaps the x-axis.
-  - `differentiation-rules` `rates-area`: the superscript spacing in the labels.
-  - `vectors-3d`: edge dimensions on the cuboid, and the proportions of `q-cuboid`.
+  - ~~`series-geometric`: tick labels on the machine figure, and the label on the fourth dot.~~ **Done (25 Dec 2026).**
+  - ~~`area-between-curves` `strips-line`: the x-axis has no ticks.~~ **Done (25 Dec 2026).**
+  - ~~`differentiation-rules` `product-gradient`: the flat tangent overlaps the x-axis.~~ **Done (25 Dec 2026).**
+  - ~~`differentiation-rules` `rates-area`: the superscript spacing in the labels.~~ **Done (25 Dec 2026).**
+  - ~~`vectors-3d`: edge dimensions on the cuboid, and the proportions of `q-cuboid`.~~ **Done (25 Dec 2026).**
   - On a phone, the floating Top and Calculator buttons cover figure labels.
 - **Step-through figure not built.** The Year 2 plan describes one optional step-through control per figure; the figures are static.
 - ~~**Mixed pages have no teacher answer keys**~~ Done (10 Dec 2026): `scripts/build-alevel.mjs` builds `courses/a-level/key/mixed-*.html` from each Mixed page's own questions, noindex and out of the sitemap, like the topic keys; `test/alevel-key.spec.ts` checks one entry per question. Like the topic keys, they are not linked from any page.
 - **The "mixed-area twice per topic" rule is met by all 26 Year 2 topics and tested** (`test-unit/alevel-mixed-area.test.mjs`: each Exam style section needs at least two questions whose "Also uses:" line links a live topic from a different strand; Year 1 topics count, owner decision, 11 Dec 2026). The last two questions (`modulus`: solve |ln x| = 1, linking Exponentials and logarithms; `algebraic-fractions`: the integral of 3/((x+1)(x+2)) from 0 to 1, linking Integrating standard functions) **await an independent maths check** (answers, wrong-answer messages, hints and solutions by someone other than their author).
-- KS3 `y7-angles-parallel`: figures `figt`, `figu` and `figv` label angles p, q, r, s, w and x that the worked examples beside them never name. Name them in the working, or drop the labels.
-- `vectors-3d`: the pyramid figure labels a vector c that its worked example never uses. Use it in the working, or drop the label.
-- GCSE `three-d-pythagoras-trig` `td24`: the description says the angle at A is marked "?", but the "?" is only on the separate small triangle, not on the cuboid. Make the description and the drawing agree.
+- ~~KS3 `y7-angles-parallel`: figures `figt`, `figu` and `figv` label angles p, q, r, s, w and x that the worked examples beside them never name. Name them in the working, or drop the labels.~~ **Done (25 Dec 2026).**
+- ~~`vectors-3d`: the pyramid figure labels a vector c that its worked example never uses. Use it in the working, or drop the label.~~ **Done (25 Dec 2026).**
+- ~~GCSE `three-d-pythagoras-trig` `td24`: the description says the angle at A is marked "?", but the "?" is only on the separate small triangle, not on the cuboid. Make the description and the drawing agree.~~ **Done (25 Dec 2026).**
 - Rendered-page checks nobody has done: screen-reader reading of `{m:...}` ellipses, forced colours on the new figures, 200% zoom on the calculator sheet.
 
 ## 2. Decisions waiting for the owner
@@ -367,13 +367,13 @@ Added 17 Dec 2026 so the backlog holds everything in one place. The detail is in
 - **Sine and cosine rules:**
   - Two figures are still drawn to the old proportions (both say "Not drawn to scale").
   - Two "Stretch: beyond GCSE" labels are left on 3D Pythagoras and trigonometry.
-- **Circle equation Q56:** the figure description names a radius "OP" that the question never names.
+- ~~**Circle equation Q56:** the figure description names a radius "OP" that the question never names.~~ **Done (25 Dec 2026).**
 - **Banned-word allowances:** a test should fail when an allowance is higher than its page needs, so the list keeps shrinking (tester's suggestion, #287).
 - **Course map:**
   - Cards on phones could use the full width (pre-existing).
   - The nav reads "Parents& Carers" (missing space).
   - The A-level hub's intro could link to the map.
-- **KS2 parents page:** it says every clue has a Listen button, but Listen reads only the question and the key ideas.
+- ~~**KS2 parents page:** it says every clue has a Listen button, but Listen reads only the question and the key ideas.~~ **Done (25 Dec 2026).**
 - **The cyclic quadrilateral proof on circle theorems** prints the proof that a later question asks for. The owner chose to keep it (17 Dec 2026). That question could be reworded to test something new.
 
 ### Owner decisions, 17 Dec 2026
