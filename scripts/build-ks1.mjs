@@ -51,12 +51,16 @@ function renderYear(year) {
 }
 
 function renderHub() {
+  // The note follows the missions themselves, so it cannot say "still writing" once every mission is live.
+  const note = missions.every((mission) => mission.status === 'live')
+    ? 'All the missions are written. We are still checking them, so some may change.'
+    : 'We are still writing this course. The missions marked &ldquo;Coming soon&rdquo; are not ready yet, and the ones that are ready may change.';
   return `<main class="book ks1" data-book-page="hub">
   <section class="ks1-hero">
     <h1>Maths missions for Years 1 and 2</h1>
     <p class="ks1-lead">Short, friendly maths missions for ages 5 to 7. Count, play and wonder with Pip, Dot, Duck and Captain Count.</p>
     <p>Your progress stays on this device. Nothing is sent anywhere.</p>
-    <p class="ks1-note ks1-wip"><strong>Work in progress.</strong> We are still writing this course. The missions marked &ldquo;Coming soon&rdquo; are not ready yet, and the ones that are ready may change.</p>
+    <p class="ks1-note ks1-wip"><strong>Work in progress.</strong> ${note}</p>
     <div class="ks1-controls" data-ks1-controls></div>
   </section>
   <nav class="ks1-years" aria-label="Jump to a year">
@@ -124,7 +128,7 @@ const pages = [
     canonicalPath: `courses/${BOOK}/`,
     robots: 'noindex, nofollow', // until the pilot has passed (plan section 13)
     title: 'KS1 Maths Missions | Maths Courses',
-    description: 'Maths missions for Key Stage 1 (Years 1 and 2), coming soon.',
+    description: 'Maths missions for Key Stage 1 (Years 1 and 2), a work in progress.',
     content: renderHub(),
   },
   {
