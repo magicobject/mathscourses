@@ -586,6 +586,75 @@ export function keyAnswer({ type, correct = '', answers = '' }) {
 /** The question's `<p>`: any attribute order, any extra attributes, and `qtext` as one class among others (not `qtext-note`). Group 2 is its content. */
 const QUESTION_TEXT = /<p\b(?=[^>]*\sclass=(["'])(?:[^"']*\s)?qtext(?:\s[^"']*)?\1)[^>]*>([\s\S]*?)<\/p>/;
 
+/**
+ * @typedef {{ kind: 'text', text: string }
+ *   | { kind: 'list', ordered: boolean, items: string[] }
+ *   | { kind: 'table', caption: string, rows: { text: string, header: 'row' | 'col' | null }[][] }} ContextBlock
+ */
+
+/** The question block alone: up to the </div> that closes <div class="q">, so a following section is not read as part of it. */
+function questionBlock(part) {
+  let depth = 0;
+  for (const tag of part.matchAll(/<div\b|<\/div>/g)) {
+    depth += tag[0] === '</div>' ? -1 : 1;
+    if (depth === 0) return part.slice(0, tag.index);
+  }
+  return part;
+}
+
+/** A paragraph, list or table of a question, as plain text in its own shape; \`restore\` puts the maths back. */
+function contextBlock(tag, attrs, inner, restore) {
+  const text = (html) => plainText(restore(html));
+  if (tag === 'p') return { kind: 'text', text: text(inner) };
+  if (tag === 'ul' || tag === 'ol') return { kind: 'list', ordered: tag === 'ol', items: [...inner.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => text(m[1])) };
+  const rows = [...inner.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((row) => [...row[1].matchAll(/<(th|td)\b([^>]*)>([\s\S]*?)<\/\1>/g)]
+    .map(([, cellTag, cellAttrs, cell]) => ({ text: text(cell), header: cellTag === 'td' ? null : /scope="row"/.test(cellAttrs) ? 'row' : 'col' })));
+  return { kind: 'table', caption: text(/<caption\b[^>]*>([\s\S]*?)<\/caption>/.exec(inner)?.[1] ?? ''), rows };
+}
+
+/**
+ * What a student reads with the question besides its first qtext: facts, lead-in lines, tables and numbered statements,
+ * in page order. Clues, wrong-answer messages, options, figures, the hidden text version of a figure and the solution
+ * are left out.
+ * @returns {{ before: ContextBlock[], after: ContextBlock[] }}
+ */
+function questionContext(part) {
+  // Maths is set aside first: its < would otherwise read as the start of a tag.
+  const maths = [];
+  const stashed = part.replace(/\{[^{}]*\}/g, (m) => `\u0003${maths.push(m) - 1}\u0004`);
+  const restore = (html) => html.replace(/\u0003(\d+)\u0004/g, (_, i) => maths[Number(i)]);
+  const shown = questionBlock(stashed)
+    .split('<div class="solution">')[0]
+    .replace(/<figure\b[\s\S]*?<\/figure>/g, '')
+    .replace(/<div class="sr-only"[^>]*>[\s\S]*?<\/div>/g, '')
+    .replace(/<(ol|ul) class="(?:ladder|wrong|options)"[^>]*>[\s\S]*?<\/\1>/g, '');
+  const context = { before: [], after: [] };
+  let side = context.before;
+  for (const [whole, tag, attrs, inner] of shown.matchAll(/<(p|ul|ol|table)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+    if (side === context.before && QUESTION_TEXT.test(whole)) side = context.after;
+    else side.push(contextBlock(tag, attrs, inner, restore));
+  }
+  return context;
+}
+
+function renderContextBlock(block) {
+  if (block.kind === 'text') return `<p>${esc(block.text)}</p>`;
+  if (block.kind === 'list') {
+    const tag = block.ordered ? 'ol' : 'ul';
+    return `<${tag}>${block.items.map((item) => `<li>${esc(item)}</li>`).join('')}</${tag}>`;
+  }
+  const cell = ({ text, header }) => (header ? `<th scope="${header}">${esc(text)}</th>` : `<td>${esc(text)}</td>`);
+  const caption = block.caption ? `<caption>${esc(block.caption)}</caption>` : '';
+  return `<table class="key-data">${caption}<tbody>${block.rows.map((row) => `<tr>${row.map(cell).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/** The "Question" cell of an answer key: everything the student reads, then the figure's title. */
+export function renderKeyQuestion({ text, figure, context }) {
+  const before = context.before.map(renderContextBlock).join('');
+  const after = context.after.map(renderContextBlock).join('');
+  return `${before}${esc(text)}${after}${figure ? ` [Figure: ${esc(figure)}]` : ''}`;
+}
+
 /** One entry per question on a topic page: number, text, answer, marks and mark scheme. */
 export function extractKey(raw) {
   const parts = raw.split(/(?=<div class="q")/).filter((p) => p.startsWith('<div class="q"'));
@@ -605,7 +674,7 @@ export function extractKey(raw) {
     const solution = /<div class="solution">([\s\S]*?)<\/div>\s*<\/div>/.exec(part)?.[1] ?? /<div class="solution">([\s\S]*?)<\/div>/.exec(part)?.[1] ?? '';
     const scheme = [...solution.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plainText(m[1]));
     const working = plainText(solution.replace(/<ul class="markscheme">[\s\S]*?<\/ul>/, ''));
-    return { n: i + 1, type: type ?? 'typed', text: qtext, figure, answer, also, marks, scheme: marks > 0 ? scheme : [], working };
+    return { n: i + 1, type: type ?? 'typed', text: qtext, context: questionContext(part), figure, answer, also, marks, scheme: marks > 0 ? scheme : [], working };
   });
 }
 
@@ -613,12 +682,11 @@ export function extractKey(raw) {
 export function renderAnswerKey(topic, raw, { openHref = `../${topic.id}.html`, backHref = '../teachers.html', backText = 'Back to the teacher page', bookId = null } = {}) {
   const rows = extractKey(raw);
   const body = rows.map((r) => {
-    const q = r.text + (r.figure ? ` [Figure: ${r.figure}]` : '');
     const also = r.also.length ? ` <span class="muted">(also accept: ${esc(r.also.join(', '))})</span>` : '';
     const marksCell = r.marks ? `${r.marks}` : '';
     const scheme = r.scheme.length ? `<ol class="key-scheme">${r.scheme.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
     const working = r.working ? `<div class="key-working"><b>Working:</b> ${esc(r.working.length > 700 ? `${r.working.slice(0, 697)}...` : r.working)}</div>` : '';
-    return `<tr id="q${r.n}"><th scope="row">${r.n}</th><td>${esc(q)}</td><td><b>${esc(r.answer)}</b>${also}${scheme}${working}</td><td>${marksCell}</td></tr>`;
+    return `<tr id="q${r.n}"><th scope="row">${r.n}</th><td>${renderKeyQuestion(r)}</td><td><b>${esc(r.answer)}</b>${also}${scheme}${working}</td><td>${marksCell}</td></tr>`;
   }).join('\n');
   const total = rows.reduce((n, r) => n + r.marks, 0);
   return `<main class="book" data-book-page="key"${bookId ? ` data-book-id="${bookId}" data-audio="off"` : ''}>

@@ -108,9 +108,9 @@ for (const year of YEARS) {
     expect(foreign).toEqual([]);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex, nofollow/);
     await expect(page.locator('[data-key-mission]')).toHaveCount(yearMissions.length);
-    await expect(page.locator('tbody tr')).toHaveCount(expected);
+    await expect(page.locator('.key-table > tbody > tr')).toHaveCount(expected);
     expect(expected).toBeGreaterThan(yearMissions.length * 10);
-    for (const row of await page.locator('tbody tr').all()) expect((await row.locator('td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
+    for (const row of await page.locator('.key-table > tbody > tr').all()) expect((await row.locator(':scope > td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
     expect((await request.get('/courses/ks2/teachers.html')).ok()).toBe(true);
   });
 }

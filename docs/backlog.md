@@ -31,7 +31,7 @@ Lists of stretch questions for every course (reverse, clever choice, find every 
 
 - **Turn the maths on its head (owner, 23 Dec 2026):** add questions that run an idea backwards, course by course, as `course-lessons.md` section 2 describes. Do it inside the clarity batches; new questions go at the end of a set so saved progress does not move.
 - **Times signs and slanted letters:** × between letters or brackets in the Further books; "dθ", "2kπ" and "√D" set wrongly; "k ln a a^(kx)" to read "k a^(kx) ln a".
-- **Answer keys leave out a question's facts list** (`extractKey` in `scripts/book-lib.mjs`, found 25 Dec 2026): a teacher sees the question without the equation or solutions it refers to. Shared code, so its own PR.
+- ~~Answer keys leave out a question's facts list~~ **Done (25 Dec 2026):** the keys now show the facts, lead-in lines, tables and numbered statements of each question (`renderKeyQuestion` in `scripts/book-lib.mjs`).
 - **Contexts and cast:** a short guide to varied contexts (sport, music, games, animals, building, money, art, nature, space) and character names, added to `course-lessons.md`.
 - **Housekeeping:** the untracked `pr-body-*.md` files in the main checkout; browser tests that time out on a busy laptop.
 

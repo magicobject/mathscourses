@@ -621,7 +621,7 @@ test(`${BEYOND_BOOK_PATH}key/papers/: every paper has a noindex answer key that 
   for (const paper of BEYOND_PAPER_DATA) {
     await page.goto(`${BEYOND_BOOK_PATH}key/papers/${paper.id}.html`);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-    await expect(page.locator('.key-table tbody tr')).toHaveCount(paper.questions);
+    await expect(page.locator('.key-table > tbody > tr')).toHaveCount(paper.questions);
     await expect(page.getByRole('link', { name: 'Open the questions' })).toHaveAttribute('href', `../../papers/${paper.id}.html`);
     expect(sitemap).toContain(`<loc>https://mathscourses.uk${BEYOND_BOOK_PATH}papers/${paper.id}</loc>`);
   }
