@@ -311,3 +311,75 @@ Found while checking this plan. Each is a small fix in `src/starters/content/`. 
 
 1. `riemann-hypothesis-prime-counts` says nobody has a proof. A computer-checked proof was announced in November 2026.
 2. `liar-paradox-knights-and-knaves` says Gödel showed that maths can never prove everything that is true. Better: no single set of rules for arithmetic can prove everything that is true, unless the rules contradict themselves.
+
+# Part two: questions, more interests and the wonder thread
+
+Status: plan only (owner's request, 25 Dec 2026; the owner asked for it to be recorded here). Nothing in part two is built yet. Part one put one hook above a topic page. Part two is about the questions themselves, the interests part one missed, and a pure-maths thread given equal weight.
+
+Success (owner, 25 Dec 2026): pupils are hooked into mathematics through their other interests and see how widely it applies, while the wonder of pure mathematics is kept and emphasised, with results such as "all of the natural numbers fit into the interval (0, 1)".
+
+## 14. The idea
+
+- **Two faces to every topic.** Each topic gets a short "Out in the world" set (the maths used in other subjects and interests) and one "Just because" question (a pure result worth knowing for its own sake).
+- **A bridge between them.** A recurring line shows pure maths that was found for wonder and used later, such as primes and internet security, or conic sections and orbits.
+- **Pure maths is a door too.** "Puzzles and ideas" sits beside football and music as an interest in its own right, so it is never the thing a reader reaches only after the useful part.
+
+## 15. How questions link to subjects
+
+1. **One list of contexts.** A new `src/site/contexts.mjs` holds every school subject, subject beyond school, interest and "pure". Hooks (`connections.mjs`), questions and starters all use its ids, and the build fails on an unknown one.
+2. **Tag what exists.** Course pages already mention football, chess, horses, bikes or gaming about 490 times across 86 files (counted 25 Dec 2026). A script proposes a `data-context` tag for each question set in a context and a person confirms it. The same pass reports the gaps: which interests are thin in which courses.
+3. **Interest trails.** The build generates one page per context, listing its questions from Year 7 to A level, its stories and its pure idea. A football fan sees the path from goal difference to modelling goals. The door page of stage E3 (`/big-ideas/what-do-you-like.html`, eight interests so far) becomes the way in to the trails, and its list of doors takes its ids from the same list of contexts.
+4. **New questions only where the tagging shows gaps.** They follow section 3: the context must be what makes the maths necessary, not decoration.
+
+Existing questions are not reworded once for each interest ("the same question in a football coat"): every variant would need its own accuracy check, and question ids are frozen. Tagging and trails give the reader a choice of door with far less risk. A picker of interests, kept on the device only, is left to the last stage.
+
+## 16. Ladders for the interests part one missed
+
+| Interest | Ages 11 to 13 | GCSE | A level and beyond | Pure idea underneath |
+| --- | --- | --- | --- | --- |
+| Chess | How many squares of every size are on the board? | Grains doubling on each square | Rating systems use exponentials and logarithms | Remove two opposite corners: can dominoes cover the rest? |
+| Cycling | Gear ratios; speed from cadence and wheel size | The gradient of a hill as a percentage and as an angle | A banked track as circular motion | Why a ratio is a single number |
+| Horse riding | Heights in hands; circles in an arena | Counting strides between jumps; scores as percentages | A jump as a projectile, and where the model fails | Circumference and &pi; |
+| Gaming | Has one character touched another? | A 1 in 100 drop, tried 100 times | Rotations as matrices | Counting paths |
+| Football | League points and goal difference | The angle a goal offers from different spots | Goals in a match as a distribution | Negative numbers |
+| Medicine | A dose worked out from body mass | A positive test for a rare illness | The half-life of a medicine; trials | Conditional probability |
+| Philosophy | "This sentence is false" | What counts as proof | Zeno's race as a geometric series | Infinity |
+| Religion | Why Easter moves; lunar and solar calendars | Star patterns and symmetry | Orders of ringing bells as permutations | Symmetry groups |
+
+Figures from the real world (stride lengths, doses, arena sizes, rating formulas) need a named source before use. None are fixed here.
+
+## 17. The wonder thread
+
+One "Just because" question for each topic, climbing with age and linked to a Big Ideas page:
+
+- **Fractions (ages 11 to 13):** give every counting number its own fraction between 0 and 1: 1/2, 1/3, 1/4 and so on. They all fit. Now name a number in there that nobody used.
+- **Primes:** there is no largest prime.
+- **Decimals:** 0.999... equals 1.
+- **Surds (GCSE):** the square root of 2 is not a fraction.
+- **Series (A level):** 1/2 + 1/4 + 1/8 + ... gets as close to 1 as you like and never passes it, but 1 + 1/2 + 1/3 + ... grows without limit.
+- **Beyond A level, the question turned on its head:** the counting numbers fit into (0, 1). Can the numbers in (0, 1) fit into the counting numbers? (No: Cantor's diagonal argument.)
+
+## 18. Stages
+
+| Stage | What | Done when |
+| --- | --- | --- |
+| F1 | `contexts.mjs`; tag existing questions; the gap report | Every question set in a context is tagged, and the tags are checked by a second person |
+| F2 | Interest trail pages, entered from Big Ideas | Each interest in section 16 has a trail with at least three levels |
+| F3 | Pilot both faces on the ten topics that already have a hook | A second reviewer has checked every answer and fact; a ux-designer says it reads as an invitation |
+| F4 | The wonder thread across each course, with new Big Ideas pages where one is missing | Every pilot topic links to one |
+| F5 | Roll out course by course, one topic in each PR | The build requires each topic to have questions from two kinds of context and one wonder question |
+| F6 | Optional: a picker of interests, kept on the device only | Only if trying the pages with children suggests it helps |
+
+## 19. Rules and cautions
+
+Section 11 applies, with part one's choices: no brand, club, game or player names; no gambling (riding yes, racing odds no). The accuracy gate covers the facts of a context as well as the answers.
+
+- **Medicine:** no question asks about the reader's own body or weight.
+- **Religion:** practices are described across faiths even-handedly and never judged.
+- **Reading load:** a context adds words, so KS2 gets short contexts and KS1 is left out.
+
+## 20. Choices made here that the owner may change
+
+1. Existing questions are not reworded for each interest (section 15).
+2. "Out in the world" sits after the last Check-your-knowledge set, and "Just because" is the last thing on the page.
+3. KS2 is included and KS1 is not.
