@@ -4,7 +4,7 @@
 import { markPushSection } from './book-build-lib.mjs';
 import { AGE_BANDS, BIG_IDEAS, BIG_IDEAS_PAGES } from '../src/pages/big-ideas/pages.mjs';
 
-const TOKENS = ['{big-ideas-map}', '{big-ideas-by-age}'];
+const TOKENS = ['{big-ideas-overview}', '{big-ideas-map}', '{big-ideas-by-age}'];
 
 /** The words the hub's search looks through for a page, safe inside a double-quoted attribute. */
 function searchWords(page, ideaName) {
@@ -19,12 +19,20 @@ function pageRow(page, ideaName) {
         </li>`;
 }
 
+/** The six ideas near the top of the hub: each one explained in a sentence, and a link down to its pages. */
+export function renderIdeaOverview(pages = BIG_IDEAS_PAGES, ideas = BIG_IDEAS) {
+  const cards = ideas.map((idea) => {
+    const count = pages.filter((page) => page.idea === idea.id).length;
+    return `<li><a href="#idea-${idea.id}">${idea.name}</a><br>${idea.blurb} <span class="bi-idea-count">${count === 0 ? 'Coming soon.' : `${count} ${count === 1 ? 'page' : 'pages'}.`}</span></li>`;
+  });
+  return `<ul class="bi-grid bi-overview">\n      ${cards.join('\n      ')}\n    </ul>`;
+}
+
 /**
- * Links that jump to each big idea, then the six ideas, each with its pages as a grid of cards. An idea with no page yet
- * says so, so the plan is visible and nothing is promised.
+ * The six ideas, each with its pages as a grid of cards. An idea with no page yet says so, so the plan is visible and
+ * nothing is promised.
  */
 export function renderIdeaMap(pages = BIG_IDEAS_PAGES, ideas = BIG_IDEAS) {
-  const jumps = ideas.map((idea) => `<li><a href="#idea-${idea.id}">${idea.name} (${pages.filter((page) => page.idea === idea.id).length})</a></li>`);
   const blocks = ideas.map((idea) => {
     const ideaPages = pages.filter((page) => page.idea === idea.id);
     const body = ideaPages.length
@@ -36,7 +44,7 @@ export function renderIdeaMap(pages = BIG_IDEAS_PAGES, ideas = BIG_IDEAS) {
       ${body}
     </div>`;
   });
-  return `<nav aria-label="Jump to a big idea" class="bi-jump"><ul>\n      ${jumps.join('\n      ')}\n    </ul></nav>\n    ${blocks.join('\n    ')}`;
+  return blocks.join('\n    ');
 }
 
 /** The pages grouped by the age band they suit: a guide for a parent, never a limit. A band with no page is left out. */
@@ -79,7 +87,7 @@ export function fillBigIdeasHub(content, slug = 'big-ideas/index') {
     if (filled.includes('{big-ideas-next}')) throw new Error(`Big Ideas ${slug}: {big-ideas-next} was not filled`);
     return markPushSection(filled, `Big Ideas ${slug}`);
   }
-  const filled = content.replace('{big-ideas-map}', () => renderIdeaMap()).replace('{big-ideas-by-age}', () => renderByAge());
+  const filled = content.replace('{big-ideas-overview}', () => renderIdeaOverview()).replace('{big-ideas-map}', () => renderIdeaMap()).replace('{big-ideas-by-age}', () => renderByAge());
   for (const token of TOKENS) if (filled.includes(token)) throw new Error(`Big Ideas hub: ${token} was not filled`);
   return filled;
 }

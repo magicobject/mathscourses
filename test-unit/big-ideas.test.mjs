@@ -10,7 +10,7 @@ import { testScopeFor } from '../scripts/test-scope.mjs';
 import { affectedAppsFor } from '../scripts/affected-apps.mjs';
 import { snapshotOf } from '../scripts/built-site-snapshot.mjs';
 import { AGE_BANDS, BIG_IDEAS, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB, BIG_IDEAS_PAGES, bigIdeasPath } from '../src/pages/big-ideas/pages.mjs';
-import { fillBigIdeasHub, renderByAge, renderIdeaMap } from '../scripts/build-big-ideas-hub.mjs';
+import { fillBigIdeasHub, renderByAge, renderIdeaMap, renderIdeaOverview } from '../scripts/build-big-ideas-hub.mjs';
 import { renderBigIdeasSitemap } from '../scripts/build-big-ideas-sitemap.mjs';
 import { servedPath } from '../scripts/served-path.mjs';
 
@@ -85,6 +85,8 @@ test('the hub shows each big idea, each page under its idea, and "coming soon" f
   const ideasWithPages = new Set(BIG_IDEAS_PAGES.map((page) => page.idea));
   assert.equal(map.split('Coming soon').length - 1, BIG_IDEAS.filter((idea) => !ideasWithPages.has(idea.id)).length);
   for (const idea of BIG_IDEAS) assert.ok(map.includes(idea.name), idea.name);
+  const overview = renderIdeaOverview();
+  for (const idea of BIG_IDEAS) assert.ok(overview.includes(`href="#idea-${idea.id}">${idea.name}</a><br>${idea.blurb}`), idea.name);
 });
 
 test('every page names a real big idea and a real age band, and the by-age list holds each page once', () => {

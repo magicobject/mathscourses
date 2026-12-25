@@ -83,6 +83,17 @@ test.describe('true or legend', () => {
 });
 
 test.describe('the strand as a whole', () => {
+  test(`${BIG_IDEAS_HUB_PATH} puts "Pick by age" and the six ideas above the pages, and an idea link lands even after a search`, async ({ page }) => {
+    await page.goto(BIG_IDEAS_HUB_PATH);
+    const headings = await page.getByRole('heading', { level: 2 }).allTextContents();
+    expect(headings.slice(0, 3)).toEqual(['Pick by age', 'The six big ideas', 'All the pages']);
+    const links = page.getByRole('navigation', { name: 'Jump to a big idea' }).getByRole('link');
+    await expect(links).toHaveCount(6);
+    await page.getByRole('searchbox').fill('zzzz');
+    await links.first().click();
+    await expect(page.locator('.bi-idea').first()).toBeInViewport();
+  });
+
   test(`the hub (${BIG_IDEAS_HUB_PATH}) links to every page of the strand (in the map of ideas and in the list by age), and each page links back`, async ({ page }) => {
     await page.goto(BIG_IDEAS_HUB_PATH);
     for (const bigIdeasPage of BIG_IDEAS_IDEA_DATA) {
