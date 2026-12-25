@@ -62,7 +62,7 @@ export function makeGroupLabel(parts, whole) {
  *  part has none left, so the child never hears nothing. The sentence about the whole always comes last. */
 export function partWholeWords(parts, toPart, moved = true) {
   const whole = parts.first + parts.second;
-  const line = `${parts.first} and ${parts.second} make ${whole}.`;
+  const line = `${parts.first} add ${parts.second} makes ${whole}.`;
   if (moved) return `One goes to part ${toPart}. ${line}`;
   return `Part ${toPart === 1 ? 2 : 1} is empty. ${line}`;
 }

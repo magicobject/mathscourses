@@ -73,6 +73,16 @@ for (const mission of live) {
     // Owner decision (21 Dec 2026): the picture sits at the top of the question.
     assert.doesNotMatch(html, /<p class="qtext">[^\n]*<\/p>\s*(\{(?:objects|ten-frame|parts|coins|clock|gauge|strips|seesaw|shapes|solids|mirror|scene|arrow|chart):[^}]*\}|<div class="manip")/);
   });
+  test(`${mission.id}: a step with a picture or tool opens with it, above the words`, () => {
+    // Owner decision (25 Dec 2026): words above a picture push it away from what they are about. The questions have their own
+    // rule above, so only the part of each step before its first question is read here.
+    for (const section of html.match(/<section class="ks1-step"[\s\S]*?<\/section>/g) ?? []) {
+      const lead = section.split(/<div class="(?:q|ks1-q)"/)[0];
+      const picture = lead.search(/^  (\{[a-z-]+:[^}]*\}|<div class="manip")/m);
+      const words = lead.indexOf('<p class="say"');
+      if (picture !== -1 && words !== -1) assert.ok(picture < words, section.match(/<h2[^>]*>([^<]*)/)[1]);
+    }
+  });
   test(`${mission.id}: a multiple-choice question has exactly one right option and a reason for each wrong one`, () => {
     for (const block of html.match(/<ul class="options">[\s\S]*?<\/ul>/g) ?? []) {
       assert.equal((block.match(/data-correct/g) ?? []).length, 1);
