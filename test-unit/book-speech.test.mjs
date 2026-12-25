@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { toSpoken, splitSentences } from '../public/js/book-speech.mjs';
+import { toSpoken, splitSentences, formulaAsPrinted } from '../public/js/book-speech.mjs';
+import { toMathML } from '../scripts/book-math.mjs';
 
 test('a question mark is kept, never spoken as words', () => {
   const out = toSpoken('What is 3 + 4?');
@@ -320,4 +321,20 @@ test('\u2261 is "is congruent to" in a text that works modulo a number, and an i
   assert.equal(toSpoken('x \u2261 1 (mod 4). Then x \u2261 5.'), 'x is congruent to one (mod four). Then x is congruent to five.');
   assert.equal(toSpoken('2(x + 1) \u2261 2x + 2'), 'two times (x plus one) is identically equal to two x plus two');
   assert.match(toSpoken('The modulus of x: |x| \u2261 |\u2212x|'), /is identically equal to/);
+});
+
+// What Listen says for a drawn formula: the alttext the build writes, made speakable.
+const heard = (src) => toSpoken(formulaAsPrinted(/alttext="([^"]*)"/.exec(toMathML(src))[1].replaceAll('&#39;', "'")));
+
+test('a drawn formula keeps its minus signs, primes, roots and inverses when read aloud', () => {
+  assert.match(heard('y=-x^3'), /equals minus x cubed/);
+  assert.match(heard('(-b)'), /minus b/);
+  assert.match(heard("f'(x)"), /prime/);
+  assert.match(heard("y''"), /prime prime/);
+  assert.match(heard('sqrt(2)'), /square root of/);
+  assert.doesNotMatch(heard('sqrt(2)'), /sqrt/);
+  assert.match(heard('root(3, x)'), /cube root of/);
+  assert.match(heard('root(n, x)'), /root of/);
+  assert.match(heard('f^(-1)(x)'), /f inverse/);
+  assert.match(heard('z^("*")'), /star/);
 });
