@@ -114,6 +114,8 @@ export function addStepListenButtons(root = document) {
   };
   const main = root.querySelector('main.ks1');
   if (!main) return;
+  // Moving to another step ends whatever is being said.
+  main.addEventListener('click', (event) => { if (event.target instanceof Element && event.target.closest('.ks1-nav, .ks1-contents a')) stopAll(); });
   new MutationObserver((records) => {
     const changed = new Set();
     for (const record of records) {

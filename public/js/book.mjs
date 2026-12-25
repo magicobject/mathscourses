@@ -593,7 +593,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   }
   /** What to say to a wrong answer the page has no message for; `wrongAnswers` counts this one. */
   function genericNudge(wrongAnswers) {
-    return isKs1Mission ? ks1Nudge(wrongAnswers, authoredClueCount > 0) : NUDGES[Math.min(wrongAnswers - 1, NUDGES.length - 1)];
+    return isKs1Mission ? ks1Nudge(wrongAnswers, Math.min(rungsShown, authoredClueCount), authoredClueCount) : NUDGES[Math.min(wrongAnswers - 1, NUDGES.length - 1)];
   }
 
   // The value is right but the form is not what was asked for: not a mistake, so no cross.

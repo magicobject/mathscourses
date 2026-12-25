@@ -85,10 +85,11 @@ test('KS1: praise is true of the route, and two right answers in a row never get
 
 test('KS1: a wrong answer is never "Not yet"; the second one says a clue is here, and the page opens it once', () => {
   for (const line of KS1_NUDGES) assert.match(line, /^Have another go\./, line);
-  assert.equal(ks1Nudge(1, true), 'Have another go.');
-  assert.equal(ks1Nudge(2, true), 'Have another go. Here is a clue.');
-  assert.equal(ks1Nudge(9, true), 'Have another go. Look at the clues.');
-  assert.equal(ks1Nudge(2, false), 'Have another go.', 'no clue is promised where the question has none');
+  assert.equal(ks1Nudge(1, 0, 2), 'Have another go.');
+  assert.equal(ks1Nudge(2, 0, 2), 'Have another go. Here is a clue.');
+  assert.equal(ks1Nudge(2, 1, 2), 'Have another go. Look at the clues.', 'the child had opened one: nothing new opens, so none is promised');
+  assert.equal(ks1Nudge(3, 1, 2), 'Have another go. Look at the clues.');
+  assert.equal(ks1Nudge(3, 0, 0), 'Have another go.', 'no clue is spoken of where the question has none');
   assert.equal(KS1_CLUE_AFTER_WRONG, 2);
   assert.equal(ks1OpensClue(1, 0, 2), false);
   assert.equal(ks1OpensClue(2, 0, 2), true);

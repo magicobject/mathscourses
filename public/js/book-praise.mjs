@@ -105,18 +105,21 @@ export const KS1_PRAISE = Object.freeze({
 export const KS1_HERE_IS_WHY = 'Here is why.';
 
 /**
- * What KS1 says to a wrong answer that the page has no message of its own for: by how many wrong answers so far (1, 2, ...).
- * The second one comes with the first clue, which the page opens for the child (KS1_CLUE_AFTER_WRONG).
+ * What KS1 says to a wrong answer that the page has no message of its own for (ks1Nudge picks one).
  */
 export const KS1_NUDGES = Object.freeze(['Have another go.', 'Have another go. Here is a clue.', 'Have another go. Look at the clues.']);
 
 /** After this many wrong answers with no clue opened, KS1 opens the first clue itself: help arrives before the child gives up. */
 export const KS1_CLUE_AFTER_WRONG = 2;
 
-/** @param {number} wrongAnswers how many wrong answers, this one included @param {boolean} hasClues the question has clues */
-export function ks1Nudge(wrongAnswers, hasClues) {
-  if (!hasClues) return KS1_NUDGES[0];
-  return KS1_NUDGES[Math.min(Math.max(wrongAnswers, 1), KS1_NUDGES.length) - 1];
+/**
+ * What to say: "Here is a clue." only when the page opens one now; "Look at the clues." once there are clues to look at.
+ * @param {number} wrongAnswers how many wrong answers, this one included
+ * @param {number} cluesShown clues open before this answer @param {number} clueCount the question's clues
+ */
+export function ks1Nudge(wrongAnswers, cluesShown, clueCount) {
+  if (ks1OpensClue(wrongAnswers, cluesShown, clueCount)) return KS1_NUDGES[1];
+  return cluesShown > 0 && wrongAnswers >= KS1_CLUE_AFTER_WRONG ? KS1_NUDGES[2] : KS1_NUDGES[0];
 }
 
 /** Whether KS1 opens a clue for the child now. */

@@ -15,7 +15,7 @@ import { loadShell } from './page-shell.mjs';
 import { readFileSync } from 'node:fs';
 import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
-import { nextMission, teaserLines, renderEnding, addEnding } from '../src/book/ks1/ending.mjs';
+import { nextMission, teaser, renderEnding, addEnding } from '../src/book/ks1/ending.mjs';
 import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from '../public/js/book-praise.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -101,7 +101,7 @@ const inCourseOrder = [...missions].sort((a, b) => a.year - b.year || graph.get(
 
 function endingFor(mission) {
   const next = nextMission(inCourseOrder, mission.id);
-  return renderEnding(next, next ? teaserLines(expandFigures(readFileSync(next.pageFile, 'utf8'), next.id)) : []);
+  return renderEnding(next, next ? teaser(expandFigures(readFileSync(next.pageFile, 'utf8'), next.id)) : '');
 }
 
 // "What Pip says" (noindex, unlinked): every sentence the page itself can say to a right or a wrong answer, one line

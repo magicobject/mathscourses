@@ -7,33 +7,33 @@
 const LAST_HOOK_LINE = /^Press Next\b/;
 
 /**
- * The mission to offer after `id`: the first live mission that builds on it (it names `id` in its `needs`), else the next
- * live mission in the course's order. Null after the last one. `ordered` is every mission in the course's order (year,
- * then layer, then id), each `{ id, status, needs }`.
- * A mission that builds on this one is always later in the order, so following "next" never goes round in a circle.
- * @param {{ id: string, status: string, needs: string[] }[]} ordered @param {string} id
+ * The mission to offer after `id`: the next live mission in the course's order. Null after the last one. `ordered` is
+ * every mission in the course's order (year, then how much it builds on, then id), each `{ id, status }`. One line
+ * through the course, so following "next" from the first mission reaches every live mission once and none is skipped.
+ * @param {{ id: string, status: string }[]} ordered @param {string} id
  */
 export function nextMission(ordered, id) {
   const at = ordered.findIndex((mission) => mission.id === id);
   if (at === -1) throw new Error(`ks1: no mission "${id}"`);
-  const later = ordered.slice(at + 1).filter((mission) => mission.status === 'live');
-  return later.find((mission) => mission.needs.includes(id)) ?? later[0] ?? null;
+  return ordered.slice(at + 1).find((mission) => mission.status === 'live') ?? null;
 }
 
 /**
- * The spoken lines of a mission's hook that make a taste of it: every `.say` line of its first step up to and including
- * its last question, without the "Press Next" line. Empty when the hook asks nothing (then there is nothing to wonder
- * about, and the ending shows the title alone). Each line is returned as written, tags and all, so its recording matches.
- * @param {string} pageHtml the mission's page.html
- * @returns {string[]} the inner HTML of each line
+ * A taste of a mission: its hook (its first step) from under the heading to its last question, pictures and all, without
+ * the "Press Next" line and without any tool to play with. Empty when the hook asks nothing (then there is nothing to
+ * wonder about, and the ending shows the title alone). The lines are kept as written, so their recordings match.
+ * @param {string} pageHtml the mission's page, its picture tokens already drawn
+ * @returns {string} HTML, or ''
  */
-export function teaserLines(pageHtml) {
+export function teaser(pageHtml) {
   const hook = /<section class="ks1-step"[^>]*>([\s\S]*?)<\/section>/.exec(pageHtml)?.[1] ?? '';
-  const lines = [...hook.matchAll(/<p class="say"([^>]*)>([\s\S]*?)<\/p>/g)]
-    .map(([, attributes, inner]) => ({ attributes, inner: inner.trim() }))
-    .filter((line) => !LAST_HOOK_LINE.test(line.inner));
-  const lastQuestion = lines.findLastIndex((line) => /\?\s*$/.test(line.inner.replace(/<[^>]+>/g, '')));
-  return lastQuestion === -1 ? [] : lines.slice(0, lastQuestion + 1).map((line) => `<p class="say"${line.attributes}>${line.inner}</p>`);
+  const body = hook.replace(/^[\s\S]*?<\/h2>/, '').replace(/<div class="manip"[\s\S]*?<\/div>/g, '');
+  const lines = [...body.matchAll(/<p class="say"[^>]*>([\s\S]*?)<\/p>/g)];
+  const lastQuestion = lines.findLast((line) => /\?\s*$/.test(line[1].replace(/<[^>]+>/g, '')));
+  if (!lastQuestion) return '';
+  return body.slice(0, lastQuestion.index + lastQuestion[0].length)
+    .replace(/<p class="say"[^>]*>([\s\S]*?)<\/p>/g, (line, inner) => (LAST_HOOK_LINE.test(inner.trim()) ? '' : line))
+    .trim();
 }
 
 // The medal: a gold star on a ribbon. Gold alone fails contrast on paper, so every edge has the thick ink outline
@@ -47,7 +47,7 @@ export const MEDAL = '<svg class="ks1-medal" viewBox="0 0 96 112" width="96" hei
 export const ENDING_WORDS = Object.freeze({
   next: 'What comes next?',
   go: 'Go to the next one',
-  allDone: 'You did every one!',
+  lastOne: 'That is the last one.',
   backToAll: 'All missions', // the same words as the button at the top of every mission
 });
 
@@ -55,13 +55,13 @@ const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
 /**
  * The block added to a mission's last step.
- * @param {{ id: string, title: string } | null} next the mission to go on to @param {string[]} teaser its teaserLines
+ * @param {{ id: string, title: string } | null} next the mission to go on to @param {string} taste its teaser
  */
-export function renderEnding(next, teaser) {
+export function renderEnding(next, taste) {
   if (!next) {
     return `<div class="ks1-ending">
   ${MEDAL}
-  <p class="ks1-ending-lead">${ENDING_WORDS.allDone}</p>
+  <p class="ks1-ending-lead">${ENDING_WORDS.lastOne}</p>
   <p><a class="ks1-ending-go" href="index.html">${ENDING_WORDS.backToAll}</a></p>
 </div>`;
   }
@@ -69,7 +69,7 @@ export function renderEnding(next, teaser) {
   ${MEDAL}
   <h3 class="ks1-ending-lead">${ENDING_WORDS.next}</h3>
   <p class="ks1-ending-title">${esc(next.title)}</p>
-  ${teaser.join('\n  ')}
+  ${taste}
   <p><a class="ks1-ending-go" href="${next.id}.html">${ENDING_WORDS.go}<span class="ks1-visually-hidden">: ${esc(next.title)}</span></a></p>
 </div>`;
 }
