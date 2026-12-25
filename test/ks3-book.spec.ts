@@ -162,9 +162,9 @@ for (const year of YEARS) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex, nofollow/);
     await expect(page.locator('[data-key-unit]')).toHaveCount(yearUnits.length);
-    await expect(page.locator('tbody tr')).toHaveCount(expected);
+    await expect(page.locator('.key-table > tbody > tr')).toHaveCount(expected);
     expect(expected).toBeGreaterThan(yearUnits.length * 10);
-    for (const row of await page.locator('tbody tr').all()) expect((await row.locator('td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
+    for (const row of await page.locator('.key-table > tbody > tr').all()) expect((await row.locator(':scope > td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
     // the first unit's first question: answer and working are in the page, and the button shows the working
     const first = page.locator(`#${yearUnits[0]}-q1`);
     await expect(first.locator('.key-working')).toBeHidden();

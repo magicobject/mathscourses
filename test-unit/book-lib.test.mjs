@@ -130,6 +130,29 @@ test('answer keys: the question text is found whatever other attributes or class
   assert.deepEqual(extractKey(raw).map((row) => row.text), ['Plain id first.', 'Class among others.', 'Single quotes.', 'The real one.']);
 });
 
+test('answer keys: a teacher sees the facts, lines and tables that are part of a question', async () => {
+  const { renderAnswerKey } = await import('../scripts/book-lib.mjs');
+  const raw = '<div class="q" data-answers="3"><p><strong>Spot the fault:</strong> look.</p>'
+    + '<ul class="facts"><li>The curve C has equation {m:y=x^2}.</li><li>{m:0<x<p} here.</li></ul>'
+    + '<p class="qtext">Find it.</p>'
+    + '<div class="qtable"><table><caption>Times</caption><tr><th scope="row">x</th><td>12</td></tr></table></div>'
+    + '<p class="muted">Key: 3 | 0 means 30</p>'
+    + '<figure><svg><title>A curve</title></svg></figure><div class="sr-only"><p>Text version gives it away.</p></div>'
+    + '<ol class="ladder"><li>A clue.</li></ol><ul class="wrong"><li data-if="1">A slip.</li></ul>'
+    + '<div class="solution"><p>Working.</p></div></div>\n<p>The next section starts here.</p>';
+  const html = renderAnswerKey({ id: 't', title: 'T' }, raw);
+  const cell = /<tr id="q1"><th scope="row">1<\/th><td>([\s\S]*?)<\/td><td><b>/.exec(html)?.[1] ?? '';
+  const inOrder = ['Spot the fault: look.', '<li>The curve C has equation y = x^2.</li>', 'Find it.', '<caption>Times</caption>', '<th scope="row">x</th><td>12</td>', 'Key: 3 | 0 means 30', '[Figure: A curve]'];
+  let from = 0;
+  for (const part of inOrder) {
+    const at = cell.indexOf(part, from);
+    assert.ok(at >= 0, `${part} is missing or out of order in ${cell}`);
+    from = at + part.length;
+  }
+  assert.match(cell, /0 &lt; x &lt; p/);
+  assert.doesNotMatch(cell, /A clue|A slip|Working|next section|gives it away/);
+});
+
 test('glossary entries link the technical terms they use, once each and never to themselves', () => {
   const strands = Object.fromEntries(['n', 'a', 'r', 'g', 'p', 's'].map((k) => [k, { short: k }]));
   const { groups } = renderGlossaryPage(GLOSSARY, new Map(), new Map(), strands, {}, buildAutoPatterns(GLOSSARY));
