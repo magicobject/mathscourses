@@ -125,7 +125,7 @@ test('/courses/ks1/feedback-preview.html: every sentence a mission can say to an
     const { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } = await import('/js/book-praise.mjs');
     const { splitSentences, toSpoken } = await import('/js/book-speech.mjs');
     const { hashText } = await import('/js/book-audio.mjs');
-    const lines = [...Object.values(KS1_PRAISE as Record<string, string[]>).flat().map((line) => `${line} ${KS1_HERE_IS_WHY}`), ...KS1_NUDGES, KS1_STILL_STUCK] as string[];
+    const lines: string[] = [...Object.values(KS1_PRAISE).flat().map((line) => `${line} ${KS1_HERE_IS_WHY}`), ...KS1_NUDGES, KS1_STILL_STUCK];
     return lines.flatMap((line) => splitSentences(toSpoken(line)).map((sentence: { text: string }) => ({ text: sentence.text, hash: hashText(sentence.text) })));
   });
   expect(said.filter((sentence) => !manifest[sentence.hash]).map((sentence) => sentence.text)).toEqual([]);
