@@ -1,0 +1,106 @@
+<section class="ks1-step" data-step-label="Hook" data-contents="How long is a worm?">
+  <h2>Pip finds a worm</h2>
+  <p class="say">Pip finds a long worm.</p>
+  <p class="say">How long is it?</p>
+  <p class="say">A ruler can tell us.</p>
+  <p class="say">Press Next to go on.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first" data-contents="Change a length on a ruler.">
+  <h2>Measure it</h2>
+  <p class="say">Press More and Less.</p>
+  <p class="say">Read the number at the end.</p>
+  <div class="manip" data-manip="gauge" data-gauge="ruler" data-start="4">
+    <p class="manip-fallback">A pencil on a ruler. With scripts on, you can make it more or less.</p>
+  </div>
+  <p class="say">Play as long as you like. Then press Next.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look" data-contents="Centimetres and metres.">
+  <h2>Two units</h2>
+  <p class="say">We use centimetres for small things.</p>
+  <p class="say">We use metres for big things.</p>
+  <p class="say">100 centimetres make 1 metre.</p>
+  <p class="say">A door is about 2 metres tall.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you" data-contents="Read a ruler from 0.">
+  <h2>Pip shows you</h2>
+  <p class="say">Line up one end with 0.</p>
+  {gauge:ruler:8}
+  <p class="say">Look at the other end.</p>
+  <p class="say">It is at 8.</p>
+  <p class="say">The pencil is 8 centimetres long.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+  <h2>Try it</h2>
+  <p class="say">Answer each question.</p>
+  <p class="say">Type the number, or tap the answer.</p>
+  <p class="say">Then press Check.</p>
+  <p class="say">Need help? Press Give me a clue.</p>
+  <div class="q" data-answers="9" data-mode="value">
+    {gauge:ruler:9}
+    <p class="qtext">How many centimetres long is the pencil?</p>
+    <ol class="ladder"><li>Find where the pencil ends.</li><li>Count on from 5.</li></ol>
+    <ul class="wrong"><li data-if="8">Look again. Count on from 5.</li><li data-if="10">Look again. Count on from 5.</li></ul>
+    <div class="solution"><p>It ends at 9 centimetres.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">What would you use to measure a tall tree?</p>
+    <ul class="options">
+      <li data-correct>Metres</li>
+      <li data-why="A tree is big. Use a bigger unit.">Centimetres</li>
+      <li data-why="Grams tell how heavy, not how long.">Grams</li>
+    </ul>
+    <ol class="ladder"><li>A tree is very high.</li><li>Which unit is bigger?</li></ol>
+    <div class="solution"><p>A tree is big, so use metres.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">About how long is a shoe?</p>
+    <ul class="options">
+      <li data-correct>20 centimetres</li>
+      <li data-why="That is longer than a bus.">20 metres</li>
+      <li data-why="That is as small as a grape.">2 centimetres</li>
+    </ul>
+    <ol class="ladder"><li>Is a shoe as long as a room?</li><li>Is it as small as a grape?</li></ol>
+    <div class="solution"><p>About 20 centimetres.</p></div>
+  </div>
+  <div class="q" data-answers="100" data-mode="value">
+    <p class="qtext">How many centimetres are in 1 metre?</p>
+    <ol class="ladder"><li>It is more than 10.</li><li>Count ten 10s.</li></ol>
+    <ul class="wrong"><li data-if="10">10 centimetres is a short bit.</li><li data-if="1">That is 1 metre. Say it in centimetres.</li></ul>
+    <div class="solution"><p>1 metre is 100 centimetres.</p></div>
+  </div>
+  <div class="q" data-answers="25" data-mode="value">
+    <p class="qtext">A rope is 45 centimetres. Cut 20 off. How long now?</p>
+    <ol class="ladder"><li>Cutting makes it shorter.</li><li>Take 20 from 45.</li></ol>
+    <ul class="wrong"><li data-if="65">That adds. Take away 20.</li><li data-if="43">Take away 20, not 2.</li></ul>
+    <div class="solution"><p>45 take away 20 is 25.</p></div>
+  </div>
+  <div class="q" data-answers="15" data-mode="value">
+    <p class="qtext">A red bar is 30 centimetres. It is twice the blue bar. How long is blue?</p>
+    <ol class="ladder"><li>Blue is half of red.</li><li>Find half of 30.</li></ol>
+    <ul class="wrong"><li data-if="60">That is twice red. Blue is half.</li><li data-if="28">That takes away 2. Find half.</li></ul>
+    <div class="solution"><p>Half of 30 is 15.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Is a bigger number longer?">
+  <h2>What do you think?</h2>
+  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Then press Check.</p>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Is it true? A bigger number means a longer thing.</p>
+    <ul class="ks1-examples"><li data-fits="true">5 metres and 2 metres</li><li data-fits="true">9 centimetres and 3 centimetres</li><li data-fits="false">50 centimetres and 1 metre</li></ul>
+    <ul class="wrong"><li data-if="yes">Look at 50 centimetres and 1 metre.</li><li data-if="no">Look at 5 metres and 2 metres.</li></ul>
+    <ol class="ladder"><li>Look at the units too.</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution"><p>It depends. Check the units.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can measure length.">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You can measure in centimetres and metres.</p>
+</section>

@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { moneyWords, moneyShapes, timeWords, handWords, clockShapes } from '../public/js/ks1-draw.mjs';
+import { moneyWords, moneyShapes, timeWords, handWords, clockShapes, gaugeWords, gaugeShapes } from '../public/js/ks1-draw.mjs';
+import { stepped, startingReading, readingWords } from '../public/js/ks1-gauge.mjs';
 import { coinChoices, added, totalOf, purseWords, MOST_COINS } from '../public/js/ks1-coins.mjs';
 import { startingMinutes, stepChoices, moved, faceOf } from '../public/js/ks1-clock.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
@@ -52,4 +53,17 @@ test('the page tokens draw pictures with a title and a description', () => {
   assert.match(html, /<desc id="m-f1-desc">10p, £1, £5\.<\/desc>/);
   assert.match(html, /The short hand is half way between 7 and 8\./);
   assert.doesNotMatch(html, /\{/);
+});
+
+test('the measuring pictures say where the level is against the numbered marks', () => {
+  assert.equal(gaugeWords('ruler', 7), 'A pencil on a ruler. It starts at 0 and ends 2 marks past 5.');
+  assert.equal(gaugeWords('jug', 50), 'A jug. The water is 1 mark past 40. The marks go up in 10s.');
+  assert.equal(gaugeWords('thermometer', 25), 'A thermometer. The red is 1 mark past 20. The marks go up in 5s.');
+  assert.throws(() => gaugeShapes('jug', 15));
+  assert.throws(() => gaugeShapes('ruler', 11));
+  assert.equal(stepped('jug', 100, 1), 100);
+  assert.equal(stepped('thermometer', 0, -1), 0);
+  assert.equal(startingReading('jug', '15'), 0);
+  assert.equal(readingWords('ruler', 1), '1 centimetre.');
+  assert.match(expandFigures('{strips:Pip=10,Dot=6} {seesaw:apple,leaf,left}', 'm'), /The side with apple is lower\./);
 });
