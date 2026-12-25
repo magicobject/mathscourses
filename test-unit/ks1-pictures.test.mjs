@@ -4,6 +4,9 @@ import { moneyWords, moneyShapes, timeWords, handWords, clockShapes, gaugeWords,
 import { stepped, startingReading, readingWords } from '../public/js/ks1-gauge.mjs';
 import { coinChoices, added, totalOf, purseWords, MOST_COINS } from '../public/js/ks1-coins.mjs';
 import { startingMinutes, stepChoices, moved, faceOf } from '../public/js/ks1-clock.mjs';
+import { FLAT, SOLIDS, shapeRow, mirrorLine, sceneShapes } from '../public/js/ks1-shapes.mjs';
+import { turned, startingDirection } from '../public/js/ks1-turn.mjs';
+import { tallyWords, chartShapes } from '../public/js/ks1-charts.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
 
 test('amounts are written as a child writes them', () => {
@@ -66,4 +69,28 @@ test('the measuring pictures say where the level is against the numbered marks',
   assert.equal(startingReading('jug', '15'), 0);
   assert.equal(readingWords('ruler', 1), '1 centimetre.');
   assert.match(expandFigures('{strips:Pip=10,Dot=6} {seesaw:apple,leaf,left}', 'm'), /The side with apple is lower\./);
+});
+
+test('shape pictures describe what can be counted and never name the shape', () => {
+  for (const [name, { words }] of Object.entries(FLAT)) assert.ok(!words.includes(name), name);
+  for (const [name, { words }] of Object.entries(SOLIDS)) assert.ok(!words.includes(name), name);
+  assert.equal(shapeRow(['triangle', 'circle']).desc, 'A: 3 straight sides. B: 1 curved side and no corners.');
+  assert.throws(() => shapeRow(['cube']));
+  assert.throws(() => mirrorLine('square', 'up'));
+  assert.equal(sceneShapes([['cat', 2, 2]]).desc, 'A board with 3 rows. Middle row, middle: cat.');
+  assert.equal(turned('up', 1), 'right');
+  assert.equal(turned('up', -1), 'left');
+  assert.equal(turned('left', 2), 'right');
+  assert.equal(startingDirection('north'), 'up');
+  assert.doesNotMatch(expandFigures('{shapes:square} {solids:cone,sphere} {mirror:square:down} {scene:cat=1.3} {arrow:down}', 'm'), /\{/);
+});
+
+test('charts are drawn from their counts and describe what is drawn', () => {
+  assert.equal(tallyWords(7), '1 bundle of 5 and 2 single lines');
+  assert.equal(tallyWords(0), 'no lines');
+  assert.equal(chartShapes('tally', [['cats', 7]]).body.match(/class="ks1-tally"/g).length, 7);
+  assert.equal(chartShapes('blocks', [['red', 3]]).desc, 'A block diagram. red: 3 blocks.');
+  assert.throws(() => chartShapes('pie', [['a', 1]]));
+  assert.throws(() => chartShapes('table', [['a', 11]]));
+  assert.doesNotMatch(expandFigures('{chart:pictogram:cats=2,dogs=4}', 'm'), /\{/);
 });

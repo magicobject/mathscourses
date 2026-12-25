@@ -1,0 +1,120 @@
+<section class="ks1-step" data-step-label="Hook" data-contents="What shape is a window?">
+  <h2>Pip looks around</h2>
+  <p class="say">Pip sees shapes all around.</p>
+  <p class="say">A wheel is one shape.</p>
+  <p class="say">A door is a new shape.</p>
+  {shapes:circle,rectangle}
+  <p class="say">Press Next to go on.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first" data-contents="Put counters in a shape.">
+  <h2>Make a square</h2>
+  <p class="say">Put 4 counters on the ten frame.</p>
+  <p class="say">Can they make a square?</p>
+  <div class="manip" data-manip="ten-frame" data-start="0">
+    <p class="manip-fallback">A ten frame with 10 empty places. With scripts on, you can add counters.</p>
+  </div>
+  <p class="say">Play as long as you like. Then press Next.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look" data-contents="Circle, triangle, square, rectangle.">
+  <h2>Shape names</h2>
+  {shapes:circle}
+  <p class="say">This is a circle.</p>
+  {shapes:triangle}
+  <p class="say">This is a triangle.</p>
+  {shapes:square}
+  <p class="say">This is a square.</p>
+  {shapes:rectangle}
+  <p class="say">This is a rectangle.</p>
+  <p class="say">A square is a special rectangle.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you" data-contents="Count the sides and corners.">
+  <h2>Pip shows you</h2>
+  {shapes:triangle}
+  <p class="say">Pip counts the sides: 1, 2, 3.</p>
+  <p class="say">Pip counts the corners: 1, 2, 3.</p>
+  <p class="say">3 sides means it is a triangle.</p>
+  <p class="say">Shapes can make a pattern.</p>
+  {shapes:circle,square,circle,square}
+</section>
+
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+  <h2>Try it</h2>
+  <p class="say">Answer each question.</p>
+  <p class="say">Type the number, or tap the answer.</p>
+  <p class="say">Then press Check.</p>
+  <p class="say">Need help? Press Give me a clue.</p>
+  <div class="q" data-type="mc" data-fixed-order>
+    {shapes:square,triangle,circle}
+    <p class="qtext">Which shape is a triangle?</p>
+    <ul class="options">
+      <li data-why="That shape has 4 sides.">A</li>
+      <li data-correct>B</li>
+      <li data-why="That shape has no corners.">C</li>
+    </ul>
+    <ol class="ladder"><li>A triangle has 3 sides.</li><li>Count the sides of each.</li></ol>
+    <div class="solution"><p>B has 3 sides.</p></div>
+  </div>
+  <div class="q" data-answers="4" data-mode="value">
+    {shapes:rectangle}
+    <p class="qtext">How many corners does this shape have?</p>
+    <ol class="ladder"><li>Point at each corner.</li><li>Count as you point.</li></ol>
+    <ul class="wrong"><li data-if="3">Count again. Go all the way round.</li><li data-if="5">You counted one corner twice.</li></ul>
+    <div class="solution"><p>It has 4 corners.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which shape has no corners?</p>
+    <ul class="options">
+      <li data-correct>A circle</li>
+      <li data-why="A square has 4 corners.">A square</li>
+      <li data-why="A triangle has 3 corners.">A triangle</li>
+    </ul>
+    <ol class="ladder"><li>A corner is a sharp point.</li><li>Which shape is round?</li></ol>
+    <div class="solution"><p>A circle has no corners.</p></div>
+  </div>
+  <div class="q" data-answers="4" data-mode="value">
+    <p class="qtext">How many sides does a square have?</p>
+    <ol class="ladder"><li>Picture a square.</li><li>Count the straight lines.</li></ol>
+    <ul class="wrong"><li data-if="3">That is a triangle.</li><li data-if="1">Count every side.</li></ul>
+    <div class="solution"><p>A square has 4 sides.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {shapes:square,triangle,square,triangle}
+    <p class="qtext">What comes next? Square, triangle, square, triangle, ?</p>
+    <ul class="options">
+      <li data-correct>Square</li>
+      <li data-why="The last one was a triangle.">Triangle</li>
+      <li data-why="There is no circle in the pattern.">Circle</li>
+    </ul>
+    <ol class="ladder"><li>Say the pattern out loud.</li><li>What comes after triangle?</li></ol>
+    <div class="solution"><p>Square, triangle, then square again.</p></div>
+  </div>
+  <div class="q" data-answers="6" data-mode="value">
+    {shapes:triangle,triangle}
+    <p class="qtext">2 triangles have how many corners all together?</p>
+    <ol class="ladder"><li>1 triangle has 3 corners.</li><li>Add 3 and 3.</li></ol>
+    <ul class="wrong"><li data-if="3">That is 1 triangle. There are 2.</li><li data-if="5">That is 3 and 2. Add 3 and 3.</li></ul>
+    <div class="solution"><p>3 and 3 make 6.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Is every square a rectangle?">
+  <h2>What do you think?</h2>
+  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Then press Check.</p>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Is it true? A shape with 4 sides is a square.</p>
+    <ul class="ks1-examples"><li data-fits="true">A square of paper</li><li data-fits="true">A small square window</li><li data-fits="false">A long thin door</li></ul>
+    <ul class="wrong"><li data-if="yes">Think of a long door.</li><li data-if="no">Think of a square box.</li></ul>
+    <ol class="ladder"><li>Think of a long, thin shape.</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution"><p>It depends. A long door has 4 sides.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You know flat shapes.">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You know 4 flat shapes.</p>
+</section>
