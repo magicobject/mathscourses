@@ -18,7 +18,6 @@ function mountFinder(box) {
   const search = box.querySelector('#bi-search');
   const band = box.querySelector('#bi-band');
   const says = box.querySelector('[role="status"]');
-  const jump = document.querySelector('.bi-jump');
   const blocks = [...document.querySelectorAll('.bi-idea')];
   const update = () => {
     const filtering = search.value.trim() !== '' || band.value !== '';
@@ -33,13 +32,20 @@ function mountFinder(box) {
       block.hidden = filtering && shownInBlock === 0;
       shown += shownInBlock;
     }
-    if (jump) jump.hidden = filtering;
     if (!filtering) says.textContent = '';
     else if (shown === 0) says.textContent = 'No pages match. Try another word or all ages.';
     else says.textContent = shown === 1 ? '1 page matches.' : `${shown} pages match.`;
   };
   search.addEventListener('input', update);
   band.addEventListener('change', update);
+  // A link to a big idea must land on it, so following one clears a filter that could be hiding it.
+  for (const link of document.querySelectorAll('.bi-overview a')) {
+    link.addEventListener('click', () => {
+      search.value = '';
+      band.value = '';
+      update();
+    });
+  }
   update();
 }
 
