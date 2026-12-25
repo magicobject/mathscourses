@@ -15,6 +15,8 @@ import { loadShell } from './page-shell.mjs';
 import { readFileSync } from 'node:fs';
 import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
+import { nextMission, teaser, renderEnding, addEnding } from '../src/book/ks1/ending.mjs';
+import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from '../public/js/book-praise.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOOK = 'ks1';
@@ -93,10 +95,42 @@ ${entries.map(([, id, teaches, heading]) => `    <li><a href="#${id}"><span clas
 </nav>`;
 }
 
+// The course's order, for "What comes next?" at the end of a mission (src/book/ks1/ending.mjs): year, then how much a
+// mission builds on (its layer), then id.
+const inCourseOrder = [...missions].sort((a, b) => a.year - b.year || graph.get(a.id).layer - graph.get(b.id).layer || a.id.localeCompare(b.id));
+
+function endingFor(mission) {
+  const next = nextMission(inCourseOrder, mission.id);
+  return renderEnding(next, next ? teaser(expandFigures(readFileSync(next.pageFile, 'utf8'), next.id)) : '');
+}
+
+// "What Pip says" (noindex, unlinked): every sentence the page itself can say to a right or a wrong answer, one line
+// each, straight from public/js/book-praise.mjs. It is here to be read and heard in one place, and so that each
+// sentence is on a page: the recordings job (scripts/book-audio.mjs) records what pages say, and keeps those clips.
+function renderFeedbackPreview() {
+  const sentences = (line) => line.match(/[^.!?]+[.!?]/g).map((sentence) => `    <p class="say">${sentence.trim()}</p>`).join('\n');
+  const part = (heading, lines) => `  <section class="ks1-step" data-step-label="${heading}">
+    <h2>${heading}</h2>
+${lines.map(sentences).join('\n')}
+  </section>`;
+  return `<main class="book ks1 ks1-y1" data-book-page="topic" data-topic="ks1-feedback-preview">
+<header class="ks1-stage-bar">
+  <a class="ks1-stage-back" href="index.html">All missions</a>
+  <div class="ks1-controls" data-ks1-controls></div>
+</header>
+<h1 class="ks1-stage-title">What Pip says <span class="ks1-preview-tag">(preview)</span></h1>
+${part('Right first go', KS1_PRAISE['first-go'])}
+${part('Right with a clue', KS1_PRAISE['after-clues'])}
+${part('Right after another go', KS1_PRAISE['after-a-slip'])}
+${part('Right after the answer was shown', [...KS1_PRAISE['after-the-answer'], KS1_HERE_IS_WHY])}
+${part('Not right yet', [...KS1_NUDGES, KS1_STILL_STUCK])}
+</main>`;
+}
+
 // A live mission: its page.html holds the steps (<section class="ks1-step">); the build adds the stage around them.
 function renderMission(mission) {
   let stepNumber = 0;
-  const steps = expandFigures(readFileSync(mission.pageFile, 'utf8').trimEnd(), mission.id)
+  const steps = addEnding(expandFigures(readFileSync(mission.pageFile, 'utf8').trimEnd(), mission.id), endingFor(mission))
     .replace(/\{frac:([^}]+)\}/g, (_, body) => renderFraction(body))
     .replace(/<section class="ks1-step"/g, () => { stepNumber += 1; return `<section class="ks1-step" id="step-${stepNumber}"`; });
   return `<main class="book ks1 ks1-y${mission.year} ks1-stage" data-book-page="topic" data-topic="${mission.id}" data-ks1-stage>
@@ -138,6 +172,14 @@ const pages = [
     title: 'KS1 answer types preview | Maths Courses',
     description: 'A preview of the ways a Key Stage 1 child answers.',
     content: readFileSync(join(root, 'src/book/ks1/preview/answers-preview.html'), 'utf8').trimEnd(),
+  },
+  {
+    slug: `courses/${BOOK}/feedback-preview`,
+    canonicalPath: `courses/${BOOK}/feedback-preview.html`,
+    robots: 'noindex, nofollow',
+    title: 'KS1 feedback preview | Maths Courses',
+    description: 'Every sentence a Key Stage 1 mission says to a right or a wrong answer.',
+    content: renderFeedbackPreview(),
   },
   {
     slug: `courses/${BOOK}/stage-preview`,

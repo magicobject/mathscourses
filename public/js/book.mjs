@@ -16,7 +16,7 @@ import { enhanceFaded } from './book-blanks.mjs';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs';
 import { parseRanges, rangeBanner } from './book-ranges.mjs';
 import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs';
-import { ks2Praise, routeTo } from './book-praise.mjs';
+import { ks2Praise, ks1Praise, ks1Nudge, ks1OpensClue, routeTo, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from './book-praise.mjs';
 import { startExplain, clearNotesStore } from './book-explain.mjs';
 
 const REVIEW = isReviewMode(window.location.search);
@@ -370,8 +370,10 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
 
   const feedback = el('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
   const isKs2Mission = Boolean(q.closest('main.ks2'));
+  const isKs1Mission = Boolean(q.closest('main.ks1')); // ages 5 to 7: its own short words for right, wrong and stuck (book-praise.mjs)
   const rungs = ladder ? [...ladder.children].map((li) => li.innerHTML) : [];
-  if (isKs2Mission) rungs.push({ talk: 'ks2', choice: Boolean(optionList), custom: q.dataset.talk }); // KS2: every ladder ends with "Talk it through"
+  const authoredClueCount = rungs.length;
+  if (isKs1Mission) { if (rungs.length) rungs.push(KS1_STILL_STUCK); } else if (isKs2Mission) rungs.push({ talk: 'ks2', choice: Boolean(optionList), custom: q.dataset.talk }); // KS2: every ladder ends with "Talk it through"
   else {
     if ((ladder?.children.length ?? 0) > 1) rungs.push({ talk: talkLevelOf(q), choice: Boolean(optionList), custom: q.dataset.talk });
     rungs.push('Still stuck? Show a friend, or take a photo of the question to show your teacher. Everyone gets stuck, and a person can often unstick you in a minute.');
@@ -379,7 +381,8 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   let rungsShown = 0;
   // A practice paper's clue button counts the clues ("Another clue (2 of 3)"); the closing "Still stuck?" rung is not a clue.
   const isPaperPage = Boolean(q.closest('main[data-book-page="paper"]'));
-  const clueCount = rungs.filter((rung) => !(typeof rung === 'string' && rung.startsWith('Still stuck?'))).length;
+  const isAskRung = (rung) => typeof rung === 'string' && (rung.startsWith('Still stuck?') || rung === KS1_STILL_STUCK);
+  const clueCount = rungs.filter((rung) => !isAskRung(rung)).length;
   const firstClueText = isPaperPage && clueCount ? `Give me a clue (1 of ${clueCount})` : 'Give me a clue';
   let wrongCount = 0;
   let usedClue = false;
@@ -423,7 +426,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     if (rungsShown < rungs.length) {
       const li = el('li');
       const rung = rungs[rungsShown];
-      const asking = typeof rung === 'string' && rung.startsWith('Still stuck?');
+      const asking = isAskRung(rung);
       if (!solved) usedClue = true;
       if (typeof rung === 'object') talkItThroughRung(li, q, rung);
       else {
@@ -537,13 +540,16 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
 
   // KS2: warm, varied praise that is true of how the child got there (public/js/book-praise.mjs). Called before the
   // worked answer opens, so it can tell whether the child had already seen it.
-  function nextKs2Praise() {
+  function nextPraise(praise) {
     const attempt = { wrongAnswers: wrongCount, usedClue, sawAnswer: hasSeenSolution || Boolean(solution?.classList.contains('open')) };
     const route = routeTo(attempt);
     const turn = praiseTurns.get(route) ?? 0;
     praiseTurns.set(route, turn + 1);
-    return ks2Praise(attempt, turn, hashOf(pageKey()));
+    return praise(attempt, turn, hashOf(pageKey()));
   }
+  const nextKs2Praise = () => nextPraise(ks2Praise);
+  // KS1: the same idea in the KS1 word list, with "Here is why." only when there is a worked answer to show.
+  const nextKs1Praise = () => `${nextPraise(ks1Praise)}${solution ? ` ${KS1_HERE_IS_WHY}` : ''}`;
 
   function showAsSolved() {
     solved = true;
@@ -554,7 +560,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     showAsSolved();
     q.dispatchEvent(new CustomEvent('mc-solved', { bubbles: true }));
     const isKs2 = Boolean(q.closest('main.ks2, main.ks3')); // the small books: shorter success message, Check switched off
-    say('q-feedback ok', q.closest('main.ks3') ? 'Right. Here is why:' : isKs2Mission ? `${nextKs2Praise()} Here is why:` : `${CHEERS[hashOf(qid) % CHEERS.length]} The worked solution is below.`);
+    say('q-feedback ok', q.closest('main.ks3') ? 'Right. Here is why:' : isKs1Mission ? nextKs1Praise() : isKs2Mission ? `${nextKs2Praise()} Here is why:` : `${CHEERS[hashOf(qid) % CHEERS.length]} The worked solution is below.`);
     if (isKs2) q.querySelector('.btn-check')?.setAttribute('disabled', '');
     showSolution();
     markDone(qid, wrongCount === 0 && rungsShown === 0);
@@ -570,7 +576,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     delete helpBtn.dataset.final;
     helpBtn.disabled = false;
     helpBtn.textContent = 'Another way to see it';
-    helpBtn.hidden = isPaperPage; // a paper's worked solution is showing, so its clues have nothing to add
+    helpBtn.hidden = isPaperPage || isKs1Mission; // KS1: the answer is right and explained, so nothing more to press (docs/ks1-design.md section 11) // a paper's worked solution is showing, so its clues have nothing to add
   }
 
   function failure(message, html) {
@@ -578,7 +584,16 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     remember(() => ({ answer: 'wrong' }));
     q.classList.add('q-tried');
     // An empty message (nothing specific to say) still gets a nudge, so a wrong answer is never met with silence.
-    say('q-feedback oops', message || NUDGES[Math.min(wrongCount - 1, NUDGES.length - 1)], html);
+    say('q-feedback oops', message || genericNudge(wrongCount), html);
+    // KS1: after the second wrong answer with no clue open, the first clue opens by itself, so help comes before the child gives up.
+    if (isKs1Mission && ks1OpensClue(wrongCount, rungsShown, authoredClueCount)) {
+      revealRung();
+      remember((left) => ({ clueCount: Math.max(left.clueCount, 1) }));
+    }
+  }
+  /** What to say to a wrong answer the page has no message for; `wrongAnswers` counts this one. */
+  function genericNudge(wrongAnswers) {
+    return isKs1Mission ? ks1Nudge(wrongAnswers, Math.min(rungsShown, authoredClueCount), authoredClueCount) : NUDGES[Math.min(wrongAnswers - 1, NUDGES.length - 1)];
   }
 
   // The value is right but the form is not what was asked for: not a mistake, so no cross.
@@ -636,7 +651,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
             markWrong(btn);
             remember((left) => ({ wrongOptions: [...left.wrongOptions.filter((option) => option !== at), at] }));
           }
-          failure(why ?? NUDGES[Math.min(wrongCount, NUDGES.length - 1)]);
+          failure(why ?? genericNudge(wrongCount + 1));
         }
       });
       group.append(btn);
@@ -799,7 +814,8 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
       } else if (specific) {
         failure(null, specific.message);
       } else {
-        failure(feedbackOrDefault(value, answers, unitContext));
+        // KS1: the checker's own guesses ("10 times too big, check the decimal point") are not words for a 5 year old.
+        failure(isKs1Mission ? '' : feedbackOrDefault(value, answers, unitContext));
       }
     });
     (q.querySelector(':scope > .qfig, :scope > .qfig-lg') ?? text ?? q).after(form);
