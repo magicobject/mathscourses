@@ -1,0 +1,107 @@
+<section class="ks1-step" data-step-label="Hook" data-contents="How heavy is a melon?">
+  <h2>Pip goes to the shop</h2>
+  <p class="say">Pip picks up a melon.</p>
+  <p class="say">It is very heavy.</p>
+  <p class="say">How heavy is it?</p>
+  <p class="say">Press Next to go on.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first" data-contents="Turn a pointer on a scale.">
+  <h2>Watch the pointer</h2>
+  <p class="say">Press More and Less.</p>
+  <p class="say">Watch the pointer move.</p>
+  <div class="manip" data-manip="gauge" data-gauge="dial" data-start="0">
+    <p class="manip-fallback">A weighing scale. With scripts on, you can make it more or less.</p>
+  </div>
+  <p class="say">Play as long as you like. Then press Next.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look" data-contents="Grams and kilograms.">
+  <h2>Two units</h2>
+  <p class="say">We use grams for light things.</p>
+  <p class="say">We use kilograms for heavy things.</p>
+  <p class="say">A bag of sugar is 1 kilogram.</p>
+  <p class="say">A grape is a few grams.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you" data-contents="Read a scale.">
+  <h2>Pip shows you</h2>
+  {gauge:dial:30}
+  <p class="say">Find the numbers: 0, 20, 40.</p>
+  <p class="say">Each small mark is 10 more.</p>
+  <p class="say">The pointer is 1 mark past 20.</p>
+  <p class="say">It shows 30 grams.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+  <h2>Try it</h2>
+  <p class="say">Answer each question.</p>
+  <p class="say">Type the number, or tap the answer.</p>
+  <p class="say">Then press Check.</p>
+  <p class="say">Need help? Press Give me a clue.</p>
+  <div class="q" data-answers="50" data-mode="value">
+    {gauge:dial:50}
+    <p class="qtext">How many grams does the scale show?</p>
+    <ol class="ladder"><li>Find the number before the pointer.</li><li>Then count on in 10s.</li></ol>
+    <ul class="wrong"><li data-if="40">You stopped early. Count 1 more mark.</li><li data-if="41">Each mark is 10, not 1.</li></ul>
+    <div class="solution"><p>40 and 10 more is 50 grams.</p></div>
+  </div>
+  <div class="q" data-answers="90" data-mode="value">
+    {gauge:dial:90}
+    <p class="qtext">How many grams does the scale show?</p>
+    <ol class="ladder"><li>Find the number before the pointer.</li><li>Then count on 10.</li></ol>
+    <ul class="wrong"><li data-if="80">You stopped early. Count 1 more mark.</li><li data-if="81">Each mark is 10, not 1.</li></ul>
+    <div class="solution"><p>80 and 10 more is 90 grams.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">What would you use to weigh a dog?</p>
+    <ul class="options">
+      <li data-correct>Kilograms</li>
+      <li data-why="A dog is heavy. Use a bigger unit.">Grams</li>
+      <li data-why="Metres tell how long.">Metres</li>
+    </ul>
+    <ol class="ladder"><li>A dog is heavy.</li><li>Which unit is for heavy things?</li></ol>
+    <div class="solution"><p>A dog is heavy, so use kilograms.</p></div>
+  </div>
+  <div class="q" data-answers="15" data-mode="value">
+    <p class="qtext">A bag is 6 kilograms. A box is 9 kilograms. How heavy are both?</p>
+    <ol class="ladder"><li>Both means add.</li><li>Add 6 and 9.</li></ol>
+    <ul class="wrong"><li data-if="3">That is the gap. Add them.</li></ul>
+    <div class="solution"><p>6 and 9 make 15 kilograms.</p></div>
+  </div>
+  <div class="q" data-answers="100" data-mode="value">
+    <p class="qtext">A plum is 60 grams. An apple is 40 grams more. How heavy?</p>
+    <ol class="ladder"><li>More means add.</li><li>Add 60 and 40.</li></ol>
+    <ul class="wrong"><li data-if="20">That takes away. More means add.</li></ul>
+    <div class="solution"><p>60 and 40 make 100 grams.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which is the heaviest?</p>
+    <ul class="options">
+      <li data-correct>2 kilograms</li>
+      <li data-why="A gram is very light.">2 grams</li>
+      <li data-why="2 kilograms is more than 1.">1 kilogram</li>
+    </ul>
+    <ol class="ladder"><li>Look at the units first.</li><li>Kilograms are heavier than grams.</li></ol>
+    <div class="solution"><p>2 kilograms is the heaviest.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Is a small thing always light?">
+  <h2>What do you think?</h2>
+  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Then press Check.</p>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Is it true? A small thing weighs less than a big thing.</p>
+    <ul class="ks1-examples"><li data-fits="true">A grape and a melon</li><li data-fits="true">A sock and a chair</li><li data-fits="false">A stone and a big balloon</li></ul>
+    <ul class="wrong"><li data-if="yes">Think of a balloon.</li><li data-if="no">Think of a grape and melon.</li></ul>
+    <ol class="ladder"><li>Think of what is inside.</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution"><p>It depends. Weigh it to know.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can weigh things.">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You can read grams and kilograms.</p>
+</section>

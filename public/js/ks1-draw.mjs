@@ -121,3 +121,90 @@ export function clockShapes(hour, minute) {
     + `<line class="ks1-clock-minute" x1="100" y1="100" x2="${mx}" y2="${my}"/>`
     + '<circle class="ks1-clock-pin" cx="100" cy="100" r="6"/>';
 }
+
+// Measuring things. Each reads off marks, and its words say where the level is against the numbered marks (never just
+// the answer's number on its own), so a child who cannot see it still has to count the marks.
+export const GAUGES = {
+  ruler: { max: 10, mark: 1, numbered: 1, unit: 'centimetres' },
+  jug: { max: 100, mark: 10, numbered: 20, unit: 'millilitres' },
+  thermometer: { max: 50, mark: 5, numbered: 10, unit: 'degrees' },
+  dial: { max: 100, mark: 10, numbered: 20, unit: 'grams' },
+};
+
+export function checkReading(kind, value) {
+  const gauge = GAUGES[kind];
+  if (!gauge) throw new Error(`gauge: unknown kind "${kind}"`);
+  if (!Number.isInteger(value) || value < 0 || value > gauge.max || value % gauge.mark !== 0) throw new Error(`gauge: a ${kind} reads 0 to ${gauge.max} in ${gauge.mark}s, got ${value}`);
+}
+
+/** Where the level is, in words. */
+export function gaugeWords(kind, value) {
+  checkReading(kind, value);
+  const { mark, numbered } = GAUGES[kind];
+  // A ruler has every mark numbered, so its words count on from the fives: the child still has to work out the number.
+  const landmark = kind === 'ruler' ? 5 : numbered;
+  const below = Math.floor(value / landmark) * landmark;
+  const after = (value - below) / mark;
+  const where = after === 0 ? `at ${below}` : `${after} ${after === 1 ? 'mark' : 'marks'} past ${below}`;
+  const marks = `The marks go up in ${mark}s.`;
+  if (kind === 'ruler') return `A pencil on a ruler. It starts at 0 and ends ${where}.`;
+  if (kind === 'jug') return `A jug. The water is ${where}. ${marks}`;
+  if (kind === 'thermometer') return `A thermometer. The red is ${where}. ${marks}`;
+  return `A scale with a pointer. It points ${where}. ${marks}`;
+}
+
+const label = (x, y, text, anchor = 'middle') => `<text class="ks1-gauge-number" x="${x}" y="${y}" text-anchor="${anchor}" dominant-baseline="central">${text}</text>`;
+const tick = (x1, y1, x2, y2) => `<line class="ks1-gauge-tick" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
+const marksOf = (kind) => Array.from({ length: GAUGES[kind].max / GAUGES[kind].mark + 1 }, (_, i) => i * GAUGES[kind].mark);
+
+/** The inside of a ruler, jug, thermometer or weighing dial showing `value`, with the box it needs. */
+export function gaugeShapes(kind, value) {
+  checkReading(kind, value);
+  const { max, numbered } = GAUGES[kind];
+  const isNumbered = (at) => at % numbered === 0;
+  if (kind === 'ruler') {
+    const x = (at) => 18 + at * 31;
+    const pencil = value ? `<rect class="ks1-gauge-fill" x="${x(0)}" y="12" width="${x(value) - x(0)}" height="18" rx="4"/>` : '';
+    const marks = marksOf(kind).map((at) => tick(x(at), 40, x(at), 52) + label(x(at), 64, at)).join('');
+    return { body: `${pencil}<rect class="ks1-gauge-body" x="6" y="40" width="336" height="36" rx="4"/>${marks}`, width: 348, height: 82 };
+  }
+  if (kind === 'jug' || kind === 'thermometer') {
+    const thin = kind === 'thermometer';
+    const [left, width] = thin ? [52, 20] : [30, 90];
+    const y = (at) => 210 - (at / max) * 196;
+    const fill = `<rect class="${thin ? 'ks1-gauge-fill' : 'ks1-gauge-water'}" x="${left}" y="${y(value).toFixed(1)}" width="${width}" height="${(210 - y(value) + (thin ? 8 : 0)).toFixed(1)}"/>`;
+    const marks = marksOf(kind).map((at) => tick(left + width, y(at), left + width + (isNumbered(at) ? 16 : 9), y(at)) + (isNumbered(at) ? label(left + width + 20, y(at), at, 'start') : '')).join('');
+    const bulb = thin ? `<circle class="ks1-gauge-fill" cx="${left + width / 2}" cy="226" r="18"/>` : '';
+    return { body: `${fill}<rect class="ks1-gauge-outline" x="${left}" y="6" width="${width}" height="${thin ? 212 : 204}" rx="${thin ? 10 : 6}"/>${bulb}${marks}`, width: 170, height: thin ? 250 : 220 };
+  }
+  // The dial goes three quarters of the way round, from bottom left.
+  const at = (amount, radius) => {
+    const angle = (-225 + (amount / max) * 270) * Math.PI / 180;
+    return [100 + radius * Math.cos(angle), 100 + radius * Math.sin(angle)];
+  };
+  const marks = marksOf(kind).map((amount) => {
+    const [x1, y1] = at(amount, isNumbered(amount) ? 76 : 82);
+    const [x2, y2] = at(amount, 90);
+    const [tx, ty] = at(amount, 62);
+    return tick(x1, y1, x2, y2) + (isNumbered(amount) ? label(tx.toFixed(1), ty.toFixed(1), amount) : '');
+  }).join('');
+  const [px, py] = at(value, 70);
+  return { body: `<circle class="ks1-gauge-body" cx="100" cy="100" r="94"/>${marks}<line class="ks1-gauge-pointer" x1="100" y1="100" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}"/><circle class="ks1-clock-pin" cx="100" cy="100" r="6"/>`, width: 200, height: 200 };
+}
+
+/** Strips of different lengths, each with its name, all starting at the same line. */
+export function stripShapes(strips) {
+  const body = strips.map(([name, length], i) => `${label(6, 24 + i * 40, name, 'start')}<rect class="ks1-gauge-fill" x="100" y="${12 + i * 40}" width="${length * 12}" height="24" rx="4"/>`).join('');
+  return { body: `${body}<line class="ks1-gauge-tick" x1="100" y1="4" x2="100" y2="${strips.length * 40 + 4}"/>`, width: 348, height: strips.length * 40 + 8 };
+}
+
+/** A balance with a named thing on each side; `down` is the side that has sunk: "left", "right" or "level". */
+export function seesawShapes(left, right, down) {
+  if (!['left', 'right', 'level'].includes(down)) throw new Error(`seesaw: down must be left, right or level, got "${down}"`);
+  const drop = down === 'left' ? 24 : down === 'right' ? -24 : 0;
+  const pan = (x, y, name) => `<rect class="ks1-gauge-body" x="${x - 58}" y="${y - 40}" width="116" height="34" rx="8"/>${label(x, y - 23, name)}<line class="ks1-gauge-pointer" x1="${x - 62}" y1="${y}" x2="${x + 62}" y2="${y}"/>`;
+  return {
+    body: `<polygon class="ks1-gauge-body" points="170,70 148,124 192,124"/><line class="ks1-gauge-tick" x1="70" y1="${70 + drop}" x2="270" y2="${70 - drop}"/>${pan(70, 70 + drop, left)}${pan(270, 70 - drop, right)}`,
+    width: 340, height: 130,
+  };
+}

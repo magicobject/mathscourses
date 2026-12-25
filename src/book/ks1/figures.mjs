@@ -5,11 +5,13 @@
 // {parts:SHAPE:N:K}  {parts:SHAPE:N:K:unequal}  a circle, square or rectangle cut into N parts with K shaded (fractions).
 // {objects:KIND:N:groups:G}  N shared into G equal rows.
 // {coins:1p,10p,£1}  coins and notes in rows.  {clock:3:30}  a clock face, five minute steps.
+// {gauge:ruler|jug|thermometer|dial:N}  a measuring picture.  {strips:Pip=10,Dot=6}  strips to compare.
+// {seesaw:apple,leaf,left}  a balance, naming what is on each side and which side is down.
 // KIND is apple, star, bird or counter. `hide` gives a desc that does not say how many (for "How many?" questions).
 
 import { tenFrameSvg } from './preview/figures.mjs';
 export { tenFrameSvg };
-import { moneyShapes, clockShapes, handWords, checkTime } from '../../../public/js/ks1-draw.mjs';
+import { moneyShapes, clockShapes, handWords, checkTime, gaugeShapes, gaugeWords, stripShapes, seesawShapes } from '../../../public/js/ks1-draw.mjs';
 
 export const OBJECT_KINDS = {
   apple: { one: 'apple', many: 'apples' },
@@ -97,10 +99,30 @@ export function clockSvg(hour, minute, id) {
     + `<title id="${id}-title">A clock</title><desc id="${id}-desc">${handWords(hour, minute)}</desc>${clockShapes(hour, minute)}</svg>`;
 }
 
+const pictureSvg = (cls, { body, width, height }, id, title, desc) => `<svg class="ks1-figure ${cls}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-title ${id}-desc">`
+  + `<title id="${id}-title">${title}</title><desc id="${id}-desc">${desc}</desc>${body}</svg>`;
+
+export const gaugeSvg = (kind, value, id) => pictureSvg(`ks1-gauge ks1-gauge-${kind}`, gaugeShapes(kind, value), id, 'Measuring', gaugeWords(kind, value));
+
+/** Strips to compare. The description gives each length in squares, which the child can compare but must order. */
+export function stripsSvg(list, id) {
+  const strips = list.split(',').map((entry) => { const [name, length] = entry.split('='); return [name, Number(length)]; });
+  if (strips.some(([name, length]) => !name || !Number.isInteger(length) || length < 1 || length > 20)) throw new Error(`strips: write Name=1 to 20, got "${list}"`);
+  return pictureSvg('ks1-strips', stripShapes(strips), id, 'Strips from the same line', `${strips.map(([name, length]) => `${name}: ${length} steps long`).join('. ')}.`);
+}
+
+export function seesawSvg(left, right, down, id) {
+  const desc = `${left} is on one side and ${right} is on the other. ${down === 'level' ? 'The two sides are level.' : `The side with ${down === 'left' ? left : right} is lower.`}`;
+  return pictureSvg('ks1-seesaw', seesawShapes(left, right, down), id, 'A balance', desc);
+}
+
 /** Replaces the figure tokens in a page's source. `prefix` keeps the ids unique on the page. */
 export function expandFigures(html, prefix) {
   let n = 0;
   return html
+    .replace(/\{gauge:([a-z]+):(\d+)\}/g, (_, kind, value) => { n += 1; return gaugeSvg(kind, Number(value), `${prefix}-f${n}`); })
+    .replace(/\{strips:([^}]+)\}/g, (_, list) => { n += 1; return stripsSvg(list, `${prefix}-f${n}`); })
+    .replace(/\{seesaw:([^,}]+),([^,}]+),([a-z]+)\}/g, (_, left, right, down) => { n += 1; return seesawSvg(left, right, down, `${prefix}-f${n}`); })
     .replace(/\{coins:([^}]+)\}/g, (_, names) => { n += 1; return coinsSvg(names.split(','), `${prefix}-f${n}`); })
     .replace(/\{clock:(\d+):(\d\d)\}/g, (_, hour, minute) => { n += 1; return clockSvg(Number(hour), Number(minute), `${prefix}-f${n}`); })
     .replace(/\{ten-frame:(\d+)\}/g, (_, count) => { n += 1; return tenFrameSvg(Number(count), `${prefix}-f${n}`); })

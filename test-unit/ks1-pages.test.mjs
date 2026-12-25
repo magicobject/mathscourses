@@ -71,7 +71,7 @@ for (const mission of live) {
   });
   test(`${mission.id}: a picture that belongs to a question comes before its words`, () => {
     // Owner decision (21 Dec 2026): the picture sits at the top of the question.
-    assert.doesNotMatch(html, /<p class="qtext">[^\n]*<\/p>\s*(\{(?:objects|ten-frame|parts|coins|clock):[^}]*\}|<div class="manip")/);
+    assert.doesNotMatch(html, /<p class="qtext">[^\n]*<\/p>\s*(\{(?:objects|ten-frame|parts|coins|clock|gauge|strips|seesaw):[^}]*\}|<div class="manip")/);
   });
   test(`${mission.id}: a multiple-choice question has exactly one right option and a reason for each wrong one`, () => {
     for (const block of html.match(/<ul class="options">[\s\S]*?<\/ul>/g) ?? []) {

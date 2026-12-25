@@ -1,0 +1,110 @@
+<section class="ks1-step" data-step-label="Hook" data-contents="How much and how hot?">
+  <h2>Pip makes a drink</h2>
+  <p class="say">Pip pours juice into a jug.</p>
+  <p class="say">How much is in the jug?</p>
+  <p class="say">Is the drink cold or warm?</p>
+  <p class="say">Press Next to go on.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first" data-contents="Fill a jug with more water.">
+  <h2>Pour it in</h2>
+  <p class="say">Press More and Less.</p>
+  <p class="say">Watch the water and the marks.</p>
+  <div class="manip" data-manip="gauge" data-gauge="jug" data-start="20">
+    <p class="manip-fallback">A jug with marks. With scripts on, you can make it more or less.</p>
+  </div>
+  <p class="say">Play as long as you like. Then press Next.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look" data-contents="Millilitres, litres and degrees.">
+  <h2>New units</h2>
+  <p class="say">We use millilitres for a little water.</p>
+  <p class="say">We use litres for a lot of water.</p>
+  <p class="say">A big bottle holds about 2 litres.</p>
+  <p class="say">We measure how hot in degrees Celsius.</p>
+  <p class="say">A thermometer shows the degrees.</p>
+  <p class="say">Each jug mark is 10 more.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you" data-contents="Read a thermometer.">
+  <h2>Pip shows you</h2>
+  {gauge:thermometer:25}
+  <p class="say">Find the numbers: 0, 10, 20.</p>
+  <p class="say">Each small mark is 5 more.</p>
+  <p class="say">The red is 1 mark past 20.</p>
+  <p class="say">It is 25 degrees.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+  <h2>Try it</h2>
+  <p class="say">Answer each question.</p>
+  <p class="say">Type the number, or tap the answer.</p>
+  <p class="say">Then press Check.</p>
+  <p class="say">Need help? Press Give me a clue.</p>
+  <div class="q" data-answers="70" data-mode="value">
+    {gauge:jug:70}
+    <p class="qtext">How many millilitres are in the jug?</p>
+    <ol class="ladder"><li>Find the top of the water.</li><li>Then count on in 10s.</li></ol>
+    <ul class="wrong"><li data-if="60">Count 1 more mark.</li><li data-if="7">Each mark is 10. Say the number.</li><li data-if="61">Each mark is 10, not 1.</li></ul>
+    <div class="solution"><p>60 and 10 more is 70.</p></div>
+  </div>
+  <div class="q" data-answers="30" data-mode="value">
+    {gauge:jug:30}
+    <p class="qtext">How many millilitres are in the jug?</p>
+    <ol class="ladder"><li>Start at 20.</li><li>Count on 1 mark of 10.</li></ol>
+    <ul class="wrong"><li data-if="20">Count 1 more mark.</li><li data-if="21">Each mark is 10, not 1.</li></ul>
+    <div class="solution"><p>20 and 10 more is 30.</p></div>
+  </div>
+  <div class="q" data-answers="35" data-mode="value">
+    {gauge:thermometer:35}
+    <p class="qtext">How many degrees is it?</p>
+    <ol class="ladder"><li>Start at 30.</li><li>Count on 1 mark of 5.</li></ol>
+    <ul class="wrong"><li data-if="30">Count 1 more mark.</li><li data-if="31">Each mark is 5, not 1.</li></ul>
+    <div class="solution"><p>30 and 5 more is 35 degrees.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which is a cold day?</p>
+    <ul class="options">
+      <li data-correct>5 degrees</li>
+      <li data-why="30 degrees is a hot day.">30 degrees</li>
+      <li data-why="That is very, very hot.">45 degrees</li>
+    </ul>
+    <ol class="ladder"><li>Cold means a small number.</li><li>Find the smallest one.</li></ol>
+    <div class="solution"><p>5 degrees is a cold day.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">What holds about 5 millilitres?</p>
+    <ul class="options">
+      <li data-correct>A spoon</li>
+      <li data-why="A bath holds lots of litres.">A bath</li>
+      <li data-why="A bucket holds lots of litres.">A bucket</li>
+    </ul>
+    <ol class="ladder"><li>5 millilitres is very little.</li><li>Find the smallest thing.</li></ol>
+    <div class="solution"><p>A spoon holds about 5 millilitres.</p></div>
+  </div>
+  <div class="q" data-answers="13" data-mode="value">
+    <p class="qtext">It is 20 degrees. It gets 7 degrees colder. What now?</p>
+    <ol class="ladder"><li>Colder means take away.</li><li>Take 7 from 20.</li></ol>
+    <ul class="wrong"><li data-if="27">That is warmer. Take away 7.</li></ul>
+    <div class="solution"><p>20 take away 7 is 13 degrees.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Does a tall cup hold more?">
+  <h2>What do you think?</h2>
+  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Then press Check.</p>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Is it true? A tall cup holds more than a short one.</p>
+    <ul class="ks1-examples"><li data-fits="false">A tall thin glass and a wide pot</li><li data-fits="true">A tall jug and a short egg cup</li><li data-fits="true">A tall flask and a short thimble</li></ul>
+    <ul class="wrong"><li data-if="yes">Think of a wide pot.</li><li data-if="no">Think of a jug and egg cup.</li></ul>
+    <ol class="ladder"><li>Think how wide each one is.</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution"><p>It depends. Width matters too.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can measure water and heat.">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You can read jugs and thermometers.</p>
+</section>
