@@ -210,7 +210,7 @@
         <li>Get one term in x on its own, and move everything else to the other side. Do the same to both sides each time, and change the sign of a term that you move across.</li>
         <li>A step is safe if it can be undone. Squaring both sides, or multiplying or dividing by an expression that can be 0, can add or lose solutions. Divide by x only if {m:x=0} is not a solution of the equation.</li>
         <li>Taking a square root gives the positive root only. So {m:x=sqrt(x+1)} can find a positive root, but never a negative one.</li>
-        <li>The same equation has many rearrangements. Each gives a different iterative formula. Their fixed points are roots of the same equation, but one rearrangement can miss a root that another finds. For {m:x^2-x-1=0}, {m:x=sqrt(x+1)} misses {m:-0.618}, but {m:x=1+frac(1, x)} has it as a fixed point. Some of the formulae work much better than others (lesson 4).</li>
+        <li>The same equation has many rearrangements. Each gives a different iterative formula. If every step can be undone, their fixed points are roots of the same equation. One rearrangement can miss a root that another has. For {m:x^2-x-1=0}, {m:x=sqrt(x+1)} misses {m:-0.618}, but {m:x=1+frac(1, x)} has it as a fixed point. Some of the formulae work much better than others (lesson 4).</li>
         <li>In a &ldquo;show that&rdquo; question, start from {m:f(x)=0}, write every step, and finish on exactly the formula in the question.</li>
       </ul>
     </div>
@@ -326,7 +326,7 @@
         <li>Each corner on the line {m:y=x} is a point {m:(x_n, x_n)}. Its x-coordinate is the next value.</li>
         <li>Staircase: if g is increasing on an interval that holds all the values, the values only go up, or only go down. The reason: if {m:x_0 < x_1}, then {m:g(x_0) < g(x_1)}, which says {m:x_1 < x_2}.</li>
         <li>Cobweb: if g is decreasing on an interval that holds all the values, the values go above and below a fixed point in turn. The reason: if {m:x_0} is above the fixed point a, then {m:x_1=g(x_0)} is below {m:g(a)=a}.</li>
-        <li>If the path closes in on the point where the curve meets the line, the iteration converges to that root. If it moves away, it diverges (lesson 4). Both a staircase and a cobweb can do either.</li>
+        <li>If the path closes in on the point where the curve meets the line, the iteration converges to that root. If it moves away from that point, it does not converge to that root. It may close in on another one, or diverge (lesson 4). Both a staircase and a cobweb can do either.</li>
         <li>For a trigonometric rule, such as {m:x_(n+1)=cos(x_n)}, work in radians. Set the calculator on this page to RAD.</li>
       </ul>
     </div>
@@ -448,7 +448,7 @@
       <p><b>Key idea:</b> an iteration converges if its values get closer to one root, and diverges if they do not. The rearrangement and the starting value both matter.</p>
       <ul class="tick">
         <li>Convergent: the values get closer and closer to a root. Divergent: they do not settle. They may move away from the root, or keep jumping about.</li>
-        <li>To decide, work out several values, or draw the path. If the path closes in on the point where the curve meets the line {m:y=x}, the iteration converges. If it moves away, it diverges.</li>
+        <li>To decide, work out several values, or draw the path. If the path closes in on the point where the curve meets the line {m:y=x}, the iteration converges to that root. If it moves away from that point, it does not converge to that root. It may close in on another one, or diverge.</li>
         <li>A staircase and a cobweb can each converge or diverge. Whether g rises or falls tells you the shape of the path. It does not tell you whether the path closes in.</li>
         <li>A list of values suggests convergence but does not prove it. Lesson 7 shows how to prove how accurate a root is.</li>
         <li>A start close to a root does not guarantee convergence, and a different rearrangement may succeed where one fails. If an iteration diverges, try another rearrangement of the same equation.</li>
@@ -763,7 +763,7 @@
       <ol class="steps">
         <li>For {m:x_(n+1)=1+frac(1, x_n)}, the root is 1.618034&hellip; The values {m:x_5=1.625} and {m:x_6=1.61538} have errors 0.00697 and 0.00265. The ratio is {m:frac(0.00265, 0.00697)=0.38}. Here {m:g'(1.618)=-0.382}, and its size is 0.382.</li>
         <li>For Newton&ndash;Raphson on {m:x^2-2}, the root is {m:sqrt(2)=1.41421356} to 8 decimal places. The errors of {m:x_0}, {m:x_1}, {m:x_2} and {m:x_3} are 0.5858, 0.0858, 0.0025 and 0.0000021.</li>
-        <li>Each error is about a third of the square of the one before: {m:0.0858^2=0.00736}, and a third of that is 0.0025. The value {m:x_1=1.5} agrees with {m:sqrt(2)=1.4142} in none of its decimal places, {m:x_2=1.4167} agrees in its first 2, and {m:x_3=1.414216} agrees in its first 5, so the number of decimal places that agree more than doubles at each step.</li>
+        <li>Near the root, each error is about a third of the square of the one before: {m:0.0858^2=0.00736}, and a third of that is 0.0025. The value {m:x_1=1.5} agrees with {m:sqrt(2)=1.4142} in none of its decimal places, {m:x_2=1.4167} agrees in its first 2, and {m:x_3=1.414216} agrees in its first 5, so the number of decimal places that agree more than doubles at each step.</li>
       </ol>
       <!-- No figure: the working compares four errors. -->
     </div>
@@ -793,7 +793,7 @@
       <p class="qtext">A student uses Newton&ndash;Raphson on {m:f(x)=x^3-3x+1} with {m:x_0=1.05}, and {m:x_1} is far from {m:x_0}. Which is the best explanation?</p>
       <ul class="options">
         <li data-correct>f&prime;(1.05) is close to 0, so f(x_0) divided by f&prime;(x_0) is large</li>
-        <li data-why="The formula works for any function that can be differentiated, as the cubic and exponential examples in lesson 5 show. The problem here is the value of the derivative at the start.">The formula only works for quadratic functions</li>
+        <li data-why="The formula can be used with any function you can differentiate, not only quadratics, as the cubic and exponential examples in lesson 5 show. The problem here is the value of the derivative at the start.">The formula only works for quadratic functions</li>
         <li data-why="The formula works for either sign. For f(x) = x&sup2; &minus; 2 with a start of 1, f(1) = &minus;1 is negative, and the first step is a sensible one.">f(1.05) is negative, and the formula needs f(x_0) to be positive</li>
       </ul>
       <ol class="ladder"><li>Work out {m:f'(1.05)}. Is it large or small?</li><li>The formula divides by it.</li></ol>
@@ -1029,7 +1029,7 @@
         <li data-why="Two values that are both 2.62 to 2 decimal places do agree. The problem is that agreement does not prove the accuracy of the root.">2.61549 and 2.62345 do not agree to 2 decimal places</li>
       </ul>
       <ol class="ladder"><li>What do you need to show to prove a root is correct to 2 decimal places?</li><li>Work out the root of {m:x^2=7} on your calculator.</li></ol>
-      <div class="solution"><p>The rule is an iteration for {m:x^2=7}: a fixed point L has {m:L=L+0.05(7-L^2)}, so {m:L^2=7}. The root of {m:x^2=7} is {m:sqrt(7)=2.6458}, which is 2.65 to 2 decimal places. The iteration was still moving, so agreement of two successive values proves nothing. To test 2.62, use {m:f(x)=x^2-7} at 2.615 and 2.625. It gives {m:-0.1618} and {m:-0.1094}, both negative, so there is no change of sign, and the root is not between those numbers.</p></div>
+      <div class="solution"><p>The rule is an iteration for {m:x^2=7}: a fixed point L has {m:L=L+0.05(7-L^2)}, so {m:L^2=7}. The root of {m:x^2=7} is {m:sqrt(7)=2.6458}, which is 2.65 to 2 decimal places. The iteration was still moving, so agreement of two successive values proves nothing. To test 2.62, use {m:f(x)=x^2-7} at 2.615 and 2.625. It gives {m:-0.1618} and {m:-0.1094}, both negative, and f is increasing for x &gt; 0, so the root is not between those numbers.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Gus says:</b> Newton&ndash;Raphson is {m:x_(n+1)=x_n-frac(f'(x_n), f(x_n))}. For {m:f(x)=x^2-2} and {m:x_0=2}, that gives {m:x_1=2-frac(4, 2)=0}. What went wrong?</p>
@@ -1251,7 +1251,7 @@
     <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
     <div class="explain-model">
       <h3>A model explanation</h3>
-      <p>Rearrange {m:x^3+x-9=0} as {m:x=root(3, 9-x)}. The {term:iteration|iteration} {m:x_(n+1)=root(3, 9-x_n)} from {m:x_0=2} gives 1.9129, 1.9208, 1.9201, &hellip; Suppose the values close in on L. Then {m:x_n} and {m:x_(n+1)} both get close to L, and the rule is continuous, so {m:L=root(3, 9-L)}. Cube both sides: {m:L^3+L-9=0}. So L is a root.</p>
+      <p>Rearrange {m:x^3+x-9=0} as {m:x=root(3, 9-x)}. The {term:iteration|iteration} {m:x_(n+1)=root(3, 9-x_n)} from {m:x_0=2} gives 1.9129, 1.9208, 1.9201, &hellip; Suppose the values close in on L. Then {m:x_n} and {m:x_(n+1)} both get close to L, and the rule is continuous, so {m:L=root(3, 9-L)}. Cube both sides: {m:L^3+L-9=0}. So L is a root. Some rearrangements of the same equation do not converge.</p>
       <p>Values that agree do not prove the accuracy. Let {m:f(x)=x^3+x-9}. Then {m:f(1.915)=-0.062} and {m:f(1.925)=0.058}, to 3 decimal places. f is continuous and changes sign, so a root is between 1.915 and 1.925. It is 1.92 to 2 decimal places.</p>
     </div>
     <div class="explain-points-wrap">

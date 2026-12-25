@@ -509,9 +509,9 @@
     <figure class="figure-lg">{fig:sequences-converge}<figcaption>Look at the dashed line {m:y=6}. The dots rise towards it and each dot is closer to it than the one before. No dot is above the line. The terms settle on 6, so the limit is 6.</figcaption></figure>
     <figure class="figure-lg">{fig:sequences-diverge}<figcaption>Look at the dots at {m:n=2}, {m:n=3} and {m:n=4}. They are below, above and below the axis, and each is further away than the one before. The terms never settle, so this sequence is divergent.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> a sequence converges if its terms get as close as you like to one number. If a recurrence sequence converges, its limit satisfies an equation you can solve.</p>
+      <p><b>Key idea:</b> a sequence converges if its terms get as close as you like to one number, and then stay that close. If a recurrence sequence converges, its limit satisfies an equation you can solve.</p>
       <ul class="tick">
-        <li>Convergent: the terms get as close as you like to one number L, the limit. Getting closer is not enough: the terms of {m:u_n=3-frac(1, n)} also get closer to 4, but they never come within 1 of it. Divergent: not convergent. Growing without limit, or jumping about without settling, are both divergent.</li>
+        <li>Convergent: the terms get as close as you like to one number L, the limit, and then stay that close. Getting closer is not enough: the terms of {m:u_n=3-frac(1, n)} also get closer to 4, but they never come within 1 of it. Divergent: not convergent. Growing without limit, or jumping about without settling, are both divergent.</li>
         <li>For a rule in n, ask what happens to each part as n gets large. The fraction {m:frac(1, n)} gets close to 0, so {m:3+frac(4, n)} gets close to 3. For a fraction of two expressions in n, divide the numerator and the denominator by the highest power of n.</li>
         <li>If {m:u_(n+1)=f(u_n)} converges to L, then {m:u_n} and {m:u_(n+1)} are both close to L. So L satisfies {m:L=f(L)}. A value that satisfies this equation is a {term:fixed-point|fixed point} of f.</li>
         <li>This equation only helps when the sequence does converge. It may have more than one solution, and a solution may not fit the terms. Check the first few terms.</li>
@@ -790,7 +790,7 @@
         <li data-why="The first terms are 150, 140, 128, ... and they fall. The second term is 1.2 times 150 minus 40, which is 140, and that is less than 150.">The number rises without limit</li>
       </ul>
       <ol class="ladder"><li>Work out {m:u_2}, {m:u_3} and {m:u_4}. Do they rise or fall?</li><li>Write the change in one year, {m:u_(n+1)-u_n}. Which number makes it 0? Is the change positive or negative at the first term?</li></ol>
-      <div class="solution"><p>{m:u_2=1.2*150-40=140} and {m:u_3=1.2*140-40=128}. The change in one year is {m:u_(n+1)-u_n=0.2u_n-40}. It is 0 when {m:u_n=200}, and negative when {m:u_n < 200}. The first term is 150, so the terms fall, and each fall is bigger than the one before. The terms fall every year, and in the end they are negative. A population cannot be negative, so the model stops making sense.</p></div>
+      <div class="solution"><p>{m:u_2=1.2*150-40=140} and {m:u_3=1.2*140-40=128}. The change in one year is {m:u_(n+1)-u_n=0.2u_n-40}. It is 0 when {m:u_n=200}, and negative when {m:u_n < 200}. The first term is 150, so the terms fall every year, and each fall is bigger than the one before. In the end they are negative. A population cannot be negative, so the model stops making sense.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">The second fish farm has {m:u_(n+1)=1.2u_n-40} with {m:u_1=150}. Find the value of n for which {m:u_n} is first negative.</p>
