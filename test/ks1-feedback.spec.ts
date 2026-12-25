@@ -132,6 +132,42 @@ test('/courses/ks1/y1-bonds-10.html: the last step shows a medal and leads on to
   await expect(page.locator('section.ks1-step:not([hidden])')).toHaveCount(1); // the next mission's stage, at its first step
 });
 
+test('/courses/ks1/y1-bonds-10.html: a wrong answer is never shown in red, and the question is as big as the design says', async ({ page }) => {
+  await goToStep(page, 'Try it');
+  const question = page.locator('section.ks1-step:not([hidden]) .q').first();
+  await question.getByLabel('Your answer').fill('5');
+  await question.getByRole('button', { name: 'Check' }).click();
+  const feedback = question.locator('.q-feedback');
+  await expect(feedback).toHaveText('Have another go.');
+  const ink = await page.locator('main.ks1').evaluate((main) => getComputedStyle(main).color);
+  expect(await feedback.evaluate((box) => getComputedStyle(box).color), 'ink, as the rest of the page').toBe(ink);
+  expect(await feedback.evaluate((box) => getComputedStyle(box, '::before').content), 'an arrow, not a colour, marks it').toContain('\u2192');
+  const questionSize = () => question.locator('.qtext').evaluate((words) => getComputedStyle(words).fontSize);
+  expect(await questionSize()).toBe('28px');
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await questionSize()).toBe('22px');
+});
+
+test('/courses/ks1/y1-bonds-10.html: the mission\'s own message for a slip is said in the recorded voice', async ({ page }) => {
+  const manifest = JSON.parse(readFileSync('public/audio/book/manifest.json', 'utf8')) as Record<string, string>;
+  const clips: string[] = [];
+  page.on('request', (request) => { if (request.url().includes('/audio/book/') && request.url().endsWith('.ogg')) clips.push(request.url()); });
+  await goToStep(page, 'Try it');
+  const question = page.locator('section.ks1-step:not([hidden]) .q').first();
+  await question.getByLabel('Your answer').fill('8'); // the counters, not the empty squares: the mission has words for this slip
+  await question.getByRole('button', { name: 'Check' }).click();
+  const feedback = question.locator('.q-feedback');
+  await expect(feedback).toHaveText('That is how many counters there are. Count the empty ones.');
+  const hashes = await feedback.evaluate(async (box) => {
+    const { splitSentences, toSpoken } = await import('/js/book-speech.mjs');
+    const { hashText } = await import('/js/book-audio.mjs');
+    return splitSentences(toSpoken(box.textContent ?? '')).map((sentence: { text: string }) => hashText(sentence.text) as string);
+  });
+  expect(hashes.length).toBeGreaterThan(0);
+  expect(hashes.filter((hash) => !manifest[hash]), 'every sentence of the message has a recording').toEqual([]);
+  await expect.poll(() => clips.some((url) => url.endsWith(`/${manifest[hashes[0]]}`))).toBe(true);
+});
+
 test('/courses/ks1/feedback-preview.html: every sentence a mission can say to an answer has a recording', async ({ page }) => {
   const manifest = JSON.parse(readFileSync('public/audio/book/manifest.json', 'utf8')) as Record<string, string>;
   await page.goto(PREVIEW);

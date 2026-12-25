@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
 import { nextMission, teaser, renderEnding, addEnding } from '../src/book/ks1/ending.mjs';
+import { slipSentences } from '../src/book/ks1/slip-messages.mjs';
 import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from '../public/js/book-praise.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -109,10 +110,18 @@ function endingFor(mission) {
 // sentence is on a page: the recordings job (scripts/book-audio.mjs) records what pages say, and keeps those clips.
 function renderFeedbackPreview() {
   const sentences = (line) => line.match(/[^.!?]+[.!?]/g).map((sentence) => `    <p class="say">${sentence.trim()}</p>`).join('\n');
-  const part = (heading, lines) => `  <section class="ks1-step" data-step-label="${heading}">
-    <h2>${heading}</h2>
+  const part = (heading, lines) => `  <section class="ks1-step" data-step-label="${esc(heading)}">
+    <h2>${esc(heading)}</h2>
 ${lines.map(sentences).join('\n')}
   </section>`;
+  // A mission's own messages for the slips it expects, a sentence to a line, so each has its recording too.
+  const slips = inCourseOrder.filter((mission) => mission.pageFile).map((mission) => {
+    const lines = slipSentences(expandFigures(readFileSync(mission.pageFile, 'utf8'), mission.id));
+    return lines.length === 0 ? '' : `  <section class="ks1-step" data-step-label="${esc(mission.title)}">
+    <h2>${esc(mission.title)}</h2>
+${lines.map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
+  </section>`;
+  }).filter(Boolean).join('\n');
   return `<main class="book ks1 ks1-y1" data-book-page="topic" data-topic="ks1-feedback-preview">
 <header class="ks1-stage-bar">
   <a class="ks1-stage-back" href="index.html">All missions</a>
@@ -124,6 +133,7 @@ ${part('Right with a clue', KS1_PRAISE['after-clues'])}
 ${part('Right after another go', KS1_PRAISE['after-a-slip'])}
 ${part('Right after the answer was shown', [...KS1_PRAISE['after-the-answer'], KS1_HERE_IS_WHY])}
 ${part('Not right yet', [...KS1_NUDGES, KS1_STILL_STUCK])}
+${slips}
 </main>`;
 }
 

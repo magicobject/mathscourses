@@ -304,9 +304,15 @@ html.ks1-calm .ks1-sparkle { display: none; }
 @media (max-width: 400px) { .ks1-q { padding: .5rem .125rem; border-width: 2px; } .ks1-q.q-correct { border-width: 5px; } .ks1-q > * { margin-left: .25rem; margin-right: .25rem; } .ks1-q > .manip { margin-left: 0; margin-right: 0; } }
 /* Messages in these questions are the page's ink on its paper (about 17:1 in light and 16:1 in dark, computed from the two tokens), so
    they pass in every theme; the kind is told by the sign in front (tick, arrow) and by the words, not by colour. */
-.ks1-q .q-feedback, .ks1-q .q-feedback.ok, .ks1-q .q-feedback.oops, .ks1-q .q-feedback.nearly { color: var(--ks1-ink); font-weight: 700; min-height: 2.4rem; }
-.ks1-q .q-feedback.oops::before { content: "\2192\00a0"; }
-.ks1-q .q-feedback.nearly::before { content: "\2192\00a0"; }
+/* Every KS1 question, the shared kind (.q) too: what the page says to an answer is ink on paper (16.82 light, 16.59
+   dark), never red and never told by colour; a tick marks right and an arrow marks "have another go" (design section 2). */
+.ks1-q .q-feedback, .ks1-q .q-feedback.ok, .ks1-q .q-feedback.oops, .ks1-q .q-feedback.nearly,
+.ks1 .q .q-feedback, .ks1 .q .q-feedback.ok, .ks1 .q .q-feedback.oops, .ks1 .q .q-feedback.nearly { color: var(--ks1-ink); font-weight: 700; min-height: 2.4rem; }
+.ks1-q .q-feedback.oops::before, .ks1 .q .q-feedback.oops::before { content: "\2192\00a0"; content: "\2192\00a0" / ""; }
+.ks1-q .q-feedback.nearly::before, .ks1 .q .q-feedback.nearly::before { content: "\2192\00a0"; content: "\2192\00a0" / ""; }
+/* The question itself is as big as the lines read to the child: 28px, and 22px on a narrow phone (design section 3). */
+.ks1 .q .qtext, .ks1-q .qtext { font-size: 1.75rem; font-weight: 700; line-height: 1.3; color: var(--ks1-ink); }
+@media (max-width: 400px) { .ks1 .q .qtext, .ks1-q .qtext { font-size: 1.375rem; } }
 
 /* Counting pictures (src/book/ks1/figures.mjs): thick ink outline, the shape tells the kind, never colour alone. */
 .ks1-objects { max-width: 22rem; width: 100%; height: auto; display: block; margin: .5rem 0; }
