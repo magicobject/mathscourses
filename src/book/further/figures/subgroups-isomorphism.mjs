@@ -62,7 +62,65 @@ function cosetsPicture() {
   });
 }
 
+/** Lesson 5: addition modulo 4, and the numbers it is renamed to in multiplication modulo 5. RENAMED[k] is the new name of k. */
+export const RENAMED = Object.freeze([1, 2, 4, 3]);
+export const SMALL_TABLES = Object.freeze([
+  { sign: '+', words: '+ modulo 4', headings: [0, 1, 2, 3], combine: (a, b) => (a + b) % 4 },
+  { sign: '\u00d7', words: '\u00d7 modulo 5', headings: RENAMED, combine: (a, b) => (a * b) % 5 },
+]);
+
+/** A square cell for element number "kind" of either group: each has its own tint and its own small mark, so the pattern does not depend on colour. */
+function patternCell(p, x, y, size, kind, value, table) {
+  const fill = ['class="shade"', 'class="shade-hatch" fill="url(#hatch)"', 'class="box"', 'class="shade strip"'][kind];
+  const place = `x="${x}" y="${y}" width="${size}" height="${size}"`;
+  p.raw(`<rect ${fill} ${place}/><rect class="line" fill="none" data-table="${table}" data-kind="${kind}" data-value="${value}" ${place}/>`);
+  const [markX, markY] = [x + size - 9, y + 9];
+  const mark = [
+    `<circle class="arrowhead" cx="${markX}" cy="${markY}" r="4.5"/>`,
+    `<polygon class="arrowhead" points="${markX},${markY - 5} ${markX + 5},${markY + 4} ${markX - 5},${markY + 4}"/>`,
+    `<rect class="arrowhead" x="${markX - 4}" y="${markY - 4}" width="8" height="8"/>`,
+    `<polygon class="arrowhead" points="${markX - 5},${markY - 5} ${markX + 5},${markY - 5} ${markX},${markY + 4}"/>`,
+  ][kind];
+  p.raw(mark);
+  p.note(x + size / 2 - 4, y + size / 2 + 13, String(value), { anchor: 'middle' });
+}
+
+function samePatternPicture() {
+  const p = plane({ width: 540, height: 400, left: 0, right: 0, top: 0, bottom: 0, grid: false, axes: false, ticks: false });
+  const size = 46;
+  // the renaming, one pair for each element
+  RENAMED.forEach((newName, k) => {
+    const x = 13 + k * 133;
+    patternCell(p, x, 12, size, k, k, 'old-name');
+    p.raw(`<line class="line" x1="${x + size + 4}" y1="35" x2="${x + size + 13}" y2="35"/><polygon class="arrowhead" points="${x + size + 25},35 ${x + size + 12},29 ${x + size + 12},41"/>`);
+    patternCell(p, x + size + 28, 12, size, k, newName, 'new-name');
+  });
+  SMALL_TABLES.forEach(({ sign, words, headings, combine }, table) => {
+    const [left, top] = [table === 0 ? 10 : 300, 140];
+    p.note(left + 2.5 * size, 118, words, { anchor: 'middle' });
+    p.note(left + size / 2, top + size / 2 + 5, sign, { anchor: 'middle' });
+    headings.forEach((a, row) => {
+      p.note(left + size * (row + 1.5), top + size / 2 + 5, String(a), { cls: 'alt', anchor: 'middle' });
+      p.note(left + size / 2, top + size * (row + 1.5) + 13, String(a), { cls: 'alt', anchor: 'middle' });
+      headings.forEach((b, column) => {
+        const value = combine(a, b);
+        patternCell(p, left + size * (column + 1), top + size * (row + 1), size, headings.indexOf(value), value, String(table));
+      });
+    });
+    p.raw(`<path class="line" fill="none" d="M${left} ${top + size} H${left + 5 * size} M${left + size} ${top} V${top + 5 * size}"/>`);
+  });
+  const rows = ({ headings, combine }) => headings.map((a) => headings.map((b) => combine(a, b)).join(', ')).join('; ');
+  return p.svg({
+    id: 'subgroups-isomorphism-same-pattern',
+    title: 'The table of addition modulo 4 and the table of multiplication modulo 5, with matching cells marked the same way',
+    desc: `Along the highest part of the picture, arrows show the new name of each element: ${RENAMED.map((newName, k) => `${k} becomes ${newName}`).join(', ')}. Each pair has its own shading and its own small corner mark. Below are two tables side by side. The first is addition modulo 4, with headings 0, 1, 2, 3 and rows ${rows(SMALL_TABLES[0])}. The second is multiplication modulo 5, with headings in the order 1, 2, 4, 3 and rows ${rows(SMALL_TABLES[1])}. A cell of the second table has the same shading and mark as the cell in the same place in the first.`,
+  });
+}
+
 export const FIGURES = {
+  // ---- lesson 5: one pattern under two sets of names ----
+  'subgroups-isomorphism-same-pattern': samePatternPicture,
+
   // ---- lesson 3: the cosets as equal rows that fill the group ----
   'subgroups-isomorphism-cosets': () => cosetsPicture(),
 

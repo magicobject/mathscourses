@@ -1,5 +1,5 @@
-// Figures for the Combinatorics page (src/pages/courses/further-pure/combinatorics.html), section 4: inclusion and exclusion.
-// The circles are computed: the overlap is drawn from where they cross, and each number sits in the middle of its own region.
+// Figures for the Combinatorics page (src/pages/courses/further-pure/combinatorics.html), section 3: a round table and
+// gaps in a row; section 4: inclusion and exclusion. In section 4 the circles are computed: the overlap is drawn from where they cross, and each number sits in the middle of its own region.
 import { plane } from '../../alevel/figure-lib.mjs';
 
 /** The class of the worked example "two groups in a class": the counts the page gives and works out. */
@@ -48,7 +48,60 @@ const blank = (width, height) => plane({ width, height, left: 0, right: 0, top: 
 const circle = (p, { name, x, y, r }) => p.raw(`<circle class="line" data-set="${name}" cx="${x}" cy="${y}" r="${r}"/>`);
 const text = (p, x, y, words, anchor = 'middle', data = '') => p.raw(`<text class="svg-t"${data} x="${x}" y="${y}" text-anchor="${anchor}">${words}</text>`);
 
+/** Section 3: four people going clockwise round a table from the highest seat, and the same seating after each turn by one seat. */
+export const PEOPLE = Object.freeze(['A', 'B', 'C', 'D']);
+export const TURNED_SEATINGS = Object.freeze(PEOPLE.map((_, turns) => PEOPLE.map((__, seat) => PEOPLE[(seat - turns + PEOPLE.length) % PEOPLE.length])));
+/** Section 3: the four girls of the worked example, and the gaps they leave. */
+export const GIRLS_IN_A_ROW = 4;
+
 export const FIGURES = {
+  'combinatorics-round-table': () => {
+    const p = blank(540, 480);
+    const [tableRadius, seatRadius, rowY] = [34, 56, 418];
+    TURNED_SEATINGS.forEach((seating, index) => {
+      // two tables in each of two lines, so that an equals sign is never next to a letter
+      const [x, tableY] = [175 + 240 * (index % 2), 78 + 165 * Math.floor(index / 2)];
+      const rowX = 66 + 136 * index;
+      p.raw(`<circle class="shade" cx="${x}" cy="${tableY}" r="${tableRadius}"/><circle class="line" fill="none" cx="${x}" cy="${tableY}" r="${tableRadius}"/>`);
+      seating.forEach((person, seat) => {
+        const angle = (seat * Math.PI) / 2; // clockwise from the highest seat
+        const [seatX, seatY] = [x + seatRadius * Math.sin(angle), tableY - seatRadius * Math.cos(angle)];
+        text(p, seatX.toFixed(1), (seatY + 10).toFixed(1), person, 'middle', ` data-table="${index}" data-seat="${seat}"`);
+      });
+      text(p, rowX, rowY, seating.join(''), 'middle', ` data-row="${index}"`);
+      if (index > 0) {
+        text(p, x - 120, tableY + 10, '=');
+        text(p, rowX - 68, rowY, '\u2260');
+      }
+    });
+    text(p, 270, 350, 'one seating, seen four ways');
+    text(p, 270, 460, 'four different rows');
+    return p.svg({
+      id: 'combinatorics-round-table',
+      title: 'Four round tables that show one seating turned, above four rows that are all different',
+      desc: `Four round tables, two above and two below, with equals signs between them. Each has the people A, B, C and D round it. Going clockwise from the highest seat, the tables read ${TURNED_SEATINGS.map((seating) => seating.join(', ')).join('; ')}. Each table is the one before with everyone moved one seat clockwise. Under them is written: one seating, seen four ways. Below are the four rows ${TURNED_SEATINGS.map((seating) => seating.join('')).join(', ')}, with not-equal signs between them, and the words: four different rows.`,
+    });
+  },
+  'combinatorics-gaps': () => {
+    const p = blank(540, 125);
+    const [radius, box, space, y] = [24, 46, 12, 40];
+    let x = 11;
+    for (let gap = 1; gap <= GIRLS_IN_A_ROW + 1; gap += 1) {
+      p.raw(`<rect class="curve-b" fill="none" data-gap="${gap}" x="${x}" y="${y - box / 2}" width="${box}" height="${box}"/>`);
+      text(p, x + box / 2, y + 10, String(gap));
+      x += box + space;
+      if (gap > GIRLS_IN_A_ROW) break;
+      p.raw(`<circle class="shade" cx="${x + radius}" cy="${y}" r="${radius}"/><circle class="line" fill="none" data-girl="${gap}" cx="${x + radius}" cy="${y}" r="${radius}"/>`);
+      text(p, x + radius, y + 10, 'G');
+      x += 2 * radius + space;
+    }
+    text(p, 270, 106, `${GIRLS_IN_A_ROW + 1} gaps for the boys`);
+    return p.svg({
+      id: 'combinatorics-gaps',
+      title: 'Four girls in a row, with a numbered gap at each end and between each pair',
+      desc: 'Four shaded circles in a row are labelled G, one for each girl. There is an empty dashed box before the first, between each pair and after the last. The boxes are numbered 1 to 5 from left to right. Under the row is written: 5 gaps for the boys.',
+    });
+  },
   'combinatorics-two-sets': () => {
     const p = blank(540, 440);
     p.raw('<rect class="line" x="10" y="10" width="520" height="420" fill="none"/>');

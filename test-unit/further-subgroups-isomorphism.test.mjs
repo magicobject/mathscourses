@@ -818,3 +818,18 @@ test('the grid of cosets holds each element of addition modulo 24 once, one cose
   assert.deepEqual(seen.sort((x, y) => x - y), Array.from({ length: MODULUS }, (_, i) => i));
   assert.ok(svg.includes('>4 in each coset</text>') && svg.includes('>6 \u00d7 4 = 24</text>'));
 });
+
+test('the two small tables have one pattern, and the renaming is an isomorphism', () => {
+  const svg = FIGURES['subgroups-isomorphism-same-pattern']();
+  const cells = (table) => [...svg.matchAll(new RegExp(`data-table="${table}" data-kind="(\\d)" data-value="(\\d)"`, 'g'))].map((found) => ({ kind: Number(found[1]), value: Number(found[2]) }));
+  const [added, multiplied] = [cells('0'), cells('1')];
+  const headings = [1, 2, 4, 3];
+  assert.deepEqual(added.map(({ value }) => value), [0, 1, 2, 3].flatMap((a) => [0, 1, 2, 3].map((b) => (a + b) % 4)));
+  assert.deepEqual(multiplied.map(({ value }) => value), headings.flatMap((a) => headings.map((b) => (a * b) % 5)));
+  assert.deepEqual(added.map(({ kind }) => kind), multiplied.map(({ kind }) => kind), 'cell by cell, the same pattern');
+  added.forEach(({ kind, value }, at) => assert.ok(kind === value && multiplied[at].value === headings[value], 'each cell is renamed'));
+  assert.deepEqual(cells('old-name').map(({ value }) => value), [0, 1, 2, 3]);
+  assert.deepEqual(cells('new-name').map(({ value }) => value), headings);
+  const place = SOURCE.indexOf('{fig:subgroups-isomorphism-same-pattern}');
+  assert.ok(SOURCE.indexOf('Suppose you rename the elements of a Cayley table') < place && place < SOURCE.indexOf('First, a word you need'));
+});
