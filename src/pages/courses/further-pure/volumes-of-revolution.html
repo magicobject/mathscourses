@@ -81,7 +81,10 @@
   <div class="wrap narrow">
     <h2>1. Spinning a region about the x-axis</h2>
     <p>Take the region under a curve {m:y=f(x)}, above the x-axis, between {m:x=a} and {m:x=b}. Spin it once all the way round (a full turn, {m:360deg}) {term:axis-of-revolution|about the x-axis}. It sweeps out a solid such as a cone, a bowl or a vase. This is a <b>{term:solid-of-revolution|solid of revolution}</b>.</p>
+    <figure class="figure-lg">{fig:volumes-of-revolution-region}<figcaption>The region under {m:y=sqrt(x)} from {m:x=0} to {m:x=4}, before it is spun. One thin strip is marked.</figcaption></figure>
+    <figure class="figure-lg">{fig:volumes-of-revolution-solid}<figcaption>The solid that the region sweeps out about the x-axis. The dashed curve is where {m:y=sqrt(x)} is after half a turn. The strip sweeps out one thin disc.</figcaption></figure>
     <p>Cut the solid into thin slices at right angles to the x-axis, each of thickness {m:delta x}. {m:delta x} is one symbol, read &ldquo;delta x&rdquo;. It means {term:small-increment|a small step} in {m:x}: here, the thickness of one slice. It is not {m:delta} times {m:x}. A slice at a point where the curve has height {m:y} is almost a short cylinder, a <b>{term:disc-slice|disc}</b>, with radius {m:y} and thickness {m:delta x}. Its volume is {m:pi y^2 delta x}: the area of the circular face, {m:pi y^2}, times the thickness. Let {m:V(x)} be the volume from {m:x=a} up to {m:x}. One more slice adds about {m:pi y^2 delta x}, so the volume grows at the rate {m:pi y^2}. That is the same argument as for area, where the area grew at the rate {m:y}. So the volume is the integral of {m:pi y^2}:</p>
+    <figure class="figure-lg">{fig:volumes-of-revolution-disc}<figcaption>One slice, drawn large. The area of its round face is {m:pi y^2}, and its thickness is {m:delta x}.</figcaption></figure>
     <p class="formula">{m:V=pi int(a, b) y^2 dx}</p>
     <p>A check with numbers: for {m:y=3} between {m:x=0} and {m:x=2}, {m:pi int(0, 2) 9 dx=18pi}, which is the cylinder {m:pi*3^2*2=18pi}.</p>
     <ol class="steps">
@@ -214,6 +217,7 @@
       <ol class="steps"><li>Make {m:x^2} the subject: {m:x^2=y}.</li><li>The limits are {m:y=1} and {m:y=9}: {m:V=pi int(1, 9) y dy=pi[frac(y^2, 2)]_1^9}.</li><li>Put in the limits: {m:pi(frac(81, 2)-frac(1, 2))=40pi}.</li></ol>
       <p>The volume is {m:40pi}.</p>
     </div>
+    <figure class="figure-lg">{fig:volumes-of-revolution-bowl}<figcaption>The bowl. The slices lie flat, one on top of another, so the radius of each is {m:x} and its thickness is {m:delta y}. The scales on the two axes are different.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a fractional power</h3>
       <p>The region between {m:y=x^3} (with {m:x>=0}), the y-axis and the line {m:y=8} is spun about the y-axis. Find the exact volume.</p>

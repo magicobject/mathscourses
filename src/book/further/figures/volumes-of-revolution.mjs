@@ -1,9 +1,19 @@
 // Figures for the Further Pure "Volumes of revolution" page (src/pages/courses/further-pure/volumes-of-revolution.html).
 //
-// Both belong to lesson 3, "a region between two curves", and are drawn from the same two functions, y = x and y = x^2:
+// Lesson 1 has the region under y = sqrt(x), the solid it sweeps out and one disc of that solid; lesson 2 has the bowl from y = x^2,
+// with a disc lying flat. The solids are drawn by ../solid-lib.mjs from the same functions as the regions.
+//
+// Lesson 3, "a region between two curves", has two pictures drawn from the same two functions, y = x and y = x^2:
 // the region with one thin strip, and the washer that strip sweeps out, seen face on. The washer's radii are the two heights
 // of the strip, so the ring has the proportions of the region. test-unit/further-volumes-of-revolution.test.mjs recomputes them.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { solidOfRevolution, discSlice } from '../solid-lib.mjs';
+
+/** Lesson 1: the region under y = sqrt(x) from 0 to 4, spun about the x-axis, and one thin slice of it. */
+export const ROOT_SOLID = Object.freeze({ radius: Math.sqrt, from: 0, to: 4, slice: Object.freeze([2.1, 2.3]) });
+/** Lesson 2: the bowl. The curve y = x^2 (x >= 0) between y = 1 and y = 9, spun about the y-axis: the radius at height y is sqrt(y). */
+export const BOWL = Object.freeze({ radius: Math.sqrt, from: 1, to: 9, slice: Object.freeze([4.8, 5.2]) });
+const middleOf = ([low, high]) => (low + high) / 2;
 
 export const upperCurve = (x) => x;
 export const lowerCurve = (x) => x * x;
@@ -31,7 +41,88 @@ function measure(graph, from, to, name) {
   graph.raw(`<g data-measure="${name}" data-from="${from.join(',')}" data-to="${to.map((value) => +value.toFixed(6)).join(',')}"><line class="line" style="stroke-width:2.5" x1="${fmt(x1)}" y1="${fmt(y1)}" x2="${fmt(x2)}" y2="${fmt(y2)}"/>${head(x2, y2, 1)}${head(x1, y1, -1)}</g>`);
 }
 
+/** A line between two pixel points with an arrowhead at each end, for a length marked on a solid. */
+function measurePixels(graph, [x1, y1], [x2, y2], name) {
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
+  const size = Math.min(12, length * 0.4);
+  const head = (tipX, tipY, way) => `<polygon class="arrowhead" points="${fmt(tipX)},${fmt(tipY)} ${fmt(tipX - way * size * ux - 0.45 * size * uy)},${fmt(tipY - way * size * uy + 0.45 * size * ux)} ${fmt(tipX - way * size * ux + 0.45 * size * uy)},${fmt(tipY - way * size * uy - 0.45 * size * ux)}"/>`;
+  graph.raw(`<g data-length="${name}"><line class="line" style="stroke-width:2.5" x1="${fmt(x1)}" y1="${fmt(y1)}" x2="${fmt(x2)}" y2="${fmt(y2)}"/>${head(x2, y2, 1)}${head(x1, y1, -1)}</g>`);
+}
+
 export const FIGURES = {
+  // ---- lesson 1: the region, the solid it sweeps out, and one disc ----
+  'volumes-of-revolution-region': () => {
+    const { radius, from, to, slice } = ROOT_SOLID;
+    const graph = equalPlane([-0.4, 5], [-0.5, 2.5]);
+    graph.shade(radius, () => 0, from, to);
+    const [left, right] = slice;
+    const at = middleOf(slice);
+    const corners = [[left, 0], [right, 0], [right, radius(at)], [left, radius(at)]];
+    graph.raw(`<polygon class="shade strip" data-strip="${at}" points="${corners.map(([px, py]) => `${fmt(graph.X(px))},${fmt(graph.Y(py))}`).join(' ')}"/>`);
+    graph.line(to, 0, to, radius(to), { cls: 'line' });
+    graph.curve(radius, { from, to: 4.7 });
+    measure(graph, [left - 0.16, 0], [left - 0.16, radius(left - 0.16)], 'y');
+    graph.text(left - 0.34, 0.55, 'y', { anchor: 'end' });
+    graph.text(at, 0, '\u03b4x', { dy: 32 });
+    graph.text(to, 0, '4', { cls: 'small', dy: 32 });
+    graph.text(2.6, 2.1, 'y = \u221ax', { anchor: 'end' });
+    return graph.svg({
+      id: 'volumes-of-revolution-region',
+      title: 'The region under the curve y equals root x from x equals 0 to 4, with one thin upright strip',
+      desc: 'Axes x and y with the same scale on both. The curve y = root x starts at the origin and rises to the right. The region between the curve and the x-axis, from 0 to 4, is shaded. One thin upright strip goes from the x-axis up to the curve. Its height is labelled y and its width is labelled delta x.',
+    });
+  },
+  'volumes-of-revolution-solid': () => {
+    const { radius, from, to, slice } = ROOT_SOLID;
+    const graph = equalPlane([-0.4, 5], [-2.3, 2.5]);
+    solidOfRevolution(graph, { radius, axis: 'x', from, to });
+    discSlice(graph, { radius: radius(middleOf(slice)), axis: 'x', from: slice[0], to: slice[1] });
+    graph.text(1.9, 2.1, 'y = \u221ax', { anchor: 'end' });
+    return graph.svg({
+      id: 'volumes-of-revolution-solid',
+      title: 'The solid swept out by spinning the region about the x-axis, with one thin disc inside it',
+      desc: 'The curve y = root x above the x-axis, drawn as a solid line, and its mirror image below the axis, drawn as a dashed line, make the outline of a solid lying on its side. It is pointed at the origin and widest at x = 4, where its round end faces to the right. Inside it one thin disc, standing upright, reaches from the lower outline to the upper one. The disc is where the strip of the last picture was.',
+    });
+  },
+  'volumes-of-revolution-disc': () => {
+    const graph = equalPlane([-1.7, 1.7], [-1.5, 1.45], { axes: false });
+    const { centre, faceEdges, behindEdges } = discSlice(graph, { radius: 1, axis: 'x', from: -0.2, to: 0.2 });
+    measurePixels(graph, centre, faceEdges[0], 'y');
+    const lift = 16;
+    measurePixels(graph, [behindEdges[0][0], behindEdges[0][1] - lift], [faceEdges[0][0], faceEdges[0][1] - lift], 'delta-x');
+    graph.raw(`<circle class="pt" cx="${fmt(centre[0])}" cy="${fmt(centre[1])}" r="6"/>`);
+    graph.note(centre[0] + 14, (centre[1] + faceEdges[0][1]) / 2 + 8, 'y');
+    graph.note((behindEdges[0][0] + faceEdges[0][0]) / 2, faceEdges[0][1] - lift - 14, '\u03b4x', { anchor: 'middle' });
+    graph.text(0, -1.38, 'volume = \u03c0y^2 \u03b4x');
+    return graph.svg({
+      id: 'volumes-of-revolution-disc',
+      title: 'One disc drawn large: a short cylinder with radius y and thickness delta x',
+      desc: 'A short cylinder standing on its edge, with its round face turned a little towards the right. The distance from the centre of the face to its edge is labelled y. The thickness of the cylinder, from one round face to the other, is labelled delta x. Underneath: volume equals pi y squared delta x.',
+    });
+  },
+
+  // ---- lesson 2: the bowl, with a disc lying flat ----
+  'volumes-of-revolution-bowl': () => {
+    const { radius, from, to, slice } = BOWL;
+    const graph = plane({ xmin: -4, xmax: 4, ymin: 0, ymax: 10.6, width: WIDTH, height: 720, ...MARGIN, grid: false, ticks: false });
+    solidOfRevolution(graph, { radius, axis: 'y', from, to });
+    const { centre, faceEdges, behindEdges } = discSlice(graph, { radius: radius(middleOf(slice)), axis: 'y', from: slice[0], to: slice[1] });
+    measurePixels(graph, centre, faceEdges[1], 'x');
+    const out = 22;
+    measurePixels(graph, [behindEdges[1][0] + out, behindEdges[1][1]], [faceEdges[1][0] + out, faceEdges[1][1]], 'delta-y');
+    graph.note((centre[0] + faceEdges[1][0]) / 2, centre[1] - 12, 'x', { anchor: 'middle' });
+    graph.note(faceEdges[1][0] + out + 14, (behindEdges[1][1] + faceEdges[1][1]) / 2 + 8, '\u03b4y');
+    graph.text(-radius(from), from, '1', { cls: 'small', anchor: 'end', dx: -16, dy: 8 });
+    graph.text(-radius(to), to, '9', { cls: 'small', anchor: 'end', dx: -14, dy: 8 });
+    graph.text(2.75, 6.6, 'y = x^2', { anchor: 'start', dx: 8 });
+    return graph.svg({
+      id: 'volumes-of-revolution-bowl',
+      title: 'The bowl made by spinning part of the curve y equals x squared about the y-axis, with one thin disc lying flat inside it',
+      desc: 'The curve y = x squared on the right, drawn as a solid line, and its mirror image on the left, drawn as a dashed line, make the outline of a bowl standing on the y-axis. Its lower rim is a small oval at the height 1 and its upper rim is a large oval at the height 9. Between them one thin disc lies flat. The distance from the y-axis to the edge of the disc is labelled x, and the thickness of the disc is labelled delta y. The scales on the two axes are different.',
+    });
+  },
+
   'volumes-of-revolution-between-curves': () => {
     const graph = equalPlane([-0.12, 1.4], [-0.12, 1.22]);
     const [start, end] = MEETING_XS;

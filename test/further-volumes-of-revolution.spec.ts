@@ -143,13 +143,13 @@ test.describe('the maths is drawn and the page is navigable', () => {
     }
   });
 
-  test('the two figures are drawn, each with a title and a description', async ({ page }) => {
+  test('the six figures are drawn, each with a title and a description', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const figures = await page.locator('main figure.figure-lg svg').evaluateAll((nodes) => nodes.map((node) => ({
       title: node.querySelector('title')?.textContent ?? '',
       description: node.querySelector('desc')?.textContent ?? '',
     })));
-    expect(figures.length).toBe(2);
+    expect(figures.length).toBe(6);
     for (const figure of figures) {
       expect(figure.title.length).toBeGreaterThan(0);
       expect(figure.description.length).toBeGreaterThan(0);
