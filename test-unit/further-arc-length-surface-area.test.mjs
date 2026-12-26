@@ -438,11 +438,12 @@ test('the triangle of one piece, the band and the strip are drawn from their cur
   const ends = (name) => { const found = new RegExp(`data-measure="${name}" data-from="([^"]*)" data-to="([^"]*)"`).exec(band); return [found[1], found[2]].map((pair) => pair.split(',').map(Number)); };
   const [[fromX, fromY], [toX, toY]] = ends('ds');
   assert.ok(close(fromY, sqrt(fromX), 1e-5) && close(toY, sqrt(toX), 1e-5));
-  const [[acrossFrom], [acrossTo]] = ends('dx');
+  const [acrossFrom, acrossTo, level] = /data-across="([^"]*)"/.exec(band)[1].split(',').map(Number);
+  assert.ok(close(level, fromY, 1e-5), 'dx starts at the lower end of ds, so ds is the hypotenuse');
   assert.deepEqual([acrossFrom, acrossTo], [fromX, toX]);
   assert.deepEqual([fromX, toX], [BAND.from, BAND.to]);
   const ds = Math.hypot(toX - fromX, toY - fromY);
-  assert.ok(ds > 1.1 * (toX - fromX), 'the slant shows');
+  assert.ok(ds > 1.4 * (toX - fromX), 'the slant shows');
   // the strip: as long as the circle of the middle radius, as wide as ds, so its area is that of the slanted band
   const [length, width] = /data-strip="([^"]*)"/.exec(FIGURES['arc-length-surface-area-strip']())[1].split(',').map(Number);
   assert.ok(close(width, ds, 1e-5) && close(width, bandWidth(), 1e-5));

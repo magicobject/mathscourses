@@ -31,7 +31,7 @@ export const POLAR_STEP = Object.freeze({ start: (20 * Math.PI) / 180, step: (35
 /** The piece of the lesson 1 curve that is drawn large: long enough for the gap between the curve and its chord to show. */
 export const PIECE = Object.freeze({ from: 1.25, to: 2 });
 /** The band of lesson 4 on y = sqrt(x), drawn wide enough for the slanted width ds and the step dx to look different. */
-export const BAND = Object.freeze({ curveTo: 2, from: 0.45, to: 0.9 });
+export const BAND = Object.freeze({ curveTo: 0.9, from: 0.1, to: 0.4 });
 /** The slanted width of the band, its middle radius, and the length of the strip it unrolls into. */
 export const bandWidth = () => Math.hypot(BAND.to - BAND.from, Math.sqrt(BAND.to) - Math.sqrt(BAND.from));
 export const bandRadius = () => (Math.sqrt(BAND.from) + Math.sqrt(BAND.to)) / 2;
@@ -66,8 +66,10 @@ function nearBand(graph) {
   const [low, high] = [BAND.from, BAND.to].map((x) => ({ x, radius: Math.sqrt(x) }));
   const top = ({ x, radius }) => `${fmt(graph.X(x))} ${fmt(graph.Y(radius))}`;
   const back = graph.Y(0) - graph.Y(high.radius);
-  graph.raw(`<g data-band="${BAND.from},${BAND.to}"><path class="shade strip" style="stroke:none" d="M${top(low)} ${halfOval(graph, low.x, low.radius, 'near')} L${fmt(graph.X(high.x))} ${fmt(graph.Y(-high.radius))} A${fmt(TILT * back)} ${fmt(back)} 0 0 1 ${top(high)} Z"/>`
-    + [low, high].map((edge) => `<path class="line" d="M${top(edge)} ${halfOval(graph, edge.x, edge.radius, 'near')}"/>`).join('') + '</g>');
+  // the outline of the band follows the curve, above the axis (side 1) and below it (side -1), 3 pixels inside it so the curve is not covered
+  const edge = (side) => Array.from({ length: 13 }, (_, index) => low.x + ((high.x - low.x) * index) / 12).map((x) => `${fmt(graph.X(x))} ${fmt(graph.Y(side * Math.sqrt(x)) + (x > high.x - 1e-9 ? 0 : 3 * side))}`);
+  graph.raw(`<g data-band="${BAND.from},${BAND.to}"><path class="shade strip" style="stroke:none" d="M${top(low)} ${halfOval(graph, low.x, low.radius, 'near')} L${edge(-1).join(' L')} A${fmt(TILT * back)} ${fmt(back)} 0 0 1 ${top(high)} L${edge(1).reverse().join(' L')} Z"/>`
+    + [low, high].map((circle) => `<path class="line" d="M${top(circle)} ${halfOval(graph, circle.x, circle.radius, 'near')}"/>`).join('') + '</g>');
 }
 
 const POLAR_WIDTH = 600;
@@ -139,14 +141,14 @@ export const FIGURES = {
   },
   // ---- lesson 1: one piece of the curve and its chord, drawn large ----
   'arc-length-surface-area-piece': () => {
-    const graph = equalPlane([1.02, 2.35], [0.5, 1.75], { axes: false });
+    const graph = equalPlane([0.96, 2.3], [0.5, 1.75], { axes: false });
     const { from, to } = PIECE;
     const [low, high] = [chordCurve(from), chordCurve(to)];
     graph.line(from, low, to, low, { cls: 'line' });
     graph.line(to, low, to, high, { cls: 'line' });
     const mark = 0.05;
     graph.raw(`<path class="guide" style="stroke-dasharray:none" d="M${fmt(graph.X(to - mark))} ${fmt(graph.Y(low))} L${fmt(graph.X(to - mark))} ${fmt(graph.Y(low + mark))} L${fmt(graph.X(to))} ${fmt(graph.Y(low + mark))}"/>`);
-    graph.curve(chordCurve, { from: from - 0.17, to: to + 0.05 });
+    graph.curve(chordCurve, { from: from - 0.24, to: to + 0.05 });
     graph.raw(`<g data-chord="${[from, low, to, high].map((value) => +value.toFixed(6)).join(',')}"></g>`);
     graph.line(from, low, to, high, { cls: 'curve-b' });
     graph.point(from, low);
@@ -154,7 +156,7 @@ export const FIGURES = {
     graph.text((from + to) / 2, low, 'dx', { dy: 40 });
     graph.text(to, (low + high) / 2, 'dy', { anchor: 'start', dx: 16, dy: 8 });
     graph.text((from + to) / 2, (low + high) / 2, 'ds', { anchor: 'end', dx: -18, dy: -10 });
-    graph.text(1.77, 0.89, 'curve');
+    graph.text(1.09, 0.775, 'curve');
     return graph.svg({
       id: 'arc-length-surface-area-piece',
       title: 'A small piece of a curve drawn large, with a right-angled triangle whose sides are dx and dy and whose hypotenuse is the chord ds',
@@ -191,7 +193,7 @@ export const FIGURES = {
   // ---- lesson 4: the band on the solid, then unrolled ----
   'arc-length-surface-area-band': () => {
     const { from, to, curveTo } = BAND;
-    const graph = equalPlane([-0.3, 2.65], [-1.62, 1.6]);
+    const graph = equalPlane([-0.13, 1.28], [-1, 1.02]);
     solidOfRevolution(graph, { radius: Math.sqrt, axis: 'x', from: 0, to: curveTo });
     const [low, high] = [Math.sqrt(from), Math.sqrt(to)];
     graph.raw(`<path class="guide" d="M${fmt(graph.X(to))} ${fmt(graph.Y(high))} ${halfOval(graph, to, high, 'far')}"/>`);
@@ -199,26 +201,26 @@ export const FIGURES = {
     graph.line(to, 0, to, high, { cls: 'line' });
     graph.raw(`<circle class="pt" cx="${fmt(graph.X(to))}" cy="${fmt(graph.Y(0))}" r="5"/>`);
     graph.text(to, high / 2, 'y', { dx: 20, dy: 8 });
-    measure(graph, [from, low], [to, high], 'ds', 18);
-    graph.text((from + to) / 2, (low + high) / 2, 'ds', { anchor: 'end', dx: -18, dy: -30 });
-    // dx is measured under the solid, straight across between the two edges of the band
-    graph.line(from, -low, from, -1.3, { cls: 'guide' });
-    graph.line(to, -high, to, -1.3, { cls: 'guide' });
-    measure(graph, [from, -1.22], [to, -1.22], 'dx');
-    graph.text((from + to) / 2, -1.22, 'dx', { dy: 34 });
-    graph.text(1.5, 1.45, 'y = \u221ax', { anchor: 'end' });
+    measure(graph, [from, low], [to, high], 'ds', 20);
+    graph.text((from + to) / 2, (low + high) / 2, 'ds', { anchor: 'end', dx: -34, dy: -26 });
+    // the triangle: dx straight across from the left-hand end of ds to the line y, so that ds is its hypotenuse
+    graph.raw(`<line class="curve-b" data-across="${from},${to},${+low.toFixed(6)}" x1="${fmt(graph.X(from))}" y1="${fmt(graph.Y(low))}" x2="${fmt(graph.X(to))}" y2="${fmt(graph.Y(low))}"/>`);
+    const mark = 0.03;
+    graph.raw(`<path class="guide" style="stroke-dasharray:none" d="M${fmt(graph.X(to - mark))} ${fmt(graph.Y(low))} L${fmt(graph.X(to - mark))} ${fmt(graph.Y(low + mark))} L${fmt(graph.X(to))} ${fmt(graph.Y(low + mark))}"/>`);
+    graph.text(0.166, low, 'dx', { dy: 36 });
+    graph.text(0.6, 0.9, 'y = \u221ax', { anchor: 'end' });
     return graph.svg({
       id: 'arc-length-surface-area-band',
       title: 'The solid from the curve y equals the square root of x, with one band of its surface picked out',
-      desc: 'The curve y = root x above the x-axis is solid and its mirror image below the axis is dashed. Together they are the outline of a solid lying on its side, pointed at the origin and open to the right. A slanted band round the solid is shaded. Its distance from the axis is labelled y. Its width, measured along the slanting curve, is labelled ds. Under the solid, the distance straight across between the two edges of the band is labelled dx. It is shorter than ds.',
+      desc: 'The curve y = root x above the x-axis is solid and its mirror image below the axis is dashed. Together they are the outline of a solid lying on its side, pointed at the origin and open to the right. A slanted band round the solid is shaded. Its distance from the axis is labelled y. Its width, measured along the slanting curve, is labelled ds. A dashed line goes straight across from the lower end of ds to the line y, meets it at a right angle, and is labelled dx. So ds is the hypotenuse of a right-angled triangle with dx as one of its shorter sides, and ds is longer than dx.',
     });
   },
   'arc-length-surface-area-strip': () => {
     // the band by itself, at the same scale as the strip under it, so the two have the same width
     const [length, width] = [stripLength(), bandWidth()];
     const half = length / 2;
-    const graph = equalPlane([-half - 0.05, half + 0.9], [-1.5, 2.1], { axes: false });
-    const centreY = graph.Y(1.1);
+    const graph = equalPlane([-half - 0.03, half + 0.45], [-0.88, 1.55], { axes: false });
+    const centreY = graph.Y(0.86);
     const edges = [BAND.from, BAND.to].map((x) => {
       const ry = graph.Y(0) - graph.Y(Math.sqrt(x));
       const cx = graph.X(x - (BAND.from + BAND.to) / 2);
@@ -233,7 +235,7 @@ export const FIGURES = {
       + `<path class="line" d="M${low.first} L${high.first} M${low.last} L${high.last}"/>`
       + `<line class="tangent" x1="${fmt(low.cx - low.rx)}" y1="${fmt(centreY)}" x2="${fmt(high.cx - high.rx)}" y2="${fmt(centreY)}"/></g>`);
     graph.note(low.cx - low.rx - 16, centreY + 8, 'cut here', { anchor: 'end' });
-    const floor = -0.75;
+    const floor = -0.45;
     const corners = [[-half, floor], [half, floor], [half, floor + width], [-half, floor + width]];
     graph.raw(`<polygon class="shade strip" data-strip="${[length, width].map((value) => +value.toFixed(6)).join(',')}" points="${corners.map(([x, y]) => `${fmt(graph.X(x))},${fmt(graph.Y(y))}`).join(' ')}"/>`);
     for (const y of [floor, floor + width]) graph.line(-half, y, half, y, { cls: 'line' });
@@ -245,7 +247,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'arc-length-surface-area-strip',
       title: 'The band by itself, and the long thin strip it becomes when it is cut and laid flat',
-      desc: 'Above, a slanted band shaped like a ring, with a short line across it labelled cut here. Below it, a long thin strip, nearly a rectangle. The long side of the strip is labelled 2 pi y and the short side is labelled ds. The two short ends of the strip are the two sides of the cut.',
+      desc: 'Above, a slanted band shaped like a ring, with a short line across it labelled cut here. Below it, a long thin strip, nearly a rectangle. The long side of the strip is labelled 2 pi y and the short side is labelled ds. The two short ends of the strip are drawn in red, like the cut. They are the two sides of the cut.',
     });
   },
 };
