@@ -65,9 +65,10 @@ test.describe('the type-errors-power page is well formed', () => {
     await expect(page.locator('svg.graph-svg[data-figure="distributionBars"]')).toHaveCount(2);
     await expect(page.locator('svg.graph-svg [data-highlight="true"]')).toHaveCount(15);
     const curves = page.locator('svg.graph-svg[data-figure="twoNormalCurves"]');
-    await expect(curves).toHaveCount(1);
-    await expect(curves.locator('.shaded-region')).toHaveCount(1);
-    await expect(curves.locator('.shaded-region-b')).toHaveCount(1);
+    await expect(curves).toHaveCount(2);
+    await expect(curves.locator('.shaded-region')).toHaveCount(2);
+    await expect(curves.locator('.shaded-region-b')).toHaveCount(2);
+    await expect(curves.last().locator('[data-span]')).toHaveCount(3);
     const box = page.locator('details.table-box');
     await expect(box).toHaveCount(1);
     await box.locator('summary').click();

@@ -4,7 +4,11 @@
 // carries only the question's given values: an unknown is a letter, and the figure's derived data-* (flight time, range,
 // greatest height, and the launch height when that is asked for) are taken off, so no figure says an answer, even in its markup.
 // A velocity is a solid arrow here only on a path figure (the library's launch arrow); the parts of a velocity are dashed.
-import { projectilePath, motionGraph, forceDiagram } from '../figure-lib.mjs';
+// The one path drawn here and not by projectilePath is timedPath, which marks where the ball is at equal steps of time.
+import { DRAWING_HELPERS, projectilePath, motionGraph, forceDiagram } from '../figure-lib.mjs';
+import { label } from '../../alevel/figure-lib.mjs';
+
+const { fmt, num, wrap } = DRAWING_HELPERS;
 
 const GRAVITY = 9.8;
 const DEGREE = '°';
@@ -24,6 +28,35 @@ const flight = ({ id, title, desc, speed, angle, across, up, height = 0, labels 
   const svg = projectilePath({ speed: launchSpeed, angle: launchAngle, height, g: GRAVITY, labels, components, walls, hideDerived: asked, id, title, desc });
   return svg;
 };
+
+const words = (x, y, text, { anchor = 'middle', cls = 'small' } = {}) => `<text class="svg-t ${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(text)}</text>`;
+
+/**
+ * The path of a ball launched from level ground with parts `across` and `up`, with a dot every `step` seconds. A dashed guide
+ * drops from each dot to the ground, where the marks are equally spaced; on the way up, a dashed guide runs from each dot back to
+ * a height scale at the left, where the marks get closer together. Drawn at equal scales.
+ */
+function timedPath({ id, title, desc, across, up, step }) {
+  const flightTime = (2 * up) / GRAVITY;
+  const [left, groundY, width, scaleX] = [140, 330, 550, 100];
+  const scale = width / (across * flightTime);
+  const at = (t) => [left + across * t * scale, groundY - (up * t - 0.5 * GRAVITY * t * t) * scale];
+  const times = Array.from({ length: Math.round(flightTime / step) + 1 }, (_, i) => i * step);
+  const line = (cls, x1, y1, x2, y2) => `<line class="${cls}" x1="${fmt(x1)}" y1="${fmt(y1)}" x2="${fmt(x2)}" y2="${fmt(y2)}"/>`;
+  const path = Array.from({ length: 81 }, (_, i) => at((flightTime * i) / 80)).map(([px, py], i) => `${i ? 'L' : 'M'}${fmt(px)} ${fmt(py)}`).join(' ');
+  const parts = [
+    line('ground', scaleX - 14, groundY, left + width + 16, groundY),
+    line('axis', scaleX, groundY, scaleX, at(flightTime / 2)[1] - 16),
+    ...times.map((t) => { const [px, py] = at(t); return line('guide', px, py, px, groundY) + line('tick', px, groundY - 9, px, groundY + 9); }),
+    ...times.filter((t) => t <= flightTime / 2 + 1e-9).map((t) => { const [px, py] = at(t); return line('guide', scaleX, py, px, py) + line('tick', scaleX - 9, py, scaleX + 9, py); }),
+    `<path class="curve" d="${path}"/>`,
+    ...times.map((t) => { const [px, py] = at(t); return `<circle class="pt" data-t="${num(t)}" data-x="${num(across * t)}" data-y="${num(up * t - 0.5 * GRAVITY * t * t)}" cx="${fmt(px)}" cy="${fmt(py)}" r="7"/>`; }),
+    words(left + width / 2, groundY + 42, 'equal steps across'),
+    words(20, 34, 'unequal steps up', { anchor: 'start' }),
+    words(700, 34, `a dot every ${num(step)} s`, { anchor: 'end' }),
+  ];
+  return wrap('timedPath', { id, title, desc }, 720, groundY + 58, parts.join(''), ` data-across="${num(across)}" data-up="${num(up)}" data-g="${GRAVITY}" data-step="${num(step)}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: the launch velocity and its two parts ----
@@ -316,5 +349,11 @@ export const FIGURES = {
     labels: { speed: `20 ${SPEED_UNIT}`, angle: `45${DEGREE}`, maxHeight: 'h', range: 'x' },
     title: 'The path the model gives for a ball launched at 20 metres per second and 45 degrees',
     desc: 'The path of a ball launched from level ground at 20 metres per second at 45 degrees above the horizontal, drawn to scale. The path is the same shape on the way up as on the way down. The greatest height is a dimension line labelled h, and the horizontal distance from the launch point to the landing point is a dimension line labelled x.',
+  }),
+  // ---- lesson 2: two motions on one clock ----
+  'projectiles-two-motions': () => timedPath({
+    id: 'projectiles-two-motions', across: 14, up: 24.5, step: 0.5,
+    title: 'The path of the ball, with its position marked every half second',
+    desc: 'The curved path of a ball over level ground, with a dot every 0.5 seconds. A dashed line drops from each dot to the ground, and the marks there are equally spaced. From each dot on the way up, a dashed line runs across to a height scale at the left. The marks there are far apart at first and get closer together towards the highest point.',
   }),
 };

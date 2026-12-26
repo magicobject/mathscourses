@@ -12,6 +12,9 @@ export const DICE_TOTAL_TABLE = Array.from({ length: 11 }, (_, i) => {
   return [total, pairs / 36];
 });
 
+/** Lesson 3: P(2X = d) for double the score of one fair die: each of the six doubles is equally likely. */
+export const DOUBLED_DIE_TABLE = Array.from({ length: 6 }, (_, i) => [2 * (i + 1), 1 / 6]);
+
 /** Lesson 5: two independent normal variables, as (mean, variance), and their difference. */
 export const MACHINE_X = { mean: 12, variance: 4 };
 export const MACHINE_Y = { mean: 8, variance: 2.25 };
@@ -27,6 +30,16 @@ export const FIGURES = {
     id: 'linear-combinations-dice-total',
     title: 'A bar chart of the total of two fair dice',
     desc: 'Eleven bars, at the totals 2 to 12. The bars rise in equal steps from the shortest at 2 up to the tallest in the middle, then fall in equal steps to the shortest at 12. The chart is a triangle with a flat top of a single bar, and it is symmetrical about the middle bar. A total of 2 or 12 is the least likely.',
+  }),
+
+  // ---- lesson 3: double the score of one die, on the same two scales as the total of two dice ----
+  'linear-combinations-doubled-die': () => distributionBars({
+    table: DOUBLED_DIE_TABLE,
+    xlabel: 'Double one die, 2X',
+    ylabel: 'Probability',
+    id: 'linear-combinations-doubled-die',
+    title: 'A bar chart of double the score of one fair die',
+    desc: 'Six bars of equal height, at the even numbers from 2 to 12, on the same scales as the chart for the total of two dice. There is no peak in the middle: 2 and 12 are as likely as any other value, so the values are more spread out than the totals.',
   }),
 
   // ---- lesson 5: X, Y and X minus Y ----

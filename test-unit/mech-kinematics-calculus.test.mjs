@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expandedMechPageSource } from './support/mech-page-source.mjs';
 import { matches, splitList } from '../public/js/book-answer.mjs';
-import { FIGURES, RULES } from '../src/book/mech/figures/kinematics-calculus.mjs';
+import { FIGURES, RULES, crossingPosition } from '../src/book/mech/figures/kinematics-calculus.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/kinematics-calculus.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
@@ -345,7 +345,7 @@ test('every figure the page uses exists, every figure is used once, ids are uniq
     assert.ok(id.startsWith('kinematics-calculus-'), id);
     assert.equal(build(), build(), `${id} is deterministic`);
     assert.match(build(), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/, `${id} has a title and a desc`);
-    assert.match(build(), /data-figure="motionGraph"/, `${id} is a motion graph`);
+    assert.match(build(), id === 'kinematics-calculus-crossing-journey' ? /data-figure="journey"/ : /data-figure="motionGraph"/, `${id} is a motion graph (or the one journey along a line)`);
   }
   assert.ok(USED_FIGURES.length >= 20, 'every worked example and several questions have a figure');
 });
@@ -406,6 +406,20 @@ test('the marks and the shaded areas on a figure are the ones the page gives', (
   assert.deepEqual(shadeOf(FIGURES['kinematics-calculus-faded-velocity']()), [[0, 7]]);
   assert.deepEqual(shadeOf(FIGURES['kinematics-calculus-question-velocity']()), [[0, 6]]);
   assert.deepEqual(shadeOf(FIGURES['kinematics-calculus-cyclist-velocity']()), [[0, 10]]);
+});
+
+test('the journey and the labelled regions of the worked example agree with the velocity and with each other', () => {
+  for (const t of [0.5, 2, 3.7, 5.5]) assert.ok(Math.abs((crossingPosition(t + 1e-5) - crossingPosition(t - 1e-5)) / 2e-5 - RULES.crossingVelocity(t)) < 1e-4, 'the position differentiates to the velocity');
+  assert.deepEqual([0, 1, 5, 6].map(crossingPosition), [0, 7, -25, -18]);
+  assert.ok(RULES.crossingVelocity(1) === 0 && RULES.crossingVelocity(5) === 0, 'it turns round at 1 and 5 seconds');
+  const journey = FIGURES['kinematics-calculus-crossing-journey']();
+  const legs = [...journey.matchAll(/data-from="([^"]*)" data-to="([^"]*)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(legs, [[0, 7], [7, -25], [-25, -18]]);
+  const words = figureWords(journey);
+  for (const shown of ['7 m', '32 m', 't = 1', 't = 5', 't = 6']) assert.ok(words.includes(shown), shown);
+  const regions = FIGURES['kinematics-calculus-crossing-regions']();
+  assert.deepEqual(shadeOf(regions), [[0, 6]]);
+  for (const shown of ['+7 m', '\u221232 m']) assert.ok(figureWords(regions).includes(shown), shown);
 });
 
 test('the straight-line figures are drawn through the points the page gives', () => {

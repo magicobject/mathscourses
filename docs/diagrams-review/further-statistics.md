@@ -122,16 +122,19 @@ The part the High findings need: `densityCurve` can take a labelled vertical sca
 
 ### Batch 3. Continuous distributions
 
-None yet.
+- FS-20: the area so far, twice, and the graph of F (#697)
+- FS-31: the exponential tail, then moved back and scaled up (#697)
 
 ### Batch 4. Sampling and estimation
 
-None yet.
+- FS-32: double one die beside the total of two (#698)
+- FS-35: one loaf and the mean of 4 loaves (#698)
 
 ### Batch 5. Tests, errors and power
 
-None yet.
+- FS-48: the distance between the means, split at the critical value (#699)
+- FS-55: a rising and a falling power function (#699)
 
 ### Batch 6. Part 3 counting and distributions
 
-None yet.
+- FS-57: an increasing and a decreasing function, read across and down (#700)

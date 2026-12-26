@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, CYLINDER_CONE_G, SCOOPED_G } from '../src/book/fmech/figures/centre-of-mass-solids.mjs';
+import { FIGURES, CYLINDER_CONE_G, ROOT_SOLID_G, SCOOPED_G } from '../src/book/fmech/figures/centre-of-mass-solids.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-solids.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-solids.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -315,7 +315,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the solids the page states, and question figures carry no G', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 8);
+  assert.equal(names.length, 12);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const pointsOf = (svg) => [...svg.matchAll(/data-points="([^"]*)"/g)].map((m) => m[1].split(' ').map((pair) => pair.split(',').map(Number)));
   const onProfile = (points, curve) => points.every(([x, y]) => Math.abs(Math.abs(y) - curve(x)) < 1e-5);
@@ -324,6 +324,14 @@ test('the figures are drawn from the solids the page states, and question figure
   assert.match(FIGURES['centre-of-mass-solids-cone-vertex'](), new RegExp(`data-mark="G" data-at="${exactText(CONE_FRACTION * 4)},0"`));
   assert.match(FIGURES['centre-of-mass-solids-cone-base'](), new RegExp(`data-mark="G" data-at="0,${exactText(coneCentreAboveBase(4))}"`));
   assert.match(FIGURES['centre-of-mass-solids-hemisphere'](), new RegExp(`data-mark="G" data-at="${exactText(hemisphereCentre(3))},0"`));
+  // lesson 3's row of particles balances where the integrals put G, and the lifted disc is the one the section shows
+  assert.ok(Math.abs(ROOT_SOLID_G - 8 / 3) < 1e-12);
+  const particles = FIGURES['centre-of-mass-solids-particles']();
+  const discs = [...particles.matchAll(/data-disc-centre="([^"]+)"[^>]* r="([^"]+)"/g)].map((m) => [Number(m[1]), Number(m[2]) ** 2]);
+  assert.equal(discs.length, 8);
+  const balance = discs.reduce((sum, [x, mass]) => sum + x * mass, 0) / discs.reduce((sum, [, mass]) => sum + mass, 0);
+  assert.ok(Math.abs(balance - ROOT_SOLID_G) < 0.02, `the drawn dots balance at ${balance}`);
+  assert.match(FIGURES['centre-of-mass-solids-lifted-disc'](), /data-disc-at="2.5" data-disc-radius="1.58"/);
   for (const name of ['centre-of-mass-solids-q-toy', 'centre-of-mass-solids-q-frustum']) assert.doesNotMatch(FIGURES[name](), /data-mark=|lamina-mark/, name);
 });
 

@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, sideDensity, sideCumulative, areaCumulative, areaDensity } from '../src/book/fstats/figures/functions-of-random-variables.mjs';
+import { FIGURES, areaOfSide, gapOfSide, AREA_LEVEL, GAP_LEVEL, sideDensity, sideCumulative, areaCumulative, areaDensity } from '../src/book/fstats/figures/functions-of-random-variables.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/functions-of-random-variables.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/functions-of-random-variables.mjs';
 import { matches } from '../public/js/book-answer.mjs';
@@ -447,7 +447,7 @@ test('the glossary term is the page word this topic owns, used in teaching text,
 });
 
 test('the figures draw the side and the area of lesson 4 side by side, from the page\'s distribution', () => {
-  assert.deepEqual(Object.keys(FIGURES), ['functions-of-random-variables-side', 'functions-of-random-variables-area']);
+  assert.deepEqual(Object.keys(FIGURES), ['functions-of-random-variables-increasing', 'functions-of-random-variables-decreasing', 'functions-of-random-variables-side', 'functions-of-random-variables-area']);
   for (const name of Object.keys(FIGURES)) {
     assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
     assert.match(FIGURES[name](), /<svg/);
@@ -456,6 +456,23 @@ test('the figures draw the side and the area of lesson 4 side by side, from the 
   for (const y of [5, 9, 15]) { assert.ok(Math.abs(areaCumulative(y) - transformed.badgeArea.G(y)) < 1e-9); assert.ok(Math.abs(areaDensity(y) - derivative(areaCumulative, y)) < 1e-6); }
   assertDensityOfY('figure area', areaDensity, areaCumulative, 4, 16);
   assert.ok(Math.abs(simpson(sideDensity, 2, 4) - 1) < 1e-12);
+});
+
+test('lessons 1 and 3 draw the function, a level read across and down, and the values of X that give at most that level', () => {
+  const bandsOf = (svg) => Object.fromEntries([...svg.matchAll(/data-band="([xy])" data-from="([^"]*)" data-to="([^"]*)"/g)].map((m) => [m[1], [Number(m[2]), Number(m[3])]]));
+  for (const [name, h, level, lesson, next] of [['increasing', areaOfSide, AREA_LEVEL, '<h2>1. A new variable', '<h2>Check your knowledge: a new variable'], ['decreasing', gapOfSide, GAP_LEVEL, '<h2>3. Decreasing', '<h2>Check your knowledge: decreasing']]) {
+    assert.ok(Math.abs(h(level.side) - level.y) < 1e-12, 'the side gives the level');
+    const svg = FIGURES[`functions-of-random-variables-${name}`]();
+    const { x, y } = bandsOf(svg);
+    // a side is in the thick stretch exactly when its Y is at most the level, and every such Y is in the other one
+    for (let side = 2.005; side < 4; side += 0.01) {
+      const isMarked = side >= x[0] && side <= x[1];
+      assert.equal(isMarked, h(side) <= level.y, `${name}: side ${side}`);
+      assert.equal(isMarked, h(side) >= y[0] && h(side) <= y[1]);
+    }
+    const placed = page.indexOf(`{fig:functions-of-random-variables-${name}}`);
+    assert.ok(placed > page.indexOf(lesson) && placed < page.indexOf(next), `${name} is in its lesson`);
+  }
 });
 
 test('the letters keep one meaning each and are all in the letters paragraph, with a number example first', () => {

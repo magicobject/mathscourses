@@ -137,3 +137,18 @@ Each batch touches only the page files named, so batches do not conflict. Every 
 | 7. Main site | introduction, teachers-improving-teaching, parents-how-children-learn | SITE-01 to 03 | Sonnet (all Routine). SITE-01 waits for the course list to be settled. |
 
 Suggested order: batches 2 and 3 first (they hold the most High findings), then 5, 1, 6, 4, 7.
+
+## Built
+
+All 21 High findings. A finding that is not listed is not built.
+
+| Batch | Findings | PR |
+|---|---|---|
+| 1. Number | BIG-34, BIG-58 | #657 |
+| 2. Area, squares and triangles | BIG-38, BIG-51, BIG-52, BIG-67, BIG-68 | #658 |
+| 3. Counting, sequences and games | BIG-18, BIG-41, BIG-42, BIG-50, BIG-64, BIG-69 | #659 |
+| 4. Chance | BIG-65 | #660 |
+| 5. Maps, paths and flat geometry | BIG-12, BIG-29, BIG-36, BIG-60 | #661 |
+| 6. Solid and twisted | BIG-20, BIG-45, BIG-70 | #662 |
+
+BIG-64 is drawn without the dots that would have marked the columns, because counting them gave the answer. BIG-59 (Medium) still waits for a sourced letter count.
