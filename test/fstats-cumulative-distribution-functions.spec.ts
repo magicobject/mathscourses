@@ -66,12 +66,14 @@ test.describe('the cumulative distribution functions page marks answers as it pr
 });
 
 test.describe('the cumulative distribution functions page is well formed', () => {
-  test('its figure is drawn: the density, the cumulative function and the median', async ({ page }) => {
+  test('its figures are drawn: the area so far twice, the graph of F, and the density with the median', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
-    await expect(curves).toHaveCount(1);
-    await expect(curves.first().locator('[data-curves="2"], path.curve, path.curve-b')).not.toHaveCount(0);
-    await expect(curves.first().locator('[data-mark]')).toHaveCount(1);
+    await expect(curves).toHaveCount(4);
+    for (const index of [0, 1]) await expect(curves.nth(index).locator('.shaded-region')).toHaveCount(1);
+    await expect(curves.nth(2).locator('[data-reading-x]')).toHaveCount(2);
+    await expect(curves.last().locator('path.curve, path.curve-b')).toHaveCount(2);
+    await expect(curves.last().locator('[data-mark]')).toHaveCount(1);
   });
 
   test('the page fits a 320px screen with no sideways scroll, and every formula fits its column, light and dark', async ({ page }) => {

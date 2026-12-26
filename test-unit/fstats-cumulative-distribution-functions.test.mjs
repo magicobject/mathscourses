@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, medianDensity, medianCumulative, MEDIAN_OF_EXAMPLE } from '../src/book/fstats/figures/cumulative-distribution-functions.mjs';
+import { FIGURES, parcelDensity, parcelCumulative, PARCEL_AREAS, medianDensity, medianCumulative, MEDIAN_OF_EXAMPLE } from '../src/book/fstats/figures/cumulative-distribution-functions.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/cumulative-distribution-functions.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/cumulative-distribution-functions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
@@ -412,6 +412,27 @@ test('the figure draws the page\'s density, cumulative function and median, and 
   assert.match(svg, new RegExp(`data-mark="${MEDIAN_OF_EXAMPLE.toFixed(3)}`));
   for (const name of Object.keys(FIGURES)) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   assert.deepEqual([medianDensity(0), medianDensity(2), medianCumulative(0), medianCumulative(2)], [0.25, 0.75, 0, 1]);
+});
+
+test('lesson 1 draws the area so far up to 3, then up to 4, then both areas as heights of F', () => {
+  const written = (fraction) => { const [numerator, denominator] = fraction.split('/').map(Number); return numerator / denominator; };
+  const names = ['area-to-3', 'area-to-4'].map((name) => `cumulative-distribution-functions-${name}`);
+  PARCEL_AREAS.forEach(({ mass, area, height }, i) => {
+    assert.ok(Math.abs(simpson(parcelDensity, 1, mass) - written(area)) < 1e-9, `the area up to ${mass} is ${area}`);
+    assert.ok(Math.abs(parcelCumulative(mass) - written(area)) < 1e-12 && Math.abs(parcelDensity(mass) - written(height)) < 1e-12);
+    const svg = FIGURES[names[i]]();
+    assert.match(svg, new RegExp(`class="shaded-region" data-from="1" data-to="${mass}"`));
+    assert.match(svg, new RegExp(`>area so far = ${area}<`));
+    assert.match(svg, new RegExp(`>${height}<`), 'the height of the right-hand side');
+  });
+  assert.deepEqual([parcelCumulative(0.5), parcelCumulative(1), parcelCumulative(5), parcelCumulative(8)], [0, 0, 1, 1]);
+  const graph = FIGURES['cumulative-distribution-functions-graph-of-f']();
+  assert.deepEqual([...graph.matchAll(/data-reading-x="([^"]*)"/g)].map((m) => Number(m[1])), [3, 4]);
+  assert.deepEqual([...graph.matchAll(/data-reading-y="([^"]*)"/g)].map((m) => Number(m[1])), [0.333333, 0.625]);
+  for (const svg of [...names.map((name) => FIGURES[name]()), graph]) assert.doesNotMatch(/<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg).slice(1).join(' '), /\d[./]\d/, 'the words give no value');
+  const placed = [...names, 'cumulative-distribution-functions-graph-of-f'].map((name) => page.indexOf(`{fig:${name}}`));
+  assert.deepEqual([...placed].sort((a, b) => a - b), placed, 'in order');
+  assert.ok(placed[0] > page.indexOf('<h2>1. The area so far') && placed[2] < page.indexOf('<h2>Check your knowledge: the area so far'));
 });
 
 test('no glossary example uses three numbers of a question on the page (a linked term would give the answer away)', () => {

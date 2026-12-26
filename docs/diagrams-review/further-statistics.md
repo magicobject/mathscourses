@@ -122,7 +122,8 @@ The part the High findings need: `densityCurve` can take a labelled vertical sca
 
 ### Batch 3. Continuous distributions
 
-None yet.
+- FS-20: the area so far, twice, and the graph of F (#697)
+- FS-31: the exponential tail, then moved back and scaled up (#697)
 
 ### Batch 4. Sampling and estimation
 
