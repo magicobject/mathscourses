@@ -5,7 +5,11 @@
 //   a.point(3, -2, { label: 'z' });                       // the complex number 3 - 2i as a point
 //   a.vector(1, 2, { label: 'w' });                       // the complex number 1 + 2i as an arrow from the origin
 //   a.vector(1, 1, { from: [3, -2], label: 'u' });         // the same kind of arrow, from another point
+//   a.segment([1, 2], [1, -2]);                           // a dashed join between two numbers (class 'curve-b'; { cls } for another)
+//   a.arc(1.5, 0, Math.PI / 6);                           // part of the circle of that radius about 0 (or { centre }), from one angle to the other
+//   a.text(2, 1, 'z', { anchor: 'start', dx: 8 });        // words at a complex number
 //   return a.svg({ id: 'complex-arithmetic-sum', title: '...', desc: '...' });
+//   (argand({ hideTicks: { re: [1] } }) leaves out the number beside a tick that a line has to run through.)
 //
 //   const t = transform([[0, -1], [1, 0]]);                // a transformation drawn FROM its 2 by 2 matrix: the unit square (dashed),
 //   t.shape([[1, 1], [3, 1], [2, 3]], { label: 'T' });     // its image (shaded) and the images of i and j (arrows); and a shape of your own
@@ -113,8 +117,10 @@ function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, along 
  *   `re` and `im` are the ranges shown on the real and imaginary axes (each must contain 0 or lie to one side of it, and be wider than 0),
  *   `step` the distance between ticks on both axes, `width` the picture's width in SVG units.
  */
-export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {}) {
-  const { p, unit } = equalScalePlane('argand', { x: re, y: im, step, width, xlabel: 'Re', ylabel: 'Im', ytickFormat: imaginaryTick, rightMargin: ARGAND_RIGHT_MARGIN });
+export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600, hideTicks = {} } = {}) {
+  const { re: hiddenRe = [], im: hiddenIm = [] } = hideTicks;
+  const tickWords = (hidden, words) => (value) => (hidden.includes(value) ? '' : words(value));
+  const { p, unit } = equalScalePlane('argand', { x: re, y: im, step, width, xlabel: 'Re', ylabel: 'Im', xtickFormat: tickWords(hiddenRe, (value) => String(Math.round(value * 1000) / 1000)), ytickFormat: tickWords(hiddenIm, imaginaryTick), rightMargin: ARGAND_RIGHT_MARGIN });
 
   // ---- helpers for the loci methods (all work in graph units, and draw on plane `p`) ----
   const rect = { xMin: re[0], xMax: re[1], yMin: im[0], yMax: im[1] };
@@ -173,6 +179,29 @@ export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {
         fromX: fromRe, fromY: fromIm, dx: reValue, dy: imValue, text, side, offset, zeroLengthHint: ': use point()',
         groupAttributes: `class="argand-vector" data-z="${reValue},${imValue}"${origin}`,
       }));
+      return api;
+    },
+    /** A straight join from one complex number to another ([re, im] each), dashed unless `cls` says otherwise. */
+    segment(from, to, { cls = 'curve-b' } = {}) {
+      checkPair('segment', 'from', from);
+      checkPair('segment', 'to', to);
+      p.raw(`<line class="${cls} argand-segment" data-from="${from.map(number)}" data-to="${to.map(number)}" x1="${fmt(p.X(from[0]))}" y1="${fmt(p.Y(from[1]))}" x2="${fmt(p.X(to[0]))}" y2="${fmt(p.Y(to[1]))}"/>`);
+      return api;
+    },
+    /** Part of the circle of radius `radius` about `centre`, turning anticlockwise from `start` to `end` (radians, less than one turn): an angle mark, or part of a curve. */
+    arc(radius, start, end, { centre = [0, 0], cls = 'curve' } = {}) {
+      checkNumbers('arc', radius, start, end);
+      checkPair('arc', 'centre', centre);
+      if (!(radius > 0) || !(end > start) || end - start >= 2 * Math.PI) throw new Error('argand.arc: the radius must be above 0 and end above start by less than one turn');
+      const at = (angle) => `${fmt(p.X(centre[0] + radius * Math.cos(angle)))} ${fmt(p.Y(centre[1] + radius * Math.sin(angle)))}`;
+      const pixels = fmt(radius * unit);
+      p.raw(`<path class="${cls} argand-arc" data-centre="${centre.map(number)}" data-r="${number(radius)}" data-start="${number(start)}" data-end="${number(end)}" d="M${at(start)} A${pixels} ${pixels} 0 ${end - start > Math.PI ? 1 : 0} 0 ${at(end)}"/>`);
+      return api;
+    },
+    /** Words at the complex number re + im i, moved by `dx`, `dy` pixels. */
+    text(reValue, imValue, words, { dx = 0, dy = 0, anchor = 'middle' } = {}) {
+      checkNumbers('text', reValue, imValue);
+      p.raw(`<text class="svg-t" x="${fmt(p.X(reValue) + dx)}" y="${fmt(p.Y(imValue) + dy)}" text-anchor="${anchor}">${label(words)}</text>`);
       return api;
     },
     /**
@@ -290,6 +319,7 @@ export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {
       const height = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(picture)[1]);
       const legendHeight = LEGEND_ROW_HEIGHT * legend.length;
       return picture
+        .replace(/<text [^>]*><\/text>/g, '') // a hidden tick number
         .replace('<svg ', `<svg data-unit="${fmt(unit)}" `)
         .replace(/viewBox="0 0 ([\d.]+) [\d.]+"/, `viewBox="0 0 $1 ${fmt(height + legendHeight)}"`)
         .replace(/<\/svg>$/, `${legendMarkup(height)}</svg>`);

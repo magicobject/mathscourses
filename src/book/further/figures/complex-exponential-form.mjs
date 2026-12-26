@@ -7,6 +7,14 @@ import { argand } from '../figure-lib.mjs';
 const axesDescription = (re, im) => `Axes marked Re and Im, with the same scale on both. The real axis runs from ${re[0]} to ${re[1]} and the imaginary axis from ${im[0]} to ${im[1]}, with one unit between ticks.`;
 
 const SQRT3 = Math.sqrt(3);
+const PI_SIGN = String.fromCodePoint(0x3c0);
+const THETA = String.fromCodePoint(0x3b8);
+
+/** The angle of the worked example 1 + e^(i theta) in lesson 5. */
+export const HALF_ANGLE_THETA = (2 * Math.PI) / 3;
+
+/** A part of a computed number, rounded so that the figure's data attributes read 0.5 and not 0.4999999999. */
+const tidy = (value) => Math.round(value * 1000) / 1000 + 0;
 
 export const FIGURES = {
   // ---- lesson 1: e^(i theta) is a point on the unit circle (the worked example gives the numbers, so the description does too) ----
@@ -33,6 +41,29 @@ export const FIGURES = {
       id: 'complex-exponential-form-product',
       title: 'Two numbers z and w and their product zw drawn as arrows from the origin',
       desc: 'Axes marked Re and Im with the same scale on both. Three arrows start at the origin. The arrow z has length 2 and makes an angle of pi over 6 with the positive real axis. The arrow w has length 3 and makes an angle of pi over 3. The arrow zw points straight up the imaginary axis and has length 6: its length is the lengths of z and w multiplied, and its angle, pi over 2, is the two angles added.',
+    });
+  },
+
+  // ---- lesson 5: 1 + e^(i theta) is the diagonal of a rhombus, at half the angle (after the worked example, which gives the numbers) ----
+  'complex-exponential-form-half-angle': () => {
+    const diagram = argand({ re: [-1, 1.5], im: [-0.5, 1.9], width: 500, hideTicks: { im: [1] } });
+    const one = [1, 0];
+    const other = [tidy(Math.cos(HALF_ANGLE_THETA)), tidy(Math.sin(HALF_ANGLE_THETA))];
+    const sum = [tidy(one[0] + other[0]), tidy(one[1] + other[1])];
+    diagram.segment(one, sum).segment(other, sum);
+    diagram.vector(...one);
+    diagram.vector(...other);
+    diagram.vector(...sum);
+    diagram.arc(0.3, 0, HALF_ANGLE_THETA / 2);
+    diagram.text(0.56 * Math.cos((HALF_ANGLE_THETA / 2) * 0.47), 0.56 * Math.sin((HALF_ANGLE_THETA / 2) * 0.47), `${PI_SIGN}/3`, { dy: 8 });
+    diagram.text(...other, `e^(2${PI_SIGN}i/3)`, { dx: -12, dy: 8, anchor: 'end' });
+    // above the far corner, clear of the imaginary axis
+    diagram.text(0, sum[1], 'diagonal', { dx: 14, dy: -68, anchor: 'start' });
+    diagram.text(0, sum[1], `2cos(${THETA}/2)`, { dx: 14, dy: -22, anchor: 'start' });
+    return diagram.svg({
+      id: 'complex-exponential-form-half-angle',
+      title: 'One plus e to the 2 pi i over 3 drawn as the diagonal of a rhombus',
+      desc: 'Axes marked Re and Im with the same scale on both. Arrows of length 1 from the origin go to the point 1 and to the point e to the 2 pi i over 3. Two dashed sides of length 1 complete a rhombus. The diagonal arrow from the origin to the far corner is the sum, labelled 2 cos of theta over 2. It makes an angle of pi over 3 with the positive real axis, half of the angle 2 pi over 3.',
     });
   },
 
