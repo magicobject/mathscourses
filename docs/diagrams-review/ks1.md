@@ -114,7 +114,7 @@ Every new token is registered in `expandFigures` in `src/book/ks1/figures.mjs`, 
 | 6. Tens and ones | Sequences of tens and ones pictures and long number lines that must agree with the sums. | KS1-15, KS1-28, KS1-39, KS1-44, KS1-49, KS1-51, KS1-53 | Opus |
 | 7. Shape, turning and time | Hidden faces of the cube, folding, turns, the clock sweep, sorted shapes. | KS1-05, KS1-11, KS1-23, KS1-24, KS1-27, KS1-40 | Opus |
 
-Where a finding offers a choice that needs new spoken lines (KS1-15, KS1-42), the choice is the owner's, and new lines need recordings.
+Decided (26 Dec 2026): KS1-15 and KS1-42 offered a choice between a fix with new spoken lines and one without. The owner chose the new lines, with recordings.
 
 ## Built
 
@@ -138,12 +138,15 @@ Batch 9: KS1-01, KS1-02, KS1-06, KS1-07, KS1-18, KS1-21, KS1-30, KS1-34, KS1-36.
 
 Batch 10: KS1-04, KS1-14, KS1-26, KS1-28, KS1-43, KS1-54, KS1-55. PR #716.
 
+Batch 11 (new spoken lines, recorded): KS1-15, and the words that take KS1-42's sum back to the birds. The PR titled "KS1 diagrams 11".
+
 Some were built differently from the suggestion:
 
 - KS1-07 and KS1-36 use rods of joined squares with their lengths (`{rods:8,5}`), because the strips show no numbers.
+- KS1-15's second example is 2 full ten frames and 3 counters, not sticks: the page counts a full frame as 10, and on a phone the sticks are too small to count.
 - KS1-23: the fold that does not match is in the worked answer of the slanted-line question, because no spoken line speaks of one.
 - KS1-38 uses 16 counters, because a question on the page asks for 3 quarters of 12.
 - KS1-45 draws the two fives alike and the 4 hollow.
 - KS1-52 uses two number lines, one back and one on.
 
-Still to do: KS1-15 waits for the owner's decision (it needs new spoken lines). The Low findings (KS1-05, KS1-13, KS1-27, KS1-33) have not been started.
+Still to do: the Low findings (KS1-05, KS1-13, KS1-27, KS1-33).
