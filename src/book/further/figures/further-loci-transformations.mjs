@@ -9,7 +9,8 @@
 //   1. The circle |z + 2| = 1 and its image |w - 1 + 3i| = 2 under w = 2iz + 1 + i, with the two centres C and C'.
 //   2. The line x = 2 and its image under w = 1/z: the circle with centre 1/4 and radius 1/4, with the points P and P'.
 //   3. The circle |z - 6| = 2|z| (centre -2, radius 4), with the fixed points q = 0 and p = 6.
-//   4. The arc of arg((z - 2)/(z + 2)) = pi/4: the part of the circle with centre 2i and radius 2 sqrt 2 above the real axis, with p, q and a point z.
+//   4. Three loci arg((z - 2)/(z + 2)) = theta on the same axes, for theta = pi/2, pi/4 and 3 pi/4: the arc above the real axis of the circle through
+//      p = 2 and q = -2 that the angle fixes, with the angle marked at a point z, and the rest of the circle dotted. The last two also show the angle at the centre.
 //   5. The line Re z = 2 and its image under w = z^2, the parabola u = 4 - v^2/16, with P(2, 2) and its image P'(0, 8).
 //   6. (question) The circle |z + 2 - i| = 2, on axes with numbered edges.
 //   7. (question) The parabola u = 9 - v^2/36, on axes with numbered edges.
@@ -53,7 +54,11 @@ export const INVERSE_LINE = { lineX: 2, imageCentre: [0.25, 0], imageRadius: 0.2
 /** Lesson 4: |z - 6| = 2|z| is the circle with centre -2 and radius 4. q = 0 and p = 6. */
 export const APOLLONIUS = { centre: [-2, 0], radius: 4, q: [0, 0], p: [6, 0], ends: [[-6, 0], [2, 0]] };
 /** Lesson 4: arg((z - 2)/(z + 2)) = pi/4 is the arc of the circle with centre 2i and radius 2 sqrt 2 above the real axis, from -pi/4 round to 5 pi/4. */
-export const ARC = { centre: [0, 2], radius: 2 * Math.SQRT2, p: [2, 0], q: [-2, 0], sample: [2 * Math.SQRT2, 2], from: -Math.PI / 4, to: (5 * Math.PI) / 4 };
+export const ARC = { theta: Math.PI / 4, centre: [0, 2], radius: 2 * Math.SQRT2, p: [2, 0], q: [-2, 0], sample: [2 * Math.SQRT2, 2], from: -Math.PI / 4, to: (5 * Math.PI) / 4 };
+/** Lesson 4: arg((z - 2)/(z + 2)) = pi/2 is the upper half of the circle with centre 0 and radius 2. The sample point is 60 degrees round from p. */
+export const SEMICIRCLE = { theta: Math.PI / 2, centre: [0, 0], radius: 2, p: [2, 0], q: [-2, 0], sample: [1, Math.sqrt(3)], from: 0, to: Math.PI };
+/** Lesson 4: arg((z - 2)/(z + 2)) = 3 pi/4 is the smaller arc, above the real axis, of the circle with centre -2i and radius 2 sqrt 2. The sample point is 70 degrees round. */
+export const SMALL_ARC = { theta: (3 * Math.PI) / 4, centre: [0, -2], radius: 2 * Math.SQRT2, p: [2, 0], q: [-2, 0], sample: [2 * Math.SQRT2 * Math.cos((105 * Math.PI) / 180), 2 * Math.SQRT2 * Math.sin((105 * Math.PI) / 180) - 2], from: Math.PI / 4, to: (3 * Math.PI) / 4 };
 /** Lesson 5: w = z^2 sends the line x = 2 to u = 4 - v^2/16. P = 2 + 2i goes to P' = 8i. */
 export const SQUARE = { lineX: 2, vertex: 4, point: [2, 2], imagePoint: [0, 8], vRange: [-9, 9] };
 export const squareImageHeight = (v) => 4 - (v * v) / 16;
@@ -62,6 +67,39 @@ export const QUESTION_CIRCLE = { centre: [-2, 1], radius: 2 };
 /** Question 2: the parabola u = 9 - v^2/36, the image of Re z = 3 under w = z^2. */
 export const QUESTION_PARABOLA = { vertex: 9, vRange: [-12, 12] };
 export const questionParabolaHeight = (v) => 9 - (v * v) / 36;
+
+/** The direction from one point to another, as an angle. */
+const directionOf = (from, to) => Math.atan2(to[1] - from[1], to[0] - from[0]);
+
+/**
+ * The angle at `corner` between the directions to `first` and `second`, marked with a small arc, or with a square corner when it is a right angle.
+ * `size` is in graph units. The mark carries the angle it was drawn from.
+ */
+function angleMark(graph, { name, corner, first, second, size }) {
+  const start = directionOf(corner, first);
+  let turn = directionOf(corner, second) - start;
+  while (turn > Math.PI) turn -= TURN;
+  while (turn <= -Math.PI) turn += TURN;
+  const at = (angle, distance = size) => [corner[0] + distance * Math.cos(angle), corner[1] + distance * Math.sin(angle)];
+  const square = Math.abs(Math.abs(turn) - Math.PI / 2) < 1e-9;
+  const points = square
+    ? [at(start), at(start + turn / 2, size * Math.SQRT2), at(start + turn)]
+    : Array.from({ length: 25 }, (_, index) => at(start + (turn * index) / 24));
+  graph.raw(`<path class="line angle-mark" data-name="${name}" data-angle="${Math.abs(turn).toFixed(6)}" fill="none" d="M${points.map(([x, y]) => `${graph.X(x).toFixed(2)} ${graph.Y(y).toFixed(2)}`).join(' L')}"/>`);
+}
+
+/** The locus arg((z - p)/(z - q)) = theta: its arc solid, the rest of the circle dotted, and a point z with its segments to p and q and the angle between them. */
+function angleLocus(graph, locus, { markSize, showCentre = false }) {
+  const onCircle = circlePoint(locus.centre, locus.radius);
+  graph.parametric((t) => onCircle(t)[0], (t) => onCircle(t)[1], locus.to, locus.from + TURN, { cls: 'guide-dot' });
+  graph.parametric((t) => onCircle(t)[0], (t) => onCircle(t)[1], locus.from, locus.to);
+  if (showCentre) {
+    for (const end of [locus.p, locus.q]) graph.line(...locus.centre, ...end, { cls: 'curve-b' });
+    angleMark(graph, { name: 'centre', corner: locus.centre, first: locus.p, second: locus.q, size: 0.45 });
+  }
+  for (const end of [locus.p, locus.q]) graph.line(...locus.sample, ...end, { cls: 'line' });
+  angleMark(graph, { name: 'z', corner: locus.sample, first: locus.p, second: locus.q, size: markSize });
+}
 
 export const FIGURES = {
   // ---- lesson 1: a circle and its image under w = 2iz + 1 + i ----
@@ -103,20 +141,46 @@ export const FIGURES = {
       desc: 'A graph with x from minus 8 to 8 and y from minus 5 to 5, drawn to the same scale on both axes. A circle has its centre on the x-axis to the left of the origin. It crosses the x-axis at minus 6 and at 2. The dot q is at the origin, inside the circle. The dot p is at 6, 0, outside the circle, on the x-axis.',
     });
   },
-  // ---- lesson 4: the arc arg((z - 2)/(z + 2)) = pi/4 ----
+  // ---- lesson 4: the semicircle, arg((z - 2)/(z + 2)) = pi/2 ----
+  'further-loci-transformations-semicircle': () => {
+    const graph = equalPlane({ xmin: -5, xmax: 5, ymin: -3, ymax: 4, step: 1 });
+    angleLocus(graph, SEMICIRCLE, { markSize: 0.35 });
+    graph.point(...SEMICIRCLE.p, { label: 'p', dx: 16, dy: 42, open: true });
+    graph.point(...SEMICIRCLE.q, { label: 'q', dx: -16, dy: 42, anchor: 'end', open: true });
+    graph.point(...SEMICIRCLE.sample, { label: 'z', dx: 14, dy: -16 });
+    graph.text(1.9, -2, 'not included', { anchor: 'start' });
+    return graph.svg({
+      id: 'further-loci-transformations-semicircle',
+      title: 'The upper half of a circle of radius 2 centred on the origin, with a right angle at a point z on it between the segments to p and q',
+      desc: 'A graph with x from minus 5 to 5 and y from minus 3 to 4, drawn to the same scale on both axes. The open dots p at 2, 0 and q at minus 2, 0 are on the x-axis, and are not on the locus. A solid semicircle joins them above the x-axis. The dot z is on it, up and to the right. Two straight segments join z to p and to q, and the angle between them at z has the square mark of a right angle. The lower half of the circle is dotted and labelled not included.',
+    });
+  },
+  // ---- lesson 4: the larger arc, arg((z - 2)/(z + 2)) = pi/4 ----
   'further-loci-transformations-arc': () => {
     const graph = equalPlane({ xmin: -5, xmax: 5, ymin: -2, ymax: 6, step: 1 });
-    const pointOnArc = circlePoint(ARC.centre, ARC.radius);
-    graph.parametric((t) => pointOnArc(t)[0], (t) => pointOnArc(t)[1], ARC.from, ARC.to);
-    graph.line(2, 0, ARC.sample[0], ARC.sample[1], { cls: 'guide' });
-    graph.line(-2, 0, ARC.sample[0], ARC.sample[1], { cls: 'guide' });
-    graph.point(2, 0, { label: 'p', dx: 16, dy: 42, open: true });
-    graph.point(-2, 0, { label: 'q', dx: -16, dy: 42, anchor: 'end', open: true });
-    graph.point(ARC.sample[0], ARC.sample[1], { label: 'z', dx: 18, dy: -14 });
+    angleLocus(graph, ARC, { markSize: 0.9, showCentre: true });
+    graph.point(...ARC.p, { label: 'p', dx: 16, dy: 42, open: true });
+    graph.point(...ARC.q, { label: 'q', dx: -16, dy: 42, anchor: 'end', open: true });
+    graph.point(...ARC.sample, { label: 'z', dx: 18, dy: -14 });
+    graph.point(...ARC.centre, { label: 'centre', dx: -14, dy: -14, anchor: 'end' });
     return graph.svg({
       id: 'further-loci-transformations-arc',
-      title: 'An arc of a circle above the x-axis that starts at the point p, ends at the point q, and has a point z on it joined by dashed segments to p and to q',
-      desc: 'A graph with x from minus 5 to 5 and y from minus 2 to 6, drawn to the same scale on both axes. The open dots p at 2, 0 and q at minus 2, 0 are on the x-axis, and are not on the locus. A smooth arc leaves p, rises on the right, curves over a high point on the y-axis and comes down on the left to q. It is more than half of a circle. The dot z is on the arc, on the right at height 2. Two dashed segments join z to p and to q.',
+      title: 'An arc of a circle above the x-axis, more than half of the circle, with the angle at a point z on it and the angle at the centre, both between the segments to p and q',
+      desc: 'A graph with x from minus 5 to 5 and y from minus 2 to 6, drawn to the same scale on both axes. The open dots p at 2, 0 and q at minus 2, 0 are on the x-axis, and are not on the locus. A solid arc leaves p, rises on the right, curves over a high point on the y-axis and comes down on the left to q. It is more than half of a circle, and the rest of the circle, below the x-axis, is dotted. The centre is the dot at 0, 2, above the x-axis and inside the arc. Dashed segments join it to p and to q, with the square mark of a right angle between them. The dot z is on the arc, on the right at height 2. Two solid segments join z to p and to q, and a small arc marks the angle between them, which is half of the angle at the centre.',
+    });
+  },
+  // ---- lesson 4: the smaller arc, arg((z - 2)/(z + 2)) = 3 pi/4 ----
+  'further-loci-transformations-small-arc': () => {
+    const graph = equalPlane({ xmin: -5, xmax: 5, ymin: -5, ymax: 3, step: 1 });
+    angleLocus(graph, SMALL_ARC, { markSize: 0.4, showCentre: true });
+    graph.point(...SMALL_ARC.p, { label: 'p', dx: 22, dy: -14, open: true });
+    graph.point(...SMALL_ARC.q, { label: 'q', dx: -22, dy: -14, anchor: 'end', open: true });
+    graph.point(...SMALL_ARC.sample, { label: 'z', dx: -10, dy: -18, anchor: 'end' });
+    graph.point(...SMALL_ARC.centre, { label: 'centre', dx: -14, dy: 34, anchor: 'end' });
+    return graph.svg({
+      id: 'further-loci-transformations-small-arc',
+      title: 'A shallow arc of a circle above the x-axis, less than half of the circle, with a wide angle at a point z on it, and the centre of the circle below the x-axis',
+      desc: 'A graph with x from minus 5 to 5 and y from minus 5 to 3, drawn to the same scale on both axes. The open dots p at 2, 0 and q at minus 2, 0 are on the x-axis, and are not on the locus. A solid shallow arc joins them just above the x-axis, less than 1 unit high. The rest of the circle, a large part below the x-axis, is dotted. The centre is the dot at 0, minus 2, below the x-axis. Dashed segments join it to p and to q, with the square mark of a right angle between them. The dot z is on the shallow arc, a little to the left of the y-axis. Two solid segments join z to p and to q, and a small arc marks the angle between them, which is wider than a right angle.',
     });
   },
   // ---- lesson 5: the line x = 2 and its image under w = z^2 ----
