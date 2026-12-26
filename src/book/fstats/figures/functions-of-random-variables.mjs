@@ -1,5 +1,7 @@
 // Figures for the Distribution of a function of a random variable topic page
-// (src/pages/courses/further-statistics/functions-of-random-variables.html). Lesson 4 shows the density of a badge's side
+// (src/pages/courses/further-statistics/functions-of-random-variables.html). Lessons 1 and 3 draw the function itself, with a
+// level read across to the curve and down to the axis of X, so that "Y is at most this" is seen as a set of values of X:
+// to the left for an increasing function, to the right for a decreasing one. Lesson 4 shows the density of a badge's side
 // and the density of its area side by side. Both are drawn from the functions below, and the area's density is the
 // derivative of G(y) = F(sqrt(y)), so the pictures cannot disagree with the working. The descriptions give no number a
 // question asks for.
@@ -14,7 +16,46 @@ export const areaCumulative = (y) => sideCumulative(Math.sqrt(Math.max(y, 0)));
 /** The density of the area: g(y) = G'(y) = 1/12 for 4 <= y <= 16. */
 export const areaDensity = (y) => (y < 4 || y > 16 ? 0 : 1 / 12);
 
+/** Lesson 1: the area y = x^2, and lesson 3: the gap y = 5 - x, for a side x from 2 to 4 (NaN outside: no such badge). */
+export const areaOfSide = (x) => (x < 2 || x > 4 ? NaN : x * x);
+export const gapOfSide = (x) => (x < 2 || x > 4 ? NaN : 5 - x);
+/** The level each lesson asks about, and the side that gives it exactly. */
+export const AREA_LEVEL = { y: 10, side: Math.sqrt(10) };
+export const GAP_LEVEL = { y: 2, side: 3 };
+
 export const FIGURES = {
+  // ---- lesson 1: an increasing function, so a small Y comes from a small X ----
+  'functions-of-random-variables-increasing': () => densityCurve({
+    fn: areaOfSide,
+    domain: [0, 5],
+    ymax: 18,
+    xticks: [0, 1, 2, { at: AREA_LEVEL.side, text: '\u221a10' }, 4, 5],
+    yticks: [0, 4, AREA_LEVEL.y, 16],
+    readings: [{ x: AREA_LEVEL.side }],
+    axisBands: [{ axis: 'y', from: 4, to: AREA_LEVEL.y, label: 'Y at most 10' }, { axis: 'x', from: 2, to: AREA_LEVEL.side }],
+    callouts: [{ x: 1.1, y: 2.6, text: 'these sides', to: [2.1, 0.5] }],
+    xlabel: 'Side, x cm',
+    ylabel: 'Area, y',
+    id: 'functions-of-random-variables-increasing',
+    title: 'The graph of area against side, with the sides that give an area of at most 10 marked',
+    desc: 'A curve that rises from the point (2, 4) to the point (4, 16). A dashed line runs across from 10 on the vertical axis to the curve, and down to the horizontal axis at the square root of 10. On the vertical axis the stretch from 4 up to 10 is drawn thick. On the horizontal axis the thick stretch runs from 2 to the square root of 10: the smaller sides, on the left.',
+  }),
+  // ---- lesson 3: a decreasing function, so a small Y comes from a large X ----
+  'functions-of-random-variables-decreasing': () => densityCurve({
+    fn: gapOfSide,
+    domain: [0, 5],
+    ymax: 3.6,
+    xticks: [0, 1, 2, 3, 4, 5],
+    yticks: [0, 1, GAP_LEVEL.y, 3],
+    readings: [{ x: GAP_LEVEL.side }],
+    axisBands: [{ axis: 'y', from: 1, to: GAP_LEVEL.y, label: 'Y at most 2' }, { axis: 'x', from: GAP_LEVEL.side, to: 4 }],
+    callouts: [{ x: 4.5, y: 0.7, text: 'these sides', to: [3.8, 0.1] }],
+    xlabel: 'Side, x cm',
+    ylabel: 'Gap, y cm',
+    id: 'functions-of-random-variables-decreasing',
+    title: 'The graph of the gap against the side, with the sides that give a gap of at most 2 marked',
+    desc: 'A straight line that falls from the point (2, 3) to the point (4, 1). A dashed line runs across from 2 on the vertical axis to the line, and down to 3 on the horizontal axis. On the vertical axis the stretch from 1 up to 2 is drawn thick. On the horizontal axis the thick stretch runs from 3 to 4: the larger sides, on the right.',
+  }),
   // ---- lesson 4: the density of the side ----
   'functions-of-random-variables-side': () => densityCurve({
     fn: sideDensity,
