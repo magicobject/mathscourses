@@ -957,6 +957,24 @@ test('the page has the parts the plan asks of a Further Pure topic', () => {
   assert.deepEqual(uncovered.map((question) => plain(question.text).slice(0, 60)), []);
 });
 
+test('lesson 5: the three pictures of a turn about a point show the worked example', () => {
+  const drawn = [1, 2, 3].map((step) => FIGURES[`complex-roots-about-point-${step}`]());
+  const [centre, start] = readPoints(drawn[0]);
+  assert.ok(same(centre, c(3, 0), 1e-9) && same(start, c(1, 2), 1e-9), 'c and z are the numbers in the example');
+  const fromCentre = sub(start, centre);
+  const turned = mul(c(0, -1), fromCentre);
+  assert.ok(same(readArrows(drawn[0])[0], fromCentre, 1e-9), 'step 1 draws z - c');
+  assert.match(drawn[0], /data-z="-2,2" data-from="3,0"/);
+  const secondStep = readArrows(drawn[1]);
+  assert.ok(same(secondStep[0], fromCentre, 1e-9) && same(secondStep[1], turned, 1e-9), 'step 2 turns it a quarter turn clockwise');
+  assert.ok(same(readArrows(drawn[2])[0], turned, 1e-9), 'step 3 moves the turned arrow');
+  assert.match(drawn[2], /data-from="3,0"/);
+  const image = readPoints(drawn[2])[2];
+  assert.ok(same(image, add(centre, turned), 1e-9) && same(image, c(5, 2), 1e-9), 'and it ends at the answer the page gives');
+  const places = [1, 2, 3].map((step) => SOURCE.indexOf(`{fig:complex-roots-about-point-${step}}`));
+  assert.ok(places[0] > SOURCE.indexOf('rotating about another point') && places[0] < places[1] && places[1] < places[2], 'they follow the worked example, in order');
+});
+
 test('the question figures never give away an answer', () => {
   for (const [name, build] of Object.entries(FIGURES)) {
     const svg = build();
