@@ -2,6 +2,8 @@
 
 export const OBJECT_KINDS = {
   apple: { one: 'apple', many: 'apples' },
+  // Green, and with a ring round it, so it is told apart from the red apple without its colour.
+  greenapple: { one: 'green apple', many: 'green apples' },
   star: { one: 'star', many: 'stars' },
   bird: { one: 'bird', many: 'birds' },
   // A bird seen from the front, so that both its eyes show (for counting eyes in 2s).
@@ -11,6 +13,7 @@ export const OBJECT_KINDS = {
 
 export function objectShape(kind, cx, cy) {
   if (kind === 'apple') return `<circle class="ks1-obj ks1-obj-apple" cx="${cx}" cy="${cy + 3}" r="19"/><path class="ks1-obj-stem" d="M${cx} ${cy - 14} q2 -9 8 -11" fill="none"/><ellipse class="ks1-obj-leaf" cx="${cx + 9}" cy="${cy - 20}" rx="7" ry="3.5"/>`;
+  if (kind === 'greenapple') return `<g transform="translate(${cx} ${cy + 2}) scale(.8)">${objectShape('apple', 0, 0).replace('ks1-obj-apple', 'ks1-obj-greenapple')}</g><circle class="ks1-obj-ring" cx="${cx}" cy="${cy}" r="25"/>`;
   if (kind === 'star') return `<polygon class="ks1-obj ks1-obj-star" points="${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => { const r = i % 2 === 0 ? 23 : 10; const a = (-90 + i * 36) * Math.PI / 180; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ')}"/>`;
   if (kind === 'bird') return `<ellipse class="ks1-obj ks1-obj-bird" cx="${cx}" cy="${cy + 3}" rx="19" ry="14"/><circle class="ks1-obj-bird-head" cx="${cx + 14}" cy="${cy - 8}" r="9"/><polygon class="ks1-obj-beak" points="${cx + 22},${cy - 9} ${cx + 31},${cy - 6} ${cx + 22},${cy - 4}"/><circle class="ks1-obj-eye" cx="${cx + 16}" cy="${cy - 10}" r="2"/>`;
   if (kind === 'frontbird') {

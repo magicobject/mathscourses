@@ -155,7 +155,54 @@ const linearMap = () => {
   return figure(sideBySide, 'What a linear map does to the whole plane at once. This one sends (1, 0) to (2, 1), and (0, 1) to ({m:-1}, 1). Straight lines stay straight, and evenly spaced lines stay evenly spaced.');
 };
 
+/** An arrow from one point of a plane picture to another. */
+const arrowBetween = (picture, [x1, y1], [x2, y2], look) => picture.raw(arrow(picture.X(x1), picture.Y(y1), picture.X(x2), picture.Y(y2), look));
+const ORIGIN = [0, 0];
+
+const oneLineOnly = () => {
+  const picture = graph({ width: 340, height: 416, left: 30, right: 44, top: 44, bottom: 24, xmin: -0.9, xmax: 3, ymin: -0.9, ymax: 4.3, ticks: false });
+  picture.straight(2, 0, { cls: 'guide' });
+  arrowBetween(picture, ORIGIN, [2, 4], { colour: 'ink', width: 4 });
+  arrowBetween(picture, ORIGIN, [1, 2], { colour: 'strand', width: 9 });
+  picture.point(1, 0).text(1, 0, '(1, 0)', { dx: 12, dy: 34 });
+  picture.text(1, 2, '(1, 2)', { anchor: 'start', dx: 14, dy: 14 }).text(2, 4, '(2, 4)', { anchor: 'start', dx: 14, dy: 14 });
+  return inStep(atMost(picture.svg(opts('linear-algebra-one-line', 'Two arrows along one line',
+    'The arrows (1, 2) and (2, 4) start at the origin and lie along the same dashed line. The point (1, 0) is marked, and it is not on that line.')), 340),
+  'Both arrows start at the origin. Every mixture of them ends somewhere on the dashed line. The dot is not on it.');
+};
+
+const twoRoutes = () => {
+  const picture = graph({ width: 340, height: 330, left: 34, right: 44, top: 44, bottom: 24, xmin: -0.35, xmax: 1.6, ymin: -0.35, ymax: 1.6, ticks: false, grid: false });
+  arrowBetween(picture, ORIGIN, [0, 1], { colour: 'ink', width: 5 });
+  arrowBetween(picture, ORIGIN, [1, 0], { colour: 'ink', width: 5 });
+  arrowBetween(picture, [1, 0], [1, 1], { colour: 'ink', width: 5, dash: '9 8' });
+  arrowBetween(picture, ORIGIN, [1, 1], { colour: 'strand', width: 5 });
+  picture.text(1, 0, '(1, 0)', { dy: 34 }).text(0, 1, '(0, 1)', { anchor: 'start', dx: 10, dy: -12 }).text(1, 1, '(1, 1)', { anchor: 'start', dx: 4, dy: -14 });
+  return inStep(atMost(picture.svg(opts('linear-algebra-two-routes', 'Two ways to make one arrow',
+    'The arrows (1, 0), (0, 1) and (1, 1) start at the origin. A dashed copy of the arrow (0, 1) is drawn from the tip of (1, 0), and it ends at the tip of (1, 1).')), 340),
+  'Two ways to reach (1, 1): straight there, or along (1, 0) and then up a copy of (0, 1), drawn dashed.');
+};
+
+/** The map of the Fibonacci question, and the arrows it makes from (0, 1), one after another. */
+export const FIBONACCI_MAP = ([x, y]) => [y, x + y];
+export const arrowsFrom = (start, count) => (count === 1 ? [start] : [start, ...arrowsFrom(FIBONACCI_MAP(start), count - 1)]);
+export const STRETCHED_DIRECTION = (1 + Math.sqrt(5)) / 2;
+
+const closingIn = () => {
+  const picture = graph({ width: 410, height: 540, left: 24, right: 44, top: 60, bottom: 18, xmin: -0.95, xmax: 3.55, ymin: -0.3, ymax: 5.75, ticks: false });
+  picture.line(0, 0, 3.55, 3.55 * STRETCHED_DIRECTION, { cls: 'curve-c' });
+  const labelPlaces = [{ dx: -12, dy: 8, anchor: 'end' }, { dx: 10, dy: 12, anchor: 'start' }, { dx: -10, dy: -8, anchor: 'end' }, { dx: 12, dy: 14, anchor: 'start' }, { dx: -14, dy: 6, anchor: 'end' }];
+  const arrows = arrowsFrom([0, 1], labelPlaces.length);
+  arrows.forEach((tip, index) => arrowBetween(picture, ORIGIN, tip, { colour: index % 2 ? 'strand' : 'ink', width: 3.5 }));
+  arrows.forEach(([x, y], index) => picture.text(x, y, `(${x}, ${y})`, labelPlaces[index]));
+  picture.note(402, 30, 'only stretched', { anchor: 'end', cls: 'tangent-t' });
+  return figure(atMost(picture.svg(opts('linear-algebra-closing-in', 'The arrows swing towards one direction',
+    'Five arrows from the origin: (0, 1), (1, 1), (1, 2), (2, 3) and (3, 5). They fall on one side and then the other of a dotted line through the origin, each one closer to its direction than the last. The dotted line is labelled only stretched.')), 420).replace('max-width:420px', 'max-width:420px;background:var(--paper);border-radius:12px'),
+  'The Fibonacci arrows, one after another. They swing from side to side and close in on one direction (dotted). An arrow along that line is only stretched.');
+};
+
 export const FIGURES = {
+  'linear-algebra-one-line': oneLineOnly, 'linear-algebra-two-routes': twoRoutes, 'linear-algebra-closing-in': closingIn,
   'linear-algebra-puzzle': puzzle, 'linear-algebra-sum': sum, 'linear-algebra-basis': basisSquares,
   'linear-algebra-four-lines': fourLines, ...stages, 'linear-algebra-map': linearMap,
 };
