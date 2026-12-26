@@ -77,5 +77,5 @@ export const FIGURES = {
     id: 'exponential-distribution-tail-moved',
     title: 'The tail moved back to start at 0, then scaled up: it lies exactly on the first curve',
     desc: 'Three curves on one axis. The lowest, dotted, is the hatched tail of the picture before, moved back so that it starts at 0. The dashed curve is that tail scaled up until the area under it is 1. The dashed curve lies exactly on the solid curve, which is the density of the whole wait, all the way along.',
-  }),
+  }).replaceAll('class="curve-b"', 'class="curve-b" style="stroke-width:2.5;stroke-dasharray:8 18"'), // thin, with long gaps: the solid curve under it must show
 };
