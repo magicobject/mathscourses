@@ -252,7 +252,72 @@ const cubeInverse = (x) => {
   return (lo + hi) / 2;
 };
 
+/** A picture drawn from shapes, not from a graph, in a frame `height` units tall and 600 wide. */
+function shapes(id, height) {
+  GEOM[id] = { width: W, height, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: W, ymin: 0, ymax: height };
+  CURVES[id] = [];
+  ITEMS[id] = [];
+  return plane({ axes: false, grid: false, ticks: false, tickLabels: false, width: W, height, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: W, ymin: 0, ymax: height });
+}
+
+const say = (p, x, y, text, anchor = 'middle', tone = '') => p.raw(`<text class="svg-t${tone}" x="${x}" y="${y}" text-anchor="${anchor}">${label(text)}</text>`);
+
+/** The solid head of an arrow whose tip is at (x, y), pointing along (ux, uy), a unit vector. */
+function head(p, x, y, ux, uy) {
+  const bx = x - ux * 16;
+  const by = y - uy * 16;
+  p.raw(`<polygon points="${x},${y} ${f2(bx - uy * 8)},${f2(by + ux * 8)} ${f2(bx + uy * 8)},${f2(by - ux * 8)}" style="fill:var(--ink)"/>`);
+}
+
 export const FIGURES = {
+  // ---- 1. the chain x -> u -> y: the two rates multiply ----
+  [`${P}chain-links`]: () => {
+    const id = `${P}chain-links`;
+    const p = shapes(id, 440);
+    for (const [y, text] of [[20, 'x'], [190, 'u = 3x + 1'], [360, 'y = u^5']]) {
+      p.raw(`<rect class="box" x="90" y="${y}" width="200" height="60" rx="10"/>`);
+      say(p, 190, y + 39, text);
+    }
+    for (const [from, to, text] of [[84, 186, 'du/dx = 3'], [254, 356, 'dy/du = 5u^4']]) {
+      p.raw(`<line class="axis" x1="190" y1="${from}" x2="190" y2="${to - 8}"/>`);
+      head(p, 190, to, 0, 1);
+      say(p, 212, (from + to) / 2 + 9, text, 'start');
+    }
+    p.raw('<polyline class="axis" points="290,50 450,50 450,390 302,390"/>');
+    head(p, 294, 390, -1, 0);
+    say(p, 472, 229, 'dy/dx', 'start', ' alt');
+    return spaceSuperscripts(p.svg({
+      id,
+      title: 'A chain of three boxes: x, then u = 3x + 1, then y = u to the power 5',
+      desc: 'Three boxes, one under another, joined by arrows pointing down. The top box holds x, the middle box u = 3x + 1 and the bottom box y = u^5. The arrow from x to u is labelled du/dx = 3. The arrow from u to y is labelled dy/du = 5u^4. One long arrow runs beside them, from x to y, labelled dy/dx.',
+    }));
+  },
+
+  // ---- 7. the ripple: a small growth in the radius adds a thin ring ----
+  [`${P}ripple-ring`]: () => {
+    const id = `${P}ripple-ring`;
+    const p = shapes(id, 550);
+    p.raw('<circle class="shade-hatch" cx="300" cy="260" r="174" fill="url(#hatch)"/>');
+    p.raw('<circle class="axis" cx="300" cy="260" r="174"/>');
+    p.raw('<circle class="box" cx="300" cy="260" r="146"/>');
+    p.raw('<line class="axis" x1="300" y1="260" x2="403.24" y2="156.76"/>');
+    p.raw('<circle class="pt" cx="300" cy="260" r="7"/>');
+    say(p, 368, 232, 'r', 'start');
+    say(p, 300, 62, 'area about 2\u03c0r \u0394r');
+    say(p, 108, 269, '\u0394r', 'end');
+    // the width of the ring: a line across it, with a tick on each edge
+    p.raw('<line class="axis" x1="126" y1="260" x2="154" y2="260"/>');
+    for (const x of [126, 154]) p.raw(`<line class="axis" x1="${x}" y1="240" x2="${x}" y2="280"/>`);
+    p.raw('<line class="axis" x1="300" y1="440" x2="300" y2="482"/>');
+    head(p, 300, 490, 0, 1);
+    say(p, 300, 526, 'r grows 0.6 cm per second', 'middle', ' alt');
+    return p.svg({
+      id,
+      title: 'A circle of radius r with a thin ring round it, as the radius grows',
+      desc: 'A circle of radius r with a thin hatched ring of width \u0394r round its edge. A short line with a tick at each end crosses the ring and shows that width. The ring is labelled: area about 2\u03c0r \u0394r. An arrow pointing outwards is labelled: r grows 0.6 cm per second.',
+    });
+  },
+
   // ---- why the product rule has two terms: the product uv as the area of a rectangle, then the rectangle grown ----
   [`${P}product-area`]: () => productRectangle(`${P}product-area`, false, {
     title: 'The product uv drawn as the area of a rectangle',
@@ -408,6 +473,29 @@ export const FIGURES = {
       id,
       title: 'The curve y = x squared times e to the minus x, with flat tangents at (0, 0) and (2, 0.54)',
       desc: 'The curve y = x^2 e^(-x). On the left it falls steeply to the origin (0, 0), where the tangent is flat, with gradient 0 (the tangent there is the x-axis itself). It then rises to a highest point at (2, 0.54), about 4/e^2, where the tangent is flat again, with gradient 0. After that it falls slowly towards the x-axis on the right.',
+    });
+  },
+
+  // ---- exam: the inverted cone of water. No numbers: the question's depth and rate are in its words ----
+  [`${P}q-cone`]: () => {
+    const id = `${P}q-cone`;
+    const p = shapes(id, 500);
+    p.raw('<polygon class="shade" points="180,240 380,240 280,460"/>');
+    p.raw('<line class="axis" x1="180" y1="240" x2="380" y2="240"/>');
+    p.raw('<polyline class="axis" points="110,86 280,460 450,86"/>');
+    p.raw('<ellipse class="axis" cx="280" cy="86" rx="170" ry="16"/>');
+    p.raw('<line class="axis" x1="280" y1="16" x2="280" y2="170"/>');
+    head(p, 280, 182, 0, 1);
+    say(p, 298, 44, 'water in', 'start');
+    for (const y of [240, 460]) p.raw(`<line class="guide" x1="${y === 240 ? 386 : 288}" y1="${y}" x2="490" y2="${y}"/>`);
+    p.raw('<line class="axis" x1="474" y1="254" x2="474" y2="446"/>');
+    head(p, 474, 240, 0, -1);
+    head(p, 474, 460, 0, 1);
+    say(p, 496, 359, 'h', 'start');
+    return p.svg({
+      id,
+      title: 'A cone with its point at the bottom, partly filled with water',
+      desc: 'The side view of a cone with its point at the bottom. Water fills it part of the way up. The depth of the water, from the point to the surface, is labelled h. An arrow at the top shows water being poured in.',
     });
   },
 

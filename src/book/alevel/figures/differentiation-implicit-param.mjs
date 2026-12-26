@@ -161,6 +161,39 @@ export const FIGURES = {
     });
   },
 
+  // ---- 5b. a small step in t moves the point along x = t^2, y = 2t: a run and a rise (here from t = 2 to t = 2.5) ----
+  [`${P}step`]: () => {
+    const id = `${P}step`;
+    const [xmin, xmax, ymin, ymax] = [2.2, 9, 3, 5.8];
+    const height = Math.round(TOP + BOTTOM + (plotW * (ymax - ymin)) / (xmax - xmin));
+    GEOM[id] = { width: W, height, left: LEFT, right: RIGHT, top: TOP, bottom: BOTTOM, xmin, xmax, ymin, ymax };
+    CURVES[id] = [];
+    ITEMS[id] = [];
+    const p = plane({ grid: false, ticks: false, tickLabels: false, axes: false, width: W, height, top: TOP, left: LEFT, right: RIGHT, bottom: BOTTOM, xmin, xmax, ymin, ymax });
+    const [fx, fy] = [(t) => t * t, (t) => 2 * t];
+    const [t, step] = [2, 0.5];
+    const [x1, y1, x2, y2] = [fx(t), fy(t), fx(t + step), fy(t + step)];
+    p.raw(`<polygon class="shade" points="${[[x1, y1], [x2, y1], [x2, y2]].map(([x, y]) => `${p.X(x)},${p.Y(y)}`).join(' ')}"/>`);
+    drawParametric(p, id, 'parabola', fx, fy, 1.6, 2.85);
+    for (const [name, ax, ay, bx, by] of [['run', x1, y1, x2, y1], ['rise', x2, y1, x2, y2]]) {
+      ITEMS[id].push({ name, kind: 'line', x1: ax, y1: ay, x2: bx, y2: by });
+      p.line(ax, ay, bx, by, { cls: 'line' });
+    }
+    for (const [name, x, y] of [['t', x1, y1], ['t + step', x2, y2]]) {
+      ITEMS[id].push({ name, kind: 'point', x, y, text: '' });
+      p.point(x, y, { label: '' });
+    }
+    words(p, x1, y1, 't', { anchor: 'end', dx: -12, dy: -12 });
+    words(p, x2, y2, 't + \u03b4t', { anchor: 'end', dx: -10, dy: -16 });
+    words(p, (x1 + x2) / 2, y1, '(dx/dt) \u03b4t', { anchor: 'middle', dy: 32 });
+    words(p, x2, (y1 + y2) / 2, '(dy/dt) \u03b4t', { dx: 12, dy: 8 });
+    return p.svg({
+      id,
+      title: 'A small step in t moves a point a little way along a curve, making a small run across and a small rise up',
+      desc: 'Part of the curve x = t^2, y = 2t, rising to the right. Two points close together on it are marked t and t + \u03b4t, where \u03b4t is a small step in t. A small shaded right-angled triangle joins them. Its horizontal side, the run, is labelled (dx/dt) \u03b4t. Its vertical side, the rise, is labelled (dy/dt) \u03b4t.',
+    });
+  },
+
   // ---- 6. x = t^2, y = t^3 - 3t ----
   [`${P}nodal`]: () => {
     const id = `${P}nodal`;

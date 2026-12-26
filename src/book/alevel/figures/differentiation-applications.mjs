@@ -76,6 +76,15 @@ const finish = (p, meta) => p.svg(meta).replace(/<text class="svg-t([^>]*)>([\s\
 
 const box = (x, y, w, h) => `<rect class="box" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
 
+/** A picture drawn from shapes, not from a graph: `height` units tall and 600 wide. */
+function raw(id, height) {
+  GEOM[id] = { width: W, height, left: LEFT, right: 48, top: 44, bottom: BOTTOM, xmin: 0, xmax: 1, ymin: 0, ymax: 1 };
+  CURVES[id] = [];
+  LINES[id] = [];
+  POINTS[id] = [];
+  return plane({ axes: false, grid: false, ticks: false, tickLabels: false, width: W, height });
+}
+
 // The curves used on the page.
 const C1 = (x) => x * x - 4 * x + 5; // lessons 1 and 2: tangent and normal at x = 3, and the vertex at x = 2
 const F3 = (x) => x * x * x - 6 * x * x + 9 * x; // lessons 3 and 5: maximum (1, 4), minimum (3, 0)
@@ -361,6 +370,35 @@ export const FIGURES = {
       id,
       title: 'A square sheet with a small square cut from each corner',
       desc: 'A square sheet of card, 12 centimetres along each side. A small square of side x is shaded at each of the four corners, and a dashed square in the middle marks the base of the box. The shaded squares are cut away and the four flaps are folded up.',
+    });
+  },
+
+  // ---- lesson 6: the shapes the two optimisation problems are set up from ----
+  [`${P}setup-rectangle`]: () => {
+    const id = `${P}setup-rectangle`;
+    const p = raw(id, 320);
+    p.raw('<rect class="box" x="90" y="40" width="340" height="190"/>');
+    p.note(260, 278, 'x', { anchor: 'middle' });
+    p.note(448, 144, '20 - x');
+    return finish(p, {
+      id,
+      title: 'A rectangle with its width labelled x and its length labelled 20 - x',
+      desc: 'A rectangle. Its width, along the bottom, is labelled x. Its length, up the right-hand side, is labelled 20 minus x. The two add to 20, which is half the perimeter of 40 centimetres.',
+    });
+  },
+  [`${P}setup-wall`]: () => {
+    const id = `${P}setup-wall`;
+    const p = raw(id, 340);
+    p.raw('<line class="line" style="stroke-width:14" x1="70" y1="70" x2="530" y2="70"/>');
+    p.raw('<polyline class="line" fill="none" points="140,77 140,250 460,250 460,77"/>');
+    p.note(300, 46, 'wall', { anchor: 'middle', cls: 'alt' });
+    p.note(118, 172, 'x', { anchor: 'end' });
+    p.note(482, 172, 'x');
+    p.note(300, 298, '60 - 2x', { anchor: 'middle' });
+    return finish(p, {
+      id,
+      title: 'A rectangular field against a wall, fenced on the other three sides',
+      desc: 'A thick line labelled wall. A rectangle of fence lies against it. The two sides at right angles to the wall are each labelled x. The side opposite the wall is labelled 60 minus 2x.',
     });
   },
 

@@ -73,7 +73,7 @@ const upperArc = (r) => (x) => Math.sqrt(Math.max(0, r * r - x * x));
 /** The arc of the circle of radius r about the origin from angle a0 to angle a1 (0 <= a0 < a1 <= pi), as a function of x. */
 const arcOf = (name, r, a0, a1, cls = 'curve') => ({ name, cls, fn: upperArc(r), from: r * Math.cos(a1), to: r * Math.cos(a0), arc: { r, a0, a1 } });
 
-/** A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve and every other label. */
+/** A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve and every other label. An empty text means a dot with no label. */
 function mark(p, id, { name, x, y, text }) {
   ITEMS[id].push({ name, kind: 'point', x, y, text });
   PENDING[id].points.push({ name, x, y, text });
@@ -104,6 +104,12 @@ function seg(p, id, { name, x1, y1, x2, y2, text = '' }) {
   ITEMS[id].push({ name, kind: 'seg', x1, y1, x2, y2, text });
   p.line(x1, y1, x2, y2, { cls: 'line', clip: false });
   PENDING[id].segs.push({ name, x1, y1, x2, y2, text });
+}
+
+/** A dashed guide from one point to another: it carries no label, and no other label may touch it. */
+function dashed(p, id, { x1, y1, x2, y2 }) {
+  PENDING[id].ghosts.push({ x1, y1, x2, y2 });
+  p.line(x1, y1, x2, y2, { cls: 'guide', clip: false });
 }
 
 /** Where something was before a turn: a faint dotted line (no label may touch it). */
@@ -213,7 +219,7 @@ function place(p, id) {
     placed.push(best.b);
     out.push(`<text class="svg-t${cls}" data-for="${own.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${label(text)}</text>`);
   };
-  for (const q of points) put(items.find((i) => i.name === q.name), q.text, around(px(q.x), py(q.y)), true, '');
+  for (const q of points) if (q.text) put(items.find((i) => i.name === q.name), q.text, around(px(q.x), py(q.y)), true, '');
   for (const l of levels) {
     const cands = [];
     for (const [anchor, dy] of [['start', -14], ['end', -14], ['start', 36], ['end', 36]]) {
@@ -410,6 +416,55 @@ export const FIGURES = {
       id,
       title: 'The graph of y = 3 sin(x) + 4 cos(x) from 0 degrees to 360 degrees, with its greatest value 5 and its least value minus 5',
       desc: `The graph of y = 3 sin(x) + 4 cos(x) from 0${DEG} to 360${DEG}, a smooth wave. It starts at the marked point (0${DEG}, 4) on the y-axis, rises to its greatest value at the marked point (36.9${DEG}, 5), falls through the x-axis, and reaches its least value at the marked point (216.9${DEG}, -5), then rises again. Two dashed horizontal lines, labelled y = 5 and y = -5, touch the wave at its greatest and least points.`,
+    });
+  },
+
+  // ---- 6. the two parts and their sum: at one angle the two heights add ----
+  'trig-compound-sum': () => {
+    const id = 'trig-compound-sum';
+    const p = sketch(id, { xmin: -40, xmax: 400, ymin: -6.4, ymax: 6.8, rows: 4, height: 740 });
+    keyRow(p, id, 0, 'curve', 'the sum, 3 sin(x) + 4 cos(x)');
+    keyRow(p, id, 1, 'curve-b', 'y = 3 sin(x)');
+    keyRow(p, id, 2, 'curve-c', 'y = 4 cos(x)');
+    keyRow(p, id, 3, '', `at 30${DEG}: 1.5 + 3.46 = 4.96`); // the three dots
+    const sinPart = (x) => 3 * sinD(x);
+    const cosPart = (x) => 4 * cosD(x);
+    draw(p, id, [{ name: 'f', fn: wave, from: 0, to: 360 }, { name: 'a', cls: 'curve-b', fn: sinPart, from: 0, to: 360 }, { name: 'b', cls: 'curve-c', fn: cosPart, from: 0, to: 360 }]);
+    vlevel(p, id, { name: 'v', x: 30, text: `x = 30${DEG}`, at: -5.4 });
+    mark(p, id, { name: 'sum', x: 30, y: wave(30), text: '' });
+    mark(p, id, { name: 'cos', x: 30, y: cosPart(30), text: '' });
+    mark(p, id, { name: 'sin', x: 30, y: sinPart(30), text: '' });
+    return finish(p, {
+      id,
+      title: 'The graphs of 3 sin(x), 4 cos(x) and their sum from 0 degrees to 360 degrees, with the three heights at 30 degrees marked by dots',
+      desc: `Three waves from 0${DEG} to 360${DEG}. The dashed curve is y = 3 sin(x), the dotted curve is y = 4 cos(x) and the solid curve is their sum. A dashed vertical line, labelled x = 30${DEG}, crosses all three. On it, the height of 3 sin(x) is 1.5, at the marked point (30${DEG}, 1.5). The height of 4 cos(x) is 3.46, at (30${DEG}, 3.46). The height of the sum is 4.96, at (30${DEG}, 4.96): it is the first two heights added.`,
+    });
+  },
+
+  // ---- 6. the sum is sin(x) made 5 times as tall and moved 53.1 degrees to the left ----
+  'trig-compound-shift': () => {
+    const id = 'trig-compound-shift';
+    const p = sketch(id, { xmin: -40, xmax: 400, ymin: -6.4, ymax: 6.8, rows: 2, height: 660 });
+    keyRow(p, id, 0, 'curve', 'y = 5 sin(x + 53.1' + DEG + ')');
+    keyRow(p, id, 1, 'curve-b', 'y = sin(x)');
+    const shift = Math.atan2(4, 3) / Math.PI * 180;
+    const tall = (x) => 5 * sinD(x + shift);
+    draw(p, id, [{ name: 'f', fn: tall, from: 0, to: 360 }, { name: 'g', cls: 'curve-b', fn: sinD, from: 0, to: 360 }]);
+    // both waves fall through zero once: sin(x) at 180 degrees, the tall wave 53.1 degrees sooner
+    const height = 2.4;
+    const fallOfTall = 180 - shift;
+    dashed(p, id, { x1: fallOfTall, y1: 0, x2: fallOfTall, y2: height });
+    dashed(p, id, { x1: 180, y1: 0, x2: 180, y2: height });
+    seg(p, id, { name: 'move', x1: 180, y1: height, x2: fallOfTall, y2: height, text: `53.1${DEG}` });
+    const tip = p.X(fallOfTall);
+    const y = p.Y(height);
+    p.raw(`<polygon class="arrowhead" points="${f2(tip)},${f2(y)} ${f2(tip + 16)},${f2(y - 9)} ${f2(tip + 16)},${f2(y + 9)}"/>`);
+    mark(p, id, { name: 'h5', x: 90 - shift, y: 5, text: '5' });
+    mark(p, id, { name: 'h1', x: 90, y: 1, text: '1' });
+    return finish(p, {
+      id,
+      title: 'The graph of y = sin(x), made 5 times as tall and moved 53.1 degrees to the left to give y = 5 sin(x + 53.1 degrees)',
+      desc: `Two waves from 0${DEG} to 360${DEG}. The dashed curve is y = sin(x), with greatest height 1, at the marked point (90${DEG}, 1). The solid curve is y = 5 sin(x + 53.1${DEG}), with greatest height 5, at the marked point (36.9${DEG}, 5). Each falls through zero once: y = sin(x) at 180${DEG} and the solid curve at 126.9${DEG}. A horizontal arrow, labelled 53.1${DEG}, runs from above 180${DEG} to above 126.9${DEG}: the whole wave has moved that far to the left.`,
     });
   },
 

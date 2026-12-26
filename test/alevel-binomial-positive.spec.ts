@@ -332,6 +332,18 @@ test("Pascal's triangle figure is built by adding, matches nCr, and shows the su
   expect(caption).toMatch(/two 10s above it in row 5/);
 });
 
+test('the choosing figure shows each of the three ways of getting a^2 b, once each', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/binomial-positive.mjs');
+  const svg: string = FIGURES['binomial-positive-choose']();
+  const picks = [...svg.matchAll(/data-picked="(\d)-(\d)-([ab])"/g)].map((m) => ({ row: m[1], bracket: m[2], letter: m[3] }));
+  const words = ['0', '1', '2'].map((row) => ['0', '1', '2'].map((bracket) => picks.find((p) => p.row === row && p.bracket === bracket)?.letter).join(''));
+  expect(words).toEqual(['baa', 'aba', 'aab']);
+  expect(picks).toHaveLength(9);
+  expect(BigInt(words.length)).toBe(nCr(3, 1));
+  expect(svg).toContain('so the coefficient is 3');
+  expect(SOURCE).toContain('{fig:binomial-positive-choose}');
+});
+
 test('the term figure states the same arithmetic as the worked example it sits in', async () => {
   const { FIGURES } = await import('../src/book/alevel/figures/binomial-positive.mjs');
   const svg: string = FIGURES['binomial-positive-term']();

@@ -62,6 +62,38 @@ function tick(p, x, y, [dx, dy]) {
   p.raw(`<line x1="${(p.X(x) - nx).toFixed(1)}" y1="${(p.Y(y) + ny).toFixed(1)}" x2="${(p.X(x) + nx).toFixed(1)}" y2="${(p.Y(y) - ny).toFixed(1)}" style="stroke:var(--ink);stroke-width:3"/>`);
 }
 
+/**
+ * An arc marking the angle at (x, y) between the lines to (x1, y1) and (x2, y2), which is less than a half turn.
+ * `rings` is 1 for one arc or 2 for a double arc, so two different angles are told apart without colour.
+ * The letter is written on the line that halves the angle, `reach` pixels from the corner.
+ */
+function angleArc(p, [x, y], [x1, y1], [x2, y2], { letter, rings = 1, radius = 34, reach = radius + 26 }) {
+  const [ox, oy] = [p.X(x), p.Y(y)];
+  const a = Math.atan2(p.Y(y1) - oy, p.X(x1) - ox);
+  let turn = Math.atan2(p.Y(y2) - oy, p.X(x2) - ox) - a;
+  turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+  const at = (angle, r) => `${(ox + r * Math.cos(angle)).toFixed(1)} ${(oy + r * Math.sin(angle)).toFixed(1)}`;
+  for (let k = 0; k < rings; k += 1) {
+    const r = radius + k * 8;
+    p.raw(`<path d="M${at(a, r)} A${r} ${r} 0 0 ${turn > 0 ? 1 : 0} ${at(a + turn, r)}" fill="none" style="stroke:var(--ink);stroke-width:3"/>`);
+  }
+  const mid = a + turn / 2;
+  p.raw(`<text class="svg-t" x="${(ox + reach * Math.cos(mid)).toFixed(1)}" y="${(oy + reach * Math.sin(mid) + 8).toFixed(1)}" text-anchor="middle">${letter}</text>`);
+}
+
+/** Two circles for the list of cases: centres (marked), the line of centres labelled d, and one radius in each. */
+function pair({ xmin, xmax, ymid, height, big, small, angles }) {
+  const p = eq({ xmin, xmax, ymid, top: 100, height, axes: false });
+  circle(p, big.x, big.y, big.r);
+  circle(p, small.x, small.y, small.r, 'curve-b');
+  p.line(big.x, big.y, small.x, small.y, { cls: 'guide' });
+  for (const [c, angle] of [[big, angles[0]], [small, angles[1]]]) {
+    const t = (angle * Math.PI) / 180;
+    p.line(c.x, c.y, c.x + c.r * Math.cos(t), c.y + c.r * Math.sin(t), { cls: 'line', clip: false });
+  }
+  return p;
+}
+
 export const FIGURES = {
   // ---- 1. the equation of a circle ----
   'circles-standard': () => {
@@ -95,6 +127,23 @@ export const FIGURES = {
       id: 'circles-signs',
       title: 'The circle (x + 3)^2 + (y - 2)^2 = 16',
       desc: 'A circle with centre C at (-3, 2). A dashed radius runs from the centre to the right, labelled r equals 4. The circle lies to the left of the y-axis, because its centre has a negative x-coordinate.',
+    });
+  },
+
+  // on, inside or outside: the worked example's three points and their distances squared from the centre
+  'circles-points': () => {
+    const p = eq({ xmin: -6, xmax: 9, ymid: -1.5 });
+    band(p, '(x - 1)^2 + (y + 2)^2 = 25', 'after each point: distance squared');
+    circle(p, 1, -2, 5);
+    for (const [x, y] of [[4, 2], [2, -1], [5, 3]]) p.line(1, -2, x, y, { cls: 'guide' });
+    p.point(1, -2, { label: 'centre (1, -2)', dx: 12, dy: 34 });
+    p.point(4, 2, { label: '(4, 2): 25', dx: -18, dy: 10, anchor: 'end' });
+    p.point(2, -1, { label: '(2, -1): 2', dx: 16, dy: 24 });
+    p.point(5, 3, { label: '(5, 3): 41', dx: 8, dy: -18, anchor: 'middle' });
+    return finish(p, {
+      id: 'circles-points',
+      title: 'Three points and their distances squared from the centre of the circle (x - 1)^2 + (y + 2)^2 = 25',
+      desc: 'A circle with its centre at (1, -2) and radius 5. Dashed lines run from the centre to three points. Each point is labelled with its distance from the centre, squared. The point (4, 2) is on the circle and has 25. The point (2, -1) is inside and has 2. The point (5, 3) is outside and has 41.',
     });
   },
 
@@ -133,6 +182,34 @@ export const FIGURES = {
     });
   },
 
+  // the proof of the angle in a semicircle: the radius CP makes two isosceles triangles
+  'circles-semicircle-proof': () => {
+    const p = eq({ xmin: -6.5, xmax: 6.5, ymid: 0, top: 30, axes: false });
+    const point = [5 * Math.cos((65 * Math.PI) / 180), 5 * Math.sin((65 * Math.PI) / 180)];
+    const [a, b, c] = [[-5, 0], [5, 0], [0, 0]];
+    circle(p, 0, 0, 5);
+    p.line(...a, ...b, { cls: 'line', clip: false });
+    p.line(...a, ...point, { cls: 'line', clip: false });
+    p.line(...b, ...point, { cls: 'line', clip: false });
+    p.line(...c, ...point, { cls: 'curve-b', clip: false });
+    tick(p, -2.5, 0, [1, 0]);
+    tick(p, 2.5, 0, [1, 0]);
+    tick(p, point[0] / 2, point[1] / 2, point);
+    angleArc(p, a, c, point, { letter: 'u', radius: 46 });
+    angleArc(p, point, a, c, { letter: 'u', radius: 62, reach: 86 });
+    angleArc(p, point, c, b, { letter: 'v', rings: 2, radius: 28, reach: 60 });
+    angleArc(p, b, c, point, { letter: 'v', rings: 2, radius: 30, reach: 62 });
+    p.point(...a, { label: 'A', dx: -14, dy: 8, anchor: 'end' });
+    p.point(...b, { label: 'B', dx: 14, dy: 8 });
+    p.point(...point, { label: 'P', dx: 12, dy: -12 });
+    p.point(...c, { label: 'C', dx: 0, dy: 36, anchor: 'middle' });
+    return finish(p, {
+      id: 'circles-semicircle-proof',
+      title: 'The radius CP splits triangle APB into two triangles that each have two equal sides',
+      desc: 'A circle with a diameter AB through its centre C, and a point P on the circle. Lines join P to A, C and B. Matching tick marks show that CA, CB and CP are equal. The angle at A and the angle APC at P are both marked u with a single arc. The angle at B and the angle CPB at P are both marked v with a double arc.',
+    });
+  },
+
   'circles-chord': () => {
     const p = eq({ xmin: -5, xmax: 9, ymid: 1 });
     band(p, 'CM meets the chord AB at 90' + DEG, 'AM = MB');
@@ -150,6 +227,28 @@ export const FIGURES = {
       id: 'circles-chord',
       title: 'A line from the centre to the midpoint of a chord',
       desc: 'A circle with centre C and a chord AB. A dashed line from C meets the chord at its midpoint M at a right angle, marked with a small square. Matching tick marks on AM and MB show that they are equal in length.',
+    });
+  },
+
+  // the triangle of the worked example: radius 13, distance 5 from the centre, half the chord h
+  'circles-chord-length': () => {
+    const p = eq({ xmin: -15, xmax: 15, ymid: 0, top: 30, axes: false });
+    circle(p, 0, 0, 13);
+    p.line(-12, -5, 12, -5, { cls: 'line', clip: false });
+    p.line(0, 0, 0, -5, { cls: 'curve-b', clip: false });
+    p.line(0, 0, -12, -5, { cls: 'curve-b', clip: false });
+    rightAngle(p, 0, -5, [-1, 0], [0, 1]);
+    p.text(-6, -2.5, '13', { cls: 'alt', dy: -12 });
+    p.text(0, -2.5, '5', { cls: 'alt', anchor: 'start', dx: 14, dy: 8 });
+    p.text(-6, -5, 'h', { cls: 'alt', dy: 34 });
+    p.point(-12, -5, { label: 'A', dx: -14, dy: 8, anchor: 'end' });
+    p.point(12, -5, { label: 'B', dx: 14, dy: 8 });
+    p.point(0, -5, { label: 'M', dx: 0, dy: 40, anchor: 'middle' });
+    p.point(0, 0, { label: 'C', dx: 0, dy: -16, anchor: 'middle' });
+    return finish(p, {
+      id: 'circles-chord-length',
+      title: 'The radius to one end of a chord makes a right-angled triangle with the perpendicular from the centre',
+      desc: 'A circle with centre C and a chord AB. The line CM meets the chord at a right angle at M and is labelled 5. The radius CA is labelled 13. The part AM of the chord is labelled h. Triangle CMA has a right angle at M.',
     });
   },
 
@@ -261,15 +360,19 @@ export const FIGURES = {
     p.line(0, 0, 6, 0, { cls: 'guide' });
     const x = 13 / 3;
     const y = Math.sqrt(56) / 3;
+    p.line(0, 0, x, y, { cls: 'line', clip: false });
+    p.line(6, 0, x, y, { cls: 'line', clip: false });
+    p.text(x / 2, y / 2, 'r', { cls: 'alt', anchor: 'end', dx: -8, dy: -8 });
+    p.text((x + 6) / 2, y / 2, 's', { cls: 'alt', anchor: 'start', dx: 8, dy: -6 });
     p.point(x, y, {});
     p.point(x, -y, {});
     p.point(0, 0, { label: 'C1', dx: -12, dy: 34, anchor: 'end' });
     p.point(6, 0, { label: 'C2', dx: 12, dy: 34 });
-    p.text(3, 0, 'd = 6', { cls: 'alt', dy: -16 });
+    p.text(1.5, 0, 'd = 6', { cls: 'alt', dy: 34 });
     return finish(p, {
       id: 'circles-two-cross',
       title: 'Two circles that cross at two points',
-      desc: 'A solid circle with centre C1 and radius 5, and a dashed circle with centre C2 and radius 3. The centres are 6 apart on a dashed line labelled d equals 6. The circles overlap and cross at two marked points, one above and one below the line of centres.',
+      desc: 'A solid circle with centre C1 and radius 5, and a dashed circle with centre C2 and radius 3. The centres are 6 apart on a dashed line labelled d equals 6. The circles overlap and cross at two marked points, one above and one below the line of centres. Radii r from C1 and s from C2 go to the upper crossing point, making a triangle with sides r, s and d.',
     });
   },
 
@@ -288,6 +391,52 @@ export const FIGURES = {
       id: 'circles-two-touch',
       title: 'Two circles that touch once, from outside',
       desc: 'A solid circle with centre C1 and radius 3, and a dashed circle with centre C2 and radius 5. The centres are 8 apart on a dashed line. The circles touch at exactly one point on that line, marked and labelled touch. The distance 8 is the radius 3 plus the radius 5.',
+    });
+  },
+
+  'circles-two-apart': () => {
+    const p = pair({ xmin: -6, xmax: 16, ymid: 0, height: 480, big: { x: 0, y: 0, r: 5 }, small: { x: 12, y: 0, r: 3 }, angles: [125, 55] });
+    band(p, 'apart: radii 5 and 3', 'd is more than 5 + 3');
+    p.point(0, 0, { label: 'C1', dx: -12, dy: 34, anchor: 'end' });
+    p.point(12, 0, { label: 'C2', dx: 12, dy: 34 });
+    p.text(7, 0, 'd = 12', { cls: 'alt', dy: -16 });
+    p.text(-1.43, 2.05, '5', { cls: 'alt', anchor: 'end', dx: -22 });
+    p.text(12.86, 1.23, '3', { cls: 'alt', anchor: 'start', dx: 12, dy: 6 });
+    return finish(p, {
+      id: 'circles-two-apart',
+      title: 'Two circles that are apart',
+      desc: 'A solid circle with centre C1 and radius 5, and a dashed circle with centre C2 and radius 3, with a gap between them. The centres are 12 apart, on a dashed line labelled d equals 12, and each circle has a radius drawn and labelled. The distance 12 is more than the sum 8, so they have no common point.',
+    });
+  },
+
+  'circles-two-touch-inside': () => {
+    const p = pair({ xmin: -6.5, xmax: 7.5, ymid: 0, height: 640, big: { x: 0, y: 0, r: 5 }, small: { x: 1, y: 0, r: 4 }, angles: [180, 60] });
+    band(p, 'touching inside: radii 5 and 4', 'd = 5 - 4');
+    p.point(0, 0, { label: 'C1', dx: -12, dy: 34, anchor: 'end' });
+    p.point(1, 0, { label: 'C2', dx: 6, dy: 34 });
+    p.point(5, 0, { label: 'touch', dx: 14, dy: -14 });
+    p.text(1, 0, 'd = 1', { cls: 'alt', anchor: 'end', dx: -4, dy: -16 });
+    p.text(-1.9, 0, '5', { cls: 'alt', dy: -14 });
+    p.text(2, 1.73, '4', { cls: 'alt', anchor: 'start', dx: 14, dy: 8 });
+    return finish(p, {
+      id: 'circles-two-touch-inside',
+      title: 'Two circles that touch once, one inside the other',
+      desc: 'A solid circle with centre C1 and radius 5, and a dashed circle with centre C2 and radius 4 inside it. The centres are 1 apart, on a short dashed line labelled d equals 1, and each circle has a radius drawn and labelled. The circles touch at one marked point on the right, labelled touch. The distance 1 is the radius 5 take away the radius 4.',
+    });
+  },
+
+  'circles-two-inside': () => {
+    const p = pair({ xmin: -6.5, xmax: 7.5, ymid: 0, height: 640, big: { x: 0, y: 0, r: 5 }, small: { x: 1, y: 1, r: 2 }, angles: [155, 0] });
+    band(p, 'inside: radii 5 and 2', 'd = \u221a2, less than 5 - 2');
+    p.point(0, 0, { label: 'C1', dx: -6, dy: 60, anchor: 'end' });
+    p.point(1, 1, { label: 'C2', dx: 0, dy: -18, anchor: 'middle' });
+    p.text(0.5, 0.5, 'd', { cls: 'alt', anchor: 'start', dx: 10, dy: 18 });
+    p.text(-2.27, 1.06, '5', { cls: 'alt', dy: -16 });
+    p.text(2.2, 1, '2', { cls: 'alt', dy: -14 });
+    return finish(p, {
+      id: 'circles-two-inside',
+      title: 'A small circle inside a large one, with no common point',
+      desc: 'A solid circle with centre C1 and radius 5, and a small dashed circle with centre C2 and radius 2 inside it. The centres are the square root of 2 apart, on a dashed line labelled d, and each circle has a radius drawn and labelled. The distance is less than 5 take away 2, so the circles do not touch.',
     });
   },
 

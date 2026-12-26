@@ -612,6 +612,13 @@ const FIG: Record<string, Fig> = {
   'differentiation-standard-a-to-the-x': { curves: [{ cls: 'curve', fn: (x) => 5 ** x }, { cls: 'curve-b', fn: (x) => 2 ** x }], points: [['a', 0, 1]], segs: [[0, 1, ln(5)], [0, 1, ln(2)]], desc: ['(0, 1)', '0.69', '1.61', 'ln 2', 'ln 5'] },
   'differentiation-standard-ln-reflection': { curves: [{ cls: 'curve', fn: Math.exp }, { cls: 'curve-b', fn: ln, from: 0.02 }], points: [['a', 1, E], ['b', E, 1]], segs: [[1, E, E], [E, 1, 1 / E], [0, 0, 1]], desc: ['(1, e)', '(e, 1)', 'gradient e', '1/e', 'y = x'] },
   'differentiation-standard-sin-gradient': { curves: [{ cls: 'curve', fn: Math.sin, from: 0, to: 2 * PI }], points: [['o', 0, 0], ['q', PI / 2, 1], ['r', PI, 0]], segs: [[0, 0, 1], [PI / 2, 1, 0], [PI, 0, -1]], desc: ['(0, 0)', '(pi/2, 1)', '(pi, 0)', 'gradient 1', 'gradient 0', 'minus 1'] },
+  // y = sin(x) drawn 3.4 above its own gradient curve y = cos(x), with tangents of gradient 1, 0, -1, 0, 1
+  'differentiation-standard-sin-to-cos': {
+    curves: [{ cls: 'curve', fn: (x) => 3.4 + Math.sin(x), from: 0, to: 2 * PI }, { cls: 'curve-b', fn: Math.cos, from: 0, to: 2 * PI }],
+    points: [['d0', 0, 1], ['d1', PI / 2, 0], ['d2', PI, -1], ['d3', (3 * PI) / 2, 0], ['d4', 2 * PI, 1]],
+    segs: [[0, 3.4, 1], [PI / 2, 4.4, 0], [PI, 3.4, -1], [(3 * PI) / 2, 2.4, 0], [2 * PI, 3.4, 1]],
+    desc: ['y = sin(x)', 'y = cos(x)', '1, 0, minus 1, 0 and 1', 'pi/2', '3pi/2', '2pi'],
+  },
   'differentiation-standard-limits': { curves: [{ cls: 'curve', fn: (h) => Math.sin(h) / h }, { cls: 'curve-b', fn: (h) => (Math.cos(h) - 1) / h }], points: [['one', 0, 1], ['zero', 0, 0]], segs: [], desc: ['(0, 1)', '(0, 0)', 'sin(h) / h', '(cos(h) - 1) / h'] },
   'differentiation-standard-tan-gradient': { curves: [{ cls: 'curve', fn: Math.tan }], points: [['o', 0, 0], ['q', PI / 4, 1]], segs: [[0, 0, 1], [PI / 4, 1, 2]], desc: ['(0, 0)', '(pi/4, 1)', 'gradient 1', 'gradient 2', '-pi/2', 'pi/2'] },
   'differentiation-standard-flat-point': { curves: [{ cls: 'curve', fn: (x) => Math.exp(2 * x) - 6 * Math.exp(x) }], points: [['low', ln(3), -9], ['cut', 0, -5]], segs: [[ln(3), -9, 0]], desc: ['(0, -5)', '(ln 3, -9)', 'gradient 0'] },

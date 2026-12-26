@@ -203,6 +203,10 @@ const identity = (x) => x;
 const qV = (x) => Math.abs(3 * x + 9); // y = |3x + 9|
 const meetV = (x) => Math.abs(x - 2);
 const meetL = (x) => (x + 1) / 2;
+const bothA = (x) => Math.abs(x + 2); // y = |x + 2|
+const bothB = (x) => Math.abs(2 * x - 1); // y = |2x - 1|
+const cancelA = (x) => Math.abs(x - 1); // y = |x - 1|
+const cancelB = (x) => Math.abs(x + 3); // y = |x + 3|
 
 // ---- number lines ----
 const NL_W = 600;
@@ -234,7 +238,53 @@ function numline(id, { min, max, marks = [], ranges = [], spans = [], title, des
   return `<svg class="graph-svg" viewBox="0 0 ${NL_W} ${NL_H}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${s.replaceAll('<text class="svg-t', HALO)}</svg>`;
 }
 
+/** y = |x + 2| and y = |2x - 1|; with `bars`, thick bars on the x-axis where the solid V is on or below the dashed V. */
+function bothSides(id, bars) {
+  const p = sketch(id, { xmin: -3.5, xmax: 5.5, ymin: -1.5, ymax: 8, rows: bars ? 3 : 2, height: bars ? 620 : 540 });
+  keyRow(p, id, 0, 'curve', 'y = |x + 2|');
+  keyRow(p, id, 1, 'curve-b', 'y = |2x - 1|');
+  if (bars) {
+    const g = GEOM[id];
+    keyRow(p, id, 2, 'curve', 'bars: solid on or below dashed');
+    p.raw(`<line class="curve" x1="${LEFT}" y1="${32 + ROW * 2}" x2="${LEFT + 56}" y2="${32 + ROW * 2}" style="stroke-width:11"/>`); // the sample is as thick as a bar
+    for (const [from, to] of [[g.xmin, -1 / 3], [3, g.xmax]]) {
+      p.raw(`<line class="curve" data-role="bar" x1="${f2(p.X(from))}" y1="${f2(p.Y(0))}" x2="${f2(p.X(to))}" y2="${f2(p.Y(0))}" style="stroke-width:11"/>`);
+      PENDING[id].taken.push({ x0: p.X(from), x1: p.X(to), y0: p.Y(0) - 6, y1: p.Y(0) + 6 });
+    }
+    for (const [x, y] of [[-1 / 3, 5 / 3], [3, 5]]) p.line(x, 0, x, y, { cls: 'guide-dot' });
+  }
+  draw(p, id, [{ name: 'v', fn: bothA }, { name: 'w', cls: 'curve-b', fn: bothB }]);
+  mark(p, id, { name: 'a', x: -1 / 3, y: 5 / 3, text: '(-1/3, 5/3)' });
+  mark(p, id, { name: 'b', x: 3, y: 5, text: '(3, 5)' });
+  return finish(p, {
+    id,
+    title: bars ? 'Where y = |x + 2| is on or below y = |2x - 1|: left of the first meeting point and right of the second' : 'The graphs of y = |x + 2| and y = |2x - 1| meet at two points',
+    desc: `Two V-shaped graphs, the solid one y = |x + 2| and the dashed one y = |2x - 1|. They meet at the marked points (-1/3, 5/3) and (3, 5).${bars ? ' Thick bars on the x-axis run to the left of x = -1/3 and to the right of x = 3, where the solid V is on or below the dashed V. Between the two meeting points the solid V is above the dashed V.' : ' Each meeting point is one solution of the equation.'}`,
+  });
+}
+
 export const FIGURES = {
+  // ---- 8. |x + 2| = |2x - 1|: the two Vs meet twice ----
+  'modulus-both-meet': () => bothSides('modulus-both-meet', false),
+
+  // ---- 8. |x + 2| <= |2x - 1|: the stretches of x where the solid V is on or below the dashed V ----
+  'modulus-both-below': () => bothSides('modulus-both-below', true),
+
+  // ---- 8. |x - 1| < |x + 3|: the arms are parallel, so the Vs meet once ----
+  'modulus-both-cancel': () => {
+    const id = 'modulus-both-cancel';
+    const p = sketch(id, { xmin: -6, xmax: 4, ymin: -1, ymax: 6, rows: 2, height: 500 });
+    keyRow(p, id, 0, 'curve', 'y = |x - 1|');
+    keyRow(p, id, 1, 'curve-b', 'y = |x + 3|');
+    draw(p, id, [{ name: 'v', fn: cancelA }, { name: 'w', cls: 'curve-b', fn: cancelB }]);
+    mark(p, id, { name: 'meet', x: -1, y: 2, text: '(-1, 2)' });
+    return finish(p, {
+      id,
+      title: 'The graphs of y = |x - 1| and y = |x + 3| meet once, at (-1, 2), because their arms are parallel',
+      desc: 'Two V-shaped graphs of the same shape, the solid one y = |x - 1| and the dashed one y = |x + 3|. Their left arms are parallel and so are their right arms. They meet only once, at the marked point (-1, 2). To the right of it the solid V is below the dashed V.',
+    });
+  },
+
   // ---- 1. the modulus as a distance from 0 ----
   'modulus-distance': () => numline('modulus-distance', {
     min: -5, max: 5,

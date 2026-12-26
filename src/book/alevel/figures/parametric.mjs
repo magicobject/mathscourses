@@ -96,9 +96,9 @@ function direction(p, id, curveName, values) {
 const circleOf = (name, a, b, r, cls = 'curve') => ({ name, cls, fx: (t) => a + r * Math.cos(t), fy: (t) => b + r * Math.sin(t), t0: 0, t1: 2 * Math.PI });
 
 /** A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve and every other label. */
-function mark(p, id, { name, x, y, text }) {
+function mark(p, id, { name, x, y, text, open = false }) {
   ITEMS[id].push({ name, kind: 'point', x, y, text });
-  PENDING[id].points.push({ name, x, y, text });
+  PENDING[id].points.push({ name, x, y, text, open });
 }
 
 /** A straight segment, drawn as a solid line, with a tag (a short label such as "4") placed beside it. An empty text means no label. */
@@ -152,7 +152,7 @@ function place(p, id) {
   // the two axis letters
   taken.push({ x0: px(g.xmax) + 8, x1: px(g.xmax) + 40, y0: py(0) - 20, y1: py(0) + 20 });
   taken.push({ x0: px(0) - 16, x1: px(0) + 16, y0: py(g.ymax) - 50, y1: py(g.ymax) - 6 });
-  const circles = points.map((q) => ({ name: q.name, cx: px(q.x), cy: py(q.y) }));
+  const circles = points.map((q) => ({ name: q.name, open: q.open, cx: px(q.x), cy: py(q.y) }));
   const items = [
     ...circles.map((c) => ({ name: c.name, at: (qx, qy) => Math.hypot(qx - c.cx, qy - c.cy), point: true })),
     ...segs.map((s) => ({ name: s.name, at: (qx, qy) => distToSeg(qx, qy, px(s.x1), py(s.y1), px(s.x2), py(s.y2)), point: false })),
@@ -200,7 +200,7 @@ function place(p, id) {
   };
   for (const q of points) put(items.find((i) => i.name === q.name), q.text, around(px(q.x), py(q.y)), true, '');
   for (const s of segs) if (s.text) put(items.find((i) => i.name === s.name), s.text, around((px(s.x1) + px(s.x2)) / 2, (py(s.y1) + py(s.y2)) / 2), false, ' alt');
-  for (const c of circles) p.raw(`<circle class="pt" data-name="${c.name}" cx="${f2(c.cx)}" cy="${f2(c.cy)}" r="7"/>`);
+  for (const c of circles) p.raw(`<circle class="${c.open ? 'pt-open' : 'pt'}" data-name="${c.name}" cx="${f2(c.cx)}" cy="${f2(c.cy)}" r="7"/>`);
   for (const t of out) p.raw(t);
 }
 
@@ -326,6 +326,39 @@ export const FIGURES = {
       id,
       title: 'A circle with centre (2, 1) and radius 3, with the points for t = 0, 90, 180 and 270 degrees and arrowheads showing the direction of increasing t',
       desc: `A circle drawn from x = 2 + 3 cos(t), y = 1 + 3 sin(t). Its centre is the marked point (2, 1) and its radius is 3. Four more points are marked and labelled with the value of t that gives them: 0${DEG} at (5, 1), the rightmost point; 90${DEG} at (2, 4), the top; 180${DEG} at (-1, 1), the leftmost point; and 270${DEG} at (2, -2), the bottom. Four arrowheads on the circle, half way between the marked points, show the direction of increasing t: as t grows, the point moves anticlockwise round the circle.`,
+    });
+  },
+
+  // ---- 3b. sine and cosine the other way round: x = 1 + 4 sin(t), y = -2 + 4 cos(t) starts at the top and goes clockwise ----
+  'parametric-clockwise': () => {
+    const id = 'parametric-clockwise';
+    const p = sketch(id, { xmin: -6, xmax: 8, ymin: -8, ymax: 4.5, rows: 2, equal: true });
+    keyRow(p, id, 0, '', 'x = 1 + 4 sin(t), y = -2 + 4 cos(t)');
+    keyRow(p, id, 1, '', 'the labels give t');
+    draw(p, id, [{ name: 'circle', fx: (t) => 1 + 4 * Math.sin(t), fy: (t) => -2 + 4 * Math.cos(t), t0: 0, t1: 2 * Math.PI }]);
+    direction(p, id, 'circle', [Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4]);
+    for (const [t, x, y] of [[0, 1, 2], [90, 5, -2], [180, 1, -6], [270, -3, -2]]) mark(p, id, { name: `t${t}`, x, y, text: `${t}${DEG}` });
+    mark(p, id, { name: 'centre', x: 1, y: -2, text: '(1, -2)' });
+    return finish(p, {
+      id,
+      title: 'A circle with centre (1, -2) and radius 4, with the points for t = 0, 90, 180 and 270 degrees and arrowheads showing the direction of increasing t',
+      desc: `A circle drawn from x = 1 + 4 sin(t), y = -2 + 4 cos(t). Its centre is the marked point (1, -2) and its radius is 4. Four more points are marked and labelled with the value of t that gives them: 0${DEG} at (1, 2), the top; 90${DEG} at (5, -2), the rightmost point; 180${DEG} at (1, -6), the bottom; and 270${DEG} at (-3, -2), the leftmost point. Four arrowheads on the circle, half way between the marked points, show the direction of increasing t: as t grows, the point moves clockwise round the circle.`,
+    });
+  },
+
+  // ---- 3c. closed and open ends: x = 2t, y = 8 - t^2 for 0 <= t < 3 ----
+  'parametric-ends': () => {
+    const id = 'parametric-ends';
+    const p = sketch(id, { xmin: -2, xmax: 8, ymin: -3, ymax: 10, rows: 2, height: 560 });
+    keyRow(p, id, 0, 'curve', 'x = 2t, y = 8 - t^2');
+    keyRow(p, id, 1, '', `for 0 ${LE} t < 3`);
+    draw(p, id, [{ name: 'c', fx: (t) => 2 * t, fy: (t) => 8 - t * t, t0: 0, t1: 3 }]);
+    mark(p, id, { name: 'closed', x: 0, y: 8, text: '(0, 8)' });
+    mark(p, id, { name: 'open', x: 6, y: -1, text: '(6, -1)', open: true });
+    return finish(p, {
+      id,
+      title: 'The curve x = 2t, y = 8 minus t squared for t from 0 up to but not including 3, with a closed dot at one end and an open dot at the other',
+      desc: `The curve x = 2t, y = 8 - t^2 for 0 ${LE} t < 3, which falls from left to right and crosses the x-axis. It starts at the point (0, 8), on the y-axis, marked with a closed (filled) dot, because t = 0 is included. It ends at the point (6, -1), below the x-axis, marked with an open (hollow) dot, because t = 3 is not included.`,
     });
   },
 

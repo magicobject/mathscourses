@@ -498,6 +498,14 @@ const EXPECTED: Record<string, ((x: number) => number)[]> = {
   'exp-modelling-q-gradient': [(x) => 2 * Math.exp(3 * x)],
   'exp-modelling-cooling': [(t) => 20 + 60 * Math.exp(-0.1 * t), (t) => 80 * Math.exp(-0.1 * t)],
   'exp-modelling-flip': [(t) => 0.5 * t + 1.4], // ln y = 0.5t + 1.4
+  'exp-modelling-half-life': [(t) => Math.exp(-0.2 * t)], // the worked example, with M_0 = 1
+  'exp-modelling-data-semilog': [(x) => log(6 * 3 ** (x - 1))], // the table's model, log y against x
+  // log y against log x: the table's points joined in turn, and the straight line through the first two
+  'exp-modelling-data-loglog': [
+    (X) => { const xs = [1, 2, 3, 4].map(log); const ys = [6, 18, 54, 162].map(log); const i = X <= xs[1] ? 0 : X <= xs[2] ? 1 : 2; return ys[i] + ((ys[i + 1] - ys[i]) * (X - xs[i])) / (xs[i + 1] - xs[i]); },
+    (X) => log(6) + (X * (log(18) - log(6))) / log(2),
+  ],
+  'exp-modelling-chords': [(x) => Math.exp(2 * x)],
 };
 const SOME_CLASSES = ['curve', 'curve-b', 'curve-c'];
 const minusText = (s: string) => s.replace(/\u2212/g, '-').replace(/\u200b/g, '');
@@ -575,6 +583,13 @@ test('the labels that name a value are right', async () => {
   expect(30 * Math.exp(K_FIT * reach.x)).toBeCloseTo(500, 9);
   expect(sf3(reach.x)).toBe(10.2);
   expect(labelsOf(FIGURES['exp-modelling-reach']())).toContain('t = 10.2');
+  // the chords picture: the key gives the gradient of each chord of y = e^(2x) from x = 0, and a dot marks each far end
+  const chordLabels = labelsOf(FIGURES['exp-modelling-chords']());
+  for (const [h, shown] of [[0.5, '3.44'], [0.25, '2.59'], [0.1, '2.21']] as const) {
+    expect(((Math.exp(2 * h) - 1) / h).toFixed(2)).toBe(shown);
+    expect(chordLabels).toContain(`h = ${h}: gradient ${shown}`);
+  }
+  expect(POINTS['exp-modelling-chords'].map((p: { x: number; y: number }) => [p.x, p.y])).toEqual([0, 0.5, 0.25, 0.1].map((h) => [h, Math.exp(2 * h)]));
   // the car: V = 12000 x 0.85^4 = 6264.075, labelled 6264
   expect(Math.round(POINTS['exp-modelling-car'][1].y)).toBe(6264);
   // the cooling picture: model 2 at t = 10 is 42.07, and the measurement 42 is drawn as a separate point
@@ -596,6 +611,20 @@ test('the labels that name a value are right', async () => {
   expect(POINTS['exp-modelling-q-loglog'].map((p: { x: number; y: number }) => [p.x, p.y])).toEqual([[0, 1.5], [2, 4.5]]);
   expect(POINTS['exp-modelling-q-semilog'].map((p: { x: number; y: number }) => [p.x, p.y])).toEqual([[0, 1.2], [4, 2.8]]);
   expect(POINTS['exp-modelling-q-gradient'].map((p: { x: number; y: number }) => [p.x, p.y])).toEqual([[0, 2]]);
+});
+
+test('the half-life guides stand at 1, 2 and 3 half-lives, where the mass is a half, a quarter and an eighth', async () => {
+  const { FIGURES, GEOM } = await figureModule();
+  const g = GEOM['exp-modelling-half-life'];
+  const toX = (px: string) => g.xmin + ((Number(px) - g.left) / (g.width - g.left - g.right)) * (g.xmax - g.xmin);
+  const toY = (py: string) => g.ymax - ((Number(py) - g.top) / (g.height - g.top - g.bottom)) * (g.ymax - g.ymin);
+  const guides = [...FIGURES['exp-modelling-half-life']().matchAll(/<line class="guide" x1="(-?[\d.]+)" y1="(-?[\d.]+)" x2="(-?[\d.]+)" y2="(-?[\d.]+)"/g)]
+    .map(([, x1, y1, x2, y2]) => [toX(x1), toY(y1), toX(x2), toY(y2)]);
+  const halfLife = Math.log(2) / 0.2; // from M = M_0 e^(-0.2t), with M_0 = 1
+  // for each half-life: a line across from the vertical axis, then a line down to the t-axis
+  const wanted = [1, 2, 3].flatMap((n) => [[0, 0.5 ** n, n * halfLife, 0.5 ** n], [n * halfLife, 0, n * halfLife, 0.5 ** n]]);
+  expect(guides.length).toBe(wanted.length);
+  wanted.forEach((line, i) => line.forEach((value, k) => expect(Math.abs(guides[i][k] - value), `guide ${i}`).toBeLessThan(k % 2 ? 0.005 : 0.03)));
 });
 
 test('a question figure describes the picture and never gives the answer away', async () => {

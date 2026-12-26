@@ -867,6 +867,13 @@ const STATED: Record<string, Stated> = {
     labels: { s1: `-330${DEG}`, s2: `-210${DEG}`, s3: `30${DEG}`, s4: `150${DEG}`, e1: `(-90${DEG}, -1)`, e2: `(90${DEG}, 1)`, k: 'y = 0.5' },
     desc: { s1: `(-330${DEG}, 0.5)`, s2: `(-210${DEG}, 0.5)`, s3: `(30${DEG}, 0.5)`, s4: `(150${DEG}, 0.5)`, e1: `(-90${DEG}, -1)`, e2: `(90${DEG}, 1)` }, hlines: { k: 0.5 }, span: [-360, 360],
   },
+  [`${ID}-same-sine`]: {
+    // lesson 7, "outside the range": sin(150) = 0.5 and sin^-1(0.5) = 30. The arrow line stops under its arrowhead, at 50.
+    curves: [{ cls: 'curve', f: S, from: -90, to: 90 }, { cls: 'curve-b', f: S, from: 90, to: 360 }],
+    points: { s3: [30, 0.5], s4: [150, 0.5] }, on: { s3: [0], s4: [1] },
+    labels: { s3: `30${DEG}`, s4: `150${DEG}`, k: 'y = 0.5' }, desc: { s3: `(30${DEG}, 0.5)`, s4: `(150${DEG}, 0.5)` }, hlines: { k: 0.5 }, span: [-90, 360],
+    segs: { move: { a: [150, 0.5], b: [50, 0.5] } },
+  },
   [`${ID}-piece-cos`]: {
     curves: [{ cls: 'curve-b', f: C, from: -360, to: 0 }, { cls: 'curve', f: C, from: 0, to: 180 }, { cls: 'curve-b', f: C, from: 180, to: 360 }],
     points: { e1: [0, 1], e2: [180, -1] }, on: { e1: [0, 1], e2: [1, 2] },
