@@ -76,6 +76,7 @@
   <div class="wrap narrow">
     <h2>1. The area so far: F(x)</h2>
     <p><b>An example first.</b> The mass of a parcel, {m:X} kg, is between 1 and 5, with density {m:f(x)=frac(x, 12)} for {m:x} from 1 to 5. What is the probability that a parcel weighs at most 3 kg? That is the area under the density to the left of 3, a trapezium. It has parallel sides {m:f(1)=frac(1, 12)} and {m:f(3)=frac(1, 4)}, and width 2, so its area is {m:frac(1, 2)*(frac(1, 12)+frac(1, 4))*2=frac(1, 3)}.</p>
+    <figure class="figure-lg">{fig:cumulative-distribution-functions-area-to-3}<figcaption>The density of the mass of a parcel. The hatched area is the probability of a mass of at most 3 kg. Its two upright sides are the heights at 1 and at 3.</figcaption></figure>
     <p>Do the same for every value in place of 3 and you have a function of that value. It is called the cumulative distribution function.</p>
     <div class="key">
       <p><b>Key idea:</b> the {term:cumulative-distribution-function|cumulative distribution function} of {m:X} is</p>
@@ -92,12 +93,14 @@
       <p>For the parcels, find {m:F(4)}.</p>
       <ol class="steps"><li>{m:f(1)=frac(1, 12)} and {m:f(4)=frac(4, 12)=frac(1, 3)}.</li><li>The area from 1 to 4 is a trapezium of width 3: {m:frac(1, 2)*(frac(1, 12)+frac(1, 3))*3=frac(5, 8)}.</li></ol>
       <p>So {m:F(4)=0.625}: 62.5% of parcels weigh at most 4 kg.</p>
+      <figure class="figure-lg">{fig:cumulative-distribution-functions-area-to-4}<figcaption>Move from 3 to 4 and more area is collected, so {m:F(4)} is greater than {m:F(3)}.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: F outside the interval</h3>
       <p>Parcels weigh from 1 to 5 kg. Find {m:F(0.5)} and {m:F(8)}.</p>
       <ol class="steps"><li>No parcel weighs 0.5 kg or less, so {m:F(0.5)=P(X<=0.5)=0}.</li><li>Every parcel weighs 8 kg or less, so {m:F(8)=P(X<=8)=1}.</li></ol>
     </div>
+    <figure class="figure-lg">{fig:cumulative-distribution-functions-graph-of-f}<figcaption>Each area so far becomes a height of {m:F}. The heights at 3 and at 4 are the two hatched areas. Before 1 the graph is at 0, and after 5 it stays at 1.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:X} has density {m:f(x)=frac(x, 50)} for {m:x} from 0 to 10. Find {m:F(4)}.</p>
