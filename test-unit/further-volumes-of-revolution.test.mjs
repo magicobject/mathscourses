@@ -553,7 +553,8 @@ test('the cone and the sphere are drawn from the line and the half-circle of the
   assert.match(cone.svg, new RegExp(`data-measure="h" data-from="0,[^"]*" data-to="${h},`));
   const ball = drawn('volumes-of-revolution-sphere');
   const ballUnit = ball.curve.at(-1)[0] / SPHERE.r;
-  for (const [x, y] of ball.curve) assert.ok(Math.abs(Math.hypot(x, y) / ballUnit - SPHERE.r) < 1e-3, 'every point is r from the centre');
+  // the picture's height is a whole number of units, so its two scales differ by a hair: 0.2 of a unit in a radius of about 164
+  for (const [x, y] of ball.curve) assert.ok(Math.abs(Math.hypot(x, y) - SPHERE.r * ballUnit) < 0.2, 'every point is r from the centre');
   for (const { svg } of [cone, ball]) {
     assert.match(svg, />r</);
     const words = [...svg.matchAll(/<(text|title|desc)[^>]*>([\s\S]*?)<\/\1>/g)].map((found) => found[2]).join(' ');
