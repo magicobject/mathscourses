@@ -529,7 +529,8 @@ test('every figure is drawn from the numbers the page uses, and the page uses ea
     'probability-laws-archers': [['1', '0.75'], ['1.1', '0.8'], ['1.2', '0.2'], ['2', '0.25'], ['2.1', '0.8'], ['2.2', '0.2']],
     'probability-laws-q-tree': [['1', '0.95'], ['1.1', '0.92'], ['1.2', '0.08'], ['2', '0.05'], ['2.1', '0.92'], ['2.2', '0.08']],
   };
-  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees)].sort());
+  const symbols = ['probability-laws-symbols', 'probability-laws-a-or-not-b']; // no numbers: their own test is below
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees), ...symbols].sort());
   for (const [id, regions] of Object.entries(venns)) {
     const svg = FIGURES[id]();
     assert.deepEqual(regionsOf(svg), regions, id);
@@ -551,6 +552,23 @@ test('every figure is drawn from the numbers the page uses, and the page uses ea
   // the second worked example's diagram comes from P(A) = 0.55, P(B) = 0.35, P(A or B) = 0.74
   const overlap = sum('0.55', '0.35').minus('0.74');
   assert.deepEqual([overlap, P('0.55').minus(overlap), P('0.35').minus(overlap), one.minus('0.74')].map(String), ['4/25', '39/100', '19/100', '13/50']);
+});
+
+test('each hatched Venn diagram covers exactly the regions its symbol means', () => {
+  // Each event as a rule on (in A, in B), so the regions are worked out here and not copied.
+  const rules = {
+    notA: ['A\u2032: not A', (a) => !a], both: ['A \u2229 B: A and B', (a, b) => a && b], either: ['A \u222a B: A or B', (a, b) => a || b],
+    onlyA: ['A \u2229 B\u2032: A but not B', (a, b) => a && !b], neither: ['A\u2032 \u2229 B\u2032: neither', (a, b) => !a && !b], aOrNotB: ['A \u222a B\u2032: A or not B', (a, b) => a || !b],
+  };
+  const regions = { onlyA: [true, false], both: [true, true], onlyB: [false, true], neither: [false, false] };
+  const panels = ['probability-laws-symbols', 'probability-laws-a-or-not-b'].flatMap((id) => FIGURES[id]().split('<g data-event="').slice(1));
+  assert.deepEqual(panels.map((panel) => panel.slice(0, panel.indexOf('"'))), Object.keys(rules));
+  for (const panel of panels) {
+    const [name, rule] = rules[panel.slice(0, panel.indexOf('"'))];
+    assert.ok(panel.includes(`>${name}<`), name);
+    const hatched = [...panel.matchAll(/data-hatched="(\w+)"/g)].map((found) => found[1]).sort();
+    assert.deepEqual(hatched, Object.keys(regions).filter((region) => rule(...regions[region])).sort(), name);
+  }
 });
 
 test('each Venn diagram of the cards uses the letters the text around it uses', () => {

@@ -286,9 +286,10 @@
     <h2>3. The continuity correction</h2>
     <p><b>An example first.</b> {m:X sim B(16, 0.5)} is approximated by {m:Y sim N(8, 4)}. {m:P(X<=7)} is the total height of the bars at 0, 1, 2, and so on up to 7: the hatched bars below.</p>
     <figure class="figure-lg">{fig:normal-binomial-at-most-bars}<figcaption>{m:P(X<=7)} for {m:X sim B(16, 0.5)}: the hatched bars, at 0 to 7.</figcaption></figure>
-    <p>Now picture each bar as a block 1 unit wide, centred on its whole number, as in a histogram. A block 1 unit wide has an area equal to its height, so the area of the block for 7 is {m:P(X=7)}, and the total area of the blocks for 0 to 7 is {m:P(X<=7)}. The block for 7 runs from 6.5 to 7.5, and the block for 8 from 7.5 to 8.5. So the blocks for 0 to 7 end at 7.5, and the matching area under the normal curve is the area to the left of 7.5:</p>
-    <p>{m:P(X<=7)~=P(Y<7.5)}.</p>
-    <figure class="figure-lg">{fig:normal-binomial-at-most-curve}<figcaption>{m:P(Y<7.5)} for {m:Y sim N(8, 4)}: the hatched area, which stops half a unit beyond 7. The hatching stops at 7.5, a quarter of the way from 8 back to 6.</figcaption></figure>
+    <p>Now picture each bar as a block 1 unit wide, centred on its whole number, as in a histogram. A block 1 unit wide has an area equal to its height, so the area of the block for 7 is {m:P(X=7)}, and the total area of the blocks for 0 to 7 is {m:P(X<=7)}. The block for 7 runs from 6.5 to 7.5, and the block for 8 from 7.5 to 8.5. So the blocks for 0 to 7 end at 7.5, and the matching area under the normal curve is the area to the left of 7.5.</p>
+    <figure class="figure-lg">{fig:normal-binomial-at-most-blocks}<figcaption>The same bars as blocks 1 unit wide. The hatched blocks, for 0 to 7, end at 7.5.</figcaption></figure>
+    <p>In symbols, {m:P(X<=7)~=P(Y<7.5)}.</p>
+    <figure class="figure-lg">{fig:normal-binomial-at-most-curve}<figcaption>{m:P(Y<7.5)} for {m:Y sim N(8, 4)}: the hatched area, over the outlines of the blocks. It stops at 7.5, the end of the block for 7. Stopping at the dashed line, at 7, would lose half of that block.</figcaption></figure>
     <p><b>On your calculator.</b> Use the normal cumulative distribution function, as in The normal distribution. On this page its inputs are always listed in the same order: the lower value, the upper value, the standard deviation {m:sigma} and the mean {m:mu}. Read the labels on your screen and match each number to its label, and enter {m:sigma}, never the variance. There are two styles of input:</p>
     <ul class="tick">
       <li><b>A lower and an upper value.</b> For &ldquo;less than&rdquo;, enter a lower value far below the mean, such as {m:-1000}. For &ldquo;more than&rdquo;, enter an upper value far above the mean, such as 1000.</li>

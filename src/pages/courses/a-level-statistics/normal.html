@@ -105,6 +105,7 @@
       </ul>
     </div>
     <figure class="figure-lg">{fig:normal-rice-curve}<figcaption>The model {m:X sim N(1005, 4^2)} for the mass of a bag. The dots are the points of inflection, one standard deviation either side of the mean. The axis is marked at the mean and at 1, 2 and 3 standard deviations either side.</figcaption></figure>
+    <figure class="figure-lg">{fig:normal-rice-bands}<figcaption>The area within 1, 2 and 3 standard deviations of the mean.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: reading the model</h3>
       <p>The mass {m:X} grams of a bag of rice is modelled by {m:X sim N(1005, 16)}. Find the standard deviation, the points of inflection of the curve, and the interval that holds about 95% of the masses.</p>
@@ -115,6 +116,7 @@
       <h3>Worked example: a percentage from the symmetry</h3>
       <p>With the same model, about what percentage of bags weigh more than 1009 grams?</p>
       <ol class="steps"><li>1009 is {m:mu+sigma}: one standard deviation above the mean.</li><li>About 68% are within 1 standard deviation, so about {m:100-68=32}% are outside, on the two sides together.</li><li>The curve is symmetrical, so half of that is above: {m:32/2=16}%.</li></ol>
+      <figure class="figure-lg">{fig:normal-rice-tails}<figcaption>The middle 68% leaves 32%, shared equally between the two tails. All three percentages are approximate.</figcaption></figure>
       <p>So about 16% of the bags weigh more than 1009 grams.</p>
     </div>
     <div class="worked faded">
@@ -313,6 +315,7 @@
     <h2>3. The standard normal distribution</h2>
     <p><b>An example first.</b> A bag of rice weighs 1011 grams. The model is {m:X sim N(1005, 4^2)}, so the bag is 6 grams above the mean, which is {m:frac(1011-1005, 4)=1.5} standard deviations. That number, how many standard deviations a value is above the mean, is its <em>z-value</em>. A value below the mean has a negative z-value.</p>
     <p>Every normal curve has the same shape once you measure in standard deviations from the mean (Why it works, near the end of the page, says why). So the probability that a bag weighs less than 1011 grams is the same as the probability that a normal value is less than 1.5 standard deviations above its mean. The normal distribution with mean 0 and standard deviation 1 is called the <em>standard normal distribution</em>, and its variable is called {m:Z}.</p>
+    <figure class="figure-lg">{fig:normal-two-scales}<figcaption>One curve, two scales. The hatched area is {m:P(X<1011)} on the scale of grams and {m:P(Z<1.5)} on the scale of {m:z}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:Z sim N(0, 1)}. If {m:X sim N(mu, sigma^2)}, a value {m:x} has z-value</p>
       <p>{m:z=frac(x-mu, sigma)}, and {m:P(X<x)=P(Z<z)}.</p>
@@ -432,18 +435,21 @@
       <h3>Worked example: the value below which 90% lie</h3>
       <p>{m:X sim N(1005, 16)}. Find {m:a} such that {m:P(X<a)=0.9}, to 1 decimal place.</p>
       <ol class="steps"><li>Inverse normal: area 0.9, {m:sigma=4}, {m:mu=1005}. The calculator gives 1010.126&hellip;</li><li>Or: area 0.9 with {m:sigma=1}, {m:mu=0} gives {m:z=1.2816}, and {m:a=1005+1.2816*4=1010.126}.</li></ol>
+      <figure class="figure-lg">{fig:normal-flip-lower-area}<figcaption>The area to the left of {m:a} is known, so enter it: 0.9.</figcaption></figure>
       <p>So {m:a=1010.1} grams to 1 decimal place: 90% of bags weigh less than this.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the heaviest 5%</h3>
       <p>With the same model, find {m:b} such that {m:P(X>b)=0.05}, to 1 decimal place.</p>
       <ol class="steps"><li>The area to the right of {m:b} is 0.05, so the area to the left is {m:1-0.05=0.95}.</li><li>Inverse normal: area 0.95, {m:sigma=4}, {m:mu=1005} gives 1011.579&hellip;</li></ol>
+      <figure class="figure-lg">{fig:normal-flip-upper-area}<figcaption>The hatched area is to the right of {m:b}. The calculator needs the rest, to the left: 0.95.</figcaption></figure>
       <p>So {m:b=1011.6} grams to 1 decimal place.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the middle 95%</h3>
       <p>With the same model, find the limits of the middle 95% of masses, each to 1 decimal place.</p>
       <ol class="steps"><li>The middle 95% leaves {m:0.05} outside, {m:0.025} in each tail.</li><li>Lower limit: area 0.025 gives 997.160&hellip;</li><li>Upper limit: area {m:1-0.025=0.975} gives 1012.8399&hellip;</li></ol>
+      <figure class="figure-lg">{fig:normal-flip-middle-area}<figcaption>The lower limit has 0.025 to its left. The upper limit has {m:0.025+0.95=0.975} to its left.</figcaption></figure>
       <p>So the middle 95% lies between 997.2 and 1012.8 grams, {m:1.96*4=7.84} grams either side of the mean. Lesson 1&rsquo;s rule gave 997 to 1013.</p>
     </div>
     <div class="worked faded">

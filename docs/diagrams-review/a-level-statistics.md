@@ -139,3 +139,13 @@ The first wave builds the High findings only. Each entry gives the finding and i
 - ALS-19: the kinds of correlation (#708)
 - ALS-20: five clouds with their values of r, and steep against shallow (#708). The clouds go in mirrored pairs.
 - ALS-22: where the regression line stops being safe to use (#708)
+
+### Probability, the normal curve and testing correlation
+
+- ALS-25: the symbols as shaded Venn diagrams (#711)
+- ALS-41: the scanner as counts of bags, and the alarms split (#711)
+- ALS-44: the 68, 95 and 99.7% bands, and the two tails (#711)
+- ALS-47: one curve with its x and z scales (#711), in place of a pair of curves
+- ALS-49: the area is known and the boundary is not, three cases (#711)
+- ALS-53: the binomial bars as blocks, then the curve over them (#711). Only the edge at 7.5 is named.
+- ALS-60: how r varies when rho = 0, one tail and two (#711). The line at 0.4259 is left out: it would crowd the others at phone width.

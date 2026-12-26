@@ -566,7 +566,7 @@ test('the multiple-choice questions have the right option, and the facts they qu
 // ---------- the figures ----------
 
 test('every figure is drawn from the data it names, and the page uses each one once', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-leaves-histogram', 'normal-oxford-rain', 'normal-rice-between', 'normal-rice-curve', 'normal-rice-histogram', 'normal-standard-shaded']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-flip-lower-area', 'normal-flip-middle-area', 'normal-flip-upper-area', 'normal-leaves-histogram', 'normal-oxford-rain', 'normal-rice-bands', 'normal-rice-between', 'normal-rice-curve', 'normal-rice-histogram', 'normal-rice-tails', 'normal-standard-shaded', 'normal-two-scales']);
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `${id} is used once`);
   // the rice histogram is N(1005, 4 squared) for 500 bags, rounded, symmetrical, with the two ends holding the tails
   const expected = RICE_CLASSES.map(([lo, hi], i) => {
@@ -592,6 +592,16 @@ test('every figure is drawn from the data it names, and the page uses each one o
   assert.match(curve('normal-rice-between'), /class="shaded-region" data-from="998" data-to="1008"/);
   assert.match(curve('normal-standard-shaded'), /data-mu="0" data-sigma="1"/);
   assert.match(curve('normal-standard-shaded'), /class="shaded-region" data-from="-0.84" data-to="4"/);
+  // the labelled areas are the areas hatched, worked out again with this file's Phi
+  const areaOf = (id) => { const [from, to] = /data-from="([^"]+)" data-to="([^"]+)"/.exec(curve(id)).slice(1).map((x) => (Number(x) - 1005) / 4); return (to >= 4 ? 1 : Phi(to)) - (from <= -4 ? 0 : Phi(from)); };
+  const bands = [...curve('normal-rice-bands').matchAll(/data-within="(\d)" data-from="(\d+)" data-to="(\d+)" data-percent="([\d.]+)"/g)].map((found) => found.slice(1).map(Number));
+  assert.deepEqual(bands, [[1, 1001, 1009, 68], [2, 997, 1013, 95], [3, 993, 1017, 99.7]]);
+  for (const [k, , , percent] of bands) assert.ok(Math.abs(100 * (2 * Phi(k) - 1) - percent) < 0.5, `${percent}%`);
+  assert.equal(Math.round(100 * areaOf('normal-rice-tails')), 16);
+  assert.ok(curve('normal-rice-tails').includes('>16%<') && curve('normal-rice-tails').includes('>68%<'));
+  assert.match(curve('normal-two-scales'), /data-to="1011" data-z="1.5"/);
+  assert.equal((1011 - 1005) / 4, 1.5);
+  for (const [id, area] of [['normal-flip-lower-area', 0.9], ['normal-flip-upper-area', 0.05], ['normal-flip-middle-area', 0.95]]) assert.ok(Math.abs(areaOf(id) - area) < 1e-4, id);
   // the question figure gives its data, never its shape
   const rain = curve('normal-oxford-rain');
   const words = /<title[^>]*>([\s\S]*?)<\/title><desc[^>]*>([\s\S]*?)<\/desc>/.exec(rain);

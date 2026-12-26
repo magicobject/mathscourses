@@ -1,7 +1,7 @@
 // Small drawing pieces that more than one Statistics topic uses on top of the figure library (figure-lib.mjs), kept
 // here so that the library, which the Further Statistics book shares, stays as it is. Every piece returns SVG markup in
 // the picture's own units and uses only classes already styled in book-alevel.css and book-stats.css.
-import { label } from '../alevel/figure-lib.mjs';
+import { label, HATCH_FILL, HATCH_STROKE } from '../alevel/figure-lib.mjs';
 
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
@@ -52,4 +52,28 @@ export function picture(kind, { id, title, desc, height }, markup, hatch = '') {
   if (markup.includes('url(#hatch)') && !hatch) throw new Error(`${kind} "${id}": the hatch pattern is missing`);
   const defs = hatch ? `<defs>${hatch.replace('id="hatch"', `id="${id}-hatch"`)}</defs>` : '';
   return `<svg class="graph-svg stats-fig" data-figure="${kind}" viewBox="0 0 720 ${fmt(height)}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${escaped(title)}</title><desc id="${id}-d">${escaped(desc)}</desc>${defs}${markup.replaceAll('url(#hatch)', `url(#${id}-hatch)`)}</svg>`;
+}
+
+/** The library's hatch, for picture(). */
+export const HATCH = `<pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="${HATCH_FILL}"/><line x1="0" y1="0" x2="0" y2="12" stroke="${HATCH_STROKE}" stroke-width="3"/></pattern>`;
+
+/** A word on top of a hatched region, with an edge in the page's paper colour (#f8f5ee) so that the stripes stop short of
+ * its letters: ink #1a202c on the paper is well over 4.5:1, and the edge keeps the paper round every letter. */
+export function wordsOnHatch(x, y, text, options = {}) {
+  return words(x, y, text, options).replace('<text ', '<text stroke="#f8f5ee" stroke-width="9" stroke-linejoin="round" paint-order="stroke" ');
+}
+
+/** P(Z < z) for the standard normal, from the series for the area between 0 and z (good to 1e-12 for |z| up to 6). */
+export function normalBelow(z) {
+  let [term, total] = [z, z];
+  for (let k = 1; Math.abs(term) > 1e-17; k += 1) { term *= (-z * z) / (2 * k); total += term / (2 * k + 1); }
+  return 0.5 + total / Math.sqrt(2 * Math.PI);
+}
+
+/** The z with P(Z < z) = p, by halving the interval from -6 to 6. */
+export function zBelow(p) {
+  if (!(p > 0 && p < 1)) throw new Error('zBelow: the probability must be between 0 and 1');
+  let [low, high] = [-6, 6];
+  for (let i = 0; i < 60; i += 1) { const middle = (low + high) / 2; if (normalBelow(middle) < p) low = middle; else high = middle; }
+  return (low + high) / 2;
 }

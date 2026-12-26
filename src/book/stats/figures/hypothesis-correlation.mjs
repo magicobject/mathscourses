@@ -1,12 +1,13 @@
 // Figures for the "Testing correlation" topic page (src/pages/courses/a-level-statistics/hypothesis-correlation.html).
-// Every figure is a scatter diagram drawn from the pairs listed here (or, for the data-set figure, read from the
+// Two figures show how r is distributed when rho = 0. Every other is a scatter diagram drawn from the pairs listed here (or, for the data-set figure, read from the
 // practice data set at build time), and every description lists every pair, so a reader who cannot see the picture has
 // the same data. A question figure's title and description describe the data, never the answer. The only line drawn
-// is a GIVEN regression line, written on the page with the same intercept and gradient.
+// on one is a GIVEN regression line, written on the page with the same intercept and gradient.
 // test-unit/stats-hypothesis-correlation.test.mjs keeps its own copy of these pairs and recomputes every value of r and
 // the regression line from them.
 import { readFileSync } from 'node:fs';
-import { scatter } from '../figure-lib.mjs';
+import { scatter, frame, finish } from '../figure-lib.mjs';
+import { stroke, words } from '../figure-extras.mjs';
 
 const CSV = new URL('../data-set/met-office-stations-v1.csv', import.meta.url);
 
@@ -43,7 +44,63 @@ export function lerwickOctoberPairs() {
 
 const fishLogPoints = () => DATA.fish.map(([x, y]) => [log10(x), log10(y)]);
 
+// ---------- the distribution of r when rho = 0 (lesson 2) ----------
+
+/** The height, as a share of the peak, of the distribution of r for n pairs from a population with rho = 0 (both
+ * variables normal): (1 - r squared) to the power (n - 4) / 2. */
+export const heightOfR = (r, n) => Math.max(0, 1 - r * r) ** ((n - 4) / 2);
+
+/** The probability of r at or beyond `size` in one direction, by Simpson's rule. */
+export function tailOfR(size, n) {
+  const area = (from, to, strips = 2000) => {
+    const h = (to - from) / strips;
+    let total = heightOfR(from, n) + heightOfR(to, n);
+    for (let i = 1; i < strips; i += 1) total += (i % 2 ? 4 : 2) * heightOfR(from + i * h, n);
+    return (total * h) / 3;
+  };
+  return area(size, 1) / area(-1, 1);
+}
+
+/** The distribution of r for `pairs` pairs with the critical region hatched: r at most -critical, and with two `tails`
+ * also r at least critical. The level is checked against the area drawn. The sample's own r is a dot on the axis. */
+function distributionOfR({ pairCount, critical, tails, percent, sampleR, id, title, desc }) {
+  if (Math.abs(100 * tailOfR(critical, pairCount) - percent) > 0.01) throw new Error(`${id}: the tail beyond ${critical} is not ${percent}%`);
+  const p = frame('distributionOfR', { xmin: -1, xmax: 1, ymax: 1.1, xticks: [-1, -0.5, 0, 0.5, 1], xlabel: 'Sample correlation coefficient, r', leftAxis: false, height: 420 });
+  const height = (r) => heightOfR(r, pairCount);
+  const sides = tails === 2 ? [-1, 1] : [-1];
+  for (const side of sides) {
+    const edge = side * critical;
+    p.shade(height, () => 0, Math.min(edge, side), Math.max(edge, side), { cls: 'shade-hatch' });
+    p.raw(`<g data-tail-from="${edge}" data-percent="${percent}">${stroke(p.X(edge), p.Y(0.5), p.X(edge), p.Y(0), 'line')}</g>`);
+    const anchor = side < 0 ? 'end' : 'start';
+    const clearOfSample = side * sampleR > critical ? 22 : 10; // the sample's own line may stand beside the edge
+    p.raw(words(p.X(edge) + side * clearOfSample, p.Y(0.44), `${edge}`, { anchor }) + words(p.X(side * 0.84), p.Y(0.16), `${percent}%`, { alt: true }));
+  }
+  p.curve(height, { samples: 400 });
+  const side = Math.sign(sampleR);
+  p.raw(stroke(p.X(sampleR), p.Y(0.72), p.X(sampleR), p.Y(0), 'guide'));
+  p.raw(`<circle class="pt" data-r="${sampleR}" cx="${p.X(sampleR).toFixed(2)}" cy="${p.Y(0).toFixed(2)}" r="4"/>`);
+  p.raw(words(p.X(sampleR) + side * 4, p.Y(0.76), `r = ${sampleR}`, { anchor: side < 0 ? 'end' : 'start' }));
+  return finish('distributionOfR', p, { id, title, desc }, ` data-pairs="${pairCount}"`);
+}
+
 export const FIGURES = {
+  // ---- lesson 2: the coach's test, one tail ----
+  'hypothesis-correlation-one-tail': () => distributionOfR({
+    pairCount: 10, critical: 0.5494, tails: 1, percent: 5, sampleR: -0.578,
+    id: 'hypothesis-correlation-one-tail',
+    title: 'How r varies from sample to sample of 10 pairs when rho = 0, with the critical region hatched',
+    desc: 'A symmetrical hump on an axis for r from -1 to 1, highest at 0 and falling to nothing at -1 and 1. A line at -0.5494 marks the critical value. The area to its left is hatched and labelled 5%. A dot on the axis, a little to the left of the line and inside the hatched tail, is labelled r = -0.578.',
+  }),
+
+  // ---- lesson 2, worked example: the teacher's test, two tails ----
+  'hypothesis-correlation-two-tails': () => distributionOfR({
+    pairCount: 16, critical: 0.4973, tails: 2, percent: 2.5, sampleR: 0.47,
+    id: 'hypothesis-correlation-two-tails',
+    title: 'How r varies from sample to sample of 16 pairs when rho = 0, with both parts of the critical region hatched',
+    desc: 'A symmetrical hump on an axis for r from -1 to 1, highest at 0. Lines at -0.4973 and 0.4973 mark the critical values. The area to the left of the first and the area to the right of the second are hatched, and each is labelled 2.5%. A dot on the axis, a little to the left of the line at 0.4973 and outside the hatched tail, is labelled r = 0.47.',
+  }),
+
   // ---- lesson 1: the running example ----
   'hypothesis-correlation-runners': () => scatter({
     points: DATA.runners,
