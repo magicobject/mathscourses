@@ -72,10 +72,10 @@ export const FIGURES = {
     domain: [0, 20],
     ymax: 0.24,
     xticks: [0, 5, 10, 15, 20],
-    xlabel: 'Time from now, minutes',
+    xlabel: 'Minutes',
     ylabel: 'Density',
     id: 'exponential-distribution-tail-moved',
     title: 'The tail moved back to start at 0, then scaled up: it lies exactly on the first curve',
     desc: 'Three curves on one axis. The lowest, dotted, is the hatched tail of the picture before, moved back so that it starts at 0. The dashed curve is that tail scaled up until the area under it is 1. The dashed curve lies exactly on the solid curve, which is the density of the whole wait, all the way along.',
-  }).replaceAll('class="curve"', 'class="curve" style="stroke-width:11"').replaceAll('class="curve-b"', 'class="curve-b" style="stroke-width:3"'), // the dashes run along the middle of a wide solid curve, so both show
+  }).replaceAll('class="curve"', 'class="curve" style="stroke-width:12;stroke-opacity:.6"').replaceAll('class="curve-b"', 'class="curve-b" style="stroke-width:3"'), // dark dashes along the middle of a wide, lighter solid curve, so both show (3:1 or better each way)
 };
