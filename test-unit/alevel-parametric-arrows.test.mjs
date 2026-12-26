@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { FIGURES, CURVES, GEOM } from '../src/book/alevel/figures/parametric.mjs';
 import { textBox, boxTouchesSegment } from './support/figure-label-boxes.mjs';
 
-const FIGURES_WITH_ARROWS = ['parametric-points', 'parametric-circle', 'parametric-sketch', 'parametric-wheel', 'parametric-ellipse'];
+const FIGURES_WITH_ARROWS = ['parametric-points', 'parametric-circle', 'parametric-sketch', 'parametric-wheel', 'parametric-ellipse', 'parametric-area-backwards'];
 const LABEL_FONT_SIZE_PX = 24; // .graph-svg .svg-t in public/css/book-alevel.css
 const MAX_DIRECTION_ERROR_DEGREES = 3;
 const MIN_ARROWS = 2;

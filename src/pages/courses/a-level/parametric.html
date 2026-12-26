@@ -298,6 +298,8 @@
     <h2>3. Trigonometric parameters and the circle</h2>
     <p>When x and y use {m:sin(t)} and {m:cos(t)}, you cannot make t the subject in a useful way. Use the identity {m:sin^2(t)+cos^2(t)=1} instead. The simplest case is a circle. A point is on the circle with centre {m:(a, b)} and radius r when its distance from the centre is r. Pythagoras on the horizontal and vertical distances gives {m:(x-a)^2+(y-b)^2=r^2}. This is the {term:circle-equation|equation of a circle}, from <a href="circles.html">Circles</a>.</p>
     <p>In <a href="trig-graphs.html">Trigonometric graphs and exact values</a> you met the unit circle. The point at angle t, measured anticlockwise from the positive x-direction, is {m:(cos(t), sin(t))}. Make the circle r times as big, and the point is {m:(r cos(t), r sin(t))}. Move the centre to {m:(a, b)}, and the point is {m:(a+r cos(t), b+r sin(t))}. So t is the angle between the radius to the point and the horizontal line through the centre, to the right. That is why the point goes round anticlockwise as t grows. It is also why one full turn of {m:360deg} gives every point of the circle once. Check with the identity: {m:(x-a)^2+(y-b)^2=r^2 cos^2(t)+r^2 sin^2(t)=r^2}.</p>
+    <figure class="figure-lg">{fig:parametric-angle}<figcaption>Look at the triangle inside the circle. The centre is {m:(2, 1)} and the radius is 3. Start at the centre. Go {m:3 cos(t)} to the right and {m:3 sin(t)} up, and you reach P. So P is {m:(2+3 cos(t), 1+3 sin(t))}.</figcaption></figure>
+    <p>Now let t grow. The point P moves round the circle.</p>
     <figure class="figure-lg">{fig:parametric-circle}<figcaption>Look at the circle. It is drawn from {m:x=2+3 cos(t)} and {m:y=1+3 sin(t)}. The point for {m:t=0} is at the right, and the point for {m:t=90deg} is at the top. As t grows, the point moves anticlockwise.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the circle in parametric form. <b>[Learn]</b> {m:sin^2(t)+cos^2(t)=1}, for every angle t.</p>
@@ -778,6 +780,7 @@
   <div class="wrap narrow">
     <h2>7. Area under a parametric curve</h2>
     <p>You know that the area between a curve, the x-axis and the lines {m:x=a} and {m:x=b} is {m:int(a, b) y dx}. When the curve is given by parametric equations, you can find this area without removing t. A thin strip under the curve has height y and width dx. You need that width in terms of t. Here {m:frac(dx, dt)}, read &ldquo;dx by dt&rdquo;, means x differentiated with respect to t: it says how fast x changes as t changes. Take {m:x=t^2+1}, so {m:frac(dx, dt)=2t}. At {m:t=1} this is 2, so x changes about 2 times as fast as t. Check: when t goes from 1 to 1.01, x goes from 2 to 2.0201, a change of about {m:2*0.01}. So a small step dt in t gives a step of about {m:frac(dx, dt) dt} in x, and that is the width of the strip. Then you add up the strips with t as the variable, so the limits must be values of t.</p>
+    <figure class="figure-lg">{fig:parametric-area-strip}<figcaption>Look at the hatched strip under the curve {m:x=t^2+1}, {m:y=3t}. Its height is y and its width is dx. Strips like this one, side by side, fill the shaded region. The region starts where {m:t=1} and ends where {m:t=3}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the area under a parametric curve. <b>[Rebuild]</b> (from {m:int(a, b) y dx} and {m:dx=frac(dx, dt) dt})</p>
       <ul class="tick">
@@ -800,7 +803,7 @@
         <li>Integrate: {m:[2t^3]_1^3}. Put in the limits: {m:2*27-2*1=54-2=52}. The area is 52 square units.</li>
         <li>Check that it is reasonable. The strip is {m:10-2=8} wide, and y goes from 3 (at {m:t=1}) to 9 (at {m:t=3}). So the area is between {m:8*3=24} and {m:8*9=72}, and 52 is between them.</li>
       </ol>
-      <!-- No figure: this is a calculation on a curve that the page describes in words. -->
+      <figure class="figure-lg">{fig:parametric-area-check}<figcaption>Look at the check in the last step. The small rectangle is 8 wide and 3 tall, and it fits inside the region. The large rectangle is 8 wide and 9 tall, and the region fits inside it. So the area is between 24 and 72.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: x decreases as t increases</h3>
@@ -812,7 +815,7 @@
         <li>Integrate: {m:[-frac(4t^3, 3)]_3^0}. At the upper limit, 0, the value is 0. At the lower limit, 3, the value is {m:-frac(4*27, 3)=-36}. So the area is {m:0-(-36)=36} square units.</li>
         <li>If you had written the limits in the order of t, from 0 to 3, you would get minus 36. That is minus the area. An area is positive, so the area is 36.</li>
       </ol>
-      <!-- No figure: this is a calculation on a curve that the page describes in words. -->
+      <figure class="figure-lg">{fig:parametric-area-backwards}<figcaption>Look at the arrowheads. The curve starts at the right, where {m:t=0} and {m:x=10}. It ends at the left, where {m:t=3} and {m:x=1}. The x-values go from 1 up to 10, so the limits for t go from 3 to 0.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
