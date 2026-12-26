@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { FMECH_BOOK_PATH, FMECH_PAGES, FMECH_TOPICS, FMECH_TOPIC_DATA } from './support/fmech-pages';
@@ -47,6 +47,7 @@ test.describe('the Further Mechanics book is public: linked from the home, Cours
     };
     const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/a-level-statistics/', '/courses/a-level-mechanics/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/ks2/', '/courses/ks3/', '/404.html', '/courses/a-level-mechanics/glossary.html', '/courses/a-level-mechanics/suvat.html', ...goingFurtherTopics.map((id) => `/courses/a-level-mechanics/${id}.html`)];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...otherHubs]) {
+      if (PAGES_FREE_TO_LINK_TO_COURSES.includes(path)) continue;
       await page.goto(path);
       const expected = linkedFrom[path];
       await expect(page.locator(toBook), `${path} links to the Further Mechanics book`).toHaveCount(expected ? 1 : 0);

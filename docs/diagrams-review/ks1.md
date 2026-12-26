@@ -130,7 +130,7 @@ Batch 6: KS1-39, KS1-44, KS1-49, KS1-51, KS1-53. PR #619.
 
 Batch 7: KS1-11, KS1-24. PR #620.
 
-Medium findings (KS1-42 was built with batch 5):
+Medium findings:
 
 Batch 8: KS1-03, KS1-23, KS1-38, KS1-40, KS1-41, KS1-45, KS1-50, KS1-52. PR #713.
 
