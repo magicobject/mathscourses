@@ -174,7 +174,8 @@ None yet.
 
 ### Batch 2
 
-None yet.
+- FP-34 complex-roots: turning about a point other than the origin, in three pictures (PR [#621](https://github.com/magicobject/mathscourses/pull/621))
+- FP-102 further-loci-transformations: the semicircle, the major arc and the minor arc (PR [#621](https://github.com/magicobject/mathscourses/pull/621))
 
 ### Batch 3
 

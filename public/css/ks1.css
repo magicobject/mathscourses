@@ -359,6 +359,66 @@ html.ks1-calm .ks1-sparkle { display: none; }
 .ks1-money-buttons, .ks1-clock-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
 .ks1-tool-words { font-weight: 700; min-height: 1.6em; }
 .ks1-obj { stroke: var(--ks1-ink); stroke-width: 3; stroke-linejoin: round; }
+.ks1-pair-loop, .ks1-left-over { fill: none; stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-left-over { stroke-dasharray: 6 5; }
+/* A second part (hollow counters, or a ring round each thing) and things taken away (faded under an ink cross): told apart by
+   shape. Ratios are in docs/ks1-design.md section 2. */
+.ks1-obj-hollow { fill: var(--ks1-paper); }
+.ks1-obj-hollow-ring { fill: none; stroke: var(--y1); stroke-width: 4; }
+.ks1-obj-ring { fill: none; stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-obj-eye-white { fill: #ffffff; stroke: #1d1b2e; stroke-width: 2; }
+.ks1-gone { opacity: .35; }
+.ks1-cross { fill: none; stroke: var(--ks1-ink); stroke-width: 5; stroke-linecap: round; }
+/* Number lines, tens and ones, bars, halves and patterns (src/book/ks1/number-pictures.mjs). */
+.ks1-line, .ks1-tens-ones, .ks1-bars, .ks1-pattern { max-width: 26rem; }
+.ks1-pic-number { fill: var(--ks1-ink); font-size: 21px; font-weight: 700; }
+.ks1-pic-digit { fill: var(--ks1-ink); font-size: 18px; font-weight: 700; }
+.ks1-pic-fraction-line { stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-number-square { max-width: 26rem; }
+.ks1-square-cell { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 1.5; }
+.ks1-square-picked { fill: var(--y1-tint); }
+.ks1-square-ring { fill: none; stroke: var(--ks1-ink); stroke-width: 5; }
+.ks1-square-number { fill: var(--ks1-ink); font-size: 17px; font-weight: 700; }
+.ks1-line-base { stroke: var(--ks1-ink); stroke-width: 4; stroke-linecap: round; }
+.ks1-line-start { fill: var(--ks1-ink); stroke: var(--ks1-paper); stroke-width: 2; }
+.ks1-jump { fill: none; stroke: var(--y1); stroke-width: 4; }
+.ks1-jump-head { fill: var(--y1); }
+.ks1-jump-label { font-size: 19px; }
+.ks1-ten { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-ten-cuts { fill: none; stroke: var(--ks1-paper); stroke-width: 2; }
+.ks1-ten-cuts-added { stroke: var(--ks1-ink); }
+.ks1-one { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-ten-added, .ks1-one-added { fill: var(--ks1-paper); }
+.ks1-ring-ten { fill: none; stroke: var(--ks1-ink); stroke-width: 3.5; stroke-dasharray: 8 5; }
+.ks1-pic-sign { font-size: 32px; }
+.ks1-bar { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-bar-whole { fill: var(--y1-tint); }
+.ks1-bar-number { font-size: 40px; }
+.ks1-halves { max-width: 24rem; }
+.ks1-part-second { fill: var(--y1-tint); }
+.ks1-empty-box { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 3; stroke-dasharray: 6 5; }
+/* Turns, see-through solids and clocks with minutes (src/book/ks1/space-pictures.mjs). */
+.ks1-turn-picture { max-width: 12rem; }
+.ks1-turn-start { fill: none; stroke: var(--ks1-ink); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.ks1-turn-arc { fill: none; stroke: var(--ks1-ink); stroke-width: 5; }
+.ks1-turn-head { fill: var(--ks1-ink); }
+.ks1-corner-mark { fill: none; stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-wire { max-width: 22rem; }
+.ks1-net { max-width: 22rem; }
+.ks1-pic-word { fill: var(--ks1-ink); font-size: 21px; font-weight: 700; }
+.ks1-net-word { font-size: 18px; }
+.ks1-hidden-edge { fill: none; stroke: var(--ks1-ink); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.ks1-marked-face { fill: var(--y1); }
+.ks1-marked-edge { fill: none; stroke: var(--y1); stroke-width: 10; stroke-linecap: round; }
+.ks1-marked-corner { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-pointer { fill: none; stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-pointer-hidden { stroke-dasharray: 3 4; }
+.ks1-pointer-end { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-minutes { max-width: 20rem; }
+.ks1-minute { font-size: 20px; }
+.ks1-clock-part { fill: var(--y1-tint); }
+.ks1-clock-band { fill: none; stroke: var(--y1); stroke-width: 9; }
+.ks1-clock-split { stroke: var(--ks1-ink); stroke-width: 3; }
 .ks1-obj-apple { fill: #f4a3a3; }
 .ks1-obj-star { fill: #f6d86b; }
 .ks1-obj-bird { fill: #9fd3f2; }

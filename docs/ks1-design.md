@@ -47,6 +47,20 @@ Wrong answers never use red. Right and "have another go" are told apart by **ico
 ### The star (rewards)
 Star gold `#ffc400` is **1.60:1 on white**, so it fails 3:1 on its own. It is therefore never the only mark: every star has a **thick ink outline** (ink on gold 10.53; ink on paper 16.82) and an unlit star is an outline with a dotted fill, a lit star is filled and has a small shine mark, so lit and unlit differ by shape and not colour. On dark backgrounds gold on `#15131f` is 11.48.
 
+### Picture kinds of the diagrams review (computed 26 Dec 2026)
+Pictures stand on the sky stage or on question paper. Every difference that carries meaning is also a difference of shape: a second part is a hollow counter or has a ring, a thing taken away has a cross, a shaded part of a clock has a thick band on the rim, a hidden edge is dashed.
+
+| Pairing (3:1 needed; 4.5:1 for numbers) | Light | Dark |
+|---|---|---|
+| Ink cross on a faded counter (accent at 35% on sky) | 7.81 | 6.84 |
+| Ink cross on a faded bird (`#9fd3f2` at 35% on sky) | 13.05 | 5.73 |
+| Jumps, clock band and marked edge: accent on sky | 5.73 | 7.28 |
+| The same on paper | 6.63 | 8.72 |
+| Clock band on the tinted part of the face: accent on tint | 5.41 | 7.58 |
+| The ten squares of a ten: paper lines on accent (ink lines would be 2.54 and 1.90, so they are used only on a hollow ten) | 6.63 | 8.72 |
+| Numbers and words on tint: ink on tint | 13.74 | 14.44 |
+| A front-on bird's eye: `#1d1b2e` on `#ffffff`, both themes | 16.82 | 16.82 |
+
 ## 3. Type and size
 | | KS2 | KS1 |
 |---|---|---|
