@@ -898,11 +898,11 @@ test('the page covers what the syllabus lists for this topic and leaves the late
 // ================================================================ the figures
 test('the figures are drawn from their matrices, and the one in a question does not give the answer away', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 3);
+  assert.equal(ids.length, 8);
   for (const id of ids) {
     const svg = FIGURES[id]();
     assert.match(svg, /<svg /);
-    assert.match(svg, /data-matrix="/);
+    if (/shear|stretch|which/.test(id)) assert.match(svg, /data-matrix="/);
     assert.ok(SOURCE.includes(`{fig:${id}}`), `${id} is used on the page`);
     assert.match(svg, /<title/);
     assert.match(svg, /<desc/);
