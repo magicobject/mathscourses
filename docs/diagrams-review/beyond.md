@@ -91,3 +91,7 @@ Each topic gets its own `src/book/beyond/figures/<topic-id>.mjs`, so batches do 
 | B5. Patterns, symmetry and working backwards | BEY-03, BEY-04, BEY-05, BEY-11, BEY-12, BEY-13, BEY-14, BEY-15, BEY-16, BEY-17 | habit-small-cases, habit-work-backwards, habit-symmetry, habit-change-viewpoint | Sonnet |
 | B6. The long-problem toolkit | BEY-36, BEY-37, BEY-38, BEY-39, BEY-40, BEY-41, BEY-42, BEY-47 | step-inequalities-amgm, step-sums-telescoping, step-polynomial-roots, step-integration-tricks, step-recurrences | Sonnet (Opus if the cobweb diagram of BEY-47 is wanted) |
 | B7. Question shapes and paper solutions | BEY-48, BEY-49, BEY-50, BEY-51, BEY-52 | step-approach-structure, the two reasoning papers | Sonnet |
+
+## Built
+
+- Batch B1: BEY-23, BEY-25, BEY-26, BEY-43, BEY-45, BEY-46 (PR 654). BEY-24 and BEY-44 are Medium and not built.
