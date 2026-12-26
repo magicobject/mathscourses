@@ -1,11 +1,13 @@
 // Figures for the Newton's second law topic page (src/pages/courses/a-level-mechanics/newton-second.html).
-// Every figure is a force diagram drawn by forceDiagram() in src/book/mech/figure-lib.mjs, from the numbers it shows, so a
+// Every figure is a force diagram drawn by forceDiagram() in src/book/mech/figure-lib.mjs, or bodies in a line drawn by bodyLine()
+// in src/book/mech/body-line.mjs, from the numbers it shows, so a
 // picture cannot disagree with the working on the page. A force is a solid arrow that starts on the body. Velocity is
 // dashed and acceleration dotted, each beside the forces (spreadParallel), so an acceleration is never mistaken for a
 // force and never lies on top of the force that points the same way. A figure on a question carries only the question's
 // given values: an unknown force is drawn at one neutral length with a letter, never a number. Directions are in degrees
 // anticlockwise from the right: 0 right, 90 up, 180 left, 270 down.
 import { forceDiagram } from '../figure-lib.mjs';
+import { bodyLine } from '../body-line.mjs';
 
 const RIGHT = 0;
 const UP = 90;
@@ -36,6 +38,11 @@ const onSurface = (id, { title, desc, bodyLabel, forces }) => forceDiagram({
 const inAir = (id, { title, desc, bodyLabel, forces, body = 'block' }) => forceDiagram({
   id: `newton-second-${id}`, title, desc, body, bodyLabel, spreadParallel: true, key: forces.some((force) => force.kind), forces,
 });
+
+// A whole arrangement in a line, before its bodies are separated: only the forces along the line are drawn. A length is in
+// drawing units; a longer arrow is a bigger force, and a tension or an unknown driving force is drawn at a neutral length.
+const inLine = (id, options) => bodyLine({ id: `newton-second-${id}`, ...options });
+const towedCar = [{ name: 'trailer', mass: '500 kg' }, { name: 'car', mass: '1000 kg', forces: [{ label: '3000 N', direction: 'right', length: 110 }] }];
 
 export const FIGURES = {
   // ---- lesson 1: force, mass and acceleration ----
@@ -226,6 +233,12 @@ export const FIGURES = {
     bodyLabel: 'train',
     forces: [weight, reaction, unknownForce('P', RIGHT), resistance('4000 N', 0.6), acceleration('a = 0.2 m s^-2', RIGHT)],
   }),
+  'newton-second-coaches': () => onSurface('coaches', {
+    title: 'The two coaches treated as one particle',
+    desc: 'A block labelled coaches, of mass 20000 kilograms,, the two coaches together, on level track. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, the pull of the coupling to the engine, and an arrow labelled 1600 N points to the left. A dotted arrow labelled a shows the acceleration to the right.',
+    bodyLabel: 'coaches',
+    forces: [weight, reaction, unknownForce('T', RIGHT), resistance('1600 N', 0.6), acceleration('a', RIGHT)],
+  }),
   'newton-second-q-caravan': () => onSurface('q-caravan', {
     title: 'A caravan on a tow-bar',
     desc: 'A block labelled caravan, mass 600 kilograms, on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, along the tow-bar, and an arrow labelled 250 N points to the left. A dotted arrow to the right is labelled a equals 0.8 metres per second squared.',
@@ -250,5 +263,26 @@ export const FIGURES = {
     desc: 'A block labelled trailer on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, along the tow-bar, and an arrow labelled D points to the left. A dotted arrow labelled a shows the acceleration to the right.',
     bodyLabel: 'trailer',
     forces: [weight, reaction, unknownForce('T', RIGHT), resistance('D', 0.6), acceleration('a', RIGHT)],
+  }),
+  // ---- lesson 6: the bodies joined, before one is taken alone ----
+  'newton-second-tow-bar': () => inLine('tow-bar', {
+    title: 'A car towing a trailer, with the pull of the tow-bar on each',
+    desc: 'Two blocks on a level road, joined by a tow-bar. The trailer, 500 kilograms, is behind on the left and the car, 1000 kilograms, is in front on the right. An arrow labelled 3000 N starts on the car and points right. The tow-bar pulls each body towards the other: an arrow labelled T starts on the trailer and points right, and an equal arrow labelled T starts on the car and points left. A dotted arrow labelled a points right.',
+    bodies: towedCar, links: [{ gap: 170, tension: 'T' }], acceleration: 'a',
+  }),
+  'newton-second-tow-bar-system': () => inLine('tow-bar-system', {
+    title: 'The car and the trailer taken together as one system',
+    desc: 'The same car and trailer, inside one dashed outline labelled system, 1500 kilograms. The two arrows labelled T are both inside the outline and are joined by a bracket labelled internal. Only the arrow labelled 3000 N crosses the outline. A dotted arrow labelled a points right.',
+    bodies: towedCar, links: [{ gap: 170, tension: 'T', bracket: 'internal' }], acceleration: 'a', system: { from: 0, to: 1, label: 'system, 1500 kg' },
+  }),
+  'newton-second-train-bodies': () => inLine('train-bodies', {
+    title: 'An engine pulling two coaches, with the forces along the track',
+    desc: 'Three blocks joined in a line on a level track: two coaches, each 10000 kilograms, and in front of them on the right an engine, 30000 kilograms. An arrow labelled P starts on the engine and points right. Resistances point left: 2400 N on the engine and 800 N on each coach. At the coupling between the engine and the first coach, an arrow labelled T pulls the coach right and an equal arrow labelled T pulls the engine left. A dotted arrow labelled a points right.',
+    bodies: [
+      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 40 }] },
+      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 40 }] },
+      { name: 'engine', mass: '30000 kg', forces: [{ label: '2400 N', direction: 'left', length: 84 }, { label: 'P', direction: 'right', length: 96, unknown: true }] },
+    ],
+    links: [{ gap: 92 }, { gap: 116, tension: 'T', length: 48 }], acceleration: 'a',
   }),
 };
