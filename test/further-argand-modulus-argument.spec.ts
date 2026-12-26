@@ -136,6 +136,16 @@ test.describe('the Argand diagram page marks answers as it promises', () => {
 });
 
 test.describe('the maths is drawn and the page is navigable', () => {
+  test('the four quarters are drawn in one figure, with a title, a description and a rule each', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    const figure = page.locator('figure:has(.quarter-panel)');
+    await expect(figure).toHaveCount(1);
+    await expect(figure.locator('.quarter-panel')).toHaveCount(4);
+    await expect(figure.locator('svg title')).toHaveText(/one for each quarter/);
+    await expect(figure.locator('svg desc')).toHaveText(/acute angle/);
+    await expect(figure.locator('.angle-theta')).toHaveCount(4);
+  });
+
   test('every equation has a plain-text alternative', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const alternatives = await page.locator('main math').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('alttext') ?? ''));
