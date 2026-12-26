@@ -89,7 +89,7 @@ function movedIntoTriangle(id, meta) {
   const sum = [p, q].reduce(([x, y], { angle, newtons }) => [x + newtons * Math.cos(radians(angle)), y + newtons * Math.sin(radians(angle))], [0, 0]);
   const s = { name: 'S', angle: degrees(Math.atan2(-sum[1], -sum[0])), newtons: Math.hypot(...sum) }; // the force that brings the total to zero
   const particle = [160, 190];
-  const onParticle = [{ ...p, labelAt: [84, 8, 'start'] }, { ...q, labelAt: [-46, -56] }, { ...s, labelAt: [-54, 72] }].map((force) => forceFrom(particle, force, scale).svg).join('');
+  const onParticle = [{ ...p, labelAt: [84, 8, 'start'] }, { ...q, labelAt: [-56, -62] }, { ...s, labelAt: [-64, 78] }].map((force) => forceFrom(particle, force, scale).svg).join('');
   const triangle = headToTail([470, 254], [{ ...p, labelAt: [0, 34] }, { ...q, labelAt: [22, -4, 'start'] }, { ...s, labelAt: [-20, -4, 'end'] }], scale);
   return triangleFigure(id, meta, 390, `<g data-part="on the particle">${onParticle}<circle class="body-particle" cx="${particle[0]}" cy="${particle[1]}" r="11"/>${words(180, 370, 'on the particle')}</g>`
     + `<g data-part="head to tail">${triangle.svg}${words(540, 370, 'head to tail')}</g>`);
@@ -116,7 +116,7 @@ function rightAngledTriangle(id, meta) {
   const corner = start[0] + 9 * scale;
   const radius = 56;
   const arcEnd = [start[0] + radius * Math.cos(radians(angle)), start[1] - radius * Math.sin(radians(angle))];
-  const marks = `<polyline class="angle-mark" data-corner="right" points="${corner - 24},${start[1]} ${corner - 24},${start[1] - 24} ${corner},${start[1] - 24}"/>`
+  const marks = `<polyline class="angle-mark" data-corner="right" points="${corner - 34},${start[1]} ${corner - 34},${start[1] - 34} ${corner},${start[1] - 34}"/>`
     + `<g class="angle-group" data-from="0" data-to="${fmt(angle)}" data-label="53.1${DEGREE}"><path class="angle-mark" d="M${start[0] + radius} ${start[1]} A${radius} ${radius} 0 0 0 ${fmt(arcEnd[0])} ${fmt(arcEnd[1])}"/>${words(start[0] + 62, start[1] - 26, `53.1${DEGREE}`, { anchor: 'start' })}</g>`;
   return triangleFigure(id, meta, 362, svg + marks);
 }

@@ -280,7 +280,7 @@ function forceAtAngle(meta, { metres, newtons, rodAngle, shows }) {
   parts.push(shows === 'parts' // beside the tip, clear of the part across the rod; or above the arrow, clear of the line of action
     ? words(tipX - 14, tipY - 10, `${newtons} N`, 'end', '')
     : words((forceX + tipX) / 2 + 14, (rodY + tipY) / 2 - 22, `${newtons} N`, 'start', ''));
-  parts.push(angleArc(forceX, rodY, 180, direction, `${rodAngle}\u00b0`, 84, 118));
+  parts.push(angleArc(forceX, rodY, 180, direction, `${rodAngle}\u00b0`, 84, 126));
   parts.push(dimensionLine(pivotX, forceX, rodY + 138, `${metres} m`, rodY + 96, ` data-from="0" data-to="${metres}"`));
   return wrapFigure('forceAtAngle', meta, 720, rodY + 154, parts.join(''), ` data-shows="${shows}"`);
 }
