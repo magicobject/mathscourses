@@ -446,7 +446,19 @@ const cub = (x: number) => x ** 3 - 3 * x + 1;
 const cyc = (x: number) => x ** 3 - 2 * x + 2;
 const six = (x: number) => 6 / (x + 1);
 const ID = (x: number) => x;
+const exp3 = (x: number) => Math.exp(x) / 3;
+const ln3x = (x: number) => Math.log(3 * x);
+const R1 = 0.6190612867;
+const R2 = 1.5121345517;
+/** The segments of one staircase, from (x0, 0). */
+const stairSegs = (g: Fx, x0: number, steps: number): Seg[] => { const c = corners(g, x0, steps); return c.slice(1).map((to, i) => ({ cls: 'line', from: c[i], to })); };
+const tangentAt = (y0: number, m: number, a: number, cls: string, from: number, to: number): Seg => ({ cls, from: [from, y0 + m * (from - a)], to: [to, y0 + m * (to - a)] });
+const flatSlope = 3 * 0.95 ** 2 - 3;
 const STATED: Record<string, Stated> = {
+  [`${P}which-exp`]: { curves: [{ cls: 'curve', f: exp3, from: 0 }, { cls: 'curve-b', f: ID }], segs: [...stairSegs(exp3, 0, 5), ...stairSegs(exp3, 1.6, 4)], points: { low: { at: [0, 0], text: 'x_0 = 0' }, high: { at: [1.6, 0], text: 'x_0 = 1.6' }, r1: { at: [R1, R1], text: '0.619' }, r2: { at: [R2, R2], text: '1.512' } } },
+  [`${P}which-ln`]: { curves: [{ cls: 'curve', f: ln3x, from: 0.34 }, { cls: 'curve-b', f: ID }], segs: [...stairSegs(ln3x, 1, 5), ...stairSegs(ln3x, 0.7, 4)], points: { high: { at: [1, 0], text: 'x_0 = 1' }, low: { at: [0.7, 0], text: 'x_0 = 0.7' }, r1: { at: [R1, R1], text: '0.619' }, r2: { at: [R2, R2], text: '1.512' } } },
+  [`${P}newton-two`]: { curves: [{ cls: 'curve', f: sq2, from: 1.2 }], segs: [tangentAt(2, 4, 2, 'curve-b', 1.3, 2.1), tangentAt(0.25, 3, 1.5, 'curve-c', 1.25, 2.08), { cls: 'guide', from: [2, 0], to: [2, 2] }, { cls: 'guide', from: [1.5, 0], to: [1.5, 0.25] }], points: { x0: { at: [2, 0], text: 'x_0' }, x1: { at: [1.5, 0], text: 'x_1' }, x2: { at: [1.5 - 0.25 / 3, 0], text: 'x_2' } }, dots: { touch: [1.5, 0.25] } },
+  [`${P}newton-far`]: { curves: [{ cls: 'curve', f: cub }], segs: [tangentAt(cub(0.95), flatSlope, 0.95, 'curve-b', -2.7, 1.8), { cls: 'guide', from: [0.95, 0], to: [0.95, cub(0.95)] }], points: { start: { at: [0.95, cub(0.95)], text: 'x_0 = 0.95' }, next: { at: [0.95 - cub(0.95) / flatSlope, 0], text: 'x_1' }, r1: { at: [-1.8793852416, 0], text: '-1.879' }, r2: { at: [0.3472963553, 0], text: '0.347' }, r3: { at: [1.5320888862, 0], text: '1.532' } } },
   [`${P}values`]: { curves: [], points: { t0: { at: [0, 1], text: '(0, 1)' } }, dots: Object.fromEntries(iter(sq, 1, 6).slice(1).map((v, i) => [`t${i + 1}`, [i + 1, v] as Pt])), hlines: { limit: { y: PHI, text: `y = ${f3(PHI)}` } } },
   [`${P}meet`]: { curves: [{ cls: 'curve', f: sq, from: -1 }, { cls: 'curve-b', f: ID }], points: { meet: { at: [PHI, PHI], text: `(${f3(PHI)}, ${f3(PHI)})` } }, vlines: { root: { x: PHI, text: `x = ${f3(PHI)}` } } },
   [`${P}stair`]: { curves: [{ cls: 'curve', f: sq, from: 0 }, { cls: 'curve-b', f: ID }], path: { g: sq, x0: 0.5, steps: 5 }, points: { x0: { at: [0.5, 0], text: 'x_0' }, x1: { at: [iter(sq, 0.5, 2)[1], 0], text: 'x_1' }, x2: { at: [iter(sq, 0.5, 2)[2], 0], text: 'x_2' } }, vlines: { root: { x: PHI, text: `x = ${f3(PHI)}` } } },
@@ -460,10 +472,15 @@ const STATED: Record<string, Stated> = {
   [`${P}q-cobweb`]: { curves: [{ cls: 'curve', f: six, from: 0.2 }, { cls: 'curve-b', f: ID }], path: { g: six, x0: 4, steps: 6 }, points: { x0: { at: [4, 0], text: 'x_0' } }, dots: { meet: [2, 2] } },
 };
 
-function measure(svg: string, g: Geom) {
+const NO_Y_AXIS = new Set([`${P}newton-two`]);
+
+function measure(svg: string, g: Geom, id = '') {
   const axes = [...svg.matchAll(/<line class="axis" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"\/>/g)].map((m) => ({ x1: +m[1], y1: +m[2], x2: +m[3], y2: +m[4] }));
   const h = axes.find((l) => l.y1 === l.y2)!;
-  const v = axes.find((l) => l.x1 === l.x2)!;
+  const found = axes.find((l) => l.x1 === l.x2);
+  // only the close view of the two Newton-Raphson steps has no y-axis (x = 0 is far off its left edge)
+  if (!found && !NO_Y_AXIS.has(id)) throw new Error(`${id}: no y-axis is drawn`);
+  const v = found ?? { x1: 0, y1: g.height - g.bottom, x2: 0, y2: g.top };
   const px = (x: number) => h.x1 + ((x - g.xmin) / (g.xmax - g.xmin)) * (h.x2 - h.x1);
   const py = (y: number) => v.y1 + ((y - g.ymin) / (g.ymax - g.ymin)) * (v.y2 - v.y1);
   const toX = (p: number) => g.xmin + ((p - h.x1) / (h.x2 - h.x1)) * (g.xmax - g.xmin);
@@ -492,7 +509,7 @@ test('every curve, path, tangent, guide and dot is read back from the SVG and is
   for (const [id, st] of Object.entries(STATED)) {
     const svg0 = (FIGURES as Record<string, () => string>)[id]();
     const g = (GEOM as Record<string, Geom>)[id];
-    const m = measure(svg0, g);
+    const m = measure(svg0, g, id);
     expect(m.paths.map((p) => p.cls), `${id}: curves in order`).toEqual(st.curves.map((c) => c.cls));
     m.paths.forEach((p, i) => {
       const c = st.curves[i];
@@ -565,7 +582,7 @@ test('every label is nearest its own item, 4px clear of the others, on its own s
   for (const [id, st] of Object.entries(STATED)) {
     const svg0 = (FIGURES as Record<string, () => string>)[id]();
     const g = (GEOM as Record<string, Geom>)[id];
-    const m = measure(svg0, g);
+    const m = measure(svg0, g, id);
     const items = [
       ...m.circles.map((c) => ({ name: c.name, at: (qx: number, qy: number) => Math.hypot(qx - c.px, qy - c.py) })),
       ...Object.entries(st.vlines ?? {}).map(([name, l]) => ({ name, at: (qx: number) => Math.abs(qx - m.px(l.x)) })),
@@ -677,7 +694,7 @@ test('at 320px every figure label is at least 12px tall, 2px clear of the others
     }
     return { small, near, outside, figs: document.querySelectorAll('main svg.graph-svg').length };
   });
-  expect(r.figs).toBe(12);
+  expect(r.figs).toBe(16);
   expect(r.small).toEqual([]);
   expect(r.near).toEqual([]);
   expect(r.outside).toEqual([]);
@@ -688,7 +705,7 @@ test('every figure on the page exists and is used once, and every figure file en
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(12);
+  expect(used.length).toBe(16);
 });
 
 // ---------- general rules pinned with the maths ----------

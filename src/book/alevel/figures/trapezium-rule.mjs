@@ -22,6 +22,9 @@ export const ITEMS = {};
 /** The shaded regions of each picture: { name, pts: [[x, y], ...] } in graph coordinates. */
 export const REGIONS = {};
 
+/** The hatched regions of each picture, as { name, pts }: kept apart from REGIONS so the two kinds are checked on their own. */
+export const HATCHED = {};
+
 const W = 600; // a narrow picture, so the labels are drawn large when it is scaled down to a phone
 const LEFT = 64;
 const RIGHT = 48;
@@ -41,6 +44,7 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520 }) {
   CURVES[id] = [];
   ITEMS[id] = [];
   REGIONS[id] = [];
+  HATCHED[id] = [];
   PENDING[id] = { points: [], segs: [], taken: [] };
   return plane({ grid: false, ticks: false, tickLabels: false, width: W, height, top, xmin, xmax, ymin, ymax });
 }
@@ -49,6 +53,7 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520 }) {
 function keyRow(p, id, row, cls, text) {
   const y = 40 + ROW * row;
   if (cls === 'shade') p.raw(`<rect class="shade" x="${LEFT}" y="${y - 24}" width="56" height="24"/>`);
+  else if (cls === 'shade-hatch') p.raw(`<rect class="shade-hatch" fill="url(#hatch)" x="${LEFT}" y="${y - 24}" width="56" height="24"/>`);
   else p.raw(`<line class="${cls}" x1="${LEFT}" y1="${y - 8}" x2="${LEFT + 56}" y2="${y - 8}"/>`);
   p.note(LEFT + 72, y, text, { cls: 'alt' });
   PENDING[id].taken.push({ x0: LEFT + 72, x1: LEFT + 72 + text.length * CHAR, y0: y - 26, y1: y + 8 });
@@ -69,6 +74,19 @@ function draw(p, id, curves) {
 function region(p, id, { name, pts }) {
   REGIONS[id].push({ name, pts });
   p.raw(`<polygon class="shade" points="${pts.map(([x, y]) => `${f2(p.X(x))},${f2(p.Y(y))}`).join(' ')}"/>`);
+}
+
+/** A hatched region, for pieces that must look different from the shaded ones without relying on colour. */
+function hatched(p, id, { name, pts }) {
+  HATCHED[id].push({ name, pts });
+  p.raw(`<polygon class="shade-hatch" fill="url(#hatch)" points="${pts.map(([x, y]) => `${f2(p.X(x))},${f2(p.Y(y))}`).join(' ')}"/>`);
+}
+
+/** Words placed by hand at graph coordinates, centred, which the placed labels then keep clear of. */
+function words(p, id, x, y, text) {
+  const half = (text.length * CHAR) / 2;
+  p.note(p.X(x), p.Y(y), text, { cls: 'alt', anchor: 'middle' });
+  PENDING[id].taken.push({ x0: p.X(x) - half, x1: p.X(x) + half, y0: p.Y(y) - 26, y1: p.Y(y) + 8 });
 }
 
 /**
@@ -206,6 +224,8 @@ const finish = (p, meta) => {
 const sq = (x) => x * x;
 const hump = (x) => 4 * x - x * x;
 const cube = (x) => x * x * x;
+const bell = (x) => 1 / (1 + x * x);
+const recip = (x) => 1 / x;
 const t3 = (v) => (Math.round(v * 1000) / 1000).toString();
 
 /** The trapezia of y = fn(x) from a to b with n strips: the polygon under the chords. */
@@ -351,6 +371,108 @@ export const FIGURES = {
       desc: 'The curve y = x squared from x = 0 to x = 2, rising from the origin. Four shaded rectangles stand on the x-axis, each 0.5 wide, between x = 0 and x = 2. The top right corner of each rectangle is on the curve and labelled y_1 to y_4: y_1 at (0.5, 0.25), y_2 at (1, 1), y_3 at (1.5, 2.25) and y_4 at (2, 4). Each rectangle reaches above the curve. The numbers 0.5, 1, 1.5 and 2 are marked on the x-axis.',
     });
   },
+
+  // ---- 4. a curve that bends both ways: one chord under it, the next over it ----
+  'trapezium-rule-both': () => {
+    const id = 'trapezium-rule-both';
+    const p = sketch(id, { xmin: -0.3, xmax: 2.3, ymin: -0.28, ymax: 1.45, rows: 3, height: 600 });
+    keyRow(p, id, 0, 'curve', 'The curve y = 1/(1 + x^2)');
+    keyRow(p, id, 1, 'line', 'The straight tops of the trapezia');
+    keyRow(p, id, 2, 'shade', 'Shaded: between top and curve');
+    for (const [k, pts] of gapPolygons(bell, 0, 2, 2).entries()) region(p, id, { name: `gap${k + 1}`, pts });
+    draw(p, id, [{ name: 'f', fn: bell, from: 0, to: 2 }]);
+    seg(p, id, { name: 'c1', x1: 0, y1: 1, x2: 1, y2: 0.5 });
+    seg(p, id, { name: 'c2', x1: 1, y1: 0.5, x2: 2, y2: 0.2 });
+    seg(p, id, { name: 'turn', x1: 0.577, y1: 0, x2: 0.577, y2: 1.2, text: 'x = 0.577', cls: 'guide' });
+    words(p, id, 0.3, 0.45, 'bends');
+    words(p, id, 0.3, 0.25, 'down');
+    words(p, id, 1.6, 0.9, 'bends up');
+    mark(p, id, { name: 'p0', x: 0, y: 1, text: '(0, 1)', above: true });
+    mark(p, id, { name: 'p1', x: 1, y: 0.5, text: '(1, 0.5)' });
+    mark(p, id, { name: 'p2', x: 2, y: 0.2, text: '(2, 0.2)' });
+    mark(p, id, { name: 'a1', x: 1, y: 0, text: '1', below: true });
+    mark(p, id, { name: 'a2', x: 2, y: 0, text: '2', below: true });
+    return finish(p, {
+      id,
+      title: 'The curve y = 1 over (1 + x squared) from 0 to 2, which bends downwards and then upwards, with two straight tops',
+      desc: 'The curve y = 1/(1 + x^2) falls from (0, 1) through (1, 0.5) to (2, 0.2). A dashed vertical line at x = 0.577 marks where it changes from bending downwards to bending upwards. Two straight lines join (0, 1) to (1, 0.5) and (1, 0.5) to (2, 0.2). The first lies under the curve and the second lies over it. The thin pieces between the lines and the curve are shaded. The numbers 1 and 2 are marked on the x-axis.',
+    });
+  },
+
+  // ---- 4. a curve below the x-axis: the trapezia hang from the axis ----
+  'trapezium-rule-below': () => {
+    const id = 'trapezium-rule-below';
+    const p = sketch(id, { xmin: -0.3, xmax: 2.5, ymin: -10.2, ymax: 1.4, rows: 4, height: 740 });
+    keyRow(p, id, 0, 'curve', 'The curve y = x^2 - 9');
+    keyRow(p, id, 1, 'line', 'The straight tops of the trapezia');
+    keyRow(p, id, 2, 'shade', 'Shaded: the two trapezia');
+    keyRow(p, id, 3, 'shade-hatch', 'Hatched: left out by the trapezia');
+    const fall = (x) => x * x - 9;
+    region(p, id, { name: 'trapezia', pts: trapeziaPolygon(fall, 0, 2, 2) });
+    for (const [k, pts] of gapPolygons(fall, 0, 2, 2).entries()) hatched(p, id, { name: `gap${k + 1}`, pts });
+    draw(p, id, [{ name: 'f', fn: fall, from: 0, to: 2 }]);
+    seg(p, id, { name: 'c1', x1: 0, y1: -9, x2: 1, y2: -8 });
+    seg(p, id, { name: 'c2', x1: 1, y1: -8, x2: 2, y2: -5 });
+    seg(p, id, { name: 'o1', x1: 1, y1: 0, x2: 1, y2: -8, cls: 'guide' });
+    seg(p, id, { name: 'o2', x1: 2, y1: 0, x2: 2, y2: -5, cls: 'guide' });
+    mark(p, id, { name: 'p0', x: 0, y: -9, text: '(0, -9)' });
+    mark(p, id, { name: 'p1', x: 1, y: -8, text: '(1, -8)' });
+    mark(p, id, { name: 'p2', x: 2, y: -5, text: '(2, -5)' });
+    return finish(p, {
+      id,
+      title: 'The curve y = x squared minus 9 from 0 to 2, below the x-axis, with two trapezia hanging from the axis',
+      desc: 'The curve y = x^2 - 9 from x = 0 to x = 2 lies below the x-axis. Its points (0, -9), (1, -8) and (2, -5) are marked. Two straight lines join them. The two trapezia between the x-axis and these lines are shaded. Each straight line lies above the curve, so a thin hatched piece between each line and the curve is left out of its trapezium.',
+    });
+  },
+
+  // ---- 5. a curve that falls: the left-hand rectangles are the tall ones ----
+  'trapezium-rule-falls': () => {
+    const id = 'trapezium-rule-falls';
+    const p = sketch(id, { xmin: -0.25, xmax: 3.45, ymin: -0.22, ymax: 1.3, rows: 3, height: 600 });
+    keyRow(p, id, 0, 'curve', 'The curve y = 1/x');
+    keyRow(p, id, 1, 'shade', 'Shaded: left-hand rectangles');
+    keyRow(p, id, 2, 'shade-hatch', 'Hatched: right-hand rectangles');
+    const stairs = (side) => {
+      const pts = [[1, 0]];
+      for (let k = 0; k < 4; k += 1) { const x = 1 + k * 0.5; const height = recip(x + side * 0.5); pts.push([x, height], [x + 0.5, height]); }
+      pts.push([3, 0]);
+      return pts;
+    };
+    region(p, id, { name: 'left', pts: stairs(0) });
+    hatched(p, id, { name: 'right', pts: stairs(1) });
+    draw(p, id, [{ name: 'f', fn: recip, from: 1, to: 3 }]);
+    for (let k = 0; k <= 4; k += 1) mark(p, id, { name: `y${k}`, x: 1 + k * 0.5, y: recip(1 + k * 0.5), text: `y_${k}` });
+    for (let k = 0; k <= 4; k += 1) mark(p, id, { name: `x${k}`, x: 1 + k * 0.5, y: 0, text: String(1 + k * 0.5), below: true });
+    return finish(p, {
+      id,
+      title: 'The curve y = 1 over x from 1 to 3 with four left-hand rectangles over it and four right-hand rectangles under it',
+      desc: 'The curve y = 1/x falls from x = 1 to x = 3. Five points are marked on it: y_0 at (1, 1), y_1 at (1.5, 0.667), y_2 at (2, 0.5), y_3 at (2.5, 0.4) and y_4 at (3, 0.333). Each strip is 0.5 wide. The shaded left-hand rectangles reach above the curve. The hatched right-hand rectangles fit under it. The numbers 1, 1.5, 2, 2.5 and 3 are marked on the x-axis.',
+    });
+  },
+
+  // ---- 6. the gaps shrink as the strips are halved ----
+  ...Object.fromEntries([[2, '0.3333'], [4, '0.0833'], [8, '0.0208']].map(([n, error]) => [`trapezium-rule-error-${n}`, () => {
+    const id = `trapezium-rule-error-${n}`;
+    const p = sketch(id, { xmin: -0.35, xmax: 2.3, ymin: -0.9, ymax: 4.7, rows: 3, height: 600 });
+    keyRow(p, id, 0, 'curve', `The curve y = x^2, ${n} strips`);
+    keyRow(p, id, 1, 'line', 'The straight tops of the trapezia');
+    keyRow(p, id, 2, 'shade', `Shaded: the error, ${error}`);
+    for (const [k, pts] of gapPolygons(sq, 0, 2, n).entries()) region(p, id, { name: `gap${k + 1}`, pts });
+    draw(p, id, [{ name: 'f', fn: sq, from: 0, to: 2 }]);
+    const h = 2 / n;
+    for (let r = 1; r <= n; r += 1) {
+      const x = r * h;
+      seg(p, id, { name: `o${r}`, x1: x, y1: 0, x2: x, y2: sq(x), cls: 'guide' });
+      seg(p, id, { name: `c${r}`, x1: x - h, y1: sq(x - h), x2: x, y2: sq(x) });
+    }
+    mark(p, id, { name: 'a1', x: 1, y: 0, text: '1', below: true });
+    mark(p, id, { name: 'a2', x: 2, y: 0, text: '2', below: true });
+    return finish(p, {
+      id,
+      title: `The curve y = x squared from 0 to 2 with ${n} strips, the gaps between the straight tops and the curve shaded`,
+      desc: `The curve y = x squared from x = 0 to x = 2, cut into ${n} equal strips, each topped by a straight line. The thin pieces between the straight lines and the curve are shaded. Together they are the error of the estimate, ${error}. The numbers 1 and 2 are marked on the x-axis.`,
+    });
+  }])),
 
   // ---- question figure: ln x with four strips marked (the numbers are asked for in the question) ----
   'trapezium-rule-q-ln': () => {

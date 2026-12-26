@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { loadMixedPage, registerMixedStructureTests, roots, PI, integral } from './support/mixed-page';
 
@@ -102,6 +104,22 @@ test('8: the segment of a sector with radius 10 and angle 1.2 radians has area 1
   expectSlip(8, '60', sector, /whole sector/);
   const inDegrees = sector - 0.5 * radius * radius * Math.sin((angle * PI) / 180); // sin of 1.2 degrees, not 1.2 radians
   expectSlip(8, '59.0', inDegrees, /calculator was in degrees/, 1);
+});
+
+test('8: the picture draws the radii, angle and chord of the question, and gives no area', async () => {
+  const { FIGURES, SECTOR } = await import('../src/book/alevel/figures/mixed-vectors-geometry.mjs');
+  const svg = (FIGURES as Record<string, () => string>)['mixed-vectors-geometry-q-sector']();
+  expect(SECTOR).toEqual({ radius: 10, angle: 1.2 });
+  // the shaded polygon is the segment: its area in pixels, turned back into square centimetres by the drawn radius OA
+  const corners = /<polygon class="shade" points="([^"]*)"/.exec(svg)![1].split(' ').map((c) => c.split(',').map(Number));
+  const twice = corners.reduce((total, [x, y], i) => { const [nx, ny] = corners[(i + 1) % corners.length]; return total + x * ny - nx * y; }, 0);
+  const [ox, oy, ax] = /<line class="line" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)"/.exec(svg)!.slice(1).map(Number);
+  const perCm = (ax - ox) / 10;
+  expect(oy).toBeGreaterThan(0);
+  expect(Math.abs(twice) / 2 / perCm ** 2).toBeCloseTo(50 * (1.2 - Math.sin(1.2)), 1);
+  for (const label of ['10 cm', '1.2 rad', 'segment']) expect(svg).toContain(`>${label}</text>`);
+  for (const words of svg.match(/>[^<>]+</g) ?? []) expect(words).not.toMatch(/13\.4|46\.6|\b60\b|area/i);
+  expect(readFileSync(join(__dirname, '..', 'src', 'pages', 'courses', 'a-level', FILE), 'utf8')).toContain('{fig:mixed-vectors-geometry-q-sector}');
 });
 
 test('9 (challenge): y = x meets the circle with centre (3, 4) and radius 5 at points 7 sqrt(2) apart', () => {

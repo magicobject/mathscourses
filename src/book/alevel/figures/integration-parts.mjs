@@ -336,6 +336,25 @@ export const FIGURES = {
     });
   },
 
+  // ---- 5. y = x sin(x) from 0 to 2 pi: the part below the axis (lesson 5) ----
+  'integration-parts-xsin-below': () => {
+    const id = 'integration-parts-xsin-below';
+    const p = sketch(id, { xmin: -0.5, xmax: 7.4, ymin: -5.6, ymax: 2.6, rows: 3, height: 640 });
+    keyRow(p, id, 0, 'curve', 'y = x sin(x)');
+    keyRow(p, id, 1, 'shade', 'from x = 0 to x = \u03c0');
+    keyRow(p, id, 2, 'hatch', 'below the axis, \u03c0 to 2\u03c0');
+    fill(p, id, { name: 'above', upper: xSin, from: 0, to: PI });
+    fill(p, id, { name: 'below', upper: () => 0, lower: xSin, from: PI, to: 2 * PI, hatch: true });
+    draw(p, id, [{ name: 'xsin', fn: xSin, from: 0, to: 2 * PI }]);
+    mark(p, id, { name: 'a', x: PI, y: 0, text: '(\u03c0, 0)' });
+    mark(p, id, { name: 'b', x: 2 * PI, y: 0, text: '(2\u03c0, 0)' });
+    return finish(p, {
+      id,
+      title: 'The curve y = x sin(x) from x = 0 to x = 2 pi, above the axis and then below it',
+      desc: 'The curve y = x sin(x) from x = 0 to x = 2\u03c0. From 0 to the marked point (\u03c0, 0) it is above the x-axis, and the region under it is shaded. From there to the marked point (2\u03c0, 0) it is below the x-axis, and the region between the curve and the axis is hatched. The hatched region is deeper than the shaded one is tall.',
+    });
+  },
+
   // ---- exam question figures: no answer given ----
   'integration-parts-q-region-a': () => {
     const id = 'integration-parts-q-region-a';
