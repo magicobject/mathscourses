@@ -170,7 +170,7 @@ The solid of revolution, its discs and the surface mesh: `src/book/further/solid
 
 ### Batch 1
 
-None yet.
+- FP-03 argand-modulus-argument: the four quarters, each with its acute angle, argument and rule (PR [#635](https://github.com/magicobject/mathscourses/pull/635))
 
 ### Batch 2
 
