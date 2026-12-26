@@ -23,7 +23,7 @@ import { expandMath } from '../scripts/book-math.mjs';
 import { readComplexAnswer } from '../public/js/book-answer-complex.mjs';
 import { assessModArg, readModArg, readModArgSettings } from '../public/js/book-answer-modarg.mjs';
 import {
-  FIGURES, circlePoint, SHIFT_TURN, INVERSE_LINE, APOLLONIUS, ARC, SQUARE, squareImageHeight, QUESTION_CIRCLE, QUESTION_PARABOLA, questionParabolaHeight,
+  FIGURES, circlePoint, SHIFT_TURN, INVERSE_LINE, APOLLONIUS, ARC, SEMICIRCLE, SMALL_ARC, SQUARE, squareImageHeight, QUESTION_CIRCLE, QUESTION_PARABOLA, questionParabolaHeight,
 } from '../src/book/further/figures/further-loci-transformations.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
@@ -581,7 +581,7 @@ test('the faded blanks hold the numbers worked out above', () => {
 });
 
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['further-loci-transformations-apollonius', 'further-loci-transformations-arc', 'further-loci-transformations-inverse-line', 'further-loci-transformations-shift-turn', 'further-loci-transformations-square', 'further-loci-transformations-which-circle', 'further-loci-transformations-which-parabola']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['further-loci-transformations-apollonius', 'further-loci-transformations-arc', 'further-loci-transformations-inverse-line', 'further-loci-transformations-semicircle', 'further-loci-transformations-shift-turn', 'further-loci-transformations-small-arc', 'further-loci-transformations-square', 'further-loci-transformations-which-circle', 'further-loci-transformations-which-parabola']);
   // shift-turn
   const shifted = imageOfCircle(affine(c(0, 2), c(1, 1)), c(...SHIFT_TURN.centre), SHIFT_TURN.radius);
   assert.ok(same(shifted.centre, c(...SHIFT_TURN.imageCentre)) && near(shifted.radius, SHIFT_TURN.imageRadius), 'the image circle');
@@ -605,6 +605,19 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   }
   assert.ok(same(c(...onArc(ARC.from)), c(...ARC.p), 1e-9) && same(c(...onArc(ARC.to)), c(...ARC.q), 1e-9), 'the arc runs from p to q');
   assert.ok(near(argument(div(sub(c(...ARC.sample), c(2)), add(c(...ARC.sample), c(2)))), PI / 4, 1e-9), 'the labelled point is on the arc');
+  // the three angle loci: every point of the solid part has the argument, no point of the dotted part has, and the marked angles are the ones in the text
+  const argumentAt = ([x, y]) => argument(div(sub(c(x, y), c(2)), add(c(x, y), c(2))));
+  for (const [name, locus, angleAtCentre] of [['semicircle', SEMICIRCLE, null], ['arc', ARC, PI / 2], ['small-arc', SMALL_ARC, PI / 2]]) {
+    const onCircle = circlePoint(locus.centre, locus.radius);
+    for (const part of [0.05, 0.3, 0.6, 0.95]) {
+      assert.ok(near(argumentAt(onCircle(locus.from + part * (locus.to - locus.from))), locus.theta, 1e-9), `${name}: a solid point has the argument`);
+      assert.ok(near(argumentAt(onCircle(locus.to + part * (2 * PI - locus.to + locus.from))), locus.theta - PI, 1e-9), `${name}: a dotted point does not`);
+    }
+    assert.ok(near(argumentAt(locus.sample), locus.theta, 1e-9) && near(Math.hypot(locus.sample[0] - locus.centre[0], locus.sample[1] - locus.centre[1]), locus.radius, 1e-9), `${name}: z is on the arc`);
+    const marks = Object.fromEntries([...FIGURES[`further-loci-transformations-${name}`]().matchAll(/angle-mark" data-name="(\w+)" data-angle="([\d.]+)"/g)].map((found) => [found[1], Number(found[2])]));
+    assert.ok(near(marks.z, locus.theta, 1e-5), `${name}: the angle marked at z`);
+    if (angleAtCentre === null) assert.equal(marks.centre, undefined); else assert.ok(near(marks.centre, angleAtCentre, 1e-5), `${name}: the angle marked at the centre`);
+  }
   // square
   for (const v of [-9, -4, 0, 5, 9]) { const y = v / 4; const w = squaring(c(SQUARE.lineX, y)); assert.ok(near(w.im, v, 1e-9) && near(w.re, squareImageHeight(v), 1e-9), `v = ${v}`); }
   assert.ok(near(squareImageHeight(0), SQUARE.vertex), 'the vertex');
