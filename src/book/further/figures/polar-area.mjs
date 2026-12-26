@@ -215,9 +215,11 @@ export const FIGURES = {
     const picture = finish(graph, {
       id: 'polar-area-common',
       title: 'The cardioid r equals 1 plus cos theta and the circle r equals 3 cos theta, with the region inside both shaded',
-      desc: 'A solid cardioid and a dashed circle through the origin on a polar grid. They cross at two points, one above and one below the x axis, at distance 3 over 2 from the origin, and solid half-lines from the origin at the angles pi over 3 and minus pi over 3 run through them. The region inside both curves is shaded in two styles, explained by a key under the picture. Plain shading, between the two half-lines: bounded by the cardioid. Striped shading, outside the half-lines, towards the y axis: bounded by the circle. The area of the shaded region is 5 pi over 4.',
+      desc: 'A solid cardioid and a dashed circle through the origin. They cross at two points, one above and one below the x axis, at distance 3 over 2 from the origin, and solid half-lines from the origin at the angles pi over 3 and minus pi over 3 run through them. The region inside both curves is shaded in two styles, explained by a key under the picture. Plain shading, between the two half-lines: bounded by the cardioid. Striped shading, outside the half-lines, towards the y axis: bounded by the circle. The area of the shaded region is 5 pi over 4.',
     });
-    return withKey(picture, [['class="shade" style="stroke:var(--ink);stroke-width:1.5"', 'bounded by the cardioid'], ['fill="url(#polar-area-common-hatch)" style="stroke:var(--ink);stroke-width:1.5"', 'bounded by the circle']]);
+    // level stripes, closer together: they cross both slivers, where sloping stripes would run along the upper one
+    const levelStripes = picture.replace('width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12"', 'width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><rect width="7" height="7"').replace('x2="0" y2="12"', 'x2="0" y2="7"');
+    return withKey(levelStripes, [['class="shade" style="stroke:var(--ink);stroke-width:1.5"', 'bounded by the cardioid'], ['fill="url(#polar-area-common-hatch)" style="stroke:var(--ink);stroke-width:1.5"', 'bounded by the circle']]);
   },
 
   // ---- beside a question (lesson 4): inside the circle r = 3 cos(theta) and outside the cardioid r = 1 + cos(theta) ----

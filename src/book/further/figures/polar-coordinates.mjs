@@ -134,6 +134,9 @@ function rightAngle(graph, corner, first, second, size) {
 
 // ---- lesson 3: the family r = a + 2 cos(theta) ----
 
+/** A scale rounded down to 2 decimal places, so that it is written and read back as the same number. */
+const fmtUnit = (unit) => Math.floor(unit * 100) / 100;
+
 /** The four members of the family r = a + b cos(theta) with b = 2, in the order a grows, with the case each one is. */
 export const FAMILY = Object.freeze([
   { a: 1, b: 2, name: 'loop', column: 0, row: 0 },
@@ -142,46 +145,54 @@ export const FAMILY = Object.freeze([
   { a: 5, b: 2, name: 'no dent', column: 1, row: 1 },
 ]);
 
-/** The layout in SVG units. One scale for all four curves; each column and row is as wide and tall as its larger curve needs. */
-const GRID = Object.freeze({ unit: 31, heading: 96, columns: [[-1.3, 5.8], [-3.2, 7.2]], halfHeights: [2.8, 5.6] });
+/**
+ * The layout in SVG units: four equal cells, two across. Each curve has its own scale (the same on both its axes), the largest that fits it in
+ * its cell, so that the loop's corner and the dimple can be seen on a phone.
+ */
+const GRID = Object.freeze({ cellWidth: 270, heading: 96, drawingHeight: 300, padding: 20 });
 
 /** The angles drawn: all of them, or, when a < b, only those where r is not negative. */
 export const familyRange = ({ a, b }) => (a >= b ? [-Math.PI, Math.PI] : [-Math.acos(-a / b), Math.acos(-a / b)]);
 
 /** One panel: the initial line, the pole, the curve, and (where there is no pole on the curve) the upright line touching its far left. */
 function familyPanel({ a, b, name, column, row }) {
-  const { unit } = GRID;
-  const [xMin, xMax] = GRID.columns[column];
-  const left = column * (GRID.columns[0][1] - GRID.columns[0][0]) * unit;
-  const top = GRID.halfHeights.slice(0, row).reduce((sum, half) => sum + GRID.heading + 2 * half * unit, 0);
-  const pole = [left - xMin * unit, top + GRID.heading + GRID.halfHeights[row] * unit];
-  const pixel = ([x, y]) => [pole[0] + x * unit, pole[1] - y * unit];
-  const middle = left + ((xMax - xMin) * unit) / 2;
+  const { cellWidth, heading, drawingHeight, padding } = GRID;
   const radius = (theta) => a + b * Math.cos(theta);
   const [from, to] = familyRange({ a, b });
-  const path = Array.from({ length: CURVE_SAMPLES + 1 }, (_, sample) => {
+  const points = Array.from({ length: CURVE_SAMPLES + 1 }, (_, sample) => {
     const theta = from + ((to - from) * sample) / CURVE_SAMPLES;
-    return `${sample ? 'L' : 'M'}${pixel(cartesian(radius(theta), theta)).map(fmt).join(' ')}`;
-  }).join(' ');
+    return cartesian(radius(theta), theta);
+  });
+  const xMin = Math.min(0, ...points.map(([x]) => x));
+  const xMax = Math.max(...points.map(([x]) => x));
+  const halfHeight = Math.max(...points.map(([, y]) => Math.abs(y)));
+  const unit = fmtUnit(Math.min((cellWidth - padding) / (xMax - xMin), (drawingHeight - padding) / (2 * halfHeight)));
+  const left = column * cellWidth;
+  const top = row * (heading + drawingHeight);
+  const middle = left + cellWidth / 2;
+  const pole = [middle - ((xMin + xMax) / 2) * unit, top + heading + drawingHeight / 2];
+  const pixel = ([x, y]) => [pole[0] + x * unit, pole[1] - y * unit];
+  const path = points.map((point, index) => `${index ? 'L' : 'M'}${pixel(point).map(fmt).join(' ')}`).join(' ');
   let out = `<g class="family-panel" data-a="${a}" data-b="${b}" data-pole="${pole.map(fmt)}" data-unit="${unit}">`;
   out += textAt([middle, top + 34], `r = ${a} + ${b}cos ${THETA}`);
   out += textAt([middle, top + 80], name, { cls: 'alt' });
-  out += `<line class="axis" x1="${fmt(pole[0])}" y1="${fmt(pole[1])}" x2="${fmt(pole[0] + (a + b + 0.15) * unit)}" y2="${fmt(pole[1])}"/>`;
+  out += `<line class="axis" x1="${fmt(pole[0])}" y1="${fmt(pole[1])}" x2="${fmt(pole[0] + xMax * unit)}" y2="${fmt(pole[1])}"/>`;
   out += `<path class="curve" d="${path}"/>`;
   if (a > b) {
     // the least x on the curve, found from the samples: the dented curve touches the upright line twice, the other only once
     const thetas = Array.from({ length: CURVE_SAMPLES + 1 }, (_, sample) => (Math.PI * sample) / CURVE_SAMPLES);
     const farLeft = Math.min(...thetas.map((theta) => radius(theta) * Math.cos(theta)));
     const [x, y] = pixel([farLeft, 0]);
-    out += `<line class="guide touching" style="stroke:var(--ink)" x1="${fmt(x)}" y1="${fmt(y - 2.4 * unit)}" x2="${fmt(x)}" y2="${fmt(y + 2.4 * unit)}"/>`;
+    out += `<line class="guide touching" style="stroke:var(--ink)" x1="${fmt(x)}" y1="${fmt(y - 0.42 * drawingHeight)}" x2="${fmt(x)}" y2="${fmt(y + 0.42 * drawingHeight)}"/>`;
   }
-  out += `<circle class="pt" cx="${fmt(pole[0])}" cy="${fmt(pole[1])}" r="5"/>`;
+  // small and open, so that it does not hide the corner of the loop or the cusp
+  out += `<circle class="pt-open" cx="${fmt(pole[0])}" cy="${fmt(pole[1])}" r="3.5"/>`;
   return `${out}</g>`;
 }
 
 function family({ id, title, desc }) {
-  const width = GRID.columns.reduce((sum, [from, to]) => sum + (to - from) * GRID.unit, 0);
-  const height = GRID.halfHeights.reduce((sum, half) => sum + GRID.heading + 2 * half * GRID.unit, 0);
+  const width = 2 * GRID.cellWidth;
+  const height = 2 * (GRID.heading + GRID.drawingHeight);
   return `<svg class="graph-svg polar-family" viewBox="0 0 ${fmt(width)} ${fmt(height)}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><desc id="${id}-d">${desc}</desc>${FAMILY.map(familyPanel).join('')}</svg>`;
 }
 
@@ -375,8 +386,8 @@ export const FIGURES = {
   // ---- lesson 3: the family r = a + 2 cos(theta) as a grows ----
   'polar-coordinates-family': () => family({
     id: 'polar-coordinates-family',
-    title: 'Four curves r = a + 2 cos theta, for a = 1, 2, 3 and 5, drawn to the same scale',
-    desc: 'Four panels to the same scale, each with the initial line, a dot at the pole and one curve. First, r = 1 + 2 cos theta, a single loop that starts and ends at the pole, drawn only where r is not negative. Second, r = 2 + 2 cos theta, a cardioid with a cusp at the pole. Third, r = 3 + 2 cos theta, with a dimple: an upright dashed line touches its far left at two places and the curve dents in between them. Fourth, r = 5 + 2 cos theta, with no dent: the upright line touches its far left at one place only.',
+    title: 'Four curves r = a + 2 cos theta, for a = 1, 2, 3 and 5, each drawn to its own scale',
+    desc: 'Four panels, each drawn to its own scale, with the initial line, a small open dot at the pole and one curve. First, r = 1 + 2 cos theta, a single loop that starts and ends at the pole, drawn only where r is not negative. Second, r = 2 + 2 cos theta, a cardioid with a cusp at the pole. Third, r = 3 + 2 cos theta, with a dimple: an upright dashed line touches its far left at two places and the curve dents in between them. Fourth, r = 5 + 2 cos theta, with no dent: the upright line touches its far left at one place only.',
   }),
 
   // ---- lesson 3: the cardioid r = 1 + cos(theta) ----

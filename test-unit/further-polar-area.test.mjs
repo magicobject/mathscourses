@@ -887,5 +887,6 @@ test('the common-region figure shades its two kinds of boundary differently and 
   assert.equal((svg.match(/<polygon class="shade" /g) ?? []).length, 1, 'one plain piece, bounded by the cardioid');
   assert.equal((svg.match(/<polygon class="shade-hatch" /g) ?? []).length, 2, 'two striped pieces, bounded by the circle');
   assert.equal((svg.match(/<g class="shade-key">/g) ?? []).length, 2);
+  assert.match(svg, /patternTransform="rotate\(90\)"/, 'level stripes, which cross both slivers');
   for (const words of ['bounded by the cardioid', 'bounded by the circle', '\u03b8 = \u03c0/3', '\u03b8 = \u2212\u03c0/3']) assert.ok(svg.includes(`>${words}</text>`), words);
 });

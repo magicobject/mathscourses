@@ -836,7 +836,7 @@ test('every figure keeps one scale on both axes, has a ring for each radius, and
     const svg = FIGURES[id]();
     // the four-quarter picture is two panels wide, narrower than a single grid so its labels stay large on a phone
     // the triangle, line and diameter pictures are narrower too; the four-panel family picture sizes itself from its curves
-    const widths = { quarters: 600, triangle: 520, line: 520, diameter: 520, family: 542.5 };
+    const widths = { quarters: 600, triangle: 520, line: 520, diameter: 520, family: 540 };
     assert.match(svg, new RegExp(`viewBox="0 0 ${widths[id.replace('polar-coordinates-', '')] ?? 720} [\\d.]+"`), id);
     assert.match(svg, /<title[^>]*>[^<]{10,}<\/title>/);
     assert.match(svg, /<desc[^>]*>[^<]{80,}<\/desc>/);
@@ -925,7 +925,7 @@ test('the diameter figure has P on the circle r = 6 cos(theta), with a right ang
 
 test('each curve of the family figure is its own equation, never with a negative r, and is the case it is named', () => {
   const svg = FIGURES['polar-coordinates-family']();
-  const panels = [...svg.matchAll(/<g class="family-panel" data-a="(\d+)" data-b="(\d+)" data-pole="([\d.]+),([\d.]+)" data-unit="(\d+)">([\s\S]*?)<\/g>/g)];
+  const panels = [...svg.matchAll(/<g class="family-panel" data-a="(\d+)" data-b="(\d+)" data-pole="([\d.]+),([\d.]+)" data-unit="([\d.]+)">([\s\S]*?)<\/g>/g)];
   assert.equal(panels.length, 4);
   assert.deepEqual(panels.map((found) => Number(found[1])), [1, 2, 3, 5]);
   for (const [index, found] of panels.entries()) {
