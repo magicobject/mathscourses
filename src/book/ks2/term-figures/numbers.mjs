@@ -240,7 +240,7 @@ export const NUMBER_FIGURES = {
   ),
 
   'times-table': fig(
-    'A list of the first six lines of a times table, each with its answer in a different colour.',
+    'A list of the first six lines of one times table, each with its answer in a different colour.',
     text(160, 28, 'The 5 times table', { size: 18 }),
     [1, 2, 3, 4, 5, 6].map((n, i) => rect(70, 38 + i * 23, 180, 23, { fill: i % 2 ? WHITE : T_BLUE, width: 1.5, stroke: GREY })
       + text(160, 56 + i * 23, `${n} &#215; 5 = <tspan fill="${ORANGE}">${n * 5}</tspan>`, { size: 17 })).join(''),

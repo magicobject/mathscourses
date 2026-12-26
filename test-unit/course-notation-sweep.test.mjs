@@ -4,7 +4,7 @@
 // docs/course-lessons.md section 3.
 //
 // This reads the BUILT pages, so it sees every generated page and glossary entry. Known faults are pinned in
-// KNOWN_FRACTION_TOP_BOTTOM below by page and count. The list only shrinks: a new fault fails, and fixing a page
+// the two lists below by page and count. The list only shrinks: a new fault fails, and fixing a page
 // fails until its entry is removed. Never add a page to make a build pass: fix the page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -48,16 +48,10 @@ export function countsByPage(pattern) {
 }
 
 /** Pages that still call a fraction's parts top and bottom, with how many times. Shrink this list, never grow it. */
-export const KNOWN_FRACTION_TOP_BOTTOM = {
-  'a-level/graph-transformations.html': 1,
-  'further-mechanics/suspended-bodies.html': 1,
+export const KNOWN_FRACTION_TOP_BOTTOM = {};
 
-};
-
-/** Pages that still write a plain x for a times sign. Their sentences are narrated, so each fix waits for a re-recording. */
-export const KNOWN_LETTER_X_AS_TIMES = {
-  'ks2/glossary.html': 20,
-};
+/** Pages that still write a plain x for a times sign. A narrated sentence also needs re-recording. */
+export const KNOWN_LETTER_X_AS_TIMES = {};
 
 test('the patterns catch what they should and nothing else', () => {
   assert.equal([...'the top number of a fraction'.matchAll(FRACTION_TOP_BOTTOM)].length, 1);

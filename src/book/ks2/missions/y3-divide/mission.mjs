@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn to share things out and make equal groups",
   needs: ["y3-mult-2-by-1"],
   words: ["divide", "inverse", "times-table"],
-  flip: "Start with the answer and find what was divided: if ? divided by 3 = 8, then 3 x 8 gives the start.",
+  flip: "Start with the answer and find what was divided: if ? divided by 3 = 8, then 3 × 8 gives the start.",
 };

@@ -8,9 +8,8 @@ This is the only list of what is left. The sections below it are kept for their 
 
 ### Next, in the order I would do it
 1. **Small content fixes left over** (the rest were done or found already fixed, 25 Dec): the A-level `area-between-curves` strip hatch at 375px (not reproduced in Chromium; Firefox and Safari not tried); two sine and cosine figures said to be in old proportions (not identified: the labelled triangles measured match their numbers, the bearing drawings were not measured); and the course map and banned-word items under "Small content fixes" below, which were not rechecked.
-2. **Notation sweep leftovers:** the pages still pinned in `test-unit/course-notation-sweep.test.mjs` (a plain x for times, "top" and "bottom" of a fraction). Delete each pin as it is fixed.
-3. **Tests and tooling:** the personal-details timing test (`test-unit/personal-details.test.mjs`, "became") is unchanged and has failed on its own before; browser tests time out on a busy laptop; many old worktrees sit beside the repo (85 entries in `git worktree list`, some in use).
-4. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
+2. **Tests and tooling:** the personal-details timing test (`test-unit/personal-details.test.mjs`, "became") is unchanged and has failed on its own before; browser tests time out on a busy laptop; many old worktrees sit beside the repo (85 entries in `git worktree list`, some in use).
+3. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
 
 ### Waiting on the owner
 - **KS1 review.** All 66 missions are built. The course stays "Work in progress", `noindex` and unlinked from the home page until the owner has reviewed it; then the links stage.
@@ -20,6 +19,7 @@ This is the only list of what is left. The sections below it are kept for their 
 - **Priority calls before new work:** International GCSE, AQA Level 2 Further Maths and OCR Additional Maths ([plan](igcse-further-gcse-plan.md)); "Where you will see this" ([plan](maths-everywhere-plan.md)); the "My notes" page and the rest of [Explain it](explain-it-plan.md); more for parents; reward and enjoyment; a logic course; a Discrete Maths book (low).
 
 ### Checked and finished (no further work)
+- **Notation sweep leftovers** (26 Dec): the pinned "top" and "bottom" wordings and plain x times signs are fixed.
 - **Maths checks owed**, and the answer keys, which now show the whole question (25 Dec).
 - **Stretch questions** ("Push it!"): built for KS2, KS3, GCSE, A-level, Further Pure, Statistics, Mechanics and Big Ideas. Not built: KS1, and the KS3 scatter graphs idea, which needs an optional section.
 - **"Explain the idea"** box: GCSE, A-level, Further Pure, KS2, KS3, Statistics and Mechanics. The Beyond A-level and KS1 pages do not have it.
