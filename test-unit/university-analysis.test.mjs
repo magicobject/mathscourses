@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
+import { FIGURES } from '../src/book/university/figures/analysis.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const page = PAGE_SOURCES['analysis.html'];
@@ -86,4 +87,16 @@ test('the sums at the end: the squares, and the harmonic series with every 9 cro
   }
   assert.ok(ceiling < 80);
   assert.ok(Math.abs(8 / (1 - 9 / 10) - 80) < 1e-9, 'the ceiling for every number of digits together');
+});
+
+test('the game in the pictures: N is the first place after which every term is inside the gap', () => {
+  const term = (n) => 1 + ((-1) ** n) / n;
+  const isInside = (n, gap) => Math.abs(term(n) - 1) < gap;
+  for (const [picture, gap, N] of [['analysis-wide-gap', 0.7, 1], ['analysis-narrow-gap', 0.3, 3]]) {
+    assert.ok(!isInside(N, gap), `term ${N} is outside the gap ${gap}`);
+    for (let n = N + 1; n < 5000; n += 1) assert.ok(isInside(n, gap), `term ${n}`);
+    const drawn = FIGURES[picture]();
+    assert.ok(drawn.includes(`>N = ${N}<`) && drawn.includes(`{m:epsilon=${gap}}`), picture);
+    assert.equal(drawn.match(/class="pt-open"/g).length, N, `${picture}: hollow dots up to N`);
+  }
 });
