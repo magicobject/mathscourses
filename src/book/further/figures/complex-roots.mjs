@@ -3,6 +3,7 @@
 // The titles and descriptions of the figures that go with a question do not give the answer, but they do say where every
 // marked point is, so a reader who cannot see the picture has what the question needs.
 import { argand } from '../figure-lib.mjs';
+import { plane, label } from '../../alevel/figure-lib.mjs';
 
 /** The description every question figure starts with: the ranges, so a screen reader knows the size of the picture and not the answer. */
 const axesDescription = (re, im) => `Axes marked Re and Im, with the same scale on both. The real axis runs from ${re[0]} to ${re[1]} and the imaginary axis from ${im[0]} to ${im[1]}, with one unit between ticks.`;
@@ -33,6 +34,40 @@ function withRightAngle(diagram, svg, { corner, first, second }) {
 const TURN_AXES = { re: [-2.6, 5.4], im: [-1, 3] };
 const turnAxesDescription = axesDescription(TURN_AXES.re, TURN_AXES.im);
 
+const TURN = 2 * Math.PI;
+/** The n roots of z^n = radius^n, as [re, im], anticlockwise from the positive real axis. */
+const rootsOnCircle = (n, radius = 1) => Array.from({ length: n }, (_, k) => [radius * Math.cos((TURN * k) / n), radius * Math.sin((TURN * k) / n)]);
+/** Lesson 2: the fifth roots of unity, and the corners of the path they make when they are drawn tip to tail (the first is the origin, and so is the last). */
+export const FIFTH_ROOTS = Object.freeze(rootsOnCircle(5));
+export const tipToTail = (steps) => steps.reduce((corners, step) => [...corners, plus(corners.at(-1), step)], [[0, 0]]);
+/** Lesson 3: the solutions of (z - 2)^3 = 1 are the cube roots of unity moved by 2. */
+export const MOVED_TRIANGLE = Object.freeze({ centre: [2, 0], start: rootsOnCircle(3) });
+export const movedCorners = () => MOVED_TRIANGLE.start.map((corner) => plus(MOVED_TRIANGLE.centre, corner));
+/** Lesson 3: the square with opposite corners 1 and 5 + 4i. */
+export const SQUARE_CORNERS = Object.freeze({ first: [1, 0], opposite: [5, 4] });
+export function squareFromCorners({ first, opposite }) {
+  const centre = plus(first, opposite).map((value) => value / 2);
+  const toCorner = minus(opposite, centre);
+  const quarterTurns = [times([0, 1], toCorner), times([0, -1], toCorner)];
+  return { centre, toCorner, quarterTurns, others: quarterTurns.map((arrow) => plus(centre, arrow)) };
+}
+/** Lesson 3: the polygon the triangle picture is drawn for. */
+export const TRIANGLE_POLYGON = Object.freeze({ n: 6, radius: 2 });
+
+/** Lines and words for a finished Argand diagram, in the numbers of the plane. */
+const segment = (diagram, [a, b], [c, d], cls) => `<line class="${cls}" data-ends="${[a, b, c, d].map((value) => +value.toFixed(6)).join(',')}" x1="${diagram.X(a).toFixed(2)}" y1="${diagram.Y(b).toFixed(2)}" x2="${diagram.X(c).toFixed(2)}" y2="${diagram.Y(d).toFixed(2)}"/>`;
+const closedShape = (diagram, corners, cls) => corners.map((corner, index) => segment(diagram, corner, corners[(index + 1) % corners.length], cls)).join('');
+const words = (diagram, [re, im], text, { dx = 0, dy = 8, anchor = 'middle' } = {}) => `<text class="svg-t" x="${(diagram.X(re) + dx).toFixed(2)}" y="${(diagram.Y(im) + dy).toFixed(2)}" text-anchor="${anchor}">${label(text)}</text>`;
+/** The arc of an angle at the point "corner", from the angle "from" to the angle "to" (radians, anticlockwise). */
+const angleArc = (diagram, corner, radius, from, to) => {
+  const at = (angle) => `${diagram.X(corner[0] + radius * Math.cos(angle)).toFixed(2)} ${diagram.Y(corner[1] + radius * Math.sin(angle)).toFixed(2)}`;
+  const points = Array.from({ length: 25 }, (_, index) => at(from + ((to - from) * index) / 24));
+  return `<path class="line angle-mark" data-angle="${(to - from).toFixed(6)}" fill="none" d="M${points.join(' L')}"/>`;
+};
+/** Put drawing behind the points and arrows of a finished Argand diagram, so a dot always sits on top of a line. */
+const behind = (svg, markup) => svg.replace(/<g class="argand-/, (first) => `${markup}${first}`);
+const inFront = (svg, markup) => svg.replace(/<\/svg>$/, `${markup}</svg>`);
+
 export const FIGURES = {
   // ---- lesson 1: the three cube roots of 8 (the worked example gives the numbers, so the description does too) ----
   'complex-roots-cube-roots': () => {
@@ -46,6 +81,115 @@ export const FIGURES = {
       title: 'The three cube roots of 8 drawn as arrows from the origin to points on a circle of radius 2',
       desc: 'Axes marked Re and Im with the same scale on both, and a circle of radius 2 centred on the origin. Three arrows start at the origin. The arrow z0 goes along the positive real axis to the point 2. The arrow z1 goes to the point minus 1 plus root 3 i, one third of a turn anticlockwise from z0. The arrow z2 goes to the point minus 1 minus root 3 i, another third of a turn on. The three points are the corners of an equilateral triangle.',
     });
+  },
+
+  // ---- lesson 2: the fifth roots of unity, in conjugate pairs, and their sum ----
+  'complex-roots-fifth-roots': () => {
+    const diagram = argand({ re: [-1.35, 1.45], im: [-1.25, 1.25], step: 5 });
+    diagram.circle([0, 0], 1);
+    const names = [
+      { label: '1', dx: 16, dy: -14 }, { label: '\u03c9', dx: 12, dy: -14 }, { label: '\u03c9^2', dx: -16, dy: -6, anchor: 'end' },
+      { label: '\u03c9^3', dx: -16, dy: 26, anchor: 'end' }, { label: '\u03c9^4', dx: 14, dy: 34 },
+    ];
+    FIFTH_ROOTS.forEach((root, k) => diagram.point(...root, names[k]));
+    const svg = diagram.svg({
+      id: 'complex-roots-fifth-roots',
+      title: 'The five fifth roots of unity, equally spaced round the unit circle',
+      desc: 'Axes marked Re and Im with the same scale on both, and a circle of radius 1 centred on the origin. Five dots on the circle are labelled, going anticlockwise, 1, omega, omega squared, omega cubed and omega to the power 4. The dot 1 is on the positive real axis. A dashed vertical line joins omega to omega to the power 4 straight below it, and another joins omega squared to omega cubed. Two thin lines go from the origin to 1 and to omega, and the angle between them is marked 2 pi over 5.',
+    });
+    const [one, omega, omega2, omega3, omega4] = FIFTH_ROOTS;
+    const middle = Math.PI / 7;
+    return inFront(behind(svg, segment(diagram, omega, omega4, 'curve-b') + segment(diagram, omega2, omega3, 'curve-b')
+      + segment(diagram, [0, 0], one, 'line') + segment(diagram, [0, 0], omega, 'line') + angleArc(diagram, [0, 0], 0.36, 0, TURN / 5)),
+    words(diagram, [0.36 * Math.cos(middle), 0.36 * Math.sin(middle)], '2\u03c0/5', { dx: 14, dy: 0, anchor: 'start' }));
+  },
+  'complex-roots-sum-zero': () => {
+    const diagram = argand({ re: [-0.9, 1.9], im: [-0.45, 1.9], step: 5, width: 560 });
+    const corners = tipToTail(FIFTH_ROOTS);
+    FIFTH_ROOTS.forEach((root, k) => diagram.vector(...root, { from: corners[k] }));
+    const svg = diagram.svg({
+      id: 'complex-roots-sum-zero',
+      title: 'The five fifth roots of unity as arrows drawn tip to tail, making a closed pentagon',
+      desc: 'Axes marked Re and Im with the same scale on both. Five arrows of length 1 are drawn tip to tail. The first starts at the origin, goes along the positive real axis and is labelled 1. Each of the next four starts at the tip of the one before and points a fifth of a turn further round anticlockwise. They are labelled omega, omega squared, omega cubed and omega to the power 4. The last arrow ends at the origin, where the first one started, so the five arrows are the sides of a regular pentagon.',
+    });
+    const names = [['1', { dx: 0, dy: 40 }], ['\u03c9', { dx: 18, dy: 12, anchor: 'start' }], ['\u03c9^2', { dx: 14, dy: -14, anchor: 'start' }], ['\u03c9^3', { dx: -50, dy: 4, anchor: 'end' }], ['\u03c9^4', { dx: -18, dy: 14, anchor: 'end' }]];
+    return inFront(svg, names.map(([name, place], k) => words(diagram, plus(corners[k], FIFTH_ROOTS[k].map((value) => value / 2)), name, place)).join(''));
+  },
+
+  // ---- lesson 3: one of the n triangles of a regular polygon, in letters (drawn for n = 6) ----
+  'complex-roots-triangle': () => {
+    const { n, radius } = TRIANGLE_POLYGON;
+    const [halfWidth, bottom, top] = [2.12, -1.85, 2.4];
+    const width = 540;
+    const pixelsPerUnit = width / (2 * halfWidth);
+    const height = Math.round((top - bottom) * pixelsPerUnit);
+    const graph = plane({ xmin: -halfWidth, xmax: halfWidth, ymin: bottom, ymax: top, width, height, left: 0, right: 0, top: 0, bottom: 0, axes: false, grid: false, ticks: false });
+    const corners = rootsOnCircle(n, radius);
+    const [right, left] = [corners[1], corners[2]]; // the triangle whose side is at the top, so its dashed line goes straight up
+    const middle = plus(right, left).map((value) => value / 2);
+    const pixels = (points) => points.map(([x, y]) => `${graph.X(x).toFixed(2)},${graph.Y(y).toFixed(2)}`).join(' ');
+    graph.raw(`<polygon class="shade" data-triangle="${[[0, 0], right, left].flat().map((value) => +value.toFixed(6)).join(',')}" points="${pixels([[0, 0], right, left])}"/>`);
+    corners.forEach((corner, k) => graph.line(...corner, ...corners[(k + 1) % n], { cls: 'curve', clip: false }));
+    corners.forEach((corner) => graph.line(0, 0, ...corner, { cls: corner === right || corner === left ? 'line' : 'guide-dot', clip: false }));
+    graph.line(0, 0, ...middle, { cls: 'curve-b', clip: false });
+    const mark = 0.14;
+    graph.raw(`<polyline class="line" fill="none" points="${pixels([[middle[0] - mark, middle[1]], [middle[0] - mark, middle[1] - mark], [middle[0], middle[1] - mark]])}"/>`);
+    graph.raw(angleArc(graph, [0, 0], 0.85, Math.PI / 2 - Math.PI / n, Math.PI / 2) + angleArc(graph, [0, 0], 0.78, Math.PI / 2, Math.PI / 2 + Math.PI / n) + angleArc(graph, [0, 0], 0.6, 0, TURN / n));
+    graph.text(0.27, 1.03, '\u03c0/n', {});
+    graph.text(-0.27, 1.03, '\u03c0/n', {});
+    graph.text(0.68 * Math.cos(Math.PI / n), 0.68 * Math.sin(Math.PI / n), '2\u03c0/n', { anchor: 'start', dx: 12, dy: 8 });
+    graph.text(0.72 * right[0], 0.72 * right[1], 'r', { anchor: 'start', dx: 20, dy: 14 });
+    graph.text(0.72 * left[0], 0.72 * left[1], 'r', { anchor: 'end', dx: -20, dy: 14 });
+    // half of the side, measured above it
+    const y = graph.Y(middle[1]) - 22;
+    const [from, to] = [graph.X(middle[0]), graph.X(right[0])];
+    graph.raw(`<line class="line" data-half-side="${(right[0] - middle[0]).toFixed(6)}" x1="${(from + 12).toFixed(2)}" y1="${y.toFixed(2)}" x2="${(to - 12).toFixed(2)}" y2="${y.toFixed(2)}"/>`
+      + [[from, 1], [to, -1]].map(([x, way]) => `<polygon class="arrowhead" points="${x.toFixed(2)},${y.toFixed(2)} ${(x + 14 * way).toFixed(2)},${(y - 6).toFixed(2)} ${(x + 14 * way).toFixed(2)},${(y + 6).toFixed(2)}"/>`).join(''));
+    graph.note((from + to) / 2, y - 20, 'r sin(\u03c0/n)', { anchor: 'middle' });
+    graph.raw(`<circle class="pt" cx="${graph.X(0).toFixed(2)}" cy="${graph.Y(0).toFixed(2)}" r="6"/>`);
+    return graph.svg({
+      id: 'complex-roots-triangle',
+      title: 'A regular polygon cut into triangles with their tips at the centre, with one triangle shaded and cut in half',
+      desc: 'A regular hexagon stands for a polygon with n sides. Lines from the centre to the corners cut it into equal triangles. The angle of one of them at the centre is marked 2 pi over n. The triangle at the top is shaded, and its two sides from the centre are labelled r. A dashed line goes from the centre to the middle of its outer side and meets that side at a right angle. It cuts the angle at the centre into two angles marked pi over n. Half of the outer side is measured and labelled r sin(pi/n).',
+    });
+  },
+
+  // ---- lesson 3: the cube roots of unity moved 2 to the right (the worked example gives the numbers) ----
+  'complex-roots-moved-centre': () => {
+    const diagram = argand({ re: [-1.4, 3.7], im: [-1.3, 1.5], step: 5 });
+    const moved = movedCorners();
+    diagram.vector(...MOVED_TRIANGLE.centre, { from: MOVED_TRIANGLE.start[1], label: '+ 2', side: -1, offset: 20 });
+    diagram.point(0, 0);
+    diagram.point(...MOVED_TRIANGLE.centre, { label: '2', dx: -14, dy: -14, anchor: 'middle' });
+    diagram.point(1, 0, { label: '1', dx: 8, dy: -14 });
+    diagram.point(3, 0, { label: '3', dx: 8, dy: -14 });
+    const svg = diagram.svg({
+      id: 'complex-roots-moved-centre',
+      title: 'Two equilateral triangles of the same size: a dashed one with its centre at the origin, and a solid one with its centre at 2',
+      desc: 'Axes marked Re and Im with the same scale on both. The dashed triangle has its centre at the origin, 0, and one corner at 1 on the real axis. Its other corners are to the left, one above the axis and one below. The solid triangle is the same size and the same way up. Its centre is at 2 and one corner is at 3. A horizontal arrow labelled plus 2 goes from the upper left corner of the dashed triangle to the upper left corner of the solid one.',
+    });
+    return behind(svg, closedShape(diagram, MOVED_TRIANGLE.start, 'curve-b') + closedShape(diagram, moved, 'curve'));
+  },
+
+  // ---- lesson 3: a square from two opposite corners (the worked example gives the numbers) ----
+  'complex-roots-square': () => {
+    const { first, opposite } = SQUARE_CORNERS;
+    const { centre, toCorner, quarterTurns, others } = squareFromCorners(SQUARE_CORNERS);
+    const diagram = argand({ re: [-0.7, 6.1], im: [-0.9, 5], step: 10 });
+    diagram.vector(...toCorner, { from: centre });
+    for (const arrow of quarterTurns) diagram.vector(...arrow, { from: centre });
+    diagram.point(...first, { label: '1', dx: 0, dy: 40, anchor: 'middle' });
+    diagram.point(...others[1], { label: '5', dx: 0, dy: 40, anchor: 'middle' });
+    diagram.point(...opposite, { label: '5 + 4i', dx: 0, dy: -18, anchor: 'middle' });
+    diagram.point(...others[0], { label: '1 + 4i', dx: 0, dy: -18, anchor: 'middle' });
+    diagram.point(...centre, { label: '3 + 2i', dx: -4, dy: 40, anchor: 'end' });
+    const svg = diagram.svg({
+      id: 'complex-roots-square',
+      title: 'A square with opposite corners 1 and 5 + 4i, and three arrows from its centre to its corners',
+      desc: 'Axes marked Re and Im with the same scale on both. A square has corners at 1 and 5 on the real axis, and at 5 + 4i and 1 + 4i above them. Its centre is marked at 3 + 2i. An arrow labelled 2 + 2i goes from the centre to the corner 5 + 4i. Two more arrows of the same length go from the centre to 1 + 4i and to 5. Square marks at the centre show that each of them is at a right angle to the first arrow.',
+    });
+    const drawn = inFront(behind(svg, closedShape(diagram, [first, others[1], opposite, others[0]], 'line')), words(diagram, plus(centre, [1.2, 1.2]), '2 + 2i', { dx: -22, dy: -4, anchor: 'end' }));
+    return quarterTurns.reduce((picture, arrow) => withRightAngle(diagram, picture, { corner: centre, first: toCorner, second: arrow }), drawn);
   },
 
   // ---- lesson 3: the six sixth roots of 64 are the corners of a regular hexagon (the worked example gives the numbers) ----
