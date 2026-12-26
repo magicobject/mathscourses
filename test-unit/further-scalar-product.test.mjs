@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
-import { FIGURES } from '../src/book/further/figures/scalar-product.mjs';
+import { FIGURES, CROSSING_LINES, crossingPoint } from '../src/book/further/figures/scalar-product.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'scalar-product.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -814,7 +814,7 @@ test('the wording: a zero scalar product says why the angle is a right angle, th
 
 test('the figures are drawn from their vectors and points, and each is used once on the page', () => {
   const ids = Object.keys(FIGURES);
-  assert.deepEqual(ids, ['scalar-product-acute', 'scalar-product-right', 'scalar-product-obtuse', 'scalar-product-triangle']);
+  assert.deepEqual(ids, ['scalar-product-acute', 'scalar-product-right', 'scalar-product-obtuse', 'scalar-product-two-lines', 'scalar-product-triangle']);
   for (const id of ids) {
     assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, id);
     assert.match(FIGURES[id](), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/);
@@ -833,6 +833,17 @@ test('the figures are drawn from their vectors and points, and each is used once
   }
   const right = arrows(FIGURES['scalar-product-right']());
   assert.deepEqual([right.a, right.b], [[2, 0], [0, 5]]);
+  // the two crossing lines of the worked example: the arrows run along them, and the two marked angles are recomputed
+  assert.match(SOURCE, /acute angle between \{m:y=2x\+1\} and \{m:y=-3x\+4\}/);
+  assert.deepEqual(CROSSING_LINES.map(({ gradient, intercept }) => [gradient, intercept]), [[2, 1], [-3, 4]]);
+  const [crossX, crossY] = crossingPoint(CROSSING_LINES);
+  assert.ok(near(crossY, 2 * crossX + 1) && near(crossY, -3 * crossX + 4), 'the crossing point is on both lines');
+  const crossing = FIGURES['scalar-product-two-lines']();
+  const directions = arrows(crossing);
+  for (const [name, expected] of [['d1', [1, 2]], ['d2', [1, -3]], ['reversed', [-1, 3]]]) assert.ok(sameVector(directions[name], expected), name);
+  assert.ok(near(Math.round(angleBetween(directions.d1, directions.d2)), 135) && crossing.includes('>135°<'));
+  assert.ok(near(Math.round(angleBetween(directions.d1, directions.reversed)), 45) && crossing.includes('>45°<'));
+  assert.ok(SOURCE.indexOf('{fig:scalar-product-two-lines}') > SOURCE.indexOf('{m:180deg-135deg=45deg}'), 'the picture comes after the answer it shows');
   // the triangle of the worked example: the two angles are recomputed from the points printed on the page
   assert.match(SOURCE, /\{m:A\(1, 2\)\}, \{m:B\(4, 6\)\} and \{m:C\(7, 2\)\}/);
   const triangle = FIGURES['scalar-product-triangle']();

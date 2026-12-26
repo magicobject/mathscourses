@@ -369,6 +369,7 @@
     <h2>3. Areas of parallelograms and triangles</h2>
     <p>Two vectors {m:a} and {m:b} drawn from the same corner are two sides of a <b>parallelogram</b>. Its base is {m:abs(a)} and its height is {m:abs(b)sin theta}, so its area is {m:abs(a)abs(b)sin theta}. That is exactly the length of the vector product:</p>
     <p>area of the parallelogram = {m:abs(a*b)}</p>
+    <figure class="figure-lg">{fig:vector-product-base-height}<figcaption>The parallelogram on {m:a} and {m:b}, drawn flat. The height is at a right angle to the base. In the right-angled triangle on the left the longest side is {m:abs(b)}, so the height is {m:abs(b)sin theta}.</figcaption></figure>
     <figure class="figure-lg">{fig:vector-product-parallelogram}<figcaption>The parallelogram on {m:a=col(2, 1, 2)} and {m:b=col(2, -1, 0)}, cut in half by the dashed line into two triangles of the same size. The picture is not to scale along the x-axis.</figcaption></figure>
     <p>The dashed line cuts the parallelogram into two equal triangles, so the area of the <b>triangle</b> with sides {m:a} and {m:b} is half of that: {m:frac(1, 2)abs(a*b)}.</p>
     <p><b>A triangle from three points.</b> For a triangle {m:ABC}, take the two vectors that start at {m:A}, which are {m:vec(AB)=b-a} and {m:vec(AC)=c-a}. Then the area is</p>
@@ -545,6 +546,7 @@
       <p>Find a vector equation of the line where the planes {m:x+2y-z=3} and {m:2x-y+z=1} meet.</p>
       <ol class="steps"><li>The normals are {m:n_1=col(1, 2, -1)} and {m:n_2=col(2, -1, 1)}. The direction is {m:n_1*n_2}. Its top entry is {m:2*1-(-1)*(-1)=1}, the middle entry is {m:(-1)*2-1*1=-3} and the bottom entry is {m:1*(-1)-2*2=-5}, so {m:n_1*n_2=col(1, -3, -5)}.</li><li>For a point, put {m:z=0}. Then {m:x+2y=3} and {m:2x-y=1}. The second gives {m:y=2x-1}, so {m:x+2(2x-1)=3}, which is {m:5x=5}. So {m:x=1} and {m:y=1}.</li></ol>
       <p>The line is {m:r=col(1, 1, 0)+lambda col(1, -3, -5)}. Check the direction: {m:col(1, 2, -1)"."col(1, -3, -5)=1-6+5=0} and {m:col(2, -1, 1)"."col(1, -3, -5)=2+3-5=0}.</p>
+      <figure class="figure-lg">{fig:vector-product-two-planes}<figcaption>Plane 1 is {m:x+2y-z=3} and plane 2 is {m:2x-y+z=1}. All three arrows start at the point {m:(1, 1, 0)}. The solid arrow is in the direction of {m:n_1*n_2}, and it runs along the line where the planes meet. The picture is not to scale along the x-axis, so the right angles do not look like right angles.</figcaption></figure>
     </div>
 
 

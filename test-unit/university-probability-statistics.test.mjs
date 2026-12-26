@@ -2,6 +2,7 @@
 // every case, a different route from the adding rule the page teaches, and checks the other numbers it quotes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { indicatorTable, outcomesWithTotal } from '../src/book/university/figures/probability-statistics.mjs';
 import { questionsOf } from './support/ks3-lints.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
@@ -99,4 +100,20 @@ test('the number of red balls that makes red, red, blue most likely', () => {
   const ways = integers(0, 10).map(waysToSeeIt);
   assert.equal(ways.indexOf(Math.max(...ways)), answerTo('A bag holds 10 balls'));
   assert.deepEqual(ways.slice(5, 9), [125, 144, 147, 128]);
+});
+
+test('the grid of indicators covers all six ways, and its totals and averages are right', () => {
+  const { rows, columnAverages } = indicatorTable();
+  assert.equal(new Set(rows.map(({ way }) => way)).size, 6);
+  for (const { way, entries, total } of rows) {
+    assert.deepEqual(entries, [...way].map((coat, friend) => (coat === 'abc'[friend] ? 1 : 0)));
+    assert.equal(total, luckyCount([...way].map((coat) => 'abc'.indexOf(coat))));
+  }
+  columnAverages.forEach(({ numerator, denominator }, column) => isClose(numerator / denominator, mean(rows.map(({ entries }) => entries[column]))));
+});
+
+test('the total 7 is once in every row and once in every column of the two dice', () => {
+  const sevens = outcomesWithTotal(7);
+  assert.equal(sevens.length, 6);
+  for (const score of ['red', 'blue']) assert.deepEqual(sevens.map((outcome) => outcome[score]).sort(), integers(1, 6));
 });
