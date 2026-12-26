@@ -546,7 +546,7 @@ const NAMED_ENTITIES = {
   equiv: '\u2261', theta: '\u03b8', alpha: '\u03b1', beta: '\u03b2', micro: '\u00b5', ohm: '\u03a9', Omega: '\u03a9',
   int: '\u222b', sum: '\u2211', infin: '\u221e', part: '\u2202', Delta: '\u0394', delta: '\u03b4', lambda: '\u03bb', mu: '\u03bc',
   sigma: '\u03c3', phi: '\u03c6', omega: '\u03c9', rArr: '\u21d2', hArr: '\u21d4', lArr: '\u21d0', there4: '\u2234', because: '\u2235',
-  isin: '\u2208', cap: '\u2229', cup: '\u222a', prime: '\u2032', xi: '\u03be', prop: '\u221d', frac14: '\u00bc', frac34: '\u00be',
+  eacute: '\u00e9', euro: '\u20ac', isin: '\u2208', cap: '\u2229', cup: '\u222a', prime: '\u2032', xi: '\u03be', prop: '\u221d', frac14: '\u00bc', frac34: '\u00be',
 };
 
 /** Plain text of a fragment of page source: shorthands and tags removed, entities decoded. */

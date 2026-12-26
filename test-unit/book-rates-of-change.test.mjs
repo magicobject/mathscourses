@@ -327,12 +327,15 @@ test('every typed gap in a faded example holds the number recomputed from the ex
 // ---------- the lesson hooks ----------
 test('the lesson hooks quote results that recompute', () => {
   const lessons = LESSONS['rates-of-change'];
-  assert.equal(lessons.length, 5);
+  assert.equal(lessons.length, 6);
   const hooks = lessons.map((lesson) => lesson.hook);
   // lesson 1: A is 30 + 6t and B is 50 + 4t; they are equal at t = 10 with 90 litres, and at 15 minutes A has 120 and B has 110
   const tankA = (t) => 30 + 6 * t; const tankB = (t) => 50 + 4 * t;
   assert.equal(tankA(10), tankB(10)); assert.equal(tankA(10), 90); assert.equal(tankA(15), 120); assert.equal(tankB(15), 110);
   assert.match(hooks[0], /t = 10, with 90 litres/); assert.match(hooks[0], /120 litres against 110/);
+  // lesson 6: 0 to 18 m/s in 6 seconds, then level for 4: acceleration 3, distances 54 and 72, 126 altogether
+  assert.equal(18 / 6, 3); assert.equal((6 * 18) / 2, 54); assert.equal(4 * 18, 72); assert.equal(54 + 72, 126);
+  assert.match(hooks[5], /126 m altogether/);
   // lesson 2: d = 3 t squared
   const cyclist = (t) => 3 * t * t;
   assert.equal(averageRate(cyclist, 2, 5), 21); assert.equal(averageRate(cyclist, 5, 8), 39);

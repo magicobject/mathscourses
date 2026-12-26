@@ -1,0 +1,196 @@
+// The slides for one lesson plan (public/courses/gcse/lessons/<topic>-<n>.pptx). Everything comes from the plan and the
+// topic page it was made from, so the slides cannot disagree with either. Questions go on the slides; their answers,
+// working and the replies to wrong answers go in the speaker notes, where the class cannot see them.
+
+import { extractKey, plainText } from './book-lib.mjs';
+import { LESSON_MINUTES, spellVectors } from './lessons-lib.mjs';
+import { SITE_HOST } from '../site.config.mjs';
+import { parseRanges } from '../public/js/book-ranges.mjs';
+
+const MOST_CHECK_SLIDES_PER_SECTION = 4;
+const SVG = /<svg\b[\s\S]*?<\/svg>/;
+const LETTERS = 'ABCDEFGH';
+
+const MOST_WORDS_PER_SLIDE = 4;
+const sentence = (line) => line.charAt(0).toUpperCase() + line.slice(1).replace(/\s+([.,;:?])/g, '$1');
+
+/** A question as it reads on a board: without the sentences that tell a student how to type the answer into the page. */
+export const forTheBoard = (question) => question
+  .replace(/\s*\((?:type|write) it like[^()]*(?:\([^()]*\)[^()]*)*\)/gi, '')
+  .replace(/\s*Type it like .*?(?:\.(?=\s|$)|$)/g, '')
+  .replace(/:\s*type it like .*?(?=\.(?:\s|$)|$)/g, '')
+  .replace(/^Non-calculator(?=\s)/, 'Non-calculator:');
+
+/** Page source made ready for slides: subscripts, column vectors and tier chips survive the loss of their styling. */
+export const forSlides = (html) => spellVectors(html)
+  .replace(/<sub>([\s\S]*?)<\/sub>/g, '_{$1}')
+  .replace(/<span class="chip[^"]*">([\s\S]*?)<\/span>/g, '$1: ');
+
+const TABLE = /<table\b[\s\S]*?<\/table>/;
+const NEEDS_A_PICTURE = /\b(graph|diagram|Venn)\b/i;
+
+/** The first table of a fragment as { caption, rows: [[cell, ...], ...] }, or null. */
+export function tableOf(html) {
+  const table = TABLE.exec(html)?.[0];
+  if (!table) return null;
+  const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((tr) => [...tr[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map((cell) => text(cell[1])));
+  return { caption: text(/<caption[^>]*>([\s\S]*?)<\/caption>/.exec(table)?.[1] ?? ''), rows };
+}
+
+/** Text of a fragment of page source, with a fill-in blank shown as a line rather than as its answer. */
+const text = (html) => plainText(String(html).replace(/<span class="blank"[^>]*>[\s\S]*?<\/span>/g, '_____')).replace(/\s+([.,;:?])/g, '$1');
+
+const paragraphs = (lines, extra = {}) => lines.filter(Boolean).map((line) => ({ text: line, ...extra }));
+const bullets = (lines) => paragraphs(lines, { bullet: true });
+
+/** The topic page's questions by number: what a slide shows, and what its notes say. */
+export function deckQuestions(source) {
+  const raw = forSlides(source);
+  const key = extractKey(raw);
+  const parts = raw.split(/(?=<div class="q")/).filter((p) => p.startsWith('<div class="q"'));
+  return new Map(parts.map((part, i) => {
+    const front = part.split('<div class="solution">')[0];
+    const options = /<ul class="options">([\s\S]*?)<\/ul>/.exec(front)?.[1] ?? '';
+    return [i + 1, {
+      ...key[i],
+      table: tableOf(front),
+      options: [...options.matchAll(/<li([^>]*)>([\s\S]*?)<\/li>/g)].map((m) => ({ text: text(m[2]), correct: /data-correct/.test(m[1]), why: plainText(/data-why="([^"]*)"/.exec(m[1])?.[1] ?? '') })),
+      svg: SVG.exec(/<figure[\s\S]*?<\/figure>/.exec(front)?.[0] ?? '')?.[0] ?? null,
+    }];
+  }));
+}
+
+/** The worked and faded examples of a section, in order. */
+export function examplesOf(sectionHtml) {
+  const chunks = forSlides(sectionHtml).split(/(?=<div class="worked(?: faded)?">)/);
+  return chunks.slice(1).map((chunk, i) => {
+    const faded = chunk.startsWith('<div class="worked faded">');
+    const end = faded ? chunk.indexOf('</details>') : chunk.indexOf('</ol>');
+    const block = end < 0 ? chunk.slice(0, chunk.indexOf('</div>')) : chunk.slice(0, end);
+    const [beforeSteps, steps = ''] = block.split(/<ol class="steps">/);
+    return {
+      faded,
+      question: [...beforeSteps.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => text(m[1])),
+      steps: [...steps.split('</ol>')[0].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1])),
+      answer: faded ? text(/<\/summary>([\s\S]*)$/.exec(block)?.[1] ?? '') : '',
+      table: tableOf(block),
+      // An example that talks about a graph or diagram it does not hold means the one drawn just before it.
+      svg: SVG.exec(block)?.[0] ?? (NEEDS_A_PICTURE.test(beforeSteps) ? [...chunks.slice(0, i + 1).join('').matchAll(/<figure[\s\S]*?<\/figure>/g)].map((m) => SVG.exec(m[0])?.[0]).filter(Boolean).at(-1) ?? null : null),
+    };
+  });
+}
+
+const answerLines = (q) => [
+  `Question ${q.n}: ${q.answer}`,
+  q.working ? `Working: ${q.working}` : '',
+  ...q.options.filter((o) => !o.correct && o.why).map((o) => `If "${o.text}": ${o.why}`),
+].filter(Boolean);
+
+/**
+ * The deck of one lesson.
+ * @param {object} plan an entry of planLessons
+ * @param {{ outline: any, questionsOf: (topicId: string) => Map<number, any>, render: (svg: string) => object }} context
+ * @returns {{ title: string, slides: object[] }}
+ */
+export function lessonDeck(plan, { outline, questionsOf, render }) {
+  const questions = questionsOf(plan.topicId);
+  const { summary, starter, main, plenary } = plan;
+  const slides = [];
+  const add = (title, body, extra = {}) => slides.push({ title, body, ...extra });
+  const picture = (svg) => (svg ? { image: render(svg) } : {});
+
+  const questionSlide = (title, q, notes = [], lead = '') => add(title, [
+    ...paragraphs([lead]),
+    ...paragraphs([forTheBoard(q.text)]),
+    ...q.options.map((o, i) => ({ text: o.text, label: LETTERS[i] })),
+  ], { ...picture(q.svg), table: q.table, notes: [...answerLines(q), ...notes] });
+
+  add(`${plan.topicTitle}: ${plan.title}`, paragraphs([`GCSE Maths, ${plan.strandName}. Lesson ${plan.number} of ${plan.count}.`, `${SITE_HOST}/courses/gcse/${plan.topicId}.html`]), {
+    notes: [`Timings: starter ${LESSON_MINUTES.starter} minutes, main lesson ${LESSON_MINUTES.main}, plenary ${LESSON_MINUTES.plenary}.`, `Plan: ${SITE_HOST}/courses/gcse/lessons/${plan.slug}.html`, main.notes],
+  });
+  // The hook is written to the teacher and often ends with its own answer, so it is never on a slide.
+  add('By the end you can', bullets(summary.objectives), { notes: ['Open the lesson like this:', starter.hook] });
+
+  // Short questions with no diagram and no options share a slide; the others have one each.
+  const quickQuestions = (title, list, lead = '') => {
+    const short = list.filter((q) => !q.svg && !q.table && !q.options.length);
+    if (short.length) add(title, [...paragraphs([lead]), ...short.map((q, i) => ({ text: forTheBoard(q.text), label: `${i + 1}.` }))], { notes: short.flatMap((q) => answerLines(q)) });
+    for (const q of list.filter((item) => !short.includes(item))) questionSlide(title, q, [], lead);
+  };
+
+  // ---------- starter ----------
+  if (starter.previous) {
+    quickQuestions('From last lesson, without notes', parseRanges(starter.previous.recall).map((n) => questions.get(n)));
+  } else {
+    // The first lesson looks back to the topic this one stands on first, through its warm-up.
+    const link = starter.links.find((l) => l.warmUpLabel);
+    if (link) {
+      const earlier = questionsOf(link.topicId);
+      quickQuestions(`Before we start: ${link.title}`, parseRanges(link.warmUpLabel).slice(0, 3).map((n) => earlier.get(n)));
+    }
+    if (starter.ownWarmUp) quickQuestions('Warm-up: have a go', parseRanges(starter.ownWarmUp.label).map((n) => questions.get(n)), 'A guess is fine.');
+  }
+  for (let i = 0; i < summary.words.length; i += MOST_WORDS_PER_SLIDE) {
+    add('Words you need', summary.words.slice(i, i + MOST_WORDS_PER_SLIDE).map((w) => ({ text: `${w.term}: ${w.def}`, bullet: true })));
+  }
+
+  // ---------- main lesson ----------
+  const wanted = parseRanges(plan.main.questions);
+  let hingeShown = false;
+  const hingeSlide = () => {
+    if (hingeShown || !main.hinge) return;
+    hingeShown = true;
+    questionSlide('Show me: everyone answers', questions.get(main.hinge.n), [
+      'Hinge question: decide what to do next from the boards before anyone starts independent work.',
+      ...main.hinge.responses.map((r) => `${r.answer}: ${r.reply}`),
+    ], 'On your whiteboard.');
+  };
+  for (const planned of main.sections) {
+    const section = outline.sections.find((s) => s.id === planned.id);
+    const set = wanted.filter((n) => n >= section.firstQuestion && n <= section.lastQuestion);
+    if (!set.length) {
+      const figure = SVG.exec(/<figure[\s\S]*?<\/figure>/.exec(section.html)?.[0] ?? '')?.[0];
+      const intro = text(/<p(?![^>]*class="(?:muted|intro)")[^>]*>([\s\S]*?)<\/p>/.exec(section.html)?.[1] ?? '');
+      add(planned.title, paragraphs([sentence(planned.keyIdea || intro)]), { ...picture(figure), notes: [`About ${planned.minutes} minutes for this part, with its check questions.`, ...planned.steps.map((s) => `Includes: ${s}`)] });
+      for (const example of examplesOf(section.html)) {
+        add(example.faded ? 'Your turn: finish it' : 'Worked example', [
+          ...paragraphs(example.question),
+          ...example.steps.map((step, i) => ({ text: step, label: `${i + 1}.` })),
+        ], { ...picture(example.svg), table: example.table, notes: example.faded ? [`Answer: ${example.answer}`] : ['Think aloud: say why each step is taken before you write it.'] });
+      }
+      continue;
+    }
+    // A Check your knowledge set: a few questions on the board, the rest as independent work.
+    const hinge = !hingeShown && set.includes(main.hinge?.n);
+    if (hinge) hingeSlide();
+    const rest = set.filter((n) => !(hinge && n === main.hinge.n));
+    const shown = rest.slice(0, MOST_CHECK_SLIDES_PER_SECTION);
+    for (const n of shown) questionSlide(planned.title.replace(/^Check your knowledge:\s*/i, 'Check: '), questions.get(n));
+    if (rest.length > shown.length) add('Now on your own', paragraphs([`Questions ${rest.slice(shown.length).join(', ')} on the topic page.`, `${SITE_HOST}/courses/gcse/${plan.topicId}.html`]), { notes: rest.slice(shown.length).map((n) => `Question ${n}: ${questions.get(n).answer}`) });
+  }
+  hingeSlide();
+  if (main.misconceptions.length) add('Watch out', bullets(outline.traps.length ? outline.traps : main.misconceptions.map((m) => m.text)), { notes: main.misconceptions.map((m) => `Question ${m.n}: ${m.text}`) });
+
+  // ---------- plenary ----------
+  if (plenary.explain) add('Explain the idea to your partner', paragraphs([plenary.explain.prompt]), { notes: ['Listen for:', ...plenary.explain.points] });
+  if (plenary.whyItWorks.length) add('Why it works', bullets(outline.whyItWorks));
+  if (plenary.flip.text) add('Flip it', paragraphs([plenary.flip.text]), { notes: ['The topic turned round: ask which is harder, and why.'] });
+  add('Can you do it now?', bullets(plenary.exitCheck), { notes: ['Students tick what they can do, then show you one example of each.'] });
+  const later = plenary.later.map((l) => `${l.title}: questions ${l.spec}`);
+  add('Next', [
+    ...paragraphs([plenary.next ? `Next lesson: ${plenary.next.title}.` : 'This is the last lesson of the topic.']),
+    ...(later.length ? [{ text: 'To come back to after a few days:' }, ...bullets(later)] : []),
+    ...paragraphs([`Questions for this lesson: ${summary.questions}`, `${SITE_HOST}/courses/gcse/${plan.topicId}.html`]),
+  ], { notes: plenary.links.map((l) => `Leads to: ${l.title}${l.why ? `. ${l.why}` : ''}`) });
+
+  return { title: `${plan.topicTitle}, lesson ${plan.number}: ${plan.title}`, slides };
+}
+
+/** A lookup that reads each topic page once. */
+export function memoised(read) {
+  const cache = new Map();
+  return (id) => {
+    if (!cache.has(id)) cache.set(id, read(id));
+    return cache.get(id);
+  };
+}

@@ -45,7 +45,7 @@ test('the page outline gives heading ids, question numbers, wrong-answer message
   assert.equal(outline.sections[1].title, '1. The idea');
   assert.equal(outline.sections[1].keyIdea, 'Key idea: add the squares.');
   assert.deepEqual(outline.sections[1].steps, ['Worked example']);
-  assert.deepEqual(outline.sections[0].questions[0], { n: 1, stem: 'Q1', wrong: ['That is 3 + 5. Square first.'] });
+  assert.deepEqual(outline.sections[0].questions[0], { n: 1, stem: 'Q1', wrong: ['That is 3 + 5. Square first.'], responses: [{ answer: '8', reply: 'That is 3 + 5. Square first.' }] });
   assert.equal(outline.sections[2].questions[0].stem, '', 'a question with no qtext has an empty stem');
   assert.deepEqual(outline.checklist, ['do the first thing', 'do the second thing']);
 });
@@ -138,7 +138,7 @@ test('the pilot, the Number, Algebra, Ratio, Geometry and Statistics strands are
     'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry',
     'transformations', 'vectors', 'constructions-loci', 'bearings', 'sine-cosine-rules', 'solids', 'circle-theorems',
     'probability-basics', 'averages', 'histograms-cumulative-frequency', 'conditional-probability', 'three-d-pythagoras-trig', 'circle-equation', 'proof', 'rates-of-change']);
-  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 10 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13 + 9 + 9 + 8 + 8 + 11 + 12 + 10 + 10 + 9 + 10 + 11 + 12 + 19 + 17 + 11 + 9 + 5 + 5 + 9 + 5);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 10 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13 + 9 + 9 + 8 + 8 + 11 + 12 + 10 + 10 + 9 + 10 + 11 + 12 + 19 + 17 + 11 + 9 + 5 + 5 + 9 + 5 + 3); // the last 3: a mixed practice lesson each for circle-equation, rates-of-change and three-d-pythagoras-trig
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);

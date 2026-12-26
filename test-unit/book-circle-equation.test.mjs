@@ -229,7 +229,7 @@ test('the worked, faded and flip examples recompute', () => {
 
 test('the lesson hooks quote results that recompute', () => {
   const lessons = LESSONS['circle-equation'];
-  assert.equal(lessons.length, 5);
+  assert.equal(lessons.length, 6);
   const hooks = lessons.map((lesson) => lesson.hook);
   const wholeNumberPointsOn = (radiusSquared) => { let count = 0; for (let x = -20; x <= 20; x += 1) for (let y = -20; y <= 20; y += 1) if (x * x + y * y === radiusSquared) count += 1; return count; };
   // lesson 1: x^2 + y^2 = 65 sorts (8, 1) on, (-7, 4) on, (6, -6) outside, (5, 6) inside; 16 whole-number points
@@ -248,12 +248,10 @@ test('the lesson hooks quote results that recompute', () => {
   assert.ok(Math.abs(tangentAt([3, 7]).intercept - 58 / 7) < 1e-12); assert.ok(touchesCircle(-3 / 7, 58 / 7, 58));
   assert.equal(3 * 3 + 7 * 7, 58); assert.equal(roundHalfUp(58 / 3, 1), 19.3);
   assert.match(hooks[3], /58 over 7/); assert.match(hooks[3], /19.3/);
-  // lesson 5: P(32, 24) on x^2 + y^2 = 1600: OT = 50, OP = 40, PT = 30, area 600; gradient -4/3 in the first quadrant gives P(32, 24) again
-  assert.equal(radiusSquaredThrough([32, 24]), 1600);
-  assert.equal(xInterceptOfTangent([32, 24]), 50); assert.ok(Math.abs(distance([32, 24], [50, 0]) - 30) < 1e-9);
-  assert.ok(Math.abs(triangleArea(ORIGIN, [32, 24], [50, 0]) - 600) < 1e-9);
-  const [backX, backY] = firstQuadrantPointWithTangentGradient(1600, -4 / 3); assert.ok(Math.abs(backX - 32) < 1e-6 && Math.abs(backY - 24) < 1e-6);
-  assert.match(hooks[4], /OT is 50/); assert.match(hooks[4], /PT is 30/); assert.match(hooks[4], /which is 600/);
+  // lesson 6: (15, 5) is on x^2 + y^2 = 250, radius 15.81, radius gradient 1/3, tangent y = 50 - 3x
+  assert.equal(radiusSquaredThrough([15, 5]), 250); assert.equal(roundHalfUp(Math.sqrt(250), 2), 15.81);
+  assert.ok(Math.abs(tangentAt([15, 5]).gradient + 3) < 1e-12 && Math.abs(tangentAt([15, 5]).intercept - 50) < 1e-12);
+  assert.match(hooks[5], /= 250/); assert.match(hooks[5], /y = 50 minus 3x/);
 });
 
 // ---------- the shape of the page and its registrations ----------

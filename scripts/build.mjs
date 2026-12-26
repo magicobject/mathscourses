@@ -24,6 +24,9 @@ import { TERM_FIGURES, figuresFor } from '../src/book/term-figures.mjs';
 import { EXTENSIONS } from '../src/book/extensions.mjs';
 import { LESSONS } from '../src/book/lessons.mjs';
 import { outlineTopicPage, planLessons, renderLessonIndex, renderLessonPage, lessonPlansCell } from './lessons-lib.mjs';
+import { figureRenderer } from './deck-figures.mjs';
+import { deckQuestions, forSlides, lessonDeck, memoised } from './lesson-deck.mjs';
+import { writePptx } from './pptx-lib.mjs';
 import { namesOnly } from './know-more-lib.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import {
@@ -159,6 +162,16 @@ const lessonPlans = planLessons(LESSONS, {
   outlineOf,
   alevelTitles,
 });
+// The slides that go with each plan, from the same plan and page.
+const slideOutlineOf = memoised((id) => outlineTopicPage(forSlides(read(`src/pages/courses/gcse/${id}.html`))));
+const questionsOf = memoised((id) => deckQuestions(read(`src/pages/courses/gcse/${id}.html`)));
+const render = figureRenderer(root);
+mkdirSync(join(root, 'public/courses/gcse/lessons'), { recursive: true });
+for (const plan of lessonPlans) {
+  const deck = lessonDeck(plan, { outline: slideOutlineOf(plan.topicId), questionsOf, render });
+  writeFileSync(join(root, `public/courses/gcse/lessons/${plan.slug}.pptx`), writePptx(deck));
+}
+console.log(`built ${lessonPlans.length} sets of lesson slides`);
 const lessonIndexPage = {
   slug: 'courses/gcse/lessons/index',
   book: 'lesson',
