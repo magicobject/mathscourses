@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, NULL_RATE, ALTERNATIVE_RATE, CRITICAL_COUNT, NORMAL_NULL, NORMAL_ALTERNATIVE, NORMAL_CRITICAL_VALUE } from '../src/book/fstats/figures/type-errors-power.mjs';
+import { FIGURES, NULL_RATE, ALTERNATIVE_RATE, CRITICAL_COUNT, NORMAL_NULL, NORMAL_ALTERNATIVE, NORMAL_CRITICAL_VALUE, PLANNED_LEVEL, PLANNED_TYPE_II, Z_ALPHA, Z_BETA } from '../src/book/fstats/figures/type-errors-power.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/type-errors-power.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/type-errors-power.mjs';
 import { GLOSSARY_ENTRIES as POISSON_TEST_GLOSSARY } from '../src/book/fstats/glossary/hypothesis-poisson.mjs';
@@ -454,6 +454,20 @@ test('the figures are drawn from their own numbers: two bar charts for one Poiss
   assert.ok(page.indexOf('{fig:type-errors-power-curves}') > page.indexOf('<h2>4. Type II') && page.indexOf('{fig:type-errors-power-curves}') < page.indexOf('<h2>5. Power'));
   assert.equal([...page.matchAll(/\{table-normal-points\}/g)].length, 1, 'the normal table is on lesson 4');
   assert.ok(page.indexOf('{table-normal-points}') > page.indexOf('<h2>4. Type II') && page.indexOf('{table-normal-points}') < page.indexOf('<h2>5. Power'));
+});
+
+test('Flip it draws the distance between the two means as the two distances that meet at the critical value', () => {
+  assert.ok(PLANNED_LEVEL === 0.05 && PLANNED_TYPE_II === 0.1 && near(Z_ALPHA, 1.6449, 5e-5) && near(Z_BETA, 1.2816, 5e-5), 'the values the page uses');
+  const svg = FIGURES['type-errors-power-distances']();
+  const spans = [...svg.matchAll(/data-span="[^"]*" data-from="([^"]*)" data-to="([^"]*)"/g)].map((m) => m.slice(1).map(Number));
+  assert.equal(spans.length, 3);
+  assert.ok(spans[0][0] === 0 && spans[0][1] === spans[1][0] && spans[2][0] === 0 && spans[2][1] === spans[1][1], 'the first two make the third');
+  assert.ok(near(spans[0][1], Z_ALPHA, 1e-5) && near(spans[2][1], Z_ALPHA + Z_BETA, 1e-5));
+  assert.match(svg, new RegExp(`class="shaded-region" data-from="${spans[0][1]}"`), 'the level is the area beyond the critical value');
+  assert.match(svg, new RegExp(`class="shaded-region-b" data-from="[^"]*" data-to="${spans[0][1]}"`), 'beta is the area before it');
+  assert.doesNotMatch(/<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg).slice(1).join(' '), /\d\.\d/);
+  const placed = page.indexOf('{fig:type-errors-power-distances}');
+  assert.ok(placed > page.indexOf('<h2>Flip it') && placed < page.indexOf('<h2>Check your knowledge: flip it'));
 });
 
 test('the wording: never called a book, no banned word, plain ASCII with LF line endings', () => {
