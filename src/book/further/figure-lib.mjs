@@ -487,3 +487,42 @@ function lineCoefficients(spec) {
 function checkNumbers(what, ...values) {
   if (!values.every((value) => Number.isFinite(value))) throw new Error(`argand.${what}: every coordinate must be a number`);
 }
+
+/**
+ * A right-angled triangle for a lesson picture, drawn to the shape given: the corner A at the bottom left, the right angle at B at the
+ * bottom right and C above B. `across` and `up` are the lengths of AB and BC (any unit: only their ratio matters); `acrossPixels` is how
+ * wide AB is drawn. `sides` names the three sides, `angles` the angle at A and, if wanted, the angle at C. `reach` is how far from its
+ * corner the name of the angle at A sits (along the line that halves it), and how far below C the name of the angle at C sits (midway
+ * between the two sides there).
+ */
+export function rightTriangle({ id, title, desc, across, up, acrossPixels = 400, width = 520, sides, angles, reach = {} }) {
+  const upPixels = (acrossPixels * up) / across;
+  const left = (width - acrossPixels) / 2 - 20;
+  const height = upPixels + 112;
+  const graph = plane({ xmin: 0, xmax: width, ymin: 0, ymax: height, width, height, left: 0, right: 0, top: 0, bottom: 0, grid: false, axes: false, ticks: false });
+  const a = [left, 64];
+  const b = [left + acrossPixels, 64];
+  const c = [left + acrossPixels, 64 + upPixels];
+  for (const [from, to] of [[a, b], [b, c], [c, a]]) graph.line(...from, ...to, { cls: 'line', clip: false });
+  const corner = (value) => Math.round(value * 100) / 100;
+  graph.raw(`<path class="right-angle" style="fill:none;stroke:var(--ink);stroke-width:2.5" d="M${corner(b[0] - 20)} ${corner(height - b[1])} L${corner(b[0] - 20)} ${corner(height - b[1] - 20)} L${corner(b[0])} ${corner(height - b[1] - 20)}"/>`);
+  const angleA = Math.atan2(up, across);
+  const arc = (centre, radius, from, to) => graph.parametric((t) => centre[0] + radius * Math.cos(t), (t) => centre[1] + radius * Math.sin(t), from, to, { cls: 'line', samples: 40 });
+  // each angle's arc is drawn just inside its name, so that it is plain which angle the name belongs to
+  arc(a, Math.max(56, (reach.a ?? 130) - 80), 0, angleA);
+  const reachA = reach.a ?? 130;
+  graph.text(a[0] + reachA * Math.cos(angleA / 2), a[1] + reachA * Math.sin(angleA / 2), angles.a, { dy: 8 });
+  if (angles.c) {
+    // at C the angle lies between CB (straight down) and CA
+    const down = -Math.PI / 2;
+    const toA = -Math.PI + angleA;
+    arc(c, Math.max(42, (reach.c ?? 140) - 45), toA, down);
+    const depth = reach.c ?? 140;
+    graph.text(c[0] - (depth * across) / up / 2, c[1] - depth, angles.c, { dy: 8 });
+  }
+  graph.text((a[0] + b[0]) / 2, a[1], sides.across, { dy: 44 });
+  graph.text(b[0], (b[1] + c[1]) / 2, sides.up, { anchor: 'start', dx: 14, dy: 8 });
+  graph.text((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, sides.slope, { anchor: 'end', dx: -12, dy: -12 });
+  return graph.svg({ id, title, desc });
+}
+
