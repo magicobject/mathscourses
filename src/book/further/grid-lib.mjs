@@ -10,7 +10,7 @@ import { plane, label } from '../alevel/figure-lib.mjs';
 const f = (value) => (Math.round(value * 100) / 100).toString();
 /** Half the clear space left round a single letter or digit by a line that is struck through its cell. */
 export const CLEAR_ACROSS = 18;
-export const CLEAR_DOWN = 24;
+export const CLEAR_DOWN = 26;
 
 export function sheet(width, height) {
   const base = plane({ xmin: 0, xmax: 1, ymin: 0, ymax: 1, width, height, left: 0, right: 0, top: 0, bottom: 0, grid: false, axes: false, ticks: false });
