@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, chordCurve, CHORD_XS, cycloidX, cycloidY, polarStepCurve, POLAR_STEP } from '../src/book/further/figures/arc-length-surface-area.mjs';
+import { FIGURES, chordCurve, CHORD_XS, cycloidX, cycloidY, polarStepCurve, POLAR_STEP, PIECE, BAND, bandWidth, bandRadius, stripLength } from '../src/book/further/figures/arc-length-surface-area.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -421,7 +421,38 @@ test('the three figures carry numbers that are true, and every curve in them is 
     assert.ok(/^[\x00-\x7f]*$/.test(svg.replace(/[\u0080-\uffff]/g, '')), `${id}: plain`);
     assert.ok(SOURCE.includes(`{fig:${id}}`), `${id}: the page uses it`);
   }
-  assert.equal(Object.keys(FIGURES).length, 4);
+  assert.equal(Object.keys(FIGURES).length, 7);
+});
+
+test('the triangle of one piece, the band and the strip are drawn from their curves', () => {
+  // the triangle: both ends of the chord are on the curve, and the curve stays below the chord, inside the triangle
+  const [x1, y1, x2, y2] = /data-chord="([^"]*)"/.exec(FIGURES['arc-length-surface-area-piece']())[1].split(',').map(Number);
+  assert.deepEqual([x1, x2], [PIECE.from, PIECE.to]);
+  assert.ok(close(y1, chordCurve(x1), 1e-5) && close(y2, chordCurve(x2), 1e-5));
+  for (const part of [0.1, 0.5, 0.9]) {
+    const height = chordCurve(x1 + part * (x2 - x1));
+    assert.ok(height < y1 + part * (y2 - y1) && height > y1);
+  }
+  // the band: ds joins two points of y = sqrt(x), dx is the distance straight across, and ds is the longer
+  const band = FIGURES['arc-length-surface-area-band']();
+  const ends = (name) => { const found = new RegExp(`data-measure="${name}" data-from="([^"]*)" data-to="([^"]*)"`).exec(band); return [found[1], found[2]].map((pair) => pair.split(',').map(Number)); };
+  const [[fromX, fromY], [toX, toY]] = ends('ds');
+  assert.ok(close(fromY, sqrt(fromX), 1e-5) && close(toY, sqrt(toX), 1e-5));
+  const [[acrossFrom], [acrossTo]] = ends('dx');
+  assert.deepEqual([acrossFrom, acrossTo], [fromX, toX]);
+  assert.deepEqual([fromX, toX], [BAND.from, BAND.to]);
+  const ds = Math.hypot(toX - fromX, toY - fromY);
+  assert.ok(ds > 1.1 * (toX - fromX), 'the slant shows');
+  // the strip: as long as the circle of the middle radius, as wide as ds, so its area is that of the slanted band
+  const [length, width] = /data-strip="([^"]*)"/.exec(FIGURES['arc-length-surface-area-strip']())[1].split(',').map(Number);
+  assert.ok(close(width, ds, 1e-5) && close(width, bandWidth(), 1e-5));
+  assert.ok(close(length, PI * (fromY + toY), 1e-5) && close(length, stripLength(), 1e-5) && close(bandRadius(), (fromY + toY) / 2, 1e-5));
+  const chordBand = PI * (fromY + toY) * ds; // the curved area of a cone with its tip cut off
+  assert.ok(close(length * width, chordBand, 1e-5));
+  // each picture comes after the words it draws
+  for (const [before, after] of [['chords', 'piece'], ['spin', 'band'], ['band', 'strip']]) {
+    assert.ok(SOURCE.indexOf(`{fig:arc-length-surface-area-${before}}`) < SOURCE.indexOf(`{fig:arc-length-surface-area-${after}}`));
+  }
 });
 
 test('the polar step is drawn from its curve: the arc is r d theta long, at right angles to dr, and the pieces nearly obey Pythagoras', () => {
