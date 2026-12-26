@@ -299,7 +299,7 @@ test('the always-positive figure keeps a single label, clear of the curve', asyn
 
 test('the sets picture and the three-cases picture show the numbers the page names', async () => {
   const { FIGURES, VENN_SETS, CASES_LINE } = await import('../src/book/alevel/figures/proof-methods.mjs');
-  const labelsOf = (id: string) => [...FIGURES[id]().matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+  const labelsOf = (id: string) => [...(FIGURES as Record<string, () => string>)[id]().matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
   expect(VENN_SETS).toEqual({ A: [1, 2, 3, 4, 5, 6], B: [2, 4, 6, 8, 10] });
   // A only, then both, then B only, each number once
   expect(labelsOf('proof-methods-venn').filter((t) => /^\d+$/.test(t))).toEqual(['1', '3', '5', '2', '4', '6', '8', '10']);
