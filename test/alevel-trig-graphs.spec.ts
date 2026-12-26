@@ -745,7 +745,7 @@ test('labels in the figures stay at least 12px tall at 320px, and the page keeps
   });
   expect(small).toEqual([]);
   const count = await page.locator('main svg.graph-svg').count();
-  expect(count).toBe(20);
+  expect(count).toBe(21);
 });
 
 test('a defined word is linked with its plain name, with no bracketed extra in the link text', async ({ page }) => {
