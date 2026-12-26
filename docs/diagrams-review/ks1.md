@@ -122,7 +122,7 @@ Batches 1 and 2 (one PR, because batch 2 had a single High finding left): KS1-09
 
 Batch 3: KS1-08 (the number square), KS1-12, KS1-16, KS1-20, KS1-25, KS1-31, KS1-32, KS1-35. PR #616.
 
-Batch 4: not yet.
+Batch 4: KS1-19, KS1-22, KS1-37. PR #617.
 
 Batch 5: not yet.
 
