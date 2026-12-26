@@ -341,6 +341,8 @@ const STATED: Record<string, Record<string, Vec>> = {
   'vectors-2d-ratio': { AP: [2, 1], PB: [4, 2] },
   'vectors-2d-proof': { a: [6, 2], b: [2, 5], AB: [-4, 3], MN: [-2, 1.5] },
   'vectors-2d-collinear': { AB: [2, 1], BC: [4, 2] },
+  'vectors-2d-diagonal': { a: [6, 1], c: [2, 4], AB: [2, 4], OB: [8, 5] },
+  'vectors-2d-diagonals': { a: [6, 1], c: [2, 4], AB: [2, 4], OB: [8, 5], AC: [-4, 3] },
   'vectors-2d-flip': { v: [8 * Math.cos(rad(40)), 8 * Math.sin(rad(40))] },
   'vectors-2d-q-read': { a: [3, -4] },
   'vectors-2d-q-triangle': { AB: [4, 1], BC: [-1, 3] },

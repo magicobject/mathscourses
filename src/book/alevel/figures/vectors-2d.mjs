@@ -73,6 +73,31 @@ function arc(p, cx, cy, r, a0, a1) {
   p.raw(`<path class="guide" d="${d.trim()}"/>`);
 }
 
+/**
+ * The parallelogram OABC of the worked example, with OA = a and OC = c, drawn to the same numbers in both pictures so that
+ * the second picture only adds to the first. `both` adds the diagonal AC and the point where the diagonals cross.
+ */
+function diagonals(id, both, meta) {
+  const p = vplane(0, 9, 0, 6, { width: 560 });
+  p.line(2, 4, 8, 5, { cls: 'line', clip: false });
+  arrow(p, { name: 'a', from: [0, 0], vec: [6, 1], text: 'a', side: -1, off: 26 });
+  arrow(p, { name: 'c', from: [0, 0], vec: [2, 4], text: 'c', side: -1, off: 26 });
+  arrow(p, { name: 'AB', from: [6, 1], vec: [2, 4], text: 'c', side: 1, off: 26 });
+  arrow(p, { name: 'OB', from: [0, 0], vec: [8, 5], cls: 'curve-b', text: 'a + c', side: 1, off: 18, t: 0.66 });
+  p.point(0, 0);
+  p.point(6, 1, { label: 'A', dx: 14, dy: 28 });
+  p.point(8, 5, { label: 'B', dx: 12, dy: -14 });
+  p.point(2, 4, { label: 'C', dx: -14, dy: -12, anchor: 'end' });
+  if (both) {
+    arrow(p, { name: 'AC', from: [6, 1], vec: [-4, 3], cls: 'curve-c', text: `c ${MINUS} a`, side: -1, off: 18, t: 0.27 });
+    p.point(4, 2.5);
+    p.line(3.05, 2.5, 3.8, 2.5, { cls: 'line', clip: false }); // ties the words to the crossing point
+    p.text(2.48, 2.82, 'half of', {});
+    p.text(2.3, 2.12, '(a + c)', {});
+  }
+  return finish(p, { id, ...meta });
+}
+
 export const FIGURES = {
   // ---- lesson 1: vectors, column vectors, i and j ----
   'vectors-2d-equal': () => {
@@ -194,6 +219,16 @@ export const FIGURES = {
     p.point(7, 4, { label: 'C', dx: 14, dy: 30 });
     return finish(p, { id: 'vectors-2d-collinear', title: 'Three points on one line', desc: 'Three points A at (1, 1), B at (3, 2) and C at (7, 4) lie on one straight line. The arrow from A to B is labelled AB. The arrow from B to C is labelled BC and is twice as long, pointing the same way.' });
   },
+
+  // ---- lesson 5: the diagonals of a parallelogram, one step at a time ----
+  'vectors-2d-diagonal': () => diagonals('vectors-2d-diagonal', false, {
+    title: 'The parallelogram OABC and its diagonal OB',
+    desc: 'A parallelogram with corners O, A, B and C in order. An arrow a goes from O to A and an arrow c goes from O to C. An arrow from A to B is also labelled c. A dashed arrow along the diagonal from O to B is labelled a + c.',
+  }),
+  'vectors-2d-diagonals': () => diagonals('vectors-2d-diagonals', true, {
+    title: 'Both diagonals of the parallelogram OABC and the point where they cross',
+    desc: 'The same parallelogram OABC with both diagonals. A dashed arrow from O to B is labelled a + c. A dotted arrow from A to C is labelled c - a. A dot marks where the two diagonals cross, labelled half of (a + c). It is halfway along each diagonal.',
+  }),
 
   // ---- the flip: magnitude and direction back to components ----
   'vectors-2d-flip': () => {
