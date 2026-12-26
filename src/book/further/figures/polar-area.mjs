@@ -10,6 +10,9 @@ const SHADE_SAMPLES = 240;
 const THIRD = Math.PI / 3;
 const noRadius = () => 0;
 
+/** The one thin sector drawn between the two curves of the ring: it turns from theta = from to theta = to. */
+export const SLICE = Object.freeze({ from: 0.75, to: 1.1 });
+
 /** The equations the figures draw, so the unit test can check each picture against the same function. */
 export const CURVES = Object.freeze({
   spiral: (theta) => theta / 2,
@@ -51,6 +54,7 @@ export const REGIONS = Object.freeze({
   ],
   lune: [{ outer: CURVES.circle, inner: CURVES.cardioid, from: -THIRD, to: THIRD }],
   innerLoop: [{ outer: CURVES.loop, inner: noRadius, from: 2 * Math.PI / 3, to: 4 * Math.PI / 3 }],
+  slice: [{ outer: CURVES.bigCardioid, inner: CURVES.ringCircle, from: SLICE.from, to: SLICE.to }],
   lineCut: [{ outer: CURVES.cutCircle, inner: CURVES.cutLine, from: -THIRD, to: THIRD }],
 });
 
@@ -62,6 +66,7 @@ export const BOXES = Object.freeze({
   ring: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5 },
   twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
   loop: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
+  slice: { x: [-0.5, 3], y: [-0.5, 3], radii: [1, 2, 3], rayLength: 3 },
   lineCut: { x: [-0.5, 2.5], y: [-1.25, 1.25], radii: [1, 2], rayLength: 3 },
   readRose: { x: [-3.5, 3.5], y: [-3.5, 3.5], radii: [1, 2, 3], rayLength: 4 },
 });
@@ -125,6 +130,38 @@ export const FIGURES = {
       id: 'polar-area-petal',
       title: 'The rose r equals 2 cos 3 theta, with the petal along the positive x axis shaded and the two half-lines that bound it',
       desc: 'A rose of three equal petals on a polar grid with dashed rings at distances 1 and 2. The petal along the positive x axis is shaded: it runs from the origin out to distance 2 on the x axis and back to the origin. Two dashed half-lines from the origin, at the angles minus pi over 6 and pi over 6, touch the petal at the origin and mark where r is 0 on either side of it. The other two petals point to the upper left and the lower left and are not shaded. The area of the shaded petal is pi over 3.',
+    });
+  },
+
+  // ---- lesson 4: one thin sector between the two curves, with R and r measured along its two sides ----
+  'polar-area-slice': () => {
+    const graph = polarPlane(BOXES.slice);
+    shade(graph, REGIONS.slice);
+    // only the arcs near the sector, so that it is drawn large
+    drawCurve(graph, CURVES.bigCardioid, [[0.62, 1.45]]);
+    drawCurve(graph, CURVES.ringCircle, [[0, 1.45]], 'curve-b');
+    const { from, to } = SLICE;
+    const at = (radius, theta) => [radius * Math.cos(theta), radius * Math.sin(theta)];
+    for (const angle of [from, to]) graph.line(0, 0, ...at(CURVES.bigCardioid(angle), angle), { cls: 'line' });
+    // a measuring line beside one side of the sector: below the lower side for r, above the upper side for R
+    const measure = (angle, length, side, name, labelAlong) => {
+      const offset = (along, out) => {
+        const [x, y] = at(along, angle);
+        return [x - side * out * Math.sin(angle), y + side * out * Math.cos(angle)];
+      };
+      graph.line(...offset(0, 0.22), ...offset(length, 0.22), { cls: 'tangent' });
+      for (const end of [0, length]) graph.line(...offset(end, 0.12), ...offset(end, 0.32), { cls: 'tangent' });
+      graph.text(...offset(labelAlong, 0.48), name, { cls: 'alt', dy: 8 });
+    };
+    measure(from, CURVES.ringCircle(from), -1, 'r', 1.15);
+    measure(to, CURVES.bigCardioid(to), 1, 'R', 2.3);
+    graph.parametric((t) => 0.7 * Math.cos(t), (t) => 0.7 * Math.sin(t), from, to, { cls: 'line', samples: 40 });
+    graph.text(...at(1.4, (from + to) / 2), '\u03b4\u03b8', { cls: 'alt', dy: 8 });
+    graph.point(0, 0, { open: true });
+    return finish(graph, {
+      id: 'polar-area-slice',
+      title: 'One thin sector between the circle r equals 2 and the cardioid r equals 2 plus 2 cos theta, with only its outer part shaded',
+      desc: 'Part of a cardioid, drawn as a solid curve, and part of a circle of radius 2 about the origin, drawn as a dashed curve, in the first quarter of a polar grid. Two straight lines from the origin, a small angle apart (called delta theta), run out to the cardioid and make one thin sector. The part of the sector inside the circle is not shaded. The part between the circle and the cardioid is shaded. A measuring line beside the lower side, from the origin to the circle, is labelled r. A measuring line beside the upper side, from the origin to the cardioid, is labelled capital R.',
     });
   },
 

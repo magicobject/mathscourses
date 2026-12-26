@@ -18,7 +18,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { compile } from './support/polar-expression.mjs';
 import { splitTangentsLesson } from './support/polar-tangents-lesson.mjs';
-import { FIGURES, CURVES, RANGES, BOXES, heightFor } from '../src/book/further/figures/polar-coordinates.mjs';
+import { FIGURES, QUARTERS, CURVES, RANGES, BOXES, heightFor } from '../src/book/further/figures/polar-coordinates.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 // The tangents lesson (lesson 6) has its own test, test-unit/further-polar-tangents.test.mjs, so this file reads the page without it.
@@ -834,7 +834,8 @@ test('every figure keeps one scale on both axes, has a ring for each radius, and
   for (const [name, box] of Object.entries(BOXES)) assert.ok(close(unitOf(box) * (box.y[1] - box.y[0]) + 44 + 52, heightFor(box), 1e-3), `${name}: the same pixels per unit up as across`);
   for (const id of Object.keys(FIGURES)) {
     const svg = FIGURES[id]();
-    assert.match(svg, /viewBox="0 0 720 [\d.]+"/);
+    // the four-quarter picture is two panels wide, narrower than a single grid so its labels stay large on a phone
+    assert.match(svg, id === 'polar-coordinates-quarters' ? /viewBox="0 0 600 720"/ : /viewBox="0 0 720 [\d.]+"/);
     assert.match(svg, /<title[^>]*>[^<]{10,}<\/title>/);
     assert.match(svg, /<desc[^>]*>[^<]{80,}<\/desc>/);
   }
@@ -845,4 +846,46 @@ test('every figure keeps one scale on both axes, has a ring for each radius, and
   const [firstRing] = [...point.matchAll(/<path class="guide" d="([^"]+)"/g)].map((found) => pathPoints(found[1]));
   const poleInPixels = [64 - BOXES.point.x[0] * unit, 44 + BOXES.point.y[1] * unit];
   for (const ringPoint of firstRing) assert.ok(close(Math.hypot(ringPoint[0] - poleInPixels[0], ringPoint[1] - poleInPixels[1]) / unit, 1, 5e-3), 'a point on the first ring is 1 unit from the pole');
+});
+
+test('the four-quarter figure draws each point, angle and rule from the worked-example coordinates', () => {
+  const svg = FIGURES['polar-coordinates-quarters']();
+  const root3 = Math.sqrt(3);
+  const expected = { 1: [3, 3, '\u03b8 = \u03c6'], 2: [-1, root3, '\u03b8 = \u03c0 \u2212 \u03c6'], 3: [-3, -4, '\u03b8 = \u03c6 \u2212 \u03c0'], 4: [3, -3, '\u03b8 = \u2212\u03c6'] };
+  // the same four points as the page's worked examples
+  for (const written of ['(3, 3)', '(-1, sqrt(3))', '(-3, -4)', '(3, -3)']) assert.ok(SOURCE.includes(`{m:${written}}`), `${written} is a worked example`);
+  const panels = svg.split('<g class="quarter-panel" ').slice(1);
+  assert.deepEqual(panels.map((panel) => Number(/data-quarter="(\d)"/.exec(panel)[1])), [2, 1, 3, 4], 'the panels sit where their quarters lie, as on the Argand page');
+  assert.equal(QUARTERS.length, 4);
+  for (const panel of panels) {
+    const quarter = Number(/data-quarter="(\d)"/.exec(panel)[1]);
+    const [x, y, rule] = expected[quarter];
+    const [drawnX, drawnY] = /data-point="([^"]+)"/.exec(panel)[1].split(',').map(Number);
+    assert.ok(close(drawnX, x, 1e-9) && close(drawnY, y, 1e-9), `quarter ${quarter}: the point`);
+    const [originX, originY] = /data-origin="([^"]+)"/.exec(panel)[1].split(',').map(Number);
+    const angleOf = (px, py) => Math.atan2(originY - py, px - originX);
+    const apart = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+    const theta = Math.atan2(y, x);
+    const [dotX, dotY] = /<circle class="pt" cx="([0-9.]+)" cy="([0-9.]+)"/.exec(panel).slice(1).map(Number);
+    assert.ok(apart(angleOf(dotX, dotY), theta) < 1e-3, `quarter ${quarter}: the dot is in the direction of the point`);
+    const unit = Math.hypot(dotX - originX, dotY - originY) / Math.hypot(x, y);
+    const rings = [...panel.matchAll(/<circle class="guide" data-radius="(\d)" cx="[0-9.]+" cy="[0-9.]+" r="([0-9.]+)"/g)];
+    assert.ok(rings.length >= 2, `quarter ${quarter}: rings`);
+    for (const [, radius, pixels] of rings) assert.ok(close(Number(pixels), Number(radius) * unit, 0.02), `quarter ${quarter}: ring ${radius} is to the same scale as the point`);
+    const arc = (name) => {
+      const found = new RegExp(`class="angle-${name}"><path class="[^"]+" d="M([0-9.]+) ([0-9.]+) A[0-9.]+ [0-9.]+ 0 0 ([01]) ([0-9.]+) ([0-9.]+)"`).exec(panel);
+      const [x0, y0, sweep, x1, y1] = found.slice(1).map(Number);
+      return { from: angleOf(x0, y0), to: angleOf(x1, y1), anticlockwise: sweep === 0 };
+    };
+    const phi = arc('phi');
+    assert.ok(apart(phi.from, x > 0 ? 0 : Math.PI) < 1e-3 && apart(phi.to, theta) < 1e-3, `quarter ${quarter}: phi lies between the x axis and the line`);
+    const turn = arc('theta');
+    assert.ok(apart(turn.from, 0) < 1e-3, `quarter ${quarter}: theta starts on the initial line`);
+    assert.equal(turn.anticlockwise, theta > 0, `quarter ${quarter}: theta turns the right way`);
+    const [headX, headY] = /class="angle-theta">.+?<polygon class="arrowhead" points="([^" ]+)/.exec(panel)[1].split(',').map(Number);
+    assert.ok(apart(angleOf(headX, headY), theta) < 1e-3, `quarter ${quarter}: the arrowhead of theta ends on the line`);
+    assert.ok(panel.includes(`>${rule}</text>`), `quarter ${quarter}: the rule`);
+    const acute = Math.atan(Math.abs(y / x));
+    assert.ok(close([acute, Math.PI - acute, acute - Math.PI, -acute][quarter - 1], theta, 1e-9), `quarter ${quarter}: the rule gives the angle`);
+  }
 });
