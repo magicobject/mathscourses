@@ -5,7 +5,8 @@
 //
 // Lesson 3, "a region between two curves", has two pictures drawn from the same two functions, y = x and y = x^2:
 // the region with one thin strip, and the washer that strip sweeps out, seen face on. The washer's radii are the two heights
-// of the strip, so the ring has the proportions of the region. test-unit/further-volumes-of-revolution.test.mjs recomputes them.
+// of the strip, so the ring has the proportions of the region. Lesson 5 has the triangle that spins into a cone and the half-circle
+// that spins into a sphere, with letters only. test-unit/further-volumes-of-revolution.test.mjs recomputes them.
 import { plane } from '../../alevel/figure-lib.mjs';
 import { solidOfRevolution, discSlice } from '../solid-lib.mjs';
 
@@ -13,6 +14,11 @@ import { solidOfRevolution, discSlice } from '../solid-lib.mjs';
 export const ROOT_SOLID = Object.freeze({ radius: Math.sqrt, from: 0, to: 4, slice: Object.freeze([2.1, 2.3]) });
 /** Lesson 2: the bowl. The curve y = x^2 (x >= 0) between y = 1 and y = 9, spun about the y-axis: the radius at height y is sqrt(y). */
 export const BOWL = Object.freeze({ radius: Math.sqrt, from: 1, to: 9, slice: Object.freeze([4.7, 5.3]) });
+/** Lesson 5: the line y = (r/h)x from 0 to h and the half-circle y = root(r^2 - x^2) from -r to r. The lengths only set the shape; the pictures carry letters. */
+export const CONE = Object.freeze({ r: 1.5, h: 2.8 });
+export const coneLine = (x) => (CONE.r / CONE.h) * x;
+export const SPHERE = Object.freeze({ r: 1.5, radiusAngle: 40 });
+export const halfCircle = (x) => Math.sqrt(Math.max(0, SPHERE.r ** 2 - x * x));
 const middleOf = ([low, high]) => (low + high) / 2;
 
 export const upperCurve = (x) => x;
@@ -26,10 +32,10 @@ const MARGIN = Object.freeze({ left: 40, right: 40, top: 50, bottom: 40 });
 const fmt = (value) => (Math.round(value * 100) / 100).toString();
 
 /** A plane at the same number of pixels per unit across and up. */
-function equalPlane([xmin, xmax], [ymin, ymax], options = {}) {
-  const unit = (WIDTH - MARGIN.left - MARGIN.right) / (xmax - xmin);
+function equalPlane([xmin, xmax], [ymin, ymax], { width = WIDTH, ...options } = {}) {
+  const unit = (width - MARGIN.left - MARGIN.right) / (xmax - xmin);
   const height = Math.round((ymax - ymin) * unit + MARGIN.top + MARGIN.bottom);
-  return plane({ xmin, xmax, ymin, ymax, width: WIDTH, height, ...MARGIN, grid: false, ticks: false, ...options });
+  return plane({ xmin, xmax, ymin, ymax, width, height, ...MARGIN, grid: false, ticks: false, ...options });
 }
 
 /** A measuring line with an arrowhead at each end, between two points in graph units. */
@@ -120,6 +126,43 @@ export const FIGURES = {
       id: 'volumes-of-revolution-bowl',
       title: 'The bowl made by spinning part of the curve y equals x squared about the y-axis, with one thin disc lying flat inside it',
       desc: 'The curve y = x squared on the right, drawn as a solid line, and its mirror image on the left, drawn as a dashed line, make the outline of a bowl standing on the y-axis. Its lower rim is a small oval at the height 1 and its upper rim is a large oval at the height 9. Between them one thin disc lies flat. The distance from the y-axis to the edge of the disc is labelled x, and the thickness of the disc is labelled delta y. The scales on the two axes are different.',
+    });
+  },
+
+  // ---- lesson 5: the flat shapes that spin into a cone and a sphere ----
+  'volumes-of-revolution-cone': () => {
+    const { r, h } = CONE;
+    const graph = equalPlane([-0.5, 3.75], [-2.3, 1.85], { width: 540 });
+    solidOfRevolution(graph, { radius: coneLine, axis: 'x', from: 0, to: h, region: true });
+    graph.line(0, 0, h, 0, { cls: 'line' });
+    graph.line(h, 0, h, r, { cls: 'line' });
+    graph.text(h, r / 2, 'r', { dx: 24, dy: 8 });
+    // h is measured under the solid, where nothing crosses it
+    graph.line(h, -r, h, -1.98, { cls: 'guide' });
+    measure(graph, [0, -1.85], [h, -1.85], 'h');
+    graph.text(h / 2, -1.85, 'h', { dy: 34 });
+    graph.text(1.45, 1.15, 'y = (r/h)x', { anchor: 'end' });
+    return graph.svg({
+      id: 'volumes-of-revolution-cone',
+      title: 'A right-angled triangle under a sloping line, and the cone it sweeps out about the x-axis',
+      desc: 'Axes x and y with the same scale on both. A solid line labelled y = r over h times x slopes up from the origin. The triangle between the line, the x-axis and an upright side is shaded. The upright side is labelled r. The mirror image of the line, below the axis, is dashed. The two lines and an oval round the upright side are the outline of a cone lying on its side, with its point at the origin and its round base facing to the right. Under the cone, the distance along the axis from its point to its base is labelled h.',
+    });
+  },
+  'volumes-of-revolution-sphere': () => {
+    const { r, radiusAngle } = SPHERE;
+    const graph = equalPlane([-2.1, 2.1], [-1.8, 1.95], { width: 540 });
+    solidOfRevolution(graph, { radius: halfCircle, axis: 'x', from: -r, to: r, sections: [0], region: true, samples: 720 });
+    graph.line(-r, 0, r, 0, { cls: 'line' });
+    const angle = (radiusAngle * Math.PI) / 180;
+    graph.line(0, 0, r * Math.cos(angle), r * Math.sin(angle), { cls: 'line' });
+    graph.point(0, 0);
+    graph.text(0.72 * r * Math.cos(angle), 0.72 * r * Math.sin(angle), 'r', { dx: -14, dy: -14 });
+    graph.text(-r, 0, '-r', { anchor: 'end', dx: -8, dy: 34 });
+    graph.text(r, 0, 'r', { anchor: 'start', dx: 10, dy: 34 });
+    return graph.svg({
+      id: 'volumes-of-revolution-sphere',
+      title: 'A half-circle on the x-axis, and the sphere it sweeps out about the axis',
+      desc: 'Axes x and y with the same scale on both. A solid half-circle stands on the x-axis with its centre at the origin, and the region inside it is shaded. It meets the axis at the points labelled minus r and r. A straight line from the centre to the half-circle is labelled r. The mirror image of the half-circle, below the axis, is dashed. An upright oval through the centre shows that the full outline is a round ball.',
     });
   },
 
