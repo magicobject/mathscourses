@@ -238,6 +238,7 @@ const finish = (p, meta) => {
 const rad = (d) => (d * Math.PI) / 180;
 const sinD = (x) => Math.sin(rad(x));
 const cosD = (x) => Math.cos(rad(x));
+const tanD = (x) => Math.tan(rad(x));
 const secD = (x) => 1 / Math.cos(rad(x));
 const cosecD = (x) => 1 / Math.sin(rad(x));
 const cotD = (x) => Math.cos(rad(x)) / Math.sin(rad(x));
@@ -320,6 +321,54 @@ export const FIGURES = {
       id,
       title: 'The graph of y = cot(x) from 0 degrees to 360 degrees, with vertical asymptotes at 0, 180 and 360 degrees',
       desc: `The graph of y = cot(x) from 0${DEG} to 360${DEG}, in two pieces that each fall from left to right. Dashed vertical lines, labelled x = 180${DEG} and x = 360${DEG}, are asymptotes, and the y-axis is the asymptote at 0${DEG}. In the first piece the curve comes down from far above, passes through the marked point (45${DEG}, 1), crosses the x-axis at the marked point (90${DEG}, 0), passes through the marked point (135${DEG}, -1) and goes down towards the asymptote at 180${DEG}. The second piece is the same shape, 180${DEG} further to the right.`,
+    });
+  },
+
+  // ---- lesson 5: the one piece of sine, cosine and tangent that is kept (solid), and the rest (dashed) ----
+  'trig-reciprocal-inverse-piece-sin': () => {
+    const id = 'trig-reciprocal-inverse-piece-sin';
+    const p = sketch(id, { xmin: -400, xmax: 400, ymin: -2.2, ymax: 2.2, rows: 2, height: 500 });
+    keyRow(p, id, 0, 'curve', `kept: ${MINUS}90${DEG} to 90${DEG}`);
+    keyRow(p, id, 1, 'curve-b', 'the rest of y = sin(x)');
+    draw(p, id, [{ name: 'left', cls: 'curve-b', fn: sinD, from: -360, to: -90 }, { name: 'kept', fn: sinD, from: -90, to: 90 }, { name: 'right', cls: 'curve-b', fn: sinD, from: 90, to: 360 }]);
+    level(p, id, { name: 'k', y: 0.5, text: 'y = 0.5', at: 400 });
+    for (const [name, x] of [['s1', -330], ['s2', -210], ['s3', 30], ['s4', 150]]) mark(p, id, { name, x, y: 0.5, text: `${x}${DEG}` });
+    mark(p, id, { name: 'e1', x: -90, y: -1, text: `(-90${DEG}, -1)` });
+    mark(p, id, { name: 'e2', x: 90, y: 1, text: `(90${DEG}, 1)` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = sin(x) from -360 degrees to 360 degrees, with only the piece from -90 degrees to 90 degrees kept',
+      desc: `The sine wave from -360${DEG} to 360${DEG}. The piece from -90${DEG} to 90${DEG} is solid. It rises all the way from the marked end point (-90${DEG}, -1) to the marked end point (90${DEG}, 1). The rest of the wave is dashed. A thin dashed horizontal line, labelled y = 0.5, meets the wave at four marked points: (-330${DEG}, 0.5), (-210${DEG}, 0.5), (30${DEG}, 0.5) and (150${DEG}, 0.5). Only (30${DEG}, 0.5) is on the solid piece.`,
+    });
+  },
+
+  'trig-reciprocal-inverse-piece-cos': () => {
+    const id = 'trig-reciprocal-inverse-piece-cos';
+    const p = sketch(id, { xmin: -400, xmax: 400, ymin: -2.2, ymax: 2.2, rows: 2, height: 500 });
+    keyRow(p, id, 0, 'curve', `kept: 0${DEG} to 180${DEG}`);
+    keyRow(p, id, 1, 'curve-b', 'the rest of y = cos(x)');
+    draw(p, id, [{ name: 'left', cls: 'curve-b', fn: cosD, from: -360, to: 0 }, { name: 'kept', fn: cosD, from: 0, to: 180 }, { name: 'right', cls: 'curve-b', fn: cosD, from: 180, to: 360 }]);
+    mark(p, id, { name: 'e1', x: 0, y: 1, text: `(0${DEG}, 1)` });
+    mark(p, id, { name: 'e2', x: 180, y: -1, text: `(180${DEG}, -1)` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = cos(x) from -360 degrees to 360 degrees, with only the piece from 0 degrees to 180 degrees kept',
+      desc: `The cosine wave from -360${DEG} to 360${DEG}. The piece from 0${DEG} to 180${DEG} is solid. It falls all the way from the marked end point (0${DEG}, 1) to the marked end point (180${DEG}, -1). The rest of the wave is dashed.`,
+    });
+  },
+
+  'trig-reciprocal-inverse-piece-tan': () => {
+    const id = 'trig-reciprocal-inverse-piece-tan';
+    const p = sketch(id, { xmin: -240, xmax: 240, ymin: -5, ymax: 5, rows: 2, height: 600 });
+    keyRow(p, id, 0, 'curve', `kept: between ${MINUS}90${DEG} and 90${DEG}`);
+    keyRow(p, id, 1, 'curve-b', 'the rest of y = tan(x)');
+    draw(p, id, [{ name: 'left', cls: 'curve-b', fn: tanD, from: -225, to: -90 }, { name: 'kept', fn: tanD, from: -90, to: 90 }, { name: 'right', cls: 'curve-b', fn: tanD, from: 90, to: 225 }]);
+    vlevel(p, id, { name: 'v1', x: -90, text: `x = ${MINUS}90${DEG}`, at: 3.8 });
+    vlevel(p, id, { name: 'v2', x: 90, text: `x = 90${DEG}`, at: -3.8 });
+    return finish(p, {
+      id,
+      title: 'The graph of y = tan(x), with only the branch between -90 degrees and 90 degrees kept',
+      desc: `The graph of y = tan(x) from -225${DEG} to 225${DEG}. Dashed vertical lines, labelled x = -90${DEG} and x = 90${DEG}, are asymptotes. The branch between them is solid. It rises through the origin, from far below to far above, so it takes every value once. The branches on each side are dashed.`,
     });
   },
 
