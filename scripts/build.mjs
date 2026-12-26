@@ -14,6 +14,8 @@ import { fillBigIdeasHub } from './build-big-ideas-hub.mjs';
 import { addBigIdeaLines } from './build-big-ideas-course-lines.mjs';
 import { addDoors } from './build-big-ideas-doors.mjs';
 import { addLegends } from './build-big-ideas-legends.mjs';
+import { checkContexts } from '../src/site/contexts.mjs';
+import { checkQuestionContexts } from './question-contexts-lib.mjs';
 import { addCourseConnections } from './build-course-connections.mjs';
 import { NAV, PAGES } from '../src/pages.config.mjs';
 import { STRANDS, TOPICS } from '../src/book/topics.mjs';
@@ -48,6 +50,10 @@ import { TEACHING_RESEARCH_PAGES, fillTeachingResearchPage } from './teaching-re
 import { bindThousandsInBuiltSite } from './thousands-spacing.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// First, because it is quick: a question tagged with a context that is not in src/site/contexts.mjs stops the build.
+checkContexts();
+console.log(`checked the contexts of ${checkQuestionContexts(root)} tagged questions`);
 const read = (path) => readFileSync(join(root, path), 'utf8');
 
 const shell = loadShell(root);
