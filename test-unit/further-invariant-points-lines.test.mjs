@@ -17,6 +17,7 @@ import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
 import { FIGURES } from '../src/book/further/figures/invariant-points-lines.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { LINES_MATRIX, SLIDING, STILL, LEAVING, FAMILY, OFF_POINT, REFLECTION, ENLARGEMENT, QUARTER_TURN, imageBy } from '../src/book/further/figures/invariant-points-lines.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'invariant-points-lines.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -897,11 +898,11 @@ test('the page covers what the syllabus lists for this topic and leaves the late
 // ================================================================ the figures
 test('the figures are drawn from their matrices, and the one in a question does not give the answer away', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 3);
+  assert.equal(ids.length, 8);
   for (const id of ids) {
     const svg = FIGURES[id]();
     assert.match(svg, /<svg /);
-    assert.match(svg, /data-matrix="/);
+    if (/shear|stretch|which/.test(id)) assert.match(svg, /data-matrix="/);
     assert.ok(SOURCE.includes(`{fig:${id}}`), `${id} is used on the page`);
     assert.match(svg, /<title/);
     assert.match(svg, /<desc/);
@@ -919,4 +920,41 @@ test('the figures are drawn from their matrices, and the one in a question does 
   assert.match(stretch, /data-matrix="3,0,0,1"/);
   assert.match(stretch, /class="transform-image" data-points="0,1 3,1 3,2"/);
   assert.match(stretch, /class="transform-object" data-points="0,1 1,1 1,2"/);
+});
+
+const movesIn = (svg) => [...svg.matchAll(/<g data-from="([^"]+)" data-to="([^"]+)"/g)].map(([, from, to]) => [from.split(',').map(Number), to.split(',').map(Number)]);
+
+test('every arrow of the line pictures goes from a point to its image, on or off its line as the picture says', () => {
+  assert.deepEqual(LINES_MATRIX.map((row) => [...row]), [[2, 1], [2, 3]]);
+  const slide = movesIn(FIGURES['invariant-points-lines-slide']());
+  assert.equal(slide.length, 2);
+  for (const [from, to] of slide) assert.deepEqual(to, imageBy(LINES_MATRIX, from));
+  assert.equal(SLIDING[1], 2 * SLIDING[0]);
+  assert.equal(imageBy(LINES_MATRIX, SLIDING)[1], 2 * imageBy(LINES_MATRIX, SLIDING)[0]);
+  assert.equal(LEAVING[1], LEAVING[0]);
+  assert.deepEqual(imageBy(LINES_MATRIX, STILL), [...STILL]);
+  assert.notEqual(imageBy(LINES_MATRIX, LEAVING)[1], imageBy(LINES_MATRIX, LEAVING)[0]);
+
+  const family = movesIn(FIGURES['invariant-points-lines-family']());
+  assert.equal(family.length, 4);
+  for (const [from, to] of family) assert.deepEqual(to, imageBy(LINES_MATRIX, from));
+  for (const { k, point } of FAMILY) { const [x, y] = imageBy(LINES_MATRIX, point); assert.equal(point[1], 2 * point[0] + k); assert.equal(y, 2 * x + k); }
+  const [offX, offY] = imageBy(LINES_MATRIX, OFF_POINT);
+  assert.equal(OFF_POINT[1], 3 - OFF_POINT[0]);
+  assert.notEqual(offY, 3 - offX);
+});
+
+test('the reflection, enlargement and quarter turn pictures follow their matrices', () => {
+  for (const [id, { matrix, points }] of [['invariant-points-lines-mirror', REFLECTION], ['invariant-points-lines-enlarge', ENLARGEMENT]]) {
+    const moves = movesIn(FIGURES[id]());
+    assert.equal(moves.length, points.length);
+    for (const [from, to] of moves) assert.deepEqual(to, imageBy(matrix, from));
+  }
+  // a reflection keeps each point on its line x + y = k
+  for (const [x, y] of REFLECTION.points) { const [imageX, imageY] = imageBy(REFLECTION.matrix, [x, y]); assert.equal(imageX + imageY, x + y); }
+  const [x, y] = QUARTER_TURN.point;
+  const [imageX, imageY] = imageBy(QUARTER_TURN.matrix, QUARTER_TURN.point);
+  assert.equal(x * imageX + y * imageY, 0);
+  const turn = FIGURES['invariant-points-lines-turn']();
+  assert.ok(turn.includes('(2, 1)') && turn.includes('no line'));
 });

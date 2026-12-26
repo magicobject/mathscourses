@@ -14,6 +14,7 @@ import { fillBigIdeasHub } from './build-big-ideas-hub.mjs';
 import { addBigIdeaLines } from './build-big-ideas-course-lines.mjs';
 import { addDoors } from './build-big-ideas-doors.mjs';
 import { addLegends } from './build-big-ideas-legends.mjs';
+import { addTrails } from './build-big-ideas-trails.mjs';
 import { checkContexts } from '../src/site/contexts.mjs';
 import { checkQuestionContexts } from './question-contexts-lib.mjs';
 import { addCourseConnections } from './build-course-connections.mjs';
@@ -45,6 +46,7 @@ import { copyPersonalDetailsScreen, copyReplyAddressCheck, writeFeedbackPageList
 import { writeTokenedModules } from './module-tokens.mjs';
 import { writeSiteSwitchFiles } from './site-switch.mjs';
 import { checkBuiltPrivacyPage } from './privacy-placeholders.mjs';
+import { fillCourseMap } from './course-map.mjs';
 import { fillContactRoute } from './privacy-contact.mjs';
 import { fillContactPage } from './contact-page.mjs';
 import { TEACHING_RESEARCH_PAGES, fillTeachingResearchPage } from './teaching-research-page.mjs';
@@ -278,6 +280,7 @@ for (const page of ordered) {
   // The privacy page's route to the contact page depends on the contact page's own go-live gate.
   if (merged.slug === 'privacy') content = fillContactRoute(content);
   if (merged.slug === 'contact') content = fillContactPage(content);
+  if (merged.slug === 'introduction') content = fillCourseMap(content, read('src/pages/courses/index.html'));
   if (merged.slug.startsWith('big-ideas/')) content = fillBigIdeasHub(content, merged.slug);
   if (Object.hasOwn(TEACHING_RESEARCH_PAGES, merged.slug)) content = fillTeachingResearchPage(content, TEACHING_RESEARCH_PAGES[merged.slug]);
   if (isBook && !merged.keyTopic && !merged.lessonHtml) {
@@ -334,5 +337,6 @@ checkBuiltPrivacyPage(root); // fails the build if the site is live and the priv
 console.log(`added "Why learn this?" to ${await addCourseConnections(root)} course topic pages`); // after every course builder, like the line below
 console.log(`filled ${await addDoors(root)} doors on "What do you like?"`); // after every course builder: it names each topic from its page
 console.log(`filled ${await addLegends(root)} cards on "True or legend?"`);
+console.log(`filled ${addTrails(root)} interest trails, and listed them on "What do you like?"`); // after every course builder: it names each course page from its heading
 console.log(`added the Big Ideas line to ${addBigIdeaLines(root)} course topic pages`); // after every course builder: it edits their built pages
 console.log(`built public/sitemap-pages.xml (${writePagesSitemap(root)} pages)`); // last: it reads every built page

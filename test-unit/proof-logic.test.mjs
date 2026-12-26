@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { REGIONS } from '../src/book/alevel/figures/proof-logic.mjs';
+import { EIGHTS, FOUR_CASES, REGIONS } from '../src/book/alevel/figures/proof-logic.mjs';
 
 const PAGE = readFileSync(new URL('../src/pages/courses/a-level/proof-logic.html', import.meta.url), 'utf8');
 
@@ -366,4 +366,14 @@ test('the nested-sets figure puts every number it shows in the right region', ()
   }
   // the regions do not overlap and cover the positive integers
   for (const n of POSITIVE_INTEGERS) assert.equal(Object.values(REGIONS).filter((region) => region.rule(n)).length, 1, `n = ${n}`);
+});
+
+test('the four-cases grid and the multiples-of-8 picture put each sample number where its rule says', () => {
+  const isEven = isMultipleOf(2);
+  assert.ok(isMultipleOf(10)(FOUR_CASES.multipleAndEven) && isEven(FOUR_CASES.multipleAndEven));
+  assert.ok(!isMultipleOf(10)(FOUR_CASES.notMultipleAndEven) && isEven(FOUR_CASES.notMultipleAndEven));
+  assert.ok(!isMultipleOf(10)(FOUR_CASES.notMultipleAndOdd) && !isEven(FOUR_CASES.notMultipleAndOdd));
+  assert.ok(EIGHTS.inner.every(isMultipleOf(8)));
+  assert.ok(EIGHTS.outerOnly.every((n) => isEven(n) && !isMultipleOf(8)(n)));
+  assert.ok(!isEven(EIGHTS.outside));
 });

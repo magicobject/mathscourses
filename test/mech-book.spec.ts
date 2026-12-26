@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { MECH_BOOK_PATH, MECH_PAGES, MECH_TOPICS, MECH_TOPIC_DATA } from './support/mech-pages';
 import { servedPath } from '../scripts/served-path.mjs';
 
@@ -24,6 +24,7 @@ test.describe('the Mechanics book is linked in, is indexable, and its answer key
     const linkingPaths = ['/index.html', '/courses/', '/courses/a-level/'];
     const otherHubs = ['/courses/gcse/', '/courses/a-level-statistics/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/further-mechanics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...linkingPaths, ...otherHubs]) {
+      if (PAGES_FREE_TO_LINK_TO_COURSES.includes(path)) continue;
       await page.goto(path);
       const mustLink = linkingPaths.includes(path);
       const links = page.locator(toBook + ':not(header a):not(footer a)');

@@ -189,9 +189,9 @@ test('the numbers in the lesson text and worked examples are right', () => {
   assert.equal(15 + 20, 35); assert.equal(35 - 25, 10);
 });
 
-test('the four drawn figures are each placed once, beside the example they draw', () => {
+test('the drawn figures are each placed once, beside the example they draw', () => {
   const tokens = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
-  assert.deepEqual(tokens, ['habit-draw-box', 'habit-draw-inequality-quadratic', 'habit-draw-inequality-cubic', 'habit-draw-modulus-levels']);
+  assert.deepEqual(tokens, ['habit-draw-touch', 'habit-draw-three-crossings', 'habit-draw-hiker', 'habit-draw-box', 'habit-draw-inequality-quadratic', 'habit-draw-inequality-cubic', 'habit-draw-modulus-levels']);
 });
 
 test('the two figures written into the page have a title and a description, a unique id and only the book colours', () => {

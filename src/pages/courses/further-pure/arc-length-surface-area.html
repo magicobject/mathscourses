@@ -92,6 +92,7 @@
       <p><b>Key idea:</b> the length of the curve {m:y=f(x)} from {m:x=a} to {m:x=b} is {m:s=int(a, b) sqrt(1+(frac(dy, dx))^2) dx}. If the curve is given as {m:x=g(y)}, swap the roles: {m:s=int(c, d) sqrt(1+(frac(dx, dy))^2) dy}, with limits that are values of {m:y}. The integral can be done by hand only when {m:1+(frac(dy, dx))^2} simplifies, most often because it is a <b>perfect square</b>. Work out {m:frac(dy, dx)}, square it, add 1, and look for a square.</p>
     </div>
     <figure class="figure-lg">{fig:arc-length-surface-area-chords}<figcaption>The curve {m:y=frac(x^3, 6)+frac(1, 2x)} from {m:x=1} to {m:x=2}, with four straight chords joining the marked points. The chords add up to about 1.412. The exact length of the curve is {m:frac(17, 12)}, about 1.417.</figcaption></figure>
+    <figure class="figure-lg">{fig:arc-length-surface-area-piece}<figcaption>One piece of the curve and its chord, drawn much larger than they would be. The chord is the hypotenuse of a right-angled triangle. The smaller the piece, the closer the curve lies to its chord.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a straight line, as a check</h3>
       <p>Find the length of {m:y=2x+1} from {m:x=0} to {m:x=3}.</p>
@@ -601,6 +602,8 @@
       <p><b>Key idea:</b> spinning {m:y=f(x)} for {m:a<=x<=b} about the {m:x}-axis gives the surface area {m:S=2 pi int(a, b) y sqrt(1+(frac(dy, dx))^2) dx}. About the {m:y}-axis the distance from the axis is {m:x}, so {m:S=2 pi int(a, b) x sqrt(1+(frac(dy, dx))^2) dx}. Always ask which axis, then use the distance from <em>that</em> axis. If the curve is given as {m:x=g(y)}, use {m:ds=sqrt(1+(frac(dx, dy))^2) dy} and limits in {m:y}. The product {m:y ds} often simplifies nicely, even when {m:ds} alone does not.</p>
     </div>
     <figure class="figure-lg">{fig:arc-length-surface-area-spin}<figcaption>The curve {m:y=sqrt(x)} from {m:x=0} to {m:x=4}, with its mirror image (dashed). Spun about the {m:x}-axis it sweeps out a bowl. A piece of the curve at {m:x=2} is a distance {m:y} from the axis, so it sweeps out a band of circumference {m:2 pi y}.</figcaption></figure>
+    <figure class="figure-lg">{fig:arc-length-surface-area-band}<figcaption>One band of the surface, drawn much wider than it would be. Its width is {m:ds}, measured along the slanting curve. It is the hypotenuse of the small triangle, so it is longer than {m:dx}, the distance straight across.</figcaption></figure>
+    <figure class="figure-lg">{fig:arc-length-surface-area-strip}<figcaption>The same band, cut and laid flat. A thin band is nearly a rectangle, as long as the circle of radius {m:y} and as wide as {m:ds}. The two red ends are the two sides of the cut.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a cone, as a check</h3>
       <p>The line {m:y=frac(4, 3)x} for {m:0<=x<=3} is spun about the {m:x}-axis. Find the surface area.</p>
