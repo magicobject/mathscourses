@@ -1,5 +1,5 @@
-// Figure for logic-necessary-sufficient: the statement x squared > 4 and five conditions on stacked number lines.
-import { frame, seg, rect, dot, text } from '../../alevel/term-figures/draw.mjs';
+// Figures for logic-necessary-sufficient: one set of numbers inside another, and x squared > 4 with five conditions on stacked number lines.
+import { frame, seg, rect, dot, text, ring, TINT } from '../../alevel/term-figures/draw.mjs';
 
 const [MIN, MAX] = [-5, 5];
 const [X0, X1] = [24, 316];
@@ -36,4 +36,26 @@ function sixLines() {
     body, { width: 340, height })}<figcaption>A condition is necessary when its thick part covers every thick part of S, and sufficient when its thick part fits inside S.</figcaption></figure>`;
 }
 
-export const FIGURES = { 'logic-necessary-sufficient-lines': sixLines };
+/** "from ring is <word> for to ring", as two named boxes joined by a plain line (an arrow would read as "implies"); top is the y of the word. */
+const implication = (top, word, from, to) => {
+  const boxFor = (x, name) => rect(x, top + 10, 120, 40, { fill: name === 'inner ring' ? TINT : '' }) + text(x + 60, top + 37, name, { cls: 'small' });
+  return text(170, top, word, { cls: 'small' }) + boxFor(2, from) + seg(126, top + 30, 214, top + 30) + boxFor(218, to);
+};
+
+function nestedRings() {
+  const body = ring(170, 132, 112) + ring(170, 162, 72, { fill: TINT })
+    + text(170, 52, 'multiples', { cls: 'small' }) + text(170, 76, 'of 4', { cls: 'small' })
+    + text(170, 136, 'multiples', { cls: 'small' }) + text(170, 160, 'of 12', { cls: 'small' })
+    + dot(154, 192) + text(170, 200, '12', { anchor: 'start' })
+    + dot(78, 130) + text(78, 162, '8')
+    + implication(272, 'is sufficient for', 'inner ring', 'outer ring')
+    + implication(350, 'is necessary for', 'outer ring', 'inner ring');
+  return `<figure class="figure-lg">${frame('fig-logic-nested', 'The multiples of 12 drawn as a ring inside the ring of multiples of 4',
+    'A large ring holds the multiples of 4 and a smaller ring inside it holds the multiples of 12. The number 12 is inside the small ring and 8 is in the large ring only. Underneath, one line of words says that the inner ring is sufficient for the outer ring, and another that the outer ring is necessary for the inner ring.',
+    body, { width: 340, height: 404 })}<figcaption>Being in the inner ring is sufficient for being in the outer one. Being in the outer ring is necessary for being in the inner one, but 8 shows it is not enough.</figcaption></figure>`;
+}
+
+export const FIGURES = {
+  'logic-necessary-sufficient-rings': nestedRings,
+  'logic-necessary-sufficient-lines': sixLines,
+};
