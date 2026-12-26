@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
-import { FIGURES } from '../src/book/further/figures/matrix-transformations.mjs';
+import { FIGURES, SAMPLE_POINT, UNIT_CIRCLE_ANGLE_DEG } from '../src/book/further/figures/matrix-transformations.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -891,7 +891,7 @@ test('the page covers what the syllabus lists for this topic and leaves the late
 // ================================================================ the figures
 test('the figures are drawn from their matrices, and the ones in questions do not give the answer away', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 8);
+  assert.equal(ids.length, 10);
   for (const id of ids) {
     const svg = FIGURES[id]();
     assert.match(svg, /<svg /);
@@ -909,4 +909,20 @@ test('the figures are drawn from their matrices, and the ones in questions do no
   assert.match(columns, /class="transform-image" data-points="0,0 2,1 3,3 1,2"/);
   assert.match(columns, /data-column="1" data-z="2,1"/);
   assert.match(columns, /data-column="2" data-z="1,2"/);
+});
+
+test('the pictures behind the rotation matrix are computed: the quarter-turned triangle and the images of i and j', () => {
+  const quarter = FIGURES['matrix-transformations-quarter-turn']();
+  const [x, y] = SAMPLE_POINT;
+  const read = (svg, cls) => new RegExp(`class="${cls}" data-points="([^"]*)"`).exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
+  const object = read(quarter, 'curve-b');
+  assert.deepEqual(object, [[0, 0], [x, 0], [x, y]]);
+  assert.deepEqual(read(quarter, 'curve'), object.map(([px, py]) => [0 - py || 0, px]), 'a quarter turn sends (x, y) to (-y, x)');
+  assert.ok(quarter.includes('(\u2212y, x)'), 'the image corner is labelled (-y, x)');
+
+  const circle = FIGURES['matrix-transformations-unit-circle']();
+  const radians = (UNIT_CIRCLE_ANGLE_DEG * Math.PI) / 180;
+  const vector = (name) => new RegExp(`data-vector="${name}" data-z="([^"]*)"`).exec(circle)[1].split(',').map(Number);
+  const expected = { 'i-image': [Math.cos(radians), Math.sin(radians)], 'j-image': [-Math.sin(radians), Math.cos(radians)] };
+  for (const [name, point] of Object.entries(expected)) vector(name).forEach((value, index) => assert.ok(Math.abs(value - point[index]) < 1e-5, name));
 });

@@ -1,11 +1,129 @@
 // Figures for the Matrices as transformations page (src/pages/courses/further-pure/matrix-transformations.html).
 // Each is drawn from the 2 by 2 matrix it shows, so a picture cannot disagree with the working. The figures that go with a
 // question have a title and description that do not give the answer.
+import { plane } from '../../alevel/figure-lib.mjs';
 import { transform } from '../figure-lib.mjs';
 
 const PRIME = '′';
 
+// ---- the two pictures behind the rotation matrix (lesson 3) ----
+/** A quarter turn anticlockwise, the matrix the first picture draws. */
+export const QUARTER_TURN = Object.freeze([[0, -1], [1, 0]]);
+/** The sample point (x, y) of the first picture. Its labels stay letters. */
+export const SAMPLE_POINT = Object.freeze([4, 2]);
+/** The angle of the second picture, in degrees, as in the text above it. */
+export const UNIT_CIRCLE_ANGLE_DEG = 30;
+
+export const imageUnder = (matrix, [x, y]) => [matrix[0][0] * x + matrix[0][1] * y, matrix[1][0] * x + matrix[1][1] * y];
+export const rotationMatrix = (degrees) => {
+  const radians = (degrees * Math.PI) / 180;
+  return [[Math.cos(radians), -Math.sin(radians)], [Math.sin(radians), Math.cos(radians)]];
+};
+
+const fmt = (value) => (Math.round(value * 100) / 100).toString();
+const WIDTH = 600;
+const MARGIN = Object.freeze({ left: 40, right: 40, top: 50, bottom: 40 });
+
+/** A plane with axes but no grid or ticks, at the same number of pixels per unit along x and y. */
+function equalPlane([xmin, xmax], [ymin, ymax]) {
+  const unit = (WIDTH - MARGIN.left - MARGIN.right) / (xmax - xmin);
+  const height = Math.round((ymax - ymin) * unit + MARGIN.top + MARGIN.bottom);
+  return plane({ xmin, xmax, ymin, ymax, width: WIDTH, height, ...MARGIN, grid: false, ticks: false });
+}
+
+/** An arrow from the origin: a solid line for an image, a dashed one for a starting vector. */
+function arrowFromOrigin(graph, [x, y], { isImage, data }) {
+  const startX = graph.X(0);
+  const startY = graph.Y(0);
+  const tipX = graph.X(x);
+  const tipY = graph.Y(y);
+  const length = Math.hypot(tipX - startX, tipY - startY);
+  const unitX = (tipX - startX) / length;
+  const unitY = (tipY - startY) / length;
+  const baseX = tipX - 20 * unitX;
+  const baseY = tipY - 20 * unitY;
+  const head = isImage ? 'style="fill:var(--strand,var(--navy))"' : 'class="arrowhead"';
+  graph.raw(`<g ${data}><line class="${isImage ? 'curve' : 'curve-b'}" x1="${fmt(startX)}" y1="${fmt(startY)}" x2="${fmt(baseX)}" y2="${fmt(baseY)}"/>`
+    + `<polygon ${head} points="${fmt(tipX)},${fmt(tipY)} ${fmt(baseX - 8 * unitY)},${fmt(baseY + 8 * unitX)} ${fmt(baseX + 8 * unitY)},${fmt(baseY - 8 * unitX)}"/></g>`);
+}
+
+const rightAngleMark = (graph, [x, y], [ux, uy], [vx, vy], size = 0.4) => graph.raw(`<path class="guide" style="stroke-dasharray:none" d="M${fmt(graph.X(x + ux * size))} ${fmt(graph.Y(y + uy * size))} L${fmt(graph.X(x + (ux + vx) * size))} ${fmt(graph.Y(y + (uy + vy) * size))} L${fmt(graph.X(x + vx * size))} ${fmt(graph.Y(y + vy * size))}"/>`);
+
+const arcAt = (graph, radius, fromDeg, toDeg, cls) => graph.parametric(
+  (t) => radius * Math.cos(t),
+  (t) => radius * Math.sin(t),
+  (fromDeg * Math.PI) / 180,
+  (toDeg * Math.PI) / 180,
+  { cls },
+);
+
 export const FIGURES = {
+  // ---- lesson 3: a right-angled triangle and the same triangle after a quarter turn ----
+  'matrix-transformations-quarter-turn': () => {
+    const [x, y] = SAMPLE_POINT;
+    const corners = [[0, 0], [x, 0], [x, y]];
+    const images = corners.map((corner) => imageUnder(QUARTER_TURN, corner));
+    const graph = equalPlane([-3.8, 6], [-0.9, 5.6]);
+    const points = (list) => list.map(([px, py]) => `${fmt(graph.X(px))},${fmt(graph.Y(py))}`).join(' ');
+    const pointsData = (list) => list.map(([px, py]) => `${px + 0},${py + 0}`).join(' ');
+    graph.raw(`<g data-matrix="${QUARTER_TURN.flat().join(',')}">`);
+    graph.raw(`<polygon class="shade" points="${points(images)}"/><polygon class="curve" data-points="${pointsData(images)}" points="${points(images)}"/>`);
+    graph.raw(`<polygon class="curve-b" data-points="${pointsData(corners)}" points="${points(corners)}"/></g>`);
+    rightAngleMark(graph, corners[1], [-1, 0], [0, 1]);
+    rightAngleMark(graph, images[1], [0, -1], [-1, 0]);
+    // the turn, drawn outside both triangles
+    const radius = 5.1;
+    arcAt(graph, radius, 35, 108, 'guide');
+    const [tipX, tipY] = [radius * Math.cos((110 * Math.PI) / 180), radius * Math.sin((110 * Math.PI) / 180)];
+    graph.raw(`<polygon class="arrowhead" points="${fmt(graph.X(tipX))},${fmt(graph.Y(tipY))} ${fmt(graph.X(tipX) + 17)},${fmt(graph.Y(tipY) - 1)} ${fmt(graph.X(tipX) + 13)},${fmt(graph.Y(tipY) - 15)}"/>`);
+    graph.text(2.4, 4.9, 'quarter turn', { anchor: 'start' });
+    graph.text(-0.25, -0.55, 'O', { anchor: 'end' });
+    graph.text(x / 2, -0.55, 'x');
+    graph.text(x + 0.35, y / 2 - 0.1, 'y');
+    graph.text(x + 0.15, y + 0.25, '(x, y)', { anchor: 'start' });
+    graph.text(0.35, x * 0.72, 'x', { anchor: 'start' });
+    graph.text(-y / 2, x + 0.3, 'y');
+    graph.text(-y - 0.15, x - 0.15, '(-y, x)', { anchor: 'end' });
+    return graph.svg({
+      id: 'matrix-transformations-quarter-turn',
+      title: 'A right-angled triangle, and the same triangle after a quarter turn anticlockwise about the origin',
+      desc: 'Axes x and y with the same scale on both and no numbers. A dashed triangle has corners at the origin O, at a point along the positive x-axis and straight above that point, at (x, y). Its side along the axis is labelled x and its upright side is labelled y, with a right angle between them. A shaded triangle is the same one turned a quarter turn anticlockwise: its side labelled x lies up the y-axis, its side labelled y points left from the top, and its far corner is labelled (-y, x). A curved arrow shows the direction of the turn.',
+    });
+  },
+
+  // ---- lesson 3: where i and j go on the unit circle ----
+  'matrix-transformations-unit-circle': () => {
+    const theta = UNIT_CIRCLE_ANGLE_DEG;
+    const matrix = rotationMatrix(theta);
+    const i = [1, 0];
+    const j = [0, 1];
+    const iImage = imageUnder(matrix, i);
+    const jImage = imageUnder(matrix, j);
+    const graph = equalPlane([-2.45, 2.45], [-1.3, 1.45]);
+    graph.raw(`<g data-matrix="${matrix.flat().map((entry) => +entry.toFixed(6)).join(',')}">`);
+    arcAt(graph, 1, 0, 360, 'guide');
+    arrowFromOrigin(graph, i, { isImage: false, data: 'data-vector="i"' });
+    arrowFromOrigin(graph, j, { isImage: false, data: 'data-vector="j"' });
+    arrowFromOrigin(graph, iImage, { isImage: true, data: `data-vector="i-image" data-z="${+iImage[0].toFixed(6)},${+iImage[1].toFixed(6)}"` });
+    arrowFromOrigin(graph, jImage, { isImage: true, data: `data-vector="j-image" data-z="${+jImage[0].toFixed(6)},${+jImage[1].toFixed(6)}"` });
+    graph.raw('</g>');
+    arcAt(graph, 0.5, 0, theta, 'line');
+    arcAt(graph, 0.5, 90, 90 + theta, 'line');
+    const along = (radius, degrees) => [radius * Math.cos((degrees * Math.PI) / 180), radius * Math.sin((degrees * Math.PI) / 180)];
+    graph.text(...along(0.69, 12), 'θ', { dy: 8 });
+    graph.text(...along(0.75, 90 + theta / 2), 'θ', { dy: 8 });
+    graph.text(1.1, -0.34, 'i', { anchor: 'start' });
+    graph.text(0.08, 1.14, 'j', { anchor: 'start' });
+    graph.text(iImage[0] + 0.1, iImage[1] + 0.08, '(cos θ, sin θ)', { anchor: 'start' });
+    graph.text(jImage[0] - 0.1, jImage[1] + 0.12, '(-sin θ, cos θ)', { anchor: 'end' });
+    return graph.svg({
+      id: 'matrix-transformations-unit-circle',
+      title: 'The unit circle with i and j and their images after a rotation through theta anticlockwise',
+      desc: 'Axes x and y with the same scale on both, and a dashed circle of radius 1 about the origin. Dashed arrows i and j point along the positive x-axis and y-axis. A solid arrow 30 degrees above i ends at the point (cos theta, sin theta). Another solid arrow, 30 degrees round from j, ends at the point (-sin theta, cos theta). The angle theta is marked between each dashed arrow and its image, and the two solid arrows are at right angles.',
+    });
+  },
+
+
   // ---- lesson 1: the columns of a matrix are the images of i and j (the worked example gives the numbers, so the description does too) ----
   'matrix-transformations-columns': () => {
     const picture = transform([[2, 1], [1, 2]], { x: [-1, 4], y: [-1, 4], basisLabels: [`i${PRIME}`, `j${PRIME}`] });
