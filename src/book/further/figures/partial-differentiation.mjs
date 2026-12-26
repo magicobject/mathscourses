@@ -91,12 +91,12 @@ export const FIGURES = {
           // x = +/- sqrt(height + 2y^2), as far as the edge of the picture
           const reach = Math.min(up, Math.sqrt((across * across - height) / 2));
           graph.parametric((t) => sign * Math.sqrt(height + 2 * t * t), (t) => t, -reach, reach);
-          graph.text(sign * Math.sqrt(height), 0, String(height), { anchor: sign > 0 ? 'start' : 'end', dx: sign * 26, dy: -10 });
+          graph.text(sign * Math.sqrt(height), 0, String(height), { anchor: sign > 0 ? 'start' : 'end', dx: sign * 40, dy: -14 });
         } else {
           // y = +/- sqrt((x^2 - height) / 2)
           const reach = Math.min(across, Math.sqrt(2 * up * up + height));
           graph.parametric((t) => t, (t) => sign * Math.sqrt((t * t - height) / 2), -reach, reach);
-          graph.text(0, sign * Math.sqrt(-height / 2), String(height), { anchor: 'start', dx: 12, dy: sign > 0 ? -12 : 32 });
+          graph.text(0, sign * Math.sqrt(-height / 2), String(height), { anchor: 'start', dx: 12, dy: sign > 0 ? -21 : 39 });
         }
       }
     }
