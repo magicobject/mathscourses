@@ -181,6 +181,60 @@ const P = 'curve-sketching-';
 const E = Math.E;
 const PRIME = String.fromCharCode(0x2032);
 
+/**
+ * The stacked pair: the graph of f'(x) = x^3 - 3x + 2 over a curve with that gradient, on one x-scale. The test reads the two
+ * bands (pixels) and the two functions. `lowerFn` differentiates to `upperFn`; its constant, 7, only lifts the curve clear of
+ * its axis, so the lower graph has no y-axis.
+ */
+export const STACKED_PAIR = {
+  width: W, height: 700, left: LEFT, right: RIGHT, xmin: -2.9, xmax: 2.3,
+  upper: { top: 64, bottom: 274, ymin: -3, ymax: 6 },
+  lower: { top: 336, bottom: 606, ymin: 0, ymax: 10 },
+  upperFn: (x) => x ** 3 - 3 * x + 2,
+  lowerFn: (x) => x ** 4 / 4 - (3 * x * x) / 2 + 2 * x + 7,
+  joins: [-2, -1, 1],
+};
+
+function stackedPair(id) {
+  const g = STACKED_PAIR;
+  const panel = (band, options) => plane({ grid: false, ticks: false, tickLabels: false, width: g.width, height: g.height, left: g.left, right: g.right, xmin: g.xmin, xmax: g.xmax, top: band.top, bottom: g.height - band.bottom, ymin: band.ymin, ymax: band.ymax, ...options });
+  const upper = panel(g.upper);
+  const lower = panel(g.lower, { axes: false });
+  // the guides go first, so the curves and dots are drawn over them
+  for (const x of g.joins) upper.raw(`<line class="guide" data-join="${x}" x1="${f2(upper.X(x))}" y1="${f2(upper.Y(g.upperFn(x)))}" x2="${f2(upper.X(x))}" y2="${g.lower.bottom}"/>`);
+  // the band edges under the axis, below the number so that no line runs through it
+  for (const x of [-1, 1]) upper.raw(`<line class="guide" x1="${f2(upper.X(x))}" y1="${g.lower.bottom + 46}" x2="${f2(upper.X(x))}" y2="${g.height - 10}"/>`);
+  const axisY = g.lower.bottom;
+  const axisEnd = g.width - g.right;
+  upper.raw(`<line class="axis" data-panel="lower" x1="${g.left}" y1="${axisY}" x2="${axisEnd}" y2="${axisY}"/><polygon class="arrowhead" points="${axisEnd + 10},${axisY} ${axisEnd - 4},${axisY - 7} ${axisEnd - 4},${axisY + 7}"/>`);
+  upper.note(axisEnd + 18, axisY + 8, 'x', { cls: 'alt' });
+  upper.curve(g.upperFn);
+  upper.note(g.left - 40, 36, `y = f${PRIME}(x)`, { cls: 'alt' });
+  upper.note(g.left - 40, g.lower.top - 22, 'y = f(x)', { cls: 'alt' });
+  upper.note(upper.X(-2) - 12, upper.Y(0) - 14, 'crosses', { anchor: 'end' });
+  upper.note(upper.X(-1), upper.Y(4) - 18, 'turns', { anchor: 'middle' });
+  upper.note(upper.X(1) + 12, upper.Y(0) + 32, 'touches');
+  lower.curve(g.lowerFn, { to: -1 });
+  lower.curve(g.lowerFn, { cls: 'curve-b', from: -1, to: 1 });
+  lower.curve(g.lowerFn, { from: 1 });
+  lower.note(lower.X(-2), lower.Y(2.9), 'minimum', { anchor: 'middle' });
+  lower.note(lower.X(-1) + 14, lower.Y(g.lowerFn(-1)) + 30, 'inflection');
+  lower.note(lower.X(1) + 12, lower.Y(g.lowerFn(1)) + 38, 'inflection,');
+  lower.note(lower.X(1) + 12, lower.Y(g.lowerFn(1)) + 78, 'gradient 0');
+  for (const x of g.joins) lower.note(lower.X(x), axisY + 32, String(x), { anchor: 'middle', cls: 'join-label' });
+  for (const [middle, name] of [[-1.95, 'convex'], [0, 'concave'], [1.62, 'convex']]) lower.note(lower.X(middle), axisY + 74, name, { anchor: 'middle', cls: 'alt' });
+  for (const [graph, fn, name] of [[upper, g.upperFn, 'upper'], [lower, g.lowerFn, 'lower']]) {
+    for (const x of g.joins) lower.raw(`<circle class="pt" data-panel="${name}" data-x="${x}" cx="${f2(graph.X(x))}" cy="${f2(graph.Y(fn(x)))}" r="7"/>`);
+  }
+  const lowerBody = /<\/defs>([\s\S]*)<\/svg>$/.exec(lower.svg({ id, title: '', desc: '' }))[1];
+  upper.raw(lowerBody);
+  return upper.svg({
+    id,
+    title: "Two graphs, one above the other on the same x-scale: the gradient graph y = f'(x), and below it a curve y = f(x) with that gradient",
+    desc: "The upper graph is y = f'(x) = x^3 - 3x + 2. It crosses the x-axis at x = -2, turns at x = -1 and touches the x-axis at x = 1. Dashed guides run straight down from these three points to the lower graph, which is a curve y = f(x). At x = -2 the lower curve has its minimum. At x = -1 it has a point of inflection. At x = 1 it has a point of inflection where the gradient is 0. Labels under the lower graph say convex for x below -1, concave between -1 and 1, and convex for x above 1. The convex parts are solid lines and the concave part is a dashed line.",
+  }).replaceAll('<text class="svg-t', `<text style="${HALO}" class="svg-t`);
+}
+
 export const FIGURES = {
   // ---- 1. convex and concave: y = x^3 - 3x, drawn in three pieces so that each name sits on its own piece ----
   [`${P}bends`]: () => {
@@ -258,6 +312,34 @@ export const FIGURES = {
     });
   },
 
+  // ---- the worked quartic: y = x^2(x - 2)^2, W-shaped, drawn in three pieces (solid where convex, dashed where concave) ----
+  [`${P}w-quartic`]: () => {
+    const id = `${P}w-quartic`;
+    const fn = (x) => x * x * (x - 2) ** 2;
+    const left = 1 - Math.sqrt(3) / 3;
+    const right = 1 + Math.sqrt(3) / 3;
+    const p = start(id, { xmin: -0.8, xmax: 2.9, ymin: -0.55, ymax: 2.3, height: 500 });
+    curve(p, id, 'left', fn, { to: left });
+    curve(p, id, 'middle', fn, { cls: 'curve-b', from: left, to: right });
+    curve(p, id, 'right', fn, { from: right });
+    dot(p, id, 'o', 0, 0, '(0, 0)');
+    dot(p, id, 'top', 1, 1, '(1, 1)');
+    dot(p, id, 'end', 2, 0, '(2, 0)');
+    seg(p, id, 'height', left, fn(left), right, fn(right), { cls: 'guide', text: 'y = 4/9', prefer: [1, 0.25] });
+    seg(p, id, 'down1', left, fn(left), left, -0.45, { cls: 'guide', text: '1 - √3/3', prefer: [left, -0.3] });
+    seg(p, id, 'down2', right, fn(right), right, -0.45, { cls: 'guide', text: '1 + √3/3', prefer: [right, -0.3] });
+    dot(p, id, 'infl1', left, fn(left), '');
+    dot(p, id, 'infl2', right, fn(right), '');
+    tag(p, id, 'convex1', 'left', -0.35, fn(-0.35), 'convex');
+    tag(p, id, 'concave', 'middle', 1, 1, 'concave');
+    tag(p, id, 'convex2', 'right', 2.35, fn(2.35), 'convex');
+    return finish(p, {
+      id,
+      title: 'The W-shaped curve y = x squared times (x minus 2) squared, with its two points of inflection',
+      desc: 'The W-shaped curve y = x^2(x - 2)^2. It comes down from the upper left to a lowest point at (0, 0), rises to a highest point at (1, 1), falls to a lowest point at (2, 0), then rises again. The two points of inflection are marked. Dashed guide lines show that both are at height y = 4/9, at x = 1 - √3/3 and x = 1 + √3/3. The outer parts are solid lines and are labelled convex. The part between the points of inflection is a dashed line and is labelled concave.',
+    });
+  },
+
   // ---- 5. y = x e^(-x): one turning point, one inflection, and the x-axis as an asymptote ----
   [`${P}x-exp`]: () => {
     const id = `${P}x-exp`;
@@ -290,6 +372,9 @@ export const FIGURES = {
       desc: 'The curve y = (ln x) / x^2, drawn for x above 0. It comes up from far below along the y-axis, which is a vertical asymptote. It crosses the x-axis at (1, 0), rises to a highest point at about (1.65, 0.18), then falls slowly and flattens out towards the x-axis. The point at about (2.30, 0.16) is a point of inflection, where the curve changes from bending downwards to bending upwards. For large x the curve gets closer and closer to the x-axis.',
     });
   },
+
+  // ---- 7a. the graph of a derivative over the curve it describes ----
+  [`${P}stacked-pair`]: () => stackedPair(`${P}stacked-pair`),
 
   // ---- 7. the graph of a derivative: y = f'(x) = x^3 - 3x + 2 ----
   [`${P}gradient-graph`]: () => {

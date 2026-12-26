@@ -725,12 +725,15 @@ const FIG: Record<string, Fig> = {
   'curve-sketching-inflection': { curves: [{ cls: 'curve', fn: cubicA }], points: [['o', 0, 0]], segs: [[0, 0, -3]], desc: ['(0, 0)', 'gradient -3', 'crosses the curve'] },
   'curve-sketching-quartic': { curves: [{ cls: 'curve', fn: (x) => x ** 4 - 4 * x ** 3 }], points: [['o', 0, 0], ['i', 2, -16], ['m', 3, -27]], segs: [[0, 0, 0], [2, -16, -16], [3, -27, 0]], desc: ['(0, 0)', '(2, -16)', '(3, -27)', 'gradient -16', 'gradient 0'] },
   'curve-sketching-cubic-sketch': { curves: [{ cls: 'curve', fn: (x) => x * (x - 3) ** 2 }], points: [['o', 0, 0], ['top', 1, 4], ['infl', 2, 2], ['low', 3, 0]], segs: [[2, 2, -3]], desc: ['(0, 0)', '(1, 4)', '(2, 2)', '(3, 0)', 'gradient -3'] },
+  'curve-sketching-w-quartic': { curves: [{ cls: 'curve', fn: (x) => x * x * (x - 2) ** 2, to: 1 - Math.sqrt(3) / 3 }, { cls: 'curve-b', fn: (x) => x * x * (x - 2) ** 2, from: 1 - Math.sqrt(3) / 3, to: 1 + Math.sqrt(3) / 3 }, { cls: 'curve', fn: (x) => x * x * (x - 2) ** 2, from: 1 + Math.sqrt(3) / 3 }], points: [['o', 0, 0], ['top', 1, 1], ['end', 2, 0], ['infl1', 1 - Math.sqrt(3) / 3, 4 / 9], ['infl2', 1 + Math.sqrt(3) / 3, 4 / 9]], segs: [[1 - Math.sqrt(3) / 3, 4 / 9, 0]], desc: ['(0, 0)', '(1, 1)', '(2, 0)', '4/9', 'convex', 'concave', 'W-shaped'] },
   'curve-sketching-x-exp': { curves: [{ cls: 'curve', fn: fXexp }], points: [['top', 1, 1 / E], ['infl', 2, 2 / E ** 2]], segs: [], desc: ['(1, 1/e)', '(2, 2/e^2)', 'x-axis'] },
   'curve-sketching-ln-square': { curves: [{ cls: 'curve', fn: lnSq, from: 0.05 }], points: [['root', 1, 0], ['top', Math.sqrt(E), 1 / (2 * E)], ['infl', Math.exp(5 / 6), (5 / 6) * Math.exp(-5 / 3)]], segs: [], desc: ['(1, 0)', '1.65', '0.18', '2.30', '0.16', 'vertical asymptote'] },
   'curve-sketching-gradient-graph': { curves: [{ cls: 'curve', fn: (x) => x ** 3 - 3 * x + 2 }], points: [['zero', -2, 0], ['top', -1, 4], ['touch', 1, 0]], segs: [], desc: ['(-2, 0)', '(-1, 4)', '(1, 0)'] },
   'curve-sketching-q-exp': { curves: [{ cls: 'curve', fn: cExp }], points: [], segs: [], desc: ['curve C'], notDesc: ['-2e', '2 + sqrt', '(x^2', 'e^(-x)', '4.24', '-1', 'x = 2'] },
   'curve-sketching-q-wavy': { curves: [{ cls: 'curve', fn: cWavy, from: 0, to: 2 * PI }], points: [], segs: [], desc: ['2 pi'], notDesc: ['pi/3', '3 pi', 'x = pi', '(pi', 'sin', '= 3'] },
 };
+// Two graphs in one picture, so it has its own test (below) and is not in FIG.
+const STACKED_PAIR_ID = 'curve-sketching-stacked-pair';
 async function figures() {
   const { FIGURES, GEOM, ITEMS } = await import('../src/book/alevel/figures/curve-sketching.mjs');
   return { FIGURES: FIGURES as Record<string, () => string>, GEOM: GEOM as Record<string, { width: number; height: number; left: number; right: number; top: number; bottom: number; xmin: number; xmax: number; ymin: number; ymax: number }>, ITEMS: ITEMS as Record<string, { name: string; kind: string; x?: number; y?: number; text?: string }[]> };
@@ -785,9 +788,33 @@ test('every curve and every tangent is read back from its drawn SVG and is what 
   }
 });
 
+test('the stacked pair: the lower curve has the gradient the upper graph shows, and the joined points line up', async () => {
+  const { FIGURES, STACKED_PAIR: g } = await import('../src/book/alevel/figures/curve-sketching.mjs');
+  const svg = (FIGURES as Record<string, () => string>)[STACKED_PAIR_ID]();
+  type Band = { top: number; bottom: number; ymin: number; ymax: number };
+  const fromPixels = (band: Band, px: number, py: number): [number, number] => [g.xmin + ((px - g.left) / (g.width - g.left - g.right)) * (g.xmax - g.xmin), band.ymin + ((band.bottom - py) / (band.bottom - band.top)) * (band.ymax - band.ymin)];
+  const gradientGraph = (x: number) => x ** 3 - 3 * x + 2; // the page's f'(x)
+  const paths = [...svg.matchAll(/<path class="([^"]*)" d="([^"]*)"\/>/g)].map((m) => ({ cls: m[1], pixels: [...m[2].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((q) => [+q[1], +q[2]] as [number, number]) }));
+  expect(paths.map((p) => p.cls)).toEqual(['curve', 'curve', 'curve-b', 'curve']);
+  for (const [px, py] of paths[0].pixels) { const [x, y] = fromPixels(g.upper, px, py); expect(Math.abs(y - gradientGraph(x)), `upper graph at x = ${x}`).toBeLessThan(0.15); }
+  const lowerPieces = paths.slice(1).map((p) => p.pixels.map(([px, py]) => fromPixels(g.lower, px, py)));
+  for (const [x, y] of lowerPieces.flat()) expect(Math.abs(y - g.lowerFn(x)), `lower graph at x = ${x}`).toBeLessThan(0.1);
+  for (const x of [-2.5, -2, -1, 0, 1, 1.8]) expect(D(g.lowerFn, x), `the gradient of f at ${x}`).toBeCloseTo(gradientGraph(x), 4);
+  // solid where convex, dashed where concave: the pieces meet at the points of inflection
+  expect(lowerPieces[1][0][0]).toBeCloseTo(-1, 1);
+  expect(lowerPieces[1][lowerPieces[1].length - 1][0]).toBeCloseTo(1, 1);
+  const dots = [...svg.matchAll(/<circle class="pt" data-panel="(upper|lower)" data-x="(-?\d)" cx="([\d.-]+)" cy="([\d.-]+)"/g)];
+  expect(dots.map((d) => `${d[1]} ${d[2]}`)).toEqual(['upper -2', 'upper -1', 'upper 1', 'lower -2', 'lower -1', 'lower 1']);
+  for (const [, panel, atX, cx, cy] of dots) {
+    const [x, y] = fromPixels(panel === 'upper' ? g.upper : g.lower, +cx, +cy);
+    expect(x).toBeCloseTo(+atX, 1);
+    expect(y).toBeCloseTo(panel === 'upper' ? gradientGraph(+atX) : g.lowerFn(+atX), 1);
+  }
+});
+
 test('every label is nearest its own dot, keeps 4px clear of every other label, and the picture lists the same items', async () => {
   const { FIGURES, GEOM, ITEMS } = await figures();
-  expect(Object.keys(FIGURES).sort()).toEqual(Object.keys(FIG).sort());
+  expect(Object.keys(FIGURES).filter((id) => id !== STACKED_PAIR_ID).sort()).toEqual(Object.keys(FIG).sort());
   for (const [id, spec] of Object.entries(FIG)) {
     const svg = FIGURES[id]();
     const g = GEOM[id];
