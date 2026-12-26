@@ -165,6 +165,7 @@
     <p>&ldquo;Tends to&rdquo; matters: correlation is about the general pattern. A few pairs can go the other way, and the correlation is still there.</p>
     <p><b>Strength.</b> The correlation is <b>strong</b> when the points lie close to a straight line, and <b>weak</b> when they are spread widely around one.</p>
     <p><b>Not every pattern is a straight line.</b> Points can follow a clear curve, for example climbing to a peak and coming down again. Then there is a relationship, but it is not linear, and the correlation can be weak or close to none. Other curves, such as one that falls fast and then levels off, can still show fairly strong correlation, even though a straight line is the wrong model. Describe what you see: &ldquo;the points follow a curve&rdquo;.</p>
+    <figure class="figure-lg">{fig:bivariate-kinds}<figcaption>The direction, the strength, and a pattern that is not a straight line.</figcaption></figure>
     <p><b>A point that does not fit.</b> A point far from the pattern of the others is a possible outlier. Check whether it is a recording error before you use it.</p>
     <figure class="figure-lg">{fig:bivariate-mountain}<figcaption>The higher the place on the path, the lower the temperature at noon tends to be. The points lie close to a straight line that falls from left to right.</figcaption></figure>
     <div class="key">
@@ -237,8 +238,10 @@
       <li>The sign gives the direction: {m:r} above 0 is positive correlation, below 0 is negative.</li>
       <li>The size, ignoring the sign, gives the strength. Close to 1 is strong; close to 0 is weak or none. So {m:r=-0.75} shows stronger correlation than {m:r=0.6}.</li>
     </ul>
+    <figure class="figure-lg">{fig:bivariate-scale-of-r}<figcaption>The nearer {m:r} is to 1 or {m:-1}, the closer the points are to a straight line.</figcaption></figure>
     <p>Worked out from the 10 pairs with a calculator&rsquo;s two-variable statistics mode, the caf&eacute; data have {m:r=0.99} (to 2 decimal places) and the mountain path has {m:r=-0.94}: both strong, in opposite directions. There is no fixed rule for the words. This page uses &ldquo;strong&rdquo; for a size above about 0.7, &ldquo;moderate&rdquo; from about 0.4 to 0.7, and &ldquo;weak&rdquo; below about 0.4.</p>
     <p><b>What {m:r} does not change with.</b> {m:r} has no units. It stays the same if you change the units of either variable (centimetres to metres, degrees Celsius to degrees Fahrenheit): the diagram is only stretched and shifted along an axis, as &ldquo;Why it works&rdquo; at the end of the page explains. It also stays the same if you swap {m:x} and {m:y}, because the points are just as close to a straight line whichever variable goes across. It does not measure how steep the line is: a steep line and a shallow line can both have {m:r=1}.</p>
+    <figure class="figure-lg">{fig:bivariate-steep-shallow}<figcaption>A steep line and a shallow line, on the same scales. Every point is on its line, so both have {m:r=1}.</figcaption></figure>
     <p><b>What {m:r} misses.</b> It measures straight-line patterns only. The fertiliser plots in the last set follow a clear curve, but their {m:r} is only {m:-0.10}. One point far from the others can also change {m:r} a lot (the last question below shows one), so always look at the diagram as well as the number.</p>
     <div class="key">
       <p><b>Key idea:</b> the product-moment correlation coefficient {m:r} is between {m:-1} and 1. Its sign gives the direction of the correlation and its size gives the strength. It measures straight-line patterns only, has no units, and is not changed by changing units.</p>
@@ -491,6 +494,7 @@
       <ol class="steps"><li>At 35 degrees: {m:0.92*35=32.2}, so {m:y=84.5-32.2=52.3} seconds.</li><li>35 is inside 20 to 60, so this is interpolation. {m:r=-0.96} is strong, so the prediction is reliable.</li><li>At 95 degrees: {m:0.92*95=87.4}, so {m:y=84.5-87.4=-2.9} seconds.</li><li>95 is outside 20 to 60, so this is extrapolation. A negative time is impossible: the straight-line pattern does not carry on that far.</li></ol>
       <p>The first prediction, 52.3 seconds, is reliable. The second is meaningless.</p>
     </div>
+    <figure class="figure-lg">{fig:bivariate-sugar-range}<figcaption>The regression line of the worked example. It is solid where there are data and dashed where there are none. At 95 degrees the dashed line has fallen below 0 seconds.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>For apple trees from 4 to 15 years old, the regression line of {m:y}, the mass of apples a tree gives in kilograms, on {m:x}, the age of the tree in years, is {m:y=6.5+3.4x}, with {m:r=0.91}. Predict the mass for a tree that is 9 years old. Both answers are exact.</p>

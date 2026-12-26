@@ -52,8 +52,9 @@ const stepsOf = (from, to, step) => {
 /**
  * A plot frame: plane() for the mapping and the svg() wrapper, with the axes drawn along the bottom and left edges.
  * `xticks` and `yticks` are the values to label. When the x scale starts above 0 the axis shows a zigzag break.
+ * Exported, with finish(), for a topic's own figure file whose picture no helper below draws.
  */
-function frame(name, { xmin, xmax, ymin = 0, ymax, xticks, yticks = [], xlabel, ylabel = '', height = 460, xtickFormat = num, ytickFormat = num, leftAxis = true }) {
+export function frame(name, { xmin, xmax, ymin = 0, ymax, xticks, yticks = [], xlabel, ylabel = '', height = 460, xtickFormat = num, ytickFormat = num, leftAxis = true }) {
   requireNumbers(name, { xmin, xmax, ymin, ymax });
   if (!(xmax > xmin) || !(ymax > ymin)) throw new Error(`${name}: each range must run upwards`);
   if (!xlabel) throw new Error(`${name}: the x-axis needs a name`);
@@ -82,7 +83,8 @@ function frame(name, { xmin, xmax, ymin = 0, ymax, xticks, yticks = [], xlabel, 
   return p;
 }
 
-const finish = (name, p, meta, extra = '') => {
+/** The finished <svg> of a frame(): its title and desc are checked, and data-figure says which kind of figure it is. */
+export const finish = (name, p, meta, extra = '') => {
   requireMeta(name, meta);
   return p.svg(meta).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="${name}"${extra}`);
 };

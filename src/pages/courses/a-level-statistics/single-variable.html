@@ -83,7 +83,9 @@
   <div class="wrap narrow">
     <h2>1. Histograms with unequal class widths</h2>
     <p><b>An example first.</b> The masses of 50 apples are grouped like this: 8 apples in {m:100<=m<120} grams, 14 in {m:120<=m<130}, 16 in {m:130<=m<140} and 12 in {m:140<=m<160}. Suppose you drew each bar with the frequency as its height. The last bar would be 12 tall and twice as wide as the 16 bar, so it would look like the biggest group. But its 12 apples are spread over 20 grams, while the 16 apples are packed into 10 grams.</p>
+    <figure class="figure-lg">{fig:single-variable-apples-misleading}<figcaption>The frequency as the height. This chart misleads: the last bar covers the most space, but the class from 130 to 140 grams has more apples.</figcaption></figure>
     <p>So divide each frequency by its class width. That gives the <em>frequency density</em>, the number of apples per gram: {m:8/20=0.4}, {m:14/10=1.4}, {m:16/10=1.6} and {m:12/20=0.6}. Draw each bar with the frequency density as its height. Then a bar&rsquo;s area is its height times its width, which is the frequency again: for the last bar, {m:0.6*20=12}.</p>
+    <figure class="figure-lg">{fig:single-variable-apples-density}<figcaption>The histogram of the same 50 apples. Now the height is the frequency density, and the area of each bar is its frequency.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> in a histogram the vertical axis is frequency density, and the <em>area</em> of each bar is its frequency.</p>
       <p>{m:"frequency density"=frac("frequency", "class width")}</p>
@@ -349,12 +351,14 @@
     <h2>4. Cumulative frequency and interpolation</h2>
     <p>A cumulative frequency graph plots each upper class boundary against the number of values up to that boundary, starting at the lowest boundary with 0. At GCSE you joined the points with a smooth curve; in this course the points are joined by straight lines. A straight line between two points assumes that the values in that class are spread evenly across it. The readings from the two differ a little, and both are estimates, because a grouped table does not keep the exact values.</p>
     <p><b>An example first.</b> The graph shows how long 120 visitors spent in a museum. The median is at height {m:120/2=60}. The point (40, 36) is below 60 and the point (60, 74) is above it, so the median is between 40 and 60 minutes. On the straight line between them, the graph rises 38 over 20 minutes. To rise from 36 to 60 it needs {m:frac(60-36, 38)} of the way along: {m:frac(24, 38)*20=12.6} minutes, to 1 decimal place. So the median is about {m:40+12.6=52.6} minutes.</p>
-    <figure class="figure-lg">{fig:single-variable-museum}<figcaption>Times spent in a museum by 120 visitors. Between two plotted points the graph is a straight line.</figcaption></figure>
+    <figure class="figure-lg">{fig:single-variable-museum}<figcaption>Times spent in a museum by 120 visitors. Between two plotted points the graph is a straight line. The dashed line goes across from height 60 to the graph, then down to the median.</figcaption></figure>
+    <figure class="figure-lg">{fig:single-variable-museum-close-up}<figcaption>The same graph, close up between 40 and 60 minutes. The median is 24 of the 38 visitors up this line, so it is the same fraction, {m:frac(24, 38)}, of the 20 minutes across.</figcaption></figure>
     <p>Working along the straight line like this is called <em>linear interpolation</em>. It gives exactly what you would read from the graph, without the reading error.</p>
     <p><b>Where to read.</b> With {m:n} values, read the median at height {m:frac(n, 2)}, the lower quartile at {m:frac(n, 4)}, the upper quartile at {m:frac(3n, 4)} and the 90th percentile at {m:frac(90n, 100)}. For grouped data this course uses {m:frac(n, 2)} for the median, not {m:frac(n+1, 2)}: the values are not listed, so you want the point that has half of them below it. Some textbooks use {m:frac(n+1, 2)}; for a large {m:n} the difference is tiny.</p>
     <div class="key">
       <p><b>Key idea:</b> to find the value at a cumulative frequency {m:p} (the height you read at), find the class it falls in. Call its lower class boundary {m:L}, its class width {m:w} and its frequency {m:f}, and let {m:b} be the cumulative frequency before the class: the number of values below {m:L}. Then</p>
       <p>{m:"value"=L+frac(p-b, f)w}.</p>
+      <p>In the close-up above, {m:L=40}, {m:p-b=24}, {m:f=38} and {m:w=20}.</p>
       <p>To go the other way, the cumulative frequency at a value {m:x} in that class is {m:b+frac(x-L, w)f}.</p>
     </div>
     <p>Edexcel names linear interpolation for grouped data; the other boards&rsquo; specifications do not, but reading the graph is the same idea. Location and spread, in this course, uses it to find a median from a grouped table.</p>

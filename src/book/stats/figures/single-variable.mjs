@@ -4,7 +4,8 @@
 // (src/book/stats/data-set/met-office-stations-v1.csv) at build time. A question figure's desc gives the data a reader
 // needs (class boundaries and bar heights, or the five numbers of a box plot) but never the answer.
 import { readFileSync } from 'node:fs';
-import { histogram, boxPlot, cumulativeFrequency } from '../figure-lib.mjs';
+import { histogram, boxPlot, cumulativeFrequency, frame, finish } from '../figure-lib.mjs';
+import { drawOver, levelSpan, picture, stroke, uprightSpan, words } from '../figure-extras.mjs';
 
 const CSV = new URL('../data-set/met-office-stations-v1.csv', import.meta.url);
 
@@ -42,6 +43,32 @@ const listHeights = (classes) => classes.map(([lo, hi, f]) => `${lo} to ${hi} ha
 export const LERWICK_SUNSHINE_BOUNDS = [0, 25, 50, 100, 150, 200, 270];
 export const OXFORD_RAIN_BOUNDS = [0, 20, 40, 60, 80, 120, 200];
 
+// Lesson 1's first example: the masses of 50 apples, [from, to, frequency].
+export const APPLE_CLASSES = [[100, 120, 8], [120, 130, 14], [130, 140, 16], [140, 160, 12]];
+
+/** The apples as four bars, all on one x scale, drawn with `heightOf` as the height and `textOf` written on each bar. */
+function appleBars({ kind, heightOf, textOf, ylabel, ymax, yStep, id, title, desc }) {
+  const yticks = Array.from({ length: Math.round(ymax / yStep) }, (_, i) => Math.round((i + 1) * yStep * 1e6) / 1e6);
+  const p = frame(kind, { xmin: 100, xmax: 160, ymax, xticks: [100, 120, 130, 140, 160], yticks, xlabel: 'Mass of an apple (grams)', ylabel });
+  for (const [lo, hi, frequency] of APPLE_CLASSES) {
+    const height = heightOf(lo, hi, frequency);
+    p.raw(`<rect class="stat-bar" data-lo="${lo}" data-hi="${hi}" data-f="${frequency}" data-height="${Math.round(height * 1e6) / 1e6}" x="${p.X(lo).toFixed(2)}" y="${p.Y(height).toFixed(2)}" width="${(p.X(hi) - p.X(lo)).toFixed(2)}" height="${(p.Y(0) - p.Y(height)).toFixed(2)}"/>`);
+    p.raw(words((p.X(lo) + p.X(hi)) / 2, p.Y(height) - 10, textOf(frequency), { size: 'small' }));
+  }
+  return finish(kind, p, { id, title, desc });
+}
+
+// Lesson 4: the museum graph's points, and the read-off for the median, which the page works out by interpolation.
+const MUSEUM_POINTS = [[0, 0], [20, 10], [40, 36], [60, 74], [90, 104], [120, 120]];
+
+/** The segment a cumulative frequency falls in, and the value there on the straight line between its two points. */
+export function interpolate(points, height) {
+  const i = points.findIndex(([, cf], at) => at > 0 && height <= cf && height > points[at - 1][1]);
+  if (i < 0) throw new Error(`interpolate: no class holds the cumulative frequency ${height}`);
+  const [[lower, before], [upper, after]] = [points[i - 1], points[i]];
+  return { lower, upper, before, after, value: lower + ((height - before) / (after - before)) * (upper - lower) };
+}
+
 const januaryBox = (station) => {
   const five = fiveNumbersOfThirty(stationValues(station, 'tmax_degC', 1));
   const id = `single-variable-january-${station.toLowerCase()}`;
@@ -56,6 +83,30 @@ const januaryBox = (station) => {
 };
 
 export const FIGURES = {
+  // ---- lesson 1: the 50 apples drawn the wrong way, then the right way, on one x scale ----
+  'single-variable-apples-misleading': () => appleBars({
+    kind: 'frequencyBars',
+    heightOf: (lo, hi, frequency) => frequency,
+    textOf: (frequency) => `${frequency}`,
+    ylabel: 'Frequency',
+    ymax: 20,
+    yStep: 4,
+    id: 'single-variable-apples-misleading',
+    title: 'A misleading chart of the masses of 50 apples: each bar as tall as its frequency',
+    desc: `Four touching bars with frequency on the vertical axis. The classes and heights are: ${APPLE_CLASSES.map(([lo, hi, f]) => `${lo} to ${hi} grams, height ${f}`).join('; ')}. The first and last bars are twice as wide as the two in the middle, so the last bar covers the most space on the page, although the class from 130 to 140 grams has more apples.`,
+  }),
+  'single-variable-apples-density': () => appleBars({
+    kind: 'histogram',
+    heightOf: (lo, hi, frequency) => frequency / (hi - lo),
+    textOf: (frequency) => `area ${frequency}`,
+    ylabel: 'Frequency density',
+    ymax: 2,
+    yStep: 0.4,
+    id: 'single-variable-apples-density',
+    title: 'The histogram of the same 50 apples: each bar as tall as its frequency density',
+    desc: `Four touching bars with frequency density on the vertical axis, each labelled with its area. The classes, heights and areas are: ${APPLE_CLASSES.map(([lo, hi, f]) => `${lo} to ${hi} grams, height ${Math.round((f / (hi - lo)) * 1e6) / 1e6}, area ${f}`).join('; ')}. The two narrow bars in the middle are now much taller than the two wide bars at the ends.`,
+  }),
+
   // ---- lesson 1: the worked example's histogram (heights rounded to the nearest millimetre, so the bars start at .5) ----
   'single-variable-seedlings': () => histogram({
     classes: [[19.5, 29.5, 12], [29.5, 34.5, 15], [34.5, 39.5, 21], [39.5, 49.5, 24], [49.5, 69.5, 8]],
@@ -93,15 +144,53 @@ export const FIGURES = {
   }),
 
   // ---- lesson 4: the worked example's cumulative frequency graph ----
-  'single-variable-museum': () => cumulativeFrequency({
-    points: [[0, 0], [20, 10], [40, 36], [60, 74], [90, 104], [120, 120]],
-    xStep: 10,
-    yStep: 20,
-    xlabel: 'Time spent in the museum (minutes)',
-    id: 'single-variable-museum',
-    title: 'Cumulative frequency graph of the times 120 visitors spent in a museum',
-    desc: 'Six points joined by straight lines: (0, 0), (20, 10), (40, 36), (60, 74), (90, 104) and (120, 120). Each point is an upper class boundary and the number of visitors who spent that long or less. The graph is steepest between 40 and 60 minutes.',
-  }),
+  'single-variable-museum': () => {
+    const drawn = cumulativeFrequency({
+      points: MUSEUM_POINTS,
+      xStep: 10,
+      yStep: 20,
+      xlabel: 'Time spent in the museum (minutes)',
+      id: 'single-variable-museum',
+      title: 'Cumulative frequency graph of the times 120 visitors spent in a museum',
+      desc: 'Six points joined by straight lines: (0, 0), (20, 10), (40, 36), (60, 74), (90, 104) and (120, 120). Each point is an upper class boundary and the number of visitors who spent that long or less. The graph is steepest between 40 and 60 minutes. A dashed line runs across from the height 60 on the vertical axis to the graph, then straight down to the horizontal axis, where its foot, between 40 and 60 minutes, is labelled median.',
+    });
+    // Read the positions back from the drawn points and the drawn axis, so the read-off sits exactly on the graph.
+    const { lower, value } = interpolate(MUSEUM_POINTS, 60);
+    const at = MUSEUM_POINTS.findIndex(([x]) => x === lower);
+    const dots = [...drawn.matchAll(/<circle class="pt"[^>]* cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+    const share = (value - lower) / (MUSEUM_POINTS[at + 1][0] - lower);
+    const x = dots[at][0] + share * (dots[at + 1][0] - dots[at][0]);
+    const y = dots[at][1] + share * (dots[at + 1][1] - dots[at][1]);
+    const [left, bottom] = dots[0]; // the first point, (0, 0), is where the axes meet
+    return drawOver(drawn, `<g data-read-off="60" data-read-value="${value.toFixed(2)}">${stroke(left, y, x, y, 'guide')}${stroke(x, y, x, bottom, 'guide')}</g>${words(x + 10, bottom - 14, 'median', { anchor: 'start', alt: true })}`);
+  },
+
+  // ---- lesson 4: the one segment the median falls in, close up, with the lengths the interpolation uses ----
+  'single-variable-museum-close-up': () => {
+    const { lower, upper, before, after, value } = interpolate(MUSEUM_POINTS, 60);
+    const [left, right, base, crown] = [110, 580, 360, 70];
+    const X = (time) => left + ((time - lower) / (upper - lower)) * (right - left);
+    const Y = (cf) => base - ((cf - before) / (after - before)) * (base - crown);
+    const [xm, ym] = [X(value), Y(60)];
+    const markup = [
+      stroke(left, base, right, base, 'guide'), stroke(right, base, right, crown, 'guide'), stroke(xm, ym, xm, base, 'guide'),
+      stroke(left, base, right, crown, 'curve'),
+      ...[[left, base], [xm, ym], [right, crown]].map(([x, y]) => `<circle class="pt" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="7"/>`),
+      words(left + 6, base - 34, `(${lower}, ${before})`, { anchor: 'end', size: 'small' }),
+      words(right, crown - 24, `(${upper}, ${after})`, { size: 'small' }),
+      words(xm - 16, ym - 14, 'median, height 60', { anchor: 'end', size: 'small' }),
+      words(xm + 14, (ym + base) / 2 + 8, `${60 - before}`, { anchor: 'start', alt: true }),
+      uprightSpan(right + 34, crown, base), words(right + 52, (crown + base) / 2 + 8, `${after - before}`, { anchor: 'start', alt: true }),
+      levelSpan(left, xm, base + 30), words((left + xm) / 2, base + 64, '?', { alt: true }),
+      levelSpan(left, right, base + 90), words((left + right) / 2, base + 124, `${upper - lower} minutes`, { alt: true }),
+    ].join('');
+    return picture('interpolation', {
+      id: 'single-variable-museum-close-up',
+      title: 'A close-up of the museum graph between 40 and 60 minutes',
+      desc: `One straight, rising segment of the graph, from the point (${lower}, ${before}) to the point (${upper}, ${after}). The whole segment goes ${upper - lower} minutes across and rises ${after - before}. A dot on the segment marks the median, at height 60, where the graph has risen ${60 - before} of the ${after - before}. The distance across from ${lower} minutes to the median is marked with a question mark.`,
+      height: 500,
+    }, markup);
+  },
 
   // ---- check your knowledge, lesson 4: the potatoes ----
   'single-variable-potatoes': () => cumulativeFrequency({
