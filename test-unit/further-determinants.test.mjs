@@ -899,3 +899,12 @@ test('the figures of the singular matrix are those of the two worked examples, r
   assert.deepEqual(arrows, SAME_IMAGE_POINTS.map((point) => [point.join(','), apply([...point]).join(',')]));
   assert.equal(arrows[0][1], arrows[1][1], 'the two points share an image');
 });
+
+test('the three pictures drawn from a matrix are on a narrow canvas, so their numbers are at least 13px high on a phone', () => {
+  const smallestLabel = 23; // the small label size on a phone, in the picture's own units (public/css/book-alevel.css)
+  const columnOnAPhone = 288;
+  for (const id of ['determinants-area', 'determinants-flip', 'determinants-which-area']) {
+    const width = Number(/viewBox="0 0 ([0-9.]+) /.exec(FIGURES[id]())[1]);
+    assert.ok((smallestLabel * columnOnAPhone) / width >= 13, id + ' is ' + width + ' units wide');
+  }
+});

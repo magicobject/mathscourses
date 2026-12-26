@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
-import { FIGURES } from '../src/book/university/figures/foundations.mjs';
+import { FIGURES, LAST_POSITION_DRAWN, MISSED_OUTPUT, SHARED_OUTPUT, inputsGiving, listedIntegers } from '../src/book/university/figures/foundations.mjs';
 import { MAPPINGS } from '../src/book/university/term-figures/foundations.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
@@ -77,4 +77,10 @@ test('each mapping picture passes and fails the tests that its name says', () =>
     assert.deepEqual([outputsUsed === outputOf.length, outputsUsed === outputCount], expected, kind);
     assert.ok(FIGURES[`foundations-${kind}`]().includes('<figcaption>'), kind);
   }
+});
+
+test('the picture of the square function and the hops along the integers agree with the page', () => {
+  assert.deepEqual(inputsGiving(SHARED_OUTPUT), [-3, 3]);
+  assert.deepEqual(inputsGiving(MISSED_OUTPUT), []);
+  assert.deepEqual(listedIntegers(LAST_POSITION_DRAWN).map((integer) => integer + 0), [0, 1, -1, 2, -2, 3, -3]);
 });
