@@ -108,7 +108,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: outliers by the 1.5 &times; IQR rule</h2>
-    <div class="q" data-answers="6.25" data-mode="value">
+    <div class="q" data-answers="6.25" data-mode="value" data-context="food">
       <p class="qtext">Eleven watermelons have masses, in kilograms, of 4.2, 3.8, 5.1, 4.6, 9.7, 4.0, 4.4, 3.5, 4.9, 4.3 and 4.7. Find the upper fence for the 1.5 &times; IQR rule, in kilograms. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Put the masses in order. With 11 values the median is the 6th, and it goes in neither half: each half has 5 values.</li><li>{m:Q_1=4.0} and {m:Q_3=4.9}. Find the IQR, then add 1.5 times it to {m:Q_3}.</li></ol>
       <ul class="wrong">
@@ -118,7 +118,7 @@
       </ul>
       <div class="solution"><p>In order: 3.5, 3.8, 4.0, 4.2, 4.3, 4.4, 4.6, 4.7, 4.9, 5.1, 9.7. The median is 4.4. Lower half 3.5 to 4.3, so {m:Q_1=4.0}. Upper half 4.6 to 9.7, so {m:Q_3=4.9}. {m:"IQR"=0.9} and {m:1.5*0.9=1.35}, so the upper fence is {m:4.9+1.35=6.25} kilograms. The watermelon of 9.7 kilograms is an outlier.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
+    <div class="q" data-answers="3" data-mode="value" data-context="medicine">
       <p class="qtext">The resting pulse rates of 14 adults, in beats a minute, are 68, 74, 61, 95, 66, 48, 70, 63, 88, 67, 71, 64, 73 and 69. How many of them are outliers by the 1.5 &times; IQR rule? Give your answer as a whole number. Type the number only.</p>
       <ol class="ladder"><li>With 14 values, the lower half is the first 7 in order and the upper half is the last 7.</li><li>{m:Q_1=64} and {m:Q_3=73}. Work out both fences, and check the values at both ends.</li></ol>
       <ul class="wrong">
@@ -186,7 +186,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: outliers on a box plot</h2>
-    <div class="q" data-answers="34" data-mode="value">
+    <div class="q" data-answers="34" data-mode="value" data-context="medicine">
       <p class="qtext">The box plot shows the waiting times at a clinic, in minutes. Find the range of the waiting times, in minutes. Give your answer as a whole number. Type the number only.</p>
       <figure class="qfig-lg">{fig:outliers-cleaning-clinic}</figure>
       <ol class="ladder"><li>The range is the largest value minus the smallest. Which marks on the plot are values in the data?</li><li>Which mark on the plot is the largest value?</li></ol>
@@ -206,7 +206,7 @@
       <ol class="ladder"><li>Work out the interquartile range, then the upper fence.</li><li>The upper fence is {m:52+1.5*11=68.5}. Which of the four ages are below it? The whisker ends at the largest of them.</li></ol>
       <div class="solution"><p>{m:"IQR"=52-41=11}, so the upper fence is {m:52+16.5=68.5}. 70 and 78 are above it, so they are crosses. The largest age below the fence is 67, so the upper whisker ends at 67.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="money">
       <p class="qtext">A box plot of the prices of second-hand bikes on a website has a cross at &pound;950. What does the cross tell you?</p>
       <ul class="options">
         <li data-correct>One bike in the data is priced at &pound;950, and the outlier rule picks it out</li>
@@ -252,7 +252,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: the mean and standard deviation rule</h2>
-    <div class="q" data-answers="40.6" data-mode="value">
+    <div class="q" data-answers="40.6" data-mode="value" data-context="animals">
       <p class="qtext">The lengths of 50 eels have mean 31.4 centimetres and standard deviation 4.6 centimetres. Using the mean &plusmn; 2 standard deviations rule, find the upper limit, in centimetres. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>The upper limit is the mean plus 2 standard deviations.</li><li>{m:2*4.6=9.2}.</li></ol>
       <ul class="wrong">
@@ -281,7 +281,7 @@
       </ul>
       <div class="solution"><p><math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = 15.2 and {m:sigma=sqrt(14.16)=3.7630"..."}. The upper limit is {m:15.2+2*3.7630=22.726"..."}, which is 22.7. So 26 is an outlier by this rule.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="animals">
       <p class="qtext">The lengths of 16 snail shells, in millimetres, are 23, 26, 20, 34, 24, 22, 25, 48, 21, 24, 27, 23, 26, 22, 25 and 24. Which values are outliers by each rule? Use {m:sigma}, with divisor {m:n}.</p>
       <ul class="options">
         <li data-correct>The 1.5 &times; IQR rule picks out 34 and 48; the mean &plusmn; 2 standard deviations rule picks out only 48</li>
@@ -346,7 +346,7 @@
       <ol class="ladder"><li>Can a member of this club be 71?</li><li>If the value is wrong, where could the right value come from?</li></ol>
       <div class="solution"><p>A member cannot be 71, so it is an error. 17 with the digits swapped is a likely cause, but only the records can show it. Correct it from the records, or remove it if they cannot be checked.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">A gardener records the rainfall each day for a month. On 29 days it is below 15 millimetres, and on one day, during a storm, it is 62 millimetres. The rule picks out 62. Should it be removed before finding the total rainfall for the month?</p>
       <ul class="options">
         <li data-correct>No: the storm really happened, and leaving it out would make the month&rsquo;s total far too small</li>
@@ -356,7 +356,7 @@
       <ol class="ladder"><li>Could 62 millimetres fall in a storm?</li><li>What happens to the total if you leave that day out?</li></ol>
       <div class="solution"><p>Storms do bring heavy rain, so the value is real. The total for the month must include it, or it would be about 62 millimetres too low.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="animals">
       <p class="qtext">A vet&rsquo;s study is about the masses of adult cats. One of the 30 masses recorded is 0.4 kilograms, from a young kitten that was weighed by mistake. What should the study do with it?</p>
       <ul class="options">
         <li data-correct>Leave the 0.4 kilograms out, because a kitten is not an adult cat, and say so in the report</li>
@@ -419,7 +419,7 @@
       </ul>
       <div class="solution"><p>The total is {m:16*23.5=376}. Without 71 it is {m:376-71=305}, so the mean is {m:305/15=20.333"..."}, which is 20.3.</p></div>
     </div>
-    <div class="q" data-answers="2.04" data-mode="value">
+    <div class="q" data-answers="2.04" data-mode="value" data-context="business">
       <p class="qtext">A factory counts the matches in 25 boxes, {m:x}, and finds <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 1480 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 89&nbsp;660. One count, 16, was a typing error for a value that cannot now be found, so it is removed. Find the standard deviation of the other 24 counts, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>New totals: take 16 off <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math>, and {m:16^2=256} off <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math>. Now {m:n=24}.</li><li>The new mean is {m:1464/24=61}. Then {m:sigma^2=frac(89404, 24)-61^2}.</li></ol>
       <ul class="wrong">
@@ -447,7 +447,7 @@
       </ul>
       <div class="solution"><p>The mean of the 8 is {m:54.9/8=6.8625}. Without 14.2 the total is 40.7, so the mean of the 7 is {m:40.7/7=5.8143"..."}. It goes down by {m:1.0482"..."}, which is 1.05.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="nature">
       <p class="qtext">Twenty leaf lengths are recorded in centimetres, all between 13 and 18. One is written as 152, because it was measured in millimetres. It is corrected to 15.2. What happens to the mean and the standard deviation?</p>
       <ul class="options">
         <li data-correct>Both go down</li>
@@ -517,7 +517,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: cleaning data</h2>
-    <div class="q" data-answers="69.7" data-mode="value">
+    <div class="q" data-answers="69.7" data-mode="value" data-context="weather">
       <p class="qtext">The raw file&rsquo;s sun_hours cells for Tiree in February, 2000 to 2005, are 68.2, 95.6, 52.5#, 78.3#, --- and 78.3#. Find the mean February sunshine, in hours, of the values measured by the automatic sensor. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Which marker shows the automatic sensor? Which cell has no value at all?</li><li>Three cells have a #, and they add up to 209.1.</li></ol>
       <ul class="wrong">
@@ -535,7 +535,7 @@
       </ul>
       <div class="solution"><p>{m:C=frac(167-32, 1.8)=frac(135, 1.8)=75} degrees Celsius, which fits with a hot drink.</p></div>
     </div>
-    <div class="q" data-answers="49.3" data-mode="value">
+    <div class="q" data-answers="49.3" data-mode="value" data-context="weather">
       <p class="qtext">The column rain_mm is the <b>total rainfall</b> in a month, in millimetres. The raw file&rsquo;s rain_mm cells for Oxford in June, 1995 to 1999, are 6.6, 23.7*, 66.7*, 75.9 and 65.3. Find the mean of the values that are not estimates, in millimetres, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>The * marks an estimated value. Which values have no *?</li><li>Three values are left: 6.6, 75.9 and 65.3.</li></ol>
       <ul class="wrong">
@@ -544,7 +544,7 @@
       </ul>
       <div class="solution"><p>The values with no * are 6.6, 75.9 and 65.3, which add up to 147.8. The mean is {m:147.8/3=49.267"..."}, which is 49.3 millimetres. The mean of all five is 47.64, so here the conclusion hardly depends on the two estimates.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="athletics">
       <p class="qtext">A school records the times of 12 pupils in a 100-metre race, in seconds. Eleven are between 12.6 and 16.4, and one is 139. What is the most likely explanation?</p>
       <ul class="options">
         <li data-why="139 minutes is more than two hours, even further from the rest, so a change of unit does not explain it.">A unit error: it was timed in minutes</li>
@@ -554,7 +554,7 @@
       <ol class="ladder"><li>Could a pupil running a race take 139 seconds to cover 100 metres? Would a different unit help?</li><li>Which small change to 139 gives a value like the others?</li></ol>
       <div class="solution"><p>139 seconds is slower than walking, and 139 minutes is longer still, so neither a real time nor a unit error explains it. 13.9 seconds fits with the rest, so the decimal point was probably left out. Check the record before correcting it.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">In the raw file, nearly all of Lerwick&rsquo;s sunshine values have a # from May 2008 onwards, and none before. A student finds that the mean June sunshine at Lerwick is different for 1991 to 2007 and for 2008 to 2020. What should she say?</p>
       <ul class="options">
         <li data-correct>Part of the difference could come from the change to the automatic sensor, not from a change in the weather</li>
@@ -625,7 +625,7 @@
       </tbody>
     </table>
     </div>
-    <div class="q" data-answers="2.4" data-mode="value">
+    <div class="q" data-answers="2.4" data-mode="value" data-context="weather">
       <p class="qtext">Find the interquartile range of the 30 December values of tmax at Oxford, in degrees Celsius, using the rule in Location and spread. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Put the 30 values in order. Each half has 15 values, so each quartile is the 8th value of its half.</li><li>{m:Q_1} is the 8th value in order, and {m:Q_3} is the 23rd.</li></ol>
       <ul class="wrong">
@@ -633,7 +633,7 @@
       </ul>
       <div class="solution"><p>In order, the 8th value is 7.0 and the 23rd is 9.4. So {m:Q_1=7.0}, {m:Q_3=9.4}, and the interquartile range is {m:9.4-7.0=2.4} degrees Celsius.</p></div>
     </div>
-    <div class="q" data-answers="3.4" data-mode="value">
+    <div class="q" data-answers="3.4" data-mode="value" data-context="weather">
       <p class="qtext">Find the lower fence of the 1.5 &times; IQR rule for the 30 December values of tmax at Oxford, in degrees Celsius. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>The lower fence is {m:Q_1-1.5*"IQR"}.</li><li>{m:1.5*2.4=3.6}.</li></ol>
       <ul class="wrong">
@@ -642,7 +642,7 @@
       </ul>
       <div class="solution"><p>{m:7.0-1.5*2.4=7.0-3.6=3.4} degrees Celsius.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">Which Decembers at Oxford are outliers by the 1.5 &times; IQR rule?</p>
       <ul class="options">
         <li data-correct>2010 and 2015</li>
@@ -652,7 +652,7 @@
       <ol class="ladder"><li>You have the lower fence. Work out the upper fence too, from {m:Q_3=9.4}.</li><li>The fences are 3.4 and 13.0. Look for values below 3.4 and values above 13.0.</li></ol>
       <div class="solution"><p>The fences are 3.4 and 13.0 degrees Celsius. December 2010 (2.7) is below the lower fence, and December 2015 (13.4) is above the upper fence. Every other value is between them.</p></div>
     </div>
-    <div class="q" data-answers="1.33" data-mode="value">
+    <div class="q" data-answers="1.33" data-mode="value" data-context="weather">
       <p class="qtext">Leave out the Decembers that are outliers by the 1.5 &times; IQR rule. Find the standard deviation {m:sigma} of the December values of tmax at Oxford that are left, in degrees Celsius, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>The outliers are 2.7 (2010) and 13.4 (2015). Take both values off <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math>, and both squares off <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math>. Now {m:n=28}.</li><li>The new totals are 231.3 and 1960.51.</li></ol>
       <ul class="wrong">
@@ -661,7 +661,7 @@
       </ul>
       <div class="solution"><p><math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = {m:247.4-2.7-13.4=231.3} and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = {m:2147.36-7.29-179.56=1960.51}. <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = {m:231.3/28=8.2607"..."} and {m:sigma^2=70.0182-68.2394=1.7788"..."}, so {m:sigma=1.3337"..."}, which is 1.33 degrees Celsius. With all 30 values, {m:sigma=1.89}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">The mean of all 30 December values is 8.25 degrees Celsius, and the mean of the values left when the outliers are removed is 8.26 (both to 2 decimal places). Why does removing the outliers hardly change the mean?</p>
       <ul class="options">
         <li data-correct>One outlier is below the rest and one is above, and the two together have a mean of 8.05, close to the mean of the rest</li>
@@ -770,7 +770,7 @@
       <ol class="ladder"><li>Work out the upper limit: {m:40+2*6}.</li><li>Is 49 above it?</li></ol>
       <div class="solution"><p>The upper limit is {m:40+12=52}. 49 is below 52, so it is not an outlier by this rule.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext"><b>Omar says:</b> an airline lists the masses of checked suitcases in kilograms, and one entry, 18&nbsp;500, was typed in grams. I divided it by 100, so it is 185 kilograms. That is an outlier, so I removed it. What went wrong?</p>
       <ul class="options">
         <li data-correct>There are 1000 grams in a kilogram, so it is 18.5 kilograms, which fits with the rest and should stay</li>
@@ -806,7 +806,7 @@
       </ul>
       <div class="solution"><p>{m:"IQR"=48.5-44=4.5} and {m:1.5*4.5=6.75}, so the fences are {m:44-6.75=37.25} and {m:48.5+6.75=55.25}. 29 and 61 are outliers. The rest run from 40 to 53, so the range is {m:53-40=13}.</p></div>
     </div>
-    <div class="q" data-answers="27.3" data-mode="value">
+    <div class="q" data-answers="27.3" data-mode="value" data-context="food">
       <p class="qtext">The numbers of crisps in 25 packets, {m:x}, have <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 843 and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = 28&nbsp;681. Find the lower limit of the mean &plusmn; 2 standard deviations rule, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li><math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = {m:843/25=33.72}.</li><li>{m:sigma^2=frac(28681, 25)-33.72^2}. Then take 2 standard deviations away from the mean.</li></ol>
       <ul class="wrong">
@@ -815,7 +815,7 @@
       </ul>
       <div class="solution"><p><math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = 33.72 and {m:sigma^2=1147.24-1137.0384=10.2016}, so {m:sigma=3.1940"..."}. The lower limit is {m:33.72-2*3.1940=27.332"..."}, which is 27.3.</p></div>
     </div>
-    <div class="q" data-answers="2.38" data-mode="value">
+    <div class="q" data-answers="2.38" data-mode="value" data-context="weather">
       <p class="qtext">A weather diary has the rainfall, in millimetres, for 7 days: 2.4, 0, ---, 5.1, 0.6, --- and 3.8. Find the mean daily rainfall for the days that were recorded. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Leave out the days marked ---. Is the 0 a missing value or a real one?</li><li>A dry day is recorded as 0. So 5 days have values.</li></ol>
       <ul class="wrong">
@@ -824,7 +824,7 @@
       </ul>
       <div class="solution"><p>Five days were recorded: 2.4, 0, 5.1, 0.6 and 3.8, which add up to 11.9. The mean is {m:11.9/5=2.38} millimetres. The 0 stays: it is a dry day, not a missing one.</p></div>
     </div>
-    <div class="q" data-answers="5.14" data-mode="value">
+    <div class="q" data-answers="5.14" data-mode="value" data-context="business">
       <p class="qtext">A help desk records the lengths of 7 phone calls in minutes: 4.5, 6.2, 3.8, 312, 5.4, 4.9 and 6.0. One length was recorded in a different unit. Clean the data, then find the mean length in minutes, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Which value does not fit? Which unit would make it fit with the others?</li><li>312 seconds is {m:312/60=5.2} minutes.</li></ol>
       <ul class="wrong">
@@ -890,7 +890,7 @@
       </tbody>
     </table>
     </div>
-    <div class="q" data-answers="233.6" data-mode="value" data-marks="3">
+    <div class="q" data-answers="233.6" data-mode="value" data-marks="3" data-context="weather">
       <p class="qtext"><b>(a)</b> [3 marks] Using the rule in Location and spread for the quartiles, find the upper fence of the 1.5 &times; IQR rule for the December rainfall at Lerwick, in millimetres. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Put the 30 values in order. {m:Q_1} is the 8th value and {m:Q_3} is the 23rd.</li><li>{m:Q_1=119.6} and {m:Q_3=165.2}.</li></ol>
       <ul class="wrong">
@@ -924,7 +924,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:sigma=45.9} (to 3 significant figures), or a correct method for it</li><li><b>A1</b> for 242.1</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="weather">
       <p class="qtext"><b>(d)</b> [2 marks] A student says December 1999 should be removed from the data before working out the typical December rainfall at Lerwick, because it is an outlier by both rules. In the raw file, the 1999 value has no marker. Comment on the student&rsquo;s view. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Could a December really have 274.2 millimetres of rain?</li><li>Does the raw file mark the value as missing or estimated?</li></ol>
       <div class="solution">
@@ -946,7 +946,7 @@
         <ul class="markscheme"><li><b>M1</b> for <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> = 16.025</li><li><b>M1</b> for {m:sigma^2=frac(6853.58, 24)-16.025^2}, or {m:sigma=5.36}</li><li><b>A1</b> for 26.8</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="14.9" data-mode="value" data-marks="2">
+    <div class="q" data-answers="14.9" data-mode="value" data-marks="2" data-context="travel">
       <p class="qtext"><b>(b)</b> [2 marks] The 41.5-minute journey is removed. Find the mean of the other 23 times, in minutes, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Take 41.5 off <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math>.</li><li>Divide by 23.</li></ol>
       <ul class="wrong">
@@ -968,7 +968,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:frac(5131.33, 23)-14.917^2}</li><li><b>A1</b> for 0.757</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="travel">
       <p class="qtext"><b>(d)</b> [2 marks] The 41.5-minute journey was held for half an hour by a signal fault. The company wants to know how long the journey usually takes when trains run normally. Should the time be left out for this purpose? Give a reason. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Is the time a mistake, or a real journey?</li><li>Is a journey held by a fault part of what the company wants to measure?</li></ol>
       <div class="solution">

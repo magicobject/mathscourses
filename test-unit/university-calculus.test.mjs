@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
+import { saddleHeight } from '../src/book/university/figures/calculus.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const page = PAGE_SOURCES['calculus.html'];
@@ -76,4 +77,14 @@ test('the area under e to the minus x squared is the square root of pi', () => {
   let area = 0;
   for (let index = -100000; index < 100000; index += 1) area += Math.exp(-(((index + 0.5) * STEP) ** 2)) * STEP;
   assertClose(area, Math.sqrt(Math.PI));
+});
+
+test('the saddle in the pictures has the height on the page, and is level at the origin', () => {
+  assert.ok(page.includes('{m:f(x, y)=x^2-y^2}'));
+  for (const step of [-1, -0.5, 0.5, 1]) {
+    assertClose(saddleHeight(step, 0), step ** 2);
+    assertClose(saddleHeight(0, step), -(step ** 2));
+  }
+  assertClose(slopeInX(saddleHeight)(0, 0), 0);
+  assertClose(slopeInY(saddleHeight)(0, 0), 0);
 });

@@ -615,7 +615,7 @@
       <ol class="ladder"><li>What does the binomial model need to be true of {m:p}?</li><li>Is her chance the same on a topic she knows and one she does not?</li></ol>
       <div class="solution"><p>The binomial model needs the same probability of success on every trial. Her chance is high on some questions and low on others, so the count is not {m:B(30, p)}, and the normal approximation built from it is not reliable.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A shop&rsquo;s scanner fails to read each item with probability 0.003, independently of the other items. It scans 1000 items. Why is a normal approximation poor for the number of items it fails to read?</p>
       <ul class="options">
         <li data-correct>Only about 3 failed reads are expected, so the bars pile up near 0 and are far from symmetrical</li>
@@ -787,7 +787,7 @@
         <ul class="markscheme"><li><b>B1</b> for {m:np} and {m:n(1-p)} both more than 5 (or {m:n} large and {m:p} close to 0.5), with the values</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.9389;0.9394" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.9389;0.9394" data-mode="value" data-marks="3" data-context="gaming">
       <p class="qtext"><b>(c)</b> [3 marks] Use a normal approximation to find the probability that at least 100 of the 150 levels give a reward, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:Y sim N(108, 30.24)}. At least 100 includes 100, whose block starts at 99.5.</li><li>Find {m:P(Y>99.5)}, with {m:sigma=sqrt(30.24)}.</li></ol>
       <ul class="wrong">
@@ -812,7 +812,7 @@
     </div>
     <h3>Question 2 (8 marks)</h3>
     <p>Each call to a help line is about a bill with probability 0.35, independently of the other calls. On one day the help line takes 240 calls. {m:R} is the number of those calls that are about a bill.</p>
-    <div class="q" data-answers="0.5392;0.5397" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.5392;0.5397" data-mode="value" data-marks="3" data-context="business">
       <p class="qtext"><b>(a)</b> [3 marks] Use a normal approximation to find the probability that from 80 to 90 of the calls inclusive are about a bill, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:R sim B(240, 0.35)}, approximated by {m:Y sim N(84, 54.6)}.</li><li>From 80 to 90 inclusive: {m:P(79.5<Y<90.5)}.</li></ol>
       <ul class="wrong">
@@ -824,7 +824,7 @@
         <ul class="markscheme"><li><b>B1</b> for {m:N(84, 54.6)} and the continuity correction, 79.5 and 90.5</li><li><b>M1</b> for the normal function from 79.5 to 90.5, or for standardising both ends</li><li><b>A1</b> for 0.5392 (or 0.5397 from a table)</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.3 and 190" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.3 and 190" data-mode="value" data-marks="3" data-context="business">
       <p class="qtext"><b>(b)</b> [3 marks] A second help line takes {m:n} calls in a day. The number of them about a bill is {m:B(n, p)}, and it is approximated by {m:N(57, 39.9)}. Find {m:p} and {m:n}, exactly. Type the two numbers with &ldquo;and&rdquo; between them.</p>
       <ol class="ladder"><li>{m:1-p=frac(39.9, 57)}.</li><li>Then {m:n=frac(57, p)}.</li></ol>
       <ul class="wrong">
@@ -873,7 +873,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Push it!</h2>
-    <div class="q" data-answers="205" data-mode="value">
+    <div class="q" data-answers="205" data-mode="value" data-context="travel business">
       <p class="qtext">A plane has 200 seats. Each person with a ticket turns up with probability 0.95, independently of the others. The airline sells more than 200 tickets, but wants the probability that more than 200 people turn up to be at most 5%. Use a normal approximation to find the greatest number of tickets it can sell. Give a whole number. Type the number only.</p>
       <ol class="ladder"><li>With {m:n} tickets, the mean is {m:0.95n} and the variance is {m:0.0475n}. &ldquo;More than 200&rdquo; starts at 200.5.</li><li>The z-value of 200.5 must be at least 1.6449. Test some values of {m:n} a little above 200, or solve a quadratic in {m:sqrt(n)}.</li></ol>
       <ul class="wrong">
