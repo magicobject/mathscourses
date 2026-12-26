@@ -126,6 +126,6 @@ Batch 4: KS1-19, KS1-22, KS1-37. PR #617.
 
 Batch 5: KS1-08 (the number lines), KS1-42, KS1-46. PR #618.
 
-Batch 6: not yet.
+Batch 6: KS1-39, KS1-44, KS1-49, KS1-51, KS1-53. PR #619.
 
 Batch 7: KS1-11, KS1-24. PR #620.
