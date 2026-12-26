@@ -128,4 +128,4 @@ Batch 5: KS1-08 (the number lines), KS1-42, KS1-46. PR #618.
 
 Batch 6: not yet.
 
-Batch 7: not yet.
+Batch 7: KS1-11, KS1-24. PR #620.
