@@ -183,7 +183,13 @@ None yet.
 
 ### Batch 4
 
-None yet.
+- FP-07 matrix-transformations: the quarter-turned triangle, and i and j on the unit circle (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-09 matrix-transformations: a turn about the z-axis, the three positive turns, and reflection in z = 0 (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-22 scalar-product: acute, right and obtuse angles (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-24 scalar-product: the inside and outside angles of the triangle (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-35 vector-planes: a grid of steps along two directions (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-43 vector-distances: a point, its foot and its reflection (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-97 vector-product-applications: the floor and the height of the box (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
 
 ### Batch 5
 
