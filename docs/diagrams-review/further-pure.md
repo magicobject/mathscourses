@@ -179,7 +179,9 @@ The solid of revolution, its discs and the surface mesh: `src/book/further/solid
 
 ### Batch 3
 
-None yet.
+- FP-13 determinants: the square squashed onto a line, and two points sent to one image (PR [#642](https://github.com/magicobject/mathscourses/pull/642))
+- FP-18 simultaneous-equations-matrices: lines that cross, are parallel, or are the same (PR [#642](https://github.com/magicobject/mathscourses/pull/642))
+- FP-75 coupled-systems: predator and prey as two waves and as a closed loop (PR [#642](https://github.com/magicobject/mathscourses/pull/642))
 
 ### Batch 4
 
