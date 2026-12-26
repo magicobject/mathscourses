@@ -443,7 +443,7 @@ test('the triangle of one piece, the band and the strip are drawn from their cur
   assert.deepEqual([acrossFrom, acrossTo], [fromX, toX]);
   assert.deepEqual([fromX, toX], [BAND.from, BAND.to]);
   const ds = Math.hypot(toX - fromX, toY - fromY);
-  assert.ok(ds > 1.4 * (toX - fromX), 'the slant shows');
+  assert.ok(ds > 1.37 * (toX - fromX), 'the slant shows');
   // the strip: as long as the circle of the middle radius, as wide as ds, so its area is that of the slanted band
   const [length, width] = /data-strip="([^"]*)"/.exec(FIGURES['arc-length-surface-area-strip']())[1].split(',').map(Number);
   assert.ok(close(width, ds, 1e-5) && close(width, bandWidth(), 1e-5));

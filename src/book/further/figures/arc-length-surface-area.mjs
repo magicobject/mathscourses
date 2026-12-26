@@ -31,7 +31,7 @@ export const POLAR_STEP = Object.freeze({ start: (20 * Math.PI) / 180, step: (35
 /** The piece of the lesson 1 curve that is drawn large: long enough for the gap between the curve and its chord to show. */
 export const PIECE = Object.freeze({ from: 1.25, to: 2 });
 /** The band of lesson 4 on y = sqrt(x), drawn wide enough for the slanted width ds and the step dx to look different. */
-export const BAND = Object.freeze({ curveTo: 0.9, from: 0.1, to: 0.4 });
+export const BAND = Object.freeze({ curveTo: 1, from: 0.15, to: 0.45 });
 /** The slanted width of the band, its middle radius, and the length of the strip it unrolls into. */
 export const bandWidth = () => Math.hypot(BAND.to - BAND.from, Math.sqrt(BAND.to) - Math.sqrt(BAND.from));
 export const bandRadius = () => (Math.sqrt(BAND.from) + Math.sqrt(BAND.to)) / 2;
@@ -193,22 +193,22 @@ export const FIGURES = {
   // ---- lesson 4: the band on the solid, then unrolled ----
   'arc-length-surface-area-band': () => {
     const { from, to, curveTo } = BAND;
-    const graph = equalPlane([-0.13, 1.28], [-1, 1.02]);
+    const graph = equalPlane([-0.13, 1.38], [-1.05, 1.08]);
     solidOfRevolution(graph, { radius: Math.sqrt, axis: 'x', from: 0, to: curveTo });
     const [low, high] = [Math.sqrt(from), Math.sqrt(to)];
     graph.raw(`<path class="guide" d="M${fmt(graph.X(to))} ${fmt(graph.Y(high))} ${halfOval(graph, to, high, 'far')}"/>`);
     nearBand(graph);
     graph.line(to, 0, to, high, { cls: 'line' });
     graph.raw(`<circle class="pt" cx="${fmt(graph.X(to))}" cy="${fmt(graph.Y(0))}" r="5"/>`);
-    graph.text(to, high / 2, 'y', { dx: 20, dy: 8 });
+    graph.text(to, high / 3, 'y', { dx: 20, dy: 8 });
     measure(graph, [from, low], [to, high], 'ds', 20);
     graph.text((from + to) / 2, (low + high) / 2, 'ds', { anchor: 'end', dx: -34, dy: -26 });
     // the triangle: dx straight across from the left-hand end of ds to the line y, so that ds is its hypotenuse
     graph.raw(`<line class="curve-b" data-across="${from},${to},${+low.toFixed(6)}" x1="${fmt(graph.X(from))}" y1="${fmt(graph.Y(low))}" x2="${fmt(graph.X(to))}" y2="${fmt(graph.Y(low))}"/>`);
     const mark = 0.03;
     graph.raw(`<path class="guide" style="stroke-dasharray:none" d="M${fmt(graph.X(to - mark))} ${fmt(graph.Y(low))} L${fmt(graph.X(to - mark))} ${fmt(graph.Y(low + mark))} L${fmt(graph.X(to))} ${fmt(graph.Y(low + mark))}"/>`);
-    graph.text(0.166, low, 'dx', { dy: 36 });
-    graph.text(0.6, 0.9, 'y = \u221ax', { anchor: 'end' });
+    graph.text(0.212, low, 'dx', { dy: 36 });
+    graph.text(0.62, 0.95, 'y = \u221ax', { anchor: 'end' });
     return graph.svg({
       id: 'arc-length-surface-area-band',
       title: 'The solid from the curve y equals the square root of x, with one band of its surface picked out',
