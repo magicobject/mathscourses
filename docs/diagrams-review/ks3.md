@@ -148,3 +148,21 @@ Notes for whoever builds these:
 - The oblique 3D drawings (KS3-08, KS3-55, KS3-57, KS3-87 to KS3-89) should share one drawing convention: the same slant for depth, hidden edges dashed. Batch K is the place to settle it; KS3-08 in batch C should follow it.
 - Several figures show a calculation's numbers (KS3-05, KS3-06, KS3-17, KS3-41, KS3-66, KS3-93). Each must agree with the worked text digit for digit; the maths accuracy gate applies to pictures as well as answers.
 - A figure with two or more tones needs each pair checked for contrast in light and dark, or a pattern (hatching, dashes) in place of a second colour.
+
+## Built
+
+High findings, first wave (26 Dec 2026). All 17 are built; none were skipped.
+
+| Findings | PR |
+|---|---|
+| KS3-14, KS3-17, KS3-18, KS3-29 | #630 |
+| KS3-05 | #631 |
+| KS3-27, KS3-78, KS3-94 | #632 |
+| KS3-31, KS3-32 | #633 |
+| KS3-44 | #634 |
+| KS3-50, KS3-76 | #636 |
+| KS3-74 | #637 |
+| KS3-59 | #638 |
+| KS3-88, KS3-89 | #639 |
+
+KS3-18 differs from the finding: the picture counts 2 ÷ 1/4 to 8, because the finding's 3 ÷ 1/4 = 12 is the answer to a question in that page's check set.
