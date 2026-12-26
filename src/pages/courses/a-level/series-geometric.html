@@ -887,7 +887,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: modelling</h2>
-    <div class="q" data-answers="631.24" data-mode="value">
+    <div class="q" data-answers="631.24" data-mode="value" data-context="money">
       <p class="qtext">&pound;500 is invested at 6% compound interest each year. Find the value after 4 years, to the nearest penny.</p>
       <ol class="ladder"><li>Find the yearly multiplier for a rise of 6%.</li><li>Raise the multiplier to the power 4, and multiply by 500. Round at the end.</li></ol>
       <ul class="wrong"><li data-if="620">You added 6% of the original &pound;500 each year, which is 4 times &pound;30. In compound interest, each year&rsquo;s 6% is taken from the new total.</li></ul>
@@ -902,19 +902,19 @@
       </ul>
       <div class="solution"><p>{m:2000*0.95^6=1470.18"..."}, so the population is 1470 to the nearest whole number.</p></div>
     </div>
-    <div class="q" data-answers="11" data-mode="value">
+    <div class="q" data-answers="11" data-mode="value" data-context="money">
       <p class="qtext">A television costs &pound;300 and loses 10% of its value each year. After how many whole years is it first worth less than &pound;100?</p>
       <ol class="ladder"><li>Write the value after n years as {m:300*0.9^n}. Make an inequality in n.</li><li>Take logarithms. {m:ln 0.9} is negative.</li></ol>
       <ul class="wrong"><li data-if="10">After 10 years the value is &pound;104.60, which is not less than &pound;100. The inequality is {m:n > 10.43}, so the first whole number of years is 11.</li><li data-if="12">You counted the price when new as year 1. The question asks how many years pass, so count the changes: after n years the value is {m:300*0.9^n}, and {m:300*0.9^11=94.14} is already below &pound;100.</li></ul>
       <div class="solution"><p>{m:300*0.9^n < 100} gives {m:0.9^n < frac(1, 3)}, so {m:n > frac(ln(1/3), ln 0.9)=10.43}. So it is first worth less than &pound;100 after 11 years. Check: {m:300*0.9^11=94.14}.</p></div>
     </div>
-    <div class="q" data-answers="5632.98" data-mode="value">
+    <div class="q" data-answers="5632.98" data-mode="value" data-context="money">
       <p class="qtext">&pound;1000 is paid into an account at the start of each year. At the end of each year, 4% interest is added. Find the value at the end of year 5, to the nearest penny.</p>
       <ol class="ladder"><li>The first payment earns interest for 5 years. Write the value of the first payment at the end.</li><li>The values of the payments form a geometric series. Find its first term, ratio and number of terms.</li></ol>
       <ul class="wrong"><li data-if="5416.32">You used {m:a=1000}. Interest is added at the end of every year, so even the last payment earns one year of interest. The smallest term of the series is {m:1000*1.04=1040}, so {m:a=1040}.</li></ul>
       <div class="solution"><p>The payments are worth {m:1000*1.04}, {m:1000*1.04^2}, &hellip;, {m:1000*1.04^5}. This is a series with {m:a=1040}, {m:r=1.04} and {m:n=5}. {m:S_5=frac(1040(1.04^5-1), 0.04)=5632.98}.</p></div>
     </div>
-    <div class="q" data-answers="28" data-mode="value">
+    <div class="q" data-answers="28" data-mode="value" data-context="physics">
       <p class="qtext">A ball is dropped from a height of 4 m. After each bounce it rises to {m:frac(3, 4)} of the height it fell from. Find the total distance it travels before it stops, in metres.</p>
       <ol class="ladder"><li>The first fall is 4 m. After that, each height is travelled twice: up and then down.</li><li>Find the sum to infinity of the heights after the first bounce, and check that {m:abs(r) < 1}.</li></ol>
       <ul class="wrong">
@@ -923,7 +923,7 @@
       </ul>
       <div class="solution"><p>The heights after the bounces are 3, 2.25, &hellip; with {m:a=3} and {m:r=frac(3, 4)}, so {m:abs(r) < 1}. {m:S_(infinity)=frac(3, 1/4)=12}. The distance is {m:4+2*12=28} m.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="animals">
       <p class="qtext">A model says that the number of fish in a lake after n years is {m:500*1.3^n}. A student uses it to predict the number after 40 years. Which comment is best?</p>
       <ul class="options">
         <li data-correct>The answer is about 18 million, which is not sensible, because growth of 30% each year cannot go on for ever</li>
@@ -1190,7 +1190,7 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="13" data-mode="value" data-marks="4">
+    <div class="q" data-answers="13" data-mode="value" data-marks="4" data-context="business">
       <p class="qtext">[4 marks] A company makes a profit of &pound;40 000 in year 1. The profit then rises by 8% each year. Find the first year in which the profit is greater than &pound;100 000. <span class="uses"><b>Also uses:</b> <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
       <ol class="ladder"><li>The profit in year 1 is the first term, so the profit in year n is the nth term of a geometric sequence, with power {m:n-1}. Find a and r.</li><li>Write an inequality in n. Take logarithms, and check your answer by working out the profits in two consecutive years.</li></ol>
       <ul class="wrong"><li data-if="12">The profit in year 12 is about &pound;93 266, which is not more than &pound;100 000. The inequality is {m:n-1 > 11.9}, so the first year is the 13th.</li></ul>
