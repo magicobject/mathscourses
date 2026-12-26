@@ -19,7 +19,9 @@
     <p>Here is the best way to stack three of them. (Try it with books, or a pack of cards.)</p>
     {fig:analysis-books}
     <p>Counting from the top, the first one sticks out past the second by {m:frac(1,2)} of a length. The second sticks out past the third by {m:frac(1,4)}, and the third past the table by {m:frac(1,6)}. With more books the pattern carries on: {m:frac(1,8)}, {m:frac(1,10)} and so on.</p>
-    <details class="check-line"><summary>Why a half, a quarter, a sixth?</summary><p>Each pile balances with its centre of mass exactly over the edge below it. Slide a new one under a balanced pile of {m:k} books. Its own centre is half a length further in. It is one out of {m:k+1}, so it pulls the centre of mass of the pile in by {m:frac(1,2)*frac(1,k+1)} of a length. That is how much further out you can now push.</p></details>
+    <details class="check-line"><summary>Why a half, a quarter, a sixth?</summary><p>Each pile balances with its centre of mass exactly over the edge below it. Slide a new one under a balanced pile of {m:k} books. Its own centre is half a length further in. It is one out of {m:k+1}, so it pulls the centre of mass of the pile in by {m:frac(1,2)*frac(1,k+1)} of a length. That is how much further out you can now push.</p>
+{fig:analysis-two-books}
+</details>
     <div class="q" data-answers="11/12" data-mode="value">
       <p class="qtext">With three books, how far past the edge of the table does the top one reach? Give your answer as a fraction of the length of a book.</p>
       <ol class="ladder"><li>Each book is further out than the one below it. Add up the three steps.</li><li>{m:frac(1,2)+frac(1,4)+frac(1,6)}. All three denominators divide 12.</li></ol>
@@ -31,6 +33,7 @@
       <div class="solution"><p>{m:frac(6,12)+frac(3,12)+frac(2,12)=frac(11,12)}. Three books very nearly do it.</p></div>
     </div>
     <p>A fourth adds {m:frac(1,8)}, and that takes the total to {m:frac(25,24)}. So with four books the top one is completely past the edge of the table. (In real life, pull each book back a hair so that the pile is not on the point of falling.)</p>
+    {fig:analysis-four-books}
     <p>Now the real question. With enough books, could the top one be <em>two</em> lengths out? Ten? A thousand? Or is there a distance that no pile can reach? Decide what you think before you read on.</p>
   </div>
 </section>
@@ -78,7 +81,8 @@
       <h3>An example, with its proof</h3>
       <p>Show that {m:frac(1,2)+frac(1,4)+frac(1,8)} + &hellip; is exactly 1.</p>
       <ol class="steps">
-        <li>The total of the first {m:n} terms is {m:s_n=1-frac(1,2^n)}, because each term covers half of the distance that was left.</li>
+        <li>The total of the first {m:n} terms is {m:s_n=1-frac(1,2^n)}, because each term covers half of the distance that was left.
+          {fig:analysis-halving}</li>
         <li>So the distance from the limit is {m:abs(s_n-1)=frac(1,2^n)}. It is less than {m:frac(1,n)}, because {m:2^n>n}.</li>
         <li>Let {m:epsilon>0}. Choose a whole number {m:N} with {m:N>=frac(1,epsilon)}.</li>
         <li>If {m:n>N}, then {m:abs(s_n-1)<frac(1,n)<frac(1,N)<=epsilon}. That is what the definition asks for, so {m:s_n} converges to 1.</li>
@@ -91,7 +95,8 @@
       <ol class="steps">
         <li>{m:frac(1,3)+frac(1,4)} is more than {m:frac(1,4)+frac(1,4)=frac(1,2)}.</li>
         <li>{m:frac(1,5)+frac(1,6)+frac(1,7)+frac(1,8)} is more than four lots of {m:frac(1,8)}, which is {m:frac(1,2)} again.</li>
-        <li>The next 8 terms are each at least {m:frac(1,16)}, so they add more than {m:frac(1,2)}. So do the next 16, and the next 32.</li>
+        <li>The next 8 terms are each at least {m:frac(1,16)}, so they add more than {m:frac(1,2)}. So do the next 16, and the next 32.
+          {fig:analysis-bundles}</li>
         <li>So every time you double the number of terms, you add at least another half. The total passes every number there is.</li>
       </ol>
       <p>So the sum has no limit: it {term:diverge|diverges}. Shrinking terms are not enough. And the pile of books has no limit either. With enough of them, the top one can be as far out as you please.</p>

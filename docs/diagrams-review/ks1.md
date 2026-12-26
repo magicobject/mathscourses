@@ -129,3 +129,21 @@ Batch 5: KS1-08 (the number lines), KS1-42, KS1-46. PR #618.
 Batch 6: KS1-39, KS1-44, KS1-49, KS1-51, KS1-53. PR #619.
 
 Batch 7: KS1-11, KS1-24. PR #620.
+
+Medium findings:
+
+Batch 8: KS1-03, KS1-23, KS1-38, KS1-40, KS1-41, KS1-45, KS1-50, KS1-52. PR #713.
+
+Batch 9: KS1-01, KS1-02, KS1-06, KS1-07, KS1-18, KS1-21, KS1-30, KS1-34, KS1-36. PR #719.
+
+Batch 10: KS1-04, KS1-14, KS1-26, KS1-28, KS1-43, KS1-54, KS1-55. PR #716.
+
+Some were built differently from the suggestion:
+
+- KS1-07 and KS1-36 use rods of joined squares with their lengths (`{rods:8,5}`), because the strips show no numbers.
+- KS1-23: the fold that does not match is in the worked answer of the slanted-line question, because no spoken line speaks of one.
+- KS1-38 uses 16 counters, because a question on the page asks for 3 quarters of 12.
+- KS1-45 draws the two fives alike and the 4 hollow.
+- KS1-52 uses two number lines, one back and one on.
+
+Still to do: KS1-15 waits for the owner's decision (it needs new spoken lines). The Low findings (KS1-05, KS1-13, KS1-27, KS1-33) have not been started.

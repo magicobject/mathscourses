@@ -143,10 +143,16 @@ export function pastToShapes() {
   return { ...padded(body), title: 'A clock in 2 halves', desc: `A clock in 2 halves. The right half says past. Its minutes are ${side(sides.slice(0, 5))}. The left half says to. Its minutes are ${side(sides.slice(5))}.` };
 }
 
-/** A clock with the part the long hand has gone round shaded (`gone`), or the part still to go to 12 (`togo`). */
-export function sweepShapes(hour, minute, sweep) {
+/** A clock with the part the long hand has gone round shaded (`gone`), or the part still to go to 12
+ *  (`togo`). `minutes` writes the minutes gone round the outside, counted in 5s. */
+export function sweepShapes(hour, minute, sweep, { minutes = false } = {}) {
   if (!['gone', 'togo'].includes(sweep) || minute === 0) throw new Error(`clock: cannot shade "${sweep}" at ${minute} minutes`);
   const layer = sweep === 'gone' ? slice(0, minute, { band: true }) : slice(minute, 60, { band: true });
   const where = sweep === 'gone' ? `from 12 round to ${minute / 5}` : `from ${minute / 5} round to 12`;
-  return { body: underNumbers(clockShapes(hour, minute), layer), width: 200, height: 200, title: 'A clock', desc: `${handWords(hour, minute)} The part ${where} is shaded.` };
+  const face = underNumbers(clockShapes(hour, minute), layer);
+  const desc = `${handWords(hour, minute)} The part ${where} is shaded.`;
+  if (!minutes) return { body: face, width: 200, height: 200, title: 'A clock', desc };
+  if (sweep !== 'gone' || minute % 5 !== 0) throw new Error('clock: only minutes gone by, in fives, can be written round it');
+  const list = Array.from({ length: minute / 5 }, (_, i) => [i + 1, (i + 1) * 5]);
+  return { ...padded(face + minuteNumbers(list)), title: 'A clock', desc: `${desc} The minutes are written round it in 5s, from 5 by the 1.` };
 }

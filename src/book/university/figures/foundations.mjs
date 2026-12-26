@@ -1,5 +1,5 @@
 // Pictures for Foundations and proof (src/pages/university/foundations.html), used on the page as {fig:foundations-...}.
-import { TINT, arrow, dot, frame, ring, text } from '../../alevel/term-figures/draw.mjs';
+import { TINT, arrow, dot, frame, graph, opts, rect, ring, seg, text } from '../../alevel/term-figures/draw.mjs';
 import { MAPPINGS, rowsOf } from '../term-figures/foundations.mjs';
 
 const COLUMNS = ['1', '2', '3', '4', '5'];
@@ -55,9 +55,78 @@ const bijective = () => mappingFigure('bijective', 'Bijective',
   'Set A has three dots and set B has three. Each dot of A has an arrow to its own dot of B, and every dot of B has exactly one arrow to it.',
   'Bijective: every dot is used exactly once.');
 
+/** The square function of the non-example, and the two outputs its level lines stand for. */
+export const squareOf = (x) => x * x;
+export const SHARED_OUTPUT = 9;
+export const MISSED_OUTPUT = -1;
+
+/** The inputs that the square function sends to `output`. */
+export const inputsGiving = (output) => (output < 0 ? [] : [-Math.sqrt(output), Math.sqrt(output)]);
+
+const withMinus = (value) => String(value).replace('-', '\u2212');
+
+function squareGraph() {
+  const picture = graph({ width: 370, height: 400, left: 20, right: 34, top: 60, bottom: 16, xmin: -4.5, xmax: 4.5, ymin: -3, ymax: 13, grid: false, ticks: false });
+  picture.curve(squareOf, { from: -3.6, to: 3.6 }).hline(SHARED_OUTPUT, { cls: 'line' }).hline(MISSED_OUTPUT, { cls: 'curve-c' });
+  for (const x of inputsGiving(SHARED_OUTPUT)) {
+    picture.line(x, 0, x, SHARED_OUTPUT, { cls: 'guide' }).point(x, SHARED_OUTPUT);
+    picture.text(x, 0, withMinus(x), { dy: -10, dx: x < 0 ? -22 : 22 });
+    picture.text(x, SHARED_OUTPUT, `(${withMinus(x)}, ${SHARED_OUTPUT})`, { dy: -16, dx: x < 0 ? 12 : -12, anchor: x < 0 ? 'start' : 'end' });
+  }
+  picture.text(0, SHARED_OUTPUT, `y = ${SHARED_OUTPUT}`, { dy: 36, dx: 44 });
+  picture.text(0, MISSED_OUTPUT, `y = ${withMinus(MISSED_OUTPUT)}`, { dy: 36, dx: -16, anchor: 'end' });
+  picture.text(0, MISSED_OUTPUT, 'never met', { dy: 36, dx: 16, anchor: 'start' });
+  const svg = picture.svg(opts('foundations-square', 'The graph of y = x squared with two level lines',
+    'The U-shaped graph of y equals x squared, touching zero at the origin. A solid level line at y = 9 meets the curve twice, at x = minus 3 and at x = 3. A dotted level line at y = minus 1 lies wholly below the curve and never meets it.'))
+    .replace('<svg ', '<svg style="max-width:480px" ');
+  return `<figure class="figure-lg">${svg}<figcaption>Two inputs share the output 9. No input gives the output {m:-1}.</figcaption></figure>`;
+}
+
+/** The integers in the order of the list on the page: 0, 1, -1, 2, -2, ... */
+export const listedIntegers = (count) => Array.from({ length: count }, (_, index) => (index % 2 === 1 ? (index + 1) / 2 : -index / 2));
+
+/** The last position the picture numbers. It stops short of anything the questions ask for. */
+export const LAST_POSITION_DRAWN = 7;
+
+function hops() {
+  const [zeroX, unit, lineY] = [210, 45, 168];
+  const xOf = (integer) => zeroX + integer * unit;
+  // One more integer than is numbered: the hop to it is dotted, to show that the list goes on.
+  const visited = listedIntegers(LAST_POSITION_DRAWN + 1);
+  const positionDisc = (x, y, position) => ring(x, y, 17, { fill: 'var(--white)' }) + text(x, y + 9, String(position));
+  const arcs = visited.slice(1).map((to, index) => {
+    const from = visited[index];
+    const position = index + 2;
+    const side = to > from ? -1 : 1;
+    const span = Math.abs(to - from);
+    const apexY = lineY + side * ((side < 0 ? 40 : 62) + span * 17);
+    const startY = lineY + side * 20;
+    const controlX = (xOf(from) + xOf(to)) / 2;
+    const controlY = 2 * apexY - startY;
+    const isNumbered = position <= LAST_POSITION_DRAWN;
+    const headLength = Math.hypot(xOf(to) - controlX, startY - controlY);
+    const [towardX, towardY] = [(xOf(to) - controlX) / headLength, (startY - controlY) / headLength];
+    const head = `<polygon points="${xOf(to)},${startY} ${(xOf(to) - towardX * 15 - towardY * 7).toFixed(1)},${(startY - towardY * 15 + towardX * 7).toFixed(1)} ${(xOf(to) - towardX * 15 + towardY * 7).toFixed(1)},${(startY - towardY * 15 - towardX * 7).toFixed(1)}" style="fill:var(--strand,var(--navy))"/>`;
+    return {
+      path: `<path class="curve" style="stroke-width:3${isNumbered ? '' : ';stroke-dasharray:2 8'}" d="M${xOf(from)} ${startY} Q${controlX} ${controlY} ${xOf(to)} ${startY}"/>${head}`,
+      label: isNumbered ? positionDisc(controlX, apexY, position) : '',
+    };
+  });
+  const integers = Array.from({ length: 9 }, (_, index) => index - 4).map((integer) => rect(xOf(integer) - 18, lineY - 18, 36, 36, { fill: 'var(--white)', rx: 3 }) + text(xOf(integer), lineY + 9, withMinus(integer))).join('');
+  const line = seg(xOf(-4) - 26, lineY, xOf(4) + 26, lineY, 'axis');
+  const body = line + arcs.map(({ path }) => path).join('') + integers + arcs.map(({ label }) => label).join('') + positionDisc(xOf(0), lineY + 42, 1);
+  const inOrder = listedIntegers(LAST_POSITION_DRAWN).map((integer, index) => `position ${index + 1} is ${withMinus(integer).replace('\u2212', 'minus ')}`).join(', ');
+  const picture = frame('foundations-hops', 'The list of integers as hops along a number line',
+    `A number line from minus 4 to 4. Curved arrows hop from one integer to the next in the order of the list, each hop longer than the last, turn about above and below the line. In circles: ${inOrder}. A last dotted hop shows that the list goes on.`,
+    body, { width: 420, height: 372 }).replace('<svg ', '<svg style="max-width:520px" ');
+  return `<figure class="figure-lg">${picture}<figcaption>The numbers in squares are integers on a number line. Each hop has a circled number: the position in the list of the integer it lands on. The list starts at 0, in position 1.</figcaption></figure>`;
+}
+
 export const FIGURES = {
   'foundations-pairing': pairing,
   'foundations-injective': injective,
   'foundations-surjective': surjective,
   'foundations-bijective': bijective,
+  'foundations-square': squareGraph,
+  'foundations-hops': hops,
 };

@@ -66,7 +66,96 @@ const arcAt = (graph, radius, fromDeg, toDeg, cls) => graph.parametric(
   { cls },
 );
 
+// ---- one transformation after another (lesson 5) ----
+/** The reflection in the x-axis, X on the page. The rotation R is QUARTER_TURN. */
+export const REFLECT_IN_X_AXIS = Object.freeze([[1, 0], [0, -1]]);
+/** The triangle both orders start from. It has three different sides, so a reflected copy cannot be taken for a turned one. */
+export const CARRIED_TRIANGLE = Object.freeze([[3, 1.5], [6, 1.5], [6, 3.5]]);
+/** The matrix that does `first` and then `second`. */
+export const doneInOrder = (first, second) => second.map((row) => [0, 1].map((column) => row[0] * first[0][column] + row[1] * first[1][column]));
+
+const middleOf = (corners) => [0, 1].map((axis) => corners.reduce((total, corner) => total + corner[axis], 0) / corners.length);
+
+/** A curved or straight numbered arrow, from the samples of its path in graph units. Its head ends on the last sample. */
+function pathArrow(graph, samples, name) {
+  const pixels = samples.map(([x, y]) => [graph.X(x), graph.Y(y)]);
+  const tip = pixels.at(-1);
+  const last = pixels.findLastIndex(([x, y]) => Math.hypot(tip[0] - x, tip[1] - y) >= 18);
+  const [backX, backY] = pixels[last];
+  const length = Math.hypot(tip[0] - backX, tip[1] - backY);
+  const [unitX, unitY] = [(tip[0] - backX) / length, (tip[1] - backY) / length];
+  graph.raw(`<g data-step="${name}"><path class="line" d="${pixels.slice(0, last + 1).map(([x, y], index) => `${index ? 'L' : 'M'}${fmt(x)} ${fmt(y)}`).join(' ')}"/>`
+    + `<polygon class="arrowhead" points="${fmt(tip[0])},${fmt(tip[1])} ${fmt(backX - 8 * unitY)},${fmt(backY + 8 * unitX)} ${fmt(backX + 8 * unitY)},${fmt(backY - 8 * unitX)}"/></g>`);
+}
+
+/**
+ * The triangle T carried through two steps: T, then T_1 (dashed), then T_2 (shaded). `steps` gives each matrix with its name in words.
+ * A reflection in the x-axis is shown by a straight arrow, and a quarter turn by an arc about the origin.
+ */
+function twoStepFigure({ id, steps, yRange, mirrorSlope, places, title, desc }) {
+  const [first, second] = steps;
+  const both = doneInOrder(first.matrix, second.matrix);
+  const middle = CARRIED_TRIANGLE.map((corner) => imageUnder(first.matrix, corner));
+  const final = CARRIED_TRIANGLE.map((corner) => imageUnder(both, corner));
+  const xRange = [-5.2, 7.2];
+  const width = 520;
+  const margin = { left: 24, right: 44, top: 50, bottom: 108 };
+  const unit = (width - margin.left - margin.right) / (xRange[1] - xRange[0]);
+  const height = Math.round((yRange[1] - yRange[0]) * unit + margin.top + margin.bottom);
+  const graph = plane({ xmin: xRange[0], xmax: xRange[1], ymin: yRange[0], ymax: yRange[1], width, height, ...margin, grid: false, ticks: false });
+  const triangle = (corners, cls, name, isShaded) => {
+    const points = corners.map(([x, y]) => `${fmt(graph.X(x))},${fmt(graph.Y(y))}`).join(' ');
+    graph.raw(`${isShaded ? `<polygon class="shade" points="${points}"/>` : ''}<polygon class="${cls}" data-triangle="${name}" data-points="${corners.map(([x, y]) => `${x + 0},${y + 0}`).join(' ')}" points="${points}"/>`);
+  };
+  graph.raw(`<g data-matrix="${both.flat().map((entry) => entry + 0).join(',')}">`);
+  const reach = places.mirrorReach;
+  graph.raw(`<g data-mirror="${mirrorSlope}">`);
+  graph.line(-reach[0], -reach[0] * mirrorSlope, reach[1], reach[1] * mirrorSlope, { cls: 'guide' });
+  graph.raw('</g>');
+  triangle(final, 'curve', 'T_2', true);
+  triangle(middle, 'curve-b', 'T_1', false);
+  triangle(CARRIED_TRIANGLE, 'line', 'T', false);
+  graph.raw('</g>');
+  let from = CARRIED_TRIANGLE;
+  steps.forEach((step, index) => {
+    const start = middleOf(from);
+    const isTurn = step.matrix === QUARTER_TURN;
+    const samples = Array.from({ length: 121 }, (_, sample) => {
+      if (!isTurn) return [start[0], start[1] * (1 - sample / 60) * places.straight];
+      const angle = Math.atan2(start[1], start[0]) + (Math.PI / 2) * (0.04 + 0.92 * (sample / 120));
+      return [places.turnRadius * Math.cos(angle), places.turnRadius * Math.sin(angle)];
+    });
+    pathArrow(graph, samples, `${index + 1}`);
+    from = from.map((corner) => imageUnder(step.matrix, corner));
+  });
+  for (const [text, [x, y]] of Object.entries(places.labels)) graph.text(x, y, text, { dy: 8 });
+  steps.forEach((step, index) => graph.note(margin.left, height - 60 + 42 * index, `${index + 1}: ${step.words}`));
+  return graph.svg({ id, title, desc });
+}
+const REFLECT_STEP = Object.freeze({ matrix: REFLECT_IN_X_AXIS, words: 'reflect in the x-axis' });
+const TURN_STEP = Object.freeze({ matrix: QUARTER_TURN, words: 'quarter turn anticlockwise' });
+
 export const FIGURES = {
+  // ---- lesson 5: the same two steps in the two orders ----
+  'matrix-transformations-reflect-then-rotate': () => twoStepFigure({
+    id: 'matrix-transformations-reflect-then-rotate',
+    steps: [REFLECT_STEP, TURN_STEP],
+    yRange: [-4, 7.2],
+    mirrorSlope: 1,
+    places: { mirrorReach: [3.4, 6.8], turnRadius: 2.9, straight: 0.5, labels: { T: [6.7, 2.5], T_1: [6.8, -2.5], T_2: [2.5, 6.8], 1: [4.4, -0.75], 2: [0.7, 1.9], 'y = x': [5, 6.6], O: [0.5, -0.75] } },
+    title: 'A triangle T reflected in the x-axis and then turned a quarter turn, which ends as its reflection in the line y = x',
+    desc: 'Axes x and y with the same scale on both and no numbers. A solid triangle T is to the right of the y-axis, just above the x-axis. A straight arrow numbered 1 goes down from it to a dashed triangle T 1, its reflection in the x-axis. A curved arrow numbered 2 goes round the origin O, a quarter turn anticlockwise, from T 1 to a shaded triangle T 2, which is above the x-axis and beside the y-axis. A dashed line y = x runs between T and T 2, and each is the reflection of the other in it. The words below say: 1, reflect in the x-axis; 2, quarter turn anticlockwise.',
+  }),
+  'matrix-transformations-rotate-then-reflect': () => twoStepFigure({
+    id: 'matrix-transformations-rotate-then-reflect',
+    steps: [TURN_STEP, REFLECT_STEP],
+    yRange: [-7, 7.2],
+    mirrorSlope: -1,
+    places: { mirrorReach: [5, 6], turnRadius: 2.9, straight: 0.62, labels: { T: [6.7, 2.5], T_1: [-2.5, 6.8], T_2: [-3.5, -4.2], 1: [2.3, 2.7], 2: [-3.4, 0.8], 'y = -x': [3.1, -5.7], O: [-0.5, -0.75] } },
+    title: 'The same triangle T turned a quarter turn and then reflected in the x-axis, which ends as its reflection in the line y = -x',
+    desc: 'Axes x and y with the same scale on both and no numbers. A solid triangle T is to the right of the y-axis, just above the x-axis, as before. A curved arrow numbered 1 goes round the origin O, a quarter turn anticlockwise, from T to a dashed triangle T 1, which is above the x-axis and to the left of the y-axis. A straight arrow numbered 2 goes down from T 1 to a shaded triangle T 2, its reflection in the x-axis. A dashed line y = -x runs between T and T 2, and each is the reflection of the other in it. The words below say: 1, quarter turn anticlockwise; 2, reflect in the x-axis.',
+  }),
+
   // ---- lesson 7: rotations and a reflection in space ----
   'matrix-transformations-about-z': () => {
     const angle = (SPACE_ANGLE_DEG * Math.PI) / 180;

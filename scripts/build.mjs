@@ -45,6 +45,7 @@ import { copyPersonalDetailsScreen, copyReplyAddressCheck, writeFeedbackPageList
 import { writeTokenedModules } from './module-tokens.mjs';
 import { writeSiteSwitchFiles } from './site-switch.mjs';
 import { checkBuiltPrivacyPage } from './privacy-placeholders.mjs';
+import { fillCourseMap } from './course-map.mjs';
 import { fillContactRoute } from './privacy-contact.mjs';
 import { fillContactPage } from './contact-page.mjs';
 import { TEACHING_RESEARCH_PAGES, fillTeachingResearchPage } from './teaching-research-page.mjs';
@@ -278,6 +279,7 @@ for (const page of ordered) {
   // The privacy page's route to the contact page depends on the contact page's own go-live gate.
   if (merged.slug === 'privacy') content = fillContactRoute(content);
   if (merged.slug === 'contact') content = fillContactPage(content);
+  if (merged.slug === 'introduction') content = fillCourseMap(content, read('src/pages/courses/index.html'));
   if (merged.slug.startsWith('big-ideas/')) content = fillBigIdeasHub(content, merged.slug);
   if (Object.hasOwn(TEACHING_RESEARCH_PAGES, merged.slug)) content = fillTeachingResearchPage(content, TEACHING_RESEARCH_PAGES[merged.slug]);
   if (isBook && !merged.keyTopic && !merged.lessonHtml) {
