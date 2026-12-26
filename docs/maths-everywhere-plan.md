@@ -370,6 +370,18 @@ One "Just because" question for each topic, climbing with age and linked to a Bi
 | F5 | Roll out course by course, one topic in each PR | The build requires each topic to have questions from two kinds of context and one wonder question |
 | F6 | Optional: a picker of interests, kept on the device only | Only if trying the pages with children suggests it helps |
 
+**F1, the tools, are built (26 Dec 2026); the tagging itself is under way, course by course.** The list is `src/site/contexts.mjs`: school subjects, subjects beyond school, interests (some with a wider parent, so a football question is a sport question too) and "pure". Each hook in `connections.mjs` and each door in `doors.mjs` names its `context`. A question names its contexts in `data-context` on its `<div class="q">`, with a space between two. The build stops on an id that is not in the list.
+
+To tag a course:
+
+1. `node scripts/question-contexts.mjs propose <course> <file>` writes a line for each untagged question whose words suggest a context (`scripts/question-context-clues.mjs`). The words only suggest: many suggestions are wrong, and they miss some questions, so add `--every-question` to get a line for every untagged question.
+2. A person reads every line and corrects the middle column, leaving it empty where the question has no real context. A second person checks the file. A dice, a coin, a spinner or a bag of counters is not a context, and neither is a name ("Sam has 12 sweets"): tag a question only when it is set in the subject or interest.
+3. `node scripts/question-contexts.mjs apply <file>` writes the tags into the pages. Nothing else changes a page.
+
+Then add the course to `COURSES_ALREADY_REVIEWED` in `scripts/question-context-clues.mjs`. KS3 was tagged first (26 Dec 2026): 486 of its 2,972 questions are set in a context, 191 of them money. It has one football question, two about video games, none about chess, horses, history, religion or philosophy.
+
+`node scripts/question-contexts.mjs report` prints the gaps: for each context and course, the questions tagged and, in brackets, the suggestions not yet looked at. The Mechanics books are physics throughout, so "physics" is not suggested there question by question. KS1 has no tags. Starters do not name a context yet (stage F2 needs them to).
+
 ## 19. Rules and cautions
 
 Section 11 applies, with part one's choices: no brand, club, game or player names; no gambling (riding yes, racing odds no). The accuracy gate covers the facts of a context as well as the answers.

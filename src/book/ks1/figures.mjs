@@ -3,7 +3,8 @@
 // a picture that is the question's own count says how many, a picture that is the answer is not used in a question.
 // Page tokens (used in a mission's page.html):  {ten-frame:N}  {objects:KIND:N}  {objects:KIND:N:hide}
 // {parts:SHAPE:N:K}  {parts:SHAPE:N:K:unequal}  a circle, square or rectangle cut into N parts with K shaded (fractions).
-// {objects:KIND:N:groups:G}  N shared into G equal rows.
+// {objects:KIND:N:groups:G}  N shared into G equal rows; with hide, {objects:KIND:N:hide:groups:G} says only the row size.
+// {objects:KIND:N:pairs}  N (2 to 10) in two rows, a loop round each pair and a dashed ring round one left over.
 // {coins:1p,10p,£1}  coins and notes in rows.  {clock:3:30}  a clock face, five minute steps.
 // {gauge:ruler|jug|thermometer|dial:N}  a measuring picture.  {strips:Pip=10,Dot=6}  strips to compare.
 // {seesaw:apple,leaf,left}  a balance, naming what is on each side and which side is down.
@@ -35,9 +36,40 @@ function shape(kind, cx, cy) {
   return `<circle class="ks1-obj ks1-obj-counter" cx="${cx}" cy="${cy}" r="19"/>`;
 }
 
+const PAIR_COLUMN = 68; // room for a loop round two things, and a gap before the next loop
+const PAIR_TOP = 40; // centre of the top row: an apple's stem reaches 27 above its centre, clear of the loop
+const PAIR_BOTTOM = PAIR_TOP + CELL;
+
+/** Things standing in columns, so that each column is a pair: the top row takes the one left over. */
+function pairsSvg(kind, count, id) {
+  if (!Number.isInteger(count) || count < 2 || count > 10) throw new Error(`objects: pairs needs a count of 2 to 10, got ${count}`);
+  const pairs = Math.floor(count / 2);
+  const leftOver = count % 2;
+  const columnCentre = (column) => 6 + column * PAIR_COLUMN + PAIR_COLUMN / 2;
+  // A bird's beak reaches further right than its tail reaches left, so it stands a little to the left.
+  const nudge = kind === 'bird' ? 5 : 0;
+  const parts = [];
+  for (let column = 0; column < pairs + leftOver; column += 1) {
+    const x = columnCentre(column);
+    parts.push(shape(kind, x - nudge, PAIR_TOP));
+    if (column < pairs) parts.push(shape(kind, x - nudge, PAIR_BOTTOM), `<rect class="ks1-pair-loop" x="${x - 31}" y="6" width="62" height="${PAIR_BOTTOM + 22}" rx="28"/>`);
+    else parts.push(`<circle class="ks1-left-over" cx="${x}" cy="${PAIR_TOP - 1}" r="29"/>`);
+  }
+  const names = OBJECT_KINDS[kind];
+  const left = leftOver ? `1 ${names.one} is left over.` : `No ${names.one} is left over.`;
+  const desc = `${count} ${names.many}, in ${pairs} ${pairs === 1 ? 'pair' : 'pairs'}. ${left}`;
+  // Never narrower than the other object pictures, so the things are drawn at much the same size.
+  const width = Math.max(PER_ROW * CELL + 12, (pairs + leftOver) * PAIR_COLUMN + 12);
+  return pictureSvg('ks1-objects', { body: parts.join(''), width, height: PAIR_BOTTOM + 34 }, id, `${count} ${names.many}`, desc);
+}
+
 /** `count` objects of one kind, five to a row (so the child can see 5 and a bit), as a titled, described picture. */
-export function objectsSvg(kind, count, id, { hideCount = false, groups = 0 } = {}) {
+export function objectsSvg(kind, count, id, { hideCount = false, groups = 0, pairs = false } = {}) {
   if (!OBJECT_KINDS[kind]) throw new Error(`objects: unknown kind "${kind}"`);
+  if (pairs) {
+    if (hideCount || groups) throw new Error('objects: pairs cannot be used with hide or groups');
+    return pairsSvg(kind, count, id);
+  }
   if (!Number.isInteger(count) || count < 0 || count > 20) throw new Error(`objects: count must be 0 to 20, got ${count}`);
   if (groups && (count % groups !== 0 || count / groups > PER_ROW)) throw new Error(`objects: ${count} does not make ${groups} equal rows`);
   // With groups, each row is one equal group, so a picture of sharing shows equal shares.
@@ -47,9 +79,11 @@ export function objectsSvg(kind, count, id, { hideCount = false, groups = 0 } = 
   for (let i = 0; i < count; i += 1) parts.push(shape(kind, 6 + (i % perRow) * CELL + CELL / 2, 6 + Math.floor(i / perRow) * CELL + CELL / 2));
   const names = OBJECT_KINDS[kind];
   const title = hideCount ? `Some ${names.many}` : `${count} ${count === 1 ? names.one : names.many}`;
-  const desc = groups ? `${count} ${names.many}, in ${groups} equal rows of ${perRow}.` : hideCount
-    ? `Some ${names.many} in rows of five. Count them.`
-    : `${count} ${count === 1 ? names.one : names.many}, in rows of five${count > 5 ? `. ${rows - 1} full ${rows - 1 === 1 ? 'row' : 'rows'}${count % 5 ? ` and ${count % 5} more` : ''}` : ''}.`;
+  // A hidden count must not be worked out from the words, so with groups it gives the row size and not the number of rows.
+  let desc;
+  if (groups) desc = hideCount ? `Some ${names.many} in equal rows. Each row has ${perRow}. Count them.` : `${count} ${names.many}, in ${groups} equal rows of ${perRow}.`;
+  else if (hideCount) desc = `Some ${names.many} in rows of five. Count them.`;
+  else desc = `${count} ${count === 1 ? names.one : names.many}, in rows of five${count > 5 ? `. ${rows - 1} full ${rows - 1 === 1 ? 'row' : 'rows'}${count % 5 ? ` and ${count % 5} more` : ''}` : ''}.`;
   return `<svg class="ks1-figure ks1-objects" viewBox="0 0 ${PER_ROW * CELL + 12} ${rows * CELL + 12}" role="img" aria-labelledby="${id}-title ${id}-desc">`
     + `<title id="${id}-title">${title}</title><desc id="${id}-desc">${desc}</desc>${parts.join('')}</svg>`;
 }
@@ -152,5 +186,5 @@ export function expandFigures(html, prefix) {
     .replace(/\{clock:(\d+):(\d\d)\}/g, (_, hour, minute) => { n += 1; return clockSvg(Number(hour), Number(minute), `${prefix}-f${n}`); })
     .replace(/\{ten-frame:(\d+)\}/g, (_, count) => { n += 1; return tenFrameSvg(Number(count), `${prefix}-f${n}`); })
     .replace(/\{parts:([a-z]+):(\d+):(\d+)(:unequal)?\}/g, (_, shapeName, parts, shaded, unequal) => { n += 1; return partsSvg(shapeName, Number(parts), Number(shaded), `${prefix}-f${n}`, { unequal: Boolean(unequal) }); })
-    .replace(/\{objects:([a-z]+):(\d+)(:hide)?(?::groups:(\d+))?\}/g, (_, kind, count, hide, groups) => { n += 1; return objectsSvg(kind, Number(count), `${prefix}-f${n}`, { hideCount: Boolean(hide), groups: Number(groups ?? 0) }); });
+    .replace(/\{objects:([a-z]+):(\d+)(:hide)?(?::groups:(\d+))?(:pairs)?\}/g, (_, kind, count, hide, groups, pairs) => { n += 1; return objectsSvg(kind, Number(count), `${prefix}-f${n}`, { hideCount: Boolean(hide), groups: Number(groups ?? 0), pairs: Boolean(pairs) }); });
 }

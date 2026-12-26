@@ -359,11 +359,13 @@ function linSeq(items) {
       const powersMeet = !speaking && prev?.k === 'sup' && n.k === 'sup';
       // Numbers never run together: "log_10 2" not "log_102", "cos^2 30°" not "cos^230°", "m 6^2" not "m6^2".
       const numberMeets = !measuring && prev && prev.k !== 'op' && !afterBigOperator && /^\d/.test(text) && (prev.k === 'sup' || prev.k === 'sub' || /[A-Za-z\d]$/.test(out));
+      // Nor does a letter run into a subscript: "log_a x" not "log_ax" (the base "ax"). "u_(n+1)x" is clear already.
+      const letterMeetsSubscript = !speaking && !measuring && prev?.k === 'sub' && /[A-Za-z\d]$/.test(out) && /^[A-Za-z]/.test(text);
       // A choose starts with a number too: "4(6C2)", never "46C2". Two chooses side by side only need the space.
       const isChoose = (node) => node?.k === 'func' && node.name === 'nCr';
       const bracketChoose = numberMeets && isChoose(n) && !isChoose(prev) && prev.k !== 'word';
       if (bracketChoose) text = `(${text})`;
-      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix || afterSpokenScript || besideName || lettersMeet || powersMeet || (numberMeets && !bracketChoose) ? ` ${text}` : text;
+      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix || afterSpokenScript || besideName || lettersMeet || letterMeetsSubscript || powersMeet || (numberMeets && !bracketChoose) ? ` ${text}` : text;
       return;
     }
     // "a, b"  "n!"  "-3" (a sign at the start or after another operator) and "x - 1" (a sum).

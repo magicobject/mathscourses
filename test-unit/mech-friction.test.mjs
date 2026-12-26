@@ -362,6 +362,7 @@ test('every figure the page uses exists, every figure is used, ids are unique an
 test('each figure draws its forces the right way: weight down, reaction at right angles, friction along the surface and against the motion', () => {
   for (const [id, build] of Object.entries(FIGURES)) {
     const svg = build();
+    if (id === 'friction-push-graph') continue; // a graph, with no forces drawn on it: tested on its own below
     const arrows = arrowsOf(svg);
     assert.ok(arrows.length >= 3, `${id}: at least three arrows`);
     const onSlope = svg.includes('data-figure="inclinedPlane"');
@@ -464,4 +465,16 @@ test('the page keeps the mechanics conventions: modelling section, g = 9.8, no b
   // one meaning per letter: F is the friction only, so it is never named as the resultant force
   assert.doesNotMatch(SOURCE, /resultant force \{m:F\}|\{m:F\} is the resultant/, 'F is the friction, never the resultant force');
   assert.doesNotMatch(SOURCE, /\{m:[^{}]*\bF=ma\b/, 'F=ma is not written: F is the friction');
+});
+
+test('the pushed box: the push and the friction are drawn to one scale in all three pictures, and the graph has the same numbers', () => {
+  const unitsPerNewton = [];
+  for (const [push, friction] of [[20, 20], [40, 40], [60, 49]]) {
+    const svg = FIGURES[`friction-push-${push}`]();
+    unitsPerNewton.push(lengthOf(svg, `push ${push} N`) / push, lengthOf(svg, `friction ${friction} N`) / friction);
+    assert.ok(Math.abs(lengthOf(svg, 'W') - lengthOf(svg, 'R')) < 0.01, 'the weight and the reaction balance');
+    assert.equal(/data-kind="acceleration"/.test(svg), push > 49, 'only the box that slides has an acceleration');
+  }
+  for (const scale of unitsPerNewton) assert.ok(Math.abs(scale - unitsPerNewton[0]) < 0.01, 'one scale');
+  assert.match(FIGURES['friction-push-graph'](), /data-points="0,0 49,49 80,49"/, 'friction equals the push up to 49 N, then stays there');
 });
