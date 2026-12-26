@@ -12,6 +12,7 @@
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { NAV } from '../src/pages.config.mjs';
 import { paperLength, renderFinishFirst } from '../src/book/beyond/route.mjs';
 import { addQuestionIds, checkClosedAttributes, expandInline, addHeadingIds, renderAnswerKey, plainText } from './book-lib.mjs';
@@ -160,11 +161,49 @@ export function questionsOfPaper(html) {
   });
 }
 
+/** The source with every <div class="solution"> removed (divs nest, so their depth is counted). */
+export function withoutSolutions(source) {
+  let out = source;
+  for (let start = out.indexOf('<div class="solution">'); start >= 0; start = out.indexOf('<div class="solution">')) {
+    const tags = /<div\b|<\/div>/g;
+    tags.lastIndex = start;
+    let depth = 0;
+    let end = out.length;
+    for (let tag = tags.exec(out); tag; tag = tags.exec(out)) {
+      depth += tag[0] === '</div>' ? -1 : 1;
+      if (depth === 0) { end = tags.lastIndex; break; }
+    }
+    out = out.slice(0, start) + out.slice(end);
+  }
+  return out;
+}
+
+const FIGURE_TOKEN = /\{fig:([a-z0-9-]+)\}/g;
+
+/** The drawn figures of one paper (src/book/beyond/figures/<paper-id>.mjs), or none when it has no such file. */
+export async function loadPaperFigures(root, paperId) {
+  const file = join(root, 'src/book/beyond/figures', `${paperId}.mjs`);
+  if (!existsSync(file)) return {};
+  const { FIGURES = {} } = await import(pathToFileURL(file).href);
+  const stranger = Object.keys(FIGURES).find((id) => !id.startsWith(`${paperId}-`));
+  if (stranger) throw new Error(`beyond papers figures/${paperId}.mjs: "${stranger}" must start with "${paperId}-"`);
+  return FIGURES;
+}
+
+/** Replace every {fig:...} with its drawing. An unknown id throws, so the build fails. */
+export function expandPaperFigures(html, figures, where) {
+  return html.replace(FIGURE_TOKEN, (_, id) => {
+    if (!Object.hasOwn(figures, id)) throw new Error(`${where}: unknown figure "${id}"`);
+    return figures[id]();
+  });
+}
+
 /**
  * The rules every paper source keeps, by kind and style (docs/beyond-papers-authoring.md). Returns a list of faults
  * (empty when the paper is right); the build fails on any, and the unit test runs the same check.
  *  - every paper: the registry's question count; no h1 or h2 (the build writes those); no link that leaves the site;
- *    a worked solution on every question that names the habit ("Habit:") and links back ({see:...});
+ *    a worked solution on every question that names the habit ("Habit:") and links back ({see:...}); a sketch
+ *    ({fig:...}) only inside a worked solution, never in a question or a clue;
  *  - style mc: every question is multiple choice with 5 to 8 options, exactly one marked data-correct, a data-why on
  *    every other one, and the solution ends with "Answer:" and the correct letter;
  *  - style long: every question is a written answer (data-type="show") with data-marks and a mark scheme of that many marks;
@@ -180,6 +219,7 @@ export function paperFaults(source, paper) {
   if (questions.length !== paper.questions) faults.push(`has ${questions.length} questions, but the registry says ${paper.questions}`);
   if (/<h[12][\s>]/.test(source)) faults.push('has an h1 or h2: the build writes those; use h3 for a group of questions');
   if (/\shref="(?:[a-z]+:|\/\/)/i.test(source)) faults.push('links outside the site');
+  if (withoutSolutions(source).includes('{fig:')) faults.push('has a {fig:} outside a worked solution: a sketch may only sit inside <div class="solution">');
   if (isInParts(paper)) {
     // A long-question paper in parts that the student chooses from: every part sits under its question's h3, which states its marks.
     const groups = questionGroupsOfPaper(source);
@@ -386,6 +426,7 @@ export async function buildBeyondPapers({ root, papers, kinds, styles, topics, p
     content = addHeadingIds(content);
     content = expandInline(content, { glossaryById, page: slug })
       .replaceAll('href="glossary.html#', 'href="../glossary.html#'); // a term links to the glossary one folder up
+    content = expandPaperFigures(content, await loadPaperFigures(root, paper.id), where);
     const leftover = content.match(/\{(?:see|term|frac|m|md|fig):/);
     if (leftover) throw new Error(`${where}: unexpanded shorthand ${leftover[0]}`);
     content = content.replace('<main class="book', '<main id="main" tabindex="-1" data-book-id="beyond" data-audio="off" class="book');
@@ -402,7 +443,7 @@ export async function buildBeyondPapers({ root, papers, kinds, styles, topics, p
 
     // The answer key: generated, noindex and out of the sitemap, like a topic's.
     const keySlug = `courses/beyond/key/papers/${paper.id}`;
-    const keyContent = renderAnswerKey({ id: paper.id, title: paper.title }, keySource(expandSee(letterOptions(source), pages)), {
+    const keyContent = renderAnswerKey({ id: paper.id, title: paper.title }, keySource(expandSee(letterOptions(source), pages)).replace(FIGURE_TOKEN, ''), {
       openHref: `../../papers/${paper.id}.html`, backHref: '../../index.html', backText: 'Back to the course', bookId: 'beyond',
     }).replace('<main class="book', '<main id="main" tabindex="-1" class="book');
     const keyMerged = {
