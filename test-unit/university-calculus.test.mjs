@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
-import { saddleHeight } from '../src/book/university/figures/calculus.mjs';
+import { CLOSE_UP_REACH, HILL_POINT, coolingRate, curvedPath, drinkAfter, hillHeight, hillSlopes, isInStrip, saddleHeight, straightPath } from '../src/book/university/figures/calculus.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const page = PAGE_SOURCES['calculus.html'];
@@ -87,4 +87,29 @@ test('the saddle in the pictures has the height on the page, and is level at the
   }
   assertClose(slopeInX(saddleHeight)(0, 0), 0);
   assertClose(slopeInY(saddleHeight)(0, 0), 0);
+});
+
+test('the hidden path stays in the low strip, and close to the origin the straight one is outside it', () => {
+  for (let x = 0.001; x <= 1; x += 0.001) assert.ok(isInStrip(x, curvedPath(x)));
+  for (let x = 0.001; x <= CLOSE_UP_REACH; x += 0.001) assert.ok(!isInStrip(x, straightPath(x)));
+});
+
+test('on the hill picture both slopes are uphill, and the gradient is at right angles to the contour', () => {
+  const [x, y] = HILL_POINT;
+  const [east, north] = hillSlopes(x, y);
+  assertClose(east, slopeInX(hillHeight)(x, y));
+  assertClose(north, slopeInY(hillHeight)(x, y));
+  assert.ok(east > 0 && north > 0);
+  const tinyStep = 1e-4;
+  assertClose(hillHeight(x - north * tinyStep, y + east * tinyStep), hillHeight(x, y));
+});
+
+test('the curves on the slope field solve the cooling equation of the page', () => {
+  assert.ok(page.includes('{m:frac(dT,dt)=-k(T-20)}'));
+  assertClose(coolingRate(80), -3);
+  for (const start of [95, 58]) {
+    const temperature = drinkAfter(start);
+    assertClose(temperature(0), start);
+    for (const minutes of [1, 20, 50]) assertClose((temperature(minutes + 1e-4) - temperature(minutes - 1e-4)) / 2e-4, coolingRate(temperature(minutes)));
+  }
 });

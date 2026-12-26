@@ -223,3 +223,54 @@ test('the minutes round a clock are the fives, and a shaded clock still never na
   assert.equal(descOf('{clock:2:45:togo}'), 'The short hand is nearly at 3. The long hand points at 9. The part from 9 round to 12 is shaded.');
   for (const bad of ['{minutes:7}', '{minutes:65}', '{clock:2:00:gone}']) assert.throws(() => drawn(bad), bad);
 });
+
+test('the week lists 7 days, marks some with a word, and does not count the days between', () => {
+  assert.equal(countIn('{week:Monday=today,Saturday=party}', 'ks1-week-day ks1-week-marked'), 2);
+  assert.equal(countIn('{week:Monday=today,Saturday=party}', 'ks1-week-day'), 5);
+  assert.doesNotMatch(descOf('{week:Monday=today,Saturday=party}'), /\d/);
+  assert.equal(countIn('{week:Monday=yesterday,Tuesday=today,Wednesday=tomorrow:hops}', 'ks1-week-hop'), 2);
+  assert.match(descOf('{week:Monday=yesterday,Tuesday=today,Wednesday=tomorrow:hops}'), /An arrow goes from Tuesday to Monday and to Wednesday\.$/);
+  for (const bad of ['{week:Mon=today}', '{week:Monday}', '{week:Monday=party:hops}', '{week:Monday=today:hops}', '{week:Monday=today,Monday=party}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('a fold says the halves match only when they do', () => {
+  const matching = ['triangle:down', 'square:down', 'square:across', 'square:slant', 'rectangle:down', 'rectangle:across', 'pentagon:down', 'hexagon:down', 'hexagon:across'];
+  const notMatching = ['triangle:across', 'triangle:slant', 'rectangle:slant', 'pentagon:across'];
+  for (const fold of matching) assert.match(descOf(`{fold:${fold}}`), /edge on edge\.$/, fold);
+  for (const fold of notMatching) assert.match(descOf(`{fold:${fold}}`), /do not meet\.$/, fold);
+  for (const bad of ['{fold:circle:down}', '{fold:moon:down}', '{fold:square:up}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('equal rows can hold up to 10, and some rows can have a ring', () => {
+  assert.equal(descOf('{objects:counter:14:groups:2}'), '14 counters, in 2 equal rows of 7.');
+  assert.match(drawn('{objects:counter:14:groups:2}'), /viewBox="0 0 404 124"/);
+  assert.equal(countIn('{objects:counter:16:groups:4:ring:3}', 'ks1-pair-loop'), 3);
+  assert.equal(descOf('{objects:counter:16:groups:4:ring:3}'), '16 counters, in 4 equal rows of 4. 3 of the rows have a ring round them.');
+  for (const bad of ['{objects:counter:12:groups:1}', '{objects:counter:16:groups:4:ring:5}', '{objects:counter:16:hide:groups:4:ring:3}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('green apples have a ring each, so colour is not the only difference', () => {
+  assert.equal(countIn('{objects:greenapple:3}', 'ks1-obj ks1-obj-greenapple'), 3);
+  assert.equal(countIn('{objects:greenapple:3}', 'ks1-obj-ring'), 3);
+  assert.match(descOf('{objects:greenapple:3}'), /^3 green apples/);
+});
+
+test('3 ten frames are drawn full', () => {
+  assert.equal(countIn('{ten-frame:30}', 'ks1-tf-counter'), 30);
+  assert.equal(descOf('{ten-frame:30}'), '3 ten frames. Each has 10 counters.');
+  for (const bad of ['{ten-frame:30:split:10}', '{ten-frame:25}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('the minutes gone can be written round a shaded clock', () => {
+  const minutes = [...drawn('{clock:2:45:gone:minutes}').matchAll(/ks1-minute"[^>]*>(\d+)</g)].map((found) => Number(found[1]));
+  assert.deepEqual(minutes, [5, 10, 15, 20, 25, 30, 35, 40, 45]);
+  assert.throws(() => drawn('{clock:2:45:togo:minutes}'));
+});
+
+test('rods to compare are cut into squares and say their length', () => {
+  assert.equal(countIn('{rods:9,3,6}', 'ks1-ten'), 3);
+  assert.equal(drawn('{rods:8,5}').match(/ V\d+/g).length, 7 + 4);
+  assert.deepEqual([...drawn('{rods:9,3,6}').matchAll(/ks1-bar-number"[^>]*>(\d+)</g)].map((found) => Number(found[1])), [9, 3, 6]);
+  assert.match(descOf('{rods:9,3,6}'), /in order are 9, 3, 6 squares\.$/);
+  for (const bad of ['{rods:8}', '{rods:11,2}', '{rods:0,2}', '{rods:a,b}']) assert.throws(() => drawn(bad), bad);
+});

@@ -78,4 +78,47 @@ function contraryItself() {
   return `<figure class="figure-lg">${picture}<figcaption>The same machine. This time the program it reads is a copy of itself.</figcaption></figure>`;
 }
 
-export const FIGURES = { 'programming-euclid': euclid, 'programming-contrary': contrary, 'programming-contrary-itself': contraryItself };
+/**
+ * The multiples of 1/finest from `from`/finest to `to`/finest. `level` is 0 for the coarsest kind of fraction in the
+ * stretch, 1 for the next power of 2, and so on; `value` is where the tick belongs.
+ */
+export function binaryTicks({ from, to, finest, coarsest }) {
+  return Array.from({ length: to - from + 1 }, (_, step) => {
+    const numerator = from + step;
+    let denominator = finest;
+    while (denominator > coarsest && (numerator * (denominator / 2)) % finest === 0) denominator /= 2;
+    return { value: numerator / finest, level: Math.log2(denominator / coarsest) };
+  });
+}
+
+const TICK_HALF_LENGTHS = [28, 21, 14, 8];
+
+/** A stretch of the number line between two pixel positions, with its ticks; returns the shapes and where a value lands. */
+function binaryLine({ y, left, right, low, high, ticks }) {
+  const xOf = (value) => left + ((value - low) / (high - low)) * (right - left);
+  const shapes = seg(left, y, right, y, 'axis')
+    + ticks.map(({ value, level }) => seg(xOf(value), y - TICK_HALF_LENGTHS[level], xOf(value), y + TICK_HALF_LENGTHS[level], 'tick')).join('');
+  return { shapes, xOf };
+}
+
+/** One tenth falling between the numbers that base 2 can hold, at the first view and again in a magnified one. */
+function tenth() {
+  const [left, right] = [26, 394];
+  const [wholeY, closeY] = [96, 300];
+  const [closeLow, closeHigh] = [3 / 32, 4 / 32];
+  const whole = binaryLine({ y: wholeY, left, right, low: 0, high: 1 / 4, ticks: binaryTicks({ from: 0, to: 8, finest: 32, coarsest: 4 }) });
+  const close = binaryLine({ y: closeY, left, right, low: closeLow, high: closeHigh, ticks: binaryTicks({ from: 12, to: 16, finest: 128, coarsest: 32 }) });
+  const marker = (line, y) => arrow(line.xOf(0.1), y - 56, line.xOf(0.1), y - 3, { colour: 'red' }) + text(line.xOf(0.1), y - 64, '0.1');
+  const body = whole.shapes + marker(whole, wholeY)
+    + text(left, wholeY + 62, '0') + text(right, wholeY + 62, '1/4', { anchor: 'end' })
+    + seg(whole.xOf(closeLow), wholeY + 34, left, closeY - 34, 'guide') + seg(whole.xOf(closeHigh), wholeY + 34, right, closeY - 34, 'guide')
+    + text((left + right) / 2, 202, 'magnified')
+    + close.shapes + marker(close, closeY)
+    + text(left, closeY + 62, '3/32', { anchor: 'start' }) + text(right, closeY + 62, '4/32', { anchor: 'end' });
+  const picture = frame('programming-tenth', 'One tenth between the marks of base 2',
+    'Two number lines. The first runs from 0 to a quarter, with ticks at eighths, sixteenths and thirty-seconds, shorter as they get finer. One tenth is marked between two neighbouring ticks. The second line is the stretch from 3/32 to 4/32 magnified, with shorter ticks at sixty-fourths and at a hundred and twenty-eighths. One tenth still falls between two ticks.',
+    body, { width: 420, height: closeY + 80 }).replace('<svg ', '<svg style="max-width:560px" ');
+  return `<figure class="figure-lg">${picture}<figcaption>On each line, the shorter the tick, the finer the fraction. One tenth is between ticks, and it still is after a closer look.</figcaption></figure>`;
+}
+
+export const FIGURES = { 'programming-euclid': euclid, 'programming-contrary': contrary, 'programming-contrary-itself': contraryItself, 'programming-tenth': tenth };

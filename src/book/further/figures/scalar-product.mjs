@@ -4,7 +4,8 @@
 // same number of pixels per unit across and up, so a right angle looks like one.
 // test-unit/further-scalar-product.test.mjs reads them back.
 //   1. to 3. Two arrows from one point: acute (a.b > 0), a right angle (a.b = 0), obtuse (a.b < 0).
-//   4. The triangle of the lesson 7 worked example, with the inside angle at B and the outside one that AB and BC measure.
+//   4. The two crossing lines of the lesson 6 worked example, with the angle between their directions and the acute one beside it.
+//   5. The triangle of the lesson 7 worked example, with the inside angle at B and the outside one that AB and BC measure.
 import { plane } from '../../alevel/figure-lib.mjs';
 
 /** The pairs of vectors in the three sign pictures. The right-angle pair is the page's own (2, 0) and (0, 5). */
@@ -16,6 +17,13 @@ export const SIGN_PAIRS = Object.freeze({
 
 /** The corners of the triangle in the worked example "an angle in a triangle". */
 export const TRIANGLE = Object.freeze({ A: [1, 2], B: [4, 6], C: [7, 2] });
+
+/** The two lines of the worked example "two lines given as y = mx + c", each y = gradient x + intercept. */
+export const CROSSING_LINES = Object.freeze([Object.freeze({ gradient: 2, intercept: 1 }), Object.freeze({ gradient: -3, intercept: 4 })]);
+export const crossingPoint = ([first, second]) => {
+  const x = (second.intercept - first.intercept) / (first.gradient - second.gradient);
+  return [x, first.gradient * x + first.intercept];
+};
 
 export const dot = ([ux, uy], [vx, vy]) => ux * vx + uy * vy;
 export const angleBetweenDegrees = (u, v) => (Math.acos(dot(u, v) / (Math.hypot(...u) * Math.hypot(...v))) * 180) / Math.PI;
@@ -118,6 +126,38 @@ export const FIGURES = {
     title: 'Two arrows a and b from one point with an obtuse angle theta between them',
     desc: 'Two arrows labelled a and b start at the same point. Arrow a points to the right. Arrow b points up and to the left. The angle theta between them is marked with an arc and is more than a right angle. The words say: obtuse, a.b is less than 0.',
   }),
+  'scalar-product-two-lines': () => {
+    const [first, second] = CROSSING_LINES;
+    const P = crossingPoint(CROSSING_LINES);
+    const d1 = [1, first.gradient];
+    const d2 = [1, second.gradient];
+    const reversed = d2.map((entry) => -entry);
+    const graph = blankPlane([-3, 4.4], [-2.1, 6.4]);
+    const extended = (direction, from, to) => graph.line(P[0] + from * direction[0], P[1] + from * direction[1], P[0] + to * direction[0], P[1] + to * direction[1], { cls: 'line' });
+    extended(d1, -1.6, 1.95);
+    // the second line leaves a gap for the dashed arrow, which lies along it
+    extended(d2, 0, 1.35);
+    extended(d2, -1.35, -1);
+    arrow(graph, P, add(P, reversed), { name: 'reversed', isDashed: true });
+    arrow(graph, P, add(P, d1), { name: 'd1' });
+    arrow(graph, P, add(P, d2), { name: 'd2' });
+    const wide = angleArc(graph, P, 0.6, d1, d2);
+    const acute = angleArc(graph, P, 0.8, d1, reversed);
+    const degrees = (value) => `${Math.round(value)}°`;
+    graph.text(P[0] + 0.8 * Math.cos(wide), P[1] + 0.8 * Math.sin(wide), degrees(angleBetweenDegrees(d1, d2)), { anchor: 'start', dy: 8 });
+    graph.text(P[0] + 1.35 * Math.cos(acute), P[1] + 1.35 * Math.sin(acute), degrees(angleBetweenDegrees(d1, reversed)), { dy: 8 });
+    graph.text(P[0] + 0.8 * d1[0] + 0.3, P[1] + 0.8 * d1[1] - 0.1, 'd_1', { anchor: 'start' });
+    graph.text(P[0] + 0.75 * d2[0] + 0.3, P[1] + 0.75 * d2[1], 'd_2', { anchor: 'start' });
+    graph.text(P[0] + 0.7 * reversed[0] - 0.3, P[1] + 0.7 * reversed[1] - 0.1, '-d_2', { anchor: 'end' });
+    const lineName = ({ gradient, intercept }) => `y = ${gradient}x + ${intercept}`;
+    graph.text(P[0] - 1.35 * d1[0] - 0.35, P[1] - 1.35 * d1[1], lineName(first), { anchor: 'end' });
+    graph.text(P[0] + 1.25 * d2[0] + 0.3, P[1] + 1.25 * d2[1], lineName(second), { anchor: 'start' });
+    return graph.svg({
+      id: 'scalar-product-two-lines',
+      title: 'The lines y = 2x + 1 and y = -3x + 4 crossing, with an angle of 135 degrees between their direction vectors and 45 degrees beside it',
+      desc: 'Two straight lines cross at a point. From that point a solid arrow d 1 goes 1 across and 2 up along the line y = 2x + 1, and a solid arrow d 2 goes 1 across and 3 down along the line y = -3x + 4. The angle between the two solid arrows is marked 135 degrees. A dashed arrow, minus d 2, goes the opposite way to d 2 along the same line, 1 back and 3 up. The angle between d 1 and the dashed arrow is marked 45 degrees. The two marked angles make a straight line along y = -3x + 4, so they add to 180 degrees.',
+    });
+  },
   'scalar-product-triangle': () => {
     const { A, B, C } = TRIANGLE;
     const toA = minus(A, B);

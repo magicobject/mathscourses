@@ -4,6 +4,7 @@
 // Page tokens (used in a mission's page.html):  {ten-frame:N}  {objects:KIND:N}  {objects:KIND:N:hide}
 // {parts:SHAPE:N:K}  {parts:SHAPE:N:K:unequal}  a circle, square or rectangle cut into N parts with K shaded (fractions).
 // {objects:KIND:N:groups:G}  N shared into G equal rows; with hide, {objects:KIND:N:hide:groups:G} says only the row size.
+// {objects:KIND:N:groups:G:ring:R}  the same with a ring round each of the first R rows.
 // {objects:KIND:N:pairs}  N (2 to 10) in two rows, a loop round each pair and a dashed ring round one left over.
 // {coins:1p,10p,£1}  coins and notes in rows.  {clock:3:30}  a clock face, five minute steps.
 // {gauge:ruler|jug|thermometer|dial:N}  a measuring picture.  {strips:Pip=10,Dot=6}  strips to compare.
@@ -14,10 +15,12 @@
 // {objects:KIND:N:split:A}  the first A things, a gap, then the rest as a second part (hollow counters, or a ring round each).
 // {objects:KIND:N:away:K}  N things, the last K crossed out.
 // {ten-frame:N:split:A}  A counters then the rest hollow; N past 10 fills two frames. With :away the first A are crossed out.
+// {ten-frame:30}  3 full frames.
 // {line:0-10:start=9:jumps=-1,-1}  a number line with a dot and jumps all one way; :tick=10 sets the step between marks.
 // {number-square:100:column=10}  the numbers from 1 in rows of ten, with a ring round one column.
 // {tens-ones:T:O}  bars of ten and single ones, with one of :add:T:O (put with them, hollow), :plus:T:O (beside them, with a
 // plus sign) or :away:T:O (crossed out), and :ring (a ring round ten of the ones).
+// {rods:8,5}  rods of joined squares to compare, each with its length at its end.
 // {bar:7:3,4}  a whole over its two parts; one number may be ?.  {halves:3}  circles in halves with the count under them.
 // {pattern:apple,star,apple}  things or flat shapes in one row, with :numbered and :next (an empty box at the end).
 // {turn:up:quarter:clockwise}  a turn with its arc (quarter|half|three-quarter|whole; clockwise|anticlockwise|right|left), with
@@ -25,14 +28,19 @@
 // :edge, :corner mark one, :names names all six faces.  {net:cube}  the cube opened out.
 // {minutes:30}  a clock with the minutes 5 to 30 round it; {minutes:past-to} its two halves.  {clock:2:15:gone} shades the part
 // the long hand has gone round, {clock:2:45:togo} the part still to go.
-// KIND is apple, star, bird, frontbird (facing you, so both eyes show) or counter. `hide` gives a desc that does not say how many (for "How many?" questions).
+// {clock:2:45:gone:minutes} writes the minutes gone round the outside.
+// {fold:triangle:down}  a shape folded along the dashed line of {mirror:triangle:down}.
+// {week:Monday=today,Saturday=party}  the days in a list, some with a word; :hops draws arrows from today to the others.
+// KIND is apple, greenapple, star, bird, frontbird (facing you, so both eyes show) or counter. `hide` gives a desc that does not say how many (for "How many?" questions).
 
 import { tenFrameSvg } from './preview/figures.mjs';
 export { tenFrameSvg };
 import { OBJECT_KINDS, objectShape as shape, secondPartShape, crossedShape } from './object-shapes.mjs';
 export { OBJECT_KINDS };
-import { lineShapes, tensOnesShapes, barShapes, halvesShapes, patternShapes, numberSquareShapes } from './number-pictures.mjs';
+import { lineShapes, tensOnesShapes, barShapes, rodShapes, halvesShapes, patternShapes, numberSquareShapes } from './number-pictures.mjs';
 import { turnShapes, wireShapes, netShapes, minutesShapes, pastToShapes, sweepShapes } from './space-pictures.mjs';
+import { weekShapes } from './week-picture.mjs';
+import { foldShapes } from './fold-picture.mjs';
 import { chartShapes } from '../../../public/js/ks1-charts.mjs';
 import { shapeRow, mirrorLine, sceneShapes, arrowShapes } from '../../../public/js/ks1-shapes.mjs';
 import { moneyShapes, clockShapes, handWords, checkTime, gaugeShapes, gaugeWords, stripShapes, seesawShapes } from '../../../public/js/ks1-draw.mjs';
@@ -90,9 +98,10 @@ function awaySvg(kind, count, away, id) {
 
 const FRAME_CELL = 52;
 
-/** Ten frames holding `count` counters (two frames past 10), the first `split` solid and the rest hollow. */
+/** Ten frames holding `count` counters (a new frame past each 10), the first `split` solid and the rest hollow. */
 export function tenFramesSvg(count, id, { split = count, away = false } = {}) {
-  if (!Number.isInteger(count) || count < 1 || count > 20 || split < 1 || split > count) throw new Error(`ten frame: cannot draw ${count} split at ${split}`);
+  if (count === 30 && split !== count) throw new Error('ten frame: 3 frames are drawn full and whole');
+  if (!Number.isInteger(count) || count < 1 || (count > 20 && count !== 30) || split < 1 || split > count) throw new Error(`ten frame: cannot draw ${count} split at ${split}`);
   if (away && split === count) throw new Error('ten frame: away needs a split');
   const frames = Math.ceil(count / 10);
   const parts = [];
@@ -104,35 +113,38 @@ export function tenFramesSvg(count, id, { split = count, away = false } = {}) {
     if (place < split) { const counter = `<circle class="ks1-tf-counter" cx="${cx}" cy="${cy}" r="17"/>`; parts.push(away ? crossedShape(counter, cx, cy, 17) : counter); }
     else if (place < count) parts.push(secondPartShape('counter', cx, cy));
   }
-  const inFrames = frames === 1 ? 'A ten frame' : '2 ten frames';
+  const inFrames = frames === 1 ? 'A ten frame' : `${frames} ten frames`;
   let desc = `${inFrames} with ${count} counters.`;
+  if (frames === 3) desc = '3 ten frames. Each has 10 counters.';
   if (split < count) desc = `${inFrames} with ${split} counters, then ${count - split} more drawn another way.`;
   if (away) desc += ` The first ${split} are crossed out.`;
   return pictureSvg('ks1-tenframe', { body: parts.join(''), width: 5 * FRAME_CELL + 4, height: frames * 2 * FRAME_CELL + (frames - 1) * PART_GAP + 4 }, id, frames === 1 ? 'A ten frame' : 'Ten frames', desc);
 }
 
 /** `count` objects of one kind, five to a row (so the child can see 5 and a bit), as a titled, described picture. */
-export function objectsSvg(kind, count, id, { hideCount = false, groups = 0, pairs = false, split = 0, away = 0 } = {}) {
+export function objectsSvg(kind, count, id, { hideCount = false, groups = 0, ringed = 0, pairs = false, split = 0, away = 0 } = {}) {
   if (!OBJECT_KINDS[kind]) throw new Error(`objects: unknown kind "${kind}"`);
   if ([hideCount || groups > 0, pairs, split > 0, away > 0].filter(Boolean).length > 1) throw new Error('objects: use only one of hide or groups, pairs, split and away');
   if (split) return splitSvg(kind, count, split, id);
   if (away) return awaySvg(kind, count, away, id);
   if (pairs) return pairsSvg(kind, count, id);
   if (!Number.isInteger(count) || count < 0 || count > 20) throw new Error(`objects: count must be 0 to 20, got ${count}`);
-  if (groups && (count % groups !== 0 || count / groups > PER_ROW)) throw new Error(`objects: ${count} does not make ${groups} equal rows`);
+  if (groups && (count % groups !== 0 || count / groups > 10)) throw new Error(`objects: ${count} does not make ${groups} equal rows of up to 10`);
+  if (ringed && (!groups || hideCount || ringed > groups)) throw new Error('objects: ring needs groups, at least as many as the rings, and no hide');
   // With groups, each row is one equal group, so a picture of sharing shows equal shares.
   const perRow = groups ? count / groups : PER_ROW;
   const rows = Math.max(1, Math.ceil(count / perRow));
   const parts = [];
   for (let i = 0; i < count; i += 1) parts.push(shape(kind, 6 + (i % perRow) * CELL + CELL / 2, 6 + Math.floor(i / perRow) * CELL + CELL / 2));
+  for (let row = 0; row < ringed; row += 1) parts.push(`<rect class="ks1-pair-loop" x="4" y="${6 + row * CELL + 3}" width="${perRow * CELL + 4}" height="${CELL - 6}" rx="25"/>`);
   const names = OBJECT_KINDS[kind];
   const title = hideCount ? `Some ${names.many}` : `${count} ${count === 1 ? names.one : names.many}`;
   // A hidden count must not be worked out from the words, so with groups it gives the row size and not the number of rows.
   let desc;
-  if (groups) desc = hideCount ? `Some ${names.many} in equal rows. Each row has ${perRow}. Count them.` : `${count} ${names.many}, in ${groups} equal rows of ${perRow}.`;
+  if (groups) desc = hideCount ? `Some ${names.many} in equal rows. Each row has ${perRow}. Count them.` : `${count} ${names.many}, in ${groups} equal rows of ${perRow}.${ringed ? ` ${ringed} of the rows ${ringed === 1 ? 'has a ring' : 'have a ring'} round ${ringed === 1 ? 'it' : 'them'}.` : ''}`;
   else if (hideCount) desc = `Some ${names.many} in rows of five. Count them.`;
   else desc = `${count} ${count === 1 ? names.one : names.many}, in rows of five${count > 5 ? `. ${rows - 1} full ${rows - 1 === 1 ? 'row' : 'rows'}${count % 5 ? ` and ${count % 5} more` : ''}` : ''}.`;
-  return `<svg class="ks1-figure ks1-objects" viewBox="0 0 ${PER_ROW * CELL + 12} ${rows * CELL + 12}" role="img" aria-labelledby="${id}-title ${id}-desc">`
+  return `<svg class="ks1-figure ks1-objects" viewBox="0 0 ${Math.max(PER_ROW, perRow) * CELL + 12} ${rows * CELL + 12}" role="img" aria-labelledby="${id}-title ${id}-desc">`
     + `<title id="${id}-title">${title}</title><desc id="${id}-desc">${desc}</desc>${parts.join('')}</svg>`;
 }
 
@@ -228,10 +240,13 @@ const DRAWN_TOKENS = {
   'number-square': ['ks1-number-square', (rest) => { const [, to, column] = mustMatch(/^(\d+):column=(\d+)$/, rest, 'number-square'); return numberSquareShapes(Number(to), Number(column)); }],
   'tens-ones': ['ks1-tens-ones', (rest) => { const [, tens, ones, option, second, ring] = mustMatch(/^(\d+):(\d+)(?::(add|plus|away):(\d+:\d+))?(:ring)?$/, rest, 'tens-ones'); return tensOnesShapes(Number(tens), Number(ones), { ring: Boolean(ring), ...(option ? { [option === 'add' ? 'added' : option]: pairOf(second) } : {}) }); }],
   bar: ['ks1-bars', (rest) => { const [, whole, parts] = mustMatch(/^(\d+|\?):([\d?,]+)$/, rest, 'bar'); return barShapes(whole, parts.split(',')); }],
+  rods: ['ks1-bars', (rest) => rodShapes(rest.split(',').map(Number))],
   halves: ['ks1-halves', (rest) => halvesShapes(Number(rest))],
   pattern: ['ks1-pattern', (rest) => { const [, names, options] = mustMatch(/^([a-z,]+)((?::[a-z]+)*)$/, rest, 'pattern'); return patternShapes(names.split(','), flagsOf(options, ['numbered', 'next'], 'pattern')); }],
   turn: ['ks1-turn-picture', (rest) => { const [, from, size, way, corner] = mustMatch(/^([a-z]+):([a-z-]+):([a-z]+)(:corner)?$/, rest, 'turn'); return turnShapes(from, size, way, { corner: Boolean(corner) }); }],
   wire: ['ks1-wire', (rest) => wireShapes(...rest.split(':'))],
+  week: ['ks1-week', (rest) => { const [, marks, hops] = mustMatch(/^([A-Za-z=,]+?)(:hops)?$/, rest, 'week'); return weekShapes(marks.split(',').map((mark) => mark.split('=')), { hops: Boolean(hops) }); }],
+  fold: ['ks1-arrow-picture', (rest) => foldShapes(...rest.split(':'))],
   net: ['ks1-net', (rest) => netShapes(rest)],
   minutes: ['ks1-minutes', (rest) => (rest === 'past-to' ? pastToShapes() : minutesShapes(Number(rest)))],
 };
@@ -240,8 +255,8 @@ const DRAWN_TOKENS = {
 export function expandFigures(html, prefix) {
   let n = 0;
   return html
-    .replace(/\{(line|number-square|tens-ones|bar|halves|pattern|turn|wire|net|minutes):([^}]+)\}/g, (_, token, rest) => { n += 1; const [cls, draw] = DRAWN_TOKENS[token]; const drawn = draw(rest); return pictureSvg(cls, drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
-    .replace(/\{clock:(\d+):(\d\d):(gone|togo)\}/g, (_, hour, minute, sweep) => { n += 1; const drawn = sweepShapes(Number(hour), Number(minute), sweep); return pictureSvg('ks1-clock', drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
+    .replace(/\{(line|number-square|tens-ones|bar|rods|halves|pattern|turn|wire|week|fold|net|minutes):([^}]+)\}/g, (_, token, rest) => { n += 1; const [cls, draw] = DRAWN_TOKENS[token]; const drawn = draw(rest); return pictureSvg(cls, drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
+    .replace(/\{clock:(\d+):(\d\d):(gone|togo)(:minutes)?\}/g, (_, hour, minute, sweep, minutes) => { n += 1; const drawn = sweepShapes(Number(hour), Number(minute), sweep, { minutes: Boolean(minutes) }); return pictureSvg(minutes ? 'ks1-minutes' : 'ks1-clock', drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
     .replace(/\{chart:([a-z]+):([^}]+)\}/g, (_, kind, list) => { n += 1; return chartSvg(kind, list, `${prefix}-f${n}`); })
     .replace(/\{(shapes|solids):([a-z,]+)\}/g, (_, kind, list) => { n += 1; return shapesSvg(list, `${prefix}-f${n}`, kind === 'solids'); })
     .replace(/\{mirror:([a-z]+):([a-z]+)\}/g, (_, name, direction) => { n += 1; return mirrorSvg(name, direction, `${prefix}-f${n}`); })
@@ -254,5 +269,5 @@ export function expandFigures(html, prefix) {
     .replace(/\{clock:(\d+):(\d\d)\}/g, (_, hour, minute) => { n += 1; return clockSvg(Number(hour), Number(minute), `${prefix}-f${n}`); })
     .replace(/\{ten-frame:(\d+)(?::split:(\d+)(:away)?)?\}/g, (_, count, split, away) => { n += 1; const id = `${prefix}-f${n}`; return split || count > 10 ? tenFramesSvg(Number(count), id, { split: Number(split ?? count), away: Boolean(away) }) : tenFrameSvg(Number(count), id); })
     .replace(/\{parts:([a-z]+):(\d+):(\d+)(:unequal)?\}/g, (_, shapeName, parts, shaded, unequal) => { n += 1; return partsSvg(shapeName, Number(parts), Number(shaded), `${prefix}-f${n}`, { unequal: Boolean(unequal) }); })
-    .replace(/\{objects:([a-z]+):(\d+)(:hide)?(?::groups:(\d+))?(:pairs)?(?::split:(\d+))?(?::away:(\d+))?\}/g, (_, kind, count, hide, groups, pairs, split, away) => { n += 1; return objectsSvg(kind, Number(count), `${prefix}-f${n}`, { hideCount: Boolean(hide), groups: Number(groups ?? 0), pairs: Boolean(pairs), split: Number(split ?? 0), away: Number(away ?? 0) }); });
+    .replace(/\{objects:([a-z]+):(\d+)(:hide)?(?::groups:(\d+)(?::ring:(\d+))?)?(:pairs)?(?::split:(\d+))?(?::away:(\d+))?\}/g, (_, kind, count, hide, groups, ring, pairs, split, away) => { n += 1; return objectsSvg(kind, Number(count), `${prefix}-f${n}`, { hideCount: Boolean(hide), groups: Number(groups ?? 0), ringed: Number(ring ?? 0), pairs: Boolean(pairs), split: Number(split ?? 0), away: Number(away ?? 0) }); });
 }
