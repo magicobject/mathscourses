@@ -436,7 +436,7 @@ export const FIGURES = {
   // ---- 9a. one thin strip under x = t^2 + 1, y = 3t, between x = 2 and x = 10 ----
   'parametric-area-strip': () => {
     const id = 'parametric-area-strip';
-    const p = sketch(id, { xmin: -0.5, xmax: 12, ymin: -1.7, ymax: 10.5, rows: 1, height: 540 });
+    const p = sketch(id, { xmin: -0.5, xmax: 12, ymin: -1.7, ymax: 10.5, rows: 1, height: 560 });
     keyRow(p, id, 0, 'curve', 'x = t^2 + 1, y = 3t');
     shadeUnder(p, areaCurve, 1, 3);
     const [stripFrom, stripTo] = [Math.sqrt(5.9), Math.sqrt(6.5)]; // the strip runs from x = 6.9 to x = 7.5
@@ -444,7 +444,7 @@ export const FIGURES = {
     draw(p, id, [{ name: 'c', ...areaCurve, t0: 0, t1: 3.2 }]);
     edgeAt(p, id, 2, 3);
     edgeAt(p, id, 10, 9);
-    tag(p, id, p.X(areaCurve.fx(stripFrom)) - 10, p.Y(3) + 8, 'height y', { anchor: 'end', cls: '' });
+    tag(p, id, p.X(areaCurve.fx(stripFrom)) - 10, p.Y(0.95) + 8, 'height y', { anchor: 'end', cls: '' });
     tag(p, id, p.X(7.2), p.Y(0) + 32, 'width dx', { cls: '' });
     mark(p, id, { name: 'start', x: 2, y: 3, text: 't = 1' });
     mark(p, id, { name: 'end', x: 10, y: 9, text: 't = 3' });
