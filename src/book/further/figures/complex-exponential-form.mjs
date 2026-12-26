@@ -62,7 +62,7 @@ export const FIGURES = {
     diagram.text(0.575 * Math.cos(half * 0.5), 0.575 * Math.sin(half * 0.5), `${PI_SIGN}/3`, { dy: 8 });
     diagram.text(...other, `e^(2${PI_SIGN}i/3)`, { dx: -12, dy: 8, anchor: 'end' });
     // beside the far corner, where the diagonal ends
-    diagram.text(...sum, 'length', { dx: 14, dy: -52, anchor: 'start' });
+    diagram.text(...sum, 'diagonal:', { dx: 14, dy: -52, anchor: 'start' });
     diagram.text(...sum, `2cos(${THETA}/2)`, { dx: 14, dy: -8, anchor: 'start' });
     return diagram.svg({
       id: 'complex-exponential-form-half-angle',
