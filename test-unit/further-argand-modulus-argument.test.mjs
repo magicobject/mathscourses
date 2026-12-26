@@ -721,3 +721,35 @@ test('the question figures never give away an answer', () => {
     }
   }
 });
+
+/** The arrows of a figure as [re, im, fromRe, fromIm], read back from its data attributes. */
+const drawnArrows = (svg) => [...svg.matchAll(/class="argand-vector" data-z="([^"]+)"(?: data-from="([^"]+)")?/g)].map(([, z, from]) => [...z.split(',').map(Number), ...(from ?? '0,0').split(',').map(Number)]);
+const closeTo = (actual, expected) => actual.length === expected.length && actual.every((value, index) => Math.abs(value - expected[index]) < 1e-3);
+
+test('the difference figure draws z, w, the arrow from w to z and the same arrow from the origin', () => {
+  assert.equal(SOURCE.split('{fig:argand-modulus-argument-difference}').length, 2);
+  const arrows = drawnArrows(FIGURES['argand-modulus-argument-difference']());
+  const [z, w] = [[3, 1], [1, 2]];
+  const difference = [z[0] - w[0], z[1] - w[1]];
+  for (const expected of [[...z, 0, 0], [...w, 0, 0], [...difference, ...w], [...difference, 0, 0]]) assert.ok(arrows.some((arrow) => closeTo(arrow, expected)), expected.join());
+  assert.equal(arrows.length, 4);
+});
+
+test('the product figure draws the two numbers, their product and an arc for each angle', () => {
+  assert.equal(SOURCE.split('{fig:argand-modulus-argument-product}').length, 2);
+  const svg = FIGURES['argand-modulus-argument-product']();
+  const polarForms = drawnArrows(svg).map(([re, im]) => [Math.hypot(re, im), Math.atan2(im, re)]);
+  [[2, PI / 6], [3, PI / 3], [6, PI / 2]].forEach((expected, index) => assert.ok(closeTo(polarForms[index], expected), expected.join()));
+  const ends = [...svg.matchAll(/data-start="([^"]+)" data-end="([^"]+)"/g)].map((match) => [Number(match[1]), Number(match[2])]);
+  assert.ok(ends.every(([start], index) => start === 0 && Math.abs(ends[index][1] - polarForms[index][1]) < 1e-3));
+});
+
+test('the conjugate and reciprocal figure mirrors z and puts 1/z on the same ray as the conjugate', () => {
+  assert.equal(SOURCE.split('{fig:argand-modulus-argument-conjugate-reciprocal}').length, 2);
+  const svg = FIGURES['argand-modulus-argument-conjugate-reciprocal']();
+  const [[re, im], conjugate] = drawnArrows(svg);
+  assert.ok(closeTo([Math.hypot(re, im), Math.atan2(im, re)], [2, PI / 3]));
+  assert.ok(closeTo(conjugate.slice(0, 2), [re, -im]));
+  const [, x, y] = /class="argand-point" data-z="([^,]+),([^"]+)"/.exec(svg);
+  assert.ok(closeTo([Math.hypot(Number(x), Number(y)), Math.atan2(Number(y), Number(x))], [1 / 2, -PI / 3]));
+});

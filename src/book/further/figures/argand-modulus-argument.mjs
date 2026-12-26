@@ -11,6 +11,10 @@ const THETA = String.fromCodePoint(0x3b8);
 const PHI = String.fromCodePoint(0x3c6);
 const PI_SIGN = String.fromCodePoint(0x3c0);
 const ROOT = String.fromCodePoint(0x221a);
+const MINUS = String.fromCodePoint(0x2212);
+
+/** A computed part rounded so that 2.9999999999 is 3 and cos(pi/2) is 0 in the figure's data attributes. */
+const tidy = (value) => Math.round(value * 1000) / 1000 + 0;
 
 // ---- the four-quarter picture: four small Argand diagrams, each placed where its quarter lies in the plane ----
 
@@ -117,6 +121,73 @@ export const FIGURES = {
       id: 'argand-modulus-argument-sum',
       title: 'The sum of z = 3 + i and w = 1 + 2i drawn as the diagonal of a parallelogram',
       desc: 'Axes marked Re and Im with the same scale on both. Arrows from the origin show z, 3 across and 1 up, and w, 1 across and 2 up. Copies of each arrow, started at the tip of the other, complete a parallelogram. The arrow from the origin to the far corner, 4 across and 3 up, is z + w.',
+    });
+  },
+
+  // ---- lesson 2: a difference is the arrow from w to z (the same z and w as the sum) ----
+  'argand-modulus-argument-difference': () => {
+    const [z, w] = [[3, 1], [1, 2]];
+    const difference = [z[0] - w[0], z[1] - w[1]];
+    // the number 1 on the real axis is left out: the copy of z - w drawn from the origin runs through it
+    const diagram = argand({ re: [-1, 4], im: [-2, 3.4], width: 500, hideTicks: { re: [1] } });
+    diagram.vector(...z, { side: -1 });
+    diagram.text(...z, 'z', { dx: 14, dy: 8, anchor: 'start' });
+    diagram.vector(...w);
+    diagram.text(...w, 'w', { dy: -16 });
+    diagram.vector(...difference, { from: w });
+    diagram.text(w[0] + difference[0] / 2, w[1] + difference[1] / 2, `z ${MINUS} w`, { dx: 8, dy: -16, anchor: 'start' });
+    diagram.vector(...difference);
+    diagram.text(difference[0] / 2, difference[1] / 2, `z ${MINUS} w`, { dx: -4, dy: 58 });
+    return diagram.svg({
+      id: 'argand-modulus-argument-difference',
+      title: 'The difference z minus w drawn as the arrow from the point w to the point z, and again from the origin',
+      desc: 'Axes marked Re and Im with the same scale on both. Arrows from the origin show z, 3 across and 1 up, and w, 1 across and 2 up. An arrow from the tip of w to the tip of z, 2 across and 1 down, is labelled z minus w. The same arrow is drawn again from the origin, ending at the point 2 minus i.',
+    });
+  },
+
+  // ---- lesson 6: a product, with each angle marked (the worked example gives the numbers) ----
+  'argand-modulus-argument-product': () => {
+    const diagram = argand({ re: [-0.5, 4], im: [-0.5, 6.5], width: 500 });
+    const [first, second] = [{ r: 2, theta: Math.PI / 6 }, { r: 3, theta: Math.PI / 3 }];
+    const product = { r: first.r * second.r, theta: first.theta + second.theta };
+    const at = ({ r, theta }) => [r * Math.cos(theta), r * Math.sin(theta)];
+    for (const number of [first, second, product]) diagram.vector(...at(number).map(tidy));
+    // each angle has its own radius, past the end of the shorter arrows, so no arc crosses an arrow
+    diagram.arc(1.25, 0, first.theta).arc(2.45, 0, second.theta).arc(3.75, 0, product.theta);
+    const inside = (radius, angle, words) => diagram.text(radius * Math.cos(angle), radius * Math.sin(angle), words, { dy: 8 });
+    inside(1.78, first.theta * 0.38, `${PI_SIGN}/6`);
+    // each name is just outside its own arc, at the middle of that arc's angle
+    inside(3.2, second.theta / 2, `${PI_SIGN}/3`);
+    inside(4.25, product.theta / 2, `${PI_SIGN}/2`);
+    diagram.text(...at(first).map(tidy), 'z_1', { dx: -30, dy: -16, anchor: 'start' });
+    diagram.text(...at(second).map(tidy), 'z_2', { dx: -16, dy: 2, anchor: 'end' });
+    diagram.text(...at(product).map(tidy), 'z_(1)z_(2)', { dx: 14, dy: 14, anchor: 'start' });
+    return diagram.svg({
+      id: 'argand-modulus-argument-product',
+      title: 'Two numbers and their product drawn as arrows from the origin, with each angle marked',
+      desc: 'Axes marked Re and Im with the same scale on both. Three arrows start at the origin, each with an arc from the positive real axis. The arrow z 1 has length 2 and angle pi over 6. The arrow z 2 has length 3 and angle pi over 3. The arrow z 1 z 2 has length 6 and points straight up the imaginary axis, at angle pi over 2.',
+    });
+  },
+
+  // ---- lesson 6: where the conjugate and the reciprocal sit ----
+  'argand-modulus-argument-conjugate-reciprocal': () => {
+    const [r, theta] = [2, Math.PI / 3];
+    const diagram = argand({ re: [-1, 2], im: [-2, 2.4], width: 500 });
+    const z = [r * Math.cos(theta), r * Math.sin(theta)].map(tidy);
+    const reciprocal = [Math.cos(-theta) / r, Math.sin(-theta) / r].map(tidy);
+    diagram.vector(...z);
+    diagram.vector(z[0], -z[1]);
+    diagram.point(...reciprocal, { label: '1/z', dx: 24, dy: 8 });
+    // two radii, so that the two arcs do not join up into what looks like one curve
+    diagram.arc(0.75, 0, theta).arc(1.3, -theta, 0);
+    diagram.text(1.2 * Math.cos(theta / 2), 1.2 * Math.sin(theta / 2), `${PI_SIGN}/3`, { dy: 8 });
+    diagram.text(1.77 * Math.cos(theta / 2), -1.77 * Math.sin(theta / 2), `${MINUS}${PI_SIGN}/3`, { dy: 8 });
+    diagram.text(...z, 'z', { dx: 14, dy: 8, anchor: 'start' });
+    diagram.text(z[0], -z[1], 'z*', { dx: 14, dy: 12, anchor: 'start' });
+    return diagram.svg({
+      id: 'argand-modulus-argument-conjugate-reciprocal',
+      title: 'A number z, its conjugate and its reciprocal on one Argand diagram',
+      desc: 'Axes marked Re and Im with the same scale on both. An arrow of length 2 at angle pi over 3 is labelled z. An arrow of the same length at angle minus pi over 3, its mirror image below the real axis, is labelled z star. A point on that lower arrow, half a unit from the origin, is labelled 1 over z. Arcs mark the two angles.',
     });
   },
 
