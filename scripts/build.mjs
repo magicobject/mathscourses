@@ -14,6 +14,7 @@ import { fillBigIdeasHub } from './build-big-ideas-hub.mjs';
 import { addBigIdeaLines } from './build-big-ideas-course-lines.mjs';
 import { addDoors } from './build-big-ideas-doors.mjs';
 import { addLegends } from './build-big-ideas-legends.mjs';
+import { addTrails } from './build-big-ideas-trails.mjs';
 import { checkContexts } from '../src/site/contexts.mjs';
 import { checkQuestionContexts } from './question-contexts-lib.mjs';
 import { addCourseConnections } from './build-course-connections.mjs';
@@ -334,5 +335,6 @@ checkBuiltPrivacyPage(root); // fails the build if the site is live and the priv
 console.log(`added "Why learn this?" to ${await addCourseConnections(root)} course topic pages`); // after every course builder, like the line below
 console.log(`filled ${await addDoors(root)} doors on "What do you like?"`); // after every course builder: it names each topic from its page
 console.log(`filled ${await addLegends(root)} cards on "True or legend?"`);
+console.log(`filled ${addTrails(root)} interest trails, and listed them on "What do you like?"`); // after every course builder: it names each course page from its heading
 console.log(`added the Big Ideas line to ${addBigIdeaLines(root)} course topic pages`); // after every course builder: it edits their built pages
 console.log(`built public/sitemap-pages.xml (${writePagesSitemap(root)} pages)`); // last: it reads every built page
