@@ -63,7 +63,7 @@ function boxAndItsTriangles() {
     tinted('A', 'B', 'C') + outline() + join('A', 'B', 'curve') + join('B', 'C', 'curve') + join('A', 'C', 'curve') + rightAngle('B', 'A', 'C') + widthLabel() + depthLabel() + baseDiagonalLabel());
   const uprightTriangle = picture(3, 'fig-draw-box-upright', 'Picture 3: the right-angled triangle standing on the base diagonal',
     'The same box with an upright triangle inside it tinted. Its base is the diagonal d and its height is the 12 cm back right edge, and they meet at a marked right angle. Its longest side is the corner-to-corner line, labelled with a question mark.',
-    tinted('A', 'C', 'CT') + outline() + join('A', 'C', 'curve') + join('C', 'CT', 'curve') + join('A', 'CT', 'curve') + rightAngle('C', 'A', 'CT') + heightLabel() + baseDiagonalLabel() + labelBeside('A', 'CT', '?', -64, 48));
+    tinted('A', 'C', 'CT') + outline() + join('A', 'C', 'curve') + join('C', 'CT', 'curve') + join('A', 'CT', 'curve') + rightAngle('C', 'A', 'CT') + heightLabel() + baseDiagonalLabel() + labelBeside('A', 'CT', '?', -50, 63));
   return `<figure class="figure-lg"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">${wholeBox}${baseTriangle}${uprightTriangle}</div>`
     + '<figcaption>1: the line to find. 2: a right-angled triangle on the base gives d. 3: d and the height make a second right-angled triangle, and the line to find is its longest side. Not drawn to scale.</figcaption></figure>';
 }
@@ -90,15 +90,17 @@ function quadraticInequality() {
 
 function cubicInequality() {
   const p = graph({ xmin: -4.4, xmax: 3.4, ymin: -16, ymax: 14, grid: false, ticks: false, height: 400 });
-  stretch(p, -4.4, -3);
+  stretch(p, -4.1, -3);
   stretch(p, 0, 2);
+  // an arrow head: the left-hand stretch carries on past the edge of the picture
+  p.raw(`<polygon points="${p.X(-4.4)},${p.Y(0)} ${p.X(-4.05)},${p.Y(0) - 13} ${p.X(-4.05)},${p.Y(0) + 13}" style="fill:var(--strand,var(--navy))"/>`);
   p.curve((x) => x * (x - 2) * (x + 3), { from: -3.65, to: 2.75 });
   p.point(-3, 0).point(0, 0).point(2, 0);
   p.text(-3, 0, '−3', { dx: -20, dy: -18 }).text(0, 0, '0', { dx: 18, dy: -14 }).text(2, 0, '2', { dx: 18, dy: 30 });
   return wrap(p.svg({
     id: 'fig-draw-inequality-cubic',
     title: 'The curve y = x(x − 2)(x + 3) with the stretches of axis where it is on or below the axis',
-    desc: 'The curve starts low on the left and ends high on the right, meeting the x-axis at −3, 0 and 2, marked with filled dots. The axis is drawn thick to the left of −3 and between 0 and 2.',
+    desc: 'The curve starts low on the left and ends high on the right, meeting the x-axis at −3, 0 and 2, marked with filled dots. The axis is drawn thick to the left of −3, with an arrow to show that it carries on, and between 0 and 2.',
   }), 'The thick stretches are where the curve is on or below the axis. Filled dots: the roots count. Not drawn to scale up and down.');
 }
 
@@ -108,14 +110,15 @@ function modulusLevels() {
   const p = graph({ xmin: -1.8, xmax: 7, ymin: -5, ymax: 8.6, grid: false, ticks: false, height: 460 });
   p.curve(parabola, { from: 0, to: 4, cls: 'guide' });
   for (const [k, count] of [[-2.2, 0], [0, 2], [2, 4], [4, 3], [6, 2]]) {
-    p.raw(`<line class="line" x1="${p.X(-1.8)}" y1="${p.Y(k)}" x2="${p.X(5.9)}" y2="${p.Y(k)}" style="stroke-dasharray:9 7"/>`);
-    p.text(6.4, k, String(count), { cls: 'alt', dy: k === 0 ? -8 : 8 });
+    p.raw(`<line class="line" x1="${p.X(-1.8)}" y1="${p.Y(k)}" x2="${p.X(5.4)}" y2="${p.Y(k)}" style="stroke-dasharray:9 7"/>`);
+    p.text(5.8, k, String(count), { cls: 'alt', dy: -6 });
   }
   p.curve(fold, { from: -1.25, to: 5.25 });
   p.point(2, 4).point(0, 0).point(4, 0);
   for (const x of [2 - Math.sqrt(6), 2 - Math.sqrt(2), 2 + Math.sqrt(2), 2 + Math.sqrt(6)]) p.point(x, 2);
-  p.text(2, 4, '(2, 4)', { cls: 'small', dy: -14 }).text(4, 0, '4', { cls: 'small', dy: 28 });
-  p.text(6.4, 8.6, 'crossings', { cls: 'small', dy: 4 });
+  for (const [k, root] of [[4, Math.sqrt(8)], [6, Math.sqrt(10)]]) p.point(2 - root, k).point(2 + root, k);
+  p.text(2, 4, '(2, 4)', { cls: 'small', dy: -14 }).text(4, 0, '4', { cls: 'small', dx: 14, dy: 28 });
+  p.text(5.8, 8.6, 'crossings', { cls: 'small', dy: 4 });
   return wrap(p.svg({
     id: 'fig-draw-modulus-levels',
     title: 'The graph of y = |x² − 4x| crossed by level lines at five heights',
