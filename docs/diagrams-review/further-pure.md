@@ -187,7 +187,8 @@ None yet.
 
 ### Batch 5
 
-None yet.
+- FP-55 polar-coordinates: the acute angle and theta in all four quarters (PR [#640](https://github.com/magicobject/mathscourses/pull/640))
+- FP-59 polar-area: one thin slice between two curves, with r and R measured (PR [#640](https://github.com/magicobject/mathscourses/pull/640))
 
 ### Batch 6
 
