@@ -37,7 +37,7 @@ export const FIGURES = {
     domain: [0, 1],
     ymax: 1.15,
     xticks: [0, ...HIVE_VALUES],
-    yticks: [0, 0.5, 1], // no closer: the reader is asked for a height
+    yticks: [0, 1], // no more: the next question asks where the power reaches 0.5
     points: HIVE_VALUES,
     callouts: [{ x: 0.3, y: 0.42, text: 'the size, at the value in H0', to: [0.25, 0.04] }],
     xlabel: 'True probability, p',
