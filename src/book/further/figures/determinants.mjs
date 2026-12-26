@@ -82,7 +82,7 @@ export const FIGURES = {
 
   // ---- lesson 2: the unit square becomes a parallelogram whose area is the determinant (the worked figure gives the numbers) ----
   'determinants-area': () => {
-    const picture = transform([[3, 1], [1, 2]], { x: [-1, 5], y: [-1, 4], basisLabels: [`i${PRIME}`, `j${PRIME}`] });
+    const picture = transform([[3, 1], [1, 2]], { x: [-1, 5], y: [-1, 4], width: 480, basisLabels: [`i${PRIME}`, `j${PRIME}`], basisLabelAlong: 0.84 });
     return picture.svg({
       id: 'determinants-area',
       title: 'The unit square and its image under the matrix with rows 3, 1 and 1, 2',
@@ -92,7 +92,7 @@ export const FIGURES = {
 
   // ---- lesson 3: a reflection with a stretch turns a triangle over ----
   'determinants-flip': () => {
-    const picture = transform([[1, 0], [0, -2]], { x: [-1, 4], y: [-5, 3], square: false, basis: false });
+    const picture = transform([[1, 0], [0, -2]], { x: [-1, 4], y: [-5, 3], width: 480, square: false, basis: false });
     picture.shape([[1, 1], [3, 1], [1, 2]], { label: 'T', imageLabel: `T${PRIME}` });
     return picture.svg({
       id: 'determinants-flip',
@@ -103,7 +103,7 @@ export const FIGURES = {
 
   // ---- a question: no answer in the title or description ----
   'determinants-which-area': () => {
-    const picture = transform([[2, -1], [1, 3]], { x: [-2, 3], y: [-1, 5], basis: false });
+    const picture = transform([[2, -1], [1, 3]], { x: [-2, 3], y: [-1, 5], width: 480, basis: false });
     return picture.svg({
       id: 'determinants-which-area',
       title: 'The unit square and its image under a transformation',

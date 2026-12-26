@@ -82,7 +82,7 @@ function equalScalePlane(name, { x, y, step, width, xlabel, ylabel, xtickFormat 
  * An arrow from (fromX, fromY) by (dx, dy), in graph units, drawn on plane `p`, inside a <g> with `groupAttributes` (class and data).
  * `side` is 1 or -1 for the side of the arrow its label sits on. Throws (starting with `name`) for an arrow of length 0.
  */
-function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, groupAttributes, zeroLengthHint = '' }) {
+function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, along = 0.5, groupAttributes, zeroLengthHint = '' }) {
   const startX = p.X(fromX);
   const startY = p.Y(fromY);
   const tipX = p.X(fromX + dx);
@@ -102,7 +102,7 @@ function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, groupA
     const normalX = -unitY * side;
     const normalY = unitX * side;
     const anchor = Math.abs(normalX) > 0.5 ? (normalX > 0 ? 'start' : 'end') : 'middle';
-    out += `<text class="svg-t" x="${fmt((startX + tipX) / 2 + normalX * offset)}" y="${fmt((startY + tipY) / 2 + normalY * offset + 8)}" text-anchor="${anchor}">${label(text)}</text>`;
+    out += `<text class="svg-t" x="${fmt(startX + (tipX - startX) * along + normalX * offset)}" y="${fmt(startY + (tipY - startY) * along + normalY * offset + 8)}" text-anchor="${anchor}">${label(text)}</text>`;
   }
   return `${out}</g>`;
 }
@@ -306,11 +306,11 @@ const pointsText = (points) => points.map(([x, y]) => `${number(x)},${number(y)}
  * It draws the unit square (dashed outline) and its image (shaded), and the images of i and j, which are the matrix's two columns (arrows),
  * with the SAME scale on both axes. Every object and image carries its points as data-points="x,y x,y ..." so a test can read the figure back.
  * @param {number[][]} matrix 2 by 2
- * @param {{ x?: [number, number], y?: [number, number], step?: number, width?: number, square?: boolean, basis?: boolean, basisLabels?: [string, string] }} options
+ * @param {{ x?: [number, number], y?: [number, number], step?: number, width?: number, square?: boolean, basis?: boolean, basisLabels?: [string, string], basisLabelAlong?: number }} options
  *   `x` and `y` are the ranges shown; `square: false` leaves the unit square out; `basis: false` leaves the two arrows out;
- *   `basisLabels` names the two arrows. A shape or image outside the ranges is an error: widen the ranges.
+ *   `basisLabels` names the two arrows, each name `basisLabelAlong` of the way from the origin to the tip (0.5 is half way). A shape or image outside the ranges is an error: widen the ranges.
  */
-export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 600, square = true, basis = true, basisLabels = ['', ''] } = {}) {
+export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 600, square = true, basis = true, basisLabels = ['', ''], basisLabelAlong = 0.5 } = {}) {
   if (!Array.isArray(matrix) || matrix.length !== 2 || matrix.some((row) => !Array.isArray(row) || row.length !== 2)) throw new Error('transform: the matrix must be 2 by 2, like [[1, 0], [0, 1]]');
   if (!matrix.flat().every((entry) => Number.isFinite(entry))) throw new Error('transform: every entry of the matrix must be a number');
   const [[a, b], [c, d]] = matrix;
@@ -354,7 +354,7 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
       checkInside([dx, dy]);
       if (Math.hypot(p.X(dx) - p.X(0), p.Y(dy) - p.Y(0)) < 1) return; // a column of zeros: nothing to draw
       p.raw(arrowMarkup('transform', p, {
-        fromX: 0, fromY: 0, dx, dy, text: basisLabels[index], side: 1, offset: 22,
+        fromX: 0, fromY: 0, dx, dy, text: basisLabels[index], side: 1, offset: 22, along: basisLabelAlong,
         groupAttributes: `class="transform-basis" data-column="${index + 1}" data-z="${number(dx)},${number(dy)}"`,
       }));
     });
