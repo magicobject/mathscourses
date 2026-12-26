@@ -120,7 +120,7 @@ Where a finding offers a choice that needs new spoken lines (KS1-15, KS1-42), th
 
 Batches 1 and 2 (one PR, because batch 2 had a single High finding left): KS1-09, KS1-10, KS1-17, KS1-29, KS1-47, KS1-48. PR #614.
 
-Batch 3: not yet.
+Batch 3: KS1-08 (the number square), KS1-12, KS1-16, KS1-20, KS1-25, KS1-31, KS1-32, KS1-35. PR #616.
 
 Batch 4: not yet.
 
