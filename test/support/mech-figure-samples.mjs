@@ -3,6 +3,7 @@
 // axe, light and dark, at 320px, every label inside the picture and on no other label), so the figures are checked in
 // a page before any topic uses them.
 import { forceDiagram, inclinedPlane, pulleySystem, beam, motionGraph, motionLine, projectilePath } from '../../src/book/mech/figure-lib.mjs';
+import { bodyLine } from '../../src/book/mech/body-line.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
 
@@ -170,4 +171,20 @@ export const SAMPLES = {
     speed: 20, angle: 30, hideDerived: true, labels: { speed: 'u', angle: '\u03b8' }, ...meta('pj-h'),
   }),
   projectileCliff: () => projectilePath({ speed: 12, angle: 0, height: 25, labels: { speed: 'u', height: 'h', range: 'd' }, ...meta('pj-c') }),
+  bodyLineTension: () => bodyLine({
+    bodies: [{ name: 'trailer', mass: '500 kg' }, { name: 'car', mass: '1000 kg', forces: [{ label: '3000 N', direction: 'right', length: 110 }] }],
+    links: [{ gap: 170, tension: 'T' }], acceleration: 'a', ...meta('bl-t'),
+  }),
+  bodyLineSystem: () => bodyLine({
+    bodies: [{ name: 'trailer', mass: '500 kg' }, { name: 'car', mass: '1000 kg', forces: [{ label: '3000 N', direction: 'right', length: 110 }] }],
+    links: [{ gap: 170, tension: 'T', bracket: 'internal' }], acceleration: 'a', system: { from: 0, to: 1, label: 'system, 1500 kg' }, ...meta('bl-s'),
+  }),
+  bodyLineTrain: () => bodyLine({
+    bodies: [
+      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 50 }] },
+      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 50 }] },
+      { name: 'engine', mass: '30000 kg', forces: [{ label: '2400 N', direction: 'left', length: 84 }, { label: 'P', direction: 'right', length: 96, unknown: true }] },
+    ],
+    links: [{ gap: 92 }, { gap: 116, tension: 'T', length: 48 }], acceleration: 'a', ...meta('bl-tr'),
+  }),
 };

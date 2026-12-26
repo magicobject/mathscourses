@@ -99,3 +99,9 @@ Figures live in one file per topic, so two batches conflict only when they touch
 | X3 Motion along a line and graph options | vertical `motionLine`, positive-direction arrow, stacked legs, region labels, extra lines and a line-then-curve graph on `motionGraph` | ALM-09, ALM-10, ALM-11, ALM-14, ALM-15 |
 | X4 Projectile in flight | timed position marks, guides and velocity arrows on `projectilePath` | ALM-42, ALM-43, ALM-44 |
 | X5 Triangle of forces, moments, friction graph | head-to-tail force triangle; tilted beam and proportional reactions; extended line of action and perpendicular on `rodFigure`; friction against push graph | ALM-30, ALM-35 (graph), ALM-49, ALM-50 |
+
+## Built
+
+| Finding | PR |
+|---|---|
+| ALM-33, ALM-35 (the three diagrams and the graph) | PRNUM |
