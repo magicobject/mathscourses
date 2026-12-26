@@ -54,5 +54,6 @@ test('it refuses what would mislead', () => {
   assert.throws(() => pair({ bodies: [{ name: 'B', forces: [{ label: '3 N', direction: 'up' }] }, { name: 'A' }] }), /points left or right/);
   assert.throws(() => pair({ bodies: [{ name: 'B', forces: [{ label: '3 N', direction: 'right' }] }, { name: 'A' }] }), /no room for 3 N/);
   assert.throws(() => pair({ system: { from: 0, to: 2, label: 's' } }), /from one body to a later one/);
+  assert.throws(() => pair({ bodies: [{ name: 'B' }, { name: 'A', forces: [{ label: '3 N', direction: 'left' }] }], system: { from: 0, to: 1, label: 's' } }), /look internal/);
   assert.throws(() => pair({ title: '' }), /title must not be empty/);
 });

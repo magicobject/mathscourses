@@ -70,7 +70,12 @@ function tensionPair(link, fromX, toX, y, behind, inFront) {
  * `links`: one for each pair of neighbours, back to front: { gap, tension?, length?, bracket? }. With a `tension` letter both
  * its arrows are drawn, equal and opposite. `bracket` ties the two together under the string, with a word such as "internal".
  * `system`: { from, to, label } draws a dashed outline round bodies `from` to `to` (counted from 0 at the back), so it is
- * plain which forces cross it. `acceleration` is a dotted arrow above the line, to the right.
+ * plain which forces cross it. A force to the left on any other body of the system would lie inside the outline and look
+ * internal, so it is refused: draw the resistances in the picture without the outline, or as a total on the back body. `acceleration` is a dotted arrow above the line, to the right.
+ *
+ * It draws bodies that are PULLED along and speed up: a link's force is always a tension, never a thrust (a tow-bar that
+ * pushes while the bodies brake needs its arrows the other way round, which this picture does not offer), and the
+ * acceleration is always forwards. Give a tension a `length` no shorter than a resistance it beats.
  */
 export function bodyLine({ bodies, links, acceleration = null, system = null, id, title, desc }) {
   checkBodies(bodies, links);
@@ -99,6 +104,7 @@ export function bodyLine({ bodies, links, acceleration = null, system = null, id
   if (system) {
     if (!(Number.isInteger(system.from) && Number.isInteger(system.to) && system.from >= 0 && system.to > system.from && system.to < bodies.length)) throw new Error(`${NAME}: the system runs from one body to a later one`);
     requireLabel(NAME, 'the system', system.label);
+    for (const body of bodies.slice(system.from + 1, system.to + 1)) if (body.forces?.some((force) => force.direction === 'left')) throw new Error(`${NAME}: a force to the left on ${body.name} would lie inside the system outline and look internal`);
     const [x, right] = [lefts[system.from] - outlinePad, lefts[system.to] + BLOCK_WIDTH + outlinePad];
     parts.push(`<g class="system-outline" data-from="${system.from}" data-to="${system.to}" data-label="${esc(system.label)}"><rect class="guide" x="${fmt(x)}" y="${fmt(outlineTop)}" width="${fmt(right - x)}" height="${fmt(groundY - outlineTop - 5)}" rx="10"/>${textSvg((x + right) / 2, systemLabelY, system.label, { cls: 'small' })}</g>`);
   }

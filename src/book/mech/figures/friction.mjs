@@ -91,21 +91,21 @@ export const FIGURES = {
   // ---- lesson 1: friction and the limit F <= mu R ----
   'friction-push-20': () => pushedBox('push-20', {
     title: 'A box pushed with 20 N stays at rest',
-    desc: 'A block labelled 10 kilograms on a level floor, marked at rest. An arrow labelled W points down and an arrow labelled R points up, equally long. An arrow labelled push 20 N points to the right and an arrow labelled friction 20 N points to the left, the same length as the push.',
+    desc: 'A block labelled 10 kilograms on a level floor, marked at rest. An arrow labelled W points down and an arrow labelled R points up, equally long. An arrow labelled push 20 N points to the right and an arrow labelled friction 20 N points to the left, the same length as the push. W and R are not drawn to the scale of the push.',
     pushNewtons: 20,
     frictionNewtons: 20,
     state: 'at rest',
   }),
   'friction-push-40': () => pushedBox('push-40', {
     title: 'A box pushed with 40 N stays at rest',
-    desc: 'The same block of 10 kilograms, marked at rest. W points down and R points up. An arrow labelled push 40 N points to the right and an arrow labelled friction 40 N points to the left. Both are twice as long as the arrows for 20 N.',
+    desc: 'The same block of 10 kilograms, marked at rest. W points down and R points up. An arrow labelled push 40 N points to the right and an arrow labelled friction 40 N points to the left. Both are twice as long as the arrows for 20 N. W and R are not drawn to the scale of the push.',
     pushNewtons: 40,
     frictionNewtons: 40,
     state: 'at rest',
   }),
   'friction-push-60': () => pushedBox('push-60', {
     title: 'A box pushed with 60 N slides',
-    desc: 'The same block of 10 kilograms, marked slides. W points down and R points up. An arrow labelled push 60 N points to the right and a shorter arrow labelled friction 49 N points to the left. A dotted arrow labelled a, above and to the right, shows that the box accelerates to the right.',
+    desc: 'The same block of 10 kilograms, marked slides. W points down and R points up. An arrow labelled push 60 N points to the right and a shorter arrow labelled friction 49 N points to the left. A dotted arrow labelled a, above and to the right, shows that the box accelerates to the right. W and R are not drawn to the scale of the push.',
     pushNewtons: 60,
     frictionNewtons: GREATEST_FRICTION,
     state: 'slides',
@@ -114,14 +114,14 @@ export const FIGURES = {
   'friction-push-graph': () => motionGraph({
     id: 'friction-push-graph',
     title: 'The friction on the box against the push',
-    desc: 'A graph of the friction in newtons against the push in newtons. The line starts at 0 and rises so that the friction equals the push, passing through the points (20, 20) and (40, 40). At a push of 49 newtons it reaches its corner, labelled limiting friction, mu R. From there the line is level at 49 newtons. The sloping part is labelled at rest and the level part is labelled slides.',
+    desc: 'A graph of the friction in newtons against the push in newtons. The line starts at 0 and rises so that the friction equals the push, passing through the points (20, 20) and (40, 40). At a push of 49 newtons it reaches its corner, labelled limiting friction, mu R. From there the line is level at 49 newtons, passing through the point (60, 49). The sloping part is labelled at rest and the level part is labelled slides.',
     // A graph of friction against push, drawn by the graph helper: its axes are renamed, and its line is F = push up to mu R, then level.
     kind: 'velocity-time',
     xName: 'push', xUnit: 'N', yName: 'friction', yUnit: 'N',
     points: [[0, 0], [GREATEST_FRICTION, GREATEST_FRICTION], [80, GREATEST_FRICTION]],
     x: [0, 80, 20], y: [0, 60, 20], rightMargin: 140,
     marks: [
-      { t: 20, y: 20, label: '' }, { t: 40, y: 40, label: '' },
+      { t: 20, y: 20, label: '' }, { t: 40, y: 40, label: '' }, { t: 60, y: GREATEST_FRICTION, label: '' },
       { t: GREATEST_FRICTION, y: GREATEST_FRICTION, label: 'limiting friction \u03bcR', dx: 0, dy: -18, anchor: 'middle' },
       { t: 30, y: 30, label: 'at rest', dx: 22, dy: 24, style: 'none' },
       { t: 65, y: GREATEST_FRICTION, label: 'slides', dx: 0, dy: 36, anchor: 'middle', style: 'none' },

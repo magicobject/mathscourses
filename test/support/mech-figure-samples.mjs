@@ -181,8 +181,8 @@ export const SAMPLES = {
   }),
   bodyLineTrain: () => bodyLine({
     bodies: [
-      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 50 }] },
-      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 50 }] },
+      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 40 }] },
+      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 40 }] },
       { name: 'engine', mass: '30000 kg', forces: [{ label: '2400 N', direction: 'left', length: 84 }, { label: 'P', direction: 'right', length: 96, unknown: true }] },
     ],
     links: [{ gap: 92 }, { gap: 116, tension: 'T', length: 48 }], acceleration: 'a', ...meta('bl-tr'),
