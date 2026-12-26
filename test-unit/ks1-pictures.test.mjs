@@ -116,6 +116,110 @@ test('pairs are drawn as a loop round each column, with a ring round the one lef
 
 test('pairs refuse a count they cannot draw, and hide or groups', () => {
   for (const token of ['{objects:star:1:pairs}', '{objects:star:11:pairs}', '{objects:star:6:hide:pairs}', '{objects:star:6:groups:2:pairs}']) {
-    assert.throws(() => expandFigures(token, 'm'), /objects: pairs/, token);
+    assert.throws(() => expandFigures(token, 'm'), /^Error: objects: /, token);
   }
+});
+
+// The picture kinds added for the diagrams review (docs/diagrams-review/ks1.md). `drawn` is one token as a page gets it.
+const drawn = (token) => expandFigures(token, 'm');
+const descOf = (token) => /<desc[^>]*>([^<]*)<\/desc>/.exec(drawn(token))[1];
+const countIn = (token, cls) => (drawn(token).match(new RegExp(`class="${cls}"`, 'g')) ?? []).length;
+
+test('a two-part picture draws each part its own way and does not say the total', () => {
+  assert.equal(countIn('{objects:counter:7:split:3}', 'ks1-obj ks1-obj-counter'), 3);
+  assert.equal(countIn('{objects:counter:7:split:3}', 'ks1-obj ks1-obj-hollow'), 4);
+  assert.equal(descOf('{objects:counter:7:split:3}'), '3 counters. Then 4 more, drawn another way.');
+  assert.equal(countIn('{objects:star:5:split:1}', 'ks1-obj-ring'), 4);
+  for (const bad of ['{objects:star:5:split:5}', '{objects:star:5:split:1:away:1}', '{objects:star:5:hide:away:1}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('ten frames hold up to 20, in two parts, and the first part can be crossed out', () => {
+  assert.equal(countIn('{ten-frame:20}', 'ks1-tf-cell'), 20);
+  assert.equal(countIn('{ten-frame:20}', 'ks1-tf-counter'), 20);
+  assert.equal(countIn('{ten-frame:15:split:8}', 'ks1-tf-counter'), 8);
+  assert.equal(countIn('{ten-frame:15:split:8}', 'ks1-obj ks1-obj-hollow'), 7);
+  assert.equal(countIn('{ten-frame:10:split:6:away}', 'ks1-cross'), 6);
+  assert.match(descOf('{ten-frame:10:split:6:away}'), /The first 6 are crossed out\.$/);
+  assert.throws(() => drawn('{ten-frame:21}'));
+});
+
+test('a take-away picture crosses out what is taken and leaves the rest', () => {
+  assert.equal(countIn('{objects:counter:9:away:4}', 'ks1-obj ks1-obj-counter'), 9);
+  assert.equal(countIn('{objects:counter:9:away:4}', 'ks1-cross'), 4);
+  assert.equal(descOf('{objects:counter:9:away:4}'), '9 counters, in rows of five. 4 are crossed out.');
+  assert.throws(() => drawn('{objects:counter:3:away:4}'));
+});
+
+test('a number line works out where each jump lands', () => {
+  assert.equal(descOf('{line:36-64:start=64:jumps=-20,-4,-4}'), 'A number line from 36 to 64. A dot is on 64. A jump of 20 back, to 44. A jump of 4 back, to 40. A jump of 4 back, to 36.');
+  assert.equal(descOf('{line:0-10:start=0:jumps=+2,+2,+2,+2,+2}'), 'A number line from 0 to 10. A dot is on 0. 5 jumps of 2 on, to 2, 4, 6, 8, 10.');
+  assert.equal(countIn('{line:0-10:start=0:jumps=+2,+2,+2,+2,+2}', 'ks1-jump'), 5);
+  // Too many marks to number them all: only the numbers the jumps use are written.
+  assert.deepEqual([...drawn('{line:36-64:start=64:jumps=-20,-4,-4}').matchAll(/class="ks1-pic-number"[^>]*>(\d+)</g)].map((found) => Number(found[1])), [36, 40, 44, 64]);
+  for (const bad of ['{line:0-10:start=9:jumps=+2}', '{line:0-10:start=5:jumps=+2,-2}', '{line:0-10:start=5:jumps=0}', '{line:0-50:start=20:jumps=+1}', '{line:10-5:start=6:jumps=+1}', '{line:0-10}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('tens and ones are drawn as many as the numbers say', () => {
+  assert.equal(countIn('{tens-ones:4:7}', 'ks1-ten'), 4);
+  assert.equal(countIn('{tens-ones:4:7}', 'ks1-one'), 7);
+  assert.equal(countIn('{tens-ones:3:7:add:0:5:ring}', 'ks1-one ks1-one-added'), 5);
+  assert.equal(countIn('{tens-ones:3:7:add:0:5:ring}', 'ks1-ring-ten'), 1);
+  assert.equal(countIn('{tens-ones:2:6:plus:1:7}', 'ks1-ten'), 3);
+  assert.equal(countIn('{tens-ones:5:8:away:2:0}', 'ks1-cross'), 2);
+  assert.equal(descOf('{tens-ones:3:14:ring}'), '3 tens and 14 ones. A ring goes round 10 of the ones.');
+  assert.equal(descOf('{tens-ones:2:3:add:0:4}'), '2 tens and 3 ones. Put with them, 4 ones more.');
+  assert.equal(descOf('{tens-ones:5:8:away:0:1}'), '5 tens and 8 ones. 1 one is crossed out.');
+  for (const bad of ['{tens-ones:0:0}', '{tens-ones:3:9:ring}', '{tens-ones:3:4:away:4:0}', '{tens-ones:9:0:add:1:0}', '{tens-ones:3}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('a bar is as long as its two parts, and an unknown is a question mark', () => {
+  assert.match(descOf('{bar:7:3,4}'), /3 and 4\.$/);
+  assert.match(descOf('{bar:35:12,?}'), /12 and a question mark\.$/);
+  for (const bad of ['{bar:7:3,5}', '{bar:?:?,3}', '{bar:7:7,0}', '{bar:7:3}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('halves are counted under each half, and a number square rings one column', () => {
+  assert.equal(countIn('{halves:3}', 'ks1-part ks1-part-shaded'), 3);
+  assert.match(descOf('{halves:3}'), /one half, 1, 1 and a half, 2, 2 and a half, 3\.$/);
+  assert.throws(() => drawn('{halves:0}'));
+  assert.equal(countIn('{number-square:100:column=10}', 'ks1-square-number'), 100);
+  assert.equal(countIn('{number-square:100:column=10}', 'ks1-square-cell ks1-square-picked'), 10);
+  for (const bad of ['{number-square:95:column=1}', '{number-square:100:column=11}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('a pattern row keeps its order and never says what comes next', () => {
+  assert.equal(descOf('{pattern:apple,star,apple:next}'), 'A row in order: apple, star, apple, then an empty box.');
+  assert.equal(descOf('{pattern:circle,square:numbered}'), 'A row in order: 1 is circle, 2 is square.');
+  assert.equal(countIn('{pattern:apple,star,apple:next}', 'ks1-empty-box'), 1);
+  for (const bad of ['{pattern:apple}', '{pattern:apple,moon}', '{pattern:star,star:last}', '{pattern:star,star,star,star,star,star:next}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('a turn ends where the turning says', () => {
+  assert.equal(descOf('{turn:up:quarter:right}'), 'An arrow pointed up. It made a quarter turn to the right. Now it points right.');
+  assert.match(descOf('{turn:up:quarter:anticlockwise}'), /anticlockwise\. Now it points left\.$/);
+  assert.match(descOf('{turn:right:half:clockwise}'), /points left\.$/);
+  assert.match(descOf('{turn:up:three-quarter:right}'), /points left\.$/);
+  assert.match(descOf('{turn:down:whole:right}'), /points down\.$/);
+  assert.equal(countIn('{turn:up:whole:right}', 'ks1-turn-start'), 0);
+  assert.equal(countIn('{turn:up:quarter:clockwise:corner}', 'ks1-corner-mark'), 1);
+  for (const bad of ['{turn:north:half:right}', '{turn:up:half:right:corner}', '{turn:up:some:right}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('a see-through solid shows its hidden edges and does not say its name or how many in all', () => {
+  assert.match(drawn('{wire:cube}'), /class="ks1-hidden-edge"/);
+  for (const token of ['{wire:cube}', '{wire:pyramid}']) assert.doesNotMatch(drawn(token), /cube|pyramid|\b(8|12|6)\b (corner|edge|face)/i, token);
+  assert.match(drawn('{wire:cube:edge}'), />edge<\/text>/);
+  for (const face of ['top', 'bottom', 'front', 'back', 'left', 'right']) for (const token of ['{wire:cube:names}', '{net:cube}']) assert.match(drawn(token), new RegExp(`>${face}</text>`), `${token} ${face}`);
+  assert.equal(countIn('{net:cube}', 'ks1-shape') + countIn('{net:cube}', 'ks1-shape ks1-shape-top'), 6);
+  for (const bad of ['{wire:cone}', '{wire:cube:side}', '{wire:pyramid:face}', '{net:pyramid}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('the minutes round a clock are the fives, and a shaded clock still never names the time', () => {
+  const minutesOf = (token) => [...drawn(token).matchAll(/ks1-minute"[^>]*>(\d+)</g)].map((found) => Number(found[1]));
+  assert.deepEqual(minutesOf('{minutes:30}'), [5, 10, 15, 20, 25, 30]);
+  assert.deepEqual(minutesOf('{minutes:past-to}'), [5, 10, 15, 20, 25, 5, 10, 15, 20, 25]);
+  assert.match(descOf('{minutes:past-to}'), /25 by 5\. The left half says to\. Its minutes are 5 by 11, 10 by 10, 15 by 9, 20 by 8, 25 by 7\.$/);
+  assert.equal(descOf('{clock:2:15:gone}'), 'The short hand is a little after 2. The long hand points at 3. The part from 12 round to 3 is shaded.');
+  assert.equal(descOf('{clock:2:45:togo}'), 'The short hand is nearly at 3. The long hand points at 9. The part from 9 round to 12 is shaded.');
+  for (const bad of ['{minutes:7}', '{minutes:65}', '{clock:2:00:gone}']) assert.throws(() => drawn(bad), bad);
 });

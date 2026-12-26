@@ -29,7 +29,7 @@ const regular = (sides, cx, cy, r) => Array.from({ length: sides }, (_, i) => {
   return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
 });
 
-function flatShape(name, cx, cy) {
+export function flatShape(name, cx, cy) {
   if (name === 'circle') return `<circle class="ks1-shape" cx="${cx}" cy="${cy}" r="40"/>`;
   if (name === 'square') return poly('ks1-shape', [[cx - 36, cy - 36], [cx + 36, cy - 36], [cx + 36, cy + 36], [cx - 36, cy + 36]]);
   if (name === 'rectangle') return poly('ks1-shape', [[cx - 46, cy - 24], [cx + 46, cy - 24], [cx + 46, cy + 24], [cx - 46, cy + 24]]);
