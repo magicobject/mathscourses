@@ -326,10 +326,34 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
   for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n    <\/div>\r?\n/)[0], /\{term:/);
 });
 
+test('the contact, parts and deflection figures are drawn from the numbers in the worked examples', () => {
+  const read = (svg, name) => Number(new RegExp(`${name}="([^"]+)"`).exec(svg)[1]);
+  const near = (value, expected, message) => assert.ok(Math.abs(value - expected) < 0.02, `${message}: ${value}, not ${expected}`);
+  const contact = FIGURES['oblique-impact-spheres-contact']();
+  near(read(contact, 'data-alpha'), degrees(Math.asin(3.9 / 5.2)), 'alpha at contact');
+  const [ballA, ballB] = ['A', 'B'].map((name) => {
+    const [, x, y, r] = new RegExp(`data-ball="${name}" cx="([^"]+)" cy="([^"]+)" r="([^"]+)"`).exec(contact).map(Number);
+    return { x, y, r };
+  });
+  near(Math.hypot(ballB.x - ballA.x, ballB.y - ballA.y) / (ballA.r + ballB.r), 1, 'the balls just touch');
+  near((ballB.y - ballA.y) / (ballA.r + ballB.r), 0.75, 'd as a fraction of 2r');
+
+  const { afterA, afterB } = impact(0.3, 0.3, [12, 5], atRest, 0.5);
+  const parts = (svg) => [...svg.matchAll(/data-part="(\w+)" data-size="([\d.]+)" data-of="(\w)" data-row="(\w+)"/g)].map((match) => match.slice(1).join(' ')).sort();
+  const before = ['along 12 A before', 'across 5 A before'];
+  assert.deepEqual(parts(FIGURES['oblique-impact-spheres-across']()), [...before, `across ${afterA[1]} A after`].sort());
+  assert.deepEqual(parts(FIGURES['oblique-impact-spheres-parts']()), [...before, `along ${afterA[0]} A after`, `across ${afterA[1]} A after`, `along ${afterB[0]} B after`].sort());
+  assert.doesNotMatch(FIGURES['oblique-impact-spheres-along'](), /\b[39] (?:m|metres)/, 'lesson 3 draws x and y, not their values');
+
+  const turned = FIGURES['oblique-impact-spheres-deflection']();
+  near(read(turned, 'data-alpha'), atan(5 / 12), 'alpha before');
+  near(read(turned, 'data-theta'), directionOf(afterA), 'theta after');
+});
+
 test('the figures are drawn from the components the page states, and the exam figure gives nothing away', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 4);
-  for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
+  assert.equal(names.length, 9);
+  for (const name of names) assert.equal(page.split(`{fig:${name}}`).length, 2, `${name} is on the page once`);
   const angles = (svg, row) => new RegExp(`data-${row}="([^"]+)"`).exec(svg)[1].split(',');
   const close = (text, value) => Math.abs(Number(text) - value) < 1e-6;
   const line = FIGURES['oblique-impact-spheres-line']();

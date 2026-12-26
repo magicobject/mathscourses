@@ -8,7 +8,8 @@
 //
 // A drawing of space is not to scale along the x-axis and right angles do not look like right angles, so the figure that asks a
 // question says that the picture cannot decide it.
-import { scene, arrow, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
+import { scene, arrow, guide, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
+import { shadeFace, turn, squareCorner, words } from '../space-lib.mjs';
 
 /** The vectors and points each picture shows, written once, so the picture and the page print the same numbers. */
 export const SHAPES = {
@@ -18,6 +19,8 @@ export const SHAPES = {
 };
 
 const plus = (u, v) => u.map((entry, axis) => entry + v[axis]);
+const dotProduct = (u, v) => u.reduce((total, entry, axis) => total + entry * v[axis], 0);
+const crossProduct = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
 
 /** A pointed shape ABCD: the six edges and the four corner labels. The question prints the corners' coordinates. */
 function tetrahedronFigure(id, corners, axes, labelPlacements = {}) {
@@ -63,6 +66,39 @@ export const FIGURES = {
     return finish(st, {
       title: 'A slanted box with three of its edges drawn as arrows a, b and c from one corner',
       desc: 'Three axes meet at the origin O, (0, 0, 0). Three dashed arrows a, b and c start at O. The arrow a is (2, 2, 0), b is (0, 3, 2) and c is (0, 0, 2). The other nine edges of the slanted box that has a, b and c as edges are drawn as solid lines, so every face is a four-sided shape with opposite sides parallel. The picture is not to scale along the x-axis, so the right angles do not look like right angles.',
+    });
+  },
+
+  // ---- lesson 2: the same box, with its floor, the vector product standing on the floor, and the height ----
+  'vector-product-applications-height': () => {
+    const { a, b, c } = SHAPES.box;
+    const origin = r(0, 0, 0);
+    const [ab, ac, bc] = [plus(a, b), plus(a, c), plus(b, c)];
+    const abc = plus(ab, c);
+    const product = crossProduct(b, c);
+    const upright = product.map((entry) => entry / Math.hypot(...product));
+    const height = dotProduct(a, upright);
+    const st = scene('vector-product-applications-height', { axes: { x: 6, y: 3, z: 3 }, maxUnit: 100, maxH: 560 });
+    shadeFace(st, { name: 'floor', corners: [origin, b, bc, c] });
+    const sides = [[a, ab], [a, ac], [b, ab], [b, bc], [c, ac], [c, bc], [ab, abc], [ac, abc], [bc, abc]];
+    sides.forEach(([from, to], index) => edge(st, { name: `side-${index + 1}`, from, to }));
+    arrow(st, { name: 'b', from: origin, vec: b, text: 'b', cls: 'curve-b' });
+    arrow(st, { name: 'c', from: origin, vec: c, text: 'c', cls: 'curve-b' });
+    arrow(st, { name: 'a', from: origin, vec: a, text: 'a', cls: 'curve-b', t: 0.7 });
+    arrow(st, { name: 'product', from: origin, vec: product, text: 'b\u00d7c', cls: 'curve-c', t: 0.8 });
+    squareCorner(st, { name: 'product-floor', corner: origin, u: upright, v: r(0, 0, 1), size: 0.35 });
+    turn(st, { name: 'phi', centre: origin, u: upright, v: r(0, 1, 0), radius: 0.4, from: 0, to: Math.atan2(a[1], height), text: '\u03c6', textRadius: 1.42 });
+    // How far a rises along b x c: a square drop from the tip of a, and a measuring line beside the length it cuts off.
+    const reached = upright.map((entry) => height * entry);
+    guide(st, { name: 'drop', from: a, vec: reached.map((entry, axis) => entry - a[axis]) });
+    squareCorner(st, { name: 'product-drop', corner: reached, u: upright.map((entry) => -entry), v: r(0, 1, 0), size: 0.3 });
+    const beside = (point, across) => plus(point, r(0, across, 0));
+    edge(st, { name: 'height', from: beside(origin, -0.65), to: beside(reached, -0.65) });
+    for (const [name, end] of [['height-start', origin], ['height-end', reached]]) edge(st, { name, from: beside(end, -0.77), to: beside(end, -0.53) });
+    words(st, { name: 'height', at: beside(reached, -0.77), text: 'height', dx: -8, dy: -4, anchor: 'end' });
+    return finish(st, {
+      title: 'The same box with its floor shaded, the vector product of b and c at right angles to the floor, and the height of the box',
+      desc: 'The box on a, b and c, with three of its edges drawn as dashed arrows from the origin O. The face on b and c, at the back of the picture, is shaded: it is the floor. A dotted arrow b cross c starts at O and comes straight out from the floor, along the x-axis, with a square mark for the right angle. The angle between this arrow and a is marked phi. A thin dashed line goes from the tip of a to the arrow b cross c and meets it at a right angle. The length from O to that place, measured beside the arrow, is labelled height. The picture is not to scale along the x-axis, so the right angles do not look like right angles.',
     });
   },
 

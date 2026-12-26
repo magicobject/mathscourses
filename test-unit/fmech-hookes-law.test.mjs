@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/hookes-law.mjs';
+import { FIGURES, TWO_STRINGS } from '../src/book/fmech/figures/hookes-law.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/hookes-law.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/hookes-law.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -227,6 +227,15 @@ test('every figure the page uses exists, and every figure is used on the page', 
   const used = [...page.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]).sort();
   assert.deepEqual(used, Object.keys(FIGURES).sort());
   assert.equal(new Set(used).size, used.length, 'no figure is used twice');
+});
+
+test('the two-strings picture is to scale, from the worked example: equal tensions, and lengths that add up to the distance', () => {
+  const { natural, extensions, between } = TWO_STRINGS;
+  const tensions = [16, 36].map((modulus, index) => (modulus * extensions[index]) / natural[index]);
+  assert.ok(Math.abs(tensions[0] - 7.2) < 1e-9 && Math.abs(tensions[1] - 7.2) < 1e-9);
+  const stops = attrs(FIGURES['hookes-law-two-lengths'](), 'data-stops')[0].split(',').map(Number);
+  const lengths = stops.slice(1).map((stop, index) => ((stop - stops[index]) * between) / (stops[4] - stops[0]));
+  [natural[0], extensions[0], extensions[1], natural[1]].forEach((expected, index) => assert.ok(Math.abs(lengths[index] - expected) < 0.001, `length ${index}: ${lengths[index]}`));
 });
 
 test('the natural-length figure draws the string at its natural length and with a particle, with the extension marked', () => {
