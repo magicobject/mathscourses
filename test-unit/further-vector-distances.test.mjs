@@ -1037,6 +1037,7 @@ test('the two parallel planes are drawn from their equations, with the distance 
   }
   const { from: A, to: B } = shortestOf(svg);
   assert.ok(isOnPlane(planes.first, A) && isOnPlane(planes.second, B) && isMultiple(minus(B, A), [2, -1, 2]), 'from one plane to the other along the normal');
+  assert.deepEqual(A, [1, 3, 2]);
   equalNumber(distanceBetweenPoints(A, B), 2); // the answer of the worked example
   const normalArrow = arrowsOf(svg).find((found) => found.name === 'n');
   assert.ok(sameVector(normalArrow.from, B) && isMultiple(normalArrow.vec, [2, -1, 2]));

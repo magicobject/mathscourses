@@ -1045,10 +1045,20 @@ test('the two other cases of lesson 3: the same line beside one plane and in the
   patchOn(apart, 'plane', apartPlane);
   assert.ok(liesAlong(arrowsOf(apart).find((arrow) => arrow.name === 'l'), line));
   assert.equal(meeting(line, apartPlane).kind, 'parallel');
-  const gap = /data-name="gap" data-from="([^"]*)" data-vec="([^"]*)"/.exec(apart).slice(1).map((found) => found.split(',').map(Number));
-  assert.deepEqual(gap[0], [1, 0, 1]);
-  assert.ok(isOnPlane(apartPlane, plus(...gap)) && isMultiple(gap[1], apartPlane.normal), 'the gap runs along the normal to the plane');
-  assert.deepEqual(marksOf(apart), ['A', 'F']);
+  const guides = Object.fromEntries([...apart.matchAll(/<line class="guide" data-name="([^"]*)" data-from="([^"]*)" data-vec="([^"]*)"/g)]
+    .map((found) => [found[1], { from: found[2].split(',').map(Number), vec: found[3].split(',').map(Number) }]));
+  const { above } = guides;
+  assert.ok(isOnPlane(apartPlane, above.from) && isOnPlane(apartPlane, plus(above.from, above.vec)) && isMultiple(above.vec, line.direction), 'the dashed line is in the plane and parallel to l');
+  for (const name of ['upright-1', 'upright-2']) {
+    const seen = edgesOf(apart).find((found) => found.name === name);
+    const hidden = guides[`${name}-hidden`];
+    const top = plus(hidden.from, hidden.vec);
+    assert.ok(isOnLine(line, seen.from) && sameVector(seen.to, hidden.from), `${name} starts on l, and its hidden part goes on from the part that is seen`);
+    assert.ok(isOnPlane(apartPlane, top) && isMultiple(minus(top, above.from), line.direction), `${name} ends on the dashed line`);
+    assert.ok(sameVector(minus(top, seen.from), [0, 0, 4 / 3]), `${name} is upright, and both have the same height`);
+    assert.ok(seen.to[2] > seen.from[2] && hidden.vec[2] > 0, `${name}: a part is seen and a part is hidden`);
+  }
+  assert.deepEqual(marksOf(apart), ['A', 'B']);
   const withinPlane = planeOf([2, -1, 3], 5);
   const within = FIGURES['vector-planes-within']();
   patchOn(within, 'plane', withinPlane);

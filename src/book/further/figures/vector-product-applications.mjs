@@ -133,11 +133,11 @@ export const FIGURES = {
     const st = scene('vector-product-applications-angles', { axes: { x: 3, y: 2, z: 3 }, maxUnit: 120, maxH: 600 });
     arrow(st, { name: 'line', from: origin, vec: unit.map((entry) => entry * 3.2) });
     // each arc turns from a positive axis towards the line, in the plane of the two
-    [['alpha', '\u03b1', r(1, 0, 0), 1.5], ['beta', '\u03b2', r(0, 1, 0), 0.9], ['gamma', '\u03b3', r(0, 0, 1), 1.5]].forEach(([name, letter, axis, radius]) => {
+    [['alpha', '\u03b1', r(1, 0, 0), 1.2, 0], ['beta', '\u03b2', r(0, 1, 0), 0.75, 0], ['gamma', '\u03b3', r(0, 0, 1), 1.75, 2.2]].forEach(([name, letter, axis, radius, textRadius]) => {
       const cosine = dotProduct(unit, axis);
       const sine = Math.sqrt(1 - cosine * cosine);
       const towards = unit.map((entry, index) => (entry - cosine * axis[index]) / sine);
-      turn(st, { name, centre: origin, u: axis, v: towards, radius, from: 0, to: Math.acos(cosine), text: letter });
+      turn(st, { name, centre: origin, u: axis, v: towards, radius, from: 0, to: Math.acos(cosine), text: letter, textRadius });
     });
     return finish(st, {
       title: 'An arrow from the origin, and the angles alpha, beta and gamma it makes with the positive x, y and z axes',

@@ -21,7 +21,7 @@ export const SHAPES = {
   // lesson 2: the plane 2x + y + 2z = 5 and the point P; F is the foot of the perpendicular
   pointPlane: { plane: { normal: r(2, 1, 2), k: 5, point: r(1, 1, 1), inPlane: [r(1, 0, -1), r(0, 2, -1)], reach: [1.3, 0.6] }, P: r(3, 2, 3), foot: r(1, 1, 1) },
   // lesson 3: the two parallel planes of the worked example, both written with the normal (2, -1, 2), and a point A on the first
-  parallelPlanes: { normal: r(2, -1, 2), first: 3, second: 9, A: r(1, 1, 1), inPlane: [r(1, 2, 0), r(1, 0, -1)], sheets: { first: { reach: [0.95, 0.8], shift: 0.3 }, second: { reach: [0.75, 0.8], shift: -0.15 } } },
+  parallelPlanes: { normal: r(2, -1, 2), first: 3, second: 9, A: r(1, 3, 2), inPlane: [r(1, 2, 0), r(1, 0, -1)], sheets: { first: { reach: [0.62, 0.42], shift: [0.47, 0.2] }, second: { reach: [0.75, 0.6], shift: [-0.6, 0] } } },
   // lesson 3 (a question): the plane 2x + y + 2z = 19 and a line r = (1, 1, 2) + t (1, 0, -1) that lies alongside it
   alongside: { plane: { normal: r(2, 1, 2), k: 19, point: r(4, 1, 5), inPlane: [r(1, 0, -1), r(0, 2, -1)], reach: [1.2, 0.7] }, line: { point: r(1, 1, 2), direction: r(1, 0, -1) }, P: r(1, 1, 2) },
   // lesson 4: two skew lines; A is on l1 at s = 1 and B is on l2 at t = 1
@@ -62,7 +62,7 @@ export const FIGURES = {
     const { line, P, foot } = SHAPES.pointLine;
     const A = line.point;
     const fourth = along(P, line.direction, 1);
-    const st = scene('vector-distances-parallelogram', { axes: { x: 1, y: 2, z: 4 }, maxUnit: 100, maxH: 640 });
+    const st = scene('vector-distances-parallelogram', { axes: { x: 1, y: 2, z: 5 }, maxUnit: 100, maxH: 700 });
     const corners = [A, along(A, line.direction, 1), fourth, P];
     shadeFace(st, { name: 'parallelogram', corners });
     edge(st, { name: 'far-1', from: corners[1], to: fourth });
@@ -71,9 +71,9 @@ export const FIGURES = {
     arrow(st, { name: 'd', from: A, vec: line.direction, text: 'd' });
     arrow(st, { name: 'AP', from: A, vec: between(A, P), text: 'AP', cls: 'curve-c' });
     guide(st, { name: 'height', from: P, vec: between(P, foot) });
-    words(st, { name: 'height', at: along(P, between(P, foot), 0.36), text: 'height', dy: -20 });
+    words(st, { name: 'height', at: along(P, between(P, foot), 0.385), text: 'height', dy: -17 });
     const unit = (vec) => { const size = Math.hypot(...vec); return vec.map((entry) => entry / size); };
-    squareCorner(st, { name: 'F', corner: foot, u: unit(between(foot, A)), v: unit(between(foot, P)), size: 0.4 });
+    squareCorner(st, { name: 'F', corner: foot, u: unit(between(foot, A)), v: unit(between(foot, P)), size: 0.75 });
     mark(st, { name: 'A', at: A });
     words(st, { name: 'A', at: A, text: 'A', dx: -38, dy: 8 });
     for (const [name, at] of [['P', P], ['F', foot]]) mark(st, { name, at, text: name });
@@ -101,23 +101,24 @@ export const FIGURES = {
   'vector-distances-parallel-planes': () => {
     const { normal, first, second, A, inPlane, sheets } = SHAPES.parallelPlanes;
     const B = footOnPlane(A, { normal, k: second });
-    const st = scene('vector-distances-parallel-planes', { axes: { x: 2, y: 3, z: 3 }, maxUnit: 120, maxH: 600 });
-    // The second plane is nearer to the reader, so it is drawn last. The sheets are moved apart, so that both can be seen.
+    const st = scene('vector-distances-parallel-planes', { axes: { x: 1, y: 2, z: 3 }, maxUnit: 120, maxH: 600 });
+    // The second plane is nearer to the reader, so it is drawn last. The sheets are moved apart, so that most of AB crosses the space between them.
     for (const [name, k, point] of [['first', first, A], ['second', second, B]]) {
-      const sheet = { normal, k, point: along(point, inPlane[0], sheets[name].shift), inPlane, reach: sheets[name].reach };
+      const sheet = { normal, k, point: along(along(point, inPlane[0], sheets[name].shift[0]), inPlane[1], sheets[name].shift[1]), inPlane, reach: sheets[name].reach };
       shadeFace(st, { name, corners: patchCorners(sheet) });
       patch(st, name, sheet);
     }
     guide(st, { name: 'shortest', from: A, vec: between(A, B) });
-    words(st, { name: 'shortest', at: A, text: 'distance', dx: 76, dy: -19 });
-    arrow(st, { name: 'n', from: B, vec: normal.map((entry) => entry * 0.5), text: 'n', cls: 'curve-c' });
+    words(st, { name: 'shortest', at: along(A, between(A, B), 0.5), text: 'distance', dx: 18, dy: -14, anchor: 'start' });
+    arrow(st, { name: 'n', from: B, vec: normal.map((entry) => entry * 0.5), cls: 'curve-c' });
+    words(st, { name: 'n', at: along(B, normal, 0.25), text: 'n', dx: 20, dy: -20 });
     mark(st, { name: 'A', at: A });
     words(st, { name: 'A', at: A, text: 'A', dx: 25, dy: 21 });
     mark(st, { name: 'B', at: B });
-    words(st, { name: 'B', at: B, text: 'B', dx: 10, dy: -22 });
+    words(st, { name: 'B', at: B, text: 'B', dx: -20, dy: 42 });
     return finish(st, {
       title: 'Two parallel planes, and the distance between them measured along the normal they share',
-      desc: 'Three axes meet at the origin O, (0, 0, 0). Two flat shaded four-sided sheets that never meet are parts of the planes 2x - y + 2z = 3 and 2x - y + 2z = 9. The point A at (1, 1, 1) is on the first plane. A dashed segment, labelled distance, goes from A along the direction (2, -1, 2) to the point B of the second plane. From B an arrow n goes on in the same direction: it is along the normal that both planes share. The picture is not to scale along the x-axis, so the segment does not look perpendicular to the sheets.',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). Two flat shaded four-sided sheets that never meet are parts of the planes 2x - y + 2z = 3 and 2x - y + 2z = 9. The point A at (1, 3, 2) is on the first plane, near the left edge of its sheet. A dashed segment A B, labelled distance, crosses the space between the sheets. It goes along the direction (2, -1, 2) to the point B of the second plane. From B an arrow n goes on in the same direction: it is along the normal that both planes share. The picture is not to scale along the x-axis, so the segment does not look perpendicular to the sheets.',
     });
   },
 

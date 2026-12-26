@@ -929,6 +929,8 @@ test('the direction picture: each arc runs from its positive axis to the arrow, 
     start.forEach((entry, index) => assert.ok(Math.abs(entry - (index === axis ? radius : 0)) < 1e-5, `${name} starts on its positive axis`));
     end.forEach((entry, index) => assert.ok(Math.abs(entry / radius - cosines[index]) < 1e-5, `${name} ends on the arrow`));
   });
+  const radii = [...svg.matchAll(/data-turn="[a-z]+" data-start="([^"]*)"/g)].map((found) => Math.hypot(...found[1].split(',').map(Number))).sort((one, other) => one - other);
+  assert.ok(radii[1] - radii[0] > 0.3 && radii[2] - radii[1] > 0.3, 'no two arcs meet the arrow at the same place');
   for (const letter of ['\u03b1', '\u03b2', '\u03b3']) assert.ok(svg.includes(`>${letter}<`));
   assert.doesNotMatch([...svg.matchAll(/<(?:title|desc|text)[^>]*>([^<]*)</g)].map((found) => found[1]).join(' '), /73\.4|149|64\.6/, 'the sizes are the worked example below');
 });

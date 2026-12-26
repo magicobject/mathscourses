@@ -9,7 +9,7 @@
 //
 // A drawing of space is not to scale along the x-axis and right angles do not look like right angles, so a normal vector does not
 // look perpendicular to its plane. The figures that ask a question say that the picture cannot decide it.
-import { scene, arrow, guide, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
+import { scene, arrow, guide, edge, mark, finish, r, project } from '../../alevel/figures/vectors-3d.mjs';
 import { plane as flatPlane } from '../../alevel/figure-lib.mjs';
 import { shadeFace, faintLines, words } from '../space-lib.mjs';
 
@@ -23,7 +23,7 @@ export const PLANES = {
   },
   // lesson 3: the two worked examples with d . n = 0, the same line and two planes with the same normal. The line lies in the second.
   apart: {
-    plane: { normal: r(2, -1, 3), k: 9, inPlane: [r(1, 2, 0), r(3, 0, -2)], reach: [1.1, 0.38], shift: -0.32 },
+    plane: { normal: r(2, -1, 3), k: 9, inPlane: [r(1, 2, 0), r(3, 0, -2)], reach: [1.2, 0.34], shift: [0.3, -0.21] },
     line: { point: r(1, 0, 1), direction: r(1, 2, 0) },
   },
   within: {
@@ -61,6 +61,9 @@ export function shadowTriangle({ plane, line }) {
   const foot = along(onLine, plane.normal, -dot(line.direction, plane.normal) / dot(plane.normal, plane.normal));
   return { meetsAt, onLine, foot };
 }
+
+/** The point of the plane n . r = k straight above (or below) a point: the same x and y. */
+export const straightAbove = ([x, y], { normal, k }) => [x, y, (k - normal[0] * x - normal[1] * y) / normal[2]];
 
 /** The foot of the perpendicular from a point to the plane n . r = k. */
 export const footOnPlane = (point, { normal, k }) => along(point, normal, (k - dot(point, normal)) / dot(normal, normal));
@@ -138,20 +141,31 @@ export const FIGURES = {
   // ---- lesson 3: the two other cases, a line that misses the plane and a line that lies in it ----
   'vector-planes-apart': () => {
     const { plane, line } = PLANES.apart;
-    const foot = footOnPlane(line.point, plane);
-    const st = scene('vector-planes-apart', { axes: { x: 2, y: 3, z: 3 }, maxUnit: 120, maxH: 560 });
+    const above = straightAbove(line.point, plane);
+    const st = scene('vector-planes-apart', { axes: { x: 2, y: 3, z: 4 }, maxUnit: 120, maxH: 560 });
     // the patch is moved up along its second direction, so that the line shows below it and not across it
-    const sheet = { ...plane, point: along(foot, plane.inPlane[1], plane.shift) };
+    const sheet = { ...plane, point: along(along(above, plane.inPlane[0], plane.shift[0]), plane.inPlane[1], plane.shift[1]) };
     shadeFace(st, { name: 'plane', corners: patchCorners(sheet) });
     patch(st, 'plane', sheet);
-    lineArrow(st, { name: 'l', line, from: -1.5, to: 2.2 });
+    lineArrow(st, { name: 'l', line, from: -1.4, to: 2.2 });
     words(st, { name: 'l', at: along(line.point, line.direction, -1.1), text: 'l', dy: 44 });
-    guide(st, { name: 'gap', from: line.point, vec: minus(foot, line.point) });
+    // the line of the plane straight above l
+    guide(st, { name: 'above', from: along(above, plane.inPlane[0], plane.shift[0] - plane.reach[0]), vec: plane.inPlane[0].map((entry) => entry * 2 * plane.reach[0]) });
+    // Each upright goes from l to that line. The plane hides the part above its lower edge, so that part is dashed.
+    const lowerEdge = patchCorners(sheet)[2];
+    const [[pointX, pointY], [edgeX, edgeY], [acrossX, acrossY]] = [line.point, lowerEdge, plane.inPlane[0]].map(project);
+    const seenHeight = edgeY + ((pointX - edgeX) * acrossY) / acrossX - pointY;
+    for (const [name, t] of [['upright-1', 0], ['upright-2', 1]]) {
+      const foot = along(line.point, line.direction, t);
+      const seenTo = along(foot, [0, 0, 1], seenHeight);
+      edge(st, { name, from: foot, to: seenTo });
+      guide(st, { name: `${name}-hidden`, from: seenTo, vec: minus(straightAbove(foot, plane), seenTo) });
+    }
     mark(st, { name: 'A', at: line.point, text: 'A' });
-    mark(st, { name: 'F', at: foot, text: 'F' });
+    mark(st, { name: 'B', at: above, text: 'B' });
     return finish(st, {
-      title: 'A line l and a plane that never meet, with a gap between them',
-      desc: 'Three axes meet at the origin O, (0, 0, 0). A flat shaded four-sided patch of the plane 2x - y + 3z = 9 is drawn. A straight line l, r = (1, 0, 1) + t times (1, 2, 0), runs beside it, in the same direction as two of its edges, and does not touch it. A dashed segment goes from the point A of the line, at (1, 0, 1), along the normal to the point F of the plane. It shows the gap, which is the same all the way along the line.',
+      title: 'A line l below a plane, always the same height below it, so that they never meet',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A flat shaded four-sided patch of the plane 2x - y + 3z = 9 is drawn. A straight line l, r = (1, 0, 1) + t times (1, 2, 0), runs below it. A dashed line on the patch, parallel to l, is straight above l. Two upright lines of the same height join l to the dashed line, like the rungs of a ladder. The first goes from the point A of l, at (1, 0, 1), up to the point B of the plane. The upper part of each upright is dashed, because it is behind the patch.',
     });
   },
   'vector-planes-within': () => {
@@ -204,48 +218,50 @@ export const FIGURES = {
   'vector-planes-edge-on': () => {
     const [n1, n2] = [PLANES.twoPlanes.first.normal, PLANES.twoPlanes.second.normal];
     const theta = Math.acos(dot(n1, n2) / Math.sqrt(dot(n1, n1) * dot(n2, n2)));
-    const [width, xs, ys] = [520, [-3.6, 4.4], [-2.2, 4]];
+    const [width, xs, ys] = [520, [-3.6, 4.4], [-1.9, 4.9]];
     const margin = { left: 20, right: 20, top: 20, bottom: 20 };
     const unit = (width - margin.left - margin.right) / (xs[1] - xs[0]);
     const graph = flatPlane({ xmin: xs[0], xmax: xs[1], ymin: ys[0], ymax: ys[1], width, height: Math.round((ys[1] - ys[0]) * unit + margin.top + margin.bottom), ...margin, grid: false, ticks: false, axes: false });
     const at = (length, angle) => [length * Math.cos(angle), length * Math.sin(angle)];
-    const arc = (radius, from, to) => graph.parametric((t) => radius * Math.cos(t), (t) => radius * Math.sin(t), from, to, { cls: 'line' });
-    // each plane is a line through C, tilted by half of theta up or down, and its normal is a quarter turn on from it
-    [['first', theta / 2, 'n_1', 'plane 1', 'curve-c'], ['second', -theta / 2, 'n_2', 'plane 2', 'curve-b']].forEach(([name, tilt, normalName, planeName, cls]) => {
-      const [backX, backY] = at(-3.3, tilt);
-      const [frontX, frontY] = at(3.3, tilt);
+    // Each plane is a line through C, tilted by half of theta up or down, and its normal is a quarter turn on from it. The normals start
+    // at points of the planes on the two sides of C, not at C itself, so that each square corner is clear of the other plane.
+    const [startsAt, normalLength, squareSize] = [0.95, 4.4, 0.3];
+    [['first', theta / 2, 'n_1', 'plane 1', 'curve-c', 1], ['second', -theta / 2, 'n_2', 'plane 2', 'curve-b', -1]].forEach(([name, tilt, normalName, planeName, cls, side]) => {
       graph.raw(`<g data-plane="${name}" data-angle="${tilt.toFixed(6)}">`);
-      graph.line(backX, backY, frontX, frontY, { cls: 'curve' });
+      graph.line(...at(-3.3, tilt), ...at(3.3, tilt), { cls: 'curve' });
       graph.raw('</g>');
       const up = tilt + Math.PI / 2;
-      const [tipX, tipY] = at(3, up);
-      const [baseX, baseY] = at(2.68, up);
+      const start = at(side * startsAt, tilt);
+      const from = (length, angle, [x, y] = start) => { const [dx, dy] = at(length, angle); return [x + dx, y + dy]; };
+      const [tipX, tipY] = from(normalLength, up);
+      const [baseX, baseY] = from(normalLength - 0.32, up);
       const [px, py] = [graph.X(tipX) - graph.X(baseX), graph.Y(tipY) - graph.Y(baseY)].map((entry) => (entry * 8) / (0.32 * unit));
       const pair = (x, y) => `${x.toFixed(2)},${y.toFixed(2)}`;
       graph.raw(`<g data-normal="${name}" data-angle="${up.toFixed(6)}">`);
-      graph.line(0, 0, baseX, baseY, { cls });
+      graph.line(...start, baseX, baseY, { cls });
       graph.raw(`<polygon points="${pair(graph.X(tipX), graph.Y(tipY))} ${pair(graph.X(baseX) - py, graph.Y(baseY) + px)} ${pair(graph.X(baseX) + py, graph.Y(baseY) - px)}" style="fill:${cls === 'curve-c' ? 'var(--c-oops)' : 'var(--ink)'}"/></g>`);
-      // the square corner is on the outer side of each normal, clear of the angle between the two
-      const outer = tilt > 0 ? tilt + Math.PI : tilt;
-      const [size, corner] = [0.5, [at(0.5, outer), at(0.5, up)]];
-      const far = [corner[0][0] + corner[1][0], corner[0][1] + corner[1][1]];
-      graph.raw(`<g data-square="${name}" data-size="${size}">`);
-      graph.line(...corner[0], ...far, { cls: 'line' });
-      graph.line(...far, ...corner[1], { cls: 'line' });
+      const outwards = from(side * squareSize, tilt);
+      const corner = from(squareSize, up, outwards);
+      graph.raw(`<g data-square="${name}">`);
+      graph.line(...outwards, ...corner, { cls: 'line' });
+      graph.line(...corner, ...from(squareSize, up), { cls: 'line' });
       graph.raw('</g>');
-      graph.text(...at(3.45, up), normalName, { dy: 8 });
+      graph.text(...from(normalLength + 0.45, up), normalName, { dy: 8 });
       graph.text(...at(2.6, tilt), planeName, { anchor: 'middle', dy: tilt > 0 ? -34 : 50 });
     });
-    arc(1.5, -theta / 2, theta / 2);
-    arc(1.5, Math.PI / 2 - theta / 2, Math.PI / 2 + theta / 2);
-    graph.text(1.85, 0, '\u03b8', { dy: 8 });
-    graph.text(0, 1.85, '\u03b8', { dy: 8 });
+    // the two normals cross straight above C
+    const crossing = startsAt / Math.sin(theta / 2);
+    const arc = (radius, centreY, from, to) => graph.parametric((t) => radius * Math.cos(t), (t) => centreY + radius * Math.sin(t), from, to, { cls: 'line' });
+    arc(1.6, 0, -theta / 2, theta / 2);
+    arc(0.85, crossing, Math.PI / 2 - theta / 2, Math.PI / 2 + theta / 2);
+    graph.text(1.95, 0, '\u03b8', { dy: 8 });
+    graph.text(0, crossing + 1.25, '\u03b8', { dy: 8 });
     graph.point(0, 0);
     graph.text(0, -0.75, 'C', { dy: 8 });
     return graph.svg({
       id: 'vector-planes-edge-on',
       title: 'The same two planes seen edge-on, so that each is a straight line through C, with the angle theta between them and between their normals',
-      desc: 'Two straight lines, labelled plane 1 and plane 2, cross at the point C. They are the two planes, seen along the line where they meet. An arrow n 1 starts at C at right angles to plane 1, and an arrow n 2 starts at C at right angles to plane 2, each with a square mark. The angle between the two lines, to the right of C, is marked theta. The angle between the two arrows, above C, is also marked theta, and it is the same size.',
+      desc: 'Two straight lines, labelled plane 1 and plane 2, cross at the point C. They are the two planes, seen along the line where they meet. An arrow n 1 starts at a point of plane 1, to the right of C, and is at a right angle to it. An arrow n 2 starts at a point of plane 2, to the left of C, and is at a right angle to it. Each right angle has a square mark. The two arrows cross above C. The angle between the two lines, to the right of C, is marked theta. The angle between the two arrows, above the place where they cross, is also marked theta, and it is the same size.',
     });
   },
 
