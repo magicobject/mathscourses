@@ -174,7 +174,7 @@ test.describe('the maths and figures are drawn and the page is navigable', () =>
       title: node.querySelector('title')?.textContent ?? '',
       description: node.querySelector('desc')?.textContent ?? '',
     })));
-    expect(figures.length).toBe(3);
+    expect(figures.length).toBe(5);
     for (const figure of figures) {
       expect(figure.title.length).toBeGreaterThan(0);
       expect(figure.description.length).toBeGreaterThan(0);

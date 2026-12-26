@@ -34,9 +34,25 @@
 
     <h2>3. Why it works</h2>
     <p>Think of the edges as lines drawn on a balloon. Build the drawing from a single dot: that is 1 corner, 0 edges and 1 face (the whole balloon), and 1 &minus; 0 + 1 = 2. Each new line either goes to a new dot, or joins two dots already there and cuts a face in two. Why does the total stay 2?</p>
+    <figure class="figure" style="margin:16px 0;">
+      <svg viewBox="0 0 320 175" width="384" height="210" role="img" aria-labelledby="fa-title fa-desc" style="max-width:100%;height:auto;">
+        <title id="fa-title">The start: one dot on the balloon</title>
+        <desc id="fa-desc">A single dot. It has 1 corner, 0 edges and 1 face, and 1 minus 0 plus 1 is 2.</desc>
+        <circle cx="160" cy="55" r="7" fill="#1d1b2e"/><text x="160" y="118" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1b2e">corners 1, edges 0</text><text x="160" y="137" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1b2e">faces 1</text><text x="160" y="158" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1d1b2e">1 &#8722; 0 + 1 = 2</text>
+      </svg>
+      <figcaption>Start: one dot, and one face all round it.</figcaption>
+    </figure>
     <details class="card">
       <summary>Check my answer</summary>
       <p>A line to a new dot adds 1 corner and 1 edge. A line joining old dots adds 1 edge and 1 face. Corners and faces are added, edges are taken away, so each time the change is 0.</p>
+      <figure class="figure" style="margin:16px 0;">
+        <svg viewBox="50 0 200 562" width="220" height="618" role="img" aria-labelledby="fb-title fb-desc" style="max-width:100%;height:auto;">
+          <title id="fb-title">Three new lines, one at a time</title>
+          <desc id="fb-desc">Three pictures. A line to a new dot gives 2 corners, 1 edge, 1 face. Another line to a new dot gives 3 corners, 2 edges, 1 face. A line joining two old dots closes a loop, giving 3 corners, 3 edges and 2 faces, the inside and the outside. Each time corners minus edges plus faces is 2.</desc>
+          <g transform="translate(75 0)"><line x1="30" y1="70" x2="110" y2="30" stroke="#1d1b2e" stroke-width="5" stroke-dasharray="10 5"/><circle cx="30" cy="70" r="7" fill="#1d1b2e"/><circle cx="110" cy="30" r="7" fill="#1d1b2e"/><text x="75" y="135" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1b2e">corners 2, edges 1</text><text x="75" y="154" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1b2e">faces 1</text><text x="75" y="175" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1d1b2e">2 &#8722; 1 + 1 = 2</text></g><g transform="translate(75 190)"><line x1="30" y1="70" x2="110" y2="30" stroke="#1d1b2e" stroke-width="2.5"/><line x1="30" y1="70" x2="115" y2="100" stroke="#1d1b2e" stroke-width="5" stroke-dasharray="10 5"/><circle cx="30" cy="70" r="7" fill="#1d1b2e"/><circle cx="110" cy="30" r="7" fill="#1d1b2e"/><circle cx="115" cy="100" r="7" fill="#1d1b2e"/><text x="75" y="135" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1b2e">corners 3, edges 2</text><text x="75" y="154" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1b2e">faces 1</text><text x="75" y="175" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1d1b2e">3 &#8722; 2 + 1 = 2</text></g><g transform="translate(75 380)"><path d="M30,70 L110,30 L115,100 Z" fill="#fff3c4" stroke="none"/><line x1="30" y1="70" x2="110" y2="30" stroke="#1d1b2e" stroke-width="2.5"/><line x1="30" y1="70" x2="115" y2="100" stroke="#1d1b2e" stroke-width="2.5"/><line x1="110" y1="30" x2="115" y2="100" stroke="#1d1b2e" stroke-width="5" stroke-dasharray="10 5"/><circle cx="30" cy="70" r="7" fill="#1d1b2e"/><circle cx="110" cy="30" r="7" fill="#1d1b2e"/><circle cx="115" cy="100" r="7" fill="#1d1b2e"/><text x="75" y="135" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1b2e">corners 3, edges 3</text><text x="75" y="154" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#1d1b2e">faces 2</text><text x="75" y="175" font-family="sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#1d1b2e">3 &#8722; 3 + 2 = 2</text></g>
+        </svg>
+        <figcaption>The new line in each picture is thick and dashed. The last one closes a loop and makes a new face (shaded).</figcaption>
+      </figure>
     </details>
     <p>Now suppose a ball has P pentagons and H hexagons, three at each corner. It has P + H faces, (5P + 6H) &divide; 2 edges and (5P + 6H) &divide; 3 corners. Put these into corners &minus; edges + faces = 2. What happens to H?</p>
     <details class="card">

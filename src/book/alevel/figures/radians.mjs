@@ -51,7 +51,7 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height, equal = false, y
 function keyRow(p, id, row, cls, text) {
   const y = 40 + ROW * row;
   if (cls === 'shade') p.raw(`<rect class="shade" x="${LEFT}" y="${y - 24}" width="56" height="24"/>`);
-  else p.raw(`<line class="${cls}" x1="${LEFT}" y1="${y - 8}" x2="${LEFT + 56}" y2="${y - 8}"/>`);
+  else if (cls) p.raw(`<line class="${cls}" x1="${LEFT}" y1="${y - 8}" x2="${LEFT + 56}" y2="${y - 8}"/>`);
   p.note(LEFT + 72, y, text, { cls: 'alt' });
   PENDING[id].taken.push({ x0: LEFT + 72, x1: LEFT + 72 + text.length * CHAR, y0: y - 26, y1: y + 8 });
 }
@@ -88,12 +88,12 @@ function mark(p, id, { name, x, y, text }) {
 
 /**
  * The angle at O: a small arc round O, and the angle's own label inside the wedge, on the bisector of the two radii.
- * The arc has radius r / 5 and the label's target is 0.6 r along the bisector; the test checks both against the page.
+ * The arc has radius r / 5 and the label's target is `at` times r (usually 0.6 r) along the bisector; the test checks both against the page.
  */
-function angleMark(p, id, { r, theta, text }) {
+function angleMark(p, id, { r, theta, text, at = 0.6 }) {
   draw(p, id, [arcOf('angle', r / 5, 0, theta, 'curve-b')]);
-  const x = 0.6 * r * Math.cos(theta / 2);
-  const y = 0.6 * r * Math.sin(theta / 2);
+  const x = at * r * Math.cos(theta / 2);
+  const y = at * r * Math.sin(theta / 2);
   ITEMS[id].push({ name: 'ang', kind: 'tag', x, y, text });
   PENDING[id].tags.push({ name: 'ang', x, y, text });
 }
@@ -248,6 +248,39 @@ function sectorOutline(p, id, { r, theta, angleText, radiusText, shade = false }
 
 const sinF = Math.sin;
 const cosF = Math.cos;
+const HALF = String.fromCharCode(0xbd);
+const NESTED_ANGLE = 0.85; // radians
+
+/**
+ * One picture of the three nested areas in the small-angle proof. All three draw the same unit circle, angle (0.85 radians, big
+ * enough to tell the shapes apart) and scale, and the same outline: only the shading and the measured side differ.
+ */
+function nested(id, { shaded, area, pts, height = '', tanSide = '' }) {
+  const p = sketch(id, { xmin: -0.1, xmax: 1.2, ymin: -0.08, ymax: 1.22, rows: 2, equal: true });
+  keyRow(p, id, 0, 'shade', `Shaded: ${shaded}`);
+  keyRow(p, id, 1, '', `Area = ${area}`);
+  const [bx, by] = R(1, NESTED_ANGLE);
+  const ty = tanF(NESTED_ANGLE);
+  region(p, id, { name: 'area', pts });
+  draw(p, id, [arcOf('arc', 1, 0, NESTED_ANGLE)]);
+  seg(p, id, { name: 'oa', x1: 0, y1: 0, x2: 1, y2: 0, text: '1' });
+  seg(p, id, { name: 'ab', x1: 1, y1: 0, x2: bx, y2: by });
+  seg(p, id, { name: 'at', x1: 1, y1: 0, x2: 1, y2: ty, text: tanSide });
+  seg(p, id, { name: 'ot', x1: 0, y1: 0, x2: 1, y2: ty });
+  if (height) seg(p, id, { name: 'height', x1: bx, y1: 0, x2: bx, y2: by, text: height });
+  angleMark(p, id, { r: 1, theta: NESTED_ANGLE, text: THETA, at: 0.3 });
+  mark(p, id, { name: 'o', x: 0, y: 0, text: 'O' });
+  mark(p, id, { name: 'a', x: 1, y: 0, text: 'A' });
+  mark(p, id, { name: 'b', x: bx, y: by, text: 'B' });
+  mark(p, id, { name: 't', x: 1, y: ty, text: 'T' });
+  return p;
+}
+
+/** What all three nested pictures say in words about the outline they share. */
+const nestedOutline = () => {
+  const [bx, by] = R(1, NESTED_ANGLE);
+  return `Part of the unit circle, with centre O at the origin and radius 1, labelled 1. A is the marked point (1, 0) and B is the marked point (${t3(bx)}, ${t3(by)}) on the circle. The angle ${THETA} at O, between OA and OB, is drawn as ${NESTED_ANGLE} radians, with a small dashed arc. The arc AB and the straight line AB are drawn. The tangent at A goes straight up and meets the line OB, extended, at the marked point T (1, ${t3(tanF(NESTED_ANGLE))}).`;
+};
 
 export const FIGURES = {
   // ---- 1. one radian: the arc AB is as long as the radius ----
@@ -389,6 +422,38 @@ export const FIGURES = {
       id,
       title: 'The graphs of y = sin(x) and y = x from 0 to 1.8, which agree near 0 and separate as x grows',
       desc: `Two curves from x = 0 to x = 1.8. The solid curve is y = sin(x). The dashed straight line is y = x. Close to 0 they lie on top of each other. At x = 1 they are well apart: the marked point (1, 1) is on the line, and the marked point (1, ${t3(sinF(1))}) is on the sine curve, below it.`,
+    });
+  },
+
+  // ---- 9 to 11. the small-angle proof: triangle OAB, inside sector OAB, inside triangle OAT ----
+  'radians-nested-triangle': () => {
+    const id = 'radians-nested-triangle';
+    const [bx, by] = R(1, NESTED_ANGLE);
+    const p = nested(id, { shaded: 'triangle OAB', area: `${HALF} sin(${THETA})`, pts: [[0, 0], [1, 0], [bx, by]], height: `sin(${THETA})` });
+    return finish(p, {
+      id,
+      title: 'Triangle OAB shaded inside the unit circle. It is the smallest of the three areas',
+      desc: `${nestedOutline()} Triangle OAB, with straight sides, is shaded. A vertical line from B down to OA is its height, labelled sin(${THETA}). The area is ${HALF} sin(${THETA}).`,
+    });
+  },
+
+  'radians-nested-sector': () => {
+    const id = 'radians-nested-sector';
+    const p = nested(id, { shaded: 'sector OAB', area: `${HALF} ${THETA}`, pts: [[0, 0], ...arcPoints(1, 0, NESTED_ANGLE)] });
+    return finish(p, {
+      id,
+      title: 'Sector OAB shaded inside the unit circle. It is larger than triangle OAB',
+      desc: `${nestedOutline()} The sector OAB, bounded by OA, OB and the arc AB, is shaded. It holds all of triangle OAB and the thin piece between the straight line AB and the arc. The area is ${HALF} ${THETA}.`,
+    });
+  },
+
+  'radians-nested-tangent': () => {
+    const id = 'radians-nested-tangent';
+    const p = nested(id, { shaded: 'triangle OAT', area: `${HALF} tan(${THETA})`, pts: [[0, 0], [1, 0], [1, tanF(NESTED_ANGLE)]], tanSide: `tan(${THETA})` });
+    return finish(p, {
+      id,
+      title: 'Triangle OAT shaded. It is the largest of the three areas and holds the whole sector OAB',
+      desc: `${nestedOutline()} Triangle OAT is shaded. It holds all of the sector OAB and the piece between the arc and the line AT. Its upright side AT is labelled tan(${THETA}). The area is ${HALF} tan(${THETA}).`,
     });
   },
 

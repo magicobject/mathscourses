@@ -167,7 +167,7 @@
       <ol class="ladder"><li>Is the variable counted or measured?</li><li>Is it the number of successes in a fixed number of independent trials?</li></ol>
       <div class="solution"><p>The tosses are 11 trials, each a head (success) or not, with probability 0.5 every time, and one toss does not affect another. So the number of heads is {m:B(11, 0.5)}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="nature">
       <p class="qtext">Cucumbers grow in a greenhouse under the same conditions. Which model suits the length of a cucumber picked at random?</p>
       <ul class="options">
         <li data-correct>Normal: a length is measured, and lengths are likely to cluster around a typical value</li>
@@ -177,7 +177,7 @@
       <ol class="ladder"><li>Is a length counted or measured?</li><li>What shape would a histogram of many lengths be likely to have?</li></ol>
       <div class="solution"><p>A length is measured, so it is continuous. Lengths grown in the same conditions bunch around a typical value, with fewer very short or very long ones: one peak, roughly symmetrical. A normal model is the one to check against data.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">A learner driver takes the driving test until she passes. Which model suits the number of tests she takes?</p>
       <ul class="options">
         <li data-correct>None of the three: the number of tests is not fixed in advance, and the counts are not equally likely</li>
@@ -195,7 +195,7 @@
       </ul>
       <div class="solution"><p>The multiples are 6, 12, 18, 24, 30, 36, 42 and 48: 8 of them ({m:54} is too big). So the probability is {m:frac(8, 50)=0.16}.</p></div>
     </div>
-    <div class="q" data-answers="0.2618" data-mode="value">
+    <div class="q" data-answers="0.2618" data-mode="value" data-context="sport">
       <p class="qtext">A tennis player&rsquo;s first serve goes in with probability 0.62 each time, independently of her other serves. In one game she makes 9 first serves. Choose a model for the number that go in, and find the probability that exactly 6 go in, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>9 serves (trials), each in or not, with the same probability, independently: {m:X sim B(9, 0.62)}.</li><li>Exactly 6: the binomial probability function with {m:x=6}, {m:n=9}, {m:p=0.62}.</li></ol>
       <ul class="wrong">
@@ -204,7 +204,7 @@
       </ul>
       <div class="solution"><p>{m:X sim B(9, 0.62)}, and the binomial probability function with {m:x=6}, {m:n=9}, {m:p=0.62} gives 0.261806, which is 0.2618.</p></div>
     </div>
-    <div class="q" data-answers="0.0478;0.0475" data-mode="value">
+    <div class="q" data-answers="0.0478;0.0475" data-mode="value" data-context="nature">
       <p class="qtext">The heights of the maize plants in a large field, in centimetres, have one peak and are roughly symmetrical, with mean 182 and standard deviation 9. Choose a model for the height {m:H} of a maize plant picked at random, and find {m:P(H>197)}, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>A height is measured, with one peak and a roughly symmetrical shape: {m:H sim N(182, 9^2)}.</li><li>Lower value 197, upper value far above 182, {m:sigma=9}, {m:mu=182}.</li></ol>
       <ul class="wrong">
@@ -293,7 +293,7 @@
       <div class="solution"><p>8.9 is about two and a half times 3.542. If sweets of one colour are bagged in batches, some bags get many orange sweets and some very few: {m:p} differs from bag to bag, and the binomial model is not reasonable.</p></div>
     </div>
     <p>The next questions use <a href="data-set.html">the practice data set</a>. The column airfrost_days is the number of days of air frost in a month: days on which the lowest air temperature was below 0&nbsp;&deg;C.</p>
-    <div class="q" data-answers="16" data-mode="value">
+    <div class="q" data-answers="16" data-mode="value" data-context="weather">
       <p class="qtext">Open the practice data set. In how many of the 30 Marches at Tiree, 1991 to 2020, was airfrost_days equal to 0? Give a whole number. Type the number only.</p>
       <ol class="ladder"><li>Keep the rows where the station is Tiree and the month is 3.</li><li>Count the rows where airfrost_days is 0.</li></ol>
       <ul class="wrong">
@@ -301,7 +301,7 @@
       </ul>
       <div class="solution"><p>16 of the 30 Marches had no air frost; the other 14 had between 1 and 8 days.</p></div>
     </div>
-    <div class="q" data-answers="0.258" data-mode="value">
+    <div class="q" data-answers="0.258" data-mode="value" data-context="weather">
       <p class="qtext">The 30 values of airfrost_days for March at Tiree have mean 1.53 days and standard deviation 2.35 days (dividing by 30). A student models them by {m:N(1.53, 2.35^2)}. Find the probability this model gives to fewer than 0 days of air frost, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Fewer than 0 days is the area to the left of 0.</li><li>Lower value far below 1.53, upper value 0, {m:sigma=2.35}, {m:mu=1.53}.</li></ol>
       <ul class="wrong">
@@ -310,7 +310,7 @@
       </ul>
       <div class="solution"><p>{m:P(X<0)=0.257503}, which is 0.258. A table, with {m:z=frac(-1.53, 2.35)=-0.65}, gives {m:1-0.7422=0.2578}, also 0.258. The model gives about a quarter of Marches a negative number of frost days, which is impossible.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">Using your answers to the last two questions, is the student&rsquo;s normal model reasonable for airfrost_days at Tiree in March?</p>
       <ul class="options">
         <li data-correct>No: over half the Marches had no frost, so the median is 0, far below the mean, and the curve puts about a quarter of its area below 0</li>
@@ -320,7 +320,7 @@
       <ol class="ladder"><li>16 of the 30 values are 0. What is the median?</li><li>Compare the median with the mean, and think about the probability below 0.</li></ol>
       <div class="solution"><p>With 16 zeros, the 15th and 16th values in order are both 0, so the median is 0, well below the mean of 1.53. The counts pile up at 0 with a long tail to the right, and the model wastes about 0.258 of its probability on negative counts. A normal model is not reasonable.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">The table counts the last digit of rain_mm (the digit after the decimal point) for all 360 months at Tiree in the practice data set. Is a discrete uniform model on the ten digits reasonable for this last digit?</p>
       <div class="qtable-wide" tabindex="0" role="region" aria-label="Table of the last digits of rain_mm at Tiree">
       <table class="data">
@@ -337,7 +337,7 @@
       <ol class="ladder"><li>A uniform model expects about {m:frac(360, 10)=36} of each digit.</li><li>Look at the even digits and the odd digits separately.</li></ol>
       <div class="solution"><p>The even digits have counts from 47 to 63 and the odd digits from 12 to 17, far from 36 each, in a clear pattern. A uniform model is not reasonable for the last digit of rain_mm at Tiree, though it was for Oxford.</p></div>
     </div>
-    <div class="q" data-answers="18" data-mode="value">
+    <div class="q" data-answers="18" data-mode="value" data-context="weather">
       <p class="qtext">Open the practice data set. For the 360 months at Lerwick, count the values of rain_mm whose last digit (the digit after the decimal point) is 5. Give a whole number. Type the number only.</p>
       <ol class="ladder"><li>Keep the rows where the station is Lerwick.</li><li>Count the rain_mm values that end in .5, such as 120.5.</li></ol>
       <ul class="wrong">
@@ -356,7 +356,7 @@
       <ol class="ladder"><li>A uniform model expects a proportion of {m:frac(1, 6)}, about 0.167, for each score.</li><li>Compare the bars for 1 and for 6.</li></ol>
       <div class="solution"><p>The counts are 31, 44, 50, 53, 55 and 67: they rise steadily, and 67 is more than twice 31. The dice favours high scores, so a uniform model is not reasonable.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">A student counts the months in a year at Lerwick with rain_mm above 100, and models that count by {m:B(12, p)}. Over the 30 years of the practice data set, the number of years in which each month had rain_mm above 100 is: January 24, February 22, March 17, April 1, May 2, June 1, July 6, August 9, September 18, October 23, November 27, December 27. Which binomial condition fails?</p>
       <ul class="options">
         <li data-correct>The probability is not the same for every month: a wet month is far more likely in winter than in summer</li>
@@ -444,7 +444,7 @@
       <ol class="ladder"><li>Work out {m:np}.</li><li>Is it more than 5?</li></ol>
       <div class="solution"><p>{m:np=400*0.005=2}, which is not more than 5, so a normal approximation is poor. The binomial cumulative function gives the exact value.</p></div>
     </div>
-    <div class="q" data-answers="0.1108;0.1112" data-mode="value">
+    <div class="q" data-answers="0.1108;0.1112" data-mode="value" data-context="business computing">
       <p class="qtext">A website shows an advert to 140 visitors. Each visitor clicks on it with probability 0.12, independently of the others. Use a normal approximation to find the probability that more than 21 visitors click, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(140, 0.12)}, with {m:np=16.8} and {m:np(1-p)=14.784}.</li><li>More than 21 starts at 22, whose block starts at 21.5: find {m:P(Y>21.5)}.</li></ol>
       <ul class="wrong">
@@ -453,7 +453,7 @@
       </ul>
       <div class="solution"><p>{m:np=16.8} and {m:n(1-p)=123.2}: both more than 5. {m:sigma=sqrt(14.784)=3.844997}, and {m:P(Y>21.5)=0.110784}, which is 0.1108. A table, with {m:z=1.22}, gives 0.1112: both are accepted.</p></div>
     </div>
-    <div class="q" data-answers="0.1132" data-mode="value">
+    <div class="q" data-answers="0.1132" data-mode="value" data-context="business">
       <p class="qtext">For the advert in the last question, find the exact probability that more than 21 visitors click, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:P(X>21)=1-P(X<=21)}.</li><li>The binomial cumulative distribution function with upper value 21, {m:n=140}, {m:p=0.12}.</li></ol>
       <ul class="wrong">
@@ -461,7 +461,7 @@
       </ul>
       <div class="solution"><p>{m:P(X<=21)=0.886797}, so {m:P(X>21)=1-0.886797=0.113203}, which is 0.1132. The approximation in the last question, 0.1108, is out by about 0.002.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="engineering">
       <p class="qtext">A building&rsquo;s lift breaks down on some weekdays, and one fault often lasts several days. A manager wants the probability that the lift is out of order on more than 15 of the next 60 weekdays. Which method is fair?</p>
       <ul class="options">
         <li data-correct>Neither the binomial nor a normal approximation: the days are not independent, so the count is not binomial</li>
@@ -573,7 +573,7 @@
       </ul>
       <div class="solution"><p>Area 0.75, {m:sigma=2.4}, {m:mu=26} gives 27.618775, which is 27.6. With a table of percentage points, {m:z=0.6745} and {m:26+0.6745*2.4=27.6188}: the same.</p></div>
     </div>
-    <div class="q" data-answers="0.31" data-mode="value">
+    <div class="q" data-answers="0.31" data-mode="value" data-context="codes">
       <p class="qtext">A lock code is a whole number from 0 to 99, chosen at random with each equally likely. Find the probability that the code is at least 69. Give the exact value as a decimal. Type the number only.</p>
       <ol class="ladder"><li>A uniform model, with no calculator function: 0 to 99 is 100 values.</li><li>69 to 99 is {m:99-69+1} values.</li></ol>
       <ul class="wrong">
@@ -654,7 +654,7 @@
       <ol class="ladder"><li>Is the variable in a normal model counted or measured?</li><li>What would the mean, 170, be in each situation?</li></ol>
       <div class="solution"><p>A length is measured, centred on the length the machine is set to, 170 mm, with standard deviation {m:sqrt(0.49)=0.7} mm. The other two are counts.</p></div>
     </div>
-    <div class="q" data-answers="26" data-mode="value">
+    <div class="q" data-answers="26" data-mode="value" data-context="animals">
       <p class="qtext">A model {m:X sim B(n, 0.35)} is used for the number of people in a sample who own a dog. The mean of the model is 9.1. Find {m:n}. Give a whole number. Type the number only.</p>
       <ol class="ladder"><li>The mean is {m:np}, so {m:0.35n=9.1}.</li><li>{m:n=frac(9.1, 0.35)}.</li></ol>
       <ul class="wrong">
@@ -671,7 +671,7 @@
       </ul>
       <div class="solution"><p>{m:k-3+1=14}, so {m:k=16}. Check: 3, 4, and so on up to 16 is 14 numbers.</p></div>
     </div>
-    <div class="q" data-answers="6.63" data-mode="value">
+    <div class="q" data-answers="6.63" data-mode="value" data-context="food">
       <p class="qtext">The mass of a bag of flour, in grams, is modelled by {m:N(mu, sigma^2)}. The middle 95% of the masses run from 487 to 513 grams. Find {m:sigma}, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>The middle is symmetrical about {m:mu}, so {m:mu=500}, and 513 is 13 above it.</li><li>The middle 95% leaves 0.025 in each tail, so the area to the left of 513 is 0.975, and the inverse normal with area 0.975 gives 1.959964. Solve {m:1.959964 sigma=13}.</li></ol>
       <ul class="wrong">
@@ -708,7 +708,7 @@
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise a choice of model, name the model&rsquo;s assumption that fails, and say <em>why</em> it fails in the context. If another model fits better, name it and say why.</p>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A caf&eacute; has 40 tables. The owner models the number of tables reserved for a Saturday night by {m:B(40, p)}. Why may this be a poor model?</p>
       <ul class="options">
         <li data-correct>Large parties reserve several tables together, so one table being reserved makes others more likely to be reserved</li>
@@ -718,7 +718,7 @@
       <ol class="ladder"><li>Which binomial condition is about one trial affecting another?</li><li>How do large groups reserve tables?</li></ol>
       <div class="solution"><p>A party of twelve may reserve three tables at once. Reservations come in groups, so the tables are not independent, and the number reserved spreads out more than a binomial model allows.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business food">
       <p class="qtext">A shop owner models the hour of the day, 0 to 23, in which the next sandwich is sold by a discrete uniform model. Why may this be a poor model?</p>
       <ul class="options">
         <li data-correct>Sandwiches sell mostly around lunchtime, so some hours are far more likely than others</li>
@@ -784,7 +784,7 @@
       <ol class="ladder"><li>The rule has two conditions. What is the second?</li><li>Work out {m:n(1-p)}.</li></ol>
       <div class="solution"><p>{m:n(1-p)=40*0.1=4}, which is not more than 5. Most of the probability is at 33 to 40, with a tail to the left, so a symmetrical curve fits badly: use the binomial.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="football">
       <p class="qtext"><b>Kit says:</b> the numbers of goals in 38 football matches have mean 2.7, median 3 and standard deviation 1.8 (dividing by 38). The mean and the median are close, so a normal model is reasonable for the number of goals. What went wrong?</p>
       <ul class="options">
         <li data-correct>A normal model with that mean and standard deviation puts about 7% of its area below 0 goals, which is impossible, and goals take only whole numbers</li>
@@ -834,7 +834,7 @@
       </ul>
       <div class="solution"><p>{m:P(Y<110)=0.072898}, which is 0.0729. A table, with {m:z=-1.45}, gives {m:1-0.9265=0.0735}: both are accepted.</p></div>
     </div>
-    <div class="q" data-answers="0.2847" data-mode="value">
+    <div class="q" data-answers="0.2847" data-mode="value" data-context="business computing">
       <p class="qtext">A website has 2000 visitors in a day, and each one buys something with probability 0.003, independently. Find the probability that at most 4 visitors buy something, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The number who buy is {m:B(2000, 0.003)}.</li><li>The binomial cumulative distribution function gives the exact value: upper value 4, {m:n=2000}, {m:p=0.003}.</li></ol>
       <ul class="wrong">
@@ -869,7 +869,7 @@
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Name the model, and say why it fits, before you use it.</p>
     <h3>Question 1 (7 marks)</h3>
     <p>This question uses <a href="data-set.html">the practice data set</a>. The column tmin_degC is the mean daily minimum temperature for a month: the lowest temperature of each day, averaged over the month, in degrees Celsius. For the 30 Decembers at Tiree, 1991 to 2020, the values of tmin_degC have mean 4.16 &deg;C, median 4.35 &deg;C and standard deviation 1.23 &deg;C (dividing by 30). 22 of the 30 values are within 1 standard deviation of the mean, and 29 within 2. The lowest value is 0.3 &deg;C and the next lowest 1.9 &deg;C; the highest is 6.1 &deg;C.</p>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="weather">
       <p class="qtext"><b>(a)</b> [2 marks] Give one reason from these figures why a normal model may be reasonable for tmin_degC at Tiree in December, and one reason why it may not. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Compare the counts within 1 and 2 standard deviations with 68% and 95%.</li><li>How far below the mean is the lowest value, and how far above it is the highest, in standard deviations?</li></ol>
       <div class="solution">
@@ -877,7 +877,7 @@
         <ul class="markscheme"><li><b>B1</b> for a reason for, such as about 73% within 1 standard deviation and 97% within 2, close to 68% and 95%</li><li><b>B1</b> for a reason against, such as the lowest value about 3.1 standard deviations below the mean but the highest only 1.6 above (a longer left tail), or the mean below the median</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="2.14" data-mode="value" data-marks="3">
+    <div class="q" data-answers="2.14" data-mode="value" data-marks="3" data-context="weather">
       <p class="qtext"><b>(b)</b> [3 marks] Using {m:Y sim N(4.16, 1.23^2)}, find the value of tmin_degC that the model says only 5% of Decembers are below, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>A value from a probability: the inverse normal function, with area 0.05 to the left.</li><li>{m:sigma=1.23}, {m:mu=4.16}.</li></ol>
       <ul class="wrong">
@@ -889,7 +889,7 @@
         <ul class="markscheme"><li><b>M1</b> for the inverse normal function with area 0.05, or for {m:z=-1.6449}</li><li><b>M1</b> for {m:4.16-1.6449*1.23}, or the calculator with {m:sigma=1.23} and {m:mu=4.16}</li><li><b>A1</b> for 2.14</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="2" data-mode="value" data-marks="1">
+    <div class="q" data-answers="2" data-mode="value" data-marks="1" data-context="weather">
       <p class="qtext"><b>(c)</b> [1 mark] Open the practice data set. In how many of the 30 Decembers at Tiree was tmin_degC below 2.14 &deg;C? Give a whole number. Type the number only.</p>
       <ol class="ladder"><li>Keep the rows where the station is Tiree and the month is 12.</li><li>Count the values of tmin_degC that are less than 2.14.</li></ol>
       <ul class="wrong">
@@ -900,7 +900,7 @@
         <ul class="markscheme"><li><b>B1</b> for 2</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="1">
+    <div class="q" data-type="show" data-marks="1" data-context="weather">
       <p class="qtext"><b>(d)</b> [1 mark] The model expects 5% of 30 Decembers, which is 1.5, below 2.14 &deg;C. Use part (c) and the lowest value, 0.3 &deg;C, to comment on the model. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Compare the count in part (c) with 1.5.</li><li>How likely does the model make a December as cold as 0.3 &deg;C?</li></ol>
       <div class="solution">
@@ -910,7 +910,7 @@
     </div>
     <h3>Question 2 (8 marks)</h3>
     <p>A farm packs eggs, and 2% of its eggs are cracked. A crate holds 200 eggs. {m:K} is the number of cracked eggs in a crate.</p>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="food">
       <p class="qtext"><b>(a)</b> [2 marks] A binomial model {m:K sim B(200, 0.02)} is suggested. State two conditions that must hold for it, in the context of the eggs. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>What does the binomial need of the probability that an egg is cracked?</li><li>What does it need of one egg and another?</li></ol>
       <div class="solution">
@@ -918,7 +918,7 @@
         <ul class="markscheme"><li><b>B1</b> for the probability of a cracked egg being the same, 0.02, for every egg</li><li><b>B1</b> for the eggs being cracked independently of each other, in context</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.2351" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.2351" data-mode="value" data-marks="2" data-context="food">
       <p class="qtext"><b>(b)</b> [2 marks] Using the binomial model, find the probability that a crate holds at most 2 cracked eggs, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>At most 2: the binomial cumulative distribution function.</li><li>Upper value 2, {m:n=200}, {m:p=0.02}.</li></ol>
       <ul class="wrong">
@@ -938,7 +938,7 @@
         <ul class="markscheme"><li><b>B1</b> for {m:np=4}, not more than 5 (so the distribution is not symmetrical)</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.861" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.861" data-mode="value" data-marks="3" data-context="food">
       <p class="qtext"><b>(d)</b> [3 marks] The mass {m:M} of one of the farm&rsquo;s eggs, in grams, is modelled by {m:N(60, 9)}. Find the probability that an egg&rsquo;s mass is between 56 and 65 grams, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>{m:sigma=sqrt(9)=3}.</li><li>Normal cumulative distribution function: lower value 56, upper value 65, {m:sigma=3}, {m:mu=60}.</li></ol>
       <ul class="wrong">

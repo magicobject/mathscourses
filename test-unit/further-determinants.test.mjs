@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
-import { FIGURES } from '../src/book/further/figures/determinants.mjs';
+import { FIGURES, SINGULAR, SAME_IMAGE_POINTS } from '../src/book/further/figures/determinants.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -850,7 +850,7 @@ test('the page covers what the syllabus lists for this topic and leaves the late
 // ================================================================ the figures
 test('the figures are drawn from their matrices, and the one in a question does not give the answer away', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 3);
+  assert.equal(ids.length, 5);
   for (const id of ids) {
     const svg = FIGURES[id]();
     assert.match(svg, /<svg /);
@@ -877,4 +877,25 @@ test('the figures are drawn from their matrices, and the one in a question does 
   assert.match(flip, /data-matrix="1,0,0,-2"/);
   assert.match(flip, /class="transform-object" data-points="1,1 3,1 1,2"/);
   assert.match(flip, /class="transform-image" data-points="1,-2 3,-2 1,-4"/);
+});
+
+test('the figures of the singular matrix are those of the two worked examples, read back from the page', () => {
+  const [, a, b, c, d] = /Show that \{m:M=mat\((\d+), (\d+); (\d+), (\d+)\)\} is singular and find the line/.exec(SOURCE).map(Number);
+  assert.deepEqual(SINGULAR.map((row) => [...row]), [[a, b], [c, d]]);
+  const apply = ([x, y]) => [a * x + b * y, c * x + d * y];
+
+  const squash = FIGURES['determinants-squash']();
+  const corners = /data-image="([^"]+)"/.exec(squash)[1].split(' ').map((pair) => pair.split(',').map(Number));
+  assert.deepEqual(corners, [[0, 0], [1, 0], [1, 1], [0, 1]].map(apply));
+  assert.equal(shoelace(corners), 0, 'the image has no area');
+  assert.ok(corners.every(([x, y]) => y === x / 2), 'every corner is on the line the page finds');
+  assert.match(squash, new RegExp(`data-column="1" data-z="${a},${c}"`));
+  assert.match(squash, new RegExp(`data-column="2" data-z="${b},${d}"`));
+
+  const found = /Find the images of \{m:\((\d+), (\d+)\)\} and \{m:\((\d+), (\d+)\)\}/.exec(SOURCE).slice(1).map(Number);
+  assert.deepEqual(SAME_IMAGE_POINTS.flat(), found);
+  const same = FIGURES['determinants-same-image']();
+  const arrows = [...same.matchAll(/data-from="([^"]+)" data-to="([^"]+)"/g)].map((match) => [match[1], match[2]]);
+  assert.deepEqual(arrows, SAME_IMAGE_POINTS.map((point) => [point.join(','), apply([...point]).join(',')]));
+  assert.equal(arrows[0][1], arrows[1][1], 'the two points share an image');
 });

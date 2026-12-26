@@ -66,3 +66,31 @@ Each subject's pictures live in its own figures file, so one batch per page or s
 | U4. Groups | UNI-17, UNI-18, UNI-19, UNI-20, UNI-21 | groups | Opus (UNI-21 is Hard; without it the batch is Routine and could go to Sonnet) |
 | U5. Calculus | UNI-22, UNI-23, UNI-24, UNI-25, UNI-26 | calculus | Opus (contours, a surface in perspective, a slope field) |
 | U6. Mechanics, chance and computing | UNI-27, UNI-28, UNI-29, UNI-30, UNI-31, UNI-32, UNI-33 | mechanics, probability-statistics, programming | Sonnet |
+
+## Built
+
+High findings only so far, one pull request for each batch.
+
+### U1. Limits and sums
+
+- UNI-01 and UNI-07: #626
+
+### U2. Foundations
+
+- UNI-03: #668
+
+### U3. Linear algebra
+
+- UNI-12, UNI-13, UNI-15: #669
+
+### U4. Groups
+
+- UNI-17: #670
+
+### U5. Calculus
+
+- UNI-24: #671
+
+### U6. Mechanics, chance and computing
+
+Nothing yet.

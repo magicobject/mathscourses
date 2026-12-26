@@ -1009,14 +1009,30 @@ const STATED: Record<string, Stated> = {
     equal: true, vertices: ['(4, 0)', '(4, 3)', '(6, 0)', '(11, 0)', '(11, 12)'],
   },
   [`${ID}-circle`]: {
-    curves: [{ cls: 'curve', f: arcFn(1), from: -1, to: 1 }, { cls: 'curve-b', f: arcFn(0.3), from: 0.3 * Math.cos(UA), to: 0.3 * Math.cos(UB) }],
+    curves: [{ cls: 'curve', f: arcFn(1), from: Math.cos(100 * RAD), to: 1 }, { cls: 'curve-b', f: arcFn(0.3), from: 0.3 * Math.cos(UA), to: 0.3 * Math.cos(UB) }],
     points: { p: [Math.cos(UA), Math.sin(UA)], q: [Math.cos(UB), Math.sin(UB)] }, on: { p: [0], q: [0] },
-    labels: { p: 'P', q: 'Q', pq: 'PQ', ang: 'A - B' }, desc: { p: 'The point P', q: 'the point Q' },
+    labels: { p: 'P', q: 'Q', pq: 'PQ', ang: 'A - B', cp: '(cos(A), sin(A))', cq: '(cos(B), sin(B))' }, desc: { p: 'The point P', q: 'The point Q' },
     segs: {
       op: { a: [0, 0], b: [Math.cos(UA), Math.sin(UA)] }, oq: { a: [0, 0], b: [Math.cos(UB), Math.sin(UB)] },
       pq: { a: [Math.cos(UA), Math.sin(UA)], b: [Math.cos(UB), Math.sin(UB)] },
     },
-    tags: { ang: [0.68 * Math.cos((UA + UB) / 2), 0.68 * Math.sin((UA + UB) / 2)] }, equal: true,
+    tags: { ang: [0.5 * Math.cos((UA + UB) / 2), 0.5 * Math.sin((UA + UB) / 2)], cp: [0.74, 1.08], cq: [1.5, Math.sin(UB)] }, equal: true,
+    vertices: ['(cos(A), sin(A))', '(cos(B), sin(B))'],
+  },
+  [`${ID}-circle-turned`]: {
+    curves: [
+      { cls: 'curve', f: arcFn(1), from: Math.cos(100 * RAD), to: 1 },
+      { cls: 'curve-b', f: arcFn(0.3), from: 0.3 * Math.cos(UA - UB), to: 0.3 },
+      { cls: 'curve-c', f: arcFn(1.12), from: 1.12 * Math.cos(UB), to: 1.12 * Math.cos(0.02) },
+    ],
+    points: { p: [Math.cos(UA - UB), Math.sin(UA - UB)], q: [1, 0] }, on: { p: [0], q: [0] },
+    labels: { p: 'P', q: 'Q', pqt: 'PQ', ang: 'A - B', cp: '(cos(A - B), sin(A - B))', cq: '(1, 0)', by: 'turn by B' }, desc: { p: 'The point P', q: 'The point Q' },
+    segs: {
+      op: { a: [0, 0], b: [Math.cos(UA - UB), Math.sin(UA - UB)] }, oq: { a: [0, 0], b: [1, 0] },
+      pq: { a: [Math.cos(UA - UB), Math.sin(UA - UB)], b: [1, 0] },
+    },
+    tags: { ang: [0.52 * Math.cos(23 * RAD), 0.52 * Math.sin(23 * RAD)], cp: [1.34, 0.86], cq: [1.13, -0.17], by: [1.48, 0.24], pqt: [0.73, 0.42] }, equal: true,
+    vertices: ['(cos(A - B), sin(A - B))', '(1, 0)'],
   },
   [`${ID}-double`]: {
     curves: [

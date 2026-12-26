@@ -156,3 +156,15 @@ Each topic's figures live in its own module, so batches do not conflict with eac
 | 7. Integration and differential equations | definite-integrals, area-between-curves, integration-standard, integration-substitution, integration-parts, integration-fractions, differential-equations | ALP-89 to ALP-100 | Opus | Hard: the strips sequence (ALP-91), whose gaps must agree with the page's table and which must be added to `STRIP_FIGURES`. The rest is Routine and could be split off for Sonnet. |
 | 8. Numerical methods | roots-change-of-sign, iteration, trapezium-rule | ALP-101 to ALP-111 | Sonnet | All Routine, by reuse: `pathOf` and `route` in `iteration.mjs` (register `GEOM` and `ARROWS`), `gapPolygons` and `trapeziaPolygon` in `trapezium-rule.mjs`. Path and error values must agree with the text. |
 | 9. Vectors | vectors-2d, vectors-3d, mixed-vectors-geometry | ALP-112 to ALP-119 | Opus | Hard: routes on the cuboid with hidden edges (ALP-118); `cuboid()` and `angleFigure()` take only an id and need small extensions. `vectors-2d.html` is under the 320px label-overlap test. ALP-119 needs a new module for a mixed page. |
+
+## Built
+
+All 15 High findings. A finding that is not listed is not built.
+
+| Batch | Findings | PR |
+|---|---|---|
+| 1. Inequalities | ALP-15, ALP-16, ALP-17 | #622 |
+| 3. Parametric curves | ALP-36, ALP-40, ALP-41 | #627 |
+| 5. Trigonometry | ALP-50, ALP-54, ALP-60, ALP-62, ALP-66 | #628 |
+| 6. Product rule and curve sketching | ALP-75, ALP-85, ALP-88 | #623 |
+| 9. Vectors | ALP-114 | #629 |

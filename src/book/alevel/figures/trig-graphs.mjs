@@ -136,6 +136,46 @@ function buildUnitCircle(id) {
   return finish(p, meta, { id, title: 'The unit circle and the point at 150 degrees', desc: 'A circle of radius 1 centred at the origin. A line from the origin to the point P makes an angle of 150 degrees, measured anticlockwise from the positive x-axis, shown by a dotted arc. P is in the top left of the circle, at (-0.866, 0.5). A dashed line drops from P to the x-axis.' });
 }
 
+/** The founding picture: the right-angled triangle inside the top right quarter of the unit circle, at 30 degrees. */
+function buildAcute(id) {
+  const left = 16;
+  const right = 40;
+  const top = 54;
+  const bottom = 20;
+  const xmin = -0.15;
+  const xmax = xmin + (WIDTH - left - right) / 250; // 250 picture units to 1, so the height is a whole number
+  const ymin = -0.28;
+  const ymax = 1.08;
+  const unit = (WIDTH - left - right) / (xmax - xmin);
+  const height = Math.round(unit * (ymax - ymin) + top + bottom);
+  const p = plane({ xmin, xmax, ymin, ymax, xstep: 1, ystep: 1, width: WIDTH, height, left, right, top, bottom, ticks: false, grid: false });
+  const meta = newMeta();
+  let d = '';
+  for (let i = 0; i <= 180; i += 1) d += `${i ? 'L' : 'M'}${f(p.X(Math.cos(rad(i / 2))))} ${f(p.Y(Math.sin(rad(i / 2))))} `;
+  p.raw(`<path class="curve" data-fn="circle" d="${d.trim()}"/>`);
+  meta.curves.push({ key: 'circle', cls: 'curve' });
+  const a = 30;
+  const x = Math.cos(rad(a));
+  const y = Math.sin(rad(a));
+  p.line(0, 0, x, y, { cls: 'line', clip: false });
+  p.line(0, 0, x, 0, { cls: 'line', clip: false });
+  guideV(p, x, 0, y);
+  const s = 0.07;
+  p.line(x - s, 0, x - s, s, { cls: 'line', clip: false });
+  p.line(x - s, s, x, s, { cls: 'line', clip: false });
+  angleArc(p, a, 0.24);
+  p.text(0.29, 0.045, `${a}${DEG}`, { anchor: 'start' });
+  note(p, p.X(x * 0.5) - 10, p.Y(y * 0.5) - 16, '1', 'radius', 'end');
+  // the upright side: its label is outside the circle, joined to the middle of the side by a thin line
+  p.line(x, y * 0.4, 1.03, y * 0.4, { cls: 'guide', clip: false });
+  note(p, p.X(1.05), p.Y(y * 0.4) + 8, `sin(${a}${DEG}) = 0.5`, 'upright');
+  note(p, p.X(x / 2), p.Y(0) + 36, `cos(${a}${DEG}) = 0.866`, 'along', 'middle');
+  mark(p, meta, 'P', x, y, { on: 'circle', text: 'P (0.866, 0.5)', dx: 10, dy: -16 });
+  meta.facts = ['30', '1', '0.5', '0.866'];
+  meta.angles = [{ point: 'P', angle: a }];
+  return finish(p, meta, { id, title: 'The triangle inside the unit circle at 30 degrees', desc: 'The top right quarter of a circle of radius 1 centred at the origin. The radius from the origin to the point P makes an angle of 30 degrees with the positive x-axis and is labelled 1. A dashed line drops from P straight down to the x-axis, making a right-angled triangle. The upright side is sin(30 degrees) = 0.5. The side along the x-axis is cos(30 degrees) = 0.866. P is the point (0.866, 0.5).' });
+}
+
 function buildQuadrants(id) {
   const p = circlePlane();
   const meta = newMeta();
@@ -408,6 +448,7 @@ function buildCount(id) {
 }
 
 const BUILDERS = {
+  'trig-graphs-unit-circle-acute': () => buildAcute('trig-graphs-unit-circle-acute'),
   'trig-graphs-unit-circle': () => buildUnitCircle('trig-graphs-unit-circle'),
   'trig-graphs-quadrants': () => buildQuadrants('trig-graphs-quadrants'),
   'trig-graphs-q-circle': () => buildQCircle('trig-graphs-q-circle'),

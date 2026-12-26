@@ -698,7 +698,7 @@ const upper = (r: number): Fx => (x) => Math.sqrt(Math.max(0, r * r - x * x));
 const lower = (r: number): Fx => (x) => -Math.sqrt(Math.max(0, r * r - x * x));
 const pol = (r: number, a: number): Pt => [r * Math.cos(a), r * Math.sin(a)];
 /** What each picture is meant to show, written here from the page's own numbers (not read from the figure code). */
-type Tag = { at: Pt; text: string; r: number; theta: number };
+type Tag = { at: Pt; text: string; r: number; theta: number; along?: number }; // `along`: how far out the label aims, as a part of r
 type Stated = {
   curves: { cls: string; f: Fx; from: number; to: number }[];
   points: Record<string, Pt>;
@@ -712,11 +712,12 @@ type Stated = {
   equal?: boolean; // the same scale on both axes
   tan?: boolean;
 };
+const TH = String.fromCharCode(0x3b8);
 const a12 = 1.2;
 /** The small arc at O (a fifth of the radius), and the angle's own label on the bisector at 0.6 of the radius. */
-const wedge = (r: number, th: number, text: string) => ({
+const wedge = (r: number, th: number, text: string, along = 0.6) => ({
   curve: { cls: 'curve-b', f: upper(r / 5), from: (r / 5) * Math.cos(th), to: r / 5 },
-  tags: { ang: { at: [0.6 * r * Math.cos(th / 2), 0.6 * r * Math.sin(th / 2)] as Pt, text, r, theta: th } },
+  tags: { ang: { at: [along * r * Math.cos(th / 2), along * r * Math.sin(th / 2)] as Pt, text, r, theta: th, along } },
 });
 const W1 = wedge(1, 1, '1 rad');
 const W2 = wedge(5, a12, '1.2 rad');
@@ -766,6 +767,22 @@ const STATED: Record<string, Stated> = {
     curves: [{ cls: 'curve', f: Math.sin, from: 0, to: 1.8 }, { cls: 'curve-b', f: (x) => x, from: 0, to: 1.8 }],
     points: { u: [1, 1], v: [1, Math.sin(1)] }, labels: { u: '(1, 1)', v: `(1, ${t3(Math.sin(1))})` }, on: { u: [1], v: [0] },
   },
+  ...Object.fromEntries((['triangle', 'sector', 'tangent'] as const).map((which): [string, Stated] => {
+    // the three nested areas of the small-angle proof: one outline on the unit circle at 0.85 radians, three shadings
+    const th = 0.85;
+    const w = wedge(1, th, TH, 0.3);
+    const [bx, by] = pol(1, th);
+    const ty = Math.tan(th);
+    return [`radians-nested-${which}`, {
+      curves: [{ cls: 'curve', f: upper(1), from: Math.cos(th), to: 1 }, w.curve],
+      tags: w.tags, points: { o: [0, 0], a: [1, 0], b: [bx, by], t: [1, ty] }, labels: { o: 'O', a: 'A', b: 'B', t: 'T' }, on: { o: [], a: [0], b: [0], t: [] }, equal: true,
+      segs: {
+        oa: { a: [0, 0], b: [1, 0], text: '1' }, ab: { a: [1, 0], b: [bx, by], text: '' }, at: { a: [1, 0], b: [1, ty], text: which === 'tangent' ? `tan(${TH})` : '' }, ot: { a: [0, 0], b: [1, ty], text: '' },
+        ...(which === 'triangle' ? { height: { a: [bx, 0] as Pt, b: [bx, by] as Pt, text: `sin(${TH})` } } : {}),
+      },
+      regions: [{ area: { triangle: 0.5 * Math.sin(th), sector: 0.5 * th, tangent: 0.5 * ty }[which], label: `the ${which}` }],
+    }];
+  })),
   'radians-q-sector': {
     curves: [{ cls: 'curve', f: upper(8), from: 8 * Math.cos(0.9), to: 8 }, W5.curve],
     tags: W5.tags, points: { o: [0, 0] }, labels: { o: 'O' }, on: { o: [] }, equal: true,
@@ -879,7 +896,7 @@ test('every curve is read back from its drawn path and is the function the page 
     // the small arc at O is a fifth of the radius, and its label is on the bisector
     for (const t of Object.values(st.tags ?? {})) {
       expect(Math.atan2(t.at[1], t.at[0]), id).toBeCloseTo(t.theta / 2, 9);
-      expect(Math.hypot(t.at[0], t.at[1]), id).toBeCloseTo(0.6 * t.r, 9);
+      expect(Math.hypot(t.at[0], t.at[1]), id).toBeCloseTo((t.along ?? 0.6) * t.r, 9);
     }
     // a tangent graph has its asymptotes where cos x = 0: the drawn curve is in separate pieces
     if (st.tan) expect(m.paths[0].pieces.length, `${id}: pieces of the tangent`).toBe(3);

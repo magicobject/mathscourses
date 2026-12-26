@@ -165,6 +165,7 @@ const facts = (lengths = [], angles = [], areas = []) => ({ lengths, angles, are
 // `hidden`: measurements used to draw the triangle but not stated or labelled (the question asks for them).
 const SPECS = {
   'trig-triangles-labels': { given: { a: 8, b: 7, c: 5 }, base: ['B', 'C'], schematic: true, title: 'A triangle with its corners and sides labelled', desc: 'Triangle ABC. The corners are labelled A at the top, B at the bottom left and C at the bottom right. The side opposite corner A is labelled a, the side opposite B is labelled b, and the side opposite C is labelled c. Small arcs mark the three angles.' },
+  'trig-triangles-sine-height': { given: { A: 48, B: 66, c: 9 }, base: ['A', 'B'], schematic: true, angleMarks: ['A', 'B'], height: { from: 'C', onto: ['A', 'B'], label: 'h' }, title: 'The height of a triangle from C to the side c', desc: 'Triangle ABC with the side c, AB, along the bottom. The angles at A and at B are both acute and are marked with small arcs. Side b joins A to C and side a joins B to C. A dashed line labelled h runs from corner C straight down to the side c, at a right angle. It makes two right-angled triangles: one with longest side b on the left, and one with longest side a on the right.' },
   'trig-triangles-sine-side': { given: { A: 40, B: 65, b: 12 }, unknown: 'a', base: ['B', 'C'], title: 'Triangle ABC with two angles and one side', desc: 'Triangle ABC with angle A equal to 40 degrees, angle B equal to 65 degrees and side b equal to 12 centimetres. The side a, opposite A, is the one to find and is labelled a.' },
   'trig-triangles-sine-angle': { given: { a: 12, A: 70, b: 9 }, unknown: 'B', base: ['B', 'C'], title: 'Triangle ABC with two sides and one angle', desc: 'Triangle ABC with side a equal to 12 centimetres, angle A equal to 70 degrees and side b equal to 9 centimetres. The angle at B is the one to find and is marked with a question mark.' },
   'trig-triangles-choose': { given: { A: 38, B: 60, a: 7 }, unknown: 'c', base: ['A', 'B'], title: 'Triangle ABC with two angles and one side', desc: 'Triangle ABC with angle A equal to 38 degrees, angle B equal to 60 degrees and side a equal to 7 centimetres. The side c, opposite C, is the one to find and is labelled c.' },
@@ -210,6 +211,7 @@ function buildSingle(id) {
     const others = ANGLES.filter((o) => o !== K);
     const shown = spec.schematic ? '' : spec.given[K] != null ? `${num(spec.given[K])}${DEG}` : spec.unknown === K ? '?' : null;
     if (shown === null && !spec.schematic) continue;
+    if (spec.angleMarks && !spec.angleMarks.includes(K)) continue;
     markAngle(p, corners[K], corners[others[0]], corners[others[1]], t[K], shown);
     if (spec.given[K] != null && !spec.schematic) angles.push({ at: K, from: others[0], to: others[1], value: spec.given[K] });
   }

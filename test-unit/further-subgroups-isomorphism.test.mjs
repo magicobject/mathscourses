@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
-import { FIGURES, START, ROWS } from '../src/book/further/figures/subgroups-isomorphism.mjs';
+import { FIGURES, START, ROWS, COSETS, SUBGROUP, MODULUS } from '../src/book/further/figures/subgroups-isomorphism.mjs';
 
 const PAGES = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure');
 const SOURCE = withoutPushIt(readFileSync(join(PAGES, 'subgroups-isomorphism.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -793,4 +793,28 @@ test('the visible text has no doubled word', () => {
   assert.deepEqual(doubled, []);
   const reasons = [...SOURCE.matchAll(/data-(?:why|if)="([^"]*)"/g)].map((found) => found[1]);
   assert.deepEqual(reasons.filter((reason) => /\b([A-Za-z]{2,})\s+\1\b/i.test(reason)), []);
+});
+
+test('the grid of cosets holds each element of addition modulo 24 once, one coset in each row', () => {
+  const [, modulus] = /Start with the subgroup &lbrace;0, 6, 12, 18&rbrace; of addition modulo (\d+)/.exec(SOURCE);
+  assert.equal(MODULUS, Number(modulus));
+  assert.deepEqual([...SUBGROUP], [0, 6, 12, 18]);
+  const svg = FIGURES['subgroups-isomorphism-cosets']();
+  assert.ok(SOURCE.includes('{fig:subgroups-isomorphism-cosets}'));
+  assert.match(svg, /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/);
+  const drawn = [...svg.matchAll(/<g data-row="(\d+)" data-coset="([\d,]+)">([\s\S]*?)<\/g>/g)];
+  assert.equal(drawn.length, MODULUS / SUBGROUP.length);
+  const seen = [];
+  drawn.forEach(([, row, , body], a) => {
+    const words = [...body.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((found) => found[1]);
+    assert.equal(Number(row), a);
+    assert.equal(words.pop(), a === 0 ? 'H' : `${a} + H`);
+    const values = words.map(Number);
+    assert.deepEqual(values, SUBGROUP.map((h) => (a + h) % MODULUS));
+    assert.deepEqual([...COSETS[a]], values);
+    assert.equal(body.includes('class="shade"'), a % 2 === 0, 'every other row is tinted');
+    seen.push(...values);
+  });
+  assert.deepEqual(seen.sort((x, y) => x - y), Array.from({ length: MODULUS }, (_, i) => i));
+  assert.ok(svg.includes('>4 in each coset</text>') && svg.includes('>6 \u00d7 4 = 24</text>'));
 });
