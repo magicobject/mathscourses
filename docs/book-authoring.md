@@ -30,6 +30,15 @@ Those drive the pyramid on the hub, the "Before you start" box at the top of eac
 2. Create `src/pages/courses/gcse/<id>.html`. Copy the shape of `fractions.html`.
 3. `npm run build` and `npm test`.
 
+### A topic for International GCSE only
+
+Some International GCSE content (Edexcel 4MA1, Cambridge 0580 and 0980) is not in English GCSE Maths. Give such a topic `internationalOnly: true` in `topics.mjs`. The first is `differentiation`. The code is in `scripts/international-only.mjs` and the rules are in `test-unit/gcse-international-topics.test.mjs`.
+
+- **It gets** a page, an answer key, a search entry, a glossary and its own progress line, like any topic.
+- **It stays out of** the map's numbered steps (it is listed below them, never marked "Ready for you"), the study routes, the diagnostic, the lesson plans, the DfE statements (`spec-refs.mjs`) and the printed books. No English GCSE topic may need it: the build fails.
+- **Every link to it is labelled** "International GCSE only": What this unlocks, I want to know more, mixed practice (never ticked for the student), the teachers' table and search. A glossary word that only such a topic uses takes `internationalOnly: true` too.
+- **The page** says at the top that English GCSE Maths does not include it, and marks anything only one board sets (`<span class="qtag">Edexcel only</span>` on a question, "Edexcel only:" in a heading). Write "International GCSE", never "IGCSE". Check every board claim against `docs/igcse-syllabus.md`.
+
 ### Page shape (every topic follows this)
 
 1. Hero, then `{prereqs}` ("Before you start").

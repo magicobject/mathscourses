@@ -43,6 +43,7 @@ export const BOOK_TOPICS: BookPage[] = [
   { path: '/courses/gcse/circle-equation.html', titleContains: 'The equation of a circle and its tangent', heading: /^The equation of a circle and its tangent$/ },
   { path: '/courses/gcse/proof.html', titleContains: 'Proof', heading: /^Proof$/ },
   { path: '/courses/gcse/rates-of-change.html', titleContains: 'Rates of change and the area under a graph', heading: /^Rates of change and the area under a graph$/ },
+  { path: '/courses/gcse/differentiation.html', titleContains: 'Differentiation', heading: /^Differentiation$/ },
   { path: '/courses/gcse/iteration.html', titleContains: 'Iteration', heading: /^Iteration$/ },
   { path: '/courses/gcse/functions-graphs.html', titleContains: 'Functions and graphs', heading: /^Functions\ and\ graphs$/ },
   { path: '/courses/gcse/conditional-probability.html', titleContains: 'Conditional probability', heading: /^Conditional\ probability$/ },
