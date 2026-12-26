@@ -11,8 +11,8 @@
 // A drawing of space is not to scale along the x-axis and right angles do not look like right angles, so a shortest distance does not
 // look perpendicular. The figure that asks a question says that the picture cannot decide it.
 import { scene, arrow, guide, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
-import { patchCorners } from './vector-planes.mjs';
-import { shadeFace, equalMarks } from '../space-lib.mjs';
+import { patchCorners, footOnPlane } from './vector-planes.mjs';
+import { shadeFace, equalMarks, squareCorner, words } from '../space-lib.mjs';
 
 /** The lines, planes and points each picture shows, written once, so the picture and the page print the same numbers. */
 export const SHAPES = {
@@ -20,6 +20,8 @@ export const SHAPES = {
   pointLine: { line: { point: r(1, 0, 2), direction: r(1, 2, 2) }, P: r(4, 0, 5), foot: r(2, 2, 4) },
   // lesson 2: the plane 2x + y + 2z = 5 and the point P; F is the foot of the perpendicular
   pointPlane: { plane: { normal: r(2, 1, 2), k: 5, point: r(1, 1, 1), inPlane: [r(1, 0, -1), r(0, 2, -1)], reach: [1.3, 0.6] }, P: r(3, 2, 3), foot: r(1, 1, 1) },
+  // lesson 3: the two parallel planes of the worked example, both written with the normal (2, -1, 2), and a point A on the first
+  parallelPlanes: { normal: r(2, -1, 2), first: 3, second: 9, A: r(1, 1, 1), inPlane: [r(1, 2, 0), r(1, 0, -1)], sheets: { first: { reach: [0.95, 0.8], shift: 0.3 }, second: { reach: [0.75, 0.8], shift: -0.15 } } },
   // lesson 3 (a question): the plane 2x + y + 2z = 19 and a line r = (1, 1, 2) + t (1, 0, -1) that lies alongside it
   alongside: { plane: { normal: r(2, 1, 2), k: 19, point: r(4, 1, 5), inPlane: [r(1, 0, -1), r(0, 2, -1)], reach: [1.2, 0.7] }, line: { point: r(1, 1, 2), direction: r(1, 0, -1) }, P: r(1, 1, 2) },
   // lesson 4: two skew lines; A is on l1 at s = 1 and B is on l2 at t = 1
@@ -55,6 +57,32 @@ export const FIGURES = {
     });
   },
 
+  // ---- lesson 1, method 2: the parallelogram on AP and d, whose height is PF ----
+  'vector-distances-parallelogram': () => {
+    const { line, P, foot } = SHAPES.pointLine;
+    const A = line.point;
+    const fourth = along(P, line.direction, 1);
+    const st = scene('vector-distances-parallelogram', { axes: { x: 1, y: 2, z: 4 }, maxUnit: 100, maxH: 640 });
+    const corners = [A, along(A, line.direction, 1), fourth, P];
+    shadeFace(st, { name: 'parallelogram', corners });
+    edge(st, { name: 'far-1', from: corners[1], to: fourth });
+    edge(st, { name: 'far-2', from: P, to: fourth });
+    edge(st, { name: 'line', from: along(A, line.direction, -0.5), to: along(A, line.direction, 1.7) });
+    arrow(st, { name: 'd', from: A, vec: line.direction, text: 'd' });
+    arrow(st, { name: 'AP', from: A, vec: between(A, P), text: 'AP', cls: 'curve-c' });
+    guide(st, { name: 'height', from: P, vec: between(P, foot) });
+    words(st, { name: 'height', at: along(P, between(P, foot), 0.36), text: 'height', dy: -20 });
+    const unit = (vec) => { const size = Math.hypot(...vec); return vec.map((entry) => entry / size); };
+    squareCorner(st, { name: 'F', corner: foot, u: unit(between(foot, A)), v: unit(between(foot, P)), size: 0.4 });
+    mark(st, { name: 'A', at: A });
+    words(st, { name: 'A', at: A, text: 'A', dx: -38, dy: 8 });
+    for (const [name, at] of [['P', P], ['F', foot]]) mark(st, { name, at, text: name });
+    return finish(st, {
+      title: 'The parallelogram with sides AP and d, whose height is the distance from P to the line',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). The same line and the same point P, (4, 0, 5), as in the picture before. The point A of the line is at (1, 0, 2). An arrow d goes from A along the line, by (1, 2, 2), and an arrow A P goes from A to P. The parallelogram with d and A P as two of its sides is shaded. A dashed segment, labelled height, goes from P to the point F of the line at (2, 2, 4), with a square mark for the right angle there. In this picture F is also the tip of d. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.',
+    });
+  },
+
   // ---- lesson 2: the shortest distance from a point to a plane ----
   'vector-distances-point-plane': () => {
     const { plane, P, foot } = SHAPES.pointPlane;
@@ -66,6 +94,30 @@ export const FIGURES = {
     return finish(st, {
       title: 'A point P above a plane, and the shortest distance from P to the plane',
       desc: 'Three axes meet at the origin O, (0, 0, 0). A flat four-sided patch of the plane 2x + y + 2z = 5 is drawn. A point P is at (3, 2, 3), off the plane, on the side that the normal vector (2, 1, 2) points to. A dashed segment joins P to the point F of the plane at (1, 1, 1), and it is the shortest way from P to the plane: it is along the normal, so it meets the plane at a right angle at F. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.',
+    });
+  },
+
+  // ---- lesson 3: two parallel planes, and the distance between them measured along their shared normal ----
+  'vector-distances-parallel-planes': () => {
+    const { normal, first, second, A, inPlane, sheets } = SHAPES.parallelPlanes;
+    const B = footOnPlane(A, { normal, k: second });
+    const st = scene('vector-distances-parallel-planes', { axes: { x: 2, y: 3, z: 3 }, maxUnit: 120, maxH: 600 });
+    // The second plane is nearer to the reader, so it is drawn last. The sheets are moved apart, so that both can be seen.
+    for (const [name, k, point] of [['first', first, A], ['second', second, B]]) {
+      const sheet = { normal, k, point: along(point, inPlane[0], sheets[name].shift), inPlane, reach: sheets[name].reach };
+      shadeFace(st, { name, corners: patchCorners(sheet) });
+      patch(st, name, sheet);
+    }
+    guide(st, { name: 'shortest', from: A, vec: between(A, B) });
+    words(st, { name: 'shortest', at: A, text: 'distance', dx: 76, dy: -19 });
+    arrow(st, { name: 'n', from: B, vec: normal.map((entry) => entry * 0.5), text: 'n', cls: 'curve-c' });
+    mark(st, { name: 'A', at: A });
+    words(st, { name: 'A', at: A, text: 'A', dx: 25, dy: 21 });
+    mark(st, { name: 'B', at: B });
+    words(st, { name: 'B', at: B, text: 'B', dx: 10, dy: -22 });
+    return finish(st, {
+      title: 'Two parallel planes, and the distance between them measured along the normal they share',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). Two flat shaded four-sided sheets that never meet are parts of the planes 2x - y + 2z = 3 and 2x - y + 2z = 9. The point A at (1, 1, 1) is on the first plane. A dashed segment, labelled distance, goes from A along the direction (2, -1, 2) to the point B of the second plane. From B an arrow n goes on in the same direction: it is along the normal that both planes share. The picture is not to scale along the x-axis, so the segment does not look perpendicular to the sheets.',
     });
   },
 

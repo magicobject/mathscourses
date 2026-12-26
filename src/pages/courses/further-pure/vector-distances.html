@@ -100,6 +100,7 @@
     <p>Put that {m:lambda} back into {m:a+lambda d} to get {m:F}, then find the length of {m:vec(PF)}. You get the foot as well as the distance.</p>
     <figure class="figure-lg">{fig:vector-distances-point-line}<figcaption>The line {m:r=col(1, 0, 2)+lambda col(1, 2, 2)}, the point {m:P(4, 0, 5)} and the dashed segment {m:PF} that is the shortest way from {m:P} to the line. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.</figcaption></figure>
     <p><b>Method 2: the vector product.</b> Take any point {m:A} of the line, with position vector {m:a}. The vector product {m:(p-a)*d} has length {m:abs(p-a)abs(d)sin theta}, where {m:theta} is the angle between {m:vec(AP)} and {m:d}. That is the area of the parallelogram on {m:vec(AP)} and {m:d}. Its base is {m:abs(d)}, and its height is the distance from {m:P} to the line. So</p>
+    <figure class="figure-lg">{fig:vector-distances-parallelogram}<figcaption>The same line and point {m:P}, with the parallelogram on {m:vec(AP)} and {m:d} shaded. Its base is the arrow {m:d}, and its height is the dashed segment {m:PF}. Here {m:F} is also the tip of {m:d}, but it does not have to be. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.</figcaption></figure>
     <p>distance = {m:frac(abs((p-a)*d), abs(d))}</p>
     <p>This finds only the distance, and it needs no foot, so it is the quicker method when the distance is all you want. Four things to get right every time:</p>
     <ul class="tick">
@@ -361,6 +362,7 @@
       <p>Find the distance between the planes {m:2x-y+2z=3} and {m:4x-2y+4z=18}.</p>
       <ol class="steps"><li>The normals are multiples of each other. Divide the second equation by 2: {m:2x-y+2z=9}.</li><li>Both planes now have {m:n=col(2, -1, 2)}, with {m:abs(n)=sqrt(4+1+4)=3}.</li><li>{m:abs(h_1-h_2)=abs(3-9)=6}.</li></ol>
       <p>The distance is {m:frac(6, 3)=2}.</p>
+      <figure class="figure-lg">{fig:vector-distances-parallel-planes}<figcaption>The point {m:A} is on the plane {m:2x-y+2z=3}, and {m:B} is on the plane {m:2x-y+2z=9}. The arrow {m:n} shows the direction of the normal {m:col(2, -1, 2)}, which both planes share. The distance is measured along it. The picture is not to scale along the x-axis, so {m:AB} does not look perpendicular to the planes.</figcaption></figure>
     </div>
 
 

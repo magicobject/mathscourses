@@ -798,7 +798,7 @@ test('the figures are drawn from the lines, planes and points they stand for', (
 
 test('every figure has a title and a description, an id from the topic, and the question figure does not give the answer', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 5);
+  assert.equal(ids.length, 7);
   for (const id of ids) {
     assert.ok(id.startsWith('vector-distances-'), id);
     const svg = FIGURES[id]();
@@ -1008,4 +1008,36 @@ test('the reflection figure draws P, its foot and its image in the plane, with t
   for (const [x, y, z] of corners) assert.ok(Math.abs(2 * x + y + 2 * z - 5) < 1e-6, 'the strip is on the plane');
   assert.deepEqual(segments['to-foot'].to.map((entry, axis) => entry - P[axis]), [-2, -1, -2], 'along the normal (2, 1, 2)');
   assert.equal((svg.match(/data-equal="/g) ?? []).length, 2);
+});
+
+test('the parallelogram on AP and d has PF as its height', () => {
+  const { line, P, foot } = SHAPES.pointLine;
+  const A = line.point;
+  const svg = FIGURES['vector-distances-parallelogram']();
+  const arrows = Object.fromEntries(arrowsOf(svg).map((arrow) => [arrow.name, arrow]));
+  assert.deepEqual([arrows.d.from, arrows.d.vec, arrows.AP.from, arrows.AP.vec], [A, line.direction, A, minus(P, A)]);
+  const corners = /data-face="parallelogram" data-corners="([^"]*)"/.exec(svg)[1].split(' ').map((corner) => corner.split(',').map(Number));
+  assert.deepEqual(corners, [A, plus(A, line.direction), plus(P, line.direction), P]);
+  const height = guidesOf(svg).find((found) => found.name === 'height');
+  assert.deepEqual([height.from, height.to], [P, foot]);
+  assert.ok(isNormalTo(minus(foot, P), line.direction), 'the height is at a right angle to the base');
+  equalNumber(distanceBetweenPoints(P, foot) * Math.hypot(...line.direction), Math.hypot(...crossProduct(minus(P, A), line.direction)));
+  assert.match(svg, /data-square="F"/);
+  assert.deepEqual(marksOf(svg).sort(), ['A', 'F', 'P']);
+});
+
+test('the two parallel planes are drawn from their equations, with the distance along the normal they share', () => {
+  assert.ok(SOURCE.includes('the planes {m:2x-y+2z=3} and {m:4x-2y+4z=18}'));
+  const svg = FIGURES['vector-distances-parallel-planes']();
+  const planes = { first: { normal: [2, -1, 2], k: 3 }, second: { normal: [2, -1, 2], k: 9 } };
+  for (const [name, equation] of Object.entries(planes)) {
+    const edges = edgesOf(svg).filter((found) => found.name.startsWith(`${name}-`));
+    assert.equal(edges.length, 4, name);
+    for (const { from } of edges) assert.ok(isOnPlane(equation, from), `${name}: a corner is on the plane`);
+  }
+  const { from: A, to: B } = shortestOf(svg);
+  assert.ok(isOnPlane(planes.first, A) && isOnPlane(planes.second, B) && isMultiple(minus(B, A), [2, -1, 2]), 'from one plane to the other along the normal');
+  equalNumber(distanceBetweenPoints(A, B), 2); // the answer of the worked example
+  const normalArrow = arrowsOf(svg).find((found) => found.name === 'n');
+  assert.ok(sameVector(normalArrow.from, B) && isMultiple(normalArrow.vec, [2, -1, 2]));
 });
