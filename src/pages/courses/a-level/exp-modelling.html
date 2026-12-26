@@ -271,6 +271,7 @@
         <li>So {m:t=frac(ln 2, 0.2)=3.4657}.</li>
       </ol>
       <p>The half-life is 3.47 days to 3 significant figures. The starting mass {m:M_0} cancelled, so the half-life is the same wherever you start.</p>
+      <figure class="figure-lg">{fig:exp-modelling-half-life}<figcaption>Look at the three brackets. Each is one half-life, and each time the mass halves.</figcaption></figure>
     </div>
     <h3>A model with a limiting value</h3>
     <p>Some quantities do not decay to 0. A hot drink cools towards the temperature of the room. A model for that adds a constant: {m:y=c+A e^(-k t)}.</p>
@@ -555,6 +556,8 @@
         <li>Plot {m:log y} against {m:log x}. The gradient from {m:x=1} to {m:x=2} is {m:frac(0.4771, 0.3010)=1.585}. From {m:x=2} to {m:x=3} it is {m:frac(0.4771, 0.1761)=2.709}.</li>
         <li>The second gradient is different, so that graph is not a straight line.</li>
       </ol>
+      <figure class="figure-lg">{fig:exp-modelling-data-semilog}<figcaption>Look at the four points of {m:log y} against x. One straight line goes through all of them.</figcaption></figure>
+      <figure class="figure-lg">{fig:exp-modelling-data-loglog}<figcaption>Look at the dashed line through the first two points of {m:log y} against {m:log x}. The other points are above it.</figcaption></figure>
       <p>The model {m:y=Ab^x} fits. Here {m:log b=0.4771}, so {m:b=3}.</p>
     </div>
     <div class="worked faded">
@@ -641,6 +644,7 @@
       <thead><tr><th scope="col">h</th><th scope="col">0.1</th><th scope="col">0.01</th><th scope="col">0.001</th></tr></thead>
       <tbody><tr><th scope="row">gradient of the chord</th><td>2.2140</td><td>2.0201</td><td>2.0020</td></tr></tbody>
     </table>
+    <figure class="figure-lg">{fig:exp-modelling-chords}<figcaption>Look at the chords from {m:(0, 1)}. As h gets smaller, the chord turns towards the tangent.</figcaption></figure>
     <p>The values get close to 2. At {m:x=0}, the height is {m:e^0=1}. The table suggests that the gradient at {m:x=0} is 2 times the height.</p>
     <p>The same happens at every point. The chord from x to {m:x+h} has gradient {m:frac(e^(2(x+h))-e^(2x), h)}. Since {m:e^(2(x+h))=e^(2x)e^(2h)}, this is {m:e^(2x)frac(e^(2h)-1, h)}. The second factor is the one in the table, and it gets close to 2. So the gradient at x is {m:2 e^(2x)}: 2 times the height there. With any k in place of 2, the factor {m:frac(e^(k h)-1, h)} gets close to k (Why it works, below, explains this). Multiplying the curve by A multiplies every height and every rise by A, so the gradient of {m:A e^(k x)} is {m:A k e^(k x)}.</p>
     <div class="key">

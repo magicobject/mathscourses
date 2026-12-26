@@ -170,6 +170,46 @@ export const FIGURES = {
     });
   },
 
+  // the step across 1 and up 2, and the same step turned a quarter turn anticlockwise about (2, 3)
+  'straight-lines-quarter-turn': () => {
+    const p = eq({ xmin: -1.5, xmax: 5.5, ymid: 4, top: 118, height: 640 });
+    band(p, 'solid: y = 2x - 1', 'dashed: y = -x/2 + 4');
+    p.straight(2, -1, { cls: 'curve' });
+    p.straight(-0.5, 4, { cls: 'curve-b' });
+    const [ox, oy] = [2, 3];
+    const [across, up] = [1, 2];
+    // a step of (dx, dy) turned a quarter turn anticlockwise is (-dy, dx): first leg, then second
+    const firstCorner = [ox + across, oy];
+    const turnedCorner = [ox, oy + across];
+    p.line(ox, oy, ...firstCorner, { cls: 'line' });
+    p.line(...firstCorner, firstCorner[0], oy + up, { cls: 'line' });
+    p.line(ox, oy, ...turnedCorner, { cls: 'line' });
+    p.line(...turnedCorner, ox - up, turnedCorner[1], { cls: 'line' });
+    p.text(3.15, 2.75, `across ${across}`, { cls: 'alt', anchor: 'start' });
+    p.text(firstCorner[0], oy + up / 2, `up ${up}`, { cls: 'alt', anchor: 'start', dx: 12, dy: 8 });
+    p.text(ox, oy + across / 2, `up ${across}`, { cls: 'alt', anchor: 'end', dx: -10, dy: -2 });
+    p.text(ox - up / 2, turnedCorner[1], `back ${up}`, { cls: 'alt', dy: -14 });
+    // the curved arrow of the turn, outside both triangles
+    const radius = p.X(ox + 2.8) - p.X(ox);
+    const from = Math.atan2(up, across);
+    const to = from + Math.PI / 2;
+    const at = (angle, r = radius) => [p.X(ox) + r * Math.cos(angle), p.Y(oy) - r * Math.sin(angle)];
+    const [sx, sy] = at(from);
+    const [ex, ey] = at(to - 0.06);
+    p.raw(`<path class="line" d="M${sx.toFixed(1)} ${sy.toFixed(1)} A${radius.toFixed(1)} ${radius.toFixed(1)} 0 0 0 ${ex.toFixed(1)} ${ey.toFixed(1)}"/>`);
+    const tip = at(to);
+    const [tx, ty] = [-Math.sin(to), -Math.cos(to)]; // the direction of travel at the tip, in pixels
+    const back = [tip[0] - tx * 16, tip[1] - ty * 16];
+    p.raw(`<polygon class="arrowhead" points="${tip[0].toFixed(1)},${tip[1].toFixed(1)} ${(back[0] - ty * 8).toFixed(1)},${(back[1] + tx * 8).toFixed(1)} ${(back[0] + ty * 8).toFixed(1)},${(back[1] - tx * 8).toFixed(1)}"/>`);
+    p.text(1.9, 6.2, 'quarter turn', { cls: 'alt', anchor: 'middle' });
+    p.point(ox, oy, { label: '(2, 3)', dx: -24, dy: 30, anchor: 'end' });
+    return finish(p, {
+      id: 'straight-lines-quarter-turn',
+      title: 'A quarter turn swaps the across and up steps of a gradient',
+      desc: 'Two straight lines cross at the point (2, 3). On the solid line y = 2x - 1, a step goes across 1 and then up 2. A curved arrow shows a quarter turn anticlockwise about (2, 3). The turned step lies on the dashed line y = -x/2 + 4: it goes up 1 and then back 2.',
+    });
+  },
+
   // ---- distance and midpoint ----
   'straight-lines-distance': () => {
     const p = eq({ xmin: -5, xmax: 9, ymid: 6 });

@@ -833,11 +833,13 @@ function measure(svg: string, g: Geom) {
   const alts = [...svg.matchAll(/<text[^>]*class="svg-t alt" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g)].map((m) => ({ x: +m[1], y: +m[2], anchor: m[3], text: clean(m[4]) }));
   return { horizontal, vertical, px, py, toX, toY, guides, circles, labels, alts };
 }
+/** The pictures that are not dot plots, checked by their own tests. */
+const DRAWN = ['series-geometric-bar', 'series-geometric-bounces'];
 const figs = async () => (await import('../src/book/alevel/figures/series-geometric.mjs')) as { FIGURES: Record<string, () => string>; GEOM: Record<string, Geom>; ITEMS: Record<string, { name: string; kind: string; x?: number; y?: number }[]>; TERMS: Record<string, [number, number][]> };
 
 test('every dot is read back from the picture and is the term (or the sum) the rule gives, and every guide line is where the page says', async () => {
   const { FIGURES, GEOM, TERMS } = await figs();
-  expect(Object.keys(FIGURES).sort()).toEqual(Object.keys(STATED).sort());
+  expect(Object.keys(FIGURES).sort()).toEqual([...Object.keys(STATED), ...DRAWN].sort());
   const problems: string[] = [];
   let dotsChecked = 0;
   for (const [id, st] of Object.entries(STATED)) {
@@ -967,6 +969,7 @@ test('every figure states every marked coordinate and guide line in its text alt
   const problems: string[] = [];
   const count: Record<string, string> = { Four: '4', Five: '5', Seven: '7', Eight: '8' };
   for (const [id, make] of Object.entries(FIGURES)) {
+    if (DRAWN.includes(id)) continue;
     const svg = make();
     const st = STATED[id];
     const title = /<title id="[^"]*">([^<]*)<\/title>/.exec(svg)?.[1] ?? '';
@@ -1054,6 +1057,43 @@ test('a faded example never prints a value that a later blank asks for, and no l
   }
 });
 
+test('the bar is cut into 8, 4, 2, 1 and 0.5 of 16, and each piece is half of what was left', async () => {
+  const { FIGURES } = await figs();
+  const svg = FIGURES['series-geometric-bar']();
+  const pieces = [...svg.matchAll(/data-piece="([\d.]+)" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].map((m) => ({ length: +m[1], x: +m[2], width: +m[3] }));
+  expect(pieces.map((p) => p.length)).toEqual([8, 4, 2, 1, 0.5]);
+  let left = 16;
+  for (const [i, p] of pieces.entries()) {
+    expect(p.length).toBe(left / 2);
+    left -= p.length;
+    expect(p.width / p.length).toBeCloseTo(pieces[0].width / 8, 6);
+    if (i > 0) expect(p.x).toBeCloseTo(pieces[i - 1].x + pieces[i - 1].width, 6); // the pieces touch, from the left
+  }
+  expect(/data-rest="([\d.]+)"/.exec(svg)?.[1]).toBe(String(left));
+  expect(svg).toContain('what is left halves each time');
+  // the two small pieces are named by a short line, which must start under the piece it names
+  const pointers = [...svg.matchAll(/data-points-to="([\d.]+)" x1="([\d.]+)"/g)].map((m) => ({ length: +m[1], x: +m[2] }));
+  expect(pointers.map((q) => q.length)).toEqual([1, 0.5]);
+  for (const q of pointers) {
+    const piece = pieces.find((p) => p.length === q.length)!;
+    expect(q.x).toBeGreaterThan(piece.x);
+    expect(q.x).toBeLessThan(piece.x + piece.width);
+  }
+});
+
+test('the bounce picture has one fall of 5 m, then an up and a down for each of 3, 1.8 and 1.08 m, to one scale', async () => {
+  const { FIGURES } = await figs();
+  const svg = FIGURES['series-geometric-bounces']();
+  const arrows = [...svg.matchAll(/data-arrow="(up|down)" data-height="([\d.]+)" x1="[\d.]+" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"/g)].map((m) => ({ way: m[1], h: +m[2], length: Math.abs(+m[4] - +m[3]) }));
+  expect(arrows.map((a) => `${a.way} ${a.h}`)).toEqual(['down 5', 'up 3', 'down 3', 'up 1.8', 'down 1.8', 'up 1.08', 'down 1.08']);
+  // 3 = 60% of 5, and each later height is 60% of the one before
+  expect([3 / 5, 1.8 / 3, 1.08 / 1.8].map((r) => r.toFixed(2))).toEqual(['0.60', '0.60', '0.60']);
+  const metre = (arrows[0].length + 12) / 5; // the drawn line stops 12px short, where the arrowhead begins
+  for (const a of arrows) expect((a.length + 12) / a.h).toBeCloseTo(metre, 1);
+  expect(svg).toContain('each of these heights');
+  expect(svg).toContain('is travelled twice');
+});
+
 test('at 320px every figure label is at least 12px tall', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('/courses/a-level/series-geometric.html');
@@ -1088,7 +1128,7 @@ test('every figure on the page exists, is used once, and every figure file entry
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(9);
+  expect(used.length).toBe(11);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {

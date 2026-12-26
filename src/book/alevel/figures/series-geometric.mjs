@@ -176,6 +176,17 @@ const geometric = (a, r, count) => Array.from({ length: count }, (_, i) => a * r
 /** The sums of the first n terms, for n = 1 ... count. */
 const sums = (terms) => terms.map((_, i) => terms.slice(0, i + 1).reduce((x, y) => x + y, 0));
 
+// ---- drawn pictures that are not dot plots: a cut bar and the falls and rises of a ball. Both are in pixels. ----
+/** A picture drawn in pixels only (no axes). */
+const canvas = (height) => plane({ grid: false, axes: false, ticks: false, tickLabels: false, width: W, height, top: 40 });
+const rule = (p, x1, y1, x2, y2, cls = 'line') => p.raw(`<line class="${cls}" x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}"/>`);
+/** An upright arrow from y = from to y = to (pixels), with a solid head at `to`. */
+function upright(p, x, from, to, attributes) {
+  const way = Math.sign(to - from);
+  p.raw(`<line class="line" ${attributes} x1="${x}" y1="${f2(from)}" x2="${x}" y2="${f2(to - way * 12)}"/>`);
+  p.raw(`<polygon class="arrowhead" points="${x},${f2(to)} ${x - 8},${f2(to - way * 14)} ${x + 8},${f2(to - way * 14)}"/>`);
+}
+
 export const FIGURES = {
   // ---- 1. a growing geometric sequence: each dot is twice the one before ----
   'series-geometric-growth': () => {
@@ -227,6 +238,70 @@ export const FIGURES = {
       id,
       title: 'The sums of the first n terms of 8 + 4 + 2 + 1 + ..., drawn as eight dots that get closer and closer to the dashed line y = 16',
       desc: 'Eight separate dots at n = 1 to 8 that show the sum of the first n terms. They rise from left to right, steeply at first and then more and more slowly. A dashed horizontal line, labelled y = 16, runs across the picture. Every dot is below the line, and each is closer to it than the dot before. The marked dots are (1, 8), (2, 12) and (3, 14).',
+    });
+  },
+
+  // ---- 3. why the sums never pass 16: each new term is half of what is left of a bar of length 16 ----
+  'series-geometric-bar': () => {
+    const p = canvas(250);
+    const [left, unit, top, height] = [44, 32, 116, 60]; // 16 units are 512px
+    const at = (length) => left + length * unit;
+    let used = 0;
+    for (const piece of geometric(8, 0.5, 5)) {
+      p.raw(`<rect class="shade" style="stroke:var(--ink);stroke-width:2.5" data-piece="${piece}" x="${at(used)}" y="${top}" width="${piece * unit}" height="${height}"/>`);
+      if (piece >= 2) p.note(at(used + piece / 2), top + 40, String(piece), { anchor: 'middle' });
+      used += piece;
+    }
+    p.raw(`<rect data-rest="${16 - used}" x="${at(used)}" y="${top}" width="${(16 - used) * unit}" height="${height}" style="fill:none;stroke:var(--ink);stroke-width:2.5"/>`);
+    // the length of the whole bar
+    rule(p, at(0), 40, at(16), 40);
+    for (const end of [0, 16]) rule(p, at(end), 30, at(end), 50);
+    p.note(at(8), 30, '16', { anchor: 'middle' });
+    // the two small pieces are labelled underneath, and what is left is named above
+    const pointer = (piece, middle, labelAt) => {
+      p.raw(`<line class="line" data-points-to="${piece}" x1="${at(middle)}" y1="${top + height}" x2="${at(labelAt)}" y2="${top + height + 16}"/>`);
+      return at(labelAt);
+    };
+    p.note(pointer(1, 14.5, 14.3), top + height + 44, '1', { anchor: 'middle' });
+    p.note(pointer(0.5, 15.25, 15.7), top + height + 44, '0.5', { anchor: 'middle' });
+    rule(p, at(15.75), top, at(15.75), 94);
+    p.note(at(16), 84, 'what is left halves each time', { anchor: 'end', cls: 'alt' });
+    return p.svg({
+      id: 'series-geometric-bar',
+      title: 'A bar of length 16 cut into pieces of 8, 4, 2, 1 and 0.5, with a small piece left over',
+      desc: 'A long bar labelled 16. Working from the left, it is cut into shaded pieces of length 8, 4, 2, 1 and 0.5. Each piece is half of what was still left of the bar. A small unshaded piece remains at the right end, labelled what is left halves each time.',
+    });
+  },
+
+  // ---- 5. a dropped ball: one fall, then every later height is travelled up and down ----
+  'series-geometric-bounces': () => {
+    const p = canvas(520);
+    const [ground, metre] = [380, 62]; // pixels
+    const top = (h) => ground - h * metre;
+    rule(p, 40, ground, 590, ground, 'axis');
+    rule(p, 40, ground, 40, 30, 'axis');
+    p.raw('<polygon class="arrowhead" points="40,20 33,34 47,34"/>');
+    p.note(56, 34, 'height', { cls: 'alt' });
+    upright(p, 100, top(5), ground, 'data-arrow="down" data-height="5"');
+    p.note(114, top(5) + 24, '5 m', {});
+    const pairs = geometric(3, 0.6, 3).map((h) => Math.round(h * 100) / 100);
+    pairs.forEach((h, i) => {
+      const x = 195 + i * 130;
+      upright(p, x, ground, top(h), `data-arrow="up" data-height="${h}"`);
+      upright(p, x + 40, top(h), ground, `data-arrow="down" data-height="${h}"`);
+      p.note(x + 20, top(h) - 16, `${h} m`, { anchor: 'middle' });
+      // the pair is bracketed under the ground
+      rule(p, x - 8, ground + 16, x + 48, ground + 16);
+      for (const end of [x - 8, x + 48]) rule(p, end, ground + 6, end, ground + 16);
+    });
+    p.note(575, ground - 20, '...', { anchor: 'middle' });
+    p.note(100, ground + 40, 'once', { anchor: 'middle', cls: 'alt' });
+    p.note(345, ground + 62, 'each of these heights', { anchor: 'middle', cls: 'alt' });
+    p.note(345, ground + 96, 'is travelled twice', { anchor: 'middle', cls: 'alt' });
+    return p.svg({
+      id: 'series-geometric-bounces',
+      title: 'The falls and rises of a ball dropped from 5 m: one fall, then each later height travelled up and down',
+      desc: 'A height axis and the ground. First, one arrow points down, labelled 5 m, marked once. Then come three pairs of arrows, one up and one down, with heights 3 m, 1.8 m and 1.08 m, each shorter than the pair before. Three dots show that the pairs carry on. Each pair is bracketed, and the words underneath say each of these heights is travelled twice.',
     });
   },
 

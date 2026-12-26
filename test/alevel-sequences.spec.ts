@@ -629,7 +629,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
 
 // ---------- the pictures ----------
 type Geom = { width: number; height: number; left: number; right: number; top: number; bottom: number; xmin: number; xmax: number; ymin: number; ymax: number };
-type Stated = { terms: [number, number][]; labelled: number[]; hline?: number; key?: string; words: string };
+type Stated = { terms: [number, number][]; labelled: number[]; hline?: number; hlineText?: string; key?: string; words: string };
 const withN = (values: number[]): [number, number][] => values.map((v, i) => [i + 1, v]);
 const STATED: Record<string, Stated> = {
   'sequences-linear': { terms: withN(positions((n) => 3 * n - 2, 6)), labelled: [1, 2, 3, 6], key: 'un = 3n - 2', words: 'Six' },
@@ -639,6 +639,7 @@ const STATED: Record<string, Stated> = {
   'sequences-converge': { terms: withN(run(1, (u) => 0.5 * u + 3, 8)), labelled: [1, 2, 3], hline: 6, key: 'u1 = 1, un+1 = 0.5un + 3', words: 'Eight' },
   'sequences-diverge': { terms: withN(run(1, (u) => -2 * u, 5)), labelled: [1, 2, 3, 4, 5], key: 'u1 = 1, un+1 = -2un', words: 'Five' },
   'sequences-medicine': { terms: withN(run(50, (u) => 0.8 * u + 50, 8)), labelled: [1, 2, 3], hline: 250, key: 'u1 = 50, un+1 = 0.8un + 50', words: 'Eight' },
+  'sequences-breakdown': { terms: withN(run(200, (u) => 1.1 * u - 30, 13).map((u) => Math.round(u * 10) / 10)), labelled: [1, 13], hline: 300, hlineText: 'stays the same at 300', key: 'u1 = 200, un+1 = 1.1un - 30', words: 'Thirteen' },
   'sequences-q-periodic': { terms: withN([4, 1, -2, 4, 1, -2]), labelled: [1, 2, 3, 4, 5, 6], words: 'Six' },
   'sequences-q-limit': { terms: withN(LIMIT_Q), labelled: [1, 2, 3, 4], words: 'Four' },
 };
@@ -720,6 +721,10 @@ test('the pictures show what the page says about them: heights, limits, order, d
   // medicine: below 250 and rising
   const med = t('sequences-medicine');
   expect(med.every((v, i) => v < 250 && (i === 0 || v > med[i - 1]))).toBe(true);
+  // the fish farm: below 300, each fall bigger than the one before, and only the last term drawn is negative
+  const fish = t('sequences-breakdown');
+  expect(fish.every((v, i) => v < 300 && (i < 2 || fish[i - 1] - v > fish[i - 2] - fish[i - 1]))).toBe(true);
+  expect(fish.findIndex((v) => v < 0)).toBe(fish.length - 1);
   // the question figures: the first is periodic with order 3 and u_40 comes from its own block; the second fits u_(n+1) = 0.5u_n + c with one c
   expect(orderOf(t('sequences-q-periodic'))).toBe(3);
   expect(t('sequences-q-periodic').slice(0, 3)).toEqual(cycle3);
@@ -753,7 +758,8 @@ test('every label says the coordinates of its own dot, is nearest its own dot, a
       const mine = own.at(cx, cy);
       for (const other of items.filter((it) => it !== own && (!own.point || it.point))) if (other.at(cx, cy) < mine) problems.push(`${id}: label "${l.text}" is ${Math.round(other.at(cx, cy))}px from "${other.name}" but ${Math.round(mine)}px from its own "${own.name}"`);
       if (l.for === 'limit') {
-        if (l.text !== `y = ${st.hline}`) problems.push(`${id}: the guide-line label "${l.text}" is not "y = ${st.hline}"`);
+        const wanted = st.hlineText ?? `y = ${st.hline}`;
+        if (l.text !== wanted) problems.push(`${id}: the guide-line label "${l.text}" is not "${wanted}"`);
       } else {
         const [n, u] = st.terms[Number(l.for.slice(1)) - 1];
         if (l.text !== `(${n}, ${u})`) problems.push(`${id}: the label "${l.text}" is not the coordinates (${n}, ${u}) of "${l.for}"`);
@@ -789,7 +795,7 @@ test('every label says the coordinates of its own dot, is nearest its own dot, a
 test('every figure states every marked coordinate and guide line in its text alternative, names the rule in its key, and a question figure does not give the answer', async () => {
   const { FIGURES, ITEMS } = await figs();
   const problems: string[] = [];
-  const count: Record<string, string> = { Four: '4', Five: '5', Six: '6', Eight: '8', Nine: '9' };
+  const count: Record<string, string> = { Four: '4', Five: '5', Six: '6', Eight: '8', Nine: '9', Thirteen: '13' };
   for (const [id, make] of Object.entries(FIGURES)) {
     const svg = make();
     const st = STATED[id];
@@ -815,7 +821,7 @@ test('every figure states every marked coordinate and guide line in its text alt
       expect(key, `${id}: the key names the rule`).toEqual([st.key]);
     }
     // the axis letters are n and u_n
-    const letters = m.alts.filter((a) => !(a.anchor === 'start' && Math.abs(a.x - 120) < 1) && !/y = /.test(a.text) && !/^\(/.test(a.text)).map((a) => a.text).sort();
+    const letters = m.alts.filter((a) => !(a.anchor === 'start' && Math.abs(a.x - 120) < 1) && !/y = /.test(a.text) && a.text !== st.hlineText && !/^\(/.test(a.text)).map((a) => a.text).sort();
     expect(letters, `${id}: axis letters`).toEqual(['n', 'un']);
   }
   expect(problems).toEqual([]);
@@ -887,7 +893,7 @@ test('every figure on the page exists, is used once, and every figure file entry
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(9);
+  expect(used.length).toBe(10);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {

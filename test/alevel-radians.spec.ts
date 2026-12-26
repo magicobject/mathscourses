@@ -698,7 +698,7 @@ const upper = (r: number): Fx => (x) => Math.sqrt(Math.max(0, r * r - x * x));
 const lower = (r: number): Fx => (x) => -Math.sqrt(Math.max(0, r * r - x * x));
 const pol = (r: number, a: number): Pt => [r * Math.cos(a), r * Math.sin(a)];
 /** What each picture is meant to show, written here from the page's own numbers (not read from the figure code). */
-type Tag = { at: Pt; text: string; r: number; theta: number; along?: number }; // `along`: how far out the label aims, as a part of r
+type Tag = { at: Pt; text: string; r: number; theta: number; along?: number; start?: number }; // `along`: how far out the label aims, as a part of r; `start`: the angle of the first arm (0 unless said)
 type Stated = {
   curves: { cls: string; f: Fx; from: number; to: number }[];
   points: Record<string, Pt>;
@@ -707,6 +707,7 @@ type Stated = {
   segs?: Record<string, { a: Pt; b: Pt; text: string }>;
   tags?: Record<string, Tag>;
   hlines?: Record<string, { y: number; text: string }>;
+  dashed?: { a: Pt; b: Pt }[]; // dashed straight segments with no label (a drop to the x-axis, a line that halves a shape)
   regions?: { area: number; label: string }[];
   silent?: string[]; // a point whose coordinates are not given in the description (they would give away the answer)
   equal?: boolean; // the same scale on both axes
@@ -783,6 +784,41 @@ const STATED: Record<string, Stated> = {
       regions: [{ area: { triangle: 0.5 * Math.sin(th), sector: 0.5 * th, tangent: 0.5 * ty }[which], label: `the ${which}` }],
     }];
   })),
+  // the three worked examples of a larger angle: the radius, its drop to the x-axis, and the acute angle there (from the page's steps)
+  ...Object.fromEntries(([
+    // [name, the angle, the acute angle, the angle of the first arm of the acute angle, how the two are written]
+    ['two-thirds', (2 * PI) / 3, PI / 3, (2 * PI) / 3, `2${PIC}/3`, `${PIC}/3`, 0.26, 0.42],
+    ['seven-sixths', (7 * PI) / 6, PI / 6, PI, `7${PIC}/6`, `${PIC}/6`, 0.34, 0.66],
+    ['seven-quarters', (7 * PI) / 4, PI / 4, (7 * PI) / 4, `7${PIC}/4`, `${PIC}/4`, 0.34, 0.66],
+  ] as const).map(([name, angle, acute, start, text, acuteText, r, along]): [string, Stated] => {
+    const p = pol(1, angle);
+    const ends = [r * Math.cos(start), r * Math.cos(start + acute)];
+    return [`radians-angle-${name}`, {
+      curves: [{ cls: 'curve', f: upper(1), from: -1, to: 1 }, { cls: 'curve', f: lower(1), from: -1, to: 1 },
+        { cls: 'curve-b', f: angle < PI ? upper(r) : lower(r), from: Math.min(...ends), to: Math.max(...ends) }],
+      points: { o: [0, 0], p }, labels: { o: 'O', p: text }, on: { o: [], p: [] }, equal: true,
+      segs: { op: { a: [0, 0], b: p, text: '' } }, dashed: [{ a: p, b: [p[0], 0] }],
+      tags: { ang: { at: pol(along, start + acute / 2), text: acuteText, r: 1, theta: acute, along, start } },
+    }];
+  })),
+  // triangle OAB cut in half: M is the middle of the chord AB (the picture uses an angle of 2.4 radians and radius 10)
+  'radians-chord-half': (() => {
+    const th = 2.4;
+    const b = pol(10, th);
+    const m: Pt = [(10 + b[0]) / 2, b[1] / 2];
+    const half = (from: number, radius: number, along: number): { curve: { cls: string; f: Fx; from: number; to: number }; tag: Tag } => ({
+      curve: { cls: 'curve-b', f: upper(radius), from: radius * Math.cos(from + th / 2), to: radius * Math.cos(from) },
+      tag: { at: pol(along * 10, from + th / 4), text: `${TH}/2`, r: 10, theta: th / 2, along, start: from },
+    });
+    const first = half(0, 10 / 7, 0.38);
+    const second = half(th / 2, 10 / 6, 0.42);
+    return {
+      curves: [{ cls: 'curve', f: upper(10), from: b[0], to: 10 }, first.curve, second.curve],
+      tags: { ang: first.tag, ang2: second.tag }, points: { o: [0, 0], a: [10, 0], b, m }, labels: { o: 'O', a: 'A', b: 'B', m: 'M' }, on: { o: [], a: [0], b: [0], m: [] }, equal: true,
+      segs: { oa: { a: [0, 0], b: [10, 0], text: 'r' }, ob: { a: [0, 0], b, text: 'r' }, am: { a: [10, 0], b: m, text: `r sin(${TH}/2)` }, mb: { a: m, b, text: '' } },
+      dashed: [{ a: [0, 0], b: m }],
+    } satisfies Stated;
+  })(),
   'radians-q-sector': {
     curves: [{ cls: 'curve', f: upper(8), from: 8 * Math.cos(0.9), to: 8 }, W5.curve],
     tags: W5.tags, points: { o: [0, 0] }, labels: { o: 'O' }, on: { o: [] }, equal: true,
@@ -867,7 +903,11 @@ test('every curve is read back from its drawn path and is the function the page 
     }
     // a guide line is a dashed line across the whole picture, at the value its label names
     const hs = m.guides.filter((l) => l.y1 === l.y2);
-    expect(m.guides.length, `${id}: guide lines`).toBe(Object.keys(st.hlines ?? {}).length);
+    expect(m.guides.length, `${id}: guide lines`).toBe(Object.keys(st.hlines ?? {}).length + (st.dashed ?? []).length);
+    for (const { a, b } of st.dashed ?? []) {
+      const l = m.guides.find((v) => Math.abs(v.x1 - m.px(a[0])) < 0.6 && Math.abs(v.y1 - m.py(a[1])) < 0.6 && Math.abs(v.x2 - m.px(b[0])) < 0.6 && Math.abs(v.y2 - m.py(b[1])) < 0.6);
+      if (!l) problems.push(`${id}: no dashed line from (${a}) to (${b})`);
+    }
     expect(hs.length, `${id}: horizontal guide lines`).toBe(Object.keys(st.hlines ?? {}).length);
     for (const { y } of Object.values(st.hlines ?? {})) {
       const l = hs.find((v) => Math.abs(v.y1 - m.py(y)) < 0.6);
@@ -895,7 +935,8 @@ test('every curve is read back from its drawn path and is the function the page 
     });
     // the small arc at O is a fifth of the radius, and its label is on the bisector
     for (const t of Object.values(st.tags ?? {})) {
-      expect(Math.atan2(t.at[1], t.at[0]), id).toBeCloseTo(t.theta / 2, 9);
+      const middle = (t.start ?? 0) + t.theta / 2;
+      expect(Math.cos(Math.atan2(t.at[1], t.at[0]) - middle), id).toBeCloseTo(1, 9);
       expect(Math.hypot(t.at[0], t.at[1]), id).toBeCloseTo((t.along ?? 0.6) * t.r, 9);
     }
     // a tangent graph has its asymptotes where cos x = 0: the drawn curve is in separate pieces
@@ -961,7 +1002,7 @@ test('every label says its own point, and is nearest its own item and 4px clear 
         // the label's centre is inside the sector: between the two radii (angle strictly between 0 and theta) and nearer O than the arc
         const gx = m.toX(cx);
         const gy = m.toY(cy);
-        const ang = Math.atan2(gy, gx);
+        const ang = (Math.atan2(gy, gx) - (t.start ?? 0) + 4 * PI) % (2 * PI);
         if (!(ang > 0.02 && ang < t.theta - 0.02)) problems.push(`${id}: the angle label "${l.text}" is at angle ${ang.toFixed(3)}, not between the radii (0 and ${t.theta.toFixed(3)})`);
         if (Math.hypot(gx, gy) >= t.r) problems.push(`${id}: the angle label "${l.text}" is outside the circle`);
       }
@@ -1076,7 +1117,7 @@ test('every figure with a marked point O has a small arc and an angle label insi
   for (const [id, st] of Object.entries(STATED)) {
     if (!st.points.o) continue;
     const tags = (ITEMS as Record<string, { kind: string; name: string }[]>)[id].filter((i) => i.kind === 'tag');
-    expect(tags.map((t) => t.name), id).toEqual(['ang']);
+    expect(tags.map((t) => t.name), id).toEqual(id === 'radians-chord-half' ? ['ang', 'ang2'] : ['ang']); // the halved angle has two
     expect(st.curves.some((c) => c.cls === 'curve-b'), id).toBe(true);
   }
 });
