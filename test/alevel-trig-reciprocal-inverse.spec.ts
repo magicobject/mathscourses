@@ -825,6 +825,7 @@ type Stated = {
   segs?: Record<string, { a: Pt; b: Pt }>;
   tags?: Record<string, Pt>;
   equal?: boolean; // the same scale on both axes
+  span?: [number, number]; // one function drawn as several pieces: the x-range they cover together
   pole?: number[]; // the curve is drawn in pieces, one fewer than the number of asymptotes inside it plus one
 };
 const TH = THETA;
@@ -858,6 +859,22 @@ const STATED: Record<string, Stated> = {
     points: { m1: [45, 1], m2: [90, 0], m3: [135, -1] }, on: { m1: [0], m2: [0], m3: [0] },
     labels: { m1: `(45${DEG}, 1)`, m2: `(90${DEG}, 0)`, m3: `(135${DEG}, -1)`, v1: `x = 180${DEG}`, v2: `x = 360${DEG}` },
     desc: { m1: `(45${DEG}, 1)`, m2: `(90${DEG}, 0)`, m3: `(135${DEG}, -1)` }, vlines: { v1: 180, v2: 360 }, pole: [0, 180, 360],
+  },
+  [`${ID}-piece-sin`]: {
+    curves: [{ cls: 'curve-b', f: S, from: -360, to: -90 }, { cls: 'curve', f: S, from: -90, to: 90 }, { cls: 'curve-b', f: S, from: 90, to: 360 }],
+    points: { s1: [-330, 0.5], s2: [-210, 0.5], s3: [30, 0.5], s4: [150, 0.5], e1: [-90, -1], e2: [90, 1] },
+    on: { s1: [0], s2: [0], s3: [1], s4: [2], e1: [0, 1], e2: [1, 2] },
+    labels: { s1: `-330${DEG}`, s2: `-210${DEG}`, s3: `30${DEG}`, s4: `150${DEG}`, e1: `(-90${DEG}, -1)`, e2: `(90${DEG}, 1)`, k: 'y = 0.5' },
+    desc: { s1: `(-330${DEG}, 0.5)`, s2: `(-210${DEG}, 0.5)`, s3: `(30${DEG}, 0.5)`, s4: `(150${DEG}, 0.5)`, e1: `(-90${DEG}, -1)`, e2: `(90${DEG}, 1)` }, hlines: { k: 0.5 }, span: [-360, 360],
+  },
+  [`${ID}-piece-cos`]: {
+    curves: [{ cls: 'curve-b', f: C, from: -360, to: 0 }, { cls: 'curve', f: C, from: 0, to: 180 }, { cls: 'curve-b', f: C, from: 180, to: 360 }],
+    points: { e1: [0, 1], e2: [180, -1] }, on: { e1: [0, 1], e2: [1, 2] },
+    labels: { e1: `(0${DEG}, 1)`, e2: `(180${DEG}, -1)` }, desc: { e1: `(0${DEG}, 1)`, e2: `(180${DEG}, -1)` },
+  },
+  [`${ID}-piece-tan`]: {
+    curves: [{ cls: 'curve-b', f: (x) => Math.tan(x * RAD), from: -225, to: -90 }, { cls: 'curve', f: (x) => Math.tan(x * RAD), from: -90, to: 90 }, { cls: 'curve-b', f: (x) => Math.tan(x * RAD), from: 90, to: 225 }],
+    points: {}, on: {}, labels: { v1: `x = -90${DEG}`, v2: `x = 90${DEG}` }, desc: {}, vlines: { v1: -90, v2: 90 },
   },
   [`${ID}-sec-solve`]: {
     curves: [{ cls: 'curve', f: SECF, from: 0, to: 360 }],
@@ -993,7 +1010,7 @@ test('every curve is read back from its drawn path and is the function the page 
     for (const [name, k] of Object.entries(st.hlines ?? {})) {
       const onLine = Object.entries(st.points).filter(([, p]) => Math.abs(p[1] - k) < 5e-4).map(([n]) => n);
       if (onLine.length === 0) continue;
-      const meets = sols((x) => st.curves[0].f(x) - k, st.curves[0].from, st.curves[0].to).map((v) => Math.round(v * 1e3) / 1e3);
+      const meets = sols((x) => st.curves[0].f(x) - k, ...(st.span ?? [st.curves[0].from, st.curves[0].to])).map((v) => Math.round(v * 1e3) / 1e3);
       const markedX = onLine.map((n) => st.points[n][0]).sort((a, b) => a - b);
       if (JSON.stringify(markedX) !== JSON.stringify(meets)) problems.push(`${id}: the marked points on ${name} are ${markedX}, but the curve meets the line at ${meets}`);
     }

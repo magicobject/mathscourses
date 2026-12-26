@@ -399,7 +399,7 @@ const pointsOf = (svg: string) => [...svg.matchAll(/<circle class="pt(?:-open)?"
 
 test('every curve is drawn from its function: the path is read back and compared, and tangent breaks at its asymptotes', async () => {
   const { ids, geo } = await allFigures();
-  expect(ids.length).toBe(20);
+  expect(ids.length).toBe(21);
   const problems: string[] = [];
   let compared = 0;
   for (const figure of ids) {
@@ -574,7 +574,7 @@ test('the x-axis numbers sit at the right x positions', async () => {
 
 test('the unit circle figures put P at the stated angle, and the quadrant figure labels each quarter correctly', async () => {
   const { geo } = await allFigures();
-  for (const [figure, angle] of [['trig-graphs-unit-circle', 150], ['trig-graphs-q-circle', 300]] as const) {
+  for (const [figure, angle] of [['trig-graphs-unit-circle-acute', 30], ['trig-graphs-unit-circle', 150], ['trig-graphs-q-circle', 300]] as const) {
     const { svg, meta } = geo(figure);
     const pl = planeOf(svg)!;
     // one pixel scale on both axes
