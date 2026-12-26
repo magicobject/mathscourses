@@ -80,8 +80,6 @@ These findings wait for a decision and are left out of the first wave:
 
 | Finding | Decision needed |
 |---|---|
-| BIG-59 | A letter-frequency chart needs a real, sourced count of letters. |
-| SITE-01 | A course map on the Introduction page: its course list is shorter than the Courses page, so the list has to be settled first. |
 | BEY-52 | Sketches inside paper solutions: `docs/beyond-papers-authoring.md` says papers hold questions only. |
 
 ## Limits of this review

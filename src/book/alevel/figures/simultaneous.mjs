@@ -94,6 +94,21 @@ export const FIGURES = {
     });
   },
 
+  'simultaneous-hyperbola': () => {
+    const p = eq({ xmin: -5, xmax: 5, ymid: 0, width: 540, height: 640 });
+    key(p, [['curve', 'xy = 3, two branches'], ['curve-b', 'y = 2x - 1']]);
+    p.curve((x) => 3 / x, { from: -5, to: -0.3, cls: 'curve' });
+    p.curve((x) => 3 / x, { from: 0.3, to: 5, cls: 'curve' });
+    p.straight(2, -1, { cls: 'curve-b' });
+    p.point(1.5, 2, { label: '(3/2, 2)', dx: 18, dy: -8 });
+    p.point(-1, -3, { label: '(-1, -3)', dx: -18, dy: 8, anchor: 'end' });
+    return finish(p, {
+      id: 'simultaneous-hyperbola',
+      title: 'The line y = 2x - 1 meets the curve xy = 3 at (3/2, 2) and (-1, -3)',
+      desc: 'The curve xy = 3 has two separate solid branches, one where x and y are both positive and one where both are negative. A dashed straight line y equals 2x minus 1 rises to the right and cuts each branch once, at (3/2, 2) and at (-1, -3).',
+    });
+  },
+
   // ---- 3. how many points ----
   'simultaneous-cases': () => {
     const p = eq({ xmin: -2, xmax: 6, ymid: 0, keys: 4, height: 700 });
@@ -109,6 +124,25 @@ export const FIGURES = {
       title: 'A curve and three parallel lines: cuts twice, touches once, misses',
       desc: 'A solid U-shaped curve, y equals x squared minus 2x. Three parallel lines rise to the right with gradient 2. The highest, dotted, cuts the curve at two points. The middle one, dashed, touches the curve at one point, (2, 0), and is a tangent. The lowest, dash-dot, stays below the curve and does not meet it.',
     }));
+  },
+
+  // ---- 3. the two tangents through the origin ----
+  'simultaneous-tangents': () => {
+    const p = plane({ grid: false, ticks: false, tickLabels: false, width: 540, height: 720, top: 176, left: 40, right: 40, xmin: -5, xmax: 8, ymin: -6, ymax: 40 });
+    key(p, [['curve', 'y = x^2 - 4x + 9'], ['curve-b', 'y = 2x and y = -10x'], ['curve-c', 'y = 4x cuts it twice']]);
+    p.curve((x) => x * x - 4 * x + 9, { cls: 'curve' });
+    p.straight(2, 0, { cls: 'curve-b' });
+    p.straight(-10, 0, { cls: 'curve-b' });
+    p.straight(4, 0, { cls: 'curve-c' });
+    p.point(3, 6, { label: '(3, 6)', dx: 12, dy: 30 });
+    p.point(-3, 30, { label: '(-3, 30)', dx: 30, dy: 4 });
+    p.point(4 - Math.sqrt(7), 4 * (4 - Math.sqrt(7)));
+    p.point(4 + Math.sqrt(7), 4 * (4 + Math.sqrt(7)));
+    return finish(p, {
+      id: 'simultaneous-tangents',
+      title: 'Two lines through the origin touch the curve y = x^2 - 4x + 9',
+      desc: 'A solid U-shaped curve, y equals x squared minus 4x plus 9, above the x-axis. Two dashed lines through the origin each touch it once: y = 2x at (3, 6) and y = -10x at (-3, 30). A dotted line through the origin, y = 4x, is steeper than y = 2x and cuts the curve at two marked points.',
+    });
   },
 
   // ---- 4. setting up from a problem ----

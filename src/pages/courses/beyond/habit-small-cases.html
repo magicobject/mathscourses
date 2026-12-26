@@ -61,6 +61,7 @@
   <div class="wrap narrow">
     <h2>1. Start with the smallest cases</h2>
     <p><b>An example first.</b> What is the sum of the first 20 odd numbers? Adding twenty numbers is slow, and you would not learn anything from it. Instead, ask the same question for 1, 2, 3, 4 and 5 odd numbers, and write the answers down: 1, then 1 + 3 = 4, then 1 + 3 + 5 = 9, then 16, then 25. These are the square numbers. The sum of the first 5 odd numbers is {m:5^2=25}, so a good guess is that the sum of the first {m:n} odd numbers is {m:n^2}, and the sum of the first 20 is {m:20^2=400}.</p>
+{fig:habit-small-cases-odd-squares}
     <p>The habit has three moves: <b>work out</b> the small cases carefully, <b>tabulate</b> them in order, and <b>look</b> at what changes and what stays the same from one row to the next.</p>
     <div class="key">
       <p><b>Key idea:</b> when you cannot see how to solve a problem for a large case, solve it for the smallest cases first.</p>
@@ -74,6 +75,7 @@
       <h3>Worked example: handshakes</h3>
       <p>Each person in a room shakes hands once with every other person. How many handshakes are there when 10 people are in the room?</p>
       <ol class="steps"><li>Small cases: 2 people give 1 handshake. 3 people give 3 (each of three pairs). 4 people give 6. 5 people give 10.</li><li>Look at what changes. The totals 1, 3, 6, 10 go up by 2, 3 and 4. When a new person arrives, they shake hands with everyone already there, so the new handshakes number one fewer than the people in the room at the end.</li><li>Carry on the pattern: 6 people give {m:10+5=15}, 7 give {m:15+6=21}, 8 give {m:21+7=28}, 9 give {m:28+8=36}, 10 give {m:36+9=45}.</li></ol>
+{fig:habit-small-cases-handshakes}
       <p>The answer is 45. There is also a direct reason: each of the 10 people shakes 9 hands, which is {m:10*9=90} hands, and each handshake uses two hands, so there are {m:frac(10*9, 2)=45} handshakes.</p>
     </div>
     <div class="worked">
@@ -137,6 +139,7 @@
   <div class="wrap narrow">
     <h2>2. Find the rule by taking differences</h2>
     <p><b>An example first.</b> A sequence begins 2, 5, 10, 17, 26. What is the 10th term? Write the {term:first-difference|first differences}: 3, 5, 7, 9. They are not equal, so the sequence does not go up in equal steps. Now take the differences of those: 2, 2, 2. These are the {term:second-difference|second differences}, and they are all equal. That points to a rule with {m:n^2} in it. Compare the terms with {m:n^2}, which is 1, 4, 9, 16, 25: every term is exactly 1 more. So the rule is {m:n^2+1}, and the 10th term is {m:10^2+1=101}.</p>
+{fig:habit-small-cases-differences}
     <div class="key">
       <p><b>Key idea:</b> take differences until they are equal.</p>
       <ul class="tick">

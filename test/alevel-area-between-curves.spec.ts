@@ -832,6 +832,7 @@ const parabolaUp: Fn = (x) => 6 * x - x * x;
 const fall: Fn = (x) => 4 - x * x;
 const STATED: Record<string, Stated> = {
   'area-between-curves-strips-lower': { curves: [cv('curve', sq, 0, 3.1)], rects: strip(sq, 0, 3, 6, 'left'), points: [P('end', 3, 9, '(3, 9)', [0])], keyRows: 2, total: 6.875, needs: [/six/i, '0.5', '(3, 9)', 'left edge'] },
+  'area-between-curves-strips-column': { curves: [cv('curve', sq, 0, 3.1)], rects: [...strip(sq, 0, 3, 6, 'left'), ...[0, 4].flatMap((column) => Array.from({ length: 6 }, (_, i) => ({ name: `piece${column}-${i}`, from: column || i * 0.5, to: (column || i * 0.5) + 0.5, low: sq(i * 0.5), high: sq((i + 1) * 0.5), hatch: true })))], keyRows: 3, needs: ['six', '0.5 wide and 9 high'] },
   'area-between-curves-strips-upper': { curves: [cv('curve', sq, 0, 3.1)], rects: strip(sq, 0, 3, 6, 'right'), points: [P('end', 3, 9, '(3, 9)', [0])], keyRows: 2, total: 11.375, needs: [/six/i, '0.5', '(3, 9)', 'right edge'] },
   'area-between-curves-strips-line': { curves: [cv('curve', idn, 0, 2.1)], rects: [...strip(idn, 0, 2, 4, 'right', true), ...strip(idn, 0, 2, 4, 'left')], points: [P('end', 2, 2, '(2, 2)', [0])], keyRows: 3, needs: ['(2, 2)', '0, 0.5, 1 and 1.5', '0.5, 1, 1.5 and 2', '0.5'] },
   'area-between-curves-strips-four': { curves: [cv('curve', sq, 0, 2.2)], rects: strip(sq, 0, 2, 4, 'left'), keyRows: 2, total: 1.75, needs: ['four', 'left edge'] },
@@ -885,11 +886,35 @@ const expectedPolygons = (st: Stated) => [
   ...(st.rectsY ?? []).map((r) => ({ name: r.name, area: (r.right - r.left) * (r.to - r.from), x0: r.left, x1: r.right, hatch: true })),
 ];
 
+// Four graphs in one picture, so it has its own test (below) and is not in STATED.
+const STRIP_PANELS_ID = 'area-between-curves-strips-halving';
+const singleGraphs = (figures: object) => (Object.entries(figures) as [string, () => string][]).filter(([id]) => id !== STRIP_PANELS_ID);
+
+test('the four strip panels: every strip has its true size, and the gap written under each panel is the table\'s', async () => {
+  const { FIGURES, STRIP_PANELS } = await import('../src/book/alevel/figures/area-between-curves.mjs');
+  const svg = (FIGURES as unknown as Record<string, () => string>)[STRIP_PANELS_ID]();
+  const table = [...SOURCE.matchAll(/<tr><th scope="row">(\d+)<\/th><td>[\d.]+<\/td><td>([\d.]+)<\/td><td>([\d.]+)<\/td><td>([\d.]+)<\/td><\/tr>/g)].slice(0, 4).map((m) => m.slice(1).map(Number));
+  expect(table.map((row) => row[0])).toEqual([3, 6, 12, 24]);
+  expect(STRIP_PANELS.panels.map((panel) => panel.n)).toEqual([3, 6, 12, 24]);
+  const polygons = [...svg.matchAll(/<polygon class="(shade|shade-hatch) strip"[^>]* points="([^"]*)"/g)].map((m) => ({ hatch: m[1] === 'shade-hatch', pts: m[2].split(' ').map((q) => q.split(',').map(Number)) }));
+  STRIP_PANELS.panels.forEach((panel, k) => {
+    const [n, lower, upper, gap] = table[k];
+    const perArea = ((panel.right - panel.left) / 3) * ((panel.bottom - panel.top) / 9);
+    const mine = polygons.filter(({ pts }) => pts.every(([x, y]) => x >= panel.left - 0.1 && x <= panel.right + 0.1 && y >= panel.top - 0.1 && y <= panel.bottom + 0.1));
+    const area = (hatch: boolean) => mine.filter((q) => q.hatch === hatch).reduce((sum, { pts }) => sum + (Math.max(...pts.map(([x]) => x)) - Math.min(...pts.map(([x]) => x))) * (Math.max(...pts.map(([, y]) => y)) - Math.min(...pts.map(([, y]) => y))), 0) / perArea;
+    expect(mine.filter((q) => q.hatch).length, `n = ${n}: hatched pieces`).toBe(n);
+    expect(area(false), `n = ${n}: lower sum`).toBeCloseTo(lower, 1);
+    expect(area(true), `n = ${n}: gap`).toBeCloseTo(gap, 1);
+    expect(upper - lower, `n = ${n}: the table's own gap`).toBeCloseTo(gap, 9);
+    expect(svg).toContain(`>n = ${n}, gap ${gap}<`);
+  });
+});
+
 test('every figure is the one the page says: curves, shaded regions (by area), strips, points and guide lines are where they are named', async () => {
   const { FIGURES, GEOM, ITEMS } = await import('../src/book/alevel/figures/area-between-curves.mjs');
-  expect(Object.keys(FIGURES).sort()).toEqual(Object.keys(STATED).sort());
+  expect(singleGraphs(FIGURES).map(([id]) => id).sort()).toEqual(Object.keys(STATED).sort());
   const problems: string[] = [];
-  for (const [id, make] of Object.entries(FIGURES) as [string, () => string][]) {
+  for (const [id, make] of singleGraphs(FIGURES)) {
     const svg = make();
     const g = (GEOM as Record<string, Geom>)[id];
     const st = STATED[id];
@@ -969,7 +994,7 @@ test('every label says its own item, is nearest its own item, on its item\'s sid
   const { FIGURES, GEOM } = await import('../src/book/alevel/figures/area-between-curves.mjs');
   const problems: string[] = [];
   let labelled = 0;
-  for (const [id, make] of Object.entries(FIGURES) as [string, () => string][]) {
+  for (const [id, make] of singleGraphs(FIGURES)) {
     const svg = make();
     const g = (GEOM as Record<string, Geom>)[id];
     const st = STATED[id];
@@ -1057,7 +1082,7 @@ test('every label says its own item, is nearest its own item, on its item\'s sid
 test('every figure states every coordinate in its text alternative, and no question figure gives its answer', async () => {
   const { FIGURES } = await import('../src/book/alevel/figures/area-between-curves.mjs');
   const problems: string[] = [];
-  for (const [id, make] of Object.entries(FIGURES) as [string, () => string][]) {
+  for (const [id, make] of singleGraphs(FIGURES)) {
     const svg = make();
     const title = /<title id="[^"]*">([^<]*)<\/title>/.exec(svg)?.[1] ?? '';
     const desc = /<desc id="[^"]*">([^<]*)<\/desc>/.exec(svg)?.[1] ?? '';
