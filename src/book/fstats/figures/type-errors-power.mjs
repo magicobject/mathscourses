@@ -69,7 +69,7 @@ export const FIGURES = {
     alternativeCurve: { mu: Z_ALPHA + Z_BETA, sigma: 1 },
     critical: Z_ALPHA,
     tail: 'upper',
-    reach: 2.6,
+    reach: 2.2,
     ymax: 0.78,
     isCriticalMarked: false,
     spans: [
@@ -78,8 +78,8 @@ export const FIGURES = {
       { from: 0, to: Z_ALPHA + Z_BETA, y: 0.62, label: '\u03b4' },
     ],
     callouts: [
-      { x: 4.6, y: 0.4, text: 'area \u03b1', to: [1.95, 0.025] },
-      { x: -1.6, y: 0.4, text: 'area \u03b2', to: [1.25, 0.05] },
+      { x: 4.6, y: 0.4, text: 'area \u03b1', to: [2.1, 0.02] },
+      { x: -1.6, y: 0.4, text: 'area \u03b2', to: [1.05, 0.03] },
     ],
     xlabel: 'Sample mean',
     xticks: [{ at: 0, text: '\u03bc_0' }, { at: Z_ALPHA, text: 'critical value' }, { at: Z_ALPHA + Z_BETA, text: '\u03bc_1' }],
