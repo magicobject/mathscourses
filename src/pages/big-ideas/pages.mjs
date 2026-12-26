@@ -25,7 +25,7 @@ export const BIG_IDEAS = [
 export const AGE_BANDS = [
   { id: 'younger', name: 'Younger pupils', ages: 'about 5 to 8', note: 'An adult reads along and talks about it.' },
   { id: 'middle', name: 'Middle years', ages: 'about 8 to 11', note: 'Most can read it alone and say what they think aloud.' },
-  { id: 'older', name: 'Older and keen', ages: 'about 10 and up', note: 'Longer arguments, for anyone who likes a challenge.' },
+  { id: 'older', name: 'Ready to take the next step', ages: 'about 10 and up', note: 'Longer arguments, for anyone who likes a challenge.' },
 ];
 
 /** The hub, at /big-ideas/ (public/big-ideas/index.html). */
@@ -990,6 +990,25 @@ export const BIG_IDEAS_PAGES = [
     navLabel: 'Sizes of infinity',
     titleContains: 'Infinity Bigger',
     headingPattern: 'Is one infinity bigger than another',
+  },
+  {
+    id: 'every-number-in-a-gap',
+    courseTopics: ['gcse/fractions'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'infinity',
+    next: [
+      { id: 'hilbert-hotel', why: 'The same squeeze, told as a full hotel that always has room.' },
+      { id: 'bigger-infinities', why: 'A collection that will not fit in a list, however you try.' },
+    ],
+    ages: '11 and up',
+    band: 'older',
+    question: 'The counting numbers never end. Can all of them fit between 0 and 1, with room left over?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><path d="M6 30 H54 M6 22 V38 M54 22 V38" fill="none" stroke="#1d1b2e" stroke-width="2"/><g fill="#1d1b2e"><circle cx="54" cy="30" r="3.5"/><circle cx="30" cy="30" r="3.5"/><circle cx="22" cy="30" r="3"/><circle cx="18" cy="30" r="2.5"/><circle cx="15.6" cy="30" r="2"/><circle cx="14" cy="30" r="2"/><circle cx="12" cy="30" r="2"/><circle cx="10" cy="30" r="2"/><circle cx="8" cy="30" r="2"/></g></svg>',
+    title: 'Every Counting Number in One Small Gap | Maths Courses',
+    description: 'One short rule lands every counting number between 0 and 1. Then fit a whole new copy into every gap, and see how little room they all take.',
+    navLabel: 'Numbers in a gap',
+    titleContains: 'One Small Gap',
+    headingPattern: 'Every counting number in one small gap',
   },
   {
     id: 'doubling-a-square',

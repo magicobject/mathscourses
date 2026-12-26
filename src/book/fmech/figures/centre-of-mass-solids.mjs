@@ -1,9 +1,11 @@
 // Figures for the Centre of mass of solids topic page (src/pages/courses/further-mechanics/centre-of-mass-solids.html).
-// Each is drawn by lamina() (src/book/fmech/figure-lib.mjs) as the solid's profile: the section through its axis, which
+// The solid itself (lessons 1 and 3) is drawn by functions in this file. Every other figure is drawn by lamina()
+// (src/book/fmech/figure-lib.mjs) as the solid's profile: the section through its axis, which
 // is the region under the curve together with its mirror image below the axis. A disc is an outline rectangle across
 // the profile, a dot is the centre of a disc or of one piece, and a cross marks the centre of mass G. Curved edges are
 // polygons through points worked out here from the curve's own equation. A figure on a question never carries G.
 import { lamina } from '../figure-lib.mjs';
+import { dimension, dot, fmt, guideLine, polygonOf, sketch, solidLine, toRadians, words } from '../figure-parts.mjs';
 
 const CURVE_POINTS = 40;
 
@@ -34,7 +36,148 @@ export const CYLINDER_CONE_G = (90 * 5 + 18 * 11.5) / 108;
 // the scooped cylinder of lesson 7: radius 5, height 12, a hemisphere of radius 5 taken out of the top
 export const SCOOPED_G = (300 * 6 - (250 / 3) * 10.125) / (300 - 250 / 3);
 
+/** Lesson 3: x-bar of the solid under y = sqrt(x) from 0 to 4, the integral of x^2 over the integral of x. */
+export const ROOT_SOLID_G = (4 ** 3 / 3) / (4 ** 2 / 2);
+
+// ---------- the solid seen from the side, for lessons 1 and 3 ----------
+// The solid is seen from a little to the right of side on: a circle of radius r across the axis is drawn as an ellipse r high
+// and VIEW * r wide either side of its centre.
+const VIEW = 0.3;
+const SOLID_END = 4; // the region runs from x = 0 to x = 4
+const DRAWN_DISC_AT = 2.5; // the disc of the section figure, so both pictures show the same one
+
+const ellipseAt = ([cx, cy], radius, cls, data = '') => `<ellipse class="${cls}"${data ? ` ${data}` : ''} cx="${fmt(cx)}" cy="${fmt(cy)}" rx="${fmt(VIEW * radius)}" ry="${fmt(radius)}"/>`;
+/** Half of such an ellipse: the right-hand end face is in view, so the near half bulges to the left (drawn solid) and the far half to the right (hidden, drawn dashed). */
+const halfEllipse = ([cx, cy], radius, half, cls) => `<path class="${cls}" fill="none" d="M ${fmt(cx)} ${fmt(cy - radius)} A ${fmt(VIEW * radius)} ${fmt(radius)} 0 0 ${half === 'right' ? 1 : 0} ${fmt(cx)} ${fmt(cy + radius)}"/>`;
+
+/** Points on Y = sqrt(X - start) up to X = end, evenly spaced in Y so the round end at the start is smooth. */
+const rootPoints = (start, end, count = 60) => Array.from({ length: count + 1 }, (_, i) => {
+  const Y = (Math.sqrt(end - start) * i) / count;
+  return [start + Y * Y, Y];
+});
+
+/**
+ * The outline of the solid under y = sqrt(x) in this view. Its circles are ((X - x) / VIEW)^2 + Y^2 = x; the curve that touches
+ * them all is Y^2 = X + VIEW^2 / 4, and it meets the end circle (x = 4) where X = 4 - VIEW^2 / 2.
+ */
+function solidOutline(toPage) {
+  const [start, end] = [-(VIEW ** 2) / 4, SOLID_END - VIEW ** 2 / 2];
+  const upper = rootPoints(start, end);
+  return [...[...upper].reverse(), ...upper.map(([X, Y]) => [X, -Y])].map(toPage);
+}
+
+/** The flat region under y = sqrt(x), with a curved arrow round the x-axis. */
+function regionToTurnFigure(meta) {
+  const unit = 110;
+  const origin = [90, 290];
+  const toPage = ([x, y]) => [origin[0] + x * unit, origin[1] - y * unit];
+  const turnAt = toPage([4.75, 0]);
+  const [turnWidth, turnHeight] = [17, 46];
+  const tail = [turnAt[0] + turnWidth * Math.cos(toRadians(150)), turnAt[1] - turnHeight * Math.sin(toRadians(150))];
+  const tip = [turnAt[0] + turnWidth * Math.cos(toRadians(205)), turnAt[1] - turnHeight * Math.sin(toRadians(205))];
+  return sketch('solidView', meta, 720, 380, [
+    polygonOf([...rootPoints(0, SOLID_END), [SOLID_END, 0]].map(toPage), 'wedge', 'data-region="flat"'),
+    solidLine(toPage([-0.3, 0]), toPage([5.1, 0])), solidLine(toPage([0, -0.4]), toPage([0, 2.3])),
+    `<path class="axis" data-turn="x-axis" d="M ${fmt(tail[0])} ${fmt(tail[1])} A ${turnWidth} ${turnHeight} 0 1 1 ${fmt(tip[0])} ${fmt(tip[1])}"/>`,
+    `<polygon class="arrowhead" points="${fmt(tip[0] + 1)},${fmt(tip[1] - 16)} ${fmt(tip[0] - 8)},${fmt(tip[1] + 3)} ${fmt(tip[0] + 10)},${fmt(tip[1] + 1)}"/>`,
+    words([toPage([1.6, 1.6])[0], toPage([1.6, 1.6])[1]], 'y = \u221ax', { anchor: 'end' }),
+    solidLine([toPage([4, 0])[0], origin[1] - 6], [toPage([4, 0])[0], origin[1] + 6], 'tick'), words([toPage([4, 0])[0], origin[1] + 34], '4', { small: true }),
+    words([origin[0] - 12, origin[1] + 32], 'O', { anchor: 'end', small: true }),
+    words([origin[0] + 14, toPage([0, 2.3])[1] + 10], 'y (m)', { anchor: 'start', small: true }),
+    words([toPage([5.1, 0])[0], origin[1] + 74], 'x (m)', { anchor: 'middle', small: true }),
+  ]);
+}
+
+/** The solid itself, with its circular end face and one circle round it. */
+function solidFigure(meta) {
+  const unit = 100;
+  const origin = [110, 240];
+  const toPage = ([x, y]) => [origin[0] + x * unit, origin[1] - y * unit];
+  const middleCircle = [toPage([2, 0]), rootCurve(2) * unit];
+  return sketch('solidView', meta, 720, 480, [
+    polygonOf(solidOutline(toPage), 'wedge', 'data-solid="root"'),
+    halfEllipse(...middleCircle, 'right', 'guide'), halfEllipse(...middleCircle, 'left', 'axis'),
+    ellipseAt(toPage([SOLID_END, 0]), rootCurve(SOLID_END) * unit, 'body-block', 'data-end-face="4"'),
+    guideLine(toPage([0, 0]), toPage([SOLID_END, 0])),
+    solidLine(toPage([-0.7, 0]), toPage([0, 0])), solidLine(toPage([SOLID_END, 0]), toPage([5.1, 0])),
+    words([toPage([5.1, 0])[0] + 12, origin[1] + 8], 'x', { anchor: 'start', small: true }),
+    words([toPage([1, 1.45])[0] - 18, toPage([1, 1.45])[1]], 'y = \u221ax', { anchor: 'middle' }),
+  ]);
+}
+
+/** The solid with the disc at x = 2.5 lifted out above it. Its thickness is drawn larger than thin, so it can be seen. */
+function liftedDiscFigure(meta) {
+  const unit = 84;
+  const origin = [120, 500];
+  const toPage = ([x, y]) => [origin[0] + x * unit, origin[1] - y * unit];
+  const radius = rootCurve(DRAWN_DISC_AT) * unit;
+  const halfThickness = 12;
+  const place = toPage([DRAWN_DISC_AT, 0]);
+  const lifted = [place[0], 176];
+  const [backFace, frontFace] = [[lifted[0] - halfThickness, lifted[1]], [lifted[0] + halfThickness, lifted[1]]];
+  const rim = `<path class="body-block" d="M ${fmt(frontFace[0])} ${fmt(frontFace[1] - radius)} L ${fmt(backFace[0])} ${fmt(backFace[1] - radius)} A ${fmt(VIEW * radius)} ${fmt(radius)} 0 0 0 ${fmt(backFace[0])} ${fmt(backFace[1] + radius)} L ${fmt(frontFace[0])} ${fmt(frontFace[1] + radius)} Z"/>`;
+  const slot = [-halfThickness, halfThickness].map((shift) => halfEllipse([place[0] + shift, place[1]], rootCurve(DRAWN_DISC_AT + shift / unit) * unit, 'left', 'axis'));
+  const dimensionY = lifted[1] - radius - 18;
+  return sketch('solidView', meta, 720, 736, [
+    polygonOf(solidOutline(toPage), 'wedge', 'data-solid="root"'),
+    ellipseAt(toPage([SOLID_END, 0]), rootCurve(SOLID_END) * unit, 'wedge', 'data-end-face="4"'),
+    slot,
+    guideLine(toPage([0, 0]), toPage([SOLID_END, 0])), solidLine(toPage([-0.7, 0]), toPage([0, 0])), solidLine(toPage([SOLID_END, 0]), toPage([5.1, 0])),
+    guideLine([place[0], lifted[1] + radius + 6], [place[0], place[1] - radius]),
+    rim, ellipseAt(frontFace, radius, 'body-block', `data-disc-at="${DRAWN_DISC_AT}" data-disc-radius="${fmt(rootCurve(DRAWN_DISC_AT))}"`),
+    solidLine(frontFace, [frontFace[0], frontFace[1] - radius]), dot(frontFace, 7),
+    words([frontFace[0] + 60, lifted[1] - radius / 2 + 8], 'y', { anchor: 'start' }), guideLine([frontFace[0] + 54, lifted[1] - radius / 2], [frontFace[0] + 4, lifted[1] - radius / 2]),
+    solidLine([backFace[0], dimensionY], [frontFace[0], dimensionY]), solidLine([backFace[0], dimensionY - 7], [backFace[0], dimensionY + 7], 'tick'), solidLine([frontFace[0], dimensionY - 7], [frontFace[0], dimensionY + 7], 'tick'),
+    words([frontFace[0] + 14, dimensionY + 6], '\u03b4x', { anchor: 'start' }),
+    dot(toPage([0, 0]), 5), words([origin[0] - 12, origin[1] + 34], 'O', { anchor: 'end', small: true }),
+    dimension(toPage([0, 0]), place, -(rootCurve(SOLID_END) * unit + 16), 'x', [0, 34, 'middle'], { guideGap: 6 }),
+  ]);
+}
+
+const DOT_COUNT = 8; // the discs of lesson 3's picture, each 0.5 m thick
+/** The solid's discs as particles on the axis: each dot's area goes with the mass of its disc (y^2 = x), and the row balances at G. */
+function discsAsParticlesFigure(meta) {
+  const unit = 130;
+  const origin = [90, 60];
+  const thickness = SOLID_END / DOT_COUNT;
+  const centres = Array.from({ length: DOT_COUNT }, (_, i) => (i + 0.5) * thickness);
+  const balance = origin[0] + ROOT_SOLID_G * unit;
+  const top = origin[1] + 20;
+  return sketch('solidView', meta, 720, 170, [
+    solidLine(origin, [origin[0] + 4.3 * unit, origin[1]]),
+    [0, 1, 2, 3, 4].map((x) => [solidLine([origin[0] + x * unit, origin[1] - 7], [origin[0] + x * unit, origin[1] + 7], 'tick'), words([origin[0] + x * unit, origin[1] + 48], x === 0 ? 'O' : String(x), { small: true })]),
+    centres.map((x) => dot([origin[0] + x * unit, origin[1]], 18 * Math.sqrt(x / SOLID_END)).replace('<circle ', `<circle data-disc-centre="${x}" `)),
+    polygonOf([[balance, top], [balance - 16, top + 30], [balance + 16, top + 30]], 'support-triangle', `data-balance="${fmt(ROOT_SOLID_G)}"`),
+    words([balance, top + 62], 'G'),
+    words([origin[0] + 4.3 * unit + 10, origin[1] + 8], 'x', { anchor: 'start', small: true }),
+  ]);
+}
+
 export const FIGURES = {
+  // ---- lesson 1: from the flat region to the solid ----
+  'centre-of-mass-solids-region': () => regionToTurnFigure({
+    id: 'centre-of-mass-solids-region',
+    title: 'The flat region under y = the square root of x, about to be turned round the x-axis',
+    desc: 'The flat region under the curve y = the square root of x, above the x-axis, from the origin O to x = 4 metres. A curved arrow goes round the x-axis at its right-hand end, to show the region being turned a full turn about that axis.',
+  }),
+  'centre-of-mass-solids-solid': () => solidFigure({
+    id: 'centre-of-mass-solids-solid',
+    title: 'The solid made by turning the region about the x-axis',
+    desc: 'The solid seen from the side and a little from its right-hand end. It is rounded at the origin, on the left, and widens to a flat circular end face on the right, drawn as an ellipse. The x-axis runs through the middle, dashed inside the solid. One circle is drawn round the solid half way along, with its far side dashed. The upper edge of the solid is the curve y = the square root of x.',
+  }),
+  'centre-of-mass-solids-lifted-disc': () => liftedDiscFigure({
+    id: 'centre-of-mass-solids-lifted-disc',
+    title: 'One thin disc lifted out of the solid',
+    desc: 'The same solid, with the place of one thin slice marked at a distance x from the origin O. Above it is that slice, a disc like a coin standing on its edge. The radius of the disc is labelled y, the height of the curve at that place, and its thickness is labelled delta x. A dot marks the centre of the disc, which belongs on the x-axis.',
+  }),
+
+  // ---- lesson 3: the discs as particles ----
+  'centre-of-mass-solids-particles': () => discsAsParticlesFigure({
+    id: 'centre-of-mass-solids-particles',
+    title: 'The discs of the solid as a row of particles on the axis',
+    desc: 'The x-axis alone, marked from O to 4 metres. Eight dots sit on it at equal spacings, one for the centre of each of eight discs cut from the solid. The dots grow from left to right, because the discs grow heavier. A small triangle under the axis marks G, the point where the row balances: it is to the right of the middle, towards the larger dots.',
+  }),
+
   // ---- lessons 1 and 2: a stack of discs ----
   'centre-of-mass-solids-disc': () => lamina({
     id: 'centre-of-mass-solids-disc',

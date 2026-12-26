@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, SLACK_EXAMPLE, TIME_TO_SLACK, SPEED_AT_SLACK, TIME_SLACK, SHM_STAGE, SLACK_STAGE, SLACK_ANGLE } from '../src/book/fmech/figures/oscillating-springs.mjs';
+import { FIGURES, TWO_SPRINGS, TABLE_STRINGS, VERTICAL_STRINGS, SLACK_EXAMPLE, TIME_TO_SLACK, SPEED_AT_SLACK, TIME_SLACK, SHM_STAGE, SLACK_STAGE, SLACK_ANGLE } from '../src/book/fmech/figures/oscillating-springs.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/oscillating-springs.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/oscillating-springs.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -259,6 +259,21 @@ test('the worked examples are right, and checked numerically where the forces ar
   near(acos(-7 / 17), 1.99520, 'exam 2(c) angle', 1e-5);
   near(E2.cycle, 0.711336, 'exam 2(d)', 1e-5);
   near(25 * 0.4, 50 * 0.2, 'exam 4: tensions balance');
+});
+
+test('the pictures of two springs or strings are drawn from the numbers lesson 5 works out', () => {
+  const arrows = (name) => [...FIGURES[name]().matchAll(/data-force="([^"]+)" data-angle="(\d+)"/g)].map((match) => [match[1], Number(match[2])]);
+  assert.deepEqual(TWO_SPRINGS.stiffnesses, [30, 50]);
+  assert.deepEqual(arrows('oscillating-springs-two-springs'), [['30x', 180], ['50x', 180]], 'both forces point back towards O');
+  near(TABLE_STRINGS.stiffness, 12 / 0.8, 'stiffness of each string on the table');
+  near(2 * (TABLE_STRINGS.natural + TABLE_STRINGS.extension), 2.4, 'distance between the points on the table');
+  assert.ok(TABLE_STRINGS.drawnAt < TABLE_STRINGS.extension, 'both strings are taut where the particle is drawn');
+  assert.deepEqual(arrows('oscillating-springs-table-strings'), [['15(0.4 + x)', 180], ['15(0.4 - x)', 0]]);
+  const { natural, extensions: [upper, lower], stiffnesses, weight } = VERTICAL_STRINGS;
+  near(2 * natural + upper + lower, 2, 'ceiling to floor');
+  near(weight, 0.625 * 9.8, 'weight');
+  near(stiffnesses[0] * upper, stiffnesses[1] * lower + weight, 'the forces at O balance');
+  assert.deepEqual(arrows('oscillating-springs-vertical-strings'), [['30e_1', 90], ['20e_2', 270], ['weight', 270]]);
 });
 
 test('the figures are drawn from the motion lesson 7 works out', () => {
