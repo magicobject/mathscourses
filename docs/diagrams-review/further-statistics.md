@@ -126,7 +126,8 @@ None yet.
 
 ### Batch 4. Sampling and estimation
 
-None yet.
+- FS-32: double one die beside the total of two (#698)
+- FS-35: one loaf and the mean of 4 loaves (#698)
 
 ### Batch 5. Tests, errors and power
 
