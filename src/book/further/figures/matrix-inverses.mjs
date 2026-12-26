@@ -43,7 +43,7 @@ export const FIGURES = {
     });
   },
   'matrix-inverses-transpose': () => {
-    const s = sheet(WIDTH, 3 * CELL + 74);
+    const s = sheet(WIDTH, 3 * CELL + 116);
     const grid = s.grid({ x: LEFT, y: 12, cell: CELL, entries: EXAMPLE, name: 'transpose', tinted: [[1, 1], [2, 2], [3, 3]] });
     const clear = 24;
     for (const [from, to] of SWAPS) {
@@ -53,19 +53,24 @@ export const FIGURES = {
       const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
       const at = (along) => [x1 + along * ux, y1 + along * uy];
       const data = `data-swap="${from.join(',')} ${to.join(',')}"`;
-      // the long arrow passes behind the middle entry, which it must not cross
-      const middle = grid.centre(2, 2);
-      const throughMiddle = Math.hypot((x1 + x2) / 2 - middle[0], (y1 + y2) / 2 - middle[1]) < 1;
-      const pieces = throughMiddle ? [[clear, length / 2 - 30], [length / 2 + 30, length - clear]] : [[clear, length - clear]];
-      for (const [start, end] of pieces) s.line(...at(start + (start === clear ? 10 : 0)), ...at(end - (end === length - clear ? 10 : 0)), 'line', data);
+      // the far corners swap by a path round the outside, so that nothing passes through the middle entry
+      if (from[0] === 1 && to[0] === 3) {
+        const [right, bottom] = [grid.x + grid.width, grid.y + grid.height];
+        const [out, bend] = [44, 24];
+        s.raw(`<path class="line" ${data} d="M${right + 14} ${y1} H${right + out - bend} Q${right + out} ${y1} ${right + out} ${y1 + bend} V${bottom + out - bend} Q${right + out} ${bottom + out} ${right + out - bend} ${bottom + out} H${x2 + bend} Q${x2} ${bottom + out} ${x2} ${bottom + out - bend} V${bottom + 14}"/>`);
+        s.head(right + 3, y1, -1, 0);
+        s.head(x2, bottom + 3, 0, -1);
+        continue;
+      }
+      s.line(...at(clear + 10), ...at(length - clear - 10), 'line', data);
       s.head(...at(clear), -ux, -uy);
       s.head(...at(length - clear), ux, uy);
     }
-    s.text(WIDTH / 2, 3 * CELL + 56, 'shaded diagonal: stays');
+    s.text(WIDTH / 2, 3 * CELL + 98, 'shaded diagonal: stays');
     return s.svg({
       id: 'matrix-inverses-transpose',
       title: 'Which entries swap when a 3 by 3 matrix is transposed',
-      desc: 'The 3 by 3 grid with rows 1, 2, 3, then 4, 5, 6, then 7, 8, 9. The leading diagonal, 1, 5 and 9, is shaded and labelled: shaded diagonal: stays. Three double-headed arrows join the pairs that swap across it: 2 with 4, 3 with 7, and 6 with 8.',
+      desc: 'The 3 by 3 grid with rows 1, 2, 3, then 4, 5, 6, then 7, 8, 9. The leading diagonal, 1, 5 and 9, is shaded and labelled: shaded diagonal: stays. Three double-headed arrows join the pairs that swap across it: 2 with 4, 6 with 8, and, by a path round the outside of the grid, 3 with 7.',
     });
   },
 };

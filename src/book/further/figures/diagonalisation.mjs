@@ -94,11 +94,13 @@ export const FIGURES = {
   },
   'diagonalisation-split': () => {
     // drawn larger than the picture that follows, because the pieces before stretching are small
-    const unit = 56;
-    const [xmin, xmax, ymin, ymax] = [-2.5, 6, -0.8, 5.5];
+    const unit = 66;
+    const [xmin, xmax, ymin, ymax] = [-1, 6, -0.8, 5.5];
     const graph = plane({ xmin, xmax, ymin, ymax, left: 40, right: 40, top: 44, bottom: 28, width: 80 + unit * (xmax - xmin), height: 72 + unit * (ymax - ymin), tickLabels: false });
     graph.line(0, 0, ymax / 2, ymax, { cls: 'guide' });
-    graph.line(0, 0, ymax, ymax, { cls: 'guide' });
+    // y = x leaves a gap for the name of the first arrow, which sits beside it
+    graph.line(0, 0, 0.4, 0.4, { cls: 'guide' });
+    graph.line(1.75, 1.75, ymax, ymax, { cls: 'guide' });
     const [[, first], [, second]] = AXES_EIGENPAIRS;
     const [a, b] = AMOUNTS;
     const corner = [a * first[0], a * first[1]];
@@ -107,7 +109,7 @@ export const FIGURES = {
     arrow(graph, corner, end);
     graph.point(end[0], end[1]);
     graph.text(3.0, 4.75, `(${SPLIT_POINT.join(', ')})`, { anchor: 'start' });
-    graph.text(-0.25, 1.1, 'v_1', { anchor: 'end' });
+    graph.text(0.85, 0.85, 'v_1', { anchor: 'start' });
     graph.text(2.9, 2.2, `${b} v_2`, { anchor: 'start' });
     graph.text(2.15, 5.2, 'y = 2x', { anchor: 'end' });
     graph.text(6, 3.8, 'y = x', { anchor: 'end' });
@@ -128,7 +130,7 @@ export const FIGURES = {
     graph.raw(`<circle class="pt-open" cx="${graph.X(SPLIT_POINT[0])}" cy="${graph.Y(SPLIT_POINT[1])}" r="6"/>`);
     graph.point(end[0], end[1], { label: `(${end.join(', ')})`, anchor: 'end', dx: -16, dy: -6 });
     graph.text(4.6, 3, `old (${SPLIT_POINT.join(', ')})`, { anchor: 'start' });
-    graph.text(-0.5, 4, `${a} lots of v_1`, { anchor: 'end' });
+    graph.text(-0.6, 2.4, `${a} lots of v_1`, { anchor: 'end' });
     graph.text(9, 13, `${b} lots of v_2`, { anchor: 'end' });
     graph.text(14.8, 9.6, 'y = x', { anchor: 'end' });
     graph.text(4.4, 9.7, 'y = 2x', { anchor: 'end' });

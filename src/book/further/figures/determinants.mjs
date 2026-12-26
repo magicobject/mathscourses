@@ -87,7 +87,7 @@ const HALF = '\u00bd';
 
 export const FIGURES = {
   'determinants-cross-out': () => {
-    const [width, cell, step] = [500, 72, 300];
+    const [width, cell, step] = [500, 100, 390];
     const s = sheet(width, 3 * step);
     [0, 1, 2].forEach((column) => {
       const top = column * step + 62;
@@ -134,8 +134,8 @@ export const FIGURES = {
     };
     name(2.3, 0.33, `${HALF}ac`);
     name(a + b - 2.3, c + d - 0.33, `${HALF}ac`);
-    name(a + 0.72 * b, c + 0.27 * d, `${HALF}bd`, 56);
-    name(0.28 * b, d - 0.27 * d, `${HALF}bd`, 56);
+    name(a + 0.71 * b, c + 0.27 * d, `${HALF}bd`, 66);
+    name(0.29 * b, d - 0.27 * d, `${HALF}bd`, 66);
     name(a + b / 2, c / 2, 'bc', 50);
     name(b / 2, d + c / 2, 'bc', 50);
     name((a + b) / 2, (c + d) / 2, 'ad - bc');
