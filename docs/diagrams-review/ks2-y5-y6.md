@@ -92,3 +92,14 @@ Each mission is its own folder, so batches never touch the same file. `docs/ks2-
 | D. Measures and statistics | KS2B-04, 05, 11, 33, 34, 48, 50 | y5-convert-units, y5-line-graphs, y6-convert-units, y6-mean, y6-pie-charts | Sonnet (all Routine) |
 | E. Angles, 2D shape and position | KS2B-01, 02, 03, 18, 19, 20, 21, 22, 29, 30, 31, 32, 35, 53, 54 | y5-angle-facts, y5-angles-measure, y5-perimeter-area, y5-reflection-translation, y6-angles, y6-area-shapes, y6-circles, y6-coordinates, y6-scale | Opus (KS2B-29 is Hard: the torn corners must sit at their true angles; the rest are Routine and could be split off to Sonnet as a second batch of eight pages) |
 | F. 3D shape, nets and volume | KS2B-23, 24, 26, 27, 28, 37, 38, 39, 56 | y5-shapes, y5-squares-cubes, y5-volume, y6-draw-shapes, y6-volume | Opus (Hard: cubes of cubes, lifted layers, part-folded nets, prisms with hidden edges; these five pages share one drawing style, so settle the cuboid-of-cubes and hidden-edge markup once and reuse it) |
+
+## Built
+
+High-priority findings, built 26 Dec 2026.
+
+- KS2B-17: PR 686
+- KS2B-36, KS2B-45, KS2B-46: PR 687
+- KS2B-07, KS2B-55: PR 688
+- KS2B-48: PR 689
+- KS2B-19, KS2B-21, KS2B-29, KS2B-30, KS2B-53: PR 690
+- KS2B-26, KS2B-38, KS2B-39: PR 691
