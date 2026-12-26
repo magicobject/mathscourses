@@ -113,12 +113,20 @@ test.describe('the figures and the notation are drawn', () => {
     for (const [id, bars] of [['binomial-eight-trials', 9], ['binomial-five-trials', 6], ['binomial-ten-trials', 11], ['binomial-which-p', 7]] as const) {
       const figure = page.locator(`svg[aria-labelledby="${id}-t ${id}-d"]`);
       await expect(figure, id).toHaveCount(1);
-      await expect(figure.locator('rect.stat-bar[data-x][data-p]'), id).toHaveCount(bars);
+      await expect(figure.locator('rect[data-x][data-p]'), id).toHaveCount(bars);
       expect(await figure.locator('desc').textContent(), id).toContain('P(X = 0) is');
     }
     // the question chart sits inside its question, after the question text
     const q = page.locator('.q[data-type="mc"]', { hasText: 'The bar chart shows the distribution' });
     await expect(q.locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
+  });
+
+  test('the cumulative charts and number lines show which values are counted', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    for (const [id, hatched] of [['five-trials', 2], ['at-least', 4], ['between', 2]] as const) {
+      await expect(page.locator(`svg[aria-labelledby^="binomial-${id}-t"] rect.bar-hatch[data-highlight="true"]`), id).toHaveCount(hatched);
+    }
+    await expect(page.locator('svg[aria-labelledby^="binomial-number-lines"] circle.pt')).toHaveCount(6 + 5 + 6 + 5);
   });
 
   test('X ~ B(n, p) is drawn as maths, the tilde as an operator, and read out as "X is distributed as B(..)"', async ({ page }) => {

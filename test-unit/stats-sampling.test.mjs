@@ -2,8 +2,8 @@
 // general test cannot make. Every typed answer, every wrong-answer value, the numbers in the hints and mark schemes, and
 // every blank in a "Now you finish it" example are worked out again here from what the question prints, with this file's
 // own arithmetic: random digits are read group by group, systematic samples are listed member by member, and stratified
-// shares are counted out. Every value that comes from the practice data set is read again from the CSV, and nothing is
-// imported from the page's own figure code. Decimal answers must be written to exactly the accuracy the question states,
+// shares are counted out. Every value that comes from the practice data set is read again from the CSV, and no answer is
+// taken from the page's own figure code (it is imported only to check the figures themselves, at the end). Decimal answers must be written to exactly the accuracy the question states,
 // and must not sit within 1e-6 of a rounding boundary.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { FIGURES } from '../src/book/stats/figures/sampling.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'sampling.html'), 'utf8');
@@ -412,4 +413,55 @@ test('the blanks in every "Now you finish it" example are right', () => {
     String(5 * 8), simplest(5, 120),
     (tenthsTotal([11.6, 53.1, 92, 58.7, 65.6, 41.2]) / 10).toFixed(1), String(tenthsTotal([11.6, 53.1, 92, 58.7, 65.6, 41.2]) / 60),
   ]);
+});
+
+// ---------- the grids of numbered units ----------
+
+const ringed = (svg) => [...svg.matchAll(/data-unit="(\d+)" data-chosen="true"/g)].map((found) => Number(found[1]));
+const unitsIn = (svg) => [...svg.matchAll(/data-unit="(\d+)"/g)].length;
+const groupsOf = (svg) => [...svg.matchAll(/data-group="([^"]+)" data-group-kind="(\w+)" data-from="(\d+)" data-to="(\d+)"/g)].map((found) => ({ label: found[1], kind: found[2], from: Number(found[3]), to: Number(found[4]) }));
+const membersOf = ({ from, to }, columns) => Array.from({ length: to }, (_, i) => i + 1).filter((unit) => {
+  const [column, row] = [(unit - 1) % columns, Math.floor((unit - 1) / columns)];
+  return column >= (from - 1) % columns && column <= (to - 1) % columns && row >= Math.floor((from - 1) / columns);
+});
+const onThePageOnce = (id) => assert.equal(SOURCE.split(`{fig:${id}}`).length - 1, 1, `${id} is on the page once`);
+
+test('the systematic grids ring every 10th of 40 from their start, and the page names the same members', () => {
+  for (const start of [3, 7]) {
+    const id = `sampling-systematic-start-${start}`;
+    const svg = FIGURES[id]();
+    const expected = [...Array(40).keys()].map((i) => i + 1).filter((unit) => unit % (40 / 4) === start);
+    assert.equal(unitsIn(svg), 40);
+    assert.deepEqual(ringed(svg), expected);
+    onThePageOnce(id);
+  }
+  assert.ok(SOURCE.includes('A start of 3 gives members 3, 13, 23 and 33.'));
+});
+
+test('the stratified grid samples each stratum in proportion to its size', () => {
+  const svg = FIGURES['sampling-stratified-grid']();
+  const chosen = ringed(svg);
+  const strata = groupsOf(svg);
+  assert.deepEqual(strata.map((s) => [s.kind, membersOf(s, 4).length]), [['stratum', 12], ['stratum', 8]]);
+  for (const stratum of strata) {
+    const inside = chosen.filter((unit) => membersOf(stratum, 4).includes(unit)).length;
+    assert.equal(inside, (membersOf(stratum, 4).length / unitsIn(svg)) * chosen.length, stratum.label);
+  }
+  onThePageOnce('sampling-stratified-grid');
+});
+
+test('the cluster grids choose 2 of 8 clusters of 6: all their members in one stage, 2 of each in two', () => {
+  for (const [id, perCluster] of [['sampling-cluster-one-stage', 6], ['sampling-cluster-two-stage', 2]]) {
+    const svg = FIGURES[id]();
+    const clusters = groupsOf(svg);
+    const chosen = ringed(svg);
+    assert.equal(unitsIn(svg), 48);
+    assert.equal(clusters.length, 8);
+    for (const cluster of clusters) assert.equal(membersOf(cluster, 12).length, 6, cluster.label);
+    assert.deepEqual(clusters.map((c) => chosen.filter((unit) => membersOf(c, 12).includes(unit)).length), [0, perCluster, 0, 0, 0, 0, perCluster, 0], id);
+    assert.equal(chosen.length, 2 * perCluster);
+    const desc = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1];
+    for (const unit of chosen) assert.match(desc, new RegExp(`\\b${unit}\\b`), `${id}: the description names ${unit}`);
+    onThePageOnce(id);
+  }
 });

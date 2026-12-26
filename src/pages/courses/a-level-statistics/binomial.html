@@ -401,6 +401,7 @@
     <p><b>An example first.</b> Go back to {m:X sim B(5, 0.4)}. &ldquo;At least 2&rdquo; is {m:X>=2}: the values 2, 3, 4 and 5. Every other value, 0 or 1, is in {m:X<=1}. The two lists cover every value once, and all the probabilities add up to 1. So</p>
     <p>{m:P(X>=2)=1-P(X<=1)=1-0.33696=0.66304}.</p>
     <p>Notice that the complement of {m:X>=2} ends at 1, not 2. Ending it at 2 is a common slip.</p>
+    <figure class="figure-lg">{fig:binomial-at-least}<figcaption>{m:X sim B(5, 0.4)}. The hatched bars, 2 to 5, are at least 2. The plain bars, 0 and 1, are the complement, {m:X<=1}.</figcaption></figure>
     <table class="data">
       <caption>From words to the calculator, for a count of 5</caption>
       <thead><tr><th scope="col">In words</th><th scope="col">In symbols</th><th scope="col">From the binomial cumulative function</th></tr></thead>
@@ -411,6 +412,7 @@
         <tr><th scope="row">more than 5</th><td>{m:X>=6}</td><td>{m:1-P(X<=5)}</td></tr>
       </tbody>
     </table>
+    <figure class="figure-lg">{fig:binomial-number-lines}<figcaption>The same four phrases for a count that runs from 0 to 10, as it would with 10 trials. A filled dot means the value is counted.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:P(X>=x)=1-P(X<=x-1)} and {m:P(X>x)=1-P(X<=x)}.</p>
       <p>Write the complement step in your working, so that your method can be followed and checked.</p>
@@ -511,6 +513,7 @@
     <p>The binomial cumulative function up to 3, with {m:n=5}, {m:p=0.4}, gives {m:P(X<=3)=0.91296}, and {m:P(X<=1)=0.33696} from lesson 3. So</p>
     <p>{m:P(2<=X<=3)=P(X<=3)-P(X<=1)=0.91296-0.33696=0.576}.</p>
     <p>Check with the binomial probability function: {m:P(X=2)+P(X=3)=0.3456+0.2304=0.576}.</p>
+    <figure class="figure-lg">{fig:binomial-between}<figcaption>{m:P(X<=3)} is the bars 0 to 3. Take away {m:P(X<=1)}, the bars 0 and 1, and the hatched bars 2 and 3 are left.</figcaption></figure>
     <p>The value you take away ends one below the lower value: to keep 2, take away up to 1. For a strict inequality, change it to &ldquo;less than or equal to&rdquo; first: {m:3<X} means {m:X>=4}, and {m:X<9} means {m:X<=8}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:P(a<=X<=b)=P(X<=b)-P(X<=a-1)}.</p>

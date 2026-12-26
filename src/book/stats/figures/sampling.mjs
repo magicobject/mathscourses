@@ -1,9 +1,10 @@
 // Figures for the "Populations and samples" topic page (src/pages/courses/a-level-statistics/sampling.html).
-// Both are drawn from the practice data set itself (src/book/stats/data-set/met-office-stations-v1.csv), read here at
-// build time, so a figure cannot disagree with the data or with the working on the page. Both are lesson figures:
-// no question asks for a value they show.
+// The two charts are drawn from the practice data set itself (src/book/stats/data-set/met-office-stations-v1.csv), read
+// here at build time, so a figure cannot disagree with the data or with the working on the page. The grids of numbered
+// units show the sampling methods on small invented populations that no question uses. All are lesson figures: no
+// question asks for a value they show.
 import { readFileSync } from 'node:fs';
-import { scatter } from '../figure-lib.mjs';
+import { scatter, populationGrid } from '../figure-lib.mjs';
 
 const CSV = new URL('../data-set/met-office-stations-v1.csv', import.meta.url);
 
@@ -36,7 +37,64 @@ export function oxfordFirstTwoYears() {
   return readRows().filter((row) => row.station === 'Oxford' && row.year <= 1992).sort((a, b) => a.year - b.year || a.month - b.month).map((row, i) => ({ row: i + 1, value: row.tmax_degC }));
 }
 
+/** "3, 13, 23 and 33" */
+const listed = (values) => `${values.slice(0, -1).join(', ')} and ${values.at(-1)}`;
+
+/** A systematic sample of a list of `count`, drawn in rows of `interval`, so each start is one column. */
+function systematicGrid(start, { id, title }) {
+  const [count, interval] = [40, 10];
+  const chosen = Array.from({ length: count / interval }, (_, i) => start + i * interval);
+  return populationGrid({
+    count,
+    columns: interval,
+    chosen,
+    id,
+    title,
+    desc: `A list of ${count} members, numbered 1 to ${count}, drawn in rows of ${interval}. With an interval of ${interval} and a start of ${start}, members ${listed(chosen)} are ringed. They are all in one column, and no two of them are next to each other in the list.`,
+  });
+}
+
+/** 8 clusters of 6 units, each a block 3 units wide and 2 deep, in a grid 12 units wide. */
+const CLUSTER_GRID = { count: 48, columns: 12 };
+const CLUSTERS = [1, 4, 7, 10, 25, 28, 31, 34].map((from, i) => ({ label: `Cluster ${i + 1}`, kind: 'cluster', from, to: from + 14 }));
+
+/** The unit numbers in a cluster block, from its top-left unit. */
+const unitsOf = ({ from }) => [0, 1, 2].map((i) => from + i).concat([0, 1, 2].map((i) => from + CLUSTER_GRID.columns + i));
+
 export const FIGURES = {
+  // ---- lesson 3: a systematic sample from a list of 40, and the same list with another start ----
+  'sampling-systematic-start-3': () => systematicGrid(3, { id: 'sampling-systematic-start-3', title: 'A systematic sample from a list of 40 with a start of 3' }),
+  'sampling-systematic-start-7': () => systematicGrid(7, { id: 'sampling-systematic-start-7', title: 'A systematic sample from the same list of 40 with a start of 7' }),
+
+  // ---- lesson 4: two strata, each sampled in proportion to its size ----
+  'sampling-stratified-grid': () => populationGrid({
+    count: 20,
+    columns: 4,
+    chosen: [2, 7, 12, 14, 19],
+    groups: [{ label: 'Stratum A', kind: 'stratum', from: 1, to: 12 }, { label: 'Stratum B', kind: 'stratum', from: 13, to: 20 }],
+    id: 'sampling-stratified-grid',
+    title: 'A stratified sample of 5 from a population of 20 in two strata',
+    desc: 'A population of 20 members, numbered 1 to 20. Stratum A is members 1 to 12 and stratum B is members 13 to 20, each outlined. Three members of stratum A are ringed (2, 7 and 12) and two members of stratum B are ringed (14 and 19).',
+  }),
+
+  // ---- lesson 6: one-stage and two-stage cluster samples of the same 8 clusters ----
+  'sampling-cluster-one-stage': () => populationGrid({
+    ...CLUSTER_GRID,
+    chosen: [...unitsOf(CLUSTERS[1]), ...unitsOf(CLUSTERS[6])],
+    groups: CLUSTERS,
+    id: 'sampling-cluster-one-stage',
+    title: 'A one-stage cluster sample: every member of two clusters',
+    desc: `48 members in 8 clusters of 6, each cluster outlined. Clusters 2 and 7 are chosen, and all 6 members of each are ringed: ${listed([...unitsOf(CLUSTERS[1]), ...unitsOf(CLUSTERS[6])])}. No member of the other 6 clusters is ringed.`,
+  }),
+  'sampling-cluster-two-stage': () => populationGrid({
+    ...CLUSTER_GRID,
+    chosen: [5, 16, 31, 45],
+    groups: CLUSTERS,
+    id: 'sampling-cluster-two-stage',
+    title: 'A two-stage cluster sample: some members of two clusters',
+    desc: 'The same 48 members in 8 clusters of 6. Clusters 2 and 7 are chosen, and 2 members of each are ringed: 5 and 16 in cluster 2, and 31 and 45 in cluster 7. No member of the other 6 clusters is ringed.',
+  }),
+
   // ---- lesson 8: six samples from one population give six different means ----
   'sampling-july-means': () => {
     const samples = julySampleMeans();

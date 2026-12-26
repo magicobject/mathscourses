@@ -116,3 +116,16 @@ Figures live in one file per topic, so two batches conflict only when they touch
 | H5 Normal curve options | area labels, letter and extra ticks, marked line, second curve | ALS-44, ALS-49, ALS-50, ALS-66 |
 | H6 Blocks with a curve | unit blocks with a normal curve; block strips | ALS-52 to ALS-55 |
 | H7 Distribution of r, and the decision diagram | density of r for n pairs with hatched tails; a decision diagram | ALS-57, ALS-60, ALS-61, ALS-62 |
+
+## Built
+
+The first wave builds the High findings only. Each entry gives the finding and its pull request.
+
+### Sampling, discrete and binomial
+
+- ALS-02: a systematic sample from two different starts (#707)
+- ALS-03: a stratified sample (#707)
+- ALS-04: a cluster sample, one stage and two (#707)
+- ALS-30: at most, between and at least as hatched bars, and the phrases on number lines (#707). "Between" hatches 2, 3 and 4, to match the page's example.
+- ALS-33: the same for the binomial distribution (#707). The chart already in lesson 3 is hatched for P(X <= 1), in place of a near copy.
+- ALS-35: one bar, then the tail that makes the p-value (#707)

@@ -125,6 +125,14 @@ test.describe('the figures and tables are drawn', () => {
     await expect(q.locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
   });
 
+  test('the phrase charts and number lines show which values are counted', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    for (const [id, hatched] of [['at-most', 3], ['between', 3], ['at-least', 2]] as const) {
+      await expect(page.locator(`svg[aria-labelledby^="discrete-distributions-${id}-t"] rect.bar-hatch[data-highlight="true"]`), id).toHaveCount(hatched);
+    }
+    await expect(page.locator('svg[aria-labelledby^="discrete-distributions-number-lines"] circle.pt')).toHaveCount(5 + 4 + 7 + 6);
+  });
+
   test('every table is in its own named, focusable box, so a wide one scrolls inside it', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const regions = page.locator('main .data-region');
