@@ -2,7 +2,7 @@
 import { frame, seg, rect, dot, text } from '../../alevel/term-figures/draw.mjs';
 
 const [MIN, MAX] = [-5, 5];
-const [X0, X1] = [40, 480];
+const [X0, X1] = [24, 316];
 const X = (value) => X0 + ((value - MIN) / (MAX - MIN)) * (X1 - X0);
 const ROW = 74;
 
@@ -17,11 +17,11 @@ const ROWS = [
 ];
 
 function sixLines() {
-  let body = rect(8, 8, 504, ROW - 4, { fill: 'var(--tint,#e4eefb)' });
+  let body = rect(4, 8, 332, ROW - 4, { fill: 'var(--tint,#e4eefb)' });
   const height = ROWS.length * ROW + 46;
-  body += seg(X(-2), 18, X(-2), ROWS.length * ROW + 8, 'guide') + seg(X(2), 18, X(2), ROWS.length * ROW + 8, 'guide');
   ROWS.forEach((row, index) => {
     const y = index * ROW + 52;
+    body += seg(X(-2), y - 9, X(-2), y + 30, 'guide') + seg(X(2), y - 9, X(2), y + 30, 'guide');
     body += text(X0, y - 18, row.name, { cls: 'small', anchor: 'start' });
     body += seg(X0 - 12, y, X1 + 12, y, 'axis');
     for (const [from, to] of row.stretches) body += `<line class="curve" x1="${X(from)}" y1="${y}" x2="${X(to)}" y2="${y}" style="stroke-width:10;stroke-linecap:butt"/>`;
@@ -33,7 +33,7 @@ function sixLines() {
   }
   return `<figure class="figure-lg">${frame('fig-logic-six-lines', 'The statement x squared greater than 4 and five conditions drawn on number lines with one scale',
     'Six number lines, one above another. The first shows where x squared is greater than 4: left of −2 and right of 2. The others show each condition from (a) to (e) as thick stretches, with dashed uprights at −2 and 2 running down all six.',
-    body, { height })}<figcaption>A condition is necessary when its line covers every thick part of S, and sufficient when its thick part fits inside S.</figcaption></figure>`;
+    body, { width: 340, height })}<figcaption>A condition is necessary when its thick part covers every thick part of S, and sufficient when its thick part fits inside S.</figcaption></figure>`;
 }
 
 export const FIGURES = { 'logic-necessary-sufficient-lines': sixLines };

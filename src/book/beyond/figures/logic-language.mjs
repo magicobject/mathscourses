@@ -20,8 +20,8 @@ function threeKinds() {
     'There is nowhere to put a case with the “if” part true and the “then” part false: that would be inside the small ring and outside the large one.');
 }
 
-const small = (number, id, title, desc, shapes, caption) => `<div style="flex:1 1 230px;max-width:340px">${frame(id, title, desc,
-  text(16, 30, String(number), { cls: 'big' }) + rings(['multiple', 'of 9'], '') + text(160, 16, 'digit sum a multiple of 3', { cls: 'small' }) + shapes, { width: 320, height: 250 })}<p style="margin:4px 0 0;color:var(--ink)">${caption}</p></div>`;
+const small = (number, id, title, desc, shapes, caption) => `<div style="flex:0 1 250px;max-width:340px">${frame(id, title, desc,
+  text(16, 30, String(number), { cls: 'big' }) + text(160, 16, 'digit sum a multiple of 3', { cls: 'small' }) + `<g transform="translate(0,16)">${rings(['multiple', 'of 9'], '')}${shapes}</g>`, { width: 320, height: 266 })}<p style="margin:4px 0 0;color:var(--ink)">${caption}</p></div>`;
 
 function fourDeductions() {
   const first = small(1, 'fig-logic-deduce-1', 'A multiple of 9 inside the inner ring',

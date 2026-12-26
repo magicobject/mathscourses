@@ -5,7 +5,7 @@ const wrap = (svg, caption) => `<figure class="figure-lg">${svg}<figcaption>${ca
 const node = (cx, cy, name) => rect(cx - 36, cy - 30, 72, 60) + text(cx, cy + 9, name, { cls: 'big' });
 
 const oddSquare = () => wrap(frame('fig-logic-uses-odd', 'Which line of the proof about an odd square uses which',
-  'Four boxes lettered Q, P, R and S. Arrows run from Q to P and from Q to R, and from P to S and from R to S. P and R sit side by side.',
+  'Four boxes lettered Q, P, R and S. Arrows run from Q to P and from Q to R, and from P to S and from R to S. P is above R, and both are between Q and S.',
   node(60, 130, 'Q') + node(260, 55, 'P') + node(260, 205, 'R') + node(460, 130, 'S')
   + arrow(98, 112, 222, 62) + arrow(98, 148, 222, 198) + arrow(298, 62, 422, 112) + arrow(298, 198, 422, 148),
   { height: 260 }),
