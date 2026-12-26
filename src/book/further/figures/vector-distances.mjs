@@ -12,6 +12,7 @@
 // look perpendicular. The figure that asks a question says that the picture cannot decide it.
 import { scene, arrow, guide, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
 import { patchCorners } from './vector-planes.mjs';
+import { shadeFace, equalMarks } from '../space-lib.mjs';
 
 /** The lines, planes and points each picture shows, written once, so the picture and the page print the same numbers. */
 export const SHAPES = {
@@ -65,6 +66,28 @@ export const FIGURES = {
     return finish(st, {
       title: 'A point P above a plane, and the shortest distance from P to the plane',
       desc: 'Three axes meet at the origin O, (0, 0, 0). A flat four-sided patch of the plane 2x + y + 2z = 5 is drawn. A point P is at (3, 2, 3), off the plane, on the side that the normal vector (2, 1, 2) points to. A dashed segment joins P to the point F of the plane at (1, 1, 1), and it is the shortest way from P to the plane: it is along the normal, so it meets the plane at a right angle at F. The picture is not to scale along the x-axis, so the right angle does not look like a right angle.',
+    });
+  },
+
+  // ---- lesson 5: the reflection of the same point in the same plane ----
+  'vector-distances-reflection': () => {
+    const { plane, P, foot } = SHAPES.pointPlane;
+    const image = along(foot, between(P, foot), 1);
+    const st = scene('vector-distances-reflection', { axes: { x: 3, y: 3, z: 3 }, maxUnit: 105, maxH: 560 });
+    // A long narrow strip of the plane, so that P is drawn above it and its image below. The far half of the line goes behind the strip.
+    const strip = { ...plane, inPlane: [r(1, -2, 0), r(1, 0, -1)], reach: [0.8, 0.25] };
+    guide(st, { name: 'beyond', from: foot, vec: between(foot, image) });
+    shadeFace(st, { name: 'plane', corners: patchCorners(strip) });
+    patch(st, 'plane', strip);
+    guide(st, { name: 'to-foot', from: P, vec: between(P, foot) });
+    equalMarks(st, { name: 'PF', from: P, to: foot });
+    equalMarks(st, { name: 'FP', from: foot, to: image });
+    mark(st, { name: 'P', at: P, text: 'P' });
+    mark(st, { name: 'F', at: foot, text: 'F' });
+    mark(st, { name: 'image', at: image, text: "P'" });
+    return finish(st, {
+      title: 'A point P, the foot F of its perpendicular to a plane, and the reflection P prime the same distance beyond',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A long shaded strip of the plane 2x + y + 2z = 5 is drawn. A dashed line starts at P, (3, 2, 3), meets the plane at F, (1, 1, 1), and goes on behind the strip in the same direction to P prime, (-1, 0, -1), on the other side. Two short strokes across PF and two across F P prime show that the two lengths are equal. The picture is not to scale along the x-axis, so the line does not look perpendicular to the plane.',
     });
   },
 

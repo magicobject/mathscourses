@@ -3,6 +3,8 @@
 // question have a title and description that do not give the answer.
 import { plane } from '../../alevel/figure-lib.mjs';
 import { transform } from '../figure-lib.mjs';
+import { scene, arrow, guide, mark, finish as finishScene, r } from '../../alevel/figures/vectors-3d.mjs';
+import { shadeFace, turn, circlePoint } from '../space-lib.mjs';
 
 const PRIME = '′';
 
@@ -13,6 +15,13 @@ export const QUARTER_TURN = Object.freeze([[0, -1], [1, 0]]);
 export const SAMPLE_POINT = Object.freeze([4, 2]);
 /** The angle of the second picture, in degrees, as in the text above it. */
 export const UNIT_CIRCLE_ANGLE_DEG = 30;
+
+/** Lesson 7: the three steps along the axes, the angle drawn, and the point of the first worked example with its image in the plane z = 0. */
+const [I, J, K] = [r(1, 0, 0), r(0, 1, 0), r(0, 0, 1)];
+const ORIGIN = r(0, 0, 0);
+export const SPACE_ANGLE_DEG = 40;
+export const REFLECTED_POINT = Object.freeze([2, -1, 4]);
+export const inPlaneZ0 = ([x, y, z]) => [x, y, -z];
 
 export const imageUnder = (matrix, [x, y]) => [matrix[0][0] * x + matrix[0][1] * y, matrix[1][0] * x + matrix[1][1] * y];
 export const rotationMatrix = (degrees) => {
@@ -58,6 +67,50 @@ const arcAt = (graph, radius, fromDeg, toDeg, cls) => graph.parametric(
 );
 
 export const FIGURES = {
+  // ---- lesson 7: rotations and a reflection in space ----
+  'matrix-transformations-about-z': () => {
+    const angle = (SPACE_ANGLE_DEG * Math.PI) / 180;
+    const st = scene('matrix-transformations-about-z', { axes: { x: 1, y: 1, z: 1 }, maxUnit: 190, maxH: 520 });
+    const turned = (from) => circlePoint({ centre: ORIGIN, u: I, v: J, radius: 1 }, from + angle);
+    arrow(st, { name: 'i', from: ORIGIN, vec: I, text: 'i', t: 0.8 });
+    arrow(st, { name: 'j', from: ORIGIN, vec: J, text: 'j', t: 0.75 });
+    arrow(st, { name: 'k', from: ORIGIN, vec: K, text: 'k', t: 0.8 });
+    arrow(st, { name: 'image-i', from: ORIGIN, vec: turned(0), text: "i'", cls: 'curve-b', t: 0.9 });
+    arrow(st, { name: 'image-j', from: ORIGIN, vec: turned(Math.PI / 2), text: "j'", cls: 'curve-b', t: 0.9 });
+    turn(st, { name: 'turn-i', centre: ORIGIN, u: I, v: J, radius: 0.62, from: 0, to: angle, text: '\u03b8', textRadius: 0.95, head: 14 });
+    turn(st, { name: 'turn-j', centre: ORIGIN, u: I, v: J, radius: 0.5, from: Math.PI / 2, to: Math.PI / 2 + angle, text: '\u03b8', textRadius: 0.72, head: 14 });
+    return finishScene(st, {
+      title: 'A rotation about the z-axis: i turns towards j, j turns by the same angle, and k does not move',
+      desc: 'Three axes meet at the origin. Solid arrows i, j and k lie along the x, y and z axes. Two dashed arrows, i prime and j prime, are the images of i and j after a turn about the z-axis. A curved arrow labelled theta goes from i to i prime, on the way towards j. Another, also labelled theta, goes from j to j prime. The arrow k lies along the axis of the rotation and has no image drawn, because it does not move. The picture is not to scale along the x-axis, so the two angles do not look equal.',
+    });
+  },
+  'matrix-transformations-axis-cycle': () => {
+    const st = scene('matrix-transformations-axis-cycle', { axes: { x: 1, y: 1, z: 1 }, maxUnit: 190, maxH: 520 });
+    for (const [name, vec] of [['i', I], ['j', J], ['k', K]]) arrow(st, { name, from: ORIGIN, vec, text: name, t: 0.4 });
+    const quarter = { centre: ORIGIN, radius: 1, from: 0.12, to: Math.PI / 2 - 0.12, head: 20 };
+    turn(st, { ...quarter, name: 'about-z', u: I, v: J, text: 'about z' });
+    turn(st, { ...quarter, name: 'about-x', u: J, v: K, text: 'about x', cls: 'curve-b' });
+    turn(st, { ...quarter, name: 'about-y', u: K, v: I, text: 'about y', cls: 'curve-c' });
+    return finishScene(st, {
+      title: 'The three positive turns, i towards j, j towards k and k towards i, making one loop',
+      desc: 'Three axes meet at the origin, with arrows i, j and k along the x, y and z axes. A solid curved arrow labelled about z goes from the tip of i to the tip of j. A dashed curved arrow labelled about x goes from the tip of j to the tip of k. A dotted curved arrow labelled about y goes from the tip of k to the tip of i. The three together go once round, in the order x, y, z.',
+    });
+  },
+  'matrix-transformations-reflect-z': () => {
+    const image = inPlaneZ0(REFLECTED_POINT);
+    const [x, y, z] = REFLECTED_POINT;
+    const st = scene('matrix-transformations-reflect-z', { axes: { x: 3, y: 2, z: 4 }, maxH: 640 });
+    const corners = [r(0, -2, 0), r(3.4, -2, 0), r(3.4, 2, 0), r(0, 2, 0)];
+    shadeFace(st, { name: 'z=0', corners });
+    guide(st, { name: 'through', from: REFLECTED_POINT, vec: r(0, 0, -2 * z) });
+    mark(st, { name: 'P', at: REFLECTED_POINT, text: `(${x}, ${y}, ${z})` });
+    mark(st, { name: 'foot', at: r(x, y, 0) });
+    mark(st, { name: 'image', at: image, text: `(${image.join(', ')})` });
+    return finishScene(st, {
+      title: 'A point above the plane z = 0 and its image, the same distance below',
+      desc: 'Three axes meet at the origin. A shaded four-sided patch, lying flat, is part of the plane z = 0, which contains the x-axis and the y-axis. The point (2, -1, 4) is above the plane. A dashed line goes straight down from it, through a dot in the plane, to its image (2, -1, -4), which is the same distance below.',
+    });
+  },
   // ---- lesson 3: a right-angled triangle and the same triangle after a quarter turn ----
   'matrix-transformations-quarter-turn': () => {
     const [x, y] = SAMPLE_POINT;

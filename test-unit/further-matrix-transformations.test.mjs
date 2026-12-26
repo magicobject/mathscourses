@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
-import { FIGURES, SAMPLE_POINT, UNIT_CIRCLE_ANGLE_DEG } from '../src/book/further/figures/matrix-transformations.mjs';
+import { FIGURES, SAMPLE_POINT, UNIT_CIRCLE_ANGLE_DEG, SPACE_ANGLE_DEG, REFLECTED_POINT, inPlaneZ0 } from '../src/book/further/figures/matrix-transformations.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -889,13 +889,38 @@ test('the page covers what the syllabus lists for this topic and leaves the late
 });
 
 // ================================================================ the figures
+const SPACE_FIGURES = ['matrix-transformations-about-z', 'matrix-transformations-axis-cycle', 'matrix-transformations-reflect-z'];
+test('the pictures of space agree with the 3 by 3 matrices of lesson 7', () => {
+  const near = (point, expected, what) => point.forEach((value, axis) => assert.ok(Math.abs(value - expected[axis]) < 1e-5, `${what}: ${point}`));
+  const numbers = (text) => text.split(',').map(Number);
+  // about the z-axis: the images of i and j are the first two columns of the matrix the page gives
+  const aboutZ = FIGURES['matrix-transformations-about-z']();
+  const vectorNamed = (name) => numbers(new RegExp(`data-name="${name}" data-from="0,0,0" data-vec="([^"]*)"`).exec(aboutZ)[1]);
+  const angle = (SPACE_ANGLE_DEG * Math.PI) / 180;
+  near(vectorNamed('image-i'), [Math.cos(angle), Math.sin(angle), 0], 'the image of i');
+  near(vectorNamed('image-j'), [-Math.sin(angle), Math.cos(angle), 0], 'the image of j');
+  assert.equal((aboutZ.match(/data-turn="/g) ?? []).length, 2);
+  // the cycle: each curved arrow starts by the first axis named on the page and ends by the second
+  const cycle = FIGURES['matrix-transformations-axis-cycle']();
+  for (const [axis, from, to] of [['z', 0, 1], ['x', 1, 2], ['y', 2, 0]]) {
+    const [start, end] = new RegExp(`data-turn="about-${axis}" data-start="([^"]*)" data-end="([^"]*)"`).exec(cycle).slice(1).map(numbers);
+    assert.ok(start[from] > 0.98 && end[to] > 0.98, `about ${axis}`);
+    assert.equal(start['xyz'.indexOf(axis)], 0, 'the turn stays at right angles to its axis');
+  }
+  assert.match(SOURCE, /about the z-axis, i turns towards j\. About the x-axis, j turns towards k\. About the y-axis, k turns towards i/);
+  // the reflection of the worked example
+  assert.deepEqual(REFLECTED_POINT, [2, -1, 4]);
+  assert.deepEqual(inPlaneZ0(REFLECTED_POINT), [2, -1, -4]);
+  assert.match(FIGURES['matrix-transformations-reflect-z'](), /data-name="through" data-from="2,-1,4" data-vec="0,0,-8"/);
+});
+
 test('the figures are drawn from their matrices, and the ones in questions do not give the answer away', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 10);
+  assert.equal(ids.length, 13);
   for (const id of ids) {
     const svg = FIGURES[id]();
     assert.match(svg, /<svg /);
-    assert.match(svg, /data-matrix="/);
+    if (!SPACE_FIGURES.includes(id)) assert.match(svg, /data-matrix="/); // the pictures of space are checked against their matrices below
     assert.ok(SOURCE.includes(`{fig:${id}}`), `${id} is used on the page`);
   }
   for (const id of ['matrix-transformations-find-matrix', 'matrix-transformations-describe-a', 'matrix-transformations-describe-b']) {
