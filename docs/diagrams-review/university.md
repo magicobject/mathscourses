@@ -73,7 +73,7 @@ High findings only so far, one pull request for each batch.
 
 ### U1. Limits and sums
 
-Nothing yet.
+- UNI-01 and UNI-07: #626
 
 ### U2. Foundations
 
