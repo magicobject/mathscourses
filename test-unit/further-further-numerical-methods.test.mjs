@@ -581,13 +581,18 @@ test('the four pictures of the rules are computed from their own functions', () 
   assert.ok(Math.abs(tiltTangent(1.5) - 2 / 3) < 1e-12);
   assert.ok(Math.abs((tiltTangent(1) - 2 / 3) - (2 / 3 - tiltTangent(2))) < 1e-12 && tiltTangent(1) < 1 && tiltTangent(2) < 0.5);
   for (const [x, y] of ORDINATES) assert.ok(Math.abs(y - Math.exp(x)) < 1e-12 && Math.abs(throughThree(x) - y) < 1e-12);
+  // the caption's numbers: the parabola's area, the true area and the two chords' area, and which side of the curve the parabola is on
+  const [y0, y1, y2] = ORDINATES.map(([, y]) => y);
+  assert.deepEqual([(y0 + 4 * y1 + y2) / 3, Math.exp(2) - 1, (y0 + 2 * y1 + y2) / 2].map((area) => area.toFixed(2)), ['6.42', '6.39', '6.91']);
+  assert.ok(throughThree(0.5) < Math.exp(0.5) && throughThree(1.5) > Math.exp(1.5), 'under on the first strip, over on the second');
+  for (const area of ['6.42', '6.39', '6.91']) assert.ok(SOURCE.includes(area), `the caption gives ${area}`);
   assert.deepEqual([IMPROVED_STEP.k1, IMPROVED_STEP.k2, IMPROVED_STEP.end[1]], [0.5, 0.75, 1.625]);
   const dots = [...LESSON_FIGURES['further-numerical-methods-improved']().matchAll(/<circle class="pt(?:-open)?" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
   assert.equal(dots.length, 3);
   assert.ok(Math.abs((dots[0][1] - dots[2][1]) / (dots[0][1] - dots[1][1]) - 0.625 / 0.5) < 1e-3, 'the step ends at 1.625, the tangent at 1.5');
   const { x, h } = DIFFERENCES;
-  const forward = (Math.log(x + h) - Math.log(x)) / h;
-  const central = (Math.log(x + h) - Math.log(x - h)) / (2 * h);
-  assert.ok(Math.abs(central - 1 / x) < Math.abs(forward - 1 / x) / 2, 'the central chord is much closer to the tangent');
+  const forward = (Math.exp(x + h) - Math.exp(x)) / h;
+  const central = (Math.exp(x + h) - Math.exp(x - h)) / (2 * h);
+  assert.ok(Math.abs(central - Math.exp(x)) < Math.abs(forward - Math.exp(x)) / 2, 'the central chord is much closer to the tangent');
   for (const id of ['further-numerical-methods-tilt', 'further-numerical-methods-parabola', 'further-numerical-methods-improved', 'further-numerical-methods-differences']) assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
 });

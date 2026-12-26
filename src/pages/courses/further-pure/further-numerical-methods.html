@@ -123,7 +123,7 @@
         <li>The curve {m:y=sin x} bends downwards from 0 to {m:pi}, so it lies below every tangent. The area under the tangents is too big.</li>
       </ol>
     </div>
-    <figure class="figure-lg">{fig:further-numerical-methods-tilt}<figcaption>One wide strip for {m:y=frac(1, x)}. The flat upper edge (dashed) is tilted about the middle point into the tangent: the area gained equals the area lost, and the piece between the tangent and the curve is missed.</figcaption></figure>
+    <figure class="figure-lg">{fig:further-numerical-methods-tilt}<figcaption>One wide strip for {m:y=frac(1, x)}. The flat upper edge (dashed) is tilted about the middle point into the tangent: the area gained equals the area lost, and the pieces between the tangent and the curve, one on each side, are missed.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: values given in a table</h3>
       <p>The values of {m:y} at the middles {m:0.5}, {m:1.5}, {m:2.5}, {m:3.5} and {m:4.5} are {m:2.3}, {m:2.9}, {m:3.4}, {m:3.2} and {m:2.5}. Estimate {m:int(0, 5) y dx}.</p>
@@ -225,7 +225,7 @@
     <div class="key">
       <p><b>Key idea:</b> with {m:n} strips ({m:n} even) of width {m:h}, and ordinates {m:y_0, y_1, "...", y_n}, {m:S=frac(h, 3)(y_0+y_n+4V+2W)}, where {m:V=y_1+y_3+"..."} and {m:W=y_2+y_4+"..."} (stopping before {m:y_n}). The first and last ordinates are counted once. The <b>odd-numbered</b> ordinates ({m:y_1, y_3, y_5} and so on) are multiplied by 4. The other <b>even-numbered</b> ordinates ({m:y_2, y_4, y_6} and so on) are multiplied by 2. The numbering starts at 0, so in a table the ordinates multiplied by 4 are the 2nd, 4th, 6th and so on in the list.</p>
     </div>
-    <figure class="figure-lg">{fig:further-numerical-methods-parabola}<figcaption>Two strips of width 1 under {m:y=e^x}. The parabola through the three points follows the curve far more closely than the two chords do.</figcaption></figure>
+    <figure class="figure-lg">{fig:further-numerical-methods-parabola}<figcaption>Two strips of width 1 under {m:y=e^x}. The parabola dips under the curve on the first strip and rises over it on the second, so its errors nearly cancel: it gives an area of 6.42, against a true 6.39 and 6.91 from the two chords.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a formula with 4 strips</h3>
       <p>Use Simpson&rsquo;s rule with 4 strips to estimate {m:int(0, 2) e^x dx}, to 4 decimal places.</p>
@@ -520,7 +520,7 @@
         <li>{m:y_1=1+frac(1, 2)(0.5000+0.7500)=1.6250}. Euler&rsquo;s method gave {m:1.5}, and the exact value is {m:e^0.5=1.6487}.</li>
       </ol>
     </div>
-    <figure class="figure-lg">{fig:further-numerical-methods-improved}<figcaption>The step of the worked example above. The thick line rises by {m:frac(1, 2)(k_1+k_2)}, and ends close to the exact curve.</figcaption></figure>
+    <figure class="figure-lg">{fig:further-numerical-methods-improved}<figcaption>The step of the worked example above. The very thick line rises by {m:frac(1, 2)(k_1+k_2)}, and ends close to the exact curve.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: two steps</h3>
       <p>Use the improved Euler method (averaging form) with {m:h=0.1} to estimate {m:y(0.2)}, where {m:frac(dy, dx)=x+y} and {m:y=1} when {m:x=0}.</p>
@@ -658,7 +658,7 @@
     <div class="key">
       <p><b>Key idea:</b> the <b>{term:forward-difference|forward difference}</b> approximates {m:y'(x_r)} by {m:frac(y_(r+1)-y_r, h)}. The <b>{term:central-difference|central difference}</b> approximates it by {m:frac(y_(r+1)-y_(r-1), 2h)}. The <b>{term:second-difference|second difference}</b> approximates the second derivative {m:y''(x_r)} by {m:frac(y_(r+1)-2y_r+y_(r-1), h^2)}. Look at the denominators. The forward difference divides by {m:h}. The central difference divides by {m:2h}, because its two values are two steps apart. The second difference divides by {m:h} twice, which is {m:h^2}. The central difference looks both ways, so it is usually much more accurate than the forward difference.</p>
     </div>
-    <figure class="figure-lg">{fig:further-numerical-methods-differences}<figcaption>Here {m:h=0.8}, far larger than you would use, so that the difference shows. The central chord is almost parallel to the tangent at {m:x}; the forward chord is not.</figcaption></figure>
+    <figure class="figure-lg">{fig:further-numerical-methods-differences}<figcaption>Here {m:y=e^x} and {m:h=1}, far larger than you would use, so that the difference shows. The central chord is almost parallel to the tangent at {m:x}; the forward chord is not.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: where the second difference comes from</h3>
       <p>Build an approximation to {m:y''(x_r)} from {m:y_(r-1)}, {m:y_r} and {m:y_(r+1)}.</p>

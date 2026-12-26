@@ -46,7 +46,7 @@ export const FIGURES = {
     graph.curve(exponentialLessOne, { from: -END, to: END });
     graph.curve(sineThree, { from: -END, to: END, cls: 'curve-c' });
     graph.point(0, 0);
-    for (const [y, words] of [[exponentialLessOne(END), 'y = \u22121 + e^(2x)'], [3 * END, 'y = 3x'], [2 * END, 'y = 2x'], [sineThree(END), 'y = sin 3x']]) graph.text(END, y, words, { anchor: 'start', dx: 14, dy: words === 'y = sin 3x' ? 18 : 6 });
+    for (const [y, words] of [[exponentialLessOne(END), 'y = e\u00b2\u02e3 \u2212 1'], [3 * END, 'y = 3x'], [2 * END, 'y = 2x'], [sineThree(END), 'y = sin 3x']]) graph.text(END, y, words, { anchor: 'start', dx: 14, dy: words === 'y = sin 3x' ? 18 : 6 });
     return graph.svg({
       id: 'taylor-series-limits-slopes',
       title: 'The curves y = e to the 2x minus 1 and y = sin 3x through the origin, with their tangents y = 2x and y = 3x',
