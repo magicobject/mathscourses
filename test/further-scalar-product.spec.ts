@@ -190,6 +190,19 @@ test.describe('the maths is drawn and the page is navigable', () => {
     expect(shapes.some((shape) => shape.rows === 2 && shape.cols === 1)).toBe(true);
   });
 
+  test('the four figures are drawn, each with a title and a description', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    const figures = await page.locator('main figure.figure-lg svg').evaluateAll((nodes) => nodes.map((node) => ({
+      title: node.querySelector('title')?.textContent ?? '',
+      description: node.querySelector('desc')?.textContent ?? '',
+    })));
+    expect(figures.length).toBe(4);
+    for (const figure of figures) {
+      expect(figure.title.length).toBeGreaterThan(0);
+      expect(figure.description.length).toBeGreaterThan(0);
+    }
+  });
+
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();

@@ -79,10 +79,15 @@
       <p>Show that these three squares are a basis for the 3 by 3 magic squares.</p>
       {fig:linear-algebra-basis}
       <ol class="steps">
-        <li>First, the total. Take any magic square with total {m:T} and middle number {m:c}. Add up the middle row, the middle column and both diagonals: that makes {m:4T}.</li>
+        <li>First, the total. Take any magic square with total {m:T} and middle number {m:c}. Add up the middle row, the middle column and both diagonals: that makes {m:4T}.
+          {fig:linear-algebra-four-lines}</li>
         <li>Those four lines cover every cell once, except the middle one, which they cover four times. All the cells together make {m:3T}. So {m:4T=3T+3c}, and {m:T=3c}.</li>
-        <li>Now choose {m:a} and {m:b} so that the top left corner is {m:c-b} and the top right corner is {m:c-a}. The top row then forces {m:c+a+b} between them.</li>
-        <li>Lines through the middle force the three cells opposite these, and the two side columns force the last two. The square is {m:c} lots of O, {m:a} lots of A and {m:b} lots of B, added together.</li>
+        <li>Now choose {m:a} and {m:b} so that the top left corner is {m:c-b} and the top right corner is {m:c-a}. The top row then forces {m:c+a+b} between them.
+          {fig:linear-algebra-stage-1}</li>
+        <li>Lines through the middle force the three cells opposite these, and the two side columns force the last two.
+          {fig:linear-algebra-stage-2}
+          {fig:linear-algebra-stage-3}
+          The square is {m:c} lots of O, {m:a} lots of A and {m:b} lots of B, added together.</li>
         <li>There is only one way to do it, because the middle number gives {m:c} and the two corners give {m:a} and {m:b}.</li>
       </ol>
       <p>So the space of 3 by 3 magic squares has dimension 3. That is why three numbers were enough, and why two could never be.</p>
@@ -124,6 +129,7 @@
     </div>
     <h3>Maps that respect the rules</h3>
     <p>A {term:linear-map|linear map} is a function between vector spaces that respects adding and scaling. If you add two vectors and then apply the map, you get the same result as applying the map to each and then adding. The same goes for scaling.</p>
+    {fig:linear-algebra-map}
     <div class="q" data-type="mc">
       <p class="qtext">Which of these is a linear map?</p>
       <ul class="options">

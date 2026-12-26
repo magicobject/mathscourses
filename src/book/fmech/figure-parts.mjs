@@ -82,6 +82,13 @@ export function rightAngleMark(corner, first, size = 16) {
   return `<polyline class="angle-mark" data-right-angle="true" points="${[a, b, c].map(([x, y]) => `${fmt(x)},${fmt(y)}`).join(' ')}"/>`;
 }
 
+/** A spring lying along the page from x = `fromX` to x = `toX` at height `y`: the same number of turns at any length. */
+export function coil(fromX, toX, y, { lead = 14, turns = 9, halfWidth = 13 } = {}) {
+  const pitch = (toX - fromX - 2 * lead) / (2 * turns);
+  const bends = Array.from({ length: 2 * turns - 1 }, (_, bend) => `L ${fmt(fromX + lead + pitch * (bend + 1))} ${fmt(y + (bend % 2 === 0 ? halfWidth : -halfWidth))}`);
+  return `<path class="line spring-path" fill="none" data-from="${fmt(fromX)}" data-to="${fmt(toX)}" d="M ${fmt(fromX)} ${fmt(y)} L ${fmt(fromX + lead)} ${fmt(y)} ${bends.join(' ')} L ${fmt(toX - lead)} ${fmt(y)} L ${fmt(toX)} ${fmt(y)}"/>`;
+}
+
 /** A fixed surface: a line from `from` to `to` hatched on the side of `hatch` = [dx, dy]. */
 export function surface(from, to, hatch) {
   const steps = Math.max(1, Math.floor(Math.hypot(to[0] - from[0], to[1] - from[1]) / 18));
