@@ -3,7 +3,7 @@
 // between two. Shared by scripts/build.mjs (which refuses an unknown id), scripts/question-contexts.mjs (which proposes
 // tags, writes the confirmed ones and reports the gaps) and test-unit/question-contexts.test.mjs.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONTEXTS, isContextId } from '../src/site/contexts.mjs';
 import { CONTEXT_CLUES, COURSES_THAT_ARE_PHYSICS } from './question-context-clues.mjs';
@@ -14,6 +14,7 @@ export const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const FOLDER_COURSES = { ks2: 'src/book/ks2/missions', ks3: 'src/book/ks3/units' };
 const UNIVERSITY_FOLDER = 'src/pages/university';
 const COURSES_FOLDER = 'src/pages/courses';
+const KS1_FOLDERS = ['src/pages/courses/ks1', 'src/book/ks1'];
 
 /**
  * @typedef {object} QuestionPage
@@ -22,17 +23,23 @@ const COURSES_FOLDER = 'src/pages/courses';
  * @property {string} file    The source file, from the repo root, with forward slashes.
  */
 
+/** The .html files in a folder and the folders inside it, as paths from the folder with forward slashes, in a fixed order. */
+function htmlFilesUnder(folder) {
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder, { withFileTypes: true, recursive: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
+    .map((entry) => relative(folder, join(entry.parentPath, entry.name)).replaceAll('\\', '/'))
+    .sort();
+}
+
 /** Every source page that may hold course questions, in a fixed order. @returns {QuestionPage[]} */
 export function questionPages(root = repoRoot) {
   const pages = [];
   const htmlPagesIn = (course, folder) => {
-    for (const name of readdirSync(join(root, folder)).filter((file) => file.endsWith('.html')).sort()) {
-      pages.push({ course, page: name.replace(/\.html$/, ''), file: `${folder}/${name}` });
-    }
+    for (const name of htmlFilesUnder(join(root, folder))) pages.push({ course, page: name.replace(/\.html$/, ''), file: `${folder}/${name}` });
   };
   for (const course of readdirSync(join(root, COURSES_FOLDER), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort()) {
-    if (course === 'ks1') continue;
-    htmlPagesIn(course, `${COURSES_FOLDER}/${course}`);
+    if (course !== 'ks1') htmlPagesIn(course, `${COURSES_FOLDER}/${course}`);
   }
   htmlPagesIn('university', UNIVERSITY_FOLDER);
   for (const [course, folder] of Object.entries(FOLDER_COURSES)) {
@@ -44,8 +51,16 @@ export function questionPages(root = repoRoot) {
   return pages;
 }
 
-const QUESTION = /<div class="q"([^>]*)>([\s\S]*?)<\/p>/g;
-const CONTEXT_ATTRIBUTE = / data-context="([^"]*)"/;
+/** The KS1 source pages, which must carry no tag. */
+export function untaggedCoursePages(root = repoRoot) {
+  return KS1_FOLDERS.flatMap((folder) => htmlFilesUnder(join(root, folder)).map((name) => `${folder}/${name}`));
+}
+
+// A question's opening tag. An attribute's value may hold ">" (data-answers="x>3"), so quoted values are stepped over whole.
+const OPENING_TAG = '<div class="q"((?:[^>"]|"[^"]*")*)>';
+const everyOpeningTag = () => new RegExp(OPENING_TAG, 'g');
+const everyQuestion = () => new RegExp(`${OPENING_TAG}([\\s\\S]*?)</p>`, 'g');
+const CONTEXT_ATTRIBUTE = /\s+data-context="([^"]*)"/;
 
 const plainText = (html) => html
   .replace(/<[^>]+>/g, ' ')
@@ -58,7 +73,7 @@ const plainText = (html) => html
  * @returns {{ number: number, contexts: string[], text: string }[]}  `number` counts from 1. `text` is the question's first paragraph, without tags.
  */
 export function questionsOf(html) {
-  return [...html.matchAll(QUESTION)].map((match, index) => ({
+  return [...html.matchAll(everyQuestion())].map((match, index) => ({
     number: index + 1,
     contexts: (CONTEXT_ATTRIBUTE.exec(match[1])?.[1] ?? '').split(' ').filter(Boolean),
     text: plainText(match[2]),
@@ -73,41 +88,72 @@ export function checkContextIds(ids, where) {
   if (new Set(ids).size !== ids.length) throw new Error(`${where}: the same context twice`);
 }
 
-/** Throws on the first question, on any source page, whose `data-context` is empty, badly spaced or names an unknown context. */
-export function checkQuestionContexts(root = repoRoot) {
+/** Throws when a page's `data-context` is empty, badly spaced, repeated or names an unknown context. Returns how many questions are tagged. */
+export function checkPageContexts(html, where) {
   let tagged = 0;
-  for (const { file } of questionPages(root)) {
-    const html = readFileSync(join(root, file), 'utf8');
-    for (const [, attributes] of html.matchAll(/<div class="q"([^>]*)>/g)) {
-      const value = CONTEXT_ATTRIBUTE.exec(attributes)?.[1];
-      if (value === undefined) continue;
-      const ids = value.split(' ');
-      if (ids.some((id) => id === '')) throw new Error(`${file}: data-context="${value}" must be ids with one space between them`);
-      checkContextIds(ids, file);
-      tagged += 1;
+  for (const [tag, attributes] of html.matchAll(everyOpeningTag())) {
+    const values = [...attributes.matchAll(new RegExp(CONTEXT_ATTRIBUTE, 'g'))].map((match) => match[1]);
+    if (values.length === 0) {
+      if (attributes.includes('data-context')) throw new Error(`${where}: write data-context="id id", in double quotes: ${tag}`);
+      continue;
     }
+    if (values.length > 1) throw new Error(`${where}: data-context twice on one question`);
+    const ids = values[0].split(' ');
+    if (ids.some((id) => id === '')) throw new Error(`${where}: data-context="${values[0]}" must be ids with one space between them`);
+    checkContextIds(ids, where);
+    tagged += 1;
   }
   return tagged;
 }
 
+/** Throws on the first badly tagged question on any source page, and on any tag in KS1. Returns how many questions are tagged. */
+export function checkQuestionContexts(root = repoRoot) {
+  for (const file of untaggedCoursePages(root)) {
+    if (readFileSync(join(root, file), 'utf8').includes('data-context')) throw new Error(`${file}: KS1 questions are not tagged with a context`);
+  }
+  return questionPages(root).reduce((tagged, { file }) => tagged + checkPageContexts(readFileSync(join(root, file), 'utf8'), file), 0);
+}
+
 /**
  * The page with `data-context` set on the numbered questions (an empty list removes the tag). Other questions are untouched.
+ * The tag goes last in the opening tag, so the attributes before it stay as they were.
  * @param {string} html
  * @param {Map<number, string[]>} contextsByNumber  Question numbers count from 1, in page order.
  */
 export function setQuestionContexts(html, contextsByNumber) {
   let number = 0;
-  const result = html.replace(/<div class="q"([^>]*)>/g, (tag, attributes) => {
+  const result = html.replace(everyOpeningTag(), (tag, attributes) => {
     number += 1;
     const ids = contextsByNumber.get(number);
     if (!ids) return tag;
-    const rest = attributes.replace(CONTEXT_ATTRIBUTE, '');
-    return ids.length > 0 ? `<div class="q" data-context="${ids.join(' ')}"${rest}>` : `<div class="q"${rest}>`;
+    const rest = attributes.replace(new RegExp(CONTEXT_ATTRIBUTE, 'g'), '');
+    return ids.length > 0 ? `<div class="q"${rest} data-context="${ids.join(' ')}">` : `<div class="q"${rest}>`;
   });
   for (const wanted of contextsByNumber.keys()) {
     if (wanted < 1 || wanted > number) throw new Error(`there is no question ${wanted}: the page has ${number}`);
   }
   return result;
+}
+
+/**
+ * The pages a reviewed file changes, worked out in full before anything is written: a line for a page that is not a
+ * course page, for a question that is not there, or whose text is no longer the question's text, stops it all.
+ * @param {Map<string, Map<number, { ids: string[], text: string }>>} review  From parseReview, keyed by source file.
+ * @returns {{ file: string, html: string, tagged: number }[]}
+ */
+export function pagesWithReviewedContexts(review, root = repoRoot) {
+  const known = new Set(questionPages(root).map((page) => page.file));
+  return [...review].map(([file, byNumber]) => {
+    if (!known.has(file)) throw new Error(`${file}: not a course page that can be tagged`);
+    const html = readFileSync(join(root, file), 'utf8');
+    const questions = questionsOf(html);
+    for (const [number, { text }] of byNumber) {
+      const question = questions[number - 1];
+      if (!question) throw new Error(`${file}#${number}: there is no such question: the page has ${questions.length}`);
+      if (text !== '' && text !== question.text) throw new Error(`${file}#${number}: the question has changed since the review file was written. Propose again.`);
+    }
+    return { file, html: setQuestionContexts(html, new Map([...byNumber].map(([number, { ids }]) => [number, ids]))), tagged: byNumber.size };
+  });
 }
 
 /** The contexts a question's words suggest, in the order of the list of contexts. A suggestion only: a person confirms each one. */

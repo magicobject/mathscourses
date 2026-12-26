@@ -10,13 +10,13 @@
 //       edits the middle column: the contexts that are really right, or nothing at all.
 //   node scripts/question-contexts.mjs apply <file>
 //       Writes the middle column of a reviewed file into the pages as data-context. A line with an empty middle
-//       column is left untagged.
+//       column is left untagged. Nothing is written if any line is for a question that has changed or gone.
 //
 // A suggestion never reaches a page by itself: only `apply`, on a file a person has been through, changes pages.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { allQuestions, checkContextIds, gapReport, repoRoot, setQuestionContexts } from './question-contexts-lib.mjs';
+import { allQuestions, checkContextIds, gapReport, pagesWithReviewedContexts, repoRoot } from './question-contexts-lib.mjs';
 
 /** The review file for one course: its untagged questions that the clue words pick out, or all of its untagged questions. */
 export function reviewLines(questions, course, { everyQuestion = false } = {}) {
@@ -26,21 +26,24 @@ export function reviewLines(questions, course, { everyQuestion = false } = {}) {
 }
 
 /**
- * A reviewed file as the tags to write, grouped by source file.
- * @returns {Map<string, Map<number, string[]>>}
+ * A reviewed file as the tags to write, grouped by source file, each with the question's text as the reviewer saw it.
+ * A line with no contexts is left out. The same question twice is refused.
+ * @returns {Map<string, Map<number, { ids: string[], text: string }>>}
  */
 export function parseReview(text) {
   const byFile = new Map();
   text.split(/\r?\n/).forEach((line, index) => {
     if (line.trim() === '') return;
-    const [where, contexts = ''] = line.split('\t');
+    const [where, contexts = '', text = ''] = line.split('\t');
     const match = /^(.+)#(\d+)$/.exec(where);
     if (!match) throw new Error(`line ${index + 1}: expected "file#number" then a tab, got "${where}"`);
     const ids = contexts.trim().split(/\s+/).filter(Boolean);
     checkContextIds(ids, `line ${index + 1}`);
     if (ids.length === 0) return;
     if (!byFile.has(match[1])) byFile.set(match[1], new Map());
-    byFile.get(match[1]).set(Number(match[2]), ids);
+    const number = Number(match[2]);
+    if (byFile.get(match[1]).has(number)) throw new Error(`line ${index + 1}: ${where} is listed twice`);
+    byFile.get(match[1]).set(number, { ids, text: text.trim() });
   });
   return byFile;
 }
@@ -59,14 +62,9 @@ function main([command, ...rest]) {
     return;
   }
   if (command === 'apply' && rest.length === 1) {
-    const byFile = parseReview(readFileSync(rest[0], 'utf8'));
-    let tagged = 0;
-    for (const [file, contextsByNumber] of byFile) {
-      const path = join(repoRoot, file);
-      writeFileSync(path, setQuestionContexts(readFileSync(path, 'utf8'), contextsByNumber));
-      tagged += contextsByNumber.size;
-    }
-    console.log(`tagged ${tagged} questions on ${byFile.size} pages`);
+    const pages = pagesWithReviewedContexts(parseReview(readFileSync(rest[0], 'utf8')));
+    for (const { file, html } of pages) writeFileSync(join(repoRoot, file), html);
+    console.log(`tagged ${pages.reduce((sum, page) => sum + page.tagged, 0)} questions on ${pages.length} pages`);
     return;
   }
   console.error('usage: question-contexts.mjs report | propose <course> <file> [--every-question] | apply <file>');
