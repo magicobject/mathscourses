@@ -85,7 +85,7 @@ Nothing yet.
 
 ### U4. Groups
 
-Nothing yet.
+- UNI-17: #670
 
 ### U5. Calculus
 
