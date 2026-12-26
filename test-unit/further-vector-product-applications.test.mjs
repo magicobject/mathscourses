@@ -761,7 +761,7 @@ test('the figures are drawn from the vectors and points they stand for', () => {
 
 test('every figure has a title and a description, an id from the topic, and the question figures do not give the answer', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 3);
+  assert.equal(ids.length, 4);
   for (const id of ids) {
     assert.ok(id.startsWith('vector-product-applications-'), id);
     const svg = FIGURES[id]();
@@ -882,4 +882,19 @@ test('the topic leaves the later topics alone and the search words exist', async
   assert.match(TOPIC_EXTRAS.aka, /scalar triple product/);
   assert.match(TOPIC_EXTRAS.aka, /direction cosines/);
   assert.doesNotMatch(plain(SOURCE).toLowerCase(), /perpendicular distance|shortest distance (of|from) /);
+});
+
+test('the height figure draws b x c at right angles to the shaded floor, and the height the worked example finds', () => {
+  const { a, b, c } = SHAPES.box;
+  const svg = FIGURES['vector-product-applications-height']();
+  const arrows = Object.fromEntries(arrowsOf(svg).map((arrow) => [arrow.name, arrow.vec]));
+  assert.deepEqual([arrows.a, arrows.b, arrows.c, arrows.product], [a, b, c, [6, 0, 0]], 'b x c = (6, 0, 0), as the page works out');
+  const floor = /data-face="floor" data-corners="([^"]*)"/.exec(svg)[1].split(' ').map((corner) => corner.split(',').map(Number));
+  assert.deepEqual(floor, [[0, 0, 0], b, plus(b, c), c]);
+  const measured = edgesOf(svg).find((edge) => edge.name === 'height');
+  assert.deepEqual(minus(measured.to, measured.from), [2, 0, 0], 'the height is 2');
+  const drop = /data-name="drop" data-from="([^"]*)" data-vec="([^"]*)"/.exec(svg).slice(1).map((found) => found.split(',').map(Number));
+  assert.deepEqual(drop[0], a);
+  assert.equal(drop[1].reduce((total, entry, axis) => total + entry * arrows.product[axis], 0), 0, 'the drop is square to b x c');
+  assert.deepEqual(plus(drop[0], drop[1]), [2, 0, 0], 'and ends where the height ends');
 });

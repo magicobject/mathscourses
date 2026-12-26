@@ -45,7 +45,7 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height, equal = false, y
   GEOM[id] = { width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax };
   CURVES[id] = [];
   ITEMS[id] = [];
-  PENDING[id] = { points: [], levels: [], vlevels: [], segs: [], tags: [], taken: [] };
+  PENDING[id] = { points: [], levels: [], vlevels: [], segs: [], tags: [], ghosts: [], taken: [] };
   return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, top, xmin, xmax, ymin, ymax, ylabel });
 }
 
@@ -106,6 +106,16 @@ function seg(p, id, { name, x1, y1, x2, y2, text = '' }) {
   PENDING[id].segs.push({ name, x1, y1, x2, y2, text });
 }
 
+/** Where something was before a turn: a faint dotted line (no label may touch it). */
+function ghost(p, id, x1, y1, x2, y2) {
+  PENDING[id].ghosts.push({ x1, y1, x2, y2 });
+  p.raw(`<line class="guide-dot" x1="${f2(p.X(x1))}" y1="${f2(p.Y(y1))}" x2="${f2(p.X(x2))}" y2="${f2(p.Y(y2))}"/>`);
+}
+
+/** The two pictures of the cos(A - B) proof share one range, so the circle and the chord PQ are drawn the same size. */
+const PROOF = { xmin: -0.2, xmax: 2.1, ymin: -0.3, ymax: 1.3, rows: 2, equal: true };
+const onCircle = (angle, r = 1) => [r * Math.cos(angle), r * Math.sin(angle)];
+
 /** The distance from the pixel (qx, qy) to the segment from (ax, ay) to (bx, by). */
 function distToSeg(qx, qy, ax, ay, bx, by) {
   const dx = bx - ax;
@@ -121,7 +131,7 @@ function distToSeg(qx, qy, ax, ay, bx, by) {
  */
 function place(p, id) {
   const g = GEOM[id];
-  const { points, levels, vlevels, segs, tags, taken } = PENDING[id];
+  const { points, levels, vlevels, segs, tags, ghosts, taken } = PENDING[id];
   const px = (x) => p.X(x);
   const py = (y) => p.Y(y);
   // the drawn curves and segments as pixel points, as the test samples them
@@ -142,7 +152,7 @@ function place(p, id) {
       dots.push([px(x), py(y)]);
     }
   }
-  for (const s of segs) {
+  for (const s of [...segs, ...ghosts]) {
     for (let i = 0; i <= 200; i += 1) dots.push([px(s.x1 + ((s.x2 - s.x1) * i) / 200), py(s.y1 + ((s.y2 - s.y1) * i) / 200)]);
   }
   // the axes and the guide lines are thin boxes that no label may touch
@@ -271,26 +281,64 @@ export const FIGURES = {
     });
   },
 
-  // ---- 2. the unit circle proof: P at the angle A, Q at the angle B ----
+  // ---- 2. the unit circle proof, before the turn: P at the angle A, Q at the angle B ----
   'trig-compound-circle': () => {
     const id = 'trig-compound-circle';
-    const p = sketch(id, { xmin: -1.5, xmax: 1.5, ymin: -0.35, ymax: 1.4, rows: 3, equal: true });
-    keyRow(p, id, 0, '', 'P is the point (cos(A), sin(A))');
-    keyRow(p, id, 1, '', 'Q is the point (cos(B), sin(B))');
-    keyRow(p, id, 2, '', 'The angle POQ is A - B');
-    draw(p, id, [arcOf('circle', 1, 0, Math.PI), arcOf('angle', 0.3, UNIT.b, UNIT.a, 'curve-b')]);
-    const P = [Math.cos(UNIT.a), Math.sin(UNIT.a)];
-    const Q = [Math.cos(UNIT.b), Math.sin(UNIT.b)];
+    const p = sketch(id, PROOF);
+    keyRow(p, id, 0, '', 'Before the turn');
+    keyRow(p, id, 1, '', 'The angle POQ is A - B');
+    draw(p, id, [arcOf('circle', 1, 0, rad(100)), arcOf('angle', 0.3, UNIT.b, UNIT.a, 'curve-b')]);
+    const P = onCircle(UNIT.a);
+    const Q = onCircle(UNIT.b);
     seg(p, id, { name: 'op', x1: 0, y1: 0, x2: P[0], y2: P[1], text: '' });
     seg(p, id, { name: 'oq', x1: 0, y1: 0, x2: Q[0], y2: Q[1], text: '' });
     seg(p, id, { name: 'pq', x1: P[0], y1: P[1], x2: Q[0], y2: Q[1], text: 'PQ' });
     mark(p, id, { name: 'p', x: P[0], y: P[1], text: 'P' });
     mark(p, id, { name: 'q', x: Q[0], y: Q[1], text: 'Q' });
-    tag(p, id, { name: 'ang', x: 0.68 * Math.cos((UNIT.a + UNIT.b) / 2), y: 0.68 * Math.sin((UNIT.a + UNIT.b) / 2), text: 'A - B' });
+    tag(p, id, { name: 'cp', x: 0.74, y: 1.08, text: '(cos(A), sin(A))' });
+    tag(p, id, { name: 'cq', x: 1.5, y: Q[1], text: '(cos(B), sin(B))' });
+    tag(p, id, { name: 'ang', x: onCircle((UNIT.a + UNIT.b) / 2, 0.5)[0], y: onCircle((UNIT.a + UNIT.b) / 2, 0.5)[1], text: 'A - B' });
     return finish(p, {
       id,
-      title: 'The top half of the unit circle, with the points P and Q joined to the centre O and to each other',
-      desc: `The top half of a circle of radius 1 with its centre at the origin O. The point P is on the circle at the angle A from the positive x-axis, and the point Q is on the circle at a smaller angle B. In the picture A is 70${DEG} and B is 20${DEG}. Solid lines join O to P, O to Q, and P to Q. A small dashed arc at O between the lines OP and OQ is the angle POQ, labelled A - B. The line PQ is labelled PQ. A key says P is the point (cos(A), sin(A)) and Q is the point (cos(B), sin(B)).`,
+      title: 'Before the turn: the points P and Q on the unit circle, joined to the centre O and to each other',
+      desc: `Part of a circle of radius 1 with its centre at the origin O. The point P is on the circle at the angle A from the positive x-axis, with coordinates (cos(A), sin(A)). The point Q is on the circle at a smaller angle B, with coordinates (cos(B), sin(B)). In the picture A is 70${DEG} and B is 20${DEG}. Solid lines join O to P, O to Q, and P to Q. A small dashed arc at O between the lines OP and OQ is the angle POQ, labelled A - B. The line PQ is labelled PQ.`,
+    });
+  },
+
+  // ---- 2b. the same picture after the turn by B clockwise: Q at (1, 0), P at the angle A - B ----
+  'trig-compound-circle-turned': () => {
+    const id = 'trig-compound-circle-turned';
+    const p = sketch(id, PROOF);
+    keyRow(p, id, 0, '', 'After the turn by B clockwise');
+    keyRow(p, id, 1, '', 'PQ is the same length as before');
+    const diff = UNIT.a - UNIT.b;
+    const P = onCircle(diff);
+    const Q = onCircle(0);
+    const oldP = onCircle(UNIT.a);
+    const oldQ = onCircle(UNIT.b);
+    ghost(p, id, 0, 0, ...oldP);
+    ghost(p, id, ...oldP, ...oldQ);
+    for (const old of [oldP, oldQ]) p.raw(`<circle class="pt-open" cx="${f2(p.X(old[0]))}" cy="${f2(p.Y(old[1]))}" r="6"/>`);
+    // the arrow shows the turn of Q: from its old place down to (1, 0)
+    const R = 1.12;
+    const tip = 0.02;
+    draw(p, id, [arcOf('circle', 1, 0, rad(100)), arcOf('angle', 0.3, 0, diff, 'curve-b'), arcOf('turn', R, tip, UNIT.b, 'curve-c')]);
+    const [tx, ty] = onCircle(tip, R);
+    p.raw(`<polygon class="arrowhead" points="${f2(p.X(tx))},${f2(p.Y(ty) + 8)} ${f2(p.X(tx) - 8)},${f2(p.Y(ty) - 9)} ${f2(p.X(tx) + 9)},${f2(p.Y(ty) - 8)}"/>`);
+    seg(p, id, { name: 'op', x1: 0, y1: 0, x2: P[0], y2: P[1], text: '' });
+    seg(p, id, { name: 'oq', x1: 0, y1: 0, x2: Q[0], y2: Q[1], text: '' });
+    seg(p, id, { name: 'pq', x1: P[0], y1: P[1], x2: Q[0], y2: Q[1], text: '' });
+    mark(p, id, { name: 'p', x: P[0], y: P[1], text: 'P' });
+    mark(p, id, { name: 'q', x: Q[0], y: Q[1], text: 'Q' });
+    tag(p, id, { name: 'cp', x: 1.34, y: 0.86, text: '(cos(A - B), sin(A - B))' });
+    tag(p, id, { name: 'cq', x: 1.13, y: -0.17, text: '(1, 0)' });
+    tag(p, id, { name: 'ang', x: onCircle(rad(23), 0.52)[0], y: onCircle(rad(23), 0.52)[1], text: 'A - B' });
+    tag(p, id, { name: 'pqt', x: 0.73, y: 0.42, text: 'PQ' });
+    tag(p, id, { name: 'by', x: 1.48, y: 0.24, text: 'turn by B' });
+    return finish(p, {
+      id,
+      title: 'After the turn: Q is at (1, 0) and P is at the angle A minus B',
+      desc: `The same circle of radius 1, at the same size, after the whole picture has turned about O by the angle B clockwise. The point Q has moved to (1, 0) on the x-axis. The point P is on the circle at the angle A - B, with coordinates (cos(A - B), sin(A - B)). Solid lines join O to P, O to Q, and P to Q, and the line PQ is the same length as before. A small dashed arc at O is the angle POQ, labelled A - B. Faint dotted lines show where OP and PQ were before the turn, and small open circles show where P and Q were. A curved arrow labelled turn by B shows Q moving down to its new place.`,
     });
   },
 
