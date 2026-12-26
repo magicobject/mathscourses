@@ -17,6 +17,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES, AXES_MATRIX, AXES_EIGENPAIRS, SETTLING_MATRIX, SETTLING_POWERS, SETTLING_LIMIT, settlingPoint } from '../src/book/further/figures/diagonalisation.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { SPLIT_POINT, AMOUNTS } from '../src/book/further/figures/diagonalisation.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const TOPIC = 'diagonalisation';
@@ -851,4 +852,15 @@ test('no question is about a matrix that a worked example is about, except where
     for (const literal of literalsIn(question.text)) if (inWorked.has(literal) && !(literal in DELIBERATE_REUSE)) repeats.push(`mat(${literal}): ${readableText(question).slice(0, 70)}`);
   }
   assert.deepEqual(repeats, [], 'a question repeats the matrix of a worked example');
+});
+
+test('the split point is made of the two amounts, and the matrix stretches each amount by its eigenvalue', () => {
+  const movesIn = (id) => [...FIGURES[id]().matchAll(/<g data-from="([^"]+)" data-to="([^"]+)"/g)].map(([, from, to]) => [from.split(',').map(Number), to.split(',').map(Number)]);
+  const before = movesIn('diagonalisation-split');
+  const after = movesIn('diagonalisation-stretched');
+  assert.deepEqual(before.at(-1)[1], SPLIT_POINT);
+  assert.deepEqual(after.at(-1)[1], mulMV(LESSON, SPLIT_POINT));
+  assert.deepEqual(before[0][1], [AMOUNTS[0] * 1, AMOUNTS[0] * 2]);
+  assert.deepEqual(after[0][1], mulMV(LESSON, before[0][1]));
+  for (const id of ['diagonalisation-split', 'diagonalisation-stretched']) assert.ok(SOURCE.includes(`{fig:${id}}`), id);
 });

@@ -18,6 +18,72 @@ const finish = (p, meta) => p.svg(meta).replaceAll('<text class="svg-t', '<text 
 
 /** @type {import('../figure-records').FigureMap} */
 export const FIGURES = {
+  // ---- 1. expanding: (2x - 1)(x^2 + 3x - 4) as a grid; each pair of like terms is joined ----
+  'polynomials-grid': () => {
+    const p = plane({ grid: false, ticks: false, tickLabels: false, axes: false, width: 500, height: 440 });
+    const x = [80, 220, 360, 500 - 4];
+    const y = [60, 160, 260];
+    for (const at of x) p.raw(`<line class="line" x1="${at}" y1="${y[0]}" x2="${at}" y2="${y[2]}"/>`);
+    for (const at of y) p.raw(`<line class="line" x1="${x[0]}" y1="${at}" x2="${x[3]}" y2="${at}"/>`);
+    const centre = (i) => (x[i] + x[i + 1]) / 2;
+    ['x^2', '3x', '-4'].forEach((t, i) => p.note(centre(i), 40, t, { cls: 'alt', anchor: 'middle' }));
+    ['2x', '-1'].forEach((t, i) => p.note(44, 118 + 100 * i, t, { cls: 'alt', anchor: 'middle' }));
+    [['2x^3', '6x^2', '-8x'], ['-x^2', '-3x', '4']].forEach((row, r) => row.forEach((t, i) => p.note(centre(i), 118 + 100 * r, t, { cls: 'big', anchor: 'middle' })));
+    // a short diagonal through a shared corner joins the two cells that hold like terms
+    const join = (cornerX, cls) => p.raw(`<line class="${cls}" x1="${cornerX + 32}" y1="${y[1] - 28}" x2="${cornerX - 32}" y2="${y[1] + 28}"/>`);
+    join(x[1], 'tangent');
+    join(x[2], 'curve-c');
+    const total = (row, cls, text) => {
+      p.raw(`<line class="${cls}" x1="60" y1="${row - 8}" x2="116" y2="${row - 8}"/>`);
+      p.note(136, row, text);
+    };
+    total(320, 'tangent', '6x^2 - x^2 = 5x^2');
+    total(368, 'curve-c', '-8x - 3x = -11x');
+    p.note(250, 420, '2x^3 + 5x^2 - 11x + 4', { cls: 'alt', anchor: 'middle' });
+    return finish(p, {
+      id: 'polynomials-grid',
+      title: 'A multiplication grid for (2x - 1)(x squared + 3x - 4)',
+      desc: 'A grid with column headings x squared, 3x and -4 and row headings 2x and -1. The first row holds 2x cubed, 6x squared and -8x. The second row holds minus x squared, -3x and 4. A solid stroke joins 6x squared and minus x squared, which make 5x squared. A dotted stroke joins -8x and -3x, which make -11x. The answer is 2x cubed plus 5x squared minus 11x plus 4.',
+    });
+  },
+
+  // ---- 4. only one real root: x^3 - 2x^2 - 2x - 3 = (x - 3)(x^2 + x + 1) ----
+  'polynomials-one-root': () => {
+    const f = (x) => x ** 3 - 2 * x ** 2 - 2 * x - 3;
+    const p = sketch({ xmin: -2, xmax: 4, ymin: -10, ymax: 9, width: 540, top: 130, height: 540, left: 40, right: 40 });
+    band(p, 'y = x^3 - 2x^2 - 2x - 3');
+    p.curve(f);
+    p.point(3, 0, { label: '(3, 0)', dx: -16, dy: -16, anchor: 'end' });
+    return finish(p, {
+      id: 'polynomials-one-root',
+      title: 'The graph of y = x cubed - 2x squared - 2x - 3 crosses the x-axis once, at 3',
+      desc: 'A cubic curve that rises from below, turns down again while still under the x-axis, falls to a low point, then rises and crosses the x-axis at the marked point (3, 0). Both turning points are below the axis, so there is only one crossing.',
+    });
+  },
+
+  // ---- flip it: the same three roots, two curves; the point (0, 16) picks one ----
+  'polynomials-stretch': () => {
+    const f = (x) => (x + 2) * (x - 1) * (x - 4);
+    const p = sketch({ xmin: -3, xmax: 5, ymin: -25, ymax: 30, width: 540, height: 620, top: 130, left: 40, right: 40 });
+    [['curve-b', 'y = (x + 2)(x - 1)(x - 4)'], ['curve', 'y = 2(x + 2)(x - 1)(x - 4)']].forEach(([cls, text], i) => {
+      const y = 36 + 40 * i;
+      p.raw(`<line class="${cls}" x1="60" y1="${y - 8}" x2="116" y2="${y - 8}"/>`);
+      p.note(132, y, text, { cls: 'alt' });
+    });
+    p.curve(f, { cls: 'curve-b' });
+    p.curve((x) => 2 * f(x));
+    p.point(-2, 0, { label: '-2', dx: -12, dy: -14, anchor: 'end' });
+    p.point(1, 0, { label: '1', dx: 12, dy: -14 });
+    p.point(4, 0, { label: '4', dx: -12, dy: -14, anchor: 'end' });
+    p.point(0, 8, { label: '(0, 8)', dx: -16, dy: 26, anchor: 'end' });
+    p.point(0, 16, { label: '(0, 16), given', dx: 16, dy: -8 });
+    return finish(p, {
+      id: 'polynomials-stretch',
+      title: 'Two cubics with the roots -2, 1 and 4, and the point (0, 16) on one of them',
+      desc: 'Two cubic curves cross the x-axis at the same three marked points, -2, 1 and 4. The dashed curve, y = (x + 2)(x - 1)(x - 4), meets the y-axis at (0, 8). The solid curve is twice as tall everywhere and meets the y-axis at (0, 16), which is labelled as the given point.',
+    });
+  },
+
   // ---- 3. the factor theorem: f(x) = x^3 + 2x^2 - 5x - 6 = (x - 2)(x + 1)(x + 3) ----
   'polynomials-cubic-roots': () => {
     const f = (x) => x ** 3 + 2 * x ** 2 - 5 * x - 6;

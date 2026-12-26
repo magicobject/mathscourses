@@ -2,6 +2,7 @@
 // an inverse square law, a different route from the formula the page proves, and checks the other numbers it quotes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { moonFall } from '../src/book/university/figures/mechanics.mjs';
 import { questionsOf } from './support/ks3-lints.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
@@ -85,4 +86,13 @@ test('a nudged circle comes back under an inverse square, and does not under an 
   assert.ok(followBall(nudged).highest < 1.01 * EARTH_RADIUS);
   assert.ok(followBall({ ...nudged, power: 3 }).highest > 1.01 * EARTH_RADIUS);
   assert.ok(followBall({ ...nudged, speed: circleSpeed * 0.999, power: 3, maxSeconds: 20_000 }).lowest < 0.99 * EARTH_RADIUS);
+});
+
+test('in the Moon picture the fall runs from the tangent straight towards the Earth, and ends on the orbit', () => {
+  const centre = { x: 0, y: 0 };
+  const { start, straightOn, later } = moonFall({ centre, orbitRadius: 100, turnedDegrees: 38 });
+  assert.equal(straightOn.y, start.y);
+  assert.ok(Math.abs(Math.hypot(later.x, later.y) - 100) < 1e-9);
+  assert.ok(Math.abs(straightOn.x * later.y - straightOn.y * later.x) < 1e-9);
+  assert.ok(Math.hypot(straightOn.x, straightOn.y) > 100);
 });

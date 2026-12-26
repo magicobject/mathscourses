@@ -193,6 +193,28 @@ export const FIGURES = {
     });
   },
 
+  // ---- finding k: one curve moved up as k grows ----
+  'quadratics-k-family': () => {
+    const p = sketch({ xmin: -6, xmax: 2, ymin: -6, ymax: 10, width: 540, height: 620, top: 170, left: 40, right: 40 });
+    const rows = [['curve', 'k = 0: crosses twice'], ['curve-b', 'k = 4: touches'], ['curve-c', 'k = 7: misses']];
+    rows.forEach(([cls, text], i) => {
+      const y = 36 + 40 * i;
+      p.raw(`<line class="${cls}" x1="60" y1="${y - 8}" x2="116" y2="${y - 8}"/>`);
+      p.note(132, y, text, { cls: 'alt' });
+    });
+    p.curve(parab(1, 4, 0));
+    p.curve(parab(1, 4, 4), { cls: 'curve-b' });
+    p.curve(parab(1, 4, 7), { cls: 'curve-c' });
+    p.point(-4, 0);
+    p.point(0, 0);
+    p.point(-2, 0, { label: '(-2, 0)', dx: 0, dy: 34, anchor: 'middle' });
+    return finish(p, {
+      id: 'quadratics-k-family',
+      title: 'The graph of y = x squared plus 4x plus k for k = 0, 4 and 7',
+      desc: 'Three upward-opening parabolas of the same shape, one above another. The solid curve, k = 0, crosses the x-axis twice. The dashed curve, k = 4, touches the x-axis at (-2, 0). The dotted curve, k = 7, stays above the x-axis.',
+    });
+  },
+
   // ---- sketching ----
   'quadratics-sketch': () => {
     const p = sketch({ xmin: -3, xmax: 5, ymin: -6, ymax: 6 });
@@ -289,6 +311,23 @@ export const FIGURES = {
       id: 'quadratics-pen',
       title: 'A pen built against a wall with 40 metres of fence',
       desc: 'A rectangle below a thick wall line. Fence runs along the two short sides, each of length x, and along the bottom side, which has length 40 minus 2x. The fourth side is the wall. The drawing is not to scale.',
+    });
+  },
+
+  // ---- the greatest area: A = 40x - 2x^2 against x ----
+  'quadratics-pen-graph': () => {
+    const p = sketch({ xmin: -1.5, xmax: 23, ymin: -35, ymax: 250, width: 540, height: 500, left: 40, right: 40, ylabel: 'A' });
+    p.note(64, 40, 'A = 40x - 2x^2', { cls: 'alt' });
+    p.curve((x) => 40 * x - 2 * x * x, { from: 0, to: 20 });
+    p.line(10, 0, 10, 200, { cls: 'guide' });
+    p.point(10, 200, { label: '(10, 200)', dx: 0, dy: -18, anchor: 'middle' });
+    p.point(0, 0, { label: '(0, 0)', dx: 10, dy: 34 });
+    p.point(20, 0, { label: '(20, 0)', dx: 0, dy: 34, anchor: 'middle' });
+    p.text(10, 80, 'x = 10', { cls: 'alt', anchor: 'start', dx: 12 });
+    return finish(p, {
+      id: 'quadratics-pen-graph',
+      title: 'The area A = 40x minus 2x squared drawn against x',
+      desc: 'A downward-opening parabola that starts at (0, 0), rises to its highest point at (10, 200) and falls back to (20, 0). A dashed vertical line, x = 10, is its axis of symmetry.',
     });
   },
 
