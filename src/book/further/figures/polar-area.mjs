@@ -11,7 +11,7 @@ const THIRD = Math.PI / 3;
 const noRadius = () => 0;
 
 /** The one thin sector drawn between the two curves of the ring: it turns from theta = from to theta = to. */
-export const SLICE = Object.freeze({ from: 0.75, to: 1.1 });
+export const SLICE = Object.freeze({ from: 0.62, to: 0.97 });
 
 /** The equations the figures draw, so the unit test can check each picture against the same function. */
 export const CURVES = Object.freeze({
@@ -138,7 +138,7 @@ export const FIGURES = {
     const graph = polarPlane(BOXES.slice);
     shade(graph, REGIONS.slice);
     // only the arcs near the sector, so that it is drawn large
-    drawCurve(graph, CURVES.bigCardioid, [[0.62, 1.45]]);
+    drawCurve(graph, CURVES.bigCardioid, [[0.59, 1.3]]);
     drawCurve(graph, CURVES.ringCircle, [[0, 1.45]], 'curve-b');
     const { from, to } = SLICE;
     const at = (radius, theta) => [radius * Math.cos(theta), radius * Math.sin(theta)];
@@ -151,7 +151,7 @@ export const FIGURES = {
       };
       graph.line(...offset(0, 0.22), ...offset(length, 0.22), { cls: 'tangent' });
       for (const end of [0, length]) graph.line(...offset(end, 0.12), ...offset(end, 0.32), { cls: 'tangent' });
-      graph.text(...offset(labelAlong, 0.48), name, { cls: 'alt', dy: 8 });
+      graph.text(...offset(labelAlong, 0.42), name, { cls: 'alt', dy: 8 });
     };
     measure(from, CURVES.ringCircle(from), -1, 'r', 1.15);
     measure(to, CURVES.bigCardioid(to), 1, 'R', 2.3);
