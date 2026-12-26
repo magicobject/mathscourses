@@ -194,8 +194,8 @@ export const FIGURES = {
   }),
   'connected-particles-sledges-behind': () => diagram('sledges-behind', {
     title: 'The two sledges behind the first one, treated as one particle',
-    desc: 'One block labelled 12 kg, standing for the 8 kg and 4 kg sledges together. An arrow labelled X points to the right from the block, along the rope to the first sledge. A weight arrow W points down and a normal reaction R points up. A dotted arrow labelled a points to the right. The rope between these two sledges is inside the system, so it is not drawn.',
-    bodyLabel: '12 kg',
+    desc: 'One block labelled 8 + 4 kg, the 8 kg and 4 kg sledges together. An arrow labelled X points to the right from the block, along the rope to the first sledge. A weight arrow W points down and a normal reaction R points up. A dotted arrow labelled a points to the right. The rope between these two sledges is inside the system, so it is not drawn.',
+    bodyLabel: '8 + 4 kg',
     forces: [unknown('X', RIGHT), force('W', DOWN), force('R', UP), acceleration(RIGHT)],
   }),
   'connected-particles-system-table': () => diagram('system-table', {
@@ -253,7 +253,7 @@ export const FIGURES = {
     title: 'Three sledges in a line, with the tension in each rope',
     desc: 'Three blocks on smooth ice, joined by two ropes: 4 kilograms at the back on the left, then 8 kilograms, then 12 kilograms at the front on the right. An arrow labelled 72 N starts on the 12 kilogram sledge and points right. The rope between the 12 and 8 kilogram sledges has two equal arrows labelled X, pulling each of them towards the other. The rope between the 8 and 4 kilogram sledges has two equal arrows labelled Y, pulling each of them towards the other. A dotted arrow labelled a points right.',
     bodies: [{ name: '4 kg' }, { name: '8 kg' }, { name: '12 kg', forces: [pull('72 N', 96)] }],
-    links: [{ gap: 140, tension: 'Y', length: 50 }, { gap: 140, tension: 'X', length: 50 }],
+    links: [{ gap: 140, tension: 'Y', length: 44 }, { gap: 140, tension: 'X', length: 58 }],
   }),
   'connected-particles-tractor-line': () => inLine('tractor-line', {
     title: 'A tractor pulling two trailers in a line',
