@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
-import { FIGURES } from '../src/book/university/figures/analysis.mjs';
+import { BUNDLES, FIGURES, halvingPieces, overhangSteps, pileOfBooks } from '../src/book/university/figures/analysis.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const page = PAGE_SOURCES['analysis.html'];
@@ -98,5 +98,28 @@ test('the game in the pictures: N is the first place after which every term is i
     const drawn = FIGURES[picture]();
     assert.ok(drawn.includes(`>N = ${N}<`) && drawn.includes(`{m:epsilon=${gap}}`), picture);
     assert.equal(drawn.match(/class="pt-open"/g).length, N, `${picture}: hollow dots up to N`);
+  }
+});
+
+test('in the pictures of the pile of books, every part of it balances over the edge below, and four books clear the table', () => {
+  assert.deepEqual(overhangSteps(4), [1 / 8, 1 / 6, 1 / 4, 1 / 2]);
+  for (const bookCount of [2, 3, 4]) {
+    const pile = pileOfBooks(bookCount);
+    pile.forEach(({ edgeBelow }, level) => {
+      const above = pile.slice(level);
+      const centreOfMass = above.reduce((sum, { centre }) => sum + centre, 0) / above.length;
+      assert.ok(Math.abs(centreOfMass - edgeBelow) < 1e-12);
+    });
+  }
+  assert.ok(pileOfBooks(3).at(-1).leftEnd < 0);
+  assert.ok(Math.abs(pileOfBooks(4).at(-1).leftEnd - 1 / 24) < 1e-12);
+});
+
+test('each piece of the bar is half of what was left, and each bundle is more than a half', () => {
+  for (const { from, to, size } of halvingPieces(4)) assert.ok(to - from === size && size === (1 - from) / 2);
+  assert.deepEqual(BUNDLES.flat(), Array.from({ length: 14 }, (_, index) => index + 3));
+  for (const bundle of BUNDLES) {
+    assert.equal(bundle.length / bundle.at(-1), 1 / 2);
+    assert.ok(bundle.reduce((total, n) => total + 1 / n, 0) > 1 / 2);
   }
 });

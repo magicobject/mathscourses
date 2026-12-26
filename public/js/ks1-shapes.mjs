@@ -29,12 +29,17 @@ const regular = (sides, cx, cy, r) => Array.from({ length: sides }, (_, i) => {
   return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
 });
 
+/** The corners of a flat shape with straight sides, in order. */
+export function flatPoints(name, cx, cy) {
+  if (name === 'square') return [[cx - 36, cy - 36], [cx + 36, cy - 36], [cx + 36, cy + 36], [cx - 36, cy + 36]];
+  if (name === 'rectangle') return [[cx - 46, cy - 24], [cx + 46, cy - 24], [cx + 46, cy + 24], [cx - 46, cy + 24]];
+  if (name === 'triangle') return [[cx, cy - 40], [cx + 42, cy + 32], [cx - 42, cy + 32]];
+  return regular(name === 'pentagon' ? 5 : 6, cx, cy, 42);
+}
+
 export function flatShape(name, cx, cy) {
   if (name === 'circle') return `<circle class="ks1-shape" cx="${cx}" cy="${cy}" r="40"/>`;
-  if (name === 'square') return poly('ks1-shape', [[cx - 36, cy - 36], [cx + 36, cy - 36], [cx + 36, cy + 36], [cx - 36, cy + 36]]);
-  if (name === 'rectangle') return poly('ks1-shape', [[cx - 46, cy - 24], [cx + 46, cy - 24], [cx + 46, cy + 24], [cx - 46, cy + 24]]);
-  if (name === 'triangle') return poly('ks1-shape', [[cx, cy - 40], [cx + 42, cy + 32], [cx - 42, cy + 32]]);
-  return poly('ks1-shape', regular(name === 'pentagon' ? 5 : 6, cx, cy, 42));
+  return poly('ks1-shape', flatPoints(name, cx, cy));
 }
 
 function solidShape(name, cx, cy) {

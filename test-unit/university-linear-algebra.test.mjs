@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
-import { EXAMPLE_MAP, GENERAL_SQUARE, coverCounts } from '../src/book/university/figures/linear-algebra.mjs';
+import { EXAMPLE_MAP, FIBONACCI_MAP, GENERAL_SQUARE, STRETCHED_DIRECTION, arrowsFrom, coverCounts } from '../src/book/university/figures/linear-algebra.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const page = PAGE_SOURCES['linear-algebra.html'];
@@ -110,4 +110,16 @@ test('the map in the picture is linear, sends the two arrows where the caption s
   assert.deepEqual(EXAMPLE_MAP(add([3, -2], [1, 5])), add(EXAMPLE_MAP([3, -2]), EXAMPLE_MAP([1, 5])));
   assert.deepEqual(EXAMPLE_MAP([6, -4]), EXAMPLE_MAP([3, -2]).map((entry) => 2 * entry));
   assert.notDeepEqual(EXAMPLE_MAP([1, 0]), [0, 1]);
+});
+
+test('the Fibonacci arrows in the picture close in, from side to side, on a direction that the map only stretches', () => {
+  const [across, up] = FIBONACCI_MAP([1, STRETCHED_DIRECTION]);
+  assert.ok(Math.abs(up / across - STRETCHED_DIRECTION) < 1e-12);
+  const arrows = arrowsFrom([0, 1], 5);
+  assert.deepEqual(arrows, [[0, 1], [1, 1], [1, 2], [2, 3], [3, 5]]);
+  const angleFromDirection = ([x, y]) => Math.atan2(y, x) - Math.atan(STRETCHED_DIRECTION);
+  arrows.slice(1).forEach((arrow, index) => {
+    const [before, after] = [angleFromDirection(arrows[index]), angleFromDirection(arrow)];
+    assert.ok(before * after < 0 && Math.abs(after) < Math.abs(before));
+  });
 });
