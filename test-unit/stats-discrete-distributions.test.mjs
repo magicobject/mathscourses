@@ -490,7 +490,8 @@ test('every figure is drawn from the distribution worked out here, and is on the
     'discrete-distributions-larger-score': DICE.map((d) => [d, chanceOfPairs((a, b) => Math.max(a, b) === d)]),
     'discrete-distributions-which-formula': [1, 2, 3, 4].map((x) => [x, frac(5 - x, 10)]),
   };
-  assert.deepEqual(Object.keys(FIGURES).sort(), Object.keys(expected).sort());
+  for (const id of ['at-most', 'between', 'at-least']) expected[`discrete-distributions-${id}`] = [[0, '0.08'], [1, '0.22'], [2, '0.35'], [3, '0.25'], [4, '0.1']];
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'discrete-distributions-number-lines'].sort());
   for (const [id, table] of Object.entries(expected)) {
     const svg = FIGURES[id]();
     assert.ok(close(barsOf(svg), table), `${id}: the bars are ${JSON.stringify(barsOf(svg))}`);
@@ -498,6 +499,24 @@ test('every figure is drawn from the distribution worked out here, and is on the
     const [, desc] = titleAndDesc(svg);
     for (const [, p] of table) assert.ok(desc.includes(String(Number(toNumber(p).toFixed(4)))), `${id}: the description gives the height ${toNumber(p)}`);
   }
+});
+
+const chartBars = (svg) => [...svg.matchAll(/<rect class="(?:stat-bar|bar-hatch)"([^>]*)>/g)].map((found) => ({ hatched: /data-highlight="true"/.test(found[1]), x: Number(/data-x="(\d+)"/.exec(found[1])[1]), height: Number(/data-p="([\d.e-]+)"/.exec(found[1])[1]) }));
+const hatchedOf = (svg) => chartBars(svg).filter((bar) => bar.hatched).map((bar) => bar.x);
+const chartLabel = (svg) => /data-chart-label="[^"]*"[^>]*>([^<]*)</.exec(svg)[1];
+const dotsOf = (svg) => [1, 2, 3, 4].map((row) => [...svg.matchAll(new RegExp(`data-row="${row}" data-value="(\\d+)"`, 'g'))].map((found) => Number(found[1])));
+/** The whole numbers 0 to 10 that pass `takes`. */
+const counted = (takes) => Array.from({ length: 11 }, (_, x) => x).filter(takes);
+
+test('the phrase charts hatch the values the phrase takes in, and the number lines dot them', () => {
+  for (const [id, takes, words] of [['at-most', (x) => x <= 2, 'at most 2'], ['between', (x) => 1 < x && x <= 4, 'more than 1, at most 4'], ['at-least', (x) => x >= 3, 'at least 3: the bars left over']]) {
+    const svg = FIGURES[`discrete-distributions-${id}`]();
+    assert.deepEqual(hatchedOf(svg), [0, 1, 2, 3, 4].filter(takes), id);
+    assert.equal(chartLabel(svg), words);
+  }
+  const lines = FIGURES['discrete-distributions-number-lines']();
+  assert.deepEqual(dotsOf(lines), [counted((x) => x <= 4), counted((x) => x < 4), counted((x) => x >= 4), counted((x) => x > 4)]);
+  assert.equal(SOURCE.split('{fig:discrete-distributions-number-lines}').length - 1, 1);
 });
 
 test('the question figure gives its heights but never the formula it asks for', () => {

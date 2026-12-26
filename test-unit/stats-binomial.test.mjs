@@ -529,8 +529,8 @@ test('the "which p" chart is B(6, 0.75), fits only that option, and its title an
 // ---------- the figures ----------
 
 test('every figure is the distribution it names, with each bar\'s height in its description, and the page uses each one', () => {
-  const expected = { 'binomial-eight-trials': [8, 0.35], 'binomial-five-trials': [5, 0.4], 'binomial-ten-trials': [10, 0.4], 'binomial-which-p': [6, 0.75] };
-  assert.deepEqual(Object.keys(FIGURES).sort(), Object.keys(expected).sort());
+  const expected = { 'binomial-eight-trials': [8, 0.35], 'binomial-five-trials': [5, 0.4], 'binomial-ten-trials': [10, 0.4], 'binomial-which-p': [6, 0.75], 'binomial-at-least': [5, 0.4], 'binomial-between': [5, 0.4] };
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'binomial-number-lines'].sort());
   for (const [id, [n, p]] of Object.entries(expected)) {
     const svg = FIGURES[id]();
     const b = binomial(n, p);
@@ -547,6 +547,24 @@ test('every figure is the distribution it names, with each bar\'s height in its 
   assert.equal(tallest(5, 0.4), 2);
   assert.equal(tallest(10, 0.4), 4);
   assert.equal(10 * 0.4, 4);
+});
+
+const chartBars = (svg) => [...svg.matchAll(/<rect class="(?:stat-bar|bar-hatch)"([^>]*)>/g)].map((found) => ({ hatched: /data-highlight="true"/.test(found[1]), x: Number(/data-x="(\d+)"/.exec(found[1])[1]), height: Number(/data-p="([\d.e-]+)"/.exec(found[1])[1]) }));
+const hatchedOf = (svg) => chartBars(svg).filter((bar) => bar.hatched).map((bar) => bar.x);
+const chartLabel = (svg) => /data-chart-label="[^"]*"[^>]*>([^<]*)</.exec(svg)[1];
+const dotsOf = (svg) => [1, 2, 3, 4].map((row) => [...svg.matchAll(new RegExp(`data-row="${row}" data-value="(\\d+)"`, 'g'))].map((found) => Number(found[1])));
+/** The whole numbers 0 to 10 that pass `takes`. */
+const counted = (takes) => Array.from({ length: 11 }, (_, x) => x).filter(takes);
+
+test('the cumulative charts hatch the bars their words add up, and the number lines dot them', () => {
+  for (const [id, takes, words] of [['five-trials', (x) => x <= 1, 'P(X ≤ 1)'], ['at-least', (x) => x >= 2, 'at least 2: the rest is 0 and 1'], ['between', (x) => 2 <= x && x <= 3, 'P(2 ≤ X ≤ 3)']]) {
+    const svg = FIGURES[`binomial-${id}`]();
+    assert.deepEqual(hatchedOf(svg), [0, 1, 2, 3, 4, 5].filter(takes), id);
+    assert.equal(chartLabel(svg), words);
+  }
+  const lines = FIGURES['binomial-number-lines']();
+  assert.deepEqual(dotsOf(lines), [counted((x) => x <= 5), counted((x) => x < 5), counted((x) => x >= 5), counted((x) => x > 5)]);
+  assert.equal(SOURCE.split('{fig:binomial-number-lines}').length - 1, 1);
 });
 
 // ---------- structure ----------

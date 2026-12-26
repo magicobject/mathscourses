@@ -75,7 +75,48 @@ function regionChart(n, p, { regions, labelled, id, title, descStart }) {
   return svg.replace('</svg>', `${labels.join('')}</svg>`);
 }
 
+/** A bracket over the hatched bars, a little above the tallest of them: they are too short to pick out at phone width. */
+function bracketOverHatched(svg, id) {
+  const bars = [...svg.matchAll(/<rect class="bar-hatch"([^>]*)>/g)].map(([, attributes]) => {
+    const read = (name) => Number(new RegExp(` ${name}="([\\d.]+)"`).exec(attributes)[1]);
+    return { left: read('x'), right: read('x') + read('width'), crown: read('y') };
+  });
+  if (bars.length === 0) throw new Error(`${id}: no hatched bars to bracket`);
+  const left = Math.min(...bars.map((bar) => bar.left)) - 4;
+  const right = Math.max(...bars.map((bar) => bar.right)) + 4;
+  const foot = Math.min(...bars.map((bar) => bar.crown)) - 6;
+  return `<polyline class="line" data-bracket="${id}" fill="none" points="${left},${foot} ${left},${foot - 14} ${right},${foot - 14} ${right},${foot}"/>`
+    + `<text class="svg-t small" x="${left}" y="${foot - 28}" text-anchor="start">${bars.length === 1 ? 'this bar' : 'these bars'}</text>`;
+}
+
+/** The coin's distribution with the bars in `highlight` hatched, and `words` written above the plot. */
+function coinChart(highlight, words, { id, title, what }) {
+  const table = binomialTable(20, 0.5);
+  const drawn = distributionBars({
+    table,
+    highlight,
+    xlabel: 'Number of heads, x',
+    xTickStep: 5,
+    id,
+    title,
+    desc: `Twenty-one thin bars, one for each number of heads from 0 to 20 if the coin is fair, with P(X = x) on the vertical axis. The tallest bar is at x = 10. ${what} The heights are: ${listBars(table)}.`,
+  });
+  return drawn.replace('</svg>', `${bracketOverHatched(drawn, id)}<text class="svg-t small" data-chart-label="${id}" x="680" y="26" text-anchor="end">${words}</text></svg>`);
+}
+
 export const FIGURES = {
+  // ---- lesson 2: the observed bar on its own, then with every bar further out ----
+  'hypothesis-binomial-one-bar': () => coinChart([15], 'exactly 15 heads', {
+    id: 'hypothesis-binomial-one-bar',
+    title: 'The distribution of the number of heads in 20 flips of a fair coin, with the bar for 15 heads hatched',
+    what: 'Only the bar at x = 15 is hatched, with a bracket over it.',
+  }),
+  'hypothesis-binomial-p-value': () => coinChart([15, 16, 17, 18, 19, 20], '15 heads or more: the p-value', {
+    id: 'hypothesis-binomial-p-value',
+    title: 'The distribution of the number of heads in 20 flips of a fair coin, with the bars for 15 heads or more hatched',
+    what: 'The bars at x = 15 to 20 are hatched, with one bracket over them: together they are the p-value.',
+  }),
+
   // ---- lesson 3: the running coin example, B(20, 0.5), critical region X >= 15 for H1: p > 0.5 at 5% ----
   'hypothesis-binomial-coin-region': () => regionChart(20, 0.5, {
     regions: [[15, 20]],

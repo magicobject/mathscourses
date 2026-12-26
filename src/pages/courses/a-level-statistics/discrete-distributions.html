@@ -370,9 +370,12 @@
     <p><b>An example first.</b> {m:X} has this distribution: {m:P(X=0)=0.08}, {m:P(X=1)=0.22}, {m:P(X=2)=0.35}, {m:P(X=3)=0.25} and {m:P(X=4)=0.1}. The probability that {m:X} is at most 2 is {m:P(X<=2)}, read &ldquo;the probability that {m:X} is less than or equal to 2&rdquo;. The values 0, 1 and 2 are mutually exclusive, so add:</p>
     <p>{m:P(X<=2)=0.08+0.22+0.35=0.65}.</p>
     <p>A probability such as {m:P(X<=x)}, which adds up every value up to and including {m:x}, is called a <em>cumulative probability</em>.</p>
+    <figure class="figure-lg">{fig:discrete-distributions-at-most}<figcaption>At most 2: the hatched bars, at 0, 1 and 2. The end value 2 is counted.</figcaption></figure>
     <p><b>Less than.</b> {m:X} takes only the values in its table. So {m:X<2} means {m:X} is 0 or 1, and {m:P(X<2)=0.08+0.22=0.3}. It leaves out 2.</p>
     <p><b>Between.</b> {m:1<X<=4} is two conditions at once: {m:X} is more than 1, and {m:X} is at most 4. So it is the values 2, 3 and 4.</p>
+    <figure class="figure-lg">{fig:discrete-distributions-between}<figcaption>Between: the hatched bars are the values of {m:1<X<=4}. The bar at 1 is left out and the bar at 4 is counted.</figcaption></figure>
     <p><b>At least, using the complement.</b> {m:X>=3} is the values 3 and 4. Every other value is in {m:X<=2}. So {m:P(X>=3)=1-P(X<=2)=1-0.65=0.35}. Check: {m:0.25+0.1=0.35}. The complement is quicker when there are many values to add.</p>
+    <figure class="figure-lg">{fig:discrete-distributions-at-least}<figcaption>At least 3: the hatched bars. They are what is left when the bars for at most 2 are taken away.</figcaption></figure>
     <div class="data-region" role="region" aria-label="From words to symbols" tabindex="0">
     <table class="data-table columns-table">
       <caption>From words to symbols, when X takes the whole numbers 0 to 10</caption>
@@ -385,6 +388,7 @@
       </tbody>
     </table>
     </div>
+    <figure class="figure-lg">{fig:discrete-distributions-number-lines}<figcaption>The same four phrases on number lines. A filled dot means the value is counted.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> to find the probability of a range of values, list the values in the range and add their probabilities.</p>
       <ul class="tick">

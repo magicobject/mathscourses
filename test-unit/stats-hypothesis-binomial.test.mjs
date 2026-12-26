@@ -631,7 +631,7 @@ test('every figure is the distribution it names, its hatched bars are exactly th
     'hypothesis-binomial-dice-regions': [30, 1 / 6, two(0.1)],
     'hypothesis-binomial-which-level': [12, 0.3, upper(0.01)],
   };
-  assert.deepEqual(Object.keys(FIGURES).sort(), Object.keys(expected).sort());
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'hypothesis-binomial-one-bar', 'hypothesis-binomial-p-value'].sort());
   for (const [id, [n, p, testOf]] of Object.entries(expected)) {
     const svg = FIGURES[id]();
     const b = binomial(n, p);
@@ -657,6 +657,26 @@ test('every figure is the distribution it names, its hatched bars are exactly th
   // the lesson figures' captions agree with them
   assert.ok(SOURCE.includes('they have probability 0.0207') && showsValue('0.0207', binomial(20, 0.5).ge(15)));
   assert.ok(SOURCE.includes('0 to 1 sixes and 10 or more sixes'));
+});
+
+test('the p-value charts are B(20, 0.5) with the observed bar hatched, then every bar from 15 up', () => {
+  const b = binomial(20, 0.5);
+  for (const [id, takes, words] of [['one-bar', (x) => x === 15, 'exactly 15 heads'], ['p-value', (x) => x >= 15, '15 heads or more: the p-value']]) {
+    const svg = FIGURES[`hypothesis-binomial-${id}`]();
+    const bars = [...svg.matchAll(/<rect class="(?:stat-bar|bar-hatch)"([^>]*)>/g)].map((found) => ({ hatched: /data-highlight="true"/.test(found[1]), x: Number(/data-x="(\d+)"/.exec(found[1])[1]), height: Number(/data-p="([\d.e-]+)"/.exec(found[1])[1]) }));
+    assert.deepEqual(bars.map((bar) => bar.x), Array.from({ length: 21 }, (_, x) => x));
+    for (const bar of bars) assert.ok(Math.abs(bar.height - b.eq(bar.x)) < 1e-6, `${id}: bar ${bar.x}`);
+    assert.deepEqual(bars.filter((bar) => bar.hatched).map((bar) => bar.x), bars.map((bar) => bar.x).filter(takes), id);
+    assert.ok(svg.includes(`>${words}</text>`), `${id}: labelled`);
+    // the bracket starts before the first hatched bar, ends after the last one, and takes in no plain bar
+    const [from, to] = /data-bracket="[^"]+"[^>]*points="([\d.]+),[^"]* ([\d.]+),[\d.]+"/.exec(svg).slice(1).map(Number);
+    const middles = [...svg.matchAll(/<rect class="(stat-bar|bar-hatch)"[^>]*? x="([\d.]+)"[^>]*? width="([\d.]+)"/g)].map(([, kind, x, width]) => ({ hatched: kind === 'bar-hatch', middle: Number(x) + Number(width) / 2 }));
+    assert.equal(middles.length, 21);
+    for (const { hatched, middle } of middles) assert.equal(middle > from && middle < to, hatched, `${id}: bracket`);
+    assert.equal(SOURCE.split(`{fig:hypothesis-binomial-${id}}`).length - 1, 1);
+  }
+  // the captions: the tallest bar is at 10 and is under 0.2
+  assert.ok(b.eq(10) < 0.2 && [...Array(21).keys()].every((x) => b.eq(x) <= b.eq(10)));
 });
 
 // ---------- the distributions this page sets ----------
