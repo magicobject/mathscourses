@@ -116,7 +116,7 @@ Each batch updates, for every page it touches, the figure count in `test/fstats-
 
 The first wave builds the High findings only. Each entry gives the finding and its pull request.
 
-### Batch 0. Helper additions
+### Batch 0. Helper additions (#664)
 
 The part the High findings need: `densityCurve` can take a labelled vertical scale (`yticks`), a point read across and down (`readings`), dots (`points`), named places (`callouts`), a thick stretch of an axis (`axisBands`) and labelled distances (`spans`); `twoNormalCurves` takes `callouts` and `spans` too (FS-48). The other helpers in the batch list wait for the Medium and Low findings.
 
