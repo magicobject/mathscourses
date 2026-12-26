@@ -26,6 +26,14 @@ export const sliceOfBowl = (x) => bowl(x, SLICE_Y);
 export const SLICE_TANGENT_X = 1;
 export const SLICE_TANGENT_GRADIENT = 2;
 
+/** Lesson 4: the slice y = 3 of z = x^2 y, its tangent at x = 2, and a step in x (drawn far larger than a small change would be). */
+export const smallChange = (x, y) => x * x * y;
+export const SMALL_STEP = Object.freeze({ x: 2, y: 3, deltaX: 1.2 });
+export const stepSlice = (x) => smallChange(x, SMALL_STEP.y);
+/** The partial derivative with respect to x at the point of contact: 2xy. */
+export const STEP_GRADIENT = 2 * SMALL_STEP.x * SMALL_STEP.y;
+export const stepTangent = (x) => stepSlice(SMALL_STEP.x) + STEP_GRADIENT * (x - SMALL_STEP.x);
+
 /** The heights of the rings in the bowl contour map, and of the curves in the question map. */
 export const BOWL_RING_HEIGHTS = [2, 8, 18];
 export const PASS_HEIGHTS = [1, 4, -1, -4];
@@ -119,6 +127,31 @@ export const FIGURES = {
       id: 'partial-differentiation-saddle',
       title: 'The surface z equals x squared minus 2 y squared, a saddle, with the two curves through the origin',
       desc: 'Three axes meet at the origin: x to the right, z up, and y going away from you. The surface, drawn as a net of curved lines, is shaped like a saddle or the middle of a mountain pass. A heavy solid curve, above the x-axis, goes through the origin and bends up on both sides. A short stretch of it on the right is dashed, where the surface hides it. A heavy dotted curve, below the y-axis, goes through the origin and bends down on both sides. A dot marks the origin, where both curves are level.',
+    });
+  },
+  // ---- lesson 4: a step along the tangent, and what it misses ----
+  'partial-differentiation-small-change': () => {
+    const graph = plane({ xmin: 0, xmax: 4, ymin: 0, ymax: 32, width: 540, height: 560, left: 40, right: 40, top: 52, bottom: 50, xlabel: 'x', ylabel: 'z', ticks: false, grid: false });
+    const { x, deltaX } = SMALL_STEP;
+    const end = x + deltaX;
+    const [start, along, up] = [stepSlice(x), stepTangent(end), stepSlice(end)];
+    graph.line(x, start, end, start, { cls: 'line' });
+    graph.line(end, start, end, along, { cls: 'line' });
+    graph.line(end, along, end, up, { cls: 'curve-c' });
+    graph.curve(stepSlice, { from: 0, to: end });
+    graph.line(x - 0.75, stepTangent(x - 0.75), end, along, { cls: 'tangent' });
+    graph.raw(`<g data-step="${[x, start, end, along, up].join(',')}"></g>`);
+    graph.point(x, start);
+    graph.text(x + deltaX / 2, start, '\u03b4x', { dy: 34 });
+    graph.text(end, (start + along) / 2, 'f_x \u03b4x', { anchor: 'start', dx: 16, dy: 8 });
+    graph.text(end, (along + up) / 2, 'error', { anchor: 'start', dx: 18, dy: 8 });
+    graph.text(2.5, 23.5, 'curve', { anchor: 'end' });
+    graph.text(1.68, 4.2, 'tangent', { cls: 'tangent-t', anchor: 'start' });
+    graph.text(x, start, 'x = 2', { anchor: 'end', dx: -26, dy: -4 });
+    return graph.svg({
+      id: 'partial-differentiation-small-change',
+      title: 'A curve and its tangent at x equals 2, a step delta x to the right, and the gap between them at the end of the step',
+      desc: 'Axes x and z. The curve z = 3 x squared bends upwards from the origin. A straight tangent touches it at a dot labelled x = 2. A step straight across from the dot is labelled delta x. From the end of the step, a line straight up to the tangent is labelled f x times delta x. Above that, a short dotted gap from the tangent up to the curve is labelled error.',
     });
   },
   // ---- lesson 3 check set, question: what kind of stationary point? (the title and description list the labels only) ----

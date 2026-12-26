@@ -685,3 +685,16 @@ test('the question figures never give away an answer', () => {
     }
   }
 });
+
+test('the half-angle figure draws 1, e^(i theta), their sum and the rhombus, after the worked example', () => {
+  const svg = FIGURES['complex-exponential-form-half-angle']();
+  const arrows = [...svg.matchAll(/class="argand-vector" data-z="([^,]+),([^"]+)"/g)].map((match) => [Number(match[1]), Number(match[2])]);
+  const theta = (2 * Math.PI) / 3;
+  const expected = [[1, 0], [Math.cos(theta), Math.sin(theta)], [1 + Math.cos(theta), Math.sin(theta)]];
+  assert.equal(arrows.length, 3);
+  arrows.forEach(([re, im], index) => assert.ok(Math.hypot(re - expected[index][0], im - expected[index][1]) < 1e-3, `arrow ${index}`));
+  assert.ok(Math.abs(Math.hypot(...arrows[2]) - 2 * Math.cos(theta / 2)) < 1e-3, 'the diagonal is 2cos(theta/2) long');
+  assert.ok(Math.abs(Math.atan2(arrows[2][1], arrows[2][0]) - theta / 2) < 1e-3, 'at half the angle');
+  assert.equal(svg.match(/class="curve-b argand-segment"/g)?.length, 2, 'two dashed sides');
+  assert.ok(SOURCE.indexOf('{fig:complex-exponential-form-half-angle}') > SOURCE.indexOf('Worked example: a sum of two terms'));
+});

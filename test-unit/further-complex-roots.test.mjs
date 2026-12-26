@@ -975,6 +975,69 @@ test('lesson 5: the three pictures of a turn about a point show the worked examp
   assert.ok(places[0] > SOURCE.indexOf('rotating about another point') && places[0] < places[1] && places[1] < places[2], 'they follow the worked example, in order');
 });
 
+/** Every segment drawn with its ends recorded, as pairs of complex numbers. */
+const readSegments = (svg, cls) => [...svg.matchAll(new RegExp(`<line class="${cls}" data-ends="([^"]*)"`, 'g'))].map((found) => { const [a, b, x, y] = found[1].split(',').map(Number); return [c(a, b), c(x, y)]; });
+const isClose = (a, b) => Math.hypot(a.re - b.re, a.im - b.im) < 1e-5;
+
+test('lesson 2: the fifth roots of unity are drawn in conjugate pairs, and tip to tail they close up', () => {
+  const svg = FIGURES['complex-roots-fifth-roots']();
+  const roots = readPoints(svg);
+  assert.equal(roots.length, 5);
+  roots.forEach((root, k) => assert.ok(isClose(root, fromPolar(1, (TURN * k) / 5)) && isClose(power(root, 5), c(1)), 'the dots are 1, omega, omega^2, ... in order'));
+  const pairs = readSegments(svg, 'curve-b');
+  assert.equal(pairs.length, 2);
+  pairs.forEach(([from, to], at) => assert.ok(isClose(from, conj(to)) && isClose(from, roots[at + 1]) && isClose(to, roots[4 - at]), 'a dashed line joins a root to its conjugate'));
+  assert.ok(Math.abs(Number(/data-angle="([^"]*)"/.exec(svg)[1]) - TURN / 5) < 1e-5, 'the marked gap is 2 pi / 5');
+  const sum = FIGURES['complex-roots-sum-zero']();
+  const arrows = readArrows(sum);
+  assert.equal(arrows.length, 5);
+  const starts = [c(0), ...[...sum.matchAll(/data-from="([^,"]+),([^"]+)"/g)].map((found) => c(Number(found[1]), Number(found[2])))];
+  assert.equal(starts.length, 5);
+  arrows.forEach((arrow, k) => {
+    assert.ok(isClose(arrow, roots[k]), 'the arrows are the five roots');
+    assert.ok(isClose(add(starts[k], arrow), starts[(k + 1) % 5]), 'each arrow ends where the next begins, and the last ends at the origin');
+  });
+});
+
+test('lesson 3: the triangle, the moved triangle and the square are drawn from their numbers', () => {
+  const triangle = FIGURES['complex-roots-triangle']();
+  const [tipX, tipY, rightX, rightY, leftX, leftY] = /data-triangle="([^"]*)"/.exec(triangle)[1].split(',').map(Number);
+  const [tip, right, left] = [c(tipX, tipY), c(rightX, rightY), c(leftX, leftY)];
+  const r = Math.hypot(right.re, right.im);
+  assert.ok(isClose(tip, c(0)) && Math.abs(Math.hypot(left.re, left.im) - r) < 1e-5, 'two sides of length r from the centre');
+  const halfSide = Number(/data-half-side="([^"]*)"/.exec(triangle)[1]);
+  assert.ok(Math.abs(halfSide - r * Math.sin(PI / 6)) < 1e-5 && Math.abs(2 * halfSide - Math.hypot(right.re - left.re, right.im - left.im)) < 1e-5, 'half a side is r sin(pi / n)');
+  assert.deepEqual([...triangle.matchAll(/data-angle="([^"]*)"/g)].map((found) => Number(found[1]).toFixed(4)), [PI / 6, PI / 6, PI / 3].map((angle) => angle.toFixed(4)));
+
+  const moved = FIGURES['complex-roots-moved-centre']();
+  const before = readSegments(moved, 'curve-b').map(([from]) => from);
+  const after = readSegments(moved, 'curve').map(([from]) => from);
+  assert.equal(before.length, 3);
+  before.forEach((corner, k) => {
+    assert.ok(isClose(power(corner, 3), c(1)) && isClose(after[k], add(corner, c(2))), 'each corner moves by 2');
+    assert.ok(isClose(power(sub(after[k], c(2)), 3), c(1)), 'and solves (z - 2)^3 = 1');
+  });
+  assert.ok(isClose(readArrows(moved)[0], c(2)), 'the arrow is the move');
+
+  const square = FIGURES['complex-roots-square']();
+  const corners = readSegments(square, 'line').map(([from]) => from);
+  assert.equal(corners.length, 4);
+  [c(1), c(5), c(5, 4), c(1, 4)].forEach((corner, k) => assert.ok(isClose(corners[k], corner), 'the corners the page gives'));
+  const [toOpposite, oneWay, otherWay] = readArrows(square);
+  assert.ok(isClose(toOpposite, c(2, 2)) && isClose(oneWay, mul(c(0, 1), toOpposite)) && isClose(otherWay, mul(c(0, -1), toOpposite)), 'quarter turns either way');
+  assert.equal((square.match(/right-angle/g) ?? []).length, 2);
+});
+
+test('the lesson pictures follow the words they show', () => {
+  for (const [words, id] of [
+    ['The roots add up to zero.', 'fifth-roots'], ['{fig:complex-roots-fifth-roots}', 'sum-zero'], ['Two measurements of the polygon', 'triangle'],
+    ['Worked example: a centre that is not the origin', 'moved-centre'], ['Worked example: from two opposite corners', 'square'],
+  ]) {
+    const [at, figure] = [SOURCE.indexOf(words), SOURCE.indexOf(`{fig:complex-roots-${id}}`)];
+    assert.ok(at > 0 && figure > at && figure - at < 2600, `${id} comes just after "${words}"`);
+  }
+});
+
 test('the question figures never give away an answer', () => {
   for (const [name, build] of Object.entries(FIGURES)) {
     const svg = build();

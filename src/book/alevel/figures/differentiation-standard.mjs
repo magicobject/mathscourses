@@ -278,6 +278,31 @@ export const FIGURES = {
     });
   },
 
+  // ---- 4. the gradients of sin(x), plotted underneath, lie on cos(x): two graphs on one x scale ----
+  [`${P}sin-to-cos`]: () => {
+    const id = `${P}sin-to-cos`;
+    const UP = 3.4; // the upper graph, y = sin(x), is drawn this far above the lower one
+    const p = start(id, { xmin: -0.75, xmax: 6.9, ymin: -1.6, ymax: UP + 1.8, height: 760 });
+    // the upper graph has its own x-axis
+    p.raw(`<line class="axis" x1="${f2(p.X(-0.75))}" y1="${f2(p.Y(UP))}" x2="${f2(p.X(6.9))}" y2="${f2(p.Y(UP))}"/>`);
+    PENDING[id].trace.push(...walk(p.X(-0.75), p.Y(UP), p.X(6.9), p.Y(UP)));
+    const upper = (x) => UP + Math.sin(x);
+    curve(p, id, 'sin', upper, { from: 0, to: 2 * PI });
+    curve(p, id, 'cos', Math.cos, { from: 0, to: 2 * PI, cls: 'curve-b' });
+    const marks = [0, PI / 2, PI, (3 * PI) / 2, 2 * PI];
+    const gradients = ['1', '0', `${MINUS}1`, '0', '1'];
+    marks.forEach((a, i) => seg(p, id, `g${i}`, a, Math.cos(a), a, upper(a), { cls: 'guide' }));
+    marks.forEach((a, i) => tangentAt(p, id, `t${i}`, upper, Math.cos, a, 0.45, { text: gradients[i], prefer: [a, upper(a) + (i === 3 ? -0.5 : 0.5)] }));
+    marks.forEach((a, i) => dot(p, id, `d${i}`, a, Math.cos(a), gradients[i]));
+    tag(p, id, 'eqs', 'sin', 2.2, upper(2.2), 'y = sin(x)');
+    tag(p, id, 'eqc', 'cos', 4, Math.cos(4), 'y = cos(x)');
+    return finish(p, {
+      id,
+      title: 'The gradients of y = sin(x) at five points, plotted underneath, lie on the curve y = cos(x)',
+      desc: `Two graphs, one above the other, on the same x scale from 0 to 2 pi. The upper graph is y = sin(x), with a short tangent at x = 0, pi/2, pi, 3pi/2 and 2pi. The gradients of the tangents are labelled 1, 0, minus 1, 0 and 1. The lower graph has a marked dot at the height of each gradient, joined to its tangent by a dashed vertical line. The dashed curve y = cos(x) passes through all five dots.`,
+    });
+  },
+
   // ---- 5. the two limits in the first-principles proof ----
   [`${P}limits`]: () => {
     const id = `${P}limits`;

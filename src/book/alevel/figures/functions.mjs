@@ -63,9 +63,9 @@ function draw(p, id, curves) {
 }
 
 /** A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve and every other label. */
-function mark(p, id, { name, x, y, text }) {
+function mark(p, id, { name, x, y, text, open = false }) {
   ITEMS[id].push({ name, kind: 'point', x, y });
-  PENDING[id].points.push({ name, x, y, text });
+  PENDING[id].points.push({ name, x, y, text, open });
 }
 
 /** An asymptote or other guide line: a dashed line across the picture. Its equation is written beside it, near `at` (graph units). */
@@ -103,7 +103,7 @@ function place(p, id) {
   // the two axis letters
   taken.push({ x0: px(g.xmax) + 8, x1: px(g.xmax) + 40, y0: py(0) - 20, y1: py(0) + 20 });
   taken.push({ x0: px(0) - 16, x1: px(0) + 16, y0: py(g.ymax) - 50, y1: py(g.ymax) - 6 });
-  const circles = points.map((q) => ({ name: q.name, cx: px(q.x), cy: py(q.y) }));
+  const circles = points.map((q) => ({ name: q.name, open: q.open, cx: px(q.x), cy: py(q.y) }));
   const items = [
     ...circles.map((c) => ({ name: c.name, at: (qx, qy) => Math.hypot(qx - c.cx, qy - c.cy), point: true })),
     ...lines.map((l) => ({ name: l.name, at: l.x !== undefined ? (qx) => Math.abs(qx - px(l.x)) : (qx, qy) => Math.abs(qy - py(l.y)), point: false })),
@@ -169,7 +169,7 @@ function place(p, id) {
     placed.push(best.b);
     out.push(`<text class="svg-t alt" data-for="${l.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${text}</text>`);
   }
-  for (const c of circles) p.raw(`<circle class="pt" data-name="${c.name}" cx="${f2(c.cx)}" cy="${f2(c.cy)}" r="7"/>`);
+  for (const c of circles) p.raw(`<circle class="${c.open ? 'pt-open' : 'pt'}" data-name="${c.name}" cx="${f2(c.cx)}" cy="${f2(c.cy)}" r="7"/>`);
   for (const t of out) p.raw(t);
 }
 
@@ -185,6 +185,8 @@ const sq = (x) => x ** 2;
 const sqrtShift = (x) => Math.sqrt(x - 1);
 const recipShift = (x) => 1 / (x - 2);
 const quadRestricted = (x) => x ** 2 - 4 * x + 5;
+const quadHalf = (x) => x ** 2 - 4 * x;
+const oneMore = (x) => 2 * x + 1;
 const lineF = (x) => 2 * x - 1;
 const lineInv = (x) => (x + 1) / 2;
 const identity = (x) => x;
@@ -283,6 +285,15 @@ export const FIGURES = {
     desc: 'Two columns of numbers with arrows between them. The input column holds -2, -1, 1 and 2. The output column holds 1 and 4. Each input has exactly one arrow leaving it. The inputs -1 and 1 both go to 1, and the inputs -2 and 2 both go to 4, so two arrows arrive at each output.',
   }),
 
+  // ---- 1. a one-to-one function: x goes to 2x + 1 ----
+  'functions-map-one-one': () => mapping('functions-map-one-one', {
+    left: [-1, 0, 1, 2],
+    right: [-1, 1, 3, 5],
+    arrows: [-1, 0, 1, 2].map((x) => [x, oneMore(x)]),
+    title: 'A mapping diagram for the rule x goes to 2x + 1: the inputs -1, 0, 1 and 2 go to the outputs -1, 1, 3 and 5',
+    desc: 'Two columns of numbers with arrows between them. The input column holds -1, 0, 1 and 2. The output column holds -1, 1, 3 and 5. One arrow leaves each input and one arrow arrives at each output, so no two inputs share an output.',
+  }),
+
   // ---- 1. a mapping that is not a function: one input, two outputs ----
   'functions-map-one-many': () => mapping('functions-map-one-many', {
     left: [1, 4, 9],
@@ -360,6 +371,24 @@ export const FIGURES = {
       id,
       title: 'The graph of y = x squared with the horizontal line y = 4, which meets the curve at (-2, 4) and (2, 4)',
       desc: 'A U-shaped curve with the y-axis as its line of symmetry. A dashed horizontal line, labelled y = 4, crosses the curve twice, at the marked points (-2, 4) and (2, 4). The output 4 therefore comes from two different inputs. A horizontal line at height 4 meets the curve in more than one point.',
+    });
+  },
+
+  // ---- 4. a restricted domain: the half of y = x^2 - 4x that is kept ----
+  'functions-restrict-half': () => {
+    const id = 'functions-restrict-half';
+    const p = sketch(id, { xmin: -2.5, xmax: 6.5, ymin: -5.5, ymax: 9, rows: 2, height: 580 });
+    keyRow(p, id, 0, 'curve', 'f(x) = x^2 - 4x, x \u2265 2');
+    keyRow(p, id, 1, 'curve-c', 'x < 2: not part of f');
+    draw(p, id, [{ name: 'left', cls: 'curve-c', fn: quadHalf, to: 2 }, { name: 'f', fn: quadHalf, from: 2 }]);
+    asymptote(p, id, { name: 'line', y: 5, text: 'y = 5', at: [2.5, 5] });
+    mark(p, id, { name: 'low', x: 2, y: -4, text: '(2, -4)' });
+    mark(p, id, { name: 'meet', x: 5, y: 5, text: '(5, 5)' });
+    mark(p, id, { name: 'out', x: -1, y: 5, text: '(-1, 5)', open: true });
+    return finish(p, {
+      id,
+      title: 'Keeping only x at least 2 leaves a half of the parabola that each horizontal line meets at most once',
+      desc: 'A U-shaped curve in two parts. The solid part is f, for x at least 2. It starts at the filled point (2, -4) and rises to the right. The dotted part, for x below 2, is not part of f. A dashed horizontal line, y = 5, meets the solid part once, at the filled point (5, 5). It meets the dotted part at the open point (-1, 5).',
     });
   },
 

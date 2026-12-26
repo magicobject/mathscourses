@@ -11,7 +11,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
-import { FIGURES, STRIP, MEETING_XS, upperCurve, lowerCurve, ROOT_SOLID, BOWL } from '../src/book/further/figures/volumes-of-revolution.mjs';
+import { FIGURES, STRIP, MEETING_XS, upperCurve, lowerCurve, ROOT_SOLID, BOWL, CONE, SPHERE, coneLine, halfCircle } from '../src/book/further/figures/volumes-of-revolution.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'volumes-of-revolution.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -531,6 +531,35 @@ test('the region and the washer are drawn from y = x and y = x^2, the two height
   // the washer's two circles are in the ratio of the two heights
   const [outer, inner] = [...FIGURES['volumes-of-revolution-washer']().matchAll(/data-radius="([^"]*)"/g)].map((found) => Number(found[1]));
   assert.ok(Math.abs(inner / outer - height('y2') / height('y1')) < 1e-5);
+});
+
+test('the cone and the sphere are drawn from the line and the half-circle of their worked examples, with letters only', () => {
+  const { r, h } = CONE;
+  assert.ok(near(coneLine(0), 0) && near(coneLine(h), r), 'the line runs from the origin to (h, r)');
+  assert.ok(near(halfCircle(0), SPHERE.r) && near(halfCircle(SPHERE.r), 0) && near(halfCircle(-SPHERE.r), 0));
+  /** The drawn curve (class "curve") and its mirror image, as fractions of the picture's own unit, measured from the two axes. */
+  const drawn = (id) => {
+    const svg = FIGURES[id]();
+    const [[, axisY], [axisX]] = [...svg.matchAll(/<line class="axis" x1="([^"]*)" y1="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+    const path = (cls) => new RegExp(`<path class="${cls}" d="M([^"]*)"`).exec(svg)[1].split(' L').map((pair) => pair.split(' ').map(Number)).map(([px, py]) => [px - axisX, axisY - py]);
+    return { svg, curve: path('curve'), mirror: path('curve-b') };
+  };
+  const cone = drawn('volumes-of-revolution-cone');
+  const unit = cone.curve.at(-1)[0] / h;
+  for (const [x, y] of cone.curve) assert.ok(Math.abs(y / unit - coneLine(x / unit)) < 1e-3);
+  cone.curve.forEach(([x, y], index) => assert.ok(Math.abs(cone.mirror[index][0] - x) < 0.02 && Math.abs(cone.mirror[index][1] + y) < 0.02, 'the mirror image'));
+  assert.match(cone.svg, new RegExp(`class="solid-section" data-at="${h}" data-radius="${r}"`), 'the base has radius r');
+  assert.match(cone.svg, new RegExp(`data-region="0,${h}"`));
+  assert.match(cone.svg, new RegExp(`data-measure="h" data-from="0,[^"]*" data-to="${h},`));
+  const ball = drawn('volumes-of-revolution-sphere');
+  const ballUnit = ball.curve.at(-1)[0] / SPHERE.r;
+  // the picture's height is a whole number of units, so its two scales differ by a hair: 0.2 of a unit in a radius of about 164
+  for (const [x, y] of ball.curve) assert.ok(Math.abs(Math.hypot(x, y) - SPHERE.r * ballUnit) < 0.2, 'every point is r from the centre');
+  for (const { svg } of [cone, ball]) {
+    assert.match(svg, />r</);
+    const words = [...svg.matchAll(/<(text|title|desc)[^>]*>([\s\S]*?)<\/\1>/g)].map((found) => found[2]).join(' ');
+    assert.doesNotMatch(words, /third|1\/3|4\/3|volume|\u03c0|pi\b/i, 'the result to be shown is not on the picture');
+  }
 });
 
 test('the pictures of the solid and the bowl are drawn from the functions and the limits of their worked examples', () => {

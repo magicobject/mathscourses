@@ -1,0 +1,84 @@
+// Figures for step-approach-structure: the sketches behind shapes 4, 6 and 9 of the gallery. Curves are drawn from
+// the equations the page names (see docs/diagrams-review/beyond.md, BEY-48 to BEY-50).
+import { graph, equal, frame, rect, text, arrow } from '../../alevel/term-figures/draw.mjs';
+
+const wrap = (svg, caption) => `<figure class="figure-lg">${svg}<figcaption>${caption}</figcaption></figure>`;
+
+const familyMember = (k) => (x) => x * x - 2 * k * x + 2 * k;
+const lowestPoint = (k) => [k, familyMember(k)(k)];
+const lowestPointsCurve = (x) => 2 * x - x * x;
+
+function familyOfParabolas() {
+  const p = graph({ xmin: -2.2, xmax: 4.2, ymin: -4.4, ymax: 7, grid: false, ticks: false, height: 460 });
+  for (const k of [-1, 0, 1, 2, 3]) p.curve(familyMember(k), { cls: 'guide family' });
+  p.curve(lowestPointsCurve, { cls: 'curve-b' });
+  for (const k of [-1, 0, 2, 3]) p.point(...lowestPoint(k), { open: true });
+  p.point(1, familyMember(0)(1));
+  p.text(1, 1, '(1, 1)', { cls: 'small', dy: -22 });
+  for (const [k, x, y, anchor] of [[-1, -1.25, -3.55, 'end'], [0, -0.45, -0.65, 'end'], [2, 2.45, -0.65, 'start'], [3, 3.25, -3.55, 'start']]) {
+    p.text(x, y, `k = ${k < 0 ? `−${-k}` : k}`, { cls: 'small', anchor });
+  }
+  p.text(1, -2.6, 'y = 2x − x^2', { cls: 'small' });
+  // The members of the family are solid lines in the soft colour; only the curve of lowest points is dashed.
+  const svg = p.svg({
+    id: 'fig-structure-family',
+    title: 'Five curves of the family y = x squared − 2kx + 2k, and the curve through their lowest points',
+    desc: 'Five solid parabolas, for k = −1, 0, 1, 2 and 3, all pass through one filled point, (1, 1). Each lowest point is marked, and a dashed curve, y = 2x − x squared, runs through them all. The lowest point for k = 1 is the point (1, 1) itself.',
+  }).replaceAll('class="guide family"', 'class="guide" style="stroke-dasharray:none;stroke-width:2.5"');
+  return wrap(svg, 'Every curve goes through (1,&nbsp;1), which is also the lowest point when k&nbsp;=&nbsp;1. The lowest points lie on the dashed curve.');
+}
+
+function circleAndOrigin() {
+  const centre = -1;
+  const radius = 2;
+  const nearest = centre + radius;
+  const furthest = centre - radius;
+  const p = equal({ xmin: -4, xmax: 2.4, height: 440, grid: false, ticks: false, xlabel: 'Re', ylabel: 'Im' });
+  p.parametric((t) => centre + radius * Math.cos(t), (t) => radius * Math.sin(t), 0, 2 * Math.PI);
+  p.line(furthest, 0, nearest, 0, { cls: 'curve' });
+  p.line(centre, 0, centre, -radius, { cls: 'guide' });
+  // A bracket above the diameter for each distance from the origin.
+  for (const end of [furthest, nearest]) {
+    const inward = -Math.sign(end) * 0.03;
+    p.line(end + inward, 0.32, -inward, 0.32, { cls: 'line' });
+    p.line(end + inward, 0.2, end + inward, 0.44, { cls: 'line' }).line(-inward, 0.2, -inward, 0.44, { cls: 'line' });
+    p.text(end / 2, 0.32, String(Math.abs(end)), { dy: -10 });
+  }
+  p.point(furthest, 0).point(nearest, 0).point(centre, 0, { open: true }).point(0, 0, { open: true });
+  p.text(furthest, 0, `−${-furthest}`, { cls: 'small', anchor: 'end', dx: -10, dy: 28 });
+  p.text(furthest, 0, 'furthest', { cls: 'small', anchor: 'end', dx: -10, dy: 54 });
+  p.text(nearest, 0, String(nearest), { cls: 'small', anchor: 'start', dx: 10, dy: 28 });
+  p.text(nearest, 0, 'nearest', { cls: 'small', anchor: 'start', dx: 10, dy: 54 });
+  p.text(centre, 0, `−${-centre}`, { cls: 'small', anchor: 'end', dx: -10, dy: 28 });
+  p.text(0, 0, 'O', { cls: 'small', anchor: 'start', dx: 10, dy: 28 });
+  p.text(centre, -radius / 2, String(radius), { anchor: 'start', dx: 12, dy: 12 });
+  return wrap(p.svg({
+    id: 'fig-structure-circle',
+    title: 'The circle with centre −1 and radius 2 on an Argand diagram, with the origin inside it',
+    desc: 'The diameter along the real axis passes through the centre, −1, and the origin, O. Its end at 1 is the point of the circle nearest the origin, at distance 1. Its end at −3 is the furthest, at distance 3.',
+  }), 'The diameter through the origin ends at the nearest and the furthest points of the circle.');
+}
+
+const stateBox = (cx, cy, width, words) => rect(cx - width / 2, cy - 26, width, 52) + text(cx, cy + 8, words);
+
+function gameTree() {
+  const column = 200;
+  const winColumn = 438;
+  let body = stateBox(column, 50, 190, 'Ann to throw') + stateBox(column, 196, 190, 'Ben to throw') + stateBox(column, 342, 260, 'Ann to throw again');
+  body += stateBox(winColumn, 50, 140, 'Ann wins') + stateBox(winColumn, 196, 140, 'Ben wins');
+  for (const y of [50, 196]) body += arrow(column + 95, y, winColumn - 70, y) + text((column + 95 + winColumn - 70) / 2, y - 12, '1/6', { cls: 'small' });
+  for (const y of [50, 196]) body += arrow(column, y + 26, column, y + 120) + text(column + 16, y + 80, '5/6', { cls: 'small', anchor: 'start' });
+  // The way back: a curve from the last box to the first, with its arrow head on the end.
+  body += '<path class="line" d="M70 342 C20 342 20 50 88 50"/>' + arrow(84, 50, 105, 50);
+  body += `<g transform="rotate(-90 24 196)">${text(24, 196, 'the same game: w', { cls: 'small' })}</g>`;
+  return wrap(frame('fig-structure-game', 'A tree diagram of the die game, with a branch that leads back to the start',
+    'From Ann to throw, a branch labelled 1/6 goes to Ann wins and a branch labelled 5/6 goes to Ben to throw. From there, a branch labelled 1/6 goes to Ben wins and a branch labelled 5/6 goes to Ann to throw again. A curved arrow leads from that box back to the start, labelled the same game: w.',
+    body, { height: 380 }),
+  'w is the chance that Ann wins, counted from the start. If both miss, the chance from there on is w again.');
+}
+
+export const FIGURES = {
+  'step-approach-structure-family': familyOfParabolas,
+  'step-approach-structure-circle': circleAndOrigin,
+  'step-approach-structure-game': gameTree,
+};

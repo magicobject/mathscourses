@@ -342,6 +342,28 @@ export const FIGURES = {
     });
   },
 
+  // ---- lesson 7: the angle in the range with the same sine is a move along a horizontal line ----
+  'trig-reciprocal-inverse-same-sine': () => {
+    const id = 'trig-reciprocal-inverse-same-sine';
+    const p = sketch(id, { xmin: -130, xmax: 400, ymin: -1.3, ymax: 1.7, rows: 2, height: 640 });
+    keyRow(p, id, 0, 'curve', `kept: ${MINUS}90${DEG} to 90${DEG}`);
+    keyRow(p, id, 1, 'curve-b', 'the rest of y = sin(x)');
+    draw(p, id, [{ name: 'kept', fn: sinD, from: -90, to: 90 }, { name: 'rest', cls: 'curve-b', fn: sinD, from: 90, to: 360 }]);
+    level(p, id, { name: 'k', y: 0.5, text: 'y = 0.5', at: 330 });
+    // the arrow runs along the line, from the angle outside the range to the angle inside it
+    seg(p, id, { name: 'move', x1: 150, y1: 0.5, x2: 50, y2: 0.5 });
+    const tip = p.X(30) + 10;
+    const y = p.Y(0.5);
+    p.raw(`<polygon class="arrowhead" points="${f2(tip)},${f2(y)} ${f2(tip + 18)},${f2(y - 10)} ${f2(tip + 18)},${f2(y + 10)}"/>`);
+    mark(p, id, { name: 's3', x: 30, y: 0.5, text: `30${DEG}` });
+    mark(p, id, { name: 's4', x: 150, y: 0.5, text: `150${DEG}` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = sin(x): an arrow along the line y = 0.5 goes from 150 degrees back to 30 degrees, which is on the kept piece',
+      desc: `The sine wave from -90${DEG} to 360${DEG}. The kept piece, from -90${DEG} to 90${DEG}, is solid, and the rest is dashed. A dashed horizontal line, labelled y = 0.5, crosses the wave at the marked points (30${DEG}, 0.5) and (150${DEG}, 0.5). A solid arrow runs along the line from (150${DEG}, 0.5) on the dashed part to (30${DEG}, 0.5) on the solid piece. Both angles have the same sine, and only 30${DEG} is in the range.`,
+    });
+  },
+
   'trig-reciprocal-inverse-piece-cos': () => {
     const id = 'trig-reciprocal-inverse-piece-cos';
     const p = sketch(id, { xmin: -400, xmax: 400, ymin: -2.2, ymax: 2.2, rows: 2, height: 500 });

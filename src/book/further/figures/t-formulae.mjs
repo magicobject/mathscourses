@@ -6,6 +6,7 @@
 //   1. t = tan(theta / 2) for theta from 0 to just under 180 degrees, with the vertical line theta = 180 that the curve never reaches.
 //   2. (question figure) y = sin(theta) written in terms of t, that is y = 2t / (1 + t^2), for t from 0 to 5.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { rightTriangle } from '../figure-lib.mjs';
 
 const RADIANS_PER_DEGREE = Math.PI / 180;
 const THETA = String.fromCharCode(0x3b8); // the Greek letter theta, written so that this file stays plain ASCII
@@ -15,6 +16,9 @@ export const halfAngleTangent = (thetaDegrees) => Math.tan((thetaDegrees * RADIA
 
 /** The curve y = 2t / (1 + t^2), which is sin(theta) when t = tan(theta / 2). */
 export const sineAgainstT = (t) => (2 * t) / (1 + t * t);
+
+/** The value of t for which the two triangles are drawn: between 0 and 1, so that theta is acute. */
+export const T_DRAWN = 0.5;
 
 export const FIGURES = {
   // ---- lesson 1: why t is undefined at 180 degrees ----
@@ -41,4 +45,18 @@ export const FIGURES = {
       desc: 'A graph with t from 0 to 5 and the value of sine theta from 0 to 1.25. A smooth curve starts at the origin, rises to a highest point, and then falls gradually, getting closer to the t-axis without touching it by the right-hand edge of the graph.',
     });
   },
+
+  // ---- lesson 1: where 1 + t^2 comes from ----
+  't-formulae-half-angle-triangle': () => rightTriangle({
+    id: 't-formulae-half-angle-triangle', across: 1, up: T_DRAWN,
+    sides: { across: '1', up: 't', slope: '\u221a(1 + t\u00b2)' }, angles: { a: `${THETA}/2` }, reach: { a: 210 },
+    title: 'A right-angled triangle with angle theta over 2, adjacent side 1 and opposite side t',
+    desc: 'A right-angled triangle with one acute angle marked theta over 2. The side next to that angle has length 1, the side opposite it has length t, and the longest side has length the square root of 1 plus t squared. A small square marks the right angle.',
+  }),
+  't-formulae-angle-triangle': () => rightTriangle({
+    id: 't-formulae-angle-triangle', across: 1 - T_DRAWN ** 2, up: 2 * T_DRAWN, acrossPixels: 270,
+    sides: { across: '1 \u2212 t^2', up: '2t', slope: '1 + t^2' }, angles: { a: THETA }, reach: { a: 100 },
+    title: 'A right-angled triangle with angle theta, opposite side 2t, adjacent side 1 minus t squared and longest side 1 plus t squared',
+    desc: 'A right-angled triangle with one acute angle marked theta. The side opposite that angle has length 2t, the side next to it has length 1 minus t squared, and the longest side has length 1 plus t squared. A small square marks the right angle.',
+  }),
 };

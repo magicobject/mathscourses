@@ -81,6 +81,7 @@
     <h2>1. The chain rule</h2>
     <p>Some functions are built in two steps. Take {m:y=(3x+1)^5}. First work out {m:3x+1}. Then raise the result to the power 5. The first step is the {term:inner-and-outer-function|inner function}. The second step is the outer function. A function built like this is a {term:composite-function|function of a function}.</p>
     <p>The power rule does not work on the whole bracket, because the bracket is not x. Think about how fast each step changes. Call the value of the bracket u. At any moment u changes 3 times as fast as x, because {m:frac(du, dx)=3}. And y changes {m:5u^4} times as fast as u, because {m:frac(dy, du)=5u^4}. So y changes {m:5u^4} times 3 times as fast as x. The two rates multiply.</p>
+    <figure class="figure-lg">{fig:differentiation-rules-chain-links}<figcaption>Look at the two short arrows. Going from x to y passes through u, and the two rates multiply to give {m:frac(dy, dx)}.</figcaption></figure>
     <figure class="figure-lg">{fig:differentiation-rules-chain-gradient}<figcaption>This is a different function of a function, {m:y=e^(x^2)}. Here the inside is {m:u=x^2} and the outside is {m:e^u}. Look at the point (1, e). The inside has the value 1 there and is changing at the rate {m:2x=2}. The outside, {m:e^u}, is changing at the rate {m:e^1=e}. The two rates multiply, so the gradient is 2e, about 5.44. At (0, 1) the inside is changing at the rate 0, so the gradient is 0. The second worked example below does this step by step.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the {term:chain-rule|chain rule}. <b>[Learn]</b></p>
@@ -730,6 +731,7 @@
     <div class="worked">
       <h3>Worked example: a spreading ripple</h3>
       <p>A circular ripple has radius r cm. The radius increases at 0.6 cm per second. Find the rate at which the area increases when {m:r=8}.</p>
+      <figure class="figure-lg">{fig:differentiation-rules-ripple-ring}<figcaption>Look at the thin ring. When r grows by a small amount {m:Delta r}, the area grows by about {m:2 pi r Delta r}.</figcaption></figure>
       <ol class="steps">
         <li>You know {m:frac(dr, dt)=0.6}. You want {m:frac(dA, dt)}. The formula is {m:A=pi r^2}, so {m:frac(dA, dr)=2 pi r}.</li>
         <li>Use the chain rule: {m:frac(dA, dt)=frac(dA, dr)frac(dr, dt)=2 pi r*0.6=1.2 pi r}.</li>
@@ -1151,6 +1153,7 @@
     </div>
     <div class="q" data-answers="78.5" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] An inverted cone has its point at the bottom. Water is poured in at a constant rate of 20 cm&sup3; per second. When the depth of the water is h cm, the volume of water is {m:V=frac(pi, 12)h^3} cm&sup3;. Find {m:frac(dV, dh)} when {m:h=10}, to 3 significant figures. Type only the number.</p>
+      <figure class="qfig-lg">{fig:differentiation-rules-q-cone}</figure>
       <ol class="ladder"><li>Differentiate {m:V} with respect to h. The power of h comes down and goes down by one.</li><li>Put in {m:h=10} at the end.</li></ol>
       <ul class="wrong"><li data-if="785">You did not lower the power. The derivative of {m:h^3} is {m:3h^2}, not {m:3h^3}.</li><li data-if="26.2">You left out the 3 that comes down from the power. The derivative of {m:frac(pi, 12)h^3} is {m:frac(pi, 12)*3h^2}.</li></ul>
       <div class="solution">
