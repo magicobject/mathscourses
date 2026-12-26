@@ -31,6 +31,7 @@
       <div class="solution"><p>{m:(2-1)(2-3)=-1}. The ground is lower than where you started. And you were going down all the way: at any {m:x} on this path the height is {m:(2x^2-x^2)(2x^2-3x^2)=-x^4}, which is below 0 however close to the start you are.</p></div>
     </div>
     <p>So you were never at the bottom of a dip. There is lower ground right beside you, as close as you like, and no straight path finds it. Testing one direction at a time is not enough.</p>
+    {fig:calculus-hidden-path}
   </div>
 </section>
 
@@ -72,6 +73,7 @@
       <p>It is written {m:frac(partial f,partial x)}. To find it, differentiate with respect to {m:x} and treat {m:y} as a constant. For {m:frac(partial f,partial y)}, differentiate with respect to {m:y} and treat {m:x} as a constant.</p>
     </div>
     <p>The curly {m:partial} is a signal that other variables are being held still. If {m:f} is the height of the ground, with {m:x} pointing east and {m:y} north, these are the slopes you feel walking east and walking north. Put the two together as an arrow and you have the {term:gradient-vector|gradient}. Where it is not zero, it points straight uphill, in the steepest direction.</p>
+    {fig:calculus-hill}
     <div class="worked">
       <h3>An example, with its proof</h3>
       <p>Take {m:f(x, y)=x^2y^3}. Differentiate with respect to {m:x}, and then differentiate the result with respect to {m:y}. Now do it in the other order. What do you notice?</p>
@@ -136,6 +138,7 @@
     <p>Now the other direction. A hot drink cools quickly at first, then more slowly. A good model says that its rate of cooling is proportional to how much hotter than the room it is. If the room is at 20 degrees and the drink is at {m:T} degrees after {m:t} minutes, that is the equation</p>
     <p class="sum-line">{m:frac(dT,dt)=-k(T-20)}</p>
     <p>Before you solve such an equation, you can learn a good deal by asking what it says.</p>
+    {fig:calculus-slope-field}
     <div class="q" data-answers="40" data-mode="value" data-reverse data-context="physics">
       <p class="qtext">In this model, the drink is cooling at 3 degrees a minute when it is at 80 degrees. At what temperature will it be cooling at 1 degree a minute?</p>
       <ol class="ladder"><li>At 80 degrees, how much hotter than the room is the drink?</li><li>It is 60 degrees hotter, and cooling at 3 degrees a minute. For a third of that rate, how much hotter than the room must it be?</li></ol>
@@ -183,10 +186,11 @@
     <h2>7. Where it can take you</h2>
     <p>Here is something that later theory proves. At every moment there is at least one place on Earth where the wind is not blowing along the ground at all. (That is for a model in which the wind changes smoothly from place to place.) You cannot comb a hairy ball flat, and you cannot have wind everywhere at once.</p>
     <p>And here is something you can reach now. Draw the graph of {m:y=e^(-x^2)}. It is the shape behind the normal distribution: a smooth hump that never quite touches the axis. What is the whole area under it?</p>
+    {fig:calculus-hump}
     <p>Integration, as you know it, gets stuck. It has been proved that no formula made from the usual functions differentiates to give {m:e^(-x^2)}. And yet the area is known exactly. It is</p>
     <p class="sum-line">{m:sqrt(pi)}</p>
     <p>The way to find it is a lovely trick, and you can follow it with A-level integration. Instead of one hump, think of a round hill, whose height at {m:(x, y)} is {m:e^(-x^2-y^2)}. The problem looks harder, because now it is about a volume. But the hill is round, so you can slice it into thin upright rings, like the layers of an onion. Can you find its volume?</p>
-    <details class="check-line"><summary>A clue</summary><p>Take the ring at distance {m:r} from the centre, with a tiny thickness {m:dr}. Its height is {m:e^(-r^2)}. Unroll it, and it is nearly a flat strip as long as the circle, {m:2pi r}. So its volume is about {m:2pi r e^(-r^2) dr}. Add them all up with an integral, and look for a function whose derivative is {m:2r e^(-r^2)}.</p></details>
+    <details class="check-line"><summary>A clue</summary><p>Take the ring at distance {m:r} from the centre, with a tiny thickness {m:dr}. Its height is {m:e^(-r^2)}. Unroll it, and it is nearly a flat strip as long as the circle, {m:2pi r}. So its volume is about {m:2pi r e^(-r^2) dr}. Add them all up with an integral, and look for a function whose derivative is {m:2r e^(-r^2)}.</p>{fig:calculus-rings}</details>
     <details class="check-line"><summary>The volume, and the area</summary><p>The derivative of {m:-e^(-r^2)} is {m:2r e^(-r^2)}. That extra {m:r}, from the length of the circle, is what lets you integrate. From {m:r=0} outwards for ever, the volume is {m:pi(0-(-1))=pi}. Now slice the same hill in straight lines instead. The height is {m:e^(-x^2)} times {m:e^(-y^2)}, so the volume is also the area under the hump multiplied by itself. If the area times itself is {m:pi}, the area is {m:sqrt(pi)}. Going up a dimension made the problem easier, and the circles explain the {m:pi}.</p></details>
     {needs-and-leads-to}
     <h3>How did that feel?</h3>

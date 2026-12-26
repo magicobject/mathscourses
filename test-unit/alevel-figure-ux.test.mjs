@@ -35,7 +35,7 @@ const polygonsOf = (svg) => [...svg.matchAll(/<polygon class="(shade(?:-hatch)?(
 const textsOf = (svg) => [...svg.matchAll(/<text([^>]*)>([\s\S]*?)<\/text>/g)].map(([, tag, content]) => ({ tag, text: content.replace(/<[^>]+>/g, '').replace(/\u200b/g, '').replace(/\u2212/g, '-').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&') }));
 
 // ---- 1 and 2: Area between curves ----
-const STRIP_FIGURES = ['strips-lower', 'strips-upper', 'strips-line', 'strips-four', 'q-strips-down', 'strip-between', 'y-strip'];
+const STRIP_FIGURES = ['strips-halving', 'strips-column', 'strips-lower', 'strips-upper', 'strips-line', 'strips-four', 'q-strips-down', 'strip-between', 'y-strip'];
 const stripFigureId = (name) => `area-between-curves-${name}`;
 
 test('the hatch is at least 3:1 against its own fill and against the paper (it was 2.78:1)', () => {

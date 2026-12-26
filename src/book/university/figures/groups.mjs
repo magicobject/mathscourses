@@ -1,5 +1,5 @@
 // Pictures for Groups (src/pages/university/groups.html), used on the page as {fig:groups-...}.
-import { SOLID, TINT, arrow, frame, poly, rect, text } from '../../alevel/term-figures/draw.mjs';
+import { SOLID, TINT, arrow, frame, poly, rect, ring, seg, text } from '../../alevel/term-figures/draw.mjs';
 
 const CARD_WIDTH = 92;
 const CARD_HEIGHT = 130;
@@ -113,7 +113,82 @@ function shuffle() {
   return `<figure class="figure-lg">${frame('groups-shuffle', 'One perfect shuffle of eight cards', description, row(BEFORE, 20) + falls + row(AFTER, 186), { height: 262 })}<figcaption>The pack is cut between 4 and 5. Then the two halves fall alternately.</figcaption></figure>`;
 }
 
+const CLOCK_HOURS = [0, 1, 2, 3];
+const CLOCK_RADIUS = 58;
+
+/** A clock with four hours, 0 at the top, with a ring round the hour it shows. */
+function clockShape([cx, cy], hourShown) {
+  const numbers = CLOCK_HOURS.map((hour) => {
+    const [x, y] = turnTimes([0, -36], hour);
+    const marker = hour === hourShown ? ring(cx + x, cy + y, 19, { fill: TINT }) : '';
+    return marker + text(cx + x, cy + y + 9, String(hour));
+  }).join('');
+  return ring(cx, cy, CLOCK_RADIUS, { fill: 'var(--white)' }) + numbers;
+}
+
+function clockAndCoaster() {
+  const [clockX, coasterX] = [66, 276];
+  const rowMiddle = (hour) => 104 + hour * 156;
+  const rows = CLOCK_HOURS.map((hour) => {
+    const y = rowMiddle(hour);
+    const down = (x, reach) => (hour === 3 ? '' : arrow(x, y + reach + 5, x, y + 156 - reach - 5, { colour: 'strand' }));
+    return clockShape([clockX, y], hour) + coasterShape([coasterX, y], hour)
+      + seg(clockX + CLOCK_RADIUS + 10, y, coasterX - COASTER_HALF_SIDE - 10, y, 'guide-dot')
+      + down(clockX, CLOCK_RADIUS) + down(coasterX, COASTER_HALF_SIDE);
+  }).join('');
+  const description = 'Four rows, with a dotted line across each. On the left is a clock with the hours 0, 1, 2 and 3, showing 0, then 1, then 2, then 3. Arrows down the left side are headed add 1. On the right is a square coaster with one marked corner: first left alone, then after one quarter turn, then after two, then after three. Arrows down the right side are headed quarter turn.';
+  const picture = frame('groups-clock-coaster', 'The clock with four hours, matched with the coaster', description,
+    text(clockX, 30, 'add 1') + text(coasterX - 8, 30, 'quarter turn') + rows, { width: 350, height: 636 }).replace('<svg ', '<svg style="max-width:380px" ');
+  return `<figure class="figure-lg">${picture}<figcaption>Isomorphic: each hour has its own position of the coaster, and adding 1 on the clock matches a quarter turn. One more step takes both back to the top.</figcaption></figure>`;
+}
+
+/** The position that a card reaches from `corners` when the move that made `move` is done to it. */
+const afterMove = (corners, move) => move.map((corner) => corners['ABCD'.indexOf(corner)]);
+
+/** The full table of the card's moves, as places in POSITIONS: the row is the move done first, and the column the one done next. */
+export const cardTable = () => POSITIONS.map((first) => POSITIONS.map((then) => {
+  const result = afterMove(first.corners, then.corners).join('');
+  return POSITIONS.findIndex(({ corners }) => corners.join('') === result);
+}));
+
+export const CARD_MOVE_WORDS = ['leave', 'half', 'page', 'end'];
+const TINTED_ROW = 1;
+
+function cardMoveTable() {
+  const [left, top, cellWidth, cellHeight] = [92, 86, 80, 62];
+  const middleOf = (column) => left + (column + 0.5) * cellWidth;
+  const baseline = (row) => top + row * cellHeight + cellHeight / 2 + 9;
+  const heads = text(left + 2 * cellWidth, 28, 'then', { cls: 'alt' }) + text(left / 2, 66, 'first', { cls: 'alt' })
+    + CARD_MOVE_WORDS.map((word, place) => text(middleOf(place), 66, word) + text(left / 2, baseline(place), word)).join('');
+  const cells = cardTable().map((row, rowIndex) => row.map((move, column) => rect(left + column * cellWidth, top + rowIndex * cellHeight, cellWidth, cellHeight, { rx: 0, fill: rowIndex === TINTED_ROW ? TINT : 'var(--white)' })
+    + text(middleOf(column), baseline(rowIndex), CARD_MOVE_WORDS[move], { cls: rowIndex === TINTED_ROW ? 'alt' : '' })).join('')).join('');
+  const tintedRowEdge = rect(left, top + TINTED_ROW * cellHeight, 4 * cellWidth, cellHeight, { rx: 0, cls: 'line', fill: 'none' });
+  const description = 'A table with four rows and four columns. The rows are the move done first and the columns are the move done next: leave it alone, half turn, page flip and end flip. Each cell holds the single move that does the same as the two together. In the tinted row, where the half turn comes first, the cells are half turn, leave it alone, end flip and page flip: each move once.';
+  return phoneFigure('groups-card-table', 'The table of the card moves', description, heads + cells + tintedRowEdge, 340,
+    'The full table for the card. Each cell is the one move that does the same as the two together. Look along the tinted row, or any other: each move is there once.');
+}
+
+function squareSymmetries() {
+  const [centre, halfSide] = [180, 92];
+  const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  const outline = poly(corners.map(([x, y]) => [centre + x * halfSide, centre + y * halfSide]), { fill: 'var(--white)' });
+  const mirrorLines = [[1, 0, 136], [0, 1, 136], [1, 1, 124], [1, -1, 124]]
+    .map(([x, y, reach]) => seg(centre - x * reach, centre - y * reach, centre + x * reach, centre + y * reach, 'curve-b')).join('');
+  const letters = corners.map(([x, y], index) => text(centre + x * (halfSide + 20), centre + y * halfSide + (y < 0 ? 26 : -8), 'ABCD'[index])).join('');
+  // A quarter turn clockwise, as an arc about the centre that starts and ends between two mirror lines.
+  const arcRadius = 54;
+  const onArc = (degrees) => [centre + arcRadius * Math.cos((degrees * Math.PI) / 180), centre + arcRadius * Math.sin((degrees * Math.PI) / 180)];
+  const [[startX, startY], [endX, endY], [nearX, nearY]] = [onArc(-68), onArc(8), onArc(4)];
+  const turn = `<path class="curve" d="M${startX} ${startY} A${arcRadius} ${arcRadius} 0 0 1 ${endX} ${endY}"/>` + arrow(nearX, nearY, ...onArc(22), { colour: 'strand' });
+  const description = 'A square with corners A, B, C and D. Four dashed mirror lines cross at its centre: one upright, one level, and two through opposite corners. A curved arrow at the centre shows a quarter turn.';
+  const picture = frame('groups-square-symmetries', 'The symmetries of a square', description, outline + mirrorLines + turn + letters, { width: 360, height: 360 }).replace('<svg ', '<svg style="max-width:380px" ');
+  return `<figure class="figure-lg">${picture}<figcaption>Each dashed mirror line gives one flip, so there are 4. The arrow is a quarter turn. Repeat it for the 4 rotations: the fourth time, the square is back where it began.</figcaption></figure>`;
+}
+
 export const FIGURES = {
+  'groups-clock-coaster': clockAndCoaster,
+  'groups-card-table': cardMoveTable,
+  'groups-square-symmetries': squareSymmetries,
   'groups-card': card,
   'groups-coaster-loop': coaster,
   'groups-card-moves': cardMoves,

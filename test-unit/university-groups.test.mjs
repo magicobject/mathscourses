@@ -2,6 +2,7 @@
 // shuffles, a different route from the reasoning on the page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { CARD_MOVE_WORDS, cardTable } from '../src/book/university/figures/groups.mjs';
 import { questionsOf } from './support/ks3-lints.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
@@ -93,4 +94,14 @@ test('the closing puzzle: the orders on the 12-hour clock are as listed, and div
   const orders = ordersIn(wholeNumbersBelow(12), (a, b) => (a + b) % 12, 0);
   assert.ok(page.includes(`the orders are ${orders.join(', ')}.`));
   for (const order of orders) assert.equal(12 % order, 0);
+});
+
+test('the table of card moves in the picture agrees with the moves themselves', () => {
+  const names = Object.keys(CARD_MOVES);
+  const wordOf = { alone: 'leave', halfTurn: 'half', pageFlip: 'page', endFlip: 'end' };
+  assert.deepEqual(names.map((name) => wordOf[name]), CARD_MOVE_WORDS);
+  cardTable().forEach((row, first) => {
+    assert.equal(new Set(row).size, 4);
+    row.forEach((move, then) => assert.equal(names[move], nameOfMove((point) => CARD_MOVES[names[then]](CARD_MOVES[names[first]](point)))));
+  });
 });

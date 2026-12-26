@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, P, Q, product, FIRST_ORDER, SECOND_ORDER } from '../src/book/further/figures/matrices-arithmetic.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure', 'matrices-arithmetic.html');
 const SOURCE = withoutPushIt(readFileSync(PAGE, 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -414,5 +415,35 @@ test('the page covers what the syllabus lists for this topic and nothing from th
   for (const word of ['order', 'conformable', 'scalar', 'zero matrix', 'identity matrix', 'commutative', 'associative']) assert.ok(plain.includes(word), word);
   // determinants, inverses and transformations belong to later topics (they are only named as "later")
   assert.doesNotMatch(SOURCE, /dmat\(|find the inverse|invertible|singular matrix/i);
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure: transformations come in the next topic');
+});
+
+// ================================================================ the figures
+const cellsOf = (svg, grid) => [...svg.matchAll(/<text class="svg-t" data-grid="([^"]+)" data-row="(\d)" data-col="(\d)"[^>]*>([^<]*)<\/text>/g)]
+  .filter(([, name]) => name === grid)
+  .map(([, , row, col, value]) => ({ row: Number(row), col: Number(col), value: Number(value.replace('\u2212', '-')) }));
+const asMatrix = (cells) => { const rows = []; for (const { row, col, value } of cells) (rows[row - 1] ??= [])[col - 1] = value; return rows; };
+
+test('the figure of the product reads back as P, Q and PQ, with the row, the column and the entry they make shaded', () => {
+  const svg = FIGURES['matrices-arithmetic-row-column']();
+  assert.deepEqual(asMatrix(cellsOf(svg, 'P')), P.map((row) => [...row]));
+  assert.deepEqual(asMatrix(cellsOf(svg, 'Q')), Q.map((row) => [...row]));
+  assert.deepEqual(asMatrix(cellsOf(svg, 'PQ')), product(P, Q));
+  assert.deepEqual(product(P, Q), [[10, 15], [6, -5]]);
+  const tinted = [...svg.matchAll(/data-tinted="(\w+)" data-row="(\d)" data-col="(\d)"/g)].map(([, name, row, col]) => `${name} ${row},${col}`);
+  assert.deepEqual(tinted, ['P 1,1', 'P 1,2', 'Q 1,2', 'Q 2,2', 'PQ 1,2']);
+  assert.ok(svg.includes('1(0) + 3(5) = 15'));
+  assert.ok(SOURCE.indexOf('{fig:matrices-arithmetic-row-column}') > SOURCE.indexOf('Worked example: a 2 by 2 product'));
+});
+
+test('the figure of the orders draws each rectangle with the shape of its order, and both figures are on the page', () => {
+  const svg = FIGURES['matrices-arithmetic-orders']();
+  const rectangles = [...svg.matchAll(/data-order="(\d),(\d)" points="([^"]+)"/g)].map(([, rows, cols, points]) => {
+    const corners = points.split(' ').map((pair) => pair.split(',').map(Number));
+    return { rows: Number(rows), cols: Number(cols), width: corners[1][0] - corners[0][0], height: corners[2][1] - corners[1][1] };
+  });
+  assert.deepEqual(rectangles.map(({ rows, cols }) => [rows, cols]), [[...FIRST_ORDER], [...SECOND_ORDER]]);
+  for (const { rows, cols, width, height } of rectangles) assert.equal(width / cols, height / rows);
+  assert.equal(FIRST_ORDER[1], SECOND_ORDER[0]);
+  assert.ok(svg.includes(`order of the product: ${FIRST_ORDER[0]} by ${SECOND_ORDER[1]}`));
+  for (const id of Object.keys(FIGURES)) assert.ok(SOURCE.includes(`{fig:${id}}`), id);
 });

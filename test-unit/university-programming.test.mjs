@@ -2,7 +2,7 @@
 // programs it describes and by trying every case, and checks the other claims it makes about numbers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { euclidSquares } from '../src/book/university/figures/programming.mjs';
+import { binaryTicks, euclidSquares } from '../src/book/university/figures/programming.mjs';
 import { questionsOf } from './support/ks3-lints.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
@@ -82,4 +82,13 @@ test('the picture shows the same divisions as the worked example, and fills the 
   const squares = euclidSquares(84, 30);
   assert.deepEqual(squares.map(({ side }) => side), [30, 30, 24, 6, 6, 6, 6]);
   assert.equal(squares.reduce((area, { side }) => area + side ** 2, 0), 84 * 30);
+});
+
+test('one tenth is between two ticks in both views of the base 2 line', () => {
+  for (const view of [{ from: 0, to: 8, finest: 32, coarsest: 4 }, { from: 12, to: 16, finest: 128, coarsest: 32 }]) {
+    const ticks = binaryTicks(view);
+    assert.ok(ticks.every(({ value }) => value !== 0.1 && Number.isInteger(value * view.finest)));
+    assert.ok(ticks[0].value < 0.1 && ticks.at(-1).value > 0.1);
+    for (const { value, level } of ticks) assert.ok(Number.isInteger(value * view.coarsest * 2 ** level));
+  }
 });
