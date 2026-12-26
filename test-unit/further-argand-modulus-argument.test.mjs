@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readComplexAnswer } from '../public/js/book-answer-complex.mjs';
 import { assessModArg, readModArg, readModArgSettings } from '../public/js/book-answer-modarg.mjs';
-import { FIGURES } from '../src/book/further/figures/argand-modulus-argument.mjs';
+import { FIGURES, QUARTERS } from '../src/book/further/figures/argand-modulus-argument.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -670,6 +670,43 @@ test('the page has the parts the engine design asks of a modulus-argument topic'
   // every question was covered above or is a multiple-choice or written question
   const uncovered = QUESTIONS.filter((question) => !covered.has(question) && question.type === undefined);
   assert.deepEqual(uncovered.map((question) => plain(question.text).slice(0, 60)), []);
+});
+
+test('the four-quarter figure draws each arrow, angle and rule from its worked-example number', () => {
+  assert.equal(SOURCE.split('{fig:argand-modulus-argument-quarters}').length, 2, 'the figure is on the page once');
+  const svg = FIGURES['argand-modulus-argument-quarters']();
+  // the numbers of the four worked examples, and the rule for each quarter
+  const expected = { 1: [c(1, 1), '\u03b8 = \u03c6'], 2: [c(-SQRT3, 1), '\u03b8 = \u03c0 \u2212 \u03c6'], 3: [c(-2, -2), '\u03b8 = \u03c6 \u2212 \u03c0'], 4: [c(5, -5), '\u03b8 = \u2212\u03c6'] };
+  const panels = svg.split('<g class="quarter-panel" ').slice(1);
+  assert.deepEqual(panels.map((panel) => Number(/data-quarter="(\d)"/.exec(panel)[1])), [2, 1, 3, 4], 'the panels sit where their quarters lie');
+  assert.equal(QUARTERS.length, 4);
+  for (const panel of panels) {
+    const quarter = Number(/data-quarter="(\d)"/.exec(panel)[1]);
+    const [z, rule] = expected[quarter];
+    const [re, im] = /data-z="([^"]+)"/.exec(panel)[1].split(',').map(Number);
+    assert.ok(same(c(re, im), z), `quarter ${quarter}: the number`);
+    const [x, y] = /data-origin="([^"]+)"/.exec(panel)[1].split(',').map(Number);
+    const angleOf = (px, py) => Math.atan2(y - py, px - x);
+    const tipOf = (points) => points.split(' ')[0].split(',').map(Number);
+    const theta = polar(z).theta;
+    const head = tipOf(/class="z-head"[^>]*points="([^"]+)"/.exec(panel)[1]);
+    assert.ok(turnsApart(angleOf(...head), theta) < 1e-3, `quarter ${quarter}: the arrow points at z`);
+    const arc = (name) => {
+      const found = new RegExp(`class="angle-${name}"><path class="[^"]+" d="M([0-9.]+) ([0-9.]+) A[0-9.]+ [0-9.]+ 0 0 ([01]) ([0-9.]+) ([0-9.]+)"`).exec(panel);
+      const [x0, y0, sweep, x1, y1] = found.slice(1).map(Number);
+      return { from: angleOf(x0, y0), to: angleOf(x1, y1), anticlockwise: sweep === 0 };
+    };
+    const phi = arc('phi');
+    assert.ok(turnsApart(phi.from, re > 0 ? 0 : Math.PI) < 1e-3 && turnsApart(phi.to, theta) < 1e-3, `quarter ${quarter}: phi lies between the nearer half of the real axis and the arrow`);
+    const turn = arc('theta');
+    assert.ok(turnsApart(turn.from, 0) < 1e-3, `quarter ${quarter}: theta starts on the positive real axis`);
+    assert.equal(turn.anticlockwise, theta > 0, `quarter ${quarter}: theta turns the right way`);
+    const thetaHead = tipOf(/class="angle-theta">.+?<polygon class="arrowhead" points="([^"]+)"/.exec(panel)[1]);
+    assert.ok(turnsApart(angleOf(...thetaHead), theta) < 1e-3, `quarter ${quarter}: the arrowhead of theta ends on the arrow`);
+    assert.ok(panel.includes(`>${rule}</text>`), `quarter ${quarter}: the rule`);
+    const size = acute(z);
+    assert.ok(near([size, PI - size, size - PI, -size][quarter - 1], theta), `quarter ${quarter}: the rule gives the argument`);
+  }
 });
 
 test('the question figures never give away an answer', () => {
