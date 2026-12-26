@@ -195,7 +195,7 @@ None yet.
 
 ### Batch 7
 
-None yet.
+- FP-85 conics-focus-directrix: the set-up with no curve, and e = 1/2, 1 and 2 with one focus and directrix (PR [#646](https://github.com/magicobject/mathscourses/pull/646))
 
 ### Batch 8
 
