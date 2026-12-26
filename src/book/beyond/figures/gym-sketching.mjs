@@ -26,7 +26,7 @@ function cubicFromRoots() {
   p.curve(fn, { from: -1.6, to: 4.75 });
   endArrow(p, fn, -1.6, false);
   endArrow(p, fn, 4.75, true);
-  for (const [x, name, dx] of [[-1, '−1', -20], [2, '2', 16], [4, '4', 18]]) p.point(x, 0).text(x, 0, name, { dx, dy: x === 2 ? -14 : 30 });
+  for (const [x, name, dx] of [[-1, '−1', -30], [2, '2', 16], [4, '4', 18]]) p.point(x, 0).text(x, 0, name, { dx, dy: x === 2 ? -14 : 30 });
   p.point(0, fn(0)).text(0, fn(0), '8', { dx: -22, dy: 0 });
   p.text(-1.05, -9, '−', { cls: 'big' }).text(1.0, 2.6, '+', { cls: 'big' }).text(3.05, -2.2, '−', { cls: 'big' }).text(4.95, 2.6, '+', { cls: 'big' });
   return wrap(p.svg({
@@ -45,28 +45,13 @@ function touchAndCross() {
   p.point(-3, 0).text(-3, 0, '−3', { dx: -22, dy: -12 });
   p.point(1, 0).text(1, 0, '1', { dy: 30 });
   p.point(0, fn(0)).text(0, fn(0), '3', { dx: 20, dy: -6 });
-  p.text(-3, 0, 'crosses', { cls: 'alt', dx: 34, dy: 42 });
-  p.text(1, 0, 'touches', { cls: 'alt', dx: 62, dy: -14 });
+  p.text(-3, 0, 'crosses', { cls: 'alt', dx: 46, dy: 42 });
+  p.text(1, 0, 'touches', { cls: 'alt', dx: 62, dy: 30 });
   return wrap(p.svg({
     id: 'fig-sketch-touch',
     title: 'A touch and a cross: y = (x − 1)²(x + 3)',
     desc: 'The curve starts low on the left, crosses the x-axis at −3, rises past the y-axis at 3, comes down to touch the axis at 1 and turns back up to the right.',
   }), 'A single factor crosses the axis. A squared factor touches it and turns back.');
-}
-
-function movedParabola() {
-  const p = graph({ xmin: -3.2, xmax: 6.4, ymin: -1.6, ymax: 11, grid: true, ystep: 2, height: 400 });
-  p.curve((x) => x * x, { cls: 'curve-b' });
-  p.curve((x) => (x - 3) ** 2 + 2);
-  p.point(0, 0).point(3, 2);
-  p.raw(arrow(p.X(0) + 10, p.Y(0), p.X(3), p.Y(0), { colour: 'red' })).raw(arrow(p.X(3), p.Y(0), p.X(3), p.Y(2) + 9, { colour: 'red' }));
-  p.text(1.5, 0, '3 right', { dy: -12 }).text(3, 1, '2 up', { dx: 40 });
-  p.text(-2.1, 8, 'y = x^2', { anchor: 'middle' }).text(5.1, 10.2, 'moved', { cls: 'alt' });
-  return wrap(p.svg({
-    id: 'fig-sketch-moved',
-    title: 'The curve y = x squared and the same shape slid to y = (x − 3)² + 2',
-    desc: 'A dashed parabola has its lowest point at the origin. A solid copy of the same shape has its lowest point at (3, 2). Arrows from the first lowest point go 3 to the right and then 2 up.',
-  }), 'The dashed curve is y = x². Following its lowest point is enough to place the moved curve.');
 }
 
 function cubicAndLines() {
@@ -91,7 +76,7 @@ function parabolaAndModulus() {
   p.curve((x) => x * x);
   p.curve((x) => Math.abs(x), { cls: 'curve-b' });
   p.point(-1, 1).point(0, 0).point(1, 1);
-  p.text(1.55, 3.0, 'y = x^2', { cls: 'alt', anchor: 'start', dx: 8 }).text(2.15, 1.2, 'y = |x|', { anchor: 'end' });
+  p.text(1.6, 3.0, 'y = x^2', { cls: 'alt', anchor: 'end' }).text(2.15, 1.05, 'y = |x|', { anchor: 'end' });
   return wrap(p.svg({
     id: 'fig-sketch-modulus',
     title: 'The parabola y = x squared and the V-shape y = |x|',
@@ -146,7 +131,6 @@ function exponentialAndParabolaMagnified() {
 export const FIGURES = {
   'gym-sketching-roots': cubicFromRoots,
   'gym-sketching-touch-cross': touchAndCross,
-  'gym-sketching-moved': movedParabola,
   'gym-sketching-cubic-lines': cubicAndLines,
   'gym-sketching-modulus': parabolaAndModulus,
   'gym-sketching-exponential': exponentialAndParabola,

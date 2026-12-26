@@ -13,14 +13,14 @@ function meets(fn, k, lo, hi) {
 }
 
 /** A level line with its count written above the left-hand end. */
-const level = (p, k, words, { dy = -10, cls = 'line' } = {}) => p.hline(k, { cls }).text(p.xmin, k, words, { cls: 'small', anchor: 'start', dx: 4, dy });
+const level = (p, k, words, { dy = -10, cls = 'line', end = false } = {}) => p.hline(k, { cls }).text(end ? p.xmax : p.xmin, k, words, { cls: 'small', anchor: end ? 'end' : 'start', dx: end ? -4 : 4, dy });
 
 function slideParabola() {
   const p = graph({ xmin: -3.4, xmax: 6.6, ymin: -9, ymax: 8, grid: false, ticks: false, height: 420 });
-  p.curve((x) => x * x - 4 * x);
-  level(p, -7, 'no solutions');
-  level(p, -4, 'one');
-  level(p, 3, 'two');
+  p.curve((x) => x * x - 4 * x, { from: -1.1, to: 5.1 });
+  level(p, -7, 'no solutions', { cls: 'guide' });
+  level(p, -4, 'one', { cls: 'guide' });
+  level(p, 3, 'two', { cls: 'guide' });
   p.point(2, -4).point(2 - Math.sqrt(7), 3).point(2 + Math.sqrt(7), 3);
   p.text(2, -4, '(2, −4)', { cls: 'small', dy: 30, dx: 46 });
   p.raw(arrow(p.X(6.2), p.Y(-6), p.X(6.2), p.Y(5), { colour: 'red' })).text(6.2, 6.2, 'slide up', { cls: 'small', dx: -24 });
@@ -35,10 +35,12 @@ function slideCubic() {
   const fn = (x) => x ** 3 - 3 * x;
   const p = graph({ xmin: -3.4, xmax: 3.2, ymin: -5.4, ymax: 6.4, grid: false, ticks: false, height: 440 });
   p.raw(`<rect class="shade" x="${p.X(-3.4)}" y="${p.Y(2)}" width="${p.X(3.2) - p.X(-3.4)}" height="${p.Y(-2) - p.Y(2)}"/>`);
+  // the tint is drawn over the axes, so draw them again on top of it
+  p.line(-3.4, 0, 3.2, 0, { cls: 'axis' }).line(0, -5.4, 0, 6.4, { cls: 'axis' });
   p.curve(fn, { from: -2.3, to: 2.45 });
   level(p, 2, 'touches', { cls: 'guide' });
   level(p, -2, 'touches', { cls: 'guide', dy: 26 });
-  level(p, 1, '3 meetings', { dy: -8 });
+  level(p, 1, '3 meetings', { dy: -8, end: true });
   level(p, 4, '1 meeting');
   for (const [lo, hi] of [[-2, -1], [-1, 0], [1, 2.45]]) p.point(meets(fn, 1, lo, hi), 1);
   p.point(meets(fn, 4, 1, 2.45), 4).point(-1, 2).point(1, -2);
@@ -47,23 +49,6 @@ function slideCubic() {
     title: 'Level lines across the cubic y = x cubed − 3x',
     desc: 'The band between heights −2 and 2 is tinted. A line inside the band meets the curve three times, a line above it meets the curve once, and the dashed lines at the edges of the band touch the curve at its turning points.',
   }), 'The tinted band lies between the two turning heights.');
-}
-
-function fanOfLines() {
-  const p = graph({ xmin: -2, xmax: 8, ymin: -4, ymax: 80, grid: false, ticks: false, height: 420 });
-  p.curve((x) => x * x + 9);
-  p.straight(2, 0, { cls: 'curve-b' });
-  p.straight(6, 0, { cls: 'line' });
-  p.straight(8, 0, { cls: 'curve-c' });
-  p.point(3, 18);
-  // y = 8x meets y = x^2 + 9 where x^2 - 8x + 9 = 0
-  for (const x of [4 - Math.sqrt(7), 4 + Math.sqrt(7)]) p.point(x, 8 * x);
-  p.text(8, 16, 'misses', { anchor: 'end', dy: 4 }).text(8, 48, 'touches', { anchor: 'end', dy: 22 }).text(5.6, 62, 'crosses twice', { anchor: 'end' });
-  return wrap(p.svg({
-    id: 'fig-families-fan',
-    title: 'Three lines through the origin and the parabola y = x squared + 9',
-    desc: 'A parabola above the x-axis and three straight lines from the origin. The shallowest line misses the parabola, the middle one touches it at one marked point and the steepest one crosses it twice.',
-  }), 'As the line through the origin steepens, it first misses, then touches, then crosses twice.');
 }
 
 function twoDistances() {
@@ -82,11 +67,11 @@ function flatBottom() {
   const fn = (x) => Math.abs(x - 3) + Math.abs(x + 1);
   const p = graph({ xmin: -3.6, xmax: 5.6, ymin: -1, ymax: 9.4, grid: false, ticks: false, height: 420 });
   p.curve(fn);
-  p.hline(2, { cls: 'guide' }).hline(6, { cls: 'guide' });
+  p.hline(2, { cls: 'guide' }).hline(4, { cls: 'guide' }).hline(6, { cls: 'guide' });
   p.line(-1, 4, 3, 4, { cls: 'curve-c' });
   p.point(-1, 4).point(3, 4).point(-2, 6).point(4, 6);
   p.text(-1, 0, '−1', { cls: 'small', dy: 28 }).text(3, 0, '3', { cls: 'small', dy: 28 });
-  p.text(1.1, 2, 'none', { dy: -10 }).text(1.1, 4, 'every x from −1 to 3', { dy: -14 }).text(1.1, 6, 'two', { dy: -10 });
+  p.text(1.1, 2, 'none', { dy: 26 }).text(1.1, 4, 'every x from −1 to 3', { dy: 26 }).text(1.1, 6, 'two', { dy: -10 });
   p.text(-3.6, 2, 'y = 2', { cls: 'small', anchor: 'start', dy: 26 }).text(-3.6, 4, 'y = 4', { cls: 'small', anchor: 'start', dy: 8 }).text(-3.6, 6, 'y = 6', { cls: 'small', anchor: 'start', dy: -8 });
   return wrap(p.svg({
     id: 'fig-families-flat',
@@ -103,7 +88,7 @@ function asymptotes() {
   p.vline(1, { cls: 'guide' }).hline(2, { cls: 'guide' });
   p.hline(5, { cls: 'line' }).hline(-1, { cls: 'line' });
   p.point(2, 5).point(0, -1);
-  p.text(1, 9.5, 'x = 1', { cls: 'small', anchor: 'start', dx: 6, dy: 18 });
+  p.text(1, -5.5, 'x = 1', { cls: 'small', anchor: 'start', dx: 6, dy: -6 });
   p.text(-5, 2, 'y = 2', { cls: 'small', anchor: 'start', dx: 4, dy: -8 });
   p.text(7, 5, 'y = 5', { anchor: 'end', dy: -10 }).text(7, -1, 'y = −1', { anchor: 'end', dy: 28 });
   return wrap(p.svg({
@@ -116,7 +101,6 @@ function asymptotes() {
 export const FIGURES = {
   'step-curve-families-parabola': slideParabola,
   'step-curve-families-cubic': slideCubic,
-  'step-curve-families-fan': fanOfLines,
   'step-curve-families-distances': twoDistances,
   'step-curve-families-flat': flatBottom,
   'step-curve-families-fraction': asymptotes,
