@@ -118,7 +118,7 @@ Where a finding offers a choice that needs new spoken lines (KS1-15, KS1-42), th
 
 ## Built
 
-Batches 1 and 2 (one PR, because batch 2 had a single High finding left): KS1-09, KS1-10, KS1-17, KS1-29, KS1-47, KS1-48. PR #PRNUM.
+Batches 1 and 2 (one PR, because batch 2 had a single High finding left): KS1-09, KS1-10, KS1-17, KS1-29, KS1-47, KS1-48. PR #614.
 
 Batch 3: not yet.
 
