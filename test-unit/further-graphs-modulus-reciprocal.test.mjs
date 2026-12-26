@@ -526,7 +526,7 @@ test('the figures are drawn from the functions the page names, with the dots, as
       assert.ok(close(seen, wanted) || (!finite(seen) && !finite(wanted)), `the figure function ${name} at ${x}: ${seen} against ${wanted}`);
     }
   }
-  assert.deepEqual(Object.keys(FIGURES).sort(), Object.keys(FIGURE_SPECS).map((name) => `graphs-modulus-reciprocal-${name}`).sort());
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(FIGURE_SPECS), 'rejected'].map((name) => `graphs-modulus-reciprocal-${name}`).sort()); // 'rejected' has its own frame and its own test
   const pathsIn = (svg) => [...svg.matchAll(/<path class="(curve[a-z-]*)" d="([^"]+)"/g)].map((found) => ({ className: found[1], points: [...found[2].matchAll(/[ML]([\d.]+) ([\d.]+)/g)].map((point) => [Number(point[1]), Number(point[2])]) }));
   const linesIn = (svg, className) => [...svg.matchAll(new RegExp(`<line class="${className}" x1="([\\d.]+)" y1="([\\d.]+)" x2="([\\d.]+)" y2="([\\d.]+)"`, 'g'))].map((found) => found.slice(1).map(Number));
   // A path follows a function when its points are on the curve, allowing for the sub-pixel rounding of the printed coordinates where the curve is steep.
@@ -732,4 +732,43 @@ test('every Further Pure source page has as many closing divs as opening divs', 
     const html = readFileSync(join(folder, name), 'utf8');
     assert.equal((html.match(/<div[ >]/g) ?? []).length, (html.match(/<\/div>/g) ?? []).length, `${name}: balanced div tags`);
   }
+});
+
+// ---- the pictures with a 540-wide frame, read back from the drawing ----
+/** Reads a 540-wide picture back: pixels to graph values for its window, the points of each curve, and the dots. */
+function readPicture(svg, { left, right, top, bottom, height, xmin, xmax, ymin, ymax }) {
+  const graphX = (pixel) => xmin + ((pixel - left) / (540 - left - right)) * (xmax - xmin);
+  const graphY = (pixel) => ymin + ((height - bottom - pixel) / (height - top - bottom)) * (ymax - ymin);
+  assert.ok(svg.includes(`viewBox="0 0 540 ${height}"`), 'the size of the picture');
+  const curves = [...svg.matchAll(/<path class="(curve[a-z-]*)"([^>]*) d="([^"]+)"/g)].map((found) => ({
+    className: found[1], extra: found[2], points: [...found[3].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((point) => ({ x: graphX(Number(point[1])), y: graphY(Number(point[2])) })),
+  }));
+  const marks = [...svg.matchAll(/<circle class="(pt|pt-open)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => ({ isOpen: found[1] === 'pt-open', x: graphX(Number(found[2])), y: graphY(Number(found[3])) }));
+  return { curves, marks, unitY: (ymax - ymin) / (height - top - bottom), unitX: (xmax - xmin) / (540 - left - right) };
+}
+/** Every point of a drawn curve is on the function, to within a small part of a pixel (sideways as well, where the curve is steep). */
+const isDrawnFrom = ({ points }, fn, { unitX, unitY }) => points.length > 20 && points.every(({ x, y }) => [-0.02, -0.01, 0, 0.01, 0.02].some((shift) => Math.abs(fn(x + shift * unitX) - y) < 0.5 * unitY));
+const marksAre = (marks, wanted) => {
+  assert.equal(marks.length, wanted.length, 'the number of dots');
+  wanted.forEach(([x, y, isOpen = false], index) => assert.ok(Math.abs(marks[index].x - x) < 0.01 && Math.abs(marks[index].y - y) < 0.01 && marks[index].isOpen === isOpen, `dot ${index + 1} is at (${x}, ${y})`));
+};
+const descriptionOf = (svg) => /<desc[^>]*>([^<]*)<\/desc>/.exec(svg)[1];
+
+test('the figures module lists its pictures in the order of the page', () => {
+  assert.deepEqual(Object.keys(FIGURES), [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]));
+});
+
+test('the rejected answer is where the line meets the turned-over part, and not the V', () => {
+  const svg = FIGURES['graphs-modulus-reciprocal-rejected']();
+  const picture = readPicture(svg, { left: 56, right: 40, top: 48, bottom: 62, height: 610, xmin: -3, xmax: 9, ymin: -9, ymax: 9 });
+  const [line, vShape, discarded] = [(x) => 3 * x - 3, (x) => Math.abs(x - 5), (x) => x - 5];
+  assert.deepEqual(picture.curves.map(({ className }) => className), ['curve-c', 'curve']);
+  assert.ok(isDrawnFrom(picture.curves[0], discarded, picture) && isDrawnFrom(picture.curves[1], vShape, picture));
+  assert.ok(picture.curves[0].points.every(({ y }) => y < 0.01), 'only the part below the axis is dotted');
+  marksAre(picture.marks, [[2, 3], [-1, -6, true]]);
+  assert.ok(line(2) === vShape(2) && line(-1) === discarded(-1) && line(-1) !== vShape(-1));
+  assert.equal((svg.match(/<line class="curve-b"/g) ?? []).length, 1);
+  assert.match(descriptionOf(svg), /open circle at minus 1, minus 6, which is labelled not on the V/);
+  const place = SOURCE.indexOf('{fig:graphs-modulus-reciprocal-rejected}');
+  assert.ok(SOURCE.indexOf('The only solution is {m:x=2}. The sketch agrees') < place && place < SOURCE.indexOf('Worked example: the modulus of a quadratic'));
 });

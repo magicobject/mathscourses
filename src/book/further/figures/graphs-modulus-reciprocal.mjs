@@ -1,7 +1,7 @@
 // Figures for the Further Pure "Graphs of modulus and reciprocal functions" page (src/pages/courses/further-pure/graphs-modulus-reciprocal.html).
 //
 // Every curve is drawn from its own function, and test-unit/further-graphs-modulus-reciprocal.test.mjs checks each picture against that
-// function (the dots, the asymptotes, the corners). The first nine are lesson pictures and may give the numbers; the last three belong
+// function (the dots, the asymptotes, the corners). Most are lesson pictures and may give the numbers; the three "which-" ones belong
 // to questions, so their titles, descriptions and labels never give a value that the question asks for.
 //   1. y = |x^2 - 2x - 3| with y = x^2 - 2x - 3 dashed.
 //   2. y = |(x - 4)/(x + 2)|, with the piece that is turned over dashed.
@@ -15,10 +15,12 @@
 //  10. (question) y = x^2 - 4x - 5 on its own.
 //  11. (question) a cubic with three roots, on its own.
 //  12. (question) y = |2x - 6| and the line y = x.
+//  Also y = |x - 5| and the line y = 3x - 3, with the turned-over part of y = x - 5, where the line meets it but not the V.
 // The numbers along the scales are written round the edge of the picture, where no curve runs, so that none is ever drawn through.
 // Every label sits in empty space with a clear gap: test/further-graphs-modulus-reciprocal.spec.ts measures that in a browser,
 // with a margin that allows for the text being a little wider than it is on the machine that drew it.
 import { plane, label } from '../../alevel/figure-lib.mjs';
+import { numbersAtEdges } from '../graph-marks.mjs';
 
 export const quadraticWithTwoRoots = (x) => x * x - 2 * x - 3;
 export const absoluteOfQuadratic = (x) => Math.abs(quadraticWithTwoRoots(x));
@@ -57,6 +59,11 @@ function edgeNumbers(graph, { xstep, ystep, skipX = [], skipY = [] }) {
 }
 
 const picture = (window, steps) => plane({ ...window, ...steps, xlabel: 'x', ylabel: 'y', tickLabels: false });
+
+/** Lesson 4: the V, the line under it, and the line that meets the V once and the turned-over part once. */
+export const absoluteOfXMinusFive = (x) => Math.abs(x - 5);
+export const xMinusFive = (x) => x - 5;
+export const steepLine = (x) => 3 * x - 3;
 
 export const FIGURES = {
   // ---- lesson 1: the part of the parabola below the axis is turned over ----
@@ -111,6 +118,17 @@ export const FIGURES = {
       desc: 'A graph with x from minus 5 to 5 and y from minus 6 to 8. The solid curve is symmetrical about the y-axis and looks like the letter W. It crosses the x-axis at the dots at minus 3, 0 and 3, 0, has its two lowest points at the dots at minus 1, minus 4 and 1, minus 4, and has a sharp peak on the y-axis at the dot at 0, minus 3. The short dashed curve on the left shows the left-hand part of y equals x squared minus 2x minus 3, which is thrown away.',
     });
   },
+  // ---- question: a parabola on its own (the question asks for the highest point of the modulus graph) ----
+  'graphs-modulus-reciprocal-which-parabola': () => {
+    const graph = picture({ xmin: -3, xmax: 7, ymin: -12, ymax: 8 }, { xstep: 1, ystep: 3 });
+    edgeNumbers(graph, { xstep: 1, ystep: 3 });
+    graph.curve(questionParabola, { samples: 480 });
+    return graph.svg({
+      id: 'graphs-modulus-reciprocal-which-parabola',
+      title: 'A parabola that opens upwards, crosses the x-axis twice and has its lowest point below the axis',
+      desc: 'A graph with x from minus 3 to 7 and y from minus 12 to 8. A smooth curve shaped like a cup, open upwards. It comes down from the upper left, crosses the x-axis, falls to a lowest point below the axis, rises, crosses the x-axis a second time and climbs towards the upper right.',
+    });
+  },
   // ---- lesson 2: a straight line and its reciprocal ----
   'graphs-modulus-reciprocal-reciprocal-line': () => {
     const graph = picture({ xmin: -2, xmax: 5, ymin: -5, ymax: 5 }, { xstep: 1, ystep: 1 });
@@ -160,6 +178,17 @@ export const FIGURES = {
       id: 'graphs-modulus-reciprocal-reciprocal-no-roots',
       title: 'The curve y equals 1 over (x squared minus 2x plus 5), with the parabola y equals x squared minus 2x plus 5 dashed; the parabola never meets the x-axis',
       desc: 'A graph with x from minus 3 to 5 and y from minus 2 to 8. The dashed parabola opens upwards and stays above the x-axis, with its lowest point at the dot at 1, 4. The solid curve is a low smooth hump above the x-axis, with its highest point at the dot at 1, one quarter, and it runs close to the axis on both sides. It has no break and no vertical asymptote.',
+    });
+  },
+  // ---- question: a cubic on its own (the question asks for a value of x where the reciprocal has an asymptote) ----
+  'graphs-modulus-reciprocal-which-cubic': () => {
+    const graph = picture({ xmin: -4, xmax: 5, ymin: -8, ymax: 8 }, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipX: [-3] });
+    graph.curve(questionCubic, { samples: 720 });
+    return graph.svg({
+      id: 'graphs-modulus-reciprocal-which-cubic',
+      title: 'A smooth curve with one bend that is a peak and one bend that is a dip, crossing the x-axis three times',
+      desc: 'A graph with x from minus 4 to 5 and y from minus 8 to 8. A smooth curve comes up from the lower left, crosses the x-axis, rises to a peak, falls across the x-axis, dips to a lowest point below the axis, then rises and crosses the x-axis a third time on its way to the upper right.',
     });
   },
   // ---- lesson 3: a fraction and its reciprocal ----
@@ -214,26 +243,23 @@ export const FIGURES = {
       desc: 'A graph with x from minus 2 to 6 and y from minus 2 to 8. The solid V-shaped curve has its corner on the x-axis at x equal to 1.5, a steep falling arm on the left and a steep rising arm on the right. The dashed straight line rises gently from the lower left to the upper right. The line meets the left arm at the dot at two thirds, five thirds, and meets the right arm at the dot at 4, 5. Between the two dots the line is above the V.',
     });
   },
-  // ---- question: a parabola on its own (the question asks for the highest point of the modulus graph) ----
-  'graphs-modulus-reciprocal-which-parabola': () => {
-    const graph = picture({ xmin: -3, xmax: 7, ymin: -12, ymax: 8 }, { xstep: 1, ystep: 3 });
-    edgeNumbers(graph, { xstep: 1, ystep: 3 });
-    graph.curve(questionParabola, { samples: 480 });
+  // ---- lesson 4: the case that gives an answer which does not work ----
+  'graphs-modulus-reciprocal-rejected': () => {
+    const graph = plane({ width: 540, height: 610, left: 56, right: 40, top: 48, bottom: 62, xmin: -3, xmax: 9, ymin: -9, ymax: 9, xstep: 1, ystep: 1, tickLabels: false });
+    numbersAtEdges(graph, { xstep: 2, ystep: 3 });
+    graph.curve(xMinusFive, { cls: 'curve-c', from: -3, to: 5 });
+    graph.curve(absoluteOfXMinusFive, { samples: 480 });
+    graph.line(-2, steepLine(-2), 4, steepLine(4), { cls: 'curve-b' });
+    graph.point(2, 3, { label: '(2, 3)', dx: 42, dy: 0 });
+    graph.point(-1, -6, { open: true });
+    graph.text(0.9, -7.4, 'not on the V', { anchor: 'start' });
+    graph.text(2.9, -4.4, 'y = x - 5', { anchor: 'start' });
+    graph.text(4.8, 7.4, 'y = 3x - 3', { anchor: 'start' });
+    graph.text(4.6, 4.9, 'y = |x - 5|', { anchor: 'start' });
     return graph.svg({
-      id: 'graphs-modulus-reciprocal-which-parabola',
-      title: 'A parabola that opens upwards, crosses the x-axis twice and has its lowest point below the axis',
-      desc: 'A graph with x from minus 3 to 7 and y from minus 12 to 8. A smooth curve shaped like a cup, open upwards. It comes down from the upper left, crosses the x-axis, falls to a lowest point below the axis, rises, crosses the x-axis a second time and climbs towards the upper right.',
-    });
-  },
-  // ---- question: a cubic on its own (the question asks for a value of x where the reciprocal has an asymptote) ----
-  'graphs-modulus-reciprocal-which-cubic': () => {
-    const graph = picture({ xmin: -4, xmax: 5, ymin: -8, ymax: 8 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2, skipX: [-3] });
-    graph.curve(questionCubic, { samples: 720 });
-    return graph.svg({
-      id: 'graphs-modulus-reciprocal-which-cubic',
-      title: 'A smooth curve with one bend that is a peak and one bend that is a dip, crossing the x-axis three times',
-      desc: 'A graph with x from minus 4 to 5 and y from minus 8 to 8. A smooth curve comes up from the lower left, crosses the x-axis, rises to a peak, falls across the x-axis, dips to a lowest point below the axis, then rises and crosses the x-axis a third time on its way to the upper right.',
+      id: 'graphs-modulus-reciprocal-rejected',
+      title: 'The V-shaped graph y equals the modulus of (x minus 5) and the line y equals 3x minus 3, which meet once',
+      desc: 'A graph with x from minus 3 to 9 and y from minus 9 to 9. The solid V has its corner on the x-axis at x equals 5. Below the axis, a dotted line shows the part of y equals x minus 5 that was turned over to make the left arm of the V. The dashed line y equals 3x minus 3 meets the left arm of the V at the dot at 2, 3. It also meets the dotted line, at an open circle at minus 1, minus 6, which is labelled not on the V.',
     });
   },
   // ---- question: a V-shaped graph and a line (the question asks where the V is below the line) ----

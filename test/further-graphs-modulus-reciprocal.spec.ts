@@ -153,7 +153,7 @@ test.describe('the figures are legible', () => {
   // little wider than this machine's (CI draws on Linux) still leaves a gap. The light grid runs behind every scale number by design.
   const MARGIN = 6;
   const WIDER = 0.12;
-  const ids = ['abs-quadratic', 'abs-fraction', 'abs-inside', 'reciprocal-line', 'reciprocal-quadratic', 'reciprocal-no-roots', 'reciprocal-fraction', 'reciprocal-touching', 'solve-line', 'which-parabola', 'which-cubic', 'which-values'];
+  const ids = ['abs-quadratic', 'abs-fraction', 'abs-inside', 'reciprocal-line', 'reciprocal-quadratic', 'reciprocal-no-roots', 'reciprocal-fraction', 'reciprocal-touching', 'solve-line', 'rejected', 'which-parabola', 'which-cubic', 'which-values'];
   for (const name of ids) {
     const figureId = `graphs-modulus-reciprocal-${name}`;
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
