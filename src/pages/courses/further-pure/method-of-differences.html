@@ -97,6 +97,7 @@
     <p>Write out the sum {m:sum(r=1, 5)(frac(1, r)-frac(1, r+1))} term by term:</p>
     <p>{m:(1-frac(1, 2))+(frac(1, 2)-frac(1, 3))+(frac(1, 3)-frac(1, 4))+(frac(1, 4)-frac(1, 5))+(frac(1, 5)-frac(1, 6))}</p>
     <p>The {m:-frac(1, 2)} in the first bracket is cancelled by the {m:+frac(1, 2)} in the second, the {m:-frac(1, 3)} by the {m:+frac(1, 3)} after it, and so on. Everything cancels except the first piece, 1, and the last piece, {m:-frac(1, 6)}. The sum is {m:1-frac(1, 6)=frac(5, 6)}. The pieces fold away into each other like a telescope, so this is also called a <b>{term:telescoping-series|telescoping}</b> series.</p>
+    <figure class="figure-lg">{fig:method-of-differences-pairs}<figcaption>The same sum, one term to a row. Each link joins two pieces that cancel, and the two boxed pieces are left.</figcaption></figure>
     <p>The pattern is that each term is a <b>{term:difference-form|difference}</b>: a function of {m:r}, minus the same function of {m:r+1}. Call the function {m:f}. Then the term is {m:f(r)-f(r+1)}, and</p>
     <p>{m:sum(r=1, n)(f(r)-f(r+1))=(f(1)-f(2))+(f(2)-f(3))+"..."+(f(n)-f(n+1))=f(1)-f(n+1)}</p>
     <div class="key">
@@ -251,6 +252,7 @@
     <p>{m:(1-frac(1, 3))+(frac(1, 2)-frac(1, 4))+(frac(1, 3)-frac(1, 5))+(frac(1, 4)-frac(1, 6))+"..."+(frac(1, n-1)-frac(1, n+1))+(frac(1, n)-frac(1, n+2))}</p>
     <p>The {m:-frac(1, 3)} in the first term is cancelled by the {m:+frac(1, 3)} in the third term, the {m:-frac(1, 4)} in the second term by the {m:+frac(1, 4)} in the fourth term, and so on. The {term:leftover-pieces|pieces that cannot be cancelled} are the first two at the start, {m:1} and {m:frac(1, 2)}, and the last two at the end, {m:-frac(1, n+1)} and {m:-frac(1, n+2)}. So</p>
     <p>{m:sum(r=1, n)(frac(1, r)-frac(1, r+2))=1+frac(1, 2)-frac(1, n+1)-frac(1, n+2)}</p>
+    <figure class="figure-lg">{fig:method-of-differences-gap-two}<figcaption>The first four terms and the last two, with a gap of 2. Each link reaches two rows down, and the four boxed pieces are left.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> if each term is {m:f(r)-f(r+k)}, then {m:k} pieces are left at each end: {m:f(1)+f(2)+"..."+f(k)} at the start and {m:-f(n+1)-f(n+2)-"..."-f(n+k)} at the end. That is {m:2k} pieces in all (for {m:n>=k}). To be sure, write out the first {m:k+1} and the last {m:k+1} terms, and cross out the pairs.</p>
     </div>

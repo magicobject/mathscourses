@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, CURVES, BOX, sinPolynomial } from '../src/book/further/figures/maclaurin.mjs';
+import { FIGURES, CURVES, BOX, sinPolynomial, lnPolynomial, TOO_BIG } from '../src/book/further/figures/maclaurin.mjs';
 import { withoutPushIt }from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -670,7 +670,7 @@ test('the page names the boards carefully, the calculator advice and the earlier
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.equal(SOURCE.split('{fig:').length, 2, 'one figure');
+  assert.equal(SOURCE.split('{fig:').length, 4, 'three figures');
 });
 
 test('the figure draws sin x and its polynomials of degree 1, 3 and 5, and prints no coefficient', () => {
@@ -709,4 +709,16 @@ test('the page covers the syllabus row (a polynomial built from derivatives, the
   assert.doesNotMatch(words, /l'h.pital|leibniz/i);
   assert.ok((words.match(/Taylor/g) ?? []).length <= 2, 'Taylor series belong to the next topic');
   assert.doesNotMatch(SOURCE, /data-answers="[^"]*[<>]/, 'no inequality is the answer to a question');
+});
+
+test('the pictures of ln(1 + x) use its own series: close inside the range, swinging away at x = 2', () => {
+  assert.ok(Math.abs(lnPolynomial(6)(0.5) - Math.log(1.5)) < 2e-3, 'degree 6 is close at x = 0.5');
+  assert.ok(Math.abs(lnPolynomial(6)(2) - Math.log(3)) > Math.abs(lnPolynomial(2)(2) - Math.log(3)), 'and worse than degree 2 at x = 2');
+  const totals = [2, 0, 8 / 3, -4 / 3, 76 / 15];
+  totals.forEach((total, index) => assert.ok(Math.abs(lnPolynomial(index + 1)(TOO_BIG.x) - total) < 1e-9, `total ${index + 1}`));
+  const dots = [...FIGURES['maclaurin-too-big']().matchAll(/<circle class="pt" cx="[\d.]+" cy="([\d.]+)"/g)].map((found) => Number(found[1]));
+  assert.equal(dots.length, 5);
+  const pixelsPerUnit = (dots[1] - dots[0]) / (totals[0] - totals[1]);
+  dots.forEach((dot, index) => assert.ok(Math.abs(dot - (dots[0] + pixelsPerUnit * (totals[0] - totals[index]))) < 0.05, `dot ${index + 1}`));
+  for (const id of ['maclaurin-log-range', 'maclaurin-too-big']) assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
 });

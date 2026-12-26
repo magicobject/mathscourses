@@ -24,6 +24,10 @@ export const areaUnderSquare = (to) => (to ** 3) / 3;
 /** The mean value of x^2 over the interval: the area divided by the width. */
 export const meanOfSquare = () => areaUnderSquare(MEAN_INTERVAL.to) / (MEAN_INTERVAL.to - MEAN_INTERVAL.from);
 
+/** The curve of lesson 3, climbing without limit beside the y-axis, and where the shaded region starts in its picture. */
+export const reciprocalRoot = (x) => 1 / Math.sqrt(x);
+export const START_AT = 0.15;
+
 export const FIGURES = {
   // ---- lesson 1: the area to infinity settles on 1 ----
   'improper-integrals-mean-value-to-infinity': () => {
@@ -54,6 +58,25 @@ export const FIGURES = {
       id: 'improper-integrals-mean-value-mean-rectangle',
       title: 'The curve y equals x squared from x equals 0 to x equals 3, with the area under it shaded and a horizontal line at the mean value',
       desc: `A graph with x along the bottom, from minus 1 to 4, and y up the side, from minus 1 to 10. The curve y equal to x squared rises from the origin to the point (3, 9). The region under the curve from x equal to 0 to x equal to 3 is shaded; its area is ${areaUnderSquare(to)}. A horizontal line at height ${mean} runs from x equal to 0 to x equal to 3. A rectangle with that line as its top, and the x-axis from 0 to 3 as its base, has the same area as the shaded region: ${mean} times ${to - from} is ${areaUnderSquare(to)}.`,
+    });
+  },
+
+  // ---- lesson 3: stop short of the trouble spot, then close the gap ----
+  'improper-integrals-mean-value-near-zero': () => {
+    const graph = plane({ xmin: 0, xmax: 1.4, ymin: 0, ymax: 4.4, xstep: 0.5, ystep: 1, xlabel: 'x', ylabel: 'y', width: 520, height: 500, tickLabels: false });
+    graph.shade(reciprocalRoot, () => 0, START_AT, 1);
+    graph.curve(reciprocalRoot, { from: 1 / 4.4 ** 2, to: 1.2, samples: 1200 });
+    graph.line(START_AT, 0, START_AT, reciprocalRoot(START_AT), { cls: 'guide' });
+    graph.line(1, 0, 1, reciprocalRoot(1), { cls: 'line' });
+    graph.text(START_AT, 0, 'x = s', { dy: 34 });
+    graph.text(1, 0, '1', { dy: 34 });
+    for (const y of [1, 2, 3, 4]) graph.text(0, y, String(y), { anchor: 'end', dx: -12, dy: 8 });
+    graph.text(0.58, 0.45, '2 \u2212 2\u221as');
+    graph.text(0.4, 2.4, 'y = 1/\u221ax', { anchor: 'start' });
+    return graph.svg({
+      id: 'improper-integrals-mean-value-near-zero',
+      title: 'The curve y = 1 over root x climbing beside the y-axis, with the area from x = s to x = 1 shaded',
+      desc: 'A graph with x from 0 to 1.4 and y from 0 to 4.4. The curve y equals 1 over the square root of x comes down from the top of the graph, right beside the y-axis, and flattens out to the right. The region under it from a dashed upright line at x equals s to the line x equals 1 is shaded and labelled 2 minus 2 root s, which is its area. Moving the line x equals s towards the y-axis adds a taller and thinner strip.',
     });
   },
 };

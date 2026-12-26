@@ -20,6 +20,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES as LESSON_FIGURES, tiltTangent, ORDINATES, throughThree, IMPROVED_STEP, DIFFERENCES } from '../src/book/further/figures/further-numerical-methods.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'further-numerical-methods.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -573,4 +574,20 @@ test('one letter has one meaning: the integration constant is C, the growth cons
   assert.ok(uses(/frac\(dy, dx\)=g y/).length >= 1, 'the growth constant is g');
   assert.equal(uses(/(^|[^a-zA-Z_])a([^a-zA-Z_(]|$)/).filter((text) => !/^a$|^a\+|int\(a|b-a/.test(text)).length, 0, 'the letter a is only the lower limit of an integral');
   assert.ok(uses(/x\+q y/).length >= 2 && uses(/\+q y'/).length >= 1, 'the unknown coefficient of y or of its derivative is q');
+});
+
+test('the four pictures of the rules are computed from their own functions', () => {
+  // the tangent at the middle touches the curve there, lies below it, and gains on one side what it loses on the other
+  assert.ok(Math.abs(tiltTangent(1.5) - 2 / 3) < 1e-12);
+  assert.ok(Math.abs((tiltTangent(1) - 2 / 3) - (2 / 3 - tiltTangent(2))) < 1e-12 && tiltTangent(1) < 1 && tiltTangent(2) < 0.5);
+  for (const [x, y] of ORDINATES) assert.ok(Math.abs(y - Math.exp(x)) < 1e-12 && Math.abs(throughThree(x) - y) < 1e-12);
+  assert.deepEqual([IMPROVED_STEP.k1, IMPROVED_STEP.k2, IMPROVED_STEP.end[1]], [0.5, 0.75, 1.625]);
+  const dots = [...LESSON_FIGURES['further-numerical-methods-improved']().matchAll(/<circle class="pt(?:-open)?" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.equal(dots.length, 3);
+  assert.ok(Math.abs((dots[0][1] - dots[2][1]) / (dots[0][1] - dots[1][1]) - 0.625 / 0.5) < 1e-3, 'the step ends at 1.625, the tangent at 1.5');
+  const { x, h } = DIFFERENCES;
+  const forward = (Math.log(x + h) - Math.log(x)) / h;
+  const central = (Math.log(x + h) - Math.log(x - h)) / (2 * h);
+  assert.ok(Math.abs(central - 1 / x) < Math.abs(forward - 1 / x) / 2, 'the central chord is much closer to the tangent');
+  for (const id of ['further-numerical-methods-tilt', 'further-numerical-methods-parabola', 'further-numerical-methods-improved', 'further-numerical-methods-differences']) assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
 });
