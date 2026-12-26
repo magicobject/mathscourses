@@ -1,6 +1,6 @@
 // Figures for habit-draw. The box is worked out once, by an oblique projection of its real corners, so every edge, triangle
 // and right-angle mark in the three pictures agrees. The height is squashed to fit, and the caption says so.
-import { TINT, frame, graph, poly, seg, text } from '../../alevel/term-figures/draw.mjs';
+import { TINT, arrow, dot, equal, frame, graph, poly, seg, text } from '../../alevel/term-figures/draw.mjs';
 
 const wrap = (svg, caption) => `<figure class="figure-lg">${svg}<figcaption>${caption}</figcaption></figure>`;
 
@@ -126,9 +126,55 @@ function modulusLevels() {
   }), 'Slide y&nbsp;=&nbsp;k upwards: the number at the right is how many times the line meets the graph.');
 }
 
+function touchingLine() {
+  const p = graph({ xmin: -2.4, xmax: 5.6, ymin: -6, ymax: 15, grid: false, ticks: false, height: 420 });
+  p.curve((x) => x * x, { from: -2.2, to: 3.75 });
+  p.curve((x) => 4 * x - 4, { from: -0.45, to: 4.4, cls: 'curve-b' });
+  p.point(2, 4).text(2, 4, '(2, 4)', { cls: 'small', anchor: 'end', dx: -14, dy: -6 });
+  p.point(0, -4).text(0, -4, '−4', { cls: 'small', dx: -28, dy: 6 });
+  p.text(-1.9, 9, 'y = x^2', { cls: 'alt' }).text(3.15, 6, 'y = 4x − 4', { anchor: 'start', dx: 6, dy: 8 });
+  return wrap(p.svg({
+    id: 'fig-draw-touch',
+    title: 'The parabola y = x squared and the line y = 4x − 4',
+    desc: 'A solid U-shaped curve and a dashed rising line that meets the y-axis at −4. The line comes up to the curve at (2, 4) and stays below it on both sides. Not drawn to scale up and down.',
+  }), 'The finished sketch: the line touches the curve and does not cross it. Not drawn to scale up and down.');
+}
+
+function threeCrossings() {
+  const p = equal({ xmin: -2.4, xmax: 2.4, grid: false, ticks: false, height: 520 }); // equal scales: y = x is at 45 degrees
+  p.curve((x) => x ** 3, { from: -1.32, to: 1.32 });
+  p.curve((x) => x, { from: -1.75, to: 1.75, cls: 'curve-b' });
+  for (const x of [-1, 0, 1]) p.point(x, x);
+  p.text(1.32, 2.3, 'y = x^3', { cls: 'alt', anchor: 'end', dx: -12 }).text(1.75, 0.8, 'y = x', { anchor: 'end' });
+  return wrap(p.svg({
+    id: 'fig-draw-cubic',
+    title: 'The curve y = x cubed and the straight line y = x',
+    desc: 'A solid cubic curve, flat at the origin, and a dashed straight line through the origin. They meet at three marked points: one on the left, the origin and one on the right.',
+  }), 'Near the origin the curve is flatter than the line; far out it is steeper. Each marked point is one solution.');
+}
+
+function hikerWalk() {
+  const [sx, sy, perKm] = [100, 330, 30]; // one scale for both legs
+  const [tx, ty, top] = [sx + 6 * perKm, sy, sy - 8 * perKm];
+  const body = seg(sx, sy, tx, top, 'guide')
+    + arrow(sx, sy, tx, ty, { colour: 'strand', width: 5 })
+    + arrow(tx, ty, tx, top, { colour: 'strand', width: 5 })
+    + seg(tx - 22, ty, tx - 22, ty - 22) + seg(tx - 22, ty - 22, tx, ty - 22)
+    + dot(sx, sy)
+    + text(sx, sy + 34, 'start', { cls: 'small' })
+    + text((sx + tx) / 2, sy + 34, '6 km east', { cls: 'small' })
+    + text(tx + 14, (ty + top) / 2, '8 km north', { cls: 'small', anchor: 'start' })
+    + text((sx + tx) / 2 - 22, (sy + top) / 2 - 6, '?', { cls: 'big' });
+  return wrap(frame('draw-hiker', 'The hiker’s walk: 6 km east, then 8 km north', 'An arrow 6 km to the east from the start, then an arrow 8 km to the north, with a right angle at the turn. A dashed line marked with a question mark runs straight from the start to the end of the walk.', body, { height: 390 }),
+    'The walk is two sides of a right-angled triangle. The distance from the start is the third.');
+}
+
 export const FIGURES = {
   'habit-draw-box': boxAndItsTriangles,
   'habit-draw-inequality-quadratic': quadraticInequality,
   'habit-draw-inequality-cubic': cubicInequality,
   'habit-draw-modulus-levels': modulusLevels,
+  'habit-draw-touch': touchingLine,
+  'habit-draw-three-crossings': threeCrossings,
+  'habit-draw-hiker': hikerWalk,
 };
