@@ -8,11 +8,13 @@ const limits = (p, { leftDy = 28 } = {}) => p.text(-2, 0, '−2', { cls: 'small'
 function oddFunction() {
   const fn = (x) => x ** 3 + x;
   const p = graph({ ...frameOptions, ymin: -13, ymax: 13 });
-  p.shade(fn, () => 0, 0, 2).shade(fn, () => 0, -2, 0, { cls: 'shade-hatch' });
+  p.shade(fn, () => 0, 0, 2).shade(fn, () => 0, -2, 0);
+  // hatching drawn as strips (with a gap for the minus sign), so it takes the stylesheet's colours
+  for (const i of [1, 2, 3, 4, 5, 6, 9]) p.line(-i / 5, 0, -i / 5, fn(-i / 5), { cls: 'tick' });
   p.curve(fn, { from: -2.2, to: 2.2 });
   p.line(2, 0, 2, fn(2), { cls: 'guide' }).line(-2, 0, -2, fn(-2), { cls: 'guide' });
   limits(p, { leftDy: -12 }); // above the axis: the region on this side is below it
-  p.text(1.55, 2.2, '+', { cls: 'big' }).text(-1.55, -4, '−', { cls: 'big' });
+  p.text(1.55, 2.2, '+', { cls: 'big' }).text(-1.5, -3.6, '−', { cls: 'big' });
   p.text(-1.2, 11, 'odd', { cls: 'alt' });
   return p.svg({
     id: 'fig-integrals-odd',

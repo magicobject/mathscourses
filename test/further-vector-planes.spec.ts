@@ -8,7 +8,7 @@ import { openFresh } from './support/reload-fresh';
 // The Further Pure "Planes" page in a real browser: typed numbers, fractions and columns of three are marked as the page promises,
 // the author's own messages show for the common slips (the cosine for the sine, the obtuse angle for the acute one, a calculator
 // left in radians, a lost minus sign in the normal), a multiple-choice option explains itself, a written answer shows its mark
-// scheme, the five 3-D figures are drawn with their descriptions, the page is accessible in the states a student really sees, light
+// scheme, the six 3-D figures are drawn with their descriptions, the page is accessible in the states a student really sees, light
 // and dark and at 320px, and nothing is asked of another website. The answers themselves are recomputed in
 // test-unit/further-vector-planes.test.mjs.
 const PAGE_PATH = '/courses/further-pure/vector-planes.html';
@@ -120,19 +120,19 @@ test.describe('the maths and the figures are drawn and the page is navigable', (
     await expect(page.locator('main math mfrac').first()).toBeAttached();
   });
 
-  test('the five figures are drawn, each with a title and a description, and the question figure does not name the answer', async ({ page }) => {
+  test('the six figures are drawn, each with a title and a description, and the question figure does not name the answer', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const figures = page.locator('main figure svg[role="img"]');
-    await expect(figures).toHaveCount(5);
+    await expect(figures).toHaveCount(6);
     const words = await figures.evaluateAll((nodes) => nodes.map((node) => ({
       title: node.querySelector('title')?.textContent ?? '',
       desc: node.querySelector('desc')?.textContent ?? '',
-      edges: node.querySelectorAll('line.line').length,
+      drawsPlane: node.querySelectorAll('line.line').length >= 4 || node.querySelectorAll('polygon.shade').length === 1, // the four edges of its patch, or a shaded patch with a grid
     })));
     for (const figure of words) {
       expect(figure.title.length).toBeGreaterThan(10);
       expect(figure.desc.length).toBeGreaterThan(80);
-      expect(figure.edges).toBeGreaterThanOrEqual(4);
+      expect(figure.drawsPlane).toBe(true);
     }
     const questionFigures = page.locator('.q figure svg[role="img"]');
     await expect(questionFigures).toHaveCount(1);

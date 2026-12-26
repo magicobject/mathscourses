@@ -93,4 +93,4 @@ High findings only so far, one pull request for each batch.
 
 ### U6. Mechanics, chance and computing
 
-Nothing yet.
+- UNI-29, UNI-33: #672
