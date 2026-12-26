@@ -199,7 +199,7 @@ None yet.
 
 ### Batch 8
 
-None yet.
+- FP-45 maclaurin: sin x with its polynomials of degrees 1, 3 and 5 (PR [#641](https://github.com/magicobject/mathscourses/pull/641))
 
 ### Batch 9
 
