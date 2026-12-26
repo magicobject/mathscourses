@@ -22,14 +22,14 @@ const BOTTOM = 52;
 const ROW = 56; // the height of one row of the key above the graph
 
 /** A plane with no grid and no scale numbers, and a key above it of `rows` lines. `equal` gives both axes the same scale. */
-function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = 'y', xlabel = 'x', equal = false }) {
+function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = 'y', xlabel = 'x', equal = false, axes = true }) {
   const top = 64 + ROW * (rows - 1) + 46;
   const h = equal ? Math.round(top + BOTTOM + ((W - LEFT - RIGHT) * (ymax - ymin)) / (xmax - xmin)) : height;
   GEOM[id] = { width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax };
   CURVES[id] = [];
   ITEMS[id] = [];
   PENDING[id] = { points: [], lines: [], taken: [] };
-  return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, top, xmin, xmax, ymin, ymax, xlabel, ylabel });
+  return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, top, xmin, xmax, ymin, ymax, xlabel, ylabel, axes });
 }
 
 /** What each picture still has to place: its marked points, its asymptote labels, and the boxes that are already taken. */
@@ -175,6 +175,7 @@ const finish = (p, meta) => {
 };
 
 // ---- the functions each picture is drawn from (the test holds its own copy of these) ----
+const closeRoots = (x) => x ** 2 - 4.3 * x + 4.62;
 const cubic = (x) => x ** 3 - x - 1;
 const pole = (x) => 1 / (x - 1);
 const jumpLeft = (x) => x - 3;
@@ -285,6 +286,41 @@ export const FIGURES = {
       id,
       title: 'The graphs of y = e to the x and y = 5 - x, a rising curve and a falling line, on one set of axes',
       desc: 'A rising curve, y = e to the x, which passes through the marked point (0, 1) and climbs steeply to the right. A dashed straight line, y = 5 - x, which falls from the marked point (0, 5) on the y-axis to the marked point (5, 0) on the x-axis. At the far left the line is above the curve. Further right the curve is above the line.',
+    });
+  },
+
+  // ---- 6. a table that misses two roots: the curve dips below the axis between two table values ----
+  'roots-change-of-sign-table': () => {
+    const id = 'roots-change-of-sign-table';
+    const p = sketch(id, { xmin: -0.3, xmax: 4, ymin: -0.6, ymax: 3, rows: 1, height: 500 });
+    keyRow(p, id, 0, 'curve', 'y = f(x) = x^2 - 4.3x + 4.62');
+    draw(p, id, [{ name: 'f', fn: closeRoots, from: 0.5, to: 3.5 }]);
+    mark(p, id, { name: 'one', x: 1, y: 1.32, text: '(1, 1.32)' });
+    mark(p, id, { name: 'two', x: 2, y: 0.02, text: '(2, 0.02)' });
+    mark(p, id, { name: 'three', x: 3, y: 0.72, text: '(3, 0.72)' });
+    return finish(p, {
+      id,
+      title: 'The graph of y = x squared - 4.3x + 4.62 with three table values, all above the x-axis',
+      desc: 'A U-shaped curve from x = 0.5 to x = 3.5. It passes through the marked points (1, 1.32), (2, 0.02) and (3, 0.72). All three points are above the x-axis. Near x = 2 the curve is so close to the axis that this picture cannot show what happens there.',
+    });
+  },
+
+  // ---- 6. the same curve, much closer: it dips below the axis ----
+  'roots-change-of-sign-zoom': () => {
+    const id = 'roots-change-of-sign-zoom';
+    const p = sketch(id, { xmin: 1.9, xmax: 2.4, ymin: -0.015, ymax: 0.045, rows: 1, height: 520, axes: false });
+    keyRow(p, id, 0, 'curve', 'y = f(x), from 1.9 to 2.4');
+    p.line(1.9, 0, 2.4, 0, { cls: 'axis' });
+    p.note(p.X(2.4) + 16, p.Y(0) + 8, 'x', { cls: 'alt' });
+    PENDING[id].taken.push({ x0: p.X(1.9), x1: p.X(2.4) + 40, y0: p.Y(0) - 3, y1: p.Y(0) + 3 });
+    draw(p, id, [{ name: 'f', fn: closeRoots }]);
+    mark(p, id, { name: 'two', x: 2, y: 0.02, text: '(2, 0.02)' });
+    mark(p, id, { name: 'first', x: 2.1, y: 0, text: '(2.1, 0)' });
+    mark(p, id, { name: 'second', x: 2.2, y: 0, text: '(2.2, 0)' });
+    return finish(p, {
+      id,
+      title: 'A close view of the same curve from x = 1.9 to x = 2.4, dipping below the x-axis',
+      desc: 'The same curve seen much closer, from x = 1.9 to x = 2.4, with the height stretched. It passes through the marked point (2, 0.02), just above the x-axis. It crosses the axis at the marked point (2.1, 0), dips a little below it, and crosses back at the marked point (2.2, 0).',
     });
   },
 
