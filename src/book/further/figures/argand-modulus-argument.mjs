@@ -153,12 +153,13 @@ export const FIGURES = {
     const at = ({ r, theta }) => [r * Math.cos(theta), r * Math.sin(theta)];
     for (const number of [first, second, product]) diagram.vector(...at(number).map(tidy));
     // each angle has its own radius, past the end of the shorter arrows, so no arc crosses an arrow
-    diagram.arc(1.25, 0, first.theta).arc(2.7, 0, second.theta).arc(3.75, 0, product.theta);
+    diagram.arc(1.25, 0, first.theta).arc(2.45, 0, second.theta).arc(3.75, 0, product.theta);
     const inside = (radius, angle, words) => diagram.text(radius * Math.cos(angle), radius * Math.sin(angle), words, { dy: 8 });
     inside(1.78, first.theta * 0.38, `${PI_SIGN}/6`);
-    inside(3.18, (first.theta + second.theta) / 2, `${PI_SIGN}/3`);
-    inside(4.25, (second.theta + product.theta) / 2, `${PI_SIGN}/2`);
-    diagram.text(...at(first).map(tidy), 'z_1', { dx: 10, dy: 8, anchor: 'start' });
+    // each name is just outside its own arc, at the middle of that arc's angle
+    inside(3.2, second.theta / 2, `${PI_SIGN}/3`);
+    inside(4.25, product.theta / 2, `${PI_SIGN}/2`);
+    diagram.text(...at(first).map(tidy), 'z_1', { dx: -30, dy: -16, anchor: 'start' });
     diagram.text(...at(second).map(tidy), 'z_2', { dx: -16, dy: 2, anchor: 'end' });
     diagram.text(...at(product).map(tidy), 'z_(1)z_(2)', { dx: 14, dy: 14, anchor: 'start' });
     return diagram.svg({

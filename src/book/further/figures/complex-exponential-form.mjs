@@ -46,24 +46,28 @@ export const FIGURES = {
 
   // ---- lesson 5: 1 + e^(i theta) is the diagonal of a rhombus, at half the angle (after the worked example, which gives the numbers) ----
   'complex-exponential-form-half-angle': () => {
-    const diagram = argand({ re: [-1, 1.5], im: [-0.5, 1.9], width: 500, hideTicks: { im: [1] } });
+    const diagram = argand({ re: [-1, 1.75], im: [-0.5, 1.9], width: 590, hideTicks: { im: [1] } });
     const one = [1, 0];
     const other = [tidy(Math.cos(HALF_ANGLE_THETA)), tidy(Math.sin(HALF_ANGLE_THETA))];
     const sum = [tidy(one[0] + other[0]), tidy(one[1] + other[1])];
-    diagram.segment(one, sum).segment(other, sum);
+    // the side from 1 starts a little way up, clear of the number 1 on the axis
+    diagram.segment([one[0] + 0.18 * other[0], one[1] + 0.18 * other[1]], sum).segment(other, sum);
     diagram.vector(...one);
     diagram.vector(...other);
     diagram.vector(...sum);
-    diagram.arc(0.3, 0, HALF_ANGLE_THETA / 2);
-    diagram.text(0.56 * Math.cos((HALF_ANGLE_THETA / 2) * 0.47), 0.56 * Math.sin((HALF_ANGLE_THETA / 2) * 0.47), `${PI_SIGN}/3`, { dy: 8 });
+    // two equal arcs, one each side of the diagonal, each with a short stroke across it (mirror images in the diagonal, and clear of the imaginary axis): the diagonal halves the angle
+    const half = HALF_ANGLE_THETA / 2;
+    diagram.arc(0.25, 0, half).arc(0.25, half, HALF_ANGLE_THETA);
+    for (const middle of [0.3 * half, 1.7 * half]) diagram.segment([0.2 * Math.cos(middle), 0.2 * Math.sin(middle)], [0.3 * Math.cos(middle), 0.3 * Math.sin(middle)], { cls: 'line' });
+    diagram.text(0.575 * Math.cos(half * 0.5), 0.575 * Math.sin(half * 0.5), `${PI_SIGN}/3`, { dy: 8 });
     diagram.text(...other, `e^(2${PI_SIGN}i/3)`, { dx: -12, dy: 8, anchor: 'end' });
-    // above the far corner, clear of the imaginary axis
-    diagram.text(0, sum[1], 'diagonal', { dx: 14, dy: -68, anchor: 'start' });
-    diagram.text(0, sum[1], `2cos(${THETA}/2)`, { dx: 14, dy: -22, anchor: 'start' });
+    // beside the far corner, where the diagonal ends
+    diagram.text(...sum, 'length', { dx: 14, dy: -52, anchor: 'start' });
+    diagram.text(...sum, `2cos(${THETA}/2)`, { dx: 14, dy: -8, anchor: 'start' });
     return diagram.svg({
       id: 'complex-exponential-form-half-angle',
       title: 'One plus e to the 2 pi i over 3 drawn as the diagonal of a rhombus',
-      desc: 'Axes marked Re and Im with the same scale on both. Arrows of length 1 from the origin go to the point 1 and to the point e to the 2 pi i over 3. Two dashed sides of length 1 complete a rhombus. The diagonal arrow from the origin to the far corner is the sum, labelled 2 cos of theta over 2. It makes an angle of pi over 3 with the positive real axis, half of the angle 2 pi over 3.',
+      desc: 'Axes marked Re and Im with the same scale on both. Arrows of length 1 from the origin go to the point 1 and to the point e to the 2 pi i over 3. Two dashed sides of length 1 complete a rhombus. The diagonal arrow from the origin to the far corner is the sum, of length 2 cos of theta over 2. Two equal arcs, one each side of it, show that it makes an angle of pi over 3 with the positive real axis, half of the angle 2 pi over 3.',
     });
   },
 

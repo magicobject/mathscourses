@@ -38,6 +38,8 @@ export const FIGURES = {
     const diagram = argand({ re: [-0.25, 1.4], im: [-0.25, 1.4], width: 500, hideTicks: { re: [1], im: [1] } });
     const { angle, powers } = UNIT_STEPS;
     diagram.arc(1, 0, powers * angle);
+    // the number 1 is written just past the point where the arc starts, so that the arc does not run through it
+    diagram.text(1, 0, '1', { dx: 10, dy: 40, anchor: 'start' });
     for (let n = 1; n <= powers; n += 1) {
       const at = [Math.cos(n * angle), Math.sin(n * angle)].map(tidy);
       diagram.segment([0, 0], at, { cls: 'guide' });
