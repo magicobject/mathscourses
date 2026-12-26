@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, STRIP, MEETING_XS, upperCurve, lowerCurve } from '../src/book/further/figures/volumes-of-revolution.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'volumes-of-revolution.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -495,7 +496,6 @@ test('the page names the boards carefully, the calculator advice and how to type
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
   assert.doesNotMatch(SOURCE, /data-answers="[^"]*[<>]/, 'no inequality is the answer to a question');
 });
 
@@ -515,4 +515,20 @@ test('the page covers the syllabus row: spinning an area into a solid and adding
   // the topic row in the graph: the page needs exactly the three A-level topics it links
   const row = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics.mjs'), 'utf8').split('\n').find((line) => line.includes("t('volumes-of-revolution'"));
   assert.ok(row.includes("['al:definite-integrals', 'al:integration-substitution', 'al:parametric']"));
+});
+
+test('the region and the washer are drawn from y = x and y = x^2, the two heights of one strip', () => {
+  for (const id of ['volumes-of-revolution-between-curves', 'volumes-of-revolution-washer']) {
+    assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, id);
+    assert.match(FIGURES[id](), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/);
+  }
+  // the curves meet where the figure says they do
+  for (const x of MEETING_XS) assert.equal(upperCurve(x), lowerCurve(x));
+  const region = FIGURES['volumes-of-revolution-between-curves']();
+  const height = (name) => Number(new RegExp(`data-measure="${name}" data-from="[^"]*" data-to="[^",]*,([^"]*)"`).exec(region)[1]);
+  assert.ok(Math.abs(height('y1') - upperCurve(STRIP.x)) < 1e-6 && Math.abs(height('y2') - lowerCurve(STRIP.x)) < 1e-6);
+  assert.ok(height('y1') > height('y2'), 'the upper curve is the outer radius');
+  // the washer's two circles are in the ratio of the two heights
+  const [outer, inner] = [...FIGURES['volumes-of-revolution-washer']().matchAll(/data-radius="([^"]*)"/g)].map((found) => Number(found[1]));
+  assert.ok(Math.abs(inner / outer - height('y2') / height('y1')) < 1e-5);
 });
