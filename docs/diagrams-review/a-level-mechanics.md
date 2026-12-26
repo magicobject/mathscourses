@@ -104,4 +104,4 @@ Figures live in one file per topic, so two batches conflict only when they touch
 
 | Finding | PR |
 |---|---|
-| ALM-33, ALM-35 (the three diagrams and the graph) | PRNUM |
+| ALM-33, ALM-35 (the three diagrams and the graph) | #615 |
