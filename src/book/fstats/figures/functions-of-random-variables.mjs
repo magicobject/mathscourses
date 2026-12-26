@@ -49,7 +49,7 @@ export const FIGURES = {
     yticks: [0, 1, GAP_LEVEL.y, 3],
     readings: [{ x: GAP_LEVEL.side }],
     axisBands: [{ axis: 'y', from: 1, to: GAP_LEVEL.y, label: 'Y at most 2' }, { axis: 'x', from: GAP_LEVEL.side, to: 4 }],
-    callouts: [{ x: 4.5, y: 0.7, text: 'X at least 3', to: [3.8, 0.1] }],
+    callouts: [{ x: 4.5, y: 0.45, text: 'X at least 3', to: [3.9, 0.08] }],
     xlabel: 'Side, x cm',
     ylabel: 'Gap, y cm',
     id: 'functions-of-random-variables-decreasing',
