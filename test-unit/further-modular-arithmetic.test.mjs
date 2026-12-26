@@ -641,7 +641,7 @@ test('the written proofs and the worked facts say what they claim', () => {
 });
 
 test('the figure is the powers of 3 modulo 7 going round a cycle, with the remainders on the page', () => {
-  assert.deepEqual(Object.keys(FIGURES), ['modular-arithmetic-cycle']);
+  assert.deepEqual(Object.keys(FIGURES), ['modular-arithmetic-same-remainder', 'modular-arithmetic-cycle']);
   assert.equal(CYCLE_BASE, 3);
   assert.equal(CYCLE_MODULUS, 7);
   const independent = range(0, 5).map((k) => powMod(3, k, 7));
@@ -861,4 +861,17 @@ test('no power question uses the same base and modulus as one on a prerequisite 
       assert.ok(!ownWorked.has(pair), `${readableText(question).slice(0, 60)} uses ${pair}, as one of this page's worked examples does`);
     }
   }
+});
+
+test('the number line marks the numbers that are congruent to 5 modulo 7, and only one of them is a remainder', () => {
+  const svg = FIGURES['modular-arithmetic-same-remainder']();
+  const marked = [...svg.matchAll(/data-number="(-?\d+)" cx="([\d.]+)"/g)].map((found) => ({ value: Number(found[1]), x: Number(found[2]) }));
+  assert.deepEqual(marked.map(({ value }) => value), range(-23, 20).filter((value) => ((value % 7) + 7) % 7 === 5));
+  assert.deepEqual(marked.map(({ value }) => value), [-23, -16, -9, -2, 5, 12, 19]);
+  marked.slice(1).forEach(({ value, x }, at) => assert.ok(Math.abs((x - marked[at].x) / (value - marked[at].value) - 11.6) < 0.05, 'the line has one scale'));
+  assert.deepEqual([...svg.matchAll(/data-jump="(\d+)"/g)].map((found) => Number(found[1])), Array(6).fill(7));
+  assert.ok(svg.includes('data-bracket="0,6"'));
+  assert.deepEqual(marked.filter(({ value }) => value >= 0 && value <= 6).map(({ value }) => value), [5]);
+  const place = SOURCE.indexOf('{fig:modular-arithmetic-same-remainder}');
+  assert.ok(SOURCE.indexOf('For a negative number, add multiples of') < place && place < SOURCE.indexOf('you can add, subtract and multiply congruences'));
 });

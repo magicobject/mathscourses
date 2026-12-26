@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
-import { FIGURES, START, ROWS } from '../src/book/further/figures/groups.mjs';
+import { FIGURES, START, ROWS, SYMMETRIES } from '../src/book/further/figures/groups.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure', 'groups.html');
 const SOURCE = readFileSync(PAGE, 'utf8');
@@ -852,4 +852,35 @@ test('one meaning per letter: the names paragraph lists the letters, and the pag
   assert.deepEqual([...matrixNames].sort(), ['A', 'B', 'N', 'P', 'R', 'U', 'W', 'Z']);
   // no lowercase letter other than a, b, c is used as a matrix, and no group element is called x
   assert.doesNotMatch(SOURCE, /\{m:[a-z]=mat\(/);
+});
+
+test('the two rings join the multiples of 3 and of 6 modulo 16', () => {
+  for (const [step, howMany] of [[3, 16], [6, 8]]) {
+    const svg = FIGURES[`groups-ring-${step}`]();
+    const multiples = range(0, howMany - 1).map((k) => (k * step) % 16);
+    assert.equal((howMany * step) % 16, 0, 'the last arrow comes back to 0');
+    const arrows = [...svg.matchAll(/data-from-to="(\d+),(\d+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+    assert.deepEqual(arrows, multiples.map((value) => [value, (value + step) % 16]));
+    const read = (name) => [...svg.matchAll(new RegExp(`data-${name}="(\\d+)"`, 'g'))].map((found) => Number(found[1]));
+    assert.deepEqual(read('reached'), range(0, 15).filter((value) => multiples.includes(value)));
+    assert.deepEqual(read('missed'), range(0, 15).filter((value) => !multiples.includes(value)));
+  }
+  const places = [3, 6].map((step) => SOURCE.indexOf(`{fig:groups-ring-${step}}`));
+  assert.ok(SOURCE.indexOf('They reach all 16 elements, so 3 is a generator') < places[0] && places[0] < places[1]);
+});
+
+test('the six triangles are the six symmetries of the table, each with the corners in different places', () => {
+  const placeNames = ['highest', 'left', 'right'];
+  assert.deepEqual(SYMMETRIES.map(({ name }) => name), ['e', 'r', 'r^2', 's', 'sr', 'sr^2']);
+  for (const { name, corners } of SYMMETRIES) {
+    const moved = {};
+    placeNames.forEach((place, i) => { moved[placeNames[TRIANGLE[name][i]]] = START[place]; });
+    assert.deepEqual(placeNames.map((place) => corners[place]), placeNames.map((place) => moved[place]), name);
+  }
+  const svg = FIGURES['groups-six-symmetries']();
+  const drawn = [...svg.matchAll(/<text class="svg-t big"[^>]*>(\d)<\/text>/g)].map((found) => Number(found[1]));
+  assert.deepEqual(drawn, SYMMETRIES.flatMap(({ corners }) => placeNames.map((place) => corners[place])));
+  assert.equal(new Set(SYMMETRIES.map(({ corners }) => placeNames.map((place) => corners[place]).join(''))).size, 6);
+  const place = SOURCE.indexOf('{fig:groups-six-symmetries}');
+  assert.ok(SOURCE.indexOf('<b>Why there are six.</b>') < place && place < SOURCE.indexOf('<caption>The symmetries of an equilateral triangle</caption>'));
 });
