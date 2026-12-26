@@ -982,13 +982,15 @@ test.describe('the Courses page', () => {
     await expect(page.locator('h1')).toHaveText('Choose a maths course.');
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveText('Courses');
-    // A-level Years 1 and 2 have one link to their home page. Further Pure is "Complete" with one link to its home page.
+    // A-level Years 1 and 2 have one link to their home page, and so does Further Pure. The titles carry no status label (owner, 26 Dec 2026).
     const alevel = page.locator('.card', { hasText: 'A-level Pure Maths, Years 1 and 2' });
-    await expect(alevel).toContainText('Complete');
+    await expect(alevel.locator('h3')).toHaveText('A-level Pure Maths, Years 1 and 2');
+    await expect(page.locator('.card', { hasText: 'GCSE Maths Course' }).locator('h3')).toHaveText('GCSE Maths Course');
+    await expect(page.locator('.card h3', { hasText: 'Further Statistics' })).toHaveText('Further Statistics');
     await expect(alevel).toContainText('Both years are complete');
     await expect(alevel.getByRole('link', { name: /Open the A-level topics/ })).toHaveAttribute('href', 'a-level/');
     const further = page.locator('.card', { hasText: 'Further Pure Maths' });
-    await expect(further).toContainText('Complete');
+    await expect(further.locator('h3')).toHaveText('Further Pure Maths');
     await expect(further).toContainText('every topic is written and checked');
     await expect(further).not.toContainText(/in progress|first topics|more topics/i);
     await expect(further.getByRole('link')).toHaveCount(1);
