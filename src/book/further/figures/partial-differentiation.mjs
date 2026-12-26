@@ -82,7 +82,7 @@ export const FIGURES = {
   },
   // ---- lesson 3: a saddle, as a contour map and as a surface ----
   'partial-differentiation-saddle-contours': () => {
-    const [across, up] = [5, 4];
+    const [across, up] = [3.6, 2.9];
     const graph = plane({ xmin: -across, xmax: across, ymin: -up, ymax: up, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'y', ticks: false, grid: false });
     for (const sign of [1, -1]) graph.curve((x) => (sign * x) / Math.SQRT2, { from: -across, to: across, cls: 'curve-b' });
     for (const height of SADDLE_HEIGHTS) {
@@ -109,7 +109,7 @@ export const FIGURES = {
     });
   },
   'partial-differentiation-saddle': () => {
-    const picture = surfacePicture({ f: saddle, x: [-2, 2], y: [-1.5, 1.5], lines: [8, 6], heightScale: 0.3, depth: { right: 0.8, up: 0.4 }, axes: { x: 2.9, y: 3, z: 5 } });
+    const picture = surfacePicture({ f: saddle, x: [-2, 2], y: [-1.5, 1.5], lines: [8, 6], heightScale: 0.3, depth: { right: 0.5, up: 0.4 }, axes: { x: 2.9, y: 3, z: 5 } });
     picture.cut({ x: 0 }, { cls: 'curve-c', behind: 'curve-c' });
     picture.cut({ y: 0 });
     picture.point(0, 0);
@@ -118,7 +118,7 @@ export const FIGURES = {
     return picture.svg({
       id: 'partial-differentiation-saddle',
       title: 'The surface z equals x squared minus 2 y squared, a saddle, with the two curves through the origin',
-      desc: 'Three axes meet at the origin: x to the right, z up, and y going away from you. The surface, drawn as a net of curved lines, is shaped like a saddle or the middle of a mountain pass. A heavy solid curve, above the x-axis, goes through the origin and bends up on both sides. A heavy dotted curve, below the y-axis, goes through the origin and bends down on both sides. A dot marks the origin, where both curves are level.',
+      desc: 'Three axes meet at the origin: x to the right, z up, and y going away from you. The surface, drawn as a net of curved lines, is shaped like a saddle or the middle of a mountain pass. A heavy solid curve, above the x-axis, goes through the origin and bends up on both sides. A short stretch of it on the right is dashed, where the surface hides it. A heavy dotted curve, below the y-axis, goes through the origin and bends down on both sides. A dot marks the origin, where both curves are level.',
     });
   },
   // ---- lesson 3 check set, question: what kind of stationary point? (the title and description list the labels only) ----

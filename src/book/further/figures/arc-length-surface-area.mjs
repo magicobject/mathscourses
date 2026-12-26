@@ -42,7 +42,9 @@ export const FIGURES = {
     const arc = (radius, cls) => graph.parametric((t) => radius * Math.cos(t), (t) => radius * Math.sin(t), start, end, { cls });
     graph.line(0, 0, 4.9, 0, { cls: 'guide' });
     graph.line(0, 0, ...at(4.5, start), { cls: 'line' });
-    graph.line(0, 0, ...at(rEnd + 0.55, end), { cls: 'line' });
+    // the second ray is left out along dr, so that the dotted step shows by itself
+    graph.line(0, 0, ...at(r, end), { cls: 'line' });
+    graph.line(...at(rEnd, end), ...at(rEnd + 0.55, end), { cls: 'line' });
     arc(1, 'line');
     arc(r, 'curve-b');
     graph.line(...at(r, end), ...at(rEnd, end), { cls: 'curve-c' });

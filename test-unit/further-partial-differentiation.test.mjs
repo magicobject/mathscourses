@@ -800,7 +800,7 @@ test('the surface figures draw the bowl and the saddle the page names, with thei
   const map = FIGURES['partial-differentiation-saddle-contours']();
   const axes = [...map.matchAll(/<line class="axis" x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/g)].map((found) => found.slice(1).map(Number));
   const [[left, zeroY, right], [zeroX, low, , high]] = axes;
-  const toGraph = ([px, py]) => [((px - zeroX) * 10) / (right - left), ((zeroY - py) * 8) / (low - high)];
+  const toGraph = ([px, py]) => [((px - zeroX) * 7.2) / (right - left), ((zeroY - py) * 5.8) / (low - high)];
   const curves = [...map.matchAll(/<path class="(curve|curve-b)" d="([^"]*)"/g)].map((found) => ({ cls: found[1], points: found[2].slice(1).split(/\s*L/).map((pair) => toGraph(pair.trim().split(' ').map(Number))) }));
   assert.equal(curves.length, 2 + 2 * SADDLE_HEIGHTS.length);
   for (const { cls, points } of curves) {

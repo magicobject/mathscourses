@@ -12,7 +12,7 @@ import { solidOfRevolution, discSlice } from '../solid-lib.mjs';
 /** Lesson 1: the region under y = sqrt(x) from 0 to 4, spun about the x-axis, and one thin slice of it. */
 export const ROOT_SOLID = Object.freeze({ radius: Math.sqrt, from: 0, to: 4, slice: Object.freeze([2.1, 2.3]) });
 /** Lesson 2: the bowl. The curve y = x^2 (x >= 0) between y = 1 and y = 9, spun about the y-axis: the radius at height y is sqrt(y). */
-export const BOWL = Object.freeze({ radius: Math.sqrt, from: 1, to: 9, slice: Object.freeze([4.8, 5.2]) });
+export const BOWL = Object.freeze({ radius: Math.sqrt, from: 1, to: 9, slice: Object.freeze([4.7, 5.3]) });
 const middleOf = ([low, high]) => (low + high) / 2;
 
 export const upperCurve = (x) => x;
@@ -134,6 +134,9 @@ export const FIGURES = {
     graph.curve(upperCurve, { from: start, to: 1.14 });
     graph.curve(lowerCurve, { from: start, to: 1.09, cls: 'curve-b' });
     for (const meeting of MEETING_XS) graph.point(meeting, upperCurve(meeting));
+    // thin lines carry the two ends of the strip across to the arrows that measure their heights
+    graph.line(left - 0.075, upperCurve(x), left, upperCurve(x), { cls: 'guide' });
+    graph.line(right, lowerCurve(x), right + 0.075, lowerCurve(x), { cls: 'guide' });
     measure(graph, [left - 0.045, 0], [left - 0.045, upperCurve(x)], 'y1');
     measure(graph, [right + 0.045, 0], [right + 0.045, lowerCurve(x)], 'y2');
     graph.text(left - 0.085, 0.07, 'y_1', { anchor: 'end' });
@@ -143,7 +146,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'volumes-of-revolution-between-curves',
       title: 'The region between the line y equals x and the curve y equals x squared, with one thin upright strip',
-      desc: 'Axes x and y with the same scale on both. A solid line y = x and a dashed curve y = x squared start together at the origin and cross again further up, at the two dots. The region between them is shaded, the line above the curve. One thin upright strip fills the gap between the curve and the line. The height from the x-axis to the top of the strip is labelled y 1, and the height from the x-axis to the bottom of the strip is labelled y 2.',
+      desc: 'Axes x and y with the same scale on both. A solid line y = x and a dashed curve y = x squared start together at the origin and cross again further up, at the two dots. The region between them is shaded, the line above the curve. One thin upright strip fills the gap between the curve and the line. The height from the x-axis to the top of the strip is labelled y 1, and the height from the x-axis to the bottom of the strip is labelled y 2. A short thin line joins each end of the strip to the arrow that measures its height.',
     });
   },
 
