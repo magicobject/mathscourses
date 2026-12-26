@@ -100,6 +100,7 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
     general: 3, trolley: 3, 'from-vertical': 3, 'down-left': 3, 'q-sixty': 1, 'q-angle-to-vertical': 1, 'q-down-right': 1, 'three-forces': 3, 'q-two-angled': 2,
     sack: 3, 'lamp-two-strings': 3, 'lamp-unequal': 3, 'box-rope': 4, 'q-three-forces': 3, 'q-traffic-light': 3, 'q-roller': 4, 'q-which-equation': 4,
     'q-basket': 3, 'q-picture': 3, 'q-stage-light': 3, 'q-three-coplanar': 3, 'ij-forces': 2, 'right-angled-three': 3,
+    'head-to-tail': 6, 'no-triangle': 3, 'closing-side': 3,
   };
 
   test('each figure is on the page with one arrow for each force, a title and a description', async ({ page }) => {
