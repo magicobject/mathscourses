@@ -140,7 +140,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
 test.describe('the figures are legible', () => {
   // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or curve lies inside it
-  const figureIds = ['parabola', 'ellipse', 'hyperbola', 'tangent-normal', 'rectangular', 'which-conic'].map((name) => `conics-focus-directrix-${name}`);
+  const figureIds = ['set-up', 'three-curves', 'parabola', 'ellipse', 'hyperbola', 'tangent-normal', 'rectangular', 'which-conic'].map((name) => `conics-focus-directrix-${name}`);
   for (const figureId of figureIds) {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
       test(`${figureId}: no label touches a line, a curve or another label at ${viewport.width}px`, async ({ page }) => {
