@@ -484,8 +484,9 @@
         <li>Each rearrangement fails at the other root. {m:x_(n+1)=frac(e^(x_n), 3)} from {m:x_0=1.6} gives 1.6510, 1.7374, 1.8942, 2.2158: the values go up, away from 1.512. And {m:x_(n+1)=ln(3x_n)} from {m:x_0=0.7} gives 0.7419, 0.8001, 0.8756, 0.9658: the values go up, away from 0.619.</li>
         <li>So {m:x=ln(3x)} finds 1.512, and {m:x=frac(e^x, 3)} finds 0.619. Neither finds both.</li>
       </ol>
-      <!-- No figure: the working is lists of values. -->
     </div>
+    <figure class="figure-lg">{fig:iteration-which-exp}<figcaption>Look at the two paths for {m:x=frac(e^x, 3)}. One closes in on 0.619 and one climbs away from 1.512.</figcaption></figure>
+    <figure class="figure-lg">{fig:iteration-which-ln}<figcaption>Look at the two paths for {m:x=ln(3x)}. One closes in on 1.512 and one moves away from 0.619.</figcaption></figure>
     <h3>[OCR] Why the gradient decides</h3>
     <p><b>[OCR]</b> This part is needed for OCR A only. The other boards ask you to judge from the values or from the diagram, as above. Let a be a fixed point of g, so {m:g(a)=a}. Suppose g has a gradient {m:g'(x)} that is {term:continuous-function|continuous} near a (its graph has no gaps or jumps there). Near a, the curve is close to its tangent, {m:y=a+g'(a)(x-a)}. Put {m:x=x_n}: the height of the curve is {m:x_(n+1)}, so {m:x_(n+1)-a} is about {m:g'(a)(x_n-a)}. So each step multiplies the distance from a by about the size of {m:g'(a)}.</p>
     <ul class="tick">
@@ -607,6 +608,7 @@
       </ol>
       <!-- The picture above the Key idea box (the tangent at (2, 2)) shows the first step of this example. -->
     </div>
+    <figure class="figure-lg">{fig:iteration-newton-two}<figcaption>Look at the second tangent, drawn at {m:x_1}. It meets the axis at {m:x_2}. Repeating this gets closer each time.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a cubic</h3>
       <p>Use Newton&ndash;Raphson on {m:f(x)=x^3-2x-5} with {m:x_0=2}. Find {m:x_1}, {m:x_2} and {m:x_3}, to 4 decimal places.</p>
@@ -733,8 +735,8 @@
         <li>Then {m:x_2=-2.0238}, {m:x_3=-1.8927} and {m:x_4=-1.8795}. The values close in on {m:-1.879}.</li>
         <li>The roots nearest to 0.95 are 0.347 and 1.532, but the iteration finds {m:-1.879}. A start near a stationary point can end at a different root.</li>
       </ol>
-      <!-- No figure: the working is five values. The picture of the horizontal tangent above shows the low point near which this start lies. -->
     </div>
+    <figure class="figure-lg">{fig:iteration-newton-far}<figcaption>Look at the nearly flat tangent at {m:x_0=0.95}. It lands a long way to the left, beyond the root {m:-1.879}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a cycle</h3>
       <p>Use Newton&ndash;Raphson on {m:f(x)=x^3-2x+2} with {m:x_0=0}. What happens?</p>

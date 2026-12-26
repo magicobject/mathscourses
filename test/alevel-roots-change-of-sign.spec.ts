@@ -659,6 +659,7 @@ const STATED: Record<string, Stated> = {
   [`${P}two`]: { curves: [{ cls: 'curve', f: q43 }], points: { left: [0, 3], right: [4, 3], r1: [1, 0], r2: [3, 0] }, on: { left: [0], right: [0], r1: [0], r2: [0] } },
   [`${P}touch`]: { curves: [{ cls: 'curve', f: (x) => (x - 2) ** 2 }], points: { left: [1, 1], right: [3, 1], root: [2, 0] }, on: { left: [0], right: [0], root: [0] } },
   [`${P}cross`]: { curves: [{ cls: 'curve', f: Math.exp }, { cls: 'curve-b', f: (x) => 5 - x }], points: { e0: [0, 1], l0: [0, 5], l5: [5, 0] }, on: { e0: [0], l0: [1], l5: [1] } },
+  [`${P}table`]: { curves: [{ cls: 'curve', f: (x) => x * x - 4.3 * x + 4.62, from: 0.5, to: 3.5 }], points: { one: [1, 1.32], two: [2, 0.02], three: [3, 0.72] }, on: { one: [0], two: [0], three: [0] } },
   [`${P}q-cross`]: { curves: [{ cls: 'curve', f: (x) => x * x }, { cls: 'curve-b', f: (x) => 6 - x }], points: { top: [0, 6], right: [4, 2] }, on: { top: [1], right: [1] } },
   [`${P}q-jump`]: { curves: [{ cls: 'curve', f: (x) => x / 2 - 2, from: 0, to: 3 }, { cls: 'curve', f: (x) => 1 + (x - 3) / 2, from: 3, to: 5 }], points: { start: [0, -2], gap: [3, -0.5], top: [3, 1], end: [5, 2] }, open: ['gap'], on: { start: [0], gap: [0], top: [1], end: [1] }, starts: { 0: [0, -2], 1: [3, 1] }, ends: { 0: [3, -0.5], 1: [5, 2] } },
 };
@@ -935,12 +936,32 @@ test('at 320px every figure label is 4px clear of every other label', async ({ p
   expect(close4).toEqual([]);
 });
 
+// The close view has no y-axis (x = 0 is far off the picture), so the general picture loops above skip it and this checks it.
+test('the close view draws the curve from 1.9 to 2.4, marks its points where they are, and shows it below the axis between 2.1 and 2.2', async () => {
+  const { FIGURES, GEOM } = await import('../src/book/alevel/figures/roots-change-of-sign.mjs');
+  const id = `${P}zoom`;
+  const svg = (FIGURES as Record<string, () => string>)[id]();
+  const g = (GEOM as Record<string, Geom>)[id];
+  const toX = (p: number) => g.xmin + ((p - g.left) / (g.width - g.left - g.right)) * (g.xmax - g.xmin);
+  const toY = (p: number) => g.ymax - ((p - g.top) / (g.height - g.top - g.bottom)) * (g.ymax - g.ymin);
+  const f = (x: number) => (x - 2.1) * (x - 2.2);
+  const drawn = [.../<path class="curve" d="([^"]+)"/.exec(svg)![1].matchAll(/[ML]\s*([\d.-]+) ([\d.-]+)/g)].map((m) => [toX(+m[1]), toY(+m[2])]);
+  expect(drawn.length).toBeGreaterThan(100);
+  for (const [x, y] of drawn) expect(Math.abs(y - f(x))).toBeLessThan(0.001);
+  for (const [x, y] of drawn) if (x > 2.11 && x < 2.19) expect(y).toBeLessThan(0);
+  const circles = [...svg.matchAll(/<circle class="pt" data-name="[^"]*" cx="([\d.-]+)" cy="([\d.-]+)"/g)].map((m) => [toX(+m[1]), toY(+m[2])]);
+  const want = [[2, 0.02], [2.1, 0], [2.2, 0]];
+  expect(circles.length).toBe(want.length);
+  circles.forEach(([x, y], i) => { expect(x).toBeCloseTo(want[i][0], 2); expect(y).toBeCloseTo(want[i][1], 3); });
+  for (const text of ['(2, 0.02)', '(2.1, 0)', '(2.2, 0)']) expect(svg).toContain(`>${text}<`);
+});
+
 test('every figure on the page exists, is used once, and every figure file entry is used', async () => {
   const { FIGURES } = await import('../src/book/alevel/figures/roots-change-of-sign.mjs');
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(9);
+  expect(used.length).toBe(11);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {

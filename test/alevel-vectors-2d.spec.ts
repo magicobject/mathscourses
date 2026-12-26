@@ -343,6 +343,12 @@ const STATED: Record<string, Record<string, Vec>> = {
   'vectors-2d-collinear': { AB: [2, 1], BC: [4, 2] },
   'vectors-2d-diagonal': { a: [6, 1], c: [2, 4], AB: [2, 4], OB: [8, 5] },
   'vectors-2d-diagonals': { a: [6, 1], c: [2, 4], AB: [2, 4], OB: [8, 5], AC: [-4, 3] },
+  'vectors-2d-subtract': { a: [6, 1], 'neg-b': [-2, 3], diff: [4, 4] },
+  'vectors-2d-quadrant-1': { v: [4, 3] },
+  'vectors-2d-quadrant-2': { v: [-4, 3] },
+  'vectors-2d-quadrant-3': { v: [-5, -2] },
+  'vectors-2d-quadrant-4': { v: [3, -4] },
+  'vectors-2d-ratio-letters': { a: [8, 2], b: [2, 8], AP: [-2, 2], OP: [6, 4] },
   'vectors-2d-flip': { v: [8 * Math.cos(rad(40)), 8 * Math.sin(rad(40))] },
   'vectors-2d-q-read': { a: [3, -4] },
   'vectors-2d-q-triangle': { AB: [4, 1], BC: [-1, 3] },
@@ -389,6 +395,10 @@ test('arrows that join, add or scale do so on the picture (triangle and parallel
   near(r.PB.tail, r.AP.tip); near(measured(r.PB), mul(2, measured(r.AP)));
   const pr = f('vectors-2d-proof'); // M and N are midpoints, MN = half of AB
   near(pr.MN.tail, mul(0.5, measured(pr.a))); near(pr.MN.tip, mul(0.5, measured(pr.b))); near(measured(pr.MN), mul(0.5, measured(pr.AB))); near(measured(pr.AB), sub(measured(pr.b), measured(pr.a)));
+  const su = f('vectors-2d-subtract'); // a - b is a, then minus b, with b = (2, -3)
+  near(su['neg-b'].tail, su.a.tip); near(measured(su['neg-b']), mul(-1, [2, -3])); near(su.diff.tip, su['neg-b'].tip); near(measured(su.diff), sub(measured(su.a), [2, -3]));
+  const rl = f('vectors-2d-ratio-letters'); // P is a third of the way from A to B, so OP is two thirds of a and one third of b
+  near(rl.AP.tail, rl.a.tip); near(measured(rl.AP), mul(1 / 3, sub(measured(rl.b), measured(rl.a)))); near(rl.OP.tip, rl.AP.tip); near(measured(rl.OP), add(mul(2 / 3, measured(rl.a)), mul(1 / 3, measured(rl.b))));
   const c = f('vectors-2d-collinear');
   near(c.BC.tail, c.AB.tip); near(measured(c.BC), mul(2, measured(c.AB)));
   const q = f('vectors-2d-q-triangle');

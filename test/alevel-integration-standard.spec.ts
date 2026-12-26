@@ -1031,7 +1031,7 @@ test('no keyed number or function in a practice, review or exam question is a wo
 
 // ---------- the pictures ----------
 type Geom = { width: number; height: number; left: number; right: number; top: number; bottom: number; xmin: number; xmax: number; ymin: number; ymax: number };
-type CurveS = { cls: 'curve' | 'curve-b'; fn: Fn; from: number; to: number };
+type CurveS = { cls: 'curve' | 'curve-b' | 'tangent'; fn: Fn; from: number; to: number };
 type RegionS = { name: string; upper: Fn; lower: Fn; from: number; to: number; hatch?: boolean; label?: string };
 type PointS = { name: string; x: number; y: number; text?: string; on?: number[] };
 type Stated = {
@@ -1045,13 +1045,16 @@ type Stated = {
   needs?: (string | RegExp)[]; // the text alternative must say these
   hidden?: (string | RegExp)[]; // a question figure must not say these anywhere
 };
-const cv = (cls: 'curve' | 'curve-b', fn: Fn, from: number, to: number): CurveS => ({ cls, fn, from, to });
+const cv = (cls: 'curve' | 'curve-b' | 'tangent', fn: Fn, from: number, to: number): CurveS => ({ cls, fn, from, to });
 const P = (name: string, x: number, y: number, text?: string, on?: number[]): PointS => ({ name, x, y, text, on });
 const sec2 = (x: number) => sec(x) ** 2;
 const zero: Fn = () => 0;
 const STATED: Record<string, Stated> = {
   'integration-standard-exp-area': { curves: [cv('curve', Math.exp, -0.5, 1.5)], regions: [{ name: 'area', upper: Math.exp, lower: zero, from: 0, to: 1 }], points: [P('a', 0, 1, '(0, 1)', [0]), P('b', 1, E, '(1, e)', [0])], keyRows: 2, total: E - 1, needs: ['(0, 1)', '(1, e)', 'about 2.72'] },
   'integration-standard-recip-area': { curves: [cv('curve', (x) => 1 / x, 0.4, 4.1)], regions: [{ name: 'area', upper: (x) => 1 / x, lower: zero, from: 1, to: 3 }], points: [P('a', 1, 1, '(1, 1)', [0]), P('b', 3, 1 / 3, '(3, 1/3)', [0])], keyRows: 2, total: ln(3), needs: ['(1, 1)', '(3, 1/3)'] },
+  'integration-standard-ln-abs': { curves: [cv('curve', (x) => ln(-x), -4.5, -0.05), cv('curve', ln, 0.05, 4.5), cv('tangent', (x) => ln(2) - (x + 2) / 2, -3.4, -0.8), cv('tangent', (x) => ln(2) + (x - 2) / 2, 0.8, 3.4)], regions: [], points: [P('l', -2, ln(2), 'gradient \u22121/2', [0]), P('r', 2, ln(2), 'gradient 1/2', [1])], keyRows: 2, total: 0, needs: ['gradient 1/2', 'gradient -1/2', 'mirror'] },
+  'integration-standard-recip-sides': { curves: [cv('curve', (x) => 1 / x, -3.9, -0.4), cv('curve', (x) => 1 / x, 0.4, 3.9)], regions: [{ name: 'right', upper: (x) => 1 / x, lower: zero, from: 1, to: 3 }, { name: 'left', upper: zero, lower: (x) => 1 / x, from: -3, to: -1, hatch: true }], points: [P('x-3', -3, 0, '\u22123', []), P('x-1', -1, 0, '\u22121', []), P('x1', 1, 0, '1', []), P('x3', 3, 0, '3', [])], keyRows: 3, total: 2 * ln(3), needs: ['same size', 'counted negative', 'no integral across x = 0'] },
+  'integration-standard-sec-gap': { curves: [cv('curve', sec2, 0, PI / 2 - 0.02), cv('curve', sec2, PI / 2 + 0.02, PI)], regions: [{ name: 'left', upper: (x) => Math.min(sec2(x), 6), lower: zero, from: 0, to: PI / 2 }, { name: 'right', upper: (x) => Math.min(sec2(x), 6), lower: zero, from: PI / 2, to: PI }], vg: [{ name: 'gap', x: PI / 2, to: 6, text: 'x = \u03c0/2' }], points: [P('a', 0, 1, '(0, 1)', [0]), P('b', PI, 1, '(\u03c0, 1)', [1])], keyRows: 2, total: I((x) => Math.min(1 / Math.cos(x) ** 2, 6), 0, PI, 20000), needs: ['x = pi/2', 'not finite', '(pi, 1)'] },
   'integration-standard-sin-area': { curves: [cv('curve', Math.sin, 0, 3.6)], regions: [{ name: 'area', upper: Math.sin, lower: zero, from: 0, to: PI }], points: [P('a', 0, 0, '(0, 0)', [0]), P('b', PI, 0, `(\u03c0, 0)`, [0])], keyRows: 2, total: 2, needs: ['(0, 0)', '(pi, 0)', 'height 1'] },
   'integration-standard-cos-cancel': { curves: [cv('curve', Math.cos, 0, 3.6)], regions: [{ name: 'A', upper: Math.cos, lower: zero, from: 0, to: PI / 2, label: 'A' }, { name: 'B', upper: zero, lower: Math.cos, from: PI / 2, to: PI, hatch: true, label: 'B' }], points: [P('a', PI / 2, 0, '(\u03c0/2, 0)', [0])], keyRows: 2, total: 2, needs: ['(pi/2, 0)', 'labelled A', 'labelled B', 'same size and shape'] },
   'integration-standard-sec-area': { curves: [cv('curve', sec2, 0, 1)], regions: [{ name: 'area', upper: sec2, lower: zero, from: 0, to: PI / 4 }], points: [P('a', 0, 1, '(0, 1)', [0]), P('b', PI / 4, 2, '(\u03c0/4, 2)', [0])], keyRows: 2, total: 1, needs: ['(0, 1)', '(pi/4, 2)'] },

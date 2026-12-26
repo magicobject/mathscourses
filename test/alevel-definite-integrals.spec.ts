@@ -261,6 +261,9 @@ const EXPECTED: Record<string, { curves: Fn[]; areas: number[] }> = {
   'definite-integrals-constant': { curves: [sq, (x) => x * x + 2], areas: [] },
   'definite-integrals-above-axis-roots': { curves: [(x) => 4 * x - x * x], areas: [32 / 3] },
   'definite-integrals-below': { curves: [(x) => x * x - 4], areas: [16 / 3] },
+  'definite-integrals-reflect': { curves: [(x) => x * x - 4, (x) => 4 - x * x], areas: [16 / 3] },
+  'definite-integrals-move-low': { curves: [(x) => x * x - 4, (x) => x - 2], areas: [9 / 2] },
+  'definite-integrals-move-up': { curves: [sq, (x) => x + 2], areas: [9 / 2] },
   'definite-integrals-split': { curves: [(x) => x * x - 4], areas: [16 / 3, 7 / 3] },
   'definite-integrals-odd': { curves: [(x) => cube3(x) - 4 * x], areas: [4, 4] },
   'definite-integrals-line-curve': { curves: [sq, (x) => x + 2], areas: [9 / 2] },
@@ -311,6 +314,23 @@ test('each figure draws the curves it claims, each marked point lies on a curve 
       expect(abs(twice) / 2, `${id} region ${k}`).toBeCloseTo(EXPECTED[id].areas[k], 1);
     });
   }
+});
+
+test('the mirrored region is hatched and has the same area, and the moved pictures differ by 4 with a strip of the same height', async () => {
+  const { FIGURES, GEOM } = await figureModule();
+  const corners = (id: string, cls: string) => {
+    const g = GEOM[id];
+    const points = new RegExp(`<polygon class="${cls}"[^>]*? points="([^"]+)"`).exec(FIGURES[id]())![1];
+    return points.trim().split(/\s+/).map((pair) => pair.split(',').map(Number)).map(([px, py]) => [
+      g.xmin + ((px - g.left) / (g.width - g.left - g.right)) * (g.xmax - g.xmin),
+      g.ymax - ((py - g.top) / (g.height - g.top - g.bottom)) * (g.ymax - g.ymin)]);
+  };
+  const area = (pts: number[][]) => abs(pts.reduce((sum, [x, y], i) => sum + x * pts[(i + 1) % pts.length][1] - pts[(i + 1) % pts.length][0] * y, 0)) / 2;
+  expect(area(corners('definite-integrals-reflect', 'shade-hatch'))).toBeCloseTo(16 / 3, 1);
+  const low = corners('definite-integrals-move-low', 'shade strip');
+  const up = corners('definite-integrals-move-up', 'shade strip');
+  expect(area(low)).toBeCloseTo(area(up), 2);
+  low.forEach(([x, y], i) => { expect(up[i][0]).toBeCloseTo(x, 1); expect(up[i][1] - y).toBeCloseTo(4, 1); });
 });
 
 test('a point label shows its own coordinates, and every marked point is named in the description', async () => {
