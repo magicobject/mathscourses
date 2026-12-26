@@ -93,7 +93,12 @@ export const FIGURES = {
     });
   },
   'diagonalisation-split': () => {
-    const graph = splitPlane();
+    // drawn larger than the picture that follows, because the pieces before stretching are small
+    const unit = 56;
+    const [xmin, xmax, ymin, ymax] = [-2.5, 6, -0.8, 5.5];
+    const graph = plane({ xmin, xmax, ymin, ymax, left: 40, right: 40, top: 44, bottom: 28, width: 80 + unit * (xmax - xmin), height: 72 + unit * (ymax - ymin), tickLabels: false });
+    graph.line(0, 0, ymax / 2, ymax, { cls: 'guide' });
+    graph.line(0, 0, ymax, ymax, { cls: 'guide' });
     const [[, first], [, second]] = AXES_EIGENPAIRS;
     const [a, b] = AMOUNTS;
     const corner = [a * first[0], a * first[1]];
@@ -101,15 +106,15 @@ export const FIGURES = {
     arrow(graph, [0, 0], corner);
     arrow(graph, corner, end);
     graph.point(end[0], end[1]);
-    graph.text(5.2, 3.6, `to (${SPLIT_POINT.join(', ')})`, { anchor: 'start' });
-    graph.text(-0.6, 1.2, `${a} lot of v_1`, { anchor: 'end' });
-    graph.text(4.2, 1.8, `${b} lots of v_2`, { anchor: 'start' });
-    graph.text(4.4, 9.7, 'y = 2x', { anchor: 'end' });
-    graph.text(14.8, 9.6, 'y = x', { anchor: 'end' });
+    graph.text(3.0, 4.75, `(${SPLIT_POINT.join(', ')})`, { anchor: 'start' });
+    graph.text(-0.25, 1.1, 'v_1', { anchor: 'end' });
+    graph.text(2.9, 2.2, `${b} v_2`, { anchor: 'start' });
+    graph.text(2.15, 5.2, 'y = 2x', { anchor: 'end' });
+    graph.text(6, 3.8, 'y = x', { anchor: 'end' });
     return graph.svg({
       id: 'diagonalisation-split',
-      title: 'The point (3, 4) split into 1 lot of v_1 and 2 lots of v_2',
-      desc: 'Axes marked x and y with the same scale on both, with the dashed lines y = 2x and y = x. An arrow labelled 1 lot of v_1 goes from the origin to (1, 2). A second arrow, labelled 2 lots of v_2, goes on from there to the dot at (3, 4).',
+      title: 'The point (3, 4) split into v_1 and 2 v_2',
+      desc: 'Axes marked x and y, with the dashed lines y = 2x and y = x. An arrow labelled v_1 goes from the origin to (1, 2). A second arrow, labelled 2 v_2, goes on from there to the dot at (3, 4).',
     });
   },
   'diagonalisation-stretched': () => {
@@ -130,7 +135,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'diagonalisation-stretched',
       title: 'After the matrix: 3 lots of v_1 and 10 lots of v_2 reach (13, 16)',
-      desc: 'The same axes and dashed lines. An arrow labelled 3 lots of v_1 goes from the origin to (3, 6). A second arrow, labelled 10 lots of v_2, goes on from there to the dot at (13, 16). A small hollow dot shows the old point, (3, 4).',
+      desc: 'Axes marked x and y, with the dashed lines y = 2x and y = x. An arrow labelled 3 lots of v_1 goes from the origin to (3, 6). A second arrow, labelled 10 lots of v_2, goes on from there to the dot at (13, 16). A small hollow dot shows the old point, (3, 4).',
     });
   },
 };

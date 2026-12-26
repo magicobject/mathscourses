@@ -9,10 +9,10 @@ const PRIME = '′';
 /** The matrix of the worked examples of lessons 3 to 5. */
 export const LINES_MATRIX = Object.freeze([Object.freeze([2, 1]), Object.freeze([2, 3])]);
 export const imageBy = (matrix, [x, y]) => matrix.map(([p, q]) => p * x + q * y);
-/** The points of the first picture: two that slide along y = 2x, one that stays on y = -x, one that leaves y = x. */
-export const SLIDING = Object.freeze([Object.freeze([0.5, 1]), Object.freeze([1, 2])]);
+/** The points of the first picture: one that slides along y = 2x, one that stays on y = -x, one that leaves y = x. */
+export const SLIDING = Object.freeze([1, 2]);
 export const STILL = Object.freeze([1, -1]);
-export const LEAVING = Object.freeze([1, 1]);
+export const LEAVING = Object.freeze([-1, -1]);
 /** One point on each of the lines y = 2x + k, and one on y = -x + 3. */
 export const FAMILY = Object.freeze([Object.freeze({ k: 3, point: Object.freeze([0, 3]) }), Object.freeze({ k: 0, point: Object.freeze([0.5, 1]) }), Object.freeze({ k: -3, point: Object.freeze([1.5, 0]) })]);
 export const OFF_POINT = Object.freeze([2.5, 0.5]);
@@ -43,36 +43,38 @@ const pair = ([x, y]) => `(${x}, ${y})`;
 export const FIGURES = {
   // ---- lessons 3 and 4: an invariant line whose points slide, and a line of invariant points ----
   'invariant-points-lines-slide': () => {
-    const p = equalPlane([-5, 7], [-3, 9], 42);
-    p.line(-2, -4, 4.5, 9, { cls: 'curve' });
+    const p = equalPlane([-5.5, 7], [-6, 9.5], 40);
+    p.line(-1.5, -3, 4.75, 9.5, { cls: 'curve' });
     p.line(-4, 4, 3, -3, { cls: 'curve-b' });
-    p.line(0.15, 0.15, 7, 7, { cls: 'guide' });
-    SLIDING.forEach((start, index) => arrow(p, start, imageBy(LINES_MATRIX, start), { aside: index ? 14 : -14 }));
-    arrow(p, LEAVING, imageBy(LINES_MATRIX, LEAVING));
-    for (const start of SLIDING) {
-      for (const point of [start, imageBy(LINES_MATRIX, start)]) p.point(point[0], point[1]);
-    }
-    p.point(LEAVING[0], LEAVING[1], { label: pair(LEAVING), dx: 12, dy: 24 });
+    p.line(-3.8, -3.8, 0.9, 0.9, { cls: 'guide' });
+    const slid = imageBy(LINES_MATRIX, SLIDING);
+    arrow(p, SLIDING, slid, { aside: 13 });
     const gone = imageBy(LINES_MATRIX, LEAVING);
-    p.point(gone[0], gone[1], { label: pair(gone), dx: 10, dy: -22 });
-    p.point(STILL[0], STILL[1], { label: pair(STILL), dx: 14, dy: 2 });
-    p.text(2.4, -2.1, 'stays where it is', { anchor: 'start' });
-    p.text(-0.3, 7.4, 'slides along:', { anchor: 'end' });
-    SLIDING.forEach((start, index) => p.text(-0.3, 7.4, `${pair(start)} to ${pair(imageBy(LINES_MATRIX, start))}`, { anchor: 'end', dy: 42 * (index + 1) }));
-    p.text(3.9, 8.8, 'y = 2x', { anchor: 'end' });
+    arrow(p, LEAVING, gone);
+    p.point(SLIDING[0], SLIDING[1], { label: pair(SLIDING), dx: 14, dy: 10 });
+    p.point(slid[0], slid[1], { label: pair(slid), dx: 22, dy: 10 });
+    p.point(LEAVING[0], LEAVING[1], { label: pair(LEAVING), anchor: 'end', dx: -32, dy: 8 });
+    p.point(gone[0], gone[1], { label: pair(gone), anchor: 'end', dx: -14, dy: 8 });
+    p.point(STILL[0], STILL[1], { label: pair(STILL), dx: 18, dy: 0 });
+    p.text(2.9, -2.2, 'stays where it is', { anchor: 'start' });
+    p.text(3.9, 6.4, 'slides', { anchor: 'start' });
+    p.text(3.9, 5.45, 'along', { anchor: 'start' });
+    p.text(4.9, 9, 'y = 2x', { anchor: 'start' });
     p.text(-2.6, 3.3, 'y = -x', { anchor: 'start' });
-    p.text(7, 4.3, 'y = x', { anchor: 'end' });
+    p.text(-3.6, -2.6, 'y = x', { anchor: 'end' });
     return p.svg({
       id: 'invariant-points-lines-slide',
       title: 'Points moved by the matrix with rows 2, 1 and 2, 3: along the line y = 2x, not at all on y = -x, and off the line y = x',
-      desc: 'Axes marked x and y with the same scale on both. On the solid line y = 2x, an arrow along the line goes from (0.5, 1) to (2, 4) and another from (1, 2) to (4, 8): each point slides along the line. On the dashed line y = -x the point (1, -1) is marked: stays where it is. On the faint line y = x an arrow goes from the point (1, 1) to (3, 5), which is off that line.',
+      desc: 'Axes marked x and y with the same scale on both. On the solid line y = 2x an arrow goes from (1, 2) to (4, 8), labelled: slides along. On the dashed line y = -x the point (1, -1) is marked: stays where it is. In the lower left an arrow goes from the point (-1, -1) on the faint line y = x to (-3, -5), which is off that line.',
     });
   },
 
   // ---- lesson 5: a family of parallel invariant lines, and a line that is not invariant ----
   'invariant-points-lines-family': () => {
-    const p = equalPlane([-5, 8], [-4, 11.5], 38);
-    for (const { k } of FAMILY) p.line((-4 - k) / 2, -4, (10 - k) / 2, 10, { cls: 'curve' });
+    const p = equalPlane([-5, 8], [-4, 12], 38);
+    // each line ends at its own height, so that each name sits by its own line's end
+    const tops = new Map([[3, 11], [0, 8.6], [-3, 4.6]]);
+    for (const { k } of FAMILY) p.line((-4 - k) / 2, -4, (tops.get(k) - k) / 2, tops.get(k), { cls: 'curve' });
     p.line(-5, 8, 7, -4, { cls: 'curve-b' });
     for (const { point } of FAMILY) {
       const image = imageBy(LINES_MATRIX, point);
@@ -84,9 +86,9 @@ export const FIGURES = {
     arrow(p, OFF_POINT, off);
     p.point(OFF_POINT[0], OFF_POINT[1]);
     p.point(off[0], off[1]);
-    p.text(-0.3, 8, 'y = 2x + 3', { anchor: 'end' });
-    p.text(5, 10.6, 'y = 2x');
-    p.text(3.9, 1.5, 'y = 2x - 3', { anchor: 'start' });
+    p.text(4.35, 10.8, 'y = 2x + 3', { anchor: 'start' });
+    p.text(4.65, 8.4, 'y = 2x', { anchor: 'start' });
+    p.text(0.3, -3.6, 'y = 2x - 3', { anchor: 'start' });
     p.text(-4.9, 9.4, 'y = -x + 3', { anchor: 'start' });
     p.text(5.9, 6, 'off the', { anchor: 'start' });
     p.text(5.9, 6, 'line', { anchor: 'start', dy: 40 });
@@ -99,9 +101,10 @@ export const FIGURES = {
 
   // ---- lesson 6: reflection, enlargement and quarter turn ----
   'invariant-points-lines-mirror': () => {
-    const p = equalPlane([-4.2, 5], [-3, 3.5], 50);
+    const p = equalPlane([-4.2, 5], [-4.4, 3.5], 50);
     p.line(-3, -3, 3.5, 3.5, { cls: 'curve' });
-    for (const k of [2, -2]) p.line(-3.5, 3.5 + k, 5, -5 + k, { cls: 'curve-b' });
+    p.line(-1.5, 3.5, 4.3, -2.3, { cls: 'curve-b' });
+    p.line(-3.5, 1.5, 2.2, -4.2, { cls: 'curve-b' });
     for (const point of REFLECTION.points) {
       const image = imageBy(REFLECTION.matrix, point);
       arrow(p, point, image, { aside: 13 });
@@ -112,7 +115,7 @@ export const FIGURES = {
     p.text(3.7, 1.2, 'every point');
     p.text(3.7, 1.2, 'on it stays', { dy: 40 });
     p.text(-1.7, 2.7, 'y = -x + 2', { anchor: 'end' });
-    p.text(1.25, -2.8, 'y = -x - 2', { anchor: 'start' });
+    p.text(2.4, -4.2, 'y = -x - 2', { anchor: 'start' });
     return p.svg({
       id: 'invariant-points-lines-mirror',
       title: 'Reflection in the line y = x: the mirror stays, and each line at right angles to it is sent to itself',

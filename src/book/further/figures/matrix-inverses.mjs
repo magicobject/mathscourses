@@ -24,9 +24,9 @@ export const FIGURES = {
     desc: 'Axes marked x and y with the same scale on both. A solid line through the origin and the point (6, 3) is labelled: every image is on this line. Dashed arrows go from the points (3, 0) and (0, 1) to the same point (6, 3). A third arrow goes back from (6, 3), forks, and points towards both (3, 0) and (0, 1), with a question mark at the fork.',
   }),
   'matrix-inverses-minor': () => {
-    const s = sheet(WIDTH, 3 * CELL + 24);
+    const s = sheet(WIDTH, 3 * CELL + 44);
     const corners = [[1, 1], [1, 3], [3, 1], [3, 3]];
-    s.grid({ x: LEFT, y: 12, cell: CELL, entries: WORKED, name: 'minor', tinted: corners, struckRows: [2], struckCols: [2] });
+    s.grid({ x: LEFT, y: 22, cell: CELL, entries: WORKED, name: 'minor', tinted: corners, struckRows: [2], struckCols: [2] });
     return s.svg({
       id: 'matrix-inverses-minor',
       title: 'Crossing out row 2 and column 2 of the matrix leaves the four corners',

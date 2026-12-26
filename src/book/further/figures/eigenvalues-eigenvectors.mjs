@@ -57,13 +57,13 @@ export const FIGURES = {
     });
   },
   'eigenvalues-eigenvectors-mirror': () => {
-    const graph = equalPlane([-4, 4.5], [-2, 2], 59);
+    const graph = equalPlane([-4, 4.7], [-2, 2.5], 58);
     graph.line(-2, -2, 2, 2, { cls: 'curve-b' });
     const [kept, turned] = [[1, 1], [1, -1]];
     arrow(graph, turned, apply(MIRROR_MATRIX, turned));
-    graph.point(kept[0], kept[1], {});
-    graph.text(1.8, 1.15, 'stays:', { anchor: 'start' });
-    graph.text(1.8, 0.5, 'eigenvalue 1', { anchor: 'start' });
+    graph.point(kept[0], kept[1], { label: '(1, 1)', dx: 24, dy: 24 });
+    graph.text(2.4, 2, 'stays:', { anchor: 'start' });
+    graph.text(2.4, 1.35, 'eigenvalue 1', { anchor: 'start' });
     graph.point(turned[0], turned[1], { label: '(1, -1)', dx: 14, dy: 6 });
     const [x, y] = apply(MIRROR_MATRIX, turned);
     graph.point(x, y, { label: 'eigenvalue -1', anchor: 'end', dx: -6, dy: -20 });
@@ -71,7 +71,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'eigenvalues-eigenvectors-mirror',
       title: 'The reflection in the line y = x: one vector stays, and another is turned round',
-      desc: 'Axes marked x and y with the same scale on both. A dashed line y = x is labelled mirror. The dot at (1, 1) is on the mirror and labelled: stays, eigenvalue 1. An arrow goes from the dot at (1, -1) through the origin to the dot at (-1, 1), which is labelled: eigenvalue -1.',
+      desc: 'Axes marked x and y with the same scale on both. A dashed line y = x is labelled mirror. The dot at (1, 1) is on the mirror, labelled (1, 1) and: stays, eigenvalue 1. An arrow goes from the dot at (1, -1) through the origin to the dot at (-1, 1), which is labelled: eigenvalue -1.',
     });
   },
   'eigenvalues-eigenvectors-zero': () => {

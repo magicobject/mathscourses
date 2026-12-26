@@ -927,9 +927,11 @@ const movesIn = (svg) => [...svg.matchAll(/<g data-from="([^"]+)" data-to="([^"]
 test('every arrow of the line pictures goes from a point to its image, on or off its line as the picture says', () => {
   assert.deepEqual(LINES_MATRIX.map((row) => [...row]), [[2, 1], [2, 3]]);
   const slide = movesIn(FIGURES['invariant-points-lines-slide']());
-  assert.equal(slide.length, 3);
+  assert.equal(slide.length, 2);
   for (const [from, to] of slide) assert.deepEqual(to, imageBy(LINES_MATRIX, from));
-  for (const point of SLIDING) { assert.equal(point[1], 2 * point[0]); assert.equal(imageBy(LINES_MATRIX, point)[1], 2 * imageBy(LINES_MATRIX, point)[0]); }
+  assert.equal(SLIDING[1], 2 * SLIDING[0]);
+  assert.equal(imageBy(LINES_MATRIX, SLIDING)[1], 2 * imageBy(LINES_MATRIX, SLIDING)[0]);
+  assert.equal(LEAVING[1], LEAVING[0]);
   assert.deepEqual(imageBy(LINES_MATRIX, STILL), [...STILL]);
   assert.notEqual(imageBy(LINES_MATRIX, LEAVING)[1], imageBy(LINES_MATRIX, LEAVING)[0]);
 

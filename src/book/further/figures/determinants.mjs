@@ -87,11 +87,11 @@ const HALF = '\u00bd';
 
 export const FIGURES = {
   'determinants-cross-out': () => {
-    const [width, cell, step] = [500, 72, 268];
+    const [width, cell, step] = [500, 72, 300];
     const s = sheet(width, 3 * step);
     [0, 1, 2].forEach((column) => {
-      const top = column * step + 44;
-      s.text(width / 2, top - 14, EXPANSION_SIGNS[column], { cls: 'big' });
+      const top = column * step + 62;
+      s.text(width / 2, top - 30, EXPANSION_SIGNS[column], { cls: 'big' });
       const kept = [2, 3].flatMap((row) => [1, 2, 3].filter((col) => col !== column + 1).map((col) => [row, col]));
       s.grid({ x: width / 2 - 1.5 * cell, y: top, cell, entries: LETTERS, name: `piece-${column + 1}`, tinted: kept, ringed: [[1, column + 1]], struckRows: [1], struckCols: [column + 1] });
     });

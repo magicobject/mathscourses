@@ -16,7 +16,7 @@ export const SECOND_ORDER = Object.freeze([3, 4]);
 export const FIGURES = {
   'matrices-arithmetic-row-column': () => {
     const [width, cell, top] = [540, 56, 76];
-    const s = sheet(width, 280);
+    const s = sheet(width, 304);
     const answers = product(P, Q);
     const tintedRow = P[0].map((_, col) => [ROW, col + 1]);
     const tintedColumn = Q.map((_, row) => [row + 1, COLUMN]);

@@ -34,7 +34,7 @@ export const swinging = (t) => Math.exp(-t) * (4 * Math.cos(2 * t) + 3 * Math.si
 export const envelope = (t) => Math.hypot(4, 3) * Math.exp(-t);
 
 /** A small graph of x against t with no numbers: only its shape matters. */
-const shape = ({ to, ymin, ymax }) => plane({ xmin: 0, xmax: to, ymin, ymax, width: 500, height: 270, left: 40, right: 40, top: 44, bottom: 20, grid: false, ticks: false, xlabel: 't', ylabel: 'x' });
+const shape = ({ to, ymin, ymax, height = 270 }) => plane({ xmin: 0, xmax: to, ymin, ymax, width: 500, height, left: 40, right: 40, top: 44, bottom: 20, grid: false, ticks: false, xlabel: 't', ylabel: 'x' });
 
 export const FIGURES = {
   'coupled-systems-waves': () => {
@@ -122,7 +122,7 @@ export const FIGURES = {
     });
   },
   'coupled-systems-swing': () => {
-    const graph = shape({ to: 4, ymin: -4.2, ymax: 8 });
+    const graph = shape({ to: 4, ymin: -5.4, ymax: 8, height: 440 });
     graph.curve(envelope, { cls: 'guide' });
     graph.curve((t) => -envelope(t), { cls: 'guide' });
     graph.curve(swinging);
