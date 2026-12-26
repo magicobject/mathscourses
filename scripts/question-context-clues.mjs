@@ -11,7 +11,19 @@ export const COURSES_THAT_ARE_PHYSICS = ['a-level-mechanics', 'further-mechanics
  * Courses a person has been through question by question. What the clue words still pick out there was looked at and
  * turned down, so the gap report does not count it as a suggestion. Add a course when its tags are merged.
  */
-export const COURSES_ALREADY_REVIEWED = ['ks3'];
+export const COURSES_ALREADY_REVIEWED = [
+  'ks2',
+  'ks3',
+  'gcse',
+  'a-level',
+  'a-level-statistics',
+  'a-level-mechanics',
+  'further-pure',
+  'further-statistics',
+  'further-mechanics',
+  'beyond',
+  'university',
+];
 
 /** @type {Readonly<Record<string, RegExp>>} */
 export const CONTEXT_CLUES = {
