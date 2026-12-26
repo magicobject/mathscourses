@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn about factors, multiples and prime numbers",
   needs: ["y4-mental-mult"],
   words: ["multiple", "factor", "common-factor", "prime-number", "composite-number", "prime-factor", "product"],
-  flip: "Start with the prime factors and build the number: if a number is 2 x 3 x 5, multiply them back together to find it.",
+  flip: "Start with the prime factors and build the number: if a number is 2 × 3 × 5, multiply them back together to find it.",
 };
