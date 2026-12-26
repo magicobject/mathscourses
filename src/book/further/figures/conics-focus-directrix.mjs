@@ -5,8 +5,9 @@
 // working. Each picture has the SAME scale on both axes (a parabola must look like a parabola, and a right angle like a right angle).
 // No figure shows tick numbers: the points that matter are labelled with short letters, and the page's caption gives the numbers. Every
 // label sits clear of every curve, line and other label (test/further-conics-focus-directrix.spec.ts measures that in a real browser, at
-// 1280px and 320px). The first five are lesson pictures and may give the numbers; the sixth belongs to a question, so its title and
+// 1280px and 320px). All but the last are lesson pictures and may give the numbers; the last belongs to a question, so its title and
 // description say what the picture shows and never what kind of curve it is or what its eccentricity is.
+//   First, the set-up with no curve, and three curves with one focus and one directrix, worked out from PS = e PM.
 //   1. The parabola y^2 = 28x, with its focus S(7, 0), directrix x = -7 and the point P(7, 14) where PS and PM are both 14.
 //   2. The ellipse x^2/100 + y^2/64 = 1, with foci S(6, 0) and S'(-6, 0), both directrices x = +/- 50/3 and the point P(6, 32/5).
 //   3. The hyperbola x^2/36 - y^2/64 = 1, with focus S(10, 0), directrix x = 18/5 and the point P(10, 32/3).
@@ -28,6 +29,19 @@ function equalPlane({ xmin, xmax, ymin, ymax, step }) {
   const height = Math.round(TOP + BOTTOM + (ymax - ymin) * pixelsPerUnit);
   return plane({ xmin, xmax, ymin, ymax, xstep: step, ystep: step, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom: BOTTOM, ...bare });
 }
+
+/** The set-up alone: a point S, a line, a point P and the foot M of the perpendicular from P to the line. */
+export const SET_UP = { focus: [2, 0], directrixX: -2, point: [3.4, 3], foot: [-2, 3] };
+
+/** One focus S(2, 0) and one directrix x = -2, with a curve for each value of e. */
+export const ONE_FOCUS = { focus: [2, 0], directrixX: -2 };
+/** The point of the curve with eccentricity e in the direction `angle` from S: PS = r and PM = 4 + r cos(angle), so PS = e PM gives r. */
+export const oneFocusPoint = (e, angle) => {
+  const r = (e * (ONE_FOCUS.focus[0] - ONE_FOCUS.directrixX)) / (1 - e * Math.cos(angle));
+  return [ONE_FOCUS.focus[0] + r * Math.cos(angle), r * Math.sin(angle)];
+};
+/** Each curve with the smallest angle drawn: a curve that goes on for ever is cut off near y = 6.8. */
+export const ONE_FOCUS_CURVES = [{ e: 0.5, from: 0, cls: 'curve' }, { e: 1, from: 1.075, cls: 'curve-b' }, { e: 2, from: 1.66, cls: 'curve-c' }];
 
 /** The parabola y^2 = 28x as (7 t^2, 14 t). */
 export const lessonParabolaPoint = (t) => [7 * t * t, 14 * t];
@@ -55,6 +69,46 @@ export const questionCurvePoint = (t) => [15 * Math.cos(t), 12 * Math.sin(t)];
 export const QUESTION_CURVE = { focus: [9, 0], directrixX: 25, point: [0, 12], foot: [25, 12] };
 
 export const FIGURES = {
+  // ---- lesson 1: the rule before any curve ----
+  'conics-focus-directrix-set-up': () => {
+    const { focus: [focusX, focusY], directrixX, point: [pointX, pointY] } = SET_UP;
+    const unit = 74;
+    const [xmin, xmax, ymin, ymax] = [-4, 5, -1.2, 4.2];
+    const graph = plane({ xmin, xmax, ymin, ymax, width: Math.round(112 + (xmax - xmin) * unit), height: Math.round(96 + (ymax - ymin) * unit), left: LEFT, right: RIGHT, top: TOP, bottom: BOTTOM, axes: false, grid: false, ...bare });
+    graph.vline(directrixX, { cls: 'line' });
+    graph.line(directrixX, pointY, pointX, pointY, { cls: 'guide' });
+    graph.line(focusX, focusY, pointX, pointY, { cls: 'curve' });
+    const corner = 0.3;
+    graph.line(directrixX + corner, pointY, directrixX + corner, pointY - corner, { cls: 'line' });
+    graph.line(directrixX, pointY - corner, directrixX + corner, pointY - corner, { cls: 'line' });
+    graph.point(focusX, focusY, { label: 'S', dx: 18, dy: 28 });
+    graph.point(pointX, pointY, { label: 'P', dx: 18, dy: -10 });
+    graph.point(directrixX, pointY, { label: 'M', dx: -18, dy: -10, anchor: 'end' });
+    graph.text((directrixX + pointX) / 2, pointY, 'PM', { dy: -16 });
+    graph.text((focusX + pointX) / 2, (focusY + pointY) / 2, 'PS', { anchor: 'start', dx: 20, dy: 14 });
+    graph.text(directrixX, -0.9, 'directrix', { anchor: 'end', dx: -14 });
+    return graph.svg({
+      id: 'conics-focus-directrix-set-up',
+      title: 'A fixed point S, a fixed line called the directrix, and a point P with its distances to both',
+      desc: 'There are no axes and no curve. An upright line on the left is labelled directrix. A dot S is to the right of it. A dot P is higher up, further to the right. A solid segment from S to P is labelled PS. A dashed segment goes straight across from P to the dot M on the directrix and is labelled PM. It meets the directrix at a right angle, which is marked.',
+    });
+  },
+  // ---- lesson 1: one focus, one directrix, three values of e ----
+  'conics-focus-directrix-three-curves': () => {
+    const graph = equalPlane({ xmin: -5, xmax: 9, ymin: -7, ymax: 7, step: 2 });
+    for (const { e, from, cls } of ONE_FOCUS_CURVES) graph.parametric((angle) => oneFocusPoint(e, angle)[0], (angle) => oneFocusPoint(e, angle)[1], from, 2 * Math.PI - from, { cls });
+    graph.vline(ONE_FOCUS.directrixX, { cls: 'line' });
+    graph.point(2, 0, { label: 'S', dx: 12, dy: 34 });
+    graph.text(-2, -6.4, 'directrix', { anchor: 'end', dx: -14 });
+    graph.text(1.45, 5.9, 'e = 2', { anchor: 'start' });
+    graph.text(4.6, 5, 'e = 1', { anchor: 'start' });
+    graph.text(5.6, 2.2, 'e = 1/2', { anchor: 'start' });
+    return graph.svg({
+      id: 'conics-focus-directrix-three-curves',
+      title: 'Three curves with the same focus S and the same directrix: an ellipse, a parabola and part of a hyperbola',
+      desc: 'A graph with x from minus 5 to 9 and y from minus 7 to 7, drawn to the same scale on both axes. The focus S is the dot at 2, 0 and the directrix is the vertical line at x equals minus 2. Three curves go round S, all to the right of the directrix. The solid curve, labelled e = 1/2, is a closed oval, an ellipse, and crosses the x-axis at 0.67 and 6. The dashed curve, labelled e = 1, is a parabola. It crosses the x-axis at 0, halfway between the directrix and S, and opens to the right. The dotted curve, labelled e = 2, is one branch of a hyperbola. It crosses the x-axis at minus 0.67, nearest to the directrix, and opens more widely than the parabola.',
+    });
+  },
   // ---- lesson 1: the parabola y^2 = 28x ----
   'conics-focus-directrix-parabola': () => {
     const graph = equalPlane({ xmin: -14, xmax: 20, ymin: -17, ymax: 17, step: 4 });
