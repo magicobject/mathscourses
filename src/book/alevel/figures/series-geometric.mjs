@@ -297,7 +297,7 @@ export const FIGURES = {
     p.note(575, ground - 20, '...', { anchor: 'middle' });
     p.note(100, ground + 40, 'once', { anchor: 'middle', cls: 'alt' });
     p.note(345, ground + 62, 'each of these heights', { anchor: 'middle', cls: 'alt' });
-    p.note(345, ground + 96, 'is travelled twice', { anchor: 'middle', cls: 'alt' });
+    p.note(345, ground + 106, 'is travelled twice', { anchor: 'middle', cls: 'alt' });
     return p.svg({
       id: 'series-geometric-bounces',
       title: 'The falls and rises of a ball dropped from 5 m: one fall, then each later height travelled up and down',

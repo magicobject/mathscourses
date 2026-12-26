@@ -772,7 +772,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
 test('the page at its own address: the built page has its figures, its answer boxes and no stray markup', async ({ page }) => {
   await page.goto('/courses/a-level/differentiation-implicit-param.html');
   await expect(page.locator('h1')).toHaveText('Implicit and parametric differentiation');
-  expect(await page.locator('main svg.graph-svg').count()).toBe(9);
+  expect(await page.locator('main svg.graph-svg').count()).toBe(10);
   expect(await page.locator('.q').count()).toBe(54);
   const text = await page.locator('main').innerText();
   expect(text).not.toMatch(/\{m:|\{fig:|\{term:|\{prereqs\}|\{words\}|\{unlocks\}/);
