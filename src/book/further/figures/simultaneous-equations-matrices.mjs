@@ -23,11 +23,11 @@ export function meetingPoint(pair) {
 const MARGIN = { left: 56, right: 40, top: 44, bottom: 52 };
 const WIDTH = 540;
 
-/** A plane with the same scale on both axes. */
-function squarePlane([xmin, xmax], [ymin, ymax]) {
+/** A plane with the same scale on both axes. The numbers in `leaveOut` are not written under the x-axis, because a line runs through their place. */
+function squarePlane([xmin, xmax], [ymin, ymax], leaveOut) {
   const unit = (WIDTH - MARGIN.left - MARGIN.right) / (xmax - xmin);
   const height = Math.round((unit * (ymax - ymin) + MARGIN.top + MARGIN.bottom) * 100) / 100;
-  return { p: plane({ xmin, xmax, ymin, ymax, width: WIDTH, height, ...MARGIN }), unit };
+  return { p: plane({ xmin, xmax, ymin, ymax, width: WIDTH, height, ...MARGIN, xtickFormat: (x) => (leaveOut.includes(Math.round(x)) ? '' : String(x)) }), unit };
 }
 
 /** The line a x + b y = c across the whole picture (b is never 0 here), inside a group that carries its three numbers. */
@@ -48,14 +48,14 @@ const finish = (p, unit, pair, words) => p.svg({ ...words, cls: 'graph-svg equat
 export const FIGURES = {
   'simultaneous-equations-matrices-crossing': () => {
     const pair = PAIRS.crossing;
-    const { p, unit } = squarePlane([-1, 5], [-2, 3]);
+    const { p, unit } = squarePlane([-1, 5], [-2, 3], [4]);
     equationLine(p, pair[0], 'curve');
     equationLine(p, pair[1], 'curve-b');
     const [x, y] = meetingPoint(pair);
     p.point(x, y, { label: `(${x}, ${y})`, anchor: 'start', dx: 34, dy: 8 });
     p.text(0.2, 2.65, equationText(pair[0]), { anchor: 'start' });
     p.text(3.45, 1.8, equationText(pair[1]), { anchor: 'start' });
-    p.text(3.2, -1.3, 'one solution', { anchor: 'start' });
+    p.text(2.4, -1.6, 'one solution', { anchor: 'start' });
     return finish(p, unit, pair, {
       id: 'simultaneous-equations-matrices-crossing',
       title: 'Two lines that cross once',
@@ -64,11 +64,11 @@ export const FIGURES = {
   },
   'simultaneous-equations-matrices-parallel': () => {
     const pair = PAIRS.parallel;
-    const { p, unit } = squarePlane([-1, 6], [-1, 4]);
+    const { p, unit } = squarePlane([-1, 6], [-1.6, 4], [4, 6]);
     equationLine(p, pair[0], 'curve');
     equationLine(p, pair[1], 'curve-b');
     p.text(1.3, 3.2, equationText(pair[1]), { anchor: 'start' });
-    p.text(0.12, 0.15, equationText(pair[0]), { anchor: 'start' });
+    p.text(1.1, -1.35, equationText(pair[0]), { anchor: 'start' });
     p.text(5.9, 2.5, 'no solution', { anchor: 'end' });
     return finish(p, unit, pair, {
       id: 'simultaneous-equations-matrices-parallel',
@@ -78,7 +78,7 @@ export const FIGURES = {
   },
   'simultaneous-equations-matrices-same': () => {
     const pair = PAIRS.same;
-    const { p, unit } = squarePlane([-1, 6], [-1, 4]);
+    const { p, unit } = squarePlane([-1, 6], [-1, 4], [4]);
     equationLine(p, pair[0], 'curve');
     equationLine(p, pair[1], 'curve-b');
     p.text(0.3, 2.2, equationText(pair[0]), { anchor: 'start' });
