@@ -78,7 +78,7 @@ test.describe('the Polar coordinates page marks answers as it promises', () => {
   });
 
   test('the cardioid figure shows its marked points and a title that says what it is', async ({ page }) => {
-    const figure = page.locator('figure', { hasText: 'cardioid' }).first();
+    const figure = page.locator('figure:has(#polar-coordinates-cardioid-t)');
     await expect(figure.locator('svg path.curve')).toHaveCount(1);
     await expect(figure.locator('svg circle.pt')).toHaveCount(2);
     expect(await figure.locator('svg title').first().textContent()).toContain('cardioid');
@@ -210,4 +210,44 @@ test.describe('the page is accessible in the states a student sees', () => {
     expect(errors).toEqual([]);
     expect(outside).toEqual([]);
   });
+});
+
+test.describe('the lesson figures are legible', () => {
+  // no label may overlap another or be crossed by a line or curve; a tick number may touch its own axis and tick
+  for (const figureId of ['polar-coordinates-triangle', 'polar-coordinates-line', 'polar-coordinates-diameter', 'polar-coordinates-family']) {
+    for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
+      test(`${figureId}: no label touches a line, a curve or another label at ${viewport.width}px`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.goto(PAGE_PATH);
+        const figure = page.locator(`svg[aria-labelledby^="${figureId}-t "]`);
+        await expect(figure).toHaveCount(1);
+        await figure.scrollIntoViewIfNeeded();
+        await figure.screenshot({ path: test.info().outputPath(`${figureId}-${viewport.width}.png`) });
+        const problems = await figure.evaluate((svg) => {
+          const boxes = [...svg.querySelectorAll('text')].map((node) => {
+            const box = (node as SVGTextElement).getBBox();
+            return { words: node.textContent ?? '', left: box.x, right: box.x + box.width, top: box.y, bottom: box.y + box.height };
+          });
+          const found: string[] = [];
+          boxes.forEach((box, index) => boxes.slice(index + 1).forEach((other) => {
+            if (box.left < other.right && other.left < box.right && box.top < other.bottom && other.top < box.bottom) found.push(`"${box.words}" overlaps "${other.words}"`);
+          }));
+          for (const geometry of svg.querySelectorAll('path, line:not(.grid)')) {
+            const shape = geometry as SVGGeometryElement;
+            const length = shape.getTotalLength();
+            const ownAxis = shape.classList.contains('tick') || shape.classList.contains('axis');
+            for (let step = 0; step <= 600; step += 1) {
+              const point = shape.getPointAtLength((length * step) / 600);
+              for (const box of boxes) {
+                if (ownAxis && /^(\u2212?[0-9]+i?|\u2212?i|O)$/.test(box.words)) continue;
+                if (point.x >= box.left && point.x <= box.right && point.y >= box.top && point.y <= box.bottom) found.push(`"${box.words}" is crossed by a ${shape.getAttribute('class') ?? shape.tagName}`);
+              }
+            }
+          }
+          return [...new Set(found)];
+        });
+        expect(problems).toEqual([]);
+      });
+    }
+  }
 });

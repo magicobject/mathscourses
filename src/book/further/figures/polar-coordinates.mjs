@@ -50,22 +50,28 @@ export const BOXES = Object.freeze({
   readRose: { x: [-3.5, 3.5], y: [-3.5, 3.5], radii: [1, 2, 3, 4], rayLength: 4 },
   twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
   tangents: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5 },
+  triangle: { x: [-3.5, 5.2], y: [-1.1, 9], radii: [5, 8], rayLength: 11, width: 520, ticks: false },
+  line: { x: [-2.9, 3.4], y: [-0.8, 4.4], radii: [], rayLength: 6, width: 520, ticks: false, axes: false },
+  diameter: { x: [-0.7, 6.9], y: [-3.4, 4], radii: [], rayLength: 9, width: 520, ticks: false, axes: false },
 });
 
 /** The picture's height for a box: the same number of pixels per unit along both axes. */
-export const heightFor = ({ x, y }) => {
-  const unit = (WIDTH - MARGIN.left - MARGIN.right) / (x[1] - x[0]);
+export const heightFor = ({ x, y, width = WIDTH }) => {
+  const unit = (width - MARGIN.left - MARGIN.right) / (x[1] - x[0]);
   return Math.round((unit * (y[1] - y[0]) + MARGIN.top + MARGIN.bottom) * 100) / 100;
 };
 
 const fmt = (value) => (Math.round(value * 100) / 100).toString();
 
-/** A plane with the polar grid drawn: rings (dashed) and rays every 30 degrees. */
+/**
+ * A plane with the polar grid drawn: rings (dashed) and rays every 30 degrees. A box may also say its `width` (a narrower picture has larger
+ * words on a phone), `ticks: false` (no numbers along the axes) and `axes: false` (no x and y axes: the figure draws its own initial line).
+ */
 export function polarPlane(box) {
-  const { x, y, radii, rayLength } = box;
+  const { x, y, radii, rayLength, width = WIDTH, ticks = true, axes = true } = box;
   const graph = plane({
     xmin: x[0], xmax: x[1], ymin: y[0], ymax: y[1], xstep: 1, ystep: 1,
-    width: WIDTH, height: heightFor(box), ...MARGIN, grid: false,
+    width, height: heightFor(box), ...MARGIN, grid: false, ticks, axes,
   });
   for (let step = 0; step < 12; step += 1) {
     const angle = step * RAY_ANGLE_STEP;
@@ -100,6 +106,86 @@ export const finish = (graph, meta) => graph.svg({ cls: 'graph-svg polar', ...me
 
 // ---- the four-quarter picture: four small polar grids, each placed where its quarter lies in the plane ----
 
+// ---- lesson 1 and 2 pictures with a triangle in them ----
+
+/** The points of the worked example on the distance between two points: A = (5, pi/4) and B = (8, 7 pi/12). */
+export const TRIANGLE = Object.freeze({ a: Object.freeze({ r: 5, theta: Math.PI / 4 }), b: Object.freeze({ r: 8, theta: (7 * Math.PI) / 12 }) });
+/** The line r cos(theta - alpha) = h of the worked example, with the point P drawn on it `along` units from the foot of the perpendicular. */
+export const POLAR_LINE = Object.freeze({ h: 2, alpha: Math.PI / 3, along: 4 });
+/** The circle r = 2a cos(theta) of the worked example (2a = 6), with the point P drawn on it at angle `theta`. */
+export const POLAR_CIRCLE = Object.freeze({ diameter: 6, theta: (2 * Math.PI) / 9 });
+
+/** The point [x, y] at distance r from the pole, at angle theta. */
+const cartesian = (r, theta) => [r * Math.cos(theta), r * Math.sin(theta)];
+
+/** An arc about the pole of radius `radius`, from angle `from` to angle `to`: an angle mark. */
+const angleArc = (graph, radius, from, to) => graph.parametric((t) => radius * Math.cos(t), (t) => radius * Math.sin(t), from, to, { cls: 'line', samples: 60 });
+
+/** The small square that marks a right angle at `corner`, with its sides towards the points `first` and `second`. */
+function rightAngle(graph, corner, first, second, size) {
+  const step = (towards) => {
+    const length = Math.hypot(towards[0] - corner[0], towards[1] - corner[1]);
+    return [(size * (towards[0] - corner[0])) / length, (size * (towards[1] - corner[1])) / length];
+  };
+  const [u, v] = [step(first), step(second)];
+  const points = [[corner[0] + u[0], corner[1] + u[1]], [corner[0] + u[0] + v[0], corner[1] + u[1] + v[1]], [corner[0] + v[0], corner[1] + v[1]]];
+  graph.raw(`<path class="right-angle" style="fill:none;stroke:var(--ink);stroke-width:2.5" d="${points.map(([x, y], index) => `${index ? 'L' : 'M'}${fmt(graph.X(x))} ${fmt(graph.Y(y))}`).join(' ')}"/>`);
+}
+
+// ---- lesson 3: the family r = a + 2 cos(theta) ----
+
+/** The four members of the family r = a + b cos(theta) with b = 2, in the order a grows, with the case each one is. */
+export const FAMILY = Object.freeze([
+  { a: 1, b: 2, name: 'loop', column: 0, row: 0 },
+  { a: 2, b: 2, name: 'cardioid', column: 1, row: 0 },
+  { a: 3, b: 2, name: 'dimple', column: 0, row: 1 },
+  { a: 5, b: 2, name: 'no dent', column: 1, row: 1 },
+]);
+
+/** The layout in SVG units. One scale for all four curves; each column and row is as wide and tall as its larger curve needs. */
+const GRID = Object.freeze({ unit: 31, heading: 96, columns: [[-1.3, 5.8], [-3.2, 7.2]], halfHeights: [2.8, 5.6] });
+
+/** The angles drawn: all of them, or, when a < b, only those where r is not negative. */
+export const familyRange = ({ a, b }) => (a >= b ? [-Math.PI, Math.PI] : [-Math.acos(-a / b), Math.acos(-a / b)]);
+
+/** One panel: the initial line, the pole, the curve, and (where there is no pole on the curve) the upright line touching its far left. */
+function familyPanel({ a, b, name, column, row }) {
+  const { unit } = GRID;
+  const [xMin, xMax] = GRID.columns[column];
+  const left = column * (GRID.columns[0][1] - GRID.columns[0][0]) * unit;
+  const top = GRID.halfHeights.slice(0, row).reduce((sum, half) => sum + GRID.heading + 2 * half * unit, 0);
+  const pole = [left - xMin * unit, top + GRID.heading + GRID.halfHeights[row] * unit];
+  const pixel = ([x, y]) => [pole[0] + x * unit, pole[1] - y * unit];
+  const middle = left + ((xMax - xMin) * unit) / 2;
+  const radius = (theta) => a + b * Math.cos(theta);
+  const [from, to] = familyRange({ a, b });
+  const path = Array.from({ length: CURVE_SAMPLES + 1 }, (_, sample) => {
+    const theta = from + ((to - from) * sample) / CURVE_SAMPLES;
+    return `${sample ? 'L' : 'M'}${pixel(cartesian(radius(theta), theta)).map(fmt).join(' ')}`;
+  }).join(' ');
+  let out = `<g class="family-panel" data-a="${a}" data-b="${b}" data-pole="${pole.map(fmt)}" data-unit="${unit}">`;
+  out += textAt([middle, top + 34], `r = ${a} + ${b}cos ${THETA}`);
+  out += textAt([middle, top + 80], name, { cls: 'alt' });
+  out += `<line class="axis" x1="${fmt(pole[0])}" y1="${fmt(pole[1])}" x2="${fmt(pole[0] + (a + b + 0.15) * unit)}" y2="${fmt(pole[1])}"/>`;
+  out += `<path class="curve" d="${path}"/>`;
+  if (a > b) {
+    // the least x on the curve, found from the samples: the dented curve touches the upright line twice, the other only once
+    const thetas = Array.from({ length: CURVE_SAMPLES + 1 }, (_, sample) => (Math.PI * sample) / CURVE_SAMPLES);
+    const farLeft = Math.min(...thetas.map((theta) => radius(theta) * Math.cos(theta)));
+    const [x, y] = pixel([farLeft, 0]);
+    out += `<line class="guide touching" style="stroke:var(--ink)" x1="${fmt(x)}" y1="${fmt(y - 2.4 * unit)}" x2="${fmt(x)}" y2="${fmt(y + 2.4 * unit)}"/>`;
+  }
+  out += `<circle class="pt" cx="${fmt(pole[0])}" cy="${fmt(pole[1])}" r="5"/>`;
+  return `${out}</g>`;
+}
+
+function family({ id, title, desc }) {
+  const width = GRID.columns.reduce((sum, [from, to]) => sum + (to - from) * GRID.unit, 0);
+  const height = GRID.halfHeights.reduce((sum, half) => sum + GRID.heading + 2 * half * GRID.unit, 0);
+  return `<svg class="graph-svg polar-family" viewBox="0 0 ${fmt(width)} ${fmt(height)}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><desc id="${id}-d">${desc}</desc>${FAMILY.map(familyPanel).join('')}</svg>`;
+}
+
+const ALPHA = '\u03b1';
 const PHI = '\u03c6';
 const THETA = '\u03b8';
 const PI_SIGN = '\u03c0';
@@ -207,6 +293,90 @@ export const FIGURES = {
     id: 'polar-coordinates-quarters',
     title: 'Four small polar grids, one for each quarter, showing how the angle is made from the acute angle',
     desc: 'Four panels, each placed where its quarter lies in the plane: second quarter top left, first quarter top right, third quarter bottom left, fourth quarter bottom right. Each panel has x and y axes over dashed rings one unit apart and faint rays every 30 degrees, and a solid line from the origin to one point: (-1, root 3), (3, 3), (-3, -4) and (3, -3). A solid arc marked phi is the acute angle between that line and the x axis. A dashed arc marked theta, with an arrowhead, turns from the initial line (the positive x axis) to the line: anticlockwise above the axis and clockwise below it. The rule under each panel is: theta = pi minus phi in the second quarter, theta = phi in the first, theta = phi minus pi in the third and theta = minus phi in the fourth.',
+  }),
+
+  // ---- lesson 1: the triangle made by the pole and two points (after the worked example, which gives the numbers) ----
+  'polar-coordinates-triangle': () => {
+    const graph = polarPlane(BOXES.triangle);
+    const { a, b } = TRIANGLE;
+    const pointA = cartesian(a.r, a.theta);
+    const pointB = cartesian(b.r, b.theta);
+    graph.line(0, 0, ...pointA, { cls: 'curve' });
+    graph.line(0, 0, ...pointB, { cls: 'curve' });
+    graph.line(...pointA, ...pointB, { cls: 'curve-b' });
+    angleArc(graph, 1.3, a.theta, b.theta);
+    graph.text(0.85, 2.55, `${PI_SIGN}/3`);
+    graph.text(pointA[0] / 2 + 0.7, pointA[1] / 2 - 0.6, `${a.r}`);
+    graph.text(pointB[0] / 2 - 0.6, pointB[1] / 2 - 0.4, `${b.r}`);
+    graph.text((pointA[0] + pointB[0]) / 2 + 0.35, (pointA[1] + pointB[1]) / 2 + 0.45, 'd');
+    graph.point(...pointA, { label: 'A', dx: 16, dy: -14 });
+    graph.point(...pointB, { label: 'B', dx: -12, dy: -20, anchor: 'end' });
+    graph.text(-0.55, -0.85, 'O');
+    return finish(graph, {
+      id: 'polar-coordinates-triangle',
+      title: 'The triangle made by the pole O and the points A = (5, pi/4) and B = (8, 7pi/12)',
+      desc: 'A polar grid with rings at distances 5 and 8. The point A is on the ring of radius 5 at angle pi over 4 and the point B on the ring of radius 8 at angle 7 pi over 12. Solid lines of lengths 5 and 8 run from the origin O to A and to B, with an arc marking the angle pi over 3 between them. The third side, from A to B, is dashed and labelled d.',
+    });
+  },
+
+  // ---- lesson 2: the line r cos(theta - alpha) = h and its right-angled triangle ----
+  'polar-coordinates-line': () => {
+    const graph = polarPlane(BOXES.line);
+    const { h, alpha, along } = POLAR_LINE;
+    const foot = cartesian(h, alpha);
+    const direction = [-Math.sin(alpha), Math.cos(alpha)];
+    const point = [foot[0] + along * direction[0], foot[1] + along * direction[1]];
+    const thetaP = Math.atan2(point[1], point[0]);
+    graph.line(0, 0, 3.4, 0, { cls: 'axis' });
+    graph.line(foot[0] - 10 * direction[0], foot[1] - 10 * direction[1], foot[0] + 10 * direction[0], foot[1] + 10 * direction[1], { cls: 'curve' });
+    graph.line(0, 0, ...foot, { cls: 'line' });
+    graph.line(0, 0, ...point, { cls: 'curve-b' });
+    rightAngle(graph, foot, [0, 0], point, 0.26);
+    angleArc(graph, 0.55, 0, alpha);
+    angleArc(graph, 0.8, alpha, thetaP);
+    graph.text(...cartesian(1.3, alpha * 0.3), ALPHA, { dy: 8 });
+    graph.text(-0.06, 1.34, `${THETA} \u2212 ${ALPHA}`);
+    graph.text(foot[0] * 0.62 + 0.46, foot[1] * 0.62 - 0.14, `${h}`);
+    graph.text(point[0] / 2 - 0.4, point[1] / 2 - 0.3, 'r');
+    graph.point(...point, { label: 'P', dx: 6, dy: -18 });
+    graph.text(-0.35, -0.6, 'O');
+    return finish(graph, {
+      id: 'polar-coordinates-line',
+      title: 'The line r cos(theta - alpha) = 2 with alpha = pi/3, and the right-angled triangle from the pole to a point P on it',
+      desc: 'The initial line runs to the right from the pole O. A straight line, drawn solid and thick, slopes down to the right above the pole. The perpendicular from O to it has length 2 and makes the angle alpha with the initial line, and a small square marks the right angle where they meet. A point P on the line is joined to O by a dashed line of length r. The angle between the perpendicular and OP is marked theta minus alpha.',
+    });
+  },
+
+  // ---- lesson 2: the circle r = 2a cos(theta) and the angle in a semicircle ----
+  'polar-coordinates-diameter': () => {
+    const graph = polarPlane(BOXES.diameter);
+    const { diameter, theta } = POLAR_CIRCLE;
+    const end = [diameter, 0];
+    const point = cartesian(diameter * Math.cos(theta), theta);
+    graph.parametric((t) => (diameter / 2) * (1 + Math.cos(t)), (t) => (diameter / 2) * Math.sin(t), 0, 2 * Math.PI, { cls: 'curve' });
+    graph.line(0, 0, ...end, { cls: 'line' });
+    graph.line(0, 0, ...point, { cls: 'curve-b' });
+    graph.line(...point, ...end, { cls: 'line' });
+    rightAngle(graph, point, [0, 0], end, 0.35);
+    angleArc(graph, 1.1, 0, theta);
+    graph.text(...cartesian(1.75, theta * 0.42), THETA, { dy: 8 });
+    graph.text(diameter / 2, -0.7, `${diameter}`);
+    graph.text(point[0] / 2 - 0.35, point[1] / 2 + 0.25, 'r');
+    graph.point(...point, { label: 'P', dx: 6, dy: -16 });
+    graph.point(...end, { label: 'A', dx: 16, dy: -12 });
+    graph.text(-0.35, -0.55, 'O');
+    return finish(graph, {
+      id: 'polar-coordinates-diameter',
+      title: 'The circle r = 6 cos theta, with its diameter OA on the initial line and a point P on the circle',
+      desc: 'A circle through the pole O, with its centre on the initial line. Its diameter OA lies along the initial line and has length 6. A point P on the upper half of the circle is joined to O by a dashed line of length r and to A by a solid line, and a small square marks the right angle at P. The angle at O between OA and OP is marked theta.',
+    });
+  },
+
+  // ---- lesson 3: the family r = a + 2 cos(theta) as a grows ----
+  'polar-coordinates-family': () => family({
+    id: 'polar-coordinates-family',
+    title: 'Four curves r = a + 2 cos theta, for a = 1, 2, 3 and 5, drawn to the same scale',
+    desc: 'Four panels to the same scale, each with the initial line, a dot at the pole and one curve. First, r = 1 + 2 cos theta, a single loop that starts and ends at the pole, drawn only where r is not negative. Second, r = 2 + 2 cos theta, a cardioid with a cusp at the pole. Third, r = 3 + 2 cos theta, with a dimple: an upright dashed line touches its far left at two places and the curve dents in between them. Fourth, r = 5 + 2 cos theta, with no dent: the upright line touches its far left at one place only.',
   }),
 
   // ---- lesson 3: the cardioid r = 1 + cos(theta) ----

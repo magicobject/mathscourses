@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, CURVES, BOXES, SLICE } from '../src/book/further/figures/polar-area.mjs';
+import { FIGURES, CURVES, BOXES, SLICE, CHORD } from '../src/book/further/figures/polar-area.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -796,10 +796,10 @@ test('the page is ASCII, keeps maths out of attributes, and loads nothing from e
 });
 
 // ---- the figures are drawn from their equations ----
-const UNIT_OF = (box) => (720 - 64 - 48) / (box.x[1] - box.x[0]);
+const UNIT_OF = (box) => ((box.width ?? 720) - 64 - 48) / (box.x[1] - box.x[0]);
 const toGraph = (box, [px, py]) => { const unit = UNIT_OF(box); return [box.x[0] + (px - 64) / unit, box.y[1] - (py - 44) / unit]; };
 const pathPoints = (path) => [...path.matchAll(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g)].map((found) => [Number(found[1]), Number(found[2])]);
-const shadedArea = (svg, box) => [...svg.matchAll(/<polygon class="shade" points="([^"]+)"/g)].reduce((total, found) => {
+const shadedArea = (svg, box) => [...svg.matchAll(/<polygon (?:class="shade"|class="shade-hatch" fill="url\(#[^)]*\)") points="([^"]+)"/g)].reduce((total, found) => {
   const points = found[1].split(' ').map((pair) => toGraph(box, pair.split(',').map(Number)));
   let twice = 0;
   for (let index = 0; index < points.length; index += 1) { const [x1, y1] = points[index]; const [x2, y2] = points[(index + 1) % points.length]; twice += x1 * y2 - x2 * y1; }
@@ -813,7 +813,9 @@ test('each figure is placed on the page once, and the shaded region of each has 
     'polar-area-cardioid': [BOXES.cardioid, (3 * Math.PI) / 2],
     'polar-area-petal': [BOXES.petal, Math.PI / 3],
     'polar-area-ring': [BOXES.ring, 8 + Math.PI],
-    'polar-area-common': [BOXES.twoCurves, (5 * Math.PI) / 4],
+    'polar-area-common': [BOXES.common, (5 * Math.PI) / 4],
+    // the integral of theta squared over 2 from pi/3 to 2pi/3, less the triangle OPQ
+    'polar-area-chord': [BOXES.chord, (7 * Math.PI ** 3) / 162 - (sqrt3 * Math.PI ** 2) / 18],
     'polar-area-lune': [BOXES.twoCurves, Math.PI],
     'polar-area-inner-loop': [BOXES.loop, Math.PI - (3 * sqrt3) / 2],
     'polar-area-line-cut': [BOXES.lineCut, (2 * Math.PI) / 3 + sqrt3 / 4],
@@ -825,13 +827,13 @@ test('each figure is placed on the page once, and the shaded region of each has 
   let sliceArea = 0;
   for (let step = 0; step < steps; step += 1) sliceArea += 0.5 * ((2 + 2 * Math.cos(SLICE.from + (step + 0.5) * width)) ** 2 - 2 ** 2) * width;
   expected['polar-area-slice'] = [BOXES.slice, sliceArea];
-  assert.equal(Object.keys(FIGURES).length, 10);
+  assert.equal(Object.keys(FIGURES).length, 11);
   for (const [id, [box, area]] of Object.entries(expected)) assert.ok(close(shadedArea(FIGURES[id](), box), area, 3e-3), `${id}: shaded ${shadedArea(FIGURES[id](), box)} against ${area}`);
   assert.equal(shadedArea(FIGURES['polar-area-read-rose'](), BOXES.readRose), 0, 'the question picture shades nothing');
 });
 
 test('every drawn curve point satisfies its own equation, allowing for a negative r', () => {
-  const drawn = [['polar-area-cardioid', 'cardioid', CURVES.cardioid], ['polar-area-petal', 'petal', CURVES.rose], ['polar-area-inner-loop', 'loop', CURVES.loop], ['polar-area-read-rose', 'readRose', CURVES.readRose], ['polar-area-sweep', 'sweep', CURVES.spiral], ['polar-area-line-cut', 'lineCut', CURVES.cutCircle]];
+  const drawn = [['polar-area-cardioid', 'cardioid', CURVES.cardioid], ['polar-area-petal', 'petal', CURVES.rose], ['polar-area-inner-loop', 'loop', CURVES.loop], ['polar-area-read-rose', 'readRose', CURVES.readRose], ['polar-area-sweep', 'sweep', CURVES.spiral], ['polar-area-line-cut', 'lineCut', CURVES.cutCircle], ['polar-area-chord', 'chord', CHORD.spiral]];
   for (const [id, boxName, curve] of drawn) {
     let checked = 0;
     for (const found of FIGURES[id]().matchAll(/<path class="curve" d="([^"]+)"/g)) {
@@ -852,7 +854,7 @@ test('every drawn curve point satisfies its own equation, allowing for a negativ
 test('every figure carries a title and a description, and the two that sit beside questions do not give the answer', () => {
   for (const id of Object.keys(FIGURES)) {
     const svg = FIGURES[id]();
-    assert.match(svg, /viewBox="0 0 720 [\d.]+"/);
+    assert.match(svg, ['polar-area-common', 'polar-area-chord'].includes(id) ? /viewBox="0 0 520 [\d.]+"/ : /viewBox="0 0 720 [\d.]+"/);
     assert.match(svg, /<title[^>]*>[^<]{10,}<\/title>/);
     assert.match(svg, /<desc[^>]*>[^<]{80,}<\/desc>/);
   }
@@ -878,4 +880,12 @@ test('the thin sector picture measures r to the circle and R to the cardioid alo
   assert.ok(close(measures[0], 2, 1e-3), 'r is measured from the pole to the circle');
   assert.ok(close(measures[1], 2 + 2 * Math.cos(SLICE.to), 1e-3), 'R is measured from the pole to the cardioid');
   for (const name of ['r', 'R', '\u03b4\u03b8']) assert.ok(svg.includes(`>${name}</text>`), `${name} is labelled`);
+});
+
+test('the common-region figure shades its two kinds of boundary differently and names each in a key', () => {
+  const svg = FIGURES['polar-area-common']();
+  assert.equal((svg.match(/<polygon class="shade" /g) ?? []).length, 1, 'one plain piece, bounded by the cardioid');
+  assert.equal((svg.match(/<polygon class="shade-hatch" /g) ?? []).length, 2, 'two striped pieces, bounded by the circle');
+  assert.equal((svg.match(/<g class="shade-key">/g) ?? []).length, 2);
+  for (const words of ['bounded by the cardioid', 'bounded by the circle', '\u03b8 = \u03c0/3', '\u03b8 = \u2212\u03c0/3']) assert.ok(svg.includes(`>${words}</text>`), words);
 });

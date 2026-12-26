@@ -58,6 +58,9 @@ export const REGIONS = Object.freeze({
   lineCut: [{ outer: CURVES.cutCircle, inner: CURVES.cutLine, from: -THIRD, to: THIRD }],
 });
 
+/** The spiral r = theta of the worked example with the chord PQ: P at theta = pi/3 and Q at theta = 2 pi/3. */
+export const CHORD = Object.freeze({ spiral: (theta) => theta, from: THIRD, to: 2 * THIRD });
+
 /** The picture's box in graph units (x then y), the radii of the dashed rings and the length of the rays, per figure. */
 export const BOXES = Object.freeze({
   sweep: { x: [-2, 2], y: [-0.5, 1.5], radii: [0.5, 1, 1.5], rayLength: 2.2 },
@@ -65,6 +68,8 @@ export const BOXES = Object.freeze({
   petal: { x: [-2.5, 2.5], y: [-2.5, 2.5], radii: [1, 2], rayLength: 3 },
   ring: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5 },
   twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
+  common: { x: [-0.6, 3.4], y: [-2.3, 2.3], radii: [], rayLength: 5, width: 520, ticks: false },
+  chord: { x: [-1.3, 0.8], y: [-0.3, 2.25], radii: [], rayLength: 3, width: 520, ticks: false, axes: false },
   loop: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
   slice: { x: [-0.5, 3], y: [-0.5, 3], radii: [1, 2, 3], rayLength: 3 },
   lineCut: { x: [-0.5, 2.5], y: [-1.25, 1.25], radii: [1, 2], rayLength: 3 },
@@ -72,14 +77,27 @@ export const BOXES = Object.freeze({
 });
 
 /** Shades one region: for each piece, the points of the outer curve from `from` to `to`, then the points of the inner curve back again. */
-function shade(graph, pieces) {
+function shade(graph, pieces, attributes = 'class="shade"') {
   for (const { outer, inner, from, to } of pieces) {
     const pointAt = (radius, theta) => `${graph.X(radius(theta) * Math.cos(theta)).toFixed(2)},${graph.Y(radius(theta) * Math.sin(theta)).toFixed(2)}`;
     const angleAt = (sample) => from + ((to - from) * sample) / SHADE_SAMPLES;
     const there = Array.from({ length: SHADE_SAMPLES + 1 }, (_, sample) => pointAt(outer, angleAt(sample)));
     const back = Array.from({ length: SHADE_SAMPLES + 1 }, (_, sample) => pointAt(inner, angleAt(SHADE_SAMPLES - sample)));
-    graph.raw(`<polygon class="shade" points="${[...there, ...back].join(' ')}"/>`);
+    graph.raw(`<polygon ${attributes} points="${[...there, ...back].join(' ')}"/>`);
   }
+}
+
+/** A key under a finished picture: one row for each style of shading, a sample of it beside the words. */
+function withKey(picture, rows) {
+  const [, width, height] = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(picture);
+  const ROW = 48;
+  const key = rows.map(([attributes, words], index) => {
+    const middle = Number(height) + ROW * index + ROW / 2 - 16;
+    return `<g class="shade-key"><rect ${attributes} x="80" y="${middle - 15}" width="48" height="30"/><text class="svg-t" x="144" y="${middle + 10}" text-anchor="start">${words}</text></g>`;
+  }).join('');
+  return picture
+    .replace(/viewBox="0 0 [\d.]+ [\d.]+"/, `viewBox="0 0 ${width} ${Number(height) + ROW * rows.length - 16}"`)
+    .replace(/<\/svg>$/, `${key}</svg>`);
 }
 
 export const FIGURES = {
@@ -182,18 +200,24 @@ export const FIGURES = {
 
   // ---- lesson 4: the region inside both the cardioid r = 1 + cos(theta) and the circle r = 3 cos(theta) ----
   'polar-area-common': () => {
-    const graph = polarPlane(BOXES.twoCurves);
-    shade(graph, REGIONS.common);
+    const graph = polarPlane(BOXES.common);
+    const hatched = 'class="shade-hatch" fill="url(#hatch)"';
+    const [lowerCircle, cardioidPart, upperCircle] = REGIONS.common;
+    shade(graph, [cardioidPart]);
+    shade(graph, [lowerCircle, upperCircle], hatched);
     drawCurve(graph, CURVES.cardioid, RANGES.cardioid);
     drawCurve(graph, CURVES.circle, RANGES.circle, 'curve-b');
-    for (const angle of [-THIRD, THIRD]) graph.line(0, 0, 3.4 * Math.cos(angle), 3.4 * Math.sin(angle), { cls: 'guide' });
-    graph.point(1.5 * Math.cos(THIRD), 1.5 * Math.sin(THIRD), { label: '(3/2, \u03c0/3)', dx: 12, dy: -14 });
-    graph.point(1.5 * Math.cos(THIRD), -1.5 * Math.sin(THIRD), { dx: 12, dy: 28 });
-    return finish(graph, {
+    for (const angle of [-THIRD, THIRD]) graph.line(0, 0, 2.1 * Math.cos(angle), 2.1 * Math.sin(angle), { cls: 'line' });
+    graph.text(1.2, 1.95, '\u03b8 = \u03c0/3', { anchor: 'start' });
+    graph.text(1.2, -1.95, '\u03b8 = \u2212\u03c0/3', { anchor: 'start', dy: 12 });
+    graph.point(1.5 * Math.cos(THIRD), 1.5 * Math.sin(THIRD));
+    graph.point(1.5 * Math.cos(THIRD), -1.5 * Math.sin(THIRD));
+    const picture = finish(graph, {
       id: 'polar-area-common',
       title: 'The cardioid r equals 1 plus cos theta and the circle r equals 3 cos theta, with the region inside both shaded',
-      desc: 'A solid cardioid and a dashed circle through the origin on a polar grid. They cross at two points, one above and one below the x axis, at distance 3 over 2 from the origin and at the angles pi over 3 and minus pi over 3, marked by two faint half-lines. The region inside both curves is shaded. Between the two half-lines the cardioid is the nearer curve to the origin, and outside them, towards the y axis, the circle is nearer. The area of the shaded region is 5 pi over 4.',
+      desc: 'A solid cardioid and a dashed circle through the origin on a polar grid. They cross at two points, one above and one below the x axis, at distance 3 over 2 from the origin, and solid half-lines from the origin at the angles pi over 3 and minus pi over 3 run through them. The region inside both curves is shaded in two styles, explained by a key under the picture. Plain shading, between the two half-lines: bounded by the cardioid. Striped shading, outside the half-lines, towards the y axis: bounded by the circle. The area of the shaded region is 5 pi over 4.',
     });
+    return withKey(picture, [['class="shade" style="stroke:var(--ink);stroke-width:1.5"', 'bounded by the cardioid'], ['fill="url(#polar-area-common-hatch)" style="stroke:var(--ink);stroke-width:1.5"', 'bounded by the circle']]);
   },
 
   // ---- beside a question (lesson 4): inside the circle r = 3 cos(theta) and outside the cardioid r = 1 + cos(theta) ----
@@ -223,6 +247,32 @@ export const FIGURES = {
       id: 'polar-area-inner-loop',
       title: 'The curve r equals 1 plus 2 cos theta, a large loop with a small loop inside it, and the small loop shaded',
       desc: 'A curve on a polar grid with dashed rings at distances 1 to 3, symmetrical about the initial line. The large outer loop, drawn as a solid line, starts and ends at the origin and reaches the point at distance 3 on the positive x axis. A small loop inside it, drawn as a dashed line, also starts and ends at the origin and reaches the point 1 unit to the right of the origin, which is the point with r equal to minus 1 and theta equal to pi. The small inner loop is shaded. It is traced when theta goes from 2 pi over 3 to 4 pi over 3, where r is negative. The area of the shaded loop is pi minus 3 root 3 over 2.',
+    });
+  },
+
+  // ---- lesson 5: the region between the chord PQ and the spiral r = theta (inside the worked example) ----
+  'polar-area-chord': () => {
+    const graph = polarPlane(BOXES.chord);
+    const { spiral, from, to } = CHORD;
+    const at = (theta) => [spiral(theta) * Math.cos(theta), spiral(theta) * Math.sin(theta)];
+    const [p, q] = [at(from), at(to)];
+    const arc = Array.from({ length: SHADE_SAMPLES + 1 }, (_, sample) => at(from + ((to - from) * sample) / SHADE_SAMPLES));
+    graph.raw(`<polygon class="shade" points="${arc.map(([x, y]) => `${graph.X(x).toFixed(2)},${graph.Y(y).toFixed(2)}`).join(' ')}"/>`);
+    graph.line(-1.2, 0, 0.7, 0, { cls: 'axis' });
+    drawCurve(graph, spiral, [[from, to]]);
+    graph.line(0, 0, ...p, { cls: 'line' });
+    graph.line(0, 0, ...q, { cls: 'line' });
+    graph.line(...p, ...q, { cls: 'line' });
+    graph.parametric((t) => 0.3 * Math.cos(t), (t) => 0.3 * Math.sin(t), from, to, { cls: 'line', samples: 40 });
+    graph.text(0.13, 0.62, '\u03c0/3');
+    graph.text(-0.2, 1.88, 'r = \u03b8', { dy: -8 });
+    graph.point(...p, { label: 'P', dx: 16, dy: 6 });
+    graph.point(...q, { label: 'Q', dx: -16, dy: 0, anchor: 'end' });
+    graph.text(-0.1, -0.21, 'O');
+    return finish(graph, {
+      id: 'polar-area-chord',
+      title: 'The triangle OPQ and the region between the chord PQ and the spiral r = theta',
+      desc: 'The initial line runs through the pole O. The part of the spiral r = theta from theta = pi over 3 to theta = 2 pi over 3 is a solid curve from the point P, on the right, up and over to the point Q, on the left. Straight lines OP, OQ and the chord PQ make a triangle, with the angle pi over 3 marked at O. The thin region between the chord PQ and the spiral is shaded.',
     });
   },
 
