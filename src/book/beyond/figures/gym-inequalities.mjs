@@ -1,5 +1,5 @@
-// Figures for gym-inequalities: sign charts. The signs and the solution stretches are computed from the expression.
-import { frame, numline, poly, text } from '../../alevel/term-figures/draw.mjs';
+// Figures for gym-inequalities: sign charts and distance windows. The signs, stretches and ends are computed.
+import { arrow, frame, numline, poly, seg, text } from '../../alevel/term-figures/draw.mjs';
 
 const wrap = (svg, caption) => `<figure class="figure-lg">${svg}<figcaption>${caption}</figcaption></figure>`;
 
@@ -65,7 +65,30 @@ const repeated = () => wrap(signChart({
   max: 6,
 }), 'Diamonds show the test numbers −1, 1 and 5. The sign does not change at 3, the root of the squared bracket. Filled ends are included.');
 
+/** The points less than, or more than, `reach` away from `centre`, on a number line with an arrow of length `reach` each way. */
+function distancePanel({ y, centre, reach, inside, heading }) {
+  const [x0, x1, min, max] = [50, 470, -5, 7];
+  const X = (value) => x0 + ((value - min) / (max - min)) * (x1 - x0);
+  const ends = [centre - reach, centre + reach];
+  const ranges = inside ? [{ from: ends[0], to: ends[1] }] : [{ from: min, to: ends[0] }, { from: ends[1], to: max }];
+  let body = text(260, y - 76, heading, { cls: 'small' }) + numline({ y, min, max, x0, x1, ranges, marks: ends.map((at) => ({ at, open: true })) });
+  // the two rays carry on to the arrow heads
+  if (!inside) body += [[x0 - 14, x0], [x1, x1 + 14]].map(([from, to]) => `<line class="curve" x1="${from}" y1="${y}" x2="${to}" y2="${y}" style="stroke-width:10;stroke-linecap:butt"/>`).join('');
+  body += seg(X(centre), y - 44, X(centre), y + 10, 'line');
+  for (const end of ends) body += arrow(X(centre), y - 26, X(end), y - 26, { width: 3 }) + text((X(centre) + X(end)) / 2, y - 36, String(reach), { cls: 'small' });
+  return body;
+}
+
+function distances() {
+  const body = distancePanel({ y: 108, centre: 1, reach: 3, inside: true, heading: 'less than 3 away from 1' })
+    + distancePanel({ y: 278, centre: 1, reach: 3, inside: false, heading: 'more than 3 away from 1' });
+  return wrap(frame('fig-ineq-distance', 'Two number lines showing the points less than 3 away from 1 and more than 3 away from 1',
+    'On each line an upright marks the centre 1, with an arrow of length 3 to each side and hollow dots where the arrows end. On the first line the stretch between the dots is drawn thick. On the second the two stretches outside the dots are drawn thick.',
+    body, { height: 326 }), 'Less than 3 away is one stretch around 1. More than 3 away is the two stretches outside it. Hollow ends are left out.');
+}
+
 export const FIGURES = {
+  'gym-inequalities-distance': distances,
   'gym-inequalities-quadratic': quadratic,
   'gym-inequalities-three-brackets': threeBrackets,
   'gym-inequalities-repeated': repeated,

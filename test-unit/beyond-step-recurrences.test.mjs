@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { checkDrillToExamShape, isCapstonePart } from './support/beyond-toolkit-page.mjs';
 import * as exact from './support/beyond-toolkit-page.mjs';
 import { withoutPushIt } from './support/beyond-push-it.mjs';
+import { GROWING, SHRINKING, recurrenceRun } from '../src/book/beyond/figures/step-recurrences.mjs';
 
 // The optional "Push it!" section is checked in beyond-push-it.test.mjs; the house rules below still read the whole page.
 const WHOLE_PAGE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'step-recurrences.html'), 'utf8');
@@ -235,4 +236,15 @@ test('the long question: terms, the induction, the bound and the closed form are
   }
   // the constants: A + B = 1 from subtracting twice the first equation from the second, then A - B = 0
   assert.equal(3 - 2, 1);
+});
+
+test('the two number lines of section 2 plot the terms and distances of their rules', () => {
+  const growing = recurrenceRun(GROWING);
+  assert.equal(growing.fixedPoint, 1);
+  assert.deepEqual(growing.terms.map(BigInt), firstOrder(2, linear(3, -2), 3));
+  assert.deepEqual(growing.terms.map((term) => term - growing.fixedPoint), [1, 3, 9]);
+  const shrinking = recurrenceRun(SHRINKING);
+  assert.equal(shrinking.fixedPoint, 6);
+  assert.deepEqual(shrinking.terms, [14, 10, 8, 7]);
+  assert.deepEqual(shrinking.terms.map((term) => term - shrinking.fixedPoint), [8, 4, 2, 1]);
 });
