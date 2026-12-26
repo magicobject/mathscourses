@@ -87,7 +87,7 @@ export const FIGURES = {
     arrow(st, { name: 'a', from: origin, vec: a, text: 'a', cls: 'curve-b', t: 0.7 });
     arrow(st, { name: 'product', from: origin, vec: product, text: 'b\u00d7c', cls: 'curve-c', t: 0.8 });
     squareCorner(st, { name: 'product-floor', corner: origin, u: upright, v: r(0, 0, 1), size: 0.35 });
-    turn(st, { name: 'phi', centre: origin, u: upright, v: r(0, 1, 0), radius: 0.75, from: 0, to: Math.atan2(a[1], height), text: '\u03c6', textRadius: 1.42 });
+    turn(st, { name: 'phi', centre: origin, u: upright, v: r(0, 1, 0), radius: 0.4, from: 0, to: Math.atan2(a[1], height), text: '\u03c6', textRadius: 1.42 });
     // How far a rises along b x c: a square drop from the tip of a, and a measuring line beside the length it cuts off.
     const reached = upright.map((entry) => height * entry);
     guide(st, { name: 'drop', from: a, vec: reached.map((entry, axis) => entry - a[axis]) });
