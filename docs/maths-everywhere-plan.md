@@ -314,7 +314,7 @@ Found while checking this plan. Each is a small fix in `src/starters/content/`. 
 
 # Part two: questions, more interests and the wonder thread
 
-Status: plan only (owner's request, 25 Dec 2026; the owner asked for it to be recorded here). Nothing in part two is built yet. Part one put one hook above a topic page. Part two is about the questions themselves, the interests part one missed, and a pure-maths thread given equal weight.
+Status: stage F1 is built and stage F2 is started (section 18); the rest is a plan (owner's request, 25 Dec 2026; the owner asked for it to be recorded here). Part one put one hook above a topic page. Part two is about the questions themselves, the interests part one missed, and a pure-maths thread given equal weight.
 
 Success (owner, 25 Dec 2026): pupils are hooked into mathematics through their other interests and see how widely it applies, while the wonder of pure mathematics is kept and emphasised, with results such as "all of the natural numbers fit into the interval (0, 1)".
 
@@ -383,6 +383,15 @@ Then add the course to `COURSES_ALREADY_REVIEWED` in `scripts/question-context-c
 The other ten courses were tagged the same way (26 Dec 2026), each read once in full and checked by a second reader, so every course but KS1 is now in `COURSES_ALREADY_REVIEWED`. Across the eleven courses 3,078 questions are set in a context: GCSE 912, KS2 525, KS3 486, A-level Statistics 325, Further Mechanics 293, Further Statistics 256, A-level Mechanics 151, A-level Pure 72, Further Pure 32, Beyond A-level 16, University Maths 10. Money is the commonest context (632 questions), then cars, trains, ships and planes. The gaps stage F2 has to fill: no question anywhere about chess, philosophy, archaeology, religious studies or artificial intelligence; one each about horse riding, economics and law; 23 about football, 24 about video games and 23 about music, most of them in GCSE; and 62 about history, 59 of them in KS2. `node scripts/question-contexts.mjs report` prints the whole table.
 
 `node scripts/question-contexts.mjs report` prints the gaps: for each context and course, the questions tagged and, in brackets, the suggestions not yet looked at. The Mechanics books are physics throughout, so "physics" is not suggested there question by question. KS1 has no tags. Starters do not name a context yet (stage F2 needs them to).
+
+**F2 is started (26 Dec 2026): four trails are built.** A trail is a page in Big Ideas, `/big-ideas/trail-<id>.html`, that follows one interest through the courses, level by level (no trail reaches every course: it lists what is there). The one list is `src/pages/big-ideas/trails.mjs`, and `scripts/build-big-ideas-trails.mjs` fills each page at the end of the build from the questions tagged with the trail's context: for each level (ages 7 to 11, ages 11 to 14, GCSE, A level and beyond) the course pages that ask about it, with how many questions each has. A question tagged with a narrower context counts on a wider trail. "What do you like?" lists the trails, and the strand's own sitemap holds them.
+
+- **What is typed, and what is not.** No question is typed into a trail. A level may show one question to try; it must be the exact words of a tagged question on the page it names, or the build stops, so it cannot drift from the course. A trail prints no answer: the reader answers on the course page. What is written for a trail is its heading and opening lines (`trail-<id>.html`) and "the idea underneath", a short pure-maths claim with a link to a Big Ideas page where there is one. Someone other than the author checks that claim.
+- **Three levels or the build stops.** A trail needs tagged questions at three levels or more.
+- **Built so far:** cycling, football, video games, and medicine and health. Each already had questions at three levels or more.
+- **Still to do for F2:** chess, horse riding, philosophy and religion (section 16) have no questions, or one, so each needs new questions first (section 15, point 4): written into course topics where the context makes the maths necessary, each with its own accuracy check, then tagged. Starters do not name a context yet, so a trail does not list stories.
+
+To add a trail: add an entry to `trails.mjs` and a `trail-<id>.html` beside it with the same heading. Nothing else changes.
 
 ## 19. Rules and cautions
 

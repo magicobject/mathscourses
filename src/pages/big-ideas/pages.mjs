@@ -4,6 +4,8 @@
 // It lives in the strand's own folder so that adding a page touches only files that belong to Big Ideas, and the CI
 // gate (scripts/site-apps.mjs, application `bigideas`) tests only Big Ideas and the smoke set.
 
+import { TRAILS } from './trails.mjs';
+
 /** The strand's folder in the built site. */
 export const BIG_IDEAS_FOLDER = 'big-ideas';
 
@@ -67,6 +69,23 @@ export const BIG_IDEAS_LEGENDS = {
   titleContains: 'True or Legend',
   headingPattern: 'True or legend',
 };
+
+/** The id of a trail's page: /big-ideas/trail-<id>.html. */
+export const trailPageId = (trailId) => `trail-${trailId}`;
+
+/**
+ * The interest trails: one interest followed through every course. Not idea pages. Each is listed in trails.mjs, and
+ * scripts/build-big-ideas-trails.mjs fills the built page from the course questions tagged with its context.
+ */
+export const BIG_IDEAS_TRAILS = TRAILS.map((trail) => ({
+  id: trailPageId(trail.id),
+  extraCss: ['css/big-ideas.css'],
+  title: `${trail.interest}: The Maths Inside, Course by Course | Maths Courses`,
+  description: trail.description,
+  navLabel: trail.interest,
+  titleContains: trail.interest,
+  headingPattern: trail.heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+}));
 
 /**
  * The pages of the strand, each at /big-ideas/<id>.html. `flatName` is the address the page had before the strand got
