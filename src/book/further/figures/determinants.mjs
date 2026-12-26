@@ -82,7 +82,7 @@ export const FIGURES = {
 
   // ---- lesson 2: the unit square becomes a parallelogram whose area is the determinant (the worked figure gives the numbers) ----
   'determinants-area': () => {
-    const picture = transform([[3, 1], [1, 2]], { x: [-1, 5], y: [-1, 4], width: 480, basisLabels: [`i${PRIME}`, `j${PRIME}`], basisLabelAlong: 0.84 });
+    const picture = transform([[3, 1], [1, 2]], { x: [-1, 5], y: [-1, 4], width: 480, basisLabels: [`i${PRIME}`, `j${PRIME}`], basisLabelAlong: [0.74, 0.84] });
     return picture.svg({
       id: 'determinants-area',
       title: 'The unit square and its image under the matrix with rows 3, 1 and 1, 2',
