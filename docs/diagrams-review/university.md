@@ -77,7 +77,7 @@ High findings only so far, one pull request for each batch.
 
 ### U2. Foundations
 
-Nothing yet.
+- UNI-03: #668
 
 ### U3. Linear algebra
 
