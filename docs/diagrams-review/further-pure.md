@@ -159,3 +159,52 @@ Each batch keeps a page's findings together, and pages that share a figure modul
 | 10. Proof, series and the pure options | sums-of-series, induction, induction-further, groups, subgroups-isomorphism, modular-arithmetic, combinatorics, recurrence-relations | FP-19 to FP-21, FP-27, FP-28, FP-104 to FP-113 | Small layout pictures; the ring layout moved to a shared module (FP-104) | Sonnet |
 
 Suggested order: batches 6, 4 and 3 first (they hold the pages with no figure and the most High findings), then 1, 5 and 2, then the rest. Every batch needs the maths accuracy gate: someone other than the builder checks each new figure against the page's numbers.
+
+## Built
+
+One heading for each batch, so that batches merged at the same time do not touch the same lines. A finding that is not listed is not built.
+
+### Shared helpers
+
+The solid of revolution, its discs and the surface mesh: `src/book/further/solid-lib.mjs`.
+
+### Batch 1
+
+None yet.
+
+### Batch 2
+
+- FP-34 complex-roots: turning about a point other than the origin, in three pictures (PR [#621](https://github.com/magicobject/mathscourses/pull/621))
+- FP-102 further-loci-transformations: the semicircle, the major arc and the minor arc (PR [#621](https://github.com/magicobject/mathscourses/pull/621))
+
+### Batch 3
+
+None yet.
+
+### Batch 4
+
+None yet.
+
+### Batch 5
+
+None yet.
+
+### Batch 6
+
+None yet.
+
+### Batch 7
+
+None yet.
+
+### Batch 8
+
+None yet.
+
+### Batch 9
+
+None yet.
+
+### Batch 10
+
+None yet.

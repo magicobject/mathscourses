@@ -71,7 +71,7 @@ for (const mission of live) {
   });
   test(`${mission.id}: a picture that belongs to a question comes before its words`, () => {
     // Owner decision (21 Dec 2026): the picture sits at the top of the question.
-    assert.doesNotMatch(html, /<p class="qtext">[^\n]*<\/p>\s*(\{(?:objects|ten-frame|parts|coins|clock|gauge|strips|seesaw|shapes|solids|mirror|scene|arrow|chart):[^}]*\}|<div class="manip")/);
+    assert.doesNotMatch(html, /<p class="qtext">[^\n]*<\/p>\s*(\{(?:objects|ten-frame|parts|coins|clock|gauge|strips|seesaw|shapes|solids|mirror|scene|arrow|chart|line|number-square|tens-ones|bar|halves|pattern|turn|wire|net|minutes):[^}]*\}|<div class="manip")/);
   });
   test(`${mission.id}: a step with a picture or tool opens with it, above the words`, () => {
     // Owner decision (25 Dec 2026): words above a picture push it away from what they are about. The questions have their own

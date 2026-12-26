@@ -7,6 +7,12 @@ const words = (pattern, flags = 'i') => new RegExp(`\\b(?:${pattern})\\b`, flags
 /** The Mechanics books are physics from start to finish, so "physics" is not suggested question by question there. */
 export const COURSES_THAT_ARE_PHYSICS = ['a-level-mechanics', 'further-mechanics'];
 
+/**
+ * Courses a person has been through question by question. What the clue words still pick out there was looked at and
+ * turned down, so the gap report does not count it as a suggestion. Add a course when its tags are merged.
+ */
+export const COURSES_ALREADY_REVIEWED = ['ks3'];
+
 /** @type {Readonly<Record<string, RegExp>>} */
 export const CONTEXT_CLUES = {
   physics: words('speed of (?:light|sound)|forces?|accelerat\\w+|voltage|energy|density|pressure|newtons?|wavelength|frequency of|gravity|pendulum|spring|momentum|velocity'),

@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONTEXTS, isContextId } from '../src/site/contexts.mjs';
-import { CONTEXT_CLUES, COURSES_THAT_ARE_PHYSICS } from './question-context-clues.mjs';
+import { CONTEXT_CLUES, COURSES_ALREADY_REVIEWED, COURSES_THAT_ARE_PHYSICS } from './question-context-clues.mjs';
 
 export const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 
@@ -201,9 +201,12 @@ export function contextCounts(questions) {
   return { courses, totals, tagged, suggested };
 }
 
-/** The gaps as a Markdown table: one row for each context, one column for each course, "confirmed (suggested)". */
-export function gapReport(questions) {
-  const { courses, totals, tagged, suggested } = contextCounts(questions);
+/**
+ * The gaps as a Markdown table: one row for each context, one column for each course, "confirmed (suggested)".
+ * A course that has been reviewed has no suggestions: its untagged questions were looked at and left untagged.
+ */
+export function gapReport(questions, reviewedCourses = COURSES_ALREADY_REVIEWED) {
+  const { courses, totals, tagged, suggested } = contextCounts(questions.map((question) => (reviewedCourses.includes(question.course) ? { ...question, proposed: [] } : question)));
   const cell = (confirmed, maybe) => (maybe ? `${confirmed} (${maybe})` : `${confirmed}`);
   const lines = [
     `| Context | ${courses.join(' | ')} |`,
