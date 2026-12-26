@@ -89,7 +89,7 @@ High findings only so far, one pull request for each batch.
 
 ### U5. Calculus
 
-Nothing yet.
+- UNI-24: #671
 
 ### U6. Mechanics, chance and computing
 
