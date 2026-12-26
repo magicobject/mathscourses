@@ -88,12 +88,14 @@ function patternCell(p, x, y, size, kind, value, table) {
 function samePatternPicture() {
   const p = plane({ width: 540, height: 400, left: 0, right: 0, top: 0, bottom: 0, grid: false, axes: false, ticks: false });
   const size = 46;
-  // the renaming, one pair for each element
+  // the renaming, one pair for each element: the two boxes of a pair sit close, and the pairs well apart, so they do not read as one chain
+  const [renamedSize, between] = [42, 20];
   RENAMED.forEach((newName, k) => {
-    const x = 13 + k * 133;
-    patternCell(p, x, 12, size, k, k, 'old-name');
-    p.raw(`<line class="line" x1="${x + size + 4}" y1="35" x2="${x + size + 13}" y2="35"/><polygon class="arrowhead" points="${x + size + 25},35 ${x + size + 12},29 ${x + size + 12},41"/>`);
-    patternCell(p, x + size + 28, 12, size, k, newName, 'new-name');
+    const x = 6 + k * 141;
+    const from = x + renamedSize;
+    patternCell(p, x, 14, renamedSize, k, k, 'old-name');
+    p.raw(`<line class="line" x1="${from + 2}" y1="35" x2="${from + 8}" y2="35"/><polygon class="arrowhead" points="${from + 18},35 ${from + 7},29 ${from + 7},41"/>`);
+    patternCell(p, from + between, 14, renamedSize, k, newName, 'new-name');
   });
   SMALL_TABLES.forEach(({ sign, words, headings, combine }, table) => {
     const [left, top] = [table === 0 ? 10 : 300, 140];
