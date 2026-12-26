@@ -78,7 +78,7 @@ test('links stay on the site and lead to pages that exist', () => {
 });
 
 test('every source file of the section is plain ASCII', () => {
-  const folders = ['src/pages/university/', 'src/book/university/', 'src/book/university/topics/', 'src/book/university/glossary/', 'src/book/university/figures/', 'src/book/university/term-figures/'];
+  const folders = ['src/pages/university/', 'src/book/university/', 'src/book/university/topics/', 'src/book/university/glossary/', 'src/book/university/figures/', 'src/book/university/figure-parts/', 'src/book/university/term-figures/'];
   for (const folder of folders) {
     const url = new URL(`../${folder}`, import.meta.url);
     for (const file of readdirSync(url).filter((name) => /\.(html|mjs)$/.test(name))) assert.doesNotMatch(readFileSync(new URL(file, url), 'utf8'), /[^\x00-\x7f]/, folder + file);
