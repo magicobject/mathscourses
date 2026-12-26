@@ -98,10 +98,29 @@ function asymptotes() {
   }), 'Neither piece ever reaches the height of the dashed line y = 2.');
 }
 
+function linesThroughOrigin() {
+  const p = graph({ xmin: -4, xmax: 7.4, ymin: -6, ymax: 52, grid: false, ticks: false, height: 460 });
+  p.curve((x) => x * x + 9, { from: -2.4, to: 6.5 });
+  p.curve((x) => 7.5 * x, { from: -0.6, to: 6.8, cls: 'curve-b' });
+  p.curve((x) => 6 * x, { from: -0.8, to: 7.2, cls: 'line' });
+  p.curve((x) => 3 * x, { from: -1.6, to: 7.2, cls: 'guide' });
+  p.point(3, 18).point(1.5, 11.25).point(6, 45);
+  p.text(6, 45, 'crosses twice', { cls: 'small', anchor: 'end', dx: -18, dy: -6 });
+  p.text(3, 18, 'touches', { cls: 'small', anchor: 'start', dx: 14, dy: 14 });
+  p.text(7.2, 21.6, 'misses', { cls: 'small', anchor: 'end', dy: 64 });
+  p.text(-4, 22, 'y = x^2 + 9', { cls: 'alt', anchor: 'start', dx: -20 });
+  return wrap(p.svg({
+    id: 'fig-families-fan',
+    title: 'Three lines through the origin and the parabola y = x squared + 9',
+    desc: 'A solid parabola above the x-axis and three straight lines through the origin. The shallowest line misses the parabola, the steepest crosses it at two marked points, and the one between touches it at one marked point.',
+  }), 'As the line through the origin gets steeper it first misses, then touches, then crosses twice.');
+}
+
 export const FIGURES = {
   'step-curve-families-parabola': slideParabola,
   'step-curve-families-cubic': slideCubic,
   'step-curve-families-distances': twoDistances,
   'step-curve-families-flat': flatBottom,
   'step-curve-families-fraction': asymptotes,
+  'step-curve-families-fan': linesThroughOrigin,
 };

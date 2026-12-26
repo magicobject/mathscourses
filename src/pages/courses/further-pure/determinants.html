@@ -711,6 +711,7 @@
     <p>You work it out from three 2 by 2 determinants. Go along the <b>top row</b>. Take each number in turn and multiply it by the 2 by 2 determinant you get when you <b>cross out its row and its column</b>. Add the three results, with the signs <b>plus, minus, plus</b>:</p>
     <p>{m:dmat(a, b, c; d, e, f; g, h, i)=a*dmat(e, f; h, i)-b*dmat(d, f; g, i)+c*dmat(d, e; g, h)}.</p>
     <p>The minus sign in the middle is the one that is forgotten most. The three pieces are {m:a(e i-f h)}, {m:-b(d i-f g)} and {m:+c(d h-e g)}. A zero in the top row makes its piece vanish, so you save work.</p>
+    <figure class="figure-lg">{fig:determinants-cross-out}<figcaption>The three pieces of the expansion. For each ringed entry, cross out its row and its column: the four shaded entries make its 2 by 2 determinant. The signs are plus, minus, plus.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {term:determinant-expansion|expand along the top row} with the signs plus, minus, plus. The size of the answer is the volume scale factor, and its sign says whether the space is turned over. A row or a column of zeros gives a determinant of 0, and so does a row that is a multiple of another row.</p>
     </div>
@@ -1381,7 +1382,8 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why {m:a d-b c} is an area.</b> The unit square becomes the parallelogram with corners {m:(0, 0)}, {m:(a, c)}, {m:(a+b, c+d)} and {m:(b, d)}. When all four numbers are positive, draw the rectangle with corners {m:(0, 0)} and {m:(a+b, c+d)} round it. Its area is {m:(a+b)(c+d)}. Cut away two triangles of area {m:frac(1, 2)a c}, two triangles of area {m:frac(1, 2)b d}, and two rectangles of area {m:b c}, which are the pieces left over round the outside. What is left is {m:a c+a d+b c+b d-a c-b d-2b c=a d-b c}.</li>
+      <li><b>Why {m:a d-b c} is an area.</b> The unit square becomes the parallelogram with corners {m:(0, 0)}, {m:(a, c)}, {m:(a+b, c+d)} and {m:(b, d)}. When all four numbers are positive, draw the rectangle with corners {m:(0, 0)} and {m:(a+b, c+d)} round it. Its area is {m:(a+b)(c+d)}. Cut away two triangles of area {m:frac(1, 2)a c}, two triangles of area {m:frac(1, 2)b d}, and two rectangles of area {m:b c}, which are the pieces left over round the outside. What is left is {m:a c+a d+b c+b d-a c-b d-2b c=a d-b c}.
+    <figure class="figure-lg">{fig:determinants-dissection}<figcaption>The rectangle and its six outside pieces, drawn for {m:mat(3, 1; 1, 2)}: {m:a=3}, {m:b=1}, {m:c=1} and {m:d=2}. What is left in the middle is the parallelogram.</figcaption></figure></li>
       <li><b>Why a determinant of 0 means singular.</b> If {m:a d=b c}, the second column is a multiple of the first (or one is the zero column). Then {m:x} lots of one column and {m:y} lots of the other always lie along the same line through the origin, so the plane is squashed flat and different points land on the same place.</li>
       <li><b>Why {m:det(A B)=det A*det B}.</b> A B means &ldquo;B, then A&rdquo;. B multiplies every area by {m:abs(det B)}, and then A multiplies every area by {m:abs(det A)}, so the two scale factors multiply. The flips combine in the same way: two flips are no flip.</li>
       <li><b>Why {m:det(k A)=k^2 det A} for a 2 by 2 matrix.</b> Multiplying every entry by {m:k} multiplies both columns by {m:k}, so the parallelogram is enlarged by {m:k} in both directions, and its area by {m:k^2}. For a 3 by 3 matrix it is {m:k^3}.</li>

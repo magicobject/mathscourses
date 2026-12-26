@@ -15,11 +15,11 @@ const along = (point, direction, t) => point.map((entry, axis) => entry + t * di
 /** The point at angle `t` on the circle with this centre and radius, in the plane of the unit vectors u and v (at right angles): from u towards v. */
 export const circlePoint = ({ centre, u, v, radius }, t) => centre.map((entry, axis) => entry + radius * (Math.cos(t) * u[axis] + Math.sin(t) * v[axis]));
 
-/** A shaded flat face through its corners, given in order. It has no outline. */
-export function shadeFace(st, { name, corners }) {
+/** A shaded flat face through its corners, given in order. It has no outline. `cls` can ask for the second tint ('shade strip'). */
+export function shadeFace(st, { name, corners, cls = 'shade' }) {
   st.defs.push({
     pts: corners,
-    run: () => st.p.raw(`<polygon class="shade" data-face="${name}" data-corners="${corners.map(list).join(' ')}" points="${corners.map((corner) => st.px(corner).map(fmt).join(',')).join(' ')}"/>`),
+    run: () => st.p.raw(`<polygon class="${cls}" data-face="${name}" data-corners="${corners.map(list).join(' ')}" points="${corners.map((corner) => st.px(corner).map(fmt).join(',')).join(' ')}"/>`),
   });
 }
 
