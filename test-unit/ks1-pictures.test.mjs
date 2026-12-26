@@ -94,3 +94,28 @@ test('charts are drawn from their counts and describe what is drawn', () => {
   assert.throws(() => chartShapes('table', [['a', 11]]));
   assert.doesNotMatch(expandFigures('{chart:pictogram:cats=2,dogs=4}', 'm'), /\{/);
 });
+
+test('a hidden count in equal rows gives the row size and never the total or the number of rows', () => {
+  const html = expandFigures('{objects:counter:15:hide:groups:3}', 'm');
+  assert.match(html, /<title id="m-f1-title">Some counters<\/title>/);
+  assert.match(html, /<desc id="m-f1-desc">Some counters in equal rows\. Each row has 5\. Count them\.<\/desc>/);
+  assert.doesNotMatch(html.match(/<title.*<\/desc>/)[0].replace(/ id="[^"]*"/g, ''), /15|3/);
+});
+
+test('pairs are drawn as a loop round each column, with a ring round the one left over', () => {
+  const countOf = (html, pattern) => (html.match(pattern) ?? []).length;
+  for (let count = 2; count <= 10; count += 1) {
+    const html = expandFigures(`{objects:counter:${count}:pairs}`, 'm');
+    assert.equal(countOf(html, /ks1-obj-counter/g), count);
+    assert.equal(countOf(html, /class="ks1-pair-loop"/g), Math.floor(count / 2));
+    assert.equal(countOf(html, /class="ks1-left-over"/g), count % 2);
+  }
+  assert.match(expandFigures('{objects:star:7:pairs}', 'm'), />7 stars, in 3 pairs\. 1 star is left over\.</);
+  assert.match(expandFigures('{objects:apple:8:pairs}', 'm'), />8 apples, in 4 pairs\. No apple is left over\.</);
+});
+
+test('pairs refuse a count they cannot draw, and hide or groups', () => {
+  for (const token of ['{objects:star:1:pairs}', '{objects:star:11:pairs}', '{objects:star:6:hide:pairs}', '{objects:star:6:groups:2:pairs}']) {
+    assert.throws(() => expandFigures(token, 'm'), /objects: pairs/, token);
+  }
+});

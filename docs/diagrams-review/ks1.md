@@ -115,3 +115,17 @@ Every new token is registered in `expandFigures` in `src/book/ks1/figures.mjs`, 
 | 7. Shape, turning and time | Hidden faces of the cube, folding, turns, the clock sweep, sorted shapes. | KS1-05, KS1-11, KS1-23, KS1-24, KS1-27, KS1-40 | Opus |
 
 Where a finding offers a choice that needs new spoken lines (KS1-15, KS1-42), the choice is the owner's, and new lines need recordings.
+
+## Built
+
+Batches 1 and 2 (one PR, because batch 2 had a single High finding left): KS1-09, KS1-10, KS1-17, KS1-29, KS1-47, KS1-48. PR #614.
+
+Batch 3: not yet.
+
+Batch 4: not yet.
+
+Batch 5: not yet.
+
+Batch 6: not yet.
+
+Batch 7: not yet.
