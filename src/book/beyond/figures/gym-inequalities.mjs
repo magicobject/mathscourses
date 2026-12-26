@@ -15,6 +15,9 @@ function signChart({ id, title, desc, fn, critical, tests, holds, strict, min, m
   const ranges = regions.filter((region) => holds(fn(region.test))).map((region) => ({ from: region.from, to: region.to }));
   const marks = critical.map((at) => ({ at, open: strict }));
   let body = numline({ y, min, max, x0, x1, ranges, marks });
+  // a stretch that runs off the scale is carried on to the arrow head, so it does not look as if it stops at the last tick
+  if (ranges.some((range) => range.to > max)) body += `<line class="curve" x1="${x1}" y1="${y}" x2="${x1 + 14}" y2="${y}" style="stroke-width:10;stroke-linecap:butt"/>`;
+  if (ranges.some((range) => range.from < min)) body += `<line class="curve" x1="${x0 - 14}" y1="${y}" x2="${x0}" y2="${y}" style="stroke-width:10;stroke-linecap:butt"/>`;
   for (const region of regions) {
     const middle = (X(Math.max(region.from, min)) + X(Math.min(region.to, max))) / 2;
     body += text(middle, 56, fn(region.test) > 0 ? '+' : '−', { cls: 'big' });
@@ -39,7 +42,7 @@ const quadratic = () => wrap(signChart({
 const threeBrackets = () => wrap(signChart({
   id: 'fig-ineq-cubic',
   title: 'A sign chart for (x + 1)(x − 2)(x − 5) greater than 0',
-  desc: 'A number line with hollow dots at −1, 2 and 5. The signs over the four regions are minus, plus, minus and plus. The stretches between −1 and 2 and to the right of 5 are drawn thick.',
+  desc: 'A number line with hollow dots at −1, 2 and 5. The signs over the four regions are minus, plus, minus and plus. The stretches between −1 and 2 and to the right of 5 are drawn thick, the last one running on past the end of the scale.',
   fn: (x) => (x + 1) * (x - 2) * (x - 5),
   critical: [-1, 2, 5],
   tests: [-2, 0, 3, 6],
@@ -47,12 +50,12 @@ const threeBrackets = () => wrap(signChart({
   strict: true,
   min: -3,
   max: 7,
-}), 'Three critical values give four regions. The test numbers are −2, 0, 3 and 6.');
+}), 'Three critical values give four regions. Diamonds show the test numbers −2, 0, 3 and 6.');
 
 const repeated = () => wrap(signChart({
   id: 'fig-ineq-repeated',
   title: 'A sign chart for x(x − 3) squared at least 0',
-  desc: 'A number line with filled dots at 0 and 3. The signs over the three regions are minus, plus and plus. Everything from 0 to the right is drawn thick.',
+  desc: 'A number line with filled dots at 0 and 3. The signs over the three regions are minus, plus and plus. Everything from 0 to the right is drawn thick, running on past the end of the scale.',
   fn: (x) => x * (x - 3) ** 2,
   critical: [0, 3],
   tests: [-1, 1, 5],
@@ -60,7 +63,7 @@ const repeated = () => wrap(signChart({
   strict: false,
   min: -2,
   max: 6,
-}), 'The sign does not change at 3, the root of the squared bracket.');
+}), 'Diamonds show the test numbers −1, 1 and 5. The sign does not change at 3, the root of the squared bracket. Filled ends are included.');
 
 export const FIGURES = {
   'gym-inequalities-quadratic': quadratic,
