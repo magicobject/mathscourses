@@ -56,6 +56,7 @@ test.describe('the hanging and resting bodies page is well formed', () => {
   test('the figures are drawn', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="lamina"]')).toHaveCount(6);
+    await expect(page.locator('svg.graph-svg[data-figure="hangingPanels"]')).toHaveCount(3);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {
