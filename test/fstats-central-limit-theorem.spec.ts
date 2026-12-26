@@ -61,11 +61,15 @@ test.describe('the sample mean page marks answers as it promises', () => {
 });
 
 test.describe('the sample mean page is well formed', () => {
-  test('its figures are drawn: the mean of 1, 2, 5 and 30 dice', async ({ page }) => {
+  test('its figures are drawn: the mean of 1, 2, 5 and 30 dice, then one loaf and the mean of 4 loaves', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const bars = page.locator('svg.graph-svg[data-figure="distributionBars"]');
     await expect(bars).toHaveCount(4);
     for (const [index, barCount] of [6, 11, 26, 151].entries()) await expect(bars.nth(index).locator('rect[data-x]')).toHaveCount(barCount);
+    const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
+    await expect(curves).toHaveCount(2);
+    await expect(curves.first().locator('.shaded-region')).toHaveCount(1);
+    await expect(curves.last().locator('.shaded-region-b')).toHaveCount(1);
   });
 
   test('the page fits a 320px screen with no sideways scroll, and every formula fits its column, light and dark', async ({ page }) => {
