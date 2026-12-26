@@ -16,6 +16,11 @@ export const CRITICAL_COUNT = 10;
 export const NORMAL_NULL = { mu: 500, sigma: 2 };
 export const NORMAL_ALTERNATIVE = { mu: 495, sigma: 2 };
 export const NORMAL_LEVEL = 0.05;
+/** Flip it: a one-tailed 5% test that finds the change with power 0.9, measured in standard errors from the mean in H0. */
+export const PLANNED_LEVEL = 0.05;
+export const PLANNED_TYPE_II = 0.1;
+export const Z_ALPHA = normalUpper(PLANNED_LEVEL);
+export const Z_BETA = normalUpper(PLANNED_TYPE_II);
 export const NORMAL_CRITICAL_VALUE = NORMAL_NULL.mu - normalUpper(NORMAL_LEVEL) * NORMAL_NULL.sigma;
 
 const factorial = (n) => (n < 2 ? 1 : n * factorial(n - 1));
@@ -57,5 +62,29 @@ export const FIGURES = {
     id: 'type-errors-power-curves',
     title: 'Two normal curves for the sample mean, one if H0 is true and one if H1 is true, with the two error areas hatched',
     desc: 'Two bell-shaped curves of the same width. The solid curve, for H0, is centred on the right. The dashed curve, for H1, is centred to its left, and the two overlap. A marked critical value lies between the two centres. The small area under the solid curve to the left of the marked value is hatched one way: it is the Type I error. The larger area under the dashed curve to the right of the marked value is hatched the other way: it is the Type II error.',
+  }),
+  // ---- Flip it: the distance between the two means, made of two distances that meet at the critical value ----
+  'type-errors-power-distances': () => twoNormalCurves({
+    nullCurve: { mu: 0, sigma: 1 },
+    alternativeCurve: { mu: Z_ALPHA + Z_BETA, sigma: 1 },
+    critical: Z_ALPHA,
+    tail: 'upper',
+    reach: 2.2,
+    ymax: 0.78,
+    isCriticalMarked: false,
+    spans: [
+      { from: 0, to: Z_ALPHA, y: 0.48, label: 'z_(\u03b1)' },
+      { from: Z_ALPHA, to: Z_ALPHA + Z_BETA, y: 0.48, label: 'z_(\u03b2)' },
+      { from: 0, to: Z_ALPHA + Z_BETA, y: 0.62, label: '\u03b4' },
+    ],
+    callouts: [
+      { x: 4.6, y: 0.4, text: 'area \u03b1', to: [2.1, 0.02] },
+      { x: -1.6, y: 0.4, text: 'area \u03b2', to: [1.05, 0.03] },
+    ],
+    xlabel: 'Sample mean',
+    xticks: [{ at: 0, text: '\u03bc_0' }, { at: Z_ALPHA, text: 'critical value' }, { at: Z_ALPHA + Z_BETA, text: '\u03bc_1' }],
+    id: 'type-errors-power-distances',
+    title: 'The distance between the two means, split into two distances at the critical value',
+    desc: 'Two bell-shaped curves of the same width. The solid curve, for H0, is centred at the mean in H0 on the left. The dashed curve, for H1, is centred at the true mean on the right. The critical value lies between them. One arrow, labelled z alpha, runs from the mean in H0 to the critical value. A second, labelled z beta, runs from the critical value to the true mean. A third arrow above them, labelled delta, covers both. The small area alpha is under the solid curve beyond the critical value, and the area beta is under the dashed curve before it.',
   }),
 };

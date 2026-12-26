@@ -355,6 +355,8 @@ const arrowsOf = (svg) => numbersOf(svg, /<g class="force-arrow-group" data-forc
 
 test('the hand-drawn figures draw the forces the page says, in the directions it says, and weights point down', () => {
   const expected = {
+    'angle-parts': [['10 N', 150]],
+    'angle-perpendicular': [['10 N', 150]],
     'string-rod': [['60 N', 270], ['20 N', 270], ['T', 140]],
     'hinge-components': [['60 N', 270], ['20 N', 270], ['T', 140], ['V', 90], ['H', 0]],
     'q-angled-force': [['20 N', 330]],
@@ -377,6 +379,19 @@ test('the hand-drawn figures draw the forces the page says, in the directions it
     assert.ok(arrowsOf(svg).some(([label, direction]) => label === 'T' && direction === 180 - angle), `${name}: T makes ${angle} degrees with the rod`);
     assert.match(svg, new RegExp(`data-label="${angle}\\u00b0"`), `${name}: the ${angle} degree mark`);
   }
+});
+
+test('the force at 30 degrees: its parts and its perpendicular distance are drawn to the same scale and give one moment', () => {
+  const lineEnds = (svg, pattern) => { const [, x1, y1, x2, y2] = pattern.exec(svg); return [x1, y1, x2, y2].map(Number); };
+  const svg = FIGURES['moments-angle-perpendicular']();
+  const [pivotX, pivotY, footX, footY] = lineEnds(svg, /data-perpendicular="1"><line [^>]*x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/);
+  const [startX, startY, endX, endY] = lineEnds(svg, /data-line="line of action" x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/);
+  const along = [endX - startX, endY - startY];
+  assert.ok(Math.abs((footX - pivotX) * along[0] + (footY - pivotY) * along[1]) / Math.hypot(...along) < 0.5, 'the shortest distance meets the line of action at a right angle');
+  assert.ok(Math.abs((footX - startX) * along[1] - (footY - startY) * along[0]) / Math.hypot(...along) < 0.5, 'and its foot is on the line');
+  const parts = FIGURES['moments-angle-parts']();
+  assert.deepEqual([...parts.matchAll(/data-part="([^"]*)"/g)].map((m) => m[1]), ['along the rod', 'across the rod']);
+  assert.ok(Math.abs(10 * sin(30) * 2 - 10 * 2 * sin(30)) < 1e-9 && Math.abs(2 * sin(30) - 1) < 1e-9, '10 N m both ways');
 });
 
 test('a ladder figure is drawn from the page\'s measurements', () => {

@@ -249,8 +249,9 @@
   <div class="wrap narrow">
     <h2>3. Multiples and sums: 3X is not X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub></h2>
     <p><b>An example first.</b> Roll one die and double the score. That is {m:2X}, and it takes the values 2, 4, 6, 8, 10 and 12, each with probability {m:frac(1, 6)}. Now roll two dice and add. That is {m:X_1+X_2}, which can take any total from 2 to 12.</p>
-    <p>Both have a mean of 7. But the spreads are different. The largest value, 12, has probability {m:frac(1, 6)} for {m:2X}, because one six is enough. For {m:X_1+X_2} it needs two sixes, so it has probability {m:frac(1, 36)}. The picture shows the total of two dice: the middle totals are the most likely, because a high score on one die is often balanced by a low score on the other. That cannot happen with {m:2X}, which uses the same score twice.</p>
-    <figure class="figure-lg">{fig:linear-combinations-dice-total}<figcaption>The total of two fair dice. The extreme totals are rare, because two separate dice need to agree. Doubling one die would make 2 and 12 much more likely.</figcaption></figure>
+    <p>Both have a mean of 7. But the spreads are different. The largest value, 12, has probability {m:frac(1, 6)} for {m:2X}, because one six is enough. For {m:X_1+X_2} it needs two sixes, so it has probability {m:frac(1, 36)}. The first picture shows the total of two dice: the middle totals are the most likely, because a high score on one die is often balanced by a low score on the other. That cannot happen with {m:2X}, which uses the same score twice, so in the second picture no value is more likely than another.</p>
+    <figure class="figure-lg">{fig:linear-combinations-dice-total}<figcaption>The total of two fair dice. The extreme totals are rare, because two separate dice need to agree.</figcaption></figure>
+    <figure class="figure-lg">{fig:linear-combinations-doubled-die}<figcaption>Double the score of one die, on the same scales. Here 2 and 12 are as likely as any other value, so {m:2X} is more spread out. Its variance is {m:4*frac(35, 12)=frac(35, 3)}, twice the {m:frac(35, 6)} of the total.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> for independent {m:X} and {m:Y},</p>
       <p>{md:Var(aX+bY+c)=a^2Var(X)+b^2Var(Y)}</p>

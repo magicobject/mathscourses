@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, CALL_TIMES, CALL_GAPS_MINUTES, exponentialDensity, FAST_RATE, SLOW_RATE } from '../src/book/fstats/figures/exponential-distribution.mjs';
+import { FIGURES, CALL_TIMES, CALL_GAPS_MINUTES, exponentialDensity, exponentialCdf, FAST_RATE, SLOW_RATE, MEMORY_RATE, MINUTES_WAITED, waitDensity, movedTail, furtherWaitDensity } from '../src/book/fstats/figures/exponential-distribution.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/exponential-distribution.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/exponential-distribution.mjs';
 import { matches } from '../public/js/book-answer.mjs';
@@ -221,6 +221,24 @@ test('every density on the page has total area 1, falls from its rate, and the t
   const placed = (id) => page.indexOf(`{fig:${id}}`);
   assert.ok(placed('exponential-distribution-gaps') > page.indexOf('<h2>1. Waiting') && placed('exponential-distribution-gaps') < page.indexOf('<h2>2. The density'));
   assert.ok(placed('exponential-distribution-densities') > page.indexOf('<h2>2. The density') && placed('exponential-distribution-densities') < page.indexOf('<h2>3. Probabilities'));
+});
+
+test('lesson 6 draws the tail beyond the time waited, and that tail moved back and scaled up lies on the density it came from', () => {
+  assert.match(page, /\{m:X sim "Exp"\(0\.2\)\}\. No call has come in the first 5 minutes/);
+  assert.deepEqual([MEMORY_RATE, MINUTES_WAITED], [0.2, 5]);
+  assert.ok(near(1 - exponentialCdf(MEMORY_RATE, MINUTES_WAITED), probability(wait(MEMORY_RATE), MINUTES_WAITED), 1e-9), 'the area of the tail');
+  for (const x of [0, 1, 4, 9.5, 20]) {
+    assert.ok(near(furtherWaitDensity(x), waitDensity(x), 1e-12), `the two curves meet at ${x}`);
+    assert.ok(movedTail(x) < waitDensity(x), 'before it is scaled up the tail is lower');
+  }
+  const [tail, moved] = ['tail', 'tail-moved'].map((name) => FIGURES[`exponential-distribution-${name}`]());
+  assert.match(tail, /class="shaded-region" data-from="5" data-to="20"/);
+  const pathOf = (look) => new RegExp(`<path class="${look}"(?: style="[^"]*")? d="([^"]*)"`).exec(moved)[1];
+  assert.equal(pathOf('curve'), pathOf('curve-b'), 'the solid and the dashed curve are the same line');
+  assert.notEqual(pathOf('curve'), pathOf('curve-c'));
+  for (const svg of [tail, moved]) assert.doesNotMatch(/<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg).slice(1).join(' '), /e\^|\d\.\d/, 'the words give no value');
+  const placed = ['tail', 'tail-moved'].map((name) => page.indexOf(`{fig:exponential-distribution-${name}}`));
+  assert.ok(placed[0] > page.indexOf('<h2>6. No memory') && placed[0] < placed[1] && placed[1] < page.indexOf('<h2>Check your knowledge: no memory'));
 });
 
 test('the numbers printed in the lessons and worked examples are the recomputed ones', () => {

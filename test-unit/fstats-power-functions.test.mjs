@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, NULL_PROBABILITY, TEST_A, TEST_B, powerOf } from '../src/book/fstats/figures/power-functions.mjs';
+import { FIGURES, NULL_PROBABILITY, TEST_A, TEST_B, powerOf, HIVE_TEST, HIVE_VALUES, COASTGUARD_NULL_MEAN, COASTGUARD_LARGEST_REJECTED, coastguardPower, HALF_POWER_MEAN } from '../src/book/fstats/figures/power-functions.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/power-functions.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/power-functions.mjs';
 import { TOPICS } from '../src/book/fstats/topics.mjs';
@@ -364,8 +364,25 @@ test('the figure is drawn from its own numbers: two power curves, solid and dash
   }
   const text = `${/<title[^>]*>([\s\S]*?)<\/title>/.exec(svg)[1]} ${/<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1]}`;
   assert.doesNotMatch(text, /\d\.\d/, 'the figure description prints no decimal');
-  assert.equal([...page.matchAll(/\{fig:/g)].length, 1);
+  assert.equal([...page.matchAll(/\{fig:/g)].length, 3);
   assert.ok(page.indexOf('{fig:power-functions-two-tests}') > page.indexOf('<h2>4. Comparing') && page.indexOf('{fig:power-functions-two-tests}') < page.indexOf('<h2>Flip it'));
+});
+
+test('lesson 3 draws a rising and a falling power function, from the two tests of lesson 2', () => {
+  assert.deepEqual([HIVE_TEST, HIVE_VALUES], [{ trials: 5, smallestRejected: 4 }, [0.25, 0.5, 0.75, 1]]);
+  for (const p of [0, 0.25, 0.4, 0.75, 1]) assert.ok(near(powerOf(HIVE_TEST)(p), 5 * p ** 4 - 4 * p ** 5), `the page's formula at ${p}`);
+  const rising = FIGURES['power-functions-rising']();
+  assert.deepEqual([...rising.matchAll(/data-point-x="([^"]*)"/g)].map((m) => Number(m[1])), HIVE_VALUES);
+  assert.deepEqual([...rising.matchAll(/data-point-y="([^"]*)"/g)].map((m) => Number(m[1]).toFixed(4)), ['0.0156', '0.1875', '0.6328', '1.0000'], 'the heights the page gives');
+  assert.ok(COASTGUARD_NULL_MEAN === 5 && COASTGUARD_LARGEST_REJECTED === 1);
+  for (const mean of [0.5, 1, 3, 5]) assert.ok(near(coastguardPower(mean), Math.exp(-mean) * (1 + mean)));
+  assert.ok(near(coastguardPower(HALF_POWER_MEAN), 0.5) && HALF_POWER_MEAN > 1.6 && HALF_POWER_MEAN < 1.7, 'between the two means the page tries');
+  const falling = FIGURES['power-functions-falling']();
+  assert.match(falling, /data-reading-x="1\.6\d*" data-reading-y="0\.5"/);
+  assert.match(falling, /data-band="x" data-from="0" data-to="1\.6/);
+  for (const svg of [rising, falling]) assert.doesNotMatch(/<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg).slice(1).join(' '), /\d\.\d/, 'the words give no value');
+  const placed = ['rising', 'falling'].map((name) => page.indexOf(`{fig:power-functions-${name}}`));
+  assert.ok(placed[0] > page.indexOf('<h2>3. Drawing') && placed[0] < placed[1] && placed[1] < page.indexOf('<h2>Check your knowledge: drawing'));
 });
 
 test('the wording: never called a book, no banned word, plain ASCII with LF line endings', () => {

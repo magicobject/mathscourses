@@ -12,7 +12,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, meanOfDiceTable, totalOfDice } from '../src/book/fstats/figures/central-limit-theorem.mjs';
+import { FIGURES, meanOfDiceTable, totalOfDice, ONE_LOAF, LOAVES_IN_SAMPLE, MEAN_OF_LOAVES, LIGHT_WEIGHT, normalDensity, chanceUnderLightWeight } from '../src/book/fstats/figures/central-limit-theorem.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/central-limit-theorem.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/central-limit-theorem.mjs';
 import { TOPICS } from '../src/book/fstats/topics.mjs';
@@ -428,6 +428,25 @@ test('the lesson 2 figures are the exact distributions of the mean of 1, 2, 5 an
   // the order in the page is the order of the descriptions: 1, 2, 5, 30
   const placed = [1, 2, 5, 30].map((dice) => page.indexOf(`{fig:central-limit-theorem-dice-${dice}}`));
   assert.deepEqual([...placed].sort((a, b) => a - b), placed);
+});
+
+test('lesson 3 draws one loaf and the mean of 4 loaves on the same scales, with the areas the page gives', () => {
+  assert.deepEqual([ONE_LOAF, LOAVES_IN_SAMPLE, MEAN_OF_LOAVES, LIGHT_WEIGHT], [{ mu: 800, sigma: 20 }, 4, { mu: 800, sigma: 10 }, 790]);
+  assert.match(page, /has probability 0\.3085\.[\s\S]*under 790 g is only 0\.1587/);
+  const [oneLoaf, meanOfLoaves] = ['one-loaf', 'mean-of-loaves'].map((name) => FIGURES[`central-limit-theorem-${name}`]());
+  for (const [curve, printed, svg, region] of [[ONE_LOAF, '0.3085', oneLoaf, 'shaded-region'], [MEAN_OF_LOAVES, '0.1587', meanOfLoaves, 'shaded-region-b']]) {
+    let area = 0; // the trapezium rule, far enough to the left to miss nothing
+    for (let strip = 0; strip < 1900; strip += 1) area += (normalDensity(curve)(600 + strip / 10) + normalDensity(curve)(600 + (strip + 1) / 10)) * 0.05;
+    assert.ok(Math.abs(area - Number(printed)) < 6e-5, `area ${area}`);
+    assert.equal(chanceUnderLightWeight(curve), printed);
+    assert.match(svg, new RegExp(`class="${region}" data-from="740" data-to="790"`));
+    assert.match(svg, new RegExp(`>area ${printed}<`));
+    assert.doesNotMatch(/<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg).slice(1).join(' '), /\d\.\d/, 'the words give no value');
+  }
+  const solid = (svg) => /<path class="curve" d="([^"]*)"/.exec(svg)[1];
+  assert.equal(solid(oneLoaf), solid(meanOfLoaves), 'one loaf is the same curve in both, so the scales are the same');
+  const placed = ['one-loaf', 'mean-of-loaves'].map((name) => page.indexOf(`{fig:central-limit-theorem-${name}}`));
+  assert.ok(placed[0] > page.indexOf('<h2>3. Probabilities') && placed[0] < placed[1] && placed[1] < page.indexOf('<h2>Check your knowledge: probabilities for a sample mean'));
 });
 
 test('the wording: not called a book, numerator and denominator, no banned word, plain ASCII with LF line endings', () => {

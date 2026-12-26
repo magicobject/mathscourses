@@ -64,10 +64,11 @@ test.describe('the functions of random variables page marks answers as it promis
 });
 
 test.describe('the functions of random variables page is well formed', () => {
-  test('its two figures are drawn: the density of the side and the density of the area', async ({ page }) => {
+  test('its four figures are drawn: the area and the gap against the side, then the densities of the side and the area', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
-    await expect(curves).toHaveCount(2);
+    await expect(curves).toHaveCount(4);
+    for (const index of [0, 1]) await expect(curves.nth(index).locator('[data-band]')).toHaveCount(2);
   });
 
   test('the page fits a 320px screen with no sideways scroll, and every formula fits its column, light and dark', async ({ page }) => {
