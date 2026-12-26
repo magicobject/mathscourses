@@ -111,3 +111,27 @@ A helper change runs every Further Statistics test and is the one place where to
 If batch 0 is not done first, batches 1, 2 and 6 each contain Hard items and should go to Opus, one at a time, since each would change the shared helper file.
 
 Each batch updates, for every page it touches, the figure count in `test/fstats-<id>.spec.ts` and the read-back checks in `test-unit/fstats-<id>.test.mjs`, and every new figure needs a title and desc that give no answer away.
+
+## Built
+
+The first wave builds the High findings only. Each entry gives the finding and its pull request.
+
+### Batch 0. Helper additions
+
+The part the High findings need: `densityCurve` can take a labelled vertical scale (`yticks`), a point read across and down (`readings`), dots (`points`), named places (`callouts`), a thick stretch of an axis (`axisBands`) and labelled distances (`spans`); `twoNormalCurves` takes `callouts` and `spans` too (FS-48). The other helpers in the batch list wait for the Medium and Low findings.
+
+### Batch 3. Continuous distributions
+
+None yet.
+
+### Batch 4. Sampling and estimation
+
+None yet.
+
+### Batch 5. Tests, errors and power
+
+None yet.
+
+### Batch 6. Part 3 counting and distributions
+
+None yet.

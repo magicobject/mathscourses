@@ -114,6 +114,58 @@ test('two normal curves hatch the Type I area under the first curve and the Type
   assert.throws(() => densityCurve({ fn: (x) => x, domain: [0, 1], shadeSecond: [{ from: 0, to: 1 }], xlabel: 'x', ...meta('u') }), /second curve/);
 });
 
+/** The pixel positions of two ticks on an axis turn a value into a pixel, so a drawn position can be checked. */
+const pixelScale = (svg, axis, from, to) => {
+  const at = (value) => Number(new RegExp(`data-tick-${axis}="${value}" x="([\\d.]+)" y="([\\d.]+)"`).exec(svg)[axis === 'x' ? 1 : 2]) - (axis === 'y' ? 7 : 0);
+  return (value) => at(from) + ((value - from) / (to - from)) * (at(to) - at(from));
+};
+
+test('a density curve can carry a labelled vertical scale, a reading, a callout and a stretch of each axis, each where its numbers say', () => {
+  const svg = SAMPLES.densityCurveReading();
+  assert.deepEqual(numbers(svg, 'data-tick-y'), [1, 4, 9]);
+  assert.match(svg, /data-tick-y="4"[^>]*>four</, 'a tick can be named by its text');
+  assert.match(svg, /data-tick-x="2"[^>]*>c</);
+  const [X, Y] = [pixelScale(svg, 'x', 0, 4), pixelScale(svg, 'y', 1, 9)];
+  const dot = /data-reading-x="2" data-reading-y="4" cx="([\d.]+)" cy="([\d.]+)"/.exec(svg).slice(1).map(Number);
+  assert.ok(Math.abs(dot[0] - X(2)) < 0.02 && Math.abs(dot[1] - Y(4)) < 0.02, 'the dot is on the curve');
+  assert.equal((svg.match(/<line class="guide"/g) ?? []).length, 2, 'a dashed line to each axis');
+  const point = /data-point-x="3" data-point-y="9" cx="([\d.]+)" cy="([\d.]+)"/.exec(svg).slice(1).map(Number);
+  assert.ok(Math.abs(point[0] - X(3)) < 0.02 && Math.abs(point[1] - Y(9)) < 0.02);
+  assert.throws(() => densityCurve({ fn: (x) => x, domain: [0, 1], points: [2], xlabel: 'x', ...meta('u') }), /point/);
+  const band = /data-band="x" data-from="1" data-to="2" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)"/.exec(svg).slice(1).map(Number);
+  assert.ok(Math.abs(band[0] - X(1)) < 0.02 && Math.abs(band[2] - X(2)) < 0.02 && Math.abs(band[1] - Y(0)) < 0.02);
+  assert.match(svg, /data-band-label="x"[^>]*>x up to c</);
+  assert.match(svg, /data-callout-to="2.5,6.25"/);
+  assert.match(svg, /data-callout="true"[^>]*>the curve</);
+  // the curve is drawn only where the function has a value: from x = 1 to x = 3
+  const xs = [.../<path class="curve" d="([^"]*)"/.exec(svg)[1].matchAll(/[ML]([\d.]+) /g)].map((m) => Number(m[1]));
+  assert.ok(Math.min(...xs) >= X(1) - 0.02 && Math.max(...xs) <= X(3) + 0.02);
+  const plain = { fn: (x) => x, domain: [0, 1], xlabel: 'x', ...meta('u') };
+  assert.doesNotMatch(densityCurve(plain), /data-tick-y|data-reading|data-callout|data-band|data-span/, 'nothing is added unless asked for');
+  assert.throws(() => densityCurve({ ...plain, yticks: [5] }), /height tick/);
+  assert.throws(() => densityCurve({ ...plain, xticks: [{ at: 0.5 }] }), /tick/);
+  assert.throws(() => densityCurve({ ...plain, readings: [{ x: 2 }] }), /reading/);
+  assert.throws(() => densityCurve({ ...plain, readings: [{ x: 0.5, curve: 2 }] }), /reading/);
+  assert.throws(() => densityCurve({ ...plain, axisBands: [{ axis: 'z', from: 0, to: 1 }] }), /axis band/);
+  assert.throws(() => densityCurve({ ...plain, axisBands: [{ axis: 'x', from: 1, to: 0 }] }), /axis band/);
+  assert.throws(() => densityCurve({ ...plain, callouts: [{ x: 0.5, y: 0.5, text: 'a', to: [4, 4] }] }), /callout/);
+  assert.throws(() => densityCurve({ ...plain, callouts: [{ x: 0.5, y: 0.5, to: [0.5, 0.2] }] }), /callout/);
+  assert.throws(() => densityCurve({ ...plain, spans: [{ from: 0, to: 1, y: 0.5 }] }), /label/);
+  assert.throws(() => densityCurve({ ...plain, spans: [{ from: 0, to: 3, y: 0.5, label: 'd' }] }), /distance/);
+});
+
+test('two normal curves can carry labelled distances, each running between the values it names', () => {
+  const svg = SAMPLES.twoNormalDistances();
+  assert.deepEqual(numbers(svg, 'data-span'), [1.75, 1.25, 3], 'the two parts add up to the whole');
+  const X = pixelScale(svg, 'x', 0, 3);
+  const spans = [...svg.matchAll(/data-span="[^"]*" data-from="([^"]*)" data-to="([^"]*)" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  for (const [from, to, x1, x2] of spans) assert.ok(Math.abs(x1 - X(from)) < 0.02 && Math.abs(x2 - X(to)) < 0.02, `${from} to ${to}`);
+  assert.equal((svg.match(/<polygon class="arrowhead"/g) ?? []).length, 6, 'an arrowhead at each end');
+  assert.match(svg, /class="shaded-region" data-from="1.75" data-to="5.6"/, 'the picture runs 2.6 standard deviations beyond the means');
+  assert.doesNotMatch(svg, /critical value/, 'the critical value is named by its tick');
+  assert.throws(() => twoNormalCurves({ nullCurve: { mu: 0, sigma: 1 }, alternativeCurve: { mu: 3, sigma: 1 }, critical: 1.75, reach: 0, xlabel: 'x', ...meta('t') }), /reach/);
+});
+
 test('comparison bars put an observed bar beside a hatched expected bar for every category, with a key', () => {
   const svg = SAMPLES.comparisonBars();
   assert.match(svg, /data-figure="comparisonBars" data-categories="4"/);
@@ -265,6 +317,8 @@ const PINNED = {
   barsWithMean: '72c4fa369f441ab1',
   trialStrip: '5e0337bdfc97164d',
   densityCurve: 'd20be44d6f10617b',
+  densityCurveReading: 'cac2e3b3de0df665',
+  twoNormalDistances: 'e6e7664e54a50b50',
   comparisonBars: '3d7d114908fdbbd3',
   horizontalBars: 'fab027d0c8a8bf54',
   intervalStack: 'fa05b3bc3bab1aa9',
