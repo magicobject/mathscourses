@@ -6,9 +6,18 @@ const LEFT_X = 140;
 const RIGHT_X = 380;
 const HEIGHT = 330;
 
-/** Two sets of dots with an arrow from each input to its output. `outputOf[i]` is the row of the output of input i. */
+/** The three kinds of function, shared with the page's pictures. `outputOf[i]` is the row of the output of input i. */
+export const MAPPINGS = {
+  injective: { outputOf: [0, 1, 3], outputCount: 4 },
+  surjective: { outputOf: [0, 1, 1, 2], outputCount: 3 },
+  bijective: { outputOf: [1, 0, 2], outputCount: 3 },
+};
+
+/** The heights of a column of `count` dots, centred on y = 190. */
+export const rowsOf = (count) => Array.from({ length: count }, (_, row) => 190 + (row - (count - 1) / 2) * 56);
+
+/** Two sets of dots with an arrow from each input to its output. */
 function mappingDiagram(id, title, description, { outputOf, outputCount }) {
-  const rowsOf = (count) => Array.from({ length: count }, (_, row) => 190 + (row - (count - 1) / 2) * 56);
   const inputRows = rowsOf(outputOf.length);
   const outputRows = rowsOf(outputCount);
   const oval = (x) => `<ellipse class="line" cx="${x}" cy="190" rx="78" ry="126" style="fill:${TINT}"/>`;
@@ -24,7 +33,7 @@ const orDiagram = () => frame('or', 'P or Q', 'Two overlapping circles labelled 
 
 export const FIGS = {
   or: orDiagram(),
-  injective: mappingDiagram('injective', 'An injective function', 'Three dots on the left, four on the right. An arrow goes from each left dot to a different right dot. One right dot has no arrow.', { outputOf: [0, 1, 3], outputCount: 4 }),
-  surjective: mappingDiagram('surjective', 'A surjective function', 'Four dots on the left, three on the right. Every right dot has at least one arrow going to it, and one of them has two.', { outputOf: [0, 1, 1, 2], outputCount: 3 }),
-  bijective: mappingDiagram('bijective', 'A bijective function', 'Three dots on the left, three on the right. Each left dot has an arrow to its own right dot, and no right dot is left over.', { outputOf: [1, 0, 2], outputCount: 3 }),
+  injective: mappingDiagram('injective', 'An injective function', 'Three dots on the left, four on the right. An arrow goes from each left dot to a different right dot. One right dot has no arrow.', MAPPINGS.injective),
+  surjective: mappingDiagram('surjective', 'A surjective function', 'Four dots on the left, three on the right. Every right dot has at least one arrow going to it, and one of them has two.', MAPPINGS.surjective),
+  bijective: mappingDiagram('bijective', 'A bijective function', 'Three dots on the left, three on the right. Each left dot has an arrow to its own right dot, and no right dot is left over.', MAPPINGS.bijective),
 };
