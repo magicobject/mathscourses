@@ -760,7 +760,7 @@ test('the figures module lists its pictures in the order of the page', () => {
 
 test('the rejected answer is where the line meets the turned-over part, and not the V', () => {
   const svg = FIGURES['graphs-modulus-reciprocal-rejected']();
-  const picture = readPicture(svg, { left: 56, right: 40, top: 48, bottom: 62, height: 610, xmin: -3, xmax: 9, ymin: -9, ymax: 9 });
+  const picture = readPicture(svg, { left: 56, right: 40, top: 48, bottom: 62, height: 610, xmin: -4, xmax: 9, ymin: -9, ymax: 9 });
   const [line, vShape, discarded] = [(x) => 3 * x - 3, (x) => Math.abs(x - 5), (x) => x - 5];
   assert.deepEqual(picture.curves.map(({ className }) => className), ['curve-c', 'curve']);
   assert.ok(isDrawnFrom(picture.curves[0], discarded, picture) && isDrawnFrom(picture.curves[1], vShape, picture));

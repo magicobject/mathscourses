@@ -245,21 +245,22 @@ export const FIGURES = {
   },
   // ---- lesson 4: the case that gives an answer which does not work ----
   'graphs-modulus-reciprocal-rejected': () => {
-    const graph = plane({ width: 540, height: 610, left: 56, right: 40, top: 48, bottom: 62, xmin: -3, xmax: 9, ymin: -9, ymax: 9, xstep: 1, ystep: 1, tickLabels: false });
+    const graph = plane({ width: 540, height: 610, left: 56, right: 40, top: 48, bottom: 62, xmin: -4, xmax: 9, ymin: -9, ymax: 9, xstep: 1, ystep: 1, tickLabels: false });
     numbersAtEdges(graph, { xstep: 2, ystep: 3 });
-    graph.curve(xMinusFive, { cls: 'curve-c', from: -3, to: 5 });
+    graph.curve(xMinusFive, { cls: 'curve-c', from: -4, to: 5 });
     graph.curve(absoluteOfXMinusFive, { samples: 480 });
     graph.line(-2, steepLine(-2), 4, steepLine(4), { cls: 'curve-b' });
     graph.point(2, 3, { label: '(2, 3)', dx: 42, dy: 0 });
     graph.point(-1, -6, { open: true });
-    graph.text(0.9, -7.4, 'not on the V', { anchor: 'start' });
+    graph.text(-0.8, -3, 'not on', { anchor: 'end' });
+    graph.text(-1.2, -4.8, 'the V', { anchor: 'end' });
     graph.text(2.9, -4.4, 'y = x - 5', { anchor: 'start' });
     graph.text(4.8, 7.4, 'y = 3x - 3', { anchor: 'start' });
     graph.text(4.6, 4.9, 'y = |x - 5|', { anchor: 'start' });
     return graph.svg({
       id: 'graphs-modulus-reciprocal-rejected',
       title: 'The V-shaped graph y equals the modulus of (x minus 5) and the line y equals 3x minus 3, which meet once',
-      desc: 'A graph with x from minus 3 to 9 and y from minus 9 to 9. The solid V has its corner on the x-axis at x equals 5. Below the axis, a dotted line shows the part of y equals x minus 5 that was turned over to make the left arm of the V. The dashed line y equals 3x minus 3 meets the left arm of the V at the dot at 2, 3. It also meets the dotted line, at an open circle at minus 1, minus 6, which is labelled not on the V.',
+      desc: 'A graph with x from minus 4 to 9 and y from minus 9 to 9. The solid V has its corner on the x-axis at x equals 5. Below the axis, a dotted line shows the part of y equals x minus 5 that was turned over to make the left arm of the V. The dashed line y equals 3x minus 3 meets the left arm of the V at the dot at 2, 3. It also meets the dotted line, at an open circle at minus 1, minus 6, which is labelled not on the V.',
     });
   },
   // ---- question: a V-shaped graph and a line (the question asks where the V is below the line) ----

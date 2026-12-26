@@ -16,7 +16,7 @@ export function numbersAtEdges(graph, { xstep, ystep, skipX = [], skipY = [] }) 
 }
 
 /** The part of y = fn(x) from `from` to `to`, drawn heavier than the curve under it and cut where it leaves the picture. */
-export function heavyCurve(graph, fn, from, to) {
+export function heavyCurve(graph, fn, from, to, { strokeWidth = 10 } = {}) {
   const samples = 400;
   let path = '';
   let isDrawing = false;
@@ -27,11 +27,11 @@ export function heavyCurve(graph, fn, from, to) {
     if (isInside) path += `${isDrawing ? 'L' : 'M'}${px(graph.X(x))} ${px(graph.Y(y))} `;
     isDrawing = isInside;
   }
-  graph.raw(`<path class="curve" style="stroke-width:10" data-heavy="${from},${to}" d="${path.trim()}"/>`);
+  graph.raw(`<path class="curve" style="stroke-width:${strokeWidth}" data-heavy="${from},${to}" d="${path.trim()}"/>`);
 }
 
 /** A heavy stretch of the x-axis. An end is 'included' (a solid dot), 'left out' (an open circle) or 'goes on' (no mark, at the edge). */
-export function axisStretch(graph, from, to, { fromEnd, toEnd }) {
-  graph.raw(`<line class="curve" style="stroke-width:10" data-stretch="${from},${to}" x1="${px(graph.X(from))}" y1="${px(graph.Y(0))}" x2="${px(graph.X(to))}" y2="${px(graph.Y(0))}"/>`);
+export function axisStretch(graph, from, to, { fromEnd, toEnd, strokeWidth = 10 }) {
+  graph.raw(`<line class="curve" style="stroke-width:${strokeWidth}" data-stretch="${from},${to}" x1="${px(graph.X(from))}" y1="${px(graph.Y(0))}" x2="${px(graph.X(to))}" y2="${px(graph.Y(0))}"/>`);
   for (const [x, end] of [[from, fromEnd], [to, toEnd]]) if (end !== 'goes on') graph.point(x, 0, { open: end === 'left out' });
 }

@@ -182,13 +182,13 @@ export const FIGURES = {
     const [start, end] = [graph.X(0) + 22, graph.X(TRANSIENT_END)];
     graph.raw(`<path class="line" fill="none" data-transient="0,${TRANSIENT_END}" d="M${start} 88 v-14 H${end} v14"/>`);
     graph.note((start + end) / 2 + 6, 58, 'transient', { anchor: 'middle' });
-    graph.note(graph.X(8.2), 58, 'steady state left', { anchor: 'middle' });
+    graph.note(graph.X(8.2), 58, 'only the steady state', { anchor: 'middle' });
     graph.note(graph.X(6), 492, 'solid: the motion', { anchor: 'middle' });
     graph.note(graph.X(6), 530, 'dashed: the steady state', { anchor: 'middle' });
     return graph.svg({
       id: 'shm-damping-transient',
       title: 'The motion x equals e to the minus t times cos 2t, plus 2 cos t plus sin t, settling onto its steady state 2 cos t plus sin t',
-      desc: 'A graph with t from 0 to 12 and x from minus 3 to 3.5. The solid curve is the motion and starts at the dot at 0, 3. The dashed curve is the steady state, a wave whose swings are all the same size, and it starts lower, at 2. The two curves are apart at first. A bracket over t from 0 to 4 is labelled transient. After that the curves run together, and the words there are: steady state left.',
+      desc: 'A graph with t from 0 to 12 and x from minus 3 to 3.5. The solid curve is the motion and starts at the dot at 0, 3. The dashed curve is the steady state, a wave whose swings are all the same size, and it starts lower, at 2. The two curves are apart at first. A bracket over t from 0 to 4 is labelled transient. After that the curves run together, and the words there are: only the steady state.',
     });
   },
   // ---- lesson 5: resonance ----

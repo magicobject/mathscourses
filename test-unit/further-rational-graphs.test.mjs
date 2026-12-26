@@ -755,6 +755,7 @@ test('the heavy parts of the lesson 5 pictures are exactly the solutions, on the
     assert.deepEqual(ends('stretch'), stretches, `${name}: the heavy parts of the axis`);
     for (let x = -3.95; x < 8; x += 0.1) assert.equal(holds(x), stretches.some(([from, to]) => x > from && x < to), `${name} at x = ${x.toFixed(2)}`);
     assert.equal(picture.curves.length, stretches.length + 1);
+    assert.equal((svg.match(/stroke-width:7"/g) ?? []).length, 2 * stretches.length, `${name}: heavy strokes thin enough to stay apart`);
     assert.ok(isDrawnFrom(picture.curves[0], fn, picture));
     for (const heavy of picture.curves.slice(1)) assert.ok(isDrawnFrom(heavy, fn, picture) && heavy.points.every(({ x, y }) => holds(x) || Math.abs(y - (name === 'above-one' ? 1 : 0)) < 0.05), `${name}: a heavy part`);
     marksAre(picture.marks, marks);

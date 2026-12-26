@@ -29,6 +29,8 @@ export const obliqueCrossing = (x) => (x * x * x) / (x * x - 4);
 export const rangeCurve = (x) => (x * x - 2 * x + 5) / (x - 1);
 export const questionLinear = (x) => (4 * x - 8) / (x + 2);
 export const bellCurve = (x) => (5 * x) / (x * x + 4);
+/** Heavier than a curve, and thin enough that the curve and the axis stay apart where the curve runs close to the axis. */
+const HEAVY_STROKE = 7;
 
 /** The scale numbers, written along the bottom and left edges of the picture (outside the grid, so nothing is drawn through them). */
 function edgeNumbers(graph, { xstep, ystep, skipX = [], skipY = [], xtext = String, ytext = String }) {
@@ -64,8 +66,8 @@ function threePiecesWithParts(parts) {
   graph.vline(-1);
   graph.vline(3);
   graph.curve(threePieces, { samples: 900 });
-  for (const { from, to } of parts) heavyCurve(graph, threePieces, from, to);
-  for (const { from, to, ...ends } of parts) axisStretch(graph, from, to, ends);
+  for (const { from, to } of parts) heavyCurve(graph, threePieces, from, to, { strokeWidth: HEAVY_STROKE });
+  for (const { from, to, ...ends } of parts) axisStretch(graph, from, to, { ...ends, strokeWidth: HEAVY_STROKE });
   return graph;
 }
 
@@ -144,8 +146,8 @@ export const FIGURES = {
     numbersAtEdges(graph, { xstep: 2, ystep: 1 });
     graph.vline(2);
     graph.curve(squaredDenominator, { samples: 900 });
-    graph.point(-1, 0, { label: '(-1, 0)', dx: -8, dy: -18, anchor: 'end' });
-    graph.point(0, squaredDenominator(0), { label: '(0, 1/4)', dx: -10, dy: -50, anchor: 'end' });
+    graph.point(-1, 0, { label: '(-1, 0)', dx: 8, dy: 44, anchor: 'end' });
+    graph.point(0, squaredDenominator(0), { label: '(0, 1/4)', dx: -10, dy: -24, anchor: 'end' });
     graph.text(2.25, -0.78, 'x = 2', { anchor: 'start' });
     return graph.svg({
       id: 'rational-graphs-squared-denominator',
