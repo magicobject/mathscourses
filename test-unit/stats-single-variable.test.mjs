@@ -404,3 +404,37 @@ test('the blanks in every "Now you finish it" example are right', () => {
     String(25 - 9), String((25 - 9) / 2),
   ]);
 });
+
+// ---------- the lesson pictures that carry a step of the explanation ----------
+
+test('the two apple charts share their classes: one is as tall as the frequency, the other as the frequency density', () => {
+  const apples = [[100, 120, 8], [120, 130, 14], [130, 140, 16], [140, 160, 12]];
+  const barsOf = (id) => [...FIGURES[id]().matchAll(/<rect class="stat-bar" data-lo="([^"]+)" data-hi="([^"]+)" data-f="([^"]+)" data-height="([^"]+)" x="([^"]+)" y="[^"]+" width="([^"]+)" height="([^"]+)"/g)].map((m) => m.slice(1).map(Number));
+  const misleading = barsOf('single-variable-apples-misleading');
+  const density = barsOf('single-variable-apples-density');
+  assert.deepEqual(misleading.map((bar) => bar.slice(0, 4)), apples.map(([lo, hi, f]) => [lo, hi, f, f]));
+  assert.deepEqual(density.map((bar) => bar.slice(0, 4)), apples.map(([lo, hi, f]) => [lo, hi, f, f / (hi - lo)]));
+  assert.deepEqual(misleading.map((bar) => bar[4]), density.map((bar) => bar[4]), 'one x scale');
+  // On the page, the drawn heights follow the frequency, and the drawn areas of the histogram do.
+  const ratios = (values) => values.map((value, i) => value / apples[i][2]);
+  for (const list of [ratios(misleading.map((bar) => bar[6])), ratios(density.map((bar) => bar[5] * bar[6]))]) {
+    for (const ratio of list) assert.ok(Math.abs(ratio / list[0] - 1) < 0.002, `${list}`);
+  }
+  for (const [, , f] of apples) assert.ok(FIGURES['single-variable-apples-density']().includes(`>area ${f}<`));
+});
+
+test('the museum read-off crosses the graph at the median, and the close-up is that segment to scale', () => {
+  const median = 40 + ((60 - 36) / (74 - 36)) * 20;
+  const graph = FIGURES['single-variable-museum']();
+  assert.match(graph, new RegExp(`data-read-off="60" data-read-value="${median.toFixed(2)}"`));
+  const dots = [...graph.matchAll(/data-x="(\d+)" data-cf="(\d+)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  const [first, last] = [dots[0], dots[dots.length - 1]];
+  const foot = /data-read-value="[^"]*"><line [^>]*x2="([\d.]+)" y2="([\d.]+)"/.exec(graph).slice(1).map(Number);
+  assert.ok(Math.abs(foot[0] - (first[2] + (median / 120) * (last[2] - first[2]))) < 0.05, 'the line falls at the median');
+  assert.ok(Math.abs(foot[1] - (first[3] + (60 / 120) * (last[3] - first[3]))) < 0.05, 'from the height 60');
+  const close = FIGURES['single-variable-museum-close-up']();
+  const [low, middle, high] = [...close.matchAll(/<circle class="pt" cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.ok(Math.abs((middle[0] - low[0]) / (high[0] - low[0]) - 24 / 38) < 1e-3, 'the same fraction across');
+  assert.ok(Math.abs((middle[1] - low[1]) / (high[1] - low[1]) - 24 / 38) < 1e-3, 'and up');
+  for (const text of ['24', '38', '20 minutes', '?', '(40, 36)', '(60, 74)']) assert.ok(close.includes(`>${text}<`), text);
+});

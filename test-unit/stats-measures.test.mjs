@@ -576,3 +576,17 @@ test('the page uses no {m:} for the bar or the capital sigma, and its own MathML
     if (found[2].includes('&Sigma;')) assert.match(found[1], /sum of/, `the alttext "${found[1]}" says "sum of"`);
   }
 });
+
+test('the spread pictures plot the page\'s sets, about their own mean', () => {
+  const dotsOf = (svg) => [...svg.matchAll(/data-value="([\d.]+)" cx="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  const same = FIGURES['measures-same-mean']();
+  assert.deepEqual(dotsOf(same).map(([value]) => value), [6, 7, 8, 9, 10, 2, 5, 8, 11, 14]);
+  assert.match(same, /data-mean="8"/);
+  const arrows = FIGURES['measures-deviations']();
+  const values = [6, 9, 11, 4, 10];
+  assert.deepEqual(dotsOf(arrows).map(([value]) => value), values);
+  const deviations = [...arrows.matchAll(/data-deviation="([^"]+)"/g)].map((m) => Number(m[1]));
+  assert.deepEqual(deviations, values.map((value) => value - 8));
+  assert.equal(deviations.reduce((a, b) => a + b, 0), 0);
+  for (const words of ['\u22122', '+1', '+3', '\u22124', '+2']) assert.ok(arrows.includes(`>${words}<`), words);
+});

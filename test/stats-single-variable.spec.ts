@@ -139,7 +139,7 @@ test.describe('the figures carry their data', () => {
 
   test('every figure on the page has a title and a description, and the links to the data-set page work', async ({ page }) => {
     const figures = page.locator('main svg.stats-fig');
-    expect(await figures.count()).toBe(14);
+    expect(await figures.count()).toBe(17);
     for (const svg of await figures.all()) {
       expect((await svg.locator('title').textContent())?.trim()).toBeTruthy();
       expect((await svg.locator('desc').textContent())?.trim()).toBeTruthy();

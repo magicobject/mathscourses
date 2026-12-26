@@ -545,3 +545,20 @@ test('the page has the structure the A-level books ask for', () => {
   assert.ok(!/\b(just|simply|obviously|clearly|easy)\b/i.test(SOURCE.replace(/<[^>]+>/g, ' ')), 'no banned words');
   assert.ok(!/[^\x00-\x7f]/.test(SOURCE), 'the source is plain ASCII');
 });
+
+test('the fences picture has the twelve cycling times, the quartiles and the fences worked out again here', () => {
+  const svg = FIGURES['outliers-cleaning-fences']();
+  const times = [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 47];
+  const q1 = (times[2] + times[3]) / 2;
+  const q3 = (times[8] + times[9]) / 2;
+  const fences = [q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)];
+  const dots = [...svg.matchAll(/data-value="([\d.]+)" data-outlier="(true|false)" cx="([\d.]+)"/g)].map((m) => [Number(m[1]), m[2] === 'true', Number(m[3])]);
+  assert.deepEqual(dots.map(([value]) => value), times);
+  assert.deepEqual(dots.filter(([, outlier]) => outlier).map(([value]) => value), [47]);
+  assert.match(svg, new RegExp(`data-q1="${q1}" data-q3="${q3}"`));
+  const drawn = [...svg.matchAll(/data-fence="([\d.]+)"><line [^>]*x1="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.deepEqual(drawn.map(([at]) => at), fences);
+  // The fences stand on the dots' own scale.
+  const perMinute = (dots[11][2] - dots[0][2]) / (47 - 17);
+  for (const [at, x] of drawn) assert.ok(Math.abs(x - (dots[0][2] + (at - 17) * perMinute)) < 0.05, `${at}`);
+});

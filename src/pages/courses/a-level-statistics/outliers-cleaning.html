@@ -96,6 +96,7 @@
       <ol class="steps"><li>In order: 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 47. With 12 values, the lower half is the first 6 and the upper half is the last 6.</li><li>{m:Q_1=(19+20)/2=19.5} and {m:Q_3=(25+26)/2=25.5}, so {m:"IQR"=25.5-19.5=6}.</li><li>{m:1.5*"IQR"=1.5*6=9}.</li><li>Lower fence {m:19.5-9=10.5}. Upper fence {m:25.5+9=34.5}.</li><li>No time is below 10.5. Only 47 is above 34.5.</li></ol>
       <p>So 47 minutes is an outlier, and no other time is. The fences are 9 minutes beyond the quartiles, and 47 is more than 20 minutes beyond the upper quartile.</p>
     </div>
+    <figure class="figure-lg">{fig:outliers-cleaning-fences}<figcaption>The twelve cycling times as dots, with the box from {m:Q_1} to {m:Q_3} above them. Each fence is one and a half box-lengths beyond the box. Only 47 is outside the fences.</figcaption></figure>
     <p><b>Why 1.5?</b> It is a choice that has become standard, not a law of nature. It is wide enough that most values in ordinary data lie inside the fences, so a value beyond them deserves a second look. Why the rule is built on the quartiles, and not on the mean, is in &ldquo;Why it works&rdquo; at the end of the page.</p>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -680,7 +681,7 @@
     <p>So far you used the data to find the fences or the limits. Now turn it round: you are given the fences or the limits, and you find the quartiles, the mean or the standard deviation.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the quartiles to the fences: {m:Q_1-1.5*"IQR"} and {m:Q_3+1.5*"IQR"}. From <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> and {m:sigma} to the limits <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> {m:+- 2 sigma}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the fences to the quartiles: the fences are {m:4*"IQR"} apart. From the limits to <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> and {m:sigma}: the mean is halfway between them, and they are {m:4 sigma} apart.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the fences to the quartiles: the fences are {m:4*"IQR"} apart. In lesson 1&rsquo;s picture, that is {m:1.5+1+1.5=4} box-lengths. From the limits to <math alttext="x bar"><mover accent="true"><mi>x</mi><mo>&macr;</mo></mover></math> and {m:sigma}: the mean is halfway between them, and they are {m:4 sigma} apart.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: the quartiles from the fences</h3>

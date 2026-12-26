@@ -364,3 +364,30 @@ test('every question with marks has a mark scheme with one line per mark, and ev
     assert.equal((q.block.match(/data-correct/g) ?? []).length, 1, q.text.slice(0, 50));
   }
 });
+
+test('every small cloud has the r its label claims, worked out from the points drawn', () => {
+  const panelsOf = (id) => FIGURES[id]().split('<g data-panel="').slice(1).map((part) => ({
+    name: part.slice(0, part.indexOf('"')),
+    points: [...part.matchAll(/data-x="([^"]+)" data-y="([^"]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]),
+  }));
+  const kinds = Object.fromEntries(panelsOf('bivariate-kinds').map(({ name, points }) => [name, regression(points).r]));
+  // The page's own words: strong above about 0.7, weak below about 0.4.
+  assert.ok(kinds['strong positive'] > 0.7 && kinds['strong negative'] < -0.7);
+  assert.ok(kinds['weak positive'] > 0.2 && kinds['weak positive'] < 0.4 && kinds['weak negative'] < -0.2 && kinds['weak negative'] > -0.4);
+  assert.ok(Math.abs(kinds['no correlation']) < 0.01 && Math.abs(kinds['a curve, not linear']) < 0.1);
+  assert.equal(Object.keys(kinds).length, 6);
+  for (const id of ['bivariate-scale-of-r', 'bivariate-steep-shallow']) {
+    for (const { name, points } of panelsOf(id)) {
+      assert.equal(points.length, 12);
+      assert.ok(Math.abs(regression(points).r - Number(/r = (-?[\d.]+)/.exec(name)[1])) < 0.005, `${id}: ${name}`);
+    }
+  }
+  assert.deepEqual(panelsOf('bivariate-scale-of-r').map(({ name }) => name), ['r = -1', 'r = 1', 'r = -0.65', 'r = 0.65', 'r = 0']);
+});
+
+test('the sugar line picture has the worked example\'s range and its two predictions', () => {
+  const svg = FIGURES['bivariate-sugar-range']();
+  assert.match(svg, /data-range-from="20" data-range-to="60"/);
+  const points = [...svg.matchAll(/<circle class="pt" data-x="([^"]+)" data-y="([^"]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(points, [35, 95].map((x) => [x, Number((84.5 - 0.92 * x).toFixed(1))]));
+});
