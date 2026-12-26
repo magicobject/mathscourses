@@ -196,7 +196,7 @@ function buildFourPoints(id) {
     mark(p, meta, `p${angle}`, x, y, { on: 'circle', text: `${angle}${DEG}`, dx: right ? 14 : -14, dy: y > 0 ? -8 : 24, anchor: right ? 'start' : 'end' });
     // the sign of each coordinate, on a second line further from the x-axis
     const sign = (value) => (value > 0 ? '+' : MINUS);
-    p.raw(`<text class="svg-t small" data-signs="${angle}" x="${f(p.X(x) + (right ? 14 : -14))}" y="${f(p.Y(y) + (y > 0 ? -46 : 62))}" text-anchor="${right ? 'start' : 'end'}">(${sign(x)}, ${sign(y)})</text>`);
+    p.raw(`<text class="svg-t small" data-signs="${angle}" x="${f(p.X(x) + (right ? 14 : -14))}" y="${f(p.Y(y) + (y > 0 ? -50 : 66))}" text-anchor="${right ? 'start' : 'end'}">(${sign(x)}, ${sign(y)})</text>`);
   }
   meta.facts = ['30', '150', '210', '330'];
   return finish(p, meta, { id, title: 'Four points that are mirror images in the axes', desc: 'The unit circle with four marked points, at 30, 150, 210 and 330 degrees. Each is joined to the origin, and a dashed line joins each to the x-axis. The four lines from the origin all make an angle of 30 degrees with the x-axis. The four points are the corners of a rectangle, so they are mirror images of each other in the axes. The signs of the coordinates (x, y) are written beside each point: both positive at 30 degrees, negative then positive at 150, both negative at 210, and positive then negative at 330.' });
@@ -245,8 +245,8 @@ function buildCircleToGraph(id) {
     text('small', circleX(angle) + dx, Y(h) + dy, `${angle}${DEG}`, anchor);
     seg('tick', graphX(angle), Y(0) - 6, graphX(angle), Y(0) + 6);
   }
-  // the graph's angles sit in a row under the picture, clear of the wave
-  for (const angle of [...CIRCLE_TO_GRAPH, 360]) text('small', graphX(angle), Y(-1) + 56, `${angle}${DEG}`);
+  // the graph's angles sit in a row under the picture, clear of the wave; 90 goes up under the axis, or it would touch 150 on a phone
+  for (const angle of [...CIRCLE_TO_GRAPH, 360]) text('small', graphX(angle), angle === 90 ? Y(0) + 36 : Y(-1) + 56, `${angle}${DEG}`);
   seg('tick', graphX(360), Y(0) - 6, graphX(360), Y(0) + 6);
   text('alt', graphX(374) + 16, Y(0) - 14, 'x', 'end');
   text('alt', graph.x0, Y(1.3) - 10, 'y');

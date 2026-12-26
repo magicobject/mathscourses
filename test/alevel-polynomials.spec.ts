@@ -197,12 +197,12 @@ test('the figure captions and descriptions name the roots the curves have', asyn
   expect(((x: number) => (x + 1) * (x - 2) * (x - 3))(0)).toBe(6);
   for (const id of Object.keys(FIGURES)) expect(FIGURES[id](), id).toContain('<desc');
   // the grid: (2x - 1)(x^2 + 3x - 4) = 2x^3 + 5x^2 - 11x + 4
-  for (let x = -5; x <= 5; x += 1) expect((2 * x - 1) * (x * x + 3 * x - 4)).toBe(2 * x ** 3 + 5 * x * x - 11 * x + 4);
+  for (let x = -5; x <= 5; x += 1) expect((2 * x - 1) * (x * x + 3 * x - 4)).toBeCloseTo(2 * x ** 3 + 5 * x * x - 11 * x + 4, 9);
   expect(desc('polynomials-grid')).toContain('2x cubed plus 5x squared minus 11x plus 4');
   expect(((x: number) => x ** 3 - 2 * x * x - 2 * x - 3)(3)).toBe(0);
   expect(desc('polynomials-one-root')).toMatch(/\(3, 0\)/);
   const h = (x: number) => (x + 2) * (x - 1) * (x - 4);
-  expect([h(-2), h(1), h(4), h(0), 2 * h(0)]).toEqual([0, 0, 0, 8, 16]);
+  expect([h(-2), h(1), h(4), h(0), 2 * h(0)].map((value) => value + 0)).toEqual([0, 0, 0, 8, 16]);
   expect(desc('polynomials-stretch')).toMatch(/\(0, 8\)[\s\S]*\(0, 16\)/);
 });
 
