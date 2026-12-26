@@ -81,7 +81,7 @@ High findings only so far, one pull request for each batch.
 
 ### U3. Linear algebra
 
-Nothing yet.
+- UNI-12, UNI-13, UNI-15: #669
 
 ### U4. Groups
 
