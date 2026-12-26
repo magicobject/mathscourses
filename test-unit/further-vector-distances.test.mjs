@@ -798,7 +798,7 @@ test('the figures are drawn from the lines, planes and points they stand for', (
 
 test('every figure has a title and a description, an id from the topic, and the question figure does not give the answer', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 4);
+  assert.equal(ids.length, 5);
   for (const id of ids) {
     assert.ok(id.startsWith('vector-distances-'), id);
     const svg = FIGURES[id]();
@@ -995,4 +995,17 @@ test('the page covers what the syllabus lists for this topic and leaves the late
     assert.ok(text.includes(word), word);
   }
   assert.doesNotMatch(SOURCE, /\u00d7/);
+});
+
+test('the reflection figure draws P, its foot and its image in the plane, with the two lengths equal', () => {
+  const svg = FIGURES['vector-distances-reflection']();
+  const { P, foot } = SHAPES.pointPlane;
+  const segments = Object.fromEntries(guidesOf(svg).map((found) => [found.name, found]));
+  assert.deepEqual([segments['to-foot'].from, segments['to-foot'].to], [P, foot]);
+  assert.deepEqual([segments.beyond.from, segments.beyond.to], [foot, [-1, 0, -1]], 'the image the worked example finds');
+  assert.ok(SOURCE.includes("The reflection is {m:P'(-1, 0, -1)}"));
+  const corners = /data-face="plane" data-corners="([^"]*)"/.exec(svg)[1].split(' ').map((corner) => corner.split(',').map(Number));
+  for (const [x, y, z] of corners) assert.ok(Math.abs(2 * x + y + 2 * z - 5) < 1e-6, 'the strip is on the plane');
+  assert.deepEqual(segments['to-foot'].to.map((entry, axis) => entry - P[axis]), [-2, -1, -2], 'along the normal (2, 1, 2)');
+  assert.equal((svg.match(/data-equal="/g) ?? []).length, 2);
 });

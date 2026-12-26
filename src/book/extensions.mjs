@@ -503,6 +503,7 @@ export const EXTENSIONS = {
       'functions-graphs': 'the solutions of a quadratic equation are where its parabola crosses the x-axis.',
       'circle-equation': 'a missing coordinate comes from an equation such as k&sup2; = 25, which has a positive and a negative solution.',
       proof: 'completing the square shows that an expression is always positive, and expanding and factorising prove that it is a multiple of a number.',
+      differentiation: 'the turning points of a cubic curve come from solving a quadratic equation.',
     },
     also: [
       { id: 'simultaneous-equations', why: 'substituting a line into a curve gives a quadratic equation to solve.' },
@@ -614,6 +615,7 @@ export const EXTENSIONS = {
     next: {
       'functions-graphs': 'graphs of y = 2<sup>x</sup> are exponential graphs.',
       'percentage-change': 'a repeated percentage change is a multiplier to a power, such as 1.05<sup>n</sup>.',
+      differentiation: 'the rule for the gradient of a curve multiplies by the power and then takes 1 off it.',
     },
     also: [
       { id: 'surds', why: 'a square root can be written as a power: &radic;2 = 2<sup>1/2</sup>.' },
@@ -831,6 +833,7 @@ export const EXTENSIONS = {
 <p>Calculus asks one more question: how steep is a curve at one exact point? The answer is the gradient of the tangent there, found at A level by differentiating. It connects the shape of a curve to its equation.</p>`,
     next: {
       'rates-of-change': 'a curve has a gradient that changes, so you find average rates from chords and the rate at a point from a tangent.',
+      differentiation: 'the turning points of a curve come from its equation, and its shape shows which is a maximum.',
     },
     also: [],
     alevel: [
@@ -939,7 +942,9 @@ export const EXTENSIONS = {
     deeper: `<p>The idea of a tangent as the limit of chords is the start of calculus. If the distance is s = t&sup2;, the chord from t = 3 to t = 3 + h has gradient 6 + h, and as h shrinks to 0 the gradient becomes exactly 6. Doing this for any t gives the gradient 2t, so the speed at time t is 2t metres per second. That rule is found by differentiating, which you meet at A-level.</p>
 <p>The area under a curve has a matching idea. Trapezia with narrower and narrower strips give estimates that close in on one number, the exact area. For v = 8t &minus; t&sup2; between 0 and 8 seconds, 2 strips give 64 m, 4 strips give 80 m and 8 strips give 84 m, closing in on 85.33&hellip; m. Finding that exact number is called integration.</p>
 <p>The two ideas are linked. Speed is the gradient of distance, and distance is the area under speed. Going from distance to speed and going from speed to distance undo each other, which is one of the most useful facts in all of mathematics.</p>`,
-    next: {},
+    next: {
+      differentiation: 'a rule that gives the gradient of a curve at any point, without drawing the tangent.',
+    },
     also: [],
     alevel: [
       { id: 'differentiation-basics', why: 'the gradient of a tangent found exactly, as the limit of chord gradients.' },
@@ -954,6 +959,28 @@ export const EXTENSIONS = {
     puzzle: {
       q: 'A car&rsquo;s speed rises steadily from 0 to 20 m/s in 10 seconds. How far does it travel? How far would it travel in 10 seconds at a steady 10 m/s?',
       a: 'The distance is the area of a triangle: {frac:1/2} &times; 10 &times; 20 = 100 m. At a steady 10 m/s the distance is 10 &times; 10 = 100 m. They are the same, because when the speed changes steadily the average speed is halfway between the start and end speeds, (0 + 20) &divide; 2 = 10 m/s.',
+    },
+  },
+  differentiation: {
+    deeper: `<p>If you differentiate a second time, you get the rate at which the gradient itself changes. For y = x&sup2; the gradient is 2x, and differentiating again gives 2. That is positive, so the gradient is always increasing, which is why the curve bends upwards into a U shape. At a turning point, a positive second result means a minimum and a negative one means a maximum.</p>
+<p>The rule does not always give two turning points for a cubic. For y = x&sup3; the gradient is 3x&sup2;, which is 0 at x = 0. But it is positive on both sides, so the curve goes up, is level for a moment, and goes up again. A point like that is called a point of inflection.</p>
+<p>You can also run the rule backwards: add 1 to the power, then divide by the new power. This is called integration, and it finds the area under a curve.</p>`,
+    next: {},
+    also: [
+      { id: 'direct-inverse-proportion', why: 'the curve y = k/x of inverse proportion has a gradient you can now find.' },
+    ],
+    alevel: [
+      { id: 'differentiation-basics', why: 'the rule proved from chords, and used with powers that are fractions.' },
+      { id: 'differentiation-applications', why: 'tangents, normals and turning points, with the second derivative as a test.' },
+    ],
+    subjects: [
+      { subject: 'Physics', note: 'velocity and acceleration come from differentiating displacement.' },
+      { subject: 'Business and economics', note: 'the greatest profit and the least cost are turning points.' },
+      { subject: 'Biology and medicine', note: 'the rate at which a medicine leaves the blood is the gradient of a curve.' },
+    ],
+    puzzle: {
+      q: 'Differentiate the area of a circle, &pi;r&sup2;, thinking of r as the letter that changes. Then differentiate the volume of a sphere, {frac:4/3}&pi;r&sup3;. What do you notice about the two answers?',
+      a: 'The area gives 2&pi;r, the circumference of the circle. The volume gives 4&pi;r&sup2;, the surface area of the sphere. When the radius grows a little, the extra part is a thin ring or a thin skin, and its size is the edge multiplied by the small extra radius.',
     },
   },
 

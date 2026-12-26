@@ -8,7 +8,7 @@ import { openFresh, reloadFresh } from './support/reload-fresh';
 // The Further Pure "Arc length and surface area of revolution" page in a real browser: typed answers are marked as the page promises
 // (any equal fraction, a decimal to 3 places), the author's own message shows for a common slip, a multiple-choice option (picked by
 // its written letter, because the on-screen order is shuffled) explains itself, a "Now you finish it" blank is marked, a written part
-// shows its mark scheme, the three figures have no label touched by a line, a curve or another label at 1280px and 320px, the page is
+// shows its mark scheme, the figures have no label touched by a line, a curve or another label at 1280px and 320px, the page is
 // accessible in the states a student really sees, light and dark and at 320px, and nothing is asked of another website.
 // The answers themselves are recomputed by numerical integration in test-unit/further-arc-length-surface-area.test.mjs.
 const PAGE_PATH = '/courses/further-pure/arc-length-surface-area.html';
@@ -136,7 +136,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
 test.describe('the figures are legible', () => {
   // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or curve lies inside it
-  for (const figureId of ['arc-length-surface-area-chords', 'arc-length-surface-area-cycloid', 'arc-length-surface-area-spin']) {
+  for (const figureId of ['arc-length-surface-area-chords', 'arc-length-surface-area-cycloid', 'arc-length-surface-area-polar-step', 'arc-length-surface-area-spin']) {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
       test(`${figureId}: no label touches a line, a curve or another label at ${viewport.width}px`, async ({ page }) => {
         await page.setViewportSize(viewport);

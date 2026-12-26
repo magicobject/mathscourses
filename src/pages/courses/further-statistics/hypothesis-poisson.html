@@ -103,7 +103,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: setting up</h2>
-    <div class="q" data-answers="7.5" data-mode="value">
+    <div class="q" data-answers="7.5" data-mode="value" data-context="travel">
       <p class="qtext">Buses arrive at a stop at random, 1.5 per hour on average. A passenger counts the buses over 5 hours to test whether the rate has changed. If {m:H_0} is true, what is the mean of the count? Type the number only.</p>
       <ol class="ladder"><li>The count is over 5 hours, not one.</li><li>Scale the hourly rate.</li></ol>
       <ul class="wrong">
@@ -111,7 +111,7 @@
       </ul>
       <div class="solution"><p>{m:1.5*5=7.5}, so {m:X sim "Po"(7.5)}.</p></div>
     </div>
-    <div class="q" data-answers="10.5" data-mode="value">
+    <div class="q" data-answers="10.5" data-mode="value" data-context="computing">
       <p class="qtext">A website has 45 sign-ups in a 30-day month on average. To test whether sign-ups have dropped, it counts them for one week. If {m:H_0} is true, what is the mean of the count? Type the number only.</p>
       <ol class="ladder"><li>Find the rate per day first.</li><li>A week is 7 days.</li></ol>
       <ul class="wrong">
@@ -119,7 +119,7 @@
       </ul>
       <div class="solution"><p>The rate is {m:frac(45, 30)=1.5} per day, so over 7 days the mean is {m:1.5*7=10.5}, and {m:X sim "Po"(10.5)}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="animals">
       <p class="qtext">A biologist counts 9 birds landing on a feeder in an hour, and thinks birds now land less often than the usual 14 an hour. Which hypotheses should she test?</p>
       <ul class="options">
         <li data-correct>{m:H_0}: {m:lambda=14}, {m:H_1}: {m:lambda<14}, where {m:lambda} is the mean number landing per hour</li>
@@ -129,7 +129,7 @@
       <ol class="ladder"><li>Hypotheses are about the rate, not the sample.</li><li>Which value is the claim to be tested?</li></ol>
       <div class="solution"><p>{m:H_0} is the usual rate, {m:lambda=14}, and &ldquo;less often&rdquo; gives {m:H_1}: {m:lambda<14}. Her count of 9 is the test statistic.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A shop owner says customers complain &ldquo;at a different rate&rdquo; since a new policy. Which alternative hypothesis fits?</p>
       <ul class="options">
         <li data-correct>{m:lambda!=lambda_0}, a two-tailed test</li>
@@ -194,7 +194,7 @@
       </ul>
       <div class="solution"><p>{m:P(X>=7)=1-P(X<=6)=1-0.966491=0.033509}, which is 0.0335.</p></div>
     </div>
-    <div class="q" data-answers="0.0342" data-mode="value">
+    <div class="q" data-answers="0.0342" data-mode="value" data-context="business">
       <p class="qtext">Calls reach a help desk at random, 0.8 a day on average. Over 10 days after a product launch there are 14 calls. For a test of whether the daily rate has gone up, find the p-value, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Scale the mean to 10 days first.</li><li>The p-value is {m:P(X>=14)} for that Poisson distribution.</li></ol>
       <ul class="wrong">
@@ -415,7 +415,7 @@
       <ol class="ladder"><li>How much of the 10% does each tail get?</li><li>What did {m:H_1} say: a direction, or a change?</li></ol>
       <div class="solution"><p>Each tail gets 0.05, and 0.031 is less than 0.05, so reject {m:H_0}. {m:H_1} said &ldquo;changed&rdquo;, so the conclusion says the mean number of call-outs per night has changed.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A test at the 5% level of whether the mean number of parcels a depot loses per month has gone up has critical region {m:X>=13}. In one month 11 parcels are lost. Which conclusion is best?</p>
       <ul class="options">
         <li data-correct>Do not reject {m:H_0}. There is not enough evidence at the 5% level to suggest that the mean number of parcels lost per month has gone up</li>
@@ -478,7 +478,7 @@
       </ul>
       <div class="solution"><p>{m:P(X>=9)=0.0117} and {m:P(X>=10)=0.0040}, so the smallest count that rejects is 10.</p></div>
     </div>
-    <div class="q" data-answers="15" data-mode="value">
+    <div class="q" data-answers="15" data-mode="value" data-context="sport">
       <p class="qtext">Goals are scored at random at 1.8 per match on average. Over 5 matches, a test of whether the rate per match has gone up uses the 5% level. Find the smallest number of goals in the 5 matches that would reject {m:H_0}. Type the number only.</p>
       <ol class="ladder"><li>Scale the mean to 5 matches.</li><li>Find the first {m:c} with {m:P(X>=c)<=0.05}.</li></ol>
       <ul class="wrong">
@@ -513,7 +513,7 @@
       <ol class="ladder"><li>Does {m:1-P(X<=8)} include 8?</li><li>Which cumulative probability keeps 8 in the tail?</li></ol>
       <div class="solution"><p>{m:P(X>=8)=1-P(X<=7)=0.0267}. It is still less than 0.05, so the decision stands here, but with other numbers the slip changes it.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext"><b>Cal says:</b> Lorries pass a checkpoint at 0.5 per minute on average. In 30 minutes, 23 pass. He tests {m:H_1}: {m:lambda>0.5} with {m:X sim "Po"(0.5)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The count is over 30 minutes, so if {m:H_0} is true, {m:X sim "Po"(15)}</li>
@@ -538,7 +538,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="0.0154" data-mode="value">
+    <div class="q" data-answers="0.0154" data-mode="value" data-context="business">
       <p class="qtext">A shop sells a magazine at 0.9 a day on average. After it moves the magazine, it sells 9 in 20 days. For a test of whether the daily rate has gone down, find the p-value, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Scale the mean to 20 days.</li><li>{m:H_1} says smaller: which tail?</li></ol>
       <ul class="wrong">
@@ -707,7 +707,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Push it!</h2>
-    <div class="q" data-answers="0.0378" data-mode="value">
+    <div class="q" data-answers="0.0378" data-mode="value" data-context="travel">
       <p class="qtext">Last year a road had 18 accidents. This year it had 8. Accidents happen at random, but nobody knows the mean number in a year. Suppose the mean has not changed. Given that there were 26 accidents in the two years together, find the probability that at most 8 of them were this year, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The unknown mean is the same in both years. So, for any one of the 26 accidents, how likely is it to have been this year and not last year?</li><li>Count how many of the 26 were this year. There is a fixed number of accidents, and each has the same chance of being this year. Which distribution is that?</li></ol>
       <ul class="wrong">
@@ -720,7 +720,7 @@
         <p>{m:P(X<=8)=0.0378}. As a one-tailed test at the 5% level: 0.0378 is less than 0.05. There is evidence at the 5% level to suggest that the mean number of accidents in a year has fallen.</p>
       </div>
     </div>
-    <div class="q" data-answers="0.334" data-mode="value">
+    <div class="q" data-answers="0.334" data-mode="value" data-context="medicine">
       <p class="qtext">In each of 20 hospital wards the number of falls in a month is {m:"Po"(6)}, independently. One month the worst ward had 12 falls. A manager says: &ldquo;{m:P(X>=12)=0.0201}, so this ward must have a problem.&rdquo; But the ward was picked because it was the worst. Find the probability that at least one of the 20 wards has 12 or more falls, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>The manager&rsquo;s probability is for one ward that was chosen before looking. How many wards had the chance to be the worst?</li><li>Start from the opposite: no ward has 12 or more. Use the unrounded value of {m:P(X>=12)}.</li></ol>
       <ul class="wrong">

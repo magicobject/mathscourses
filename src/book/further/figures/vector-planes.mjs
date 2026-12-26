@@ -10,6 +10,7 @@
 // A drawing of space is not to scale along the x-axis and right angles do not look like right angles, so a normal vector does not
 // look perpendicular to its plane. The figures that ask a question say that the picture cannot decide it.
 import { scene, arrow, guide, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
+import { shadeFace, faintLines } from '../space-lib.mjs';
 
 /** The planes each picture shows, written once: n . r = k, a point of the plane, and two directions that lie in it. */
 export const PLANES = {
@@ -32,6 +33,9 @@ export const PLANES = {
     line: { point: r(0, 1, 2), direction: r(1, 3, 1) },
   },
 };
+
+/** Lesson 2: the plane through three points. b and c go from A to B and from A to C. The grid lines are half a step apart. */
+export const THREE_POINTS = { A: r(1, 0, 2), B: r(3, 1, 1), C: r(2, 2, 4), stepsFrom: -0.5, stepsTo: 1.5, gridStep: 0.5 };
 
 const along = (point, direction, t) => point.map((entry, axis) => entry + t * direction[axis]);
 const dot = (u, v) => u.reduce((total, entry, axis) => total + entry * v[axis], 0);
@@ -82,6 +86,27 @@ export const FIGURES = {
     return finish(st, {
       title: 'A plane through the point A, with a normal vector n sticking out of it',
       desc: 'Three axes meet at the origin O, (0, 0, 0). A dashed arrow a goes from O to the point A at (2, 1, 2). A flat four-sided patch of the plane x + 2y + 2z = 8 is drawn round A. A second arrow n starts at A and points away from the plane at a right angle to it, with components 1, 2 and 2. A short solid arrow lies in the plane from A to a second point R of the plane, at (3, 0.5, 2). The picture is not to scale along the x-axis, so the right angle does not look like a right angle.',
+    });
+  },
+
+  // ---- lesson 2: every point of the plane is some steps along b and some along c ----
+  'vector-planes-two-directions': () => {
+    const { A, B, C, stepsFrom, stepsTo, gridStep } = THREE_POINTS;
+    const [b, c] = [minus(B, A), minus(C, A)];
+    const inPlane = (lambda, mu) => along(along(A, b, lambda), c, mu);
+    const st = scene('vector-planes-two-directions', { axes: { x: 3, y: 3, z: 4 }, maxUnit: 110, maxH: 560 });
+    shadeFace(st, { name: 'plane', corners: [inPlane(stepsFrom, stepsFrom), inPlane(stepsTo, stepsFrom), inPlane(stepsTo, stepsTo), inPlane(stepsFrom, stepsTo)] });
+    const counts = Array.from({ length: Math.round((stepsTo - stepsFrom) / gridStep) + 1 }, (_, index) => stepsFrom + index * gridStep);
+    faintLines(st, { name: 'along-c', lines: counts.map((lambda) => [inPlane(lambda, stepsFrom), inPlane(lambda, stepsTo)]) });
+    faintLines(st, { name: 'along-b', lines: counts.map((mu) => [inPlane(stepsFrom, mu), inPlane(stepsTo, mu)]) });
+    arrow(st, { name: 'b', from: A, vec: b, text: 'b' });
+    arrow(st, { name: 'c', from: A, vec: c, text: 'c' });
+    arrow(st, { name: 'c-from-B', from: B, vec: c, cls: 'curve-b' });
+    arrow(st, { name: 'b-from-C', from: C, vec: b, cls: 'curve-b' });
+    for (const [name, at] of [['A', A], ['B', B], ['C', C], ['R', inPlane(1, 1)]]) mark(st, { name, at, text: name });
+    return finish(st, {
+      title: 'A plane covered by a slanted grid, made by steps along two directions b and c from the point A',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A shaded patch of the plane through A(1, 0, 2), B(3, 1, 1) and C(2, 2, 4) is drawn. Two arrows start at A: b goes to B and c goes to C. Faint dotted lines in the patch, some parallel to b and some parallel to c, make a grid of four-sided shapes, with the lines half a step apart. A dashed arrow from B, the same as c, and a dashed arrow from C, the same as b, both end at the point R, which is one step along b and one step along c from A.',
     });
   },
 

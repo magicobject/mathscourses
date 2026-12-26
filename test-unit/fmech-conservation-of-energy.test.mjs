@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/conservation-of-energy.mjs';
+import { FIGURES, PENDULUM } from '../src/book/fmech/figures/conservation-of-energy.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/conservation-of-energy.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/conservation-of-energy.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -211,6 +211,14 @@ test('the page words are the glossary ids, in order, and every term is used', ()
 
 test('no question or option uses a {term:...} (terms are for teaching text only)', () => {
   for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n    <\/div>\r?\n/)[0], /\{term:/);
+});
+
+test('the pendulum picture is to scale and does not print the height fallen', () => {
+  const svg = FIGURES['conservation-of-energy-pendulum']();
+  const fall = PENDULUM.length * (1 - Math.cos((PENDULUM.angle * Math.PI) / 180));
+  assert.ok(Math.abs(fall - 0.4) < 1e-9);
+  assert.ok(Math.abs(Number(/data-fall="([^"]+)"/.exec(svg)[1]) - fall) < 0.001);
+  assert.doesNotMatch(svg.replace(/<[^>]*>/g, ' '), /0\.4\b/);
 });
 
 test('the figures are drawn from the numbers the page states', () => {

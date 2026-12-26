@@ -7,7 +7,7 @@ import { openFresh } from './support/reload-fresh';
 
 // The Further Pure "distances" page in a real browser: typed numbers, fractions and columns of three are marked as the page promises,
 // the author's own messages show for the common slips (no division by the length of the normal, a lost sign in the normal, the
-// other way round), a multiple-choice option explains itself, a written answer shows its mark scheme, the four 3-D figures are drawn
+// other way round), a multiple-choice option explains itself, a written answer shows its mark scheme, the five 3-D figures are drawn
 // with their descriptions, the page is accessible in the states a student really sees, light and dark and at 320px, and nothing is
 // asked of another website. The answers themselves are recomputed in test-unit/further-vector-distances.test.mjs.
 const PAGE_PATH = '/courses/further-pure/vector-distances.html';
@@ -120,10 +120,10 @@ test.describe('the maths and the figures are drawn and the page is navigable', (
     await expect(page.locator('main math mfrac').first()).toBeAttached();
   });
 
-  test('the four figures are drawn, each with a title and a description, and the question figure does not name the answer', async ({ page }) => {
+  test('the five figures are drawn, each with a title and a description, and the question figure does not name the answer', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const figures = page.locator('main figure svg[role="img"]');
-    await expect(figures).toHaveCount(4);
+    await expect(figures).toHaveCount(5);
     const words = await figures.evaluateAll((nodes) => nodes.map((node) => ({
       title: node.querySelector('title')?.textContent ?? '',
       desc: node.querySelector('desc')?.textContent ?? '',
@@ -139,7 +139,7 @@ test.describe('the maths and the figures are drawn and the page is navigable', (
     for (const text of await questionFigures.evaluateAll((nodes) => nodes.map((node) => node.textContent ?? ''))) {
       expect(text).not.toMatch(/\b4 units\b|distance is|shortest/i);
     }
-    await expect(page.locator('main figure svg line.guide')).toHaveCount(3);
+    await expect(page.locator('main figure svg line.guide')).toHaveCount(5); // one shortest segment in three figures, and the two halves of the reflection's line
   });
 
   test('every grid has one named box for each entry of its answer, all columns of three', async ({ page }) => {

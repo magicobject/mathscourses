@@ -282,7 +282,7 @@ test('the worked examples give the numbers the page says', () => {
 
 // ---------- the figures ----------
 
-const USED_FIGURES = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
+const USED_FIGURES = [...FULL_SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
 
 const forcesOf = (svg) => [...svg.matchAll(/data-force="([^"]*)" data-angle="([^"]*)" data-kind="([^"]*)"/g)].map((m) => ({ label: m[1], angle: Number(m[2]), kind: m[3] }));
 
@@ -320,6 +320,11 @@ test('each figure draws the forces the page says, each starting on the body and 
     'two-rights': [['9 N', 0], ['4 N', 0], ['P', 180], ['R', 90], ['5 N', 90], ['W', 270]],
     'model-smooth': [['W', 270], ['R', 90], ['15 N', 0]],
     'model-rough': [['W', 270], ['R', 90], ['15 N', 0], ['D', 180]],
+    'not-a-pair': [['W', 270], ['R', 90]],
+    'contact-pair': [['R', 90], ['push of the laptop on the table', 270]],
+    'gravity-pair': [['W', 270], ['pull of the laptop on the Earth', 90]],
+    'scales-pair': [['R', 90], ['push of the person on the scales', 270]],
+    'q-painter': [], // a set-up: which forces act is what the question asks the reader to work out
   };
   assert.deepEqual(Object.keys(expected).map((name) => `forces-equilibrium-${name}`).sort(), Object.keys(FIGURES).sort());
   for (const [name, forces] of Object.entries(expected)) {
@@ -386,4 +391,15 @@ test('the page keeps the mechanics conventions: modelling section, g = 9.8, no "
 
 test('the page follows the book-wide accuracy convention (plan section 7a)', () => {
   assertAccuracyConvention(SOURCE);
+});
+
+test('a third-law pair is drawn as two equal and opposite forces, each starting on a different body', () => {
+  for (const name of ['contact-pair', 'gravity-pair', 'scales-pair']) {
+    const svg = FIGURES[`forces-equilibrium-${name}`]();
+    const arrows = [...svg.matchAll(/data-angle="(\d+)" data-kind="force" data-on="([^"]*)"><line [^>]*y1="([\d.]+)"[^>]*\/><polygon [^>]*points="[\d.]+,([\d.]+)/g)].map(([, angle, on, start, tip]) => ({ angle: Number(angle), on, start: Number(start), length: Math.abs(tip - start) }));
+    assert.equal(arrows.length, 2, name);
+    assert.notEqual(arrows[0].on, arrows[1].on, `${name}: on different bodies`);
+    assert.equal(Math.abs(arrows[0].angle - arrows[1].angle), 180, `${name}: opposite`);
+    assert.equal(arrows[0].length, arrows[1].length, `${name}: equal`);
+  }
 });

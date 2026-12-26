@@ -163,7 +163,10 @@ test.describe('the book is well formed', () => {
     expect(await page.locator('.pyr-node.planned .soon').count()).toBe(0);
     const labels = await page.locator('.layer-label').allTextContents();
     expect(labels[0]).toBe('Step 1: start here');
-    expect(labels).toEqual(labels.map((_, index) => (index === 0 ? 'Step 1: start here' : `Step ${index + 1}`)));
+    // The numbered steps are the English GCSE route; topics only International GCSE examines sit in one unnumbered row after them.
+    const steps = labels.slice(0, -1);
+    expect(steps).toEqual(steps.map((_, index) => (index === 0 ? 'Step 1: start here' : `Step ${index + 1}`)));
+    expect(labels.at(-1)).toBe('International GCSE only');
   });
 
   test('the map says "Start here" on a fresh device, then "Ready for you" once a topic\'s foundations are finished', async ({ page }) => {
