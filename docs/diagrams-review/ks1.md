@@ -128,4 +128,4 @@ Batch 5: not yet.
 
 Batch 6: not yet.
 
-Batch 7: not yet.
+Batch 7: KS1-11, KS1-24. PR #620.
