@@ -59,12 +59,13 @@ function cubeShapes(mark) {
   const { front: f, behind: b } = CUBE;
   let body = poly('ks1-shape', [f.tl, f.tr, f.br, f.bl]) + poly('ks1-shape ks1-shape-top', [f.tl, b.tl, b.tr, f.tr]) + poly('ks1-shape ks1-shape-side', [f.tr, b.tr, b.br, f.br]);
   if (mark === 'face') body += poly('ks1-shape ks1-marked-face', [f.tl, f.tr, f.br, f.bl]);
-  body += path('ks1-hidden-edge', [b.bl, b.tl], [b.bl, b.br], [b.bl, f.bl]);
-  if (mark === 'edge') body += path('ks1-marked-edge', [f.tr, f.br]) + text(212, 118, 'edge', 'ks1-pic-word', 'start') + path('ks1-pointer', [[206, 118], [136, 118]]);
+  // On the filled face ink dashes would be too faint to see, so that one picture leaves the hidden edges out.
+  if (mark !== 'face') body += path('ks1-hidden-edge', [b.bl, b.tl], [b.bl, b.br], [b.bl, f.bl]);
+  if (mark === 'edge') body += path('ks1-marked-edge', [f.tr, f.br]) + text(212, 92, 'edge', 'ks1-pic-word', 'start') + path('ks1-pointer', [[206, 92], [136, 92]]);
   if (mark === 'corner') body += `<circle class="ks1-marked-corner" cx="${f.tr[0]}" cy="${f.tr[1]}" r="9"/>` + text(212, 62, 'corner', 'ks1-pic-word', 'start') + path('ks1-pointer', [[206, 62], [142, 62]]);
-  if (mark === 'face') body += text(212, 118, 'face', 'ks1-pic-word', 'start') + path('ks1-pointer', [[206, 118], [100, 118]]) + '<circle class="ks1-pointer-end" cx="100" cy="118" r="6"/>';
+  if (mark === 'face') body += text(212, 104, 'face', 'ks1-pic-word', 'start') + path('ks1-pointer', [[206, 104], [100, 104]]) + '<circle class="ks1-pointer-end" cx="100" cy="104" r="6"/>';
   if (!mark) return { body, width: 196, height: 178, title: 'A solid shape', desc: CUBE_WORDS };
-  if (mark !== 'names') return { body, width: 290, height: 178, title: 'A solid shape', desc: `${CUBE_WORDS} One ${mark} is marked with the word ${mark}.` };
+  if (mark !== 'names') return { body, width: 290, height: 178, title: 'A solid shape', desc: `${mark === 'face' ? 'A solid shape. All its faces are squares.' : CUBE_WORDS} One ${mark} is marked with the word ${mark}.` };
   return namedCube();
 }
 
@@ -76,12 +77,12 @@ function namedCube() {
   let body = poly('ks1-shape', [f.tl, f.tr, f.br, f.bl]) + poly('ks1-shape ks1-shape-top', [f.tl, b.tl, b.tr, f.tr]) + poly('ks1-shape ks1-shape-side', [f.tr, b.tr, b.br, f.br]);
   body += path('ks1-hidden-edge', [b.bl, b.tl], [b.bl, b.br], [b.bl, f.bl]);
   const [topX, topY] = middle(f.tl, b.tl, b.tr, f.tr);
-  body += text(topX, topY, 'top', 'ks1-pic-word') + text(f.tl[0] + 75, f.tl[1] + 36, 'front', 'ks1-pic-word');
+  body += text(topX - 5, topY, 'top', 'ks1-pic-word') + text(f.tl[0] + 75, f.tl[1] + 34, 'front', 'ks1-pic-word');
   const named = (word, [x, y], [tx, ty], anchor, hidden) => path(hidden ? 'ks1-pointer ks1-pointer-hidden' : 'ks1-pointer', [[x, y], [tx, ty]]) + `<circle class="${hidden ? 'ks1-pointer-end' : 'ks1-clock-pin'}" cx="${round(x)}" cy="${round(y)}" r="5"/>` + text(tx + (anchor === 'start' ? 6 : anchor === 'end' ? -6 : 0), ty + (anchor === 'middle' ? 13 : 0), word, 'ks1-pic-word', anchor);
   body += named('right', middle(f.tr, b.tr, b.br, f.br), [260, 126], 'start', false);
   body += named('left', middle(f.tl, b.tl, b.bl, f.bl), [58, 126], 'end', true);
   body += named('bottom', middle(f.bl, b.bl, b.br, f.br), [168, 222], 'middle', true);
-  body += named('back', middle(b.tl, b.br), [260, 34], 'start', true);
+  body += named('back', [b.tr[0] - 26, b.tr[1] + 14], [260, 34], 'start', true);
   return { body, width: 320, height: 248, title: 'A solid shape with its faces named', desc: 'A solid shape. All its faces are squares. You can see 3 faces: top, front and right. The other 3 are hidden: bottom, back and left.' };
 }
 
