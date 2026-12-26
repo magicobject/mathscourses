@@ -14,6 +14,9 @@
 //   5. The line Re z = 2 and its image under w = z^2, the parabola u = 4 - v^2/16, with P(2, 2) and its image P'(0, 8).
 //   6. (question) The circle |z + 2 - i| = 2, on axes with numbered edges.
 //   7. (question) The parabola u = 9 - v^2/36, on axes with numbered edges.
+//   8. The circle |z - 1| = 1 and its image under w = 1/z, the line u = 1/2; and the circle |z - 2| = 1 and its image, the circle with centre 2/3 and radius 1/3.
+//   9. The four stages of w = 1 + 4/(z - 1) on the circle |z - 1| = 2: the circle, moved 1 to the left, sent through 1/z, then made 4 times as big and moved back.
+//  10. The part of a ring 1 <= |z| <= 2, 0 <= arg z <= pi/3, and its image under w = z^2. The image is drawn from the squares of the points of the first.
 import { plane, label } from '../../alevel/figure-lib.mjs';
 
 const WIDTH = 720;
@@ -24,11 +27,11 @@ const BOTTOM = 52;
 const bare = { ticks: false, tickLabels: false };
 
 /** A plane with the same scale along both axes: the height is worked out from the width and the two ranges. */
-function equalPlane({ xmin, xmax, ymin, ymax, step, xlabel = 'x', ylabel = 'y', scaleNumbers = false }) {
-  const pixelsPerUnit = (WIDTH - LEFT - RIGHT) / (xmax - xmin);
+function equalPlane({ xmin, xmax, ymin, ymax, step, xlabel = 'x', ylabel = 'y', scaleNumbers = false, width = WIDTH, left = LEFT }) {
+  const pixelsPerUnit = (width - left - RIGHT) / (xmax - xmin);
   const height = Math.round(TOP + BOTTOM + (ymax - ymin) * pixelsPerUnit);
   const styles = scaleNumbers ? { tickLabels: false } : bare;
-  return plane({ xmin, xmax, ymin, ymax, xstep: step, ystep: step, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom: BOTTOM, xlabel, ylabel, ...styles });
+  return plane({ xmin, xmax, ymin, ymax, xstep: step, ystep: step, width, height, left, right: RIGHT, top: TOP, bottom: BOTTOM, xlabel, ylabel, ...styles });
 }
 
 /** The scale numbers, written along the bottom and left edges of the picture (outside the grid, so nothing is drawn through them). */
@@ -67,6 +70,53 @@ export const QUESTION_CIRCLE = { centre: [-2, 1], radius: 2 };
 /** Question 2: the parabola u = 9 - v^2/36, the image of Re z = 3 under w = z^2. */
 export const QUESTION_PARABOLA = { vertex: 9, vRange: [-12, 12] };
 export const questionParabolaHeight = (v) => 9 - (v * v) / 36;
+
+/** Lesson 2: under w = 1/z the circle |z - 1| = 1, which passes through 0, goes to the line u = 1/2. P = 2 goes to P' = 1/2. */
+export const INVERSE_CIRCLE_THROUGH_ORIGIN = { centre: [1, 0], radius: 1, imageLineX: 0.5, point: [2, 0], imagePoint: [0.5, 0] };
+/** Lesson 2: under w = 1/z the circle |z - 2| = 1 goes to the circle with centre 2/3 and radius 1/3. The ends 1 and 3 of a diameter go to 1 and 1/3. */
+export const INVERSE_CIRCLE = { centre: [2, 0], radius: 1, imageCentre: [2 / 3, 0], imageRadius: 1 / 3, ends: [[1, 0], [3, 0]], imageEnds: [[1, 0], [1 / 3, 0]] };
+
+const inverseOf = ([x, y]) => [x / (x * x + y * y), -y / (x * x + y * y)];
+/** Lesson 3: w = (z + 3)/(z - 1) = 1 + 4/(z - 1), one step at a time. */
+export const MOBIUS_STEPS = [([x, y]) => [x - 1, y], inverseOf, ([x, y]) => [4 * x + 1, 4 * y]];
+export const MOBIUS_START = { centre: [1, 0], radius: 2, points: { right: [3, 0], top: [1, 2] } };
+/** The curve and the two marked points (3 and 1 + 2i at the start) after the first "count" steps: every point is sent through the steps, so nothing here is typed in. */
+export function mobiusStage(count) {
+  const carry = (point) => MOBIUS_STEPS.slice(0, count).reduce((moved, step) => step(moved), point);
+  const start = circlePoint(MOBIUS_START.centre, MOBIUS_START.radius);
+  const [right, top] = [MOBIUS_START.points.right, MOBIUS_START.points.top].map(carry);
+  return { at: (angle) => carry(start(angle)), right, top };
+}
+
+/** Lesson 5: the region 1 <= |z| <= 2, 0 <= arg z <= pi/3. */
+export const RING_PART = { inner: 1, outer: 2, angle: Math.PI / 3 };
+const squareOf = ([x, y]) => [x * x - y * y, 2 * x * y];
+/** The edge of the region, once round: out along the real axis, round the outer arc, in along the other edge and back round the inner arc. */
+export function ringPartEdge({ inner, outer, angle }) {
+  const count = 40;
+  const along = (from, to) => Array.from({ length: count + 1 }, (_, index) => from + ((to - from) * index) / count);
+  const polar = (r, theta) => [r * Math.cos(theta), r * Math.sin(theta)];
+  return [...along(inner, outer).map((r) => polar(r, 0)), ...along(0, angle).map((theta) => polar(outer, theta)), ...along(outer, inner).map((r) => polar(r, angle)), ...along(angle, 0).map((theta) => polar(inner, theta))];
+}
+export const ringPartImage = () => ringPartEdge(RING_PART).map(squareOf);
+
+/** One picture of the four in "splitting into steps". All four have the same axes and the same scale. Each dot is labelled with the number it is at. */
+function mobiusPicture(count, { xlabel, ylabel, id, title, desc, centre = null, right, top }) {
+  const graph = equalPlane({ xmin: -2.5, xmax: 3.7, ymin: -2.4, ymax: 2.5, step: 1, width: 540, left: 24, xlabel, ylabel });
+  const stage = mobiusStage(count);
+  graph.parametric((t) => stage.at(t)[0], (t) => stage.at(t)[1], 0, TURN);
+  // the centre is marked only while it moves with the circle: 1/z does not send the centre to the new centre, and 0 has no image
+  if (centre !== null) graph.point(centre, 0, { label: String(centre), dx: centre === 0 ? -12 : 0, dy: 38, anchor: centre === 0 ? 'end' : 'middle' });
+  graph.point(...stage.right, { dx: 14, dy: -14, ...right });
+  graph.point(...stage.top, { dx: 14, dy: -14, ...top });
+  return graph.svg({ id, title, desc }).replace(/<text[^>]*><\/text>/g, ''); // the middle two pictures have no names on their axes
+}
+
+/** The part of a ring with the given edge, shaded, with dashed lines from the origin that show its angle. */
+function ringPicture(graph, edge, { inner, outer, angle }) {
+  graph.raw(`<polygon class="shade" points="${edge.map(([x, y]) => `${graph.X(x).toFixed(2)},${graph.Y(y).toFixed(2)}`).join(' ')}"/><polygon class="curve" data-inner="${inner}" data-outer="${outer}" data-angle="${angle.toFixed(6)}" points="${edge.map(([x, y]) => `${graph.X(x).toFixed(2)},${graph.Y(y).toFixed(2)}`).join(' ')}"/>`);
+  graph.line(0, 0, inner * Math.cos(angle), inner * Math.sin(angle), { cls: 'curve-b' });
+}
 
 /** The direction from one point to another, as an angle. */
 const directionOf = (from, to) => Math.atan2(to[1] - from[1], to[0] - from[0]);
@@ -129,6 +179,59 @@ export const FIGURES = {
       desc: 'A graph with x from minus 1 to 3.5 and y from minus 2 to 2, drawn to the same scale on both axes. A vertical line crosses the x-axis at 2. A small circle with its centre on the x-axis, a quarter of the way along the first unit, passes through the origin and through the dot P dash at 0.5, 0. The dot P is on the vertical line, at 2, 0, on the x-axis.',
     });
   },
+  // ---- lesson 2: a circle through the origin, and one that misses it, under w = 1/z ----
+  'further-loci-transformations-inverse-circle-origin': () => {
+    const { centre, radius, imageLineX, point, imagePoint } = INVERSE_CIRCLE_THROUGH_ORIGIN;
+    const graph = equalPlane({ xmin: -0.6, xmax: 2.7, ymin: -1.35, ymax: 1.45, step: 1, width: 540, left: 24 });
+    const onCircle = circlePoint(centre, radius);
+    graph.parametric((t) => onCircle(t)[0], (t) => onCircle(t)[1], 0, TURN);
+    graph.vline(imageLineX, { cls: 'curve-b' });
+    graph.point(...point, { label: 'P', dx: 14, dy: -14 });
+    graph.point(...imagePoint, { label: "P'", dx: 14, dy: -14 });
+    graph.text(imageLineX, 1.25, 'image', { anchor: 'start', dx: 14 });
+    return graph.svg({
+      id: 'further-loci-transformations-inverse-circle-origin',
+      title: 'A circle through the origin and its image under w equals 1 over z, a dashed vertical line, with the point P on the circle and its image P dash on the line',
+      desc: 'A graph drawn to the same scale on both axes. A solid circle of radius 1 has its centre at 1, 0, so it passes through the origin. The dot P is on the circle at 2, 0, at the other end of the diameter from the origin. A dashed vertical line labelled image crosses the x-axis at the dot P dash, which is at one half, 0. The line cuts the circle twice.',
+    });
+  },
+  'further-loci-transformations-inverse-circle': () => {
+    const { centre, radius, imageCentre, imageRadius, ends, imageEnds } = INVERSE_CIRCLE;
+    const graph = equalPlane({ xmin: -0.35, xmax: 3.45, ymin: -1.3, ymax: 1.3, step: 1, width: 540, left: 24 });
+    const [onCircle, onImage] = [circlePoint(centre, radius), circlePoint(imageCentre, imageRadius)];
+    graph.parametric((t) => onCircle(t)[0], (t) => onCircle(t)[1], 0, TURN);
+    graph.parametric((t) => onImage(t)[0], (t) => onImage(t)[1], 0, TURN, { cls: 'curve-b' });
+    graph.point(...ends[0], { label: 'A', dx: -14, dy: 74, anchor: 'middle' });
+    graph.point(...ends[1], { label: 'B', dx: 12, dy: -14 });
+    graph.point(...imageEnds[1], { label: "B'", dx: -8, dy: -14, anchor: 'end' });
+    graph.text(imageCentre[0], imageRadius, 'image', { dy: -16 });
+    return graph.svg({
+      id: 'further-loci-transformations-inverse-circle',
+      title: 'A circle that misses the origin and its image under w equals 1 over z, a smaller dashed circle between it and the origin, with the ends of a diameter marked on each',
+      desc: 'A graph drawn to the same scale on both axes. A solid circle of radius 1 has its centre at 2, 0. The dots A at 1, 0 and B at 3, 0 are the ends of its diameter along the x-axis. A smaller dashed circle labelled image is on its left, between it and the origin. The two circles touch at A. The other end of the diameter of the smaller circle, on the x-axis at one third, 0, is the dot B dash.',
+    });
+  },
+  // ---- lesson 3: the four stages of w = 1 + 4/(z - 1) ----
+  'further-loci-transformations-steps-1': () => mobiusPicture(0, {
+    xlabel: 'x', ylabel: 'y', centre: 1, right: { label: '3' }, top: { label: '1 + 2i' }, id: 'further-loci-transformations-steps-1',
+    title: 'The circle with centre 1 and radius 2, with the points 3 and 1 + 2i marked on it',
+    desc: 'A graph with x from minus 2.5 to 3.7 and y from minus 2.4 to 2.5, drawn to the same scale on both axes. A circle has its centre at 1, 0 and its radius is 2. The centre is a dot labelled 1. Two dots on the circle are labelled 3, on the right, and 1 + 2i, at the top.',
+  }),
+  'further-loci-transformations-steps-2': () => mobiusPicture(1, {
+    xlabel: '', ylabel: '', centre: 0, right: { label: '2' }, top: { label: '2i' }, id: 'further-loci-transformations-steps-2',
+    title: 'After the shift: the same circle moved 1 to the left, with its centre at the origin',
+    desc: 'A graph on the same axes and to the same scale as the one before. A circle has its centre at the origin and its radius is 2. The centre is a dot labelled 0. The dot on the right is now labelled 2, and the dot at the top is now labelled 2i.',
+  }),
+  'further-loci-transformations-steps-3': () => mobiusPicture(2, {
+    xlabel: '', ylabel: '', right: { label: '1/2' }, top: { label: '-i/2', dx: 16, dy: 34 }, id: 'further-loci-transformations-steps-3',
+    title: 'After the map 1 over z: a much smaller circle, with its centre at the origin',
+    desc: 'A graph on the same axes and to the same scale as the one before. A small circle has its centre at the origin and its radius is one half. The dot on the right is now labelled one half. The dot that was at the top is now at the bottom, labelled minus i over 2.',
+  }),
+  'further-loci-transformations-steps-4': () => mobiusPicture(3, {
+    xlabel: 'u', ylabel: 'v', right: { label: '3' }, top: { label: '1 - 2i', dx: 14, dy: 34 }, id: 'further-loci-transformations-steps-4',
+    title: 'After multiplying by 4 and adding 1: the circle with centre 1 and radius 2',
+    desc: 'A graph on the same axes and to the same scale as the ones before, with the axes marked u and v. A circle has its centre at 1, 0 and its radius is 2. The dot on the right is labelled 3, and the dot at the bottom is labelled 1 minus 2i.',
+  }),
   // ---- lesson 4: the circle |z - 6| = 2|z| ----
   'further-loci-transformations-apollonius': () => {
     const graph = equalPlane({ xmin: -8, xmax: 8, ymin: -5, ymax: 5, step: 2 });
@@ -197,6 +300,41 @@ export const FIGURES = {
       id: 'further-loci-transformations-square',
       title: 'The vertical line x equals 2 and its image under w equals z squared, a parabola opening to the left, with a point P on the line and its image P dash on the parabola',
       desc: 'A graph with x from minus 12 to 6 and y from minus 9 to 9, drawn to the same scale on both axes. A vertical line crosses the x-axis at 2. A parabola opens to the left, with its vertex on the x-axis at 4, to the right of the line, and it crosses the line twice, above and below the x-axis. The dot P is on the line at 2, 2. The dot P dash is on the parabola at 0, 8, on the y-axis.',
+    });
+  },
+  // ---- lesson 5: a part of a ring and its image under w = z^2 ----
+  'further-loci-transformations-ring-z': () => {
+    const { outer, inner, angle } = RING_PART;
+    const graph = equalPlane({ xmin: -0.35, xmax: 2.6, ymin: -0.35, ymax: 2.2, step: 1, width: 540, left: 24 });
+    ringPicture(graph, ringPartEdge(RING_PART), RING_PART);
+    angleMark(graph, { name: 'z', corner: [0, 0], first: [1, 0], second: [Math.cos(angle), Math.sin(angle)], size: 0.36 });
+    graph.text(0.42 * Math.cos(0.45), 0.42 * Math.sin(0.45), '\u03c0/3', { anchor: 'start', dx: 4 });
+    const [nearOuter, nearInner] = [circlePoint([0, 0], outer)(0.6), circlePoint([0, 0], inner)(0.6)];
+    graph.text(...nearOuter, '|z| = 2', { anchor: 'start', dx: 12, dy: -8 });
+    graph.text(...nearInner, '|z| = 1', { anchor: 'start', dx: 16, dy: 4 });
+    return graph.svg({
+      id: 'further-loci-transformations-ring-z',
+      title: 'The region in the z-plane: a part of a ring between circles of radius 1 and 2, with an angle of pi over 3',
+      desc: 'A graph drawn to the same scale on both axes, x and y. A shaded region has four edges. One is on the x-axis from 1 to 2. Two are arcs of circles with their centre at the origin, labelled modulus of z equals 1 and modulus of z equals 2. The fourth is a straight edge that points away from the origin. A dashed line carries it on to the origin, and the angle there between it and the x-axis is marked pi over 3.',
+    });
+  },
+  'further-loci-transformations-ring-w': () => {
+    const image = { inner: RING_PART.inner ** 2, outer: RING_PART.outer ** 2, angle: 2 * RING_PART.angle };
+    const graph = equalPlane({ xmin: -2.6, xmax: 4.7, ymin: -0.8, ymax: 4.4, step: 1, width: 540, left: 24, xlabel: 'u', ylabel: 'v' });
+    ringPicture(graph, ringPartImage(), image);
+    angleMark(graph, { name: 'w', corner: [0, 0], first: [1, 0], second: [Math.cos(image.angle), Math.sin(image.angle)], size: 1.7 });
+    // the hole is too small for the name of the angle, so its arc runs across the region, with an arrowhead at each end like a measure
+    for (const [end, back] of [[0, 1], [image.angle, -1]]) {
+      const at = (r, turned) => circlePoint([0, 0], r)(end + back * turned);
+      graph.raw(`<polygon class="arrowhead" points="${[at(1.7, 0), at(1.8, 0.13), at(1.6, 0.13)].map(([x, y]) => `${graph.X(x).toFixed(2)},${graph.Y(y).toFixed(2)}`).join(' ')}"/>`);
+    }
+    graph.text(...circlePoint([0, 0], image.outer)(0.85), '|w| = 4', { anchor: 'start', dx: 12, dy: -8 });
+    graph.text(image.inner, 0, '|w| = 1', { dy: 40 });
+    graph.text(...circlePoint([0, 0], 1.7)(0.75), '2\u03c0/3', { anchor: 'start', dx: 14, dy: 0 });
+    return graph.svg({
+      id: 'further-loci-transformations-ring-w',
+      title: 'The image in the w-plane: a part of a ring between circles of radius 1 and 4, with an angle of 2 pi over 3',
+      desc: 'A graph drawn to the same scale on both axes, u and v, but to a smaller scale than the picture before. A shaded region has four edges. One is on the u-axis from 1 to 4. Two are arcs of circles with their centre at the origin, labelled modulus of w equals 1 and modulus of w equals 4. The fourth is a straight edge up and to the left, past the v-axis. A dashed line carries it on to the origin. An arc with an arrowhead at each end runs across the region from the positive u-axis to the straight edge, and is marked 2 pi over 3, the angle between them.',
     });
   },
   // ---- question figure: a circle on numbered axes ----

@@ -293,6 +293,7 @@ export const FIGURES = {
 
   // ---- lesson 4 (flagged: not needed for OCR A): the angle between a vector and an axis, drawn flat ----
   'vectors-3d-angle': () => angleFigure('vectors-3d-angle'),
+  'vectors-3d-angle-negative': () => negativeAngleFigure('vectors-3d-angle-negative'),
 
   // ---- lesson 5: collinear points and shapes ----
   'vectors-3d-collinear': () => {
@@ -304,7 +305,10 @@ export const FIGURES = {
     mark(st, { name: 'C', at: r(0, 6, 3), text: 'C' });
     return finish(st, { title: 'Three points on one line in three dimensions', desc: 'Three points A at (3, 0, 0), B at (2, 2, 1) and C at (0, 6, 3) lie on one straight line. The arrow AB goes from A to B. The arrow BC goes from B to C: it points the same way and is twice as long.' });
   },
+  'vectors-3d-where-c': () => positionsOfC('vectors-3d-where-c'),
   'vectors-3d-cuboid': () => cuboid('vectors-3d-cuboid', { labelled: true }),
+  'vectors-3d-route-of': () => cuboidRoute('vectors-3d-route-of', { corners: ['O', 'A', 'B', 'F'], texts: ['a', 'c', 'd'] }),
+  'vectors-3d-route-ag': () => cuboidRoute('vectors-3d-route-ag', { corners: ['A', 'O', 'C', 'G'], texts: [`${MINUS}a`, 'c', 'd'] }),
   'vectors-3d-pyramid': () => {
     const id = 'vectors-3d-pyramid';
     const O = r(0, 0, 0);
@@ -359,18 +363,33 @@ export const FIGURES = {
  * A cuboid OABCDEFG: O, A, B, C round the bottom, and D, E, F, G straight above them. OA = a, OC = c, OD = d.
  * It is drawn with O at the front, bottom, left (a goes right, c goes back, d goes up), so the hidden corner is C.
  */
+const lx = 4; // the length of OA
+const lc = 3; // the length of OC
+const ld = 2; // the length of OD
+const CORNERS = { O: r(0, 0, 0), A: r(0, lx, 0), B: r(-lc, lx, 0), C: r(-lc, 0, 0), D: r(0, 0, ld), E: r(0, lx, ld), F: r(-lc, lx, ld), G: r(-lc, 0, ld) };
+const HIDDEN_EDGES = ['OC', 'CB', 'CG']; // the edges that meet at the hidden corner C
+
+/**
+ * The same cuboid with a route along three of its edges: four `corners` in order, and what each step is called (`texts`).
+ * The route is drawn solid all the way, even along an edge at the back, so that only the straight journey is a dashed arrow.
+ */
+function cuboidRoute(id, { corners, texts }) {
+  const st = scene(id, {});
+  const steps = texts.map((text, i) => ({ text, from: corners[i], to: corners[i + 1] }));
+  const walked = steps.map(({ from, to }) => [from, to].sort().join());
+  for (const name of ['OA', 'AB', 'CB', 'OC', 'OD', 'AE', 'BF', 'CG', 'DE', 'EF', 'FG', 'GD']) {
+    if (!walked.includes([...name].sort().join())) edge(st, { name, from: CORNERS[name[0]], to: CORNERS[name[1]], hidden: HIDDEN_EDGES.includes(name) });
+  }
+  for (const { text, from, to } of steps) arrow(st, { name: `${from}${to}`, from: CORNERS[from], vec: sub3(CORNERS[to], CORNERS[from]), text });
+  const [start, end] = [corners[0], corners[3]];
+  arrow(st, { name: `${start}${end}`, from: CORNERS[start], vec: sub3(CORNERS[end], CORNERS[start]), cls: 'curve-b' });
+  for (const [name, at] of Object.entries(CORNERS)) mark(st, { name, at, text: name });
+  const said = steps.map(({ text, from, to }) => `from ${from} to ${to}, labelled ${text.replace(MINUS, 'minus ')}`).join(', then ');
+  return finish(st, { title: `The route from ${start} to ${end} along three edges of the cuboid OABCDEFG`, desc: `The cuboid OABCDEFG with the corner O at the front, bottom, left. Three solid arrows go along edges: ${said}. A dashed arrow goes straight from ${start} to ${end}, through the inside of the cuboid. The edges that are hidden at the back and not on the route are thin dashed lines.` });
+}
+
 function cuboid(id, { labelled }) {
-  const lx = 4; // the length of OA
-  const lc = 3; // the length of OC
-  const ld = 2; // the length of OD
-  const O = r(0, 0, 0);
-  const A = r(0, lx, 0);
-  const C = r(-lc, 0, 0);
-  const B = r(-lc, lx, 0);
-  const D = r(0, 0, ld);
-  const E = r(0, lx, ld);
-  const F = r(-lc, lx, ld);
-  const G = r(-lc, 0, ld);
+  const { O, A, B, C, D, E, F, G } = CORNERS;
   const st = scene(id, {});
   // the labelled cuboid writes each of its three lengths on an edge parallel to the arrow of that length
   const lengths = labelled ? { DE: String(lx), AB: String(lc), BF: String(ld) } : {};
@@ -381,6 +400,65 @@ function cuboid(id, { labelled }) {
   for (const [name, at] of Object.entries({ O, A, B, C, D, E, F, G })) mark(st, { name, at, text: name });
   const dims = labelled ? 'OA is 4 long, OC is 3 long and OD is 2 long, and the lengths 4, 3 and 2 are written on the edges DE, AB and BF. ' : '';
   return finish(st, { title: labelled ? 'A cuboid OABCDEFG, 4 by 3 by 2' : 'A cuboid OABCDEFG with the arrows a, c and d', desc: `A cuboid drawn with the corner O at the front, bottom, left. The corners O, A, B and C go round the bottom face, and D, E, F and G are straight above them. ${dims}The arrow a goes from O to A, along the bottom front edge. The arrow c goes from O to C, along the bottom left edge, away from you. The arrow d goes from O to D, straight up. The corner C is hidden at the back, so the three edges that meet at C, including the arrow c, are dashed.` });
+}
+
+const flatText = (p, name, x, y, t, anchor = 'middle') => p.raw(`<text class="svg-t" data-for="${name}" x="${f2(x)}" y="${f2(y)}" text-anchor="${anchor}">${label(t)}</text>`);
+const flatDot = (p, name, [x, y]) => p.raw(`<circle class="pt" data-name="${name}" cx="${f2(x)}" cy="${f2(y)}" r="7"/>`);
+
+/** One line through A and B, drawn three times, with C where vector AC is s times vector AB. */
+function positionsOfC(id) {
+  const [ax, unit] = [220, 160]; // where A is, and the length of AB, in pixels
+  const rows = [
+    { s: 0.5, text: 's = 0.5: C is between A and B' },
+    { s: 2, text: 's = 2: C is beyond B' },
+    { s: -1, text: `s = ${MINUS}1: C is on the other side of A` },
+  ];
+  const p = plane({ axes: false, grid: false, ticks: false, tickLabels: false, width: W, height: 480 });
+  rows.forEach(({ s, text }, i) => {
+    const y = 90 + 155 * i;
+    const at = { A: ax, B: ax + unit, C: ax + s * unit };
+    p.raw(`<text class="svg-t alt" x="24" y="${y - 44}">${text}</text>`);
+    p.raw(`<line class="line" data-row="${s}" x1="24" y1="${y}" x2="${W - 24}" y2="${y}"/>`);
+    p.raw(`<line class="curve" data-ab="${s}" x1="${at.A}" y1="${y}" x2="${at.B}" y2="${y}"/>`);
+    for (const [name, x] of Object.entries(at)) {
+      flatDot(p, `${name}${i}`, [x, y]);
+      flatText(p, `${name}${i}`, x, y + 38, name);
+    }
+  });
+  return p.svg({ id, title: 'Where C is on the line through A and B, for three values of s', desc: 'The same straight line through A and B, drawn three times, with the part from A to B thicker. The vector from A to C is s times the vector from A to B. When s = 0.5, C is halfway between A and B. When s = 2, C is beyond B, twice as far from A as B is. When s = \u22121, C is on the other side of A, as far from A as B is.' });
+}
+
+/** The flat triangle for a vector whose x part is negative: (-1, 2, 2), of length 3. Its foot F is on the negative x-axis. */
+function negativeAngleFigure(id) {
+  const s = 140; // pixels per unit
+  const O = [280, 450];
+  const F = [O[0] - s, O[1]];
+  const P = [F[0], O[1] - Math.sqrt(8) * s];
+  const p = plane({ axes: false, grid: false, ticks: false, tickLabels: false, width: 560, height: 510 });
+  p.raw(`<line class="axis" data-seg="x-axis" x1="60" y1="${O[1]}" x2="488" y2="${O[1]}"/><polygon class="arrowhead" points="500,${O[1]} 484,${O[1] - 7} 484,${O[1] + 7}"/>`);
+  p.raw(`<line class="line" data-seg="OF" x1="${O[0]}" y1="${O[1]}" x2="${F[0]}" y2="${F[1]}"/>`);
+  p.raw(`<line class="line" data-seg="FP" x1="${F[0]}" y1="${F[1]}" x2="${f2(P[0])}" y2="${f2(P[1])}"/>`);
+  const [ux, uy] = [(P[0] - O[0]) / (3 * s), (P[1] - O[1]) / (3 * s)];
+  const [bx, by] = [P[0] - 24 * ux, P[1] - 24 * uy];
+  p.raw(`<line class="curve" data-seg="OP" x1="${O[0]}" y1="${O[1]}" x2="${f2(bx)}" y2="${f2(by)}"/><polygon points="${f2(P[0])},${f2(P[1])} ${f2(bx - 9.6 * uy)},${f2(by + 9.6 * ux)} ${f2(bx + 9.6 * uy)},${f2(by - 9.6 * ux)}" style="fill:var(--strand,var(--navy))"/>`);
+  p.raw(`<polyline class="guide" data-seg="right-angle" points="${F[0] + 22},${F[1]} ${F[0] + 22},${F[1] - 22} ${F[0]},${F[1] - 22}"/>`);
+  const alpha = Math.acos(-1 / 3);
+  const arc = (name, radius, from, to) => {
+    const points = Array.from({ length: 33 }, (_, i) => { const t = from + ((to - from) * i) / 32; return `${f2(O[0] + radius * Math.cos(t))} ${f2(O[1] - radius * Math.sin(t))}`; });
+    p.raw(`<path class="guide" data-seg="${name}" d="M${points.join('L')}"/>`);
+  };
+  arc('arc', 74, 0, alpha);
+  arc('acute-arc', 46, alpha, Math.PI);
+  for (const [name, at] of Object.entries({ O, F, P })) flatDot(p, name, at);
+  flatText(p, 'arc', O[0] + 66, O[1] - 66, ALPHA, 'start');
+  flatText(p, 'acute-arc', O[0] - 84, O[1] - 40, `70.5${DEG}`);
+  flatText(p, 'OF', (O[0] + F[0]) / 2, O[1] + 38, '1');
+  flatText(p, 'OP', (O[0] + P[0]) / 2 + 20, (O[1] + P[1]) / 2 - 4, '3', 'start');
+  flatText(p, 'O', O[0], O[1] + 38, 'O');
+  flatText(p, 'F', F[0], F[1] + 38, 'F');
+  flatText(p, 'P', P[0] - 16, P[1] + 8, 'P', 'end');
+  p.raw(`<text class="svg-t alt" x="522" y="${O[1] + 8}" text-anchor="middle">x</text>`);
+  return p.svg({ id, title: `The angle between the vector (${MINUS}1, 2, 2) and the positive x-axis`, desc: `The x-axis goes both ways through O. The vector from O to P at (${MINUS}1, 2, 2) has length 3 and leans back to the left. F is on the negative x-axis, straight below P, and OF has length 1. The angle at F is a right angle. Inside the triangle, the angle at O between the negative x-axis and OP is 70.5${DEG}. The angle alpha is on the other side of OP, from the positive x-axis round to OP, and it is bigger than a right angle. The two angles make a straight line. The triangle is drawn flat, as it really is.` });
 }
 
 /** A flat right-angled triangle: the plane through the x-axis and a vector. It is drawn as it really is, with no foreshortening. */
@@ -423,5 +501,3 @@ function angleFigure(id) {
   text('P', P[0] + 16, P[1] + 4, 'P', 'start');
   return p.svg({ id, title: 'The angle between the vector (2, 2, 1) and the x-axis', desc: 'A flat right-angled triangle OFP. The side OF lies along the x-axis and has length 2. The upright side FP has length root 5 and meets OF at a right angle. The longest side OP is the vector from the origin O to the point P at (2, 2, 1), and has length 3. The angle alpha at O, between the x-axis and the vector, is marked with a small arc. The triangle lies in the plane through the x-axis and the vector, and is drawn flat.' }).replaceAll('<text class="svg-t', '<text style="paint-order:stroke;stroke:var(--paper);stroke-width:8px;stroke-linejoin:round" class="svg-t');
 }
-
-void DEG;

@@ -356,6 +356,7 @@
       <ol class="steps"><li>{m:dmat(2, 6; 1, 3)=2*3-6*1=6-6=0}, so there is no inverse.</li><li>{m:mat(2, 6; 1, 3)mat(3; 0)=mat(6; 3)} and {m:mat(2, 6; 1, 3)mat(0; 1)=mat(6; 3)}.</li></ol>
       <p>The points {m:(3, 0)} and {m:(0, 1)} both go to {m:(6, 3)}. The second column is 3 times the first, so the plane is squashed onto the line through the origin and {m:(6, 3)}.</p>
     </div>
+    <figure class="figure-lg">{fig:matrix-inverses-same-image}<figcaption>The matrix {m:mat(2, 6; 1, 3)} sends both {m:(3, 0)} and {m:(0, 1)} to {m:(6, 3)}. An inverse would have to send {m:(6, 3)} back to both, and a matrix sends one point to only one place.</figcaption></figure>
 
     <div class="worked">
       <h3>Worked example: finding the unknown</h3>
@@ -737,6 +738,8 @@
       <li><b>{term:transpose|Transpose}</b> it: row 1 becomes column 1, row 2 becomes column 2, and row 3 becomes column 3. For example, the transpose of {m:mat(1, 2, 3; 4, 5, 6; 7, 8, 9)} is {m:mat(1, 4, 7; 2, 5, 8; 3, 6, 9)}. The numbers on the main diagonal stay where they are, and the others swap across it. The transpose of the matrix of cofactors is called the <b>{term:adjugate|adjugate}</b>.</li>
       <li><b>Divide</b> every entry by the determinant.</li>
     </ol>
+    <figure class="figure-lg">{fig:matrix-inverses-signs}<figcaption>Step 3: the signs that are put on the minors, starting with plus at the top left.</figcaption></figure>
+    <figure class="figure-lg">{fig:matrix-inverses-transpose}<figcaption>Step 4: to transpose, the entries swap across the main diagonal, which stays where it is. The numbers are those of the example in step 4.</figcaption></figure>
     <p>Take care with the signs in step 3, and with the transpose in step 4. These are the two steps where marks are lost. The formula for a 2 by 2 matrix is the same pattern: the cofactors of {m:mat(a, b; c, d)} are {m:mat(d, -c; -b, a)}, and the transpose is {m:mat(d, -b; -c, a)}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:M^(-1)=frac(1, det M)} times the transpose of the matrix of cofactors. The five steps are the determinant, the minors, the signs, the transpose, and the division. A determinant of 0 means there is no inverse.</p>
@@ -747,6 +750,7 @@
       <ol class="steps"><li><b>The determinant.</b> Expand along the top row. Cross out row 1 and column 1: {m:dmat(2, 1; 1, 1)=1}. Cross out row 1 and column 2: {m:dmat(0, 1; 0, 1)=0}. Cross out row 1 and column 3: {m:dmat(0, 2; 0, 1)=0}. So {m:det M=1*1-2*0+1*0}, which is 1. It is not 0, so there is an inverse.</li><li><b>The minors.</b> The three numbers in step 1 are the minors of row 1: 1, 0 and 0. Row 2. Cross out row 2 and column 1: {m:dmat(2, 1; 1, 1)=1}. Cross out row 2 and column 2. The numbers left are the four corners: {m:dmat(1, 1; 0, 1)=1}. Cross out row 2 and column 3: {m:dmat(1, 2; 0, 1)=1}. Row 3. Cross out row 3 and column 1: {m:dmat(2, 1; 2, 1)=0}. Cross out row 3 and column 2: {m:dmat(1, 1; 0, 1)=1}. Cross out row 3 and column 3: {m:dmat(1, 2; 0, 2)=2}. The matrix of minors is {m:mat(1, 0, 0; 1, 1, 1; 0, 1, 2)}.</li><li><b>The cofactors.</b> The signs go plus, minus, plus on row 1, minus, plus, minus on row 2, and plus, minus, plus on row 3. Row 1 stays 1, 0, 0 (zero with a minus sign is still zero). Row 2 becomes {m:-1}, 1, {m:-1}. Row 3 becomes 0, {m:-1}, 2. The matrix of cofactors is {m:mat(1, 0, 0; -1, 1, -1; 0, -1, 2)}.</li><li><b>The transpose.</b> Row 1 of the cofactors, 1, 0, 0, becomes column 1. Row 2, which is {m:-1}, 1, {m:-1}, becomes column 2. Row 3, which is 0, {m:-1}, 2, becomes column 3. The adjugate is {m:mat(1, -1, 0; 0, 1, -1; 0, -1, 2)}.</li><li><b>The division.</b> Divide every entry by the determinant, 1, which changes nothing.</li></ol>
       <p>{m:M^(-1)=mat(1, -1, 0; 0, 1, -1; 0, -1, 2)}. Check one entry of {m:M M^(-1)}: row 1 of {m:M} times column 1 of {m:M^(-1)} is {m:1*1+2*0+1*0=1}, the top left entry of {m:I}.</p>
     </div>
+    <figure class="figure-lg">{fig:matrix-inverses-minor}<figcaption>Step 2, for the middle entry of {m:M} above: cross out row 2 and column 2, and the four corners are left.</figcaption></figure>
 
     <div class="worked">
       <h3>Worked example: a determinant of 2</h3>

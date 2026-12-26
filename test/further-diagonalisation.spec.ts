@@ -40,7 +40,7 @@ const LIST_QUESTION = '.q[data-answers="1, 5;5, 1;1 or 5;5 or 1"]';
 const GRID_QUESTION = '.q[data-mode="matrix"][data-rows="2"][data-cols="2"][data-answers="94, 93 | 31, 32"]';
 const CHOICE_QUESTION = '.q[data-type="mc"]';
 const CHOICE_TEXT = 'Which of these is equal to';
-const FIGURE_IDS = ['diagonalisation-axes', 'diagonalisation-settling'];
+const FIGURE_IDS = ['diagonalisation-axes', 'diagonalisation-settling', 'diagonalisation-split', 'diagonalisation-stretched'];
 
 test.describe('the Diagonalisation page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });

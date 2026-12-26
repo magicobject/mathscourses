@@ -81,8 +81,6 @@ These findings wait for a decision and are left out of the first wave:
 | Finding | Decision needed |
 |---|---|
 | KS1-15, KS1-42 | The better fix adds spoken lines, which means new recordings. Each has a fallback that needs none. KS1-42 also notes that the bird is drawn with one eye where the hook says each bird has 2 eyes. |
-| BIG-59 | A letter-frequency chart needs a real, sourced count of letters. |
-| SITE-01 | A course map on the Introduction page: its course list is shorter than the Courses page, so the list has to be settled first. |
 | BEY-52 | Sketches inside paper solutions: `docs/beyond-papers-authoring.md` says papers hold questions only. |
 
 ## Limits of this review

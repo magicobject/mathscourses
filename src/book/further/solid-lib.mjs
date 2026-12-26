@@ -61,9 +61,10 @@ function sectionOval(graph, axis, at, radius) {
  * The solid swept out by spinning the region between the axis and a curve, about that axis.
  * `radius(t)` is the distance from the axis to the curve at t along the axis: y as a function of x for the x-axis, x as a function
  * of y for the y-axis. `sections` lists where to draw circular sections between the two ends. The end at `to` faces us.
- * The curve itself is drawn solid ('curve') and its mirror image dashed ('curve-b').
+ * The curve itself is drawn solid ('curve') and its mirror image dashed ('curve-b'). With `region`, the flat shape that is spun
+ * (between the axis and the curve) is shaded darker inside the solid.
  */
-export function solidOfRevolution(graph, { radius, axis, from, to, sections = [], shade = true, samples = 160 }) {
+export function solidOfRevolution(graph, { radius, axis, from, to, sections = [], shade = true, region = false, samples = 160 }) {
   checkSpan('solidOfRevolution', axis, from, to);
   const at = (t, side) => (axis === 'x' ? [graph.X(t), graph.Y(side * radius(t))] : [graph.X(side * radius(t)), graph.Y(t)]);
   const outline = (side) => Array.from({ length: samples + 1 }, (_, index) => {
@@ -83,6 +84,10 @@ export function solidOfRevolution(graph, { radius, axis, from, to, sections = []
     const back = outline(lastSide).reverse();
     out += `<path class="shade" fill-opacity="0.6" d="M${there.join(' L')}${end ? ` ${end.far}` : ''} L${back.join(' L')} Z"/>`;
     if (start) out += `<path class="shade" fill-opacity="0.6" d="M${start.first} ${start.near} Z"/>`;
+  }
+  if (region) {
+    const onAxis = (t) => (axis === 'x' ? [graph.X(t), graph.Y(0)] : [graph.X(0), graph.Y(t)]).map(px).join(' ');
+    out += `<path class="shade strip" data-region="${num(from)},${num(to)}" style="fill-opacity:.75;stroke:none" d="M${onAxis(from)} L${outline(1).join(' L')} L${onAxis(to)} Z"/>`;
   }
   const section = (t, oval, isEnd) => `<g class="solid-section" data-at="${num(t)}" data-radius="${num(radius(t))}">`
     + `<path class="${isEnd ? 'line' : 'guide'}" fill="none" d="M${oval.first} ${oval.far}"/><path class="line" fill="none" d="M${oval.first} ${oval.near}"/></g>`;
