@@ -384,8 +384,8 @@ export const FIGURES = {
     PENDING[id].taken.push({ x0: p.X(1) - 3, x1: p.X(1) + 3, y0: p.Y(4), y1: p.Y(-4) });
     vguide(p, id, { name: 'limit', x: 3, to: 0.5, text: 'x = 3' });
     p.note(p.X(1) + 16, p.Y(-1.7), 'no limit to the', { cls: 'alt' });
-    p.note(p.X(1) + 16, p.Y(-1.7) + 36, 'area on either', { cls: 'alt' });
-    p.note(p.X(1) + 16, p.Y(-1.7) + 72, 'side of x = 1', { cls: 'alt' });
+    p.note(p.X(1) + 16, p.Y(-1.7) + 46, 'area on either', { cls: 'alt' });
+    p.note(p.X(1) + 16, p.Y(-1.7) + 92, 'side of x = 1', { cls: 'alt' });
     return finish(p, {
       id,
       title: 'The curve y = 1 over (x - 1) from x = 0 to x = 3, with an asymptote at x = 1 between the limits',

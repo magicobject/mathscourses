@@ -320,7 +320,7 @@ export const FIGURES = {
     return finish(p, {
       id,
       title: 'A close view of the same curve from x = 1.9 to x = 2.4, dipping below the x-axis',
-      desc: 'The same curve seen much closer, from x = 1.9 to x = 2.4, with the height stretched. It passes through the marked point (2, 0.02), just above the x-axis. It crosses the axis at the marked point (2.1, 0), dips a little below it, and crosses back at the marked point (2.2, 0).',
+      desc: 'The same curve seen much closer, from x = 1.9 to x = 2.4, with the height stretched. It passes through the marked point (2, 0.02), a tiny height above the x-axis. It crosses the axis at the marked point (2.1, 0), dips a little below it, and crosses back at the marked point (2.2, 0).',
     });
   },
 

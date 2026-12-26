@@ -81,7 +81,9 @@ function movedPair(id, up, title, desc, curveName, lineName) {
       curve(upper, 'curve-b', -2, 2.6);
       point(-1, lower(-1));
       point(2, lower(2));
-      p.text(0.72, lower(0.5) + 0.73, 'strip', { anchor: 'end' });
+      // the name sits under the curve, where there is room at phone width; a short line joins it to the strip
+      p.line(1.1, lower(1.1) + 0.5, 1.5, lower(1.1) - 0.15, { cls: 'tick' });
+      p.text(1.54, lower(1.1) - 0.5, 'strip', { anchor: 'start' });
       key(p, [['curve', curveName], ['curve-b', lineName]], { x0: 8, gap: 52 });
     });
 }

@@ -1001,8 +1001,9 @@ test('every figure is the one the page says: curves, shaded regions (by area), p
 
 test('the picture of limits that cannot be used draws the asymptote x = 1 down the whole picture', async () => {
   const { FIGURES, GEOM } = await figures();
+  const svg = FIGURES['integration-fractions-gap'](); // drawing it fills in GEOM
   const g = GEOM['integration-fractions-gap'];
-  const line = /<line class="guide asymptote" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(FIGURES['integration-fractions-gap']())!.slice(1).map(Number);
+  const line = /<line class="guide asymptote" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(svg)!.slice(1).map(Number);
   const px = g.left + ((1 - g.xmin) / (g.xmax - g.xmin)) * (g.width - g.left - g.right);
   expect(line[0]).toBeCloseTo(px, 0);
   expect(line[2]).toBeCloseTo(px, 0);

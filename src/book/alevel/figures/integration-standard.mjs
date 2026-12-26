@@ -340,7 +340,7 @@ export const FIGURES = {
     for (const x of [-3, -1, 1, 3]) mark(p, id, { name: `x${x}`, x, y: 0, text: String(x).replace('-', '\u2212') });
     // the y-axis is the asymptote: the note sits in the empty quarter below the axis, right of it
     p.note(p.X(0) + 18, p.Y(-1.35), 'no integral', { cls: 'alt' });
-    p.note(p.X(0) + 18, p.Y(-1.35) + 34, 'across x = 0', { cls: 'alt' });
+    p.note(p.X(0) + 18, p.Y(-1.35) + 46, 'across x = 0', { cls: 'alt' });
     return finish(p, {
       id,
       title: 'The curve y = 1/x on both sides of 0, with a region on each side',
