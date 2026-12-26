@@ -11,7 +11,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, CURVES, BOX, sinPolynomial } from '../src/book/further/figures/maclaurin.mjs';
+import { withoutPushIt }from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'maclaurin.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -669,7 +670,29 @@ test('the page names the boards carefully, the calculator advice and the earlier
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
+  assert.equal(SOURCE.split('{fig:').length, 2, 'one figure');
+});
+
+test('the figure draws sin x and its polynomials of degree 1, 3 and 5, and prints no coefficient', () => {
+  assert.equal(SOURCE.split('{fig:maclaurin-sine}').length, 2, 'the figure is on the page once');
+  const svg = FIGURES['maclaurin-sine']();
+  // the polynomials again, from the page's standard series x - x^3/3! + x^5/5!
+  const series = { 1: (x) => x, 3: (x) => x - x ** 3 / 6, 5: (x) => x - x ** 3 / 6 + x ** 5 / 120 };
+  const expected = [['curve', Math.sin], ['curve-c', series[1]], ['curve-b', series[3]], ['tangent', series[5]]];
+  assert.deepEqual(CURVES.map((curve) => curve.degree), [null, 1, 3, 5]);
+  for (const degree of [1, 3, 5]) for (const x of [-2, -0.3, 0.7, 3]) assert.ok(Math.abs(sinPolynomial(degree)(x) - series[degree](x)) < 1e-12, `degree ${degree} at ${x}`);
+  // the plot is 600 wide with 40 each side, and 420 high from 44 down
+  const toGraph = (px, py) => [BOX.xmin + ((px - 40) / 520) * (BOX.xmax - BOX.xmin), BOX.ymax - ((py - 44) / 420) * (BOX.ymax - BOX.ymin)];
+  for (const [className, curve] of expected) {
+    const found = new RegExp(`<path class="${className}"[^>]* d="([^"]+)"`).exec(svg);
+    assert.ok(found, `${className} is drawn`);
+    const points = [...found[1].matchAll(/([0-9.]+) ([0-9.]+)/g)].map((pair) => toGraph(Number(pair[1]), Number(pair[2])));
+    assert.ok(points.length > 100, `${className}: enough points`);
+    for (const [x, y] of points) assert.ok(Math.abs(curve(x) - y) < 0.01, `${className}: (${x.toFixed(3)}, ${y.toFixed(3)}) is on its curve`);
+  }
+  assert.ok(svg.includes('<path class="tangent" stroke-dasharray='), 'the degree 5 curve is broken into dashes, not told apart by colour alone');
+  const words = svg.replace(/<path[^>]*>/g, '').replace(/<[^>]+>/g, ' ');
+  assert.doesNotMatch(words, /\/\s*[0-9]|[0-9]!|x\^|\b120\b/, 'no coefficient is printed');
 });
 
 test('the first Key box links the topics the page builds on, and each exists', () => {
