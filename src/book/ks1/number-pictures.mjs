@@ -133,6 +133,22 @@ export function tensOnesShapes(tens, ones, { added = null, plus = null, away = n
   return { body, width: Math.max(WIDTH, right + 8), height: bottom + 8, title: 'Tens and ones', desc };
 }
 
+const ROD = { square: 25, height: 30, row: 46, left: 8 };
+const LONGEST_ROD = 10;
+
+/** Rods of joined squares, one under another from the same line, each with its length written at its end. */
+export function rodShapes(lengths) {
+  if (lengths.length < 2 || lengths.length > 4 || !lengths.every((length) => wholeNumbers(length) && length >= 1 && length <= LONGEST_ROD)) throw new Error(`rods: 2 to 4 lengths of 1 to ${LONGEST_ROD}, got ${lengths.join(',')}`);
+  const rods = lengths.map((length, i) => {
+    const top = 8 + i * ROD.row;
+    const cuts = Array.from({ length: length - 1 }, (_, cut) => `M${ROD.left + (cut + 1) * ROD.square} ${top + 2} V${top + ROD.height - 2}`).join(' ');
+    return `<rect class="ks1-ten" x="${ROD.left}" y="${top}" width="${length * ROD.square}" height="${ROD.height}" rx="3"/>${cuts ? `<path class="ks1-ten-cuts" d="${cuts}"/>` : ''}`
+      + label(ROD.left + length * ROD.square + 26, top + ROD.height / 2 + 1, length, 'ks1-pic-number ks1-bar-number');
+  }).join('');
+  const line = `<line class="ks1-gauge-tick" x1="${ROD.left}" y1="2" x2="${ROD.left}" y2="${lengths.length * ROD.row}"/>`;
+  return { body: rods + line, width: WIDTH, height: lengths.length * ROD.row + 4, title: 'Rods of squares', desc: `Rods of squares, one under another, from the same line. Their lengths in order are ${lengths.join(', ')} squares.` };
+}
+
 /** A long bar over the bars of its two parts, cut in proportion. One of the three numbers may be '?'. */
 export function barShapes(whole, parts) {
   if (parts.length !== 2) throw new Error('bar: write WHOLE:PART,PART');
