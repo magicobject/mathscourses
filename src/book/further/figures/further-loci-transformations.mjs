@@ -101,11 +101,12 @@ export function ringPartEdge({ inner, outer, angle }) {
 export const ringPartImage = () => ringPartEdge(RING_PART).map(squareOf);
 
 /** One picture of the four in "splitting into steps". All four have the same axes and the same scale. Each dot is labelled with the number it is at. */
-function mobiusPicture(count, { xlabel, ylabel, id, title, desc, centre, nameCentre = true, right, top }) {
+function mobiusPicture(count, { xlabel, ylabel, id, title, desc, centre = null, right, top }) {
   const graph = equalPlane({ xmin: -2.5, xmax: 3.7, ymin: -2.4, ymax: 2.5, step: 1, width: 540, left: 24, xlabel, ylabel });
   const stage = mobiusStage(count);
   graph.parametric((t) => stage.at(t)[0], (t) => stage.at(t)[1], 0, TURN);
-  graph.point(centre, 0, { label: nameCentre ? String(centre) : '', dx: centre === 0 ? -12 : 0, dy: 38, anchor: centre === 0 ? 'end' : 'middle' });
+  // the centre is marked only while it moves with the circle: 1/z does not send the centre to the new centre, and 0 has no image
+  if (centre !== null) graph.point(centre, 0, { label: String(centre), dx: centre === 0 ? -12 : 0, dy: 38, anchor: centre === 0 ? 'end' : 'middle' });
   graph.point(...stage.right, { dx: 14, dy: -14, ...right });
   graph.point(...stage.top, { dx: 14, dy: -14, ...top });
   return graph.svg({ id, title, desc }).replace(/<text[^>]*><\/text>/g, ''); // the middle two pictures have no names on their axes
@@ -222,14 +223,14 @@ export const FIGURES = {
     desc: 'A graph on the same axes and to the same scale as the one before. A circle has its centre at the origin and its radius is 2. The centre is a dot labelled 0. The dot on the right is now labelled 2, and the dot at the top is now labelled 2i.',
   }),
   'further-loci-transformations-steps-3': () => mobiusPicture(2, {
-    xlabel: '', ylabel: '', centre: 0, nameCentre: false, right: { label: '1/2' }, top: { label: '-i/2', dx: 16, dy: 34 }, id: 'further-loci-transformations-steps-3',
+    xlabel: '', ylabel: '', right: { label: '1/2' }, top: { label: '-i/2', dx: 16, dy: 34 }, id: 'further-loci-transformations-steps-3',
     title: 'After the map 1 over z: a much smaller circle, with its centre at the origin',
-    desc: 'A graph on the same axes and to the same scale as the one before. A small circle has its centre at the origin and its radius is one half. The centre is the dot at the origin. The dot on the right is now labelled one half. The dot that was at the top is now at the bottom, labelled minus i over 2.',
+    desc: 'A graph on the same axes and to the same scale as the one before. A small circle has its centre at the origin and its radius is one half. The dot on the right is now labelled one half. The dot that was at the top is now at the bottom, labelled minus i over 2.',
   }),
   'further-loci-transformations-steps-4': () => mobiusPicture(3, {
-    xlabel: 'u', ylabel: 'v', centre: 1, right: { label: '3' }, top: { label: '1 - 2i', dx: 14, dy: 34 }, id: 'further-loci-transformations-steps-4',
+    xlabel: 'u', ylabel: 'v', right: { label: '3' }, top: { label: '1 - 2i', dx: 14, dy: 34 }, id: 'further-loci-transformations-steps-4',
     title: 'After multiplying by 4 and adding 1: the circle with centre 1 and radius 2',
-    desc: 'A graph on the same axes and to the same scale as the ones before, with the axes marked u and v. A circle has its centre at 1, 0 and its radius is 2. The centre is a dot labelled 1. The dot on the right is labelled 3, and the dot at the bottom is labelled 1 minus 2i.',
+    desc: 'A graph on the same axes and to the same scale as the ones before, with the axes marked u and v. A circle has its centre at 1, 0 and its radius is 2. The dot on the right is labelled 3, and the dot at the bottom is labelled 1 minus 2i.',
   }),
   // ---- lesson 4: the circle |z - 6| = 2|z| ----
   'further-loci-transformations-apollonius': () => {
@@ -321,15 +322,19 @@ export const FIGURES = {
     const image = { inner: RING_PART.inner ** 2, outer: RING_PART.outer ** 2, angle: 2 * RING_PART.angle };
     const graph = equalPlane({ xmin: -2.6, xmax: 4.7, ymin: -0.8, ymax: 4.4, step: 1, width: 540, left: 24, xlabel: 'u', ylabel: 'v' });
     ringPicture(graph, ringPartImage(), image);
-    angleMark(graph, { name: 'w', corner: [0, 0], first: [1, 0], second: [Math.cos(image.angle), Math.sin(image.angle)], size: 0.45 });
-    const [nearOuter, nearInner] = [circlePoint([0, 0], image.outer)(0.85), circlePoint([0, 0], image.inner)(0.6)];
-    graph.text(...nearOuter, '|w| = 4', { anchor: 'start', dx: 12, dy: -8 });
-    graph.text(...nearInner, '|w| = 1', { anchor: 'start', dx: 16, dy: 4 });
-    graph.text(-1.1, 0.45, '2\u03c0/3', { anchor: 'end' });
+    angleMark(graph, { name: 'w', corner: [0, 0], first: [1, 0], second: [Math.cos(image.angle), Math.sin(image.angle)], size: 1.7 });
+    // the hole is too small for the name of the angle, so its arc runs across the region, with an arrowhead at each end like a measure
+    for (const [end, back] of [[0, 1], [image.angle, -1]]) {
+      const at = (r, turned) => circlePoint([0, 0], r)(end + back * turned);
+      graph.raw(`<polygon class="arrowhead" points="${[at(1.7, 0), at(1.8, 0.13), at(1.6, 0.13)].map(([x, y]) => `${graph.X(x).toFixed(2)},${graph.Y(y).toFixed(2)}`).join(' ')}"/>`);
+    }
+    graph.text(...circlePoint([0, 0], image.outer)(0.85), '|w| = 4', { anchor: 'start', dx: 12, dy: -8 });
+    graph.text(image.inner, 0, '|w| = 1', { dy: 40 });
+    graph.text(...circlePoint([0, 0], 1.7)(0.75), '2\u03c0/3', { anchor: 'start', dx: 14, dy: 0 });
     return graph.svg({
       id: 'further-loci-transformations-ring-w',
       title: 'The image in the w-plane: a part of a ring between circles of radius 1 and 4, with an angle of 2 pi over 3',
-      desc: 'A graph drawn to the same scale on both axes, u and v, but to a smaller scale than the picture before. A shaded region has four edges. One is on the u-axis from 1 to 4. Two are arcs of circles with their centre at the origin, labelled modulus of w equals 1 and modulus of w equals 4. The fourth is a straight edge up and to the left, past the v-axis. A dashed line carries it on to the origin, and the angle there between it and the positive u-axis is marked 2 pi over 3.',
+      desc: 'A graph drawn to the same scale on both axes, u and v, but to a smaller scale than the picture before. A shaded region has four edges. One is on the u-axis from 1 to 4. Two are arcs of circles with their centre at the origin, labelled modulus of w equals 1 and modulus of w equals 4. The fourth is a straight edge up and to the left, past the v-axis. A dashed line carries it on to the origin. An arc with an arrowhead at each end runs across the region from the positive u-axis to the straight edge, and is marked 2 pi over 3, the angle between them.',
     });
   },
   // ---- question figure: a circle on numbered axes ----
