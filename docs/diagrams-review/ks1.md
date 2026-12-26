@@ -126,6 +126,6 @@ Batch 4: not yet.
 
 Batch 5: not yet.
 
-Batch 6: not yet.
+Batch 6: KS1-39, KS1-44, KS1-49, KS1-51, KS1-53. PR #619.
 
 Batch 7: not yet.
