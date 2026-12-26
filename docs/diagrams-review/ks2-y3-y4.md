@@ -86,3 +86,13 @@ Every page appears in one batch only, so the batches cannot conflict. Each batch
 | 6. Year 4 shape, space and measure | y4-perimeter, y4-area, y4-angles, y4-symmetry, y4-coordinates, y4-translation | KS2A-35 to KS2A-38, KS2A-41 to KS2A-48 | Sonnet (all Routine). The coordinate grid is shared by `y4-coordinates` and `y4-translation` |
 
 Suggested order by value: batch 2 (three High findings on time), batch 1 (three High findings on the written methods and on sharing and grouping), batch 6 (three High), batch 3 (two High, the hardest drawing), batch 4 (one High), batch 5 (none High).
+
+## Built
+
+High-priority findings, built 26 Dec 2026.
+
+- KS2A-04, KS2A-05, KS2A-07: PR 681
+- KS2A-14, KS2A-15, KS2A-39: PR 682
+- KS2A-18, KS2A-26: PR 683
+- KS2A-25: PR 684
+- KS2A-36, KS2A-38, KS2A-43: PR 685
