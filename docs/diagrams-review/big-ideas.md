@@ -128,19 +128,19 @@ Each batch touches only the page files named, so batches do not conflict. Every 
 
 | Batch | Pages | Findings | Model |
 | --- | --- | --- | --- |
-| 1. Number, bases and primes | alices-tables, binary-cards, counting-in-eights, hex-colours, secret-messages, infinite-primes, sieve-of-eratosthenes, hundred-lockers, minus-times-minus, divide-by-zero | BIG-01, 08, 10, 11, 30, 31, 33, 34, 35, 44, 58, 59, 62 | Sonnet (all Routine). BIG-59 waits for a source for the letter counts. |
+| 1. Number, bases and primes | alices-tables, binary-cards, counting-in-eights, hex-colours, secret-messages, infinite-primes, sieve-of-eratosthenes, hundred-lockers, minus-times-minus, divide-by-zero | BIG-01, 08, 10, 11, 30, 31, 33, 34, 35, 44, 58, 59, 62 | Sonnet (all Routine). |
 | 2. Area, squares and triangles | area-model, bar-model, doubling-a-square, loop-of-string, pythagoras-picture, tiling-shapes, triangle-inequality, triangle-consequences, root-two | BIG-02 to 05, 13, 14, 38 to 40, 51 to 53, 56, 57, 67, 68, 72 to 75 | Sonnet (all Routine) |
 | 3. Counting, sequences, games and odd and even | fibonacci-stairs, handshakes, pascals-triangle, matchstick-squares, squares-on-a-chessboard, magic-square, fifteen-game, race-to-twenty-one, tower-of-hanoi, pizza-cuts, odd-plus-odd | BIG-18, 19, 26, 27, 41 to 43, 47 to 50, 54, 63, 64, 69 | Sonnet (all Routine) |
 | 4. Chance, growth and infinity | three-doors, two-dice, birthday-problem, real-or-made-up, doubling, heartbeats, fair-shares, hilbert-hotel, bigger-infinities | BIG-06, 07, 09, 15, 17, 28, 32, 55, 65, 66, 76 | Sonnet (all Routine) |
 | 5. Maps, paths and flat geometry | seven-bridges, dominoes-board, four-colours, koch-snowflake, height-of-a-tree | BIG-12, 22, 23, 29, 36, 37, 60, 61 | Sonnet (all Routine) |
 | 6. Solid, twisted and computed | mobius-strip, football-pentagons, euclid-axioms, triangle-angles, halve-or-treble | BIG-16, 20, 21, 24, 25, 45, 46, 70, 71 | Opus (BIG-16, 21, 25, 45, 46 and 70 are Hard) |
-| 7. Main site | introduction, teachers-improving-teaching, parents-how-children-learn | SITE-01 to 03 | Sonnet (all Routine). SITE-01 waits for the course list to be settled. |
+| 7. Main site | introduction, teachers-improving-teaching, parents-how-children-learn | SITE-01 to 03 | Sonnet (all Routine). |
 
 Suggested order: batches 2 and 3 first (they hold the most High findings), then 5, 1, 6, 4, 7.
 
 ## Built
 
-All 21 High findings. A finding that is not listed is not built.
+All 21 High findings, and two the owner decided on later (26 Dec 2026). A finding that is not listed is not built.
 
 | Batch | Findings | PR |
 |---|---|---|
@@ -150,5 +150,7 @@ All 21 High findings. A finding that is not listed is not built.
 | 4. Chance | BIG-65 | #660 |
 | 5. Maps, paths and flat geometry | BIG-12, BIG-29, BIG-36, BIG-60 | #661 |
 | 6. Solid and twisted | BIG-20, BIG-45, BIG-70 | #662 |
+| 7. Main site | SITE-01 | #722 |
+| 1. Number (letter chart) | BIG-59 | #737 |
 
-BIG-64 is drawn without the dots that would have marked the columns, because counting them gave the answer. BIG-59 (Medium) still waits for a sourced letter count.
+BIG-64 is drawn without the dots that would have marked the columns, because counting them gave the answer. BIG-59 charts a count of a passage printed on its page.
