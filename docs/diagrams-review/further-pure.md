@@ -191,7 +191,12 @@ None yet.
 
 ### Batch 6
 
-None yet.
+- FP-47 volumes-of-revolution: the region, the solid and one disc (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-48 volumes-of-revolution: the bowl, with a disc lying flat (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-49 volumes-of-revolution: a region between two curves, and a washer (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-89 arc-length-surface-area: one small step along a polar curve (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-114 partial-differentiation: the surface that the slice y = 1 is cut from (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-115 partial-differentiation: a saddle, as a contour map and as a surface (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
 
 ### Batch 7
 
