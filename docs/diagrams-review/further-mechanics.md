@@ -90,9 +90,3 @@ Each topic's figures live in its own file, so pages in different batches do not 
 | F. Circles, kinematics, oscillation and gravity | FM-11, FM-26 to FM-30, FM-55 | horizontal-circles, vertical-circles, further-kinematics, simple-harmonic-motion, gravitation | Graphs and line figures from existing kinds, except the bowl (FM-11) and the tangent components (FM-27), which are Hard | Opus (Sonnet if FM-11 and FM-27 are split off) |
 
 Order of value: A and B first (the High findings are concentrated there), then D and C, then E and F.
-
-## Built
-
-| Findings | Page | PR |
-|---|---|---|
-| FM-50, FM-51, FM-52 | rigid-body-equilibrium | PR_NUMBER |
