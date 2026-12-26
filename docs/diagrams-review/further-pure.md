@@ -208,4 +208,6 @@ None yet.
 
 ### Batch 10
 
-None yet.
+- FP-106 subgroups-isomorphism: the cosets of a subgroup as equal rows (PR [#643](https://github.com/magicobject/mathscourses/pull/643))
+- FP-112 combinatorics: two and three overlapping sets (PR [#643](https://github.com/magicobject/mathscourses/pull/643))
+- FP-113 recurrence-relations: settling from above, from both sides, moving away, and alternating (PR [#643](https://github.com/magicobject/mathscourses/pull/643))
