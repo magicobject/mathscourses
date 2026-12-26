@@ -20,6 +20,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 import { FIGURES, prey, predators, PERIOD, QUARTER_TIMES } from '../src/book/further/figures/coupled-systems.mjs';
+import { tankOne, tankTwo, EQUILIBRIUM, dying, growing, swinging, envelope } from '../src/book/further/figures/coupled-systems.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'coupled-systems.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -807,7 +808,7 @@ test('the page builds on particular integrals and nothing else, and the topic ro
 });
 
 test('the two predator and prey figures are drawn from the solution of the worked example, and follow it', () => {
-  assert.deepEqual(Object.keys(FIGURES), ['coupled-systems-waves', 'coupled-systems-cycle']);
+  assert.deepEqual(Object.keys(FIGURES), ['coupled-systems-tanks', 'coupled-systems-decay', 'coupled-systems-growth', 'coupled-systems-swing', 'coupled-systems-waves', 'coupled-systems-cycle']);
   assert.equal(prey(0), 3);
   assert.equal(predators(0), 0);
   const step = 1e-5;
@@ -838,4 +839,23 @@ test('the loop is drawn to equal scale, with its arrowheads turning anticlockwis
     const turn = (baseX - centreX) * (centreY - tip[1]) - (centreY - baseY) * (tip[0] - centreX);
     assert.ok(turn > 0, 'anticlockwise, with y measured up');
   }
+});
+
+test('the tanks figure and the three shapes follow the equations of the page', () => {
+  const step = 1e-5;
+  const rate = (fn, t) => (fn(t + step) - fn(t - step)) / (2 * step);
+  for (let t = 0.1; t <= 4; t += 0.3) {
+    assert.ok(Math.abs(rate(tankOne, t) - (-3 * tankOne(t) + tankTwo(t) + 10)) < 1e-4, `dx/dt at ${t}`);
+    assert.ok(Math.abs(rate(tankTwo, t) - (2 * tankOne(t) - 2 * tankTwo(t))) < 1e-4, `dy/dt at ${t}`);
+    assert.ok(Math.abs(swinging(t)) <= envelope(t) + 1e-12, 'inside the envelope');
+    assert.ok(dying(t) < dying(t - 0.05) && growing(t) > growing(t - 0.05));
+  }
+  assert.deepEqual([tankOne(0), tankTwo(0)], [8, 5]);
+  assert.ok(Math.abs(tankOne(40) - EQUILIBRIUM) < 1e-9 && Math.abs(tankTwo(40) - EQUILIBRIUM) < 1e-9);
+  const tanks = FIGURES['coupled-systems-tanks']();
+  for (const words of ['x = 8', 'y = 5', 'equilibrium']) assert.ok(tanks.includes(words), words);
+  assert.ok(FIGURES['coupled-systems-decay']().includes('both roots negative'));
+  assert.ok(FIGURES['coupled-systems-growth']().includes('a positive root'));
+  assert.ok(FIGURES['coupled-systems-swing']().includes('negative real part'));
+  for (const id of Object.keys(FIGURES)) assert.ok(SOURCE.includes(`{fig:${id}}`), id);
 });

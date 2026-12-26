@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, WORKED, SIGNS, EXAMPLE, SWAPS } from '../src/book/further/figures/matrix-inverses.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'matrix-inverses.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -959,7 +960,7 @@ test('the page names the boards, the calculator advice and the later topics, lin
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');
-  assert.doesNotMatch(SOURCE, /\{know-more|\{fig:/);
+  assert.doesNotMatch(SOURCE, /\{know-more/);
 });
 
 test('the first Key box links the topic the page builds on, and it exists', () => {
@@ -987,4 +988,32 @@ test('the page covers what the syllabus lists for this topic and leaves the late
   // simultaneous equations, eigenvalues and planes are only named as later topics
   assert.doesNotMatch(text, /\beigenvector\b/i);
   assert.doesNotMatch(SOURCE, /simultaneous equations?\b[^.]*\bsolve/i);
+});
+
+// ================================================================ the figures
+const entries = (svg, grid) => {
+  const rows = [];
+  for (const [, row, col, value] of svg.matchAll(new RegExp(`<text class="svg-t" data-grid="${grid}" data-row="(\\d)" data-col="(\\d)"[^>]*>([^<]*)</text>`, 'g'))) (rows[row - 1] ??= [])[col - 1] = value;
+  return rows;
+};
+
+test('the picture of two points with one image is worked out from the singular matrix of the worked example', () => {
+  const svg = FIGURES['matrix-inverses-same-image']();
+  assert.match(svg, /data-matrix="2,6,1,3"/);
+  const images = [...svg.matchAll(/data-from="([^"]+)" data-to="([^"]+)"/g)].map(([, from, to]) => [from, to]);
+  assert.deepEqual(images, [['3,0', '6,3'], ['0,1', '6,3']]);
+  assert.deepEqual([...svg.matchAll(/data-back="([^"]+)"/g)].map((found) => found[1]), ['3,0', '0,1']);
+  assert.ok(svg.includes('>?</text>'));
+});
+
+test('the three grids of lesson 6: the worked matrix, the signs and the transpose', () => {
+  const minor = FIGURES['matrix-inverses-minor']();
+  assert.deepEqual(entries(minor, 'minor'), WORKED.map((row) => row.map(String)));
+  assert.deepEqual([...minor.matchAll(/data-tinted="minor" data-row="(\d)" data-col="(\d)"/g)].map(([, row, col]) => `${row},${col}`), ['1,1', '1,3', '3,1', '3,3']);
+  assert.deepEqual(SIGNS.map((row) => row.join('')), ['+\u2212+', '\u2212+\u2212', '+\u2212+']);
+  assert.deepEqual(entries(FIGURES['matrix-inverses-signs'](), 'signs'), SIGNS.map((row) => [...row]));
+  assert.deepEqual(entries(FIGURES['matrix-inverses-transpose'](), 'transpose'), EXAMPLE.map((row) => row.map(String)));
+  for (const [from, to] of SWAPS) assert.deepEqual([...from].reverse(), [...to]);
+  assert.equal(SWAPS.length, 3);
+  for (const id of Object.keys(FIGURES)) assert.ok(SOURCE.includes(`{fig:${id}}`), id);
 });

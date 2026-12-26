@@ -23,7 +23,72 @@ function timeName(t) {
   return `${count === 1 ? '' : count}${PI_SIGN}${parts === 1 ? '' : `/${parts}`}`;
 }
 
+/** The solution of the two tanks of lesson 4, x = e^(-t) + 2e^(-4t) + 5 and y = 2e^(-t) - 2e^(-4t) + 5, and where they settle. */
+export const tankOne = (t) => Math.exp(-t) + 2 * Math.exp(-4 * t) + 5;
+export const tankTwo = (t) => 2 * Math.exp(-t) - 2 * Math.exp(-4 * t) + 5;
+export const EQUILIBRIUM = 5;
+/** The three shapes of lesson 5: roots -1 and -4, a positive root, and the complex pair -1 +- 2i of lesson 3. */
+export const dying = (t) => Math.exp(-t) + 2 * Math.exp(-4 * t);
+export const growing = (t) => 2 * Math.exp(4 * t) + Math.exp(-t);
+export const swinging = (t) => Math.exp(-t) * (4 * Math.cos(2 * t) + 3 * Math.sin(2 * t));
+export const envelope = (t) => Math.hypot(4, 3) * Math.exp(-t);
+
+/** A small graph of x against t with no numbers: only its shape matters. */
+const shape = ({ to, ymin, ymax, height = 270 }) => plane({ xmin: 0, xmax: to, ymin, ymax, width: 500, height, left: 40, right: 40, top: 44, bottom: 20, grid: false, ticks: false, xlabel: 't', ylabel: 'x' });
+
 export const FIGURES = {
+  // ---- lesson 4: two tanks settling at their equilibrium (after the worked answers) ----
+  'coupled-systems-tanks': () => {
+    const graph = plane({ xmin: 0, xmax: 4, ymin: 0, ymax: 9, xstep: 1, ystep: 2, width: 500, height: 500, left: 50, right: 40, xlabel: 't', ylabel: 'x, y' });
+    graph.hline(EQUILIBRIUM);
+    graph.curve(tankOne, { from: 0, to: 4 });
+    graph.curve(tankTwo, { from: 0, to: 4, cls: 'curve-b' });
+    graph.point(0, tankOne(0), { label: `x = ${tankOne(0)}`, dx: 16, dy: -6 });
+    graph.point(0, tankTwo(0), { label: `y = ${tankTwo(0)}`, dx: 16, dy: 36 });
+    graph.text(1.7, 5.75, 'y (dashed)', { anchor: 'start' });
+    graph.text(0.85, 7.3, 'x (solid)', { anchor: 'start' });
+    graph.text(4, EQUILIBRIUM, 'equilibrium', { anchor: 'end', dy: 36 });
+    return graph.svg({
+      id: 'coupled-systems-tanks',
+      title: 'The salt in the two tanks against time, both levelling off at the equilibrium',
+      desc: 'Axes t across, from 0 to 4, and x and y up. A solid curve for x starts at 8 and falls towards 5. A dashed curve for y starts at 5, rises a little, and comes back down towards 5. A thin dashed line at height 5 is labelled equilibrium.',
+    });
+  },
+  // ---- lesson 5: the shape of the solution for each kind of root ----
+  'coupled-systems-decay': () => {
+    const graph = shape({ to: 4, ymin: 0, ymax: 3.3 });
+    graph.curve(dying);
+    graph.text(4, 2.4, 'both roots negative', { anchor: 'end' });
+    return graph.svg({
+      id: 'coupled-systems-decay',
+      title: 'Both roots negative: x dies away',
+      desc: 'A graph of x against t with no numbers. The curve starts high, falls steeply and then more gently, and gets closer and closer to the t axis.',
+    });
+  },
+  'coupled-systems-growth': () => {
+    const graph = shape({ to: 0.75, ymin: 0, ymax: 42 });
+    graph.curve(growing);
+    graph.text(0.04, 30, 'a positive root', { anchor: 'start' });
+    return graph.svg({
+      id: 'coupled-systems-growth',
+      title: 'A positive root: x grows without limit',
+      desc: 'A graph of x against t with no numbers. The curve starts low near the t axis and climbs more and more steeply.',
+    });
+  },
+  'coupled-systems-swing': () => {
+    const graph = shape({ to: 4, ymin: -5.4, ymax: 8, height: 440 });
+    graph.curve(envelope, { cls: 'guide' });
+    graph.curve((t) => -envelope(t), { cls: 'guide' });
+    graph.curve(swinging);
+    graph.text(4, 6.2, 'complex roots with', { anchor: 'end' });
+    graph.text(4, 6.2, 'negative real part', { anchor: 'end', dy: 40 });
+    return graph.svg({
+      id: 'coupled-systems-swing',
+      title: 'Complex roots with a negative real part: swings that shrink',
+      desc: 'A graph of x against t with no numbers. The curve swings above and below the t axis, each swing smaller than the one before. Two dashed curves, one above and one below, close in on the t axis and hold the swings between them.',
+    });
+  },
+
   'coupled-systems-waves': () => {
     const graph = plane({ xmin: 0, xmax: 2 * PERIOD + 0.25, ymin: -3.6, ymax: 3.9, xstep: PERIOD / 2, ystep: 1, width: 600, height: 480, xlabel: 't', ylabel: 'x, y', tickLabels: false });
     // The waves cross the t-axis at every tick, so the times are written along the foot of the picture instead.

@@ -21,6 +21,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES, FIGURE_MATRIX } from '../src/book/further/figures/eigenvalues-eigenvectors.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { MIRROR_MATRIX, FLATTENING_MATRIX } from '../src/book/further/figures/eigenvalues-eigenvectors.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const TOPIC = 'eigenvalues-eigenvectors';
@@ -875,4 +876,17 @@ test('no question is about a matrix that a worked example is about, except where
 test('each wrong Ben option states a value and the true value', () => {
   const ben = choices.find((question) => /Ben says/.test(readableText(question)));
   for (const option of ben.options.filter((candidate) => !candidate.isCorrect)) assert.match(option.why, /\d/, 'the reason uses a number');
+});
+
+test('the pictures of a negative and a zero eigenvalue send each arrow to the image its matrix gives', () => {
+  for (const [id, matrix] of [['eigenvalues-eigenvectors-mirror', MIRROR_MATRIX], ['eigenvalues-eigenvectors-zero', FLATTENING_MATRIX]]) {
+    const moves = [...FIGURES[id]().matchAll(/<g data-from="([^"]+)" data-to="([^"]+)"/g)].map(([, from, to]) => [from.split(',').map(Number), to.split(',').map(Number)]);
+    assert.ok(moves.length >= 1);
+    for (const [from, to] of moves) assert.deepEqual(to, mulMV(matrix, from));
+    assert.ok(SOURCE.includes(`{fig:${id}}`), id);
+  }
+  assert.deepEqual(mulMV(MIRROR_MATRIX, [1, 1]), [1, 1]);
+  assert.deepEqual(mulMV(MIRROR_MATRIX, [1, -1]), [-1, 1]);
+  assert.deepEqual(mulMV(FLATTENING_MATRIX, [2, -1]), [0, 0]);
+  assert.deepEqual(mulMV(FLATTENING_MATRIX, [1, 2]), [5, 10]);
 });
