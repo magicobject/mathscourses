@@ -18,6 +18,56 @@ function nl({ band, ...opts }) {
   return band ? svg.replace('</svg>', `<text class="svg-t alt" x="360" y="${height - 12}" text-anchor="middle">${label(band)}</text></svg>`) : svg;
 }
 
+const HALO = 'style="paint-order:stroke;stroke:var(--paper);stroke-width:8px;stroke-linejoin:round"';
+
+const svgOpen = (width, height, id, title, desc) => `<svg class="graph-svg" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><desc id="${id}-d">${desc}</desc>`;
+
+/** Number lines one under the other on ONE scale, each with its inequality written above it. A faint dashed guide runs through every end value, so the eye can compare the lines. */
+function stacked({ min, max, rows, id, title, desc, width = 500 }) { // narrow, so the numbers stay readable on a phone
+  const ROW = 134;
+  const height = rows.length * ROW + 8;
+  const X = (x) => 40 + ((x - min) / (max - min)) * (width - 80); // the same scale as numberLine() at this width
+  const ends = [...new Set(rows.flatMap((r) => r.marks.map((m) => m.at)))];
+  // Each guide is broken where the inequalities and the numbers are written, so it never runs through a symbol.
+  const pieces = rows.flatMap((_, i) => [
+    ...(i ? [[(i - 1) * ROW + 122, i * ROW + 12]] : []),
+    [i * ROW + 54, i === rows.length - 1 ? i * ROW + 80 : i * ROW + 94],
+  ]);
+  let body = ends.flatMap((x) => pieces.map(([y1, y2]) => `<line class="guide" x1="${X(x).toFixed(2)}" y1="${y1}" x2="${X(x).toFixed(2)}" y2="${y2}"/>`)).join('');
+  rows.forEach(({ head, ranges, marks }, i) => {
+    const line = numberLine({ min, max, ranges, marks, width, id, title: '', desc: '' });
+    body += `<g transform="translate(0 ${i * ROW})">${line.slice(line.indexOf('</desc>') + 7, -6).replaceAll('<text ', `<text ${HALO} `)}<text ${HALO} class="svg-t alt" x="20" y="44">${label(head)}</text></g>`;
+  });
+  return `${svgOpen(width, height, id, title, desc)}${body}</svg>`;
+}
+
+/** Two number lines: each number on the upper one, joined by an arrow to the number times -1 on the lower one. */
+function timesMinusOne({ id, title, desc }) {
+  const WIDTH = 500; // narrow, so the numbers stay readable on a phone
+  const X = (x) => 40 + ((x + 4) / 8) * (WIDTH - 80);
+  const TOP = 120;
+  const LOW = 310;
+  const ticks = Array.from({ length: 9 }, (_, i) => i - 4);
+  const numberText = (x, y) => `<text class="svg-t small" x="${X(x)}" y="${y}" text-anchor="middle">${label(String(x))}</text>`;
+  // The numbers sit above the upper line and below the lower one, so the arrows run between the lines with nothing in the way.
+  const line = (y, textY) => `<line class="axis" x1="30" y1="${y}" x2="${WIDTH - 30}" y2="${y}"/><polygon class="arrowhead" points="${WIDTH - 18},${y} ${WIDTH - 32},${y - 7} ${WIDTH - 32},${y + 7}"/><polygon class="arrowhead" points="18,${y} 32,${y - 7} 32,${y + 7}"/>`
+    + ticks.map((x) => `<line class="tick" x1="${X(x)}" y1="${y - 8}" x2="${X(x)}" y2="${y + 8}"/>${numberText(x, textY)}`).join('');
+  const dot = (x, y) => `<circle class="pt" cx="${X(x)}" cy="${y}" r="9"/>`;
+  const arrow = (from, cls) => {
+    const [x1, y1, x2, y2] = [X(from), TOP, X(-from), LOW];
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const [ux, uy] = [(x2 - x1) / len, (y2 - y1) / len];
+    const at = (back, side) => `${(x2 - ux * back - uy * side).toFixed(1)},${(y2 - uy * back + ux * side).toFixed(1)}`;
+    return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${at(26, 0).replace(',', '" y2="')}"/><polygon class="arrowhead" points="${at(10, 0)} ${at(30, 9)} ${at(30, -9)}"/>`;
+  };
+  const statement = (y, t) => `<text class="svg-t alt" x="${WIDTH / 2}" y="${y}" text-anchor="middle">${label(t)}</text>`;
+  const body = statement(36, '-2 < 3') + line(TOP, TOP - 24) + line(LOW, LOW + 40) + arrow(-2, 'curve') + arrow(3, 'curve-b')
+    + dot(-2, TOP) + dot(3, TOP) + dot(2, LOW) + dot(-3, LOW)
+    + `<text ${HALO} class="svg-t" x="${X(0.85)}" y="${(TOP + LOW) / 2 + 9}">multiply by -1</text>`.replace('by -1', 'by \u22121')
+    + statement(402, '2 > -3');
+  return `${svgOpen(WIDTH, 424, id, title, desc)}${body}</svg>`;
+}
+
 // ---------- graphs ----------
 
 const W = 640;
@@ -84,9 +134,9 @@ const below = (p, fn) => [...sample(p.xmin, p.xmax).map((x) => [x, fn(x)]), [p.x
 const parab = (a, b, c) => (x) => a * x * x + b * x + c;
 
 /** A quadratic y = (x - r1)(x - r2) with the stretch of the x-axis where it is below the axis (inside = true) or above it (outside). */
-function quadGraph({ id, r1, r2, a = 1, xmin, xmax, ymin, ymax, text, sign, between, title, desc, lab = {} }) {
+function quadGraph({ id, r1, r2, a = 1, xmin, xmax, ymin, ymax, text, sign, between, title, desc, lab = {}, v = 'x' }) {
   const fn = (x) => a * (x - r1) * (x - r2);
-  const p = sketch({ xmin, xmax, ymin, ymax });
+  const p = sketch({ xmin, xmax, ymin, ymax, xlabel: v });
   band(p, 720, text);
   if (between) region(p, id, [...sample(r1, r2).map((x) => [x, fn(x)]), [r2, 0], [r1, 0]]);
   else {
@@ -96,8 +146,8 @@ function quadGraph({ id, r1, r2, a = 1, xmin, xmax, ymin, ymax, text, sign, betw
   p.curve(fn);
   if (between) p.line(r1, 0, r2, 0, { cls: 'curve' });
   else { p.line(xmin, 0, r1, 0, { cls: 'curve' }); p.line(r2, 0, xmax, 0, { cls: 'curve' }); }
-  p.point(r1, 0, { open: sign === '<' || sign === '>', label: `x = ${r1}`, dx: -16, dy: 40, anchor: 'end' });
-  p.point(r2, 0, { open: sign === '<' || sign === '>', label: `x = ${r2}`, dx: 16, dy: 40, anchor: 'start' });
+  p.point(r1, 0, { open: sign === '<' || sign === '>', label: `${v} = ${r1}`, dx: -16, dy: 40, anchor: 'end' });
+  p.point(r2, 0, { open: sign === '<' || sign === '>', label: `${v} = ${r2}`, dx: 16, dy: 40, anchor: 'start' });
   for (const [x, y, t] of lab.texts ?? []) p.text(x, y, t, { cls: 'alt' });
   return finish(p, { id, title, desc });
 }
@@ -138,12 +188,33 @@ export const FIGURES = {
     desc: 'A number line from negative 3 to 7. A filled circle at 3 shows that 3 is included. A thick line runs from the circle to the left, because every number below 3 is a solution too.',
   }),
 
-  'inequalities-nl-pair': () => nl({
-    min: -2, max: 8, band: `2 < x ${LE} 5`, ranges: [{ from: 2, to: 5 }],
-    marks: [{ at: 2, open: true, label: 'not included' }, { at: 5, label: 'included' }],
-    id: 'inequalities-nl-pair',
-    title: 'The numbers above 2 up to and including 5',
-    desc: 'A number line from negative 2 to 8. An open circle at 2 shows it is not included. A filled circle at 5 shows it is included. A thick line joins the two circles.',
+  'inequalities-nl-pair': () => stacked({
+    min: -2, max: 8, id: 'inequalities-nl-pair',
+    rows: [
+      { head: 'x > 2', ranges: [{ from: 2, to: 8 }], marks: [{ at: 2, open: true }] },
+      { head: `x ${LE} 5`, ranges: [{ from: -2, to: 5 }], marks: [{ at: 5 }] },
+      { head: `both:  2 < x ${LE} 5`, ranges: [{ from: 2, to: 5 }], marks: [{ at: 2, open: true }, { at: 5 }] },
+    ],
+    title: 'Two inequalities and the numbers that are in both',
+    desc: 'Three number lines from negative 2 to 8, one under the other on the same scale. The first shows x > 2: an open circle at 2 and a thick line going right. The second shows x is at most 5: a filled circle at 5 and a thick line going left. The third shows both together: an open circle at 2 and a filled circle at 5, joined by a thick line. Dashed guides run through 2 and 5.',
+  }),
+
+  'inequalities-nl-both-or': () => stacked({
+    min: -6, max: 8, width: 580, id: 'inequalities-nl-both-or',
+    rows: [
+      { head: 'x < -1  or  x > 2', ranges: [{ from: -6, to: -1 }, { from: 2, to: 8 }], marks: [{ at: -1, open: true }, { at: 2, open: true }] },
+      { head: 'x < 6', ranges: [{ from: -6, to: 6 }], marks: [{ at: 6, open: true }] },
+      { head: 'both:  x < -1  or  2 < x < 6', ranges: [{ from: -6, to: -1 }, { from: 2, to: 6 }], marks: [{ at: -1, open: true }, { at: 2, open: true }, { at: 6, open: true }] },
+    ],
+    title: 'An answer with two pieces, a second condition, and the numbers that are in both',
+    desc: 'Three number lines from negative 6 to 8, one under the other on the same scale. The first shows x < -1 or x > 2: two thick pieces with open circles at negative 1 and 2. The second shows x < 6: an open circle at 6 and a thick line going left. The third keeps only what is thick on both: a piece going left from negative 1, and a piece from 2 to 6, all with open circles. Dashed guides run through negative 1, 2 and 6.',
+  }),
+
+  // ---- the multiply-by-a-negative rule ----
+  'inequalities-times-minus-one': () => timesMinusOne({
+    id: 'inequalities-times-minus-one',
+    title: 'Multiplying by -1 swaps the order of two numbers on the number line',
+    desc: 'Two number lines from negative 4 to 4, one above the other. The upper line marks negative 2 and 3, with -2 < 3 written above it. The lower line marks 2 and negative 3, with 2 > -3 written below it. An arrow runs from negative 2 down to 2, and a dashed arrow runs from 3 down to negative 3. The arrows are labelled multiply by -1. They cross above 0.',
   }),
 
   // ---- quadratic inequalities ----
@@ -173,6 +244,13 @@ export const FIGURES = {
     text: '12 - x - x^2 > 0', lab: { texts: [[-0.5, 6, 'above the axis']] },
     title: 'Where the graph of y = 12 - x - x squared is above the x-axis',
     desc: 'A downward-opening parabola with its highest point at about (-0.5, 12.25). It crosses the x-axis at x = -4 and x = 3, shown by open circles. The region between the curve and the x-axis is hatched for x between -4 and 3, and the x-axis there is drawn thick. The curve is above the axis only between the two roots.',
+  }),
+
+  'inequalities-disc-k': () => quadGraph({
+    id: 'inequalities-disc-k', r1: -6, r2: 6, xmin: -9, xmax: 9, ymin: -44, ymax: 34, sign: '<', between: true, v: 'k',
+    text: 'y = k^2 - 36', lab: { texts: [[0, -17, 'below the axis']] },
+    title: 'The graph of y = k squared minus 36, with k along the horizontal axis',
+    desc: 'An upward-opening parabola that crosses the horizontal axis, labelled k, at k = -6 and k = 6, shown by open circles. The region between the curve and the axis is hatched for k between -6 and 6, and the axis there is drawn thick.',
   }),
 
   'inequalities-no-roots': () => {
