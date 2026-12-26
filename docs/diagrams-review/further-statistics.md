@@ -134,4 +134,4 @@ None yet.
 
 ### Batch 6. Part 3 counting and distributions
 
-None yet.
+- FS-57: an increasing and a decreasing function, read across and down (#700)
