@@ -35,7 +35,7 @@ export const FIGURES = {
     axisBands: [{ axis: 'y', from: 4, to: AREA_LEVEL.y, label: 'Y at most 10' }, { axis: 'x', from: 2, to: AREA_LEVEL.side }],
     callouts: [{ x: 1.1, y: 2.6, text: 'X at most \u221a10', to: [2.1, 0.5] }],
     xlabel: 'Side, x cm',
-    ylabel: 'Area, y',
+    ylabel: 'Area, y cm\u00b2',
     id: 'functions-of-random-variables-increasing',
     title: 'The graph of area against side, with the sides that give an area of at most 10 marked',
     desc: 'A curve that rises from the point (2, 4) to the point (4, 16). A dashed line runs across from 10 on the vertical axis to the curve, and down to the horizontal axis at the square root of 10. On the vertical axis the stretch from 4 up to 10 is drawn thick. On the horizontal axis the thick stretch runs from 2 to the square root of 10: the smaller sides, on the left.',
