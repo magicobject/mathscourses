@@ -329,7 +329,80 @@ function strips(p, id, { fn, a, b, n, kind }) {
 
 const FIG_STRIP_RANGE = { xmin: -0.5, xmax: 3.8, ymin: -1, ymax: 10, rows: 2, height: 560 };
 
+/**
+ * Four small graphs in one picture: y = x^2 from 0 to 3 with 3, 6, 12 and 24 strips. Each panel has its own box, in pixels.
+ * The gap written under a panel is worked out here from the strips drawn, so it cannot disagree with them.
+ */
+export const STRIP_PANELS = {
+  id: 'area-between-curves-strips-halving',
+  width: W, height: 700, xmin: 0, xmax: 3, ymin: 0, ymax: 9,
+  panels: [
+    { n: 3, left: 40, right: 280, top: 160, bottom: 340 },
+    { n: 6, left: 330, right: 570, top: 160, bottom: 340 },
+    { n: 12, left: 40, right: 280, top: 430, bottom: 610 },
+    { n: 24, left: 330, right: 570, top: 430, bottom: 610 },
+  ],
+};
+
+function stripPanels() {
+  const { id, width, height, xmin, xmax, ymin, ymax, panels } = STRIP_PANELS;
+  ITEMS[id] = [];
+  PENDING[id] = { taken: [] };
+  const whole = plane({ width, height, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: width, ymin: 0, ymax: height, grid: false, axes: false, ticks: false });
+  keyRow(whole, id, 0, 'shade-strip', 'lower strips');
+  keyRow(whole, id, 1, 'hatch-strip', 'the extra in the upper strips');
+  for (const { n, left, right, top, bottom } of panels) {
+    const p = plane({ width, height, left, right: width - right, top, bottom: height - bottom, xmin, xmax, ymin, ymax, grid: false, axes: false, ticks: false });
+    const w = (xmax - xmin) / n;
+    let gap = 0;
+    for (let i = 0; i < n; i += 1) {
+      const [low, high] = [sq(i * w), sq((i + 1) * w)];
+      gap += w * (high - low);
+      if (low > 0) rect(p, id, { name: `n${n}-lower${i}`, from: i * w, to: (i + 1) * w, high: low });
+      rect(p, id, { name: `n${n}-extra${i}`, from: i * w, to: (i + 1) * w, low, high, hatch: true });
+    }
+    p.raw(`<line class="axis" x1="${left - 10}" y1="${bottom}" x2="${right + 10}" y2="${bottom}"/><line class="axis" x1="${left}" y1="${bottom + 10}" x2="${left}" y2="${top - 10}"/>`);
+    p.curve(sq);
+    p.note((left + right) / 2, bottom + 42, `n = ${n}, gap ${gap}`, { anchor: 'middle' });
+    whole.raw(/<\/defs>([\s\S]*)<\/svg>$/.exec(p.svg({ id, title: '', desc: '' }))[1].replaceAll(`url(#${id}-hatch)`, 'url(#hatch)'));
+  }
+  return whole.svg({
+    id,
+    title: 'The strips under y = x squared from 0 to 3, with 3, 6, 12 and 24 strips',
+    desc: 'Four small graphs of y = x^2 from x = 0 to x = 3. In each one the lower strips are shaded, and the extra piece of each upper strip is hatched. The hatched area is the gap between the two sums. With n = 3 strips the gap is 9. With n = 6 it is 4.5. With n = 12 it is 2.25. With n = 24 it is 1.125. Each time the strips are half as wide, and the hatched area is half as large.',
+  });
+}
+
 export const FIGURES = {
+  // ---- 1a. why the gap halves ----
+  [STRIP_PANELS.id]: stripPanels,
+
+  'area-between-curves-strips-column': () => {
+    const id = 'area-between-curves-strips-column';
+    const p = sketch(id, { xmin: -0.3, xmax: 5.4, ymin: -1.4, ymax: 10, rows: 3, height: 640 });
+    keyRow(p, id, 0, 'curve', 'y = x^2');
+    keyRow(p, id, 1, 'shade-strip', 'six lower strips');
+    keyRow(p, id, 2, 'hatch-strip', 'the extra in the upper strips');
+    strips(p, id, { fn: sq, a: 0, b: 3, n: 6, kind: 'left' });
+    // each hatched piece is drawn twice: in its place, and slid straight across into one column
+    for (const [name, shift] of [['extra', 0], ['slid', 4]]) {
+      for (let i = 0; i < 6; i += 1) {
+        const from = shift || i * 0.5;
+        rect(p, id, { name: `${name}${i}`, from, to: from + 0.5, low: sq(i * 0.5), high: sq((i + 1) * 0.5), hatch: true });
+      }
+    }
+    draw(p, id, [{ name: 'f', fn: sq, from: 0, to: 3.1 }]);
+    const arrowY = p.Y(7.6);
+    p.raw(`<line class="line" x1="${f2(p.X(3.12))}" y1="${f2(arrowY)}" x2="${f2(p.X(3.72))}" y2="${f2(arrowY)}"/><polygon class="arrowhead" points="${f2(p.X(3.9))},${f2(arrowY)} ${f2(p.X(3.9) - 16)},${f2(arrowY - 8)} ${f2(p.X(3.9) - 16)},${f2(arrowY + 8)}"/>`);
+    p.note(p.X(3.9), p.Y(9) - 16, 'height 9');
+    p.note(p.X(4.25), p.Y(0) + 36, 'width 0.5', { anchor: 'middle' });
+    return finish(p, {
+      id,
+      title: 'The extra pieces of the six upper strips, slid across into one column',
+      desc: 'The curve y = x^2 from x = 0 to x = 3 with six shaded lower strips of width 0.5. The extra piece on top of each, up to the upper strip, is hatched. To the right, an arrow shows the six hatched pieces slid straight across. They stack into one column with no gaps and no overlaps. The column is 0.5 wide and 9 high.',
+    });
+  },
+
   // ---- 1. the area under a curve as a sum of strips ----
   'area-between-curves-strips-lower': () => {
     const id = 'area-between-curves-strips-lower';

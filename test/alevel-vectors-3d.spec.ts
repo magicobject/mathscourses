@@ -620,7 +620,28 @@ const STATED: Record<string, Stated> = {
   'vectors-3d-q-read': { axes: [3, 4, 4], points: { P: P_READ }, guides: { drop: [[2, 3, 0], [0, 0, 4]], 'to-x': [[2, 3, 0], [0, -3, 0]], 'to-y': [[2, 3, 0], [-2, 0, 0]], 'to-z': [P_READ, [-2, -3, 0]] } },
   'vectors-3d-q-cuboid': { arrows: { a: [0, 4, 0], c: [-3, 0, 0], d: [0, 0, 2] }, froms: { a: [0, 0, 0], c: [0, 0, 0], d: [0, 0, 0] }, origin: 'a', points: { O: [0, 0, 0], A: [0, 4, 0], B: [-3, 4, 0], C: [-3, 0, 0], D: [0, 0, 2], E: [0, 4, 2], F: [-3, 4, 2], G: [-3, 0, 2] }, edges: { AB: [[0, 4, 0], [-3, 4, 0]], AE: [[0, 4, 0], [0, 4, 2]], BF: [[-3, 4, 0], [-3, 4, 2]], DE: [[0, 0, 2], [0, 4, 2]], EF: [[0, 4, 2], [-3, 4, 2]], FG: [[-3, 4, 2], [-3, 0, 2]], GD: [[-3, 0, 2], [0, 0, 2]], CB: [[-3, 0, 0], [-3, 4, 0]], CG: [[-3, 0, 0], [-3, 0, 2]] }, none: true },
 };
-const FLAT = 'vectors-3d-angle'; // the one flat figure: a right-angled triangle
+const CUBOID_ROUTES: Record<string, { corners: string[]; texts: string[] }> = {
+  'vectors-3d-route-of': { corners: ['O', 'A', 'B', 'F'], texts: ['a', 'c', 'd'] },
+  'vectors-3d-route-ag': { corners: ['A', 'O', 'C', 'G'], texts: ['-a', 'c', 'd'] },
+};
+// each route picture is the labelled cuboid with three of its edges walked, and the straight journey from the first corner to the last
+for (const [id, { corners, texts }] of Object.entries(CUBOID_ROUTES)) {
+  const points = STATED['vectors-3d-cuboid'].points!;
+  const steps = [[0, 1], [1, 2], [2, 3], [0, 3]].map(([i, j]) => [corners[i], corners[j]]);
+  const walked = steps.slice(0, 3).map((step) => [...step].sort().join());
+  const edges = ['OA', 'AB', 'CB', 'OC', 'OD', 'AE', 'BF', 'CG', 'DE', 'EF', 'FG', 'GD'].filter((name) => !walked.includes([...name].sort().join()));
+  STATED[id] = {
+    points,
+    arrows: Object.fromEntries(steps.map(([from, to]) => [from + to, sub(points[to], points[from])])),
+    froms: Object.fromEntries(steps.map(([from, to]) => [from + to, points[from]])),
+    edges: Object.fromEntries(edges.map((name) => [name, [points[name[0]], points[name[1]]]])),
+    origin: id === 'vectors-3d-route-of' ? 'OA' : 'OC',
+    labels: texts,
+  };
+}
+const FLAT = 'vectors-3d-angle'; // a flat figure: a right-angled triangle
+const FLAT_NEGATIVE = 'vectors-3d-angle-negative'; // the same for a negative x part
+const FLAT_LINE = 'vectors-3d-where-c'; // three lines through A and B
 
 /** The picture's basis: where one unit along each axis goes, in pixels, and the pixel of the origin. */
 function basis(m: ReturnType<typeof measure>, st: Stated) {
@@ -646,7 +667,7 @@ function basis(m: ReturnType<typeof measure>, st: Stated) {
 
 test('every picture of space follows the drawing rule, and every arrow, guide, edge and point is where the numbers say', async () => {
   const { FIGURES } = await import('../src/book/alevel/figures/vectors-3d.mjs');
-  expect(Object.keys(FIGURES).sort()).toEqual([...Object.keys(STATED), FLAT].sort());
+  expect(Object.keys(FIGURES).sort()).toEqual([...Object.keys(STATED), FLAT, FLAT_NEGATIVE, FLAT_LINE].sort());
   const problems: string[] = [];
   let items = 0;
   const near = (a: Pt, b: Pt, tol = 0.8) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= tol;
@@ -794,6 +815,47 @@ test('the flat triangle for the angle with the x-axis is the right-angled triang
   for (const needle of ['OF lies along the x-axis and has length 2', 'root 5', '(2, 2, 1)', 'has length 3', 'angle alpha at O', 'drawn flat']) expect(desc, needle).toContain(needle);
 });
 
+const flatCircles = (svg: string): Record<string, Pt> => Object.fromEntries([...svg.matchAll(/<circle class="pt" data-name="(\w+)" cx="([\d.-]+)" cy="([\d.-]+)"/g)].map((m) => [m[1], [+m[2], +m[3]] as Pt]));
+
+test('the triangle for a negative part: F is 1 along the negative x-axis, OP is 3 long, and the two angles at O add to 180 degrees', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/vectors-3d.mjs');
+  const svg = (FIGURES as Record<string, () => string>)[FLAT_NEGATIVE]();
+  const { O, F, P } = flatCircles(svg);
+  const unit = O[0] - F[0]; // OF is 1 long, to the left
+  expect(unit).toBeGreaterThan(0);
+  expect(F[1]).toBeCloseTo(O[1], 6);
+  expect(P[0]).toBeCloseTo(F[0], 6);
+  expect(Math.hypot(P[0] - O[0], P[1] - O[1]) / unit).toBeCloseTo(mag([-1, 2, 2]), 2);
+  // each arc is a circle about O, and turns through the angle it is labelled with
+  const turned = (name: string) => {
+    const pts = [...new RegExp(`data-seg="${name}" d="([^"]*)"`).exec(svg)![1].matchAll(/([\d.-]+) ([\d.-]+)/g)].map((m) => [+m[1] - O[0], O[1] - +m[2]]);
+    const radii = pts.map(([x, y]) => Math.hypot(x, y));
+    expect(Math.max(...radii) - Math.min(...radii), name).toBeLessThan(0.3);
+    const angle = ([x, y]: number[]) => deg(Math.atan2(Math.max(y, 0), x));
+    return [angle(pts[0]), angle(pts[pts.length - 1])];
+  };
+  const [alphaFrom, alphaTo] = turned('arc');
+  const [acuteFrom, acuteTo] = turned('acute-arc');
+  expect(alphaFrom).toBeCloseTo(0, 1);
+  expect(alphaTo).toBeCloseTo(109.5, 0);
+  expect(acuteFrom).toBeCloseTo(alphaTo, 0);
+  expect(acuteTo).toBeCloseTo(180, 1);
+  expect(svg).toContain(`>${(180 - deg(Math.acos(-1 / 3))).toFixed(1)}\u00b0<`);
+});
+
+test('the three lines through A and B have C at s times AB from A, and the words agree with the picture', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/vectors-3d.mjs');
+  const svg = (FIGURES as Record<string, () => string>)[FLAT_LINE]();
+  const dots = flatCircles(svg);
+  const words = [...svg.matchAll(/<text class="svg-t alt"[^>]*>s = ([^:]+): C is ([^<]*)</g)].map((m) => ({ s: Number(m[1].replace('\u2212', '-')), where: m[2] }));
+  expect(words).toEqual([{ s: 0.5, where: 'between A and B' }, { s: 2, where: 'beyond B' }, { s: -1, where: 'on the other side of A' }]);
+  words.forEach(({ s }, i) => {
+    const [a, b, c] = ['A', 'B', 'C'].map((name) => dots[`${name}${i}`]);
+    expect(new Set([a[1], b[1], c[1]]).size, `s = ${s}: one line`).toBe(1);
+    expect((c[0] - a[0]) / (b[0] - a[0]), `s = ${s}`).toBeCloseTo(s, 6);
+  });
+});
+
 /** A label's box on the page, as the placement code makes it: 13px a letter, from 26px above its baseline to 8px below. */
 function boxOf(t: { x: number; y: number; anchor: string; text: string }) {
   const w = t.text.length * 13;
@@ -901,7 +963,7 @@ test('at 320px every figure label is at least 12px tall and 2px clear of every o
     }
     return { small, close, n: document.querySelectorAll('main svg.graph-svg').length };
   });
-  expect(result.n).toBe(15);
+  expect(result.n).toBe(19);
   expect(result.small).toEqual([]);
   expect(result.close).toEqual([]);
 });
@@ -911,7 +973,7 @@ test('every figure on the page exists, is used once, and every figure file entry
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(15);
+  expect(used.length).toBe(19);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {

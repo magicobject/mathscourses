@@ -235,7 +235,33 @@ function stackedPair(id) {
   }).replaceAll('<text class="svg-t', `<text style="${HALO}" class="svg-t`);
 }
 
+const ROOT_HALF = `${String.fromCharCode(0x221a)}2/2`;
+
 export const FIGURES = {
+  // ---- 5b. the bell-shaped curve y = e^(-x^2): solid where convex, dashed where concave ----
+  [`${P}bell`]: () => {
+    const id = `${P}bell`;
+    const fn = (x) => Math.exp(-x * x);
+    const k = Math.SQRT2 / 2;
+    const p = start(id, { xmin: -2.5, xmax: 2.5, ymin: -0.3, ymax: 1.35, height: 430 });
+    curve(p, id, 'left', fn, { to: -k });
+    curve(p, id, 'middle', fn, { cls: 'curve-b', from: -k, to: k });
+    curve(p, id, 'right', fn, { from: k });
+    seg(p, id, 'down1', -k, fn(k), -k, -0.06, { cls: 'guide', text: `${MINUS}${ROOT_HALF}`, prefer: [-k, -0.2] });
+    seg(p, id, 'down2', k, fn(k), k, -0.06, { cls: 'guide', text: ROOT_HALF, prefer: [k, -0.2] });
+    dot(p, id, 'top', 0, 1, '(0, 1)');
+    dot(p, id, 'i1', -k, fn(k), '');
+    dot(p, id, 'i2', k, fn(k), '');
+    tag(p, id, 'convex-left', 'left', -1.5, 0.35, 'convex');
+    tag(p, id, 'concave', 'middle', 0.25, 0.75, 'concave');
+    tag(p, id, 'convex-right', 'right', 1.5, 0.35, 'convex');
+    return finish(p, {
+      id,
+      title: 'The bell-shaped curve y = e to the minus x squared',
+      desc: 'The curve y = e^(-x^2), a bell shape with its highest point at (0, 1) and the x-axis as an asymptote on both sides. Two points of inflection are marked at the same height, at x = -root 2 over 2 and at x = root 2 over 2. Between them the curve is a dashed line, labelled concave. Outside them it is a solid line, labelled convex.',
+    });
+  },
+
   // ---- 1. convex and concave: y = x^3 - 3x, drawn in three pieces so that each name sits on its own piece ----
   [`${P}bends`]: () => {
     const id = `${P}bends`;
@@ -311,6 +337,120 @@ export const FIGURES = {
       desc: 'The curve y = x(x - 3)^2. It crosses the x-axis at the origin (0, 0), rises to a highest point at (1, 4), then falls through the point (2, 2), where the tangent has gradient -3 and the curve changes from bending downwards to bending upwards. It reaches the x-axis again at (3, 0), where it touches the axis at a lowest point, and then rises steeply.',
     });
   },
+
+  // ---- 1b. a chord of a convex curve lies above the curve ----
+  [`${P}chord`]: () => {
+    const id = `${P}chord`;
+    const fn = (x) => x * x;
+    const p = start(id, { xmin: -1.2, xmax: 2.6, ymin: -0.7, ymax: 5.2, height: 460 });
+    curve(p, id, 'parabola', fn);
+    seg(p, id, 'chord', 0, 0, 2, 4, { cls: 'curve-b', text: 'straight line', prefer: [0.7, 3.2] });
+    seg(p, id, 'gap', 1, 1, 1, 2, { cls: 'guide' });
+    dot(p, id, 'a', 0, 0, '(0, 0)');
+    dot(p, id, 'b', 2, 4, '(2, 4)');
+    dot(p, id, 'on-line', 1, 2, '(1, 2)');
+    dot(p, id, 'on-curve', 1, 1, '(1, 1)');
+    tag(p, id, 'eq', 'parabola', -1.0, fn(-1.0), 'y = x^2');
+    return finish(p, {
+      id,
+      title: 'A straight line joining two points of a convex curve lies above the curve',
+      desc: 'The curve y = x^2, a bowl shape, with a dashed straight line joining the points (0, 0) and (2, 4) of the curve. Between them the straight line is above the curve. Two points are marked at x = 1: the point (1, 2) on the straight line and, directly below it, the point (1, 1) on the curve.',
+    });
+  },
+
+  // ---- 1c. going down, and still convex: the gradient increases from left to right ----
+  [`${P}falling-convex`]: () => {
+    const id = `${P}falling-convex`;
+    const fn = (x) => Math.exp(-x);
+    const dfn = (x) => -Math.exp(-x);
+    const p = start(id, { xmin: -2.8, xmax: 3, ymin: -0.6, ymax: 5, height: 480 });
+    curve(p, id, 'falling', fn);
+    tangentAt(p, id, 'left', fn, dfn, -1, 0.5, { text: 'gradient -2.72', prefer: [-2, 1.7] });
+    tangentAt(p, id, 'middle', fn, dfn, 0, 0.6, { text: 'gradient -1', prefer: [0.8, 1.9] });
+    tangentAt(p, id, 'right', fn, dfn, 1, 0.65, { text: 'gradient -0.37', prefer: [1.3, 1.0] });
+    dot(p, id, 'p', -1, fn(-1), '');
+    dot(p, id, 'q', 0, 1, '');
+    dot(p, id, 'r', 1, fn(1), '');
+    return finish(p, {
+      id,
+      title: 'The curve y = e to the minus x goes down, and its gradient increases',
+      desc: 'The curve y = e^(-x), going down from left to right and getting flatter. Three tangents are drawn. At x = -1 the gradient is -2.72, at x = 0 it is -1, and at x = 1 it is -0.37. The gradients increase from left to right, so the curve is convex.',
+    });
+  },
+
+  // ---- 2b. y = x^4: second derivative 0 at the origin, and no change of bend ----
+  [`${P}flat-bowl`]: () => {
+    const id = `${P}flat-bowl`;
+    const fn = (x) => x ** 4;
+    const p = start(id, { xmin: -1.5, xmax: 1.5, ymin: -1, ymax: 4, height: 420 });
+    curve(p, id, 'left', fn, { to: 0 });
+    curve(p, id, 'right', fn, { from: 0 });
+    dot(p, id, 'o', 0, 0, 'second derivative 0');
+    tag(p, id, 'bend-left', 'left', -1.2, 1.6, 'convex');
+    tag(p, id, 'bend-right', 'right', 1.2, 1.6, 'convex');
+    return finish(p, {
+      id,
+      title: 'The curve y = x to the fourth, convex on both sides of the origin',
+      desc: 'The curve y = x^4, a bowl with a flat bottom at the origin. The origin is marked: the second derivative is 0 there. The left side of the curve and the right side are both labelled convex, so the bend does not change.',
+    });
+  },
+
+  // ---- 3b. the sign of the gradient on each side of a stationary point ----
+  ...Object.fromEntries([
+    ['min', (x) => x ** 4, (x) => 4 * x ** 3, 0, 0, { xmin: -1.6, xmax: 1.6, ymin: -0.9, ymax: 2.6 }, [-0.75, 0.75], ['negative', 'positive'], [[-1.3, 0.4], [1.3, 0.4]], [0.35, -0.5], 'y = x^4', 'The gradient is negative, then 0, then positive: a minimum', 'The curve y = x^4 near its lowest point, the origin. A tangent to the left of the origin slopes down and is labelled negative. The tangent at the origin is flat and is labelled 0. A tangent to the right slopes up and is labelled positive.'],
+    ['max', (x) => -(x ** 4), (x) => -4 * x ** 3, 0, 0, { xmin: -1.6, xmax: 1.6, ymin: -2.6, ymax: 0.9 }, [-0.75, 0.75], ['positive', 'negative'], [[-1.3, -0.4], [1.3, -0.4]], [0.35, 0.5], 'y = -x^4', 'The gradient is positive, then 0, then negative: a maximum', 'The curve y = -x^4 near its highest point, the origin. A tangent to the left of the origin slopes up and is labelled positive. The tangent at the origin is flat and is labelled 0. A tangent to the right slopes down and is labelled negative.'],
+    ['neither', (x) => (x - 1) ** 3 + 1, (x) => 3 * (x - 1) ** 2, 1, 1, { xmin: -0.6, xmax: 2.6, ymin: -0.9, ymax: 2.9 }, [0.3, 1.7], ['positive', 'positive'], [[0.6, 0.3], [2.1, 1.3]], [1.0, 1.4], 'y = (x - 1)^3 + 1', 'The gradient is positive, then 0, then positive: a stationary point of inflection', 'The curve y = (x - 1)^3 + 1 near its stationary point (1, 1). A tangent to the left of the point slopes up and is labelled positive. The tangent at the point is flat and is labelled 0. A tangent to the right also slopes up and is labelled positive.'],
+  ].map(([name, fn, dfn, a, b, range, [l, m], [tl, tr], [pl, pr], p0, eq, title, desc]) => [`${P}signs-${name}`, () => {
+    const id = `${P}signs-${name}`;
+    const p = start(id, { ...range, height: 340 });
+    curve(p, id, 'curve', fn);
+    tangentAt(p, id, 'before', fn, dfn, l, 0.22, { text: tl, prefer: pl });
+    tangentAt(p, id, 'at', fn, dfn, a, 0.3, { text: '0', prefer: p0 });
+    tangentAt(p, id, 'after', fn, dfn, m, 0.22, { text: tr, prefer: pr });
+    dot(p, id, 'point', a, b, '');
+    p.note(p.X(0) + 26, 40, eq, { cls: 'alt' });
+    return finish(p, { id, title, desc });
+  }])),
+
+  // ---- 4b. the sketch of y = x(x - 3)^2 in stages: the same axes as the finished sketch ----
+  ...Object.fromEntries(['axes', 'ends', 'turns'].map((stage, step) => [`${P}cubic-${stage}`, () => {
+    const id = `${P}cubic-${stage}`;
+    const fn = (x) => x * (x - 3) ** 2;
+    const dfn = (x) => 3 * x * x - 12 * x + 9;
+    const p = start(id, { xmin: -1.0, xmax: 4.4, ymin: -2.4, ymax: 5.6, height: 440 });
+    // only the pieces of the curve that the steps so far have found
+    curve(p, id, 'near-origin', fn, { from: step > 0 ? -0.22 : -0.08, to: 0.1 });
+    if (step > 1) curve(p, id, 'near-top', fn, { from: 0.72, to: 1.32 });
+    curve(p, id, 'near-touch', fn, { from: 2.66, to: 3.34 });
+    if (step > 0) curve(p, id, 'end-up', fn, { from: 3.34, to: 4.14 });
+    if (step > 0) {
+      for (const [x, way] of [[4.14, 1], [-0.22, -1]]) {
+        const angle = Math.atan2(-way * dfn(x) * (p.Y(0) - p.Y(1)), way * (p.X(1) - p.X(0)));
+        const [tx, ty] = [p.X(x) + 14 * Math.cos(angle), p.Y(fn(x)) + 14 * Math.sin(angle)];
+        const wing = (turn) => `${f2(tx + 22 * Math.cos(angle + turn))},${f2(ty + 22 * Math.sin(angle + turn))}`;
+        p.raw(`<polygon class="arrowhead" points="${f2(tx)},${f2(ty)} ${wing(2.7)} ${wing(-2.7)}"/>`);
+      }
+    }
+    if (step > 1) {
+      tangentAt(p, id, 'flat-top', fn, dfn, 1, 0.6, { text: 'maximum', prefer: [1.2, 4.8] });
+      tangentAt(p, id, 'flat-low', fn, dfn, 3, 0.6, { text: 'minimum', prefer: [2.9, -0.9] });
+      dot(p, id, 'top', 1, 4, '(1, 4)');
+    } else {
+      if (step > 0) { tag(p, id, 'up', 'end-up', 3.4, 4, 'up'); tag(p, id, 'down', 'near-origin', -0.6, -1.6, 'down'); }
+      tag(p, id, 'touches', 'near-touch', 3, -0.9, 'touches');
+    }
+    dot(p, id, 'o', 0, 0, '(0, 0)');
+    dot(p, id, 'low', 3, 0, '(3, 0)');
+    return finish(p, {
+      id,
+      title: ['Stage 1 of a sketch: where the curve meets the axes', 'Stage 2 of a sketch: what the curve does for large x', 'Stage 3 of a sketch: the stationary points'][step],
+      desc: [
+        'Axes with two marked points and two short pieces of curve. The curve crosses the x-axis at the origin (0, 0) and touches it at (3, 0).',
+        'The two marked points (0, 0) and (3, 0), with more of the curve drawn. On the right an arrow shows that the curve goes up. On the left an arrow shows that it goes down.',
+        'The same picture with a third point, (1, 4). Flat tangents are drawn at (1, 4), labelled maximum, and at (3, 0), labelled minimum. The curve near each of the three points is drawn, with gaps still to fill between them.',
+      ][step],
+    });
+  }])),
 
   // ---- the worked quartic: y = x^2(x - 2)^2, W-shaped, drawn in three pieces (solid where convex, dashed where concave) ----
   [`${P}w-quartic`]: () => {
