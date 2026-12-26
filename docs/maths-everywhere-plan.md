@@ -380,6 +380,8 @@ To tag a course:
 
 Then add the course to `COURSES_ALREADY_REVIEWED` in `scripts/question-context-clues.mjs`. KS3 was tagged first (26 Dec 2026): 486 of its 2,972 questions are set in a context, 191 of them money. It has one football question, two about video games, none about chess, horses, history, religion or philosophy.
 
+The other ten courses were tagged the same way (26 Dec 2026), each read once in full and checked by a second reader, so every course but KS1 is now in `COURSES_ALREADY_REVIEWED`. Across the eleven courses 3,078 questions are set in a context: GCSE 912, KS2 525, KS3 486, A-level Statistics 325, Further Mechanics 293, Further Statistics 256, A-level Mechanics 151, A-level Pure 72, Further Pure 32, Beyond A-level 16, University Maths 10. Money is the commonest context (632 questions), then cars, trains, ships and planes. The gaps stage F2 has to fill: no question anywhere about chess, philosophy, archaeology, religious studies or artificial intelligence; one each about horse riding, economics and law; 23 about football, 24 about video games and 23 about music, most of them in GCSE; and 62 about history, 59 of them in KS2. `node scripts/question-contexts.mjs report` prints the whole table.
+
 `node scripts/question-contexts.mjs report` prints the gaps: for each context and course, the questions tagged and, in brackets, the suggestions not yet looked at. The Mechanics books are physics throughout, so "physics" is not suggested there question by question. KS1 has no tags. Starters do not name a context yet (stage F2 needs them to).
 
 ## 19. Rules and cautions
