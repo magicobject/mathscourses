@@ -1,5 +1,5 @@
 // Figures for step-sums-telescoping: which pieces of a sum cancel, and which survive.
-import { frame, ring, seg, text } from '../../alevel/term-figures/draw.mjs';
+import { frame, rect, ring, seg, text } from '../../alevel/term-figures/draw.mjs';
 
 const wrap = (body, caption) => `<figure class="figure-lg">${body}<figcaption>${caption}</figcaption></figure>`;
 
@@ -25,10 +25,10 @@ function cancelInChain() {
     const x = column(row + 1);
     body += strike(x, rows[row]) + strike(x, rows[row + 1]) + seg(x + 26, rows[row] + 18, x + 26, rows[row + 1] - 18, 'curve-c');
   }
-  body += ring(column(0), rows[0], 30, { cls: 'curve' }) + ring(column(4) - 10, rows[3], 40, { cls: 'curve' });
+  body += ring(column(0), rows[0], 30, { cls: 'curve' }) + ring(column(4) - 16, rows[3], 46, { cls: 'curve' });
   return wrap(frame('fig-sums-chain', 'Four terms written one under another, each shifted one place to the right',
     'The terms 1 minus a half, a half minus a third, a third minus a quarter and a quarter minus a fifth. Each negative piece sits above the equal positive piece of the next term, and both are struck through. The first piece and the last are ringed.',
-    body, { height: 300 }), 'Each pair in a column cancels. Only the ringed pieces are left.');
+    body, { height: 320 }), 'Each pair in a column cancels. Only the ringed pieces are left.');
 }
 
 function gapsOnALine() {
@@ -73,9 +73,11 @@ function gapOfTwo() {
   // Pieces whose partner is among the terms not written: a short stub towards the dots.
   const stub = (x, y, dx, dy) => seg(x, y, x + dx, y + dy, 'curve-c');
   body += stub(right - 48, Y(2) + 10, -50, 30) + stub(right - 48, Y(3) + 10, -50, 30) + stub(left + 36, Y(5) - 8, 50, -30) + stub(left + 36, Y(6) - 8, 50, -30);
-  body += ring(left, Y(0), 29, { cls: 'curve' }) + ring(left, Y(1), 31, { cls: 'curve' }) + ring(right, Y(6), 33, { cls: 'curve' }) + ring(right, Y(7), 33, { cls: 'curve' });
+  body += ring(left, Y(0), 29, { cls: 'curve' }) + ring(left, Y(1), 31, { cls: 'curve' });
+  // the wider pieces are ringed with a rounded box, sign included
+  body += [6, 7].map((row) => rect(right - 68, Y(row) - 30, 112, 60, { cls: 'curve', rx: 28, fill: 'none' })).join('');
   return wrap(frame('fig-sums-gap-two', 'The first four terms and the last three terms of the sum of 1 over r minus 1 over r plus 2',
-    'Each negative piece is joined by a dashed line to the equal positive piece two rows below it. Four pieces with no partner are ringed: the first two positive pieces and the last two negative pieces.',
+    'Each negative piece is joined by a dashed line to the equal positive piece two rows below it, or has a short line towards the dots where its partner is among the terms not written. Four pieces with no partner are ringed: the first two positive pieces and the last two negative pieces.',
     body, { height: Y(7) + 40 }), 'Every piece finds a partner two rows away, except the four ringed ones.');
 }
 
