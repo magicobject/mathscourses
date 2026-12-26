@@ -832,7 +832,7 @@ test('the figures are drawn from the planes and lines they stand for', () => {
 
 test('every figure has a title and a description, an id from the topic, and the question figure does not give the answer', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 6);
+  assert.equal(ids.length, 9);
   for (const id of ids) {
     assert.ok(id.startsWith('vector-planes-'), id);
     const svg = FIGURES[id]();
@@ -1034,4 +1034,40 @@ test('the grid figure draws the plane through the three points of the worked exa
   assert.deepEqual(tip(arrows['c-from-B']), [4, 3, 3], 'R, by b then c');
   assert.deepEqual(tip(arrows['b-from-C']), [4, 3, 3], 'R, by c then b');
   assert.deepEqual(marksOf(svg), ['A', 'B', 'C', 'R']);
+});
+
+test('the two other cases of lesson 3: the same line beside one plane and in the other', () => {
+  assert.ok(SOURCE.includes('Does the line {m:r=col(1, 0, 1)+t col(1, 2, 0)} meet the plane {m:2x-y+3z=9}?'));
+  assert.ok(SOURCE.includes('The same line {m:r=col(1, 0, 1)+t col(1, 2, 0)} and the plane {m:2x-y+3z=5}.'));
+  const line = lineOf([1, 0, 1], [1, 2, 0]);
+  const apartPlane = planeOf([2, -1, 3], 9);
+  const apart = FIGURES['vector-planes-apart']();
+  patchOn(apart, 'plane', apartPlane);
+  assert.ok(liesAlong(arrowsOf(apart).find((arrow) => arrow.name === 'l'), line));
+  assert.equal(meeting(line, apartPlane).kind, 'parallel');
+  const gap = /data-name="gap" data-from="([^"]*)" data-vec="([^"]*)"/.exec(apart).slice(1).map((found) => found.split(',').map(Number));
+  assert.deepEqual(gap[0], [1, 0, 1]);
+  assert.ok(isOnPlane(apartPlane, plus(...gap)) && isMultiple(gap[1], apartPlane.normal), 'the gap runs along the normal to the plane');
+  assert.deepEqual(marksOf(apart), ['A', 'F']);
+  const withinPlane = planeOf([2, -1, 3], 5);
+  const within = FIGURES['vector-planes-within']();
+  patchOn(within, 'plane', withinPlane);
+  const drawn = arrowsOf(within).find((arrow) => arrow.name === 'l');
+  assert.ok(liesAlong(drawn, line) && isOnPlane(withinPlane, drawn.from) && isOnPlane(withinPlane, plus(drawn.from, drawn.vec)), 'the line lies in the plane');
+});
+
+test('the edge-on picture has the true angle between the planes, twice, and each normal at a right angle to its plane', () => {
+  const svg = FIGURES['vector-planes-edge-on']();
+  const angleOf = (kind, name) => toDegrees(Number(new RegExp(`data-${kind}="${name}" data-angle="([^"]*)"`).exec(svg)[1]));
+  const expected = planeToPlane([2, -2, 1], [2, -2, -1]); // the planes 2x - 2y + z = 4 and 2x - 2y - z = 0
+  assert.ok(Math.abs(angleOf('plane', 'first') - angleOf('plane', 'second') - expected) < 1e-3, 'between the planes');
+  assert.ok(Math.abs(angleOf('normal', 'first') - angleOf('normal', 'second') - expected) < 1e-3, 'between the normals');
+  for (const name of ['first', 'second']) {
+    assert.ok(Math.abs(angleOf('normal', name) - angleOf('plane', name) - 90) < 1e-3, name);
+    // the drawn line has the slope its data says, so the two axes have the same scale
+    const [x1, y1, x2, y2] = new RegExp(`data-plane="${name}"[^>]*><line class="curve" x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"`).exec(svg).slice(1).map(Number);
+    assert.ok(Math.abs(toDegrees(Math.atan2(y1 - y2, x2 - x1)) - angleOf('plane', name)) < 0.05, `${name}: as drawn`);
+  }
+  assert.equal((svg.match(/>\u03b8</g) ?? []).length, 2, 'theta is marked at both angles');
+  assert.doesNotMatch([...svg.matchAll(/<(?:title|desc|text)[^>]*>([^<]*)</g)].map((found) => found[1]).join(' '), /38\.9|7\/9/, 'the size of the angle is the worked example below');
 });
