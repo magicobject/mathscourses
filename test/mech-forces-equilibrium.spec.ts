@@ -99,6 +99,7 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
   const FORCE_COUNTS: Record<string, number> = {
     'two-pushes': 2, sledge: 2, 'bag-weight': 1, 'q-parcel-weight': 1, 'laptop-table': 2, lamp: 2, car: 5, 'q-mug-sliding': 3, 'block-pressed': 3, 'two-rights': 6, bucket: 2, cyclist: 4,
     'crate-steady': 4, lift: 2, 'q-lantern': 2, 'q-sled': 4, 'two-directions': 4, 'q-weight-and-pull': 4, components: 3, 'model-smooth': 3, 'model-rough': 4,
+    'not-a-pair': 2, 'contact-pair': 2, 'gravity-pair': 2, 'scales-pair': 2, 'q-painter': 0,
   };
 
   test('each figure is on the page with one arrow for each force, a title and a description', async ({ page }) => {

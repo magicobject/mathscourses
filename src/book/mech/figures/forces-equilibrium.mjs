@@ -3,7 +3,13 @@
 // per direction unless spreadParallel is set, which spreads arrows that share a line; a table or floor is drawn with
 // surface: 'below', and the normal reaction carries a right-angle mark. A figure on a question carries given values and unknowns as letters, never the
 // answer. Directions are in degrees anticlockwise from the right: 0 right, 90 up, 180 left, 270 down.
-import { forceDiagram } from '../figure-lib.mjs';
+//
+// Two kinds of picture are drawn here from the library's own arrows, because forceDiagram() holds one body: a third-law pair
+// (two bodies drawn apart, one force of the pair on each) and the painter's cradle (a set-up, with no forces on it).
+import { DRAWING_HELPERS, forceDiagram } from '../figure-lib.mjs';
+import { label } from '../../alevel/figure-lib.mjs';
+
+const { fmt, esc, wrap, arrowSvg } = DRAWING_HELPERS;
 
 const RIGHT = 0;
 const UP = 90;
@@ -23,6 +29,76 @@ const diagram = (id, { title, desc, forces, body = 'block', bodyLabel = '', mark
   marks,
   forces: forces.map(([label, angle, length, kind, extra]) => ({ label, angle, ...(length ? { length } : {}), ...(kind ? { kind } : {}), ...(extra ?? {}) })),
 });
+
+const words = (x, y, text, { anchor = 'start', cls = 'small' } = {}) => `<text class="svg-t ${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(text)}</text>`;
+
+const PAIR_X = 232; // the line both bodies and both arrows of a pair are centred on
+const PAIR_ARROW = 84; // the two forces of a pair are equal, so there is one length
+const PAIR_BODY_HEIGHT = 56;
+
+/** A body of a third-law pair: a block with its name, `halfWidth` wide each side of the pair's line. */
+const pairBody = (name, top, halfWidth) => `<g data-body="${esc(name)}"><rect class="body-block" x="${PAIR_X - halfWidth}" y="${top}" width="${2 * halfWidth}" height="${PAIR_BODY_HEIGHT}"/>${words(PAIR_X, top + PAIR_BODY_HEIGHT / 2 + 8, name, { anchor: 'middle' })}</g>`;
+
+/** One force of a pair: an arrow that starts on its own body, with what it is written beside its middle. */
+function pairForce({ name, text, on, from, angle }) {
+  const tip = angle === UP ? from - PAIR_ARROW : from + PAIR_ARROW;
+  return arrowSvg(PAIR_X, from, PAIR_X, tip, { data: ` data-force="${esc(name)}" data-angle="${angle}" data-kind="force" data-on="${esc(on)}"` }) + words(PAIR_X + 20, (from + tip) / 2 + 8, text);
+}
+
+/** The bracket at the left that ties the two arrows of a pair together, from the middle of one to the middle of the other. */
+const pairBracket = (top, bottom, labelY) => `<g class="third-law-pair" data-label="third-law pair"><polyline class="angle-mark" points="${34},${top} ${20},${top} ${20},${bottom} ${34},${bottom}"/>${words(32, labelY, 'third-law pair')}</g>`;
+
+/**
+ * Two bodies that touch, drawn APART so that each force can be seen on its own body: the upper body with the push up on it, the
+ * lower one with the push down on it. The arrows are equal. `up` and `down` are { name, text }.
+ */
+function contactPair(id, { title, desc, upper, lower, up, down }) {
+  const upperTop = 28 + PAIR_ARROW;
+  const lowerTop = upperTop + PAIR_BODY_HEIGHT + 66;
+  const lowerBottom = lowerTop + PAIR_BODY_HEIGHT;
+  const body = pairBody(upper, upperTop, 70) + pairBody(lower, lowerTop, 150)
+    + pairForce({ ...up, on: upper, from: upperTop, angle: UP })
+    + pairForce({ ...down, on: lower, from: lowerBottom, angle: DOWN })
+    + pairBracket(upperTop - PAIR_ARROW / 2, lowerBottom + PAIR_ARROW / 2, lowerTop - 24);
+  return wrap('thirdLawPair', { id: `forces-equilibrium-${id}`, title, desc }, 720, lowerBottom + PAIR_ARROW + 24, body);
+}
+
+/** The laptop and the Earth, drawn apart: gravity pulls each towards the other, with equal arrows. */
+function gravityPair(id, { title, desc }) {
+  const laptopBottom = 24 + PAIR_BODY_HEIGHT;
+  const earthTop = laptopBottom + 2 * PAIR_ARROW + 56;
+  const earth = `<g data-body="Earth"><path class="body-block" d="M${PAIR_X - 190} ${earthTop + 84} Q${PAIR_X} ${earthTop - 84} ${PAIR_X + 190} ${earthTop + 84} Z"/>${words(PAIR_X, earthTop + 54, 'Earth', { anchor: 'middle' })}</g>`;
+  const body = pairBody('laptop', 24, 70) + earth
+    + pairForce({ name: 'W', text: 'W: pull of the Earth on the laptop', on: 'laptop', from: laptopBottom, angle: DOWN })
+    + pairForce({ name: 'pull of the laptop on the Earth', text: 'pull of the laptop on the Earth', on: 'Earth', from: earthTop, angle: UP })
+    + pairBracket(laptopBottom + PAIR_ARROW / 2, earthTop - PAIR_ARROW / 2, laptopBottom + PAIR_ARROW + 36);
+  return wrap('thirdLawPair', { id: `forces-equilibrium-${id}`, title, desc }, 720, earthTop + 96, body);
+}
+
+/** The painter in the cradle: the pulley on its support, one rope over it from the cradle to the painter's hands. No forces. */
+function painterCradle(id, { title, desc }) {
+  const [pulleyX, pulleyY, radius] = [330, 92, 50];
+  const [ropeToCradle, ropeToPainter] = [pulleyX - radius, pulleyX + radius];
+  const floorY = 440;
+  const [cradleLeft, cradleRight] = [230, 500];
+  const painterX = 430;
+  const handY = 296;
+  const limb = (...points) => `<polyline class="support" points="${points.map(([x, y]) => `${x},${y}`).join(' ')}"/>`;
+  const hatching = Array.from({ length: 9 }, (_, i) => `<line class="ground-hatch" x1="${pulleyX - 104 + i * 26}" y1="24" x2="${pulleyX - 90 + i * 26}" y2="8"/>`).join('');
+  const parts = [
+    `<line class="ground" x1="${pulleyX - 110}" y1="28" x2="${pulleyX + 110}" y2="28"/>${hatching}`,
+    `<line class="support" x1="${pulleyX}" y1="28" x2="${pulleyX}" y2="${pulleyY}"/><circle class="pulley" cx="${pulleyX}" cy="${pulleyY}" r="${radius}"/><circle class="pulley-axle" cx="${pulleyX}" cy="${pulleyY}" r="5"/>`,
+    `<path class="string" d="M${ropeToCradle} ${floorY} L${ropeToCradle} ${pulleyY} A${radius} ${radius} 0 0 1 ${ropeToPainter} ${pulleyY} L${ropeToPainter} ${handY + 26}"/>`,
+    `<g data-body="cradle"><rect class="beam-bar" x="${cradleLeft}" y="${floorY}" width="${cradleRight - cradleLeft}" height="18"/><rect class="beam-bar" x="${cradleLeft}" y="${floorY - 70}" width="12" height="70"/><rect class="beam-bar" x="${cradleRight - 12}" y="${floorY - 70}" width="12" height="70"/></g>`,
+    `<circle class="pulley-axle" cx="${ropeToCradle}" cy="${floorY}" r="7"/>`,
+    `<g data-body="painter"><circle class="body-particle" cx="${painterX}" cy="${handY - 14}" r="17"/>${limb([painterX, handY], [painterX, floorY - 62])}${limb([painterX - 20, floorY], [painterX, floorY - 62], [painterX + 20, floorY])}${limb([painterX, handY + 18], [ropeToPainter, handY - 2])}${limb([painterX, handY + 18], [ropeToPainter, handY + 22])}</g>`,
+    words(pulleyX + radius + 24, pulleyY + 2, 'smooth fixed pulley'),
+    words(ropeToCradle - 18, 250, 'light rope', { anchor: 'end' }),
+    words(painterX + 30, handY + 30, 'painter, 80 kg'),
+    words((cradleLeft + cradleRight) / 2, floorY + 50, 'cradle, 20 kg', { anchor: 'middle' }),
+  ];
+  return wrap('painterCradle', { id: `forces-equilibrium-${id}`, title, desc }, 720, floorY + 66, parts.join(''));
+}
 
 export const FIGURES = {
   // Lesson 1: a force along a line
@@ -176,5 +252,35 @@ export const FIGURES = {
     bodyLabel: 'block',
     ...FLOOR,
     forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['15 N', RIGHT], ['D', LEFT, 0.8]],
+  }),
+  // Lesson 6: Newton's third law
+  'forces-equilibrium-not-a-pair': () => diagram('not-a-pair', {
+    title: 'The two forces on the laptop, which are not a third-law pair',
+    desc: 'A block labelled laptop, on its own. An arrow labelled W points down from it and an equal arrow labelled R points up from it. Both arrows start on the laptop.',
+    bodyLabel: 'laptop',
+    forces: [['W', DOWN], ['R', UP]],
+  }),
+  'forces-equilibrium-contact-pair': () => contactPair('contact-pair', {
+    title: 'The laptop and the table, drawn apart, with the push of each on the other',
+    desc: 'A block labelled laptop, and below it, drawn apart, a wider block labelled table. An arrow labelled R, the push of the table on the laptop, starts on the laptop and points up. An equal arrow, the push of the laptop on the table, starts on the table and points down. A bracket joins the two arrows and is labelled third-law pair.',
+    upper: 'laptop', lower: 'table',
+    up: { name: 'R', text: 'R: push of the table on the laptop' },
+    down: { name: 'push of the laptop on the table', text: 'push of the laptop on the table' },
+  }),
+  'forces-equilibrium-gravity-pair': () => gravityPair('gravity-pair', {
+    title: 'The laptop and the Earth, drawn apart, with the pull of each on the other',
+    desc: 'A block labelled laptop, and far below it the curved top of the Earth. An arrow labelled W, the pull of the Earth on the laptop, starts on the laptop and points down. An equal arrow, the pull of the laptop on the Earth, starts on the Earth and points up. A bracket joins the two arrows and is labelled third-law pair.',
+  }),
+  'forces-equilibrium-scales-pair': () => contactPair('scales-pair', {
+    title: 'The person and the scales, drawn apart, with the push of each on the other',
+    desc: 'A block labelled person, and below it, drawn apart, a wider block labelled scales. An arrow labelled R, the push of the scales on the person, starts on the person and points up. An equal arrow, the push of the person on the scales, starts on the scales and points down. A bracket joins the two arrows and is labelled third-law pair.',
+    upper: 'person', lower: 'scales',
+    up: { name: 'R', text: 'R: push of the scales on the person' },
+    down: { name: 'push of the person on the scales', text: 'push of the person on the scales' },
+  }),
+  // Push it!: a set-up, with the given masses and no forces
+  'forces-equilibrium-q-painter': () => painterCradle('q-painter', {
+    title: 'A painter standing in a cradle and holding a rope',
+    desc: 'A smooth fixed pulley hangs from a support. A light rope is fixed to the floor of a cradle, goes straight up over the pulley and comes straight down to the hands of a painter. The painter stands on the floor of the same cradle. The painter is labelled 80 kilograms and the cradle 20 kilograms. No forces are drawn.',
   }),
 };

@@ -81,16 +81,16 @@ High findings only so far, one pull request for each batch.
 
 ### U3. Linear algebra
 
-Nothing yet.
+- UNI-12, UNI-13, UNI-15: #669
 
 ### U4. Groups
 
-Nothing yet.
+- UNI-17: #670
 
 ### U5. Calculus
 
-Nothing yet.
+- UNI-24: #671
 
 ### U6. Mechanics, chance and computing
 
-Nothing yet.
+- UNI-29, UNI-33: #672

@@ -387,6 +387,10 @@ test('each figure draws the forces the page says, each labelled, with velocity a
     'trailer-alone': [['W', 270, FORCE], ['R', 90, FORCE], ['T', 0, FORCE], ['200 N', 180, FORCE], ['a', 0, ACCELERATION]],
     train: [['W', 270, FORCE], ['R', 90, FORCE], ['P', 0, FORCE], ['4000 N', 180, FORCE], ['a = 0.2 m s^-2', 0, ACCELERATION]],
     'q-caravan': [['W', 270, FORCE], ['R', 90, FORCE], ['T', 0, FORCE], ['250 N', 180, FORCE], ['a = 0.8 m s^-2', 0, ACCELERATION]],
+    coaches: [['W', 270, FORCE], ['R', 90, FORCE], ['T', 0, FORCE], ['1600 N', 180, FORCE], ['a', 0, ACCELERATION]],
+    'tow-bar': [['T', 0, FORCE], ['T', 180, FORCE], ['3000 N', 0, FORCE], ['a', 0, ACCELERATION]],
+    'tow-bar-system': [['T', 0, FORCE], ['T', 180, FORCE], ['3000 N', 0, FORCE], ['a', 0, ACCELERATION]],
+    'train-bodies': [['T', 0, FORCE], ['T', 180, FORCE], ['800 N', 180, FORCE], ['800 N', 180, FORCE], ['2400 N', 180, FORCE], ['P', 0, FORCE], ['a', 0, ACCELERATION]],
     'model-smooth': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 0, FORCE], ['a', 0, ACCELERATION]],
     'model-rough': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 0, FORCE], ['5 N', 180, FORCE], ['a', 0, ACCELERATION]],
     'model-trailer': [['W', 270, FORCE], ['R', 90, FORCE], ['T', 0, FORCE], ['D', 180, FORCE], ['a', 0, ACCELERATION]],
@@ -446,6 +450,7 @@ test('a figure shows the numbers on the page, and a question figure never shows 
   assert.doesNotMatch(figureText('newton-second-lift-from-rest'), /9720/);
   assert.doesNotMatch(figureText('newton-second-car-and-trailer'), /1\.8|740/);
   assert.doesNotMatch(figureText('newton-second-train'), /14000|5600/);
+  assert.doesNotMatch(figureText('newton-second-coaches'), /5600/);
   assert.doesNotMatch(figureText('newton-second-load-winched'), /\b2\b.*m s/, 'the winch figure does not show the acceleration');
   for (const [figure, kg] of [['crate-cable', '180 kg'], ['woman-lift', '60 kg'], ['stone-falling', '3 kg'], ['load-winched', '12 kg'], ['minibus', '1600 kg'], ['sledge-slowing', '40 kg'], ['lift-from-rest', '900 kg'], ['car-and-trailer', '1500 kg'], ['trailer-alone', '300 kg'], ['train', '50000 kilograms']]) {
     assert.match(figureText(`newton-second-${figure}`), new RegExp(kg), `${figure} shows ${kg}`);

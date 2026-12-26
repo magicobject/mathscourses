@@ -1,8 +1,9 @@
 // Figures for the Further Pure "Arc length and surface area of revolution" page
 // (src/pages/courses/further-pure/arc-length-surface-area.html).
 //
-// All three belong to lessons, so they may give numbers. test-unit/further-arc-length-surface-area.test.mjs recomputes the numbers
-// they carry (the chord total, the arch length 8, the radius at x = 2) by numerical integration.
+// All belong to lessons, so they may give numbers. test-unit/further-arc-length-surface-area.test.mjs recomputes the numbers
+// they carry (the chord total, the arch length 8, the radius at x = 2) by numerical integration. The polar step of lesson 3
+// (polarStepCurve, POLAR_STEP) is drawn with an exaggerated angle, and carries letters only.
 //   1. y = x^3/6 + 1/(2x) from x = 1 to 2 with four chords: the chords add up to about 1.4125, the curve is 17/12 = 1.4167.
 //   2. One arch of the cycloid x = t - sin t, y = 1 - cos t: its length is 8.
 //   3. y = sqrt(x) from x = 0 to 4 and its mirror image, with the radius y marked at x = 2.
@@ -17,7 +18,62 @@ export const CHORD_XS = [1, 1.25, 1.5, 1.75, 2];
 export const cycloidX = (t) => t - Math.sin(t);
 export const cycloidY = (t) => 1 - Math.cos(t);
 
+/**
+ * The tiny step of lesson 3, drawn large: the curve r = f(theta), the angle of the first ray and the (exaggerated) step in angle.
+ * The arc of radius f(start) between the two rays is r d theta long, and the rest of the second ray up to the curve is dr.
+ */
+export const polarStepCurve = (theta) => 2 + 3 * theta;
+export const POLAR_STEP = Object.freeze({ start: (20 * Math.PI) / 180, step: (35 * Math.PI) / 180 });
+
+const POLAR_WIDTH = 600;
+const POLAR_MARGIN = Object.freeze({ left: 30, right: 30, top: 30, bottom: 30 });
+
 export const FIGURES = {
+  // ---- lesson 3: a step along a polar curve ----
+  'arc-length-surface-area-polar-step': () => {
+    const [xmin, xmax, ymin, ymax] = [-0.4, 5.2, -0.4, 5];
+    const unit = (POLAR_WIDTH - POLAR_MARGIN.left - POLAR_MARGIN.right) / (xmax - xmin);
+    const height = Math.round((ymax - ymin) * unit + POLAR_MARGIN.top + POLAR_MARGIN.bottom);
+    const graph = plane({ xmin, xmax, ymin, ymax, width: POLAR_WIDTH, height, ...POLAR_MARGIN, grid: false, ticks: false, axes: false });
+    const { start, step } = POLAR_STEP;
+    const end = start + step;
+    const [r, rEnd] = [polarStepCurve(start), polarStepCurve(end)];
+    const at = (radius, angle) => [radius * Math.cos(angle), radius * Math.sin(angle)];
+    const arc = (radius, cls) => graph.parametric((t) => radius * Math.cos(t), (t) => radius * Math.sin(t), start, end, { cls });
+    graph.line(0, 0, 4.9, 0, { cls: 'guide' });
+    graph.line(0, 0, ...at(4.5, start), { cls: 'line' });
+    // the second ray is left out along dr, so that the dotted step shows by itself
+    graph.line(0, 0, ...at(r, end), { cls: 'line' });
+    graph.line(...at(rEnd, end), ...at(rEnd + 0.55, end), { cls: 'line' });
+    arc(1, 'line');
+    arc(r, 'curve-b');
+    graph.line(...at(r, end), ...at(rEnd, end), { cls: 'curve-c' });
+    graph.parametric((t) => polarStepCurve(t) * Math.cos(t), (t) => polarStepCurve(t) * Math.sin(t), start, end, { cls: 'curve' });
+    // the right angle where the arc meets the second ray: one side out along the ray, one back along the arc
+    const corner = at(r, end);
+    const outwards = at(0.3, end);
+    const back = [0.3 * Math.sin(end), -0.3 * Math.cos(end)];
+    const points = [[corner[0] + outwards[0], corner[1] + outwards[1]], [corner[0] + outwards[0] + back[0], corner[1] + outwards[1] + back[1]], [corner[0] + back[0], corner[1] + back[1]]];
+    graph.raw(`<path class="guide" style="stroke-dasharray:none" d="${points.map(([x, y], index) => `${index ? 'L' : 'M'}${+graph.X(x).toFixed(2)} ${+graph.Y(y).toFixed(2)}`).join(' ')}"/>`);
+    graph.raw(`<g data-polar-step="${[start, end, r, rEnd].map((value) => +value.toFixed(6)).join(',')}"></g>`);
+    graph.point(...at(r, start));
+    graph.point(...at(rEnd, end));
+    graph.point(0, 0);
+    const middle = start + step / 2;
+    graph.text(...at(1.45, middle), 'd\u03b8', { dy: 8 });
+    graph.text(...at(r - 0.6, middle), 'r d\u03b8', { dy: 8 });
+    graph.text(...at((r + rEnd) / 2, end), 'dr', { anchor: 'end', dx: -16 });
+    graph.text(...at(polarStepCurve(middle), middle), 'ds', { anchor: 'start', dx: 16, dy: 8 });
+    graph.text(1.7, 0.2, 'r');
+    graph.text(4.7, 1.15, 'angle \u03b8', { anchor: 'middle' });
+    graph.text(...at(rEnd + 0.4, end), 'angle \u03b8 + d\u03b8', { anchor: 'end', dx: -18 });
+    graph.text(-0.1, -0.35, 'pole', { anchor: 'start' });
+    return graph.svg({
+      id: 'arc-length-surface-area-polar-step',
+      title: 'A small step along a polar curve: an arc of length r d theta, a step dr along the ray, and the piece of curve ds',
+      desc: 'Two straight rays start at the pole, one at angle theta and one at angle theta plus d theta. A curve crosses from the first ray to the second, further from the pole on the second. A dashed circular arc of radius r goes from the curve on the first ray across to the second ray and is labelled r d theta. From there a dotted step along the second ray, labelled dr, reaches the curve. The piece of curve joining the two points is labelled ds. A small square marks the right angle between the arc and the ray. The angle between the rays is drawn much larger than it would be.',
+    });
+  },
   // ---- lesson 1: chords close in on the curve ----
   'arc-length-surface-area-chords': () => {
     const graph = plane({ xmin: 0, xmax: 2.4, ymin: 0, ymax: 2, xstep: 0.5, ystep: 0.5, xlabel: 'x', ylabel: 'y' });
