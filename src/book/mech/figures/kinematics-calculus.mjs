@@ -4,7 +4,11 @@
 // never say the answer (a velocity, a time, a position), and its marks, when it has any, are points the text gives.
 // Where a figure draws a particle's displacement, velocity or acceleration from a rule, the rule is also written as a
 // plain function in RULES, so the unit test can read it back and check the page's numbers against it.
-import { motionGraph } from '../figure-lib.mjs';
+// The one picture that is not a graph is the journey along the line (journey below), drawn from the same rules.
+import { DRAWING_HELPERS, motionGraph } from '../figure-lib.mjs';
+import { label } from '../../alevel/figure-lib.mjs';
+
+const { fmt, num, wrap, arrowSvg } = DRAWING_HELPERS;
 
 /** The rules the page's figures draw, as functions of t in seconds. */
 export const RULES = {
@@ -36,6 +40,36 @@ const lineGraph = ({ id, kind, points, x, y, title, desc, marks = [], shade = nu
 const displacementCurve = (spec) => curveGraph({ kind: 'displacement-time', ...spec });
 const velocityCurve = (spec) => curveGraph({ kind: 'velocity-time', ...spec });
 const accelerationCurve = (spec) => curveGraph({ kind: 'acceleration-time', ...spec });
+
+const words = (x, y, text, { anchor = 'middle', cls = 'small' } = {}) => `<text class="svg-t ${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(text)}</text>`;
+
+/** The position of the particle in the worked example, in metres from where it starts: the integral of crossingVelocity from 0. */
+export const crossingPosition = (t) => t ** 3 - 9 * t * t + 15 * t;
+
+/**
+ * A journey along a straight track, one leg above another so that a leg that goes back over the same ground can be seen.
+ * `times` are when the particle starts, turns round and stops; `position` gives where it is at each. Every leg is an arrow
+ * from where it starts to where it ends, to scale above a track from `range[0]` to `range[1]` metres.
+ */
+function journey({ id, title, desc, times, position, range: [min, max] }) {
+  const [left, right, firstRow, rowGap] = [40, 640, 64, 72];
+  const x = (metres) => left + ((metres - min) / (max - min)) * (right - left);
+  const stops = times.map(position);
+  const trackY = firstRow + (stops.length - 1) * rowGap + 8;
+  const minus = (value) => num(value).replace('-', '\u2212');
+  const legs = stops.slice(1).map((end, index) => {
+    const start = stops[index];
+    const y = firstRow + index * rowGap;
+    const away = end > start ? 1 : -1;
+    const startLabel = index === 0 ? words(x(start) - away * 16, y + 8, `t = ${times[0]}`, { anchor: away > 0 ? 'end' : 'start' }) : '';
+    return `<g class="journey-leg" data-from="${num(start)}" data-to="${num(end)}">${arrowSvg(x(start), y, x(end), y, { kind: 'motion' })}<circle class="body-particle" cx="${fmt(x(start))}" cy="${y}" r="8"/>`
+      + `${words((x(start) + x(end)) / 2, y - 16, `${num(Math.abs(end - start))} m`, { cls: '' })}${words(x(end) + away * 14, y + 8, `t = ${times[index + 1]}`, { anchor: away > 0 ? 'start' : 'end' })}${startLabel}</g>`;
+  }).join('');
+  const guides = stops.map((at, index) => `<line class="guide" x1="${fmt(x(at))}" y1="${firstRow + Math.max(0, index - 1) * rowGap + 10}" x2="${fmt(x(at))}" y2="${trackY}"/>`).join('');
+  const ticks = [...new Set(stops)].map((at) => `<line class="tick" x1="${fmt(x(at))}" y1="${trackY - 8}" x2="${fmt(x(at))}" y2="${trackY + 8}"/>${words(x(at), trackY + 36, at === 0 ? 'O' : minus(at))}`).join('');
+  const track = `<line class="axis" x1="${left - 20}" y1="${trackY}" x2="${right + 34}" y2="${trackY}"/><polygon class="arrowhead" points="${right + 46},${trackY} ${right + 32},${trackY - 8} ${right + 32},${trackY + 8}"/>${words(right + 34, trackY + 36, 's (m)', { cls: 'alt' })}`;
+  return wrap('journey', { id, title, desc }, 720, trackY + 50, guides + track + ticks + legs, ` data-range="${min},${max}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: differentiating ----
@@ -108,6 +142,21 @@ export const FIGURES = {
     id: 'kinematics-calculus-crossing-velocity', rule: 'crossingVelocity', domain: [0, 6], x: [0, 7, 2], y: [-15, 20, 5], shade: { from: 0, to: 6 },
     title: 'Velocity against time for a particle whose velocity falls below the time axis and then rises above it again, with the area hatched',
     desc: 'A graph with time in seconds across and velocity in metres per second up. A curve starts above the time axis at a velocity of 15, falls below the axis to a low point, then rises above it again by 6 seconds. The regions between the curve and the time axis are hatched.',
+  }),
+  'kinematics-calculus-crossing-regions': velocityCurve({
+    id: 'kinematics-calculus-crossing-regions', rule: 'crossingVelocity', domain: [0, 6], x: [0, 7, 1], y: [-15, 20, 5], shade: { from: 0, to: 6 },
+    marks: [
+      { t: 0.5, y: 5, label: '+7 m', style: 'none', dx: 26, dy: -26 },
+      { t: 3, y: -6, label: '\u221232 m', style: 'none', dx: 0, dy: 4, anchor: 'middle' },
+      { t: 5.5, y: 5, label: '+7 m', style: 'none', dx: -14, dy: -26, anchor: 'end' },
+    ],
+    title: 'The same velocity graph, with the displacement of each part on its region',
+    desc: 'The velocity curve again, with the three hatched regions labelled. The region above the time axis from 0 to 1 second is labelled plus 7 metres. The region below the axis from 1 to 5 seconds is labelled minus 32 metres. The region above the axis from 5 to 6 seconds is labelled plus 7 metres.',
+  }),
+  'kinematics-calculus-crossing-journey': () => journey({
+    id: 'kinematics-calculus-crossing-journey', times: [0, 1, 5, 6], position: crossingPosition, range: [-30, 10],
+    title: 'The journey along the line: forward 7 metres, back 32 metres, forward 7 metres',
+    desc: 'A straight track measured in metres from O, where the particle starts. Three dashed arrows above it, one below another, show the three parts of the journey. The first runs forward 7 metres, from O at time 0 to 7 at 1 second. The second runs back 32 metres, from 7 to minus 25 at 5 seconds. The third runs forward 7 metres, from minus 25 to minus 18 at 6 seconds.',
   }),
   'kinematics-calculus-faded-velocity': velocityCurve({
     id: 'kinematics-calculus-faded-velocity', rule: 'fadedCrossingVelocity', domain: [0, 7], x: [0, 8, 4], y: [-20, 40, 10], shade: { from: 0, to: 7 },

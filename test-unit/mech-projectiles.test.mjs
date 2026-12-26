@@ -335,7 +335,7 @@ test('every figure the page uses exists, every figure is used once, ids are uniq
     assert.match(build(), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/, `${id} has a title and a desc`);
     kinds.add(/data-figure="([A-Za-z]+)"/.exec(build())[1]);
   }
-  assert.deepEqual([...kinds].sort(), ['forceDiagram', 'motionGraph', 'projectilePath']);
+  assert.deepEqual([...kinds].sort(), ['forceDiagram', 'motionGraph', 'projectilePath', 'timedPath']);
   assert.ok(USED_FIGURES.length >= 30, 'every worked example and many questions have a figure');
 });
 
@@ -393,6 +393,17 @@ test('each path figure draws the launch the page gives (speed, angle, height) an
   assert.ok(Math.abs(dataOf(fig('worked-level'), 'max-height') - 30.625) < 1e-6);
   assert.ok(Math.abs(dataOf(fig('worked-horizontal'), 'flight-time') - 5) < 1e-6);
   assert.ok(Math.abs(dataOf(fig('worked-landing'), 'flight-time') - 3) < 1e-6);
+});
+
+test('the timed path has a dot every half second, where the launch 14i + 24.5j puts the ball', () => {
+  const dots = [...FIGURES['projectiles-two-motions']().matchAll(/data-t="([^"]*)" data-x="([^"]*)" data-y="([^"]*)" cx="([^"]*)" cy="([^"]*)"/g)].map((m) => m.slice(1).map(Number));
+  assert.equal(dots.length, 11, 'from 0 to 5 seconds');
+  const pixels = (dots[10][3] - dots[0][3]) / dots[10][1]; // the same scale both ways
+  dots.forEach(([t, x, y, cx, cy], index) => {
+    assert.equal(t, index / 2);
+    assert.ok(Math.abs(x - 14 * t) < 0.01 && Math.abs(y - (24.5 * t - 4.9 * t * t)) < 0.01, `the position at ${t} s`);
+    assert.ok(Math.abs(cx - dots[0][3] - x * pixels) < 0.1 && Math.abs(dots[0][4] - cy - y * pixels) < 0.1, `the dot at ${t} s is drawn there`);
+  });
 });
 
 test('the walls stand where the page puts them', () => {

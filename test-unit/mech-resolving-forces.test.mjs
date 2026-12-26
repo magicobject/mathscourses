@@ -307,6 +307,27 @@ test('every figure the page uses exists, every figure is used, ids are unique an
   assert.ok(USED_FIGURES.length >= 15);
 });
 
+/** Where each arrow of a head-to-tail figure starts and ends, in the figure's units. */
+const endsOf = (svg) => [...svg.matchAll(/data-kind="force"[^>]*><line [^>]*x1="([^"]*)" y1="([^"]*)"[^>]*\/><polygon [^>]*points="([^," ]*),([^," ]*)/g)].map((m) => ({ tail: [Number(m[1]), Number(m[2])], tip: [Number(m[3]), Number(m[4])] }));
+const distance = ([x1, y1], [x2, y2]) => Math.hypot(x2 - x1, y2 - y1);
+
+test('a triangle of forces closes when the forces balance, and does not when they cannot', () => {
+  const closed = (arrows, name) => arrows.forEach(({ tip }, index) => assert.ok(distance(tip, arrows[(index + 1) % arrows.length].tail) < 0.5, `${name}: arrow ${index + 1} ends where the next starts`));
+  const moved = endsOf(FIGURES['resolving-forces-head-to-tail']());
+  assert.equal(moved.length, 6);
+  closed(moved.slice(3), 'head-to-tail');
+  moved.slice(0, 3).forEach((arrow, index) => assert.ok(Math.abs(distance(arrow.tail, arrow.tip) - distance(moved[index + 3].tail, moved[index + 3].tip)) < 0.5, 'an arrow keeps its length when it is moved'));
+  const right = endsOf(FIGURES['resolving-forces-closing-side']());
+  closed(right, 'closing-side');
+  const newton = distance(right[0].tail, right[0].tip) / 9;
+  assert.deepEqual(right.map(({ tail, tip }) => Math.round((distance(tail, tip) / newton) * 10) / 10), [9, 12, 15]);
+  const [nine, three, four] = endsOf(FIGURES['resolving-forces-no-triangle']());
+  const unit = distance(nine.tail, nine.tip) / 9;
+  assert.ok(Math.abs(distance(three.tail, three.tip) / unit - 3) < 0.02 && Math.abs(distance(four.tail, four.tip) / unit - 4) < 0.02, 'drawn to scale');
+  assert.ok(distance(three.tail, nine.tip) < 0.5 && distance(four.tip, nine.tail) < 0.5, 'each short force is laid from an end of the 9 N force');
+  assert.ok(distance(three.tip, four.tail) > 1.9 * unit, 'the short forces do not meet: the gap is at least 9 - 3 - 4 = 2 N');
+});
+
 test('each figure draws the forces the page says, each in the direction the page says', () => {
   const expected = {
     general: [['force', 35], ['force cos \u03b8', 0], ['force sin \u03b8', 90]],
@@ -332,6 +353,9 @@ test('each figure draws the forces the page says, each in the direction the page
     'q-three-coplanar': [['16 N', 50], ['9 N', 180], ['6 N', 270]],
     'ij-forces': [['12 N', 150], ['7i \u2212 2j', 344.05]],
     'right-angled-three': [['9 N', 0], ['12 N', 90], ['15 N', 233.13]],
+    'head-to-tail': [['P', 0], ['Q', 120], ['S', 235.69], ['P', 0], ['Q', 120], ['S', 235.69]],
+    'no-triangle': [['9 N', 0], ['3 N', 162], ['4 N', 194]],
+    'closing-side': [['9 N', 0], ['12 N', 90], ['15 N', 233.13]],
   };
   assert.deepEqual(Object.keys(expected).map((name) => `resolving-forces-${name}`).sort(), Object.keys(FIGURES).sort());
   for (const [name, forces] of Object.entries(expected)) {

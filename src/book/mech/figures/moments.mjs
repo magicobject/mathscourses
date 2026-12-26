@@ -237,6 +237,54 @@ function rodFigure(meta, { length, rodPixels = 380, wall = false, string = null,
   return wrapFigure('rod', meta, 720, height, parts.join(''), ` data-length="${length}"`);
 }
 
+/**
+ * A force at an angle to a rod that is pivoted at its left end, two ways (they give the same moment). `shows` is 'parts': the
+ * force split, dashed, into a part across the rod and a part along it, whose line runs back through the pivot; or
+ * 'perpendicular': the force's line of action carried on, and the shortest distance from the pivot to it, at a right angle.
+ * The force acts `metres` from the pivot, at `rodAngle` degrees to the rod, up and back towards the pivot.
+ */
+function forceAtAngle(meta, { metres, newtons, rodAngle, shows }) {
+  const [pivotX, rodY, unitsPerMetre] = [140, shows === 'parts' ? 150 : 262, 190];
+  const forceX = pivotX + metres * unitsPerMetre;
+  const direction = 180 - rodAngle;
+  const forceLength = 110; // the length of the longest known force on this page
+  const dashedArrow = (x1, y1, x2, y2, name) => {
+    const [unitX, unitY] = [Math.sign(x2 - x1), Math.sign(y2 - y1)];
+    const [baseX, baseY] = [x2 - unitX * ARROWHEAD_LENGTH, y2 - unitY * ARROWHEAD_LENGTH];
+    return `<g class="motion-arrow-group" data-part="${esc(name)}"><line class="motion-arrow" x1="${fmt(x1)}" y1="${fmt(y1)}" x2="${fmt(baseX)}" y2="${fmt(baseY)}"/><polygon class="arrowhead motion-head" points="${fmt(x2)},${fmt(y2)} ${fmt(baseX - unitY * 8)},${fmt(baseY + unitX * 8)} ${fmt(baseX + unitY * 8)},${fmt(baseY - unitX * 8)}"/></g>`;
+  };
+  const words = (x, y, text, anchor, cls = 'small') => `<text class="svg-t ${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(text)}</text>`;
+  const [tipX, tipY] = polar(forceX, rodY, forceLength, direction);
+  const parts = [
+    `<rect class="beam-bar" x="${pivotX}" y="${rodY - ROD_THICKNESS / 2}" width="${metres * unitsPerMetre + 30}" height="${ROD_THICKNESS}"/>`,
+    `<g class="beam-support"><polygon class="support-triangle" points="${pivotX},${rodY + ROD_THICKNESS / 2} ${pivotX - 26},${rodY + 54} ${pivotX + 26},${rodY + 54}"/>${words(pivotX, rodY + 84, 'pivot', 'middle')}</g>`,
+  ];
+  if (shows === 'parts') {
+    const [across, along] = [forceLength * Math.sin(radians(rodAngle)), forceLength * Math.cos(radians(rodAngle))];
+    parts.push(`<line class="guide" data-line="along the rod" x1="${pivotX - 60}" y1="${rodY}" x2="${fmt(forceX - along)}" y2="${rodY}"/>`);
+    parts.push(dashedArrow(forceX, rodY, forceX - along, rodY, 'along the rod'), dashedArrow(forceX, rodY, forceX, rodY - across, 'across the rod'));
+    parts.push(words(forceX - along / 2, rodY + 42, `${newtons} cos ${rodAngle}\u00b0`, 'middle', 'small alt'), words(forceX + 14, rodY - across + 14, `${newtons} sin ${rodAngle}\u00b0`, 'start', 'small alt'));
+  } else {
+    const alongLine = metres * Math.cos(radians(rodAngle)) * unitsPerMetre; // from the force back to the foot of the perpendicular
+    const distance = metres * Math.sin(radians(rodAngle));
+    const [footX, footY] = polar(forceX, rodY, alongLine, direction);
+    const [endX, endY] = polar(forceX, rodY, alongLine + 70, direction);
+    const [startX, startY] = polar(forceX, rodY, 60, direction + 180);
+    const [alongX, alongY] = polar(footX, footY, 20, direction + 180);
+    const [towardsX, towardsY] = polar(footX, footY, 20, direction + 90); // from the foot, down towards the pivot
+    parts.push(`<line class="guide" data-line="line of action" x1="${fmt(startX)}" y1="${fmt(startY)}" x2="${fmt(endX)}" y2="${fmt(endY)}"/>`);
+    parts.push(`<g class="dimension" data-perpendicular="${fmt(distance)}"><line class="axis" x1="${pivotX}" y1="${rodY}" x2="${fmt(footX)}" y2="${fmt(footY)}"/><polyline class="angle-mark" points="${fmt(alongX)},${fmt(alongY)} ${fmt(alongX + towardsX - footX)},${fmt(alongY + towardsY - footY)} ${fmt(towardsX)},${fmt(towardsY)}"/>${words((pivotX + footX) / 2 - 16, (rodY + footY) / 2 - 2, `${fmt(distance)} m`, 'end')}</g>`);
+    parts.push(words(footX + 40, footY - 16, 'line of action', 'start'));
+  }
+  parts.push(forceArrow(forceX, rodY, direction, forceLength, '', {}).replace('data-force=""', `data-force="${newtons} N"`).replace(/<text class="svg-t"[^>]*><\/text>/, ''));
+  parts.push(shows === 'parts' // beside the tip, clear of the part across the rod; or above the arrow, clear of the line of action
+    ? words(tipX - 14, tipY - 10, `${newtons} N`, 'end', '')
+    : words((forceX + tipX) / 2 + 14, (rodY + tipY) / 2 - 22, `${newtons} N`, 'start', ''));
+  parts.push(angleArc(forceX, rodY, 180, direction, `${rodAngle}\u00b0`, 84, 118));
+  parts.push(dimensionLine(pivotX, forceX, rodY + 138, `${metres} m`, rodY + 96, ` data-from="0" data-to="${metres}"`));
+  return wrapFigure('forceAtAngle', meta, 720, rodY + 154, parts.join(''), ` data-shows="${shows}"`);
+}
+
 const rodMeta = (id, title, desc) => ({ id: `moments-${id}`, title, desc });
 
 // ---------- a ladder against a smooth wall ----------
@@ -603,5 +651,13 @@ export const FIGURES = {
   }),
   'moments-q-exam-ladder': () => ladderFigure(rodMeta('q-exam-ladder', 'A ladder against a smooth wall', 'A uniform ladder AB, 6.5 metres long, leaning against a smooth vertical wall on the right, with its foot A on rough horizontal ground. The foot is 2.5 metres from the wall and the top B is 6 metres above the ground. The weight W of the ladder is 240 newtons, at its middle. The wall pushes on the top with R_w, pointing away from the wall. At the foot the ground pushes up with R and friction F points towards the wall. Dimension lines show 2.5 metres along the ground and 6 metres up the wall.'), {
     footToWall: 2.5, height: 6, weight: 240, footText: '2.5 m', heightText: '6 m',
+  }),
+
+  // Lesson 5: the first example, a force at an angle to a rod, two ways
+  'moments-angle-parts': () => forceAtAngle(rodMeta('angle-parts', 'A force at 30 degrees to a rod, split into two parts', 'A horizontal rod pivoted at its left end. A force of 10 newtons acts on the rod 2 metres from the pivot, up and to the left, at 30 degrees to the rod, which is marked with an arc. It is split into two dashed parts. One, labelled 10 sin 30 degrees, points straight up, across the rod. The other, labelled 10 cos 30 degrees, points left along the rod, and a dashed line shows that its line runs straight through the pivot.'), {
+    metres: 2, newtons: 10, rodAngle: 30, shows: 'parts',
+  }),
+  'moments-angle-perpendicular': () => forceAtAngle(rodMeta('angle-perpendicular', 'The perpendicular distance from the pivot to the line of action', 'The same rod and the same force of 10 newtons, 2 metres from the pivot and at 30 degrees to the rod. A dashed line carries on the line of action of the force in both directions. A solid line runs from the pivot to the line of action and meets it at a right angle, which is marked. It is labelled 1 metre.'), {
+    metres: 2, newtons: 10, rodAngle: 30, shows: 'perpendicular',
   }),
 };

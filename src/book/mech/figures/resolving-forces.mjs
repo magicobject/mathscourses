@@ -6,7 +6,12 @@
 //  - An angle between a force and a horizontal or vertical line is marked with an arc and its size (marks).
 //  - A question's unknown force is drawn at one neutral length (unknown: true), so its size is not shown.
 //  - Worked-example figures draw each force to scale (lengthOf); question figures never show an answer.
-import { forceDiagram } from '../figure-lib.mjs';
+//  - Head-to-tail pictures (the triangle of forces) are drawn by headToTail below: each force keeps its size and direction
+//    and starts where another ends, so a triangle closes only when the forces really add to zero.
+import { DRAWING_HELPERS, forceDiagram } from '../figure-lib.mjs';
+import { label } from '../../alevel/figure-lib.mjs';
+
+const { fmt, esc, wrap, arrowSvg } = DRAWING_HELPERS;
 
 const RIGHT = 0;
 const UP = 90;
@@ -56,6 +61,65 @@ const withComponents = (label, angle, length, horizontalLabel, verticalLabel) =>
   const verticalDirection = Math.sin(radians(angle)) >= 0 ? UP : DOWN;
   return [[label, angle, length], dashed(horizontalLabel, horizontalDirection, across), dashed(verticalLabel, verticalDirection, upDown)];
 };
+
+const words = (x, y, text, { anchor = 'middle', cls = 'small' } = {}) => `<text class="svg-t ${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(text)}</text>`;
+
+/** A force drawn from the point `from`: `newtons` long at `scale` units a newton, in direction `angle`. `labelAt` is [dx, dy,
+ * anchor] from the middle of the arrow. Returns the arrow and the point its tip is at. */
+function forceFrom([x, y], { name, angle, newtons, labelAt }, scale) {
+  const tip = [x + newtons * scale * Math.cos(radians(angle)), y - newtons * scale * Math.sin(radians(angle))];
+  const [dx, dy, anchor = 'middle'] = labelAt;
+  const svg = arrowSvg(x, y, ...tip, { data: ` data-force="${esc(name)}" data-angle="${fmt((angle + 360) % 360)}" data-kind="force"` }) + words((x + tip[0]) / 2 + dx, (y + tip[1]) / 2 + dy, name, { anchor, cls: '' });
+  return { svg, tip };
+}
+
+/** Forces drawn head to tail from `start`: each starts where the one before it ends. `end` is where the last one finishes. */
+function headToTail(start, forces, scale) {
+  let at = start;
+  const svg = forces.map((force) => { const drawn = forceFrom(at, force, scale); at = drawn.tip; return drawn.svg; }).join('');
+  return { svg, end: at };
+}
+
+const triangleFigure = (id, { title, desc }, height, body) => wrap('forceTriangle', { id: `resolving-forces-${id}`, title, desc }, 720, height, body);
+
+/** Three forces that balance, first on the particle and then moved, without turning, into a closed triangle. */
+function movedIntoTriangle(id, meta) {
+  const scale = 24;
+  const [p, q] = [{ name: 'P', angle: 0, newtons: 6 }, { name: 'Q', angle: 120, newtons: 5.5 }];
+  const sum = [p, q].reduce(([x, y], { angle, newtons }) => [x + newtons * Math.cos(radians(angle)), y + newtons * Math.sin(radians(angle))], [0, 0]);
+  const s = { name: 'S', angle: degrees(Math.atan2(-sum[1], -sum[0])), newtons: Math.hypot(...sum) }; // the force that brings the total to zero
+  const particle = [160, 190];
+  const onParticle = [{ ...p, labelAt: [84, 8, 'start'] }, { ...q, labelAt: [-46, -56] }, { ...s, labelAt: [-54, 72] }].map((force) => forceFrom(particle, force, scale).svg).join('');
+  const triangle = headToTail([470, 254], [{ ...p, labelAt: [0, 34] }, { ...q, labelAt: [22, -4, 'start'] }, { ...s, labelAt: [-20, -4, 'end'] }], scale);
+  return triangleFigure(id, meta, 390, `<g data-part="on the particle">${onParticle}<circle class="body-particle" cx="${particle[0]}" cy="${particle[1]}" r="11"/>${words(180, 370, 'on the particle')}</g>`
+    + `<g data-part="head to tail">${triangle.svg}${words(540, 370, 'head to tail')}</g>`);
+}
+
+/** 3 N, 4 N and 9 N: the two short forces are laid from the ends of the 9 N force, and they do not meet. */
+function noTriangle(id, meta) {
+  const scale = 58;
+  const start = [99, 190];
+  const nine = forceFrom(start, { name: '9 N', angle: 0, newtons: 9, labelAt: [0, 36] }, scale);
+  const three = forceFrom(nine.tip, { name: '3 N', angle: 162, newtons: 3, labelAt: [16, -18] }, scale);
+  const fourTail = [start[0] + 4 * scale * Math.cos(radians(14)), start[1] - 4 * scale * Math.sin(radians(14))];
+  const four = forceFrom(fourTail, { name: '4 N', angle: 194, newtons: 4, labelAt: [-16, -18] }, scale);
+  const gap = `<line class="guide" data-gap="true" x1="${fmt(three.tip[0] - 8)}" y1="${fmt(three.tip[1])}" x2="${fmt(fourTail[0] + 8)}" y2="${fmt(fourTail[1])}"/>${words((three.tip[0] + fourTail[0]) / 2, fourTail[1] - 22, 'gap')}`;
+  return triangleFigure(id, meta, 250, nine.svg + three.svg + four.svg + gap);
+}
+
+/** The 9 N, 12 N and 15 N forces head to tail, with the right angle and the 53.1 degree angle marked. */
+function rightAngledTriangle(id, meta) {
+  const scale = 22;
+  const start = [250, 310];
+  const angle = degrees(Math.atan(12 / 9));
+  const { svg } = headToTail(start, [{ name: '9 N', angle: 0, newtons: 9, labelAt: [0, 36] }, { name: '12 N', angle: 90, newtons: 12, labelAt: [18, 8, 'start'] }, { name: '15 N', angle: 180 + angle, newtons: 15, labelAt: [-22, -4, 'end'] }], scale);
+  const corner = start[0] + 9 * scale;
+  const radius = 56;
+  const arcEnd = [start[0] + radius * Math.cos(radians(angle)), start[1] - radius * Math.sin(radians(angle))];
+  const marks = `<polyline class="angle-mark" data-corner="right" points="${corner - 24},${start[1]} ${corner - 24},${start[1] - 24} ${corner},${start[1] - 24}"/>`
+    + `<g class="angle-group" data-from="0" data-to="${fmt(angle)}" data-label="53.1${DEGREE}"><path class="angle-mark" d="M${start[0] + radius} ${start[1]} A${radius} ${radius} 0 0 0 ${fmt(arcEnd[0])} ${fmt(arcEnd[1])}"/>${words(start[0] + 62, start[1] - 26, `53.1${DEGREE}`, { anchor: 'start' })}</g>`;
+  return triangleFigure(id, meta, 362, svg + marks);
+}
 
 export const FIGURES = {
   // Lesson 1: components of a force
@@ -215,4 +279,16 @@ FIGURES['resolving-forces-right-angled-three'] = () => diagram('right-angled-thr
   desc: 'A particle drawn as a dot. A force of 9 newtons points to the right and a force of 12 newtons points straight up. A force of 15 newtons points down and to the left, at 53.1 degrees below the leftward horizontal, which is marked with an arc.',
   forces: [['9 N', RIGHT, lengthOf(9, 15)], ['12 N', UP, lengthOf(12, 15)], ['15 N', 180 + degrees(Math.atan(12 / 9)), 1.4]],
   marks: [{ from: LEFT, to: 180 + degrees(Math.atan(12 / 9)), label: `53.1${DEGREE}` }],
+});
+FIGURES['resolving-forces-head-to-tail'] = () => movedIntoTriangle('head-to-tail', {
+  title: 'Three balanced forces, on a particle and then drawn head to tail',
+  desc: 'Two pictures side by side. On the left a particle has three forces on it: P to the right, Q up and to the left, and S down and to the left. On the right the same three arrows, with the same lengths and directions, are drawn head to tail: Q starts where P ends, S starts where Q ends, and S ends where P starts. They make a closed triangle.',
+});
+FIGURES['resolving-forces-no-triangle'] = () => noTriangle('no-triangle', {
+  title: 'Forces of 3 N, 4 N and 9 N, which cannot make a triangle',
+  desc: 'A long arrow of 9 newtons points right along the bottom. The 3 newton arrow starts at its head and leans back over it. The 4 newton arrow leans in from above and ends at its tail. The 3 newton and 4 newton arrows are too short to meet. A dashed line between them is labelled gap.',
+});
+FIGURES['resolving-forces-closing-side'] = () => rightAngledTriangle('closing-side', {
+  title: 'The 9 N, 12 N and 15 N forces drawn head to tail',
+  desc: 'An arrow of 9 newtons points right. An arrow of 12 newtons starts at its head and points straight up. An arrow of 15 newtons starts at the head of the 12 newton arrow and points down and to the left, back to where the 9 newton arrow starts, so the triangle is closed. The right angle between the 9 newton and 12 newton arrows is marked, and so is the angle of 53.1 degrees between the 9 newton arrow and the 15 newton arrow.',
 });
