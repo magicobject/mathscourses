@@ -4,7 +4,7 @@
 import { plane } from '../../alevel/figure-lib.mjs';
 import { transform } from '../figure-lib.mjs';
 import { scene, arrow, guide, mark, finish as finishScene, r } from '../../alevel/figures/vectors-3d.mjs';
-import { shadeFace, turn, circlePoint } from '../space-lib.mjs';
+import { shadeFace, axisInFace, turn, circlePoint } from '../space-lib.mjs';
 
 const PRIME = '′';
 
@@ -72,16 +72,16 @@ export const FIGURES = {
     const angle = (SPACE_ANGLE_DEG * Math.PI) / 180;
     const st = scene('matrix-transformations-about-z', { axes: { x: 1, y: 1, z: 1 }, maxUnit: 190, maxH: 520 });
     const turned = (from) => circlePoint({ centre: ORIGIN, u: I, v: J, radius: 1 }, from + angle);
-    arrow(st, { name: 'i', from: ORIGIN, vec: I, text: 'i', t: 0.8 });
-    arrow(st, { name: 'j', from: ORIGIN, vec: J, text: 'j', t: 0.75 });
+    arrow(st, { name: 'i', from: ORIGIN, vec: I, text: 'i', t: 0.8, cls: 'curve-b' });
+    arrow(st, { name: 'j', from: ORIGIN, vec: J, text: 'j', t: 0.75, cls: 'curve-b' });
     arrow(st, { name: 'k', from: ORIGIN, vec: K, text: 'k', t: 0.8 });
-    arrow(st, { name: 'image-i', from: ORIGIN, vec: turned(0), text: "i'", cls: 'curve-b', t: 0.9 });
-    arrow(st, { name: 'image-j', from: ORIGIN, vec: turned(Math.PI / 2), text: "j'", cls: 'curve-b', t: 0.9 });
+    arrow(st, { name: 'image-i', from: ORIGIN, vec: turned(0), text: "i'", t: 0.9 });
+    arrow(st, { name: 'image-j', from: ORIGIN, vec: turned(Math.PI / 2), text: "j'", t: 0.9 });
     turn(st, { name: 'turn-i', centre: ORIGIN, u: I, v: J, radius: 0.62, from: 0, to: angle, text: '\u03b8', textRadius: 0.95, head: 14 });
-    turn(st, { name: 'turn-j', centre: ORIGIN, u: I, v: J, radius: 0.5, from: Math.PI / 2, to: Math.PI / 2 + angle, text: '\u03b8', textRadius: 0.72, head: 14 });
+    turn(st, { name: 'turn-j', centre: ORIGIN, u: I, v: J, radius: 0.7, from: Math.PI / 2, to: Math.PI / 2 + angle, text: '\u03b8', textRadius: 1.2, head: 14 });
     return finishScene(st, {
       title: 'A rotation about the z-axis: i turns towards j, j turns by the same angle, and k does not move',
-      desc: 'Three axes meet at the origin. Solid arrows i, j and k lie along the x, y and z axes. Two dashed arrows, i prime and j prime, are the images of i and j after a turn about the z-axis. A curved arrow labelled theta goes from i to i prime, on the way towards j. Another, also labelled theta, goes from j to j prime. The arrow k lies along the axis of the rotation and has no image drawn, because it does not move. The picture is not to scale along the x-axis, so the two angles do not look equal.',
+      desc: 'Three axes meet at the origin. Dashed arrows i and j lie along the x and y axes, and a solid arrow k along the z-axis. Two solid arrows, i prime and j prime, are the images of i and j after a turn about the z-axis. A curved arrow labelled theta goes from i to i prime, on the way towards j. Another, also labelled theta, goes from j to j prime. The arrow k lies along the axis of the rotation and has no image drawn, because it does not move. The picture is not to scale along the x-axis, so the two angles do not look equal.',
     });
   },
   'matrix-transformations-axis-cycle': () => {
@@ -99,10 +99,14 @@ export const FIGURES = {
   'matrix-transformations-reflect-z': () => {
     const image = inPlaneZ0(REFLECTED_POINT);
     const [x, y, z] = REFLECTED_POINT;
-    const st = scene('matrix-transformations-reflect-z', { axes: { x: 3, y: 2, z: 4 }, maxH: 640 });
-    const corners = [r(0, -2, 0), r(3.4, -2, 0), r(3.4, 2, 0), r(0, 2, 0)];
+    const st = scene('matrix-transformations-reflect-z', { axes: { x: 5, y: 2, z: 4 }, maxH: 640 });
+    const corners = [r(0, -2, 0), r(3, -2, 0), r(3, 2, 0), r(0, 2, 0)];
+    // the lower half of the line comes first, so that the plane hides the stretch behind it
+    guide(st, { name: 'below', from: r(x, y, 0), vec: r(0, 0, -z) });
     shadeFace(st, { name: 'z=0', corners });
-    guide(st, { name: 'through', from: REFLECTED_POINT, vec: r(0, 0, -2 * z) });
+    axisInFace(st, { name: 'x', end: r(3, 0, 0) });
+    axisInFace(st, { name: 'y', end: r(0, 2, 0) });
+    guide(st, { name: 'above', from: REFLECTED_POINT, vec: r(0, 0, -z) });
     mark(st, { name: 'P', at: REFLECTED_POINT, text: `(${x}, ${y}, ${z})` });
     mark(st, { name: 'foot', at: r(x, y, 0) });
     mark(st, { name: 'image', at: image, text: `(${image.join(', ')})` });
@@ -124,23 +128,26 @@ export const FIGURES = {
     graph.raw(`<polygon class="curve-b" data-points="${pointsData(corners)}" points="${points(corners)}"/></g>`);
     rightAngleMark(graph, corners[1], [-1, 0], [0, 1]);
     rightAngleMark(graph, images[1], [0, -1], [-1, 0]);
-    // the turn, drawn outside both triangles
-    const radius = 5.1;
-    arcAt(graph, radius, 35, 108, 'guide');
-    const [tipX, tipY] = [radius * Math.cos((110 * Math.PI) / 180), radius * Math.sin((110 * Math.PI) / 180)];
-    graph.raw(`<polygon class="arrowhead" points="${fmt(graph.X(tipX))},${fmt(graph.Y(tipY))} ${fmt(graph.X(tipX) + 17)},${fmt(graph.Y(tipY) - 1)} ${fmt(graph.X(tipX) + 13)},${fmt(graph.Y(tipY) - 15)}"/>`);
-    graph.text(2.4, 4.9, 'quarter turn', { anchor: 'start' });
+    // the turn: the path of the corner (x, y), from just after it to just before its image
+    const radius = Math.hypot(x, y);
+    const startDeg = (Math.atan2(y, x) * 180) / Math.PI;
+    arcAt(graph, radius, startDeg + 3, startDeg + 85, 'guide');
+    const pathPoint = (degrees) => [graph.X(radius * Math.cos((degrees * Math.PI) / 180)), graph.Y(radius * Math.sin((degrees * Math.PI) / 180))];
+    const [tip, back] = [pathPoint(startDeg + 87.5), pathPoint(startDeg + 83.5)];
+    const along = [tip[0] - back[0], tip[1] - back[1]].map((entry) => entry / Math.hypot(tip[0] - back[0], tip[1] - back[1]));
+    graph.raw(`<polygon class="arrowhead" points="${fmt(tip[0])},${fmt(tip[1])} ${fmt(tip[0] - 18 * along[0] - 8 * along[1])},${fmt(tip[1] - 18 * along[1] + 8 * along[0])} ${fmt(tip[0] - 18 * along[0] + 8 * along[1])},${fmt(tip[1] - 18 * along[1] - 8 * along[0])}"/>`);
+    graph.text(2.5, 4.25, 'quarter turn', { anchor: 'start' });
     graph.text(-0.25, -0.55, 'O', { anchor: 'end' });
     graph.text(x / 2, -0.55, 'x');
     graph.text(x + 0.35, y / 2 - 0.1, 'y');
     graph.text(x + 0.15, y + 0.25, '(x, y)', { anchor: 'start' });
     graph.text(0.35, x * 0.72, 'x', { anchor: 'start' });
-    graph.text(-y / 2, x + 0.3, 'y');
+    graph.text(-y / 2, x - 0.65, 'y');
     graph.text(-y - 0.15, x - 0.15, '(-y, x)', { anchor: 'end' });
     return graph.svg({
       id: 'matrix-transformations-quarter-turn',
       title: 'A right-angled triangle, and the same triangle after a quarter turn anticlockwise about the origin',
-      desc: 'Axes x and y with the same scale on both and no numbers. A dashed triangle has corners at the origin O, at a point along the positive x-axis and straight above that point, at (x, y). Its side along the axis is labelled x and its upright side is labelled y, with a right angle between them. A shaded triangle is the same one turned a quarter turn anticlockwise: its side labelled x lies up the y-axis, its side labelled y points left from the top, and its far corner is labelled (-y, x). A curved arrow shows the direction of the turn.',
+      desc: 'Axes x and y with the same scale on both and no numbers. A dashed triangle has corners at the origin O, at a point along the positive x-axis and straight above that point, at (x, y). Its side along the axis is labelled x and its upright side is labelled y, with a right angle between them. A shaded triangle is the same one turned a quarter turn anticlockwise: its side labelled x lies up the y-axis, its side labelled y points left from the top, and its far corner is labelled (-y, x). A dashed curved arrow, labelled quarter turn, goes from the corner (x, y) round to the corner (-y, x).',
     });
   },
 

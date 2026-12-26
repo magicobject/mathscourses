@@ -87,15 +87,15 @@ export const FIGURES = {
     arrow(st, { name: 'a', from: origin, vec: a, text: 'a', cls: 'curve-b', t: 0.7 });
     arrow(st, { name: 'product', from: origin, vec: product, text: 'b\u00d7c', cls: 'curve-c', t: 0.8 });
     squareCorner(st, { name: 'product-floor', corner: origin, u: upright, v: r(0, 0, 1), size: 0.35 });
-    turn(st, { name: 'phi', centre: origin, u: upright, v: r(0, 1, 0), radius: 1.2, from: 0, to: Math.atan2(a[1], height), text: '\u03c6' });
+    turn(st, { name: 'phi', centre: origin, u: upright, v: r(0, 1, 0), radius: 0.75, from: 0, to: Math.atan2(a[1], height), text: '\u03c6', textRadius: 1.42 });
     // How far a rises along b x c: a square drop from the tip of a, and a measuring line beside the length it cuts off.
     const reached = upright.map((entry) => height * entry);
     guide(st, { name: 'drop', from: a, vec: reached.map((entry, axis) => entry - a[axis]) });
     squareCorner(st, { name: 'product-drop', corner: reached, u: upright.map((entry) => -entry), v: r(0, 1, 0), size: 0.3 });
     const beside = (point, across) => plus(point, r(0, across, 0));
-    edge(st, { name: 'height', from: beside(origin, -0.35), to: beside(reached, -0.35) });
-    for (const [name, end] of [['height-start', origin], ['height-end', reached]]) edge(st, { name, from: beside(end, -0.47), to: beside(end, -0.23) });
-    words(st, { name: 'height', at: beside(reached, -0.47), text: 'height', dx: -8, dy: -4, anchor: 'end' });
+    edge(st, { name: 'height', from: beside(origin, -0.65), to: beside(reached, -0.65) });
+    for (const [name, end] of [['height-start', origin], ['height-end', reached]]) edge(st, { name, from: beside(end, -0.77), to: beside(end, -0.53) });
+    words(st, { name: 'height', at: beside(reached, -0.77), text: 'height', dx: -8, dy: -4, anchor: 'end' });
     return finish(st, {
       title: 'The same box with its floor shaded, the vector product of b and c at right angles to the floor, and the height of the box',
       desc: 'The box on a, b and c, with three of its edges drawn as dashed arrows from the origin O. The face on b and c, at the back of the picture, is shaded: it is the floor. A dotted arrow b cross c starts at O and comes straight out from the floor, along the x-axis, with a square mark for the right angle. The angle between this arrow and a is marked phi. A thin dashed line goes from the tip of a to the arrow b cross c and meets it at a right angle. The length from O to that place, measured beside the arrow, is labelled height. The picture is not to scale along the x-axis, so the right angles do not look like right angles.',

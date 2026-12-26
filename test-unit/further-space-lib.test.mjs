@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { scene, finish, r, project } from '../src/book/alevel/figures/vectors-3d.mjs';
-import { circlePoint, shadeFace, faintLines, turn, equalMarks, squareCorner, words } from '../src/book/further/space-lib.mjs';
+import { circlePoint, shadeFace, axisInFace, faintLines, turn, equalMarks, squareCorner, words } from '../src/book/further/space-lib.mjs';
 
 const near = (a, b, tolerance = 0.02) => Math.abs(a - b) <= tolerance;
 const draw = (calls) => {
@@ -53,6 +53,16 @@ test('equal marks cross the middle of their segment at right angles, two on each
   for (const [x1, y1, x2, y2] of strokes) assert.ok(Math.abs((x2 - x1) * (b[0] - a[0]) + (y2 - y1) * (b[1] - a[1])) < 5);
   const middle = [0, 1].map((axis) => strokes.reduce((total, stroke) => total + stroke[axis] + stroke[axis + 2], 0) / 4);
   assert.ok(near(middle[0], (a[0] + b[0]) / 2) && near(middle[1], (a[1] + b[1]) / 2));
+});
+
+test('an axis in a face is drawn again over it, with a tick at each whole unit', () => {
+  const { svg, st } = draw((picture) => { shadeFace(picture, { name: 'flat', corners: [r(0, 0, 0), r(2.5, 0, 0), r(2.5, 2, 0), r(0, 2, 0)] }); axisInFace(picture, { name: 'x', end: r(2.5, 0, 0) }); });
+  const start = svg.indexOf('<g data-axis-in-face="x"');
+  assert.ok(start > svg.indexOf('data-face="flat"'), 'on top of the face');
+  const group = svg.slice(start, svg.indexOf('</g>', start));
+  const lines = [...group.matchAll(/x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/g)].map((found) => found.slice(1).map(Number));
+  assert.equal(lines.length, 3);
+  [1, 2].forEach((unit) => { const [x, y] = st.px(r(unit, 0, 0)); const [x1, y1, x2, y2] = lines[unit]; assert.ok(near((x1 + x2) / 2, x) && near((y1 + y2) / 2, y), `tick ${unit}`); });
 });
 
 test('a square corner, faint lines and a label put by hand are drawn where they are told', () => {

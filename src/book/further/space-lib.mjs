@@ -23,6 +23,24 @@ export function shadeFace(st, { name, corners }) {
   });
 }
 
+/** The stretch of an axis that lies in a shaded face, from the origin to `end`, drawn again on top of the face with its ticks. */
+export function axisInFace(st, { name, end }) {
+  st.defs.push({
+    pts: [end],
+    run: () => {
+      const [[x1, y1], [x2, y2]] = [st.px([0, 0, 0]), st.px(end)];
+      const length = Math.hypot(x2 - x1, y2 - y1);
+      const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
+      const units = Math.max(...end);
+      const ticks = Array.from({ length: Math.floor(units) }, (_, index) => {
+        const [x, y] = st.px(end.map((entry) => (entry * (index + 1)) / units));
+        return `<line class="tick" x1="${fmt(x - 7 * uy)}" y1="${fmt(y + 7 * ux)}" x2="${fmt(x + 7 * uy)}" y2="${fmt(y - 7 * ux)}"/>`;
+      });
+      st.p.raw(`<g data-axis-in-face="${name}" data-end="${list(end)}"><line class="axis" x1="${fmt(x1)}" y1="${fmt(y1)}" x2="${fmt(x2)}" y2="${fmt(y2)}"/>${ticks.join('')}</g>`);
+    },
+  });
+}
+
 /** Faint lines in a face, each from one point to another. Labels may cross them. */
 export function faintLines(st, { name, lines }) {
   st.defs.push({
@@ -85,8 +103,8 @@ export function turn(st, { name, centre, u, v, radius, from, to, text = '', at =
   });
 }
 
-/** Two short strokes across the middle of the segment from one point to another, as on every segment of the same length. */
-export function equalMarks(st, { name, from, to }) {
+/** Two short strokes across the segment from one point to another, `at` of the way along (the middle, unless told otherwise), as on every segment of the same length. */
+export function equalMarks(st, { name, from, to, at = 0.5 }) {
   st.defs.push({
     pts: [from, to],
     run: () => {
@@ -94,7 +112,7 @@ export function equalMarks(st, { name, from, to }) {
       const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
       const [ux, uy] = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
       const strokes = [-4, 4].map((shift) => {
-        const [x, y] = [(a[0] + b[0]) / 2 + shift * ux, (a[1] + b[1]) / 2 + shift * uy];
+        const [x, y] = [a[0] + at * (b[0] - a[0]) + shift * ux, a[1] + at * (b[1] - a[1]) + shift * uy];
         const ends = [[x - 11 * uy, y + 11 * ux], [x + 11 * uy, y - 11 * ux]];
         st.lines.push({ a: ends[0], b: ends[1], owner: name });
         return `<line class="line" x1="${fmt(ends[0][0])}" y1="${fmt(ends[0][1])}" x2="${fmt(ends[1][0])}" y2="${fmt(ends[1][1])}"/>`;

@@ -81,7 +81,7 @@ export const FIGURES = {
     patch(st, 'plane', strip);
     guide(st, { name: 'to-foot', from: P, vec: between(P, foot) });
     equalMarks(st, { name: 'PF', from: P, to: foot });
-    equalMarks(st, { name: 'FP', from: foot, to: image });
+    equalMarks(st, { name: 'FP', from: foot, to: image, at: 0.7 });
     mark(st, { name: 'P', at: P, text: 'P' });
     mark(st, { name: 'F', at: foot, text: 'F' });
     mark(st, { name: 'image', at: image, text: "P'" });

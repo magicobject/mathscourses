@@ -911,7 +911,9 @@ test('the pictures of space agree with the 3 by 3 matrices of lesson 7', () => {
   // the reflection of the worked example
   assert.deepEqual(REFLECTED_POINT, [2, -1, 4]);
   assert.deepEqual(inPlaneZ0(REFLECTED_POINT), [2, -1, -4]);
-  assert.match(FIGURES['matrix-transformations-reflect-z'](), /data-name="through" data-from="2,-1,4" data-vec="0,0,-8"/);
+  const reflection = FIGURES['matrix-transformations-reflect-z']();
+  assert.match(reflection, /data-name="above" data-from="2,-1,4" data-vec="0,0,-4"/);
+  assert.match(reflection, /data-name="below" data-from="2,-1,0" data-vec="0,0,-4"/);
 });
 
 test('the figures are drawn from their matrices, and the ones in questions do not give the answer away', () => {

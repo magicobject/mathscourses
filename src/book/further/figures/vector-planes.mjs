@@ -106,7 +106,7 @@ export const FIGURES = {
     for (const [name, at] of [['A', A], ['B', B], ['C', C], ['R', inPlane(1, 1)]]) mark(st, { name, at, text: name });
     return finish(st, {
       title: 'A plane covered by a slanted grid, made by steps along two directions b and c from the point A',
-      desc: 'Three axes meet at the origin O, (0, 0, 0). A shaded patch of the plane through A(1, 0, 2), B(3, 1, 1) and C(2, 2, 4) is drawn. Two arrows start at A: b goes to B and c goes to C. Faint dotted lines in the patch, some parallel to b and some parallel to c, make a grid of four-sided shapes. A dashed arrow from B, the same as c, and a dashed arrow from C, the same as b, both end at the point R, which is one step along b and one step along c from A.',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A shaded patch of the plane through A(1, 0, 2), B(3, 1, 1) and C(2, 2, 4) is drawn. Two arrows start at A: b goes to B and c goes to C. Faint dotted lines in the patch, some parallel to b and some parallel to c, make a grid of four-sided shapes, with the lines half a step apart. A dashed arrow from B, the same as c, and a dashed arrow from C, the same as b, both end at the point R, which is one step along b and one step along c from A.',
     });
   },
 
