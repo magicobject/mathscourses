@@ -90,3 +90,20 @@ Each topic's figures live in its own file, so pages in different batches do not 
 | F. Circles, kinematics, oscillation and gravity | FM-11, FM-26 to FM-30, FM-55 | horizontal-circles, vertical-circles, further-kinematics, simple-harmonic-motion, gravitation | Graphs and line figures from existing kinds, except the bowl (FM-11) and the tangent components (FM-27), which are Hard | Opus (Sonnet if FM-11 and FM-27 are split off) |
 
 Order of value: A and B first (the High findings are concentrated there), then D and C, then E and F.
+
+## Built
+
+All 13 High findings are built. A finding that is not listed is not built.
+
+| Findings | Page | PR |
+|---|---|---|
+| FM-50, FM-51, FM-52 | rigid-body-equilibrium | 663 |
+| FM-36, FM-38 | centre-of-mass-laminas | 694 |
+| FM-41 | suspended-bodies | 694 |
+| FM-44 | centre-of-mass-solids | 694 |
+| FM-22, FM-23, FM-25 | oblique-impact-spheres | 695 |
+| FM-04 | conservation-of-energy | 696 |
+| FM-13 | hookes-law | 696 |
+| FM-32 | oscillating-springs | 696 |
+
+Dimension lines, angle arcs, hatched surfaces, coiled springs and the other small parts these pictures share are in `src/book/fmech/figure-parts.mjs`.
