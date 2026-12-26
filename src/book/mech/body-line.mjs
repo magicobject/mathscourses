@@ -51,7 +51,7 @@ function tensionPair(link, fromX, toX, y, behind, inFront) {
   requireLabel(NAME, 'a tension', link.tension);
   const length = link.length ?? NEUTRAL_LENGTH;
   if (toX - fromX < 2 * length + 16) throw new Error(`${NAME}: the gap for ${link.tension} is too narrow for its two arrows`);
-  const data = (body, direction) => ` data-force="${esc(link.tension)}" data-on="${esc(body.name)}" data-direction="${direction}" data-kind="force"`;
+  const data = (body, direction) => ` data-force="${esc(link.tension)}" data-angle="${direction === 'right' ? 0 : 180}" data-kind="force" data-on="${esc(body.name)}"`;
   const arrows = arrowSvg(fromX, y, fromX + length, y, { data: data(behind, 'right') }) + arrowSvg(toX, y, toX - length, y, { data: data(inFront, 'left') });
   const labels = textSvg(fromX + length / 2, y - LABEL_RISE, link.tension) + textSvg(toX - length / 2, y - LABEL_RISE, link.tension);
   if (!link.bracket) return arrows + labels;
@@ -126,7 +126,7 @@ export function bodyLine({ bodies, links, acceleration = null, system = null, id
       if (Math.max(length, labelWidth(force.label)) > room) throw new Error(`${NAME}: there is no room for ${force.label} on ${body.name}`);
       const startX = toRight ? left + BLOCK_WIDTH : left;
       const y = toRight ? linkY : resistanceY;
-      const data = ` data-force="${esc(force.label)}" data-on="${esc(body.name)}" data-direction="${force.direction}" data-kind="force"${force.unknown ? ' data-unknown="true"' : ''}`;
+      const data = ` data-force="${esc(force.label)}" data-angle="${toRight ? 0 : 180}" data-kind="force" data-on="${esc(body.name)}"${force.unknown ? ' data-unknown="true"' : ''}`;
       parts.push(arrowSvg(startX, y, startX + (toRight ? length : -length), y, { data }));
       // The label is over the arrow, held clear of the block when it is wider than the arrow.
       const inset = index === 0 || index === bodies.length - 1 ? labelInset : 0;
@@ -137,7 +137,7 @@ export function bodyLine({ bodies, links, acceleration = null, system = null, id
   if (acceleration) {
     requireLabel(NAME, 'the acceleration', acceleration);
     const middle = firstLeft + lineWidth / 2;
-    parts.push(arrowSvg(middle - 50, accelerationY - 10, middle + 40, accelerationY - 10, { kind: 'acceleration', data: ` data-force="${esc(acceleration)}" data-direction="right" data-kind="acceleration"` }));
+    parts.push(arrowSvg(middle - 50, accelerationY - 10, middle + 40, accelerationY - 10, { kind: 'acceleration', data: ` data-force="${esc(acceleration)}" data-angle="0" data-kind="acceleration"` }));
     parts.push(textSvg(middle + 54, accelerationY - 2, acceleration, { anchor: 'start', cls: 'alt' }));
   }
   return wrap(NAME, { id, title, desc }, WIDTH, groundY + 26, parts.join(''), ` data-bodies="${num(bodies.length)}"`);

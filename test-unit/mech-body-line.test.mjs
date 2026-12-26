@@ -9,7 +9,7 @@ const meta = { id: 'x', title: 'A figure', desc: 'What it shows, in words.' };
 const pair = (extra = {}) => bodyLine({ bodies: [{ name: 'B' }, { name: 'A' }], links: [{ gap: 160, tension: 'T' }], ...meta, ...extra });
 
 /** Every arrow along the line: its label, the body it is on, where it starts and where its tip is. */
-const arrowsOf = (svg) => [...svg.matchAll(/data-force="([^"]*)" data-on="([^"]*)"[^>]*><line [^>]*x1="([\d.]+)" y1="([\d.]+)"[^>]*\/><polygon [^>]*points="([\d.]+),/g)]
+const arrowsOf = (svg) => [...svg.matchAll(/data-force="([^"]*)" data-angle="[^"]*" data-kind="force" data-on="([^"]*)"[^>]*><line [^>]*x1="([\d.]+)" y1="([\d.]+)"[^>]*\/><polygon [^>]*points="([\d.]+),/g)]
   .map(([, name, on, startX, y, tipX]) => ({ name, on, startX: Number(startX), y: Number(y), tipX: Number(tipX) }));
 const blocksOf = (svg) => [...svg.matchAll(/<g data-body="([^"]*)"[^>]*><rect class="body-block" x="([\d.]+)"[^>]*width="([\d.]+)"/g)].map(([, name, x, width]) => ({ name, left: Number(x), right: Number(x) + Number(width) }));
 
