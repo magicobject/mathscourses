@@ -20,6 +20,7 @@
 // {number-square:100:column=10}  the numbers from 1 in rows of ten, with a ring round one column.
 // {tens-ones:T:O}  bars of ten and single ones, with one of :add:T:O (put with them, hollow), :plus:T:O (beside them, with a
 // plus sign) or :away:T:O (crossed out), and :ring (a ring round ten of the ones).
+// {rods:8,5}  rods of joined squares to compare, each with its length at its end.
 // {bar:7:3,4}  a whole over its two parts; one number may be ?.  {halves:3}  circles in halves with the count under them.
 // {pattern:apple,star,apple}  things or flat shapes in one row, with :numbered and :next (an empty box at the end).
 // {turn:up:quarter:clockwise}  a turn with its arc (quarter|half|three-quarter|whole; clockwise|anticlockwise|right|left), with
@@ -36,7 +37,7 @@ import { tenFrameSvg } from './preview/figures.mjs';
 export { tenFrameSvg };
 import { OBJECT_KINDS, objectShape as shape, secondPartShape, crossedShape } from './object-shapes.mjs';
 export { OBJECT_KINDS };
-import { lineShapes, tensOnesShapes, barShapes, halvesShapes, patternShapes, numberSquareShapes } from './number-pictures.mjs';
+import { lineShapes, tensOnesShapes, barShapes, rodShapes, halvesShapes, patternShapes, numberSquareShapes } from './number-pictures.mjs';
 import { turnShapes, wireShapes, netShapes, minutesShapes, pastToShapes, sweepShapes } from './space-pictures.mjs';
 import { weekShapes } from './week-picture.mjs';
 import { foldShapes } from './fold-picture.mjs';
@@ -239,6 +240,7 @@ const DRAWN_TOKENS = {
   'number-square': ['ks1-number-square', (rest) => { const [, to, column] = mustMatch(/^(\d+):column=(\d+)$/, rest, 'number-square'); return numberSquareShapes(Number(to), Number(column)); }],
   'tens-ones': ['ks1-tens-ones', (rest) => { const [, tens, ones, option, second, ring] = mustMatch(/^(\d+):(\d+)(?::(add|plus|away):(\d+:\d+))?(:ring)?$/, rest, 'tens-ones'); return tensOnesShapes(Number(tens), Number(ones), { ring: Boolean(ring), ...(option ? { [option === 'add' ? 'added' : option]: pairOf(second) } : {}) }); }],
   bar: ['ks1-bars', (rest) => { const [, whole, parts] = mustMatch(/^(\d+|\?):([\d?,]+)$/, rest, 'bar'); return barShapes(whole, parts.split(',')); }],
+  rods: ['ks1-bars', (rest) => rodShapes(rest.split(',').map(Number))],
   halves: ['ks1-halves', (rest) => halvesShapes(Number(rest))],
   pattern: ['ks1-pattern', (rest) => { const [, names, options] = mustMatch(/^([a-z,]+)((?::[a-z]+)*)$/, rest, 'pattern'); return patternShapes(names.split(','), flagsOf(options, ['numbered', 'next'], 'pattern')); }],
   turn: ['ks1-turn-picture', (rest) => { const [, from, size, way, corner] = mustMatch(/^([a-z]+):([a-z-]+):([a-z]+)(:corner)?$/, rest, 'turn'); return turnShapes(from, size, way, { corner: Boolean(corner) }); }],
@@ -253,7 +255,7 @@ const DRAWN_TOKENS = {
 export function expandFigures(html, prefix) {
   let n = 0;
   return html
-    .replace(/\{(line|number-square|tens-ones|bar|halves|pattern|turn|wire|week|fold|net|minutes):([^}]+)\}/g, (_, token, rest) => { n += 1; const [cls, draw] = DRAWN_TOKENS[token]; const drawn = draw(rest); return pictureSvg(cls, drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
+    .replace(/\{(line|number-square|tens-ones|bar|rods|halves|pattern|turn|wire|week|fold|net|minutes):([^}]+)\}/g, (_, token, rest) => { n += 1; const [cls, draw] = DRAWN_TOKENS[token]; const drawn = draw(rest); return pictureSvg(cls, drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
     .replace(/\{clock:(\d+):(\d\d):(gone|togo)(:minutes)?\}/g, (_, hour, minute, sweep, minutes) => { n += 1; const drawn = sweepShapes(Number(hour), Number(minute), sweep, { minutes: Boolean(minutes) }); return pictureSvg(minutes ? 'ks1-minutes' : 'ks1-clock', drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
     .replace(/\{chart:([a-z]+):([^}]+)\}/g, (_, kind, list) => { n += 1; return chartSvg(kind, list, `${prefix}-f${n}`); })
     .replace(/\{(shapes|solids):([a-z,]+)\}/g, (_, kind, list) => { n += 1; return shapesSvg(list, `${prefix}-f${n}`, kind === 'solids'); })

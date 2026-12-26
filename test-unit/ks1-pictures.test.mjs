@@ -266,3 +266,11 @@ test('the minutes gone can be written round a shaded clock', () => {
   assert.deepEqual(minutes, [5, 10, 15, 20, 25, 30, 35, 40, 45]);
   assert.throws(() => drawn('{clock:2:45:togo:minutes}'));
 });
+
+test('rods to compare are cut into squares and say their length', () => {
+  assert.equal(countIn('{rods:9,3,6}', 'ks1-ten'), 3);
+  assert.equal(drawn('{rods:8,5}').match(/ V\d+/g).length, 7 + 4);
+  assert.deepEqual([...drawn('{rods:9,3,6}').matchAll(/ks1-bar-number"[^>]*>(\d+)</g)].map((found) => Number(found[1])), [9, 3, 6]);
+  assert.match(descOf('{rods:9,3,6}'), /in order are 9, 3, 6 squares\.$/);
+  for (const bad of ['{rods:8}', '{rods:11,2}', '{rods:0,2}', '{rods:a,b}']) assert.throws(() => drawn(bad), bad);
+});
