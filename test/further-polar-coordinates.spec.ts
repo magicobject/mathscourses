@@ -69,6 +69,14 @@ test.describe('the Polar coordinates page marks answers as it promises', () => {
     expect(wrongClicks).toBeLessThanOrEqual(3);
   });
 
+  test('the four quarters are drawn in one figure, with a title, a description and four panels', async ({ page }) => {
+    const figure = page.locator('figure:has(.quarter-panel)');
+    await expect(figure).toHaveCount(1);
+    await expect(figure.locator('.quarter-panel')).toHaveCount(4);
+    await expect(figure.locator('svg title')).toHaveText(/one for each quarter/);
+    await expect(figure.locator('svg desc')).toHaveText(/acute angle/);
+  });
+
   test('the cardioid figure shows its marked points and a title that says what it is', async ({ page }) => {
     const figure = page.locator('figure', { hasText: 'cardioid' }).first();
     await expect(figure.locator('svg path.curve')).toHaveCount(1);

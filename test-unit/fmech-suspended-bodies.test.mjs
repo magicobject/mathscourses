@@ -299,7 +299,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 6);
+  assert.equal(names.length, 9);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const attribute = (svg, name) => [...svg.matchAll(new RegExp(`${name}="([^"]*)"`, 'g'))].map((m) => m[1]);
   const pairs = (list) => list.map((text) => text.split(',').map(Number));
@@ -343,6 +343,9 @@ test('the figures are drawn from the numbers the page states', () => {
     assert.ok(Math.abs(wedge[2][1] / wedge[1][0] - tangent) < 1e-3, `${name}: the slope has tangent ${tangent}`);
     assert.match(svg, /data-style="frame"/);
   }
+  // hung from A, B, C and N: each angle is the one the page works out
+  const drawnAngles = ['two-pivots', 'pivot-c', 'pivot-n'].flatMap((name) => attribute(FIGURES[`suspended-bodies-${name}`](), 'data-angle').map(Number));
+  [4.5 / 6, 3 / 7.5, 1.5 / 6, 3 / 1.5].forEach((tangent, i) => assert.ok(Math.abs(drawnAngles[i] - (Math.atan(tangent) * 180) / Math.PI) < 0.01, `panel ${i + 1}: ${drawnAngles[i]}`));
   // a figure on a question carries no centre of mass and no answer
   const questionFigure = FIGURES['suspended-bodies-q-l']();
   assert.doesNotMatch(questionFigure, /data-mark=|lamina-mark/);

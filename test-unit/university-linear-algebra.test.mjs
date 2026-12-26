@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
+import { EXAMPLE_MAP, GENERAL_SQUARE, coverCounts } from '../src/book/university/figures/linear-algebra.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const page = PAGE_SOURCES['linear-algebra.html'];
@@ -92,4 +93,21 @@ test('the Fibonacci map: five steps, the arrow it only stretches, and the formul
   assert.equal((longRun[1] / longRun[0]).toFixed(2), String(answerTo('exactly the same direction')));
   const [p, q] = [(1 + Math.sqrt(5)) / 2, (1 - Math.sqrt(5)) / 2];
   assert.deepEqual([1, 2, 3, 4, 5, 6, 7].map((n) => Math.round(((p ** n - q ** n) / Math.sqrt(5)) * 1e6) / 1e6), [1, 1, 2, 3, 5, 8, 13]);
+});
+
+test('the pictures of the proof: every cell is the same mixture of O, A and B, and the four lines cover the cells as counted', () => {
+  for (const [c, a, b] of [[1, 0, 0], [0, 1, 0], [0, 0, 1], [5, -1, 3]]) {
+    const fromPicture = GENERAL_SQUARE.map((row) => row.map((amounts) => amounts[0] * c + amounts[1] * a + amounts[2] * b));
+    assert.deepEqual(fromPicture, mixture(c, a, b));
+  }
+  assert.deepEqual(coverCounts(), [[1, 1, 1], [1, 4, 1], [1, 1, 1]]);
+});
+
+test('the map in the picture is linear, sends the two arrows where the caption says, and is not an option of the question', () => {
+  const add = (u, v) => u.map((entry, i) => entry + v[i]);
+  assert.deepEqual(EXAMPLE_MAP([1, 0]), [2, 1]);
+  assert.deepEqual(EXAMPLE_MAP([0, 1]), [-1, 1]);
+  assert.deepEqual(EXAMPLE_MAP(add([3, -2], [1, 5])), add(EXAMPLE_MAP([3, -2]), EXAMPLE_MAP([1, 5])));
+  assert.deepEqual(EXAMPLE_MAP([6, -4]), EXAMPLE_MAP([3, -2]).map((entry) => 2 * entry));
+  assert.notDeepEqual(EXAMPLE_MAP([1, 0]), [0, 1]);
 });

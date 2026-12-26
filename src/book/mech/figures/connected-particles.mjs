@@ -12,6 +12,7 @@
 //    spread side by side with `spreadParallel`, so both can be seen and labelled.
 // Directions are in degrees anticlockwise from the right: 0 right, 90 up, 180 left, 270 down.
 import { forceDiagram, pulleySystem } from '../figure-lib.mjs';
+import { bodyLine } from '../body-line.mjs';
 
 const RIGHT = 0;
 const UP = 90;
@@ -35,6 +36,12 @@ const diagram = (id, { title, desc, forces, bodyLabel, spread = true }) => force
   spreadParallel: spread,
   forces,
 });
+
+// A whole arrangement in a line, before its bodies are separated: only the forces along the line are drawn. A length is in
+// drawing units; a longer arrow is a bigger force, and a tension or an unknown driving force is drawn at a neutral length.
+const inLine = (id, options) => bodyLine({ id: `connected-particles-${id}`, acceleration: 'a', ...options });
+const pull = (label, length = 100) => ({ label, direction: 'right', length });
+const drag = (label) => ({ label, direction: 'left', length: 40 }); // every resistance on this page is smaller than the tension that beats it
 
 export const FIGURES = {
   // ---- lesson 1: particles on a line, joined by a string ----
@@ -179,6 +186,18 @@ export const FIGURES = {
     bodyLabel: 'system, 24 kg',
     forces: [force('72 N', RIGHT), force('W', DOWN), force('R', UP), acceleration(RIGHT)],
   }),
+  'connected-particles-sledge-last': () => diagram('sledge-last', {
+    title: 'The forces on the last sledge on its own',
+    desc: 'A block labelled 4 kg. An arrow labelled Y points to the right from the block, along the rope to the sledge in front. A weight arrow W points down and a normal reaction R points up. A dotted arrow labelled a points to the right.',
+    bodyLabel: '4 kg',
+    forces: [unknown('Y', RIGHT), force('W', DOWN), force('R', UP), acceleration(RIGHT)],
+  }),
+  'connected-particles-sledges-behind': () => diagram('sledges-behind', {
+    title: 'The two sledges behind the first one, treated as one particle',
+    desc: 'One block labelled 8 + 4 kg, the 8 kg and 4 kg sledges together. An arrow labelled X points to the right from the block, along the rope to the first sledge. A weight arrow W points down and a normal reaction R points up. A dotted arrow labelled a points to the right. The rope between these two sledges is inside the system, so it is not drawn.',
+    bodyLabel: '8 + 4 kg',
+    forces: [unknown('X', RIGHT), force('W', DOWN), force('R', UP), acceleration(RIGHT)],
+  }),
   'connected-particles-system-table': () => diagram('system-table', {
     title: 'The table system as one particle, with the weight of the hanging particle as the only force along the motion',
     desc: 'One block labelled system, 5 kg, on a smooth table. A force arrow labelled 9.8 N, the weight of the hanging particle, points to the right along the direction the string runs. A dotted arrow labelled a points to the right. The weight of the particle on the table and the normal reaction cancel, so they are not drawn.',
@@ -204,5 +223,42 @@ export const FIGURES = {
     id: 'connected-particles-q-flip-table',
     title: 'A 5 kilogram particle on a smooth table joined to a particle of mass M hanging over the edge',
     desc: 'A table with a pulley at its edge and a string over the pulley. Particle A, 5 kilograms, rests on the table with an arrow labelled 14 N to the right along the string. Particle B, of mass M kilograms, hangs over the edge with an arrow labelled 14 N up. Dotted arrows labelled a show A moving to the right and B moving down.',
+  }),
+  // ---- the bodies joined, before each is drawn alone ----
+  'connected-particles-table-line': () => inLine('table-line', {
+    title: 'Particles A and B on the table, joined by the string',
+    desc: 'Two blocks on a smooth table, joined by a string. B, 4 kilograms, is on the left and A, 6 kilograms, is on the right. An arrow labelled 30 N starts on A and points right. The string pulls each towards the other: an arrow labelled T starts on B and points right, and an equal arrow labelled T starts on A and points left. A dotted arrow labelled a points right.',
+    bodies: [{ name: 'B', mass: '4 kg' }, { name: 'A', mass: '6 kg', forces: [pull('30 N')] }],
+    links: [{ gap: 170, tension: 'T' }],
+  }),
+  'connected-particles-lorry-line': () => inLine('lorry-line', {
+    title: 'A lorry and a trailer, joined by the tow-bar',
+    desc: 'Two blocks on a level road, joined by a tow-bar. The trailer, 400 kilograms, is on the left and the lorry, 800 kilograms, is on the right. An arrow labelled 2400 N starts on the lorry and points right. A short arrow labelled 240 N starts on the trailer and points left. The tow-bar pulls each towards the other: an arrow labelled T starts on the trailer and points right, and an equal arrow labelled T starts on the lorry and points left. A dotted arrow labelled a points right.',
+    bodies: [{ name: 'trailer', mass: '400 kg', forces: [drag('240 N')] }, { name: 'lorry', mass: '800 kg', forces: [pull('2400 N')] }],
+    links: [{ gap: 170, tension: 'T' }],
+  }),
+  'connected-particles-boxes-line': () => inLine('boxes-line', {
+    title: 'Boxes A and B on the ice, joined by the string',
+    desc: 'Two blocks on smooth ice, joined by a string. B, 3 kilograms, is on the left and A, 5 kilograms, is on the right. An arrow labelled 40 N starts on A and points right. The string pulls each towards the other: an arrow labelled T starts on B and points right, and an equal arrow labelled T starts on A and points left. A dotted arrow labelled a points right.',
+    bodies: [{ name: 'B', mass: '3 kg' }, { name: 'A', mass: '5 kg', forces: [pull('40 N')] }],
+    links: [{ gap: 170, tension: 'T' }],
+  }),
+  'connected-particles-van-line': () => inLine('van-line', {
+    title: 'A van and a trailer, joined by the tow-bar',
+    desc: 'Two blocks on a level road, joined by a tow-bar. The trailer, 300 kilograms, is on the left and the van, 700 kilograms, is on the right. An arrow labelled 3000 N starts on the van and points right. A short arrow labelled 100 N starts on the trailer and points left. The tow-bar pulls each towards the other: an arrow labelled T starts on the trailer and points right, and an equal arrow labelled T starts on the van and points left. A dotted arrow labelled a points right.',
+    bodies: [{ name: 'trailer', mass: '300 kg', forces: [drag('100 N')] }, { name: 'van', mass: '700 kg', forces: [pull('3000 N')] }],
+    links: [{ gap: 170, tension: 'T' }],
+  }),
+  'connected-particles-sledges-line': () => inLine('sledges-line', {
+    title: 'Three sledges in a line, with the tension in each rope',
+    desc: 'Three blocks on smooth ice, joined by two ropes: 4 kilograms at the back on the left, then 8 kilograms, then 12 kilograms at the front on the right. An arrow labelled 72 N starts on the 12 kilogram sledge and points right. The rope between the 12 and 8 kilogram sledges has two equal arrows labelled X, pulling each of them towards the other. The rope between the 8 and 4 kilogram sledges has two equal arrows labelled Y, pulling each of them towards the other. A dotted arrow labelled a points right.',
+    bodies: [{ name: '4 kg' }, { name: '8 kg' }, { name: '12 kg', forces: [pull('72 N', 96)] }],
+    links: [{ gap: 140, tension: 'Y', length: 44 }, { gap: 140, tension: 'X', length: 58 }],
+  }),
+  'connected-particles-tractor-line': () => inLine('tractor-line', {
+    title: 'A tractor pulling two trailers in a line',
+    desc: 'Three blocks on a level road, joined by two tow-bars: a trailer of 200 kilograms at the back on the left, then a trailer of 400 kilograms, then the tractor, 1200 kilograms, at the front on the right. An arrow labelled 1800 N starts on the tractor and points right. The tow-bar between the tractor and the first trailer has two equal arrows labelled X, pulling each of them towards the other. A dotted arrow labelled a points right.',
+    bodies: [{ name: 'trailer', mass: '200 kg', sameNameAllowed: true }, { name: 'trailer', mass: '400 kg', sameNameAllowed: true }, { name: 'tractor', mass: '1200 kg', forces: [pull('1800 N', 104)] }],
+    links: [{ gap: 90 }, { gap: 150, tension: 'X', length: 54 }],
   }),
 };

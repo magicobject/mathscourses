@@ -114,6 +114,15 @@ test.describe('the Maclaurin page marks answers as it promises', () => {
 });
 
 test.describe('the maths is drawn and the page is navigable', () => {
+  test('the sine figure is drawn with a title, a description and a key naming each curve', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    const figure = page.locator('figure:has(#maclaurin-sine-t)');
+    await expect(figure).toHaveCount(1);
+    await expect(figure.locator('svg title')).toHaveText(/sin x/);
+    await expect(figure.locator('svg desc')).toHaveText(/degree 5/);
+    await expect(figure.locator('svg .key-row')).toHaveCount(4);
+  });
+
   test('a quotient of factorials is drawn as a fraction, and no factorial is drawn as a "not equal" sign', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const quotient = page.locator(FACTORIAL_QUOTIENT).first();

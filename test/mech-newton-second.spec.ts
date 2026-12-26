@@ -117,7 +117,7 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
     'crate-pushed': 4, 'trolley-track': 3, 'car-driving': 5, 'lorry-driving': 5, 'box-sliding': 4, 'q-cyclist': 5, 'q-wagon': 4, 'q-skater': 4, 'q-car-mass': 5,
     'crate-cable': 3, 'woman-lift': 3, 'stone-falling': 2, 'load-winched': 2, 'q-bucket': 3, 'q-cage': 3, minibus: 4, 'sledge-slowing': 4, 'lift-from-rest': 2,
     'q-box-from-rest': 3, 'q-truck-braking': 4, 'q-car-speeding': 4, 'vector-forces': 2, 'vector-unknown': 2, 'vector-weight': 3, 'q-vector-weight': 2,
-    'car-and-trailer': 5, 'trailer-alone': 5, train: 5, 'q-caravan': 5, 'model-smooth': 4, 'model-rough': 5, 'model-trailer': 5,
+    'car-and-trailer': 5, 'trailer-alone': 5, train: 5, 'q-caravan': 5, 'model-smooth': 4, 'model-rough': 5, 'model-trailer': 5, 'tow-bar': 4, 'tow-bar-system': 4, 'train-bodies': 7, coaches: 5,
   };
 
   test('each figure is on the page with one arrow for each force, a title and a description', async ({ page }) => {

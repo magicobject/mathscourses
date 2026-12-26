@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/centre-of-mass-laminas.mjs';
+import { FIGURES, FOLDED_CENTRES, FOLDED_G, sectorCentre as drawnSectorCentre } from '../src/book/fmech/figures/centre-of-mass-laminas.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-laminas.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-laminas.mjs';
 import { STANDARD_RESULTS } from '../src/book/fmech/standard-results.mjs';
@@ -302,7 +302,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 6);
+  assert.equal(names.length, 10);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const attribute = (svg, name) => [...svg.matchAll(new RegExp(`${name}="([^"]*)"`, 'g'))].map((m) => m[1]);
   const triangleFigure = FIGURES['centre-of-mass-laminas-triangle']();
@@ -321,6 +321,22 @@ test('the figures are drawn from the numbers the page states', () => {
   const wireFigure = FIGURES['centre-of-mass-laminas-wire']();
   assert.match(wireFigure, /data-style="frame" data-points="0,0 4,0 0,3"/);
   assert.match(wireFigure, /data-mark="G" data-at="1.5,1"/);
+  // the sector and semicircle: the booklet result, and G at that fraction of the radius
+  assert.ok(Math.abs(drawnSectorCentre(Math.PI / 2) - 4 / (3 * Math.PI)) < 1e-12);
+  assert.ok(Math.abs(6 * drawnSectorCentre(Math.PI / 3) - (6 * Math.sqrt(3)) / Math.PI) < 1e-12);
+  for (const [name, radius] of [['sector', 300], ['semicircle', 220]]) {
+    const svg = FIGURES[`centre-of-mass-laminas-${name}`]();
+    const alpha = (Number(attribute(svg, 'data-half-angle')[0]) * Math.PI) / 180;
+    const markY = Number(svg.match(/data-mark="G" d="M \S+ (\S+)/)[1]) + 10;
+    const centreY = Number(svg.match(/<circle class="body-particle" cx="\S+" cy="([^"]+)"/)[1]);
+    assert.ok(Math.abs((centreY - markY) / radius - (2 * Math.sin(alpha)) / (3 * alpha)) < 1e-3, `${name}: G is at the booklet distance`);
+  }
+  // the fold: the centres and G of the worked example
+  assert.deepEqual({ ...FOLDED_CENTRES }, { single: 4.5, flapBefore: 10.5, flapAfter: 7.5 });
+  assert.equal(FOLDED_G, 378 / 72);
+  assert.deepEqual(attribute(FIGURES['centre-of-mass-laminas-fold-before'](), 'data-x'), ['4.5', '10.5']);
+  assert.deepEqual(attribute(FIGURES['centre-of-mass-laminas-fold-after'](), 'data-x'), ['4.5', '7.5', '5.25']);
+  assert.match(FIGURES['centre-of-mass-laminas-fold-after'](), /data-layers="2" data-from="6" data-to="9"/);
   // a figure on a question carries no centre of mass and no answer
   const questionFigure = FIGURES['centre-of-mass-laminas-q-l']();
   assert.doesNotMatch(questionFigure, /data-mark=|lamina-mark/);

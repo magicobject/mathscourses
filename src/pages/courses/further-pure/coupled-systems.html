@@ -678,6 +678,8 @@
         <li>Prey is highest when predators are at their equilibrium level, and predators peak a quarter of a period later, when prey has fallen back to its equilibrium. The populations chase each other round a cycle.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:coupled-systems-waves}<figcaption>The two populations against time, for two periods. The predators {m:y} (dashed) peak a quarter of a period, {m:frac(pi, 4)}, after the prey {m:x} (solid).</figcaption></figure>
+    <figure class="figure-lg">{fig:coupled-systems-cycle}<figcaption>The same solution, with prey {m:x} across and predators {m:y} up. The point {m:(x, y)} starts at {m:(3, 0)} and goes once round the loop in each period {m:pi}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: tanks that only trade salt</h3>
       <p>Two tanks pass salt back and forth and lose none: {m:frac(dx, dt)=-x+2y} and {m:frac(dy, dt)=x-2y}, with {m:x=6} and {m:y=0} at {m:t=0}. What do {m:x} and {m:y} tend to?</p>
@@ -717,7 +719,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: long-term behaviour of a model</h2>
-    <div class="q" data-answers="1.571" data-mode="value">
+    <div class="q" data-answers="1.571" data-mode="value" data-context="biology">
       <p class="qtext">Prey {m:x} and predators {m:y}, measured from equilibrium, follow {m:frac(dx, dt)=-2y} and {m:frac(dy, dt)=8x}. Find the time between successive peaks of {m:x}, to 3 decimal places.</p>
       <ol class="ladder"><li>{m:a+d=0} and {m:a d-b c=0+16=16}.</li><li>The roots are {m:plusminus q i}, and the period is {m:frac(2 pi, q)}.</li></ol>
       <ul class="wrong">
@@ -733,7 +735,7 @@
       </ul>
       <div class="solution"><p>For large {m:t}, {m:x} is close to {m:A e^(5t)} and {m:y=frac(x'-x, 2)} is close to {m:frac(5A-A, 2)e^(5t)=2A e^(5t)}. So {m:frac(y, x)} tends to 2.</p></div>
     </div>
-    <div class="q" data-answers="0.196" data-mode="value">
+    <div class="q" data-answers="0.196" data-mode="value" data-context="chemistry">
       <p class="qtext">Two tanks are linked, and the second starts with {m:y=0} kg of salt. As it fills up, the amount in the second is {m:y=3e^(-3t)-3e^(-8t)}. At what time is {m:y} greatest? Give your answer to 3 decimal places.</p>
       <ol class="ladder"><li>The greatest value is where {m:frac(dy, dt)=0}.</li><li>{m:frac(dy, dt)=-9e^(-3t)+24e^(-8t)}.</li></ol>
       <ul class="wrong">
@@ -741,7 +743,7 @@
       </ul>
       <div class="solution"><p>{m:-9e^(-3t)+24e^(-8t)=0} gives {m:e^(-5t)=frac(3, 8)}, so {m:t=frac(ln(8/3), 5)=frac(0.9808, 5)=0.196}.</p></div>
     </div>
-    <div class="q" data-answers="1.26" data-mode="value">
+    <div class="q" data-answers="1.26" data-mode="value" data-context="biology">
       <p class="qtext">Prey {m:x} and predators {m:y}, measured from equilibrium, follow {m:frac(dx, dt)=-2x-5y} and {m:frac(dy, dt)=5x-2y}. The swings of {m:x} repeat. Find the time between successive peaks, to 2 decimal places.</p>
       <ol class="ladder"><li>{m:a+d=-4} and {m:a d-b c=4+25=29}.</li><li>The roots are {m:p plusminus q i}. The period depends on {m:q} only.</li></ol>
       <ul class="wrong">
@@ -783,7 +785,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:x''=a x'+b y'}</li><li><b>M1</b> for replacing {m:y'} by {m:c x+d y}</li><li><b>M1</b> for replacing {m:b y} by {m:x'-a x}</li><li><b>A1</b> for collecting to {m:x''-(a+d)x'+(a d-b c)x=0}</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="3">
+    <div class="q" data-type="show" data-marks="3" data-context="chemistry">
       <p class="qtext">[3 marks] Two tanks exchange salt according to {m:frac(dx, dt)=-2x+3y} and {m:frac(dy, dt)=2x-3y}. Show that {m:x+y} is constant, and say what that means. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Add the two equations.</li><li>What does a zero derivative tell you?</li></ol>
       <div class="solution">
@@ -1096,7 +1098,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:x'(0)=2} from the first equation and {m:x'(0)=-A+3B} from the solution</li><li><b>A1</b> for {m:B=2}</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="3">
+    <div class="q" data-type="show" data-marks="3" data-context="biology">
       <p class="qtext"><b>(d)</b> [3 marks] Let {m:T=frac(2 pi, q)}, with your value of {m:q}. Show that {m:x(t+T)=e^(-T)x(t)} for every {m:t}, and say what this means for the prey. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>The cosine and sine of {m:3t} repeat after {m:t} increases by {m:frac(2 pi, 3)}.</li><li>The factor {m:e^(-t)} becomes {m:e^(-t)} times a constant.</li></ol>
       <div class="solution">

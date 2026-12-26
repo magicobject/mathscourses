@@ -1,9 +1,96 @@
 // Figures for the Centre of mass of laminas topic page (src/pages/courses/further-mechanics/centre-of-mass-laminas.html).
-// Each is drawn by lamina() (src/book/fmech/figure-lib.mjs) from the numbers it shows, so a picture cannot disagree with
+// Each is drawn by lamina() (src/book/fmech/figure-lib.mjs), or for the sector and the fold by a function in this file,
+// from the numbers it shows, so a picture cannot disagree with
 // the working on the page. A centre of mass G is marked only on a figure that belongs to a worked example; a figure on
 // a question carries the given shape and never G. A filled shape is a lamina; an outline is a wire framework, or, drawn
 // inside a lamina, the place a piece has been cut out.
 import { lamina } from '../figure-lib.mjs';
+import { angleArc, cross, dimension, dot, fmt, guideLine, pointAlong, polygonOf, sketch, solidLine, toRadians, words } from '../figure-parts.mjs';
+
+/** A fraction as a stacked label: `[x, y]` is the middle of its bar. */
+function stackedFraction([x, y], numerator, denominator, width) {
+  return `<g data-fraction="${numerator} over ${denominator}">${words([x, y - 12], numerator, { small: true })}${solidLine([x - width / 2, y], [x + width / 2, y], 'tick')}${words([x, y + 30], denominator, { small: true })}</g>`;
+}
+const arcPoints = (centre, radius, from, to, count = 48) => Array.from({ length: count + 1 }, (_, i) => pointAlong(centre, radius, from + ((to - from) * i) / count));
+
+/** The distance of a sector's centre of mass from the centre, as a multiple of its radius (the booklet result; alpha in radians). */
+export const sectorCentre = (alpha) => (2 * Math.sin(alpha)) / (3 * alpha);
+const DRAWN_ALPHA = 40; // degrees: the half angle the general sector is drawn at, not one of the page's examples
+
+function sectorFigure(meta) {
+  const radius = 300;
+  const centre = [290, 380];
+  const alpha = toRadians(DRAWN_ALPHA);
+  const [left, right] = [90 + DRAWN_ALPHA, 90 - DRAWN_ALPHA];
+  const centreOfMass = [centre[0], centre[1] - sectorCentre(alpha) * radius];
+  return sketch('sector', meta, 720, 440, [
+    polygonOf([centre, ...arcPoints(centre, radius, right, left)], 'wedge'),
+    guideLine(centre, [centre[0], centre[1] - radius - 34]),
+    angleArc(centre, 76, right, 90, '\u03b1', { labelRadius: 108 }),
+    angleArc(centre, 76, 90, left, '\u03b1', { labelRadius: 108 }),
+    words([pointAlong(centre, radius / 2, left)[0] - 18, pointAlong(centre, radius / 2, left)[1] + 14], 'r', { anchor: 'end' }),
+    cross(centreOfMass, 'G'),
+    words([centreOfMass[0] - 20, centreOfMass[1] + 8], 'G', { anchor: 'end' }),
+    guideLine([centre[0] + 18, centreOfMass[1]], [534, centreOfMass[1]]),
+    guideLine([centre[0] + 12, centre[1]], [534, centre[1]]),
+    solidLine([526, centreOfMass[1]], [526, centre[1]]), solidLine([518, centreOfMass[1]], [534, centreOfMass[1]], 'tick'), solidLine([518, centre[1]], [534, centre[1]], 'tick'),
+    stackedFraction([616, (centreOfMass[1] + centre[1]) / 2], '2r sin \u03b1', '3\u03b1', 124),
+    dot(centre, 6),
+    words([centre[0], centre[1] + 38], 'centre of the circle', { small: true }),
+  ], `data-half-angle="${DRAWN_ALPHA}" data-centre-ratio="${fmt(sectorCentre(alpha))}"`);
+}
+
+function semicircleFigure(meta) {
+  const radius = 220;
+  const middle = [270, 290];
+  const centreOfMass = [middle[0], middle[1] - sectorCentre(Math.PI / 2) * radius];
+  return sketch('sector', meta, 720, 380, [
+    polygonOf(arcPoints(middle, radius, 0, 180), 'wedge'),
+    guideLine(middle, [middle[0], middle[1] - radius - 34]),
+    dimension(middle, [middle[0] + radius, middle[1]], -34, 'r', [0, 34, 'middle']),
+    cross(centreOfMass, 'G'),
+    words([centreOfMass[0] - 20, centreOfMass[1] + 8], 'G', { anchor: 'end' }),
+    guideLine([middle[0] + 18, centreOfMass[1]], [548, centreOfMass[1]]),
+    guideLine([middle[0] + radius + 6, middle[1]], [548, middle[1]]),
+    solidLine([540, centreOfMass[1]], [540, middle[1]]), solidLine([532, centreOfMass[1]], [548, centreOfMass[1]], 'tick'), solidLine([532, middle[1]], [548, middle[1]], 'tick'),
+    stackedFraction([594, (centreOfMass[1] + middle[1]) / 2], '4r', '3\u03c0', 60),
+    dot(middle, 6),
+  ], `data-half-angle="90" data-centre-ratio="${fmt(sectorCentre(Math.PI / 2))}"`);
+}
+
+/** Lesson 5's folded lamina: 12 m by 6 m, the part from x = 9 to x = 12 folded over along x = 9. */
+export const FOLD = Object.freeze({ width: 12, height: 6, foldAt: 9 });
+const FLAP_WIDTH = FOLD.width - FOLD.foldAt;
+export const FOLDED_CENTRES = Object.freeze({ single: FOLD.foldAt / 2, flapBefore: FOLD.foldAt + FLAP_WIDTH / 2, flapAfter: FOLD.foldAt - FLAP_WIDTH / 2 });
+export const FOLDED_G = (FOLD.foldAt * FOLDED_CENTRES.single + FLAP_WIDTH * FOLDED_CENTRES.flapAfter) / FOLD.width;
+
+/** The lamina before (`isFolded` false) or after folding, above a scale of x in metres. */
+function foldFigure(meta, { isFolded }) {
+  const unit = 46;
+  const [left, topY] = [70, 84];
+  const at = (x, y) => [left + x * unit, topY + (FOLD.height - y) * unit];
+  const rectangle = (from, to) => [at(from, 0), at(to, 0), at(to, FOLD.height), at(from, FOLD.height)];
+  const middleY = FOLD.height / 2;
+  const centreMark = (x, name, labelBelow = false) => [cross(at(x, middleY), name).replace('<path ', `<path data-x="${x}" `), words([at(x, middleY)[0], at(x, middleY)[1] + (labelBelow ? 44 : -24)], name)];
+  const axisY = at(0, 0)[1] + 34;
+  const ticks = [0, 3, 6, 9, 12].map((x) => [solidLine([at(x, 0)[0], axisY - 7], [at(x, 0)[0], axisY + 7], 'tick'), words([at(x, 0)[0], axisY + 36], String(x), { small: true })]);
+  const doubleFrom = FOLD.foldAt - FLAP_WIDTH;
+  const patternId = `${meta.id}-double`;
+  const defs = `<pattern id="${patternId}" class="energy-hatch" patternUnits="userSpaceOnUse" width="16" height="16" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="16"/><line x1="0" y1="8" x2="16" y2="8"/></pattern>`;
+  const foldLine = guideLine(at(FOLD.foldAt, FOLD.height + 0.8), at(FOLD.foldAt, -0.5));
+  const body = isFolded
+    ? [polygonOf(rectangle(0, FOLD.foldAt), 'wedge'),
+      `<g data-layers="2" data-from="${doubleFrom}" data-to="${FOLD.foldAt}">${polygonOf(rectangle(doubleFrom, FOLD.foldAt), 'energy-bar').replace('<polygon ', `<polygon fill="url(#${patternId})" `)}</g>`,
+      guideLine(at(FOLD.foldAt, FOLD.height), at(FOLD.width, FOLD.height)), guideLine(at(FOLD.width, FOLD.height), at(FOLD.width, 0)), guideLine(at(FOLD.width, 0), at(FOLD.foldAt, 0)),
+      words([at(FOLD.foldAt - FLAP_WIDTH / 2, 0)[0], topY - 18], 'two layers', { small: true }),
+      centreMark(FOLDED_CENTRES.single, '1'), `<circle class="box" cx="${fmt(at(FOLDED_CENTRES.flapAfter, middleY)[0])}" cy="${fmt(at(FOLDED_CENTRES.flapAfter, middleY)[1])}" r="18"/>`, centreMark(FOLDED_CENTRES.flapAfter, '2'), centreMark(FOLDED_G, 'G', true)]
+    : [polygonOf(rectangle(0, FOLD.foldAt), 'wedge'), polygonOf(rectangle(FOLD.foldAt, FOLD.width), 'body-block'), foldLine,
+      words([at(FOLD.foldAt, 0)[0], topY - 44], 'fold line', { small: true }),
+      centreMark(FOLDED_CENTRES.single, '1'), centreMark(FOLDED_CENTRES.flapBefore, '2')];
+  return sketch('fold', meta, 720, axisY + 56, [
+    body, solidLine([at(0, 0)[0], axisY], [at(FOLD.width, 0)[0], axisY]), ticks, words([at(FOLD.width, 0)[0] + 16, axisY + 8], 'x (m)', { anchor: 'start', small: true }),
+  ], `data-folded="${isFolded}"`, isFolded ? defs : '');
+}
 
 export const FIGURES = {
   // ---- lesson 2: triangles ----
@@ -16,6 +103,30 @@ export const FIGURES = {
     lines: [[[0, 0], [4.5, 3]], [[9, 0], [0, 3]], [[0, 6], [4.5, 0]]],
     marks: [{ at: [3, 2], label: 'G', side: 'right' }],
   }),
+
+  // ---- lesson 3: sectors and semicircles ----
+  'centre-of-mass-laminas-sector': () => sectorFigure({
+    id: 'centre-of-mass-laminas-sector',
+    title: 'A sector with its line of symmetry and its centre of mass',
+    desc: 'A sector of a circle of radius r, the shape of a slice of pizza, with the centre of the circle at the bottom. The dashed line of symmetry runs up from the centre of the circle and cuts the angle there into two equal angles, each marked alpha. The centre of mass G is on that line. A dimension line shows its distance from the centre of the circle: 2 r sin alpha over 3 alpha, with alpha in radians.',
+  }),
+  'centre-of-mass-laminas-semicircle': () => semicircleFigure({
+    id: 'centre-of-mass-laminas-semicircle',
+    title: 'A semicircle with its line of symmetry and its centre of mass',
+    desc: 'A semicircle of radius r standing on its diameter. The dashed line of symmetry runs straight up from the middle of the diameter. The centre of mass G is on that line, a little less than half the way from the diameter to the arc. A dimension line shows its distance from the diameter: 4 r over 3 pi.',
+  }),
+
+  // ---- lesson 5: a fold ----
+  'centre-of-mass-laminas-fold-before': () => foldFigure({
+    id: 'centre-of-mass-laminas-fold-before',
+    title: 'The rectangular lamina before folding, with the fold line dashed',
+    desc: 'A rectangle 12 metres wide and 6 metres high above a scale of x from 0 to 12 metres. A dashed fold line stands at x = 9. The part to its left is one shade and the flap to its right, from 9 to 12, is another. Crosses mark the centre of each part: 1 for the part that stays, at x = 4.5, and 2 for the flap, at x = 10.5.',
+  }, { isFolded: false }),
+  'centre-of-mass-laminas-fold-after': () => foldFigure({
+    id: 'centre-of-mass-laminas-fold-after',
+    title: 'The lamina after folding, with the double layer hatched and the centre of mass marked',
+    desc: 'The lamina now runs from x = 0 to x = 9 metres. The strip from 6 to 9 is hatched and labelled two layers, because the flap lies on top of it. Dashed lines show where the flap was. The centre of the part that stayed, marked 1, is still at x = 4.5. The centre of the folded flap, marked 2, is now at x = 7.5. The centre of mass of the whole, G, is between them, at x = 5.25.',
+  }, { isFolded: true }),
 
   // ---- lesson 4: built-up shapes ----
   'centre-of-mass-laminas-l-shape': () => lamina({

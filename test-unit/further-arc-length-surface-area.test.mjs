@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, chordCurve, CHORD_XS, cycloidX, cycloidY } from '../src/book/further/figures/arc-length-surface-area.mjs';
+import { FIGURES, chordCurve, CHORD_XS, cycloidX, cycloidY, polarStepCurve, POLAR_STEP } from '../src/book/further/figures/arc-length-surface-area.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -421,7 +421,19 @@ test('the three figures carry numbers that are true, and every curve in them is 
     assert.ok(/^[\x00-\x7f]*$/.test(svg.replace(/[\u0080-\uffff]/g, '')), `${id}: plain`);
     assert.ok(SOURCE.includes(`{fig:${id}}`), `${id}: the page uses it`);
   }
-  assert.equal(Object.keys(FIGURES).length, 3);
+  assert.equal(Object.keys(FIGURES).length, 4);
+});
+
+test('the polar step is drawn from its curve: the arc is r d theta long, at right angles to dr, and the pieces nearly obey Pythagoras', () => {
+  const svg = FIGURES['arc-length-surface-area-polar-step']();
+  const [start, end, r, rEnd] = /data-polar-step="([^"]*)"/.exec(svg)[1].split(',').map(Number);
+  assert.ok(close(start, POLAR_STEP.start, 1e-5) && close(end, POLAR_STEP.start + POLAR_STEP.step, 1e-5));
+  assert.ok(close(r, polarStepCurve(start), 1e-5) && close(rEnd, polarStepCurve(end), 1e-5) && rEnd > r, 'both ends are on the curve');
+  // for a small step, the true length of the curve is close to the root of (r d theta)^2 + dr^2
+  const small = 1e-4;
+  const trueLength = lengthOf([(t) => polarStepCurve(t) * cos(t), (t) => polarStepCurve(t) * sin(t)], start, start + small);
+  assert.ok(Math.abs(trueLength / Math.hypot(r * small, polarStepCurve(start + small) - r) - 1) < 1e-3);
+  for (const words of ['>ds<', '>dr<', 'r dθ', 'angle θ + dθ']) assert.ok(svg.includes(words), words);
 });
 
 test('the solutions in the spot-the-mistake and flip-it options quote true numbers', () => {

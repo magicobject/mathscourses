@@ -204,6 +204,29 @@ function place(p, id) {
   for (const t of out) p.raw(t);
 }
 
+/** A label at a pixel position, for something that is not a marked point (a side, an angle, a region). place() keeps every other label clear of it. */
+function tag(p, id, x, y, text, { anchor = 'middle', cls = 'alt' } = {}) {
+  const width = text.length * CHAR;
+  const x0 = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
+  PENDING[id].taken.push({ x0, x1: x0 + width, y0: y - 26, y1: y + 8 });
+  p.note(x, y, text, { cls, anchor });
+}
+
+/** The region between a parametric curve and the x-axis from t = t0 to t = t1. `hatch` marks a single strip of it. */
+function shadeUnder(p, curve, t0, t1, { hatch = false } = {}) {
+  const corners = [[curve.fx(t0), 0]];
+  for (let i = 0; i <= 200; i += 1) { const t = t0 + ((t1 - t0) * i) / 200; corners.push([curve.fx(t), curve.fy(t)]); }
+  corners.push([curve.fx(t1), 0]);
+  const points = corners.map(([x, y]) => `${f2(p.X(x))},${f2(p.Y(y))}`).join(' ');
+  p.raw(`<polygon class="${hatch ? 'shade-hatch strip' : 'shade'}"${hatch ? ' fill="url(#hatch)"' : ''} points="${points}"/>`);
+}
+
+/** The upright edge of a region at x, from the x-axis up to y, with the value of x under the axis. */
+function edgeAt(p, id, x, y) {
+  p.line(x, 0, x, y, { cls: 'line', clip: false });
+  tag(p, id, p.X(x), p.Y(0) + 32, `${x}`, { cls: '' });
+}
+
 /** Labels get a halo in the page colour, so a label that crosses an axis stays readable. */
 const finish = (p, meta) => {
   place(p, meta.id);
@@ -220,6 +243,8 @@ const shot = { fx: (t) => 12 * t, fy: (t) => 16 * t - 5 * t * t };
 const wheel = { fx: (t) => 20 * Math.sin(rad(12 * t)), fy: (t) => 25 - 20 * Math.cos(rad(12 * t)) };
 const ellipse = { fx: (t) => 4 * Math.cos(rad(t)), fy: (t) => 3 * Math.sin(rad(t)) };
 const examCurve = { fx: (t) => 3 * t - 1, fy: (t) => t * t - 4 * t };
+const areaCurve = { fx: (t) => t * t + 1, fy: (t) => 3 * t };
+const backwards = { fx: (t) => 10 - t * t, fy: (t) => 2 * t };
 const circleA = { fx: (t) => 2 + 3 * Math.cos(rad(t)), fy: (t) => 1 + 3 * Math.sin(rad(t)) };
 
 export const FIGURES = {
@@ -252,6 +277,38 @@ export const FIGURES = {
       id,
       title: 'The curve x = t squared, y = 2t: the solid part for t from 0 to 3, and the dotted rest of the curve',
       desc: `A sideways parabola that opens to the right with its vertex at the origin. The solid part is x = t^2, y = 2t for 0 ${LE} t ${LE} 3. It starts at the marked point (0, 0), where t = 0, and rises to the marked point (9, 6), where t = 3. The dotted part below the x-axis is the rest of the curve, for -3 ${LE} t < 0, and is not part of the solid curve.`,
+    });
+  },
+
+  // ---- 3a. why x = a + r cos(t), y = b + r sin(t): the triangle inside the circle, for one general point P ----
+  'parametric-angle': () => {
+    const id = 'parametric-angle';
+    const p = sketch(id, { xmin: -1.4, xmax: 5.6, ymin: -2.4, ymax: 4.6, rows: 2, equal: true });
+    const tDegrees = 65; // steep enough for "3 sin(t)" to fit between the upright side and the circle
+    const [px, py] = [circleA.fx(tDegrees), circleA.fy(tDegrees)];
+    keyRow(p, id, 0, '', 'across: x = 2 + 3 cos(t)');
+    keyRow(p, id, 1, '', 'up: y = 1 + 3 sin(t)');
+    p.raw(`<polygon class="shade" points="${[[2, 1], [px, 1], [px, py]].map(([x, y]) => `${f2(p.X(x))},${f2(p.Y(y))}`).join(' ')}"/>`);
+    draw(p, id, [circleOf('circle', 2, 1, 3)]);
+    p.line(px, 1, 5, 1, { cls: 'guide' });
+    seg(p, id, { name: 'radius', x1: 2, y1: 1, x2: px, y2: py });
+    seg(p, id, { name: 'acrossSide', x1: 2, y1: 1, x2: px, y2: 1 });
+    seg(p, id, { name: 'upSide', x1: px, y1: 1, x2: px, y2: py });
+    const corner = 14;
+    p.raw(`<path class="line" style="stroke-width:2" d="M${f2(p.X(px) - corner)} ${f2(p.Y(1))}v${-corner}h${corner}"/>`.replace('<path', '<path data-right-angle="yes"'));
+    const arc = 34;
+    const angle = rad(tDegrees);
+    p.raw(`<path data-angle="t" class="line" style="stroke-width:2.5" d="M${f2(p.X(2) + arc)} ${f2(p.Y(1))}A${arc} ${arc} 0 0 0 ${f2(p.X(2) + arc * Math.cos(angle))} ${f2(p.Y(1) - arc * Math.sin(angle))}"/>`);
+    tag(p, id, p.X(2) + 52 * Math.cos(angle / 2), p.Y(1) - 52 * Math.sin(angle / 2) + 8, 't', { cls: '' });
+    tag(p, id, p.X((2 + px) / 2) - 16, p.Y((1 + py) / 2), '3', { anchor: 'end' });
+    tag(p, id, p.X((2 + px) / 2), p.Y(1) + 32, '3 cos(t)');
+    tag(p, id, p.X(px) + 8, p.Y(1.95), '3 sin(t)', { anchor: 'start' });
+    mark(p, id, { name: 'P', x: px, y: py, text: 'P' });
+    mark(p, id, { name: 'centre', x: 2, y: 1, text: '(2, 1)' });
+    return finish(p, {
+      id,
+      title: 'A circle with centre (2, 1) and radius 3, and the right-angled triangle that gives the position of a point P at angle t',
+      desc: `A circle with its centre at the marked point (2, 1). P is a marked point on the upper right of the circle. The radius from the centre to P is labelled 3. A dashed line runs from the centre to the right, and t is the angle between that line and the radius. The radius is the longest side of a right-angled triangle. The horizontal side is labelled 3 cos(t) and the vertical side is labelled 3 sin(t). So P is 3 cos(t) to the right of the centre and 3 sin(t) above it.`,
     });
   },
 
@@ -373,6 +430,72 @@ export const FIGURES = {
       id,
       title: 'An ellipse, x = 4 cos(t), y = 3 sin(t), 8 wide and 6 tall, with the points for t = 0, 90, 180 and 270 degrees and arrowheads showing the direction of increasing t',
       desc: `An oval curve, an ellipse, drawn from x = 4 cos(t), y = 3 sin(t). It is 8 wide and 6 tall, with its centre at the origin. Four points are marked and labelled with the value of t that gives them: 0${DEG} at (4, 0), the rightmost point; 90${DEG} at (0, 3), the top; 180${DEG} at (-4, 0), the leftmost point; and 270${DEG} at (0, -3), the bottom. Four arrowheads on the ellipse show the direction of increasing t: as t grows, the point moves anticlockwise.`,
+    });
+  },
+
+  // ---- 9a. one thin strip under x = t^2 + 1, y = 3t, between x = 2 and x = 10 ----
+  'parametric-area-strip': () => {
+    const id = 'parametric-area-strip';
+    const p = sketch(id, { xmin: -0.5, xmax: 12, ymin: -1.7, ymax: 10.5, rows: 1, height: 560 });
+    keyRow(p, id, 0, 'curve', 'x = t^2 + 1, y = 3t');
+    shadeUnder(p, areaCurve, 1, 3);
+    const [stripFrom, stripTo] = [Math.sqrt(5.9), Math.sqrt(6.5)]; // the strip runs from x = 6.9 to x = 7.5
+    shadeUnder(p, areaCurve, stripFrom, stripTo, { hatch: true });
+    draw(p, id, [{ name: 'c', ...areaCurve, t0: 0, t1: 3.2 }]);
+    edgeAt(p, id, 2, 3);
+    edgeAt(p, id, 10, 9);
+    tag(p, id, p.X(areaCurve.fx(stripFrom)) - 10, p.Y(0.95) + 8, 'height y', { anchor: 'end', cls: '' });
+    tag(p, id, p.X(7.2), p.Y(0) + 32, 'width dx', { cls: '' });
+    mark(p, id, { name: 'start', x: 2, y: 3, text: 't = 1' });
+    mark(p, id, { name: 'end', x: 10, y: 9, text: 't = 3' });
+    return finish(p, {
+      id,
+      title: 'The region under the curve x = t squared + 1, y = 3t between x = 2 and x = 10, with one thin strip of height y and width dx',
+      desc: `The curve x = t^2 + 1, y = 3t rises from left to right. The region between the curve and the x-axis is shaded from x = 2 to x = 10. Its upper left corner is the marked point (2, 3), where t = 1. Its upper right corner is the marked point (10, 9), where t = 3. One thin upright strip inside the region is hatched. The strip reaches from the x-axis up to the curve. It is labelled height y and width dx.`,
+    });
+  },
+
+  // ---- 9b. the size check: the same region between two rectangles, 8 wide and 3 and 9 tall ----
+  'parametric-area-check': () => {
+    const id = 'parametric-area-check';
+    const p = sketch(id, { xmin: -0.5, xmax: 12, ymin: -1.7, ymax: 10.5, rows: 2, height: 594 });
+    keyRow(p, id, 0, 'curve', 'x = t^2 + 1, y = 3t');
+    keyRow(p, id, 1, 'curve-b', 'the two rectangles');
+    shadeUnder(p, areaCurve, 1, 3);
+    // the large rectangle whole, then the upper edge of the small one, so no two dashed lines lie on each other
+    p.raw(`<polygon class="curve-b" data-rectangle="9" points="${[[2, 0], [2, 9], [10, 9], [10, 0]].map(([x, y]) => `${f2(p.X(x))},${f2(p.Y(y))}`).join(' ')}"/>`);
+    p.line(2, 3, 10, 3, { cls: 'curve-b', clip: false });
+    for (const x of [2, 10]) PENDING[id].taken.push({ x0: p.X(x) - 2, x1: p.X(x) + 2, y0: p.Y(9), y1: p.Y(0) });
+    draw(p, id, [{ name: 'c', ...areaCurve, t0: 0, t1: 3.2 }]);
+    for (const x of [2, 10]) tag(p, id, p.X(x), p.Y(0) + 32, `${x}`, { cls: '' });
+    tag(p, id, p.X(6), p.Y(1.5) + 8, 'small: 24', { cls: '' });
+    tag(p, id, p.X(2) + 12, p.Y(7.9) + 8, 'large: 72', { anchor: 'start', cls: '' });
+    mark(p, id, { name: 'start', x: 2, y: 3, text: '3' });
+    mark(p, id, { name: 'end', x: 10, y: 9, text: '9' });
+    return finish(p, {
+      id,
+      title: 'The region under the curve between x = 2 and x = 10, compared with a small rectangle of height 3 and a large rectangle of height 9',
+      desc: `The region under the curve x = t^2 + 1, y = 3t from x = 2 to x = 10 is shaded. Two dashed rectangles stand on the x-axis, each from x = 2 to x = 10. The small one is 3 tall, the height of the curve at the marked point (2, 3). Its area is 24 and it fits inside the region. The large one is 9 tall, the height of the curve at the marked point (10, 9). Its area is 72 and the region fits inside it.`,
+    });
+  },
+
+  // ---- 9c. a curve traced from right to left: x = 10 - t^2, y = 2t for 0 <= t <= 3 ----
+  'parametric-area-backwards': () => {
+    const id = 'parametric-area-backwards';
+    const p = sketch(id, { xmin: -0.8, xmax: 13, ymin: -1.4, ymax: 7.6, rows: 2, height: 560 });
+    keyRow(p, id, 0, 'curve', 'x = 10 - t^2, y = 2t');
+    keyRow(p, id, 1, '', `for 0 ${LE} t ${LE} 3`);
+    shadeUnder(p, backwards, 0, 3);
+    draw(p, id, [{ name: 'c', ...backwards, t0: 0, t1: 3 }]);
+    direction(p, id, 'c', [1.2, 2.3]);
+    edgeAt(p, id, 1, 6);
+    tag(p, id, p.X(10), p.Y(0) + 32, '10', { cls: '' });
+    mark(p, id, { name: 'start', x: 10, y: 0, text: 't = 0' });
+    mark(p, id, { name: 'end', x: 1, y: 6, text: 't = 3' });
+    return finish(p, {
+      id,
+      title: 'The region under the curve x = 10 minus t squared, y = 2t between x = 1 and x = 10, with arrowheads showing that the curve is traced from right to left',
+      desc: `The curve x = 10 - t^2, y = 2t for 0 ${LE} t ${LE} 3, with the region between it and the x-axis shaded from x = 1 to x = 10. The curve starts on the x-axis at the marked point (10, 0), where t = 0, at the right. It ends at the marked point (1, 6), where t = 3, at the left. Two arrowheads on the curve show the direction of increasing t: as t grows, the point moves from right to left, so x decreases.`,
     });
   },
 

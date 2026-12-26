@@ -352,7 +352,7 @@ test('the scaffolding plan is carried out: the misconceptions are met, and the e
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 4);
+  assert.equal(names.length, 9);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const ladder = FIGURES['rigid-body-equilibrium-ladder']();
   assert.match(ladder, /data-figure="ladder" data-foot-to-wall="2.5" data-height="6" data-wall="smooth"/);
@@ -373,6 +373,33 @@ test('the figures are drawn from the numbers the page states', () => {
   const couple = FIGURES['rigid-body-equilibrium-couple']();
   assert.deepEqual([...couple.matchAll(/data-force="([^"]*)" data-angle="([^"]*)"/g)].map((m) => `${m[1]} ${m[2]}`), ['5 N 90', '5 N 270']);
   for (const svg of [ladder, rough, hinge, couple]) assert.match(svg, /<title id="[^"]+-t">[^<]+<\/title><desc id="[^"]+-d">[^<]+<\/desc>/);
+});
+
+/** The forces drawn on a figure made with figure-parts.mjs: name to direction, in degrees. */
+const forcesOn = (svg) => Object.fromEntries([...svg.matchAll(/data-force="([^"]*)" data-angle="([^"]*)"/g)].map((m) => [m[1], Number(m[2])]));
+const near = (a, b) => assert.ok(Math.abs(a - b) < 0.01, `${a} is not ${b}`);
+
+test('the sloping rods, the climber and the peg are drawn with the forces and arms the page states', () => {
+  const rodAngle = degrees(Math.atan2(0.6, 0.8));
+  const held = forcesOn(FIGURES['rigid-body-equilibrium-held-rod']());
+  assert.deepEqual(Object.keys(held).sort(), ['40 N', 'F', 'R', 'T']);
+  near(held.T, rodAngle + 90); // at a right angle to the rod
+  assert.deepEqual([held.R, held.F, held['40 N']], [90, 0, 270]);
+  near(Number(FIGURES['rigid-body-equilibrium-held-rod']().match(/data-slope="([^"]+)"/)[1]), rodAngle);
+  assert.equal(forcesOn(FIGURES['rigid-body-equilibrium-arm-vertical']())['20 N'], 270);
+  assert.equal(forcesOn(FIGURES['rigid-body-equilibrium-arm-horizontal']())['15 N'], 180);
+  near(3 * Math.cos(Math.atan2(0.6, 0.8)), 2.4);
+  near(3 * Math.sin(Math.atan2(0.6, 0.8)), 1.8);
+
+  const climber = FIGURES['rigid-body-equilibrium-climber']();
+  assert.match(climber, /data-foot-to-wall="6" data-height="8" data-wall="smooth"/);
+  assert.deepEqual(forcesOn(climber), { '160 N': 270, '800 N': 270, R_w: 180, R: 90, F: 0 });
+  assert.ok(Number(climber.match(/data-person-at="([^"]+)"/)[1]) < 5.4, 'the person is drawn where the ladder does not slip, and not at the answer');
+  for (const arm of ['3 m', '0.6 d', '6 m', 'd']) assert.ok(climber.includes(`data-label="${arm}"`), arm);
+
+  const pegged = FIGURES['rigid-body-equilibrium-peg']();
+  assert.deepEqual(forcesOn(pegged), { R_C: 120, '90 N': 270, Y: 90, X: 0 });
+  assert.doesNotMatch(pegged, /58\.5 N|29\.2 N|39\.4 N/, 'no answer on the picture');
 });
 
 test('every ladder says what to do and prints no evaluated number', () => {

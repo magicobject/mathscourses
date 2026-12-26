@@ -107,7 +107,8 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
   const ARROW_COUNTS: Record<string, number> = {
     'table-a': 5, 'table-b': 4, lorry: 5, trailer: 5, 'q-dinghy': 5, 'lift-a': 4, 'lift-b': 3, 'lower-a': 4, 'lower-b': 3, 'q-pot': 4,
     'pulley-hanging': 6, 'pulley-hanging-second': 6, 'q-pulley-hanging': 4, 'pulley-table': 7, 'pulley-table-second': 7, 'q-pulley-table': 7,
-    'q-pulley-equations': 7, sledges: 4, 'system-table': 2, 'flip-pulley': 4, 'q-flip-table': 4,
+    'table-line': 4, 'lorry-line': 5, 'boxes-line': 4, 'van-line': 5, 'sledges-line': 6, 'tractor-line': 4,
+    'q-pulley-equations': 7, sledges: 4, 'system-table': 2, 'sledge-last': 4, 'sledges-behind': 4, 'flip-pulley': 4, 'q-flip-table': 4,
   };
 
   test('each figure is on the page with one arrow for each force and acceleration, a title and a description', async ({ page }) => {

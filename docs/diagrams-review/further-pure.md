@@ -179,27 +179,41 @@ The solid of revolution, its discs and the surface mesh: `src/book/further/solid
 
 ### Batch 3
 
-None yet.
+- FP-13 determinants: the square squashed onto a line, and two points sent to one image (PR [#642](https://github.com/magicobject/mathscourses/pull/642))
+- FP-18 simultaneous-equations-matrices: lines that cross, are parallel, or are the same (PR [#642](https://github.com/magicobject/mathscourses/pull/642))
+- FP-75 coupled-systems: predator and prey as two waves and as a closed loop (PR [#642](https://github.com/magicobject/mathscourses/pull/642))
 
 ### Batch 4
 
-None yet.
+- FP-07 matrix-transformations: the quarter-turned triangle, and i and j on the unit circle (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-09 matrix-transformations: a turn about the z-axis, the three positive turns, and reflection in z = 0 (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-22 scalar-product: acute, right and obtuse angles (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-24 scalar-product: the inside and outside angles of the triangle (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-35 vector-planes: a grid of steps along two directions (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-43 vector-distances: a point, its foot and its reflection (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-97 vector-product-applications: the floor and the height of the box (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
 
 ### Batch 5
 
-None yet.
+- FP-55 polar-coordinates: the acute angle and theta in all four quarters (PR [#640](https://github.com/magicobject/mathscourses/pull/640))
+- FP-59 polar-area: one thin slice between two curves, with r and R measured (PR [#640](https://github.com/magicobject/mathscourses/pull/640))
 
 ### Batch 6
 
-None yet.
+- FP-47 volumes-of-revolution: the region, the solid and one disc (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-48 volumes-of-revolution: the bowl, with a disc lying flat (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-49 volumes-of-revolution: a region between two curves, and a washer (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-89 arc-length-surface-area: one small step along a polar curve (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-114 partial-differentiation: the surface that the slice y = 1 is cut from (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
+- FP-115 partial-differentiation: a saddle, as a contour map and as a surface (PR [#645](https://github.com/magicobject/mathscourses/pull/645))
 
 ### Batch 7
 
-None yet.
+- FP-85 conics-focus-directrix: the set-up with no curve, and e = 1/2, 1 and 2 with one focus and directrix (PR [#646](https://github.com/magicobject/mathscourses/pull/646))
 
 ### Batch 8
 
-None yet.
+- FP-45 maclaurin: sin x with its polynomials of degrees 1, 3 and 5 (PR [#641](https://github.com/magicobject/mathscourses/pull/641))
 
 ### Batch 9
 
@@ -207,4 +221,6 @@ None yet.
 
 ### Batch 10
 
-None yet.
+- FP-106 subgroups-isomorphism: the cosets of a subgroup as equal rows (PR [#643](https://github.com/magicobject/mathscourses/pull/643))
+- FP-112 combinatorics: two and three overlapping sets (PR [#643](https://github.com/magicobject/mathscourses/pull/643))
+- FP-113 recurrence-relations: settling from above, from both sides, moving away, and alternating (PR [#643](https://github.com/magicobject/mathscourses/pull/643))

@@ -15,6 +15,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
+import { FIGURES, PAIRS } from '../src/book/further/figures/simultaneous-equations-matrices.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -1058,7 +1059,7 @@ test('the page names the boards, the calculator advice and the later topics, lin
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');
-  assert.doesNotMatch(SOURCE, /\{know-more|\{fig:/);
+  assert.doesNotMatch(SOURCE, /\{know-more/);
 });
 
 test('the first Key box links the topic the page builds on, and it exists', () => {
@@ -1086,4 +1087,44 @@ test('the page covers what the syllabus lists for this topic and leaves the late
   // how three planes meet, and eigenvalues, are only named as later topics
   assert.doesNotMatch(text, /\b(sheaf|prism|eigenvector)\b/i);
   assert.doesNotMatch(text, /\bnormal vector\b/i);
+});
+
+// ================================================================ the figures of section 5
+test('the three figures draw the three pairs of lines the section names, each line where its equation says', () => {
+  const lesson = SOURCE.slice(SOURCE.indexOf('<h2>5. When the matrix has no inverse</h2>'));
+  assert.ok(SOURCE.includes('Take {m:2x+3y=7} and {m:x-y=1}'), 'the crossing pair is the page\'s first example');
+  assert.match(lesson, /For example \{m:x\+2y=3\} and \{m:x\+2y=5\}/);
+  assert.match(lesson, /For example \{m:x\+2y=3\} and \{m:2x\+4y=6\}/);
+  assert.deepEqual(JSON.parse(JSON.stringify(PAIRS)), { crossing: [[2, 3, 7], [1, -1, 1]], parallel: [[1, 2, 3], [1, 2, 5]], same: [[1, 2, 3], [2, 4, 6]] });
+  assert.deepEqual(Object.keys(FIGURES), ['crossing', 'parallel', 'same'].map((name) => `simultaneous-equations-matrices-${name}`));
+
+  for (const [name, pair] of Object.entries(PAIRS)) {
+    const id = `simultaneous-equations-matrices-${name}`;
+    const svg = FIGURES[id]();
+    assert.ok(SOURCE.includes(`{fig:${id}}`), `${id} is used on the page`);
+    assert.match(svg, /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/);
+    // pixels to graph units, read from the x-axis (y = 0) and y-axis (x = 0) of the picture
+    const unit = Number(/data-unit="([\d.]+)"/.exec(svg)[1]);
+    const [horizontal, vertical] = [...svg.matchAll(/<line class="axis" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((found) => found.slice(1).map(Number));
+    const origin = [vertical[0], horizontal[1]];
+    const drawn = [...svg.matchAll(/<g data-line="([^"]+)"><line class="[^"]+" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)];
+    assert.equal(drawn.length, 2);
+    drawn.forEach((found, index) => {
+      const [a, b, c] = pair[index];
+      assert.equal(found[1], `${a},${b},${c}`);
+      for (const [px, py] of [[found[2], found[3]], [found[4], found[5]]]) {
+        const x = (Number(px) - origin[0]) / unit;
+        const y = (origin[1] - Number(py)) / unit;
+        assert.ok(Math.abs(a * x + b * y - c) < 0.01, `${id}: (${x}, ${y}) is on line ${index + 1}`);
+      }
+    });
+    const [[a, b, c], [d, e, f]] = pair;
+    const determinant = a * e - b * d;
+    assert.equal(determinant === 0, name !== 'crossing');
+    if (name !== 'crossing') assert.equal(f * a === c * d, name === 'same', 'the right-hand sides are in the same ratio only for one line');
+    if (name === 'crossing') {
+      const [x, y] = [(c * e - b * f) / determinant, (a * f - c * d) / determinant];
+      assert.ok(svg.includes(`>(${x}, ${y})</text>`), 'the crossing point is marked');
+    }
+  }
 });

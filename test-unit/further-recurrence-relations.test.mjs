@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, termsOfRule, FIXED_POINT } from '../src/book/further/figures/recurrence-relations.mjs';
+import { FIGURES, termsOfRule, FIXED_POINT, LONG_RUN, longRun, PLOTTED_TERMS } from '../src/book/further/figures/recurrence-relations.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -698,7 +698,7 @@ test('the page names the boards carefully, the calculator advice and the earlier
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.deepEqual(SOURCE.match(/\{fig:[^}]*\}/g), ['{fig:recurrence-relations-gap-jumps}'], 'exactly one figure in this topic');
+  assert.deepEqual(SOURCE.match(/\{fig:[^}]*\}/g), ['gap-jumps', 'above', 'both-sides', 'away', 'alternating'].map((name) => `{fig:recurrence-relations-${name}}`), 'the gap picture, then a plot for each kind of long run');
   assert.doesNotMatch(plain(SOURCE), /\b(top|bottom)\b/i, 'say numerator and denominator, never top and bottom');
   assert.doesNotMatch(SOURCE, /\bX = X\b/);
 });
@@ -793,7 +793,7 @@ test('every worked example in section 1 names its gap sequence and gives the rat
 });
 
 test('the gap figure is drawn from the rule, and is placed once, with a description that gives the gaps', () => {
-  assert.deepEqual(Object.keys(FIGURES), ['recurrence-relations-gap-jumps']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['above', 'alternating', 'away', 'both-sides', 'gap-jumps'].map((name) => `recurrence-relations-${name}`));
   assert.deepEqual(termsOfRule(3), [5, 11, 29]);
   assert.equal(FIXED_POINT, 2);
   const svg = FIGURES['recurrence-relations-gap-jumps']();
@@ -802,6 +802,31 @@ test('the gap figure is drawn from the rule, and is placed once, with a descript
   for (const stated of ['gap 3', 'gap 9', 'gap 27', 'u 1 equal to 5', 'u 2 equal to 11', 'u 3 equal to 29', 'L equal to 2']) assert.ok(description.includes(stated), stated);
   assert.equal(((svg.match(/<circle class="pt"/g) ?? []).length), 6, 'three dots on the line and three at the ends of the bars');
   assert.equal((SOURCE.match(/\{fig:recurrence-relations-gap-jumps\}/g) ?? []).length, 1);
+});
+
+test('each long-run plot shows the terms of the worked example before it, and the line at its limit or fixed point', () => {
+  const examples = [
+    ['above', '{m:u_1=18} and {m:u_(n+1)=frac(1, 3)u_n+4}', 6, [18, 10, 22 / 3, 58 / 9, 166 / 27, 490 / 81]],
+    ['both-sides', '{m:u_1=2} and {m:u_(n+1)=-frac(1, 2)u_n+12}', 8, [2, 11, 13 / 2, 35 / 4, 61 / 8, 131 / 16]],
+    ['away', '{m:u_1=11} and {m:u_(n+1)=2u_n-10}', 10, [11, 12, 14, 18, 26, 42]],
+    ['alternating', '{m:u_1=2} and {m:u_(n+1)=6-u_n}', 3, [2, 4, 2, 4, 2, 4]],
+  ];
+  for (const [name, rule, limit, expected] of examples) {
+    const { terms, fixedPoint } = longRun(LONG_RUN[name]);
+    assert.ok(near(fixedPoint, limit), `${name}: L`);
+    assert.equal(terms.length, PLOTTED_TERMS);
+    terms.forEach((term, index) => assert.ok(near(term, expected[index]), `${name}: term ${index + 1}`));
+    const placed = SOURCE.indexOf(`{fig:recurrence-relations-${name}}`);
+    const example = SOURCE.slice(SOURCE.lastIndexOf('<div class="worked">', placed), placed);
+    assert.ok(example.includes(rule), `${name}: straight after its own worked example`);
+    // The heights drawn, measured from the dots and the dashed line themselves: the gaps are in proportion to the terms.
+    const svg = FIGURES[`recurrence-relations-${name}`]();
+    const dots = [...svg.matchAll(/<circle class="pt" cx="[\d.]+" cy="([\d.]+)"/g)].map((found) => Number(found[1]));
+    const line = Number(/<line class="curve-b" x1="[\d.]+" y1="([\d.]+)"/.exec(svg)[1]);
+    assert.equal(dots.length, PLOTTED_TERMS);
+    const widest = expected.reduce((best, term, index) => (Math.abs(term - limit) > Math.abs(expected[best] - limit) ? index : best), 0); // the largest gap, so that rounding is not magnified
+    dots.forEach((height, index) => assert.ok(Math.abs((line - height) - ((line - dots[widest]) * (expected[index] - limit)) / (expected[widest] - limit)) < 0.05, `${name}: dot ${index + 1}`));
+  }
 });
 
 test('no dashed guide in the gap figure passes through any label', () => {

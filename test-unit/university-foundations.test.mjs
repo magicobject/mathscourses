@@ -3,6 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
+import { FIGURES } from '../src/book/university/figures/foundations.mjs';
+import { MAPPINGS } from '../src/book/university/term-figures/foundations.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const questions = questionsOf(PAGE_SOURCES['foundations.html']);
@@ -65,4 +67,14 @@ test('the last puzzle boxes the diagonal digits, and its worked answer differs f
   assert.deepEqual(numbers.map(({ place }) => place), [0, 1, 2, 3], 'the boxed digits run down the diagonal');
   const built = numbers.map(({ digits, place }) => (digits[place] === '5' ? '4' : '5')).join('');
   assert.ok(page.includes(`0.${built}&hellip;`), `the page shows 0.${built}`);
+});
+
+test('each mapping picture passes and fails the tests that its name says', () => {
+  const kinds = { injective: [true, false], surjective: [false, true], bijective: [true, true] };
+  for (const [kind, expected] of Object.entries(kinds)) {
+    const { outputOf, outputCount } = MAPPINGS[kind];
+    const outputsUsed = new Set(outputOf).size;
+    assert.deepEqual([outputsUsed === outputOf.length, outputsUsed === outputCount], expected, kind);
+    assert.ok(FIGURES[`foundations-${kind}`]().includes('<figcaption>'), kind);
+  }
 });
