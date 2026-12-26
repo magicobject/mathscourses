@@ -296,3 +296,19 @@ test('the always-positive figure keeps a single label, clear of the curve', asyn
   expect(labels.filter((t) => t.includes('above the x-axis'))).toEqual([]);
   expect(labels.filter((t) => t.includes('lowest point'))).toEqual(['lowest point (3, 1)']);
 });
+
+test('the sets picture and the three-cases picture show the numbers the page names', async () => {
+  const { FIGURES, VENN_SETS, CASES_LINE } = await import('../src/book/alevel/figures/proof-methods.mjs');
+  const labelsOf = (id: string) => [...FIGURES[id]().matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+  expect(VENN_SETS).toEqual({ A: [1, 2, 3, 4, 5, 6], B: [2, 4, 6, 8, 10] });
+  // A only, then both, then B only, each number once
+  expect(labelsOf('proof-methods-venn').filter((t) => /^\d+$/.test(t))).toEqual(['1', '3', '5', '2', '4', '6', '8', '10']);
+  expect(CASES_LINE).toEqual({ from: 9, to: 17, bracketed: [4, 5] });
+  const cases: string = FIGURES['proof-methods-three-cases']();
+  // the key has one of each shape; the line has three of each from 9 to 17
+  expect(cases.match(/<circle class="pt"/g)).toHaveLength(4);
+  expect(cases.match(/<rect class="pt"/g)).toHaveLength(4);
+  expect(cases.match(/<polygon class="pt"/g)).toHaveLength(4);
+  for (const id of ['proof-methods-venn', 'proof-methods-three-cases']) expect(SOURCE).toContain(`{fig:${id}}`);
+});
+

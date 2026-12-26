@@ -298,6 +298,77 @@ function buildAmbiguous(id) {
   };
 }
 
+// ---- the other two cases: the side a is too short to reach the line from A, or only touches it ----
+// CASES states what is drawn. `short`: the worked example with no triangle (A = 40, b = 9, a = 5). `touch`: the same A and b,
+// with a exactly the distance from C to the line, so a = b sin(A). Letters only, because a question asks about a case with numbers.
+const CASES = {
+  'trig-triangles-no-triangle': { A: 40, b: 9, a: 5 },
+  'trig-triangles-one-triangle': { A: 40, b: 9, a: 9 * sin(40) },
+};
+
+function buildReach(id) {
+  const { A, b, a } = CASES[id];
+  const short = a < b * sin(A);
+  const unitPx = 41;
+  const at = (x, y) => [70 + unitPx * x, 90 + unitPx * y];
+  const k = { A: at(0, 0), C: at(b * cos(A), b * sin(A)), F: at(b * cos(A), 0) };
+  const end = [600, k.A[1]];
+  const onCircle = (degrees) => [k.C[0] + unitPx * a * sin(degrees), k.C[1] - unitPx * a * cos(degrees)]; // degrees from straight down
+  const p = canvas();
+  p.line(...k.A, ...end, { cls: 'line', clip: false });
+  p.line(...k.A, ...k.C, { cls: 'line', clip: false });
+  drawCircleBetween(p, k.C, onCircle(-50), onCircle(50));
+  drawArc(p, k.A, [1, 0], unit(sub(k.C, k.A)), 40);
+  if (short) p.text(k.A[0] + 88, k.A[1] + 24, `40${DEG}`, { dy: 8 });
+  p.text(k.A[0] - 16, k.A[1] - 6, 'A', { cls: 'alt', anchor: 'end', dy: 8 });
+  p.text(k.C[0], k.C[1] + 30, 'C', { cls: 'alt', dy: 8 });
+  const m = mid(k.A, k.C);
+  p.text(m[0] - 18, m[1] + 24, short ? '9' : 'b', { anchor: 'end', dy: 8 });
+  const reach = short ? onCircle(38) : k.F;
+  if (short) {
+    p.line(...k.C, ...k.F, { cls: 'curve-b', clip: false });
+    drawRightAngle(p, k.F, [-1, 0], [0, 1]);
+    p.text(k.F[0] - 14, k.F[1] + 92, '5.79', { anchor: 'end', dy: 8 });
+    p.line(...k.C, ...reach, { cls: 'curve', clip: false });
+    p.text(mid(k.C, reach)[0] + 18, mid(k.C, reach)[1] + 14, 'a = 5', { anchor: 'start', dy: 8 });
+  } else {
+    p.line(...k.C, ...k.F, { cls: 'curve', clip: false });
+    drawRightAngle(p, k.F, [-1, 0], [0, 1]);
+    p.text(k.F[0], k.F[1] - 30, 'B', { cls: 'alt', dy: 8 });
+    p.text(k.F[0] + 18, mid(k.C, k.F)[1] + 10, 'a = b sin(A)', { anchor: 'start', dy: 8 });
+  }
+  const meta = short
+    ? { title: 'Side a is too short, so there is no triangle', desc: 'Corner A at the left and corner C above and to the right of it. The side AC is 9 and the angle at A, between AC and the bottom line, is 40 degrees. A dashed line from C meets the bottom line at a right angle: it is the shortest distance from C to the line, 5.79. A solid line of length 5 runs from C and stops above the bottom line. A dotted curve, part of the circle of radius 5 round C, passes above the bottom line and never meets it.' }
+    : { title: 'Side a just reaches the line, so there is one right-angled triangle', desc: 'Corner A at the left and corner C above and to the right of it. The side AC is labelled b. The side from C, labelled a = b sin(A), meets the bottom line at the corner B at a right angle. A dotted curve, part of the circle of radius a round C, touches the bottom line at B and nowhere else.' };
+  return { svg: finish(p, { id, ...meta }), corners: { ...k, reach }, ...facts(), unknown: null, kind: 'reach', states: { A, b, a, unitPx } };
+}
+
+// ---- the sine graph from 0 to 180 degrees: two angles with the same sine ----
+const SINE_PAIR = 44.8; // the principal value in the worked example beside it
+
+function buildSinePair(id) {
+  const p = plane({ xmin: 0, xmax: 180, ymin: 0, ymax: 1.2, xstep: 90, ystep: 1, width: 520, height: 360, left: 56, right: 56, top: 52, bottom: 60, xtickFormat: () => '' });
+  const h = sin(SINE_PAIR);
+  p.line(90, 0, 90, 1.2, { cls: 'guide-dot', clip: false });
+  p.line(0, h, 180, h, { cls: 'guide', clip: false });
+  for (const x of [SINE_PAIR, 180 - SINE_PAIR]) p.line(x, 0, x, h, { cls: 'guide', clip: false });
+  p.curve((x) => sin(x));
+  p.point(SINE_PAIR, h);
+  p.point(180 - SINE_PAIR, h);
+  const foot = p.Y(0) + 34;
+  p.note(p.X(SINE_PAIR), foot, 'α', { anchor: 'middle' });
+  p.note(p.X(90), foot, `90${DEG}`, { cls: 'small', anchor: 'middle' });
+  p.note(p.X(180 - SINE_PAIR), foot, `180${DEG} - α`, { anchor: 'middle' });
+  p.note(p.X(90) + 12, p.Y(1.1), 'mirror line', { cls: 'alt' });
+  return {
+    svg: finish(p, { id, title: 'Two angles with the same sine', desc: 'The graph of y = sin(x) from 0 to 180 degrees, a single arch with its highest point at 90 degrees. A dotted vertical mirror line is drawn at 90 degrees. A dashed horizontal line meets the curve at two marked points at the same height. Dashed lines drop from them to the x-axis, where the angles are labelled alpha and 180 degrees minus alpha. The two points are the same distance from the mirror line.' }),
+    corners: { left: [p.X(SINE_PAIR), p.Y(h)], right: [p.X(180 - SINE_PAIR), p.Y(h)], O: [p.X(0), p.Y(0)], top: [p.X(90), p.Y(1)] },
+    ...facts(),
+    unknown: null,
+    kind: 'graph',
+  };
+}
+
 // ---- the flip figure: the same two sides, two angles, the same area ----
 const FLIP = { b: 12, c: 9, area: 40 };
 
@@ -507,6 +578,8 @@ function buildBearing(id) {
 const BUILDERS = {};
 for (const id of Object.keys(SPECS)) BUILDERS[id] = () => buildSingle(id);
 BUILDERS['trig-triangles-ambiguous'] = () => buildAmbiguous('trig-triangles-ambiguous');
+for (const id of Object.keys(CASES)) BUILDERS[id] = () => buildReach(id);
+BUILDERS['trig-triangles-sine-pair'] = () => buildSinePair('trig-triangles-sine-pair');
 BUILDERS['trig-triangles-flip-area'] = () => buildFlipArea('trig-triangles-flip-area');
 BUILDERS['trig-triangles-field'] = () => buildField('trig-triangles-field');
 for (const id of Object.keys(BEARINGS)) BUILDERS[id] = () => buildBearing(id);

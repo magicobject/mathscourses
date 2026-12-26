@@ -176,6 +176,86 @@ function buildAcute(id) {
   return finish(p, meta, { id, title: 'The triangle inside the unit circle at 30 degrees', desc: 'The top right quarter of a circle of radius 1 centred at the origin. The radius from the origin to the point P makes an angle of 30 degrees with the positive x-axis and is labelled 1. A dashed line drops from P straight down to the x-axis, making a right-angled triangle. The upright side is sin(30 degrees) = 0.5. The side along the x-axis is cos(30 degrees) = 0.866. P is the point (0.866, 0.5).' });
 }
 
+/** The four points with the same acute angle to the x-axis: 30, 150, 210 and 330 degrees. */
+function buildFourPoints(id) {
+  // wider than circlePlane(), so each point's angle and signs fit outside the circle
+  const p = plane({ xmin: -1.5, xmax: 1.5, ymin: -1.2, ymax: 1.2, width: WIDTH, height: 440, left: 32, right: 48, top: 54, bottom: 34, ticks: false, grid: false });
+  const meta = newMeta();
+  unitCircleBase(p, meta);
+  for (const angle of [30, 150, 210, 330]) {
+    const [x, y] = [Math.cos(rad(angle)), Math.sin(rad(angle))];
+    const right = x > 0;
+    p.line(0, 0, x, y, { cls: 'line', clip: false });
+    guideV(p, x, 0, y);
+    // the 30 degree angle between the line and the x-axis
+    const [from, to] = [right ? 0 : 180, right ? (y > 0 ? 30 : -30) : angle];
+    let d = '';
+    for (let i = 0; i <= 20; i += 1) { const a = rad(from + ((to - from) * i) / 20); d += `${i ? 'L' : 'M'}${f(p.X(0.3 * Math.cos(a)))} ${f(p.Y(0.3 * Math.sin(a)))} `; }
+    p.raw(`<path class="tangent" data-arc="${angle}" style="stroke-width:3.5" d="${d.trim()}"/>`);
+    p.raw(`<text class="svg-t small" x="${f(p.X((right ? 1 : -1) * 0.5))}" y="${f(p.Y(Math.sign(y) * 0.13) + 8)}" text-anchor="middle">30${DEG}</text>`);
+    mark(p, meta, `p${angle}`, x, y, { on: 'circle', text: `${angle}${DEG}`, dx: right ? 14 : -14, dy: y > 0 ? -8 : 24, anchor: right ? 'start' : 'end' });
+    // the sign of each coordinate, on a second line further from the x-axis
+    const sign = (value) => (value > 0 ? '+' : MINUS);
+    p.raw(`<text class="svg-t small" data-signs="${angle}" x="${f(p.X(x) + (right ? 14 : -14))}" y="${f(p.Y(y) + (y > 0 ? -46 : 62))}" text-anchor="${right ? 'start' : 'end'}">(${sign(x)}, ${sign(y)})</text>`);
+  }
+  meta.facts = ['30', '150', '210', '330'];
+  return finish(p, meta, { id, title: 'Four points that are mirror images in the axes', desc: 'The unit circle with four marked points, at 30, 150, 210 and 330 degrees. Each is joined to the origin, and a dashed line joins each to the x-axis. The four lines from the origin all make an angle of 30 degrees with the x-axis. The four points are the corners of a rectangle, so they are mirror images of each other in the axes. The signs of the coordinates (x, y) are written beside each point: both positive at 30 degrees, negative then positive at 150, both negative at 210, and positive then negative at 330.' });
+}
+
+/**
+ * The unit circle on the left and the sine graph on the right, at the same height scale: two coordinate frames in one picture.
+ * Each marked angle is a point on the circle and a point on the graph at the same height, joined by a dashed line.
+ */
+const CIRCLE_TO_GRAPH = [30, 90, 150, 270];
+function buildCircleToGraph(id) {
+  const width = 520;
+  const height = 330;
+  const radius = 90;
+  const centre = [104, 160];
+  const graph = { x0: 242, perDegree: 0.69 };
+  const Y = (h) => centre[1] - radius * h;
+  const circleX = (angle) => centre[0] + radius * Math.cos(rad(angle));
+  const graphX = (angle) => graph.x0 + graph.perDegree * angle;
+  const p = plane({ xmin: 0, xmax: width, ymin: 0, ymax: height, width, height, left: 0, right: 0, top: 0, bottom: 0, grid: false, axes: false, ticks: false });
+  const meta = newMeta();
+  const seg = (cls, x1, y1, x2, y2) => p.raw(`<line class="${cls}" x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"/>`);
+  const text = (cls, x, y, t, anchor = 'middle') => p.raw(`<text class="svg-t ${cls}" x="${f(x)}" y="${f(y)}" text-anchor="${anchor}">${label(t)}</text>`);
+  // the two pairs of axes
+  seg('axis', centre[0] - radius - 10, Y(0), centre[0] + radius + 10, Y(0));
+  seg('axis', centre[0], Y(1.3), centre[0], Y(-1.3));
+  seg('axis', graph.x0, Y(0), graphX(374), Y(0));
+  seg('axis', graph.x0, Y(1.3), graph.x0, Y(-1.3));
+  p.raw(`<polygon class="arrowhead" points="${f(graphX(374) + 12)},${f(Y(0))} ${f(graphX(374) - 2)},${f(Y(0) - 7)} ${f(graphX(374) - 2)},${f(Y(0) + 7)}"/>`);
+  // the circle and the wave
+  let ring = '';
+  let wave = '';
+  for (let a = 0; a <= 360; a += 1) {
+    ring += `${a ? 'L' : 'M'}${f(circleX(a))} ${f(Y(Math.sin(rad(a))))} `;
+    wave += `${a ? 'L' : 'M'}${f(graphX(a))} ${f(Y(Math.sin(rad(a))))} `;
+  }
+  for (const [angle, reach] of [[30, 150], [90, 90], [270, 270]]) seg('guide', circleX(angle), Y(Math.sin(rad(angle))), graphX(reach), Y(Math.sin(rad(angle))));
+  seg('guide', circleX(150), Y(0.5), circleX(30), Y(0.5));
+  seg('line', centre[0], Y(0), circleX(30), Y(0.5));
+  p.raw(`<path class="curve" d="${ring.trim()}"/><path class="curve" d="${wave.trim()}"/>`);
+  const beside = { 30: [14, -10, 'start'], 90: [-10, -12, 'end'], 150: [4, 32, 'start'], 270: [-10, 30, 'end'] };
+  for (const angle of CIRCLE_TO_GRAPH) {
+    const h = Math.sin(rad(angle));
+    const [dx, dy, anchor] = beside[angle];
+    p.raw(`<circle class="pt" data-circle="${angle}" cx="${f(circleX(angle))}" cy="${f(Y(h))}" r="7"/><circle class="pt" data-graph="${angle}" cx="${f(graphX(angle))}" cy="${f(Y(h))}" r="7"/>`);
+    text('small', circleX(angle) + dx, Y(h) + dy, `${angle}${DEG}`, anchor);
+    seg('tick', graphX(angle), Y(0) - 6, graphX(angle), Y(0) + 6);
+  }
+  // the graph's angles sit in a row under the picture, clear of the wave
+  for (const angle of [...CIRCLE_TO_GRAPH, 360]) text('small', graphX(angle), Y(-1) + 56, `${angle}${DEG}`);
+  seg('tick', graphX(360), Y(0) - 6, graphX(360), Y(0) + 6);
+  text('alt', graphX(374) + 16, Y(0) - 14, 'x', 'end');
+  text('alt', graph.x0, Y(1.3) - 10, 'y');
+  text('alt', graphX(170), Y(0.85), 'y = sin(x)', 'start');
+  meta.frames = { centre, radius, graph };
+  const svg = halo(p.svg({ id, title: 'The unit circle beside the sine graph', desc: 'On the left, the unit circle with points marked at 30, 90, 150 and 270 degrees. On the right, at the same height scale, the graph of y = sin(x) from 0 to 360 degrees with points marked at the same four angles. A dashed horizontal line joins each point on the circle to the point on the graph at the same angle, because the two are at the same height. The points at 30 and 150 degrees share one line. The point at 270 degrees is the lowest point in both pictures.' }));
+  return { svg, meta };
+}
+
 function buildQuadrants(id) {
   const p = circlePlane();
   const meta = newMeta();
@@ -467,6 +547,8 @@ const BUILDERS = {
     title: 'The 45, 45, 90 triangle',
     desc: 'A right-angled triangle with the right angle at the bottom left. The two short sides are both 1. The hypotenuse is root 2. The other two angles are both 45 degrees. It is half of a square of side 1.',
   }),
+  'trig-graphs-four-points': () => buildFourPoints('trig-graphs-four-points'),
+  'trig-graphs-circle-to-graph': () => buildCircleToGraph('trig-graphs-circle-to-graph'),
   'trig-graphs-exact-sin': () => buildExactSin('trig-graphs-exact-sin'),
   'trig-graphs-sine': () => buildSine('trig-graphs-sine'),
   'trig-graphs-cosine': () => buildCosine('trig-graphs-cosine'),

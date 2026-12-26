@@ -399,7 +399,7 @@ const pointsOf = (svg: string) => [...svg.matchAll(/<circle class="pt(?:-open)?"
 
 test('every curve is drawn from its function: the path is read back and compared, and tangent breaks at its asymptotes', async () => {
   const { ids, geo } = await allFigures();
-  expect(ids.length).toBe(21);
+  expect(ids.length).toBe(23);
   const problems: string[] = [];
   let compared = 0;
   for (const figure of ids) {
@@ -607,6 +607,45 @@ test('the unit circle figures put P at the stated angle, and the quadrant figure
     expect(name).toBe(expected);
   }
   expect(q.meta.quadrants!.map((x) => x.text)).toEqual(['All', 'Sin', 'Tan', 'Cos']);
+});
+
+test('the four-points figure: each line from the origin is 30 degrees from the x-axis, and the angles are written beside their points', async () => {
+  const { geo } = await allFigures();
+  const { svg } = geo('trig-graphs-four-points');
+  const pl = planeOf(svg)!;
+  const pts = pointsOf(svg);
+  expect(pts.map((p) => p.id)).toEqual(['p30', 'p150', 'p210', 'p330']);
+  for (const p of pts) {
+    const angle = Number(p.id.slice(1));
+    expect(p.at[0]).toBeCloseTo(cos(angle), 9);
+    expect(p.at[1]).toBeCloseTo(sin(angle), 9);
+    expect(Math.abs(Math.atan(p.at[1] / p.at[0]) / RAD)).toBeCloseTo(30, 6);
+    expect(textsOf(svg).find((t) => t.attrs.includes(`data-for="${p.id}"`))!.text).toBe(`${angle}\u00b0`);
+    const sign = (value: number) => (value > 0 ? '+' : '-');
+    expect(textsOf(svg).find((t) => t.attrs.includes(`data-signs="${angle}"`))!.text.replaceAll('\u2212', '-')).toBe(`(${sign(cos(angle))}, ${sign(sin(angle))})`);
+  }
+  // one pixel scale on both axes, so the circle is round
+  expect((pl.right - pl.left) / (pl.xmax - pl.xmin) / ((pl.bottom - pl.top) / (pl.ymax - pl.ymin))).toBeCloseTo(1, 1);
+});
+
+test('the circle beside the graph: each pair of points is at the same height, and at its own angle in both frames', async () => {
+  const { geo } = await allFigures();
+  const { svg } = geo('trig-graphs-circle-to-graph');
+  const read = (name: string) => Object.fromEntries([...svg.matchAll(new RegExp(`data-${name}="(\\d+)" cx="([\\d.-]+)" cy="([\\d.-]+)"`, 'g'))].map((m) => [m[1], [Number(m[2]), Number(m[3])]]));
+  const onCircle = read('circle');
+  const onGraph = read('graph');
+  expect(Object.keys(onCircle)).toEqual(['30', '90', '150', '270']);
+  expect(Object.keys(onGraph)).toEqual(Object.keys(onCircle));
+  const centreX = onCircle['90'][0];
+  const centreY = (onCircle['90'][1] + onCircle['270'][1]) / 2;
+  const radius = centreY - onCircle['90'][1];
+  const perDegree = (onGraph['270'][0] - onGraph['30'][0]) / 240;
+  for (const a of [30, 90, 150, 270]) {
+    expect(onCircle[a][1], `${a}: same height`).toBeCloseTo(onGraph[a][1], 6);
+    expect((onCircle[a][0] - centreX) / radius, `${a}: across`).toBeCloseTo(cos(a), 2);
+    expect((centreY - onCircle[a][1]) / radius, `${a}: up`).toBeCloseTo(sin(a), 2);
+    expect(onGraph[a][0] - onGraph['30'][0], `${a}: along the graph`).toBeCloseTo((a - 30) * perDegree, 1);
+  }
 });
 
 test('the two triangles are drawn to scale, with the stated sides and angles, and labels beside their own edge', async () => {
