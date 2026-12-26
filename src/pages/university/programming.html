@@ -191,7 +191,9 @@
     <p>Try 7. Try 27, if you have a while. Does it stop for <em>every</em> starting number? Every one that anybody has tried does, up to far beyond a billion billion. Nobody has been able to prove that they all do. So nobody knows whether those few lines deserve the name algorithm.</p>
     <p>It would be useful, then, to have a checker: a program that reads any program, with its input, and tells you whether it will ever stop. Turing proved that no such checker can exist. Not that it would be slow, or that we have not found it yet. It <em>cannot</em> exist.</p>
     <p>You can find his idea yourself. Suppose somebody hands you a perfect checker. Use it to build a contrary program. You give the contrary program any program, and it asks the checker: would that one stop, if it were given a copy of itself to read? Then it does the opposite. If the checker says &ldquo;it stops&rdquo;, the contrary program goes round for ever. If the checker says &ldquo;it never stops&rdquo;, the contrary program stops.</p>
+    {fig:programming-contrary}
     <p>Now give the contrary program a copy of itself. What happens?</p>
+    {fig:programming-contrary-itself}
     <details class="check-line"><summary>A first clue</summary><p>It must either stop or run for ever. Take the cases one at a time. Suppose that it stops. What must the checker have said?</p></details>
     <details class="check-line"><summary>A second clue</summary><p>It stops only when the checker says &ldquo;it never stops&rdquo;. But you supposed that it stops, so the checker was wrong. Now try the other case.</p></details>
     <details class="check-line"><summary>What it proves</summary><p>If the contrary program runs for ever, the checker must have said &ldquo;it stops&rdquo;, and that is wrong too. Either way, the perfect checker has made a mistake. So there never was a perfect checker, and nobody will ever write one.</p>
