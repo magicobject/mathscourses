@@ -625,6 +625,8 @@ const cubeInv = (x: number) => { let lo = -4; let hi = 4; for (let i = 0; i < 80
 const FIG: Record<string, Fig> = {
   'differentiation-rules-chain-gradient': { curves: [{ cls: 'curve', fn: (x) => ex(x * x) }], points: [['a', 0, 1], ['b', 1, E]], segs: [[0, 1, 0], [1, E, 2 * E]], desc: ['(0, 1)', '(1, e)', 'gradient 0', 'gradient 2e'] },
   'differentiation-rules-chain-ln': { curves: [{ cls: 'curve', fn: (x) => ln(x * x + 1) }], points: [['a', 1, ln(2)]], segs: [[1, ln(2), 1]], desc: ['(1, ln 2)', 'gradient 1'] },
+  'differentiation-rules-product-area': { curves: [], points: [], segs: [], desc: ['u wide and v tall', 'area uv'] },
+  'differentiation-rules-product-area-grown': { curves: [], points: [], segs: [], desc: ['v Δu', 'u Δv', 'Δu Δv', 'tiny'] },
   'differentiation-rules-product-gradient': { curves: [{ cls: 'curve', fn: (x) => x * ex(x) }], points: [['low', -1, -1 / E]], segs: [[-1, -1 / E, 0]], desc: ['(-1, -1/e)', 'gradient 0'] },
   'differentiation-rules-quotient-gradient': { curves: [{ cls: 'curve', fn: (x) => ln(x) / x, from: 0.05 }], points: [['top', E, 1 / E]], segs: [[E, 1 / E, 0]], desc: ['(e, 1/e)', 'gradient 0', '(1, 0)'] },
   'differentiation-rules-sec-gradient': { curves: [{ cls: 'curve', fn: sec, from: -1.55, to: 1.55 }], points: [['q', PI / 4, Math.SQRT2]], segs: [[PI / 4, Math.SQRT2, Math.SQRT2]], desc: ['(pi/4, root 2)', 'gradient root 2', '-pi/2', 'pi/2'] },

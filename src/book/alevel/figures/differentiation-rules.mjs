@@ -197,6 +197,45 @@ const finish = (p, meta) => {
 };
 
 
+/**
+ * The product rule rectangle: u wide and v tall (area uv), and, when `grown`, u + Δu by v + Δv. No axes: the picture is in
+ * pixels, so both stages share one size and the first rectangle stays where it was.
+ */
+function productRectangle(id, grown, meta) {
+  const width = W;
+  const lift = grown ? 0 : 110; // the first stage has no top strip, so it loses that empty band
+  const height = 420 - lift;
+  GEOM[id] = { width, height, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: width, ymin: 0, ymax: height };
+  CURVES[id] = [];
+  ITEMS[id] = [];
+  const p = plane({ axes: false, grid: false, ticks: false, tickLabels: false, width, height, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: width, ymin: 0, ymax: height });
+  const x0 = 84;
+  const x1 = 414; // x1 - x0 is u
+  const x2 = 554; // x2 - x1 is Δu
+  const yBase = 360 - lift;
+  const yTop = 140 - lift; // yBase - yTop is v
+  const yNew = 30; // yTop - yNew is Δv
+  const box = (cls, left, top, right, bottom, extra = '') => p.raw(`<polygon class="${cls}"${extra} points="${left},${top} ${right},${top} ${right},${bottom} ${left},${bottom}"/>`);
+  const word = (x, y, text, halo = true) => p.raw(`<text${halo ? ` style="${HALO}"` : ''} class="svg-t" x="${x}" y="${y}" text-anchor="middle">${label(text)}</text>`);
+  box('shade strip', x0, yTop, x1, yBase);
+  word((x0 + x1) / 2, (yTop + yBase) / 2 + 8, 'area uv', false);
+  word((x0 + x1) / 2, yBase + 40, 'u');
+  word(x0 - 40, (yTop + yBase) / 2 + 8, 'v');
+  if (grown) {
+    const hatched = ' fill="url(#hatch)"';
+    box('shade-hatch strip', x1, yTop, x2, yBase, hatched);
+    box('shade-hatch strip', x0, yNew, x1, yTop, hatched);
+    box('strip', x1, yNew, x2, yTop, ' fill="var(--paper,#fff)"');
+    word((x1 + x2) / 2, (yTop + yBase) / 2 + 8, 'v Δu');
+    word((x0 + x1) / 2, (yNew + yTop) / 2 + 8, 'u Δv');
+    word((x1 + x2) / 2, (yNew + yTop) / 2 - 8, 'Δu Δv');
+    word((x1 + x2) / 2, (yNew + yTop) / 2 + 30, '(tiny)');
+    word((x1 + x2) / 2, yBase + 40, 'Δu');
+    word(x0 - 40, (yNew + yTop) / 2 + 8, 'Δv');
+  }
+  return p.svg({ id, ...meta });
+}
+
 const P = 'differentiation-rules-';
 const E = Math.E;
 const ln = Math.log;
@@ -214,6 +253,15 @@ const cubeInverse = (x) => {
 };
 
 export const FIGURES = {
+  // ---- why the product rule has two terms: the product uv as the area of a rectangle, then the rectangle grown ----
+  [`${P}product-area`]: () => productRectangle(`${P}product-area`, false, {
+    title: 'The product uv drawn as the area of a rectangle',
+    desc: 'A rectangle u wide and v tall. It is shaded and labelled area uv.',
+  }),
+  [`${P}product-area-grown`]: () => productRectangle(`${P}product-area-grown`, true, {
+    title: 'The rectangle grown to u plus delta u wide and v plus delta v tall',
+    desc: 'The same shaded rectangle of area uv, now grown by delta u in width and delta v in height. Three new pieces appear. A hatched strip on the right is labelled v Δu. A hatched strip on the top is labelled u Δv. A small unshaded corner is labelled Δu Δv, tiny.',
+  }),
   // ---- 1. the chain rule: y = e^(x^2) ----
   [`${P}chain-gradient`]: () => {
     const id = `${P}chain-gradient`;
