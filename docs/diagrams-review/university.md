@@ -69,28 +69,34 @@ Each subject's pictures live in its own figures file, so one batch per page or s
 
 ## Built
 
-High findings only so far, one pull request for each batch.
+Every High and Medium finding is built, one pull request for each batch and priority. The 4 Low ones (UNI-06, UNI-11, UNI-21, UNI-28) are not.
 
 ### U1. Limits and sums
 
 - UNI-01 and UNI-07: #626
+- UNI-02, UNI-08, UNI-09, UNI-10: #712. For UNI-09 the bundles are stacks of their own terms beside equal parts, not a row of separate bars.
 
 ### U2. Foundations
 
 - UNI-03: #668
+- UNI-04, UNI-05: #714
 
 ### U3. Linear algebra
 
 - UNI-12, UNI-13, UNI-15: #669
+- UNI-14, UNI-16: #715
 
 ### U4. Groups
 
 - UNI-17: #670
+- UNI-18, UNI-19, UNI-20: #718. For UNI-18 the clock and the coaster are matched in four rows.
 
 ### U5. Calculus
 
 - UNI-24: #671
+- UNI-22, UNI-23, UNI-25, UNI-26: #721
 
 ### U6. Mechanics, chance and computing
 
 - UNI-29, UNI-33: #672
+- UNI-27, UNI-30, UNI-31, UNI-32: #725
