@@ -806,7 +806,7 @@
       <ol class="ladder"><li>What does a positive k say about the gradient?</li><li>What does the rate of growth depend on, in this model?</li></ol>
       <div class="solution"><p>The gradient is {m:0.1 P}, so the rate of growth is proportional to P. The population keeps growing, and nothing limits it.</p></div>
     </div>
-    <div class="q" data-answers="28.1" data-mode="value">
+    <div class="q" data-answers="28.1" data-mode="value" data-context="nature">
       <p class="qtext">A population is modelled by {m:P=300 e^(0.1t)}, with t in years. The habitat holds at most 5000. After how many years does the model first predict more than 5000? Give t to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>Set {m:300 e^(0.1t)=5000}, then divide by 300.</li><li>Take ln of both sides, then divide by 0.1.</li></ol>
       <ul class="wrong">
@@ -815,7 +815,7 @@
       </ul>
       <div class="solution"><p>{m:e^(0.1t)=frac(5000, 300)=16.667}, so {m:0.1t=ln 16.667=2.8134}. So {m:t=28.134}. To 3 significant figures, {m:t=28.1}.</p></div>
     </div>
-    <div class="q" data-answers="38.9" data-mode="value">
+    <div class="q" data-answers="38.9" data-mode="value" data-context="physics">
       <p class="qtext">The temperature of an object is modelled by {m:T=15+65 e^(-0.2t)}. Find T when {m:t=5}, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>Put {m:t=5}. The power is {m:-0.2*5}.</li><li>Work out the exponential term. Then add 15.</li></ol>
       <ul class="wrong">
@@ -824,7 +824,7 @@
       </ul>
       <div class="solution"><p>{m:T=15+65 e^(-1)=15+65*0.36788=15+23.912=38.912}. To 3 significant figures, {m:T=38.9}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="physics">
       <p class="qtext">A cup of tea is in a room at 20 degrees Celsius. It is modelled by {m:T=90 e^(-0.05t)}. What is wrong with the prediction for large t?</p>
       <ul class="options">
         <li data-correct>It predicts that T gets close to 0, which is below the room temperature</li>
@@ -1077,7 +1077,7 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="0.104" data-mode="value" data-marks="5">
+    <div class="q" data-answers="0.104" data-mode="value" data-marks="5" data-context="physics">
       <p class="qtext">[5 marks] The temperature of a drink is modelled by {m:T=18+62 e^(-k t)}, where T is in degrees Celsius and t is in minutes. When {m:t=10}, {m:T=40}. Find k to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>Put {m:t=10} and {m:T=40}. Subtract 18 from both sides.</li><li>Divide by 62, take ln of both sides, then divide by {m:-10}.</li></ol>
       <ul class="wrong">
@@ -1147,7 +1147,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: more practice on earlier sections</h2>
     <p class="intro">This question goes with section 2, the model with e and its constants (the half-life of a substance).</p>
-    <div class="q" data-answers="13.9" data-mode="value">
+    <div class="q" data-answers="13.9" data-mode="value" data-context="physics">
       <p class="qtext">A substance has mass M grams after t years, where {m:M=M_0 e^(-0.05t)} and {m:M_0} is the mass at {m:t=0}. Find the half-life of the substance, in years, to 3 significant figures. Type only the number.</p>
       <ol class="ladder"><li>The half-life is the time for M to fall to half of {m:M_0}. Write {m:M_0 e^(-0.05t)=frac(M_0, 2)}.</li><li>Divide both sides by {m:M_0}. Then take ln of both sides.</li></ol>
       <ul class="wrong">
@@ -1162,13 +1162,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Push it!</h2>
-    <div class="q" data-answers="21" data-mode="value">
+    <div class="q" data-answers="21" data-mode="value" data-context="physics">
       <p class="qtext">A drink cools in a room, but nobody measures the temperature of the room. The drink is at 85 degrees Celsius at the start, 69 degrees after 10 minutes and 57 degrees after 20 minutes. The model is {m:T=c+Ab^t}. Find c, the temperature of the room. Type only the number.</p>
       <ol class="ladder"><li>The part that decays exponentially is not T. It is the difference {m:T-c}.</li><li>In each 10 minutes {m:T-c} is multiplied by the same number. Write that as an equation with two equal fractions.</li></ol>
       <ul class="wrong"><li data-if="0">That is what happens if T itself decays exponentially. But {m:frac(69, 85)} and {m:frac(57, 69)} are not equal, so it does not.</li><li data-if="45">You took the falls as 16, 12, 8, 4 and then 0, going down by the same amount each time. In an exponential model the falls are multiplied by the same number each time.</li></ul>
       <div class="solution"><p>{m:T-c=Ab^t}, so {m:T-c} is multiplied by the same factor, {m:b^10}, in each 10 minutes.</p><p>So {m:frac(69-c, 85-c)=frac(57-c, 69-c)}. Multiply out: {m:(69-c)^2=(85-c)(57-c)}, which is {m:4761-138c+c^2=4845-142c+c^2}.</p><p>The {m:c^2} terms cancel. So {m:4c=84} and {m:c=21}. The room is at 21 degrees Celsius.</p><p>Check: the differences from 21 are 64, 48 and 36, and each is {m:frac(3, 4)} of the one before.</p><p>There is a shorter way. The drops of 16 and 12 have the same ratio, {m:frac(3, 4)}. The drop in the first 10 minutes is a quarter of the first difference, so that difference is 64, and {m:85-64=21}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
+    <div class="q" data-answers="2" data-mode="value" data-context="medicine">
       <p class="qtext">A medicine leaves the body in two ways at once. On its own, the first way would halve the amount every 3 hours. On its own, the second way would halve it every 6 hours. With both ways working, the amount after t hours is {m:M=M_0 e^(-(p+q)t)}, where p and q are the decay constants of the two ways. How many hours does the amount take to halve? Type only the number.</p>
       <ol class="ladder"><li>Before you find p or q, think about a length of time in which both ways halve the amount a whole number of times.</li><li>Follow the amount for 6 hours. How many times is it halved by the first way, and how many times by the second?</li></ol>
       <ul class="wrong"><li data-if="9">You added the two half-lives. Two ways out must be faster than one, so the answer is less than 3 hours.</li><li data-if="4.5">You took the mean of the two half-lives. Two ways out must be faster than one, so the answer is less than 3 hours.</li></ul>
