@@ -878,7 +878,7 @@ test('the figures are drawn from the vectors and points they stand for', () => {
 
 test('every figure has a title and a description, an id from the topic, and the question figure does not give the answer', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 4);
+  assert.equal(ids.length, 6);
   for (const id of ids) {
     assert.ok(id.startsWith('vector-product-'), id);
     const svg = FIGURES[id]();
@@ -1060,4 +1060,39 @@ test('the page covers what the syllabus lists for this topic and leaves the late
   assert.doesNotMatch(text, /\btriple product\b[^.]*\b(find|work out)\b|\bvolume of a (tetrahedron|parallelepiped)\b[^.]*\bfind\b/);
   assert.doesNotMatch(text, /\bperpendicular distance\b|\bshortest distance (of|from) /);
   assert.doesNotMatch(SOURCE, /\u00d7/);
+});
+
+test('the flat parallelogram has the true lengths and angle of a and b, and its height is |b| sin theta', () => {
+  const { a, b } = SHAPES.parallelogram;
+  const svg = FIGURES['vector-product-base-height']();
+  const tipOf = (name) => new RegExp(`data-side="${name}" data-to="([^"]*)"`).exec(svg)[1].split(',').map(Number);
+  const [flatA, flatB] = [tipOf('a'), tipOf('b')];
+  const close = (value, expected) => Math.abs(value - expected) < 1e-5;
+  assert.ok(close(Math.hypot(...flatA), lengthOf(a)) && close(Math.hypot(...flatB), lengthOf(b)), 'the lengths');
+  assert.ok(close(flatA[0] * flatB[0] + flatA[1] * flatB[1], dotProduct(a, b)), 'the angle between them');
+  const [height, foot] = /data-height="([^"]*)" data-foot="([^"]*)"/.exec(svg).slice(1).map(Number);
+  assert.ok(close(height * lengthOf(a), lengthOf(crossProduct(a, b))), 'base times height is the length of the vector product');
+  assert.ok(close(foot, flatB[0]) && foot < flatA[0], 'the height drops from the tip of b on to the base');
+  assert.ok(svg.includes('>height: |b| sin \u03b8<') && svg.includes('>base: |a|<'));
+  const words = [...svg.matchAll(/<(?:title|desc|text)[^>]*>([^<]*)</g)].map((found) => found[1]).join(' ');
+  assert.doesNotMatch(words, /\d/, 'no number, because the area is the worked example below');
+});
+
+test('the two crossing planes are drawn from their equations, with the vector product of the normals along the line where they meet', () => {
+  assert.ok(SOURCE.includes('where the planes {m:x+2y-z=3} and {m:2x-y+z=1} meet'));
+  const svg = FIGURES['vector-product-two-planes']();
+  const point = [1, 1, 0];
+  const planes = { first: { normal: [1, 2, -1], k: 3 }, second: { normal: [2, -1, 1], k: 1 } };
+  const arrows = Object.fromEntries(arrowsOf(svg).map((arrow) => [arrow.name, arrow]));
+  assert.deepEqual([arrows.n1.vec, arrows.n2.vec], [planes.first.normal, planes.second.normal]);
+  for (const arrow of Object.values(arrows)) assert.deepEqual(arrow.from, point);
+  assert.deepEqual(crossProduct(planes.first.normal, planes.second.normal), [1, -3, -5]);
+  assert.ok(isNormalTo(arrows.direction.vec, planes.first.normal, planes.second.normal) && dotProduct(arrows.direction.vec, [1, -3, -5]) > 0, 'along n1 x n2, the same way round');
+  const closeTo = (value, expected) => Math.abs(value - expected) < 1e-5;
+  const faces = [...svg.matchAll(/data-face="(first|second)-[ab]" data-corners="([^"]*)"/g)].map((found) => ({ name: found[1], corners: found[2].split(' ').map((corner) => corner.split(',').map(Number)) }));
+  assert.equal(faces.length, 4, 'two halves of each plane');
+  for (const { name, corners } of faces) for (const corner of corners) assert.ok(closeTo(dotProduct(planes[name].normal, corner), planes[name].k), `${name}: a corner is on the plane`);
+  const meeting = edgesOf(svg).find((edge) => edge.name === 'meeting');
+  for (const end of [meeting.from, meeting.to]) for (const { normal, k } of Object.values(planes)) assert.ok(closeTo(dotProduct(normal, end), k), 'the line where they meet is on both planes');
+  assert.ok(SOURCE.indexOf('{fig:vector-product-two-planes}') > SOURCE.indexOf('The line is {m:r=col(1, 1, 0)+lambda col(1, -3, -5)}'), 'the picture comes after the answer it shows');
 });

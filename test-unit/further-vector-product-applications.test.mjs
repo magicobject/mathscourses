@@ -761,7 +761,7 @@ test('the figures are drawn from the vectors and points they stand for', () => {
 
 test('every figure has a title and a description, an id from the topic, and the question figures do not give the answer', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 4);
+  assert.equal(ids.length, 6);
   for (const id of ids) {
     assert.ok(id.startsWith('vector-product-applications-'), id);
     const svg = FIGURES[id]();
@@ -897,4 +897,40 @@ test('the height figure draws b x c at right angles to the shaded floor, and the
   assert.deepEqual(drop[0], a);
   assert.equal(drop[1].reduce((total, entry, axis) => total + entry * arrows.product[axis], 0), 0, 'the drop is square to b x c');
   assert.deepEqual(plus(drop[0], drop[1]), [2, 0, 0], 'and ends where the height ends');
+});
+
+test('the tetrahedron is drawn on the same three edges as the box, with half of the box floor shaded', () => {
+  const { a, b, c } = SHAPES.box;
+  const origin = [0, 0, 0];
+  const svg = FIGURES['vector-product-applications-inside']();
+  assert.deepEqual(Object.fromEntries(arrowsOf(svg).map((arrow) => [arrow.name, arrow.vec])), { a, b, c });
+  const edges = Object.fromEntries(edgesOf(svg).map((edge) => [edge.name, [edge.from, edge.to]]));
+  assert.deepEqual(edges, { bc: [b, c], ab: [a, b], ac: [a, c] });
+  const floor = /data-face="floor" data-corners="([^"]*)"/.exec(svg)[1].split(' ').map((corner) => corner.split(',').map(Number));
+  assert.deepEqual(floor, [origin, b, c]);
+  // the faint lines are the nine edges of the box that are not a, b or c
+  const faint = [...svg.matchAll(/data-faint="box" data-from="([^"]*)" data-to="([^"]*)"/g)].map((found) => found.slice(1).map((point) => point.split(',').map(Number)));
+  assert.equal(faint.length, 9);
+  for (const [from, to] of faint) assert.ok([a, b, c].some((vector) => sameVector(minus(to, from), vector)));
+  assert.equal(new Set(faint.flat().map((point) => point.join(','))).size, 7, 'every corner of the box but the first');
+  assert.ok(near(tetraVolume(origin, a, b, c) * 6, Math.abs(tripleProduct(a, b, c))));
+});
+
+test('the direction picture: each arc runs from its positive axis to the arrow, and only beta is obtuse', () => {
+  assert.ok(SOURCE.includes('A line has direction ratios {m:2:-6:3}.'));
+  const svg = FIGURES['vector-product-applications-angles']();
+  const [arrow] = arrowsOf(svg);
+  const cosines = [2 / 7, -6 / 7, 3 / 7]; // the direction cosines the worked example finds
+  const length = Math.hypot(...arrow.vec);
+  arrow.vec.forEach((entry, axis) => assert.ok(Math.abs(entry / length - cosines[axis]) < 1e-9));
+  ['alpha', 'beta', 'gamma'].forEach((name, axis) => {
+    const [start, end] = new RegExp(`data-turn="${name}" data-start="([^"]*)" data-end="([^"]*)"`).exec(svg).slice(1).map((point) => point.split(',').map(Number));
+    const radius = Math.hypot(...start);
+    start.forEach((entry, index) => assert.ok(Math.abs(entry - (index === axis ? radius : 0)) < 1e-5, `${name} starts on its positive axis`));
+    end.forEach((entry, index) => assert.ok(Math.abs(entry / radius - cosines[index]) < 1e-5, `${name} ends on the arrow`));
+  });
+  const radii = [...svg.matchAll(/data-turn="[a-z]+" data-start="([^"]*)"/g)].map((found) => Math.hypot(...found[1].split(',').map(Number))).sort((one, other) => one - other);
+  assert.ok(radii[1] - radii[0] > 0.3 && radii[2] - radii[1] > 0.3, 'no two arcs meet the arrow at the same place');
+  for (const letter of ['\u03b1', '\u03b2', '\u03b3']) assert.ok(svg.includes(`>${letter}<`));
+  assert.doesNotMatch([...svg.matchAll(/<(?:title|desc|text)[^>]*>([^<]*)</g)].map((found) => found[1]).join(' '), /73\.4|149|64\.6/, 'the sizes are the worked example below');
 });
