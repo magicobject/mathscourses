@@ -130,7 +130,8 @@ None yet.
 
 ### Batch 5. Tests, errors and power
 
-None yet.
+- FS-48: the distance between the means, split at the critical value (#699)
+- FS-55: a rising and a falling power function (#699)
 
 ### Batch 6. Part 3 counting and distributions
 
