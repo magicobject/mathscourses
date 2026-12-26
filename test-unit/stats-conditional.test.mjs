@@ -505,7 +505,8 @@ test('every figure shows the numbers the page uses, gives them in its descriptio
     'conditional-scanner': [[0.02, 0.98], [0.85, 0.15], [0.03, 0.97]],
     'conditional-q-routes': [[0.6, 0.4], [0.15, 0.85], [0.25, 0.75]],
   };
-  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees)].sort());
+  const counts = ['conditional-scanner-counts', 'conditional-scanner-alarms']; // bags, not probabilities: their own test is below
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees), ...counts].sort());
   for (const [id, regions] of Object.entries(venns)) {
     const svg = FIGURES[id]();
     assert.deepEqual(regionsOf(svg), regions, id);
@@ -525,6 +526,16 @@ test('every figure shows the numbers the page uses, gives them in its descriptio
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `${id} is used once`);
   // the lesson figures carry the numbers their worked examples use
   assert.ok(findWorked('Find {m:P(A given B)}, {m:P(B given A)} and {m:P(A given B\')}').includes('{m:P(B)=0.12+0.36=0.48}'));
+});
+
+test('the scanner counts are the tree\'s probabilities of 10 000 bags, and the alarms are drawn to scale', () => {
+  const [banned, allowed] = [200, 9800];
+  const [trueAlarms, falseAlarms] = [(banned * 85) / 100, (allowed * 3) / 100];
+  const shown = [...FIGURES['conditional-scanner-counts']().matchAll(/<text class="svg-t small"[^>]*>(\d+)<\/text>/g)].map((found) => Number(found[1]));
+  assert.deepEqual(shown.sort((a, b) => a - b), [banned, allowed, trueAlarms, banned - trueAlarms, falseAlarms, allowed - falseAlarms].sort((a, b) => a - b));
+  const parts = [...FIGURES['conditional-scanner-alarms']().matchAll(/data-count="(\d+)" x="[^"]*" y="[^"]*" width="([\d.]+)"/g)].map((found) => found.slice(1).map(Number));
+  assert.deepEqual(parts.map(([count]) => count), [trueAlarms, falseAlarms]);
+  assert.ok(Math.abs(parts[0][1] / (parts[0][1] + parts[1][1]) - trueAlarms / (trueAlarms + falseAlarms)) < 1e-4);
 });
 
 test('a question figure\'s title and description give the data, never the answer', () => {

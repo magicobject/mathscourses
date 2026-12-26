@@ -672,3 +672,20 @@ test('the multiple-choice questions each have three options, exactly one right, 
   assert.ok(choices.length >= 30, `${choices.length} multiple-choice questions`);
   assert.ok(QUESTIONS.length >= 50, `${QUESTIONS.length} questions`);
 });
+
+test('the pictures of r under rho = 0 hatch tails of the size they are labelled with, at the table\'s critical values', () => {
+  // The density is proportional to (1 - r^2)^((n - 4) / 2); its tail is added up here with the midpoint rule.
+  const tail = (size, n) => {
+    const area = (from) => { const h = (1 - from) / 20000; let total = 0; for (let i = 0; i < 20000; i += 1) total += (1 - (from + (i + 0.5) * h) ** 2) ** ((n - 4) / 2); return total * h; };
+    return area(size) / area(-1);
+  };
+  for (const [id, n, edges, percent, r] of [['hypothesis-correlation-one-tail', 10, [-0.5494], 5, -0.578], ['hypothesis-correlation-two-tails', 16, [-0.4973, 0.4973], 2.5, 0.47]]) {
+    const svg = FIGURES[id]();
+    assert.match(svg, new RegExp(`data-pairs="${n}"`));
+    assert.deepEqual([...svg.matchAll(/data-tail-from="([^"]+)" data-percent="([^"]+)"/g)].map((found) => found.slice(1).map(Number)), edges.map((edge) => [edge, percent]));
+    for (const edge of edges) assert.ok(Math.abs(100 * tail(Math.abs(edge), n) - percent) < 0.01, `${id}: ${edge}`);
+    assert.match(svg, new RegExp(`data-r="${r}"`));
+    const row = new RegExp(`<tr><td>${n}</td>(?:<td>[^<]*</td>)*<td>${Math.abs(edges[0])}</td>`);
+    assert.match(readFileSync(new URL('../src/pages/courses/a-level-statistics/hypothesis-correlation.html', import.meta.url), 'utf8'), row, 'the table has it');
+  }
+});

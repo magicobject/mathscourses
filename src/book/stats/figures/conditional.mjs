@@ -3,6 +3,7 @@
 // Every description gives each region's or branch's number, so a reader who cannot see the picture has the same data.
 // A question figure's title and description give the data only, never the answer.
 import { tree, venn } from '../figure-lib.mjs';
+import { HATCH, levelSpan, picture, words } from '../figure-extras.mjs';
 
 /** The four regions of a two-set Venn diagram, in the order the descriptions read them. */
 const vennDesc = (regions) => 'A rectangle holds two overlapping circles, A on the left and B on the right. '
@@ -21,7 +22,44 @@ function treeDesc(first, second) {
 
 const twoStageTree = ({ first, second, id, title }) => tree({ first, second, id, title, desc: treeDesc(first, second) });
 
+// Lesson 5's bag scanner as counts: 2% of 10 000 bags are banned; the alarm sounds for 85% of those and 3% of the rest.
+export const SCANNER_BAGS = (() => {
+  const [banned, allowed] = [0.02, 0.98].map((share) => Math.round(10000 * share));
+  return { banned, allowed, trueAlarms: Math.round(banned * 0.85), falseAlarms: Math.round(allowed * 0.03) };
+})();
+
 export const FIGURES = {
+  // ---- lesson 5, the bag scanner as counts out of 10 000 bags, then its alarms drawn to scale ----
+  'conditional-scanner-counts': () => {
+    const { banned, allowed, trueAlarms, falseAlarms } = SCANNER_BAGS;
+    const bags = (count) => `${count}`;
+    return tree({
+      first: [{ label: 'Banned', p: 0.02, text: bags(banned) }, { label: 'Allowed', p: 0.98, text: bags(allowed) }],
+      second: [
+        [{ label: 'Alarm', p: 0.85, text: bags(trueAlarms) }, { label: 'No alarm', p: 0.15, text: bags(banned - trueAlarms) }],
+        [{ label: 'Alarm', p: 0.03, text: bags(falseAlarms) }, { label: 'No alarm', p: 0.97, text: bags(allowed - falseAlarms) }],
+      ],
+      id: 'conditional-scanner-counts',
+      title: 'The bag scanner tree again, with the number of bags on each branch, out of 10 000 bags',
+      desc: `The same two-stage tree with a count on each branch in place of a probability. Of 10 000 bags, ${banned} are banned and ${allowed} are allowed. Of the ${banned} banned bags, ${trueAlarms} sound the alarm and ${banned - trueAlarms} do not. Of the ${allowed} allowed bags, ${falseAlarms} sound the alarm and ${allowed - falseAlarms} do not.`,
+    });
+  },
+  'conditional-scanner-alarms': () => {
+    const { trueAlarms, falseAlarms } = SCANNER_BAGS;
+    const all = trueAlarms + falseAlarms;
+    const [left, width, top, height] = [40, 640, 60, 90];
+    const split = left + (trueAlarms / all) * width;
+    return picture('splitBar', {
+      id: 'conditional-scanner-alarms',
+      title: 'All the bags that sound the alarm, split to scale into banned and allowed',
+      desc: `One bar stands for the ${all} bags that sound the alarm. It is split to scale into a hatched part for the ${trueAlarms} banned bags, a little over a third of the bar, and a longer plain part for the ${falseAlarms} allowed bags.`,
+      height: 220,
+    }, `<rect class="bar-hatch" fill="url(#hatch)" data-count="${trueAlarms}" x="${left}" y="${top}" width="${(split - left).toFixed(2)}" height="${height}"/>`
+      + `<rect class="stat-bar" data-count="${falseAlarms}" x="${split.toFixed(2)}" y="${top}" width="${(left + width - split).toFixed(2)}" height="${height}"/>`
+      + words((left + split) / 2, top - 16, `${trueAlarms} banned`) + words((split + left + width) / 2, top - 16, `${falseAlarms} allowed`)
+      + levelSpan(left, left + width, top + height + 24) + words(left + width / 2, top + height + 60, `all ${all} alarms`, { alt: true }), HATCH);
+  },
+
   // ---- lesson 2, worked example: P(A | B), P(B | A) and P(A | B') from a Venn diagram of probabilities ----
   'conditional-venn-worked': () => {
     const regions = { onlyA: 0.33, both: 0.12, onlyB: 0.36, neither: 0.19 };

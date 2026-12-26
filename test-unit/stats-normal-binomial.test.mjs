@@ -550,9 +550,9 @@ test('the multiple-choice questions have the right option, and the facts they qu
 // ---------- the figures ----------
 
 test('every figure is drawn from the n and p it names, and the page uses each one once', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-binomial-at-most-bars', 'normal-binomial-at-most-curve', 'normal-binomial-skewed', 'normal-binomial-symmetric', 'normal-binomial-which-fit']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-binomial-at-most-bars', 'normal-binomial-at-most-blocks', 'normal-binomial-at-most-curve', 'normal-binomial-skewed', 'normal-binomial-symmetric', 'normal-binomial-which-fit']);
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `${id} is used once`);
-  for (const [id, n, p] of [['normal-binomial-symmetric', 16, 0.5], ['normal-binomial-skewed', 16, 0.1], ['normal-binomial-at-most-bars', 16, 0.5], ['normal-binomial-which-fit', 24, 0.1]]) {
+  for (const [id, n, p] of [['normal-binomial-symmetric', 16, 0.5], ['normal-binomial-skewed', 16, 0.1], ['normal-binomial-at-most-bars', 16, 0.5], ['normal-binomial-at-most-blocks', 16, 0.5], ['normal-binomial-which-fit', 24, 0.1]]) {
     const svg = FIGURES[id]();
     const bars = [...svg.matchAll(/data-x="(\d+)" data-p="([\d.e-]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
     const table = pmfTable(n, p);
@@ -568,7 +568,18 @@ test('every figure is drawn from the n and p it names, and the page uses each on
   // the curve is N(8, 4) with the area to the left of 7.5 hatched
   const curve = FIGURES['normal-binomial-at-most-curve']();
   assert.match(curve, /data-mu="8" data-sigma="2"/);
-  assert.match(curve, /class="shaded-region" data-from="0" data-to="7.5"/);
+  assert.match(curve, /class="shaded-region" data-from="-0.5" data-to="7.5"/);
+  // the blocks touch, are 1 unit wide, share one scale in both pictures, and the bold line is the edge between 7 and 8
+  const blocksOf = (id) => [...FIGURES[id]().matchAll(/data-x="(\d+)" data-p="([\d.e-]+)" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].map((found) => found.slice(1).map(Number));
+  const blocks = blocksOf('normal-binomial-at-most-blocks');
+  assert.equal(blocks.length, 17);
+  assert.deepEqual(blocksOf('normal-binomial-at-most-curve'), blocks);
+  for (let i = 1; i < blocks.length; i += 1) assert.ok(Math.abs(blocks[i - 1][2] + blocks[i - 1][3] - blocks[i][2]) < 0.02, `block ${i} touches the one before`);
+  for (const id of ['normal-binomial-at-most-blocks', 'normal-binomial-at-most-curve']) {
+    const line = Number(/data-edge="7.5"><line [^>]*x1="([\d.]+)"/.exec(FIGURES[id]())[1]);
+    assert.ok(Math.abs(line - blocks[8][2]) < 0.02, `${id}: the line is where the block for 8 begins`);
+  }
+  assert.deepEqual([...FIGURES['normal-binomial-at-most-blocks']().matchAll(/data-highlight="true" data-x="(\d+)"/g)].map((found) => Number(found[1])), AT_MOST_SEVEN);
   // the descriptions say what is true: the symmetric chart peaks at 8; the skewed one at 1, then 2, then 0
   const sym = pmfTable(16, 0.5);
   assert.equal(sym.indexOf(Math.max(...sym)), 8);
