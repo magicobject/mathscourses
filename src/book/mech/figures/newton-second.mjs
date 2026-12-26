@@ -235,7 +235,7 @@ export const FIGURES = {
   }),
   'newton-second-coaches': () => onSurface('coaches', {
     title: 'The two coaches treated as one particle',
-    desc: 'A block labelled coaches, of mass 20000 kilograms,, the two coaches together, on level track. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, the pull of the coupling to the engine, and an arrow labelled 1600 N points to the left. A dotted arrow labelled a shows the acceleration to the right.',
+    desc: 'A block labelled coaches, the two coaches together with a mass of 20000 kilograms, on level track. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, the pull of the coupling to the engine, and an arrow labelled 1600 N points to the left. A dotted arrow labelled a shows the acceleration to the right.',
     bodyLabel: 'coaches',
     forces: [weight, reaction, unknownForce('T', RIGHT), resistance('1600 N', 0.6), acceleration('a', RIGHT)],
   }),
@@ -281,7 +281,7 @@ export const FIGURES = {
     bodies: [
       { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 40 }] },
       { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 40 }] },
-      { name: 'engine', mass: '30000 kg', forces: [{ label: '2400 N', direction: 'left', length: 84 }, { label: 'P', direction: 'right', length: 96, unknown: true }] },
+      { name: 'engine', mass: '30000 kg', forces: [{ label: '2400 N', direction: 'left', length: 44 }, { label: 'P', direction: 'right', length: 96, unknown: true }] },
     ],
     links: [{ gap: 92 }, { gap: 116, tension: 'T', length: 48 }], acceleration: 'a',
   }),
