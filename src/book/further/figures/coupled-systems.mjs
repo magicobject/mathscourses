@@ -52,14 +52,14 @@ export const FIGURES = {
     // The oval runs through the usual places of 3 and -3, the last numbers needed, so these two are written just outside it.
     graph.text(3, 0, '3', { cls: 'small', dx: 15, dy: 32 }).text(-3, 0, '-3', { cls: 'small', dx: -19, dy: 32 });
     graph.parametric(prey, predators, 0, PERIOD);
-    // An arrowhead half way along each quarter, pointing the way (x, y) moves as t grows.
+    // A long arrowhead with a notch at the back, half way along each quarter, pointing the way (x, y) moves as t grows.
     for (const quarter of QUARTER_TIMES) {
       const t = quarter + PERIOD / 8;
       const [tipX, tipY] = [graph.X(prey(t)), graph.Y(predators(t))];
       const [alongX, alongY] = [-6 * Math.sin(2 * t), -3 * Math.cos(2 * t)]; // the velocity in pixels: y goes down the picture
       const speed = Math.hypot(alongX, alongY);
       const [ux, uy] = [alongX / speed, alongY / speed];
-      const corners = [[15, 0], [-12, 12], [-12, -12]].map(([along, across]) => `${(tipX + along * ux - across * uy).toFixed(1)},${(tipY + along * uy + across * ux).toFixed(1)}`);
+      const corners = [[18, 0], [-12, 9], [-5, 0], [-12, -9]].map(([along, across]) => `${(tipX + along * ux - across * uy).toFixed(1)},${(tipY + along * uy + across * ux).toFixed(1)}`);
       graph.raw(`<polygon class="arrowhead" data-time="${t.toFixed(6)}" points="${corners.join(' ')}"/>`);
     }
     const places = [{ dx: 14, dy: -16 }, { dx: 14, dy: -16 }, { dx: -14, dy: -16, anchor: 'end' }, { dx: 14, dy: 34 }];

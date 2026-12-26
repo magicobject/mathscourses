@@ -84,10 +84,12 @@ export const FIGURES = {
     p.text(0.3, 2.2, equationText(pair[0]), { anchor: 'start' });
     p.text(3, 0.5, equationText(pair[1]), { anchor: 'start' });
     p.text(5.9, 3.4, 'every point of the line', { anchor: 'end' });
-    return finish(p, unit, pair, {
+    // The solid line is drawn wide, so that it shows on both sides of the dashed line that lies on it.
+    const widened = (svg) => svg.replace(/(<line class="curve" [^/]*)\/>/, '$1 style="stroke-width:12"/>');
+    return widened(finish(p, unit, pair, {
       id: 'simultaneous-equations-matrices-same',
       title: 'One line written twice',
-      desc: `Axes marked x and y with the same scale on both. The solid line ${equationText(pair[0])} has the dashed line ${equationText(pair[1])} lying exactly on top of it, so only one line is seen. The words every point of the line are written on the picture.`,
-    });
+      desc: `Axes marked x and y with the same scale on both. The solid line ${equationText(pair[0])} has the dashed line ${equationText(pair[1])} lying exactly on top of it. The solid line is drawn wider, so that both can be seen. The words every point of the line are written on the picture.`,
+    }));
   },
 };

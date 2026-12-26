@@ -69,7 +69,7 @@ export const FIGURES = {
       const end = imageUnderSingular(start);
       arrow(p, start, end, 'curve-b', `data-from="${start.join(',')}" data-to="${end.join(',')}"`);
     }
-    p.point(first[0], first[1], { label: `(${first.join(', ')})`, anchor: 'end', dx: -12, dy: -12 });
+    p.point(first[0], first[1], { label: `(${first.join(', ')})`, anchor: 'start', dx: 40, dy: -10 });
     p.point(second[0], second[1], { label: `(${second.join(', ')})`, anchor: 'start', dx: 8, dy: -32 });
     p.point(target[0], target[1], { label: `(${target.join(', ')})`, anchor: 'start', dx: 10, dy: 28 });
     p.text(4.4, 4.4, 'every image is on this line');

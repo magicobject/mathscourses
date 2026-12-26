@@ -833,7 +833,7 @@ test('the loop is drawn to equal scale, with its arrowheads turning anticlockwis
   const heads = [...svg.matchAll(/data-time="[\d.]+" points="([^"]*)"/g)].map((found) => found[1].split(' ').map((corner) => corner.split(',').map(Number)));
   assert.equal(heads.length, 4);
   const [centreX, centreY] = [(dots[0][0] + dots[2][0]) / 2, (dots[1][1] + dots[3][1]) / 2];
-  for (const [tip, left, right] of heads) {
+  for (const [tip, left, , right] of heads) {
     const [baseX, baseY] = [(left[0] + right[0]) / 2, (left[1] + right[1]) / 2];
     const turn = (baseX - centreX) * (centreY - tip[1]) - (centreY - baseY) * (tip[0] - centreX);
     assert.ok(turn > 0, 'anticlockwise, with y measured up');
