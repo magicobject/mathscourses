@@ -378,6 +378,8 @@ To tag a course:
 2. A person reads every line and corrects the middle column, leaving it empty where the question has no real context. A second person checks the file. A dice, a coin, a spinner or a bag of counters is not a context, and neither is a name ("Sam has 12 sweets"): tag a question only when it is set in the subject or interest.
 3. `node scripts/question-contexts.mjs apply <file>` writes the tags into the pages. Nothing else changes a page.
 
+Then add the course to `COURSES_ALREADY_REVIEWED` in `scripts/question-context-clues.mjs`. KS3 was tagged first (26 Dec 2026): 486 of its 2,972 questions are set in a context, 191 of them money. It has one football question, two about video games, none about chess, horses, history, religion or philosophy.
+
 `node scripts/question-contexts.mjs report` prints the gaps: for each context and course, the questions tagged and, in brackets, the suggestions not yet looked at. The Mechanics books are physics throughout, so "physics" is not suggested there question by question. KS1 has no tags. Starters do not name a context yet (stage F2 needs them to).
 
 ## 19. Rules and cautions

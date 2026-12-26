@@ -7,7 +7,7 @@ import { CONNECTIONS } from '../src/site/connections.mjs';
 import { DOORS } from '../src/pages/big-ideas/doors.mjs';
 import { checkConnections } from '../scripts/build-course-connections.mjs';
 import { checkDoors } from '../scripts/build-big-ideas-doors.mjs';
-import { CONTEXT_CLUES, COURSES_THAT_ARE_PHYSICS } from '../scripts/question-context-clues.mjs';
+import { CONTEXT_CLUES, COURSES_ALREADY_REVIEWED, COURSES_THAT_ARE_PHYSICS } from '../scripts/question-context-clues.mjs';
 import {
   allQuestions, checkContextIds, checkPageContexts, checkQuestionContexts, contextCounts, gapReport, pagesWithReviewedContexts, proposeContexts, questionPages,
   questionsOf, setQuestionContexts, untaggedCoursePages,
@@ -173,9 +173,11 @@ test('the gap report counts confirmed tags and suggestions apart, for each cours
   assert.deepEqual(counts.totals.get('gcse'), { questions: 3, tagged: 1, suggested: 1 });
   assert.equal(counts.tagged.get('football').get('gcse'), 1);
   assert.equal(counts.suggested.get('money').get('ks3'), 1);
-  const report = gapReport(questions);
+  const report = gapReport(questions, []);
   assert.ok(report.includes('| Football | 1 (1) | 0 |'), report);
   assert.ok(report.includes('| Money | 0 (1) | 0 (1) |'));
+  assert.ok(gapReport(questions, ['ks3']).includes('| Money | 0 (1) | 0 |'), 'a reviewed course has no suggestions left');
+  for (const course of COURSES_ALREADY_REVIEWED) assert.ok(questionPages().some((page) => page.course === course), course);
 });
 
 test('a review file lists the untagged questions words pick out, and a reviewed file gives the tags to write', () => {
