@@ -129,3 +129,13 @@ The first wave builds the High findings only. Each entry gives the finding and i
 - ALS-30: at most, between and at least as hatched bars, and the phrases on number lines (#707). "Between" hatches 2, 3 and 4, to match the page's example.
 - ALS-33: the same for the binomial distribution (#707). The chart already in lesson 3 is hatched for P(X <= 1), in place of a near copy.
 - ALS-35: one bar, then the tail that makes the p-value (#707)
+
+### Data, spread and correlation
+
+- ALS-06: a histogram drawn wrongly, then with frequency density (#708)
+- ALS-09: the median read off, and a close-up of the interpolation (#708)
+- ALS-13: two sets with the same mean, and deviations that balance (#708)
+- ALS-16: the fences, one and a half box-lengths beyond the box (#708)
+- ALS-19: the kinds of correlation (#708)
+- ALS-20: five clouds with their values of r, and steep against shallow (#708). The clouds go in mirrored pairs.
+- ALS-22: where the regression line stops being safe to use (#708)
