@@ -120,3 +120,18 @@ Each batch touches only its own topic pages, so the batches can run side by side
 8. **Probability and statistics** (Sonnet): `probability-basics`, `averages`, `histograms-cumulative-frequency`. GCSE-40 to GCSE-48, GCSE-77. All Routine.
 
 Every batch needs its answers and figures checked by someone other than its author before release (the maths accuracy gate in the repo's standing instructions): in particular that no new figure shows the answer to a question on the same page.
+
+## Built
+
+All 14 High findings are built and merged. None was skipped. The Medium and Low findings are not started.
+
+| Findings | Pull request |
+|---|---|
+| GCSE-02, GCSE-06, GCSE-08, GCSE-10 | #674 |
+| GCSE-19, GCSE-20 | #675 |
+| GCSE-38 | #676 |
+| GCSE-32, GCSE-33, GCSE-50 | #677 |
+| GCSE-73 | #678 |
+| GCSE-40, GCSE-41, GCSE-44 | #679 |
+
+Two choices differ from the finding's wording, so that no picture answers a question on its page: the fourth Venn diagram for GCSE-41 shows A′ ∩ B, not A ∩ B′; and the GCSE-44 pictogram has two half symbols, not one.
