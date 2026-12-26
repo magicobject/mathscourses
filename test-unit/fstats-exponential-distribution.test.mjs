@@ -233,7 +233,7 @@ test('lesson 6 draws the tail beyond the time waited, and that tail moved back a
   }
   const [tail, moved] = ['tail', 'tail-moved'].map((name) => FIGURES[`exponential-distribution-${name}`]());
   assert.match(tail, /class="shaded-region" data-from="5" data-to="20"/);
-  const pathOf = (look) => new RegExp(`<path class="${look}" d="([^"]*)"`).exec(moved)[1];
+  const pathOf = (look) => new RegExp(`<path class="${look}"(?: style="[^"]*")? d="([^"]*)"`).exec(moved)[1];
   assert.equal(pathOf('curve'), pathOf('curve-b'), 'the solid and the dashed curve are the same line');
   assert.notEqual(pathOf('curve'), pathOf('curve-c'));
   for (const svg of [tail, moved]) assert.doesNotMatch(/<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg).slice(1).join(' '), /e\^|\d\.\d/, 'the words give no value');
