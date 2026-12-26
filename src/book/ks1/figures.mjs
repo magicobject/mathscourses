@@ -15,7 +15,7 @@
 // {objects:KIND:N:split:A}  the first A things, a gap, then the rest as a second part (hollow counters, or a ring round each).
 // {objects:KIND:N:away:K}  N things, the last K crossed out.
 // {ten-frame:N:split:A}  A counters then the rest hollow; N past 10 fills two frames. With :away the first A are crossed out.
-// {ten-frame:N:split:A,B}  A counters, B hollow, then the rest solid again (three numbers added).  {ten-frame:30}  3 full frames.
+// {ten-frame:30}  3 full frames.
 // {line:0-10:start=9:jumps=-1,-1}  a number line with a dot and jumps all one way; :tick=10 sets the step between marks.
 // {number-square:100:column=10}  the numbers from 1 in rows of ten, with a ring round one column.
 // {tens-ones:T:O}  bars of ten and single ones, with one of :add:T:O (put with them, hollow), :plus:T:O (beside them, with a
@@ -97,13 +97,9 @@ function awaySvg(kind, count, away, id) {
 
 const FRAME_CELL = 52;
 
-/**
- * Ten frames holding `count` counters (a new frame past each 10), the first `split` solid and the rest hollow. With
- * `second`, only that many are hollow and what is left is solid again, for three numbers added.
- */
-export function tenFramesSvg(count, id, { split = count, second = count - split, away = false } = {}) {
+/** Ten frames holding `count` counters (a new frame past each 10), the first `split` solid and the rest hollow. */
+export function tenFramesSvg(count, id, { split = count, away = false } = {}) {
   if (count === 30 && split !== count) throw new Error('ten frame: 3 frames are drawn full and whole');
-  if (second < 0 || split + second > count || (second === 0 && split < count)) throw new Error(`ten frame: ${split} and ${second} do not fit in ${count}`);
   if (!Number.isInteger(count) || count < 1 || (count > 20 && count !== 30) || split < 1 || split > count) throw new Error(`ten frame: cannot draw ${count} split at ${split}`);
   if (away && split === count) throw new Error('ten frame: away needs a split');
   const frames = Math.ceil(count / 10);
@@ -113,14 +109,13 @@ export function tenFramesSvg(count, id, { split = count, second = count - split,
     const y = 2 + Math.floor(place / 5) * FRAME_CELL + Math.floor(place / 10) * PART_GAP;
     const [cx, cy] = [x + FRAME_CELL / 2, y + FRAME_CELL / 2];
     parts.push(`<rect class="ks1-tf-cell" x="${x}" y="${y}" width="${FRAME_CELL}" height="${FRAME_CELL}" rx="8"/>`);
-    if (place < split || (place >= split + second && place < count)) { const counter = `<circle class="ks1-tf-counter" cx="${cx}" cy="${cy}" r="17"/>`; parts.push(away ? crossedShape(counter, cx, cy, 17) : counter); }
+    if (place < split) { const counter = `<circle class="ks1-tf-counter" cx="${cx}" cy="${cy}" r="17"/>`; parts.push(away ? crossedShape(counter, cx, cy, 17) : counter); }
     else if (place < count) parts.push(secondPartShape('counter', cx, cy));
   }
   const inFrames = frames === 1 ? 'A ten frame' : `${frames} ten frames`;
   let desc = `${inFrames} with ${count} counters.`;
   if (frames === 3) desc = '3 ten frames. Each has 10 counters.';
   if (split < count) desc = `${inFrames} with ${split} counters, then ${count - split} more drawn another way.`;
-  if (split + second < count) desc = `${inFrames}. ${split} counters, then ${second} more drawn another way, then ${count - split - second} more like the first.`;
   if (away) desc += ` The first ${split} are crossed out.`;
   return pictureSvg('ks1-tenframe', { body: parts.join(''), width: 5 * FRAME_CELL + 4, height: frames * 2 * FRAME_CELL + (frames - 1) * PART_GAP + 4 }, id, frames === 1 ? 'A ten frame' : 'Ten frames', desc);
 }
@@ -270,7 +265,7 @@ export function expandFigures(html, prefix) {
     .replace(/\{seesaw:([^,}]+),([^,}]+),([a-z]+)\}/g, (_, left, right, down) => { n += 1; return seesawSvg(left, right, down, `${prefix}-f${n}`); })
     .replace(/\{coins:([^}]+)\}/g, (_, names) => { n += 1; return coinsSvg(names.split(','), `${prefix}-f${n}`); })
     .replace(/\{clock:(\d+):(\d\d)\}/g, (_, hour, minute) => { n += 1; return clockSvg(Number(hour), Number(minute), `${prefix}-f${n}`); })
-    .replace(/\{ten-frame:(\d+)(?::split:(\d+)(?:,(\d+))?(:away)?)?\}/g, (_, count, split, second, away) => { n += 1; const id = `${prefix}-f${n}`; return split || count > 10 ? tenFramesSvg(Number(count), id, { split: Number(split ?? count), ...(second ? { second: Number(second) } : {}), away: Boolean(away) }) : tenFrameSvg(Number(count), id); })
+    .replace(/\{ten-frame:(\d+)(?::split:(\d+)(:away)?)?\}/g, (_, count, split, away) => { n += 1; const id = `${prefix}-f${n}`; return split || count > 10 ? tenFramesSvg(Number(count), id, { split: Number(split ?? count), away: Boolean(away) }) : tenFrameSvg(Number(count), id); })
     .replace(/\{parts:([a-z]+):(\d+):(\d+)(:unequal)?\}/g, (_, shapeName, parts, shaded, unequal) => { n += 1; return partsSvg(shapeName, Number(parts), Number(shaded), `${prefix}-f${n}`, { unequal: Boolean(unequal) }); })
     .replace(/\{objects:([a-z]+):(\d+)(:hide)?(?::groups:(\d+)(?::ring:(\d+))?)?(:pairs)?(?::split:(\d+))?(?::away:(\d+))?\}/g, (_, kind, count, hide, groups, ring, pairs, split, away) => { n += 1; return objectsSvg(kind, Number(count), `${prefix}-f${n}`, { hideCount: Boolean(hide), groups: Number(groups ?? 0), ringed: Number(ring ?? 0), pairs: Boolean(pairs), split: Number(split ?? 0), away: Number(away ?? 0) }); });
 }

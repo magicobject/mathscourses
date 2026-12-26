@@ -255,13 +255,10 @@ test('green apples have a ring each, so colour is not the only difference', () =
   assert.match(descOf('{objects:greenapple:3}'), /^3 green apples/);
 });
 
-test('ten frames show three numbers added, and 3 full frames', () => {
-  assert.equal(countIn('{ten-frame:14:split:5,5}', 'ks1-tf-counter'), 9);
-  assert.equal(countIn('{ten-frame:14:split:5,5}', 'ks1-obj ks1-obj-hollow'), 5);
-  assert.equal(descOf('{ten-frame:14:split:5,5}'), '2 ten frames. 5 counters, then 5 more drawn another way, then 4 more like the first.');
+test('3 ten frames are drawn full', () => {
   assert.equal(countIn('{ten-frame:30}', 'ks1-tf-counter'), 30);
   assert.equal(descOf('{ten-frame:30}'), '3 ten frames. Each has 10 counters.');
-  for (const bad of ['{ten-frame:14:split:9,6}', '{ten-frame:30:split:10}', '{ten-frame:25}']) assert.throws(() => drawn(bad), bad);
+  for (const bad of ['{ten-frame:30:split:10}', '{ten-frame:25}']) assert.throws(() => drawn(bad), bad);
 });
 
 test('the minutes gone can be written round a shaded clock', () => {
