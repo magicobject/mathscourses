@@ -1,11 +1,106 @@
 // Figures for the Oblique impact of two smooth spheres topic page
-// (src/pages/courses/further-mechanics/oblique-impact-spheres.html). Every figure is drawn by obliqueImpact() with
-// kind 'spheres' (src/book/fmech/figure-lib.mjs) from the components of the velocities it shows, so a picture cannot
+// (src/pages/courses/further-mechanics/oblique-impact-spheres.html). Figures are drawn by obliqueImpact() with
+// kind 'spheres' (src/book/fmech/figure-lib.mjs) or by the functions in this file, from the components of the velocities it shows, so a picture cannot
 // disagree with the working on the page. A figure on a question carries only the question's given values.
-import { obliqueImpact } from '../figure-lib.mjs';
+import { collisionLine, obliqueImpact } from '../figure-lib.mjs';
+import { angleArc, arrowSvg, dot, fmt, guideLine, pointAlong, rightAngleMark, sketch, solidLine, toDegrees, words } from '../figure-parts.mjs';
 
 /** The direction, in degrees anticlockwise from the line of centres (from A to B), of a velocity with these components. */
 const directionOf = (along, across) => (Math.atan2(across, along) * 180) / Math.PI;
+
+// ---------- pictures put together in this file ----------
+
+/** The page's running example (0.3 kg each, e = 0.5): parts along and across the line of centres, in metres per second. */
+export const RUNNING = Object.freeze({ before: { along: 12, across: 5 }, after: { along: 3, across: 5, along_B: 9 } });
+const SPEED_UNIT = 16; // drawing units for 1 m s^-1
+const BALL = 36;
+const CLEAR_OF_BALL = 44; // an arrow stops, or starts, this far from the centre of its sphere
+
+/** The spheres of lesson 1's worked example at the moment they touch: the path of A's centre, d and the line of centres. */
+function contactTriangleFigure(meta, { radius, pathDistance }) {
+  const unit = 40; // drawing units for a centimetre
+  const apart = 2 * radius * unit;
+  const centreA = [250, 150];
+  const alpha = toDegrees(Math.asin(pathDistance / (2 * radius)));
+  const centreB = pointAlong(centreA, apart, -alpha);
+  const foot = [centreB[0], centreA[1]];
+  const middle = [(centreA[0] + centreB[0]) / 2, (centreA[1] + centreB[1]) / 2];
+  const ball = ([x, y], name) => `<circle class="body-block" data-ball="${name}" cx="${fmt(x)}" cy="${fmt(y)}" r="${fmt(radius * unit)}"/>`;
+  return sketch('contactTriangle', meta, 720, 436, [
+    ball(centreA, 'A'), ball(centreB, 'B'),
+    guideLine([30, centreA[1]], [690, centreA[1]]),
+    arrowSvg(34, centreA[1], 128, centreA[1], { kind: 'velocity', data: ' data-path-of="A"' }),
+    solidLine(centreA, centreB, 'line'), solidLine(foot, centreB, 'line'),
+    rightAngleMark(foot, 180, 18), angleArc(centreA, 48, 0, -alpha, '\u03b1', { labelRadius: 72 }),
+    dot(centreA, 7), dot(centreB, 7),
+    words([centreA[0] - 12, centreA[1] - 16], 'A', { anchor: 'end' }), words([centreB[0] + 4, centreB[1] + 42], 'B'),
+    words([middle[0] - 30, middle[1] - 6], '5.2 cm', { anchor: 'end', small: true }),
+    words([foot[0] + 14, foot[1] + 38], 'd = 3.9 cm', { anchor: 'start', small: true }),
+    words([690, centreA[1] - 16], 'path of A\u2019s centre', { anchor: 'end', small: true }),
+  ], `data-alpha="${fmt(alpha)}"`);
+}
+
+/** An arrow for one part of a velocity, drawn to the page's scale and carrying its size. */
+const partArrow = (from, angle, size, part, sphere, row) => arrowSvg(...from, ...pointAlong(from, size * SPEED_UNIT, angle), { kind: 'velocity', data: ` data-part="${part}" data-size="${size}" data-of="${sphere}" data-row="${row}"` });
+
+/**
+ * The running example split into parts, in a "Before" row and an "Immediately after" row. `showAlongAfter` is false in
+ * lesson 2, where the parts along the line of centres after the impact are not known yet.
+ */
+function partsFigure(meta, { showAlongAfter }) {
+  const [ax, bx] = [392, 392 + 2 * BALL];
+  const row = (y, name, heading, lineEnd = 690) => [
+    `<line class="guide" data-line-of-centres="${name}" x1="30" y1="${y}" x2="${lineEnd}" y2="${y}"/>`,
+    [['A', ax], ['B', bx]].map(([sphere, x]) => [`<circle class="body-block" cx="${x}" cy="${y}" r="${BALL}"/>`, words([x, y + 9], sphere)]),
+    words([24, y - 92], heading, { anchor: 'start' }),
+  ];
+  const [beforeY, afterY] = [130, 390];
+  const { before, after } = RUNNING;
+  const arrival = toDegrees(Math.atan2(before.across, before.along));
+  const tip = pointAlong([ax, beforeY], CLEAR_OF_BALL, arrival + 180);
+  const tail = [tip[0] - before.along * SPEED_UNIT, tip[1] + before.across * SPEED_UNIT];
+  const parts = [
+    row(beforeY, 'before', 'Before'), row(afterY, 'after', 'Immediately after', showAlongAfter ? bx : 690), // B's arrow takes the place of the line on its right
+    guideLine([tip[0], tail[1]], tip),
+    arrowSvg(...tail, ...tip, { kind: 'velocity', data: ' data-whole="13" data-of="A" data-row="before"' }),
+    partArrow(tail, 0, before.along, 'along', 'A', 'before'), partArrow(tail, 90, before.across, 'across', 'A', 'before'),
+    words([tail[0] + 96, tail[1] + 34], '12 along', { small: true }), words([tail[0] - 14, tail[1] - 32], '5 across', { anchor: 'end', small: true }),
+    words([(tail[0] + tip[0]) / 2 + 6, (tail[1] + tip[1]) / 2 - 26], '13 m s^-1', { small: true }),
+    words([bx + 6, beforeY - BALL - 16], 'at rest', { anchor: 'start', small: true }),
+  ];
+  if (!showAlongAfter) {
+    const start = [ax, afterY - CLEAR_OF_BALL];
+    parts.push(partArrow(start, 90, after.across, 'across', 'A', 'after'), words([ax - 14, start[1] - 32], '5 across', { anchor: 'end', small: true }),
+      words([bx + 6, afterY - BALL - 16], '0 across', { anchor: 'start', small: true }));
+  } else {
+    const start = [ax, afterY - CLEAR_OF_BALL];
+    parts.push(partArrow(start, 90, after.across, 'across', 'A', 'after'), words([start[0] - 14, start[1] - 32], '5 across', { anchor: 'end', small: true }),
+      partArrow(start, 0, after.along, 'along', 'A', 'after'), words([start[0] + 12, start[1] - 16], 'A: 3 along', { anchor: 'start', small: true }),
+      partArrow([bx + CLEAR_OF_BALL, afterY], 0, after.along_B, 'along', 'B', 'after'), words([bx + CLEAR_OF_BALL + 72, afterY + 34], 'B: 9 along', { small: true }));
+  }
+  return sketch('sphereParts', meta, 720, 450, parts);
+}
+
+/** A's path before and after the impact drawn from one point, with alpha, theta and the angle of deflection between them. */
+function deflectionFigure(meta) {
+  const from = [70, 390];
+  const alpha = directionOf(RUNNING.before.along, RUNNING.before.across);
+  const theta = directionOf(RUNNING.after.along, RUNNING.after.across);
+  const pathLength = 350;
+  const path = (angle, name) => arrowSvg(...from, ...pointAlong(from, pathLength, angle), { kind: 'velocity', data: ` data-path="${name}" data-angle="${fmt(angle)}"` });
+  const [endBefore, endAfter] = [pointAlong(from, pathLength, alpha), pointAlong(from, pathLength, theta)];
+  return sketch('deflection', meta, 720, 440, [
+    guideLine([from[0] - 40, from[1]], [690, from[1]]),
+    path(alpha, 'before'), path(theta, 'after'),
+    angleArc(from, 118, 0, alpha, '\u03b1', { labelRadius: 146 }),
+    angleArc(from, 204, 0, theta, '\u03b8', { labelRadius: 232, labelAngle: 9 }),
+    angleArc(from, 276, alpha, theta, 'deflection \u03b8 - \u03b1', { labelRadius: 294, anchor: 'start' }),
+    words([endBefore[0] + 14, endBefore[1] + 8], 'path before', { anchor: 'start', small: true }),
+    words([endAfter[0] + 14, endAfter[1] + 8], 'path after', { anchor: 'start', small: true }),
+    words([690, from[1] + 34], 'line of centres', { anchor: 'end', small: true }),
+    dot(from, 7),
+  ], `data-alpha="${fmt(alpha)}" data-theta="${fmt(theta)}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: the running example before the impact (12 along the line of centres and 5 across it) ----
@@ -18,6 +113,42 @@ export const FIGURES = {
       { label: 'A', mass: '0.3 kg', before: { angle: directionOf(12, 5), label: '13 m s^-1', angleLabel: 'α' } },
       { label: 'B', mass: '0.3 kg', before: null },
     ],
+  }),
+
+  // ---- lesson 1's worked example: where the line of centres points ----
+  'oblique-impact-spheres-contact': () => contactTriangleFigure({
+    id: 'oblique-impact-spheres-contact',
+    title: 'Two balls touching, with the path of the centre of A passing to one side of the centre of B',
+    desc: 'Ball A and ball B, each of radius 2.6 centimetres, at the moment they touch. The path of A\u2019s centre is a dashed line going to the right through A and on past B. The line of centres joins A to B and is labelled 5.2 centimetres, two radii. A line from the centre of B meets the path at a right angle and is labelled d, 3.9 centimetres. These make a right-angled triangle whose longest side is the line of centres. The angle alpha is marked at A, between the path and the line of centres.',
+  }, { radius: 2.6, pathDistance: 3.9 }),
+
+  // ---- lessons 2 to 4: the running example, one step at a time ----
+  'oblique-impact-spheres-across': () => partsFigure({
+    id: 'oblique-impact-spheres-across',
+    title: 'The part of each velocity across the line of centres, before and after the impact',
+    desc: 'Two rows, each with the spheres A and B touching and the line of centres dashed through them. Before: A arrives from the lower left at 13 metres per second, split into a part of 12 along the line of centres and a part of 5 across it, and B is at rest. Immediately after: A still has a part of 5 across the line, drawn the same length as before, and B has 0 across it. The parts along the line after the impact are not shown, because they are not known yet.',
+  }, { showAlongAfter: false }),
+  'oblique-impact-spheres-along': () => collisionLine({
+    id: 'oblique-impact-spheres-along',
+    title: 'Along the line of centres only: a direct collision',
+    desc: 'The parts of the velocities along the line of centres, on a straight track with the positive direction to the right. Before: A, of mass 0.3 kilograms, moves at 12 metres per second towards B, of mass 0.3 kilograms, which is at rest. After: A has velocity x and B has velocity y, both drawn in the positive direction.',
+    positive: 'right',
+    bodies: [
+      { label: 'A', mass: '0.3 kg', before: { label: '12 m s^-1' }, after: { label: 'x' } },
+      { label: 'B', mass: '0.3 kg', before: null, after: { label: 'y' } },
+    ],
+  }),
+  'oblique-impact-spheres-parts': () => partsFigure({
+    id: 'oblique-impact-spheres-parts',
+    title: 'The whole table as a picture: every part of each velocity before and after the impact',
+    desc: 'Two rows, each with the spheres A and B touching and the line of centres dashed through them. Before: A arrives from the lower left at 13 metres per second, split into 12 along the line of centres and 5 across it, and B is at rest. Immediately after: A has 3 along the line and still 5 across it, and B has 9 along the line and nothing across it. The arrows are drawn to one scale.',
+  }, { showAlongAfter: true }),
+
+  // ---- lesson 7: the angle of deflection ----
+  'oblique-impact-spheres-deflection': () => deflectionFigure({
+    id: 'oblique-impact-spheres-deflection',
+    title: 'The path of A before and after the impact, drawn from one point, with the angle of deflection between them',
+    desc: 'The line of centres is a dashed line across the picture. Two dashed arrows start from one point on it. The path before the impact rises to the right at the angle alpha to the line of centres. The path after rises more steeply, at the angle theta to the same line. The angle between the two paths is marked as the deflection, theta minus alpha.',
   }),
 
   // ---- lesson 6: the running example before and after (e = 0.5) ----
