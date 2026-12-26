@@ -128,6 +128,23 @@ function exponentialAndParabolaMagnified() {
   }), 'The part from x&nbsp;=&nbsp;1.5 to x&nbsp;=&nbsp;4.5, magnified, with the vertical scale stretched to open up the gap. The parabola (solid) is above the exponential (dashed) between 2 and 4, and below it on either side. The edges of this picture are not the axes.');
 }
 
+function movedParabola() {
+  const p = graph({ xmin: -3, xmax: 6.6, ymin: -1.6, ymax: 12, grid: false, ticks: false, height: 420 });
+  p.curve((x) => x * x, { from: -2.9, to: 3.05, cls: 'curve-b' });
+  p.curve((x) => (x - 3) ** 2 + 2, { from: 0.25, to: 5.75 });
+  p.point(0, 0).point(3, 2);
+  p.raw(arrow(p.X(0), p.Y(0), p.X(3), p.Y(0), { colour: 'red' }));
+  p.raw(arrow(p.X(3), p.Y(0), p.X(3), p.Y(2) + 9, { colour: 'red' }));
+  p.text(1.5, 0, '3 right', { cls: 'small', dy: 28 }).text(3, 1, '2 up', { cls: 'small', anchor: 'start', dx: 12, dy: 8 });
+  p.text(3, 2, '(3, 2)', { cls: 'small', dy: -18 }).text(0, 0, '(0, 0)', { cls: 'small', anchor: 'end', dx: -12, dy: 28 });
+  p.text(-2.4, 8.6, 'y = x^2', { anchor: 'start', dx: 12 }).text(6.4, 10.6, 'y = (x − 3)^2 + 2', { cls: 'alt', anchor: 'end' });
+  return wrap(p.svg({
+    id: 'fig-sketch-moved',
+    title: 'The parabola y = x squared and its moved copy y = (x − 3) squared + 2',
+    desc: 'A dashed parabola with its lowest point at (0, 0) and a solid parabola of the same shape with its lowest point at (3, 2). Arrows lead from the first lowest point 3 to the right and then 2 up to the second.',
+  }), 'Track one point: the lowest point goes 3 right and 2 up, and every other point does the same.');
+}
+
 export const FIGURES = {
   'gym-sketching-roots': cubicFromRoots,
   'gym-sketching-touch-cross': touchAndCross,
@@ -135,4 +152,5 @@ export const FIGURES = {
   'gym-sketching-modulus': parabolaAndModulus,
   'gym-sketching-exponential': exponentialAndParabola,
   'gym-sketching-exponential-magnified': exponentialAndParabolaMagnified,
+  'gym-sketching-moved': movedParabola,
 };
