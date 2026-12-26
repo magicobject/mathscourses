@@ -7,6 +7,7 @@
 // lessons, plus a hook and teacher notes for each.
 
 import { addHeadingIds, countQuestions, escapeAttr, plainText, strandClass } from './book-lib.mjs';
+import { INTERNATIONAL_ONLY_LABEL } from './international-only.mjs';
 import { SITE_HOST } from '../site.config.mjs';
 import { parseRanges } from '../public/js/book-ranges.mjs';
 
@@ -133,15 +134,16 @@ export function checkLesson(topicId, number, lesson, { graph, outline, extension
   for (const id of lesson.lookBack ?? []) {
     if (!topic.needs.includes(id)) throw new Error(`${where}: lookBack "${id}" is not one of the topics ${topicId} needs`);
   }
-  const lookAheadChoices = lookAheadIds(topic, extension);
+  const lookAheadChoices = lookAheadIds(topic, extension, graph);
   for (const id of lesson.lookAhead ?? []) {
     if (!lookAheadChoices.includes(id)) throw new Error(`${where}: lookAhead "${id}" is not something ${topicId} unlocks or its extension panel leads to`);
   }
 }
 
-/** Topics a plenary may point to: the derived unlocks and the ones the extension panel names. */
-function lookAheadIds(topic, extension) {
-  return [...new Set([...topic.unlocks, ...Object.keys(extension?.next ?? {}), ...(extension?.also ?? []).map((a) => a.id)])];
+/** Topics a plenary may point to: the derived unlocks and the ones the extension panel names, never an International GCSE one. */
+function lookAheadIds(topic, extension, graph) {
+  const named = [...topic.unlocks, ...Object.keys(extension?.next ?? {}), ...(extension?.also ?? []).map((a) => a.id)];
+  return [...new Set(named)].filter((id) => !graph.get(id)?.internationalOnly);
 }
 
 /**
@@ -155,7 +157,7 @@ export function checkLessonLinks(plan, { graph, extension }) {
       throw new Error(`lessons: ${plan.slug} starter links to "${link.topicId}", which ${plan.topicId} does not need`);
     }
   }
-  const choices = lookAheadIds(topic, extension);
+  const choices = lookAheadIds(topic, extension, graph);
   for (const link of plan.plenary.links) {
     if (link.topicId !== plan.topicId && !choices.includes(link.topicId)) {
       throw new Error(`lessons: ${plan.slug} plenary links to "${link.topicId}", which ${plan.topicId} neither unlocks nor leads to in its extension panel`);
@@ -239,6 +241,7 @@ export function planLessons(lessons, { graph, glossaryById, extensions, outlineO
   for (const [topicId, entries] of Object.entries(lessons)) {
     const topic = graph.get(topicId);
     if (!topic || topic.status !== 'live') throw new Error(`lessons: "${topicId}" is not a live topic`);
+    if (topic.internationalOnly) throw new Error(`lessons: "${topicId}" is ${INTERNATIONAL_ONLY_LABEL}, and the lesson plans are for the English GCSE course`);
     if (!Array.isArray(entries) || entries.length === 0) throw new Error(`lessons: "${topicId}" has no lessons`);
     const outline = outlineOf(topicId);
     const extension = extensions[topicId];
@@ -291,7 +294,7 @@ function planOneLesson({ topic, topicId, lesson, number, count, entries, graph, 
   const misconceptions = pickMisconceptions(sections, wanted).map((m) => ({ ...m, href: questionsHref(topicId, String(m.n)), keyHref: `../key/${topicId}.html#q${m.n}` }));
 
   // Plenary: look ahead (derived unlocks and the extension panel), the Flip it, and the "I can" exit check.
-  const choices = lookAheadIds(topic, extension);
+  const choices = lookAheadIds(topic, extension, graph);
   const aheadIds = lesson.lookAhead ?? choices;
   const nextReasons = extension?.next ?? {};
   const alsoReasons = Object.fromEntries((extension?.also ?? []).map((a) => [a.id, a.why]));

@@ -150,6 +150,22 @@ test.describe('the tables are drawn and the grids fit the answers', () => {
     await expect(q.getByLabel('Row 2, column 2', { exact: true })).toBeFocused();
   });
 
+  test('the pictures are drawn, each with a title and a description, and fit a 320px screen', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PAGE_PATH);
+    const figures = await page.locator('main figure svg').evaluateAll((nodes) => nodes.map((node) => ({
+      title: node.querySelector('title')?.textContent ?? '',
+      description: node.querySelector('desc')?.textContent ?? '',
+      right: node.getBoundingClientRect().right,
+    })));
+    expect(figures.length).toBe(2);
+    for (const figure of figures) {
+      expect(figure.title.length).toBeGreaterThan(0);
+      expect(figure.description.length).toBeGreaterThan(0);
+      expect(figure.right).toBeLessThanOrEqual(320);
+    }
+  });
+
   test('no id is used twice on the page', async () => {
     const seen = new Map<string, number>();
     for (const found of BUILT.matchAll(/\sid="([^"]+)"/g)) seen.set(found[1], (seen.get(found[1]) ?? 0) + 1);

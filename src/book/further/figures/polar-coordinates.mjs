@@ -98,6 +98,87 @@ export function drawCurve(graph, equation, ranges, cls = 'curve') {
 
 export const finish = (graph, meta) => graph.svg({ cls: 'graph-svg polar', ...meta });
 
+// ---- the four-quarter picture: four small polar grids, each placed where its quarter lies in the plane ----
+
+const PHI = '\u03c6';
+const THETA = '\u03b8';
+const PI_SIGN = '\u03c0';
+
+/** The worked-example point of each quarter, with the rule that gives its angle from the acute angle. */
+export const QUARTERS = Object.freeze([
+  { quarter: 2, name: 'second quarter', x: -1, y: Math.sqrt(3), point: '(\u22121, \u221a3)', rule: `${THETA} = ${PI_SIGN} \u2212 ${PHI}`, column: 0, row: 0 },
+  { quarter: 1, name: 'first quarter', x: 3, y: 3, point: '(3, 3)', rule: `${THETA} = ${PHI}`, column: 1, row: 0 },
+  { quarter: 3, name: 'third quarter', x: -3, y: -4, point: '(\u22123, \u22124)', rule: `${THETA} = ${PHI} \u2212 ${PI_SIGN}`, column: 0, row: 1 },
+  { quarter: 4, name: 'fourth quarter', x: 3, y: -3, point: '(3, \u22123)', rule: `${THETA} = \u2212${PHI}`, column: 1, row: 1 },
+]);
+
+/** Sizes in SVG units. OP has the same length in every panel, so each panel has its own scale (the same on both its axes). */
+const PANEL = Object.freeze({ width: 300, height: 360, originY: 190, axis: 128, segment: 112, phiRadius: 36, thetaRadius: 60, thetaRadiusNarrow: 84 });
+
+/** The pixel point `radius` units from `origin` in the direction `angle` (radians, anticlockwise from the initial line). */
+const polarPixel = ([originX, originY], radius, angle) => [originX + radius * Math.cos(angle), originY - radius * Math.sin(angle)];
+const pointText = (point) => point.map(fmt).join(' ');
+
+/** The arc about `origin` from angle `from` to angle `to`, turning anticlockwise when `to` is the larger (less than a half turn). */
+const arcPath = (origin, radius, from, to, className) => `<path class="${className}" d="M${pointText(polarPixel(origin, radius, from))} A${radius} ${radius} 0 0 ${to > from ? 0 : 1} ${pointText(polarPixel(origin, radius, to))}"/>`;
+
+/** A filled arrowhead with its tip at `tip`, pointing in the pixel direction (dx, dy), of length `length`. */
+const arrowHead = ([tipX, tipY], [dx, dy], length) => {
+  const size = Math.hypot(dx, dy);
+  const [ux, uy] = [dx / size, dy / size];
+  const [baseX, baseY] = [tipX - length * ux, tipY - length * uy];
+  const half = length * 0.45;
+  return `<polygon class="arrowhead" points="${fmt(tipX)},${fmt(tipY)} ${fmt(baseX - half * uy)},${fmt(baseY + half * ux)} ${fmt(baseX + half * uy)},${fmt(baseY - half * ux)}"/>`;
+};
+
+const textAt = ([x, y], text, { anchor = 'middle', cls = '' } = {}) => `<text class="svg-t${cls ? ` ${cls}` : ''}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${text}</text>`;
+
+/** One panel: the polar grid, the line OP, the acute angle phi against the x-axis, and theta turned from the initial line. */
+function quarterPanel({ quarter, name, x, y, point, rule, column, row }) {
+  const origin = [column * PANEL.width + PANEL.width / 2, row * PANEL.height + PANEL.originY];
+  const [originX, originY] = origin;
+  const radius = Math.hypot(x, y);
+  const theta = Math.atan2(y, x);
+  const nearerAxis = x > 0 ? 0 : Math.sign(y) * Math.PI;
+  const unit = PANEL.segment / radius;
+  let out = `<g class="quarter-panel" data-quarter="${quarter}" data-point="${x},${y}" data-origin="${originX},${originY}" data-unit="${fmt(unit)}">`;
+  out += textAt([originX, row * PANEL.height + 30], name, { cls: 'alt' });
+  for (let step = 0; step < 12; step += 1) out += `<line class="grid" x1="${originX}" y1="${originY}" x2="${pointText(polarPixel(origin, PANEL.axis, step * RAY_ANGLE_STEP)).replace(' ', '" y2="')}"/>`;
+  for (let ring = 1; ring * unit <= PANEL.axis; ring += 1) out += `<circle class="guide" data-radius="${ring}" cx="${originX}" cy="${originY}" r="${fmt(ring * unit)}"/>`;
+  out += `<line class="axis" x1="${originX - PANEL.axis}" y1="${originY}" x2="${originX + PANEL.axis}" y2="${originY}"/><line class="axis" x1="${originX}" y1="${originY + PANEL.axis - 8}" x2="${originX}" y2="${originY - PANEL.axis + 8}"/>`;
+  out += arrowHead([originX + PANEL.axis + 8, originY], [1, 0], 14) + arrowHead([originX, originY - PANEL.axis], [0, -1], 14);
+  // "x" and "y" sit on the side of their axis away from the point
+  out += textAt([originX + PANEL.axis + 4, y > 0 ? originY + 28 : originY - 14], 'x', { anchor: 'end', cls: 'alt' });
+  out += textAt([originX + (x > 0 ? -12 : 12), originY - PANEL.axis + 18], 'y', { anchor: x > 0 ? 'end' : 'start', cls: 'alt' });
+  const tip = polarPixel(origin, PANEL.segment, theta);
+  out += `<line class="curve" x1="${originX}" y1="${originY}" x2="${fmt(tip[0])}" y2="${fmt(tip[1])}"/>`;
+  out += `<circle class="pt" cx="${fmt(tip[0])}" cy="${fmt(tip[1])}" r="7"/>`;
+  // the point's name sits by the dot, held clear of the y axis and of the sides of the panel
+  const labelOffset = Math.sign(x) * Math.min(Math.max(Math.abs(tip[0] - originX), 70), 82);
+  out += textAt([originX + labelOffset, tip[1] + (y > 0 ? -16 : 34)], point);
+  out += `<g class="angle-phi">${arcPath(origin, PANEL.phiRadius, nearerAxis, theta, 'curve')}`;
+  const phiLabel = polarPixel(origin, PANEL.phiRadius + (Math.abs(theta - nearerAxis) < 0.6 ? 46 : 22), (nearerAxis + theta) / 2);
+  out += `${textAt([phiLabel[0], phiLabel[1] + 9], PHI)}</g>`;
+  const turning = Math.sign(theta);
+  // in the first and fourth quarters theta covers the same angle as phi, so its arc is drawn further out
+  const thetaRadius = Math.abs(theta) < Math.PI / 2 ? PANEL.thetaRadiusNarrow : PANEL.thetaRadius;
+  const end = polarPixel(origin, thetaRadius, theta);
+  out += `<g class="angle-theta">${arcPath(origin, thetaRadius, 0, theta - (turning * 12) / thetaRadius, 'curve-b')}`;
+  out += arrowHead(end, [-Math.sin(theta) * turning, -Math.cos(theta) * turning], 16);
+  const thetaLabel = polarPixel(origin, thetaRadius + 24, Math.abs(theta) > Math.PI / 2 ? theta * 0.4 : theta / 2);
+  out += `${textAt([thetaLabel[0], thetaLabel[1] + 9], THETA)}</g>`;
+  out += textAt([originX, row * PANEL.height + 350], rule);
+  return `${out}</g>`;
+}
+
+/** The 2 by 2 picture: the panels sit where their quarters lie, second and first above, third and fourth below. */
+function fourQuarters({ id, title, desc }) {
+  const width = 2 * PANEL.width;
+  const height = 2 * PANEL.height;
+  const dividers = `<line class="grid" x1="${PANEL.width}" y1="0" x2="${PANEL.width}" y2="${height}"/><line class="grid" x1="0" y1="${PANEL.height}" x2="${width}" y2="${PANEL.height}"/>`;
+  return `<svg class="graph-svg polar" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><desc id="${id}-d">${desc}</desc>${dividers}${QUARTERS.map(quarterPanel).join('')}</svg>`;
+}
+
 export const FIGURES = {
   // ---- lesson 1: a point from its distance and its angle ----
   'polar-coordinates-point': () => {
@@ -120,6 +201,13 @@ export const FIGURES = {
       desc: 'A polar grid with the x axis (the initial line) along the bottom and the y axis up the side, from minus 1 to 5. Dashed rings are drawn at distances 1 to 5 from the origin, and faint rays every 30 degrees. The point P is on the ring of radius 4, on the ray 60 degrees (pi over 3) from the initial line. A solid line of length r joins the origin to P, and an arc marks the angle theta between the initial line and that line. Two dashed lines from P reach the axes at x equals 2 and y equals about 3.46.',
     });
   },
+
+  // ---- lesson 1: the angle in each of the four quarters, with the worked-example points ----
+  'polar-coordinates-quarters': () => fourQuarters({
+    id: 'polar-coordinates-quarters',
+    title: 'Four small polar grids, one for each quarter, showing how the angle is made from the acute angle',
+    desc: 'Four panels, each placed where its quarter lies in the plane: second quarter top left, first quarter top right, third quarter bottom left, fourth quarter bottom right. Each panel has x and y axes over dashed rings one unit apart and faint rays every 30 degrees, and a solid line from the origin to one point: (-1, root 3), (3, 3), (-3, -4) and (3, -3). A solid arc marked phi is the acute angle between that line and the x axis. A dashed arc marked theta, with an arrowhead, turns from the initial line (the positive x axis) to the line: anticlockwise above the axis and clockwise below it. The rule under each panel is: theta = pi minus phi in the second quarter, theta = phi in the first, theta = phi minus pi in the third and theta = minus phi in the fourth.',
+  }),
 
   // ---- lesson 3: the cardioid r = 1 + cos(theta) ----
   'polar-coordinates-cardioid': () => {

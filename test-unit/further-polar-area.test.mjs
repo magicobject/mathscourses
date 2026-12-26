@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, CURVES, BOXES } from '../src/book/further/figures/polar-area.mjs';
+import { FIGURES, CURVES, BOXES, SLICE } from '../src/book/further/figures/polar-area.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -819,7 +819,13 @@ test('each figure is placed on the page once, and the shaded region of each has 
     'polar-area-line-cut': [BOXES.lineCut, (2 * Math.PI) / 3 + sqrt3 / 4],
   };
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `${id} is placed once`);
-  assert.equal(Object.keys(FIGURES).length, 9);
+  // the thin sector: half the integral of R squared minus r squared over its own small angle
+  const steps = 2000;
+  const width = (SLICE.to - SLICE.from) / steps;
+  let sliceArea = 0;
+  for (let step = 0; step < steps; step += 1) sliceArea += 0.5 * ((2 + 2 * Math.cos(SLICE.from + (step + 0.5) * width)) ** 2 - 2 ** 2) * width;
+  expected['polar-area-slice'] = [BOXES.slice, sliceArea];
+  assert.equal(Object.keys(FIGURES).length, 10);
   for (const [id, [box, area]] of Object.entries(expected)) assert.ok(close(shadedArea(FIGURES[id](), box), area, 3e-3), `${id}: shaded ${shadedArea(FIGURES[id](), box)} against ${area}`);
   assert.equal(shadedArea(FIGURES['polar-area-read-rose'](), BOXES.readRose), 0, 'the question picture shades nothing');
 });
@@ -853,4 +859,23 @@ test('every figure carries a title and a description, and the two that sit besid
   const questionFigures = FIGURES['polar-area-lune']() + FIGURES['polar-area-read-rose']();
   assert.doesNotMatch(questionFigures, /area of the shaded region is|\b(?:two|three|four|five|six|eight|\d+) petals|\bcos\b|5 pi over 4|9 pi over 4/i);
   assert.doesNotMatch(questionFigures, />[^<]*\bpi\b[^<]*over[^<]*</, 'no area is spelled out');
+});
+
+test('the thin sector picture measures r to the circle and R to the cardioid along its two sides', () => {
+  const svg = FIGURES['polar-area-slice']();
+  const unit = UNIT_OF(BOXES.slice);
+  const pole = [64 - BOXES.slice.x[0] * unit, 44 + BOXES.slice.y[1] * unit];
+  const sides = [...svg.matchAll(/<line class="line" x1="([0-9.]+)" y1="([0-9.]+)" x2="([0-9.]+)" y2="([0-9.]+)"/g)].map((found) => found.slice(1).map(Number));
+  assert.equal(sides.length, 2, 'two sides');
+  for (const [index, angle] of [SLICE.from, SLICE.to].entries()) {
+    const [x1, y1, x2, y2] = sides[index];
+    assert.ok(close(x1, pole[0], 1e-4) && close(y1, pole[1], 1e-4), 'a side starts at the pole');
+    assert.ok(close(Math.hypot(x2 - x1, y2 - y1) / unit, 2 + 2 * Math.cos(angle), 1e-3), 'a side ends on the cardioid');
+    assert.ok(Math.abs(Math.atan2(y1 - y2, x2 - x1) - angle) < 1e-3, 'a side is at its angle');
+  }
+  const measures = [...svg.matchAll(/<line class="tangent" x1="([0-9.]+)" y1="([0-9.]+)" x2="([0-9.]+)" y2="([0-9.]+)"/g)].map((found) => { const [x1, y1, x2, y2] = found.slice(1).map(Number); return Math.hypot(x2 - x1, y2 - y1) / unit; }).filter((length) => length > 1); // the short ones are the end marks
+  assert.equal(measures.filter((length) => length > 1).length, 2, 'two measuring lines');
+  assert.ok(close(measures[0], 2, 1e-3), 'r is measured from the pole to the circle');
+  assert.ok(close(measures[1], 2 + 2 * Math.cos(SLICE.to), 1e-3), 'R is measured from the pole to the cardioid');
+  for (const name of ['r', 'R', '\u03b4\u03b8']) assert.ok(svg.includes(`>${name}</text>`), `${name} is labelled`);
 });

@@ -27,6 +27,7 @@ import { EXTENSIONS } from '../src/book/extensions.mjs';
 import { LESSONS } from '../src/book/lessons.mjs';
 import { outlineTopicPage, planLessons, renderLessonIndex, renderLessonPage, lessonPlansCell } from './lessons-lib.mjs';
 import { namesOnly } from './know-more-lib.mjs';
+import { checkInternationalOnlyFlags, INTERNATIONAL_ONLY_LABEL } from './international-only.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import {
   buildGraph, expandInline, addQuestionIds, countQuestions, checkClosedAttributes,
@@ -64,6 +65,7 @@ const topics = TOPICS.map((t) => ({ ...t, strandName: STRANDS[t.strand].short })
 const graph = buildGraph(topics, {
   hasPage: (id) => existsSync(join(root, `src/pages/courses/gcse/${id}.html`)),
 });
+checkInternationalOnlyFlags(graph);
 const glossaryById = new Map(GLOSSARY.map((g) => [g.id, g]));
 if (glossaryById.size !== GLOSSARY.length) throw new Error('glossary: duplicate term id');
 for (const g of GLOSSARY) {
@@ -133,7 +135,7 @@ const bookTopicPages = liveTopics.map((t) => ({
   slug: `courses/gcse/${t.id}`,
   bookTopic: t.id,
   title: `${t.title} | GCSE Maths Course | Maths Courses`,
-  description: `GCSE maths: ${t.title}. Explanations, worked examples and check-your-knowledge questions with help when you are stuck.`,
+  description: `${t.internationalOnly ? 'International GCSE' : 'GCSE'} maths: ${t.title}. Explanations, worked examples and check-your-knowledge questions with help when you are stuck.`,
 }));
 
 // Teacher answer keys: one printable page per live topic, generated from the same source as the questions.
@@ -184,13 +186,18 @@ const lessonPages = [lessonIndexPage, ...lessonPlans.map((plan) => ({
   description: `A teacher's lesson plan for ${plan.topicTitle}, lesson ${plan.number}: a starter, a main lesson and a plenary, with links into the course.`,
 }))];
 
+function tierName(topic) {
+  if (topic.internationalOnly) return INTERNATIONAL_ONLY_LABEL;
+  return topic.tier === 'H' ? 'Higher' : 'Foundation and Higher';
+}
+
 function renderTeacherTable() {
   const rows = [...liveTopics].sort((a, b) => a.layer - b.layer || a.title.localeCompare(b.title)).map((t) => {
     const items = extractKey(read(`src/pages/courses/gcse/${t.id}.html`));
     const marked = items.filter((r) => r.marks).length;
     const marks = items.reduce((n, r) => n + r.marks, 0);
     const refs = (SPEC_REFS[t.id] ?? []).join(', ') || '–';
-    return `<tr><th scope="row"><a href="${t.id}.html">${t.title}</a></th><td>${t.tier === 'H' ? 'Higher' : 'Foundation and Higher'}</td><td>${t.strandName}</td><td>${items.length}</td><td>${marked} (${marks} marks)</td><td>${Math.max(1, Math.ceil(items.length / 12))}</td><td>${refs}</td><td><a href="key/${t.id}.html">Answer key</a></td><td>${lessonPlansCell(t.id, lessonPlans)}</td></tr>`;
+    return `<tr><th scope="row"><a href="${t.id}.html">${t.title}</a></th><td>${tierName(t)}</td><td>${t.strandName}</td><td>${items.length}</td><td>${marked} (${marks} marks)</td><td>${Math.max(1, Math.ceil(items.length / 12))}</td><td>${refs}</td><td><a href="key/${t.id}.html">Answer key</a></td><td>${lessonPlansCell(t.id, lessonPlans)}</td></tr>`;
   });
   for (const p of PAPERS) {
     const items = extractKey(read(`src/pages/courses/gcse/${p.id}.html`));
@@ -212,6 +219,7 @@ function renderRoutes() {
     if (id.startsWith('@')) return `<a href="${EXTRA[id].href}">${EXTRA[id].title}</a>`;
     const t = graph.get(id);
     if (!t || t.status !== 'live') throw new Error(`route: "${id}" is not a live topic`);
+    if (t.internationalOnly) throw new Error(`route: "${id}" is ${INTERNATIONAL_ONLY_LABEL}, and the routes are for English GCSE`);
     return `<a href="${id}.html">${t.title}</a>${t.tier === 'H' ? ' <span class="tier-tag">Higher</span>' : ''}`;
   };
   return ROUTES.map((r) => `<section class="route" id="route-${r.id}"><h2>${r.title}</h2><p>${r.blurb}</p><ol class="route-weeks">${r.weeks.map((w, i) => `<li><b>Week ${i + 1}:</b> ${w.map(link).join(', ')}</li>`).join('')}</ol></section>`).join('\n');
@@ -233,7 +241,7 @@ function searchPageFor(page, html) {
     href: `${page.slug.replace('courses/gcse/', '')}.html`,
     title: plainText(page.title.split(' | ')[0]),
     kind: topic ? 'Topic' : 'Page',
-    sub: topic ? topic.strandName : 'Course',
+    sub: topic ? [topic.strandName, topic.internationalOnly && INTERNATIONAL_ONLY_LABEL].filter(Boolean).join(', ') : 'Course',
     snippet: topic ? topic.flip : page.description,
     sections: page.searchSections,
     aliases: [page.searchWords, topic?.aka, ...(topic?.words ?? []).map((id) => glossaryById.get(id)?.term)].filter(Boolean).join(' '),

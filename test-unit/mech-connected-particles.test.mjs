@@ -329,6 +329,7 @@ test('each figure draws the forces the page says: weights down, tensions along t
   const acceleration = (angle) => `a|${angle}|acceleration`;
   const pulleyAcceleration = (angle) => `a|${angle}|${PULLEY_ACCELERATION_KIND}`;
   const along = (extra) => [force('W', 270), force('R', 90), acceleration(0), ...extra].sort();
+  const joined = (extra) => [force('T', 0), force('T', 180), acceleration(0), ...extra].sort();
   const pulleyTable = [force('W_A', 270), force('R', 90), force('T', 0), pulleyAcceleration(0), force('W_B', 270), force('T', 90), pulleyAcceleration(270)].sort();
   const pulleyHanging = [force('W_A', 270), force('T', 90), pulleyAcceleration(90), force('W_B', 270), force('T', 90), pulleyAcceleration(270)].sort();
   const expected = {
@@ -351,6 +352,15 @@ test('each figure draws the forces the page says: weights down, tensions along t
     'q-pulley-equations': pulleyTable,
     sledges: [force('72 N', 0), force('W', 270), force('R', 90), acceleration(0)].sort(),
     'system-table': [force('9.8 N', 0), acceleration(0)].sort(),
+    'sledge-last': along([force('Y', 0)]),
+    'sledges-behind': along([force('X', 0)]),
+    // the bodies joined in a line: each string pulls both of its ends inwards
+    'table-line': joined([force('30 N', 0)]),
+    'lorry-line': joined([force('2400 N', 0), force('240 N', 180)]),
+    'boxes-line': joined([force('40 N', 0)]),
+    'van-line': joined([force('3000 N', 0), force('100 N', 180)]),
+    'sledges-line': [force('X', 0), force('X', 180), force('Y', 0), force('Y', 180), force('72 N', 0), acceleration(0)].sort(),
+    'tractor-line': [force('X', 0), force('X', 180), force('1800 N', 0), acceleration(0)].sort(),
     'flip-pulley': [force('T', 90), pulleyAcceleration(90), force('T', 90), pulleyAcceleration(270)].sort(),
     'q-flip-table': [force('14 N', 0), pulleyAcceleration(0), force('14 N', 90), pulleyAcceleration(270)].sort(),
   };

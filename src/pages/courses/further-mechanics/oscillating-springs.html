@@ -404,6 +404,7 @@
   <div class="wrap narrow">
     <h2>5. Two springs or two strings</h2>
     <p><b>An example first.</b> A particle on a smooth table sits between two springs, one of stiffness 30 newtons per metre fixed to a wall on the left, one of stiffness 50 newtons per metre fixed to a wall on the right. At {m:O} both springs have their natural length. Move the particle a distance {m:x} to the right. The left spring is now stretched by {m:x}, so it pulls the particle left with {m:30x}. The right spring is <i>compressed</i> by {m:x}, so it pushes the particle left with {m:50x}. Both forces point back towards {m:O}: the resultant is {m:80x} to the left. They do not cancel; they add.</p>
+    <figure class="figure-lg">{fig:oscillating-springs-two-springs}<figcaption>Top: the particle at {m:O}, with both springs at their natural lengths. Bottom: the particle moved {m:x} to the right. The left spring pulls it left and the right spring pushes it left.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> when the particle moves {m:x} towards one fixed point, one spring or string gets longer by {m:x} and the other shorter by {m:x}.</p>
       <ul class="tick">
@@ -416,11 +417,13 @@
     <div class="worked">
       <h3>Worked example: two strings across a table</h3>
       <p>A particle of mass 0.9 kilograms lies on a smooth table, attached to two elastic strings, each of natural length 0.8 metres and modulus of elasticity 12 newtons. The other ends are fixed to two points on the table 2.4 metres apart. Show that the particle can move with simple harmonic motion along the line of the strings, and find the period.</p>
+      <figure class="figure-lg">{fig:oscillating-springs-table-strings}<figcaption>Lengths are in metres. When the particle moves {m:x} to the right, the left string gets longer by {m:x} and the right string gets shorter by {m:x}.</figcaption></figure>
       <ol class="steps"><li>Each string has stiffness {m:frac(12, 0.8)=15} newtons per metre. By symmetry {m:O} is the midpoint, where each extension is {m:frac(2.4-1.6, 2)=0.4} metres.</li><li>Positive is towards the right-hand point. At a displacement {m:x}, the left string has extension {m:0.4+x} and pulls left with {m:15(0.4+x)}; the right string has extension {m:0.4-x} and pulls right with {m:15(0.4-x)}.</li><li>Newton&rsquo;s second law: {m:0.9 frac(d^2x, dt^2)=15(0.4-x)-15(0.4+x)=-30x}, so {m:frac(d^2x, dt^2)=-frac(100, 3)x}.</li><li>Simple harmonic about the midpoint while both strings are taut, that is while the particle stays within 0.4 metres of it. {m:omega=5.7735} radians per second and the period is {m:frac(2 pi, 5.7735)=1.08828}, which is 1.09 seconds.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: two strings, one above and one below</h3>
       <p>A particle of mass 0.625 kilograms is fixed to two elastic strings, each of natural length 0.6 metres. The upper string, of modulus 18 newtons, is fixed to a point on a ceiling; the lower string, of modulus 12 newtons, to a point on the floor 2 metres directly below. Show that the particle can move with simple harmonic motion along the vertical line.</p>
+      <figure class="figure-lg">{fig:oscillating-springs-vertical-strings}<figcaption>The equilibrium position. The lengths add up to the 2 metres between the ceiling and the floor. The one force up balances the two forces down.</figcaption></figure>
       <ol class="steps"><li>The stiffnesses are 30 and 20 newtons per metre. In equilibrium, with extensions {m:e_1} (upper) and {m:e_2} (lower), {m:e_1+e_2=2-1.2=0.8} and the upward tension balances the weight and the lower tension: {m:30e_1=20e_2+0.625*9.8}.</li><li>So {m:30e_1=20(0.8-e_1)+6.125}, {m:50e_1=22.125}, {m:e_1=0.4425} and {m:e_2=0.3575} metres.</li><li>Downwards positive. At a distance {m:x} below {m:O}: {m:0.625 frac(d^2x, dt^2)=6.125+20(0.3575-x)-30(0.4425+x)}.</li><li>The constant terms are {m:6.125+7.15-13.275=0}, so {m:0.625 frac(d^2x, dt^2)=-50x} and {m:frac(d^2x, dt^2)=-80x}: simple harmonic about {m:O} with {m:omega=sqrt(80)=8.9443} radians per second, while the lower string stays taut ({m:x} less than 0.3575 metres).</li></ol>
     </div>
     <div class="worked faded">
@@ -836,7 +839,7 @@
       </ul>
       <div class="solution"><p>{m:omega^2=frac(32.4, 0.4)=81}, so {m:omega=9} radians per second and the amplitude is {m:frac(0.6, 9)=0.066667}, which is 0.0667 metres. That is less than the equilibrium extension, about 0.121 metres, so the string stays taut.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="space">
       <p class="qtext">A particle on a spring hanging from a ceiling is set oscillating on the Moon, where {m:g} is about a sixth of its value on Earth. How does its period compare with its period on Earth?</p>
       <ul class="options">
         <li data-correct>It is the same: {m:omega^2=frac(k, m)} has no {m:g} in it</li>

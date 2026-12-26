@@ -19,6 +19,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, prey, predators, PERIOD, QUARTER_TIMES } from '../src/book/further/figures/coupled-systems.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'coupled-systems.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -803,4 +804,38 @@ test('the page builds on particular integrals and nothing else, and the topic ro
   const extras = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics', 'coupled-systems.mjs'), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(extras), 'the extras file is plain ASCII');
   assert.match(extras, /predator prey/);
+});
+
+test('the two predator and prey figures are drawn from the solution of the worked example, and follow it', () => {
+  assert.deepEqual(Object.keys(FIGURES), ['coupled-systems-waves', 'coupled-systems-cycle']);
+  assert.equal(prey(0), 3);
+  assert.equal(predators(0), 0);
+  const step = 1e-5;
+  for (let t = 0; t <= PERIOD; t += 0.1) {
+    const rate = (fn) => (fn(t + step) - fn(t - step)) / (2 * step);
+    assert.ok(Math.abs(rate(prey) + 4 * predators(t)) < 1e-6, `dx/dt = -4y at ${t}`);
+    assert.ok(Math.abs(rate(predators) - prey(t)) < 1e-6, `dy/dt = x at ${t}`);
+    assert.ok(Math.abs(prey(t + PERIOD) - prey(t)) < 1e-9 && Math.abs(predators(t + PERIOD) - predators(t)) < 1e-9, 'period pi');
+    assert.ok(prey(t) <= prey(0) && predators(t) <= predators(PERIOD / 4), 'the marked peaks are the peaks');
+  }
+  assert.deepEqual(QUARTER_TIMES.map((t) => [prey(t), predators(t)].map((value) => Math.round(value * 1e6) / 1e6 + 0)), [[3, 0], [0, 1.5], [-3, 0], [0, -1.5]]);
+  const example = SOURCE.slice(SOURCE.indexOf('Worked example: predator and prey'), SOURCE.indexOf('Worked example: tanks that only trade salt'));
+  assert.ok(example.includes('{m:x=3cos 2t} and {m:y=frac(3, 2)sin 2t}'));
+  assert.ok(example.indexOf('{fig:coupled-systems-waves}') > example.indexOf('</ol>'), 'after the answer');
+  assert.ok(example.indexOf('{fig:coupled-systems-cycle}') > example.indexOf('{fig:coupled-systems-waves}'));
+});
+
+test('the loop is drawn to equal scale, with its arrowheads turning anticlockwise', () => {
+  const svg = FIGURES['coupled-systems-cycle']();
+  const dots = [...svg.matchAll(/<circle class="pt" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.equal(dots.length, 4);
+  assert.ok(Math.abs((dots[0][0] - dots[2][0]) - 2 * (dots[3][1] - dots[1][1])) < 1, 'the loop is twice as wide as it is high');
+  const heads = [...svg.matchAll(/data-time="[\d.]+" points="([^"]*)"/g)].map((found) => found[1].split(' ').map((corner) => corner.split(',').map(Number)));
+  assert.equal(heads.length, 4);
+  const [centreX, centreY] = [(dots[0][0] + dots[2][0]) / 2, (dots[1][1] + dots[3][1]) / 2];
+  for (const [tip, left, , right] of heads) {
+    const [baseX, baseY] = [(left[0] + right[0]) / 2, (left[1] + right[1]) / 2];
+    const turn = (baseX - centreX) * (centreY - tip[1]) - (centreY - baseY) * (tip[0] - centreX);
+    assert.ok(turn > 0, 'anticlockwise, with y measured up');
+  }
 });

@@ -1,13 +1,40 @@
 // Figures for the Potential energy and conservation of energy topic page
 // (src/pages/courses/further-mechanics/conservation-of-energy.html). Every figure is drawn by forceDiagram(),
-// inclinedPlane() (src/book/mech/figure-lib.mjs, re-exported by the Further Mechanics figure library) or energyBars()
-// (src/book/fmech/figure-lib.mjs) from the numbers it shows, so a picture cannot disagree with the working on the page.
+// inclinedPlane() (src/book/mech/figure-lib.mjs, re-exported by the Further Mechanics figure library) energyBars()
+// (src/book/fmech/figure-lib.mjs) or pendulumFigure() below from the numbers it shows, so a picture cannot disagree with the working on the page.
 // A force is a solid arrow and the way the body moves is a dashed arrow, so the two are never mistaken for each other.
 // A figure on a question carries only the question's given values: no title or description gives an answer.
 import { forceDiagram, inclinedPlane, energyBars } from '../figure-lib.mjs';
+import { angleArc, curveThrough, dimension, dot, fmt, guideLine, pointAlong, sketch, solidLine, surface, words } from '../figure-parts.mjs';
 
 const weight = { label: 'mg', angle: 270 };
 const moves = (label, angle, frame = 'page') => ({ label, angle, kind: 'motion', length: 1.1, frame });
+
+/** Lesson 4's pendulum: the length of the string in metres and the angle it is released at, from the downward vertical. */
+export const PENDULUM = Object.freeze({ length: 0.8, angle: 60 });
+
+/** The pendulum at release and at its lowest point, to scale, with the height fallen between two level lines. */
+function pendulumFigure(meta) {
+  const { length, angle } = PENDULUM;
+  const pivot = [290, 50];
+  const reach = 450 * length; // the string, in drawing units
+  const [release, lowest] = [pointAlong(pivot, reach, 270 + angle), pointAlong(pivot, reach, 270)];
+  const levelBelowPivot = [pivot[0], release[1]];
+  const path = Array.from({ length: 31 }, (_, step) => pointAlong(pivot, reach, 270 + (angle * step) / 30));
+  const middle = pointAlong(pivot, reach * 0.56, 270 + angle);
+  return sketch('pendulum', meta, 720, 450, [
+    surface([pivot[0] - 60, pivot[1]], [pivot[0] + 60, pivot[1]], [12, -14]),
+    guideLine([230, release[1]], [690, release[1]]), guideLine([230, lowest[1]], [690, lowest[1]]),
+    curveThrough(path, 'guide'),
+    solidLine(pivot, lowest, 'line'), solidLine(pivot, release, 'line'),
+    angleArc(pivot, 56, 270, 270 + angle, '60\u00b0', { labelRadius: 92 }),
+    words([middle[0] + 16, middle[1] - 14], '0.8 m', { anchor: 'start', small: true }),
+    dimension(pivot, levelBelowPivot, -34, '0.8 cos 60\u00b0 m', [-16, 8, 'end'], { guides: false }),
+    dimension([660, release[1]], [660, lowest[1]], 0, 'h', [-16, 8, 'end'], { guides: false }),
+    words([release[0] + 28, release[1] - 26], 'released', { small: true }), words([lowest[0] - 24, lowest[1] - 16], 'lowest', { anchor: 'end', small: true }),
+    dot(release, 13), dot(lowest, 13),
+  ], `data-fall="${fmt((lowest[1] - release[1]) / 450)}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: the work the weight can do ----
@@ -47,6 +74,11 @@ export const FIGURES = {
   }),
 
   // ---- lesson 4: slopes and curved paths ----
+  'conservation-of-energy-pendulum': () => pendulumFigure({
+    id: 'conservation-of-energy-pendulum',
+    title: 'A pendulum bob released with its string at 60 degrees to the vertical, and the bob at its lowest point',
+    desc: 'A string 0.8 metres long hangs from a fixed point. It is drawn twice: pulled aside at 60 degrees to the downward vertical, where the bob is released, and hanging straight down, where the bob is at its lowest point. A dashed curve joins the two positions. A dashed level line passes through each position. The first is 0.8 cos 60 degrees metres below the fixed point. The height fallen, h, is the distance between the two level lines.',
+  }),
   'conservation-of-energy-slide': () => inclinedPlane({
     id: 'conservation-of-energy-slide',
     title: 'A child sliding down a smooth slide inclined at 30 degrees to the horizontal',

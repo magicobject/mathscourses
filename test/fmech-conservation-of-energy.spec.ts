@@ -71,6 +71,7 @@ test.describe('the potential energy and conservation of energy page is well form
   test('the figures are drawn', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="forceDiagram"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="pendulum"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg[data-figure="inclinedPlane"]')).toHaveCount(3);
     await expect(page.locator('svg.graph-svg[data-figure="energyBars"]')).toHaveCount(3);
   });

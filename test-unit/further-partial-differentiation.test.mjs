@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { mathToLinear } from '../scripts/book-math.mjs';
-import { FIGURES, bowl, pass, sliceOfBowl, SLICE_TANGENT_X, SLICE_TANGENT_GRADIENT, BOWL_RING_HEIGHTS, PASS_HEIGHTS, passCrossing } from '../src/book/further/figures/partial-differentiation.mjs';
+import { FIGURES, bowl, pass, saddle, SADDLE_HEIGHTS, sliceOfBowl, SLICE_TANGENT_X, SLICE_TANGENT_GRADIENT, BOWL_RING_HEIGHTS, PASS_HEIGHTS, passCrossing } from '../src/book/further/figures/partial-differentiation.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -616,7 +616,7 @@ test('the figures carry numbers that are true, and every curve in them is drawn 
     assert.ok(/^[\x00-\x7f]*$/.test(svg.replace(/[\u0080-\uffff]/g, '')), `${id}: plain`);
     assert.ok(SOURCE.includes(`{fig:${id}}`), `${id}: the page uses it`);
   }
-  assert.equal(Object.keys(FIGURES).length, 3);
+  assert.equal(Object.keys(FIGURES).length, 6);
 });
 
 test('the question figure never gives its answer away in its title, description or the text round it', () => {
@@ -785,4 +785,28 @@ test('the page builds on its four prerequisites, and the topic row and extras ar
   assert.match(extras, /tangent plane/);
   const figures = readFileSync(join(ROOT, 'src', 'book', 'further', 'figures', 'partial-differentiation.mjs'), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(figures), 'the figures file is plain ASCII');
+});
+
+test('the surface figures draw the bowl and the saddle the page names, with their cuts and contours', () => {
+  const surface = FIGURES['partial-differentiation-surface']();
+  assert.match(surface, /class="surface-cut" data-held="y" data-value="1"/);
+  assert.match(surface, /data-point="1,1,3"/, 'the point (1, 1, 3) is on the bowl');
+  assert.ok(SOURCE.indexOf('{fig:partial-differentiation-surface}') < SOURCE.indexOf('{fig:partial-differentiation-slice}'), 'the surface comes before its slice');
+  const drawn = FIGURES['partial-differentiation-saddle']();
+  assert.match(drawn, /class="surface-cut" data-held="x" data-value="0"/);
+  assert.match(drawn, /class="surface-cut" data-held="y" data-value="0"/);
+  for (const step of [0.5, 1, 1.5]) assert.ok(saddle(step, 0) > 0 && saddle(-step, 0) > 0 && saddle(0, step) < 0 && saddle(0, -step) < 0, 'up along x and down along y');
+  // every curve of the contour map is at one of the labelled heights: read back from the drawn paths
+  const map = FIGURES['partial-differentiation-saddle-contours']();
+  const axes = [...map.matchAll(/<line class="axis" x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/g)].map((found) => found.slice(1).map(Number));
+  const [[left, zeroY, right], [zeroX, low, , high]] = axes;
+  const toGraph = ([px, py]) => [((px - zeroX) * 7.2) / (right - left), ((zeroY - py) * 5.8) / (low - high)];
+  const curves = [...map.matchAll(/<path class="(curve|curve-b)" d="([^"]*)"/g)].map((found) => ({ cls: found[1], points: found[2].slice(1).split(/\s*L/).map((pair) => toGraph(pair.trim().split(' ').map(Number))) }));
+  assert.equal(curves.length, 2 + 2 * SADDLE_HEIGHTS.length);
+  for (const { cls, points } of curves) {
+    const heights = points.map(([x, y]) => saddle(x, y));
+    const expected = cls === 'curve-b' ? 0 : SADDLE_HEIGHTS.find((height) => Math.abs(height - heights[Math.floor(heights.length / 2)]) < 0.2);
+    assert.notEqual(expected, undefined);
+    for (const height of heights) assert.ok(Math.abs(height - expected) < 0.2, `height ${height} on the curve of ${expected}`);
+  }
 });

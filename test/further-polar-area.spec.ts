@@ -74,6 +74,13 @@ test.describe('the Area in polar coordinates page marks answers as it promises',
     expect(wrongClicks).toBeLessThanOrEqual(3);
   });
 
+  test('the thin sector figure shades one slice and has a title and a description', async ({ page }) => {
+    const figure = page.locator('figure:has(#polar-area-slice-t)');
+    await expect(figure.locator('svg polygon.shade')).toHaveCount(1);
+    await expect(figure.locator('svg title')).toHaveText(/thin sector/);
+    await expect(figure.locator('svg desc')).toHaveText(/delta theta/);
+  });
+
   test('the cardioid figure shades one region and has a title that says what it is', async ({ page }) => {
     const figure = page.locator('figure', { hasText: 'cardioid' }).first();
     await expect(figure.locator('svg polygon.shade')).toHaveCount(1);

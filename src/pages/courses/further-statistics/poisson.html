@@ -129,7 +129,7 @@
       <ol class="ladder"><li>Does the count have a largest possible value?</li><li>Do the events happen one at a time, at random, at a steady rate?</li></ol>
       <div class="solution"><p>Customers arriving at random in a quiet hour fit all four conditions. The other two counts are numbers of successes in a fixed number of trials, which are binomial.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">Cars join a motorway at a slip road. The average rate is far higher between 8 am and 9 am than between 7 am and 8 am. A student models the number of cars in one hour from 7 am to 9 am as Poisson. Which condition fails?</p>
       <ul class="options">
         <li data-correct>The rate is not constant</li>
@@ -139,7 +139,7 @@
       <ol class="ladder"><li>Which of the four conditions is about the rate?</li><li>Compare the two hours.</li></ol>
       <div class="solution"><p>A Poisson model needs one constant average rate. This rate is higher in the second hour, so the condition &ldquo;constant average rate&rdquo; fails.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A door sensor in a shop counts 15 customers in 6 hours on average, arriving at random. {m:X} is the number of customers in one hour. Which is the distribution of {m:X}?</p>
       <ul class="options">
         <li data-correct>{m:X sim "Po"(2.5)}</li>
@@ -212,7 +212,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: the Poisson formula</h2>
-    <div class="q" data-answers="0.1850" data-mode="value">
+    <div class="q" data-answers="0.1850" data-mode="value" data-context="business">
       <p class="qtext">The number of customers who enter a shop in a minute is {m:X sim "Po"(3.5)}. Find {m:P(X=2)}, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:P(X=x)=frac(e^(-lambda) lambda^x, x!)}, with the mean and the value of {m:x} from the question.</li><li>{m:x!} means {m:x} times every whole number below it, down to 1.</li></ol>
       <ul class="wrong">
@@ -220,7 +220,7 @@
       </ul>
       <div class="solution"><p>{m:P(X=2)=frac(e^(-3.5)*3.5^2, 2)=frac(0.030197*12.25, 2)=0.18496}, which is 0.1850.</p></div>
     </div>
-    <div class="q" data-answers="0.4966" data-mode="value">
+    <div class="q" data-answers="0.4966" data-mode="value" data-context="travel">
       <p class="qtext">Cars pass a speed camera at random, with mean 0.7 a minute. Find the probability that no car passes in a minute, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim "Po"(0.7)}, and you want {m:P(X=0)}.</li><li>Recall the value of a number to the power 0, and of {m:0!}.</li></ol>
       <ul class="wrong">
@@ -315,7 +315,7 @@
       </ul>
       <div class="solution"><p>{m:P(X<3)=P(X<=2)=0.16264}, which is 0.1626.</p></div>
     </div>
-    <div class="q" data-answers="0.8270" data-mode="value">
+    <div class="q" data-answers="0.8270" data-mode="value" data-context="business">
       <p class="qtext">A call centre receives {m:X sim "Po"(7)} complaints in a morning. Find the probability of at least 5 complaints, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>At least 5 is every value except 0 to 4.</li><li>{m:P(X>=5)=1-P(X<=4)}.</li></ol>
       <ul class="wrong">
@@ -323,7 +323,7 @@
       </ul>
       <div class="solution"><p>{m:P(X>=5)=1-P(X<=4)=1-0.17299=0.82701}, which is 0.8270.</p></div>
     </div>
-    <div class="q" data-answers="0.6512" data-mode="value">
+    <div class="q" data-answers="0.6512" data-mode="value" data-context="animals">
       <p class="qtext">A pond is visited by {m:X sim "Po"(4)} herons in a day. Find the probability that between 3 and 6 herons visit, inclusive, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The values are 3, 4, 5 and 6.</li><li>{m:P(3<=X<=6)=P(X<=6)-P(X<=2)}.</li></ol>
       <ul class="wrong">
@@ -331,7 +331,7 @@
       </ul>
       <div class="solution"><p>{m:P(3<=X<=6)=P(X<=6)-P(X<=2)=0.88933-0.23810=0.65122}, which is 0.6512.</p></div>
     </div>
-    <div class="q" data-answers="0.3322" data-mode="value">
+    <div class="q" data-answers="0.3322" data-mode="value" data-context="sport">
       <p class="qtext">The number of goals in a hockey match is modelled by {m:X sim "Po"(3.8)}. Find the probability of more than 4 goals, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>More than 4 means 5, 6, 7, &hellip;</li><li>{m:P(X>4)=1-P(X<=4)}.</li></ol>
       <ul class="wrong">
@@ -407,7 +407,7 @@
       </ul>
       <div class="solution"><p>{m:Var(X)=6}, so the standard deviation is {m:sqrt(6)=2.44949}, which is 2.45.</p></div>
     </div>
-    <div class="q" data-answers="0.0019" data-mode="value">
+    <div class="q" data-answers="0.0019" data-mode="value" data-context="travel">
       <p class="qtext">The number of buses that arrive at a stop in a quarter of an hour has a Poisson distribution with standard deviation 2.5. Find the probability that no bus arrives, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The mean of a Poisson variable is its variance, and the variance is the standard deviation squared.</li><li>{m:lambda=2.5^2}. Then {m:P(X=0)=e^(-lambda)}.</li></ol>
       <ul class="wrong">
@@ -415,7 +415,7 @@
       </ul>
       <div class="solution"><p>{m:lambda=2.5^2=6.25}, so {m:P(X=0)=e^(-6.25)=0.00193}, which is 0.0019.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">The number of customer complaints received each day for 80 days has sample mean 5.2 and sample variance {m:s^2=5.0}. What does this say about a Poisson model?</p>
       <ul class="options">
         <li data-correct>The mean and variance are close, so a Poisson model is plausible</li>
@@ -434,7 +434,7 @@
       </ul>
       <div class="solution"><p>{m:E(X^2)=Var(X)+(E(X))^2=4+4^2=20}.</p></div>
     </div>
-    <div class="q" data-answers="0.3840" data-mode="value">
+    <div class="q" data-answers="0.3840" data-mode="value" data-context="business">
       <p class="qtext">The number of visitors to a museum stall in a minute is {m:X sim "Po"(5)}. Find the probability that {m:X} is greater than its mean, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The mean of {m:X} is {m:lambda}.</li><li>Greater than the mean means {m:X>5}, so {m:P(X>5)=1-P(X<=5)}.</li></ol>
       <ul class="wrong">
@@ -506,7 +506,7 @@
       </ul>
       <div class="solution"><p>{m:lambda=42*frac(3, 60)=2.1}, and {m:P(X>=1)=1-e^(-2.1)=1-0.12246=0.87754}, which is 0.8775.</p></div>
     </div>
-    <div class="q" data-answers="0.2102" data-mode="value">
+    <div class="q" data-answers="0.2102" data-mode="value" data-context="english">
       <p class="qtext">Misprints occur in a book at random, at a mean of 0.35 a page. Find the probability that a 12 page chapter has at most 2 misprints, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The mean for 12 pages is {m:0.35*12}.</li><li>Use the Poisson cumulative function with that mean and {m:x=2}.</li></ol>
       <ul class="wrong">
@@ -522,7 +522,7 @@
       </ul>
       <div class="solution"><p>{m:lambda=0.8*6=4.8}, and {m:P(X>=5)=1-P(X<=4)=1-0.47626=0.52374}, which is 0.5237.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A shop has a mean of 6 customers every 10 minutes, at random. {m:X} is the number of customers in 25 minutes. Which is the distribution of {m:X}?</p>
       <ul class="options">
         <li data-correct>{m:X sim "Po"(15)}</li>
@@ -578,7 +578,7 @@
       </ul>
       <div class="solution"><p>{m:X+Y sim "Po"(1.8+2.7)}, which is {m:X+Y sim "Po"(4.5)}, so {m:P(X+Y=4)=0.18981}, which is 0.1898.</p></div>
     </div>
-    <div class="q" data-answers="0.3575" data-mode="value">
+    <div class="q" data-answers="0.3575" data-mode="value" data-context="business">
       <p class="qtext">A bookshop receives a mean of 3 online orders an hour and, independently, a mean of 5 phone orders every 2 hours, both at random. Find the probability that it receives at most 4 orders of both kinds in one hour, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Rescale the phone orders to one hour first.</li><li>The phone mean per hour is {m:frac(5, 2)}. Add it to 3, then use the cumulative function.</li></ol>
       <ul class="wrong">
@@ -660,7 +660,7 @@
       </ul>
       <div class="solution"><p>{m:lambda=500*0.008=4}, so {m:P(X<=2)} is about 0.23810, which is 0.2381. The exact binomial value is 0.2369, so the approximation is close, but not equal.</p></div>
     </div>
-    <div class="q" data-answers="0.1336" data-mode="value">
+    <div class="q" data-answers="0.1336" data-mode="value" data-context="engineering">
       <p class="qtext">A fault occurs in each of 250 metres of cable independently with probability 0.01. Use a Poisson approximation to find the probability of exactly 4 faults, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The number of faults is {m:B(250, 0.01)}. Find the approximating mean.</li><li>{m:lambda=250*0.01}. Then {m:P(X=4)=frac(e^(-lambda) lambda^4, 4!)}.</li></ol>
       <ul class="wrong">
@@ -668,7 +668,7 @@
       </ul>
       <div class="solution"><p>{m:lambda=250*0.01=2.5}, so {m:P(X=4)} is about {m:frac(e^(-2.5)*2.5^4, 24)=0.13360}, which is 0.1336. The exact binomial value is 0.1341.</p></div>
     </div>
-    <div class="q" data-answers="0.2149" data-mode="value">
+    <div class="q" data-answers="0.2149" data-mode="value" data-context="nature">
       <p class="qtext">In a very large field of plants, each plant independently has a disease with probability 0.004. In a sample of 1000 plants, find, using a Poisson approximation, the probability that at least 6 have the disease, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(1000, 0.004)}, approximately {m:"Po"(np)}.</li><li>At least 6 is {m:1-P(X<=5)}.</li></ol>
       <ul class="wrong">
@@ -703,7 +703,7 @@
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise a Poisson model, name the condition that fails, and say why it fails <em>in this context</em>.</p>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A cafe models the number of customers who enter in a minute as Poisson. Most customers come in groups of three or four, such as families. Which condition fails?</p>
       <ul class="options">
         <li data-correct>The customers do not arrive one at a time, or independently: a group arrives together, and one person arriving makes others arrive too</li>
@@ -713,7 +713,7 @@
       <ol class="ladder"><li>Is a group of four arriving four separate events or one?</li><li>Which condition is about events affecting each other?</li></ol>
       <div class="solution"><p>The people in a group arrive together, so the events are not single, and not independent: if one person arrives, the others are certain to. The counts would be more spread out than a Poisson variable, whose variance equals its mean.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="medicine">
       <p class="qtext">A hospital records its emergency admissions each day for a year and models the number in a day as {m:"Po"(lambda)}, with {m:lambda} the average for the year. Admissions are much higher in winter than in summer. What is wrong with the model?</p>
       <ul class="options">
         <li data-correct>The rate is not constant through the year, so one {m:lambda} is wrong for most days</li>
@@ -723,7 +723,7 @@
       <ol class="ladder"><li>Which of the four conditions is about the rate?</li><li>Compare winter days with summer days.</li></ol>
       <div class="solution"><p>The condition &ldquo;constant average rate&rdquo; fails. A single yearly {m:lambda} would be too low for winter days and too high for summer days. Model each season with its own {m:lambda}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="engineering">
       <p class="qtext">A lift carries at most 8 people. The number of passengers in a trip is modelled by {m:X sim "Po"(5)}. What is wrong with the model?</p>
       <ul class="options">
         <li data-correct>A Poisson variable has no largest value, so the model gives a probability of about 0.0681 to 9 or more passengers, which is impossible</li>
@@ -840,7 +840,7 @@
       <ol class="ladder"><li>What interval is the mean 5 for?</li><li>What fraction of that interval is 20 minutes?</li></ol>
       <div class="solution"><p>The mean 5 is for an hour. For 20 minutes it is {m:5*frac(20, 60)=frac(5, 3)=1.667}, and {m:P(X=2)=frac(e^(-1.667)*1.667^2, 2)=0.26233}, which is 0.2623.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="sport">
       <p class="qtext"><b>Cal says:</b> the number of goals a team scores in a match is {m:X sim "Po"(2.5)}. He says that the number of goals in three matches is {m:3X}, which is {m:"Po"(7.5)}, because the mean triples. What went wrong?</p>
       <ul class="options">
         <li data-correct>{m:3X} has mean 7.5 but variance {m:3^2*2.5=22.5}, so it is not Poisson. The three matches are separate, and the total is {m:X_1+X_2+X_3 sim "Po"(7.5)}</li>
@@ -875,7 +875,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="0.0884" data-mode="value">
+    <div class="q" data-answers="0.0884" data-mode="value" data-context="business">
       <p class="qtext">A kiosk has a mean of 2.2 customers every 20 minutes, at random. Find the probability that fewer than 3 customers arrive in 50 minutes, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>50 minutes is 2.5 periods of 20 minutes.</li><li>{m:lambda=2.2*2.5}. Fewer than 3 is {m:P(X<=2)}.</li></ol>
       <ul class="wrong">
@@ -884,7 +884,7 @@
       </ul>
       <div class="solution"><p>{m:lambda=2.2*2.5=5.5}, and {m:P(X<3)=P(X<=2)=0.08838}, which is 0.0884.</p></div>
     </div>
-    <div class="q" data-answers="0.2633" data-mode="value">
+    <div class="q" data-answers="0.2633" data-mode="value" data-context="business">
       <p class="qtext">Two independent checkouts have {m:"Po"(1.9)} and {m:"Po"(2.4)} customers arriving in a minute. Find the probability that at least 6 customers arrive at the two together in a minute, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Add the means to get the distribution of the total.</li><li>At least 6 is {m:1-P(T<=5)}.</li></ol>
       <ul class="wrong">
@@ -918,7 +918,7 @@
       </ul>
       <div class="solution"><p>{m:E(X^2)=lambda+lambda^2=30}, so {m:lambda^2+lambda-30=0}, which is {m:(lambda-5)(lambda+6)=0}. So {m:lambda=5} or {m:lambda=-6}. A mean number of events is positive, so {m:lambda=5}.</p></div>
     </div>
-    <div class="q" data-answers="0.6671" data-mode="value">
+    <div class="q" data-answers="0.6671" data-mode="value" data-context="business">
       <p class="qtext">Parcels reach a depot at random, at a mean of 3.3 an hour. Find the probability that at least one parcel arrives in a 20 minute period, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>20 minutes is {m:frac(20, 60)} of an hour, so {m:lambda=3.3*frac(1, 3)}.</li><li>At least one is {m:1-P(X=0)}.</li></ol>
       <ul class="wrong">
@@ -944,7 +944,7 @@
         <ul class="markscheme"><li><b>B1</b> for one condition, such as calls occurring singly, at random or at a constant average rate</li><li><b>B1</b> for a second, different condition, such as calls being independent of each other</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.2642" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.2642" data-mode="value" data-marks="3" data-context="business">
       <p class="qtext"><b>(b)</b> [3 marks] Find the probability that the garage receives at least 2 calls in a 5 minute period. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Find the mean number of calls in 5 minutes first.</li><li>At least 2 is {m:1-P(X<=1)}.</li></ol>
       <ul class="wrong">
@@ -955,7 +955,7 @@
         <ul class="markscheme"><li><b>M1</b> for the mean for 5 minutes, {m:lambda=12*frac(5, 60)=1}</li><li><b>M1</b> for {m:1-P(X<=1)}</li><li><b>A1</b> for 0.2642</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.1550" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.1550" data-mode="value" data-marks="3" data-context="business">
       <p class="qtext"><b>(c)</b> [3 marks] Find the probability that the garage receives fewer than 9 calls in one hour. Type the answer to 4 decimal places, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>In one hour, {m:lambda} is the rate itself.</li><li>Fewer than 9 is {m:P(X<=8)}.</li></ol>
       <ul class="wrong">

@@ -339,7 +339,9 @@
     <h2>3. Rotations about the origin</h2>
     <p>A <b>{term:rotation-matrix|rotation}</b> turns every point about a fixed point, the <b>centre</b>, through an angle. Here the centre is the origin. An angle is positive when the turn is <b>anticlockwise</b>, and a clockwise turn through {m:theta} is an anticlockwise turn through {m:-theta}.</p>
     <p>To find the matrix of the rotation through {m:theta}, find where i and j go. Start with a quarter turn, {m:90deg} anticlockwise. The point i, {m:(1, 0)}, turns straight up to {m:(0, 1)}. The point j, {m:(0, 1)}, turns to the left, to {m:(-1, 0)}. A quarter turn sends any point {m:(x, y)} to {m:(-y, x)}. To see why, draw the right-angled triangle with corners at the origin, {m:(x, 0)} and {m:(x, y)}, and turn it. The side along the x-axis now points up the y-axis, so {m:(x, 0)} goes to {m:(0, x)}. The side that went up {m:y} now points to the left, so the corner {m:(x, y)} goes to {m:(-y, x)}.</p>
+    <figure class="figure-lg">{fig:matrix-transformations-quarter-turn}<figcaption>The dashed triangle turns a quarter turn anticlockwise. Its sides keep their lengths, so the corner {m:(x, y)} moves to {m:(-y, x)}.</figcaption></figure>
     <p>Now turn through {m:30deg}. The point i stays on the circle of radius 1, so it goes to {m:(cos 30deg, sin 30deg)}, which is about {m:(0.87, 0.5)}. The point j starts a quarter turn ahead of i, and it stays a quarter turn ahead as they turn. So the image of j is the image of i turned a quarter turn more: {m:(0.87, 0.5)} goes to {m:(-0.5, 0.87)}.</p>
+    <figure class="figure-lg">{fig:matrix-transformations-unit-circle}<figcaption>Both i and j turn through the same angle {m:theta} on the circle of radius 1, drawn here with {m:theta=30deg}.</figcaption></figure>
     <p>The same works for any angle {m:theta}. The point i goes to {m:(cos theta, sin theta)}, and j goes to that point turned a quarter turn, which is {m:(-sin theta, cos theta)}. These are the columns:</p>
     <p>{m:mat(cos theta, -sin theta; sin theta, cos theta)}</p>
     <p>The special cases come from the exact values of sine and cosine. Rotation through {m:90deg} anticlockwise is {m:mat(0, -1; 1, 0)}. Rotation through {m:180deg} is {m:mat(-1, 0; 0, -1)}. Rotation through {m:270deg} anticlockwise, which is the same as {m:90deg} clockwise, is {m:mat(0, 1; -1, 0)}.</p>
@@ -824,7 +826,8 @@
       <li><b>About the x-axis:</b> {m:mat(1, 0, 0; 0, cos theta, -sin theta; 0, sin theta, cos theta)}.</li>
       <li><b>About the y-axis:</b> {m:mat(cos theta, 0, sin theta; 0, 1, 0; -sin theta, 0, cos theta)}.</li>
     </ul>
-    <!-- No figure for this lesson: the three-dimensional figures come with the vectors topics, so the lesson is worked in coordinates. -->
+    <figure class="figure-lg">{fig:matrix-transformations-about-z}<figcaption>A rotation about the z-axis. Both i and j turn through {m:theta}, and k stays where it is. The x-axis comes out of the page towards you.</figcaption></figure>
+    <figure class="figure-lg">{fig:matrix-transformations-axis-cycle}<figcaption>The three positive directions of turning. Each curved arrow goes from one axis to the next, in the order x, y, z, x.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a three-dimensional transformation has a 3 by 3 matrix whose columns are the images of i, j and k. A reflection in a coordinate plane changes the sign of one coordinate. A rotation about an axis leaves that axis fixed, and the other two columns turn like the two-dimensional rotation.</p>
     </div>
@@ -834,6 +837,7 @@
       <ol class="steps"><li>The matrix is {m:mat(1, 0, 0; 0, 1, 0; 0, 0, -1)}.</li><li>{m:mat(1, 0, 0; 0, 1, 0; 0, 0, -1)mat(2; -1; 4)=mat(2; -1; -4)}.</li></ol>
       <p>The image is {m:(2, -1, -4)}. Only the sign of z changes.</p>
     </div>
+    <figure class="figure-lg">{fig:matrix-transformations-reflect-z}<figcaption>The plane {m:z=0} is shaded. The point and its image are the same distance from it, on opposite sides.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a rotation about the z-axis</h3>
       <p>Write down the matrix of the rotation through {m:90deg} about the z-axis, and find the image of {m:(2, -1, 4)}.</p>

@@ -1008,6 +1008,24 @@ const STATED: Record<string, Stated> = {
     desc: { t0: '(5, 1)', t90: '(2, 4)', t180: '(-1, 1)', t270: '(2, -2)', centre: '(2, 1)' },
     on: { t0: [0], t90: [0], t180: [0], t270: [0], centre: [] }, equal: true,
   },
+  [`${ID}-angle`]: {
+    curves: [{ cls: 'curve', fx: (t) => 2 + 3 * Math.cos(t), fy: (t) => 1 + 3 * Math.sin(t), t0: 0, t1: TAU }],
+    points: { P: [2 + 3 * C(65), 1 + 3 * S(65)], centre: [2, 1] },
+    labels: { P: 'P', centre: '(2, 1)' }, desc: { P: 'P is a marked point', centre: '(2, 1)' },
+    on: { P: [0], centre: [] }, equal: true,
+  },
+  [`${ID}-area-strip`]: {
+    curves: [{ cls: 'curve', fx: (t) => t * t + 1, fy: (t) => 3 * t, t0: 0, t1: 3.2 }],
+    points: { start: [2, 3], end: [10, 9] }, labels: { start: 't = 1', end: 't = 3' }, desc: { start: '(2, 3)', end: '(10, 9)' }, on: { start: [0], end: [0] },
+  },
+  [`${ID}-area-check`]: {
+    curves: [{ cls: 'curve', fx: (t) => t * t + 1, fy: (t) => 3 * t, t0: 0, t1: 3.2 }],
+    points: { start: [2, 3], end: [10, 9] }, labels: { start: '3', end: '9' }, desc: { start: '(2, 3)', end: '(10, 9)' }, on: { start: [0], end: [0] },
+  },
+  [`${ID}-area-backwards`]: {
+    curves: [{ cls: 'curve', fx: (t) => 10 - t * t, fy: (t) => 2 * t, t0: 0, t1: 3 }],
+    points: { start: [10, 0], end: [1, 6] }, labels: { start: 't = 0', end: 't = 3' }, desc: { start: '(10, 0)', end: '(1, 6)' }, on: { start: [0], end: [0] },
+  },
   [`${ID}-sketch`]: {
     curves: [{ cls: 'curve', fx: (t) => 3 - t, fy: (t) => t * t - 4, t0: -3, t1: 3 }],
     points: { start: [6, 5], end: [0, 5], x1: [1, 0], x2: [5, 0], low: [3, -4] },

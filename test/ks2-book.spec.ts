@@ -249,7 +249,7 @@ for (const id of LIVE) {
 }
 
 // ---- Backlog 8a: phone folds, Start button, hub cards, tool help, big screens, success state (docs/ks2-backlog.md) ----
-const hasTypedAnswer = (html: string) => /<div class="q" data-answers="\d+" data-mode="value">/.test(html);
+const hasTypedAnswer = (html: string) => /<div class="q" data-answers="\d+" data-mode="value"/.test(html);
 
 test('every mission hero has a Start button that points at the first lesson section and moves focus there', async ({ page }) => {
   test.skip(!LIVE.length, 'no live mission yet');
