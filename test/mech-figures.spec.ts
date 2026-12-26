@@ -20,7 +20,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 test('there is a sample of every figure', () => {
   expect(Object.keys(FIGURES).sort()).toEqual([
-    'beam', 'beamReactions', 'displacementTime', 'displacementTimeTwoCurves', 'forceDiagramBlock', 'forceDiagramCeiling', 'forceDiagramMotionKinds',
+    'beam', 'beamReactions', 'bodyLineSystem', 'bodyLineTension', 'bodyLineTrain', 'displacementTime', 'displacementTimeTwoCurves', 'forceDiagramBlock', 'forceDiagramCeiling', 'forceDiagramMotionKinds',
     'forceDiagramOffsets', 'forceDiagramParticle', 'forceDiagramSharedLine', 'forceDiagramSurface', 'forceDiagramUnknown', 'inclinedPlane',
     'inclinedPlaneLabelled', 'inclinedPlaneMarked', 'inclinedPlaneRightAngle', 'inclinedPlaneShallow', 'inclinedPlaneSteep', 'inclinedPlaneUnknownAngle',
     'inclinedPlaneVerySteep', 'motionLineCatchUp', 'motionLineKey', 'motionLineOneBody', 'projectileBelow', 'projectileCliff', 'projectileHidden',

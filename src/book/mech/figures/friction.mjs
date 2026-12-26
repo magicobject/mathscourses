@@ -6,7 +6,9 @@
 // values: an unknown force (friction, as a rule) is drawn at one neutral length with a letter, never a number. On a
 // slope an angle is measured from the direction UP the slope (frame 'slope'): 0 is up the slope, 90 is the normal
 // reaction's direction, 180 is down the slope. Elsewhere directions are degrees anticlockwise from the right.
-import { forceDiagram, inclinedPlane } from '../figure-lib.mjs';
+import { forceDiagram, inclinedPlane, motionGraph, DRAWING_HELPERS } from '../figure-lib.mjs';
+
+const { fmt, esc, wrap, arrowSvg, labelBeyond, keySvg } = DRAWING_HELPERS;
 
 const RIGHT = 0;
 const UP = 90;
@@ -40,6 +42,42 @@ const onFloor = (id, { title, desc, bodyLabel, forces, marks = [] }) => forceDia
   id: `friction-${id}`, title, desc, body: 'block', bodyLabel, surface: 'below', spreadParallel: true, key: forces.some((force) => force.kind), forces, marks,
 });
 
+/** The one scale for the horizontal arrows of the three pushed-box pictures, in drawing units per newton. */
+const UNITS_PER_NEWTON = 3.2;
+/** The greatest friction on that box, mu R = 0.5 times 98 N. */
+const GREATEST_FRICTION = 49;
+
+/**
+ * The 10 kg box of the first example, pushed with `pushNewtons` while the friction is `frictionNewtons`. The push and the
+ * friction are drawn to one scale across all three pictures, which forceDiagram's lengths (0.5 to 1.4) cannot do. W and R
+ * are equal, 98 N each, and are not drawn to that scale. `state` is written in the corner; `slides` adds the acceleration.
+ */
+const pushedBox = (id, { title, desc, pushNewtons, frictionNewtons, state, slides = false }) => {
+  const [cx, cy, halfWidth, halfHeight, verticalLength] = [360, 165, 46, 28, 80];
+  const floorY = cy + halfHeight;
+  const data = (name, angle, kind = 'force') => ` data-force="${esc(name)}" data-angle="${angle}" data-kind="${kind}"`;
+  const hatching = Array.from({ length: 23 }, (_, i) => 84 + i * 26)
+    .filter((x) => Math.abs(x - 7 - cx) > 16)
+    .map((x) => `<line class="ground-hatch" x1="${x}" y1="${floorY + 4}" x2="${x - 14}" y2="${floorY + 20}"/>`).join('');
+  const text = (x, y, anchor, words, cls = '') => `<text class="svg-t${cls}" x="${fmt(x)}" y="${y}" text-anchor="${anchor}">${words}</text>`;
+  const pieces = [
+    `<g class="surface" data-surface="below"><line class="ground" x1="70" y1="${floorY}" x2="650" y2="${floorY}"/>${hatching}</g>`,
+    `<rect class="body-block" x="${cx - halfWidth}" y="${cy - halfHeight}" width="${halfWidth * 2}" height="${halfHeight * 2}"/>`,
+    text(cx, cy + 7, 'middle', '10 kg', ' small'),
+    arrowSvg(cx, floorY, cx, floorY + verticalLength, { data: data('W', 270) }),
+    labelBeyond(cx, floorY + verticalLength, 270, 'W'),
+    arrowSvg(cx, cy - halfHeight, cx, cy - halfHeight - verticalLength, { data: data('R', 90) }),
+    labelBeyond(cx, cy - halfHeight - verticalLength, 90, 'R'),
+    arrowSvg(cx + halfWidth, cy, cx + halfWidth + pushNewtons * UNITS_PER_NEWTON, cy, { data: data(`push ${pushNewtons} N`, 0) }),
+    text(cx + 20, cy - 40, 'start', `push ${pushNewtons} N`),
+    arrowSvg(cx - halfWidth, cy, cx - halfWidth - frictionNewtons * UNITS_PER_NEWTON, cy, { data: data(`friction ${frictionNewtons} N`, 180) }),
+    text(cx - 20, cy - 40, 'end', `friction ${frictionNewtons} N`),
+    text(40, 40, 'start', state, ' small'),
+    slides ? arrowSvg(500, 75, 596, 75, { kind: 'acceleration', data: data('a', 0, 'acceleration') }) + text(612, 83, 'start', 'a', ' alt') + keySvg(['acceleration'], 326) : '',
+  ];
+  return wrap('forceDiagram', { id: `friction-${id}`, title, desc }, 720, 340, pieces.join(''), ' data-body="block" data-surface="below"');
+};
+
 /**
  * A block on a rough slope, with the forces on it: the weight, a normal reaction (known, so shorter than the weight by the
  * factor cos(theta), or unknown), and `others`. `angleLabel` writes a letter or a question mark at the foot instead of the angle.
@@ -51,6 +89,44 @@ const onSlope = (id, { title, desc, angle, others, reaction = 'known', angleLabe
 
 export const FIGURES = {
   // ---- lesson 1: friction and the limit F <= mu R ----
+  'friction-push-20': () => pushedBox('push-20', {
+    title: 'A box pushed with 20 N stays at rest',
+    desc: 'A block labelled 10 kilograms on a level floor, marked at rest. An arrow labelled W points down and an arrow labelled R points up, equally long. An arrow labelled push 20 N points to the right and an arrow labelled friction 20 N points to the left, the same length as the push. W and R are not drawn to the scale of the push.',
+    pushNewtons: 20,
+    frictionNewtons: 20,
+    state: 'at rest',
+  }),
+  'friction-push-40': () => pushedBox('push-40', {
+    title: 'A box pushed with 40 N stays at rest',
+    desc: 'The same block of 10 kilograms, marked at rest. W points down and R points up. An arrow labelled push 40 N points to the right and an arrow labelled friction 40 N points to the left. Both are twice as long as the arrows for 20 N. W and R are not drawn to the scale of the push.',
+    pushNewtons: 40,
+    frictionNewtons: 40,
+    state: 'at rest',
+  }),
+  'friction-push-60': () => pushedBox('push-60', {
+    title: 'A box pushed with 60 N slides',
+    desc: 'The same block of 10 kilograms, marked slides. W points down and R points up. An arrow labelled push 60 N points to the right and a shorter arrow labelled friction 49 N points to the left. A dotted arrow labelled a, above and to the right, shows that the box accelerates to the right. W and R are not drawn to the scale of the push.',
+    pushNewtons: 60,
+    frictionNewtons: GREATEST_FRICTION,
+    state: 'slides',
+    slides: true,
+  }),
+  'friction-push-graph': () => motionGraph({
+    id: 'friction-push-graph',
+    title: 'The friction on the box against the push',
+    desc: 'A graph of the friction in newtons against the push in newtons. The line starts at 0 and rises so that the friction equals the push, passing through the points (20, 20) and (40, 40). At a push of 49 newtons it reaches its corner, labelled limiting friction, mu R. From there the line is level at 49 newtons, passing through the point (60, 49). The sloping part is labelled at rest and the level part is labelled slides.',
+    // A graph of friction against push, drawn by the graph helper: its axes are renamed, and its line is F = push up to mu R, then level.
+    kind: 'velocity-time',
+    xName: 'push', xUnit: 'N', yName: 'friction', yUnit: 'N',
+    points: [[0, 0], [GREATEST_FRICTION, GREATEST_FRICTION], [80, GREATEST_FRICTION]],
+    x: [0, 80, 20], y: [0, 60, 20], rightMargin: 140,
+    marks: [
+      { t: 20, y: 20, label: '' }, { t: 40, y: 40, label: '' }, { t: 60, y: GREATEST_FRICTION, label: '' },
+      { t: GREATEST_FRICTION, y: GREATEST_FRICTION, label: 'limiting friction \u03bcR', dx: 0, dy: -18, anchor: 'middle' },
+      { t: 30, y: 30, label: 'at rest', dx: 22, dy: 24, style: 'none' },
+      { t: 65, y: GREATEST_FRICTION, label: 'slides', dx: 0, dy: 36, anchor: 'middle', style: 'none' },
+    ],
+  }),
   'friction-crate-pushed': () => onFloor('crate-pushed', {
     title: 'A crate pushed along a rough floor',
     desc: 'A block labelled 25 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 80 N points to the right. An arrow labelled F, the friction, points to the left.',

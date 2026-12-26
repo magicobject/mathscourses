@@ -534,6 +534,9 @@ const PINNED = {
   projectileBelow: 'abf9782c2a5b3f17',
   projectileHidden: '4fbfc27f8739db2d',
   projectileCliff: '54166a1c6c050836',
+  bodyLineTension: '59df752f235e7493',
+  bodyLineSystem: 'b04e189d73aa097a',
+  bodyLineTrain: '03fb343d60617b8e',
 };
 
 test('every figure is deterministic and its output is pinned', () => {
