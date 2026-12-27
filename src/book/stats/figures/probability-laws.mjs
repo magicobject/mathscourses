@@ -2,8 +2,8 @@
 // Venn diagrams and probability trees from the Statistics figure library, each drawn from the numbers the page uses.
 // Every description gives each region's or branch's number, so a reader who cannot see the picture has the same data.
 // A question figure's title and description give the data only, never the answer.
-import { tree, venn } from '../figure-lib.mjs';
-import { HATCH, picture, words, wordsOnHatch } from '../figure-extras.mjs';
+import { populationGrid, tree, venn } from '../figure-lib.mjs';
+import { HATCH, picture, stroke, words, wordsOnHatch } from '../figure-extras.mjs';
 
 /** The four regions of a two-set Venn diagram, in the order the descriptions read them. */
 const vennDesc = (setA, setB, regions, unit) => `A rectangle holds two overlapping circles, ${setA} on the left and ${setB} on the right. `
@@ -45,7 +45,89 @@ function shadedVenn(event, left, top, width) {
     + `${wordsOnHatch(ax - r, y - r + 4, 'A', { alt: true })}${wordsOnHatch(bx + r, y - r + 4, 'B', { alt: true })}</g>`;
 }
 
+/** The multiples of 4 among cards 1 to 20 (lesson 4). */
+const MULTIPLES_OF_4 = [4, 8, 12, 16, 20];
+
+/** Two picks from a bag of 3 red and 2 blue counters. */
+function bagTree(putBack, meta) {
+  const bag = { red: 3, blue: 2 };
+  const branches = ({ red, blue }) => [['red', red], ['blue', blue]].map(([label, count]) => ({ label, p: count / (red + blue), text: `${count}/${red + blue}` }));
+  const second = putBack ? [bag, bag] : [{ ...bag, red: bag.red - 1 }, { ...bag, blue: bag.blue - 1 }];
+  return tree({ first: branches(bag), second: second.map(branches), ...meta });
+}
+
 export const FIGURES = {
+  // ---- lesson 4: the 20 cards, with the multiples of 4 ringed inside each group ----
+  'probability-laws-cards-at-most-8': () => populationGrid({
+    count: 20,
+    columns: 4,
+    chosen: MULTIPLES_OF_4,
+    groups: [{ label: 'D: at most 8', kind: 'stratum', from: 1, to: 8 }],
+    id: 'probability-laws-cards-at-most-8',
+    title: 'The 20 cards with the multiples of 4 ringed and the cards 1 to 8 outlined',
+    desc: 'Cards 1 to 20 in rows of 4. The multiples of 4, which are 4, 8, 12, 16 and 20, are ringed: one card in every row. Cards 1 to 8, the first two rows, are outlined. Two of those 8 cards are ringed, 4 and 8.',
+  }),
+  'probability-laws-cards-more-than-14': () => populationGrid({
+    count: 20,
+    columns: 7,
+    chosen: MULTIPLES_OF_4,
+    groups: [{ label: 'B: more than 14', kind: 'stratum', from: 15, to: 20 }],
+    id: 'probability-laws-cards-more-than-14',
+    title: 'The 20 cards with the multiples of 4 ringed and the cards 15 to 20 outlined',
+    desc: 'Cards 1 to 20 in rows of 7. The multiples of 4, which are 4, 8, 12, 16 and 20, are ringed. Cards 15 to 20, the last row, are outlined. Two of those 6 cards are ringed, 16 and 20.',
+  }),
+
+  // ---- lesson 6: two picks from a bag of 3 red and 2 blue counters, with and without putting the first back ----
+  'probability-laws-put-back': () => bagTree(true, {
+    id: 'probability-laws-put-back',
+    title: 'A tree for two counters from a bag of 3 red and 2 blue, the first put back',
+    desc: 'First pick: red with probability 3/5 or blue with probability 2/5. The second-stage branches are the same after each of them: red with probability 3/5 or blue with probability 2/5.',
+  }),
+  'probability-laws-not-put-back': () => bagTree(false, {
+    id: 'probability-laws-not-put-back',
+    title: 'A tree for two counters from a bag of 3 red and 2 blue, the first not put back',
+    desc: 'First pick: red with probability 3/5 or blue with probability 2/5. After a red, the second is red with probability 2/4 or blue with probability 2/4. After a blue, the second is red with probability 3/4 or blue with probability 1/4. The second-stage branches differ.',
+  }),
+
+  // ---- lesson 6, worked example: a tree and a Venn diagram of the same two independent events ----
+  'probability-laws-agree-tree': () => tree({
+    first: [{ label: 'A', p: 0.3 }, { label: 'not A', p: 0.7 }],
+    second: [
+      [{ label: 'B', p: 0.45 }, { label: 'not B', p: 0.55 }],
+      [{ label: 'B', p: 0.45 }, { label: 'not B', p: 0.55 }],
+    ],
+    id: 'probability-laws-agree-tree',
+    title: 'A tree diagram for the independent events A and B',
+    desc: 'The first stage has two branches: A with probability 0.3 or not A with probability 0.7. After each of them, the second stage has the same two branches: B with probability 0.45 or not B with probability 0.55.',
+  }),
+  'probability-laws-agree-venn': () => {
+    const regions = { onlyA: 0.165, both: 0.135, onlyB: 0.315, neither: 0.385 };
+    return venn({
+      labels: ['A', 'B'], regions,
+      id: 'probability-laws-agree-venn',
+      title: 'A Venn diagram of probabilities for the same events A and B',
+      desc: vennDesc('A', 'B', regions, ''),
+    });
+  },
+
+  // ---- Why it works: 0.3 of 0.5 of a square of area 1 ----
+  'probability-laws-area-model': () => {
+    const [left, top, side] = [180, 64, 480];
+    const [acrossA, downB] = [left + 0.3 * side, top + 0.5 * side];
+    const markup = `<rect class="shade-hatch" fill="url(#hatch)" data-share="both" x="${left}" y="${top}" width="${0.3 * side}" height="${0.5 * side}"/>`
+      + `<rect class="line" x="${left}" y="${top}" width="${side}" height="${side}"/>`
+      + stroke(acrossA, top, acrossA, top + side) + stroke(left, downB, left + side, downB)
+      + words((left + acrossA) / 2, top - 18, 'A: 0.3') + words((acrossA + left + side) / 2, top - 18, 'not A: 0.7')
+      + words(left - 16, top + 0.25 * side + 8, 'B: 0.5', { anchor: 'end' }) + words(left - 16, top + 0.75 * side + 8, 'not B: 0.5', { anchor: 'end' })
+      + wordsOnHatch((left + acrossA) / 2, top + 0.25 * side + 8, '0.15');
+    return picture('areaModel', {
+      id: 'probability-laws-area-model',
+      title: 'A square of area 1 split by event A across and by event B down',
+      desc: 'A square of area 1. An upright line splits it into A, 0.3 of the width, and not A, 0.7 of the width. A level line splits it into B, the top half, and not B, the bottom half. The rectangle in both A and B is hatched and marked 0.15.',
+      height: 564,
+    }, markup, HATCH);
+  },
+
   // ---- lesson 1: what each symbol covers ----
   'probability-laws-symbols': () => picture('shadedVenns', {
     id: 'probability-laws-symbols',
