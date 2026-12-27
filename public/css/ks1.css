@@ -12,10 +12,13 @@
 }
 @media (max-width: 400px) { .ks1 { font-size: 1.25rem; } }
 html.read-tint .ks1 { --ks1-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; }
+/* book.css's right, wrong and clue tints are light only, so both dark blocks give them again: without them a marked answer
+   and the clues are pale words on a pale box. Figures in docs/ks1-design.md section 2 ("Feedback colours"). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ks1 {
     --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1d1a2b; --paper: #15131f; --paper-dim: #24203a;
     --ink: #f4f2ff; --ink-soft: #c9c5dc; --line: #4a4566;
+    --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
     --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
     --ks1-ink: #f4f2ff; --ks1-paper: #15131f;
     --y1: #ff8fc4; --y1-tint: #3d1228;
@@ -25,6 +28,7 @@ html.read-tint .ks1 { --ks1-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 :root[data-theme="dark"] .ks1 {
   --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1d1a2b; --paper: #15131f; --paper-dim: #24203a;
   --ink: #f4f2ff; --ink-soft: #c9c5dc; --line: #4a4566;
+  --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
   --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
   --ks1-ink: #f4f2ff; --ks1-paper: #15131f;
   --y1: #ff8fc4; --y1-tint: #3d1228;
