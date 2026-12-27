@@ -79,6 +79,8 @@
     <p><b>An example first.</b> A particle moves along a straight line through {m:O}. Its displacement from {m:O} after {m:t} seconds is {m:s=2t^2+3t} metres. After 1, 2 and 3 seconds it is 5, 14 and 27 metres from {m:O}.</p>
     <figure class="figure-lg">{fig:kinematics-calculus-intro-displacement}<figcaption>The particle&rsquo;s displacement against time. The curve gets steeper, so the velocity is increasing.</figcaption></figure>
     <p>In Motion in a straight line you found an <em>average</em> velocity from the gradient of a chord. Between 1 and 2 seconds the particle moves {m:14-5=9} metres, so its average velocity is 9 metres per second. Between 2 and 3 seconds it moves {m:27-14=13} metres, so the average is 13 metres per second. The velocity at exactly 2 seconds should lie between these two. The gradient of a curve at one point is its derivative, so the velocity at that instant is the derivative of {m:s}. Why it works, near the end of the page, gives the reason.</p>
+    <figure class="figure-lg">{fig:kinematics-calculus-intro-chords}<figcaption>Two chords, each drawn on a little past its points. Their gradients are the average velocities, 9 and 13 metres per second.</figcaption></figure>
+    <figure class="figure-lg">{fig:kinematics-calculus-intro-tangent}<figcaption>The tangent at 2 seconds. Its gradient is the velocity at exactly 2 seconds.</figcaption></figure>
     <p>Differentiate {m:2t^2+3t}: {m:frac(d, dt)(2t^2)=4t} and {m:frac(d, dt)(3t)=3}, so {m:v=frac(ds, dt)=4t+3}. When {m:t=2}, {m:v=4*2+3=11} metres per second, which is between 9 and 13, as it should be. The velocity is {m:4t+3}, so it also changes with time. Its rate of change is the acceleration: {m:a=frac(dv, dt)=4} metres per second squared. This particle has a constant acceleration of 4 metres per second squared. Check it against the constant-acceleration formula {m:s=ut+frac(1, 2)a t^2}: the velocity when {m:t=0} is {m:v=4*0+3=3} metres per second, so {m:u=3} metres per second, and with {m:u=3} metres per second and {m:a=4} metres per second squared it gives {m:3t+frac(1, 2)*4t^2=3t+2t^2}, the same as {m:s}.</p>
     <div class="key">
       <p><b>Key idea:</b></p>
@@ -104,6 +106,7 @@
       <figure class="figure-lg">{fig:kinematics-calculus-resting-displacement}<figcaption>The particle&rsquo;s displacement against time for the first 5 seconds.</figcaption></figure>
       <ol class="steps"><li>Differentiate: {m:v=frac(ds, dt)=6t^2-30t+24}.</li><li>At rest means {m:v=0}, so {m:6t^2-30t+24=0}. Divide every term by 6: {m:t^2-5t+4=0}.</li><li>Factorise: {m:(t-1)(t-4)=0}, so {m:t=1} or {m:t=4}.</li><li>Put {m:t=1} into {m:s}: {m:s=2-15+24=11} metres.</li><li>Put {m:t=4} into {m:s}: {m:s=2*64-15*16+24*4=128-240+96=-16} metres.</li></ol>
       <p>The particle is at rest after 1 second, 11 metres to the right of {m:O}, and again after 4 seconds, 16 metres to the left of {m:O}. Check the sign of the velocity either side: at {m:t=0} it is {m:v=24} metres per second, at {m:t=2} it is {m:v=24-60+24=-12} metres per second, and at {m:t=5} it is {m:v=150-150+24=24} metres per second. So the particle turns round at both times.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-resting-journey}<figcaption>The particle on the line. It is at rest for an instant at each end of the long middle arrow, where it turns round.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -183,6 +186,7 @@
       </ul>
     </div>
     <p><b>Why there is a constant.</b> Differentiating loses any number added on the end, so going backwards cannot tell what the number was. The graph of {m:v} could be moved up or down and its gradient would not change. The question has to give one point on the graph, and that fixes the constant.</p>
+    <figure class="figure-lg">{fig:kinematics-calculus-family}<figcaption>Both curves have the same gradient at every time. Being told that {m:v=3} when {m:t=0} picks out the solid one.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: starting from rest at O</h3>
       <p>A particle starts from rest at {m:O} and moves along a straight line. Its acceleration is {m:a=12t^2-6t} metres per second squared at time {m:t} seconds. Find its velocity and its displacement from {m:O} when {m:t=2}.</p>
@@ -389,6 +393,7 @@
       <figure class="figure-lg">{fig:kinematics-calculus-two-stage-acceleration}<figcaption>The particle&rsquo;s acceleration against time. The two stages join at 4 seconds.</figcaption></figure>
       <ol class="steps"><li>First stage: the acceleration is constant, so {m:v=u+at=0+2*4=8} metres per second when {m:t=4}.</li><li>Second stage: integrate the acceleration: {m:v=int() (10-2t) dt=10t-t^2+c}.</li><li>The velocity does not jump at {m:t=4}, so {m:v=8} metres per second there: {m:8=40-16+c}, so {m:c=-16}. Then {m:v=10t-t^2-16}.</li><li>At rest means {m:v=0}: {m:10t-t^2-16=0}, which is {m:t^2-10t+16=0}, or {m:(t-2)(t-8)=0}. So {m:t=2} or {m:t=8}.</li><li>The second rule applies only from {m:t=4}, so {m:t=2} is not a time in this stage. The answer is {m:t=8}.</li></ol>
       <p>The particle is next at rest after 8 seconds. The two accelerations happen to agree at the join ({m:10-2*4=2}), but they do not have to. Only the velocity and the position must carry over from one stage to the next.</p>
+      <figure class="figure-lg">{fig:kinematics-calculus-two-stage-velocity}<figcaption>The velocity in the two stages. The line and the curve meet at 4 seconds, so the velocity does not jump there.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>

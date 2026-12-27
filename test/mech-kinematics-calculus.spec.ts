@@ -133,7 +133,7 @@ test.describe('the graphs are drawn from their data', () => {
     const total = (BUILT.match(/data-figure="motionGraph"/g) ?? []).length;
     expect(total).toBeGreaterThanOrEqual(20);
     await expect(figures).toHaveCount(total);
-    await expect(page.locator('main svg.mech-fig[data-figure="journey"] .journey-leg')).toHaveCount(3);
+    await expect(page.locator('main svg.mech-fig[data-figure="journey"] .journey-leg')).toHaveCount(6); // two journeys of three legs
     const problems = await figures.evaluateAll((nodes) => nodes.flatMap((svg) => {
       const id = svg.getAttribute('aria-labelledby') ?? '';
       const bad: string[] = [];

@@ -530,7 +530,7 @@ test('the "which p" chart is B(6, 0.75), fits only that option, and its title an
 
 test('every figure is the distribution it names, with each bar\'s height in its description, and the page uses each one', () => {
   const expected = { 'binomial-eight-trials': [8, 0.35], 'binomial-five-trials': [5, 0.4], 'binomial-ten-trials': [10, 0.4], 'binomial-which-p': [6, 0.75], 'binomial-at-least': [5, 0.4], 'binomial-between': [5, 0.4] };
-  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'binomial-number-lines'].sort());
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'binomial-number-lines', 'binomial-two-cards', 'binomial-six-orders'].sort());
   for (const [id, [n, p]] of Object.entries(expected)) {
     const svg = FIGURES[id]();
     const b = binomial(n, p);
@@ -669,4 +669,19 @@ test('the calculator functions use the book-wide names and input order: x, n, p;
   }
   assert.match(SOURCE, /the value \{m:x\}, the number of trials \{m:n\} and the probability \{m:p\}/);
   assert.match(SOURCE, /the lower value \(if your calculator asks for one\), the upper value \{m:x\}, the number of trials \{m:n\} and the probability \{m:p\}/);
+});
+
+test('the orders picture has the six orders the page lists, each with two sixes', () => {
+  const orders = [...FIGURES['binomial-six-orders']().matchAll(/data-order="([SF]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(orders, ['SSFF', 'SFSF', 'SFFS', 'FSSF', 'FSFS', 'FFSS']);
+  assert.ok(SOURCE.includes('SSFF, SFSF, SFFS, FSSF, FSFS and FFSS'));
+  assert.equal(FIGURES['binomial-six-orders']().split(`>${5 * 5}/${6 ** 4}<`).length - 1, 6, 'the probability of one order, on every row');
+});
+
+test('the card tree uses the probabilities of the worked example', () => {
+  const p = Object.fromEntries([...FIGURES['binomial-two-cards']().matchAll(/data-path="([\d.]+)" data-p="([\d.]+)"/g)].map((m) => [m[1], Number(m[2])]));
+  for (const [path, count, cards] of [['1', 13, 52], ['2', 39, 52], ['1.1', 12, 51], ['1.2', 39, 51], ['2.1', 13, 51], ['2.2', 38, 51]]) {
+    assert.ok(Math.abs(p[path] - count / cards) < 1e-5, path);
+    assert.ok(FIGURES['binomial-two-cards']().includes(`>${count}/${cards}<`), path);
+  }
 });

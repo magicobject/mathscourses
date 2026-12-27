@@ -3,7 +3,7 @@
 // Each is a bar chart drawn from the table it shows, so a picture cannot disagree with the working on the page. Each
 // description lists every bar's height, so a reader who cannot see the picture has the same data. The question figure's
 // title and description give the heights but never the formula the question asks for.
-import { distributionBars } from '../figure-lib.mjs';
+import { distributionBars, tree } from '../figure-lib.mjs';
 import { numberLines, describeRows } from '../number-lines.mjs';
 
 /** "P(X = 0) is 0.125, P(X = 1) is 0.375, ..." for a description. */
@@ -41,6 +41,18 @@ function phraseChart(highlight, words, { id, title, what }) {
 const PHRASE_ROWS = [{ words: 'at most 4', from: 0, to: 4 }, { words: 'less than 4', from: 0, to: 3 }, { words: 'at least 4', from: 4, to: 10 }, { words: 'more than 4', from: 5, to: 10 }];
 
 export const FIGURES = {
+  // ---- lesson 1, worked example: a part goes through check A and then check B; Y counts the passes ----
+  'discrete-distributions-two-checks': () => tree({
+    first: [{ label: 'pass A', p: 0.9 }, { label: 'fail A', p: 0.1 }],
+    second: [
+      [{ label: 'pass, Y = 2', p: 0.8 }, { label: 'fail, Y = 1', p: 0.2 }],
+      [{ label: 'pass, Y = 1', p: 0.8 }, { label: 'fail, Y = 0', p: 0.2 }],
+    ],
+    id: 'discrete-distributions-two-checks',
+    title: 'A tree diagram for the two checks, with the value of Y at the end of each path',
+    desc: 'First check: pass A with probability 0.9 or fail A with probability 0.1. After each of them, pass B with probability 0.8 or fail B with probability 0.2. Passing both gives Y = 2. Passing A only gives Y = 1, and so does passing B only. Failing both gives Y = 0.',
+  }),
+
   // ---- lesson 4: what each phrase takes in, on the opening example ----
   'discrete-distributions-at-most': () => phraseChart([0, 1, 2], 'at most 2', {
     id: 'discrete-distributions-at-most',
