@@ -149,3 +149,66 @@ The first wave builds the High findings only. Each entry gives the finding and i
 - ALS-49: the area is known and the boundary is not, three cases (#711)
 - ALS-53: the binomial bars as blocks, then the curve over them (#711). Only the edge at 7.5 is named.
 - ALS-60: how r varies when rho = 0, one tail and two (#711). The line at 0.4259 is left out: it would crowd the others at phone width.
+
+### Second wave: the Medium findings
+
+All 44 Medium findings are built. The Low findings wait.
+
+Sampling, probability laws, discrete and binomial (#761):
+
+- ALS-01: a simple random sample ringed in a numbered list. The list has 70 members, because a question on the page uses 60.
+- ALS-05: all 30 Oxford Julys, with the two samples of the worked example marked
+- ALS-26: the 20 cards, with the multiples of 4 ringed inside each event
+- ALS-27: a counter put back, and not put back, as two trees
+- ALS-28: a tree and a Venn diagram of the same two events, and a unit square for why independent probabilities multiply. The rectangle says 0.15; the product is in the caption.
+- ALS-29: the two checks as a tree with the value of Y at the end of each path. The products are in the steps and the caption.
+- ALS-31: the first two cards as a tree
+- ALS-32: the six orders of two sixes in four rolls
+
+One variable, spread, outliers and correlation (#764):
+
+- ALS-07: the part of the journey-time histogram from 12 to 25 minutes
+- ALS-08: two bars on squared paper
+- ALS-10: a box plot with its five numbers and four parts named. The parts say 25%; the caption says "about a quarter".
+- ALS-11: a frequency polygon over its histogram, and a time-series graph from the data set
+- ALS-12: quartiles and a percentile read off a cumulative frequency diagram
+- ALS-14: adding a number and multiplying by a number, as dot diagrams
+- ALS-15: one extreme value pulls the mean away from the median
+- ALS-17: the cut-offs of both outlier rules on one scale
+- ALS-21: the vertical distances from the points to the regression line
+- ALS-23: Lerwick as open squares and Oxford as circles, and two pictures of how sections make or hide a pattern
+- ALS-24: the four quarters around the mean point
+
+Binomial tests, conditional probability, modelling and choosing a model (#770):
+
+- ALS-34: an upper tail, a lower tail and two tails
+- ALS-36: a lower tail that is nearly a fifth of the distribution
+- ALS-37: the critical region growing from the top until it would pass 5%
+- ALS-39: the event after the bar as the new whole, given B and then given not B
+- ALS-40: the commuter tree again, with the probability of each path
+- ALS-42: two trees with an unknown branch
+- ALS-43: seven equal days, then eleven shares with six at the weekend
+- ALS-57: the three questions as a chart to follow down. The second question is shortened to fit a phone.
+- ALS-58: the missed calls, and the normal curve that spills below 0
+- ALS-59: the 12% tail of the cable lengths, with 88% to its left
+
+The normal distribution and the normal approximation (#776):
+
+- ALS-45: the rice histogram scaled to area 1, with the curve over it
+- ALS-46: "less than" and "more than" as areas
+- ALS-48: the mirror image of the area to the right of -0.84
+- ALS-50: an unknown mean, then both unknown, as sketches that name only the given values
+- ALS-51: the parcels curve with the area below 0 kg hatched
+- ALS-52: the curve over the bars of B(16, 0.5) and B(16, 0.1)
+- ALS-54: the six rows of the continuity correction as blocks, "more than 28", and the boundary 44.5 in Flip it
+- ALS-55: B(40, 0.05) as blocks, with the curve that does not fit
+
+Testing correlation and testing a normal mean (the pull request that adds this list):
+
+- ALS-61: the p-value as one tail, then as two equal tails
+- ALS-62: 6 pairs and 50 pairs on one axis
+- ALS-63: twelve points on an arch, with r = 0.01
+- ALS-64: y = 2 times 5 to the power x, then log y against x
+- ALS-66: one carton and the mean of 9 on one scale
+- ALS-67: the p-value for the cartons as a tail. The second picture, for the eggs, was optional and is left out.
+- ALS-68: 496.3 marked on both pictures of the critical region, and a close-up of the three values
