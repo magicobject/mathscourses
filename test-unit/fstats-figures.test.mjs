@@ -326,6 +326,10 @@ const PINNED = {
   scatterWithGuides: '4fbc50f4d130a8c8',
   twoNormalCurves: '6eab2d77da2847a1',
   rankLine: '28c5f1b4784de5b7',
+  densityCurveTwoHatchings: 'd357e152d71e2957',
+  intervalRows: '758abea703582128',
+  eventRows: 'f0b05949855fc51f',
+  sketch: 'f4b149fb3cdc0ee6',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {

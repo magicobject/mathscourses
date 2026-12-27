@@ -171,11 +171,12 @@ function drawAdditions(p, { curves, readings, points, callouts, axisBands, spans
 
 /** Any density (or other curve) drawn from its function over `domain`, with up to two more curves (dashed, then
  * dotted) and a legend naming each, hatched areas under the first curve (data-from/data-to), areas under the second
- * curve hatched the other way (shadeSecond, the Type II area of twoNormalCurves), and marked x values
+ * curve hatched the other way (shadeSecond, the Type II area of twoNormalCurves), areas under the first curve hatched
+ * the other way (shadeOther; with isOver the hatching has no background, so it can cross an area hatched already), and marked x values
  * (data-mark) such as a critical value. The vertical scale is labelled only at the `yticks` given: a density's height
  * is rarely read. A curve that is NaN outside an interval is drawn only inside it. drawAdditions, above, lists the
  * readings, points, callouts, axis bands and labelled distances that can be added. */
-export function densityCurve({ fn, domain, shade = [], shadeSecond = [], marks = [], second, third, legend, xticks, yticks = [], ymax, readings = [], points = [], callouts = [], axisBands = [], spans = [], xlabel, ylabel = '', id, title, desc }) {
+export function densityCurve({ fn, domain, shade = [], shadeSecond = [], shadeOther = [], marks = [], second, third, legend, xticks, yticks = [], ymax, readings = [], points = [], callouts = [], axisBands = [], spans = [], xlabel, ylabel = '', id, title, desc }) {
   requireMeta('densityCurve', { id, title, desc });
   if (typeof fn !== 'function') throw new Error('densityCurve: fn must be a function of x');
   if (!Array.isArray(domain) || domain.length !== 2 || !domain.every(Number.isFinite) || !(domain[1] > domain[0])) throw new Error('densityCurve: domain must be [from, to], running upwards');
@@ -201,15 +202,17 @@ export function densityCurve({ fn, domain, shade = [], shadeSecond = [], marks =
     p.raw(`<g class="shaded-region" data-from="${num(from)}" data-to="${num(to)}"></g>`);
   }
   if (shadeSecond.length > 0 && !second) throw new Error('densityCurve: shadeSecond needs a second curve');
-  for (const { from = xmin, to = xmax } of shadeSecond) {
+  const otherWay = [...shadeSecond.map((region) => ({ ...region, under: second, name: 'shaded-region-b' })), ...shadeOther.map((region) => ({ ...region, under: fn, name: 'shaded-region-other' }))];
+  for (const { from = xmin, to = xmax, under, name, isOver = false } of otherWay) {
     if (!Number.isFinite(from) || !Number.isFinite(to) || !(to > from)) throw new Error('densityCurve: a shaded region must run upwards');
     if (from < xmin || to > xmax) throw new Error(`densityCurve: the shaded region ${from} to ${to} is outside the domain`);
-    p.defs(`<pattern id="${id}-hatch-b" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="12" height="12" fill="${HATCH_FILL}"/><line x1="0" y1="0" x2="0" y2="12" stroke="${HATCH_STROKE}" stroke-width="3"/></pattern>`);
-    const points = [];
-    for (let i = 0; i <= 240; i += 1) { const x = from + ((to - from) * i) / 240; points.push(`${fmt(p.X(x))},${fmt(p.Y(second(x)))}`); }
-    points.push(`${fmt(p.X(to))},${fmt(bottom)}`, `${fmt(p.X(from))},${fmt(bottom)}`);
-    p.raw(`<polygon class="shade-hatch-b" fill="url(#${id}-hatch-b)" points="${points.join(' ')}"/>`);
-    p.raw(`<g class="shaded-region-b" data-from="${num(from)}" data-to="${num(to)}"></g>`);
+    const patternId = `${id}-hatch-${isOver ? 'c' : 'b'}`;
+    p.defs(`<pattern id="${patternId}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">${isOver ? '' : `<rect width="12" height="12" fill="${HATCH_FILL}"/>`}<line x1="0" y1="0" x2="0" y2="12" stroke="${HATCH_STROKE}" stroke-width="3"/></pattern>`);
+    const outline = [];
+    for (let i = 0; i <= 240; i += 1) { const x = from + ((to - from) * i) / 240; outline.push(`${fmt(p.X(x))},${fmt(p.Y(under(x)))}`); }
+    outline.push(`${fmt(p.X(to))},${fmt(bottom)}`, `${fmt(p.X(from))},${fmt(bottom)}`);
+    p.raw(`<polygon class="shade-hatch-b" fill="url(#${patternId})" points="${outline.join(' ')}"/>`);
+    p.raw(`<g class="${name}" data-from="${num(from)}" data-to="${num(to)}"></g>`);
   }
   curves.forEach((curve, i) => p.curve(curve, { cls: CURVE_LOOKS[i], samples: 400 }));
   p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(bottom)}" x2="${fmt(p.X(xmax))}" y2="${fmt(bottom)}"/>`);
@@ -283,8 +286,9 @@ export function twoNormalCurves({ nullCurve, alternativeCurve, critical, tail = 
 }
 
 /** Observed frequencies (solid bars) beside expected ones (hatched bars), one pair per category, so the gap between
- * the data and a model can be seen. Each bar carries data-category and data-observed or data-expected. */
-export function comparisonBars({ categories, observed, expected, xlabel, ylabel = 'Frequency', yStep, id, title, desc }) {
+ * the data and a model can be seen. Each bar carries data-category and data-observed or data-expected. `keyNames` renames the
+ * two sets of bars when they are not observed and expected (such as two distributions side by side). */
+export function comparisonBars({ categories, observed, expected, keyNames = ['Observed', 'Expected'], xlabel, ylabel = 'Frequency', yStep, id, title, desc }) {
   requireMeta('comparisonBars', { id, title, desc });
   if (!Array.isArray(categories) || categories.length < 2 || categories.length > 10) throw new Error('comparisonBars: give 2 to 10 categories');
   if (!Array.isArray(observed) || !Array.isArray(expected) || observed.length !== categories.length || expected.length !== categories.length) throw new Error('comparisonBars: give one observed and one expected frequency for each category');
@@ -312,8 +316,10 @@ export function comparisonBars({ categories, observed, expected, xlabel, ylabel 
   });
   p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((left + p.X(categories.length)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
   // The key, top right: a solid box for observed and a hatched box for expected, each named.
-  p.raw(`<rect class="stat-bar" data-key="observed" x="${fmt(436)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(470)}" y="${fmt(32)}" text-anchor="start">Observed</text>`);
-  p.raw(`<rect class="bar-hatch" fill="url(#hatch)" data-key="expected" x="${fmt(570)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(604)}" y="${fmt(32)}" text-anchor="start">Expected</text>`);
+  if (!Array.isArray(keyNames) || keyNames.length !== 2 || !keyNames.every((name) => typeof name === 'string' && name.trim())) throw new Error('comparisonBars: give a key name for each set of bars');
+  const firstKeyX = 436 - Math.max(0, keyNames[0].length - 8) * 13; // a longer first name starts further left
+  p.raw(`<rect class="stat-bar" data-key="observed" x="${fmt(firstKeyX)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(firstKeyX + 34)}" y="${fmt(32)}" text-anchor="start">${label(keyNames[0])}</text>`);
+  p.raw(`<rect class="bar-hatch" fill="url(#hatch)" data-key="expected" x="${fmt(570)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(604)}" y="${fmt(32)}" text-anchor="start">${label(keyNames[1])}</text>`);
   return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="comparisonBars" data-categories="${categories.length}"`);
 }
 
