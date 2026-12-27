@@ -191,6 +191,15 @@ export const FIGURES = {
     descStart: 'Twenty-one thin bars, one for each number of heads from 0 to 20, with P(X = x) on the vertical axis. The bars are symmetrical about x = 10, the tallest, and are almost zero below 4 and above 16.',
   }),
 
+  // ---- lesson 3, worked example: a lower critical region, B(25, 0.3) at 10%: X <= 4 ----
+  'hypothesis-binomial-lights-region': () => regionChart(25, 0.3, {
+    regions: [[0, 4]],
+    labelled: [0, 4, 10, 15, 20, 25],
+    id: 'hypothesis-binomial-lights-region',
+    title: 'The distribution of the number of cars out of 25 that fail on lights if the proportion is still 30%, with a lower critical region hatched',
+    descStart: 'Twenty-six thin bars, one for each number of cars from 0 to 25, with P(X = x) on the vertical axis. The tallest bar is at x = 7, and the bars are almost zero from 15 upwards.',
+  }),
+
   // ---- lesson 4: the running dice example, B(30, 1/6), two-tailed at 10%: X <= 1 or X >= 10 ----
   'hypothesis-binomial-dice-regions': () => regionChart(30, 1 / 6, {
     regions: [[0, 1], [10, 30]],

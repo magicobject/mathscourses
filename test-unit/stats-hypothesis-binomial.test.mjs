@@ -629,6 +629,7 @@ test('every figure is the distribution it names, its hatched bars are exactly th
   const expected = {
     'hypothesis-binomial-coin-region': [20, 0.5, upper(0.05)],
     'hypothesis-binomial-dice-regions': [30, 1 / 6, two(0.1)],
+    'hypothesis-binomial-lights-region': [25, 0.3, lower(0.1)],
     'hypothesis-binomial-which-level': [12, 0.3, upper(0.01)],
   };
   assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'hypothesis-binomial-one-bar', 'hypothesis-binomial-p-value', 'hypothesis-binomial-tails', 'hypothesis-binomial-bolts', 'hypothesis-binomial-growing-region'].sort());

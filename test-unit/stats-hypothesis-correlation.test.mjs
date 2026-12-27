@@ -730,3 +730,25 @@ test('the arch has the correlation its caption states, and the powers of 5 are o
   const logs = pointsIn(FIGURES['hypothesis-correlation-powers-logs']());
   logs.forEach(([x, logY], i) => { assert.equal(x, i); assert.equal(logY.toFixed(3), Math.log10(powers[i][1]).toFixed(3)); assert.ok(Math.abs(logY - (0.301 + 0.699 * x)) < 0.0011); });
 });
+
+test('the oval cloud is thickest in the middle, and the two groups make a correlation that neither has', () => {
+  const oval = pointsIn(FIGURES['hypothesis-correlation-oval']());
+  assert.equal(oval.length, 24);
+  const mean = (values) => values.reduce((total, value) => total + value, 0) / values.length;
+  const [mx, my] = [mean(oval.map(([x]) => x)), mean(oval.map(([, y]) => y))];
+  const [sx, sy] = [Math.sqrt(mean(oval.map(([x]) => (x - mx) ** 2))), Math.sqrt(mean(oval.map(([, y]) => (y - my) ** 2)))];
+  const { r } = pmcc(oval);
+  assert.ok(r > 0.5 && r < 0.9, `r = ${r}`);
+  // Distance from the middle, measured so that every ellipse of the cloud is one distance: nobody is far out.
+  const outness = oval.map(([x, y]) => [(x - mx) / sx, (y - my) / sy]).map(([u, v]) => Math.sqrt((u * u - 2 * r * u * v + v * v) / (1 - r * r))).sort((a, b) => a - b);
+  assert.ok(outness[outness.length - 1] < 2.8, 'no point is far from the rest');
+  const perArea = (from, to) => outness.filter((d) => d >= from && d < to).length / (to * to - from * from);
+  assert.ok(perArea(0, 1) > perArea(1, 2) && perArea(1, 2) > perArea(2, 3), 'thickest in the middle');
+
+  const svg = FIGURES['hypothesis-correlation-two-groups']();
+  const groups = svg.split('data-group="').slice(1).map((part) => pointsIn(part));
+  assert.deepEqual(groups.map((group) => group.length), [10, 10]);
+  for (const group of groups) assert.ok(Math.abs(pmcc(group).r) < 0.1, `inside a group r = ${pmcc(group).r}`);
+  assert.ok(pmcc(groups.flat()).r > 0.9);
+  assert.ok(SOURCE.includes('For all 20 points together {m:r} is above 0.9'));
+});

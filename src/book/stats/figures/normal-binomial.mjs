@@ -26,12 +26,14 @@ export function binomialTable(n, p) {
 /** "P(X = 0) is 0.0000, P(X = 1) is 0.0002, ..." for a description. */
 const listBars = (table) => table.map(([x, probability]) => `P(X = ${x}) is ${probability.toFixed(4)}`).join(', ');
 
-const bars = (n, p, { id, title, descStart, highlight = [], xTickStep = 1 }) => {
+const bars = (n, p, { id, title, descStart, highlight = [], xTickStep = 1, yStep, ymax }) => {
   const table = binomialTable(n, p);
   return distributionBars({
     table,
     highlight,
     xTickStep,
+    yStep,
+    ymax,
     xlabel: 'Number of successes, x',
     id,
     title,
@@ -114,7 +116,32 @@ function blockStrips(rows, { id, title, desc }) {
   return picture('blockStrips', { id, title, desc, height: rows.length * rowHeight + 10 }, markup, HATCH);
 }
 
+/** Lesson 1's two charts of 50 trials share this vertical scale, so their spreads can be compared by eye. */
+const FIFTY_TRIALS_SCALE = { xTickStep: 10, yStep: 0.05, ymax: 0.2 };
+
 export const FIGURES = {
+  // ---- lesson 1, worked example: 50 trials, two values of p, on one pair of scales ----
+  'normal-binomial-fifty-half': () => bars(50, 0.5, {
+    ...FIFTY_TRIALS_SCALE,
+    id: 'normal-binomial-fifty-half',
+    title: 'A bar chart of the binomial distribution with 50 trials and probability 0.5',
+    descStart: 'Fifty-one thin bars, one for each number of successes from 0 to 50, with P(X = x) on the vertical axis, from 0 to 0.2. The tallest bar is at x = 25. The bars fall away evenly on both sides and are almost zero below 14 and above 36.',
+  }),
+  'normal-binomial-fifty-nine-tenths': () => bars(50, 0.9, {
+    ...FIFTY_TRIALS_SCALE,
+    id: 'normal-binomial-fifty-nine-tenths',
+    title: 'A bar chart of the binomial distribution with 50 trials and probability 0.9, on the same scales',
+    descStart: 'Fifty-one thin bars, one for each number of successes from 0 to 50, on the same scales as the chart for probability 0.5. The tallest bar is at x = 45. The bars are bunched near 50, taller and closer together, and are almost zero below 37.',
+  }),
+
+  // ---- lesson 2, worked example: bars piled up at the upper end ----
+  'normal-binomial-left-tail': () => bars(45, 0.92, {
+    xTickStep: 5,
+    id: 'normal-binomial-left-tail',
+    title: 'A bar chart of the binomial distribution with 45 trials and probability 0.92',
+    descStart: 'Forty-six thin bars, one for each number of successes from 0 to 45, with P(X = x) on the vertical axis. The tallest bar is at x = 42. The bars pile up near 45, with a longer tail to the left, and are almost zero below 34.',
+  }),
+
   // ---- lesson 2: the approximating curve over each chart ----
   'normal-binomial-symmetric-curve': () => curveOverBars(16, 0.5, {
     xmin: -0.8, xmax: 16.8, ymax: 0.25, yStep: 0.05, barWidth: 0.5,
