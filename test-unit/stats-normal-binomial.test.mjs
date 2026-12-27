@@ -742,3 +742,16 @@ test('each correction strip hatches exactly the whole numbers its wording wants,
     }
   }
 });
+
+test('the curves that do not fit miss their bars where the descriptions say they do', () => {
+  const read = (id) => {
+    const svg = FIGURES[id]();
+    const [mu, sigma] = /data-mu="([\d.]+)" data-sigma="([\d.]+)"/.exec(svg).slice(1).map(Number);
+    const bars = [...svg.matchAll(/data-x="(\d+)" data-p="([\d.e-]+)"/g)].map((found) => Number(found[2]));
+    return { bars, curve: (y) => Math.exp(-(((y - mu) / sigma) ** 2) / 2) / (sigma * Math.sqrt(2 * Math.PI)) };
+  };
+  const skewed = read('normal-binomial-skewed-curve');
+  assert.ok(skewed.curve(0) < 0.8 * skewed.bars[0] && skewed.curve(3) > skewed.bars[3]);
+  const poor = read('normal-binomial-poor');
+  assert.ok(poor.curve(0) < poor.bars[0] && poor.curve(1) < poor.bars[1]);
+});

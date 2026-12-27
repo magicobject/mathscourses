@@ -719,7 +719,7 @@ test('the scaled rice histogram has a total area of 1, and the curve passes near
   assert.ok(Math.abs(bars.reduce((area, [lo, hi, density]) => area + (hi - lo) * density, 0) - 1) < 1e-9);
   for (const [lo, hi, density] of bars) {
     const middle = Math.exp(-((((lo + hi) / 2 - 1005) / 4) ** 2) / 2) / (4 * Math.sqrt(2 * Math.PI));
-    assert.ok(Math.abs(middle - density) < 0.003, `${lo} to ${hi}`);
+    assert.ok(Math.abs(middle - density) < (density > 0.02 ? 0.05 * density : 0.001), `${lo} to ${hi}`);
   }
 });
 

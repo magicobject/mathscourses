@@ -63,9 +63,9 @@ const edgeLine = (p, at) => `<g data-edge="${at}">${stroke(p.X(at), p.Y(0.218), 
 
 /**
  * B(n, p) with the normal curve of the same mean and variance over it, on an axis from `xmin` to `xmax`. The bars are
- * `barWidth` wide (1 makes touching blocks). The curve's area below `impossibleBelow`, if given, is hatched and named.
+ * `barWidth` wide (1 makes touching blocks). The curve's area below `impossibleBelow`, if given, is hatched and named with the two lines of `belowLabel`.
  */
-function curveOverBars(n, p, { xmin, xmax, ymax, yStep, xStep = 2, barWidth, impossibleBelow, id, title, descStart }) {
+function curveOverBars(n, p, { xmin, xmax, ymax, yStep, xStep = 2, barWidth, impossibleBelow, belowLabel = ['impossible', 'counts'], id, title, descStart }) {
   const [mu, sigma] = [n * p, Math.sqrt(n * p * (1 - p))];
   const density = (y) => Math.exp(-(((y - mu) / sigma) ** 2) / 2) / (sigma * Math.sqrt(2 * Math.PI));
   const shown = binomialTable(n, p).filter(([x]) => x <= xmax);
@@ -77,7 +77,7 @@ function curveOverBars(n, p, { xmin, xmax, ymax, yStep, xStep = 2, barWidth, imp
   plot.curve(density, { samples: 400 });
   if (impossibleBelow !== undefined) {
     plot.raw(stroke(plot.X(impossibleBelow), plot.Y(density(impossibleBelow)), plot.X(impossibleBelow), plot.Y(0), 'line'));
-    plot.raw(words(100, 150, 'impossible', { anchor: 'start' }) + words(100, 184, 'counts', { anchor: 'start' }) + stroke(140, 196, plot.X(impossibleBelow - 0.35), plot.Y(density(impossibleBelow - 0.35) * 0.5), 'tick'));
+    plot.raw(words(100, 150, belowLabel[0], { anchor: 'start' }) + words(100, 184, belowLabel[1], { anchor: 'start' }) + stroke(140, 196, plot.X(impossibleBelow - 0.35), plot.Y(density(impossibleBelow - 0.35) * 0.5), 'tick'));
   }
   return finish('normalCurve', plot, { id, title, desc: `${descStart} The heights of the bars are: ${listBars(shown)}.` }, ` data-mu="${Math.round(mu * 1e6) / 1e6}" data-sigma="${Math.round(sigma * 1e6) / 1e6}"`);
 }
@@ -100,7 +100,7 @@ export const CORRECTION_ROWS = (() => {
   ];
 })();
 function blockStrips(rows, { id, title, desc }) {
-  const [left, width, rowHeight, blockHeight] = [170, 104, 128, 56];
+  const [left, width, rowHeight, blockHeight] = [184, 102, 128, 56];
   const markup = rows.map(({ name, blocks, wanted, edges }, row) => {
     const top = 50 + row * rowHeight;
     const cells = blocks.map((text, i) => {
@@ -123,10 +123,10 @@ export const FIGURES = {
     descStart: 'The same seventeen bars, for 0 to 16 successes, with the normal curve with mean 8 and variance 4 drawn over them. The curve is highest at 8 and passes very close to the top of every bar.',
   }),
   'normal-binomial-skewed-curve': () => curveOverBars(16, 0.1, {
-    xmin: -3, xmax: 8.5, ymax: 0.35, yStep: 0.05, xStep: 1, barWidth: 0.4, impossibleBelow: 0,
+    xmin: -3, xmax: 8.5, ymax: 0.35, yStep: 0.05, xStep: 1, barWidth: 0.4, impossibleBelow: 0, belowLabel: ['area', 'below 0'],
     id: 'normal-binomial-skewed-curve',
     title: 'The bars of the binomial distribution with 16 trials and probability 0.1, with a normal curve that misses them',
-    descStart: 'The bars for 0 to 8 successes, with the normal curve with mean 1.6 and variance 1.44 drawn over them. The bars from 9 to 16 are left out: they are too short to see. The curve is highest between the bars at 1 and 2. It passes well below the top of the bar at 0 and above the top of the bar at 3, and it carries on below 0. The area below 0 is hatched and labelled impossible counts.',
+    descStart: 'The bars for 0 to 8 successes, with the normal curve with mean 1.6 and variance 1.44 drawn over them. The bars from 9 to 16 are left out: they are too short to see. The curve is highest between the bars at 1 and 2. It passes well below the top of the bar at 0 and above the top of the bar at 3, and it carries on below 0. The area below 0 is hatched and labelled area below 0.',
   }),
 
   // ---- lesson 3: which blocks each wording wants, and where the boundary is ----
