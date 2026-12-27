@@ -111,4 +111,4 @@ Medium-priority findings, built 27 Dec 2026.
 
 Low-priority findings, built 27 Dec 2026.
 
-- KS2B-10, KS2B-50: PR @PR@
+- KS2B-10, KS2B-50: PR 
