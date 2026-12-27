@@ -123,7 +123,7 @@ Every batch needs its answers and figures checked by someone other than its auth
 
 ## Built
 
-All 14 High findings are built and merged. None was skipped. The Medium and Low findings are not started.
+All 14 High and all 53 Medium findings are built and merged. None was skipped. The Low findings are not started.
 
 | Findings | Pull request |
 |---|---|
@@ -133,5 +133,14 @@ All 14 High findings are built and merged. None was skipped. The Medium and Low 
 | GCSE-32, GCSE-33, GCSE-50 | #677 |
 | GCSE-73 | #678 |
 | GCSE-40, GCSE-41, GCSE-44 | #679 |
+| GCSE-01, GCSE-03, GCSE-04, GCSE-05, GCSE-07, GCSE-09, GCSE-11, GCSE-18, GCSE-22, GCSE-24, GCSE-31, GCSE-49, GCSE-75 | #763 |
+| GCSE-14, GCSE-15, GCSE-16, GCSE-34, GCSE-35, GCSE-36, GCSE-51, GCSE-52, GCSE-55, GCSE-56, GCSE-57, GCSE-58, GCSE-59, GCSE-61, GCSE-64, GCSE-65, GCSE-74 | #767 |
+| GCSE-21, GCSE-25, GCSE-26, GCSE-27, GCSE-28, GCSE-29, GCSE-37, GCSE-39, GCSE-53, GCSE-62, GCSE-71, GCSE-72, GCSE-76 | #781 |
+| GCSE-42, GCSE-43, GCSE-45, GCSE-46, GCSE-47, GCSE-48, GCSE-66, GCSE-67, GCSE-69, GCSE-70 | #782 |
 
-Two choices differ from the finding's wording, so that no picture answers a question on its page: the fourth Venn diagram for GCSE-41 shows A′ ∩ B, not A ∩ B′; and the GCSE-44 pictogram has two half symbols, not one.
+Choices that differ from a finding's wording:
+
+- So that no picture answers a question on its page: the fourth Venn diagram for GCSE-41 shows A′ ∩ B, not A ∩ B′; the GCSE-44 pictogram has two half symbols, not one; GCSE-58 has no "order of symmetry" labels; GCSE-69 labels the base side MN.
+- So that the pictures stay readable on a phone: GCSE-01 has three charts, GCSE-16 three galleries, GCSE-72 one small picture for each chord, and GCSE-67 and GCSE-69 stack their two pictures.
+- GCSE-45 draws no line of best fit, because the figure directly below shows one. GCSE-53 has a second picture, for adding.
+- Left as the finding asked, though later questions use the same facts: the diagonals and lines of symmetry pictures for GCSE-16. The table above them already states those facts.
