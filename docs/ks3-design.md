@@ -43,6 +43,8 @@ All pairings clear 4.5:1 (normal text). Where a fill is the accent and the text 
 ### Graphs and the number line
 Axes, ticks, the zero mark and every label are ink (15.79 light, 16.13 dark). The line is the accent with a round cap and 4px weight (at least 6.59 on white, 5.74 on the tint). The trace dot is paper with an ink ring. The grid lines are `#c9d1de` on white (1.54) and `#3d4658` on `#12151c` (1.93): they are decoration, not information, because the axes, tick labels and the written description and point readout say everything the grid shows (a student who cannot see the grid loses nothing). The algebra tiles use shape as well as colour: an x tile is long and filled with the accent, a one tile is a small paper square, and a negative tile is dashed with hatching and a minus sign.
 
+- **Two dark-mode states (27 Dec 2026).** The "nearly" message is `#ffd27a` on the question card `#1a1f2b` (11.57:1; book.css's `#7a4a00` was about 2.2:1). With "Tinted page" on in the dark, cards keep the dark surface, not the tint's cream (the pale ink was 1.06:1 on it).
+
 ## Hub
 Hero (h1, one-line lead, privacy note, "Coming soon" and "GCSE preview" note), a "Jump to a year" row, then a "Show: All strands / Number / Algebra ..." filter (toggle buttons, by keyboard, with a polite "Showing 32 units" count), a switch for each card's curriculum wording, then Year 7, 8 and 9 sections of cards. A card is: title (the whole card links once the unit is live), strand word, optional dashed "GCSE preview" chip, "Coming soon" chip, one plain line (`blurb`, at most 70 characters), and the curriculum wording behind the switch. Planned cards are dashed on a year tint; live cards are solid on paper with a coloured left edge.
 

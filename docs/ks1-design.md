@@ -42,6 +42,23 @@ Magenta and teal sit between KS2's orange, green, blue and purple without repeat
 | "Right!" badge: white on `#15702f` | 6.19 | ink `#1d1a2b` on `#7be0a0`: 10.54 |
 | "Have another go" note: `#7a4a00` on `#fff3d6` (amber, **not red**). Not used as built: the note is ink on paper (section 12, point 6) | 6.78 | not needed while the note is ink on paper |
 
+Marked answers and clues take their colours from book.css, whose tints are light only; KS1's two dark themes give their own (computed 27 Dec 2026):
+
+| Pairing in the dark (4.5:1 needed for words, 3:1 for a border) | Ratio |
+|---|---|
+| Ink `#f4f2ff` on the right tint `#123a22` (a right choice, a right typed answer) | 11.48 |
+| Ink on the wrong tint `#4a1f1a` (a choice that is not this one) | 12.64 |
+| Ink on the clue tint `#123a38` (the clue list and "Ask a friend") | 11.25 |
+| "correct" `#7be0a0` on the right tint | 7.87 |
+| "not this one" `#ffb0a0` on the wrong tint | 7.97 |
+| "Clue A" `#7fd8d0` on the clue tint | 7.49 |
+| "Tinted page" on in the dark: questions keep their dark paper `#1d1a2b` (ink on it 15.38), not the tint's cream (1.06) | 15.38 |
+| Right and wrong borders on the mission stage `#12263d` | 9.50 / 8.73 |
+| Right border `#7be0a0` on question paper `#1d1a2b` / page `#15131f` | 10.54 / 11.37 |
+| Wrong border `#ffb0a0` on question paper / page | 9.69 / 10.46 |
+
+The words "correct" and "not this one" say which is which, so colour is never the only sign.
+
 Wrong answers never use red. Right and "have another go" are told apart by **icon (tick or arrow), words and voice**, never colour alone.
 
 ### The star (rewards)

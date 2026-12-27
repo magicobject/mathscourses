@@ -188,3 +188,9 @@ Where a picture differs from its finding:
 - Moved into the worked solution of the question it would otherwise answer: KS3-60 (the swinging side), KS3-62 (the area rectangles), KS3-73 (the roots), KS3-85 (the circle parts), KS3-91 (the Venn diagrams).
 - Different numbers, so that no picture shows an answer: KS3-02 uses 74 ÷ 100 with columns from tens to hundredths; KS3-08 uses 7 × 7 and a 4 by 4 by 4 cube; KS3-75 uses base 3; KS3-86 uses a 3, 4, 9 triangle and then arcs of 2 and 5 on a side of 9 cm.
 - Other choices: KS3-07 shows the answer key's −6 + 9; KS3-16 crosses parts out, as the worked sum is a subtraction; KS3-21 uses the benchmarks 1/5, 1/2 and 9/10; KS3-24 uses 8x + 12; KS3-30 gives distances in cm; KS3-35 is an irregular pentagon with no degrees; KS3-45 puts 10% up and down inside the "Explain it" check; KS3-54 is two stacked graphs; KS3-65 shades "odd" and "less than 3"; KS3-71 is one figure; KS3-93's second frequency polygon is made-up data for illustration.
+
+Low findings, last wave (27 Dec 2026). All 14 are built; none were skipped.
+
+| Findings | PR |
+|---|---|
+| KS3-01, KS3-03, KS3-09, KS3-11, KS3-26, KS3-39, KS3-48, KS3-52, KS3-63, KS3-67, KS3-68, KS3-72, KS3-84, KS3-92 | #817 |

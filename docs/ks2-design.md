@@ -55,6 +55,8 @@ The Challenge section (marked by `scripts/build-ks2.mjs`) and the duck clue (`pu
 
 The badge carries the words "Extra hard" and the note says what it means, so the section is never marked by colour alone.
 
+- **Two dark-mode states (27 Dec 2026).** The "nearly" message is `#ffd27a` on the question card `#1d1a2b` (11.95:1; book.css's `#7a4a00` was about 2.2:1). With "Tinted page" on in the dark, cards keep the dark surface, not the tint's cream (the pale ink was 1.06:1 on it).
+
 ## Mission page (top to bottom)
 1. Hook with Captain Count, one tap-to-try question.
 2. **Remember?** 3 warm-up questions from earlier missions.
