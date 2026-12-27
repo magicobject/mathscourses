@@ -30,6 +30,8 @@
 // the long hand has gone round, {clock:2:45:togo} the part still to go.
 // {clock:2:45:gone:minutes} writes the minutes gone round the outside.
 // {fold:triangle:down}  a shape folded along the dashed line of {mirror:triangle:down}.
+// {counted:triangle:sides}  a shape with its sides (or its corners) marked and numbered.
+// {sorted:circle,square}  the shapes of {shapes:...} in two boxes, no corners and has corners, each with its letter.
 // {week:Monday=today,Saturday=party}  the days in a list, some with a word; :hops draws arrows from today to the others.
 // KIND is apple, greenapple, star, bird, frontbird (facing you, so both eyes show) or counter. `hide` gives a desc that does not say how many (for "How many?" questions).
 
@@ -41,6 +43,7 @@ import { lineShapes, tensOnesShapes, barShapes, rodShapes, halvesShapes, pattern
 import { turnShapes, wireShapes, netShapes, minutesShapes, pastToShapes, sweepShapes } from './space-pictures.mjs';
 import { weekShapes } from './week-picture.mjs';
 import { foldShapes } from './fold-picture.mjs';
+import { countedShapes, sortedShapes } from './shape-pictures.mjs';
 import { chartShapes } from '../../../public/js/ks1-charts.mjs';
 import { shapeRow, mirrorLine, sceneShapes, arrowShapes } from '../../../public/js/ks1-shapes.mjs';
 import { moneyShapes, clockShapes, handWords, checkTime, gaugeShapes, gaugeWords, stripShapes, seesawShapes } from '../../../public/js/ks1-draw.mjs';
@@ -246,6 +249,8 @@ const DRAWN_TOKENS = {
   turn: ['ks1-turn-picture', (rest) => { const [, from, size, way, corner] = mustMatch(/^([a-z]+):([a-z-]+):([a-z]+)(:corner)?$/, rest, 'turn'); return turnShapes(from, size, way, { corner: Boolean(corner) }); }],
   wire: ['ks1-wire', (rest) => wireShapes(...rest.split(':'))],
   week: ['ks1-week', (rest) => { const [, marks, hops] = mustMatch(/^([A-Za-z=,]+?)(:hops)?$/, rest, 'week'); return weekShapes(marks.split(',').map((mark) => mark.split('=')), { hops: Boolean(hops) }); }],
+  counted: ['ks1-counted', (rest) => countedShapes(...rest.split(':'))],
+  sorted: ['ks1-shapes', (rest) => sortedShapes(rest.split(','))],
   fold: ['ks1-arrow-picture', (rest) => foldShapes(...rest.split(':'))],
   net: ['ks1-net', (rest) => netShapes(rest)],
   minutes: ['ks1-minutes', (rest) => (rest === 'past-to' ? pastToShapes() : minutesShapes(Number(rest)))],
@@ -255,7 +260,7 @@ const DRAWN_TOKENS = {
 export function expandFigures(html, prefix) {
   let n = 0;
   return html
-    .replace(/\{(line|number-square|tens-ones|bar|rods|halves|pattern|turn|wire|week|fold|net|minutes):([^}]+)\}/g, (_, token, rest) => { n += 1; const [cls, draw] = DRAWN_TOKENS[token]; const drawn = draw(rest); return pictureSvg(cls, drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
+    .replace(/\{(line|number-square|tens-ones|bar|rods|halves|pattern|turn|wire|week|fold|counted|sorted|net|minutes):([^}]+)\}/g, (_, token, rest) => { n += 1; const [cls, draw] = DRAWN_TOKENS[token]; const drawn = draw(rest); return pictureSvg(cls, drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
     .replace(/\{clock:(\d+):(\d\d):(gone|togo)(:minutes)?\}/g, (_, hour, minute, sweep, minutes) => { n += 1; const drawn = sweepShapes(Number(hour), Number(minute), sweep, { minutes: Boolean(minutes) }); return pictureSvg(minutes ? 'ks1-minutes' : 'ks1-clock', drawn, `${prefix}-f${n}`, drawn.title, drawn.desc); })
     .replace(/\{chart:([a-z]+):([^}]+)\}/g, (_, kind, list) => { n += 1; return chartSvg(kind, list, `${prefix}-f${n}`); })
     .replace(/\{(shapes|solids):([a-z,]+)\}/g, (_, kind, list) => { n += 1; return shapesSvg(list, `${prefix}-f${n}`, kind === 'solids'); })

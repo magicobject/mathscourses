@@ -140,6 +140,10 @@ Batch 10: KS1-04, KS1-14, KS1-26, KS1-28, KS1-43, KS1-54, KS1-55. PR #716.
 
 Batch 11 (new spoken lines, recorded): KS1-15, and the words that take KS1-42's sum back to the birds. The PR titled "KS1 diagrams 11".
 
+Low findings:
+
+Batch 12: KS1-05, KS1-13, KS1-27, KS1-33. The PR titled "KS1 diagrams 12".
+
 Some were built differently from the suggestion:
 
 - KS1-07 and KS1-36 use rods of joined squares with their lengths (`{rods:8,5}`), because the strips show no numbers.
@@ -149,4 +153,4 @@ Some were built differently from the suggestion:
 - KS1-45 draws the two fives alike and the 4 hollow.
 - KS1-52 uses two number lines, one back and one on.
 
-Still to do: the Low findings (KS1-05, KS1-13, KS1-27, KS1-33).
+Every KS1 finding is built.

@@ -281,3 +281,31 @@ test('a bird\'s eye is dark in both themes, because the bird under it stays pale
   const eyeRules = [...css.matchAll(/\.ks1-obj-eye \{([^}]*)\}/g)].map((found) => found[1].trim());
   assert.deepEqual(eyeRules, ['fill: #1d1b2e;']);
 });
+
+test('every side or corner of a shape is marked and numbered once', () => {
+  const sidesOf = { triangle: 3, square: 4, rectangle: 4, pentagon: 5, hexagon: 6 };
+  for (const [name, count] of Object.entries(sidesOf)) {
+    const numbers = Array.from({ length: count }, (_, i) => i + 1);
+    for (const part of ['sides', 'corners']) {
+      const token = `{counted:${name}:${part}}`;
+      assert.equal(countIn(token, part === 'sides' ? 'ks1-counted-side' : 'ks1-counted-corner'), count, token);
+      assert.deepEqual([...drawn(token).matchAll(/ks1-counted-number"[^>]*>(\d+)</g)].map((found) => Number(found[1])), numbers, token);
+    }
+  }
+  assert.equal(descOf('{counted:triangle:corners}'), 'A shape. The corners are numbered 1, 2 and 3.');
+  for (const bad of ['{counted:circle:sides}', '{counted:triangle:edges}', '{counted:moon:sides}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('shapes are sorted by corners and keep their letters', () => {
+  assert.equal(descOf('{sorted:circle,square,circle,triangle}'), 'Two boxes. No corners: A and C. Has corners: B and D.');
+  assert.deepEqual([...drawn('{sorted:circle,square,circle,triangle}').matchAll(/ks1-shape-letter"[^>]*>([A-F])</g)].map((found) => found[1]), ['A', 'C', 'B', 'D']);
+  for (const bad of ['{sorted:circle,circle}', '{sorted:square,triangle}', '{sorted:circle,square,square,square,square}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('a tally row holds up to 20 and is told in bundles, never as a total', () => {
+  assert.equal(descOf('{chart:tally:ducks=13}'), 'A tally chart. ducks: 2 bundles of 5 and 3 single lines.');
+  const lineEnds = [...drawn('{chart:tally:ducks=20}').matchAll(/class="ks1-tally" x1="[^"]*" y1="[^"]*" x2="([\d.]+)"/g)].map((found) => Number(found[1]));
+  assert.equal(lineEnds.length, 20);
+  assert.ok(Math.max(...lineEnds) < 346, 'the last bundle stays inside its row');
+  for (const bad of ['{chart:tally:ducks=21}', '{chart:blocks:ducks=11}']) assert.throws(() => drawn(bad), bad);
+});

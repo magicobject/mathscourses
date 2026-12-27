@@ -4,6 +4,8 @@
 
 export const CHART_KINDS = ['tally', 'pictogram', 'blocks', 'table'];
 export const MOST_IN_ROW = 10;
+/** A tally packs 5 into a bundle, so its row holds more. */
+export const MOST_IN_TALLY = 20;
 
 const ROW = 44;
 const LABEL = 90;
@@ -47,8 +49,9 @@ const ROW_WORDS = {
 export function chartShapes(kind, rows) {
   if (!CHART_KINDS.includes(kind)) throw new Error(`chart: unknown kind "${kind}"`);
   if (!rows.length || rows.length > 5) throw new Error(`chart: 1 to 5 rows, got ${rows.length}`);
+  const most = kind === 'tally' ? MOST_IN_TALLY : MOST_IN_ROW;
   const body = rows.map(([name, count], index) => {
-    if (!name || !Number.isInteger(count) || count < 0 || count > MOST_IN_ROW) throw new Error(`chart: ${name} must be 0 to ${MOST_IN_ROW}`);
+    if (!name || !Number.isInteger(count) || count < 0 || count > most) throw new Error(`chart: ${name} must be 0 to ${most}`);
     const y = index * ROW + ROW / 2 + 2;
     const places = Array.from({ length: count }, (_, i) => i);
     const drawn = kind === 'tally' ? tallyMarks(count, y)
