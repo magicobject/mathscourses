@@ -186,7 +186,7 @@ export const FIGURES = {
     graph.point(10, 0, { label: 'S', dx: 14, dy: 36 });
     graph.point(10, 32 / 3, { label: 'P', dx: 14, dy: 34 });
     graph.point(18 / 5, 32 / 3, { label: 'M', dx: -16, dy: -12, anchor: 'end' });
-    graph.text(18 / 5, -11.2, 'directrix', { anchor: 'start', dx: 14 });
+    graph.text(18 / 5, -11.7, 'directrix', { anchor: 'start', dx: 6 });
     return graph.svg({
       id: 'conics-focus-directrix-hyperbola',
       title: 'The hyperbola x squared over 36 minus y squared over 64 equals 1, with a focus S on its right-hand branch, a directrix, and a point P with the distances to both marked',
@@ -219,8 +219,8 @@ export const FIGURES = {
     graph.curve(rectangularHeight, { from, to });
     graph.straight(RECTANGULAR.tangentGradient, RECTANGULAR.tangentIntercept, { cls: 'tangent' });
     graph.point(6, 1.5, { label: 'P', dx: 14, dy: -14 });
-    graph.point(12, 0, { label: '(12, 0)', dx: 0, dy: 40, anchor: 'middle' });
-    graph.point(0, 3, { label: '(0, 3)', dx: -14, dy: 28, anchor: 'end' });
+    graph.point(12, 0, { label: '(12, 0)', dx: 0, dy: 52, anchor: 'middle' });
+    graph.point(0, 3, { label: '(0, 3)', dx: -14, dy: 42, anchor: 'end' });
     return graph.svg({
       id: 'conics-focus-directrix-rectangular',
       title: 'The rectangular hyperbola x y equals 9 with its tangent at the point P, and the two points where the tangent meets the axes',

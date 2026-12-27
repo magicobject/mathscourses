@@ -11,7 +11,7 @@ const RANGE = { x: [-3, 5], y: [-1, 4] };
 
 export const FIGURES = {
   'determinant-factorisation-before': () => {
-    const picture = transform([[3, 1], [1, 2]], { ...RANGE, basisLabels: [`i${PRIME}`, `j${PRIME}`] });
+    const picture = transform([[3, 1], [1, 2]], { ...RANGE, basisLabels: [`i${PRIME}`, `j${PRIME}`], basisLabelAlong: [0.5, 0.75] });
     return picture.svg({
       id: 'determinant-factorisation-before',
       title: 'The unit square and its image under the matrix with columns (3, 1) and (1, 2)',

@@ -4,6 +4,7 @@
 // line style as well as colour, and the key under the graph names each by its degree only, so no coefficient is printed in the
 // picture (the page asks for them). test-unit/further-maclaurin.test.mjs recomputes each curve from the drawn path.
 import { plane, label } from '../../alevel/figure-lib.mjs';
+import { yNameBesideAxis } from '../graph-marks.mjs';
 
 /** The Maclaurin polynomial of sin x with the terms up to x to the power `degree`, built from the derivatives 0, 1, 0, -1 of sin at 0. */
 export const sinPolynomial = (degree) => (x) => {
@@ -82,11 +83,12 @@ export const FIGURES = {
       const y = MARGIN.top + PLOT_HEIGHT + MARGIN.bottom + KEY_ROW_HEIGHT * index + KEY_ROW_HEIGHT / 2;
       graph.raw(`<g class="key-row"><line class="${cls}" ${attributes} x1="150" y1="${y}" x2="230" y2="${y}"/><text class="svg-t" x="246" y="${y + 8}" text-anchor="start">${label(name)}</text></g>`);
     });
-    return graph.svg({
+    const picture = graph.svg({
       id: 'maclaurin-sine',
       title: 'The graph of y equals sin x with three polynomials of degrees 1, 3 and 5 that copy it near 0',
       desc: 'A graph with x from minus 2 pi to 2 pi and y from minus 3 to 3, with a dot at the origin. The solid wave y equals sin x goes up and down between 1 and minus 1. Three other curves pass through the origin and lie almost on top of the wave near it. The dotted straight line of degree 1 leaves the wave first. The dashed curve of degree 3 follows the wave further, over its first peak and trough, then turns away sharply. The curve of degree 5, broken into long and short dashes, stays close for longer still before it too shoots away. A key under the graph names each line.',
     }).replace(/<path class="tangent"/, `<path class="tangent" ${DASH_DOT}`);
+    return yNameBesideAxis(picture);
   },
 
   'maclaurin-log-range': () => {

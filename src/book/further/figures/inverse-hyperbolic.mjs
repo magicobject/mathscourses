@@ -8,6 +8,7 @@
 //      numbers: questions ask where the inverse starts, so that corner is not labelled.
 //   2. y = arcosh(x) from (1, 0), the dotted mirror-image branch that is not part of arcosh, and y = artanh(x) between x = -1 and x = 1.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { numbersAtEdges } from '../graph-marks.mjs';
 
 export const sinh = (x) => (Math.exp(x) - Math.exp(-x)) / 2;
 export const arsinh = (x) => Math.log(x + Math.sqrt(x * x + 1));
@@ -26,15 +27,16 @@ export const COSH_SOLUTION = Math.log(3);
 export const FIGURES = {
   // ---- lesson 1: an inverse is the reflection in y = x ----
   'inverse-hyperbolic-arsinh-graph': () => {
-    const graph = plane({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'y' });
+    const graph = plane({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'y', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 1 });
     graph.straight(1, 0, { cls: 'guide' });
     graph.curve(sinh, { cls: 'curve-b' });
     graph.curve(arsinh);
     graph.point(MARKED_INPUT, MARKED_OUTPUT);
     graph.point(MARKED_OUTPUT, MARKED_INPUT);
-    graph.text(-2.6, -3.3, 'y = sinh x', { anchor: 'start' });
-    graph.text(2, 0.5, 'y = sinh^-1 x', { anchor: 'start' });
-    graph.text(-3.9, -3.1, 'y = x', { anchor: 'start' });
+    graph.text(0.2, -3.35, 'y = sinh x', { anchor: 'start' });
+    graph.text(3.9, 0.35, 'y = sinh^-1 x', { anchor: 'end' });
+    graph.text(3.25, 3.55, 'y = x', { anchor: 'end' });
     return graph.svg({
       id: 'inverse-hyperbolic-arsinh-graph',
       title: 'The graphs of y equals sinh x and y equals inverse sinh x, with the line y equals x between them',

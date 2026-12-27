@@ -5,6 +5,7 @@
 // scale on both axes come from the polar-coordinates figures (polarPlane), which this file imports rather than copies.
 // The figures that sit beside a question have titles and descriptions that do not give the answer; the others may give the numbers.
 import { polarPlane, drawCurve, finish } from './polar-coordinates.mjs';
+import { yNameBesideAxis } from '../graph-marks.mjs';
 
 const SHADE_SAMPLES = 240;
 const THIRD = Math.PI / 3;
@@ -64,16 +65,16 @@ export const CHORD = Object.freeze({ spiral: (theta) => theta, from: THIRD, to: 
 /** The picture's box in graph units (x then y), the radii of the dashed rings and the length of the rays, per figure. */
 export const BOXES = Object.freeze({
   sweep: { x: [-2, 2], y: [-0.5, 1.5], radii: [0.5, 1, 1.5], rayLength: 2.2 },
-  cardioid: { x: [-1, 2.5], y: [-1.5, 1.5], radii: [1, 2], rayLength: 3 },
-  petal: { x: [-2.5, 2.5], y: [-2.5, 2.5], radii: [1, 2], rayLength: 3 },
-  ring: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5 },
-  twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
+  cardioid: { x: [-1, 2.5], y: [-1.5, 1.5], radii: [1, 2], rayLength: 3, hideX: [2], hideY: [-1] },
+  petal: { x: [-2.5, 2.5], y: [-2.5, 2.5], radii: [1, 2], rayLength: 3, hideX: [2] },
+  ring: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5, hideX: [2, 4], hideY: [-2, 2] },
+  twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4, hideX: [2, 3], hideY: [-1] },
   common: { x: [-0.6, 3.4], y: [-2.3, 2.3], radii: [], rayLength: 5, width: 520, ticks: false },
   chord: { x: [-1.3, 0.8], y: [-0.3, 2.25], radii: [], rayLength: 3, width: 520, ticks: false, axes: false },
   loop: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
   slice: { x: [-0.5, 3], y: [-0.5, 3], radii: [1, 2, 3], rayLength: 3 },
-  lineCut: { x: [-0.5, 2.5], y: [-1.25, 1.25], radii: [1, 2], rayLength: 3 },
-  readRose: { x: [-3.5, 3.5], y: [-3.5, 3.5], radii: [1, 2, 3], rayLength: 4 },
+  lineCut: { x: [-0.5, 2.5], y: [-1.25, 1.25], radii: [1, 2], rayLength: 3, hideX: [2] },
+  readRose: { x: [-3.5, 3.5], y: [-3.5, 3.5], radii: [1, 2, 3], rayLength: 4, hideY: [-2] },
 });
 
 /** Shades one region: for each piece, the points of the outer curve from `from` to `to`, then the points of the inner curve back again. */
@@ -141,9 +142,9 @@ export const FIGURES = {
     shade(graph, REGIONS.petal);
     drawCurve(graph, CURVES.rose, RANGES.rose);
     for (const angle of [-Math.PI / 6, Math.PI / 6]) graph.line(0, 0, 2.6 * Math.cos(angle), 2.6 * Math.sin(angle), { cls: 'curve-b' });
-    graph.text(2.05, 1.12, '\u03b8 = \u03c0/6', { cls: 'alt', anchor: 'start' });
-    graph.text(2.05, -1.18, '\u03b8 = \u2212\u03c0/6', { cls: 'alt', anchor: 'start' });
-    graph.point(2, 0, { label: '(2, 0)', dx: 12, dy: 30 });
+    graph.text(2.6, 1.7, '\u03b8 = \u03c0/6', { cls: 'alt', anchor: 'end' });
+    graph.text(2.6, -1.95, '\u03b8 = \u2212\u03c0/6', { cls: 'alt', anchor: 'end' });
+    graph.point(2, 0, { label: '(2, 0)', dx: 8, dy: -14 });
     return finish(graph, {
       id: 'polar-area-petal',
       title: 'The rose r equals 2 cos 3 theta, with the petal along the positive x axis shaded and the two half-lines that bound it',
@@ -176,11 +177,12 @@ export const FIGURES = {
     graph.parametric((t) => 0.7 * Math.cos(t), (t) => 0.7 * Math.sin(t), from, to, { cls: 'line', samples: 40 });
     graph.text(...at(1.4, (from + to) / 2), '\u03b4\u03b8', { cls: 'alt', dy: 8 });
     graph.point(0, 0, { open: true });
-    return finish(graph, {
+    const picture = finish(graph, {
       id: 'polar-area-slice',
       title: 'One thin sector between the circle r equals 2 and the cardioid r equals 2 plus 2 cos theta, with only its outer part shaded',
       desc: 'Part of a cardioid, drawn as a solid curve, and part of a circle of radius 2 about the origin, drawn as a dashed curve, in the first quarter of a polar grid. Two straight lines from the origin, a small angle apart (called delta theta), run out to the cardioid and make one thin sector. The part of the sector inside the circle is not shaded. The part between the circle and the cardioid is shaded. A measuring line beside the lower side, from the origin to the circle, is labelled r. A measuring line beside the upper side, from the origin to the cardioid, is labelled capital R.',
     });
+    return yNameBesideAxis(picture);
   },
 
   // ---- lesson 4: inside the cardioid r = 2 + 2 cos(theta) and outside the circle r = 2 ----
@@ -189,7 +191,7 @@ export const FIGURES = {
     shade(graph, REGIONS.ring);
     drawCurve(graph, CURVES.bigCardioid, RANGES.bigCardioid);
     drawCurve(graph, CURVES.ringCircle, RANGES.ringCircle, 'curve-b');
-    for (const angle of [-Math.PI / 2, Math.PI / 2]) graph.point(0, 2 * Math.sin(angle), { label: angle > 0 ? '\u03b8 = \u03c0/2' : '\u03b8 = \u2212\u03c0/2', dx: 14, dy: angle > 0 ? -12 : 30 });
+    for (const angle of [-Math.PI / 2, Math.PI / 2]) graph.point(0, 2 * Math.sin(angle), { label: angle > 0 ? '\u03b8 = \u03c0/2' : '\u03b8 = \u2212\u03c0/2', dx: -14, dy: angle > 0 ? -14 : 32, anchor: 'end' });
     graph.point(4, 0, { label: '(4, 0)', dx: -12, dy: -14, anchor: 'end' });
     return finish(graph, {
       id: 'polar-area-ring',
@@ -243,7 +245,7 @@ export const FIGURES = {
     drawCurve(graph, CURVES.loop, RANGES.outerLoop);
     drawCurve(graph, CURVES.loop, RANGES.innerLoop, 'curve-b');
     graph.point(3, 0, { label: '(3, 0)', dx: 12, dy: -14 });
-    graph.point(1, 0, { label: '(\u22121, \u03c0)', dx: -12, dy: 30, anchor: 'end' });
+    graph.point(1, 0, { label: '(\u22121, \u03c0)', dx: 4, dy: 58 });
     graph.point(0, 0, { open: true });
     return finish(graph, {
       id: 'polar-area-inner-loop',
@@ -284,7 +286,7 @@ export const FIGURES = {
     shade(graph, REGIONS.lineCut);
     drawCurve(graph, CURVES.cutCircle, RANGES.cutCircle);
     graph.line(0.5, -1.25, 0.5, 1.25, { cls: 'curve-b' });
-    graph.text(0.58, -1.05, 'x = 1/2', { cls: 'alt', anchor: 'start' });
+    graph.text(0.6, -1.22, 'x = 1/2', { cls: 'alt', anchor: 'start' });
     graph.point(0.5, 0.5 * Math.sqrt(3), { label: '', dx: 0, dy: 0 });
     graph.point(0.5, -0.5 * Math.sqrt(3), { label: '', dx: 0, dy: 0 });
     graph.point(0, 0, { open: true });

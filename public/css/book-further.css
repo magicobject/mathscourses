@@ -97,3 +97,29 @@
 /* A "How to type" box that is a short list. */
 .key ul{margin:6px 0 0;padding-left:1.25em;color:var(--ink);}
 .key li + li{margin-top:4px;}
+
+/* Figure text on a phone is never under 12px (measured by test/further-figure-text.spec.ts).
+   What a reader sees is the font size in the picture's own units, times the column width, over the viewBox width. So:
+   1. a figure in a worked example, a question or a "Flip it" box reaches the box's outer edge, as on the A-level pages
+      (272px wide at 320px, not about 228px); the caption stays in line with the box's text;
+   2. each canvas width gets a size in proportion. The attribute selector reads the canvas from viewBox="0 0 WIDTH h". */
+@media (max-width:480px){
+  .book[class*="strand-fp-"] .worked{--box-side:23px;}
+  .book[class*="strand-fp-"] .flip-side{--box-side:22px;}
+  .book[class*="strand-fp-"] .q{--box-side:21px;}
+  .book[class*="strand-fp-"] :is(.worked,.flip-side,.q) > :is(.figure-lg,.qfig-lg,.qfig){margin-left:calc(-1 * var(--box-side));margin-right:calc(-1 * var(--box-side));}
+  .book[class*="strand-fp-"] :is(.worked,.flip-side,.q) > :is(.figure-lg,.qfig-lg,.qfig) > figcaption{padding:0 var(--box-side);}
+  .book[class*="strand-fp-"] .graph-svg[viewBox^="0 0 600 "] .svg-t{font-size:28px;}
+  .book[class*="strand-fp-"] .graph-svg[viewBox^="0 0 640 "] .svg-t{font-size:30px;}
+  .book[class*="strand-fp-"] .graph-svg[viewBox^="0 0 720 "] .svg-t{font-size:33px;}
+  .book[class*="strand-fp-"] .graph-svg[viewBox^="0 0 720 "] .svg-t.big{font-size:36px;}
+  .book[class*="strand-fp-"] .graph-svg[viewBox^="0 0 540 "] .svg-t.small{font-size:25px;}
+  .book[class*="strand-fp-"] .graph-svg[viewBox^="0 0 552 "] .svg-t{font-size:28px;}
+  .book[class*="strand-fp-"] .graph-svg[viewBox^="0 0 778 "] .svg-t{font-size:35px;}
+  /* The numbers under an x-axis move down with their size, clear of the tick above them: plane() writes each just after its tick. */
+  .book[class*="strand-fp-"] .graph-svg .tick + .svg-t[text-anchor="middle"]{dominant-baseline:middle;}
+  /* Glossary pictures are small (520 wide): larger small text, and they use the width of their card or pop-up. */
+  .book[class*="strand-fp-"] .term-svg .svg-t.small,.g-entry[class*="strand-fp-"] .term-svg .svg-t.small{font-size:26px;}
+  .g-entry[class*="strand-fp-"] .g-fig{margin-left:-18px;margin-right:-18px;max-width:none;padding-left:0;padding-right:0;}
+  .book[class*="strand-fp-"] .term-pop-fig svg{max-width:264px;}
+}

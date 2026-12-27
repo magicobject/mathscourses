@@ -7,6 +7,7 @@
 //      and the curve through (0, 5) picked out.
 //   2. dm/dt + 0.2m = 3 with m = 0 at t = 0 has the solution m = 15(1 - e^(-0.2t)): it rises towards the line m = 15.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { numbersAtEdges } from '../graph-marks.mjs';
 
 /** The solution of dy/dx + 2y = 4 that has the constant c in y = 2 + c e^(-2x). */
 export const familyCurve = (constantC) => (x) => 2 + constantC * Math.exp(-2 * x);
@@ -20,14 +21,15 @@ export const MARKED_TIME = 5;
 export const FIGURES = {
   // ---- lesson 3: a general solution is a family of curves, and the starting value picks one ----
   'integrating-factor-solution-family': () => {
-    const graph = plane({ xmin: -0.5, xmax: 3, ymin: -3, ymax: 8, xstep: 0.5, ystep: 1, xlabel: 'x', ylabel: 'y' });
+    const graph = plane({ xmin: -0.5, xmax: 3, ymin: -3, ymax: 8, xstep: 0.5, ystep: 1, xlabel: 'x', ylabel: 'y', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 2, skipY: [-2] });
     graph.hline(2);
     for (const constantC of FAMILY_CONSTANTS.slice(1)) graph.curve(familyCurve(constantC), { cls: 'curve-b' });
     graph.curve(familyCurve(FAMILY_CONSTANTS[0]));
     graph.point(0, 5, { label: '(0, 5)', dx: 14, dy: -10 });
     graph.text(2.1, 2.5, 'y = 2', { anchor: 'start' });
     graph.text(0.9, 4.2, 'c = 3', { anchor: 'start' });
-    graph.text(0.9, 1.5, 'c = -3', { anchor: 'start' });
+    graph.text(1.2, 0.3, 'c = -3', { anchor: 'start' });
     return graph.svg({
       id: 'integrating-factor-solution-family',
       title: 'Four solution curves of the equation dy by dx plus 2y equals 4, all closing in on the line y equals 2',
@@ -36,10 +38,11 @@ export const FIGURES = {
   },
   // ---- lesson 5: a steady infusion levels off ----
   'integrating-factor-infusion-graph': () => {
-    const graph = plane({ xmin: -2, xmax: 22, ymin: -2, ymax: 18, xstep: 2, ystep: 2, xlabel: 't', ylabel: 'm' });
+    const graph = plane({ xmin: -2, xmax: 22, ymin: -2, ymax: 18, xstep: 2, ystep: 2, xlabel: 't', ylabel: 'm', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 4, ystep: 4 });
     graph.hline(15);
     graph.curve(infusionCurve, { from: 0, to: 22 });
-    graph.point(MARKED_TIME, infusionCurve(MARKED_TIME), { label: '(5, 9.48)', dx: 14, dy: 22 });
+    graph.point(MARKED_TIME, infusionCurve(MARKED_TIME), { label: '(5, 9.48)', dx: 14, dy: 34 });
     graph.text(14, 16, 'm = 15', { anchor: 'start' });
     return graph.svg({
       id: 'integrating-factor-infusion-graph',

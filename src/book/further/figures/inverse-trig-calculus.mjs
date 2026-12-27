@@ -3,6 +3,7 @@
 // The picture is drawn FROM the function it shows: y = arcsin(x) for x from -1 to 1, the two end points (1, pi/2) and (-1, -pi/2), and
 // the tangent at the origin, whose gradient is 1 / sqrt(1 - 0) = 1. It carries no question, so its description may give the numbers.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { moveOriginName, ticksWithout, withoutEmptyText } from '../graph-marks.mjs';
 import { rightTriangle } from '../figure-lib.mjs';
 
 /** The derivative of arcsin at x, for x strictly between -1 and 1. */
@@ -29,16 +30,17 @@ export const TRIANGLES = Object.freeze({ complement: Object.freeze({ across: 4, 
 export const FIGURES = {
   // ---- lesson 1: the graph of arcsin, steepening towards its ends ----
   'inverse-trig-calculus-arcsin-graph': () => {
-    const graph = plane({ xmin: -1.5, xmax: 1.5, ymin: -2, ymax: 2, xstep: 0.5, ystep: Math.PI / 2, xlabel: 'x', ylabel: 'y', ytickFormat: piOverTwoLabel });
+    const graph = plane({ xmin: -1.5, xmax: 1.5, ymin: -2, ymax: 2, xstep: 0.5, ystep: Math.PI / 2, xlabel: 'x', ylabel: 'y', xtickFormat: ticksWithout(-0.5, 0.5), ytickFormat: (value) => (value < -1 ? '' : piOverTwoLabel(value)) });
     graph.curve(Math.asin, { from: -1, to: 1 });
     graph.tangent(Math.asin, 0, { span: TANGENT_HALF_WIDTH });
     graph.point(-1, -Math.PI / 2, { label: '(-1, -\u03c0/2)', dx: 12, dy: 24 });
     graph.point(1, Math.PI / 2, { label: '(1, \u03c0/2)', dx: -12, anchor: 'end' });
-    return graph.svg({
+    const picture = graph.svg({
       id: 'inverse-trig-calculus-arcsin-graph',
       title: 'The graph of y equals arcsin x for x from minus 1 to 1, with its tangent at the origin',
       desc: 'A graph with x along the bottom, from minus 1.5 to 1.5, and y up the side, from minus 2 to 2, marked in halves of pi. The curve rises from the point minus 1, minus pi over 2, through the origin, to the point 1, pi over 2. It is steep near both ends and flatter in the middle. A tangent line through the origin has gradient 1. Near each end point the curve is almost vertical.',
     });
+    return moveOriginName(withoutEmptyText(picture), { dx: 36, dy: 8 });
   },
 
   // ---- lesson 1: the two triangles the text describes ----

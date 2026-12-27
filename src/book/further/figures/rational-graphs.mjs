@@ -35,13 +35,14 @@ const HEAVY_STROKE = 7;
 /** The scale numbers, written along the bottom and left edges of the picture (outside the grid, so nothing is drawn through them). */
 function edgeNumbers(graph, { xstep, ystep, skipX = [], skipY = [], xtext = String, ytext = String }) {
   const bottom = graph.Y(graph.ymin) + 36;
-  for (let x = Math.ceil(graph.xmin / xstep) * xstep; x <= graph.xmax + 1e-9; x += xstep) {
-    if (skipX.some((skipped) => Math.abs(skipped - x) < 1e-9)) continue;
-    graph.raw(`<text class="svg-t small" x="${graph.X(x).toFixed(2)}" y="${bottom.toFixed(2)}" text-anchor="middle">${label(xtext(Math.round(x * 1000) / 1000))}</text>`);
-  }
+  // up the side first: the stylesheet lowers a centred number that follows a tick
   for (let y = Math.ceil(graph.ymin / ystep) * ystep; y <= graph.ymax + 1e-9; y += ystep) {
     if (skipY.some((skipped) => Math.abs(skipped - y) < 1e-9)) continue;
     graph.raw(`<text class="svg-t small" x="${(graph.X(graph.xmin) - 10).toFixed(2)}" y="${(graph.Y(y) + 7).toFixed(2)}" text-anchor="end">${label(ytext(Math.round(y * 1000) / 1000))}</text>`);
+  }
+  for (let x = Math.ceil(graph.xmin / xstep) * xstep; x <= graph.xmax + 1e-9; x += xstep) {
+    if (skipX.some((skipped) => Math.abs(skipped - x) < 1e-9)) continue;
+    graph.raw(`<text class="svg-t small" x="${graph.X(x).toFixed(2)}" y="${bottom.toFixed(2)}" text-anchor="middle">${label(xtext(Math.round(x * 1000) / 1000))}</text>`);
   }
 }
 
@@ -75,14 +76,14 @@ export const FIGURES = {
   // ---- lesson 1: a fraction with a linear numerator and a linear denominator ----
   'rational-graphs-linear': () => {
     const graph = picture({ xmin: -4, xmax: 7, ymin: -6, ymax: 8 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipY: [-6] });
     graph.vline(1);
     graph.hline(2);
     graph.curve(linearOverLinear, { from: -4, to: 7 });
     graph.point(-1, 0, { label: '(-1, 0)', dx: -10, dy: 38, anchor: 'end' });
-    graph.point(0, -2, { label: '(0, -2)', dx: -14, dy: 24, anchor: 'end' });
+    graph.point(0, -2, { label: '(0, -2)', dx: -14, dy: 46, anchor: 'end' });
     graph.text(1.2, -4.6, 'x = 1', { anchor: 'start' });
-    graph.text(6.9, 0.9, 'y = 2', { anchor: 'end' });
+    graph.text(-3.9, 2.6, 'y = 2', { anchor: 'start' });
     return graph.svg({
       id: 'rational-graphs-linear',
       title: 'The curve y equals (2x plus 2) over (x minus 1), with its asymptotes x equal to 1 and y equal to 2 and the two points where it meets the axes',
@@ -92,7 +93,7 @@ export const FIGURES = {
   // ---- lesson 1: the same shape of fraction, with its branches in the other two corners ----
   'rational-graphs-linear-other': () => {
     const graph = picture({ xmin: -6, xmax: 6, ymin: -8, ymax: 8 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipY: [-8] });
     graph.vline(-1);
     graph.hline(2);
     graph.curve(linearOverLinearOther, { from: -6, to: 6 });
@@ -109,7 +110,7 @@ export const FIGURES = {
   // ---- lesson 1, question: what is the number in front of x in the numerator? (nothing in the picture says) ----
   'rational-graphs-which-numbers': () => {
     const graph = picture({ xmin: -8, xmax: 6, ymin: -8, ymax: 10 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 2, ystep: 4, skipY: [-8] });
     graph.vline(-2);
     graph.hline(4);
     graph.curve(questionLinear, { from: -8, to: 6 });
@@ -122,7 +123,7 @@ export const FIGURES = {
   // ---- lesson 2: two vertical asymptotes, three pieces, and a crossing of the horizontal asymptote ----
   'rational-graphs-three-pieces': () => {
     const graph = picture({ xmin: -4, xmax: 8, ymin: -6, ymax: 6 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipY: [-6] });
     graph.vline(-1);
     graph.vline(3);
     graph.hline(1);
@@ -177,7 +178,7 @@ export const FIGURES = {
   // ---- lesson 2: a common factor cancelled, so one point is missing ----
   'rational-graphs-hole': () => {
     const graph = picture({ xmin: -6, xmax: 6, ymin: -2, ymax: 3 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 1, ystep: 1 });
+    edgeNumbers(graph, { xstep: 1, ystep: 1, skipY: [-2] });
     graph.vline(-2);
     graph.hline(1);
     graph.curve(withHole, { from: -6, to: 6 });
@@ -210,7 +211,7 @@ export const FIGURES = {
   // ---- lesson 3: an oblique asymptote ----
   'rational-graphs-oblique': () => {
     const graph = picture({ xmin: -5, xmax: 9, ymin: -8, ymax: 12 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 2, ystep: 4, skipY: [-8] });
     graph.vline(3);
     graph.line(-5, -3, 9, 11, { cls: 'guide' });
     graph.curve(obliqueCurve, { from: -5, to: 9, samples: 900 });
@@ -228,7 +229,7 @@ export const FIGURES = {
   // ---- lesson 3: a curve that crosses its own oblique asymptote ----
   'rational-graphs-oblique-crossing': () => {
     const graph = picture({ xmin: -6, xmax: 6, ymin: -8, ymax: 8 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipY: [-8] });
     graph.vline(-2);
     graph.vline(2);
     graph.line(-6, -6, 6, 6, { cls: 'guide' });
@@ -246,7 +247,7 @@ export const FIGURES = {
   // ---- lesson 4: the lines y = 4 and y = -4 touch the curve at its turning points ----
   'rational-graphs-range': () => {
     const graph = picture({ xmin: -5, xmax: 7, ymin: -10, ymax: 10 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 4, skipY: [-10] });
     graph.vline(1);
     graph.hline(4);
     graph.hline(-4);
@@ -255,7 +256,7 @@ export const FIGURES = {
     graph.point(-1, -4, { label: '(-1, -4)', dx: -6, dy: -18, anchor: 'end' });
     graph.text(1.15, -8.6, 'x = 1', { anchor: 'start' });
     graph.text(-4.9, 4.8, 'y = 4', { anchor: 'start' });
-    graph.text(6.9, -5.8, 'y = -4', { anchor: 'end' });
+    graph.text(6.9, -6.3, 'y = -4', { anchor: 'end' });
     return graph.svg({
       id: 'rational-graphs-range',
       title: 'The curve y equals (x squared minus 2x plus 5) over (x minus 1), with the horizontal lines y equal to 4 and y equal to minus 4 touching its two turning points',
@@ -291,7 +292,8 @@ export const FIGURES = {
   // ---- lesson 5, question: where is the curve above the line? (nothing in the picture says) ----
   'rational-graphs-which-region': () => {
     const graph = picture({ xmin: -6, xmax: 9, ymin: -2, ymax: 2 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 1, ystep: 1 });
+    // every other number along the x-axis, and 1 too: the curve meets the line above it
+    edgeNumbers(graph, { xstep: 1, ystep: 1, skipX: [-5, -3, -1], skipY: [-2] });
     graph.hline(1);
     graph.curve(bellCurve, { from: -6, to: 9, samples: 600 });
     graph.text(-5.9, 1.25, 'y = 1', { anchor: 'start' });

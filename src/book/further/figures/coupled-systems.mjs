@@ -4,6 +4,7 @@
 // same solution, x = 3 cos 2t and y = (3/2) sin 2t, so the waves and the loop cannot disagree with each other.
 // test-unit/further-coupled-systems.test.mjs checks the solution against the two equations of the example.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { withoutEmptyText } from '../graph-marks.mjs';
 
 const PI_SIGN = String.fromCodePoint(0x3c0);
 
@@ -113,7 +114,7 @@ export const FIGURES = {
     const [xmin, xmax, ymin, ymax] = [-5, 5, -2.6, 2.6];
     const [width, left, right, top, bottom] = [600, 24, 44, 50, 24];
     const unit = (width - left - right) / (xmax - xmin);
-    const graph = plane({ xmin, xmax, ymin, ymax, width, height: Math.round((ymax - ymin) * unit) + top + bottom, left, right, top, bottom, xtickFormat: (x) => (Math.abs(x) > 2.5 ? '' : String(x)) });
+    const graph = plane({ xmin, xmax, ymin, ymax, width, height: Math.round((ymax - ymin) * unit) + top + bottom, left, right, top, bottom, xtickFormat: (x) => (Math.abs(x) > 2.5 || x === -1 ? '' : String(x)), ytickFormat: (y) => (y === -1 ? '' : String(y)) });
     // The oval runs through the usual places of 3 and -3, the last numbers needed, so these two are written just outside it.
     graph.text(3, 0, '3', { cls: 'small', dx: 15, dy: 32 }).text(-3, 0, '-3', { cls: 'small', dx: -19, dy: 32 });
     graph.parametric(prey, predators, 0, PERIOD);
@@ -129,10 +130,11 @@ export const FIGURES = {
     }
     const places = [{ dx: 14, dy: -16 }, { dx: 14, dy: -16 }, { dx: -14, dy: -16, anchor: 'end' }, { dx: 14, dy: 34 }];
     QUARTER_TIMES.forEach((t, index) => graph.point(prey(t), predators(t), { label: `t = ${timeName(t)}`, ...places[index] }));
-    return graph.svg({
+    const picture = graph.svg({
       id: 'coupled-systems-cycle',
       title: 'The same populations as one point moving anticlockwise round an oval',
       desc: 'Axes x for prey and y for predators, with the same scale on both. An oval centred on the origin crosses the x-axis at 3 and minus 3 and the y-axis at 1.5 and minus 1.5. Arrowheads show the point moving anticlockwise. Dots mark where it is at four times: t = 0 on the right at 3, 0; t = pi/4 at the highest point, 0, 1.5; t = pi/2 on the left at minus 3, 0; and t = 3 pi/4 at the lowest point, 0, minus 1.5.',
     });
+    return withoutEmptyText(picture);
   },
 };

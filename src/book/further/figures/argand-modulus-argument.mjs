@@ -2,6 +2,7 @@
 // Each is an Argand diagram drawn from the complex numbers it shows, so a picture cannot disagree with the working.
 // The titles and descriptions of the figures that go with a question do not give the answer.
 import { argand } from '../figure-lib.mjs';
+import { argandWithEdgeNumbers } from '../graph-marks.mjs';
 
 /** The description every question figure starts with: the ranges, so a screen reader knows the size of the picture and not the answer. */
 const axesDescription = (re, im) => `Axes marked Re and Im, with the same scale on both. The real axis runs from ${re[0]} to ${re[1]} and the imaginary axis from ${im[0]} to ${im[1]}, with one unit between ticks.`;
@@ -233,7 +234,7 @@ export const FIGURES = {
   },
 
   'argand-modulus-argument-choose-sum': () => {
-    const diagram = argand({ re: [-6, 6], im: [-5, 5] });
+    const diagram = argandWithEdgeNumbers({ re: [-6, 6], im: [-5, 5] });
     diagram.point(2, 3, { label: 'z' });
     diagram.point(-3, 1, { label: 'w', dx: -12, anchor: 'end' });
     diagram.point(-1, 4, { label: 'A', dx: -12, anchor: 'end' });

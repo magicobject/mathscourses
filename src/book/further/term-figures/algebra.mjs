@@ -18,14 +18,18 @@ function insidePath(p, points, cls = 'curve') {
 
 // ---- roots and coefficients ----
 
+/** The frame of a graph with `lines` lines of key or equation under its plot, and the writer of those lines. */
+const marginFor = (lines) => ({ height: 360 + 32 * lines, bottom: 52 + 32 * lines });
+const writeUnder = (p, lines) => lines.forEach(([line, cls], row) => p.note(260, 348 + 32 * row, line, { cls, anchor: 'middle' }));
+
 function rootsSumAndProduct() {
   const p = graph({ xmin: -1, xmax: 6, ymin: -3, ymax: 6, grid: false, ticks: false });
   p.curve((x) => (x - 1) * (x - 4));
   p.point(1, 0, { label: '\u03b1', dx: -4, dy: 30, anchor: 'middle' });
   p.point(4, 0, { label: '\u03b2', dx: 4, dy: 30, anchor: 'middle' });
-  p.text(2.9, 5.3, 'y = x^2 - 5x + 4', { cls: 'alt' });
-  p.text(2.9, 4.5, '\u03b1 + \u03b2 = 5', {});
-  p.text(2.9, 3.7, '\u03b1\u03b2 = 4', {});
+  p.text(2.6, 5.5, 'y = x^2 - 5x + 4', { cls: 'alt' });
+  p.text(2.6, 4.2, '\u03b1 + \u03b2 = 5', {});
+  p.text(2.6, 2.9, '\u03b1\u03b2 = 4', {});
   return p.svg(opts('roots-sum-and-product', 'The roots of a quadratic and its coefficients', 'The curve y equals x squared minus 5x plus 4 crosses the x-axis at two points marked alpha and beta. Beside it, the sum of the two roots is written as 5 and their product as 4, which are minus the coefficient of x and the constant term.'));
 }
 
@@ -103,23 +107,23 @@ function verticalAsymptote() {
 }
 
 function horizontalAsymptote() {
-  const p = graph({ xmin: -4, xmax: 10, ymin: -3, ymax: 7, grid: false, ticks: false });
+  const p = graph({ xmin: -4, xmax: 10, ymin: -3, ymax: 7, grid: false, ticks: false, ...marginFor(1) });
   p.curve((x) => (2 * x + 1) / (x - 3));
   p.vline(3);
   p.hline(2);
-  p.text(9.7, 2.7, 'y = 2', { cls: 'alt', anchor: 'end' });
+  p.text(9.7, 2, 'y = 2', { cls: 'alt', anchor: 'end', dy: 30 });
   p.text(3.2, -2.4, 'x = 3', { cls: 'small', anchor: 'start' });
-  p.text(-3.7, 6.2, 'y = (2x + 1)/(x - 3)', { cls: 'alt', anchor: 'start' });
+  writeUnder(p, [['y = (2x + 1)/(x - 3)', 'alt']]);
   return p.svg(opts('horizontal-asymptote', 'A horizontal asymptote', 'The curve y equals 2x plus 1 over x minus 3. Far to the right and far to the left it flattens out and gets closer and closer to the dashed horizontal line y equals 2. A dashed vertical line, x equals 3, is also drawn, where the curve is split into two branches.'));
 }
 
 function obliqueAsymptote() {
-  const p = graph({ xmin: -3, xmax: 6, ymin: -6, ymax: 10, grid: false, ticks: false });
+  const p = graph({ xmin: -3, xmax: 6, ymin: -6, ymax: 10, grid: false, ticks: false, ...marginFor(1) });
   p.curve((x) => (x * x + 1) / (x - 1));
   p.straight(1, 1);
   p.vline(1);
-  p.text(5.8, 5.2, 'y = x + 1', { cls: 'alt', anchor: 'end' });
-  p.text(-2.8, 8.6, 'y = (x^2 + 1)/(x - 1)', { cls: 'alt', anchor: 'start' });
+  p.text(5.8, 2.2, 'y = x + 1', { cls: 'alt', anchor: 'end' });
+  writeUnder(p, [['y = (x^2 + 1)/(x - 1)', 'alt']]);
   return p.svg(opts('oblique-asymptote', 'An oblique asymptote', 'The curve y equals x squared plus 1 over x minus 1, in two branches either side of the dashed vertical line x equals 1. Far from the vertical line each branch gets closer and closer to the sloping straight line y equals x plus 1, drawn as a solid line.'));
 }
 
@@ -158,27 +162,25 @@ function rangeByDiscriminant() {
 // ---- modulus and reciprocal graphs ----
 
 function modulusOfAFunction() {
-  const p = graph({ xmin: -4, xmax: 4, ymin: -5, ymax: 8, grid: false, ticks: false });
+  const p = graph({ xmin: -4, xmax: 4, ymin: -5, ymax: 8, grid: false, ticks: false, ...marginFor(2) });
   p.curve((x) => x * x - 4, { cls: 'curve-b' });
   p.curve((x) => Math.abs(x * x - 4));
   p.point(-2, 0, { label: '', dx: 0, dy: 0 });
   p.point(2, 0, { label: '', dx: 0, dy: 0 });
-  p.text(0, 4.7, '(0, 4)', { cls: 'small' });
-  p.text(-3.9, 7.2, 'solid: y = |f(x)|', { cls: 'alt', anchor: 'start' });
-  p.text(-3.9, 6.2, 'dashed: y = f(x)', { cls: 'alt', anchor: 'start' });
+  p.text(0, 4.7, '(0, 4)', { cls: 'small', anchor: 'start', dx: 10 });
+  writeUnder(p, [['solid: y = |f(x)|', 'alt'], ['dashed: y = f(x)', 'alt']]);
   return p.svg(opts('modulus-of-a-function', 'The graph of y = |f(x)|', 'A dashed upward parabola, f of x equals x squared minus 4, which dips below the x-axis between minus 2 and 2. The solid curve, y equals the modulus of f of x, is the same parabola except that the dip below the axis has been turned over into a bump above the axis, with a peak at the point (0, 4) and sharp corners at minus 2 and 2.'));
 }
 
 function reciprocalOfAFunction() {
-  const p = graph({ xmin: -5, xmax: 5, ymin: -5, ymax: 5, grid: false, ticks: false });
+  const p = graph({ xmin: -5, xmax: 5, ymin: -5, ymax: 5, grid: false, ticks: false, ...marginFor(2) });
   p.curve((x) => x * x - 4, { cls: 'curve-b' });
   p.curve((x) => 1 / (x * x - 4), { samples: 700 });
   p.vline(-2);
   p.vline(2);
   p.text(-1.9, -4.5, 'x = -2', { cls: 'small', anchor: 'end' });
   p.text(2.1, -4.5, 'x = 2', { cls: 'small', anchor: 'start' });
-  p.text(-4.9, 4.4, 'dashed: y = f(x)', { cls: 'alt', anchor: 'start' });
-  p.text(-4.9, 3.5, 'solid: y = 1/f(x)', { cls: 'alt', anchor: 'start' });
+  writeUnder(p, [['dashed: y = f(x)', 'alt'], ['solid: y = 1/f(x)', 'alt']]);
   return p.svg(opts('reciprocal-of-a-function', 'The graph of y = 1/f(x)', 'A dashed upward parabola, f of x equals x squared minus 4, crossing the x-axis at minus 2 and 2. The solid curve y equals 1 over f of x has a vertical asymptote at each of those two crossing points. Between them it is a downward-opening piece below the axis, with a highest point where the parabola has its lowest. Outside them it lies above the axis and flattens towards it.'));
 }
 
@@ -192,12 +194,11 @@ function graphCorner() {
 }
 
 function fOfModX() {
-  const p = graph({ xmin: -4, xmax: 4, ymin: -6, ymax: 5, grid: false, ticks: false });
+  const p = graph({ xmin: -4, xmax: 4, ymin: -6, ymax: 5, grid: false, ticks: false, ...marginFor(2) });
   p.curve((x) => 2 * x - 4, { from: -3, to: 0, cls: 'curve-b' });
   p.curve((x) => 2 * Math.abs(x) - 4);
   p.point(0, -4, { label: '(0, -4)', dx: 14, dy: 28 });
-  p.text(-3.9, 4.2, 'solid: y = f(|x|)', { cls: 'alt', anchor: 'start' });
-  p.text(-3.9, 3.2, 'dashed: left of f, dropped', { cls: 'small', anchor: 'start' });
+  writeUnder(p, [['solid: y = f(|x|)', 'alt'], ['dashed: left of f, dropped', 'small']]);
   return p.svg(opts('f-of-mod-x', 'The graph of y = f(|x|)', 'For f of x equal to 2x minus 4, the solid graph of y equals f of the modulus of x is a V shape with its point at (0, minus 4), crossing the x-axis at minus 2 and 2. Its right-hand half is the original line and its left-hand half is the mirror image in the y-axis. The original left-hand part of f is drawn dashed to show it has been dropped.'));
 }
 
@@ -243,7 +244,7 @@ function conicFocus() {
     p.point(1, 0, { label: 'S', dx: 10, dy: 28, anchor: 'start' });
     p.point(1, 2, { label: 'P', dx: 12, dy: -6, anchor: 'start' });
     p.point(-1, 2, { label: 'M', dx: -12, dy: -6, anchor: 'end' });
-    p.text(0, 2.22, 'PM', { cls: 'alt' });
+    p.text(-0.5, 1.45, 'PM', { cls: 'alt' });
     p.text(1.38, 1.0, 'PS', { cls: 'alt', anchor: 'start' });
   }, 'conic-focus', 'The focus of a conic', 'A parabola with its focus S marked on the axis, a dashed vertical directrix, and a point P on the curve. A line joins P to the focus S and a perpendicular line joins P to the point M on the directrix. The two lines PS and PM are drawn the same length.');
 }
@@ -304,14 +305,14 @@ function standardEllipse() {
 }
 
 function hyperbolaFigure() {
-  const p = equal({ xmin: -9, xmax: 9, cy: 0, grid: false, ticks: false });
+  const p = equal({ xmin: -9, xmax: 9, cy: 0, grid: false, ticks: false, ...marginFor(1) });
   for (const s of [-1, 1]) p.parametric((u) => s * 5 * Math.cosh(u), (u) => 4 * Math.sinh(u), -1.15, 1.15);
   p.straight(0.8, 0, { cls: 'guide' });
   p.straight(-0.8, 0, { cls: 'guide' });
   p.point(5, 0, { label: '(5, 0)', dx: 8, dy: 30, anchor: 'start' });
   p.point(-5, 0, { label: '(-5, 0)', dx: -8, dy: 30, anchor: 'end' });
   p.text(8.8, 5.3, 'asymptotes', { cls: 'small', anchor: 'end' });
-  p.text(-8.8, -4.8, 'x^2/25 - y^2/16 = 1', { cls: 'alt', anchor: 'start' });
+  writeUnder(p, [['x^2/25 - y^2/16 = 1', 'alt']]);
   return p.svg(opts('hyperbola', 'The standard hyperbola', 'A hyperbola made of two separate branches, one opening to the right with its vertex at (5, 0) and one opening to the left with its vertex at (minus 5, 0). Two dashed straight lines through the origin, the asymptotes, are drawn, and each branch gets closer and closer to them without touching.'));
 }
 
@@ -352,10 +353,10 @@ function eccentricityFigure() {
   conic(2, 'curve-c');
   p.vline(directrixX);
   p.point(0, 0, { label: 'S', dx: -8, dy: 28, anchor: 'end' });
-  p.text(2.15, 3.3, 'directrix', { cls: 'small', anchor: 'start' });
-  p.text(-8.8, 3.5, 'e = 1/2: ellipse', { cls: 'small', anchor: 'start' });
-  p.text(-8.8, 2.7, 'e = 1: parabola', { cls: 'small', anchor: 'start' });
-  p.text(-8.8, 1.9, 'e = 2: hyperbola', { cls: 'small', anchor: 'start' });
+  p.text(directrixX, p.ymax, 'directrix', { cls: 'small', dy: -10 });
+  p.text(-8.8, 3.7, 'e = 1/2: ellipse', { cls: 'small', anchor: 'start' });
+  p.text(-8.8, 2.55, 'e = 1: parabola', { cls: 'small', anchor: 'start' });
+  p.text(-8.8, 1.4, 'e = 2: hyperbola', { cls: 'small', anchor: 'start' });
   return p.svg(opts('eccentricity', 'How the eccentricity changes the shape', 'Three curves that all share one focus S and one dashed vertical directrix to its right. With e equal to one half the curve is a small closed oval around the focus. With e equal to 1 it is a parabola that opens to the left. With e equal to 2 it is one branch of a hyperbola, which opens more widely to the left.'));
 }
 
@@ -364,8 +365,8 @@ function fociAndDirectrices() {
   p.parametric((t) => 5 * Math.cos(t), (t) => 3 * Math.sin(t), 0, 2 * Math.PI);
   p.vline(6.25);
   p.vline(-6.25);
-  p.point(4, 0, { label: 'S', dx: 6, dy: 30, anchor: 'start' });
-  p.point(-4, 0, { label: "S'", dx: -6, dy: 30, anchor: 'end' });
+  p.point(4, 0, { label: 'S', dx: -4, dy: 30, anchor: 'end' });
+  p.point(-4, 0, { label: "S'", dx: 4, dy: 30, anchor: 'start' });
   p.text(6.0, 3.9, 'x = 25/4', { cls: 'small', anchor: 'end' });
   p.text(-6.0, 3.9, 'x = -25/4', { cls: 'small', anchor: 'start' });
   return p.svg(opts('foci-and-directrices', 'The foci and directrices of an ellipse', 'An ellipse centred on the origin, wider than it is tall. Two points on the x-axis inside the ellipse, one on each side of the centre and at equal distances from it, are marked as the foci S and S dash. Two dashed vertical lines, one outside each end of the ellipse, are the directrices, at equal distances from the centre.'));

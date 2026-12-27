@@ -5,6 +5,7 @@
 //   1. The mid-ordinate rule: y = 1/x from 1 to 3 in four strips, each rectangle as tall as the curve at the middle of its strip.
 //   2. Euler's method for y' = y, y(0) = 1, with h = 0.5: five points joined by straight pieces, below the dashed curve y = e^x.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { yNameBesideAxis } from '../graph-marks.mjs';
 
 const reciprocal = (x) => 1 / x;
 /** The four strips of the mid-ordinate figure: [start, end, height at the middle]. */
@@ -50,11 +51,11 @@ export const FIGURES = {
     }
     graph.curve(reciprocal, { from: 0.86, to: 3.4 });
     graph.text(1.75, 1.05, 'heights at the middles', { anchor: 'start' });
-    return graph.svg({
+    return yNameBesideAxis(graph.svg({
       id: 'further-numerical-methods-midordinate',
       title: 'The curve y equals 1 over x from x equals 1 to 3, with four rectangles under it, each as tall as the curve at the middle of its strip',
       desc: 'A graph with x from 0 to 3.75 and y from 0 to 1.2. A curve falls from the top left, from height 1 at x equals 1 to height one third at x equals 3. Four shaded rectangles of width a half stand on the x-axis between 1 and 3. The top of each rectangle is flat, at the height of the curve above the middle of its strip, so the curve is above the rectangle at the left end of each strip and below it at the right end.',
-    });
+    }));
   },
   // ---- lesson 3: Euler's method ----
   'further-numerical-methods-euler': () => {
@@ -64,11 +65,11 @@ export const FIGURES = {
     for (const [x, y] of EULER_POINTS) graph.point(x, y);
     graph.text(0.15, 6.4, 'dashed: exact', { anchor: 'start' });
     graph.text(1.25, 1.0, 'solid: Euler', { anchor: 'start' });
-    return graph.svg({
+    return yNameBesideAxis(graph.svg({
       id: 'further-numerical-methods-euler',
       title: 'Euler steps of length a half for the equation dy by dx equals y, starting at the point 0, 1, drawn under the exact curve y equals e to the x',
       desc: 'A graph with x from minus a quarter to 2.75 and y from 0 to 8. A dashed curve, y equals e to the x, starts at the dot at 0, 1 and rises steeply, reaching about 7.4 at x equals 2. A solid zigzag of five dots joined by straight pieces starts at the same dot and rises more slowly, through 1.5, 2.25 and 3.4 to a last dot at 2, 5.06. Each straight piece is steeper than the one before, but the zigzag stays below the dashed curve, and the gap between them grows from left to right.',
-    });
+    }));
   },
 
   // ---- lesson 1: why the bend decides it ----
