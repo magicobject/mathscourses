@@ -182,8 +182,8 @@ export const FIGURES = {
   // ---- lesson 5: the whole system ----
   'connected-particles-sledges': () => diagram('sledges', {
     title: 'Three sledges treated as one particle',
-    desc: 'One block labelled system, 24 kg, standing for the three sledges. A force of 72 newtons points to the right from the block. A weight arrow W points down and a normal reaction R points up. A dotted arrow labelled a points to the right. No tension arrows are drawn, because the ropes between the sledges are inside the system.',
-    bodyLabel: 'system, 24 kg',
+    desc: 'One block labelled 24 kg, standing for the three sledges together. A force of 72 newtons points to the right from the block. A weight arrow W points down and a normal reaction R points up. A dotted arrow labelled a points to the right. No tension arrows are drawn, because the ropes between the sledges are inside the system.',
+    bodyLabel: '24 kg',
     forces: [force('72 N', RIGHT), force('W', DOWN), force('R', UP), acceleration(RIGHT)],
   }),
   'connected-particles-sledge-last': () => diagram('sledge-last', {
