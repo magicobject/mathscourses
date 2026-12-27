@@ -4,6 +4,24 @@
 // A figure on a question carries only the question's given values and a letter for what is asked: no title or
 // description gives an answer. The particle goes round anticlockwise in every figure.
 import { circleFromAbove } from '../figure-lib.mjs';
+import { arrowSvg, dot, rightAngleMark, sketch, words } from '../figure-parts.mjs';
+
+/** The cyclist's velocities before and after a quarter of a turn, drawn from one point, and the change joining their ends. */
+function quarterTurnFigure(meta) {
+  const speed = 6; // m s^-1
+  const size = 40 * speed;
+  const from = [150, 320];
+  const [before, after] = [[from[0] + size, from[1]], [from[0], from[1] - size]];
+  return sketch('velocityChange', meta, 720, 380, [
+    arrowSvg(...from, ...before, { kind: 'velocity', data: ` data-velocity="before" data-speed="${speed}"` }),
+    arrowSvg(...from, ...after, { kind: 'velocity', data: ` data-velocity="after" data-speed="${speed}"` }),
+    arrowSvg(...before, ...after, { kind: 'acceleration', data: ' data-change="true"' }),
+    rightAngleMark(from, 0, 20), dot(from, 6),
+    words([before[0] + 14, before[1] - 6], `before: ${speed} m s^-1`, { anchor: 'start', small: true }),
+    words([after[0] + 16, after[1] - 14], `after: ${speed} m s^-1`, { anchor: 'start', small: true }),
+    words([(before[0] + after[0]) / 2 + 24, (before[1] + after[1]) / 2 - 10], 'change in velocity', { anchor: 'start', small: true }),
+  ]);
+}
 
 export const FIGURES = {
   // ---- lesson 2: speed and angular speed ----
@@ -64,5 +82,12 @@ export const FIGURES = {
     speedLabel: 'v',
     accelerationLabel: 'a',
     forces: [{ label: 'F' }],
+  }),
+
+  // ---- lesson 3: the change in velocity over a quarter of a turn ----
+  'circular-motion-quarter-turn': () => quarterTurnFigure({
+    id: 'circular-motion-quarter-turn',
+    title: 'The velocities of a cyclist before and after a quarter of a turn, drawn from one point',
+    desc: 'Two dashed arrows of the same length start at one point, at a right angle to each other. The one pointing right is the velocity before, 6 metres per second. The one pointing up the page is the velocity after, 6 metres per second. A dotted arrow from the end of the first to the end of the second is the change in velocity, the third side of a right-angled triangle.',
   }),
 };
