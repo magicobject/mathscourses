@@ -840,7 +840,7 @@ test('the worked examples in "flip it" and the exam parts that say "show that" a
 });
 
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['shm-damping-light-envelope', 'shm-damping-shm', 'shm-damping-three-cases', 'shm-damping-which-case']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['shm-damping-critical-crossing', 'shm-damping-ends-and-centre', 'shm-damping-light-envelope', 'shm-damping-resonance', 'shm-damping-shm', 'shm-damping-three-cases', 'shm-damping-towards-centre', 'shm-damping-transient', 'shm-damping-which-case']);
   // each curve is checked against the numerical solution of its equation
   assert.ok(agreesWith(startRun(ode(1, 0, 9), 3, 12, 5), shmMotion));
   assert.ok(agreesWith(startRun(ode(1, 2, 4), 1, 0, 6), lightFromRest) && agreesWith(startRun(ode(1, 4, 4), 1, 0, 6), criticalFromRest) && agreesWith(startRun(ode(1, 5, 4), 1, 0, 6), heavyFromRest));
@@ -992,5 +992,85 @@ test('the page builds on second-order-particular and nothing else, and the topic
   assert.ok(keysOf(typed[0]).length > 0);
 });
 
+// ---- the pictures with a 540-wide frame, read back from the drawing ----
+/** Reads a 540-wide picture back: pixels to graph values for its window, the points of each curve, and the dots. */
+function readPicture(svg, { left, right, top, bottom, height, xmin, xmax, ymin, ymax }) {
+  const graphX = (pixel) => xmin + ((pixel - left) / (540 - left - right)) * (xmax - xmin);
+  const graphY = (pixel) => ymin + ((height - bottom - pixel) / (height - top - bottom)) * (ymax - ymin);
+  assert.ok(svg.includes(`viewBox="0 0 540 ${height}"`), 'the size of the picture');
+  const curves = [...svg.matchAll(/<path class="(curve[a-z-]*)"([^>]*) d="([^"]+)"/g)].map((found) => ({
+    className: found[1], extra: found[2], points: [...found[3].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((point) => ({ x: graphX(Number(point[1])), y: graphY(Number(point[2])) })),
+  }));
+  const marks = [...svg.matchAll(/<circle class="(pt|pt-open)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => ({ isOpen: found[1] === 'pt-open', x: graphX(Number(found[2])), y: graphY(Number(found[3])) }));
+  return { curves, marks, unitY: (ymax - ymin) / (height - top - bottom), unitX: (xmax - xmin) / (540 - left - right) };
+}
+/** Every point of a drawn curve is on the function, to within a small part of a pixel (sideways as well, where the curve is steep). */
+const isDrawnFrom = ({ points }, fn, { unitX, unitY }) => points.length > 20 && points.every(({ x, y }) => [-0.02, -0.01, 0, 0.01, 0.02].some((shift) => Math.abs(fn(x + shift * unitX) - y) < 0.5 * unitY));
+const marksAre = (marks, wanted) => {
+  assert.equal(marks.length, wanted.length, 'the number of dots');
+  wanted.forEach(([x, y, isOpen = false], index) => assert.ok(Math.abs(marks[index].x - x) < 0.01 && Math.abs(marks[index].y - y) < 0.01 && marks[index].isOpen === isOpen, `dot ${index + 1} is at (${x}, ${y})`));
+};
 
+test('the figures module lists its pictures in the order of the page', () => {
+  assert.deepEqual(Object.keys(FIGURES), [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]));
+});
 
+test('the two pictures of the line: the acceleration points back to O on both sides, and the ends and the centre are named', () => {
+  const towards = FIGURES['shm-damping-towards-centre']();
+  const arrows = [...towards.matchAll(/data-arrow="(\w+)" data-from="(\d+)" data-to="(\d+)"/g)].map((found) => ({ name: found[1], from: Number(found[2]), to: Number(found[3]) }));
+  const centre = 270;
+  assert.deepEqual(arrows.map(({ name }) => name), ['displacement', 'acceleration', 'displacement', 'acceleration']);
+  for (const at of [0, 2]) {
+    const [displacement, acceleration] = [arrows[at], arrows[at + 1]];
+    assert.equal(displacement.from, centre);
+    assert.equal(acceleration.from, displacement.to, 'the acceleration arrow starts level with the body');
+    assert.equal(Math.sign(acceleration.to - acceleration.from), -Math.sign(displacement.to - centre), 'it points back towards O');
+  }
+  assert.ok(arrows[0].to > centre && arrows[2].to < centre, 'one body on each side of O');
+  const ends = FIGURES['shm-damping-ends-and-centre']();
+  const places = [...ends.matchAll(/data-place="([^"]+)" cx="(\d+)"/g)].map((found) => [found[1], Number(found[2])]);
+  assert.deepEqual(places.map(([name]) => name), ['-R', 'O', 'R']);
+  assert.equal(places[0][1] + places[2][1], 2 * places[1][1], 'O is halfway between the ends');
+  const textsAt = (x) => [...ends.matchAll(new RegExp(`<text[^>]* x="${x}"[^>]*>([^<]*)</text>`, 'g'))].map((found) => found[1]).join(' ');
+  assert.match(textsAt(places[1][1]), /speed greatest acceleration zero/);
+  for (const end of [places[0][1], places[2][1]]) assert.match(textsAt(end), /speed zero acceleration greatest/);
+  assert.ok(SOURCE.indexOf('This is <b>{term:simple-harmonic-motion|') < SOURCE.indexOf('{fig:shm-damping-towards-centre}') && SOURCE.indexOf('{fig:shm-damping-towards-centre}') < SOURCE.indexOf('The equation has no first-derivative term'));
+  assert.ok(SOURCE.indexOf('<b>The greatest acceleration.</b>') < SOURCE.indexOf('{fig:shm-damping-ends-and-centre}') && SOURCE.indexOf('{fig:shm-damping-ends-and-centre}') < SOURCE.indexOf('{fig:shm-damping-shm}'));
+});
+
+test('the crossing, the push, the forced motion and resonance are drawn from solutions of their equations', () => {
+  const crossing = (t) => (2 - 6 * t) * Math.exp(-3 * t);
+  const push = (t) => 6 * t * Math.exp(-2 * t);
+  const steady = (t) => 2 * Math.cos(t) + Math.sin(t);
+  const forced = (t) => Math.exp(-t) * Math.cos(2 * t) + steady(t);
+  const resonance = (t) => 2 * t * Math.sin(2 * t);
+  assert.ok(agreesWith(startRun(ode(1, 6, 9), 2, -12, 2.5), crossing) && agreesWith(startRun(ode(1, 4, 4), 0, 6, 2.5), push));
+  assert.ok(agreesWith(startRun(ode(1, 2, 5), 3, 0, 12, cosForce(10, 1)), forced), 'the forced motion');
+  assert.ok(agreesWith(startRun(ode(1, 0, 4), 0, 0, 8, cosForce(8, 2)), resonance), 'resonance');
+
+  const once = readPicture(FIGURES['shm-damping-critical-crossing'](), { left: 56, right: 40, top: 48, bottom: 62, height: 490, xmin: 0, xmax: 2.5, ymin: -1, ymax: 2.5 });
+  assert.deepEqual(once.curves.map(({ className }) => className), ['curve', 'curve-b']);
+  assert.ok(isDrawnFrom(once.curves[0], crossing, once) && isDrawnFrom(once.curves[1], push, once));
+  marksAre(once.marks, [[0, 2], [1 / 3, 0], [1 / 2, 3 / Math.E]]);
+
+  const settling = readPicture(FIGURES['shm-damping-transient'](), { left: 56, right: 40, top: 100, bottom: 140, height: 550, xmin: 0, xmax: 12, ymin: -3, ymax: 3.5 });
+  assert.ok(isDrawnFrom(settling.curves[0], forced, settling) && isDrawnFrom(settling.curves[1], steady, settling));
+  marksAre(settling.marks, [[0, 3]]);
+  assert.ok(FIGURES['shm-damping-transient']().includes('data-transient="0,4"'));
+  for (let t = 4; t <= 12; t += 0.1) assert.ok(Math.abs(forced(t) - steady(t)) < 0.02, `the two curves are together at t = ${t.toFixed(1)}`);
+
+  const growing = readPicture(FIGURES['shm-damping-resonance'](), { left: 70, right: 40, top: 48, bottom: 102, height: 550, xmin: 0, xmax: 8, ymin: -16, ymax: 16 });
+  assert.equal(growing.curves.length, 1);
+  assert.ok(isDrawnFrom(growing.curves[0], resonance, growing));
+  assert.ok(growing.curves[0].points.every(({ x, y }) => Math.abs(y) <= 2 * x + 0.1), 'the curve stays between the two dotted lines');
+  assert.equal((FIGURES['shm-damping-resonance']().match(/<line class="curve-c"/g) ?? []).length, 2);
+
+  for (const [id, after, before] of [
+    ['critical-crossing', 'The greatest displacement is {m:6*frac(1, 2)e^(-1)=frac(3, e)=1.104}', 'Worked example: comparing the cases'],
+    ['transient', '<li>{m:x=e^(-t)cos 2t+2cos t+sin t}.</li>', 'Worked example: a sine on the right'],
+    ['resonance', 'Its swings have size {m:2t}, which grows for ever', 'Check your knowledge: forced oscillations'],
+  ]) {
+    const place = SOURCE.indexOf(`{fig:shm-damping-${id}}`);
+    assert.ok(SOURCE.indexOf(after) > 0 && SOURCE.indexOf(after) < place && place < SOURCE.indexOf(before), `${id} comes after its example`);
+  }
+});

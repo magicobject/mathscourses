@@ -1,7 +1,9 @@
 // Figures for the Further Pure "Hyperbolic functions" page (src/pages/courses/further-pure/hyperbolic-functions.html).
 //
-// Both pictures are drawn FROM the functions they show, built from e^x as the page defines them. They carry no question, so
+// Every picture is drawn FROM the functions they show, built from e^x as the page defines them. They carry no question, so
 // their descriptions may give the numbers.
+//   0. Near x = 1: y = cosh(x) halfway between y = e^x and y = e^(-x), with a gap of sinh(1) on each side. The curves are drawn
+//      only from 0.7 to 1.5, so that the least value of cosh, which a question asks about, is not on the picture.
 //   1. y = cosh(x) and y = sinh(x) with the curve y = e^x / 2 that both approach, and the two dots at x = ln 2 (sinh 3/4, cosh 5/4).
 //   2. y = tanh(x) between its asymptotes y = 1 and y = -1, and an unlabelled dot at x = ln 2 (its value is a question on the page).
 import { plane } from '../../alevel/figure-lib.mjs';
@@ -16,7 +18,39 @@ export const halfExponential = (x) => Math.exp(x) / 2;
 /** The x-value of the marked dots: ln 2, where e^x is 2 and e^(-x) is 1/2. */
 export const MARKED_X = Math.LN2;
 
+/** The stretch of x drawn in the picture of cosh halfway between the two powers of e, and the place where the gaps are marked. */
+export const NEAR_ONE = Object.freeze({ from: 0.7, to: 1.5, at: 1 });
+
 export const FIGURES = {
+  // ---- lesson 1: cosh is halfway between e^x and e^(-x), and sinh is the gap ----
+  'hyperbolic-functions-halfway': () => {
+    const { from, to, at } = NEAR_ONE;
+    const graph = plane({ width: 540, height: 540, left: 92, right: 36, top: 48, bottom: 48, xmin: 0, xmax: 2.2, ymin: 0, ymax: 5, xstep: 1, ystep: 1, grid: false, ticks: false });
+    const heights = [Math.exp(at), cosh(at), Math.exp(-at)];
+    for (const height of heights) {
+      graph.line(0, height, at, height, { cls: 'guide' });
+      graph.note(graph.X(0) - 10, graph.Y(height) + 9, height.toFixed(3), { anchor: 'end' });
+    }
+    graph.line(at, 0, at, heights[0], { cls: 'guide' });
+    graph.curve(Math.exp, { cls: 'curve-b', from, to });
+    graph.curve((x) => Math.exp(-x), { cls: 'curve-c', from, to });
+    graph.curve(cosh, { from, to });
+    for (const height of heights) graph.point(at, height);
+    // the two equal gaps, each with an arrowhead at both ends
+    const x = graph.X(0.1);
+    for (const [upper, lower] of [[heights[0], heights[1]], [heights[1], heights[2]]]) {
+      const [y1, y2] = [graph.Y(upper) + 4, graph.Y(lower) - 4];
+      graph.raw(`<line class="line" data-gap="${(upper - lower).toFixed(6)}" x1="${x}" y1="${(y1 + 9).toFixed(1)}" x2="${x}" y2="${(y2 - 9).toFixed(1)}"/><polygon class="arrowhead" points="${x},${y1.toFixed(1)} ${x - 6},${(y1 + 12).toFixed(1)} ${x + 6},${(y1 + 12).toFixed(1)}"/><polygon class="arrowhead" points="${x},${y2.toFixed(1)} ${x - 6},${(y2 - 12).toFixed(1)} ${x + 6},${(y2 - 12).toFixed(1)}"/>`);
+      graph.note(x + 14, (y1 + y2) / 2 + 9, 'sinh(1)');
+    }
+    for (const [name, value] of [['y = e^x', Math.exp(to)], ['y = cosh x', cosh(to)], ['y = e^(-x)', Math.exp(-to)]]) graph.note(graph.X(to) + 12, graph.Y(value) + 9, name);
+    graph.note(graph.X(at), graph.Y(0) + 34, '1', { anchor: 'middle' });
+    return graph.svg({
+      id: 'hyperbolic-functions-halfway',
+      title: 'Near x equals 1, the curve y equals cosh x runs halfway between y equals e to the x and y equals e to the minus x',
+      desc: 'Three curves near x equals 1. The dashed curve y equals e to the x is the highest and climbs. The dotted curve y equals e to the minus x is the lowest and falls. The solid curve y equals cosh x runs halfway between them. At x equals 1 there is a dot on each curve, at the heights 2.718, 1.543 and 0.368. The gap from the cosh dot up to the highest dot and the gap down to the lowest dot are equal, and each is labelled sinh(1).',
+    });
+  },
   // ---- lesson 2: sinh and cosh together ----
   'hyperbolic-functions-sinh-cosh-graph': () => {
     const graph = plane({ xmin: -2.5, xmax: 2.5, ymin: -4, ymax: 6, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'y' });

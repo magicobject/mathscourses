@@ -580,7 +580,7 @@ test('the values and the solutions the lessons work out are right', () => {
 
 // ---- the figures ----
 test('the figures are drawn from the inverse functions: the curves, the guides and the dots, checked against inverses found by search', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['inverse-hyperbolic-arcosh-artanh-graph', 'inverse-hyperbolic-arsinh-graph']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['inverse-hyperbolic-arcosh-artanh-graph', 'inverse-hyperbolic-arsinh-graph', 'inverse-hyperbolic-cosh-twice', 'inverse-hyperbolic-kept-half']);
   for (const x of [-3, -1.2, 0.4, 2.5]) assert.ok(close(pageSinh(x), sinh(x)) && close(pageArsinh(x), arsinh(x)));
   for (const x of [1, 1.5, 4]) assert.ok(close(pageArcosh(x), arcosh(x), 1e-9));
   for (const x of [-0.9, -0.2, 0.6]) assert.ok(close(pageArtanh(x), artanh(x), 1e-9));
@@ -759,4 +759,50 @@ test('the notation switch left no self-equalities, and the other names appear on
   }
   const outsideIntroductions = SOURCE.replace(/ data-answers="[^"]*"/g, '').replace(/\{fig:[^{}]*\}/g, '').replace(/<p><b>Names\.<\/b>[\s\S]*?<\/p>/, '').replace(/<div class="solution"><p>[^<]*Some books write[\s\S]*?<\/div>/, '');
   assert.equal(outsideIntroductions.match(/\bar(sinh|cosh|tanh)\b|\barc(sinh|cosh|tanh)\b/), null, 'arsinh, arcosh or artanh outside the Names paragraph, the answer lists and the one deliberate solution');
+});
+
+// ---- the pictures with a 540-wide frame, read back from the drawing ----
+/** Reads a 540-wide picture back: pixels to graph values for its window, the points of each curve, and the dots. */
+function readPicture(svg, { left, right, top, bottom, height, xmin, xmax, ymin, ymax }) {
+  const graphX = (pixel) => xmin + ((pixel - left) / (540 - left - right)) * (xmax - xmin);
+  const graphY = (pixel) => ymin + ((height - bottom - pixel) / (height - top - bottom)) * (ymax - ymin);
+  assert.ok(svg.includes(`viewBox="0 0 540 ${height}"`), 'the size of the picture');
+  const curves = [...svg.matchAll(/<path class="(curve[a-z-]*)"([^>]*) d="([^"]+)"/g)].map((found) => ({
+    className: found[1], extra: found[2], points: [...found[3].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((point) => ({ x: graphX(Number(point[1])), y: graphY(Number(point[2])) })),
+  }));
+  const marks = [...svg.matchAll(/<circle class="(pt|pt-open)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => ({ isOpen: found[1] === 'pt-open', x: graphX(Number(found[2])), y: graphY(Number(found[3])) }));
+  return { curves, marks, unitY: (ymax - ymin) / (height - top - bottom), unitX: (xmax - xmin) / (540 - left - right) };
+}
+/** Every point of a drawn curve is on the function, to within a small part of a pixel (sideways as well, where the curve is steep). */
+const isDrawnFrom = ({ points }, fn, { unitX, unitY }) => points.length > 20 && points.every(({ x, y }) => [-0.02, -0.01, 0, 0.01, 0.02].some((shift) => Math.abs(fn(x + shift * unitX) - y) < 0.5 * unitY));
+const marksAre = (marks, wanted) => {
+  assert.equal(marks.length, wanted.length, 'the number of dots');
+  wanted.forEach(([x, y, isOpen = false], index) => assert.ok(Math.abs(marks[index].x - x) < 0.01 && Math.abs(marks[index].y - y) < 0.01 && marks[index].isOpen === isOpen, `dot ${index + 1} is at (${x}, ${y})`));
+};
+const descriptionOf = (svg) => /<desc[^>]*>([^<]*)<\/desc>/.exec(svg)[1];
+
+test('the figures module lists its pictures in the order of the page', () => {
+  assert.deepEqual(Object.keys(FIGURES), [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]));
+});
+
+test('the line y = 5/3 meets cosh twice, and the kept half has its mirror image as its inverse', () => {
+  const ln3 = Math.log(3);
+  assert.ok(close((3 + 1 / 3) / 2, 5 / 3));
+  const twice = FIGURES['inverse-hyperbolic-cosh-twice']();
+  const first = readPicture(twice, { left: 24, right: 44, top: 48, bottom: 60, height: 500, xmin: -2.2, xmax: 2.2, ymin: 0, ymax: 4.4 });
+  assert.deepEqual(first.curves.map(({ className }) => className), ['curve-b', 'curve'], 'the half that is not used is dashed');
+  assert.ok(first.curves.every((curve) => isDrawnFrom(curve, cosh, first)));
+  assert.ok(first.curves[0].points.every(({ x }) => x < 0.01) && first.curves[1].points.every(({ x }) => x > -0.01));
+  marksAre(first.marks, [[-ln3, 5 / 3], [ln3, 5 / 3]]);
+  const kept = FIGURES['inverse-hyperbolic-kept-half']();
+  const second = readPicture(kept, { left: 36, right: 48, top: 48, bottom: 36, height: 540, xmin: -0.3, xmax: 3, ymin: -0.3, ymax: 3 });
+  assert.ok(isDrawnFrom(second.curves[0], cosh, second));
+  assert.ok(second.curves[1].points.length > 100 && second.curves[1].points.every(({ x, y }) => Math.abs(cosh(y) - x) < 0.01), 'the solid curve undoes cosh');
+  marksAre(second.marks, [[ln3, 5 / 3], [5 / 3, ln3]]);
+  assert.ok(Math.abs(second.unitX - second.unitY) < 1e-9, 'one scale on both axes, so the mirror image looks like one');
+  // questions ask where the inverse starts: there are no scale numbers, and the words do not say
+  for (const svg of [twice, kept]) assert.ok(![...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].some((found) => /^-?[\d.]+$/.test(found[1])), 'no scale number');
+  assert.doesNotMatch(descriptionOf(kept), /starts|1, 0|0, 1/);
+  const places = ['{fig:inverse-hyperbolic-cosh-twice}', '{fig:inverse-hyperbolic-kept-half}'].map((token) => SOURCE.indexOf(token));
+  assert.ok(SOURCE.indexOf('The other solution is {m:-cosh^(-1)(frac(5, 3))=-ln 3}') < places[0] && places[0] < places[1] && places[1] < SOURCE.indexOf('Worked example: domain and range'));
 });

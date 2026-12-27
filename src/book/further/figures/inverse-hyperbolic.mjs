@@ -1,9 +1,11 @@
 // Figures for the Further Pure "Inverse hyperbolic functions" page (src/pages/courses/further-pure/inverse-hyperbolic.html).
 //
-// Both pictures are lesson pictures and carry no question, so their descriptions may give the numbers. They are drawn from the
+// Every picture is a lesson picture and carries no question, so their descriptions may give the numbers. They are drawn from the
 // logarithm forms the page derives; test-unit/further-inverse-hyperbolic.test.mjs checks the curves against inverses found by
 // searching for the input of sinh, cosh and tanh built from e^x, so a wrong form could not agree with itself.
 //   1. y = sinh(x) and y = arsinh(x), with the line y = x between them and one pair of dots that swap their coordinates.
+//   Then two pictures for cosh: a horizontal line that meets y = cosh(x) twice, and the kept half with its inverse. They have no scale
+//      numbers: questions ask where the inverse starts, so that corner is not labelled.
 //   2. y = arcosh(x) from (1, 0), the dotted mirror-image branch that is not part of arcosh, and y = artanh(x) between x = -1 and x = 1.
 import { plane } from '../../alevel/figure-lib.mjs';
 
@@ -15,6 +17,11 @@ export const artanh = (x) => 0.5 * Math.log((1 + x) / (1 - x));
 /** The marked pair of dots in the first picture: sinh(ln 2) is 3/4, so (ln 2, 3/4) is on sinh and (3/4, ln 2) is on arsinh. */
 export const MARKED_INPUT = Math.LN2;
 export const MARKED_OUTPUT = 3 / 4;
+
+export const cosh = (x) => (Math.exp(x) + Math.exp(-x)) / 2;
+/** The worked example's value: cosh(x) = 5/3 has the two solutions ln 3 and -ln 3. */
+export const COSH_VALUE = 5 / 3;
+export const COSH_SOLUTION = Math.log(3);
 
 export const FIGURES = {
   // ---- lesson 1: an inverse is the reflection in y = x ----
@@ -32,6 +39,45 @@ export const FIGURES = {
       id: 'inverse-hyperbolic-arsinh-graph',
       title: 'The graphs of y equals sinh x and y equals inverse sinh x, with the line y equals x between them',
       desc: 'A graph with both axes from minus 4 to 4. The sinh curve is a dashed S shape through the origin that climbs steeply on the right and falls steeply on the left. The inverse sinh curve is a solid S shape through the origin that rises slowly: it is the mirror image of the sinh curve in the dotted line y equals x. Two dots are marked, one on each curve, where the first dot at x equals ln 2 and y equals 3 over 4 on the sinh curve swaps its coordinates with the second dot on the inverse sinh curve.',
+    });
+  },
+  // ---- lesson 1: a horizontal line meets y = cosh x twice, so only half of the curve is kept ----
+  'inverse-hyperbolic-cosh-twice': () => {
+    const graph = plane({ width: 540, height: 500, left: 24, right: 44, top: 48, bottom: 60, xmin: -2.2, xmax: 2.2, ymin: 0, ymax: 4.4, xstep: 1, ystep: 1, grid: false, ticks: false });
+    graph.line(-2.2, COSH_VALUE, 2.2, COSH_VALUE, { cls: 'line' });
+    for (const x of [-COSH_SOLUTION, COSH_SOLUTION]) graph.line(x, 0, x, COSH_VALUE, { cls: 'guide' });
+    graph.curve(cosh, { cls: 'curve-b', from: -2.2, to: 0 });
+    graph.curve(cosh, { from: 0, to: 2.2 });
+    for (const x of [-COSH_SOLUTION, COSH_SOLUTION]) graph.point(x, COSH_VALUE);
+    graph.note(graph.X(-COSH_SOLUTION), graph.Y(0) + 36, '-ln 3', { anchor: 'middle' });
+    graph.note(graph.X(COSH_SOLUTION), graph.Y(0) + 36, 'ln 3', { anchor: 'middle' });
+    graph.note(graph.X(0) + 12, graph.Y(COSH_VALUE) - 14, 'y = 5/3');
+    graph.note(graph.X(-1.6), graph.Y(3.3), 'not used');
+    graph.note(graph.X(1.8), graph.Y(3.85), 'y = cosh x', { anchor: 'end' });
+    graph.note(graph.X(1.6), graph.Y(3.3), 'kept', { anchor: 'end' });
+    return graph.svg({
+      id: 'inverse-hyperbolic-cosh-twice',
+      title: 'The curve y equals cosh x and the horizontal line y equals 5 over 3, which meet at two points',
+      desc: 'The curve y equals cosh x is a U shape that is its own mirror image in the y-axis. A horizontal line at y equals 5 over 3 meets it at two dots, one directly above minus ln 3 on the x-axis and one directly above ln 3. The right-hand half of the curve is solid and is labelled kept. The left-hand half is dashed and is labelled not used.',
+    });
+  },
+  // ---- lesson 1: the kept half and its mirror image ----
+  'inverse-hyperbolic-kept-half': () => {
+    const graph = plane({ width: 540, height: 540, left: 36, right: 48, top: 48, bottom: 36, xmin: -0.3, xmax: 3, ymin: -0.3, ymax: 3, xstep: 1, ystep: 1, grid: false, ticks: false });
+    graph.line(-0.3, -0.3, 3, 3, { cls: 'guide-dot' });
+    graph.curve(cosh, { cls: 'curve-b', from: 0, to: 3 });
+    graph.curve(arcosh, { from: 1, to: 3 });
+    graph.point(COSH_SOLUTION, COSH_VALUE);
+    graph.point(COSH_VALUE, COSH_SOLUTION);
+    graph.note(graph.X(COSH_SOLUTION) - 14, graph.Y(COSH_VALUE) - 14, '(ln 3, 5/3)', { anchor: 'end' });
+    graph.note(graph.X(COSH_VALUE) + 6, graph.Y(COSH_SOLUTION) + 52, '(5/3, ln 3)');
+    graph.note(graph.X(1.38), graph.Y(2.5), 'y = cosh x', { anchor: 'end' });
+    graph.note(graph.X(2.08), graph.Y(1.04), 'y = cosh^-1 x');
+    graph.note(graph.X(2.5), graph.Y(2.02), 'y = x');
+    return graph.svg({
+      id: 'inverse-hyperbolic-kept-half',
+      title: 'The right-hand half of y equals cosh x and its mirror image in the line y equals x, which is y equals inverse cosh x',
+      desc: 'The right-hand half of the curve y equals cosh x is dashed and climbs more and more steeply. A dotted line y equals x slopes up below it. The mirror image in that line is a solid curve, y equals inverse cosh x, which rises more and more slowly. A dot on the dashed curve is labelled ln 3, 5 over 3. Its mirror image on the solid curve is labelled 5 over 3, ln 3.',
     });
   },
   // ---- lesson 3: arcosh and artanh ----
