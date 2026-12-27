@@ -339,3 +339,18 @@ test('every number on a question figure (in its labels) is printed in the questi
     }
   }
 });
+
+test('the two sign choices show the same motion, and the set-ups show given values only', () => {
+  const signs = FIGURES['vertical-motion-two-sign-choices']();
+  assert.deepEqual([...signs.matchAll(/data-positive="(up|down)"/g)].map((found) => found[1]), ['up', 'down']);
+  assert.deepEqual([...signs.matchAll(/data-angle="(\d+)"/g)].map((found) => found[1]), ['270', '270', '270', '270'], 'v and a point down both times');
+  const balcony = FIGURES['vertical-motion-balcony-setting']();
+  const levels = [...balcony.matchAll(/class="level" data-at="([^"]*)"/g)].map((found) => Number(found[1]));
+  assert.deepEqual(levels, [49 / 19.6, 0, -12]);
+  /** Everything a reader sees or hears: the labels, the title and the description, without the tags and their coordinates. */
+  const wordsOf = (svg) => svg.replace(/<[^>]+>/g, ' ');
+  assert.match(wordsOf(balcony), /highest point/);
+  assert.doesNotMatch(wordsOf(balcony), /2\.43|16\.9|2\.5/);
+  const tower = FIGURES['vertical-motion-tower-setting']();
+  assert.doesNotMatch(wordsOf(tower), /30\.4|meet/, 'where they meet is not shown');
+});

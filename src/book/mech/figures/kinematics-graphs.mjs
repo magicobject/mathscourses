@@ -5,6 +5,7 @@
 // reader who cannot see the picture has the same data. A figure on a question carries the given data only: its title and
 // description never say the answer (a gradient, an area, a time) and its marks, when it has any, are given points.
 import { motionGraph } from '../figure-lib.mjs';
+import { journey } from '../journey.mjs';
 
 const QUANTITY = {
   'displacement-time': { word: 'displacement', unit: 'metres', abbreviation: 'metres' },
@@ -34,6 +35,11 @@ const tramDisplacement = (t) => {
 
 export const FIGURES = {
   // ---- lesson 1: position, displacement and distance ----
+  'kinematics-graphs-runner-track': () => journey({
+    id: 'kinematics-graphs-runner-track', times: [0, 6, 10], position: (t) => (t <= 6 ? 5 * t : 30 - 2.5 * (t - 6)), range: [-5, 35], names: { 30: 'A', 20: 'B' },
+    title: 'The runner on the track: out to A, then part of the way back to B',
+    desc: 'A straight track measured in metres to the right of O. Two dashed arrows above it, one below the other, show the two parts of the run. The first starts at O at time 0 and runs 30 metres to the right, to A, at 6 seconds. The second runs 10 metres back to the left, from A to B, which is 20 metres from O, at 10 seconds.',
+  }),
   'kinematics-graphs-runner': displacement(
     'kinematics-graphs-runner', 'Displacement against time for a runner who goes out along a straight track and then part of the way back',
     'A graph with time in seconds across and displacement from O in metres up. The line rises to the point A and then falls a little to the point B.',
@@ -102,9 +108,24 @@ export const FIGURES = {
   'kinematics-graphs-curve-speeding-up': () => motionGraph({
     tickHalo: true,
     kind: 'displacement-time', curve: (t) => (t * t) / 2, domain: [0, 6], x: [0, 7, 1], y: [0, 20, 4],
+    lineLabel: 'curve', labelAt: { dx: -52, dy: 116, anchor: 'start' }, second: { points: [[2, 2], [6, 18]], label: 'chord', labelAt: { dx: -168, dy: 112, anchor: 'end' } },
     marks: [{ t: 2, y: 2, label: '(2, 2)', dx: 14, dy: 22 }, { t: 6, y: 18, label: '(6, 18)', dx: -14, dy: 6, anchor: 'end' }],
     id: 'kinematics-graphs-curve-speeding-up', title: 'Displacement against time for a particle that moves away from O faster and faster',
-    desc: 'A graph with time in seconds across and displacement in metres up. A curve starts at the origin, nearly flat, and gets steeper as time goes on. Two points on it are marked: (2 s, 2 m) and (6 s, 18 m).',
+    desc: 'A graph with time in seconds across and displacement in metres up. A curve starts at the origin, nearly flat, and gets steeper as time goes on. Two points on it are marked: (2 s, 2 m) and (6 s, 18 m). A dashed straight line, the chord, joins them.',
+  }),
+  'kinematics-graphs-chord': () => motionGraph({
+    kind: 'displacement-time', curve: (t) => (t * t) / 4 + t / 2, domain: [0, 6], x: [0, 7, 1], y: [0, 14, 2], tickHalo: true,
+    lineLabel: 'curve', labelAt: { dx: -36, dy: 70, anchor: 'start' }, second: { points: [[1, 0.75], [5, 8.75]], label: 'chord: average velocity', labelAt: { dx: -16, dy: -8, anchor: 'end' } },
+    marks: [{ t: 1, y: 0.75 }, { t: 5, y: 8.75 }],
+    id: 'kinematics-graphs-chord', title: 'A chord of a displacement curve: its gradient is the average velocity',
+    desc: 'A graph with time in seconds across and displacement in metres up. A curve starts at the origin and gets steeper. Two points on it are marked, at 1 second and at 5 seconds, and a dashed straight line, the chord, joins them. It is labelled chord: average velocity.',
+  }),
+  'kinematics-graphs-tangent': () => motionGraph({
+    kind: 'displacement-time', curve: (t) => (t * t) / 4 + t / 2, domain: [0, 6], x: [0, 7, 1], y: [0, 14, 2], tickHalo: true,
+    lineLabel: 'curve', labelAt: { dx: -14, dy: 0, anchor: 'end' }, second: { points: [[1.4, 0.55], [5, 7.75]], label: 'tangent: velocity at P', labelAt: { dx: -80, dy: 96, anchor: 'start' } },
+    marks: [{ t: 3, y: 3.75, label: 'P', dx: -10, dy: -16, anchor: 'end' }],
+    id: 'kinematics-graphs-tangent', title: 'A tangent to the same curve: its gradient is the velocity at that instant',
+    desc: 'The same curve, with one point P marked on it at 3 seconds. A dashed straight line, the tangent, touches the curve at P and has the same steepness as the curve there. It is labelled tangent: velocity at P.',
   }),
   'kinematics-graphs-three-sections-faded': displacement(
     'kinematics-graphs-three-sections-faded', 'Displacement against time for a particle that moves towards O and past it, rests, then moves away',
@@ -160,6 +181,11 @@ export const FIGURES = {
     'kinematics-graphs-area-triangle', 'Velocity against time for a particle whose velocity rises steadily from rest, with the area hatched',
     'A graph with time in seconds across and velocity in metres per second up. A straight line rises from the origin, and the triangle under it is hatched.',
     [[0, 0], [4, 10]], [0, 5, 1], [0, 12, 2], { shade: { from: 0, to: 4 } },
+  ),
+  'kinematics-graphs-area-below': velocity(
+    'kinematics-graphs-area-below', 'Velocity against time for a particle moving at a steady negative velocity, with the rectangle between the line and the axis hatched',
+    'A graph with time in seconds across and velocity in metres per second up. A level line runs below the time axis, and the rectangle between it and the axis is hatched.',
+    [[0, -3], [4, -3]], [0, 5, 1], [-4, 2, 1], { shade: { from: 0, to: 4 } },
   ),
   'kinematics-graphs-area-trapezium': velocity(
     'kinematics-graphs-area-trapezium', 'Velocity against time for a particle whose velocity rises steadily from a non-zero start, with the area hatched',
@@ -306,6 +332,19 @@ export const FIGURES = {
     'A graph with time in seconds across and velocity in metres per second up. The line rises, then slopes down.',
     [[0, 2], [3, 10], [7, 4]], [0, 8, 1], [0, 12, 2],
   ),
+
+  // ---- lesson 5: one motion, two graphs with the same time axis ----
+  'kinematics-graphs-turn-velocity': velocity(
+    'kinematics-graphs-turn-velocity', 'Velocity against time for a particle that turns round at 3 seconds',
+    'A graph with time in seconds across and velocity in metres per second up. A straight line starts above the time axis and falls to below it, crossing the axis at 3 seconds, which is marked v = 0.',
+    [[0, 6], [6, -6]], [0, 7, 1], [-6, 8, 2], { marks: [{ t: 3, y: 0, label: 'v = 0', dx: 12, dy: -14 }] },
+  ),
+  'kinematics-graphs-turn-displacement': () => motionGraph({
+    kind: 'displacement-time', curve: (t) => 6 * t - t * t, domain: [0, 6], x: [0, 7, 1], y: [0, 12, 3], tickHalo: true,
+    marks: [{ t: 3, y: 9, label: 'turns round', dx: 0, dy: -16, anchor: 'middle' }],
+    id: 'kinematics-graphs-turn-displacement', title: 'Displacement against time for the same particle, with its peak at 3 seconds',
+    desc: 'A graph with the same time axis as the velocity graph, and displacement in metres up. A curve starts at the origin, rises to a peak of 9 metres at 3 seconds, marked turns round, and falls back to the time axis at 6 seconds.',
+  }),
 
   // ---- exam style ----
   'kinematics-graphs-exam-train': velocity(
