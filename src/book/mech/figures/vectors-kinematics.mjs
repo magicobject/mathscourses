@@ -60,9 +60,9 @@ function arcSvg(cx, cy, { from, to, label: text, radius = 56 }) {
  * the same on both. `path`: { fx, fy, from, to } the particle's path as functions of t. `points`: [{ x, y, label?, dx?, dy?,
  * anchor? }] dots. `vectors`: [{ at: [x, y], by: [across, up], kind, label, labelAt?: { dx, dy, anchor } }] arrows drawn
  * in the plane's own units. `guides`: [[x1, y1, x2, y2]] dashed lines (components, a path's extension). `angle`: { at,
- * from, to, label }. `key: true` adds a key of the arrow styles drawn.
+ * from, to, label }. `words`: [{ x, y, text }] a name beside a guide. `key: true` adds a key of the arrow styles drawn.
  */
-export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vectors = [], guides = [], angle = null, key = false, id, title, desc }) {
+export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vectors = [], guides = [], words = [], angle = null, key = false, id, title, desc }) {
   const [xmin, xmax, xstep] = x;
   const [ymin, ymax, ystep] = y;
   const shape = (ymax - ymin) / (xmax - xmin);
@@ -97,6 +97,7 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
     p.raw(`<circle class="pt" data-x="${num(point.x)}" data-y="${num(point.y)}" cx="${fmt(p.X(point.x))}" cy="${fmt(p.Y(point.y))}" r="7"/>`);
     if (point.label) p.raw(`<text class="svg-t small" x="${fmt(p.X(point.x) + (point.dx ?? 12))}" y="${fmt(p.Y(point.y) + (point.dy ?? -12))}" text-anchor="${point.anchor ?? 'start'}">${label(point.label)}</text>`);
   }
+  for (const word of words) p.raw(`<text class="svg-t" x="${fmt(p.X(word.x))}" y="${fmt(p.Y(word.y))}" text-anchor="middle">${label(word.text)}</text>`);
   if (key && kinds.length > 0) {
     const present = KINDS.filter((kind) => kinds.includes(kind));
     p.raw(`<g class="key">${present.map((kind, index) => {
@@ -112,6 +113,7 @@ export const PATHS = {
   droneWorked: { fx: (t) => 3 * t, fy: (t) => 4 * t },
   start: { fx: (t) => 2 + 3 * t, fy: (t) => 7 - 2 * t },
   crossAxis: { fx: (t) => 9 - 3 * t, fy: (t) => 1 + 2 * t },
+  introAccelerating: { fx: (t) => 3 * t + (t * t) / 2, fy: (t) => 2 * t - t * t },
   secondDegree: { fx: (t) => t * t + 2 * t, fy: (t) => t ** 3 - 3 * t },
   cubicWorked: { fx: (t) => t ** 3 + 3 * t, fy: (t) => 2 * t * t },
   forceWorked: { fx: (t) => 2 * t ** 3, fy: (t) => t * t - 4 * t },
@@ -189,6 +191,15 @@ export const FIGURES = {
     vectors: [{ at: [0, 0], by: [3, 2], kind: 'velocity', label: 'u', labelAt: { dy: -4 } }, { at: [0, 0], by: [1, -2], kind: 'acceleration', label: 'a', labelAt: { dx: 8 } }], key: true,
     title: 'A particle at the origin with an initial velocity that points up and to the right and an acceleration that points down and slightly right',
     desc: 'A graph of y against x with equal scales. From the origin, a dashed arrow labelled u points up and to the right. A dotted arrow with a double head, labelled a, points down and slightly to the right.',
+  }),
+  'vectors-kinematics-accelerating-path': xy({
+    id: 'vectors-kinematics-accelerating-path', x: [0, 28, 4], y: [-16, 8, 4],
+    path: { ...PATHS.introAccelerating, from: 0, to: 4 },
+    points: [0, 1, 2, 3, 4].map((t) => ({ x: PATHS.introAccelerating.fx(t), y: PATHS.introAccelerating.fy(t), ...(t === 4 ? { label: 't = 4', dx: 14, dy: -10 } : {}) })),
+    vectors: [{ at: [0, 0], by: [3, 2], kind: 'velocity', label: 'u' }, { at: [20, -8], by: [7, -6], kind: 'velocity', label: 'v', labelAt: { dx: -24, dy: 0 } }],
+    guides: [[0, 0, 20, -8]], words: [{ x: 9, y: -5.6, text: 's' }],
+    title: 'The path of the particle for 4 seconds, bending down and to the right',
+    desc: 'A graph of y against x in metres with equal scales. A curved path starts at the origin, rises slightly and then bends downwards, with a dot at each second from 0 to 4 seconds. The last dot is at 20 across and 8 below the x axis. A dashed arrow labelled u at the origin points up and to the right along the path. A longer dashed arrow labelled v at the last dot points down and to the right along the path, 7 across and 6 down. A thin dashed straight line labelled s joins the origin to the last dot.',
   }),
   'vectors-kinematics-worked-two-vectors': xy({
     id: 'vectors-kinematics-worked-two-vectors', axisUnit: '', x: [-4, 10, 2], y: [-6, 6, 2],

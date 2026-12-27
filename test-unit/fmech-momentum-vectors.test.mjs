@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/momentum-vectors.mjs';
+import { FIGURES, COALESCING, PUSHED_SLEDGE } from '../src/book/fmech/figures/momentum-vectors.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/momentum-vectors.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/momentum-vectors.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -283,7 +283,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 4);
+  assert.equal(names.length, 7);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const triangle = FIGURES['momentum-vectors-triangle']();
   const cartImpulse = impulse(2, SCENARIOS.cartBefore, SCENARIOS.cartAfter);
@@ -352,4 +352,22 @@ test('no ladder rung prints a number that only the solution works out', () => {
     }
   }
   assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+/** The vectors a figure carries, by name: { name: [x, y] }. */
+const vectorsOf = (name) => Object.fromEntries([...FIGURES[name]().matchAll(/data-vector="([^"]+)" data-x="([-\d.]+)" data-y="([-\d.]+)"/g)].map(([, vector, x, y]) => [vector, [Number(x), Number(y)]]));
+
+test('the sledge triangle closes: the velocity before plus the impulse over the mass is the velocity after', () => {
+  const { before, change, after } = vectorsOf('momentum-vectors-known-direction');
+  assert.deepEqual([before, change, after], [[2, 0], [-4, 3], [-2, 3]]);
+  assert.deepEqual(change, PUSHED_SLEDGE.change);
+  assert.equal(Math.hypot(...change) * 3, 15, 'an impulse of 15 N s on 3 kg');
+});
+
+test('the momentum of A and of B add to the total, which the body they make carries away', () => {
+  const { A, B, total } = vectorsOf('momentum-vectors-total');
+  assert.deepEqual([A, B, total], [[8, 6], [-3, 6], [5, 12]]);
+  const { together } = vectorsOf('momentum-vectors-coalesce');
+  const totalMass = COALESCING.massA + COALESCING.massB;
+  assert.deepEqual(together.map((part) => Math.round(part * totalMass * 1e6) / 1e6), total);
 });

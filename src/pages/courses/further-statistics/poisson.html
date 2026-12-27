@@ -373,6 +373,7 @@
         <li>The reason is in Why it works, below.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:poisson-patterns}<figcaption>Nine events in six hours, three ways. Count the events in each hour. In clusters, some hours have many and some have none, so the variance of the counts is large. Evenly spaced, every hour has about the same number, so the variance is small. The Poisson model is the one in the middle.</figcaption></figure>
     <p>The pictures show three Poisson distributions. As {m:lambda} grows, the bars move to the right and spread out, and the shape becomes more symmetrical. The dashed line marks the mean.</p>
     <figure class="figure-lg">{fig:poisson-small-mean}<figcaption>{m:X sim "Po"(0.8)}: most of the probability is at 0 and 1, with a long tail to the right.</figcaption></figure>
     <figure class="figure-lg">{fig:poisson-medium-mean}<figcaption>{m:X sim "Po"(3)}: the bars at 2 and 3 are equally tall, and the tail to the right is longer than the one to the left.</figcaption></figure>
@@ -548,6 +549,7 @@
         <li>It is about <em>adding two separate variables</em>. It is not about multiplying one variable by a number. {m:2X} is not {m:X+Y}: see the second worked example.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:poisson-two-streams}<figcaption>One hour of texts. Ann&rsquo;s are diamonds and Ben&rsquo;s are rings. Put both on one line and you have a single stream of events, still at random. Its mean is the two means added.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: faults from two machines</h3>
       <p>Machine A jams at random, on average 1.4 times a shift. Machine B, working separately, jams on average 2.1 times a shift. The numbers of jams are independent. Find the probability that there are at most 3 jams in total in one shift.</p>
@@ -557,6 +559,8 @@
       <h3>Worked example: two hours is not 2X</h3>
       <p>The number of calls to a helpline in an hour is {m:X sim "Po"(3)}. Find the mean and variance of the number of calls in two hours, first as {m:Y=X_1+X_2} (two separate hours) and then as {m:W=2X}. Which of them is Poisson?</p>
       <ol class="steps"><li>{m:Y=X_1+X_2} is the sum of two independent {m:"Po"(3)} variables, so {m:Y sim "Po"(6)}. Its mean and variance are both 6.</li><li>{m:W=2X} has mean {m:E(2X)=2*3=6} and variance {m:Var(2X)=2^2*3=12}. The mean and variance differ, so {m:W} is not Poisson.</li><li>The two give different probabilities. {m:P(Y=6)=0.16062}, which is 0.1606. But {m:W=6} means {m:X=3}, so {m:P(W=6)=P(X=3)=0.22404}, which is 0.2240.</li></ol>
+      <figure class="figure-lg">{fig:poisson-two-hours}<figcaption>{m:Y=X_1+X_2}, the calls in two separate hours: a bar at every whole number, and a variance of 6.</figcaption></figure>
+      <figure class="figure-lg">{fig:poisson-doubled-hour}<figcaption>{m:W=2X}, one hour&rsquo;s calls doubled, on the same scales. The mean is still 6, but only even numbers can happen and the distribution is more spread out: its variance is 12.</figcaption></figure>
       <p>{m:2X} says the second hour exactly copies the first, so the count is spread out more. Two independent hours add up with more chance of cancelling out.</p>
     </div>
     <div class="worked faded">
@@ -629,6 +633,7 @@
         <li>A common guide is {m:n} at least 50 and {m:p} at most 0.1, and the closer to that the better. Check what your own specification and textbook say.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:poisson-close-to-binomial}<figcaption>{m:B(100, 0.02)}, from the start of this lesson, beside {m:"Po"(2)}. With {m:n} large and {m:p} small, the bars in each pair are nearly the same height.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: many components, a rare fault</h3>
       <p>A machine makes 200 components. Each is faulty with probability 0.013, independently. {m:X} is the number of faulty components, so {m:X sim B(200, 0.013)}. Use a Poisson approximation to find the probability that at most 1 is faulty.</p>
@@ -640,6 +645,7 @@
       <p>{m:X sim B(30, 0.4)}. Is a Poisson approximation sensible?</p>
       <ol class="steps"><li>{m:n=30} is not very large and {m:p=0.4} is not small.</li><li>The mean is {m:np=12}, but the variance is {m:np(1-p)=30*0.4*0.6=7.2}. A {m:"Po"(12)} variable has variance 12, so the spread is wrong.</li><li>The exact {m:P(X=12)} is 0.1474, but {m:"Po"(12)} gives 0.1144. They are not close.</li></ol>
       <p>So no: the approximation is poor here.</p>
+      <figure class="figure-lg">{fig:poisson-far-from-binomial}<figcaption>{m:B(30, 0.4)} beside {m:"Po"(12)}, for the values 7 to 16. The means are the same, but the Poisson distribution is more spread out, so the pairs do not match.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>

@@ -5,7 +5,7 @@
 // examples (all exported below and recomputed in test-unit/fmech-oscillating-springs.test.mjs), so a picture cannot
 // disagree with its working. No figure sits on a question.
 import { forceDiagram, motionGraph, referenceCircle, springLine } from '../figure-lib.mjs';
-import { coil, dimension, dot, fmt, guideLine, namedArrow, sketch, solidLine, surface, words } from '../figure-parts.mjs';
+import { coil, dimension, dot, fmt, guideLine, namedArrow, sketch, slackString, solidLine, surface, uprightCoil, words } from '../figure-parts.mjs';
 
 /** Lesson 7's worked example: omega = 7 radians per second, equilibrium extension 0.2 m, amplitude 0.35 m, g = 9.8. */
 export const SLACK_EXAMPLE = Object.freeze({ omega: 7, equilibriumExtension: 0.2, amplitude: 0.35, g: 9.8 });
@@ -102,6 +102,48 @@ function verticalStringsFigure(meta) {
   ], `data-stops="${stops.map(([, y]) => fmt(y)).join(',')}"`);
 }
 
+/** Lesson 4's opening example, in metres: the extension at equilibrium and at the release point. */
+export const RELEASED_BELOW = Object.freeze({ equilibrium: 0.1, release: 0.25 });
+
+/** A spring with nothing on it, in equilibrium, and pulled down, with the amplitude measured from the equilibrium level. */
+function amplitudeFigure(meta) {
+  const { equilibrium, release } = RELEASED_BELOW;
+  const [ceilingY, naturalY, unit] = [40, 170, 860];
+  const [equilibriumY, releaseY] = [naturalY + equilibrium * unit, naturalY + release * unit];
+  const column = (x, end, hasBody) => [surface([x - 44, ceilingY], [x + 44, ceilingY], [12, -14]), uprightCoil(x, ceilingY, end - (hasBody ? PARTICLE : 0)), hasBody ? dot([x, end], PARTICLE) : ''];
+  const bottom = releaseY + 50;
+  return sketch('amplitude', meta, 720, bottom + 20, [
+    guideLine([60, naturalY], [460, naturalY]), guideLine([230, equilibriumY], [540, equilibriumY]), guideLine([430, releaseY], [540, releaseY]),
+    column(90, naturalY, false), column(250, equilibriumY, true), column(450, releaseY, true),
+    dimension([300, naturalY], [300, equilibriumY], 0, `${equilibrium} m`, [12, 8, 'start'], { guides: false }), dimension([400, naturalY], [400, releaseY], 0, `${release} m`, [-12, 44, 'end'], { guides: false }),
+    dimension([540, equilibriumY], [540, releaseY], 0, 'amplitude', [12, 8, 'start'], { guides: false }), words([554, equilibriumY + 8], 'O', { anchor: 'start', small: true }),
+    words([90, bottom], 'natural length', { small: true }), words([274, bottom], 'equilibrium', { small: true }), words([450, bottom], 'released', { small: true }),
+  ], `data-levels="${fmt(equilibriumY - naturalY)},${fmt(releaseY - naturalY)}"`);
+}
+
+/** Lesson 6's opening example, in metres: the equilibrium extension and the two amplitudes compared. */
+export const SLACK_OR_TAUT = Object.freeze({ equilibrium: 0.1, amplitudes: [0.08, 0.15] });
+
+/** The same hanging string after a small and a large pull: a small amplitude stays below the natural-length level, a large one passes it. */
+function slackOrTautFigure(meta) {
+  const { equilibrium, amplitudes } = SLACK_OR_TAUT;
+  const [ceilingY, naturalY, unit] = [40, 230, 900];
+  const equilibriumY = naturalY + equilibrium * unit;
+  const columns = amplitudes.map((amplitudeDrawn, index) => {
+    const x = 130 + 240 * index;
+    const top = equilibriumY - amplitudeDrawn * unit;
+    return [
+      surface([x - 44, ceilingY], [x + 44, ceilingY], [12, -14]), amplitudeDrawn > equilibrium ? slackString(x, ceilingY, top - PARTICLE) : solidLine([x, ceilingY], [x, top - PARTICLE], 'string'),
+      dot([x, top], PARTICLE), guideLine([x + PARTICLE, top], [x + 66, top]), dimension([x + 54, equilibriumY], [x + 54, top], 0, `${amplitudeDrawn} m`, [12, 24, 'start'], { guides: false }),
+      words([x, equilibriumY + 48], amplitudeDrawn > equilibrium ? 'slack' : 'taut'),
+    ];
+  });
+  return sketch('slackOrTaut', meta, 720, equilibriumY + 70, [
+    guideLine([50, naturalY], [700, naturalY]), guideLine([50, equilibriumY], [700, equilibriumY]), columns,
+    words([700, naturalY - 14], 'natural length', { anchor: 'end', small: true }), words([700, equilibriumY + 34], 'equilibrium, O', { anchor: 'end', small: true }),
+  ], `data-equilibrium="${equilibrium}" data-amplitudes="${amplitudes.join(',')}"`);
+}
+
 export const FIGURES = {
   // ---- lesson 1: a spring on a smooth table ----
   'oscillating-springs-table': () => springLine({
@@ -187,5 +229,19 @@ export const FIGURES = {
     ],
     marks: [{ from: 90, to: 110, label: 'θ' }],
     key: true,
+  }),
+
+  // ---- lesson 4: the amplitude is measured from equilibrium ----
+  'oscillating-springs-amplitude': () => amplitudeFigure({
+    id: 'oscillating-springs-amplitude',
+    title: 'A hanging spring at its natural length, in equilibrium and where the particle is released, with the amplitude marked',
+    desc: 'Three springs hang side by side. The first has its natural length. The second holds the particle in equilibrium at O, with an extension of 0.1 metres. The third has the particle pulled down to where it is released, with an extension of 0.25 metres. A dimension line from the equilibrium level down to the release level, not from the natural length, is labelled amplitude.',
+  }),
+
+  // ---- lesson 6: does the string go slack? ----
+  'oscillating-springs-taut-or-slack': () => slackOrTautFigure({
+    id: 'oscillating-springs-taut-or-slack',
+    title: 'A particle on a hanging string: at the top of its motion after a small pull, and on its way up after a larger one',
+    desc: 'Two strings hang side by side, with two dashed levels across the picture: the natural length, and the equilibrium position O below it. On the left the particle is at the top of its motion, 0.08 metres above O, still below the natural-length level, and the string is straight: it is taut. On the right the particle is on its way up, 0.15 metres above O, which is above the natural-length level, and the string is a loose wave: it is slack.',
   }),
 };

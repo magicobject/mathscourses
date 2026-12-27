@@ -111,6 +111,13 @@ export const FIGURES = {
     id: 'suvat-slope-ball', title: 'A ball rolled up a slope',
     desc: 'A block on a slope that rises to the right. A dashed arrow points up the slope for the velocity, u = 8 metres per second, and a dotted double-headed arrow points down the slope for the acceleration, a = minus 2 metres per second squared. Up the slope is positive. Forces are not drawn.',
   }),
+  'suvat-slope-ball-graph': () => motionGraph({
+    kind: 'displacement-time', curve: (t) => 8 * t - t * t, domain: [0, 8], x: [0, 10, 2], y: [0, 20, 4], tickHalo: true,
+    lineLabel: 'ball', labelAt: { dx: -20, dy: -110, anchor: 'start' }, second: { points: [[0, 12], [8.6, 12]], label: '12 m', labelAt: { dx: 8, dy: 8, anchor: 'start' } },
+    marks: [{ t: 2, y: 12, label: 't = 2, going up', dx: 14, dy: 30 }, { t: 6, y: 12, label: 't = 6, coming back', dx: 16, dy: -16 }],
+    id: 'suvat-slope-ball-graph', title: 'A displacement-time graph of the ball on the slope, with the 12 metre mark',
+    desc: 'A curve that starts at the origin, rises to a peak of 16 metres at 4 seconds and falls back to the time axis at 8 seconds. A dashed level line is drawn at 12 metres. The curve crosses it twice: at 2 seconds, marked going up, and at 6 seconds, marked coming back.',
+  }),
   'suvat-quadratic-car': () => velocityGraph({
     id: 'suvat-quadratic-car', points: [[0, 5], [4.3426, 18.0278]], x: [0, 5, 1], y: [0, 20, 4],
     marks: [{ t: 0, y: 5, label: 'u = 5', ...START_BELOW }, { t: 4.3426, y: 18.0278, label: 'v', ...END }],
@@ -130,6 +137,13 @@ export const FIGURES = {
     marks: [{ t: 16, y: 192, label: 'caught up', dx: -14, dy: -14, anchor: 'end' }],
     id: 'suvat-catch-up', title: 'A displacement-time graph for a motorbike starting from rest',
     desc: 'A curve that starts at the origin and bends upwards, the displacement of a motorbike that starts from rest with constant acceleration. A point on the curve at 16 seconds is marked as the place where the motorbike catches the car. The car, moving at constant velocity, is a dashed straight line from the origin that meets the curve at that point.',
+  }),
+  'suvat-head-start': () => motionGraph({
+    kind: 'displacement-time', curve: (t) => t * t, domain: [0, 13.5], x: [0, 16, 4], y: [0, 200, 40], tickHalo: true,
+    lineLabel: 'car', labelAt: { dx: -14, dy: 0, anchor: 'end' }, second: { points: [[0, 36], [14.5, 166.5]], label: 'van', labelAt: { dx: 8, dy: 22, anchor: 'start' } },
+    marks: [{ t: 0, y: 36, label: '36 m', dx: 14, dy: 26 }, { t: 12, y: 144, label: 'caught up', dx: -16, dy: -14, anchor: 'end' }],
+    id: 'suvat-head-start', title: 'A displacement-time graph for a car that sets off after a van',
+    desc: 'The time is measured from when the car leaves O. The van is a dashed straight line that starts at 36 metres, marked 36 m, the head start, and rises steadily. The car is a curve that starts at the origin and gets steeper. The curve meets the line at 12 seconds, 144 metres from O, marked caught up.',
   }),
   // ---- flip it ----
   'suvat-flip-curve': () => motionGraph({

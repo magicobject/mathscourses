@@ -16,6 +16,7 @@ import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/expectation-varian
 import { TOPICS } from '../src/book/fstats/topics.mjs';
 import { expandedFstatsPageSource, readFstatsPageSource } from './support/fstats-page-source.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { barsOf, numberDataOf } from '../test/support/fstats-figure-readings.mjs';
 
 const SOURCE = await expandedFstatsPageSource('expectation-variance');
 const RAW = readFstatsPageSource('expectation-variance');
@@ -506,7 +507,7 @@ test('the figures are drawn from the lesson tables, with the right mean marked, 
   const meanMark = (svg) => Number(/data-mark="([-\d.]+)"/.exec(svg)[1]);
   const meanOf = (pairs) => num(add(...pairs.map(([x, p]) => mul(x, p))));
   const varianceOf = (pairs) => num(sub(add(...pairs.map(([x, p]) => mul(x * x, p))), square(meanOf(pairs))));
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['expectation-variance-balance', 'expectation-variance-close', 'expectation-variance-far']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['expectation-variance-balance', 'expectation-variance-close', 'expectation-variance-far', 'expectation-variance-fares', 'expectation-variance-miles']);
   const balance = FIGURES['expectation-variance-balance']();
   assert.deepEqual(bars(balance), [[0, 0.5], [1, 0.3], [3, 0.15], [10, 0.05]]);
   assert.equal(meanMark(balance), meanOf(bars(balance)));
@@ -523,7 +524,7 @@ test('the figures are drawn from the lesson tables, with the right mean marked, 
     const svg = draw();
     assert.match(svg, /<title[^>]*>[^<]+<\/title>/, id);
     const description = /<desc[^>]*>([^<]*)<\/desc>/.exec(svg)[1];
-    for (const [x, p] of bars(svg)) assert.ok(description.includes(`P(X = ${x}) is ${p}`), `${id}: the description lists P(X = ${x})`);
+    for (const [x, p] of bars(svg).filter(([, probability]) => probability > 0)) assert.ok(['X', 'Y'].some((letter) => description.includes(`P(${letter} = ${x}) is ${p}`)), `${id}: the description lists the probability of ${x}`);
   }
   // each figure appears in the page, and each is used
   for (const id of Object.keys(FIGURES)) assert.ok(RAW.includes(`{fig:${id}}`), `${id} is on the page`);
@@ -537,4 +538,11 @@ test('every ladder says what to do and with what, and prints no evaluated number
     assert.doesNotMatch(ladder, /(?<!G\(1)[)!]\s*=\s*-?\d+(?:\.\d+)?(?=\s*[},]|\.(?!\d))/, `a ladder prints the value of a function or factorial: ${ladder.slice(0, 90)}`);
     assert.doesNotMatch(ladder, /\b[a-z]\s*[+*-]\s*[a-z0-9.]+\s*=\s*-?\d/, `a ladder prints an equation with its value in it: ${ladder.slice(0, 90)}`);
   }
+});
+
+test('the fares of lesson 3 are the miles, doubled and 3 more, with the same probabilities', () => {
+  const [miles, fares] = ['miles', 'fares'].map((name) => FIGURES[`expectation-variance-${name}`]());
+  assert.deepEqual(barsOf(miles), [[1, 0.4], [2, 0.4], [4, 0.2]]);
+  assert.deepEqual(barsOf(fares), barsOf(miles).map(([x, probability]) => [2 * x + 3, probability]));
+  assert.deepEqual([numberDataOf(miles, 'mark'), numberDataOf(fares, 'mark')], [[2], [7]]);
 });

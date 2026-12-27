@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/oblique-impact-surface.mjs';
+import { FIGURES, DIAGONAL_BARRIER, FROM_NORMAL, RUNNING } from '../src/book/fmech/figures/oblique-impact-surface.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/oblique-impact-surface.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/oblique-impact-surface.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -292,7 +292,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the angles the page states, and the exam figure gives nothing away', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 5);
+  assert.equal(names.length, 10);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const angleOf = (svg, which) => Number(new RegExp(`data-${which}-angle="([^"]+)"`).exec(svg)[1]);
   const bounce = FIGURES['oblique-impact-surface-bounce']();
@@ -356,4 +356,25 @@ test('no ladder rung prints a number that only the solution works out', () => {
     }
   }
   assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+test('the running example keeps its part along the wall and half of its part into it', () => {
+  assert.deepEqual([RUNNING.along, RUNNING.into, RUNNING.away], [3, 4, 0.5 * 4]);
+  assert.deepEqual([...FIGURES['oblique-impact-surface-along']().matchAll(/data-size="(\d)"/g)].map((match) => match[1]), ['3', '3']);
+  assert.deepEqual([...FIGURES['oblique-impact-surface-into']().matchAll(/data-size="(\d)"/g)].map((match) => match[1]), ['4', '2']);
+  for (const name of ['along', 'impulse']) assert.match(FIGURES[`oblique-impact-surface-${name}`](), /data-force="impulse" data-angle="90"/, 'the impulse is at a right angle to the wall');
+  assert.ok(Math.abs(0.2 * (RUNNING.into + RUNNING.away) - 1.2) < 1e-9);
+});
+
+test('the paths measured from the normal are drawn at the angles the page works with', () => {
+  const svg = FIGURES['oblique-impact-surface-normal']();
+  assert.match(svg, new RegExp(`data-path="before" data-direction="${90 + FROM_NORMAL.before}"`));
+  assert.match(svg, new RegExp(`data-path="after" data-direction="${90 - FROM_NORMAL.after}"`));
+  for (const angle of ['35\u00b0', '55\u00b0', '60\u00b0', '30\u00b0']) assert.ok(svg.includes(`data-label="${angle}"`), angle);
+});
+
+test('the barrier along i + j turns 6i - 2j into 4j', () => {
+  const { before, along, across } = DIAGONAL_BARRIER;
+  assert.deepEqual([along + across, along - across], before);
+  assert.match(FIGURES['oblique-impact-surface-diagonal'](), /data-vector="after" data-x="0" data-y="4"/);
 });
