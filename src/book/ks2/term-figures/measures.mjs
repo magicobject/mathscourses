@@ -17,8 +17,10 @@ function jug(label, millilitres, sideLines) {
     out += line(leftX(yAt(ml)), yAt(ml), leftX(yAt(ml)) + 16, yAt(ml), { width: 3 })
       + text(leftX(yAt(ml)) - 8, yAt(ml) + 5, `${ml} ml`, { size: 14, anchor: 'end' });
   });
-  sideLines.forEach(([words, y, options]) => { out += text(277, y, words, options); });
-  return fig(label, out);
+  // The jug sits left of centre, to leave the words beside it clear of the handle and the edge.
+  let words = '';
+  sideLines.forEach(([line_, y, options]) => { words += text(268, y, line_, options); });
+  return fig(label, `<g transform="translate(-18,0)">${out}</g>`, words);
 }
 
 /** A ruler from x to x + width at y, with the numbers 0 and up along it. */

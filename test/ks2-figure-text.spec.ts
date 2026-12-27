@@ -7,6 +7,7 @@ import { test, expect } from './support/fixtures';
 // anyone noticing on a laptop. The sizes that hold this are the font-size attributes in the pages and term-figures/lib.mjs,
 // and the phone rules in public/css/ks2.css.
 const MIN_RENDERED_LABEL_PX = 12;
+const MAX_LABEL_OVERHANG_PX = 1;
 const COURSE = join(__dirname, '..', 'public/courses/ks2');
 const PAGES = readdirSync(COURSE, { recursive: true, encoding: 'utf8' })
   .map((file) => file.replaceAll('\\', '/'))
@@ -46,6 +47,32 @@ test.describe(`KS2 picture text is at least ${MIN_RENDERED_LABEL_PX}px on a 320p
         });
       }, MIN_RENDERED_LABEL_PX);
       expect(problems).toEqual([]);
+    });
+
+    test(`${path}: no picture label is cut off at the edge of its picture`, async ({ page }) => {
+      await page.goto(path);
+      const cutLabels = await page.evaluate((slackPx) => {
+        document.querySelectorAll('details').forEach((details) => { details.open = true; });
+        document.querySelectorAll('[hidden]:not([data-term-figures])').forEach((element) => element.removeAttribute('hidden'));
+        return Array.from(document.querySelectorAll<SVGSVGElement>('svg:not(.term-pop svg)')).flatMap((svg) => {
+          const picture = svg.getBoundingClientRect();
+          if (!picture.width) return [];
+          const name = svg.getAttribute('aria-labelledby') ?? svg.getAttribute('aria-label')?.slice(0, 60) ?? svg.getAttribute('class');
+          return Array.from(svg.querySelectorAll('text')).filter((label) => label.textContent?.trim()).flatMap((label) => {
+            const toScreen = label.getScreenCTM();
+            if (!toScreen) return [];
+            const box = label.getBBox();
+            // from the baseline to the top of a capital or a digit: the font's own box has empty room above and below
+            const baseline = label.getStartPositionOfChar(0).y;
+            const capTop = baseline - 0.72 * parseFloat(getComputedStyle(label).fontSize);
+            const corners = [[box.x, capTop], [box.x + box.width, capTop], [box.x, baseline], [box.x + box.width, baseline]]
+              .map(([x, y]) => new DOMPoint(x, y).matrixTransform(toScreen));
+            const overPx = Math.max(...corners.map((corner) => Math.max(picture.left - corner.x, corner.x - picture.right, picture.top - corner.y, corner.y - picture.bottom)));
+            return overPx > slackPx ? [`"${label.textContent?.trim()}" cut by ${overPx.toFixed(1)}px in ${name}`] : [];
+          });
+        });
+      }, MAX_LABEL_OVERHANG_PX);
+      expect(cutLabels).toEqual([]);
     });
 
     test(`${path}: no text in a term's pop-up picture renders under ${MIN_RENDERED_LABEL_PX}px`, async ({ page }) => {

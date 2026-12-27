@@ -236,7 +236,8 @@ export const NUMBER_FIGURES = {
     rect(16, 24, 160, 138, { fill: 'none', width: 3 }),
     text(250, 70, '6 &#215; 7 =', { size: 24 }), text(250, 118, '42', { size: 46, fill: ORANGE }),
     text(250, 148, 'the product', { size: 17, fill: ORANGE }),
-    text(160, 188, 'The product is the answer to a multiplication.', { size: 14 }),
+    text(160, 177, 'The product is the answer', { size: 14 }),
+    text(160, 195, 'to a multiplication.', { size: 14 }),
   ),
 
   'times-table': fig(
