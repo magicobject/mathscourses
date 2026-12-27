@@ -205,6 +205,7 @@ export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X 
   const top = Math.max(...table.map(([, prob]) => prob));
   if (givenTop !== undefined) {
     requireNumbers('distributionBars', { ymax: givenTop });
+    if (givenTop > 1) throw new Error(`distributionBars: ymax ${givenTop} is above 1, the largest probability`);
     if (givenTop < top) throw new Error(`distributionBars: ymax ${givenTop} is below the tallest bar, ${num(top)}`);
   }
   const step = yStep ?? niceStep(givenTop ?? top, 5);

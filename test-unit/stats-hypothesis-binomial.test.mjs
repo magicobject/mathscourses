@@ -848,3 +848,12 @@ test('the bolts chart hatches 0 and 1, a total of 0.1900, and the bars it leaves
   for (const [x, height] of bars) assert.ok(Math.abs(height - b.eq(x)) < 1e-6);
   for (const x of run(13, 50)) assert.ok(b.eq(x) < 0.0001);
 });
+
+test('the lights chart is tallest and almost zero where its description says', () => {
+  const desc = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(FIGURES['hypothesis-binomial-lights-region']())[1];
+  const b = binomial(25, 0.3);
+  const heights = run(0, 25).map((x) => b.eq(x));
+  assert.equal(heights.indexOf(Math.max(...heights)), Number(/tallest bar is at x = (\d+)/.exec(desc)[1]));
+  const from = Number(/almost zero from (\d+) upwards/.exec(desc)[1]);
+  heights.forEach((height, x) => assert.ok(x < from || height < 0.002, `${x}`));
+});

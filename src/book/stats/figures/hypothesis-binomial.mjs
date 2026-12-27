@@ -42,14 +42,14 @@ function barBoxes(svg) {
  * `labelled` lists the x values that keep their tick label (the others are left unlabelled so that labels never
  * crowd together on a narrow screen; every bar keeps its tick mark).
  */
-function regionChart(n, p, { regions, labelled, id, title, descStart }) {
+function regionChart(n, p, { regions, labelled, xlabel = 'Number of successes, x', id, title, descStart }) {
   const table = binomialTable(n, p);
   const inRegion = (x) => regions.some(([from, to]) => x >= from && x <= to);
   const hatched = regions.map(([from, to]) => (from === to ? `x = ${from}` : `x = ${from} to ${to}`)).join(', and ');
   const drawn = distributionBars({
     table,
     highlight: table.map(([x]) => x).filter(inRegion),
-    xlabel: 'Number of successes, x',
+    xlabel,
     id,
     title,
     desc: `${descStart} The hatched bars, at ${hatched}, are the critical region. The heights are: ${listBars(table)}.`,
@@ -195,6 +195,7 @@ export const FIGURES = {
   'hypothesis-binomial-lights-region': () => regionChart(25, 0.3, {
     regions: [[0, 4]],
     labelled: [0, 4, 10, 15, 20, 25],
+    xlabel: 'Number of cars that fail, x',
     id: 'hypothesis-binomial-lights-region',
     title: 'The distribution of the number of cars out of 25 that fail on lights if the proportion is still 30%, with a lower critical region hatched',
     descStart: 'Twenty-six thin bars, one for each number of cars from 0 to 25, with P(X = x) on the vertical axis. The tallest bar is at x = 7, and the bars are almost zero from 15 upwards.',

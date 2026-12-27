@@ -127,7 +127,7 @@ export const FIGURES = {
     ...FIFTY_TRIALS_SCALE,
     id: 'normal-binomial-fifty-nine-tenths',
     title: 'A bar chart of the binomial distribution with 50 trials and probability 0.9, on the same scales',
-    descStart: 'Fifty-one thin bars, one for each number of successes from 0 to 50, on the same scales as the chart for probability 0.5. The tallest bar is at x = 45. The bars are bunched near 50, taller and closer together, and are almost zero below 37.',
+    descStart: 'Fifty-one thin bars, one for each number of successes from 0 to 50, on the same scales as the chart for probability 0.5. The tallest bar is at x = 45. The bars are bunched near 50: taller, on fewer values, and almost zero below 37.',
   }),
 
   // ---- lesson 2, worked example: bars piled up at the upper end ----

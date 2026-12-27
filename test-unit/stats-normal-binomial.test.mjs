@@ -762,7 +762,11 @@ test('the two charts of 50 trials share both scales, and each is almost zero whe
     assert.ok(ticks('normal-binomial-fifty-half', axis).length >= 4);
     assert.deepEqual(ticks('normal-binomial-fifty-half', axis), ticks('normal-binomial-fifty-nine-tenths', axis));
   }
-  for (const [n, p, mode, from, to] of [[50, 0.5, 25, 14, 36], [50, 0.9, 45, 37, 50], [45, 0.92, 42, 34, 45]]) {
+  for (const [id, n, p] of [['normal-binomial-fifty-half', 50, 0.5], ['normal-binomial-fifty-nine-tenths', 50, 0.9], ['normal-binomial-left-tail', 45, 0.92]]) {
+    const desc = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(FIGURES[id]())[1];
+    const mode = Number(/tallest bar is at x = (\d+)/.exec(desc)[1]);
+    const from = Number(/almost zero below (\d+)/.exec(desc)[1]);
+    const to = Number(/ and above (\d+)/.exec(desc)?.[1] ?? n);
     const table = pmfTable(n, p);
     assert.equal(table.indexOf(Math.max(...table)), mode);
     table.forEach((height, x) => assert.ok(x >= from && x <= to || height < 0.002, `B(${n}, ${p}) at ${x}`));

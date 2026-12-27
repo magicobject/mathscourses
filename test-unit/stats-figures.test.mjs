@@ -219,7 +219,7 @@ test('distributionBars can label every other value (xTickStep), so a long axis s
   assert.throws(() => distributionBars({ table, xTickStep: 0, xlabel: 'x', id: 'z', title: 't', desc: 'd' }), /xTickStep/);
 });
 
-test('distributionBars takes ymax, so several charts can share one vertical scale; without it the output is unchanged', () => {
+test('distributionBars takes ymax, so several charts can share one vertical scale', () => {
   const chart = (table, extra = {}) => distributionBars({ table, xlabel: 'x', id: 'shared', title: 't', desc: 'd', ...extra });
   const heightAt = (svg, x) => Number(new RegExp(`data-x="${x}"[^>]* height="([\\d.]+)"`).exec(svg)[1]);
   const low = [[0, 0.2], [1, 0.2], [2, 0.2], [3, 0.2], [4, 0.2]];
@@ -231,4 +231,5 @@ test('distributionBars takes ymax, so several charts can share one vertical scal
   assert.deepEqual(numbers(chart(low, shared), 'data-tick-y'), numbers(chart(high, shared), 'data-tick-y'));
   assert.throws(() => chart(high, { ymax: 0.5 }), /ymax 0.5 is below the tallest bar, 0.6/);
   assert.throws(() => chart(high, { ymax: Number.NaN }), /ymax/);
+  assert.throws(() => chart(high, { ymax: 2 }), /above 1/);
 });
