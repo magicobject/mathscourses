@@ -3,7 +3,8 @@
 // Each is a bar chart drawn from the table it shows, so a picture cannot disagree with the working on the page. Each
 // description lists every bar's height, so a reader who cannot see the picture has the same data. The question figure's
 // title and description give the heights but never the formula the question asks for.
-import { distributionBars } from '../figure-lib.mjs';
+import { distributionBars, tree } from '../figure-lib.mjs';
+import { numberLines, describeRows } from '../number-lines.mjs';
 
 /** "P(X = 0) is 0.125, P(X = 1) is 0.375, ..." for a description. */
 const listBars = (table, letter) => table.map(([value, probability]) => `P(${letter} = ${value}) is ${Number(probability.toFixed(4))}`).join(', ');
@@ -19,7 +20,62 @@ const LARGER_SCORE = Array.from({ length: 6 }, (_, i) => [i + 1, (2 * (i + 1) - 
 /** The mixed-review chart: P(X = x) = (5 - x)/10 for x = 1 to 4. */
 const WHICH_FORMULA = [[1, 0.4], [2, 0.3], [3, 0.2], [4, 0.1]];
 
+/** Lesson 4's opening example: X takes 0 to 4. */
+const PHRASE_TABLE = [[0, 0.08], [1, 0.22], [2, 0.35], [3, 0.25], [4, 0.1]];
+
+/** The opening example's chart with the values a phrase takes in hatched, and the phrase written above the plot. */
+function phraseChart(highlight, words, { id, title, what }) {
+  const drawn = distributionBars({
+    table: PHRASE_TABLE,
+    highlight,
+    xlabel: 'x',
+    yStep: 0.1,
+    id,
+    title,
+    desc: `Five thin bars, at x = 0 to 4, with P(X = x) on the vertical axis. ${what} The heights are: ${listBars(PHRASE_TABLE, 'X')}.`,
+  });
+  return drawn.replace('</svg>', `<text class="svg-t small" data-chart-label="${id}" x="680" y="26" text-anchor="end">${words}</text></svg>`);
+}
+
+/** The table of words and symbols, as number lines from 0 to 10. */
+const PHRASE_ROWS = [{ words: 'at most 4', from: 0, to: 4 }, { words: 'less than 4', from: 0, to: 3 }, { words: 'at least 4', from: 4, to: 10 }, { words: 'more than 4', from: 5, to: 10 }];
+
 export const FIGURES = {
+  // ---- lesson 1, worked example: a part goes through check A and then check B; Y counts the passes ----
+  'discrete-distributions-two-checks': () => tree({
+    first: [{ label: 'pass A', p: 0.9 }, { label: 'fail A', p: 0.1 }],
+    second: [
+      [{ label: 'pass, Y = 2', p: 0.8 }, { label: 'fail, Y = 1', p: 0.2 }],
+      [{ label: 'pass, Y = 1', p: 0.8 }, { label: 'fail, Y = 0', p: 0.2 }],
+    ],
+    id: 'discrete-distributions-two-checks',
+    title: 'A tree diagram for the two checks, with the value of Y at the end of each path',
+    desc: 'First check: pass A with probability 0.9 or fail A with probability 0.1. After each of them, pass B with probability 0.8 or fail B with probability 0.2. Passing both gives Y = 2. Passing A only gives Y = 1, and so does passing B only. Failing both gives Y = 0.',
+  }),
+
+  // ---- lesson 4: what each phrase takes in, on the opening example ----
+  'discrete-distributions-at-most': () => phraseChart([0, 1, 2], 'at most 2', {
+    id: 'discrete-distributions-at-most',
+    title: 'The bars that make up at most 2',
+    what: 'The bars at x = 0, 1 and 2 are hatched: they are the values that are at most 2.',
+  }),
+  'discrete-distributions-between': () => phraseChart([2, 3, 4], 'more than 1, at most 4', {
+    id: 'discrete-distributions-between',
+    title: 'The bars that make up the values more than 1 and at most 4',
+    what: 'The bars at x = 2, 3 and 4 are hatched: they are the values more than 1 and at most 4.',
+  }),
+  'discrete-distributions-at-least': () => phraseChart([3, 4], 'at least 3: the bars left over', {
+    id: 'discrete-distributions-at-least',
+    title: 'The bars that make up at least 3',
+    what: 'The bars at x = 3 and 4 are hatched: they are the values at least 3, which are the bars left when those at most 2 are taken away.',
+  }),
+  'discrete-distributions-number-lines': () => numberLines({
+    rows: PHRASE_ROWS,
+    id: 'discrete-distributions-number-lines',
+    title: 'Number lines from 0 to 10 for at most 4, less than 4, at least 4 and more than 4',
+    desc: `Four number lines from 0 to 10, with a filled dot on each value the phrase takes in. ${describeRows(PHRASE_ROWS)}.`,
+  }),
+
   // ---- lesson 1: the number of heads when three fair coins are tossed ----
   'discrete-distributions-three-coins': () => distributionBars({
     table: THREE_COINS,

@@ -57,9 +57,10 @@ test.describe('the arrangements and selections page marks answers as it promises
 });
 
 test.describe('the arrangements and selections page is well formed', () => {
-  test('its figures are drawn: two rows of places to fill', async ({ page }) => {
+  test('its figures are drawn: two rows of places to fill, a tree of orders, and orders counted more than once', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="trialStrip"]')).toHaveCount(2);
+    for (const kind of ['orderTree', 'alikePairs', 'blockOrders', 'countedTwice']) await expect(page.locator(`svg.graph-svg[data-figure="${kind}"]`), kind).toHaveCount(1);
     await expect(page.locator('svg.graph-svg[data-figure="trialStrip"] [data-outcome="?"]')).toHaveCount(8);
   });
 

@@ -891,6 +891,7 @@ const STATED: Record<string, Stated> = {
   'integration-fractions-two-pieces': { curves: [cv('curve', sumF, 0, 2.8), cv('curve-b', (x) => 2 / (x + 1), 0, 2.8), cv('curve-c', (x) => 1 / (x + 2), 0, 2.8)], regions: [{ name: 'area', upper: sumF, lower: zero, from: 0, to: 2 }], points: [P('a', 0, 5 / 2, '(0, 5/2)', [0]), P('b', 2, 11 / 12, '(2, 11/12)', [0])], keyRows: 4, total: ln(18), needs: ['(0, 5/2)', '(2, 11/12)', 'dashed curve y = 2/(x + 1)', 'dotted curve y = 1/(x + 2)', 'dashed height plus the dotted height'] },
   'integration-fractions-repeated-area': { curves: [cv('curve', repeatedF, 1.3, 4.7)], regions: [{ name: 'area', upper: repeatedF, lower: zero, from: 2, to: 4 }], vg: [{ name: 'asymptote', x: 1, to: 4.2, text: 'x = 1' }], points: [P('a', 2, 27 / 16, '(2, 27/16)', [0]), P('b', 4, 3 / 4, '(4, 3/4)', [0])], keyRows: 2, total: ln(27 / 4) + 0.25, needs: ['(2, 27/16)', '(4, 3/4)', 'x = 1', 'denominator of the fraction is 0'] },
   'integration-fractions-negative-side': { curves: [cv('curve', betweenF, -2.7, 0.7)], regions: [{ name: 'area', upper: zero, lower: betweenF, from: -2, to: 0, hatch: true }], vg: [{ name: 'left', x: -3, to: -3.2, text: 'x = -3' }, { name: 'right', x: 1, to: -3.2, text: 'x = 1' }], points: [P('a', -2, 0, '(-2, 0)'), P('b', 0, 0, '(0, 0)')], keyRows: 2, total: 2 * ln(3), needs: ['(-2, 0)', '(0, 0)', 'x = -3', 'x = 1', 'below the x-axis', 'height -1'] },
+  'integration-fractions-gap': { curves: [cv('curve', (x) => 1 / (x - 1), -0.5, 0.76), cv('curve', (x) => 1 / (x - 1), 1.24, 3.7)], regions: [{ name: 'left', upper: zero, lower: (x) => (x < 1 ? Math.max(1 / (x - 1), -4) : -4), from: 0, to: 1 }, { name: 'right', upper: (x) => (x > 1 ? Math.min(1 / (x - 1), 4) : 4), lower: zero, from: 1, to: 3 }], vg: [{ name: 'limit', x: 3, to: 0.5, text: 'x = 3' }], keyRows: 2, total: I((x) => (x < 1 ? -Math.max(1 / (x - 1), -4) : 4), 0, 1, 20000) + I((x) => (x > 1 ? Math.min(1 / (x - 1), 4) : 4), 1, 3, 20000), needs: ['x = 1', 'x = 3', 'x = 0', 'no limit to the area'] },
   'integration-fractions-q-region-a': { curves: [cv('curve', examAF, -0.3, 4.3)], regions: [{ name: 'R', upper: examAF, lower: zero, from: 1, to: 3, label: 'R' }], vg: [{ name: 'left', x: 1, to: 1.9, text: 'x = 1' }, { name: 'right', x: 3, to: 1.9, text: 'x = 3' }], keyRows: 2, total: ln(6), needs: ['x = 1', 'x = 3', 'labelled R'], hidden: [/ln 6|ln k|\b6\b|A = 2|B = 1|9\/16|2\/\(x \+ 1\)|1\/\(x \+ 3\)/] },
   'integration-fractions-q-region-b': { curves: [cv('curve', examBF, 0.3, 4.3)], regions: [{ name: 'R', upper: examBF, lower: zero, from: 1, to: 3, label: 'R' }], vg: [{ name: 'left', x: 1, to: 3.4, text: 'x = 1' }, { name: 'right', x: 3, to: 1.3, text: 'x = 3' }], keyRows: 2, total: 3 * ln(3) - 2 * ln(2) + 1, needs: ['x = 1', 'x = 3', 'labelled R'], hidden: [/3 ln 3|2 ln 2|A = 3|B = -2|C = 4|4\/\(x \+ 1\)|3\/x\b/] },
 };
@@ -996,6 +997,17 @@ test('every figure is the one the page says: curves, shaded regions (by area), p
     const chordMid = (c.fn(c.from) + c.fn(c.to)) / 2;
     expect(Math.abs(c.fn(mid) - chordMid) * pxPerY, id).toBeGreaterThan(20);
   }
+});
+
+test('the picture of limits that cannot be used draws the asymptote x = 1 down the whole picture', async () => {
+  const { FIGURES, GEOM } = await figures();
+  const svg = FIGURES['integration-fractions-gap'](); // drawing it fills in GEOM
+  const g = GEOM['integration-fractions-gap'];
+  const line = /<line class="guide asymptote" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(svg)!.slice(1).map(Number);
+  const px = g.left + ((1 - g.xmin) / (g.xmax - g.xmin)) * (g.width - g.left - g.right);
+  expect(line[0]).toBeCloseTo(px, 0);
+  expect(line[2]).toBeCloseTo(px, 0);
+  expect(Math.abs(line[1] - line[3])).toBeCloseTo(g.height - g.top - g.bottom, 0);
 });
 
 test('every label says its own item, is nearest its own item, on its item\'s side of the axes and guide lines, off every curve, and 4px clear of every other label', async () => {

@@ -63,6 +63,7 @@
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> Three runners, numbered 1, 2 and 3, finish a race with no ties. The possible finishing orders are 123, 132, 213, 231, 312 and 321: six in all. You can count them without listing them. There are 3 choices for the runner in 1st place. Whoever that is, 2 runners are left for 2nd place, and then 1 runner is left for 3rd place. So the number of orders is {m:3*2*1=6}, which is written {m:3! =6}.</p>
     <figure class="figure-lg">{fig:arrangements-selections-places}<figcaption>Three places to fill. The choices for each place are multiplied: 3, then 2, then 1.</figcaption></figure>
+        <figure class="figure-lg">{fig:arrangements-selections-tree}<figcaption>The same count as a tree. Three branches, then two from each, then one: six paths, and each path is one order.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> an {term:arrangement|arrangement} is a way of putting objects in a line, with the order mattering.</p>
       <ul class="tick">
@@ -93,7 +94,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: arranging objects in a line</h2>
-    <div class="q" data-answers="5040" data-mode="value">
+    <div class="q" data-answers="5040" data-mode="value" data-context="music">
       <p class="qtext">In how many different orders can 7 different songs be played? Type the number only.</p>
       <ol class="ladder"><li>How many choices are there for the first song, and then for the second?</li><li>Multiply the choices place by place.</li></ol>
       <ul class="wrong">
@@ -147,6 +148,7 @@
     <h2>2. Repeated objects</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> A box holds 2 red counters and 1 blue counter, and the counters of one colour look alike. In a line they can go red-red-blue, red-blue-red or blue-red-red: 3 ways. To see why, pretend for a moment that the two red counters can be told apart, as red 1 and red 2. Then three different counters can go in {m:3! =6} orders. But swapping red 1 and red 2 gives a line that looks the same, so every line has been counted twice. The number of different lines is {m:frac(6, 2)=3}.</p>
+        <figure class="figure-lg">{fig:arrangements-selections-alike}<figcaption>The six orders with the reds numbered. The two in each ring differ only by swapping the reds. Take the numbers off, and they are the same line.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> if {m:n} objects go in a line and {m:p} of them are alike, the number of different arrangements is</p>
       <p>{md:frac(n!, p!)}</p>
@@ -228,6 +230,7 @@
     <h2>3. Restrictions: together, apart, fixed places</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> Three friends, numbered 1, 2 and 3, stand in a line, and friends 1 and 2 must stand next to each other. Of the six possible orders only four have 1 and 2 side by side: 123, 213, 312 and 321. To count without listing, treat friends 1 and 2 as one block. The block and friend 3 can go in {m:2! =2} orders. Inside the block, 1 and 2 can swap, which is 2 more ways. So the number of orders is {m:2*2=4}.</p>
+        <figure class="figure-lg">{fig:arrangements-selections-block}<figcaption>The four orders. The ring is the block. The block can come first or last, and in each case the two friends inside it can swap.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> three common restrictions.</p>
       <ul class="tick">
@@ -309,6 +312,7 @@
     <h2>4. Choosing without order</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> A pair of people is chosen from four, numbered 1 to 4. The pairs are 12, 13, 14, 23, 24 and 34: six in all. The order inside a pair does not matter, because 12 and 21 are the same pair. You can count without listing. The first person has 4 choices and the second has 3, which gives {m:4*3=12} ordered choices. But each pair has been counted twice, once as 12 and once as 21, so the number of pairs is {m:frac(12, 2)=6}.</p>
+        <figure class="figure-lg">{fig:arrangements-selections-pairs}<figcaption>All 12 ordered choices. The two in each ring are the same pair of people, so there are 6 pairs.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a {term:selection|selection} is a group chosen when the order does not matter. The number of ways of choosing {m:r} objects from {m:n} different objects is</p>
       <p>{md:nCr(n, r)=frac(n!, r!(n-r)!)=frac(n(n-1)"..."(n-r+1), r!)}</p>
@@ -446,7 +450,7 @@
       <ol class="ladder"><li>How many different cases are there?</li><li>Within a case, are choices made from both groups?</li></ol>
       <div class="solution"><p>Each case multiplies a choice of children by a choice of adults. The two cases are then added.</p></div>
     </div>
-    <div class="q" data-answers="75" data-mode="value">
+    <div class="q" data-answers="75" data-mode="value" data-context="food">
       <p class="qtext">A menu has 6 starters and 5 mains. A diner chooses 2 different starters and 1 main. How many different meals are possible? Type the number only.</p>
       <ol class="ladder"><li>Choose the starters, then the main.</li><li>Both are chosen, so combine them with the right operation.</li></ol>
       <ul class="wrong">
@@ -535,7 +539,7 @@
       <ol class="ladder"><li>Does the numerator count the order of the two cards?</li><li>Does the denominator?</li></ol>
       <div class="solution"><p>{m:nCr(13, 2)} ignores the order of the two cards, but {m:52*51} does not. Use {m:frac(nCr(13, 2), nCr(52, 2))}, or {m:frac(13*12, 52*51)}.</p></div>
     </div>
-    <div class="q" data-answers="0.0397" data-mode="value">
+    <div class="q" data-answers="0.0397" data-mode="value" data-context="codes">
       <p class="qtext">A PIN has 4 different digits chosen at random from 1 to 9, in order. Find the probability that all four digits are odd, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Order matters in a PIN, so count both the numerator and the denominator as arrangements.</li><li>How many of the digits 1 to 9 are odd?</li></ol>
       <ul class="wrong">
@@ -688,7 +692,7 @@
       </ul>
       <div class="solution"><p>{m:frac(8!, 2!)=frac(40320, 2)=20160}.</p></div>
     </div>
-    <div class="q" data-answers="35" data-mode="value">
+    <div class="q" data-answers="35" data-mode="value" data-context="sport">
       <p class="qtext">A team of 5 is chosen from 9 players. Two particular players, Hal and Ira, must both be in the team. How many teams are there? Type the number only.</p>
       <ol class="ladder"><li>Hal and Ira are already chosen. How many places are left?</li><li>How many players are left to choose from?</li></ol>
       <ul class="wrong">
@@ -932,6 +936,28 @@
         <p>{m:r=4}: {m:nCr(8, 4)=70} is too small and {m:nCr(9, 4)=126} is too large, so there is none. {m:r=5} or more: {m:n} is at least 10, and the values are at least {m:nCr(10, 5)=252}, which is already too large. {m:r=0} gives 1.</p>
         <p>So {m:n} is 10, 16, 120 and there are no more. The search ends because, for {m:r} up to half of {m:n}, the values keep growing.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="arrangements-selections">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain how you decide whether to count arrangements or selections, why {m:nCr(n, r)} has {m:r!} in its denominator, and how to get from a number of selections back to the number of arrangements. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Ask whether swapping two of the chosen objects gives a different result. Hang 3 of 20 different photos in a row, and a swap changes the row. The order matters, so count {term:arrangement|arrangements}: {m:20*19*18=6840}.</p>
+      <p>Now choose 3 of the 20 photos to post in one envelope. A swap changes nothing, so count {term:selection|selections}. Each group of 3 can be put in {m:3! =6} orders, so the 6840 arrangements count every group 6 times. The number of selections is {m:nCr(20, 3)=frac(6840, 6)=1140}. In general each group of {m:r} objects has {m:r!} orders, and dividing by {m:r!} counts it once. Backwards, {m:1140*6=6840}.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>asks whether swapping two chosen objects gives a different result <a class="explain-back" href="#s-4-choosing-without-order">Look again: Choosing without order</a></li>
+        <li>multiplies the choices place by place to count the arrangements <a class="explain-back" href="#s-1-arranging-objects-in-a-line">Look again: Arranging objects in a line</a></li>
+        <li>says that each group is counted {m:r!} times, so dividing by {m:r!} counts it once <a class="explain-back" href="#s-4-choosing-without-order">Look again: Choosing without order</a></li>
+        <li>goes backwards, from the number of selections to the number of arrangements <a class="explain-back" href="#s-4-choosing-without-order">Look again: Choosing without order</a></li>
+      </ul>
     </div>
   </div>
 </section>

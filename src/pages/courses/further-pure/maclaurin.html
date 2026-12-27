@@ -81,6 +81,7 @@
     <div class="key">
       <p><b>Key idea:</b> {m:f(x)=f(0)+f'(0)x+frac(f''(0), 2!)x^2+frac(f'''(0), 3!)x^3+"..."+frac(f^((r))(0), r!)x^r+"..."}. To build it, differentiate again and again, put {m:x=0} in each derivative, and divide the {m:r}th one by {m:r!}.</p>
     </div>
+    <figure class="figure-lg">{fig:maclaurin-sine}<figcaption>The sine curve and three polynomials that copy it near 0. The higher the degree, the further from 0 the copy stays close.</figcaption></figure>
     <p>The function and all the derivatives you use must exist at {m:x=0}. So {m:ln x} and {m:sqrt(x)} have no Maclaurin series: they are not defined, or not differentiable, at 0. Terms are written in order of rising power, and &ldquo;up to and including the term in {m:x^3}&rdquo; means stop after the {m:x^3} term.</p>
     <div class="worked">
       <h3>Worked example: the series for e to the x</h3>
@@ -423,6 +424,7 @@
     <div class="key">
       <p><b>Key idea:</b> {m:e^x}, {m:sin x} and {m:cos x}: every {m:x}. {m:ln(1+x)}: {m:-1<x<=1}. {m:(1+x)^n}: {m:abs(x)<1}. For a substitution, apply the condition to the whole expression that replaces {m:x}.</p>
     </div>
+    <figure class="figure-lg">{fig:maclaurin-log-range}<figcaption>The series of {m:ln(1+x)} cut off after degrees 2, 3 and 6. Near {m:x=0} they follow the curve; beyond {m:x=1} more terms take the polynomial further from it.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the range of a series</h3>
       <p>For which values of {m:x} is the series of {m:ln(1+3x)} true?</p>
@@ -441,6 +443,7 @@
       <ol class="steps"><li>The terms are {m:2}, {m:-frac(2^2, 2)=-2}, {m:frac(2^3, 3)=frac(8, 3)} and {m:-frac(2^4, 4)=-4}, then {m:frac(32, 5)=6.4}.</li><li>The running totals are {m:2}, {m:0}, {m:2.67}, {m:-1.33} and {m:5.07}.</li></ol>
       <p>The totals swing wider and wider, and never settle. {m:ln 3=1.0986"..."}, and {m:x=2} is outside {m:-1<x<=1}, so the series cannot be used.</p>
     </div>
+    <figure class="figure-lg">{fig:maclaurin-too-big}<figcaption>The running totals of the worked example above, against the number of terms {m:n}. They swing further from {m:ln 3} with each term.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Use the first three terms of the series of {m:e^x} to estimate {m:e^(0.1)}.</p>

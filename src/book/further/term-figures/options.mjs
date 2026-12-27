@@ -3,6 +3,7 @@
 // figure classes of public/css/book-alevel.css. The surfaces are wireframes in a simple oblique view: x runs down to the left,
 // y to the right and z up, and every point is worked out from the function named beside it. docs/glossary-structure.md, "Diagrams".
 import { frame, graph, equal, opts, text, seg, ring, dot, rect, poly, arrow, box, TINT, SOLID } from '../../alevel/term-figures/draw.mjs';
+import { unlabelledMinusOne } from './tick-labels.mjs';
 
 const TIMES = '\u00d7';
 const round = (n) => Math.round(n * 100) / 100;
@@ -58,7 +59,7 @@ function cayleyTable() {
   body += ring(x0 + (columnPicked + 1.5) * cell, y0 + (rowPicked + 1.5) * cell, 24, { cls: 'tangent' });
   body += text(x0 + (columnPicked + 1.5) * cell, y0 - 16, 'column 3', { cls: 'small' });
   body += text(x0 - 12, y0 + (rowPicked + 1.5) * cell + 8, 'row 2', { cls: 'small', anchor: 'end' });
-  body += text(260, 392, 'row 2, column 3: 2 + 3 = 1 (mod 4)', { cls: 'tangent-t' });
+  body += text(260, 392, 'row 2, column 3: 2 + 3 \u2261 1 (mod 4)', { cls: 'tangent-t' });
   return frame('cayley-table', 'A Cayley table', 'The Cayley table of addition modulo 4. The elements 0, 1, 2 and 3 head the rows and the columns, in the same order, with a plus sign in the corner. Row 2 and column 3 are outlined with dashes, and the entry where they cross is circled: it is 1, because 2 plus 3 is 5, which is 1 modulo 4. Every element appears once in each row and once in each column.', body, { height: 410 });
 }
 
@@ -72,7 +73,7 @@ function moduloClock() {
   });
   for (const k of [5, 6, 0, 1]) body += chordArrow(points[k], points[(k + 1) % 7], 16, { colour: 'strand', width: 4 });
   body += text(cx, cy - 6, 'start at 5,', { cls: 'small' }) + text(cx, cy + 22, 'count on 4', { cls: 'small' });
-  body += text(cx, 380, '5 + 4 = 2 (mod 7)', { cls: 'alt' });
+  body += text(cx, 380, '5 + 4 \u2261 2 (mod 7)', { cls: 'alt' });
   return frame('modulo', 'Arithmetic modulo 7 on a clock', 'A clock face with the seven numbers 0 to 6 round a circle, 0 at the top and going clockwise. Four arrows step on from 5 to 6, to 0, to 1 and to 2, which is circled. After 6 the count goes back to 0, so 5 plus 4 is 2 modulo 7.', body, { height: 400 });
 }
 
@@ -82,7 +83,7 @@ function orderOfAnElement() {
   for (const [value, [x, y]] of Object.entries(spots)) body += box(x, y, 76, 62, value, { fill: value === '1' ? TINT : '', cls: 'big' });
   body += arrow(300, 112, 368, 232, { colour: 'strand' }) + arrow(358, 270, 162, 270, { colour: 'strand' }) + arrow(152, 232, 220, 112, { colour: 'strand' });
   body += text(372, 160, `${TIMES} 2`, { cls: 'alt', anchor: 'start' }) + text(260, 302, `${TIMES} 2`, { cls: 'alt' }) + text(148, 160, `${TIMES} 2`, { cls: 'alt', anchor: 'end' });
-  body += text(260, 34, '2^1 = 2', { cls: 'small' }) + text(400, 330, '2^2 = 4', { cls: 'small' }) + text(120, 330, '2^3 = 1', { cls: 'small' });
+  body += text(260, 34, '2^1 = 2', { cls: 'small' }) + text(400, 330, '2^2 = 4', { cls: 'small' }) + text(120, 330, '2^3 \u2261 1', { cls: 'small' });
   body += text(260, 196, 'modulo 7', { cls: 'small' });
   body += text(260, 380, 'three steps back to 1: order 3', { cls: 'tangent-t' });
   return frame('order-of-an-element', 'The order of an element', 'The powers of 2 under multiplication modulo 7, drawn as a loop of three boxes. An arrow marked times 2 goes from 2 to 4, another from 4 to 1, and a third from 1 back to 2. The box for 1, the identity, is shaded. It takes three steps to reach the identity, so 2 has order 3.', body, { height: 400 });
@@ -113,8 +114,8 @@ function symmetryOfAShape() {
   });
   body += dot(cx, cy, 6, 'pt');
   body += arcArrow(cx, cy, 62, -Math.PI / 2 + 0.3, Math.PI / 6 + 0.1);
-  body += text(cx + 86, cy - 92, 'turn 120 degrees', { cls: 'small alt', anchor: 'start' });
-  body += text(cx + 12, 26, 'mirror line', { cls: 'small', anchor: 'start' });
+  body += text(505, cy - 92, 'turn 120 degrees', { cls: 'small alt', anchor: 'end' });
+  body += text(cx + 12, cy + r / 2 + 40, 'mirror line', { cls: 'small', anchor: 'start' });
   return frame('symmetry-of-a-shape', 'Symmetries of an equilateral triangle', 'An equilateral triangle with corners A at the top, B at the bottom right and C at the bottom left, shaded. A dotted mirror line runs down through corner A and the middle of the opposite side: reflecting in it leaves the triangle looking the same. A curved arrow round the centre shows a turn by 120 degrees, which also leaves it looking the same. These moves are symmetries.', body, { height: 380 });
 }
 
@@ -374,20 +375,20 @@ function sectionOfASurface() {
   }
   body += polyline(section, 'stroke:var(--strand,var(--navy));stroke-width:6');
   const label = P(-1.5, b, 3.6);
-  body += haloText(label[0] + 8, label[1] - 12, 'plane y = b', { cls: 'small', anchor: 'start' });
+  body += haloText(508, label[1] - 12, 'plane y = b', { cls: 'small', anchor: 'end' });
   const end = section[section.length - 1];
   body += haloText(end[0] - 14, end[1] + 40, 'section', { cls: 'alt', anchor: 'end' });
   return frame('section-of-a-surface', 'A section of a surface', 'A bowl-shaped surface drawn as a mesh above x, y and z axes, seen at a slant. A dashed upright rectangle is the plane y equals b, which cuts through the surface. The curve where the plane meets the surface is drawn thick: it is the section. Along it only x changes, so it is an ordinary curve.', body, { height: 390 });
 }
 
 function partialDerivative() {
-  const p = graph({ xmin: -3, xmax: 3.5, ymin: -1, ymax: 5, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'z', height: 370 });
+  const p = graph({ xmin: -3, xmax: 3.5, ymin: -1, ymax: 5, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'z', height: 370, xtickFormat: (x) => (Math.abs(x) === 3 ? '' : String(x)), ytickFormat: unlabelledMinusOne });
   const section = (x) => 3.5 - (x * x) / 2;
   p.curve(section, { from: -2.9, to: 3.1 });
   p.line(-0.6, 4.6, 3.2, 0.8, { cls: 'tangent' });
   p.point(1, 3, { label: '' });
   p.text(-2.9, 4.4, 'y held at 1', { anchor: 'start', cls: 'small' });
-  p.text(2.1, 2.6, 'gradient f_x', { anchor: 'start', cls: 'tangent-t' });
+  p.text(2.1, 2.6, 'gradient f_x', { anchor: 'start', cls: 'tangent-t', dx: -16 });
   return p.svg(opts('partial-derivative', 'A partial derivative as the gradient of a section', 'A graph of z against x for the surface z equals 4 minus half x squared minus half y squared, with y held at 1. The section is an upside-down U-shaped curve. A red tangent line touches it at the dot where x is 1, labelled gradient f x. The gradient of that tangent is the partial derivative with respect to x at that point.'));
 }
 
@@ -399,8 +400,8 @@ function contourLine() {
     // labels alternate above and below the x-axis, where each circle crosses it, so neighbours never touch
     p.text(r, 0, String(height), { cls: 'small', dx: 2, dy: k % 2 === 0 ? -12 : 30 });
   });
-  p.text(3.0, -2.6, 'closer together:', { cls: 'small alt', anchor: 'start', dx: -30 });
-  p.text(3.0, -3.1, 'steeper', { cls: 'small alt', anchor: 'start', dx: -30 });
+  p.note(508, p.Y(-2.9), 'closer together:', { cls: 'small alt', anchor: 'end' });
+  p.note(508, p.Y(-2.9) + 30, 'steeper', { cls: 'small alt', anchor: 'end' });
   return p.svg(opts('contour-line', 'Contour lines of a bowl', 'Four circles centred on the origin of the x y plane, labelled 2, 4, 6 and 8 from the inside out. They are the contour lines of z equals x squared plus y squared: each joins the points where z has that value. The circles get closer together going outwards, where the surface is steeper.'));
 }
 

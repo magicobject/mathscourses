@@ -673,6 +673,7 @@
   <div class="wrap narrow">
     <h2>4. Areas between two curves</h2>
     <p>To find a region between two curves, write {m:R} for the distance from the pole to the outer curve at angle {m:theta}, and {m:r} for the distance to the inner curve. Take the thin sector of the outer curve and cut off the thin sector of the inner curve. The area of what is left is {m:frac(1, 2)R^2 d theta} {m:-frac(1, 2)r^2 d theta}. Add these up over the angles where {m:R} is the outer curve. The limits come from the angles where the two curves meet.</p>
+    <figure class="figure-lg">{fig:polar-area-slice}<figcaption>One thin slice. The part out to {m:r} is cut off, and only the shaded part, from {m:r} out to {m:R}, is counted.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the area of the region between an outer curve, at distance {m:R}, and an inner curve, at distance {m:r}, is {m:A=frac(1, 2)int(alpha, beta)} {m:(R^2-r^2) d theta}. Square each curve first, then subtract. Find the meeting angles by setting the two values of {m:r} equal, and test an angle between them to see which curve is outer. The curves may also meet at the pole, which this equation misses: check separately. If the outer curve changes, split the integral at the meeting angle.</p>
     </div>
@@ -701,7 +702,7 @@
     <div class="worked">
       <h3>Worked example: inside both curves</h3>
       <p>Find the area of the region inside both the cardioid {m:r=1+cos(theta)} and the circle {m:r=3cos(theta)}.</p>
-      <figure class="figure-lg">{fig:polar-area-common}</figure>
+      <figure class="figure-lg">{fig:polar-area-common}<figcaption>The half-lines {m:theta=frac(pi, 3)} and {m:theta=-frac(pi, 3)} show where the curve that bounds the region changes.</figcaption></figure>
       <ol class="steps">
         <li>They meet where {m:1+cos(theta)=3cos(theta)}, so {m:cos(theta)=frac(1, 2)} and {m:theta=+-frac(pi, 3)}.</li>
         <li>A point is inside both curves only if it is nearer the pole than both. So at each angle the region stops at the inner curve, and nothing is subtracted.</li>
@@ -895,6 +896,7 @@
     <div class="worked">
       <h3>Worked example: take off a triangle</h3>
       <p>The points {m:P} and {m:Q} on the spiral {m:r=theta} have {m:theta=frac(pi, 3)} and {m:theta=frac(2pi, 3)}. Find the area between the chord {m:PQ} and the spiral.</p>
+      <figure class="figure-lg">{fig:polar-area-chord}<figcaption>The wanted region is shaded: what is left of the part between the pole and the spiral when the triangle {m:OPQ} is taken off.</figcaption></figure>
       <ol class="steps">
         <li>The area of the region between the pole and the spiral, from {m:P} to {m:Q}, is {m:frac(1, 2)int(pi/3, 2pi/3)} {m:theta^2 d theta} {m:=frac(1, 6)(frac(8pi^3, 27)-frac(pi^3, 27))} {m:=frac(7pi^3, 162)}.</li>
         <li>The triangle {m:OPQ} has sides {m:OP=frac(pi, 3)} and {m:OQ=frac(2pi, 3)} and the angle {m:frac(pi, 3)} between them, so its area is {m:frac(1, 2)*frac(pi, 3)frac(2pi, 3)sin(frac(pi, 3))} {m:=frac(sqrt(3)pi^2, 18)}.</li>

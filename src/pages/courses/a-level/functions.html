@@ -85,6 +85,7 @@
     <p>You write a function as {m:f(x)=x^2}, or as {m:f:~x~mapsto~x^2}, read &ldquo;f maps x to x squared&rdquo;. The input is x and the output is {m:f(x)}.</p>
     <figure class="figure-lg">{fig:functions-map-many-one}<figcaption>Look at the two arrows that arrive at 1, and the two that arrive at 4. Two inputs share each output. Every input still has exactly one arrow leaving it, so the rule {m:x~mapsto~x^2} is a function.</figcaption></figure>
     <p>The picture above is a {term:many-to-one} function: at least two inputs give the same output. A {term:one-to-one} function is the other kind. Each output comes from exactly one input. For example {m:f(x)=2x+1} is one-to-one.</p>
+    <figure class="figure-lg">{fig:functions-map-one-one}<figcaption>Look at the outputs. One arrow leaves each input, and only one arrow arrives at each output. So the rule {m:x~mapsto~2x+1} is one-to-one.</figcaption></figure>
     <figure class="figure-lg">{fig:functions-map-one-many}<figcaption>Look at the input 4. It has two arrows leaving it, one to 2 and one to {m:-2}. This mapping gives two outputs for one input, so it is not a function.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a function gives exactly one output for each input. Two inputs may share an output, but one input may not have two outputs.</p>
@@ -519,7 +520,7 @@
         <li>So {m:x=2+sqrt(y+4)}, and {m:f^(-1)(x)=2+sqrt(x+4)}.</li>
         <li>The lowest output of f is {m:f(2)=-4}, so the range of f is {m:f(x) >= -4}. The domain of {m:f^(-1)} is {m:x >= -4}.</li>
       </ol>
-      <!-- No figure: the graph of a function and its inverse is drawn in lesson 5, for x squared. -->
+      <figure class="figure-lg">{fig:functions-restrict-half}<figcaption>Look at the dashed line {m:y=5}. It meets the solid half once, at {m:(5, 5)}. The open point {m:(-1, 5)} is not part of f. On the solid half {m:x-2} is never negative, so the inverse takes the positive root.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: an exponential function</h3>
@@ -666,8 +667,8 @@
         <li>So f undoes itself, and {m:f^(-1)(x)=5-x}.</li>
         <li>The graph is a line with gradient {m:-1}. Reflecting it in {m:y=x} swaps its points in pairs, such as {m:(1, 4)} and {m:(4, 1)}, which are both on it. So it is its own mirror image.</li>
       </ol>
-      <!-- No figure: the graph is a straight line of gradient minus 1, and the reflection facts are in the Key idea box. -->
     </div>
+    <figure class="figure-lg">{fig:functions-self-inverse}<figcaption>Look at the right angle where the line {m:y=5-x} crosses {m:y=x}. Folding along {m:y=x} puts {m:(1, 4)} onto {m:(4, 1)}, and the whole line lands on itself.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>The point {m:(3, 7)} is on the graph of {m:y=f(x)}. Find the matching point on the graph of {m:y=f^(-1)(x)}.</p>
@@ -798,13 +799,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: functions in modelling</h2>
-    <div class="q" data-answers="13.8" data-mode="value">
+    <div class="q" data-answers="13.8" data-mode="value" data-context="money">
       <p class="qtext">The taxi fare in pounds is modelled by {m:F(d)=3+1.5d}, where d is the distance in km. Find the fare for 7.2 km. Type only the number.</p>
       <ol class="ladder"><li>Put {m:d=7.2} into the formula.</li><li>Do the multiplication first, then add the 3.</li></ol>
       <ul class="wrong"><li data-if="10.8">You left out the standing charge of 3 pounds. The formula is {m:3+1.5d}.</li></ul>
       <div class="solution"><p>{m:F(7.2)=3+1.5*7.2=3+10.8=13.8}. The fare is &pound;13.80.</p></div>
     </div>
-    <div class="q" data-answers="12" data-mode="value">
+    <div class="q" data-answers="12" data-mode="value" data-context="money">
       <p class="qtext">With the same model {m:F(d)=3+1.5d}, a fare is &pound;21. Find the distance in km.</p>
       <ol class="ladder"><li>Solve {m:F(d)=21}.</li><li>Take away the 3 first, then divide by 1.5.</li></ol>
       <ul class="wrong">
@@ -813,7 +814,7 @@
       </ul>
       <div class="solution"><p>{m:3+1.5d=21} gives {m:1.5d=18}, so {m:d=12}. The distance is 12 km.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="money">
       <p class="qtext">The value of a car in pounds is modelled by {m:V(t)=20000e^(-0.3t)} for {m:t >= 0}, where t is the time in years. What does the model give for the range of V?</p>
       <ul class="options">
         <li data-correct>V is greater than 0 and at most 20000</li>
@@ -823,7 +824,7 @@
       <ol class="ladder"><li>Work out V at {m:t=0}. Does V rise or fall as t grows?</li><li>Can {m:e^(-0.3t)} ever equal 0?</li></ol>
       <div class="solution"><p>{m:V(0)=20000}, and V falls as t grows. {m:e^(-0.3t)} is always positive and gets close to 0, so V gets close to 0 but never reaches it. The range is {m:0 < V <= 20000}.</p></div>
     </div>
-    <div class="q" data-answers="3000" data-mode="value">
+    <div class="q" data-answers="3000" data-mode="value" data-context="money">
       <p class="qtext">A refined model for the car is {m:V(t)=3000+17000e^(-0.3t)} for {m:t >= 0}. What value does V get close to for very large t?</p>
       <ol class="ladder"><li>What does {m:e^(-0.3t)} get close to when t is very large?</li><li>The 3000 does not change. Add the two parts.</li></ol>
       <ul class="wrong">

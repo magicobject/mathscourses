@@ -22,14 +22,14 @@ const BOTTOM = 52;
 const ROW = 56; // the height of one row of the key above the graph
 
 /** A plane with no grid and no scale numbers, and a key above it of `rows` lines. `equal` gives both axes the same scale. */
-function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = 'y', xlabel = 'x', equal = false }) {
+function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = 'y', xlabel = 'x', equal = false, axes = true }) {
   const top = 64 + ROW * (rows - 1) + 46;
   const h = equal ? Math.round(top + BOTTOM + ((W - LEFT - RIGHT) * (ymax - ymin)) / (xmax - xmin)) : height;
   GEOM[id] = { width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax };
   CURVES[id] = [];
   ITEMS[id] = [];
   PENDING[id] = { points: [], lines: [], taken: [] };
-  return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, top, xmin, xmax, ymin, ymax, xlabel, ylabel });
+  return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, top, xmin, xmax, ymin, ymax, xlabel, ylabel, axes });
 }
 
 /** What each picture still has to place: its marked points, its asymptote labels, and the boxes that are already taken. */
@@ -175,6 +175,7 @@ const finish = (p, meta) => {
 };
 
 // ---- the functions each picture is drawn from (the test holds its own copy of these) ----
+const closeRoots = (x) => x ** 2 - 4.3 * x + 4.62;
 const cubic = (x) => x ** 3 - x - 1;
 const pole = (x) => 1 / (x - 1);
 const jumpLeft = (x) => x - 3;
@@ -187,6 +188,40 @@ const sqF = (x) => x ** 2;
 const lineB = (x) => 6 - x;
 const qLeft = (x) => x / 2 - 2;
 const qRight = (x) => 1 + (x - 3) / 2;
+
+const halvingFunction = (x) => x * x * x - x - 1;
+
+/** Five number lines from 1 to 2, one under another: the interval that still holds the root, before and after each halving. */
+function halvingLines(id) {
+  const width = W;
+  const height = 560;
+  const X = (x) => LEFT + (x - 1) * (width - LEFT - RIGHT);
+  const intervals = [[1, 2]];
+  while (intervals.length < 5) {
+    const [low, high] = intervals[intervals.length - 1];
+    const middle = (low + high) / 2;
+    intervals.push(halvingFunction(middle) > 0 ? [low, middle] : [middle, high]);
+  }
+  let [below, above] = intervals[4];
+  for (let i = 0; i < 40; i += 1) {
+    const middle = (below + above) / 2;
+    if (halvingFunction(middle) > 0) above = middle; else below = middle;
+  }
+  const root = below;
+  const rowY = (row) => 110 + 96 * row;
+  let body = `<line class="guide" data-name="root" x1="${f2(X(root))}" y1="56" x2="${f2(X(root))}" y2="${rowY(4) + 24}"/><text class="svg-t alt" x="${f2(X(root))}" y="36" text-anchor="middle">root</text>`;
+  intervals.forEach(([low, high], row) => {
+    const y = rowY(row);
+    body += `<line class="axis" x1="${X(1)}" y1="${y}" x2="${X(2)}" y2="${y}"/>`;
+    body += `<line class="curve" data-row="${row}" x1="${f2(X(low))}" y1="${y}" x2="${f2(X(high))}" y2="${y}" style="stroke-width:12;stroke-linecap:butt"/>`;
+    for (const end of [low, high]) body += `<line class="tick" x1="${f2(X(end))}" y1="${y - 14}" x2="${f2(X(end))}" y2="${y + 14}"/>`;
+    body += `<text class="svg-t" x="${X(2)}" y="${y - 22}" text-anchor="end">${label(`${low} to ${high}`)}</text>`;
+  });
+  for (const end of [1, 2]) body += `<text class="svg-t alt" x="${X(end)}" y="${rowY(4) + 56}" text-anchor="middle">${end}</text>`;
+  const title = 'Five number lines from 1 to 2, showing the interval that holds the root after each halving';
+  const desc = 'Five number lines, one under another, each running from 1 to 2. The shaded stretch is the whole line at the start, then 1 to 1.5, then 1.25 to 1.5, then 1.25 to 1.375, then 1.3125 to 1.375. A dashed upright line marks the root, and it passes through the shaded stretch on every number line.';
+  return `<svg class="graph-svg" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><desc id="${id}-d">${desc}</desc>${body}</svg>`;
+}
 
 export const FIGURES = {
   // ---- 1. a continuous curve that goes from below the axis to above it ----
@@ -288,6 +323,41 @@ export const FIGURES = {
     });
   },
 
+  // ---- 6. a table that misses two roots: the curve dips below the axis between two table values ----
+  'roots-change-of-sign-table': () => {
+    const id = 'roots-change-of-sign-table';
+    const p = sketch(id, { xmin: -0.3, xmax: 4, ymin: -0.6, ymax: 3, rows: 1, height: 500 });
+    keyRow(p, id, 0, 'curve', 'y = f(x) = x^2 - 4.3x + 4.62');
+    draw(p, id, [{ name: 'f', fn: closeRoots, from: 0.5, to: 3.5 }]);
+    mark(p, id, { name: 'one', x: 1, y: 1.32, text: '(1, 1.32)' });
+    mark(p, id, { name: 'two', x: 2, y: 0.02, text: '(2, 0.02)' });
+    mark(p, id, { name: 'three', x: 3, y: 0.72, text: '(3, 0.72)' });
+    return finish(p, {
+      id,
+      title: 'The graph of y = x squared - 4.3x + 4.62 with three table values, all above the x-axis',
+      desc: 'A U-shaped curve from x = 0.5 to x = 3.5. It passes through the marked points (1, 1.32), (2, 0.02) and (3, 0.72). All three points are above the x-axis. Near x = 2 the curve is so close to the axis that this picture cannot show what happens there.',
+    });
+  },
+
+  // ---- 6. the same curve, much closer: it dips below the axis ----
+  'roots-change-of-sign-zoom': () => {
+    const id = 'roots-change-of-sign-zoom';
+    const p = sketch(id, { xmin: 1.9, xmax: 2.4, ymin: -0.015, ymax: 0.045, rows: 1, height: 520, axes: false });
+    keyRow(p, id, 0, 'curve', 'y = f(x), from 1.9 to 2.4');
+    p.line(1.9, 0, 2.4, 0, { cls: 'axis' });
+    p.note(p.X(2.4) + 16, p.Y(0) + 8, 'x', { cls: 'alt' });
+    PENDING[id].taken.push({ x0: p.X(1.9), x1: p.X(2.4) + 40, y0: p.Y(0) - 3, y1: p.Y(0) + 3 });
+    draw(p, id, [{ name: 'f', fn: closeRoots }]);
+    mark(p, id, { name: 'two', x: 2, y: 0.02, text: '(2, 0.02)' });
+    mark(p, id, { name: 'first', x: 2.1, y: 0, text: '(2.1, 0)' });
+    mark(p, id, { name: 'second', x: 2.2, y: 0, text: '(2.2, 0)' });
+    return finish(p, {
+      id,
+      title: 'A close view of the same curve from x = 1.9 to x = 2.4, dipping below the x-axis',
+      desc: 'The same curve seen much closer, from x = 1.9 to x = 2.4, with the height stretched. It passes through the marked point (2, 0.02), a tiny height above the x-axis. It crosses the axis at the marked point (2.1, 0), dips a little below it, and crosses back at the marked point (2.2, 0).',
+    });
+  },
+
   // ---- 6. a question figure: two graphs ----
   'roots-change-of-sign-q-cross': () => {
     const id = 'roots-change-of-sign-q-cross';
@@ -320,6 +390,9 @@ export const FIGURES = {
       desc: 'Two straight pieces that both slope upwards. The left piece starts at the marked point (0, -2) and ends at the marked point (3, -0.5), which is drawn as an open ring because it is not on the graph. The right piece starts at the filled dot at the marked point (3, 1) and ends at the marked point (5, 2).',
     });
   },
+
+  // ---- halving the interval four times on x^3 - x - 1 ----
+  'roots-change-of-sign-halving': () => halvingLines('roots-change-of-sign-halving'),
 
   // ---- 3. the numbers that prove a root is 1.32 to 2 decimal places ----
   'roots-change-of-sign-bounds': () => numberLine({

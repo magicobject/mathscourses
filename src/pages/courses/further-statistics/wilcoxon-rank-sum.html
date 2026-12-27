@@ -81,6 +81,7 @@
         <li>{m:m} is the size of the smaller sample and {m:n} the size of the other.</li>
       </ul>
     </div>
+        <figure class="figure-lg">{fig:wilcoxon-rank-sum-shift}<figcaption>What the test assumes. The two populations can be skewed, but they have the same shape and spread. The only difference allowed is a shift, and the medians differ by exactly that shift.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a revision app</h3>
       <p>A teacher thinks that pupils who use a revision app score higher in a test than pupils who do not. She takes the scores of 6 pupils who used the app and 8 different pupils who did not. Write the hypotheses, and find {m:m} and {m:n}.</p>
@@ -107,7 +108,7 @@
       <ol class="ladder"><li>In which set is no value linked to a value in the other sample?</li><li>Are the same people measured twice?</li></ol>
       <div class="solution"><p>The pupils of the two schools are different people, so no value in one sample is linked to a value in the other. The other two sets measure the same people twice, so they are paired.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="animals">
       <p class="qtext">A breeder thinks that rabbits fed hay P gain more mass than rabbits fed hay Q. Which hypotheses fit a rank-sum test?</p>
       <ul class="options">
         <li data-correct>{m:H_0}: the two population medians are equal; {m:H_1}: the population median gain with hay P is greater than with hay Q</li>
@@ -145,6 +146,7 @@
     <h2>2. Ranking the two samples together</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> A sample of 2 values and a sample of 3 values make 5 values in all. Ranked together, they get the ranks 1 to 5. If the first sample has ranks 1 and 2, its values are all below the other sample&rsquo;s; if it has ranks 4 and 5, they are all above. So the sum of one sample&rsquo;s ranks shows where its values sit among all of them.</p>
+        <figure class="figure-lg">{fig:wilcoxon-rank-sum-low-and-high}<figcaption>The first sample (dots) all below the second, then all above it. Its rank sum goes from the smallest it can be to the largest.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> rank all {m:m+n} values together, the smallest getting rank 1. {term:rank|Rank} them together, never each sample on its own.</p>
       <ul class="tick">
@@ -157,6 +159,7 @@
       <h3>Worked example: two varnishes</h3>
       <p>The drying times, in minutes, of 4 tins of varnish P are 41, 56, 38 and 47, and of 6 tins of varnish Q are 52, 63, 49, 58, 44 and 61. Find {m:R_m}.</p>
       <ol class="steps"><li>All ten times in order: 38 (P), 41 (P), 44 (Q), 47 (P), 49 (Q), 52 (Q), 56 (P), 58 (Q), 61 (Q), 63 (Q). They get ranks 1 to 10.</li><li>Varnish P is the smaller sample, so {m:m=4} and {m:n=6}. Its ranks are 1, 2, 4 and 7.</li><li>{m:R_m=1+2+4+7=14}.</li><li>Check: varnish Q has ranks 3, 5, 6, 8, 9 and 10, which add up to 41, and {m:14+41=55=frac(10*11, 2)}.</li></ol>
+          <figure class="figure-lg">{fig:wilcoxon-rank-sum-varnish}<figcaption>All ten drying times on one line, with their ranks. Varnish P has more of the low ranks.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -169,7 +172,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: ranking the two samples together</h2>
-    <div class="q" data-answers="12" data-mode="value">
+    <div class="q" data-answers="12" data-mode="value" data-context="animals">
       <p class="qtext">The shell widths, in centimetres, of 3 crabs from one beach are 6.4, 8.1 and 7.3, and of 5 crabs from another beach are 5.9, 8.8, 7.7, 6.9 and 9.2. Find {m:R_m}. Type the number only.</p>
       <ol class="ladder"><li>Put all eight widths in one list, in order, and rank them 1 to 8.</li><li>Add the ranks of the three crabs from the first beach.</li></ol>
       <ul class="wrong">
@@ -195,7 +198,7 @@
       <ol class="ladder"><li>What ranks does a sample of 4 get if it is ranked on its own?</li><li>Would those ranks change if the other sample&rsquo;s values changed?</li></ol>
       <div class="solution"><p>A sample ranked on its own gets the ranks 1 to its size whatever its values, so the sum cannot show whether its values are above or below the other sample&rsquo;s. Ranked together, the ranks show where each value sits among all of them.</p></div>
     </div>
-    <div class="q" data-answers="17" data-mode="value">
+    <div class="q" data-answers="17" data-mode="value" data-context="food">
       <p class="qtext">The masses, in grams, of 6 walnuts from shop P are 10.8, 13.5, 9.9, 12.9, 11.2 and 14.1, and of 4 walnuts from shop Q are 11.6, 9.4, 12.3 and 10.1. Find {m:R_m}. Type the number only.</p>
       <ol class="ladder"><li>Which shop gives the smaller sample?</li><li>Rank all ten masses together, then add the ranks of that shop&rsquo;s walnuts.</li></ol>
       <ul class="wrong">
@@ -406,7 +409,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: which test?</h2>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="athletics">
       <p class="qtext">Twelve runners each run 400 metres on grass and on a track. The differences between their two times look symmetric. Which test of whether the track is faster fits?</p>
       <ul class="options">
         <li data-correct>The Wilcoxon signed-rank test on the twelve differences</li>
@@ -416,7 +419,7 @@
       <ol class="ladder"><li>Does each runner give one time or two?</li><li>What test is used on paired data?</li></ol>
       <div class="solution"><p>Each runner gives both times, so the data are paired. Use the signed-rank test on the twelve differences, which look symmetric.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="animals">
       <p class="qtext">The lengths of 8 shrimps from one pool and 10 shrimps from another are compared. The lengths are skewed. Which test fits?</p>
       <ul class="options">
         <li data-correct>The Wilcoxon rank-sum test, with {m:m=8} and {m:n=10}</li>
@@ -599,7 +602,7 @@
       </ul>
       <div class="solution"><p>Mean {m:frac(11*26, 2)=143}, variance {m:frac(11*14*26, 12)=333.666667}. {m:z=frac(93.5-143, sqrt(333.666667))=-2.709872}, which is {m:-2.71}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="athletics">
       <p class="qtext">Nine people each throw a ball as far as they can, once with the left hand and once with the right. The differences look symmetric. Which test of whether the right hand throws further fits?</p>
       <ul class="options">
         <li data-correct>The Wilcoxon signed-rank test on the nine differences</li>
@@ -637,7 +640,7 @@
         <ul class="markscheme"><li><b>M1</b> for ranking all eleven distances together</li><li><b>A1</b> for {m:R_m=13}</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="3">
+    <div class="q" data-type="show" data-marks="3" data-context="animals">
       <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether snails from garden A crawl less far. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>State the hypotheses, about the two population medians.</li><li>Find {m:W}, then read the row {m:m=4}, {m:n=7} in the 5% one-tail column.</li></ol>
       <div class="solution">
@@ -658,7 +661,7 @@
         <ul class="markscheme"><li><b>M1</b> for ranking all fourteen lengths together</li><li><b>M1</b> for {m:R_m=50}, the sum for area P, the smaller sample</li><li><b>A1</b> for {m:W=40}</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="3">
+    <div class="q" data-type="show" data-marks="3" data-context="animals">
       <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the median lengths of grass snakes in the two areas are different. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Does the question give a direction?</li><li>Which one-tail column goes with 5% two tails?</li></ol>
       <div class="solution">
@@ -787,6 +790,28 @@
         <p>So that number is {m:38-15=23}, and the other sample is higher in the remaining {m:35-23=12} pairs.</p>
         <p>In general it is {m:R_m-frac(m(m+1), 2)}. The rank sum is really a way of counting wins, pair by pair. If the two populations are the same, you expect about half of the pairs, 17.5 here.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="wilcoxon-rank-sum">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why the two samples are ranked together in a Wilcoxon rank-sum test, and why a very small rank sum is evidence against {m:H_0}. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Independent random samples A (46, 59, 64) and B (48, 67, 71, 74, 81, 88) come from populations of the same shape and spread. {m:H_0}: the population medians are equal. {m:H_1}: A&rsquo;s is lower. Ranked together, A has ranks 1, 3, 4, so {m:R_m=8}, below {m:3*10-8=22}, and {m:W=8}. Ranked alone, A always gets 1, 2, 3.</p>
+      <p>If {m:H_0} is true, the populations are the same, so all {m:nCr(9, 3)=84} choices of A&rsquo;s ranks are equally likely. Only 4 sum to at most 8, and {m:frac(4, 84)=0.0476}. So there is evidence at the 5% level to suggest that A&rsquo;s population median is lower.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that ranking the samples together shows where one sample sits among all the values <a class="explain-back" href="#s-2-ranking-the-two-samples-together">Look again: Ranking the two samples together</a></li>
+        <li>says that if {m:H_0} is true, every choice of ranks is equally likely, so a very small sum is unlikely <a class="explain-back" href="#s-3-the-test-statistic-and-its-table">Look again: The test statistic and its table</a></li>
+        <li>says that the samples are independent, from populations of the same shape and spread, not necessarily normal <a class="explain-back" href="#s-1-two-independent-samples-no-normal-assu">Look again: Two independent samples, no normal assumption</a></li>
+        <li>says that a sample ranked on its own always gets the ranks 1, 2, 3 and so on, so its sum shows nothing about the other sample <a class="explain-back" href="#s-2-ranking-the-two-samples-together">Look again: Ranking the two samples together</a></li>
+      </ul>
     </div>
   </div>
 </section>

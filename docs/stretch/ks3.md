@@ -1,6 +1,6 @@
 # KS3: pushing the maths further
 
-Format, tags and rules: [README.md](README.md). Nothing here is built.
+Format, tags and rules: [README.md](README.md).
 
 Status (23 Dec 2026): built as the "Push it!" sections in the units (all but the scatter graphs idea, which needs an optional section). Where a page and this list differ, the page is right.
 

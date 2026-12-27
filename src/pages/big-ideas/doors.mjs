@@ -13,10 +13,11 @@
  * @property {string} [story]   A lesson starter's slug.
  */
 
-/** @type {readonly { id: string, interest: string, hooks: readonly Hook[] }[]} */
+/** @type {readonly { id: string, context: string, interest: string, hooks: readonly Hook[] }[]} */
 export const DOORS = [
   {
     id: 'video-games',
+    context: 'gaming',
     interest: 'Video games',
     hooks: [
       {
@@ -42,6 +43,7 @@ export const DOORS = [
   },
   {
     id: 'sport',
+    context: 'sport',
     interest: 'Sport',
     hooks: [
       {
@@ -67,6 +69,7 @@ export const DOORS = [
   },
   {
     id: 'music',
+    context: 'music',
     interest: 'Music',
     hooks: [
       {
@@ -93,6 +96,7 @@ export const DOORS = [
   },
   {
     id: 'animals',
+    context: 'animals',
     interest: 'Animals and nature',
     hooks: [
       {
@@ -120,6 +124,7 @@ export const DOORS = [
   },
   {
     id: 'space',
+    context: 'space',
     interest: 'Space',
     hooks: [
       {
@@ -146,6 +151,7 @@ export const DOORS = [
   },
   {
     id: 'money',
+    context: 'money',
     interest: 'Money and shopping',
     hooks: [
       {
@@ -171,6 +177,7 @@ export const DOORS = [
   },
   {
     id: 'codes',
+    context: 'codes',
     interest: 'Secret codes',
     hooks: [
       {
@@ -198,6 +205,7 @@ export const DOORS = [
   },
   {
     id: 'building',
+    context: 'building',
     interest: 'Building and inventing',
     hooks: [
       {

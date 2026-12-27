@@ -6,7 +6,7 @@
 import { motionGraph, forceDiagram, inclinedPlane } from '../figure-lib.mjs';
 
 /** A velocity-time graph through `points` (time in seconds, velocity in metres per second), with the given axes. */
-const velocityGraph = ({ id, title, desc, points, x, y, shade = null, marks = [] }) => motionGraph({ kind: 'velocity-time', points, x, y, shade, marks, tickHalo: true, id, title, desc });
+const velocityGraph = ({ id, title, desc, points, x, y, shade = null, marks = [], rightMargin = undefined }) => motionGraph({ kind: 'velocity-time', points, x, y, shade, marks, tickHalo: true, rightMargin, id, title, desc });
 
 /** A body moving in the positive direction while slowing: a dashed velocity arrow forwards, a dashed acceleration arrow back. */
 const slowingSketch = ({ id, title, desc, bodyLabel, velocity, acceleration }) => forceDiagram({
@@ -111,6 +111,13 @@ export const FIGURES = {
     id: 'suvat-slope-ball', title: 'A ball rolled up a slope',
     desc: 'A block on a slope that rises to the right. A dashed arrow points up the slope for the velocity, u = 8 metres per second, and a dotted double-headed arrow points down the slope for the acceleration, a = minus 2 metres per second squared. Up the slope is positive. Forces are not drawn.',
   }),
+  'suvat-slope-ball-graph': () => motionGraph({
+    kind: 'displacement-time', curve: (t) => 8 * t - t * t, domain: [0, 8], x: [0, 10, 2], y: [0, 20, 4], tickHalo: true,
+    lineLabel: 'ball', labelAt: { dx: -20, dy: -110, anchor: 'start' }, second: { points: [[0, 12], [8.6, 12]], label: '12 m', labelAt: { dx: 8, dy: -24, anchor: 'start' } },
+    marks: [{ t: 2, y: 12, label: 't = 2, going up', dx: 14, dy: 30 }, { t: 6, y: 12, label: 't = 6, coming back', dx: 16, dy: 34 }],
+    id: 'suvat-slope-ball-graph', title: 'A displacement-time graph of the ball on the slope, with the 12 metre mark',
+    desc: 'A curve that starts at the origin, rises to a peak of 16 metres at 4 seconds and falls back to the time axis at 8 seconds. A dashed level line is drawn at 12 metres. The curve crosses it twice: at 2 seconds, marked going up, and at 6 seconds, marked coming back.',
+  }),
   'suvat-quadratic-car': () => velocityGraph({
     id: 'suvat-quadratic-car', points: [[0, 5], [4.3426, 18.0278]], x: [0, 5, 1], y: [0, 20, 4],
     marks: [{ t: 0, y: 5, label: 'u = 5', ...START_BELOW }, { t: 4.3426, y: 18.0278, label: 'v', ...END }],
@@ -119,6 +126,7 @@ export const FIGURES = {
   }),
   // ---- lesson 7 ----
   'suvat-train-journey': () => velocityGraph({
+    rightMargin: 130,
     id: 'suvat-train-journey', points: [[0, 0], [30, 15], [90, 15], [115, 0]], x: [0, 120, 20], y: [0, 20, 5], shade: { from: 0, to: 115 },
     marks: [{ t: 30, y: 15, label: '15', dx: -10, dy: -14, anchor: 'end' }],
     title: 'A velocity-time graph for a train journey in three stages',
@@ -126,10 +134,17 @@ export const FIGURES = {
   }),
   'suvat-catch-up': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 0.75 * t * t, domain: [0, 18], x: [0, 20, 4], y: [0, 250, 50], tickHalo: true,
-    lineLabel: 'motorbike', second: { points: [[0, 0], [18, 216]], label: 'car' },
+    lineLabel: 'motorbike', labelAt: { dx: -14, dy: -12, anchor: 'end' }, second: { points: [[0, 0], [18, 216]], label: 'car' },
     marks: [{ t: 16, y: 192, label: 'caught up', dx: -14, dy: -14, anchor: 'end' }],
     id: 'suvat-catch-up', title: 'A displacement-time graph for a motorbike starting from rest',
     desc: 'A curve that starts at the origin and bends upwards, the displacement of a motorbike that starts from rest with constant acceleration. A point on the curve at 16 seconds is marked as the place where the motorbike catches the car. The car, moving at constant velocity, is a dashed straight line from the origin that meets the curve at that point.',
+  }),
+  'suvat-head-start': () => motionGraph({
+    kind: 'displacement-time', curve: (t) => t * t, domain: [0, 13.5], x: [0, 16, 4], y: [0, 200, 40], tickHalo: true,
+    lineLabel: 'car', labelAt: { dx: -14, dy: 0, anchor: 'end' }, second: { points: [[0, 36], [14.5, 166.5]], label: 'van', labelAt: { dx: 8, dy: 22, anchor: 'start' } },
+    marks: [{ t: 0, y: 36, label: '36 m', dx: 14, dy: 26 }, { t: 12, y: 144, label: 'caught up', dx: -16, dy: -14, anchor: 'end' }],
+    id: 'suvat-head-start', title: 'A displacement-time graph for a car that sets off after a van',
+    desc: 'The time is measured from when the car leaves O. The van is a dashed straight line that starts at 36 metres, marked 36 m, the head start, and rises steadily. The car is a curve that starts at the origin and gets steeper. The curve meets the line at 12 seconds, 144 metres from O, marked caught up.',
   }),
   // ---- flip it ----
   'suvat-flip-curve': () => motionGraph({
@@ -160,5 +175,12 @@ export const FIGURES = {
     forces: [{ label: 'u = 9', angle: 0, frame: 'slope', kind: 'velocity' }, { label: '2 m s^-2', angle: 180, frame: 'slope', kind: 'acceleration' }],
     id: 'suvat-q-toy-car', title: 'A toy car pushed up a slope',
     desc: 'A block on a slope that rises to the right. A dashed arrow points up the slope for the velocity, u = 9 metres per second, and a dotted double-headed arrow points down the slope for the acceleration, 2 metres per second squared. Up the slope is positive. The angle of the slope is not needed. Forces are not drawn.',
+  }),
+  'suvat-take-away': () => motionGraph({
+    kind: 'velocity-time', points: [[0, 3], [4, 11]], x: [0, 5, 1], y: [0, 14, 2], shade: { from: 0, to: 4 }, tickHalo: true,
+    lineLabel: 'velocity', labelAt: { dx: 6, dy: 44 }, second: { points: [[0, 11], [4, 11]], label: 'v' },
+    marks: [{ t: 0, y: 3, label: 'u', ...START_BELOW }, { t: 1.25, y: 8.9, label: 'triangle', dx: 0, dy: 4, anchor: 'middle', style: 'cross' }, { t: 2.6, y: 3, label: 's', dx: 0, dy: 4, anchor: 'middle', style: 'cross' }],
+    id: 'suvat-take-away', title: 'The area under the graph is a large rectangle with a triangle taken away',
+    desc: 'The straight line from u, 3 metres per second at time 0, to v, 11 metres per second at 4 seconds, with the region under it hatched and labelled s. A dashed horizontal line at the final velocity v is the top of a large rectangle of area vt. The part of that rectangle above the sloping line is not hatched, and is labelled triangle: it is the part to take away.',
   }),
 };

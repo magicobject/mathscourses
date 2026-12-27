@@ -175,6 +175,7 @@
     <h2>2. Constant acceleration in a plane</h2>
     <p><b>An example first.</b> A particle starts at {m:O} with velocity <b>u</b> = 3<b>i</b> + 2<b>j</b> metres per second and has a constant acceleration <b>a</b> = <b>i</b> &minus; 2<b>j</b> metres per second squared. Find its velocity and displacement after 4 seconds. Treat each direction as its own straight-line motion. In the <b>i</b> direction the initial velocity is 3 and the acceleration is 1, so the velocity is {m:3+1*4=7} and the displacement is {m:3*4+frac(1, 2)*1*4^2=12+8=20}. In the <b>j</b> direction the initial velocity is 2 and the acceleration is {m:-2}, so the velocity is {m:2+(-2)*4=-6} and the displacement is {m:2*4+frac(1, 2)*(-2)*4^2=8-16=-8}. Together, the velocity is 7<b>i</b> &minus; 6<b>j</b> and the displacement is 20<b>i</b> &minus; 8<b>j</b>.</p>
     <figure class="figure-lg">{fig:vectors-kinematics-intro-accelerating}<figcaption>The particle at {m:O}, with its initial velocity (dashed) and its acceleration (dotted, with a double head).</figcaption></figure>
+    <figure class="figure-lg">{fig:vectors-kinematics-accelerating-path}<figcaption>The path for the first 4 seconds, with a dot each second. The velocity (dashed) turns from <b>u</b> towards the direction of the acceleration, and the displacement <b>s</b> is the straight line from {m:O} to the last dot.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the constant-acceleration formulae work for vectors, in exactly the same form.</p>
       <ul class="tick">
@@ -197,7 +198,7 @@
     <div class="worked">
       <h3>Worked example: finding the acceleration</h3>
       <p>A particle&rsquo;s velocity changes from 2<b>i</b> &minus; 7<b>j</b> to 14<b>i</b> + 2<b>j</b> metres per second in 3 seconds. The acceleration is constant. Find the acceleration and its magnitude.</p>
-      <figure class="figure-lg">{fig:vectors-kinematics-worked-change}<figcaption>The velocity at the start and the velocity 3 seconds later, both drawn from the origin.</figcaption></figure>
+      <figure class="figure-lg">{fig:vectors-kinematics-worked-change}<figcaption>The velocity at the start and the velocity 3 seconds later, both drawn from the origin. The arrow from the tip of <b>u</b> to the tip of <b>v</b> is the change in velocity, <b>v</b> &minus; <b>u</b>.</figcaption></figure>
       <ol class="steps"><li>Rearrange <b>v</b> = <b>u</b> + <b>a</b>{m:t} to <b>a</b> = (<b>v</b> &minus; <b>u</b>) &divide; {m:t}.</li><li>The change in velocity is {m:col(14, 2)-col(2, -7)=col(12, 9)}.</li><li>Divide by the time: {m:frac(1, 3)*col(12, 9)=col(4, 3)}.</li><li>The magnitude is {m:sqrt(4^2+3^2)=sqrt(25)=5}.</li></ol>
       <p>The acceleration is 4<b>i</b> + 3<b>j</b> metres per second squared, and its magnitude is 5 metres per second squared.</p>
     </div>
@@ -892,7 +893,7 @@
       </ul>
       <div class="solution"><p>At time {m:t}, A is at 5{m:t}<b>i</b> + 3{m:t}<b>j</b> and B is at ({m:20+2t})<b>i</b> + 7{m:t}<b>j</b>. The displacement from A to B is ({m:20-3t})<b>i</b> + 4{m:t}<b>j</b>.</p><p>The square of the distance is {m:(20-3t)^2+(4t)^2}, which is {m:25t^2-120t+400}. Completing the square gives {m:25(t-2.4)^2+256}.</p><p>This is least when {m:t=2.4}, and the distance is then {m:sqrt(256)=16} metres. Seen from A, boat A is still and B moves in a straight line, so two moving boats become one boat and a fixed point.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
+    <div class="q" data-answers="3" data-mode="value" data-context="engineering">
       <p class="qtext">A swimming robot starts at {m:O} and can move at 13 metres per second. A float starts at the point with position vector 36<b>j</b> metres and drifts with a constant velocity of 5<b>i</b> metres per second. The robot sets off at the same moment, in a straight line at its full speed, and meets the float. Find the time this takes, in seconds. Give it exactly. Type the number only.</p>
       <ol class="ladder"><li>Aiming at where the float is now will miss it. What must be true of the <b>i</b> parts of the two positions all the way?</li><li>The robot must match the float in the <b>i</b> direction. How much of its speed is left for the <b>j</b> direction?</li></ol>
       <ul class="wrong">
@@ -900,6 +901,28 @@
         <li data-if="4.5">You took 5 away from 13. The two parts of the velocity are at right angles, so use Pythagoras&rsquo; theorem.</li>
       </ul>
       <div class="solution"><p>They start with the same <b>i</b> part, 0, and they must have the same <b>i</b> part when they meet. So the <b>i</b> part of the robot&rsquo;s velocity is 5, the same as the float.</p><p>The speed is 13, so the <b>j</b> part is {m:sqrt(13^2-5^2)=12}. The robot sets off with velocity 5<b>i</b> + 12<b>j</b> metres per second. The gap in the <b>j</b> direction is 36 metres, so the time is {m:frac(36, 12)=3} seconds. They meet at 15<b>i</b> + 36<b>j</b> metres.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="vectors-kinematics">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why you can work out the <b>i</b> part and the <b>j</b> part of a particle&rsquo;s motion separately, and how that gives its velocity, speed and position at a time. Then say how you would run it backwards, from a known velocity to the time. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>The vector <b>i</b> only moves a particle across and <b>j</b> only moves it up, so each part is a straight-line motion. A particle starts at {m:O} with velocity &minus;5<b>i</b> + 6<b>j</b> metres per second and constant acceleration 6<b>i</b> &minus; <b>j</b> metres per second squared. After 3 seconds the <b>i</b> part of the velocity is {m:-5+6*3=13} and the <b>j</b> part is {m:6-1*3=3}, so the velocity is 13<b>i</b> + 3<b>j</b> metres per second.</p>
+      <p>Its speed is the size of that vector: {m:sqrt(13^2+3^2)=13.3} metres per second. The <b>i</b> displacement is {m:-5*3+frac(1, 2)*6*3^2=12} and the <b>j</b> displacement is {m:6*3-frac(1, 2)*1*3^2=13.5}, so the position is 12<b>i</b> + 13.5<b>j</b> metres.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says the <b>i</b> part changes only the x coordinate and the <b>j</b> part only the y coordinate, so each is its own straight-line motion <a class="explain-back" href="#s-1-position-velocity-and-speed">Look again: 1. Position, velocity and speed</a></li>
+        <li>uses the constant-acceleration formulae on the <b>i</b> parts and on the <b>j</b> parts separately, then puts the two parts back together as a vector <a class="explain-back" href="#s-2-constant-acceleration-in-a-plane">Look again: 2. Constant acceleration in a plane</a></li>
+        <li>finds the speed as the size of the velocity vector, using Pythagoras, and does not add the parts <a class="explain-back" href="#s-1-position-velocity-and-speed">Look again: 1. Position, velocity and speed</a></li>
+        <li>runs it backwards: a known position or velocity gives an equation for one part, which you solve for the time or the acceleration <a class="explain-back" href="#s-2-constant-acceleration-in-a-plane">Look again: 2. Constant acceleration in a plane</a></li>
+      </ul>
     </div>
   </div>
 </section>

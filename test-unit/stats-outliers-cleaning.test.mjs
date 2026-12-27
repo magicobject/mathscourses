@@ -545,3 +545,36 @@ test('the page has the structure the A-level books ask for', () => {
   assert.ok(!/\b(just|simply|obviously|clearly|easy)\b/i.test(SOURCE.replace(/<[^>]+>/g, ' ')), 'no banned words');
   assert.ok(!/[^\x00-\x7f]/.test(SOURCE), 'the source is plain ASCII');
 });
+
+test('the fences picture has the twelve cycling times, the quartiles and the fences worked out again here', () => {
+  const svg = FIGURES['outliers-cleaning-fences']();
+  const times = [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 28, 47];
+  const q1 = (times[2] + times[3]) / 2;
+  const q3 = (times[8] + times[9]) / 2;
+  const fences = [q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)];
+  const dots = [...svg.matchAll(/data-value="([\d.]+)" data-outlier="(true|false)" cx="([\d.]+)"/g)].map((m) => [Number(m[1]), m[2] === 'true', Number(m[3])]);
+  assert.deepEqual(dots.map(([value]) => value), times);
+  assert.deepEqual(dots.filter(([, outlier]) => outlier).map(([value]) => value), [47]);
+  assert.match(svg, new RegExp(`data-q1="${q1}" data-q3="${q3}"`));
+  const drawn = [...svg.matchAll(/data-fence="([\d.]+)"><line [^>]*x1="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.deepEqual(drawn.map(([at]) => at), fences);
+  // The fences stand on the dots' own scale.
+  const perMinute = (dots[11][2] - dots[0][2]) / (47 - 17);
+  for (const [at, x] of drawn) assert.ok(Math.abs(x - (dots[0][2] + (at - 17) * perMinute)) < 0.05, `${at}`);
+});
+
+test('the two-rules picture has the cut-offs the worked example gives', () => {
+  const svg = FIGURES['outliers-cleaning-two-rules']();
+  assert.deepEqual([...svg.matchAll(/data-rule-from="([\d.]+)" data-rule-to="([\d.]+)"/g)].map((m) => [m[1], m[2]]), [['10.50', '34.50'], ['9.00', '39.33']]);
+  assert.match(svg, /data-mean="24.17"/);
+});
+
+test('the two box plots are the twelve times and the eleven without 47, on one scale', () => {
+  const svg = FIGURES['outliers-cleaning-without-47']();
+  const plots = [...svg.matchAll(/data-min="([\d.]+)" data-q1="([\d.]+)" data-median="([\d.]+)" data-q3="([\d.]+)" data-max="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.deepEqual(plots, [[17, 19.5, 22.5, 25.5, 28], [17, 19, 22, 25, 28]]);
+  assert.deepEqual([...svg.matchAll(/data-value="(\d+)"/g)].map((m) => Number(m[1])), [47]);
+  const boxes = [...svg.matchAll(/<rect class="box" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  const perMinute = boxes[0][1] / 6;
+  assert.ok(Math.abs(boxes[1][1] - boxes[0][1]) < 0.05 && Math.abs(boxes[0][0] - boxes[1][0] - perMinute / 2) < 0.05, 'the lower box is as long, half a minute to the left');
+});

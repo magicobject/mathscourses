@@ -162,9 +162,9 @@ for (const year of YEARS) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex, nofollow/);
     await expect(page.locator('[data-key-unit]')).toHaveCount(yearUnits.length);
-    await expect(page.locator('tbody tr')).toHaveCount(expected);
+    await expect(page.locator('.key-table > tbody > tr')).toHaveCount(expected);
     expect(expected).toBeGreaterThan(yearUnits.length * 10);
-    for (const row of await page.locator('tbody tr').all()) expect((await row.locator('td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
+    for (const row of await page.locator('.key-table > tbody > tr').all()) expect((await row.locator(':scope > td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
     // the first unit's first question: answer and working are in the page, and the button shows the working
     const first = page.locator(`#${yearUnits[0]}-q1`);
     await expect(first.locator('.key-working')).toBeHidden();
@@ -1030,4 +1030,20 @@ test('the KS3 talk-it-through clue is "Explain it to someone": no duck picture, 
   await expect(clue.locator('.duck-prompt')).toHaveText(['What is the question asking?', 'What do I know?', 'What could I try first?']);
   await clue.getByText('Write it down (optional)').click();
   await expect(clue.getByLabel('What you know so far')).toBeVisible();
+});
+
+// A drawn formula (MathML) has no words of its own: its text content runs "2 to the power of 5" together as "25".
+test('Listen reads a drawn formula by its spoken version, never its symbols run together', async ({ page }) => {
+  await page.goto('/courses/ks3/');
+  const said = await page.evaluate(async () => {
+    const { unitText } = await import('/js/book-audio.mjs');
+    const p = document.createElement('p');
+    p.className = 'qtext';
+    p.innerHTML = 'Work out <math alttext="2 to the power of 5"><msup><mn>2</mn><mn>5</mn></msup></math>, then <math alttext="3 over 4"><mfrac><mn>3</mn><mn>4</mn></mfrac></math>.';
+    return unitText(p) as string;
+  });
+  expect(said).toContain('two to the power of five');
+  expect(said).toContain('three over four');
+  expect(said).not.toContain('twenty-five');
+  expect(said).not.toContain('thirty-four');
 });

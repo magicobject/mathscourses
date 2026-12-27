@@ -5,9 +5,11 @@
 //   barsWithMean({ ...distributionBars, mark })     distribution bars plus a dashed vertical line at mark.at, labelled
 //   trialStrip({ outcomes, labels })                a row of boxes, one per trial (F, S or ?)
 //   densityCurve({ fn, domain, shade, marks, second, third, legend })  a curve from its function, hatched areas,
-//                                                   marked values; a second curve dashed and a third dotted
+//                                                   marked values; a second curve dashed and a third dotted. Optional:
+//                                                   yticks, readings (a point read across and down), points, callouts,
+//                                                   axisBands (a thick stretch of an axis) and spans (labelled distances)
 //   twoNormalCurves({ nullCurve, alternativeCurve, critical, tail })  two normal curves, the Type I area hatched one way
-//                                                   and the Type II area the other
+//                                                   and the Type II area the other; spans adds labelled distances
 //   comparisonBars({ categories, observed, expected })  observed bars solid beside expected bars hatched
 //   horizontalBars({ categories, values })          one solid horizontal bar per named category (long names fit)
 //   intervalStack({ mu, intervals })                repeated confidence intervals against the true mean; a miss is dashed
@@ -59,16 +61,29 @@ export function eventLine({ length, events, unitLabel, tickEvery = 1, id, title,
 const attributeOf = (tag, name) => Number(new RegExp(`${name}="([-\\d.]+)"`).exec(tag)[1]);
 
 /** distributionBars with a dashed vertical line at `mark.at` (for example the mean) and its label above the picture's
- * top edge of the bars. The line's position is read back from the bars' own positions, so it always agrees with them. */
-export function barsWithMean({ mark, ...barOptions }) {
+ * top edge of the bars. The line's position is read back from the bars' own positions, so it always agrees with them.
+ * `marks` takes several in place of one: [{ at, label, row }], each name centred over its own line, row 1 the highest. Give two
+ * marks that are close different rows, and a yStep that leaves room above the bars. */
+export function barsWithMean({ mark, marks, ...barOptions }) {
   const svg = distributionBars(barOptions);
-  if (!mark || !Number.isFinite(mark.at) || !mark.label) throw new Error('barsWithMean: give mark: { at, label }');
+  if (mark && marks) throw new Error('barsWithMean: give mark or marks, not both');
+  const allMarks = marks ?? [mark];
+  if (!Array.isArray(allMarks) || allMarks.length < 1 || !allMarks.every((each) => each && Number.isFinite(each.at) && each.label)) throw new Error('barsWithMean: give mark: { at, label }, or marks: a list of them');
   const bars = [...svg.matchAll(/<rect [^>]*data-x="[^"]*"[^>]*>/g)].map(([tag]) => ({ x: attributeOf(tag, 'data-x'), centre: attributeOf(tag, ' x') + attributeOf(tag, 'width') / 2, bottom: attributeOf(tag, ' y') + attributeOf(tag, 'height') }));
   if (bars.length < 2) throw new Error('barsWithMean: needs at least two bars to place the line');
   const [first, last] = [bars[0], bars[bars.length - 1]];
-  if (mark.at < first.x || mark.at > last.x) throw new Error(`barsWithMean: the mark at ${mark.at} is outside the bars`);
-  const at = first.centre + ((mark.at - first.x) / (last.x - first.x)) * (last.centre - first.centre);
+  for (const { at: value } of allMarks) if (value < first.x || value > last.x) throw new Error(`barsWithMean: the mark at ${value} is outside the bars`);
+  const placeOf = (value) => first.centre + ((value - first.x) / (last.x - first.x)) * (last.centre - first.centre);
   const top = attributeOf(/<line class="axis" x1="([\d.]+)" y1="[\d.]+" x2="\1"[^>]*>/.exec(svg)[0], 'y2'); // the vertical axis's upper end
+  if (marks) {
+    const named = marks.map(({ at: value, label: name, row = 1 }) => {
+      const baseline = top + 14 + (row - 1) * 28;
+      return `<line class="guide mean-mark" data-mark="${num(value)}" x1="${fmt(placeOf(value))}" y1="${fmt(bars[0].bottom)}" x2="${fmt(placeOf(value))}" y2="${fmt(baseline + 7)}"/>`
+        + `<text class="svg-t small mean-label" x="${fmt(placeOf(value))}" y="${fmt(baseline)}" text-anchor="middle">${label(name)}</text>`;
+    });
+    return svg.replace('</svg>', `${named.join('')}</svg>`);
+  }
+  const at = placeOf(mark.at);
   const anchor = at > 520 ? 'end' : 'start';
   const textX = anchor === 'end' ? at - 8 : at + 8;
   const extra = `<line class="guide mean-mark" data-mark="${num(mark.at)}" x1="${fmt(at)}" y1="${fmt(bars[0].bottom)}" x2="${fmt(at)}" y2="${fmt(top)}"/>`
@@ -116,11 +131,65 @@ const anchoredAt = (at) => (at > 540 ? ['end', at - 8] : at < 180 ? ['start', at
 // solid, dashed, dotted (book-alevel.css): the curves differ by line style, never colour alone
 const CURVE_LOOKS = ['curve', 'curve-b', 'curve-c'];
 
+/** A tick given as a number is labelled with it; { at, text } is labelled with its text (such as 1/3, or a letter). */
+const tickOf = (tick) => (typeof tick === 'number' ? { at: tick, text: num(tick) } : { at: tick?.at, text: tick?.text });
+
+/** What densityCurve can add to its curves. Every position is in graph coordinates, so each addition agrees with the
+ * curve it is about:
+ *   readings   [{ x, curve }]                a dot on the curve (1, 2 or 3) at x, with dashed lines to both axes
+ *   points     [x, ...]                      a dot on the first curve at each x, with no dashed lines
+ *   callouts   [{ x, y, text, to: [x, y] }]  text beside the curves, with a thin line to the place it names
+ *   axisBands  [{ axis, from, to, label }]   a thick stretch of the x-axis or y-axis, to show a set of values
+ *   spans      [{ from, to, y, label }]      a two-headed arrow at height y, labelled with the distance it shows, and
+ *                                            a dashed line from each end down to the x-axis */
+function drawAdditions(p, { curves, readings, points, callouts, axisBands, spans, top }) {
+  const isInside = (x, y) => Number.isFinite(x) && Number.isFinite(y) && x >= p.xmin && x <= p.xmax && y >= 0 && y <= top;
+  for (const { x, curve = 1 } of readings) {
+    const y = curves[curve - 1]?.(x);
+    if (!isInside(x, y)) throw new Error(`densityCurve: the reading at ${x} is not on curve ${curve} inside the picture`);
+    p.line(p.xmin, y, x, y, { cls: 'guide' });
+    p.line(x, 0, x, y, { cls: 'guide' });
+    p.raw(`<circle class="pt" data-reading-x="${num(x)}" data-reading-y="${num(y)}" cx="${fmt(p.X(x))}" cy="${fmt(p.Y(y))}" r="7"/>`);
+  }
+  for (const x of points) {
+    const y = curves[0](x);
+    if (!isInside(x, y)) throw new Error(`densityCurve: the point at ${x} is not on the curve inside the picture`);
+    p.raw(`<circle class="pt" data-point-x="${num(x)}" data-point-y="${num(y)}" cx="${fmt(p.X(x))}" cy="${fmt(p.Y(y))}" r="7"/>`);
+  }
+  for (const { axis, from, to, label: text } of axisBands) {
+    if (axis !== 'x' && axis !== 'y') throw new Error('densityCurve: an axis band is on the x or the y axis');
+    if (!(to > from) || !(axis === 'x' ? isInside(from, 0) && isInside(to, 0) : isInside(p.xmin, from) && isInside(p.xmin, to))) throw new Error('densityCurve: an axis band must run upwards, inside the picture');
+    const ends = axis === 'x' ? [p.X(from), p.Y(0), p.X(to), p.Y(0)] : [p.X(p.xmin), p.Y(from), p.X(p.xmin), p.Y(to)];
+    p.raw(`<line class="curve axis-band" style="stroke-width:12" data-band="${axis}" data-from="${num(from)}" data-to="${num(to)}" x1="${fmt(ends[0])}" y1="${fmt(ends[1])}" x2="${fmt(ends[2])}" y2="${fmt(ends[3])}"/>`);
+    if (!text) continue;
+    if (axis === 'x') p.raw(`<text class="svg-t small" data-band-label="x" x="${fmt((ends[0] + ends[2]) / 2)}" y="${fmt(ends[1] - 18)}" text-anchor="middle">${label(text)}</text>`);
+    else p.raw(`<text class="svg-t small" data-band-label="y" x="${fmt(ends[0] + 16)}" y="${fmt((ends[1] + ends[3]) / 2 + 7)}" text-anchor="start">${label(text)}</text>`);
+  }
+  for (const { from, to, y, label: text } of spans) {
+    if (!(to > from) || !isInside(from, y) || !isInside(to, y)) throw new Error('densityCurve: a labelled distance must run upwards, inside the picture');
+    if (!text) throw new Error('densityCurve: every distance needs a label');
+    const [x1, x2, height] = [p.X(from), p.X(to), p.Y(y)];
+    for (const x of [from, to]) p.line(x, 0, x, y, { cls: 'guide' });
+    p.raw(`<line class="axis" data-span="${num(to - from)}" data-from="${num(from)}" data-to="${num(to)}" x1="${fmt(x1)}" y1="${fmt(height)}" x2="${fmt(x2)}" y2="${fmt(height)}"/>`);
+    for (const [x, inward] of [[x1, 12], [x2, -12]]) p.raw(`<polygon class="arrowhead" points="${fmt(x)},${fmt(height)} ${fmt(x + inward)},${fmt(height - 6)} ${fmt(x + inward)},${fmt(height + 6)}"/>`);
+    p.raw(`<text class="svg-t" data-span-label="${num(to - from)}" x="${fmt((x1 + x2) / 2)}" y="${fmt(height - 14)}" text-anchor="middle">${label(text)}</text>`);
+  }
+  for (const { x, y, text, to, anchor = 'middle' } of callouts) {
+    if (!text) throw new Error('densityCurve: every callout needs its text');
+    if (!isInside(x, y) || !Array.isArray(to) || !isInside(...to)) throw new Error('densityCurve: a callout and the place it names must be inside the picture');
+    p.raw(`<line class="tick" data-callout-to="${to.map(num).join(',')}" x1="${fmt(p.X(x))}" y1="${fmt(p.Y(y) + 8)}" x2="${fmt(p.X(to[0]))}" y2="${fmt(p.Y(to[1]))}"/>`);
+    p.raw(`<text class="svg-t small" data-callout="true" x="${fmt(p.X(x))}" y="${fmt(p.Y(y))}" text-anchor="${anchor}">${label(text)}</text>`);
+  }
+}
+
 /** Any density (or other curve) drawn from its function over `domain`, with up to two more curves (dashed, then
  * dotted) and a legend naming each, hatched areas under the first curve (data-from/data-to), areas under the second
- * curve hatched the other way (shadeSecond, the Type II area of twoNormalCurves), and marked x values
- * (data-mark) such as a critical value. The vertical scale is not labelled: a density's height is rarely read. */
-export function densityCurve({ fn, domain, shade = [], shadeSecond = [], marks = [], second, third, legend, xticks, ymax, xlabel, ylabel = '', id, title, desc }) {
+ * curve hatched the other way (shadeSecond, the Type II area of twoNormalCurves), areas under the first curve hatched
+ * the other way (shadeOther; with isOver the hatching has no background, so it can cross an area hatched already), and marked x values
+ * (data-mark) such as a critical value. The vertical scale is labelled only at the `yticks` given: a density's height
+ * is rarely read. A curve that is NaN outside an interval is drawn only inside it. drawAdditions, above, lists the
+ * readings, points, callouts, axis bands and labelled distances that can be added. */
+export function densityCurve({ fn, domain, shade = [], shadeSecond = [], shadeOther = [], marks = [], second, third, legend, xticks, yticks = [], ymax, readings = [], points = [], callouts = [], axisBands = [], spans = [], xlabel, ylabel = '', id, title, desc }) {
   requireMeta('densityCurve', { id, title, desc });
   if (typeof fn !== 'function') throw new Error('densityCurve: fn must be a function of x');
   if (!Array.isArray(domain) || domain.length !== 2 || !domain.every(Number.isFinite) || !(domain[1] > domain[0])) throw new Error('densityCurve: domain must be [from, to], running upwards');
@@ -133,9 +202,11 @@ export function densityCurve({ fn, domain, shade = [], shadeSecond = [], marks =
   const heights = curves.flatMap((curve) => Array.from({ length: 401 }, (_, i) => curve(xmin + ((xmax - xmin) * i) / 400)).filter(Number.isFinite));
   const top = ymax ?? Math.max(...heights) * 1.15;
   if (!(top > 0)) throw new Error('densityCurve: the curves never rise above 0');
-  const ticks = xticks ?? stepsOf(xmin, xmax, niceStep(xmax - xmin));
-  for (const x of ticks) if (!Number.isFinite(x) || x < xmin || x > xmax) throw new Error(`densityCurve: the tick ${x} is outside the domain`);
-  const p = plane({ xmin, xmax, ymin: 0, ymax: top, width: 720, height: 400, left: 56, right: 40, top: 56, bottom: 96, grid: false, axes: false, ticks: false });
+  const ticks = (xticks ?? stepsOf(xmin, xmax, niceStep(xmax - xmin))).map(tickOf);
+  for (const { at: x, text } of ticks) if (!Number.isFinite(x) || x < xmin || x > xmax || !text) throw new Error(`densityCurve: the tick ${x} is outside the domain`);
+  const heightTicks = yticks.map(tickOf);
+  for (const { at: y, text } of heightTicks) if (!Number.isFinite(y) || y < 0 || y > top || !text) throw new Error(`densityCurve: the height tick ${y} is outside the picture`);
+  const p = plane({ xmin, xmax, ymin: 0, ymax: top, width: 720, height: 400, left: heightTicks.length > 0 ? 88 : 56, right: 40, top: 56, bottom: 96, grid: false, axes: false, ticks: false });
   const bottom = p.Y(0);
   for (const { from = xmin, to = xmax } of shade) {
     if (!Number.isFinite(from) || !Number.isFinite(to) || !(to > from)) throw new Error('densityCurve: a shaded region must run upwards');
@@ -144,27 +215,34 @@ export function densityCurve({ fn, domain, shade = [], shadeSecond = [], marks =
     p.raw(`<g class="shaded-region" data-from="${num(from)}" data-to="${num(to)}"></g>`);
   }
   if (shadeSecond.length > 0 && !second) throw new Error('densityCurve: shadeSecond needs a second curve');
-  for (const { from = xmin, to = xmax } of shadeSecond) {
+  const otherWay = [...shadeSecond.map((region) => ({ ...region, under: second, name: 'shaded-region-b' })), ...shadeOther.map((region) => ({ ...region, under: fn, name: 'shaded-region-other' }))];
+  for (const { from = xmin, to = xmax, under, name, isOver = false } of otherWay) {
     if (!Number.isFinite(from) || !Number.isFinite(to) || !(to > from)) throw new Error('densityCurve: a shaded region must run upwards');
     if (from < xmin || to > xmax) throw new Error(`densityCurve: the shaded region ${from} to ${to} is outside the domain`);
-    p.defs(`<pattern id="${id}-hatch-b" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="12" height="12" fill="${HATCH_FILL}"/><line x1="0" y1="0" x2="0" y2="12" stroke="${HATCH_STROKE}" stroke-width="3"/></pattern>`);
-    const points = [];
-    for (let i = 0; i <= 240; i += 1) { const x = from + ((to - from) * i) / 240; points.push(`${fmt(p.X(x))},${fmt(p.Y(second(x)))}`); }
-    points.push(`${fmt(p.X(to))},${fmt(bottom)}`, `${fmt(p.X(from))},${fmt(bottom)}`);
-    p.raw(`<polygon class="shade-hatch-b" fill="url(#${id}-hatch-b)" points="${points.join(' ')}"/>`);
-    p.raw(`<g class="shaded-region-b" data-from="${num(from)}" data-to="${num(to)}"></g>`);
+    const patternId = `${id}-hatch-${isOver ? 'c' : 'b'}`;
+    p.defs(`<pattern id="${patternId}" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">${isOver ? '' : `<rect width="12" height="12" fill="${HATCH_FILL}"/>`}<line x1="0" y1="0" x2="0" y2="12" stroke="${HATCH_STROKE}" stroke-width="3"/></pattern>`);
+    const outline = [];
+    for (let i = 0; i <= 240; i += 1) { const x = from + ((to - from) * i) / 240; outline.push(`${fmt(p.X(x))},${fmt(p.Y(under(x)))}`); }
+    outline.push(`${fmt(p.X(to))},${fmt(bottom)}`, `${fmt(p.X(from))},${fmt(bottom)}`);
+    p.raw(`<polygon class="shade-hatch-b" fill="url(#${patternId})" points="${outline.join(' ')}"/>`);
+    p.raw(`<g class="${name}" data-from="${num(from)}" data-to="${num(to)}"></g>`);
   }
   curves.forEach((curve, i) => p.curve(curve, { cls: CURVE_LOOKS[i], samples: 400 }));
   p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(bottom)}" x2="${fmt(p.X(xmax))}" y2="${fmt(bottom)}"/>`);
-  for (const x of ticks) {
+  for (const { at: x, text } of ticks) {
     p.raw(`<line class="tick" x1="${fmt(p.X(x))}" y1="${fmt(bottom)}" x2="${fmt(p.X(x))}" y2="${fmt(bottom + 8)}"/>`);
-    p.raw(`<text class="svg-t small" data-tick-x="${num(x)}" x="${fmt(p.X(x))}" y="${fmt(bottom + 32)}" text-anchor="middle">${label(num(x))}</text>`);
+    p.raw(`<text class="svg-t small" data-tick-x="${num(x)}" x="${fmt(p.X(x))}" y="${fmt(bottom + 32)}" text-anchor="middle">${label(text)}</text>`);
   }
   p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((p.X(xmin) + p.X(xmax)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
+  for (const { at: y, text } of heightTicks) {
+    p.raw(`<line class="tick" x1="${fmt(p.X(xmin) - 8)}" y1="${fmt(p.Y(y))}" x2="${fmt(p.X(xmin))}" y2="${fmt(p.Y(y))}"/>`);
+    p.raw(`<text class="svg-t small" data-tick-y="${num(y)}" x="${fmt(p.X(xmin) - 14)}" y="${fmt(p.Y(y) + 7)}" text-anchor="end">${label(text)}</text>`);
+  }
   if (ylabel) {
     p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(bottom)}" x2="${fmt(p.X(xmin))}" y2="${fmt(p.Y(top))}"/>`);
     p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(p.X(xmin))}" y="${fmt(p.Y(top) - 18)}" text-anchor="start">${label(ylabel)}</text>`);
   }
+  drawAdditions(p, { curves, readings, points, callouts, axisBands, spans, top });
   for (const { x, label: text } of marks) {
     if (!Number.isFinite(x) || x < xmin || x > xmax) throw new Error(`densityCurve: the mark at ${x} is outside the domain`);
     if (!text) throw new Error('densityCurve: every mark needs a label');
@@ -187,15 +265,18 @@ const normalDensity = ({ mu, sigma }) => (x) => Math.exp(-(((x - mu) / sigma) **
  * critical value. The Type I error area (under the H0 curve, in the critical region) is hatched one way and the
  * Type II error area (under the H1 curve, outside the critical region) the other, so the two can be told apart without
  * colour. `tail` is 'upper' when H1 says the mean is larger (the critical region is on the right) or 'lower'. Each
- * curve is { mu, sigma }; the picture runs four standard deviations beyond the two means. */
-export function twoNormalCurves({ nullCurve, alternativeCurve, critical, tail = 'upper', xlabel, xticks, id, title, desc }) {
+ * curve is { mu, sigma }; the picture runs `reach` standard deviations beyond the two means. `spans` adds labelled
+ * distances above the curves and `callouts` names the two areas (both as in densityCurve; give `ymax` to make room).
+ * With `isCriticalMarked: false` the critical value is named by its tick and not by a mark of its own. */
+export function twoNormalCurves({ nullCurve, alternativeCurve, critical, tail = 'upper', reach = 4, spans, callouts, ymax, isCriticalMarked = true, xlabel, xticks, id, title, desc }) {
   requireMeta('twoNormalCurves', { id, title, desc });
   for (const curve of [nullCurve, alternativeCurve]) {
     if (!curve || !Number.isFinite(curve.mu) || !Number.isFinite(curve.sigma) || !(curve.sigma > 0)) throw new Error('twoNormalCurves: each curve needs a mean mu and a standard deviation sigma above 0');
   }
   if (tail !== 'upper' && tail !== 'lower') throw new Error('twoNormalCurves: tail must be "upper" or "lower"');
-  const low = Math.min(nullCurve.mu - 4 * nullCurve.sigma, alternativeCurve.mu - 4 * alternativeCurve.sigma);
-  const high = Math.max(nullCurve.mu + 4 * nullCurve.sigma, alternativeCurve.mu + 4 * alternativeCurve.sigma);
+  if (!Number.isFinite(reach) || !(reach > 0)) throw new Error('twoNormalCurves: reach must be above 0');
+  const low = Math.min(nullCurve.mu - reach * nullCurve.sigma, alternativeCurve.mu - reach * alternativeCurve.sigma);
+  const high = Math.max(nullCurve.mu + reach * nullCurve.sigma, alternativeCurve.mu + reach * alternativeCurve.sigma);
   if (!Number.isFinite(critical) || critical <= low || critical >= high) throw new Error('twoNormalCurves: the critical value is outside the picture');
   const isUpper = tail === 'upper';
   return densityCurve({
@@ -205,7 +286,10 @@ export function twoNormalCurves({ nullCurve, alternativeCurve, critical, tail = 
     domain: [low, high],
     shade: [isUpper ? { from: critical, to: high } : { from: low, to: critical }],
     shadeSecond: [isUpper ? { from: low, to: critical } : { from: critical, to: high }],
-    marks: [{ x: critical, label: 'critical value' }],
+    marks: isCriticalMarked ? [{ x: critical, label: 'critical value' }] : [],
+    spans,
+    callouts,
+    ymax,
     xticks,
     xlabel,
     id,
@@ -215,8 +299,9 @@ export function twoNormalCurves({ nullCurve, alternativeCurve, critical, tail = 
 }
 
 /** Observed frequencies (solid bars) beside expected ones (hatched bars), one pair per category, so the gap between
- * the data and a model can be seen. Each bar carries data-category and data-observed or data-expected. */
-export function comparisonBars({ categories, observed, expected, xlabel, ylabel = 'Frequency', yStep, id, title, desc }) {
+ * the data and a model can be seen. Each bar carries data-category and data-observed or data-expected. `keyNames` renames the
+ * two sets of bars when they are not observed and expected (such as two distributions side by side). */
+export function comparisonBars({ categories, observed, expected, keyNames = ['Observed', 'Expected'], xlabel, ylabel = 'Frequency', yStep, id, title, desc }) {
   requireMeta('comparisonBars', { id, title, desc });
   if (!Array.isArray(categories) || categories.length < 2 || categories.length > 10) throw new Error('comparisonBars: give 2 to 10 categories');
   if (!Array.isArray(observed) || !Array.isArray(expected) || observed.length !== categories.length || expected.length !== categories.length) throw new Error('comparisonBars: give one observed and one expected frequency for each category');
@@ -244,8 +329,10 @@ export function comparisonBars({ categories, observed, expected, xlabel, ylabel 
   });
   p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((left + p.X(categories.length)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
   // The key, top right: a solid box for observed and a hatched box for expected, each named.
-  p.raw(`<rect class="stat-bar" data-key="observed" x="${fmt(436)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(470)}" y="${fmt(32)}" text-anchor="start">Observed</text>`);
-  p.raw(`<rect class="bar-hatch" fill="url(#hatch)" data-key="expected" x="${fmt(570)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(604)}" y="${fmt(32)}" text-anchor="start">Expected</text>`);
+  if (!Array.isArray(keyNames) || keyNames.length !== 2 || !keyNames.every((name) => typeof name === 'string' && name.trim())) throw new Error('comparisonBars: give a key name for each set of bars');
+  const firstKeyX = 436 - Math.max(0, keyNames[0].length - 8) * 13; // a longer first name starts further left
+  p.raw(`<rect class="stat-bar" data-key="observed" x="${fmt(firstKeyX)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(firstKeyX + 34)}" y="${fmt(32)}" text-anchor="start">${label(keyNames[0])}</text>`);
+  p.raw(`<rect class="bar-hatch" fill="url(#hatch)" data-key="expected" x="${fmt(570)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(604)}" y="${fmt(32)}" text-anchor="start">${label(keyNames[1])}</text>`);
   return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="comparisonBars" data-categories="${categories.length}"`);
 }
 

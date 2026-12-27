@@ -46,7 +46,7 @@
       </ul>
       <div class="solution"><p>{m:0.4*0.4=0.16}.</p></div>
     </div>
-    <div class="q" data-answers="21" data-mode="value">
+    <div class="q" data-answers="21" data-mode="value" data-context="games">
       <p class="qtext">In a group of 60 people, 27 play chess, 19 play draughts and 7 play both. How many play neither game? Give your answer as a whole number.</p>
       <ol class="ladder"><li>Draw a Venn diagram and put 7 in the overlap first.</li><li>Chess only: {m:27-7}. Draughts only: {m:19-7}. Then take everyone inside the circles away from 60.</li></ol>
       <ul class="wrong">
@@ -98,6 +98,7 @@
       <li>{m:A intersect B}, read &ldquo;A intersection B&rdquo; or &ldquo;A and B&rdquo;, is the outcomes in both events: the overlap. Here it is 16 and 20.</li>
       <li>{m:A union B}, read &ldquo;A union B&rdquo; or &ldquo;A or B&rdquo;, is the outcomes in at least one of the events: everything inside the circles. Here it is the {m:3+2+4=9} cards 4, 8, 12, 15, 16, 17, 18, 19 and 20. &ldquo;Or&rdquo; in probability includes &ldquo;both&rdquo;.</li>
     </ul>
+    <figure class="figure-lg">{fig:probability-laws-symbols}<figcaption>What each symbol covers. The last two combine the symbols: {m:A intersect B'} is in {m:A} but not in {m:B}, and {m:A' intersect B'} is in neither.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> for events {m:A} and {m:B} in a Venn diagram,</p>
       <ul class="tick">
@@ -112,6 +113,7 @@
       <p>The Venn diagram shows the probabilities of the four regions for events {m:A} and {m:B}. Find {m:P(A)}, {m:P(B')}, {m:P(A intersect B')}, {m:P(A union B)} and {m:P(A union B')}.</p>
       <figure class="figure-lg">{fig:probability-laws-venn-worked}</figure>
       <ol class="steps"><li>{m:P(A)} is the whole of circle {m:A}: {m:0.25+0.15=0.4}.</li><li>{m:B'} is everything outside circle {m:B}: {m:0.25+0.2=0.45}. Check: {m:P(B)=0.15+0.4=0.55}, and {m:1-0.55=0.45}.</li><li>{m:A intersect B'} is &ldquo;{m:A} only&rdquo;, so {m:P(A intersect B')=0.25}.</li><li>{m:A union B} is everything inside the circles: {m:0.25+0.15+0.4=0.8}. Check: {m:1-0.2=0.8}.</li><li>{m:A union B'} is everything in {m:A} together with everything outside {m:B}. The only region it leaves out is &ldquo;{m:B} only&rdquo;, so {m:P(A union B')=1-0.4=0.6}.</li></ol>
+      <figure class="figure-lg">{fig:probability-laws-a-or-not-b}<figcaption>{m:A union B'}: all of {m:A}, and everything outside {m:B}. Only &ldquo;{m:B} only&rdquo; is left out.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -170,7 +172,7 @@
       </ul>
       <div class="solution"><p>{m:A' intersect B'} is {m:(A union B)'}, so {m:P(A' intersect B')=1-0.64=0.36}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="languages">
       <p class="qtext">A student is picked at random. {m:A} is &ldquo;studies French&rdquo; and {m:B} is &ldquo;studies Spanish&rdquo;. What does {m:A intersect B'} mean?</p>
       <ul class="options">
         <li data-correct>The student studies French but not Spanish</li>
@@ -357,7 +359,7 @@
       </ul>
       <div class="solution"><p>{m:P(B)=0.61-0.26=0.35}.</p></div>
     </div>
-    <div class="q" data-answers="1/4" data-mode="exact">
+    <div class="q" data-answers="1/4" data-mode="exact" data-context="travel">
       <p class="qtext">In a class of 28 students, 9 walk to school and 12 come by bus. No student does both. One student is chosen at random. Find the probability that the student neither walks nor comes by bus. Give your answer as a fraction in its simplest form.</p>
       <ol class="ladder"><li>No student does both, so {m:9+12} students walk or come by bus.</li><li>How many are left out of 28?</li></ol>
       <ul class="wrong">
@@ -384,7 +386,9 @@
     <h2>4. Independent events</h2>
     <p>Two events are <em>independent</em> when one happening does not change the probability of the other.</p>
     <p><b>An example first.</b> Go back to the 20 cards, and {m:A}, &ldquo;a multiple of 4&rdquo;. {m:P(A)=frac(5, 20)=frac(1, 4)}. Now let {m:D} be &ldquo;at most 8&rdquo;: the cards 1 to 8. Among those 8 cards, the multiples of 4 are 4 and 8, which is 2 out of 8, or {m:frac(1, 4)}. Knowing {m:D} happened leaves the chance of {m:A} at {m:frac(1, 4)}, so {m:A} and {m:D} are independent. And {m:P(A intersect D)=frac(2, 20)=frac(1, 10)}, which is the same as {m:P(A)P(D)=frac(1, 4)*frac(8, 20)=frac(1, 10)}.</p>
+    <figure class="figure-lg">{fig:probability-laws-cards-at-most-8}<figcaption>The multiples of 4 are ringed. {m:D} holds 2 of them among its 8 cards: one quarter, the same share as 5 among all 20.</figcaption></figure>
     <p>Compare {m:B}, &ldquo;more than 14&rdquo;. Among those 6 cards, the multiples of 4 are 16 and 20: 2 out of 6, or {m:frac(1, 3)}. Knowing {m:B} happened changes the chance of {m:A} from {m:frac(1, 4)} to {m:frac(1, 3)}, so {m:A} and {m:B} are not independent. Here {m:P(A intersect B)=frac(2, 20)=0.1}, but {m:P(A)P(B)=0.25*0.3=0.075}.</p>
+    <figure class="figure-lg">{fig:probability-laws-cards-more-than-14}<figcaption>{m:B} holds 2 of the multiples of 4 among its 6 cards: one third, a larger share than in all 20.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:A} and {m:B} are independent when one happening does not change the probability of the other. Then</p>
       <p>{m:P(A intersect B)=P(A)P(B)}.</p>
@@ -484,7 +488,7 @@
       <ol class="ladder"><li>{m:P(E)=frac(3, 6)} and {m:P(G)=frac(2, 6)}. Which score is in both?</li><li>Only 2 is even and at most 2.</li></ol>
       <div class="solution"><p>{m:P(E intersect G)=frac(1, 6)} (the score 2), and {m:P(E)P(G)=frac(1, 2)*frac(1, 3)=frac(1, 6)}. They are equal, so {m:E} and {m:G} are independent.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">A model says that a train is late with probability 0.1, that its connecting bus is late with probability 0.2, and that the two are independent. Which is the best reason to doubt the model?</p>
       <ul class="options">
         <li data-correct>On a day of snow or heavy traffic, both could be late together</li>
@@ -652,6 +656,8 @@
       <li><b>Across paths, add.</b> Two different paths cannot both happen, so they are mutually exclusive and their probabilities add.</li>
     </ul>
     <p>When the stages are independent, the second-stage branches show the same probabilities after every first-stage branch. Taking a counter from a bag, then putting it back before the next one, keeps the stages independent. Not putting it back changes the second-stage probabilities, so the stages are not independent: the second-stage branches then depend on the first pick.</p>
+    <figure class="figure-lg">{fig:probability-laws-put-back}<figcaption>Two counters from a bag of 3 red and 2 blue, with the first put back. The second-stage branches are the same after red and after blue.</figcaption></figure>
+    <figure class="figure-lg">{fig:probability-laws-not-put-back}<figcaption>The same bag, with the first counter not put back. Only 4 counters are left, and the first pick decides which 4, so the second-stage branches differ.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> on a tree of independent stages, the probability of a path is the product along it, and the probability of an event made of several paths is the sum of those paths.</p>
       <p>&ldquo;At least one&rdquo; is everything except &ldquo;none&rdquo;: {m:P("at least one")=1-P("none")}. This works for any number of independent stages: for three, {m:P("none")} is the product of the three &ldquo;not&rdquo; probabilities.</p>
@@ -660,6 +666,8 @@
       <h3>Worked example: a tree and a Venn diagram agree</h3>
       <p>{m:A} and {m:B} are independent, with {m:P(A)=0.3} and {m:P(B)=0.45}. Find the probability that exactly one of {m:A} and {m:B} happens.</p>
       <ol class="steps"><li>Tree: {m:A} then not {m:B} is {m:0.3*0.55=0.165}; not {m:A} then {m:B} is {m:0.7*0.45=0.315}.</li><li>Add the two paths: {m:0.165+0.315=0.48}.</li><li>Check with a Venn diagram: {m:P(A intersect B)=0.3*0.45=0.135}, so {m:P(A union B)=0.3+0.45-0.135=0.615}. Exactly one is the union without the overlap: {m:0.615-0.135=0.48}.</li></ol>
+      <figure class="figure-lg">{fig:probability-laws-agree-tree}<figcaption>The tree. Multiply along the paths for exactly one: 0.165 and 0.315.</figcaption></figure>
+      <figure class="figure-lg">{fig:probability-laws-agree-venn}<figcaption>The Venn diagram of the same events. The two paths are the regions inside one circle only: 0.165 in {m:A} only and 0.315 in {m:B} only.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -672,7 +680,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: tree diagrams</h2>
-    <div class="q" data-answers="0.874" data-mode="value">
+    <div class="q" data-answers="0.874" data-mode="value" data-context="business">
       <p class="qtext">One machine fills a bottle and a second machine fits its cap. The tree diagram shows the probabilities, and the two machines work independently. Find the probability that a bottle has no fault. Give your answer as an exact decimal. Type the number only.</p>
       <figure class="qfig-lg">{fig:probability-laws-q-tree}</figure>
       <ol class="ladder"><li>No fault means the filling is OK and the cap is OK: one path.</li><li>Multiply along the path.</li></ol>
@@ -811,7 +819,7 @@
       <ol class="ladder"><li>When can you add two probabilities to get &ldquo;or&rdquo;?</li><li>Can 3 flips give exactly 1 head and exactly 2 heads?</li></ol>
       <div class="solution"><p>Three flips give one number of heads. Exactly 1 and exactly 2 cannot both happen, so they are mutually exclusive and the probabilities add.</p></div>
     </div>
-    <div class="q" data-answers="0.455" data-mode="value">
+    <div class="q" data-answers="0.455" data-mode="value" data-context="travel">
       <p class="qtext">A model says a delivery van&rsquo;s journey takes under 30 minutes with probability 0.65, independently from day to day. Find the probability that the journey takes under 30 minutes on exactly one of two days. Give your answer as an exact decimal. Type the number only.</p>
       <ol class="ladder"><li>Two orders: under 30 then not, or not then under 30.</li><li>Each order is {m:0.65*0.35}.</li></ol>
       <ul class="wrong">
@@ -1018,7 +1026,7 @@
       </ul>
       <div class="solution"><p>{m:P(B)=0.65}, so {m:P(A intersect B)=0.9*0.65=0.585}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="swimming cycling">
       <p class="qtext">Of 90 club members, 54 swim, 30 cycle and 18 do both. For a member chosen at random, are &ldquo;swims&rdquo; and &ldquo;cycles&rdquo; independent?</p>
       <ul class="options">
         <li data-correct>Yes: 0.6 times one third is 0.2, which equals 18/90</li>
@@ -1207,6 +1215,7 @@
       <li><b>Why exclusive events with probabilities above 0 are not independent.</b> If {m:A} happens, {m:B} cannot, so knowing {m:A} changes the chance of {m:B} to 0. In symbols, {m:P(A intersect B)=0} while {m:P(A)P(B)} is above 0.</li>
       <li><b>Why you add the paths of a tree.</b> Each path is a different outcome of both stages, so no two paths can both happen. They are mutually exclusive, and the addition rule has no overlap to take away.</li>
     </ul>
+    <figure class="figure-lg">{fig:probability-laws-area-model}<figcaption>Why independent probabilities multiply, as areas. {m:A} takes 0.3 of the width and {m:B} takes 0.5 of the height, so both together take {m:0.3*0.5=0.15} of the square.</figcaption></figure>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Adding {m:P(A)+P(B)} for &ldquo;A or B&rdquo; when the events can both happen. Take away {m:P(A intersect B)}.</li>
@@ -1243,6 +1252,28 @@
         <li data-if="0.65">That is the greatest value, when {m:B} is completely inside {m:A}.</li>
       </ul>
       <div class="solution"><p>{m:P(A intersect B)=0.72+0.65-P(A union B)}. The union is at most 1, so the overlap is at least {m:0.72+0.65-1=0.37}. This happens when at least one of the events always happens.</p><p>The overlap is greatest when {m:B} is completely inside {m:A}, and then it is 0.65. So {m:P(A intersect B)} can be anything from 0.37 to 0.65.</p><p>Independent events are one point in that range: {m:0.72*0.65=0.468}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="probability-laws">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why the addition rule takes away {m:P(A intersect B)}, and what changes when two events are mutually exclusive. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Of 80 pupils, 34 play the violin (event {m:A}), 26 play the piano (event {m:B}) and 12 play both. Adding 34 and 26 counts the 12 who play both twice, once in each group. Taking them away once counts every pupil who plays once: {m:P(A union B)=frac(34, 80)+frac(26, 80)-frac(12, 80)=frac(48, 80)=frac(3, 5)}.</p>
+      <p>If no pupil played both, the events would be mutually exclusive, the overlap would be 0, and you would add the probabilities and take nothing away. Backwards: if 48 pupils play at least one instrument, 34 the violin and 26 the piano, then the number who play both is {m:34+26-48=12}.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says {m:A union B} means A or B or both, so it includes the overlap <a class="explain-back" href="#s-1-events-and-set-notation">Look again: Events and set notation</a></li>
+        <li>says adding {m:P(A)} and {m:P(B)} counts the overlap twice, so it is taken away once <a class="explain-back" href="#s-2-the-addition-rule">Look again: The addition rule</a></li>
+        <li>says that for mutually exclusive events the overlap is 0, so the probabilities are added <a class="explain-back" href="#s-3-mutually-exclusive-events">Look again: Mutually exclusive events</a></li>
+        <li>runs it backwards: finds the overlap from the other three numbers <a class="explain-back" href="#s-2-the-addition-rule">Look again: The addition rule</a></li>
+      </ul>
     </div>
   </div>
 </section>

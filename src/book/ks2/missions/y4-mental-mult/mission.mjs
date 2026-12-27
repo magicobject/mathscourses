@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn to multiply in your head",
   needs: ["y4-tables-to-12"],
   words: ["multiply","divide","product","factor","times-table"],
-  flip: "Start with the answer and find the missing number: if 4 x ? x 5 = 120, divide 120 by 4 x 5.",
+  flip: "Start with the answer and find the missing number: if 4 × ? × 5 = 120, divide 120 by 4 × 5.",
 };

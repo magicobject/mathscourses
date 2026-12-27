@@ -21,6 +21,8 @@ import { matches } from '../public/js/book-answer.mjs';
 import {
   FIGURES, lessonParabolaPoint, LESSON_PARABOLA, lessonEllipsePoint, LESSON_ELLIPSE, lessonHyperbolaRightPoint, lessonHyperbolaLeftPoint,
   LESSON_HYPERBOLA, tangentParabolaPoint, TANGENT_PARABOLA, rectangularHeight, RECTANGULAR, questionCurvePoint, QUESTION_CURVE,
+  SET_UP, ONE_FOCUS, ONE_FOCUS_CURVES, oneFocusPoint,
+  sumEllipsePoint, SUM_ELLIPSE, FOCAL_CHORD, focalParabolaPoint, whereTangentsMeet,
 } from '../src/book/further/figures/conics-focus-directrix.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
@@ -642,7 +644,7 @@ test('the show-that parts are true: tested with numbers', () => {
 });
 
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['conics-focus-directrix-ellipse', 'conics-focus-directrix-hyperbola', 'conics-focus-directrix-parabola', 'conics-focus-directrix-rectangular', 'conics-focus-directrix-tangent-normal', 'conics-focus-directrix-which-conic']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['conics-focus-directrix-both', 'conics-focus-directrix-ellipse', 'conics-focus-directrix-focal-chord', 'conics-focus-directrix-hyperbola', 'conics-focus-directrix-parabola', 'conics-focus-directrix-rectangular', 'conics-focus-directrix-set-up', 'conics-focus-directrix-tangent-normal', 'conics-focus-directrix-three-curves', 'conics-focus-directrix-which-conic']);
   for (const t of [-1.1, -0.3, 0, 0.8, 1.15]) {
     const [x, y] = lessonParabolaPoint(t);
     assert.ok(onCurve(parabolaF(28), [x, y]) && close(hypot(x - LESSON_PARABOLA.focus[0], y), x - LESSON_PARABOLA.directrixX, 1e-9), 'the focus-directrix rule holds along the parabola');
@@ -681,6 +683,53 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   assert.ok(!/hyperbola|ellipse|parabola|asymptote|equation|eccentricity/i.test(/<title[\s\S]*?<\/desc>/.exec(questionSvg)[0]), 'the question figure does not name the curve');
   assert.ok(!/<text[^>]*>[^<]*(?:hyperbola|ellipse|parabola)/i.test(questionSvg), 'no label in the question figure names the curve');
   assert.match(SOURCE, /<figure class="figure qfig qfig-lg">\{fig:conics-focus-directrix-which-conic\}/);
+});
+
+test('both directrices at once: PM + PM\' is the distance between them, and e times it is the sum of the distances to the foci', () => {
+  const { a, e, focus, otherFocus, directrixX, point } = SUM_ELLIPSE;
+  assert.ok(onCurve(ellipseF(169, 144), point) && close(directrixX, a / e) && close(focus[0], a * e) && close(otherFocus[0], -a * e));
+  assert.ok(SOURCE.includes('at {m:P(5, frac(144, 13))}'), 'P is the point of the worked example');
+  for (const t of [0, 0.4, 1.9, 4.2]) {
+    const [x, y] = sumEllipsePoint(t);
+    assert.ok(onCurve(ellipseF(169, 144), [x, y]));
+    const [toRight, toLeft] = [directrixX - x, x + directrixX];
+    assert.ok(close(hypot(x - focus[0], y), e * toRight, 1e-9) && close(hypot(x - otherFocus[0], y), e * toLeft, 1e-9) && close(toRight + toLeft, (2 * a) / e));
+  }
+  const svg = FIGURES['conics-focus-directrix-both']();
+  assert.ok(close(Number(/data-width="([^"]*)"/.exec(svg)[1]), (2 * a) / e, 1e-5));
+  assert.equal((svg.match(/data-right-angle=/g) ?? []).length, 2);
+  assert.ok(SOURCE.indexOf('is the distance between the two directrices') < SOURCE.indexOf('{fig:conics-focus-directrix-both}'));
+});
+
+test('the focal chord passes through S, and the tangents at its ends meet at a right angle on the directrix', () => {
+  const { a, t1, t2 } = FOCAL_CHORD;
+  const [P, Q, R] = [focalParabolaPoint(t1), focalParabolaPoint(t2), whereTangentsMeet(t1, t2)];
+  assert.deepEqual([P, Q, R], [[28, 28], [1.75, -7], [-7, 10.5]], 'the points of the worked example');
+  assert.ok(onCurve(parabolaF(4 * a), P) && onCurve(parabolaF(4 * a), Q));
+  assert.ok(close((P[1] - 0) * (Q[0] - a), (Q[1] - 0) * (P[0] - a)), 'P, S and Q are in line');
+  for (const [contact, t] of [[P, t1], [Q, t2]]) assert.ok(close(t * contact[1], contact[0] + a * t * t) && close(t * R[1], R[0] + a * t * t), 'each tangent goes through its point and through R');
+  assert.ok(close((P[0] - R[0]) * (Q[0] - R[0]) + (P[1] - R[1]) * (Q[1] - R[1]), 0), 'RP and RQ are perpendicular');
+  const svg = FIGURES['conics-focus-directrix-focal-chord']();
+  assert.match(svg, /data-right-angle="-7,10.5"/);
+  assert.equal((svg.match(/<line class="tangent"/g) ?? []).length, 2);
+  assert.ok(SOURCE.indexOf('so the tangents are perpendicular') < SOURCE.indexOf('{fig:conics-focus-directrix-focal-chord}'));
+});
+
+test('the two opening figures: the set-up, and three curves that keep the rule PS = e PM for one focus and one directrix', () => {
+  assert.deepEqual(SET_UP.foot, [SET_UP.directrixX, SET_UP.point[1]], 'M is straight across from P');
+  assert.deepEqual(ONE_FOCUS_CURVES.map(({ e }) => e), [0.5, 1, 2]);
+  const [focusX] = ONE_FOCUS.focus;
+  for (const { e, from } of ONE_FOCUS_CURVES) {
+    for (let step = 0; step <= 60; step += 1) {
+      const [x, y] = oneFocusPoint(e, from + ((2 * Math.PI - 2 * from) * step) / 60);
+      assert.ok(close(hypot(x - focusX, y), e * (x - ONE_FOCUS.directrixX), 1e-9), `e = ${e}`);
+      assert.ok(Math.abs(y) < 7 && x < 9, `the curve with e = ${e} stays in the picture`);
+    }
+  }
+  // the x-axis crossings the description gives
+  for (const [e, x] of [[0.5, 2 / 3], [1, 0], [2, -2 / 3]]) assert.ok(close(oneFocusPoint(e, Math.PI)[0], x, 1e-9));
+  assert.ok(close(oneFocusPoint(0.5, 0)[0], 6, 1e-9));
+  assert.ok(SOURCE.indexOf('{fig:conics-focus-directrix-set-up}') < SOURCE.indexOf('{fig:conics-focus-directrix-three-curves}'));
 });
 
 test('the page has the planned shape: questions, check sets, help and mark schemes', () => {

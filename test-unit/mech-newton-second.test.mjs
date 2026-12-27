@@ -362,8 +362,11 @@ test('each figure draws the forces the page says, each labelled, with velocity a
   const ACCELERATION = 'acceleration';
   const VELOCITY = 'velocity';
   const expected = {
+    'trolley-first': [['6 N', 0, FORCE], ['3 m s^-2', 0, ACCELERATION]],
+    'trolley-double-force': [['12 N', 0, FORCE], ['6 m s^-2', 0, ACCELERATION]],
+    'trolley-double-mass': [['6 N', 0, FORCE], ['1.5 m s^-2', 0, ACCELERATION]],
     'crate-pushed': [['W', 270, FORCE], ['R', 90, FORCE], ['20 N', 0, FORCE], ['a', 0, ACCELERATION]],
-    'trolley-track': [['W', 270, FORCE], ['R', 90, FORCE], ['a = 0.75 m s^-2', 0, ACCELERATION]],
+    'trolley-track': [['W', 270, FORCE], ['R', 90, FORCE], ['0.75 m s^-2', 0, ACCELERATION]],
     'car-driving': [['W', 270, FORCE], ['R', 90, FORCE], ['2700 N', 0, FORCE], ['700 N', 180, FORCE], ['a', 0, ACCELERATION]],
     'lorry-driving': [['W', 270, FORCE], ['R', 90, FORCE], ['P', 0, FORCE], ['1500 N', 180, FORCE], ['a = 0.4 m s^-2', 0, ACCELERATION]],
     'box-sliding': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 180, FORCE], ['v', 0, VELOCITY]],
@@ -387,8 +390,21 @@ test('each figure draws the forces the page says, each labelled, with velocity a
     'trailer-alone': [['W', 270, FORCE], ['R', 90, FORCE], ['T', 0, FORCE], ['200 N', 180, FORCE], ['a', 0, ACCELERATION]],
     train: [['W', 270, FORCE], ['R', 90, FORCE], ['P', 0, FORCE], ['4000 N', 180, FORCE], ['a = 0.2 m s^-2', 0, ACCELERATION]],
     'q-caravan': [['W', 270, FORCE], ['R', 90, FORCE], ['T', 0, FORCE], ['250 N', 180, FORCE], ['a = 0.8 m s^-2', 0, ACCELERATION]],
+    coaches: [['W', 270, FORCE], ['R', 90, FORCE], ['T', 0, FORCE], ['1600 N', 180, FORCE], ['a', 0, ACCELERATION]],
+    'tow-bar': [['T', 0, FORCE], ['T', 180, FORCE], ['3000 N', 0, FORCE], ['a', 0, ACCELERATION]],
+    'tow-bar-system': [['T', 0, FORCE], ['T', 180, FORCE], ['3000 N', 0, FORCE], ['a', 0, ACCELERATION]],
+    'train-bodies': [['T', 0, FORCE], ['T', 180, FORCE], ['800 N', 180, FORCE], ['800 N', 180, FORCE], ['2400 N', 180, FORCE], ['P', 0, FORCE], ['a', 0, ACCELERATION]],
     'model-smooth': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 0, FORCE], ['a', 0, ACCELERATION]],
     'model-rough': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 0, FORCE], ['5 N', 180, FORCE], ['a', 0, ACCELERATION]],
+    'lift-slowing': [['v', 90, VELOCITY], ['a', 270, ACCELERATION]],
+    'load-mass-unknown': [['mg', 270, FORCE], ['6180 N', 90, FORCE], ['a = 0.5 m s^-2', 90, ACCELERATION]],
+    'faded-cart': [['W', 270, FORCE], ['R', 90, FORCE], ['54 N', 0, FORCE], ['a = 0.9 m s^-2', 0, ACCELERATION]],
+    'faded-particle-left': [['W', 270, FORCE], ['R', 90, FORCE], ['15 N', 180, FORCE]],
+    'faded-sledge': [['W', 270, FORCE], ['R', 90, FORCE], ['95 N', 0, FORCE], ['35 N', 180, FORCE], ['a', 0, ACCELERATION]],
+    'faded-lift-raised': [['W', 270, FORCE], ['T', 90, FORCE], ['a = 0.25 m s^-2', 90, ACCELERATION]],
+    'faded-trolley-from-rest': [['W', 270, FORCE], ['R', 90, FORCE], ['36 N', 0, FORCE]],
+    'faded-cyclist-slowing': [['W', 270, FORCE], ['R', 90, FORCE], ['D', 180, FORCE], ['u = 8 m s^-1', 0, VELOCITY]],
+    'faded-lorry-trailer': [['T', 0, FORCE], ['T', 180, FORCE], ['300 N', 180, FORCE], ['6500 N', 0, FORCE], ['D', 180, FORCE], ['a', 0, ACCELERATION]],
     'model-trailer': [['W', 270, FORCE], ['R', 90, FORCE], ['T', 0, FORCE], ['D', 180, FORCE], ['a', 0, ACCELERATION]],
   };
   const vectorFigures = {
@@ -446,6 +462,7 @@ test('a figure shows the numbers on the page, and a question figure never shows 
   assert.doesNotMatch(figureText('newton-second-lift-from-rest'), /9720/);
   assert.doesNotMatch(figureText('newton-second-car-and-trailer'), /1\.8|740/);
   assert.doesNotMatch(figureText('newton-second-train'), /14000|5600/);
+  assert.doesNotMatch(figureText('newton-second-coaches'), /5600/);
   assert.doesNotMatch(figureText('newton-second-load-winched'), /\b2\b.*m s/, 'the winch figure does not show the acceleration');
   for (const [figure, kg] of [['crate-cable', '180 kg'], ['woman-lift', '60 kg'], ['stone-falling', '3 kg'], ['load-winched', '12 kg'], ['minibus', '1600 kg'], ['sledge-slowing', '40 kg'], ['lift-from-rest', '900 kg'], ['car-and-trailer', '1500 kg'], ['trailer-alone', '300 kg'], ['train', '50000 kilograms']]) {
     assert.match(figureText(`newton-second-${figure}`), new RegExp(kg), `${figure} shows ${kg}`);
@@ -462,4 +479,41 @@ test('the page keeps the mechanics conventions: modelling section, g = 9.8, no b
   assert.doesNotMatch(SOURCE, /\bm\/s\b|\bm s-/, 'units are written in words, or as m s with a true superscript');
   // one meaning per letter: F is the resultant force only, and the resistance and the driving force have their own letters
   assert.doesNotMatch(SOURCE, /\{m:S\b/, 'S is not used (it would clash with the displacement s)');
+});
+
+/** The drawn length of the arrow of a kind: from the start of its line to the furthest tip of its heads. */
+const drawnLength = (svg, kind) => {
+  const group = svg.split(`data-kind="${kind}"`)[1].split('</g>')[0];
+  const start = Number(/ x1="([^"]*)"/.exec(group)[1]);
+  return Math.max(...[...group.matchAll(/points="([^," ]*),/g)].map((m) => Number(m[1]))) - start;
+};
+
+test('the three trolleys are drawn to one scale, from the masses and forces in "An example first"', () => {
+  const unitsPerNewton = [];
+  const unitsPerAcceleration = [];
+  for (const [name, mass, force] of [['first', 2, 6], ['double-force', 2, 12], ['double-mass', 4, 6]]) {
+    const svg = FIGURES[`newton-second-trolley-${name}`]();
+    const acceleration = force / mass;
+    assert.ok(svg.includes(`>${mass} kg<`));
+    assert.ok(svg.includes(`data-force="${force} N"`));
+    assert.ok(svg.includes(`data-force="${acceleration} m s^-2"`));
+    unitsPerNewton.push(drawnLength(svg, 'force') / force);
+    unitsPerAcceleration.push(drawnLength(svg, 'acceleration') / acceleration);
+  }
+  for (const scales of [unitsPerNewton, unitsPerAcceleration]) for (const scale of scales) assert.ok(Math.abs(scale - scales[0]) < 0.01, 'one scale');
+});
+
+test('no picture on a "Now you finish it" example shows the number a blank asks for', () => {
+  const page = readFileSync(join(import.meta.dirname, '..', 'src/pages/courses/a-level-mechanics/newton-second.html'), 'utf8');
+  const examples = [...page.matchAll(/<div class="worked faded">([\s\S]*?)<details/g)].map((found) => found[1]).filter((example) => example.includes('{fig:'));
+  assert.ok(examples.length >= 8, `${examples.length} examples with a picture`);
+  const numbersIn = (text) => (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  for (const example of examples) {
+    const [token, id] = /\{fig:([a-z0-9-]+)\}/.exec(example);
+    const onFigure = numbersIn([...FIGURES[id]().matchAll(/<(?:text|title|desc)[^>]*>([\s\S]*?)<\/(?:text|title|desc)>/g)].map((found) => found[1]).join(' ').replace(/<tspan[^>]*>[-\u2212]\d<\/tspan>/g, '')); // without the power in a unit, as in m s^-1
+    const given = numbersIn(example.slice(0, example.indexOf('<ol')).replace(token, ''));
+    for (const [, answers] of example.matchAll(/data-answers="([^"]*)"/g)) {
+      for (const answer of numbersIn(answers)) assert.ok(given.includes(answer) || !onFigure.includes(answer), `${id} shows ${answer}`);
+    }
+  }
 });

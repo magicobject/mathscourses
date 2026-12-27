@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
-import { FIGURES } from '../src/book/further/figures/matrix-transformations.mjs';
+import { FIGURES, SAMPLE_POINT, UNIT_CIRCLE_ANGLE_DEG, SPACE_ANGLE_DEG, REFLECTED_POINT, inPlaneZ0, CARRIED_TRIANGLE, REFLECT_IN_Y_IS_MINUS_X } from '../src/book/further/figures/matrix-transformations.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -386,6 +386,8 @@ test('lesson 2 and 3: the claims in the multiple-choice questions about reflecti
   const reflect = FIGURES['matrix-transformations-reflect']();
   assert.match(reflect, /data-points="1,0 3,0 3,1"/);
   assert.match(reflect, /data-points="0,1 0,3 1,3"/);
+  assert.match(reflect, /data-mirror="1">/);
+  assert.match(reflect, />mirror line</);
   // the matrix (0, 1; -1, 0): i goes to (0, -1), straight down
   assert.ok(sameMatrix(mul([[0, 1], [-1, 0]], point(1, 0)), point(0, -1)));
   // which transformation has the matrix (1/2, sqrt(3)/2; -sqrt(3)/2, 1/2): the turn through 60 degrees clockwise, not 60 anticlockwise or 30 clockwise
@@ -889,13 +891,40 @@ test('the page covers what the syllabus lists for this topic and leaves the late
 });
 
 // ================================================================ the figures
+const SPACE_FIGURES = ['matrix-transformations-about-z', 'matrix-transformations-axis-cycle', 'matrix-transformations-reflect-z'];
+test('the pictures of space agree with the 3 by 3 matrices of lesson 7', () => {
+  const near = (point, expected, what) => point.forEach((value, axis) => assert.ok(Math.abs(value - expected[axis]) < 1e-5, `${what}: ${point}`));
+  const numbers = (text) => text.split(',').map(Number);
+  // about the z-axis: the images of i and j are the first two columns of the matrix the page gives
+  const aboutZ = FIGURES['matrix-transformations-about-z']();
+  const vectorNamed = (name) => numbers(new RegExp(`data-name="${name}" data-from="0,0,0" data-vec="([^"]*)"`).exec(aboutZ)[1]);
+  const angle = (SPACE_ANGLE_DEG * Math.PI) / 180;
+  near(vectorNamed('image-i'), [Math.cos(angle), Math.sin(angle), 0], 'the image of i');
+  near(vectorNamed('image-j'), [-Math.sin(angle), Math.cos(angle), 0], 'the image of j');
+  assert.equal((aboutZ.match(/data-turn="/g) ?? []).length, 2);
+  // the cycle: each curved arrow starts by the first axis named on the page and ends by the second
+  const cycle = FIGURES['matrix-transformations-axis-cycle']();
+  for (const [axis, from, to] of [['z', 0, 1], ['x', 1, 2], ['y', 2, 0]]) {
+    const [start, end] = new RegExp(`data-turn="about-${axis}" data-start="([^"]*)" data-end="([^"]*)"`).exec(cycle).slice(1).map(numbers);
+    assert.ok(start[from] > 0.98 && end[to] > 0.98, `about ${axis}`);
+    assert.equal(start['xyz'.indexOf(axis)], 0, 'the turn stays at right angles to its axis');
+  }
+  assert.match(SOURCE, /about the z-axis, i turns towards j\. About the x-axis, j turns towards k\. About the y-axis, k turns towards i/);
+  // the reflection of the worked example
+  assert.deepEqual(REFLECTED_POINT, [2, -1, 4]);
+  assert.deepEqual(inPlaneZ0(REFLECTED_POINT), [2, -1, -4]);
+  const reflection = FIGURES['matrix-transformations-reflect-z']();
+  assert.match(reflection, /data-name="above" data-from="2,-1,4" data-vec="0,0,-4"/);
+  assert.match(reflection, /data-name="below" data-from="2,-1,0" data-vec="0,0,-4"/);
+});
+
 test('the figures are drawn from their matrices, and the ones in questions do not give the answer away', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 8);
+  assert.equal(ids.length, 16);
   for (const id of ids) {
     const svg = FIGURES[id]();
     assert.match(svg, /<svg /);
-    assert.match(svg, /data-matrix="/);
+    if (!SPACE_FIGURES.includes(id)) assert.match(svg, /data-matrix="/); // the pictures of space are checked against their matrices below
     assert.ok(SOURCE.includes(`{fig:${id}}`), `${id} is used on the page`);
   }
   for (const id of ['matrix-transformations-find-matrix', 'matrix-transformations-describe-a', 'matrix-transformations-describe-b']) {
@@ -909,4 +938,59 @@ test('the figures are drawn from their matrices, and the ones in questions do no
   assert.match(columns, /class="transform-image" data-points="0,0 2,1 3,3 1,2"/);
   assert.match(columns, /data-column="1" data-z="2,1"/);
   assert.match(columns, /data-column="2" data-z="1,2"/);
+});
+
+test('the pictures behind the rotation matrix are computed: the quarter-turned triangle and the images of i and j', () => {
+  const quarter = FIGURES['matrix-transformations-quarter-turn']();
+  const [x, y] = SAMPLE_POINT;
+  const read = (svg, cls) => new RegExp(`class="${cls}" data-points="([^"]*)"`).exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
+  const object = read(quarter, 'curve-b');
+  assert.deepEqual(object, [[0, 0], [x, 0], [x, y]]);
+  assert.deepEqual(read(quarter, 'curve'), object.map(([px, py]) => [0 - py || 0, px]), 'a quarter turn sends (x, y) to (-y, x)');
+  assert.ok(quarter.includes('(\u2212y, x)'), 'the image corner is labelled (-y, x)');
+
+  const circle = FIGURES['matrix-transformations-unit-circle']();
+  const radians = (UNIT_CIRCLE_ANGLE_DEG * Math.PI) / 180;
+  const vector = (name) => new RegExp(`data-vector="${name}" data-z="([^"]*)"`).exec(circle)[1].split(',').map(Number);
+  const expected = { 'i-image': [Math.cos(radians), Math.sin(radians)], 'j-image': [-Math.sin(radians), Math.cos(radians)] };
+  for (const [name, point] of Object.entries(expected)) vector(name).forEach((value, index) => assert.ok(Math.abs(value - point[index]) < 1e-5, name));
+});
+
+test('the two orders of lesson 5: each triangle is the image of the one before, and the last is the reflection of the first in the dashed line', () => {
+  const reflect = [[1, 0], [0, -1]];
+  const quarterTurn = [[0, -1], [1, 0]];
+  const imageOf = (matrix, corners) => transpose(cleaned(mul(matrix, columnsOf(corners))));
+  for (const [id, first, second, slope, words] of [
+    ['matrix-transformations-reflect-then-rotate', reflect, quarterTurn, 1, ['1: reflect in the x-axis', '2: quarter turn anticlockwise']],
+    ['matrix-transformations-rotate-then-reflect', quarterTurn, reflect, -1, ['1: quarter turn anticlockwise', '2: reflect in the x-axis']],
+  ]) {
+    const svg = FIGURES[id]();
+    const triangle = (name) => new RegExp(`data-triangle="${name}" data-points="([^"]*)"`).exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
+    assert.deepEqual(triangle('T'), CARRIED_TRIANGLE.map((corner) => [...corner]), id);
+    assert.ok(sameMatrix(triangle('T_1'), imageOf(first, triangle('T'))), `${id}: the first step`);
+    assert.ok(sameMatrix(triangle('T_2'), imageOf(second, triangle('T_1'))), `${id}: the second step`);
+    const mirror = [[0, slope], [slope, 0]]; // the reflection in y = x or y = -x, the single matrix the page finds
+    assert.ok(sameMatrix(triangle('T_2'), imageOf(mirror, triangle('T'))), `${id}: the single reflection`);
+    assert.ok(sameMatrix(mul(second, first), mirror));
+    const drawnMatrix = /data-matrix="([^"]*)"/.exec(svg)[1].split(',').map(Number);
+    assert.deepEqual(drawnMatrix, mirror.flat());
+    assert.ok(svg.includes(`data-mirror="${slope}"`) && words.every((step) => svg.includes(`>${step}<`)), `${id}: the mirror line and the steps in words`);
+    assert.equal((svg.match(/data-step="/g) ?? []).length, 2);
+  }
+  // no question of the page asks for a corner of this triangle
+  for (const corner of CARRIED_TRIANGLE) assert.equal(SOURCE.includes(`(${corner.join(', ')})`), false);
+});
+
+test('the picture of the reflection in y = -x sends i and j where its matrix does, across the mirror line it draws', () => {
+  assert.ok(sameMatrix(REFLECT_IN_Y_IS_MINUS_X, reflectionIn(135)));
+  assert.ok(SOURCE.includes('The matrix is {m:mat(0, -1; -1, 0)}'));
+  const svg = FIGURES['matrix-transformations-reflect-swap-signs']();
+  const tip = (kind, name) => new RegExp(`data-${kind}="${name}" data-tip="([^"]*)"`).exec(svg)[1].split(',').map(Number);
+  for (const [name, start] of [['i', [1, 0]], ['j', [0, 1]]]) {
+    assert.deepEqual(tip('start', name), start);
+    assert.ok(sameMatrix(mul(REFLECT_IN_Y_IS_MINUS_X, point(...start)), point(...tip('image', name))), name);
+  }
+  // equal scales: the drawn mirror line goes down as fast as it goes across
+  const [x1, y1, x2, y2] = /data-mirror="-1"><line class="guide" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(svg).slice(1).map(Number);
+  assert.ok(Math.abs((y2 - y1) / (x2 - x1) - 1) < 0.005);
 });

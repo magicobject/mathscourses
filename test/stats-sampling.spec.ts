@@ -123,6 +123,13 @@ test.describe('the figures and the data-set table carry their data', () => {
     await expect(figure.locator('circle.pt[data-x="7"]')).toHaveAttribute('data-y', '22.2');
   });
 
+  test('the grids of numbered units ring the members each method chooses', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    for (const [id, chosen] of [['systematic-start-3', 4], ['systematic-start-7', 4], ['stratified-grid', 5], ['cluster-one-stage', 12], ['cluster-two-stage', 4]] as const) {
+      await expect(page.locator(`svg[aria-labelledby^="sampling-${id}-t"] .unit[data-chosen="true"]`), id).toHaveCount(chosen);
+    }
+  });
+
   test('the Tiree table has a row for each of the 30 Januaries, and links to the data-set page work', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('#tiree-january tbody tr')).toHaveCount(30);

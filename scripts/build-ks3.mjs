@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms } from '../src/book/ks3/load.mjs';
-import { expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderRoadmap, renderGlossaryPage, extractKey } from './book-lib.mjs';
+import { expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderRoadmap, renderGlossaryPage, extractKey, renderKeyQuestion } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, keepTogether, markPushSection, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
@@ -236,8 +236,7 @@ function renderYearKey(year) {
     const rows = extractKey(readFileSync(u.pageFile, 'utf8')).map((r) => {
       const also = r.also.length ? ` <span class="muted">(also accept: ${esc(r.also.join(', '))})</span>` : '';
       const working = r.working ? `<div class="key-working"><b>Working:</b> ${esc(r.working)}</div>` : '';
-      const question = r.text + (r.figure ? ` [Figure: ${r.figure}]` : '');
-      return `<tr id="${u.id}-q${r.n}"><th scope="row">${r.n}</th><td>${esc(question)}</td><td><b>${esc(r.answer)}</b>${also}${working}</td></tr>`;
+      return `<tr id="${u.id}-q${r.n}"><th scope="row">${r.n}</th><td>${renderKeyQuestion(r)}</td><td><b>${esc(r.answer)}</b>${also}${working}</td></tr>`;
     }).join('\n');
     return `<section class="ks3-key-unit" data-key-unit="${u.id}">
     <h2 id="${u.id}">${esc(u.title)}</h2>

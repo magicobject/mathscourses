@@ -66,7 +66,11 @@
 <section>
   <div class="wrap narrow">
     <h2>1. A solid of revolution is a stack of discs</h2>
-    <p><b>An example first.</b> Turn the region under {m:y=sqrt(x)} from {m:x=0} to {m:x=4} a full turn about the x-axis. The result is a {term:solid-of-revolution|solid of revolution}, shaped like the end of a bullet. In Further Pure you found its volume by cutting it into thin {term:disc|discs} at right angles to the axis. The disc at {m:x} has radius {m:y}, so its volume is {m:pi y^2 delta x}, and adding the discs gives {m:V=pi int(0, 4) x dx=pi [frac(x^2, 2)]_0^4=8 pi} cubic metres.</p>
+    <p><b>An example first.</b> Turn the region under {m:y=sqrt(x)} from {m:x=0} to {m:x=4} a full turn about the x-axis. The result is a {term:solid-of-revolution|solid of revolution}, shaped like the end of a bullet.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-region}<figcaption>The flat region under {m:y=sqrt(x)}. Turn it a full turn about the x-axis, as the arrow shows.</figcaption></figure>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-solid}<figcaption>The solid it makes, seen a little from its right-hand end. Every cut straight across the x-axis is a circle.</figcaption></figure>
+    <p>In Further Pure you found its volume by cutting it into thin {term:disc|discs} at right angles to the axis. The disc at {m:x} has radius {m:y}, so its volume is {m:pi y^2 delta x}, and adding the discs gives {m:V=pi int(0, 4) x dx=pi [frac(x^2, 2)]_0^4=8 pi} cubic metres.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-lifted-disc}<figcaption>One disc lifted out of the solid, like a coin standing on its edge. It came from a distance {m:x} along the axis. Its radius is {m:y} and its thickness is {m:delta x}, drawn thicker here so that you can see it.</figcaption></figure>
     <figure class="figure-lg">{fig:centre-of-mass-solids-disc}<figcaption>The solid made by turning {m:y=sqrt(x)} about the x-axis, drawn as its section through the axis. One thin disc of thickness {m:delta x} stands across it, with its centre {m:C} on the axis.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a solid of revolution is a stack of thin discs, and this page uses the same discs as the volume, with one new step.</p>
@@ -203,6 +207,7 @@
   <div class="wrap narrow">
     <h2>3. The centre of mass by integration</h2>
     <p><b>An example first.</b> Go back to the solid of lesson 1, under {m:y=sqrt(x)} from 0 to 4. Each disc is a particle on the axis at {m:x}, with mass {m:rho pi y^2 delta x}. The solid is now a row of particles on a line, and the particle formula gives {m:bar(x)} as the sum of mass times {m:x}, divided by the total mass. As {m:delta x} shrinks, both sums become integrals, and {m:rho pi} cancels.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-particles}<figcaption>The solid cut into eight discs, with each disc shrunk to a particle at its centre. A bigger dot is a heavier disc. The whole row balances at {m:G}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> for the uniform solid made by turning the region under {m:y} from {m:x=a_1} to {m:x=a_2} about the x-axis:</p>
       <p>{md:bar(x)=frac(int(a_1, a_2) pi x y^2 dx, int(a_1, a_2) pi y^2 dx)=frac(int(a_1, a_2) x y^2 dx, int(a_1, a_2) y^2 dx)}</p>
@@ -580,6 +585,7 @@
     <h2>8. A rod that is denser at one end [Edexcel]</h2>
     <p class="muted"><b>Boards.</b> A body whose density changes along it is named by Edexcel. AQA, OCR A and OCR MEI students can skip this lesson (MEI excludes it), and the questions on this page that come from it are marked. Check your own board&rsquo;s specification.</p>
     <p><b>An example first.</b> A thin rod {m:AB} of length 3 metres is made so that it gets heavier towards {m:B}: at a distance {m:x} from {m:A}, each metre of it has a mass of {m:2x} kilograms. Cut it into short pieces of length {m:delta x}. The piece at {m:x} has mass {m:2x delta x} and is a particle at {m:x}. Adding the pieces gives the mass, {m:int(0, 3) 2x dx=9} kilograms, and the moment about {m:A}, {m:int(0, 3) 2x^2 dx=18}.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-denser-rod}<figcaption>The rod is drawn thicker where each metre of it is heavier. The real rod is thin all the way along. One short piece, of length {m:delta x}, is marked out at a distance {m:x} from A. The centre of mass G is nearer the heavier end B.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> if each metre of a rod at distance {m:x} from {m:A} has mass {m:m(x)}, then the rod&rsquo;s mass is {m:M=int m(x) dx} and {m:bar(x)=frac(int x m(x) dx, M)}, from {m:A}.</p>
       <ul class="tick">
@@ -993,6 +999,28 @@
         <p>Set this equal to 1.6: {m:2a=1.6a+1.6}, so {m:0.4a=1.6} and {m:a=4}.</p>
         <p>However long the solid is, {m:bar(x)} stays below 2, because {m:frac(2a, a+1)} is always less than 2. A solid of this shape that went on for ever would balance at {m:x=2}.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="centre-of-mass-solids">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why a uniform solid cone balances one quarter of the way up from its base, when a triangle balances one third of the way up. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Slice the cone into thin {term:disc|discs} at right angles to its axis. A disc&rsquo;s radius grows in step with its distance {m:x} from the vertex, so its volume grows with {m:x^2}. A triangle&rsquo;s strips grow only with {m:x}. So more of the cone is near its base, and it balances lower.</p>
+      <p>Turn the line {m:y=frac(x, 6)} about the x-axis, from {m:x=0} to {m:x=60}, in centimetres. {m:pi} and the density cancel. {m:int(0, 60) y^2 dx=2000} and {m:int(0, 60) x y^2 dx=90000}, so {m:bar(x)=frac(90000, 2000)=45}. {m:G} is 45 cm from the vertex, so it is 15 cm above the base: one quarter of 60 cm.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that the solid is a stack of thin discs, each with its centre on the axis <a class="explain-back" href="#s-1-a-solid-of-revolution-is-a-stack-of-di">Look again: A solid of revolution is a stack of discs</a></li>
+        <li>says that a disc&rsquo;s volume goes with the square of its radius, so {m:y^2} is in both integrals <a class="explain-back" href="#s-3-the-centre-of-mass-by-integration">Look again: The centre of mass by integration</a></li>
+        <li>compares the discs of a cone with the strips of a triangle to say why the cone balances lower <a class="explain-back" href="#s-4-the-cone-one-quarter-of-the-way-up">Look again: The cone: one quarter of the way up</a></li>
+        <li>says which end the distance is measured from: three quarters from the vertex is one quarter from the base <a class="explain-back" href="#s-4-the-cone-one-quarter-of-the-way-up">Look again: The cone: one quarter of the way up</a></li>
+      </ul>
     </div>
   </div>
 </section>

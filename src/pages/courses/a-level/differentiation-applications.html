@@ -534,6 +534,7 @@
     <div class="key">
       <p><b>Key idea:</b> to find the greatest or least value of a quantity Q that depends on one variable x, write Q as a function of x, solve {m:frac(dQ, dx)=0}, and check the nature of each solution. Then put the x-value into Q. This finds a maximum or a minimum where the gradient is 0, so the x-value must be allowed in the problem. If the allowed values of x stop at an end point, the quantity at the end point must be compared too. For example, if {m:Q=x^2} and x is allowed only from 1 to 3, there is no stationary point in that range. The greatest value is at the end point {m:x=3}, where {m:Q=9}.</p>
     </div>
+    <figure class="figure-lg">{fig:differentiation-applications-setup-rectangle}<figcaption>Look at the rectangle. Its perimeter is 40 cm, so the width x and the length {m:20-x} add to 20.</figcaption></figure>
     <figure class="figure-lg">{fig:differentiation-applications-optimise-rectangle}<figcaption>The area {m:A=x(20-x)} of a rectangle with perimeter 40 cm, against its width x cm. The greatest area is at the marked maximum point, (10, 100).</figcaption></figure>
     <div class="worked">
       <h3>Worked example</h3>
@@ -545,6 +546,7 @@
         <li>{m:A=10*10=100}. The greatest area is 100 cm&sup2;, when the rectangle is a square of side 10 cm.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:differentiation-applications-setup-wall}<figcaption>This is the field in the next example. Look at the three sides of fence. The wall is the fourth side.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A farmer has 60 m of fence. She uses it for three sides of a rectangular field. The fourth side is a wall. Find the greatest possible area of the field.</p>
@@ -567,7 +569,7 @@
       <ul class="wrong"><li data-if="6">6 is the value of x that gives the greatest product. The question asks for the product.</li><li data-if="12">12 is the sum of the two numbers. The question asks for their product.</li></ul>
       <div class="solution"><p>The numbers are x and {m:12-x}. The product is {m:P=x(12-x)=12x-x^2}. {m:frac(dP, dx)=12-2x=0} gives {m:x=6}. {m:frac(d^2P, dx^2)=-2} is negative: a maximum. {m:P=6*6=36}.</p></div>
     </div>
-    <div class="q" data-answers="8" data-mode="value">
+    <div class="q" data-answers="8" data-mode="value" data-context="money">
       <p class="qtext">The cost, in pounds, of making a container is {m:C=x+frac(16, x)}, for {m:x > 0}. Find the least possible value of C.</p>
       <ol class="ladder"><li>Write {m:frac(16, x)} as {m:16x^(-1)}, then differentiate and solve {m:frac(dC, dx)=0}.</li><li>Write {m:x^(-2)} as {m:frac(1, x^2)}, then multiply both sides by {m:x^2}.</li><li>Only keep an answer that satisfies {m:x > 0}. Then put it into C.</li></ol>
       <ul class="wrong"><li data-if="4">4 is the value of x that gives the least cost. The question asks for the least value of C.</li><li data-if="20">You wrote {m:4+16}. The second term is {m:frac(16, x)}, which is {m:frac(16, 4)=4} when {m:x=4}.</li></ul>
@@ -828,7 +830,7 @@
         </ul>
       </div>
     </div>
-    <div class="q" data-answers="4x^3-48x^2+144x;144x-48x^2+4x^3" data-mode="exact" data-marks="2">
+    <div class="q" data-answers="4x^3-48x^2+144x;144x-48x^2+4x^3" data-mode="exact" data-marks="2" data-context="design-technology">
       <ul class="facts"><li>A box with no lid is made from a square sheet of card, 12 cm by 12 cm. A square of side x cm is cut from each corner, and the sides are folded up.</li><li>The base of the box is a square of side {m:12-2x} cm, and its height is x cm. Its volume is {m:V=x(12-2x)^2} cm&sup3;, for {m:0 < x < 6}.</li></ul>
       <p class="qtext"><b>(a)</b> [2 marks] Expand and simplify {m:x(12-2x)^2}. Type it like 5x^3-2x^2+7x.</p>
       <figure class="qfig-lg">{fig:differentiation-applications-q-box-net}</figure>
@@ -902,6 +904,9 @@
     <ul class="tick">
       <li><b>The tangent equation.</b> The gradient of a curve at a point is the gradient of the tangent there. A straight line is fixed by one point and its gradient, so the tangent is the line through the point on the curve with that gradient.</li>
       <li><b>The normal.</b> A line with gradient m goes across 1 and up m. Turn that step through a right angle: it becomes across {m:-m} and up 1, so the new gradient is {m:frac(1, -m)=-frac(1, m)}. So two lines at right angles have gradients that multiply to {m:-1}. If {m:m=0}, the new step is across 0 and up 1: straight up, a vertical line.</li>
+    </ul>
+    <figure class="figure-lg">{fig:differentiation-applications-quarter-turn}<figcaption>Look at the two steps for {m:m=2}. On the tangent, go across 1 and up m. After a quarter turn the step is on the normal: up 1 and across {m:-m}.</figcaption></figure>
+    <ul class="tick">
       <li><b>Increasing and decreasing.</b> If the gradient is positive at every point of an interval, the curve rises as you move along it. A full proof needs ideas beyond A-level, but the picture is clear: a tangent that slopes up everywhere cannot belong to a curve that goes down.</li>
       <li><b>Stationary points.</b> A smooth curve, with no break and no corner, can only turn from rising to falling, or from falling to rising, by passing through a point where its gradient is 0. That is why the stationary points are where to look for a maximum or a minimum. The reverse is not true: {m:y=x^3} has a stationary point at the origin and does not turn.</li>
       <li><b>The second derivative test.</b> At a stationary point the gradient is 0. If {m:frac(d^2y, dx^2) > 0}, the gradient is increasing, so it is negative a little before and positive a little after: the curve goes down, then up. If {m:frac(d^2y, dx^2) < 0}, it is the other way round. If {m:frac(d^2y, dx^2)=0}, you cannot tell whether the gradient changes sign: {m:y=x^4} and {m:y=x^3} are two examples with different results.</li>

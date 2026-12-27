@@ -13,6 +13,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/regression.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/regression.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'regression.html'), 'utf8');
 
@@ -360,9 +361,16 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 test('the figures are drawn from the page\'s data, with each line the data\'s own least squares line', () => {
   const pointsOf = (svg) => [...svg.matchAll(/<circle class="pt" data-x="(-?[\d.]+)" data-y="(-?[\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
   const squares = FIGURES['regression-squares']();
-  assert.deepEqual(pointsOf(squares), FOUR_X.map((x, i) => [x, FOUR_Y[i]]));
+  // the four points under each of the two lines, and squares whose sides are the distances to that line
+  const fourPoints = FOUR_X.map((x, i) => [x, FOUR_Y[i]]);
+  assert.deepEqual(pointsOf(squares), [...fourPoints, ...fourPoints]);
+  const distancesOf = (panel) => [...squares.matchAll(new RegExp(`data-panel="${panel}" data-distance="([^"]*)"`, 'g'))].map((m) => Number(m[1]));
+  assert.deepEqual([distancesOf(1), distancesOf(2)], [[-1, 1], [0.3, -0.9, 0.9, -0.3]]);
+  for (const [panel, total] of [[1, 2], [2, 1.8]]) {
+    assert.equal(Number(distancesOf(panel).reduce((sum, distance) => sum + distance * distance, 0).toFixed(6)), total);
+    assert.ok(squares.includes(`total area ${total}<`), `panel ${panel} prints its total`);
+  }
   assert.match(squares, /data-line-a="0.5" data-line-b="2.2"/);
-  assert.deepEqual([...squares.matchAll(/data-residual="(-?[\d.]+)"/g)].map((m) => Number(m[1])), [0.3, -0.9, 0.9, -0.3]);
   const residualPlot = FIGURES['regression-residual-plot']();
   assert.deepEqual(pointsOf(residualPlot), [[2, 0], [4, 0.8], [6, 1.6], [8, -4.6], [10, 1.2], [12, 1]]);
   const decoded = FIGURES['regression-decoded']();
@@ -444,4 +452,14 @@ test('each label of the two-lines figure is nearer its own line than the other l
   assert.ok(toYOnX(at['y on x']) < toXOnY(at['y on x']) / 2, 'y on x is much nearer its own line');
   assert.ok(toXOnY(at['x on y']) < toYOnX(at['x on y']) / 2, 'x on y is much nearer its own line');
   assert.match(page, /\{fig:regression-both-lines\}<figcaption>[^<]*dashed: y on x; solid: x on y/);
+});
+
+test('the added figures: the courier\u2019s residuals add up to nothing, and the arch\u2019s are below, above and below again', () => {
+  const courier = FIGURES['regression-courier']();
+  assert.deepEqual([numberDataOf(courier, 'line-a'), numberDataOf(courier, 'line-b')], [[20.8], [2.6]]);
+  const residuals = numberDataOf(courier, 'residual');
+  residuals.forEach((residual, i) => assert.ok(isClose(residual, ROUND_MINUTES[i] - 20.8 - 2.6 * PARCELS[i]), `round ${i + 1}`));
+  const arch = numberDataOf(FIGURES['regression-residual-arch'](), 'y');
+  for (const list of [residuals, arch]) assert.ok(isClose(list.reduce((sum, residual) => sum + residual, 0), 0));
+  assert.deepEqual([arch[0], arch[3], arch.at(-1)].map(Math.sign), [-1, 1, -1]);
 });

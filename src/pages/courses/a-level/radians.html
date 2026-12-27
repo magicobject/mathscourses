@@ -203,7 +203,7 @@
         <li>The acute angle is {m:pi-frac(2pi, 3)=frac(pi, 3)}.</li>
         <li>Sine is positive in quadrant 2, so {m:sin(frac(2pi, 3))=sin(frac(pi, 3))=frac(sqrt(3), 2)}.</li>
       </ol>
-      <!-- No figure: the unit circle figure above shows the point at pi/3, and the quadrant 2 point is its mirror image in the y-axis. -->
+      <figure class="figure-lg">{fig:radians-angle-two-thirds}<figcaption>Look at the small angle between the radius and the negative x-axis. It is {m:frac(pi, 3)}.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: quadrant 3</h3>
@@ -213,7 +213,7 @@
         <li>The acute angle is {m:frac(7pi, 6)-pi=frac(pi, 6)}.</li>
         <li>Cosine is negative in quadrant 3, so {m:cos(frac(7pi, 6))=-cos(frac(pi, 6))=-frac(sqrt(3), 2)}.</li>
       </ol>
-      <!-- No figure: the unit circle figure above shows pi/6, and the quadrant 3 point is its reflection through the origin. -->
+      <figure class="figure-lg">{fig:radians-angle-seven-sixths}<figcaption>Look at the small angle below the negative x-axis. It is {m:frac(pi, 6)}.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: quadrant 4</h3>
@@ -223,7 +223,7 @@
         <li>The acute angle is {m:2pi-frac(7pi, 4)=frac(pi, 4)}.</li>
         <li>Tangent is negative in quadrant 4, so {m:tan(frac(7pi, 4))=-tan(frac(pi, 4))=-1}.</li>
       </ol>
-      <!-- No figure: the point is below the x-axis, where the x-coordinate is positive and the y-coordinate is negative. -->
+      <figure class="figure-lg">{fig:radians-angle-seven-quarters}<figcaption>Look at the small angle below the positive x-axis. It is {m:frac(pi, 4)}.</figcaption></figure>
     </div>
     <h3>Using a calculator in radians</h3>
     <p>Set your own calculator to {term:radian-mode|radian mode}. The screen shows RAD or R. In degree mode, {m:sin(30)} is 0.5. In radian mode, {m:sin(30)} means the sine of 30 radians, which is {m:-0.988}. A wrong mode gives a wrong answer without any warning.</p>
@@ -532,13 +532,14 @@
         <li>Your calculator must be in radian mode to find {m:sin(theta)} for an angle that has no exact value.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:radians-chord-half}<figcaption>Look at the dashed line from O to M, the middle of the chord. It cuts the angle {m:theta} into two equal halves, so AM is {m:r sin(frac(theta, 2))}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the area of a segment</h3>
       <p>A sector has radius 10 cm and angle {m:frac(pi, 2)}. Find the area of the segment cut off by the chord AB.</p>
       <ol class="steps">
         <li>The sector has area {m:frac(1, 2)*10^2*frac(pi, 2)=25pi}, which is 78.54.</li>
         <li>The triangle OAB has area {m:frac(1, 2)*10^2*sin(frac(pi, 2))=50}.</li>
-        <li>The segment has area {m:25pi-50=28.5} cm&sup2; to 3 significant figures. This is the shaded part of the figure.</li>
+        <li>The segment has area {m:25pi-50=28.5} cm&sup2; to 3 significant figures. This is the shaded part of the first picture in this lesson.</li>
       </ol>
     </div>
     <div class="worked">
@@ -682,8 +683,9 @@
         <li>The second solution is {m:-alpha=-frac(pi, 3)}. Both are inside the interval.</li>
         <li>The solutions are {m:x=-frac(pi, 3)} and {m:x=frac(pi, 3)}.</li>
       </ol>
-      <!-- No figure: cosine is symmetrical about the y-axis, so the two solutions are mirror images of each other. -->
+      <!-- The picture is below this box, where it has the full width. -->
     </div>
+    <figure class="figure-lg">{fig:radians-cos-graph}<figcaption>Look at the cosine graph in the worked example above. It is the same on both sides of the y-axis. So the dashed line {m:y=frac(1, 2)} cuts it at {m:-frac(pi, 3)} and at {m:frac(pi, 3)}, which are mirror images.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a multiple of the angle</h3>
       <p>Solve {m:sin(2x)=frac(1, 2)} for {m:0<=x<=pi}.</p>
@@ -1106,7 +1108,13 @@
       <li><b>Why a full turn is {m:2pi} radians.</b> One radian cuts off an arc of length r. The whole circumference is {m:2pi*r}, which is {m:2pi} radius-lengths. So there are {m:2pi} radians in a full turn, and {m:pi} in a half turn.</li>
       <li><b>Why the formulae need radians.</b> The angle {m:theta} is the fraction {m:frac(theta, 2pi)} of a full turn only when {m:theta} is in radians. With that fraction, the arc is {m:frac(theta, 2pi)*2pi*r=r theta} and the sector is {m:frac(theta, 2pi)pi r^2=frac(1, 2) r^2 theta}. In degrees the fraction is {m:frac(theta, 360)}, and the same working leaves a {m:frac(pi, 180)} in each formula.</li>
       <li><b>Why the chord is {m:2 r sin(frac(theta, 2))}.</b> The triangle OAB has two sides of length r. Draw the line from O to the middle of AB. It cuts the triangle into two right-angled triangles, each with hypotenuse r and angle {m:frac(theta, 2)} at O. The half-chord is opposite that angle, so it is {m:r sin(frac(theta, 2))}.</li>
-      <li><b>Why {m:sin(theta)~=theta} for a small angle.</b> Take the unit circle, with centre O and radius 1. Let A be the point {m:(1, 0)}. Let B be the point of the circle at angle {m:theta}, where {m:0<theta<frac(pi, 2)}. The tangent to the circle at A meets the line OB, extended, at T. The exam question at the end of this page has a picture of this shape. Triangle OAB has base 1 and height {m:sin(theta)}, so its area is {m:frac(1, 2) sin(theta)}. The sector OAB has area {m:frac(1, 2)*1^2theta=frac(1, 2) theta}. Triangle OAT has base 1 and height AT, which is {m:tan(theta)}, so its area is {m:frac(1, 2) tan(theta)}. The sector lies inside triangle OAT and contains triangle OAB, so {m:frac(1, 2) sin(theta)<frac(1, 2) theta<frac(1, 2) tan(theta)}. Multiply by 2, divide by {m:sin(theta)}, and use {m:tan(theta)=frac(sin(theta), cos(theta))}. This gives {m:1<frac(theta, sin(theta))<frac(1, cos(theta))}. As {m:theta} gets close to 0, {m:cos(theta)} gets close to 1, so {m:frac(theta, sin(theta))} is squeezed close to 1. So {m:sin(theta)} is close to {m:theta}. For tangent, {m:tan(theta)=frac(sin(theta), cos(theta))}, with {m:sin(theta)} close to {m:theta} and {m:cos(theta)} close to 1, so {m:tan(theta)} is close to {m:theta} too.</li>
+      <li><b>Why {m:sin(theta)~=theta} for a small angle.</b> Take the unit circle, with centre O and radius 1. Let A be the point {m:(1, 0)}. Let B be the point of the circle at angle {m:theta}, where {m:0<theta<frac(pi, 2)}. The tangent to the circle at A meets the line OB, extended, at T. The three pictures below shade three areas, from the smallest to the largest. The angle is drawn large so that you can see the difference. Triangle OAB has base 1 and height {m:sin(theta)}, so its area is {m:frac(1, 2) sin(theta)}.
+        <figure class="figure-lg">{fig:radians-nested-triangle}<figcaption>Look at the shaded triangle OAB. Its height is {m:sin(theta)}.</figcaption></figure>
+        The sector OAB has area {m:frac(1, 2)*1^2theta=frac(1, 2) theta}.
+        <figure class="figure-lg">{fig:radians-nested-sector}<figcaption>Look at the shaded sector. It holds triangle OAB and a little more, out to the arc.</figcaption></figure>
+        Triangle OAT has base 1 and height AT, which is {m:tan(theta)}, so its area is {m:frac(1, 2) tan(theta)}.
+        <figure class="figure-lg">{fig:radians-nested-tangent}<figcaption>Look at the shaded triangle OAT. It holds the whole sector and a corner more.</figcaption></figure>
+        The sector lies inside triangle OAT and contains triangle OAB, so {m:frac(1, 2) sin(theta)<frac(1, 2) theta<frac(1, 2) tan(theta)}. Multiply by 2, divide by {m:sin(theta)}, and use {m:tan(theta)=frac(sin(theta), cos(theta))}. This gives {m:1<frac(theta, sin(theta))<frac(1, cos(theta))}. As {m:theta} gets close to 0, {m:cos(theta)} gets close to 1, so {m:frac(theta, sin(theta))} is squeezed close to 1. So {m:sin(theta)} is close to {m:theta}. For tangent, {m:tan(theta)=frac(sin(theta), cos(theta))}, with {m:sin(theta)} close to {m:theta} and {m:cos(theta)} close to 1, so {m:tan(theta)} is close to {m:theta} too.</li>
       <li><b>Why {m:cos(theta)~=1-frac(theta^2, 2)}.</b> Later, in Addition formulae, double angles and the R-form, you will meet {m:cos(theta)=1-2 sin^2(frac(theta, 2))}, where {m:sin^2(frac(theta, 2))} means the sine of {m:frac(theta, 2)}, squared. Put {m:sin(frac(theta, 2))~=frac(theta, 2)} into it and you get {m:1-2*frac(theta^2, 4)=1-frac(theta^2, 2)}.</li>
       <li><b>Why the second solution of a tangent equation is {m:alpha+pi}.</b> The tangent repeats every {m:pi}. Half a turn takes the point P on the unit circle to the opposite point, so both coordinates change sign: {m:sin(x+pi)=-sin(x)} and {m:cos(x+pi)=-cos(x)}. So {m:tan(x+pi)=frac(-sin(x), -cos(x))=tan(x)}. The line through O is the same line, as you saw on <a href="trig-graphs.html">Trigonometric graphs and exact values</a>.</li>
       <li><b>Why the calculator mode matters.</b> {m:sin(30)} means the sine of 30 radians in radian mode, and the sine of 30 degrees in degree mode. They are different numbers: {m:-0.988} and 0.5. A calculator gives no warning, so check for RAD every time.</li>

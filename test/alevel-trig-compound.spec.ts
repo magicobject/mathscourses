@@ -976,6 +976,8 @@ type Stated = {
   desc: Record<string, string>; // what the text alternative says for each marked point (the coordinates)
   on: Record<string, number[]>;
   hlines?: Record<string, number>;
+  vlines?: Record<string, number>; // a dashed line right up the picture, with its own label
+  dashed?: { a: Pt; b: Pt }[]; // short dashed guides with no label
   segs?: Record<string, { a: Pt; b: Pt }>;
   tags?: Record<string, Pt>;
   equal?: boolean; // the same scale on both axes
@@ -1009,14 +1011,30 @@ const STATED: Record<string, Stated> = {
     equal: true, vertices: ['(4, 0)', '(4, 3)', '(6, 0)', '(11, 0)', '(11, 12)'],
   },
   [`${ID}-circle`]: {
-    curves: [{ cls: 'curve', f: arcFn(1), from: -1, to: 1 }, { cls: 'curve-b', f: arcFn(0.3), from: 0.3 * Math.cos(UA), to: 0.3 * Math.cos(UB) }],
+    curves: [{ cls: 'curve', f: arcFn(1), from: Math.cos(100 * RAD), to: 1 }, { cls: 'curve-b', f: arcFn(0.3), from: 0.3 * Math.cos(UA), to: 0.3 * Math.cos(UB) }],
     points: { p: [Math.cos(UA), Math.sin(UA)], q: [Math.cos(UB), Math.sin(UB)] }, on: { p: [0], q: [0] },
-    labels: { p: 'P', q: 'Q', pq: 'PQ', ang: 'A - B' }, desc: { p: 'The point P', q: 'the point Q' },
+    labels: { p: 'P', q: 'Q', pq: 'PQ', ang: 'A - B', cp: '(cos(A), sin(A))', cq: '(cos(B), sin(B))' }, desc: { p: 'The point P', q: 'The point Q' },
     segs: {
       op: { a: [0, 0], b: [Math.cos(UA), Math.sin(UA)] }, oq: { a: [0, 0], b: [Math.cos(UB), Math.sin(UB)] },
       pq: { a: [Math.cos(UA), Math.sin(UA)], b: [Math.cos(UB), Math.sin(UB)] },
     },
-    tags: { ang: [0.68 * Math.cos((UA + UB) / 2), 0.68 * Math.sin((UA + UB) / 2)] }, equal: true,
+    tags: { ang: [0.5 * Math.cos((UA + UB) / 2), 0.5 * Math.sin((UA + UB) / 2)], cp: [0.74, 1.08], cq: [1.5, Math.sin(UB)] }, equal: true,
+    vertices: ['(cos(A), sin(A))', '(cos(B), sin(B))'],
+  },
+  [`${ID}-circle-turned`]: {
+    curves: [
+      { cls: 'curve', f: arcFn(1), from: Math.cos(100 * RAD), to: 1 },
+      { cls: 'curve-b', f: arcFn(0.3), from: 0.3 * Math.cos(UA - UB), to: 0.3 },
+      { cls: 'curve-c', f: arcFn(1.12), from: 1.12 * Math.cos(UB), to: 1.12 * Math.cos(0.02) },
+    ],
+    points: { p: [Math.cos(UA - UB), Math.sin(UA - UB)], q: [1, 0] }, on: { p: [0], q: [0] },
+    labels: { p: 'P', q: 'Q', pqt: 'PQ', ang: 'A - B', cp: '(cos(A - B), sin(A - B))', cq: '(1, 0)', by: 'turn by B' }, desc: { p: 'The point P', q: 'The point Q' },
+    segs: {
+      op: { a: [0, 0], b: [Math.cos(UA - UB), Math.sin(UA - UB)] }, oq: { a: [0, 0], b: [1, 0] },
+      pq: { a: [Math.cos(UA - UB), Math.sin(UA - UB)], b: [1, 0] },
+    },
+    tags: { ang: [0.52 * Math.cos(23 * RAD), 0.52 * Math.sin(23 * RAD)], cp: [1.34, 0.86], cq: [1.13, -0.17], by: [1.48, 0.24], pqt: [0.73, 0.42] }, equal: true,
+    vertices: ['(cos(A - B), sin(A - B))', '(1, 0)'],
   },
   [`${ID}-double`]: {
     curves: [
@@ -1046,6 +1064,20 @@ const STATED: Record<string, Stated> = {
     points: { max: [T1, 5], min: [T2, -5], cut: [0, 4] }, on: { max: [0], min: [0], cut: [0] },
     labels: { max: `(36.9${DEG}, 5)`, min: `(216.9${DEG}, -5)`, cut: `(0${DEG}, 4)`, top: 'y = 5', bottom: 'y = -5' },
     desc: { max: `(36.9${DEG}, 5)`, min: `(216.9${DEG}, -5)`, cut: `(0${DEG}, 4)` }, hlines: { top: 5, bottom: -5 }, meets: true,
+  },
+  // lesson 6: at x = 30 the parts are 3 sin(30) = 1.5 and 4 cos(30) = 3.46, and their sum is 4.96 (the key says so; the dots carry no label)
+  [`${ID}-sum`]: {
+    curves: [{ cls: 'curve', f: wave, from: 0, to: 360 }, { cls: 'curve-b', f: (x) => 3 * S(x), from: 0, to: 360 }, { cls: 'curve-c', f: (x) => 4 * C(x), from: 0, to: 360 }],
+    points: { sum: [30, wave(30)], cos: [30, 4 * C(30)], sin: [30, 1.5] }, on: { sum: [0], cos: [2], sin: [1] },
+    labels: { v: `x = 30${DEG}` }, desc: { sum: `(30${DEG}, 4.96)`, cos: `(30${DEG}, 3.46)`, sin: `(30${DEG}, 1.5)` }, vlines: { v: 30 },
+  },
+  // lesson 6: 5 sin(x + 53.13) peaks at 36.87 and falls through zero at 126.87; sin(x) does so at 180
+  [`${ID}-shift`]: {
+    curves: [{ cls: 'curve', f: (x) => 5 * S(x + atanD(4 / 3)), from: 0, to: 360 }, { cls: 'curve-b', f: S, from: 0, to: 360 }],
+    points: { h5: [90 - atanD(4 / 3), 5], h1: [90, 1] }, on: { h5: [0], h1: [1] },
+    labels: { h5: '5', h1: '1', move: `53.1${DEG}` }, desc: { h5: `(36.9${DEG}, 5)`, h1: `(90${DEG}, 1)` },
+    segs: { move: { a: [180, 2.4], b: [180 - atanD(4 / 3), 2.4] } },
+    dashed: [{ a: [180 - atanD(4 / 3), 0], b: [180 - atanD(4 / 3), 2.4] }, { a: [180, 0], b: [180, 2.4] }],
   },
   [`${ID}-wave-solve`]: {
     curves: [{ cls: 'curve', f: wave, from: 0, to: 360 }],
@@ -1131,10 +1163,14 @@ test('every curve is read back from its drawn path and is the function the page 
       if (Math.abs(c.px - m.px(wx)) > 0.6 || Math.abs(c.py - m.py(wy)) > 0.6) problems.push(`${id}/${c.name}: drawn at (${c.x.toFixed(2)}, ${c.y.toFixed(2)}) not at (${wx}, ${wy})`);
       for (const k of st.on[c.name]) if (Math.abs(st.curves[k].f(wx) - wy) > 1e-9) problems.push(`${id}/${c.name}: (${wx}, ${wy}) is not on curve ${k}`);
     }
-    // horizontal guide lines (right-hand sides): across the whole picture, at the value named; there are no vertical ones
+    // horizontal guide lines (right-hand sides): across the whole picture, at the value named. Vertical ones are only where stated
+    const vertical = Object.values(st.vlines ?? {}).map((x): { a: Pt; b: Pt } => ({ a: [x, g.ymin], b: [x, g.ymax] }));
+    for (const { a, b } of [...vertical, ...(st.dashed ?? [])]) {
+      if (!m.guides.some((v) => Math.abs(v.x1 - m.px(a[0])) < 0.6 && Math.abs(v.y1 - m.py(a[1])) < 0.6 && Math.abs(v.x2 - m.px(b[0])) < 0.6 && Math.abs(v.y2 - m.py(b[1])) < 0.6)) problems.push(`${id}: no dashed line from (${a}) to (${b})`);
+    }
     const hs = m.guides.filter((l) => l.y1 === l.y2);
     expect(hs.length, `${id}: horizontal guide lines`).toBe(Object.keys(st.hlines ?? {}).length);
-    expect(m.guides.length, `${id}: guide lines`).toBe(hs.length);
+    expect(m.guides.length, `${id}: guide lines`).toBe(hs.length + vertical.length + (st.dashed ?? []).length);
     for (const y of Object.values(st.hlines ?? {})) {
       const l = hs.find((v) => Math.abs(v.y1 - m.py(y)) < 0.6);
       if (!l) problems.push(`${id}: no horizontal guide line at y = ${y}`); else if (Math.abs(l.x1 - m.px(g.xmin)) > 0.6 || Math.abs(l.x2 - m.px(g.xmax)) > 0.6) problems.push(`${id}: the guide at y = ${y} does not cross the picture`);
@@ -1219,6 +1255,7 @@ test('every label says its own point, and is nearest its own item and 4px clear 
       ...m.circles.map((c) => ({ name: c.name, point: true, at: (qx: number, qy: number) => Math.hypot(qx - c.px, qy - c.py) })),
       ...Object.keys(st.hlines ?? {}).map((name) => ({ name, point: false, at: (_qx: number, qy: number) => Math.abs(qy - m.py(st.hlines![name])) })),
       ...Object.entries(st.segs ?? {}).map(([name, s]) => ({ name, point: false, at: (qx: number, qy: number) => dist(s.a, s.b, qx, qy) })),
+      ...Object.keys(st.vlines ?? {}).map((name) => ({ name, point: false, at: (qx: number) => Math.abs(qx - m.px(st.vlines![name])) })),
       ...Object.entries(st.tags ?? {}).map(([name, p]) => ({ name, point: false, at: (qx: number, qy: number) => Math.hypot(qx - m.px(p[0]), qy - m.py(p[1])) })),
     ];
     const boxes: { name: string; x0: number; x1: number; y0: number; y1: number }[] = [];

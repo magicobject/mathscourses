@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/elastic-energy.mjs';
+import { FIGURES, DROPPED_ONTO_SPRING, RELEASED_STRING, STRETCHED_FURTHER, releasedSpeedAt } from '../src/book/fmech/figures/elastic-energy.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/elastic-energy.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/elastic-energy.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -256,4 +256,24 @@ test('the page defines its letters, measures x from the natural length, and says
   for (const block of fullPage.match(/<div class="worked(?: faded)?">[\s\S]*?<\/div>/g)) {
     if (/vertical|bungee|dropped|O, and|from O/.test(block)) assert.match(block, /[Zz]ero level/, block.slice(0, 120));
   }
+});
+
+test('the two strips of the stretching-further picture hold 0.8 J and 1.6 J', () => {
+  assert.equal(STRETCHED_FURTHER.stiffness, 20 / 0.5);
+  const works = [...FIGURES['elastic-energy-further']().matchAll(/data-work="([\d.]+)"/g)].map((match) => Number(match[1]));
+  assert.deepEqual(works, [0.8, 1.6]);
+});
+
+test('the released particle speeds up as the string shortens, to the speeds the examples find', () => {
+  assert.deepEqual(RELEASED_STRING.extensions.map((extension) => Number(releasedSpeedAt(extension).toFixed(3))), [0, 2.598, 3]);
+  const text = FIGURES['elastic-energy-released']().replace(/<[^>]*>/g, ' ');
+  assert.doesNotMatch(text, /2\.6|3 m s/, 'the speeds are not given away');
+});
+
+test('the ball falls 0.6 + x and the compression drawn is the one the working finds, without printing it', () => {
+  const { drop, compression } = DROPPED_ONTO_SPRING;
+  assert.ok(Math.abs(0.5 * 9.8 * (drop + compression) - 0.5 * 98 * compression ** 2) < 1e-9);
+  const svg = FIGURES['elastic-energy-dropped']();
+  assert.match(svg, /data-falls="0\.6,0\.3"/);
+  assert.doesNotMatch(svg.replace(/<[^>]*>/g, ' '), /0\.3|0\.9/);
 });

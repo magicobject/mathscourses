@@ -83,6 +83,7 @@ test.describe('the Hooke\'s law page is well formed', () => {
   test('the figures are drawn', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="springLine"]')).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="twoStrings"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg[data-figure="forceGraph"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg[data-figure="forceDiagram"]')).toHaveCount(2);
     await expect(page.locator('svg.graph-svg[data-figure="inclinedPlane"]')).toHaveCount(2);

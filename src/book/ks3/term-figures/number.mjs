@@ -50,7 +50,7 @@ export const NUMBER_FIGURES = {
     text(160, 182, 'no number divides both: simplest form', 'sm')),
 
   'place-value': figure('Four columns headed hundreds, tens, ones and tenths with a digit in each, and arrows between them showing times ten going left and divide by ten going right',
-    ...['hundreds', 'tens', 'ones', 'tenths'].map((name, i) => { const x = [30, 94, 158, 242][i]; return group(rect(x, 70, 58, 60, i === 1 ? 'fy' : 'fb'), text(x + 29, 60, name, 'sm'), text(x + 29, 112, ['2', '7', '4', '6'][i], 'xl')); }),
+    ...['hundreds', 'tens', 'ones', 'tenths'].map((name, i) => { const x = [30, 94, 158, 242][i]; return group(rect(x, 70, 58, 60, i === 1 ? 'fy' : 'fb'), text(x + [20, 33, 37, 29][i], 60, name, 'sm'), text(x + 29, 112, ['2', '7', '4', '6'][i], 'xl')); }),
     text(228, 120, '.', 'xl'),
     arrow(290, 160, 40, 160, 's-hl'), text(165, 184, '&times; 10 each step left', 'sm c-hl'), arrow(40, 34, 290, 34, 's-teal'), text(165, 24, '&divide; 10 each step right', 'sm c-teal')),
 
@@ -111,7 +111,7 @@ export const NUMBER_FIGURES = {
 
   'significant-figure': figure('The number zero point zero zero four seven two nine in boxes, with the leading zeros greyed out and the digits that count numbered first, second, third and fourth',
     ...digitBoxes(40, 70, ['0', '.', '0', '0', '4', '7', '2', '9'], 30, ['fw', '', 'fw', 'fw', 'fy', 'fy', 'fy', 'fy']), text(40 + 3.5 * 30, 160, 'zeros at the start do not count', 'sm'),
-    ...['1st', '2nd', '3rd', '4th'].map((n, i) => text(40 + (4 + i) * 30 + 15, 56, n, 'sm c-hl')), text(160, 192, 'count from the first digit that is not zero', 'sm')),
+    ...['1st', '2nd', '3rd', '4th'].map((n, i) => text(40 + (4 + i) * 30 + 15, i % 2 ? 36 : 56, n, 'sm c-hl')), text(160, 192, 'count from the first digit that is not zero', 'sm')),
 
   'decimal-place': figure('The number three point eight four six in boxes with the digits after the point labelled first, second and third decimal place',
     ...digitBoxes(50, 60, ['3', '.', '8', '4', '6'], 44, ['fb', '', 'fy', 'fy', 'fy']), ...['1st', '2nd', '3rd'].map((n, i) => group(text(50 + (2 + i) * 44 + 22, 140, n, 'lg c-hl'), text(50 + (2 + i) * 44 + 22, 162, 'd.p.', 'sm c-hl'))),
@@ -119,7 +119,7 @@ export const NUMBER_FIGURES = {
 
   'standard-form': figure('A large number written in boxes with a curved arrow showing the decimal point moving five places left, and the result written as a number between one and ten times a power of ten',
     ...digitBoxes(50, 50, ['3', '6', '0', '0', '0', '0'], 34, ['fy', 'fy', 'fw', 'fw', 'fw', 'fw']), path('M258 116 Q154 190 88 116', 's-hl'), head(88, 116, 100, 'k-hl'), text(168, 104, 'move the point 5 places', 'sm c-hl'),
-    text(92, 192, '3.6 &times; 10', 'xl', 'start'), text(190, 180, '5', 'lg c-hl', 'start')),
+    text(92, 192, '3.6 &times; 10<tspan class="lg c-hl" dy="-12">5</tspan>', 'xl', 'start')),
 
   'square-root': figure('A square with its area and the length of one side labelled with letters',
     rect(80, 40, 100, 100, 'fy'), text(130, 96, 'area A', 'lg'), text(130, 174, 'side s', 'lg c-hl'), line(80, 150, 180, 150, 's-hl bold'), text(250, 70, 's &times; s = A', 'lg', 'middle'), text(250, 106, 's = &radic;A', 'xl c-hl'),

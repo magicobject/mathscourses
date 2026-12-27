@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { BIG_IDEAS_DATA, BIG_IDEAS_DOORS_PATH, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB_PATH, BIG_IDEAS_IDEA_DATA, BIG_IDEAS_LEGENDS_PATH, BIG_IDEAS_OLD_ADDRESSES } from './support/big-ideas-pages';
+import { BIG_IDEAS_DATA, BIG_IDEAS_DOORS_PATH, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB_PATH, BIG_IDEAS_IDEA_DATA, BIG_IDEAS_LEGENDS_PATH, BIG_IDEAS_OLD_ADDRESSES, BIG_IDEAS_TRAIL_DATA } from './support/big-ideas-pages';
 import { servedPath } from '../scripts/served-path.mjs';
 
 // The Big Ideas strand (/big-ideas/, docs/big-ideas-plan.md): short, wonder-led pages with no marks and no timers.
@@ -68,6 +68,35 @@ test.describe('start from what you like', () => {
   });
 });
 
+test.describe('interest trails', () => {
+  test(`${BIG_IDEAS_DOORS_PATH} lists every trail, and each trail has three levels or more whose links open course pages`, async ({ page, request }) => {
+    await page.goto(BIG_IDEAS_DOORS_PATH);
+    const trailLinks = page.locator('.bi-trail-list a');
+    await expect(trailLinks).toHaveCount(BIG_IDEAS_TRAIL_DATA.length);
+    expect(BIG_IDEAS_TRAIL_DATA.length).toBeGreaterThanOrEqual(4);
+    for (const trail of BIG_IDEAS_TRAIL_DATA) {
+      await page.goto(trail.path);
+      const levels = page.locator('.bi-idea:not(#idea)');
+      expect(await levels.count(), trail.path).toBeGreaterThanOrEqual(3);
+      for (const level of await levels.all()) expect(await level.locator('.bi-trail-pages a').count(), trail.path).toBeGreaterThanOrEqual(1);
+      await expect(page.locator('#idea h3')).toHaveCount(1);
+      await expect(page.locator('main details, .wrap details'), 'a trail prints no answers').toHaveCount(0);
+      const hrefs = await page.locator('.bi-trail-pages a').evaluateAll((links) => links.map((link) => new URL((link as HTMLAnchorElement).href).pathname));
+      expect(hrefs.every((href) => href.startsWith('/courses/') || href.startsWith('/university/')), trail.path).toBe(true);
+      expect((await request.get(hrefs[0])).status(), hrefs[0]).toBe(200);
+    }
+  });
+
+  test(`${BIG_IDEAS_DOORS_PATH} leads to a trail, and a level's jump link lands on that level`, async ({ page }) => {
+    await page.goto(BIG_IDEAS_DOORS_PATH);
+    await page.locator('.bi-trail-list a').first().click();
+    await expect(page).toHaveURL(new RegExp('trail-'));
+    const jumps = page.getByRole('navigation', { name: 'Jump to a part of this trail' }).getByRole('link');
+    await jumps.nth(1).click();
+    await expect(page.locator('.bi-idea').nth(1)).toBeInViewport();
+  });
+});
+
 test.describe('true or legend', () => {
   test(`${BIG_IDEAS_LEGENDS_PATH} is offered on the hub, and every verdict and source is folded away until asked for`, async ({ page }) => {
     await page.goto(BIG_IDEAS_HUB_PATH);
@@ -83,6 +112,17 @@ test.describe('true or legend', () => {
 });
 
 test.describe('the strand as a whole', () => {
+  test(`${BIG_IDEAS_HUB_PATH} puts "Pick by age" and the six ideas above the pages, and an idea link lands even after a search`, async ({ page }) => {
+    await page.goto(BIG_IDEAS_HUB_PATH);
+    const headings = await page.getByRole('heading', { level: 2 }).allTextContents();
+    expect(headings.slice(0, 3)).toEqual(['Pick by age', 'The six big ideas', 'All the pages']);
+    const links = page.getByRole('navigation', { name: 'Jump to a big idea' }).getByRole('link');
+    await expect(links).toHaveCount(6);
+    await page.getByRole('searchbox').fill('zzzz');
+    await links.first().click();
+    await expect(page.locator('.bi-idea').first()).toBeInViewport();
+  });
+
   test(`the hub (${BIG_IDEAS_HUB_PATH}) links to every page of the strand (in the map of ideas and in the list by age), and each page links back`, async ({ page }) => {
     await page.goto(BIG_IDEAS_HUB_PATH);
     for (const bigIdeasPage of BIG_IDEAS_IDEA_DATA) {

@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
+import { FIGURES, CLASS, TWO_CIRCLES, THREE_CIRCLES } from '../src/book/further/figures/combinatorics.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -633,4 +634,57 @@ test('no check question repeats the numbers of a worked example, a warm-up or an
   assert.equal(new Set(sentences).size, sentences.length, 'no two questions have the same text');
   const workedProblems = [...SOURCE.matchAll(/<div class="worked(?: faded)?">\s*<h3>[^<]*<\/h3>\s*<p>([\s\S]*?)<\/p>/g)].map((found) => plain(found[1]));
   for (const problem of workedProblems) assert.ok(!sentences.includes(problem), `a worked example is not a question: ${problem.slice(0, 50)}`);
+});
+
+test('the two circles of the class show only the counts the worked example has given or worked out', () => {
+  const [, total, football, chess, both] = /In a class of (\d+), (\d+) play football, (\d+) play chess and (\d+) play both/.exec(SOURCE).map(Number);
+  assert.deepEqual({ ...CLASS }, { total, football, chess, both, neither: total - (football + chess - both) });
+  const svg = FIGURES['combinatorics-two-sets']();
+  assert.ok(SOURCE.indexOf('{fig:combinatorics-two-sets}') > SOURCE.indexOf('Neither: {m:30-25=5}'), 'the picture comes after the working');
+  const words = [...svg.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((found) => found[1]);
+  assert.deepEqual(words.join(' ').match(/\d+/g).map(Number), [total, football, chess, both, CLASS.neither]);
+  // the overlap is hatched: every corner of the hatched shape is inside or on both circles
+  const corners = /class="shade-hatch"[^>]*points="([^"]+)"/.exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
+  for (const [x, y] of corners) for (const set of TWO_CIRCLES) assert.ok(Math.hypot(x - set.x, y - set.y) <= set.r + 0.02);
+  const [, x, y] = /data-region="both" x="(\d+)" y="(\d+)"/.exec(svg).map(Number);
+  assert.ok(TWO_CIRCLES.every((set) => Math.hypot(x - set.x, y - set.y) < set.r), 'the number for both is in both circles');
+  const outside = /data-region="neither" x="(\d+)" y="(\d+)"/.exec(svg).slice(1).map(Number);
+  assert.ok(TWO_CIRCLES.every((set) => Math.hypot(outside[0] - set.x, outside[1] - set.y) > set.r));
+});
+
+test('the three circles have seven regions, and each number is the number of circles its own position lies in', () => {
+  const svg = FIGURES['combinatorics-three-sets']();
+  assert.ok(SOURCE.includes('{fig:combinatorics-three-sets}'));
+  const drawn = [...svg.matchAll(/<text class="svg-t" data-region="([PQT ]+)" x="(\d+)" y="(\d+)"[^>]*>(\d)<\/text>/g)];
+  assert.deepEqual(drawn.map((found) => found[1]).sort(), ['P', 'P Q', 'P Q T', 'P T', 'Q', 'Q T', 'T']);
+  for (const [, region, x, y, count] of drawn) {
+    const inside = THREE_CIRCLES.filter((set) => Math.hypot(Number(x) - set.x, Number(y) - 9 - set.y) < set.r).map((set) => set.name);
+    assert.equal(inside.join(' '), region);
+    assert.equal(Number(count), inside.length);
+  }
+});
+
+test('the round tables show one seating turned, and the rows are four different orders', () => {
+  const svg = FIGURES['combinatorics-round-table']();
+  const tables = [0, 1, 2, 3].map((table) => [0, 1, 2, 3].map((seat) => new RegExp(`data-table="${table}" data-seat="${seat}"[^>]*>(\\w)<`).exec(svg)[1]));
+  const rows = [0, 1, 2, 3].map((row) => new RegExp(`data-row="${row}"[^>]*>(\\w+)<`).exec(svg)[1]);
+  assert.deepEqual(rows, ['ABCD', 'DABC', 'CDAB', 'BCDA']);
+  assert.deepEqual(tables.map((seats) => seats.join('')), rows, 'each row is its table read clockwise');
+  assert.equal(new Set(rows).size, 4, 'the four rows are different');
+  const neighbour = (seats, person) => seats[(seats.indexOf(person) + 1) % 4];
+  for (const seats of tables) for (const person of 'ABCD') assert.equal(neighbour(seats, person), neighbour(tables[0], person), 'the same person is next, going clockwise, at every table');
+  tables.slice(1).forEach((seats, at) => seats.forEach((person, seat) => assert.equal(person, tables[at][(seat + 3) % 4], 'everyone moves one seat clockwise')));
+  const place = SOURCE.indexOf('{fig:combinatorics-round-table}');
+  assert.ok(SOURCE.indexOf('there is no first seat, so fix one person') < place && place < SOURCE.indexOf('items that must be together are one block'));
+});
+
+test('the picture of the gaps has four girls and a gap on each side of every one', () => {
+  const svg = FIGURES['combinatorics-gaps']();
+  const at = (name) => [...svg.matchAll(new RegExp(`data-${name}="(\\d)" c?x="([\\d.]+)"`, 'g'))].map((found) => Number(found[2]));
+  const [gaps, girls] = [at('gap'), at('girl')];
+  assert.deepEqual([girls.length, gaps.length], [4, 5]);
+  girls.forEach((girl, index) => assert.ok(gaps[index] < girl && girl < gaps[index + 1], 'one gap before and one after'));
+  assert.ok(!/60|1440/.test(svg.replace(/="[^"]*"/g, '')), 'the later count is not in the picture');
+  const place = SOURCE.indexOf('{fig:combinatorics-gaps}');
+  assert.ok(SOURCE.indexOf('They leave 5 gaps, one at each end') < place && place < SOURCE.indexOf('Worked example: a round table'));
 });

@@ -91,7 +91,7 @@ export const ANGLE_FIGURES = {
 
   'included-angle': figure('A triangle with the two sides that meet at the top corner drawn thick, and the angle between them marked',
     poly([[50, 165], [150, 40], [270, 165]], 'fb'), line(50, 165, 150, 40, 's-teal bold'), line(150, 40, 270, 165, 's-teal bold'),
-    cornerArc([150, 40], [50, 165], [270, 165], 38, 's-hl'), text(48, 188, 'A', 'lg'), text(150, 28, 'B', 'lg'), text(274, 188, 'C', 'lg'),
+    cornerArc([150, 40], [50, 165], [270, 165], 38, 's-hl'), text(34, 172, 'A', 'lg'), text(150, 28, 'B', 'lg'), text(286, 172, 'C', 'lg'),
     text(150, 118, 'included', 'c-hl'), text(160, 192, 'between sides AB and BC', 'sm')),
 
   'angle-of-elevation': figure('A person on the ground looking up along a line of sight to the top of a tower, with the angle between level ground and the line of sight marked',

@@ -171,6 +171,7 @@
       <h3>Worked example: acceleration from velocity in terms of distance</h3>
       <p>A particle moves so that {m:v=2x+1} when it is {m:x} metres from {m:O}. Find its acceleration when {m:x=3}.</p>
       <ol class="steps"><li>{m:frac(dv, dx)=2}. This is the change of velocity per metre, not the acceleration.</li><li>When {m:x=3}, {m:v=7} metres per second.</li><li>{m:a=v frac(dv, dx)=7*2=14} metres per second squared.</li></ol>
+      <figure class="figure-lg">{fig:further-kinematics-gradient}<figcaption>The line {m:v=2x+1}. The triangle shows the gradient: 2 metres per second more for each metre. At the moment when {m:x=3} the speed is 7 metres per second, so the speed is going up at {m:7*2=14} metres per second each second.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: a velocity that falls with distance</h3>
@@ -267,7 +268,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: which form?</h2>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">A car has acceleration {m:a=3-0.1v}. You want the time it takes to reach 20 metres per second from rest. Which form should you use?</p>
       <ul class="options">
         <li data-correct>The rate of change of velocity with time, because the acceleration is in terms of {m:v} and a time is wanted</li>
@@ -797,7 +798,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="13" data-mode="value">
+    <div class="q" data-answers="13" data-mode="value" data-context="cycling">
       <p class="qtext">A cyclist starts from rest with acceleration {m:a=5.2-0.4v}. Find the cyclist&rsquo;s limiting speed in metres per second.</p>
       <ol class="ladder"><li>The speed stops changing when the acceleration is zero.</li><li>Solve: acceleration equals zero.</li></ol>
       <ul class="wrong">
@@ -829,7 +830,7 @@
       </ul>
       <div class="solution"><p>{m:v=t^4+c}, with {m:c=0}, so {m:v=16} metres per second when {m:t=2}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">A boat with its engine off has acceleration {m:a=-0.03v^2}. You want the time for its speed to fall from 8 to 4 metres per second. Which form do you use, and why?</p>
       <ul class="options">
         <li data-correct>The rate of change of velocity with time, because the acceleration is in terms of {m:v} and a time is wanted</li>
@@ -869,7 +870,7 @@
     </div>
     <h3>Question 2 (6 marks)</h3>
     <p>A boat moves in a straight line with its engine off. The positive direction is its direction of motion. Its acceleration is modelled as {m:-0.08v} metres per second squared, and at time {m:t=0} it passes a buoy {m:O} at 10 metres per second.</p>
-    <div class="q" data-answers="11.5" data-mode="value" data-marks="3">
+    <div class="q" data-answers="11.5" data-mode="value" data-marks="3" data-context="travel">
       <p class="qtext"><b>(a)</b> [3 marks] Find the time it takes for the boat&rsquo;s speed to fall to 4 metres per second, to 3 significant figures. Type the value in seconds, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>A time is wanted: write the acceleration as {m:frac(dv, dt)}.</li><li>Separate the variables and integrate between the two speeds.</li></ol>
       <ul class="wrong">
@@ -891,7 +892,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:v frac(dv, dx)=-0.08v}, giving {m:v=10-0.08x}</li><li><b>A1</b> for 75 metres</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="125" data-mode="value" data-marks="1">
+    <div class="q" data-answers="125" data-mode="value" data-marks="1" data-context="travel">
       <p class="qtext"><b>(c)</b> [1 mark] According to the model, what distance from the buoy does the boat get closer and closer to? Type the value in metres, then open the mark scheme.</p>
       <ol class="ladder"><li>Use your formula for {m:v} in terms of {m:x}.</li><li>Where would the speed be zero?</li></ol>
       <ul class="wrong">
@@ -999,7 +1000,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Push it!</h2>
-    <div class="q" data-answers="4" data-mode="value">
+    <div class="q" data-answers="4" data-mode="value" data-context="travel">
       <p class="qtext">A boat&rsquo;s engine stops, and its speed is measured every second. At {m:t=0}, 1, 2 and 3 seconds the speeds are 24, 12, 8 and 6 metres per second. The deceleration is either constant, or proportional to {m:v}, or proportional to {m:v^2}. Decide which rule fits the readings, and use it to find the speed at {m:t=5}, in metres per second. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>For each rule, find what should change by the same amount every second: {m:v}, {m:ln v} or something else. Solve the differential equation to find out.</li><li>For the third rule, separate the variables and look at {m:frac(1, v)}. Test it on all the readings.</li></ol>
       <ul class="wrong">
@@ -1023,6 +1024,28 @@
         <p>The rule says {m:frac(dx, dt)=k x}, and its solutions are {m:x=c e^(k t)}. At {m:t=0}, {m:x=0}, so {m:c=0}. Then {m:x=0} at every later time: the stone never starts to move.</p>
         <p>The rule sounds reasonable, but one starting condition destroys it. For a real stone with acceleration {m:g}, {m:v^2=2g x}, so the speed is proportional to {m:sqrt(x)}. That rule does allow the stone to start.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="further-kinematics">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why acceleration can be written as {m:v frac(dv, dx)}, and how you choose between this and {m:frac(dv, dt)}. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>{m:frac(dv, dx)} is the change in velocity for each metre. The particle covers {m:v} metres each second, so the change in velocity each second is {m:v frac(dv, dx)}. This is the chain rule.</p>
+      <p>Suppose {m:a=-0.75v}, and a particle slows from 49 to 7 metres per second. For the time, use {m:frac(dv, dt)=-0.75v}, because it links {m:v} with {m:t}. {term:separating-variables|Separating the variables} gives {m:t=frac(ln 7, 0.75)}, about 2.59 seconds. For the distance, use {m:v frac(dv, dx)=-0.75v}, because it links {m:v} with {m:x}. So {m:frac(dv, dx)=-0.75}, and the distance is {m:frac(49-7, 0.75)=56} metres.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>uses the chain rule, or &ldquo;change per metre times metres per second&rdquo;, to explain {m:v frac(dv, dx)} <a class="explain-back" href="#s-2-where-v-dv-dx-comes-from-the-chain-rul">Look again: Where v dv/dx comes from: the chain rule</a></li>
+        <li>chooses the form that holds the letter you are given and the letter you want <a class="explain-back" href="#s-3-which-form-a-choosing-table">Look again: Which form? A choosing table</a></li>
+        <li>separates the variables before integrating to find a time <a class="explain-back" href="#s-5-acceleration-given-in-terms-of-velocit">Look again: Acceleration given in terms of velocity: finding time</a></li>
+        <li>uses {m:v frac(dv, dx)} when a distance is wanted <a class="explain-back" href="#s-6-acceleration-given-in-terms-of-velocit">Look again: Acceleration given in terms of velocity: finding distance</a></li>
+      </ul>
     </div>
   </div>
 </section>

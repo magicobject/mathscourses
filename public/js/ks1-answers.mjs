@@ -309,7 +309,7 @@ function setUp(doc, question) {
         const total = config.valid.length;
         if (outcome.result !== 'empty' && outcome.result !== 'wrong') {
           foundLine.hidden = false;
-          foundLine.textContent = `${WORDS.youHave} ${[...found].map((key) => key.split(',').join(' and ')).join(', ')}`;
+          foundLine.textContent = `${WORDS.youHave} ${[...found].map((key) => key.split(',').join(config.sumTotal === null ? ' and ' : ' add ')).join(', ')}`;
         }
         switch (outcome.result) {
           case 'empty': return say('', WORDS.noAnswerYet);

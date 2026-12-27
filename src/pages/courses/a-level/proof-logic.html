@@ -70,6 +70,9 @@
       </ul>
     </div>
     <p>Why does &ldquo;and&rdquo; turn into &ldquo;or&rdquo;? &ldquo;A and B&rdquo; fails as soon as one part fails. So its opposite says &ldquo;at least one part fails&rdquo;, which is &ldquo;not A or not B&rdquo;.</p>
+    <figure class="figure-lg">{fig:proof-logic-and}<figcaption>Look at the shading for &ldquo;A and B&rdquo;. Only the overlap counts.</figcaption></figure>
+    <figure class="figure-lg">{fig:proof-logic-or}<figcaption>Look at the shading for &ldquo;A or B&rdquo;. It takes in both circles, with the overlap.</figcaption></figure>
+    <figure class="figure-lg">{fig:proof-logic-not-and}<figcaption>Look at the shading for &ldquo;not (A and B)&rdquo;. It is everything but the overlap, which is &ldquo;not A or not B&rdquo;.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: and, or with one number</h3>
       <p>Take {m:n=15}. Decide whether each statement is true.</p>
@@ -162,6 +165,7 @@
       <li>The only number that could break the statement is a multiple of 10 that is odd. There is none: {m:10k=2(5k)}, which is even.</li>
     </ul>
     <p>So the statement is true. It makes a claim only about the numbers that are multiples of 10.</p>
+    <figure class="figure-lg">{fig:proof-logic-four-cases}<figcaption>Look at the empty cell. A multiple of 10 that is odd would break the statement, and there is none.</figcaption></figure>
     <p>The same claim can be worded &ldquo;n is a multiple of 10 only if n is even&rdquo;, or &ldquo;n is even if n is a multiple of 10&rdquo;.</p>
     <div class="key">
       <p><b>Key idea:</b> &ldquo;if A, then B&rdquo; claims that whenever A is true, B is true.</p>
@@ -283,6 +287,7 @@
       </ul>
     </div>
     <p>Why do a statement and its contrapositive agree? &ldquo;If A, then B&rdquo; is broken only by a case with A true and B false. &ldquo;If not B, then not A&rdquo; is broken only by a case with &ldquo;not B&rdquo; true and &ldquo;not A&rdquo; false. That is again a case with B false and A true. The two statements are broken by exactly the same cases, so they are true together or false together.</p>
+    <figure class="figure-lg">{fig:proof-logic-contrapositive}<figcaption>Look at the point for 7, using the statement about multiples of 8. A number outside the even numbers cannot be a multiple of 8.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: write the converse and the contrapositive</h3>
       <p>n is a positive integer. Statement: if the last digit of n is 5, then n is a multiple of 5. Write its converse and its contrapositive, and decide whether each is true.</p>
@@ -396,8 +401,8 @@
         <li>Necessary: is it true that if {m:x>2}, then {m:x>3}? Try {m:x=2.5}. It is greater than 2 and not greater than 3. So {m:x>3} is not necessary for {m:x>2}.</li>
         <li>Conclusion: {m:x>3} is sufficient but not necessary for {m:x>2}. Turned round, {m:x>2} is necessary but not sufficient for {m:x>3}.</li>
       </ol>
-      <!-- No figure: the nested-sets figure above shows the same idea of one set inside another. -->
     </div>
+    <figure class="figure-lg">{fig:proof-logic-rays}<figcaption>Look at 2.5. It is on the ray {m:x>2} and not on the ray {m:x>3}. Wherever the lower ray runs, the upper ray runs above it.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: necessary and sufficient</h3>
       <p>n is a positive integer. Is &ldquo;the last digit of n is 0&rdquo; necessary and sufficient for &ldquo;n is a multiple of 10&rdquo;?</p>
@@ -416,6 +421,7 @@
         <li>So &ldquo;n is a multiple of 9&rdquo; is neither necessary nor sufficient for &ldquo;n is a multiple of 15&rdquo;.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:proof-logic-overlap}<figcaption>Look at 9 and 15. Each is in one oval and not in the other. So neither set sits inside the other, although 45 is in both.</figcaption></figure>
     <p><b>Common slip:</b> reading the direction backwards. {m:x>2} is not sufficient for {m:x>3}: knowing that {m:x>2} is not enough to know that {m:x>3}. Always write the condition as &ldquo;if &hellip;, then &hellip;&rdquo; before you decide.</p>
     <div class="worked faded">
       <h3>Now you finish it</h3>

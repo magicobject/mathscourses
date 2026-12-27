@@ -307,6 +307,27 @@ test('every figure the page uses exists, every figure is used, ids are unique an
   assert.ok(USED_FIGURES.length >= 15);
 });
 
+/** Where each arrow of a head-to-tail figure starts and ends, in the figure's units. */
+const endsOf = (svg) => [...svg.matchAll(/data-kind="force"[^>]*><line [^>]*x1="([^"]*)" y1="([^"]*)"[^>]*\/><polygon [^>]*points="([^," ]*),([^," ]*)/g)].map((m) => ({ tail: [Number(m[1]), Number(m[2])], tip: [Number(m[3]), Number(m[4])] }));
+const distance = ([x1, y1], [x2, y2]) => Math.hypot(x2 - x1, y2 - y1);
+
+test('a triangle of forces closes when the forces balance, and does not when they cannot', () => {
+  const closed = (arrows, name) => arrows.forEach(({ tip }, index) => assert.ok(distance(tip, arrows[(index + 1) % arrows.length].tail) < 0.5, `${name}: arrow ${index + 1} ends where the next starts`));
+  const moved = endsOf(FIGURES['resolving-forces-head-to-tail']());
+  assert.equal(moved.length, 6);
+  closed(moved.slice(3), 'head-to-tail');
+  moved.slice(0, 3).forEach((arrow, index) => assert.ok(Math.abs(distance(arrow.tail, arrow.tip) - distance(moved[index + 3].tail, moved[index + 3].tip)) < 0.5, 'an arrow keeps its length when it is moved'));
+  const right = endsOf(FIGURES['resolving-forces-closing-side']());
+  closed(right, 'closing-side');
+  const newton = distance(right[0].tail, right[0].tip) / 9;
+  assert.deepEqual(right.map(({ tail, tip }) => Math.round((distance(tail, tip) / newton) * 10) / 10), [9, 12, 15]);
+  const [nine, three, four] = endsOf(FIGURES['resolving-forces-no-triangle']());
+  const unit = distance(nine.tail, nine.tip) / 9;
+  assert.ok(Math.abs(distance(three.tail, three.tip) / unit - 3) < 0.02 && Math.abs(distance(four.tail, four.tip) / unit - 4) < 0.02, 'drawn to scale');
+  assert.ok(distance(three.tail, nine.tip) < 0.5 && distance(four.tip, nine.tail) < 0.5, 'each short force is laid from an end of the 9 N force');
+  assert.ok(distance(three.tip, four.tail) > 1.9 * unit, 'the short forces do not meet: the gap is at least 9 - 3 - 4 = 2 N');
+});
+
 test('each figure draws the forces the page says, each in the direction the page says', () => {
   const expected = {
     general: [['force', 35], ['force cos \u03b8', 0], ['force sin \u03b8', 90]],
@@ -314,8 +335,13 @@ test('each figure draws the forces the page says, each in the direction the page
     'from-vertical': [['15 N', 50], ['15 sin 40\u00b0', 0], ['15 cos 40\u00b0', 90]],
     'down-left': [['12 N', 215], ['12 cos 35\u00b0', 180], ['12 sin 35\u00b0', 270]],
     'q-sixty': [['45 N', 60]],
+    'first-equilibrium': [['5 N', 0], ['W', 270], ['A', 120], ['A cos 60\u00b0', 180]],
+    'angle-from-part': [['40 N', 41.41], ['30 N', 0], ['?', 90]],
     'q-angle-to-vertical': [['force', 60]],
     'q-down-right': [['35 N', 310]],
+    'q-eighteen': [['18 N', 325], ['horizontal', 0], ['vertical', 270]],
+    'six-eight': [['6 N', 0], ['8 N', 90], ['resultant 10 N', 53.13]],
+    'three-totals': [['total 10 N', 0], ['total 2.66 N', 90], ['resultant 10.3 N', 14.9]],
     'three-forces': [['15 N', 0], ['10 N', 120], ['6 N', 270]],
     'q-two-angled': [['14 N', 25], ['5 N', 180]],
     sack: [['T', 115], ['P', 0], ['W', 270]],
@@ -332,6 +358,9 @@ test('each figure draws the forces the page says, each in the direction the page
     'q-three-coplanar': [['16 N', 50], ['9 N', 180], ['6 N', 270]],
     'ij-forces': [['12 N', 150], ['7i \u2212 2j', 344.05]],
     'right-angled-three': [['9 N', 0], ['12 N', 90], ['15 N', 233.13]],
+    'head-to-tail': [['P', 0], ['Q', 120], ['S', 235.69], ['P', 0], ['Q', 120], ['S', 235.69]],
+    'no-triangle': [['9 N', 0], ['3 N', 162], ['4 N', 194]],
+    'closing-side': [['9 N', 0], ['12 N', 90], ['15 N', 233.13]],
   };
   assert.deepEqual(Object.keys(expected).map((name) => `resolving-forces-${name}`).sort(), Object.keys(FIGURES).sort());
   for (const [name, forces] of Object.entries(expected)) {
@@ -397,4 +426,21 @@ test('the page keeps the mechanics conventions: modelling section, g = 9.8, no b
   assert.doesNotMatch(SOURCE, /@|https?:\/\//, 'no email address and no external link');
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'the page source is plain ASCII');
   assert.doesNotMatch(SOURCE, /\bm\/s\b/, 'units are written in words');
+});
+
+test('the resultant pictures are to scale from the page\'s forces, and the 18 N picture gives no component away', () => {
+  const totals = [15 - 10 * cos(60), 10 * sin(60) - 6];
+  for (const [name, [across, up]] of [['six-eight', [6, 8]], ['three-totals', totals]]) {
+    const [first, second, resultant] = arrowsOf(FIGURES[`resolving-forces-${name}`]());
+    assert.equal(resultant.kind, 'velocity', 'the resultant is dashed');
+    assert.ok(Math.abs(resultant.angle - (Math.atan2(up, across) * 180) / Math.PI) < 0.01);
+    assert.ok(Math.abs(second.length / first.length - up / across) < 0.01, `${name}: the sides are in proportion`);
+    assert.ok(Math.abs(resultant.length / first.length - Math.hypot(across, up) / across) < 0.01, `${name}: the diagonal is in proportion`);
+  }
+  const faded = FIGURES['resolving-forces-q-eighteen']();
+  const [force, horizontal, vertical] = arrowsOf(faded);
+  assert.equal(force.angle, 270 + 55);
+  assert.ok(Math.abs(horizontal.length - force.length * sin(55)) < 0.6 && Math.abs(vertical.length - force.length * cos(55)) < 0.6);
+  const words = [...faded.matchAll(/<(?:text|title|desc)[^>]*>(.*?)<\/(?:text|title|desc)>/g)].map((m) => m[1]).join(' ');
+  assert.doesNotMatch(words, /14\.7|10\.3|\bsin|\bcos/);
 });

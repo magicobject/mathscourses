@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readComplexAnswer } from '../public/js/book-answer-complex.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, CUBIC } from '../src/book/further/figures/complex-equations.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'complex-equations.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -693,7 +694,7 @@ test('the page names the boards, the calculator advice and the later topic, link
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
+  assert.deepEqual(SOURCE.match(/\{fig:[^}]+\}/g), ['{fig:complex-equations-cubic-roots}'], 'one figure, the three roots of the cubic');
   assert.match(SOURCE, /next topic, Roots and coefficients/);
 });
 
@@ -733,4 +734,19 @@ test('the page covers the syllabus row (quadratics, conjugate pairs, cubics and 
   assert.doesNotMatch(words, /modulus/i);
   // every data-why is plain words, with no maths markup
   assert.doesNotMatch(SOURCE, /data-why="[^"]*\{m:/);
+});
+
+test('the figure of the cubic marks its three roots, after the worked example that finds them', () => {
+  const svg = FIGURES['complex-equations-cubic-roots']();
+  const points = [...svg.matchAll(/class="argand-point" data-z="([^,]+),([^"]+)"/g)].map((match) => [Number(match[1]), Number(match[2])]);
+  assert.equal(points.length, 3);
+  const [a, b, c, d] = CUBIC.coefficients;
+  for (const [re, im] of points) {
+    // Horner's rule with complex numbers as pairs
+    const value = [b, c, d].reduce(([x, y], coefficient) => [x * re - y * im + coefficient, x * im + y * re], [a, 0]);
+    assert.ok(Math.hypot(...value) < 1e-9, `${re},${im} is a root`);
+  }
+  assert.ok(SOURCE.includes('z^3-4z^2+9z-10=0} has the root {m:1+2i}'));
+  assert.ok(SOURCE.indexOf('{fig:complex-equations-cubic-roots}') > SOURCE.indexOf('The third factor is {m:z-2}'), 'after the answer');
+  assert.equal(svg.match(/class="curve-b argand-segment"/g)?.length, 1, 'the conjugates are joined by a dashed line');
 });

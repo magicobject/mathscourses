@@ -27,7 +27,10 @@
   --c-term:#0a6a6a;        --t-term:#dff1f1;
   --c-right:#15702f;       --t-right:#e1f3e6;
   --c-oops:#a8321f;        --t-oops:#fbe6e1;
-  --strand:var(--gold);
+  /* A page with no topic colour: a darker gold than --gold (#c19a49, 2.63:1 on white), because it is used for words and behind them
+     (the question number, "Why:"). #856322: on white 5.52:1, on the tinted card #fffaf0 5.30:1, on --paper #f8f5ee 5.07:1, on the
+     tinted page #fdf1d6 4.92:1; white or #fffaf0 on it, the same figures. KS1's dark themes use --gold. */
+  --strand:#856322;
   --tint:var(--paper-dim);
 }
 
@@ -157,6 +160,7 @@
 .pyramid{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;}
 .pyr-layer{padding:0;}
 .layer-label{font-family:"Source Sans 3",sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:10px 0 6px;text-align:center;font-weight:700;}
+.international-note{text-align:center;}
 .pyr-row{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
 .pyr-node{flex:0 1 230px;background:var(--white);border:1px solid var(--line);border-left:7px solid var(--strand);border-radius:10px;padding:0;display:flex;flex-direction:column;}
 .pyr-node.strand-number{--strand:var(--c-number);}
@@ -392,6 +396,10 @@ body nav.mainnav a{display:inline-flex;align-items:center;min-height:44px;}
 .key-table th,.key-table td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;}
 .key-table thead th{background:var(--navy);color:var(--white);}
 .key-table tbody th{background:var(--paper-dim);font-weight:700;}
+.key-table td p,.key-table td ul,.key-table td ol{margin:0 0 6px;}
+.key-table td ul,.key-table td ol{padding-left:1.2em;}
+.key-table .key-data{border-collapse:collapse;margin:6px 0;}
+.key-table .key-data th,.key-table .key-data td{padding:2px 8px;}
 .key-scheme{margin:6px 0 0;padding-left:1.2em;font-size:.88rem;color:var(--ink-soft);}
 .markscheme{list-style:none;padding-left:0;}
 .markscheme li{margin:6px 0;}
@@ -882,6 +890,8 @@ section[hidden]{display:none !important;}
 
 /* "Explain the idea" (end of a topic). Colours are the page's own ink, navy and white, so contrast is as on the rest of the page. */
 .explain-idea .explain-prompt{font-weight:700;}
+.explain-help{margin:.5rem 0 1rem;}
+.explain-help summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;}
 .explain-notes{margin:1rem 0;}
 .explain-label{display:block;font-weight:700;margin:0 0 .35rem;}
 .explain-text{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--navy-mid);border-radius:8px;background:var(--white);color:var(--ink);resize:vertical;}

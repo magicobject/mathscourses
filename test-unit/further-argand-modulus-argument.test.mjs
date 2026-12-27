@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readComplexAnswer } from '../public/js/book-answer-complex.mjs';
 import { assessModArg, readModArg, readModArgSettings } from '../public/js/book-answer-modarg.mjs';
-import { FIGURES } from '../src/book/further/figures/argand-modulus-argument.mjs';
+import { FIGURES, QUARTERS } from '../src/book/further/figures/argand-modulus-argument.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -672,6 +672,43 @@ test('the page has the parts the engine design asks of a modulus-argument topic'
   assert.deepEqual(uncovered.map((question) => plain(question.text).slice(0, 60)), []);
 });
 
+test('the four-quarter figure draws each arrow, angle and rule from its worked-example number', () => {
+  assert.equal(SOURCE.split('{fig:argand-modulus-argument-quarters}').length, 2, 'the figure is on the page once');
+  const svg = FIGURES['argand-modulus-argument-quarters']();
+  // the numbers of the four worked examples, and the rule for each quarter
+  const expected = { 1: [c(1, 1), '\u03b8 = \u03c6'], 2: [c(-SQRT3, 1), '\u03b8 = \u03c0 \u2212 \u03c6'], 3: [c(-2, -2), '\u03b8 = \u03c6 \u2212 \u03c0'], 4: [c(5, -5), '\u03b8 = \u2212\u03c6'] };
+  const panels = svg.split('<g class="quarter-panel" ').slice(1);
+  assert.deepEqual(panels.map((panel) => Number(/data-quarter="(\d)"/.exec(panel)[1])), [2, 1, 3, 4], 'the panels sit where their quarters lie');
+  assert.equal(QUARTERS.length, 4);
+  for (const panel of panels) {
+    const quarter = Number(/data-quarter="(\d)"/.exec(panel)[1]);
+    const [z, rule] = expected[quarter];
+    const [re, im] = /data-z="([^"]+)"/.exec(panel)[1].split(',').map(Number);
+    assert.ok(same(c(re, im), z), `quarter ${quarter}: the number`);
+    const [x, y] = /data-origin="([^"]+)"/.exec(panel)[1].split(',').map(Number);
+    const angleOf = (px, py) => Math.atan2(y - py, px - x);
+    const tipOf = (points) => points.split(' ')[0].split(',').map(Number);
+    const theta = polar(z).theta;
+    const head = tipOf(/class="z-head"[^>]*points="([^"]+)"/.exec(panel)[1]);
+    assert.ok(turnsApart(angleOf(...head), theta) < 1e-3, `quarter ${quarter}: the arrow points at z`);
+    const arc = (name) => {
+      const found = new RegExp(`class="angle-${name}"><path class="[^"]+" d="M([0-9.]+) ([0-9.]+) A[0-9.]+ [0-9.]+ 0 0 ([01]) ([0-9.]+) ([0-9.]+)"`).exec(panel);
+      const [x0, y0, sweep, x1, y1] = found.slice(1).map(Number);
+      return { from: angleOf(x0, y0), to: angleOf(x1, y1), anticlockwise: sweep === 0 };
+    };
+    const phi = arc('phi');
+    assert.ok(turnsApart(phi.from, re > 0 ? 0 : Math.PI) < 1e-3 && turnsApart(phi.to, theta) < 1e-3, `quarter ${quarter}: phi lies between the nearer half of the real axis and the arrow`);
+    const turn = arc('theta');
+    assert.ok(turnsApart(turn.from, 0) < 1e-3, `quarter ${quarter}: theta starts on the positive real axis`);
+    assert.equal(turn.anticlockwise, theta > 0, `quarter ${quarter}: theta turns the right way`);
+    const thetaHead = tipOf(/class="angle-theta">.+?<polygon class="arrowhead" points="([^"]+)"/.exec(panel)[1]);
+    assert.ok(turnsApart(angleOf(...thetaHead), theta) < 1e-3, `quarter ${quarter}: the arrowhead of theta ends on the arrow`);
+    assert.ok(panel.includes(`>${rule}</text>`), `quarter ${quarter}: the rule`);
+    const size = acute(z);
+    assert.ok(near([size, PI - size, size - PI, -size][quarter - 1], theta), `quarter ${quarter}: the rule gives the argument`);
+  }
+});
+
 test('the question figures never give away an answer', () => {
   for (const [name, build] of Object.entries(FIGURES)) {
     const svg = build();
@@ -683,4 +720,36 @@ test('the question figures never give away an answer', () => {
       assert.ok(!/modulus|argument|distance|angle|pi\b|real part|imaginary part/i.test(`${title} ${description}`), `${name}: no hint in the title or description`);
     }
   }
+});
+
+/** The arrows of a figure as [re, im, fromRe, fromIm], read back from its data attributes. */
+const drawnArrows = (svg) => [...svg.matchAll(/class="argand-vector" data-z="([^"]+)"(?: data-from="([^"]+)")?/g)].map(([, z, from]) => [...z.split(',').map(Number), ...(from ?? '0,0').split(',').map(Number)]);
+const closeTo = (actual, expected) => actual.length === expected.length && actual.every((value, index) => Math.abs(value - expected[index]) < 1e-3);
+
+test('the difference figure draws z, w, the arrow from w to z and the same arrow from the origin', () => {
+  assert.equal(SOURCE.split('{fig:argand-modulus-argument-difference}').length, 2);
+  const arrows = drawnArrows(FIGURES['argand-modulus-argument-difference']());
+  const [z, w] = [[3, 1], [1, 2]];
+  const difference = [z[0] - w[0], z[1] - w[1]];
+  for (const expected of [[...z, 0, 0], [...w, 0, 0], [...difference, ...w], [...difference, 0, 0]]) assert.ok(arrows.some((arrow) => closeTo(arrow, expected)), expected.join());
+  assert.equal(arrows.length, 4);
+});
+
+test('the product figure draws the two numbers, their product and an arc for each angle', () => {
+  assert.equal(SOURCE.split('{fig:argand-modulus-argument-product}').length, 2);
+  const svg = FIGURES['argand-modulus-argument-product']();
+  const polarForms = drawnArrows(svg).map(([re, im]) => [Math.hypot(re, im), Math.atan2(im, re)]);
+  [[2, PI / 6], [3, PI / 3], [6, PI / 2]].forEach((expected, index) => assert.ok(closeTo(polarForms[index], expected), expected.join()));
+  const ends = [...svg.matchAll(/data-start="([^"]+)" data-end="([^"]+)"/g)].map((match) => [Number(match[1]), Number(match[2])]);
+  assert.ok(ends.every(([start], index) => start === 0 && Math.abs(ends[index][1] - polarForms[index][1]) < 1e-3));
+});
+
+test('the conjugate and reciprocal figure mirrors z and puts 1/z on the same ray as the conjugate', () => {
+  assert.equal(SOURCE.split('{fig:argand-modulus-argument-conjugate-reciprocal}').length, 2);
+  const svg = FIGURES['argand-modulus-argument-conjugate-reciprocal']();
+  const [[re, im], conjugate] = drawnArrows(svg);
+  assert.ok(closeTo([Math.hypot(re, im), Math.atan2(im, re)], [2, PI / 3]));
+  assert.ok(closeTo(conjugate.slice(0, 2), [re, -im]));
+  const [, x, y] = /class="argand-point" data-z="([^,]+),([^"]+)"/.exec(svg);
+  assert.ok(closeTo([Math.hypot(Number(x), Number(y)), Math.atan2(Number(y), Number(x))], [1 / 2, -PI / 3]));
 });

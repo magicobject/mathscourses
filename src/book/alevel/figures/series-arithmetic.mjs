@@ -58,13 +58,13 @@ function run(first, rule, count) {
   return out;
 }
 
-/** The dots of a picture. The first `labelled` ones carry their coordinates (`only` picks others), the rest are plain. */
-function dots(id, values, { label: which = [] } = {}) {
+/** The dots of a picture. The first `labelled` ones carry their coordinates (`only` picks others), the rest are plain. `below` picks dots whose label goes underneath; when it is used, the other labels go above. */
+function dots(id, values, { label: which = [], below = [] } = {}) {
   values.forEach((u, i) => {
     const n = i + 1;
     TERMS[id].push([n, u]);
     const named = which.includes(n);
-    PENDING[id].dots.push({ name: `t${n}`, x: n, y: u, text: named ? `(${n}, ${u})` : null });
+    PENDING[id].dots.push({ name: `t${n}`, x: n, y: u, text: named ? `(${n}, ${u})` : null, side: below.length ? (below.includes(n) ? 'below' : 'above') : null });
     if (named) ITEMS[id].push({ name: `t${n}`, kind: 'point', x: n, y: u });
   });
 }
@@ -126,11 +126,12 @@ function place(p, id) {
     for (const [anchor, dxs] of [['start', [16, 22, 30, 40, 52, 66, 84, 104]], ['end', [-16, -22, -30, -40, -52, -66, -84, -104]], ['middle', [0]]]) {
       for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: px(q.x) + dx, y: py(q.y) + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 });
     }
+    if (q.side === 'below') for (const [anchor, dx] of [['start', 10], ['end', -10]]) cands.push({ anchor, x: px(q.x) + dx, y: py(q.y) + 43, cost: 0 });
     cands.sort((a, b) => a.cost - b.cost);
     let best = null;
     for (const c of cands) {
       const b = boxOf(q.text, c.x, c.y, c.anchor);
-      if (!sameSide(b, q) || gapToDot(b, q) > 30) continue;
+      if (!sameSide(b, q) || gapToDot(b, q) > 30 || (q.side === 'below' && b.y0 < py(q.y)) || (q.side === 'above' && b.y1 > py(q.y))) continue;
       if (clear(b, own, true)) { best = { ...c, b }; break; }
     }
     if (!best) throw new Error(`${id}: no place for the label of "${q.name}"`);
@@ -208,7 +209,34 @@ function columns(id, terms, { height = 560, firstRow, secondRow, title, desc }) 
   return p.svg({ id, title, desc });
 }
 
+/** The strip of terms with the steps between them: the dots are numbered terms, the arcs are the steps of the common difference. */
+function steps(id, values, { title, desc }) {
+  const width = 520;
+  const spacing = 104;
+  const xOf = (i) => 52 + i * spacing;
+  const dotY = 170;
+  const p = plane({ grid: false, ticks: false, tickLabels: false, axes: false, width, height: 310 });
+  const gap = values[1] - values[0];
+  p.note(width / 2, 40, `${values.length - 1} steps`, { cls: 'alt', anchor: 'middle' });
+  values.slice(1).forEach((_, i) => {
+    p.raw(`<path class="line" fill="none" data-step="${i + 1}" d="M${xOf(i)} ${dotY - 14} Q${xOf(i) + spacing / 2} ${dotY - 90} ${xOf(i + 1)} ${dotY - 14}"/>`);
+    p.note(xOf(i) + spacing / 2, dotY - 70, `+${gap}`, { anchor: 'middle' });
+  });
+  values.forEach((value, i) => {
+    p.raw(`<circle class="pt" data-term="${value}" cx="${xOf(i)}" cy="${dotY}" r="8"/>`);
+    p.note(xOf(i), dotY + 50, String(value), { anchor: 'middle' });
+  });
+  p.note(width / 2, dotY + 118, `${values.length} terms`, { cls: 'alt', anchor: 'middle' });
+  return p.svg({ id, title, desc });
+}
+
 export const FIGURES = {
+  // ---- 2. one more term than there are steps ----
+  'series-arithmetic-steps': () => steps('series-arithmetic-steps', ap(7, 4, 5), {
+    title: 'Five terms with four steps between them',
+    desc: 'Five dots in a row, labelled 7, 11, 15, 19 and 23. Four arcs join each dot to the next, each labelled plus 4. There are 4 steps and 5 terms.',
+  }),
+
   // ---- 1. an arithmetic sequence: equal steps, so the dots lie along a straight line ----
   'series-arithmetic-dots': () => {
     const id = 'series-arithmetic-dots';
@@ -277,6 +305,20 @@ export const FIGURES = {
       id,
       title: 'The sums S_1 to S_7 of the arithmetic series 3 + 7 + 11 + ... drawn as separate dots, with a dashed line at y = 60',
       desc: 'Seven separate dots at n = 1 to 7 that rise from left to right, and rise faster each time. The heights are 3, 10, 21, 36, 55, 78 and 105. A dashed horizontal line, labelled y = 60, runs across the picture. The dots at n = 1 to 5 are below the line, and the dots at n = 6 and n = 7 are above it. The marked dots are (5, 55) and (6, 78).',
+    });
+  },
+
+  // ---- flip it: the running total rises, turns and passes back through the same value ----
+  'series-arithmetic-turn': () => {
+    const id = 'series-arithmetic-turn';
+    const p = sketch(id, { xmin: 0, xmax: 14, ymin: -5, ymax: 76, height: 760, ylabel: 'S_n' });
+    keyRow(p, id, 0, '15 + 13 + 11 + ..., S_n = n(16 - n)');
+    dots(id, totals(ap(15, -2, 12)), { label: [5, 11], below: [11] });
+    guide(p, id, { name: 'limit', y: 55, text: 'S_n = 55', at: [1.5, 55] });
+    return finish(p, {
+      id,
+      title: 'The sums S_1 to S_12 of the series 15 + 13 + 11 + ..., which rise, turn and fall back through the dashed line at S_n = 55',
+      desc: 'Twelve separate dots at n = 1 to 12. They rise from left to right, more and more slowly, up to the dot at n = 8, and then fall. A dashed horizontal line, labelled S_n = 55, runs across the picture. The dots at n = 5 and n = 11 are on the line, the dots between them are above it, and the others are below it. The marked dots are (5, 55) and (11, 55).',
     });
   },
 

@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, PROOF_SIDES, CROSSING_LINES, crossingPoint } from '../src/book/further/figures/scalar-product.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'scalar-product.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -780,7 +781,7 @@ test('the page names the calculator advice and the next topic, links nowhere out
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');
-  assert.doesNotMatch(SOURCE, /\{know-more|\{fig:/);
+  assert.doesNotMatch(SOURCE, /\{know-more/);
 });
 
 test('a "How to type a matrix answer" list comes before the first matrix question', () => {
@@ -809,4 +810,55 @@ test('the wording: a zero scalar product says why the angle is a right angle, th
   assert.match(SOURCE, /data-if="-0\.866">That is the negative of \{m:sin 120deg\}, not \{m:cos 120deg\}\./);
   assert.equal(SOURCE.includes('earns only the last mark'), false);
   assert.match(SOURCE, /does not lose the marks for the method/);
+});
+
+test('the figures are drawn from their vectors and points, and each is used once on the page', () => {
+  const ids = Object.keys(FIGURES);
+  assert.deepEqual(ids, ['scalar-product-acute', 'scalar-product-right', 'scalar-product-obtuse', 'scalar-product-two-lines', 'scalar-product-triangle', 'scalar-product-cosine-rule']);
+  for (const id of ids) {
+    assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, id);
+    assert.match(FIGURES[id](), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/);
+  }
+  const arrows = (svg) => Object.fromEntries([...svg.matchAll(/data-arrow="([^"]+)" data-from="([^"]+)" data-to="([^"]+)"/g)]
+    .map((found) => {
+      const from = found[2].split(',').map(Number);
+      return [found[1], found[3].split(',').map((value, index) => Number(value) - from[index])];
+    }));
+  // the sign pictures: the scalar product of the drawn arrows has the sign the picture says
+  for (const [name, sign] of [['acute', 1], ['right', 0], ['obtuse', -1]]) {
+    const svg = FIGURES[`scalar-product-${name}`]();
+    const { a, b } = arrows(svg);
+    assert.equal(Math.sign(dotProduct(a, b)), sign, name);
+    assert.ok(svg.includes(`a.b ${['&lt;', '=', '&gt;'][sign + 1]} 0`), `${name}: the verdict`);
+  }
+  const right = arrows(FIGURES['scalar-product-right']());
+  assert.deepEqual([right.a, right.b], [[2, 0], [0, 5]]);
+  // the two crossing lines of the worked example: the arrows run along them, and the two marked angles are recomputed
+  assert.match(SOURCE, /acute angle between \{m:y=2x\+1\} and \{m:y=-3x\+4\}/);
+  assert.deepEqual(CROSSING_LINES.map(({ gradient, intercept }) => [gradient, intercept]), [[2, 1], [-3, 4]]);
+  const [crossX, crossY] = crossingPoint(CROSSING_LINES);
+  assert.ok(near(crossY, 2 * crossX + 1) && near(crossY, -3 * crossX + 4), 'the crossing point is on both lines');
+  const crossing = FIGURES['scalar-product-two-lines']();
+  const directions = arrows(crossing);
+  for (const [name, expected] of [['d1', [1, 2]], ['d2', [1, -3]], ['reversed', [-1, 3]]]) assert.ok(sameVector(directions[name], expected), name);
+  assert.ok(near(Math.round(angleBetween(directions.d1, directions.d2)), 135) && crossing.includes('>135°<'));
+  assert.ok(near(Math.round(angleBetween(directions.d1, directions.reversed)), 45) && crossing.includes('>45°<'));
+  assert.ok(SOURCE.indexOf('{fig:scalar-product-two-lines}') > SOURCE.indexOf('{m:180deg-135deg=45deg}'), 'the picture comes after the answer it shows');
+  // the triangle of the worked example: the two angles are recomputed from the points printed on the page
+  assert.match(SOURCE, /\{m:A\(1, 2\)\}, \{m:B\(4, 6\)\} and \{m:C\(7, 2\)\}/);
+  const triangle = FIGURES['scalar-product-triangle']();
+  const { BA, BC } = arrows(triangle);
+  assert.deepEqual([BA, BC], [[-3, -4], [3, -4]]);
+  const carried = arrows(triangle)['AB-carried-on'];
+  assert.ok(near(carried[0] * 4, carried[1] * 3) && carried[0] > 0, 'the dashed arrow carries AB on');
+  assert.ok(triangle.includes(`${oneDecimal(angleBetween(BA, BC))}°`));
+  assert.ok(triangle.includes(`${oneDecimal(angleBetween([3, 4], BC))}°`));
+});
+
+test('the triangle for the cosine rule has b - a running from the tip of a to the tip of b', () => {
+  const svg = FIGURES['scalar-product-cosine-rule']();
+  const drawn = Object.fromEntries([...svg.matchAll(/data-arrow="([^"]+)" data-from="([^"]+)" data-to="([^"]+)"/g)].map((found) => [found[1], [found[2], found[3]].map((place) => place.split(',').map(Number))]));
+  assert.deepEqual(drawn, { a: [[0, 0], [...PROOF_SIDES.a]], b: [[0, 0], [...PROOF_SIDES.b]], 'b-a': [[...PROOF_SIDES.a], [...PROOF_SIDES.b]] });
+  const place = SOURCE.indexOf('{fig:scalar-product-cosine-rule}');
+  assert.ok(SOURCE.indexOf('<h2>Why it works</h2>') < place && place < SOURCE.indexOf('Why the two forms of the scalar product agree'));
 });

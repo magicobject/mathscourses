@@ -1,0 +1,41 @@
+// What a KS1 mission says to a wrong answer it expected: the messages its author wrote for the common slips. They are
+// said aloud (public/js/ks1-voice.mjs), a sentence at a time, so each sentence needs a recording. The build lists them
+// on /courses/ks1/feedback-preview.html, which is where the recordings job finds them (scripts/build-ks1.mjs).
+//
+// A mission's page.html writes them in two places:
+//  - <ul class="wrong"><li data-if="8">That is how many counters there are. Count the empty ones.</li>...</ul>
+//  - <li data-why="9 add 2 makes 11. That is more than 10.">...</li> on a wrong choice of a choose-one question.
+import { splitSentences, toSpoken } from '../../../public/js/book-speech.mjs';
+
+/** The few HTML entities the missions use in these messages. An unknown one stops the build: it would be recorded wrongly. */
+const ENTITY_TEXT = {
+  '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&nbsp;': ' ',
+  '&rsquo;': '\u2019', '&lsquo;': '\u2018', '&ldquo;': '\u201c', '&rdquo;': '\u201d', '&minus;': '\u2212', '&times;': '\u00d7', '&divide;': '\u00f7', '&pound;': '\u00a3',
+};
+
+/** The words of a piece of page HTML as the browser shows them: tags gone, entities turned into their characters. */
+export function plainText(html) {
+  const text = html.replace(/<[^>]+>/g, '').replace(/&[a-zA-Z0-9#]+;/g, (entity) => {
+    if (!(entity in ENTITY_TEXT)) throw new Error(`slip-messages: unknown entity ${entity} in "${html}"; add it to ENTITY_TEXT`);
+    return ENTITY_TEXT[entity];
+  });
+  if (/\{[a-z-]+:/.test(text)) throw new Error(`slip-messages: a build token is left in "${html}"; expand the page first`);
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+/** Every wrong-answer message on a mission page, in page order, as plain text. */
+export function slipMessages(pageHtml) {
+  const found = [];
+  const pattern = /<ul class="wrong"[^>]*>([\s\S]*?)<\/ul>|\sdata-why="([^"]*)"/g;
+  for (const match of pageHtml.matchAll(pattern)) {
+    if (match[2] !== undefined) found.push(plainText(match[2]));
+    else for (const item of match[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)) found.push(plainText(item[1]));
+  }
+  return found.filter(Boolean);
+}
+
+/** The sentences those messages are said in, each once, split exactly as the page splits what it says aloud. */
+export function slipSentences(pageHtml) {
+  const sentences = slipMessages(pageHtml).flatMap((message) => splitSentences(toSpoken(message)).map((sentence) => sentence.text));
+  return [...new Set(sentences)];
+}

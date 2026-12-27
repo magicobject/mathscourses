@@ -1008,6 +1008,35 @@ const STATED: Record<string, Stated> = {
     desc: { t0: '(5, 1)', t90: '(2, 4)', t180: '(-1, 1)', t270: '(2, -2)', centre: '(2, 1)' },
     on: { t0: [0], t90: [0], t180: [0], t270: [0], centre: [] }, equal: true,
   },
+  [`${ID}-clockwise`]: {
+    curves: [{ cls: 'curve', fx: (t) => 1 + 4 * Math.sin(t), fy: (t) => -2 + 4 * Math.cos(t), t0: 0, t1: TAU }],
+    points: { t0: [1, 2], t90: [5, -2], t180: [1, -6], t270: [-3, -2], centre: [1, -2] },
+    labels: { t0: `0${DEG}`, t90: `90${DEG}`, t180: `180${DEG}`, t270: `270${DEG}`, centre: '(1, -2)' },
+    desc: { t0: '(1, 2)', t90: '(5, -2)', t180: '(1, -6)', t270: '(-3, -2)', centre: '(1, -2)' },
+    on: { t0: [0], t90: [0], t180: [0], t270: [0], centre: [] }, equal: true,
+  },
+  [`${ID}-ends`]: {
+    curves: [{ cls: 'curve', fx: (t) => 2 * t, fy: (t) => 8 - t * t, t0: 0, t1: 3 }],
+    points: { closed: [0, 8], open: [6, -1] }, labels: { closed: '(0, 8)', open: '(6, -1)' }, desc: { closed: '(0, 8)', open: '(6, -1)' }, on: { closed: [0], open: [0] },
+  },
+  [`${ID}-angle`]: {
+    curves: [{ cls: 'curve', fx: (t) => 2 + 3 * Math.cos(t), fy: (t) => 1 + 3 * Math.sin(t), t0: 0, t1: TAU }],
+    points: { P: [2 + 3 * C(65), 1 + 3 * S(65)], centre: [2, 1] },
+    labels: { P: 'P', centre: '(2, 1)' }, desc: { P: 'P is a marked point', centre: '(2, 1)' },
+    on: { P: [0], centre: [] }, equal: true,
+  },
+  [`${ID}-area-strip`]: {
+    curves: [{ cls: 'curve', fx: (t) => t * t + 1, fy: (t) => 3 * t, t0: 0, t1: 3.2 }],
+    points: { start: [2, 3], end: [10, 9] }, labels: { start: 't = 1', end: 't = 3' }, desc: { start: '(2, 3)', end: '(10, 9)' }, on: { start: [0], end: [0] },
+  },
+  [`${ID}-area-check`]: {
+    curves: [{ cls: 'curve', fx: (t) => t * t + 1, fy: (t) => 3 * t, t0: 0, t1: 3.2 }],
+    points: { start: [2, 3], end: [10, 9] }, labels: { start: '3', end: '9' }, desc: { start: '(2, 3)', end: '(10, 9)' }, on: { start: [0], end: [0] },
+  },
+  [`${ID}-area-backwards`]: {
+    curves: [{ cls: 'curve', fx: (t) => 10 - t * t, fy: (t) => 2 * t, t0: 0, t1: 3 }],
+    points: { start: [10, 0], end: [1, 6] }, labels: { start: 't = 0', end: 't = 3' }, desc: { start: '(10, 0)', end: '(1, 6)' }, on: { start: [0], end: [0] },
+  },
   [`${ID}-sketch`]: {
     curves: [{ cls: 'curve', fx: (t) => 3 - t, fy: (t) => t * t - 4, t0: -3, t1: 3 }],
     points: { start: [6, 5], end: [0, 5], x1: [1, 0], x2: [5, 0], low: [3, -4] },
@@ -1027,6 +1056,14 @@ const STATED: Record<string, Stated> = {
     points: { right: [2 * sqrt2, 2], left: [-2 * sqrt2, 2] },
     labels: { right: `(2${ROOTSIGN}2, 2)`, left: `(-2${ROOTSIGN}2, 2)` }, desc: { right: `(2${ROOTSIGN}2, 2)`, left: `(-2${ROOTSIGN}2, 2)` },
     on: { right: [0, 1], left: [0, 1] }, equal: true,
+  },
+  [`${ID}-wall`]: {
+    curves: [{ cls: 'curve', fx: (t) => 12 * t, fy: (t) => 16 * t - 5 * t * t, t0: 0, t1: 3.2 }],
+    points: { launch: [0, 0] },
+    labels: { launch: '(0, 0)' },
+    desc: { launch: '(0, 0)' },
+    on: { launch: [0] },
+    equal: true,
   },
   [`${ID}-projectile`]: {
     curves: [{ cls: 'curve', fx: (t) => 12 * t, fy: (t) => 16 * t - 5 * t * t, t0: 0, t1: 3.2 }],
@@ -1062,7 +1099,7 @@ function measure(svg: string, g: Geom) {
   const px = (x: number) => horizontal.x1 + ((x - g.xmin) / (g.xmax - g.xmin)) * (horizontal.x2 - horizontal.x1);
   const py = (y: number) => vertical.y1 + ((y - g.ymin) / (g.ymax - g.ymin)) * (vertical.y2 - vertical.y1);
   const paths = [...svg.matchAll(/<path class="([^"]*)" d="([^"]*)"\/>/g)].map((m) => ({ cls: m[1], pts: [...m[2].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((p) => [+p[1], +p[2]] as Pt) }));
-  const circles = [...svg.matchAll(/<circle class="pt" data-name="([^"]*)" cx="([\d.-]+)" cy="([\d.-]+)" r="7"\/>/g)].map((m) => ({ name: m[1], px: +m[2], py: +m[3] }));
+  const circles = [...svg.matchAll(/<circle class="pt(?:-open)?" data-name="([^"]*)" cx="([\d.-]+)" cy="([\d.-]+)" r="7"\/>/g)].map((m) => ({ name: m[1], px: +m[2], py: +m[3] }));
   const labels = [...svg.matchAll(/<text[^>]*data-for="([^"]*)" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([\s\S]*?)<\/text>/g)].map((m) => ({ for: m[1], x: +m[2], y: +m[3], anchor: m[4], text: m[5].replace(/<[^>]+>/g, '').replace(/\u200b/g, '').replace(new RegExp(MINUS, 'g'), '-') }));
   return { horizontal, vertical, px, py, paths, circles, labels };
 }
@@ -1167,6 +1204,13 @@ test('the pictures say what the lessons say: where the points are, the circle, t
 });
 /** The point of the wheel at time t (minutes), written here from the page. */
 function W_(t: number): Pt { return [20 * S(12 * t), 25 - 20 * C(12 * t)]; }
+
+test('the end that is included has a closed dot and the end that is not has an open dot', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/parametric.mjs');
+  const svg = (FIGURES as Record<string, () => string>)[`${ID}-ends`]();
+  expect(svg).toMatch(/<circle class="pt" data-name="closed"/);
+  expect(svg).toMatch(/<circle class="pt-open" data-name="open"/);
+});
 
 test('every label says its own point, is nearest its own point and no more than 30px from it, and is 4px clear of every other label and every curve', async () => {
   const { FIGURES, GEOM } = await import('../src/book/alevel/figures/parametric.mjs');

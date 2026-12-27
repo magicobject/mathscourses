@@ -108,9 +108,9 @@ for (const year of YEARS) {
     expect(foreign).toEqual([]);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex, nofollow/);
     await expect(page.locator('[data-key-mission]')).toHaveCount(yearMissions.length);
-    await expect(page.locator('tbody tr')).toHaveCount(expected);
+    await expect(page.locator('.key-table > tbody > tr')).toHaveCount(expected);
     expect(expected).toBeGreaterThan(yearMissions.length * 10);
-    for (const row of await page.locator('tbody tr').all()) expect((await row.locator('td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
+    for (const row of await page.locator('.key-table > tbody > tr').all()) expect((await row.locator(':scope > td').nth(1).innerText()).trim().length, 'every question has an answer').toBeGreaterThan(0);
     expect((await request.get('/courses/ks2/teachers.html')).ok()).toBe(true);
   });
 }
@@ -249,7 +249,7 @@ for (const id of LIVE) {
 }
 
 // ---- Backlog 8a: phone folds, Start button, hub cards, tool help, big screens, success state (docs/ks2-backlog.md) ----
-const hasTypedAnswer = (html: string) => /<div class="q" data-answers="\d+" data-mode="value">/.test(html);
+const hasTypedAnswer = (html: string) => /<div class="q" data-answers="\d+" data-mode="value"/.test(html);
 
 test('every mission hero has a Start button that points at the first lesson section and moves focus there', async ({ page }) => {
   test.skip(!LIVE.length, 'no live mission yet');

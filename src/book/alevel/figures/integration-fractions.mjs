@@ -369,6 +369,30 @@ export const FIGURES = {
     });
   },
 
+  // ---- 5. 1/(x - 1) from 0 to 3: an asymptote inside the limits ----
+  'integration-fractions-gap': () => {
+    const id = 'integration-fractions-gap';
+    const fn = (x) => 1 / (x - 1);
+    const p = sketch(id, { xmin: -0.6, xmax: 3.8, ymin: -4, ymax: 4, rows: 2, height: 640 });
+    keyRow(p, id, 0, 'curve', 'y = 1/(x - 1)');
+    keyRow(p, id, 1, 'shade', 'from x = 0 to x = 3');
+    fill(p, id, { name: 'left', upper: zero, lower: (x) => (x < 1 ? Math.max(fn(x), -4) : -4), from: 0, to: 1 });
+    fill(p, id, { name: 'right', upper: (x) => (x > 1 ? Math.min(fn(x), 4) : 4), from: 1, to: 3 });
+    draw(p, id, [{ name: 'left', fn, from: -0.5, to: 0.76 }, { name: 'right', fn, from: 1.24, to: 3.7 }]);
+    // the asymptote runs the whole height of the picture, both sides of the axis
+    p.line(1, -4, 1, 4, { cls: 'guide asymptote' });
+    PENDING[id].taken.push({ x0: p.X(1) - 3, x1: p.X(1) + 3, y0: p.Y(4), y1: p.Y(-4) });
+    vguide(p, id, { name: 'limit', x: 3, to: 0.5, text: 'x = 3' });
+    p.note(p.X(1) + 16, p.Y(-1.7), 'no limit to the', { cls: 'alt' });
+    p.note(p.X(1) + 16, p.Y(-1.7) + 46, 'area on either', { cls: 'alt' });
+    p.note(p.X(1) + 16, p.Y(-1.7) + 92, 'side of x = 1', { cls: 'alt' });
+    return finish(p, {
+      id,
+      title: 'The curve y = 1 over (x - 1) from x = 0 to x = 3, with an asymptote at x = 1 between the limits',
+      desc: 'The curve y = 1/(x - 1) has two branches. A dashed line marks x = 1, which no branch crosses. Between x = 0 and x = 1 the curve is below the x-axis and falls out of the picture. Between x = 1 and x = 3 it is above the axis and comes down from the top of the picture. Both regions between the limits are shaded right up to the edge. A dashed line marks the limit x = 3, and the y-axis is the limit x = 0. The words say there is no limit to the area on either side of x = 1.',
+    });
+  },
+
   // ---- exam question figures: no answer given ----
   'integration-fractions-q-region-a': () => {
     const id = 'integration-fractions-q-region-a';

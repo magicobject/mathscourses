@@ -79,10 +79,13 @@ test.describe('the goodness of fit page is well formed', () => {
     await expect(page.locator('svg.graph-svg[data-figure="densityCurve"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg [data-mark="7.815"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg .shaded-region[data-from="7.815"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="expectedBars"]')).toHaveCount(2);
     const bars = page.locator('svg.graph-svg[data-figure="comparisonBars"]');
-    await expect(bars).toHaveCount(1);
-    await expect(bars.locator('rect.stat-bar[data-observed]')).toHaveCount(5);
-    await expect(bars.locator('rect.bar-hatch[data-expected]')).toHaveCount(5);
+    await expect(bars).toHaveCount(2);
+    for (const [index, classes] of [6, 5].entries()) {
+      await expect(bars.nth(index).locator('rect.stat-bar[data-observed]')).toHaveCount(classes);
+      await expect(bars.nth(index).locator('rect.bar-hatch[data-expected]')).toHaveCount(classes);
+    }
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark, with the table open', async ({ page }) => {

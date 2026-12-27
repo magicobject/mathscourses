@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, arcsinGradient, END_POINTS, TANGENT_HALF_WIDTH } from '../src/book/further/figures/inverse-trig-calculus.mjs';
+import { FIGURES, arcsinGradient, END_POINTS, TANGENT_HALF_WIDTH, TRIANGLES } from '../src/book/further/figures/inverse-trig-calculus.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -752,7 +752,7 @@ test('the definite integrals the lessons work out have the exact values the page
 
 // ---- the figure ----
 test('the figure is drawn from y = arcsin(x): the curve, its two end points and the tangent at the origin', () => {
-  assert.deepEqual(Object.keys(FIGURES), ['inverse-trig-calculus-arcsin-graph']);
+  assert.deepEqual(Object.keys(FIGURES), ['inverse-trig-calculus-arcsin-graph', 'inverse-trig-calculus-complement', 'inverse-trig-calculus-reciprocal', 'inverse-trig-calculus-sine-substitution', 'inverse-trig-calculus-tan-substitution']);
   const svg = FIGURES['inverse-trig-calculus-arcsin-graph']();
   assert.match(svg, /role="img" aria-labelledby="inverse-trig-calculus-arcsin-graph-t inverse-trig-calculus-arcsin-graph-d"/);
   // the picture is 720 by 440 with the margins 64, 48, 44 and 52: x from -1.5 to 1.5, y from -2 to 2
@@ -886,4 +886,30 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   for (const word of ['arcsin', 'arccos', 'arctan', 'completing the square', 'substitution', 'logarithm', 'radians', 'exact']) assert.ok(words.includes(word), word);
   assert.match(SOURCE, /<h2>1\. Differentiating inverse trig functions<\/h2>/, 'the skip link goes to the first lesson heading');
   assert.ok(SOURCE.includes('href="#s-1-differentiating-inverse-trig-functions"'));
+});
+
+test('the two triangles are right-angled, drawn to one shape, and name both acute angles', () => {
+  for (const [id, shape, names] of [['inverse-trig-calculus-complement', TRIANGLES.complement, ['arcsin x', 'arccos x', '1', 'x']], ['inverse-trig-calculus-reciprocal', TRIANGLES.reciprocal, ['arctan x', 'arctan(1/x)', '1', 'x']]]) {
+    const svg = FIGURES[id]();
+    const [across, up, slope] = [...svg.matchAll(/<line class="line" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((found) => { const [x1, y1, x2, y2] = found.slice(1).map(Number); return [x2 - x1, y2 - y1, Math.hypot(x2 - x1, y2 - y1)]; });
+    assert.ok(Math.abs(across[1]) < 0.01 && Math.abs(up[0]) < 0.01, `${id}: the two shorter sides are at right angles`);
+    assert.ok(Math.abs(up[2] / across[2] - shape.up / shape.across) < 1e-3 && Math.abs(slope[2] - Math.hypot(across[2], up[2])) < 0.05);
+    for (const name of names) assert.ok(svg.includes(`>${name}</text>`), `${id}: ${name}`);
+    assert.match(svg, /class="right-angle"/);
+  }
+  for (const id of ['inverse-trig-calculus-complement', 'inverse-trig-calculus-reciprocal']) assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
+});
+
+test('the two substitution triangles have the sides the substitutions say', () => {
+  const lengths = (svg) => [...svg.matchAll(/<line class="line" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((found) => { const [x1, y1, x2, y2] = found.slice(1).map(Number); return Math.hypot(x2 - x1, y2 - y1); });
+  // for x = a sin theta the longest side is a and the side up is x; for x = a tan theta the side across is a and the side up is x
+  const [across, up, slope] = lengths(FIGURES['inverse-trig-calculus-sine-substitution']());
+  assert.ok(Math.abs(up / slope - 0.6) < 1e-3 && Math.abs(across / slope - 0.8) < 1e-3);
+  const [adjacent, opposite] = lengths(FIGURES['inverse-trig-calculus-tan-substitution']());
+  assert.ok(Math.abs(opposite / adjacent - 0.75) < 1e-3);
+  for (const [name, words] of [['sine', ['a', 'x', '\u03b8']], ['tan', ['a', 'x', '\u03b8']]]) {
+    const id = `inverse-trig-calculus-${name}-substitution`;
+    for (const word of words) assert.ok(FIGURES[id]().includes(`>${word}</text>`), `${id}: ${word}`);
+    assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
+  }
 });

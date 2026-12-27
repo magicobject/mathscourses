@@ -345,3 +345,22 @@ test('the worked head-start example is right: the van is 36 metres ahead and the
 test('the page follows the book-wide accuracy convention (plan section 7a)', () => {
   assertAccuracyConvention(SOURCE);
 });
+
+test('the ball passes 12 metres twice and the car catches the van where the graphs mark it', () => {
+  const marksOf = (id) => [...FIGURES[id]().matchAll(/data-t="([^"]*)" data-y="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.deepEqual(marksOf('suvat-slope-ball-graph'), timesAtDisplacement(8, -2, 12).map((t) => [t, 12]));
+  const [start, meeting] = marksOf('suvat-head-start');
+  assert.deepEqual(start, [0, 9 * 4], 'the head start');
+  assert.equal(displacementFromAcceleration(0, 2, meeting[0]), meeting[1]);
+  assert.equal(36 + 9 * meeting[0], meeting[1]);
+  assert.match(FIGURES['suvat-head-start'](), /data-points="0,36 14.5,166.5"/);
+});
+
+test('the rectangle-minus-triangle picture names the hatched area, the triangle and the two velocities', () => {
+  const svg = FIGURES['suvat-take-away']();
+  assert.match(svg, /class="shade-hatch"[^>]*data-from="0" data-to="4"/);
+  const [u, v, t] = [3, 11, 4];
+  assert.equal(v * t - ((v - u) * t) / 2, ((u + v) / 2) * t);
+  const words = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((found) => found[1]);
+  for (const name of ['triangle', 'velocity', 's', 'u', 'v']) assert.ok(words.includes(name), `labelled ${name}`);
+});

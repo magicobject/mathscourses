@@ -228,6 +228,7 @@
       <p>The Venn diagram shows the probabilities for events {m:A} and {m:B}. Find {m:P(A given B)}, {m:P(B given A)} and {m:P(A given B')}.</p>
       <figure class="figure-lg">{fig:conditional-venn-worked}</figure>
       <ol class="steps"><li>{m:P(B)=0.12+0.36=0.48}, so {m:P(A given B)=frac(0.12, 0.48)=0.25}.</li><li>{m:P(A)=0.33+0.12=0.45}, so {m:P(B given A)=frac(0.12, 0.45)=frac(4, 15)}, which is 0.267 to 3 significant figures.</li><li>{m:B'} is everything outside circle {m:B}: {m:P(B')=0.33+0.19=0.52}. The part of it inside {m:A} is &ldquo;{m:A} only&rdquo;, 0.33.</li><li>{m:P(A given B')=frac(0.33, 0.52)=0.6346}&hellip;, which is 0.635 to 3 significant figures.</li></ol>
+      <figure class="figure-lg">{fig:conditional-new-whole}<figcaption>The event after the bar becomes the new whole, and the hatched part is what counts. A part with no number is ruled out. First {m:frac(0.12, 0.48)}, then {m:frac(0.33, 0.52)}.</figcaption></figure>
       <p>{m:A} is more likely when {m:B} has not happened than when it has.</p>
     </div>
     <div class="worked">
@@ -384,7 +385,7 @@
       </ul>
       <div class="solution"><p>{m:P(A)=frac(0.42, 0.6)=0.7}. Check: {m:0.7*0.6=0.42}.</p></div>
     </div>
-    <div class="q" data-answers="0.061" data-mode="value">
+    <div class="q" data-answers="0.061" data-mode="value" data-context="business">
       <p class="qtext">A depot sorts each parcel by hand or by machine, and then the parcel is sent to the right place (OK) or to the wrong place (Error). The tree shows the probabilities. Find the probability that a parcel is sent to the wrong place. Give your answer as an exact decimal. Type the number only.</p>
       <figure class="qfig-lg">{fig:conditional-q-parcels}</figure>
       <ol class="ladder"><li>Two paths end in Error: hand then Error, and machine then Error.</li><li>Multiply along each path, then add.</li></ol>
@@ -504,7 +505,7 @@
       </ul>
       <div class="solution"><p>{m:P(W' given F')=frac(176, 267)=0.65917}&hellip;, which is 0.659 to 3 significant figures.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="animals weather">
       <p class="qtext">A cat owner notices that P(the cat is indoors {m:given} it is raining) is 0.8, and P(the cat is indoors) is 0.5. What does this show?</p>
       <ul class="options">
         <li data-correct>&ldquo;Indoors&rdquo; and &ldquo;raining&rdquo; are not independent: rain makes indoors more likely</li>
@@ -533,6 +534,7 @@
     <p><b>Which boards?</b> This lesson finds the probability of a first-stage event given a second-stage one. OCR A and OCR MEI leave it out of A-level Mathematics. Check your board&rsquo;s specification.</p>
     <p><b>An example first.</b> Go back to the commuter in lesson 3. You see the commuter arrive late. What is the probability that it rained? The tree gives {m:P("late" given "rain")=0.25}, but now the order is turned round: you know the second stage and ask about the first. From the tree in lesson 3, {m:P("rain" intersect "late")=0.3*0.25=0.075} and {m:P("late")=0.145}. Use the formula:</p>
     <p>{m:P("rain" given "late")=frac(P("rain" intersect "late"), P("late"))=frac(0.075, 0.145)=0.5172}&hellip;, which is 0.517 to 3 significant figures.</p>
+    <figure class="figure-lg">{fig:conditional-commute-paths}<figcaption>The two paths to late add up to the denominator, {m:0.075+0.07=0.145}. The one through rain, 0.075, is also the numerator.</figcaption></figure>
     <p>Before you knew about the lateness, rain had probability 0.3. Knowing the commuter was late raises it to 0.517.</p>
     <div class="key">
       <p><b>Key idea:</b> to find {m:P(A given B)} when the tree has {m:A} first and {m:B} second:</p>
@@ -545,6 +547,8 @@
       <figure class="figure-lg">{fig:conditional-scanner}</figure>
       <ol class="steps"><li>Banned and alarm: {m:0.02*0.85=0.017}.</li><li>Allowed and alarm: {m:0.98*0.03=0.0294}. So {m:P("alarm")=0.017+0.0294=0.0464}.</li><li>{m:P("banned" given "alarm")=frac(0.017, 0.0464)=0.36637}&hellip;, which is 0.366 to 3 significant figures.</li></ol>
       <p>The scanner finds 85% of banned items, but only about 37% of its alarms are for a banned item. Allowed bags are so common that their 3% of false alarms outnumber the true ones.</p>
+      <figure class="figure-lg">{fig:conditional-scanner-counts}<figcaption>The same tree, with the number of bags on each branch, for 10&nbsp;000 bags.</figcaption></figure>
+      <figure class="figure-lg">{fig:conditional-scanner-alarms}<figcaption>The bags that sound the alarm, drawn to scale. Most of them are allowed bags: 85% of a small group is fewer than 3% of a very large one.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -557,7 +561,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: working a tree backwards</h2>
-    <div class="q" data-answers="0.19" data-mode="value">
+    <div class="q" data-answers="0.19" data-mode="value" data-context="travel">
       <p class="qtext">A driver takes the coast road or the motorway, and then the delivery is late or on time. The tree shows the probabilities. Find the probability that the delivery is late. Give your answer as an exact decimal. Type the number only.</p>
       <figure class="qfig-lg">{fig:conditional-q-routes}</figure>
       <ol class="ladder"><li>Two paths end in Late.</li><li>{m:0.6*0.15+0.4*0.25}.</li></ol>
@@ -567,7 +571,7 @@
       </ul>
       <div class="solution"><p>{m:0.6*0.15=0.09} and {m:0.4*0.25=0.1}. Add: {m:0.09+0.1=0.19}.</p></div>
     </div>
-    <div class="q" data-answers="0.474" data-mode="value">
+    <div class="q" data-answers="0.474" data-mode="value" data-context="travel">
       <p class="qtext">Use the same tree as the question above. A delivery is late. Find the probability that the driver took the coast road, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>You want P(coast {m:given} late). The numerator is the path through Coast and Late.</li><li>The denominator is the probability of a late delivery, from both paths.</li></ol>
       <ul class="wrong">
@@ -586,7 +590,7 @@
       </ul>
       <div class="solution"><p>{m:P(A intersect B)=0.25*0.56=0.14}, so {m:P(A given B)=frac(0.14, 0.16)=0.875}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="maps">
       <p class="qtext">Of the hikers rescued on a mountain, 80% were not carrying a map. Which statement follows?</p>
       <ul class="options">
         <li data-correct>P(no map given rescued) is 0.8; this says nothing on its own about P(rescued given no map)</li>
@@ -621,11 +625,13 @@
     <div class="worked">
       <h3>Worked example: the branch after A'</h3>
       <p>{m:P(A)=0.4}, {m:P(B given A)=0.3} and {m:P(B)=0.24}. Find {m:P(B given A')}.</p>
+      <figure class="figure-lg">{fig:conditional-flip-after-not-a}</figure>
       <ol class="steps"><li>The path through {m:A}: {m:P(A intersect B)=0.4*0.3=0.12}.</li><li>The two paths to {m:B} add up to {m:P(B)}, so {m:P(A' intersect B)=0.24-0.12=0.12}.</li><li>{m:P(A')=0.6}, so {m:P(B given A')=frac(0.12, 0.6)=0.2}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: an unknown branch</h3>
       <p>On a tree, {m:P(A)=0.25}, {m:P(B given A')=0.2} and {m:P(B)=0.3}. The branch {m:P(B given A)} is {m:x}. Find {m:x}.</p>
+      <figure class="figure-lg">{fig:conditional-flip-unknown-branch}</figure>
       <ol class="steps"><li>The two paths to {m:B}: {m:0.25x+0.75*0.2=0.3}.</li><li>{m:0.75*0.2=0.15}, so {m:0.25x=0.15}.</li><li>{m:x=frac(0.15, 0.25)=0.6}.</li></ol>
       <p>Check: {m:0.25*0.6+0.15=0.3}.</p>
     </div>
@@ -665,7 +671,7 @@
       </ul>
       <div class="solution"><p>{m:P(A intersect B)=0.52*0.25=0.13}, so {m:P(B given A)=frac(0.13, 0.26)=0.5}.</p></div>
     </div>
-    <div class="q" data-answers="0.65" data-mode="value">
+    <div class="q" data-answers="0.65" data-mode="value" data-context="music">
       <p class="qtext">In a choir, the probability that a member chosen at random reads music and plays an instrument is 0.195. Of the members who read music, 30% also play an instrument. Find the probability that a member chosen at random reads music. Give your answer as an exact decimal. Type the number only.</p>
       <ol class="ladder"><li>&ldquo;Of the members who read music, 30% play an instrument&rdquo; is P(plays {m:given} reads music) {m:=0.3}.</li><li>{m:0.195=P("reads music")*0.3}.</li></ol>
       <ul class="wrong">
@@ -710,7 +716,7 @@
       <ol class="ladder"><li>Given the first is a toffee, how many sweets are left? How many are toffees?</li><li>10 sweets, and 4 toffees.</li></ol>
       <div class="solution"><p>{m:frac(5, 11)*frac(4, 10)=frac(20, 110)=frac(2, 11)}. Bella lowered the denominator but not the numerator.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext"><b>Chen says:</b> 90% of the phones returned to a shop as faulty were bought online, so 90% of the phones bought online are returned as faulty. What went wrong?</p>
       <ul class="options">
         <li data-correct>He swapped the events: P(online given returned) is not P(returned given online)</li>
@@ -740,7 +746,7 @@
       <ol class="ladder"><li>What does independence say about {m:P(A given B)}?</li><li>Compare {m:P(A given B)} with {m:P(A)}.</li></ol>
       <div class="solution"><p>{m:P(A given B)=frac(0.12, 0.4)=0.3}, but {m:P(A)=0.4}. Knowing {m:B} changes the probability of {m:A}, so they are not independent. {m:P(A given B)} equals {m:P(B given A)} here only because {m:P(A)=P(B)}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext"><b>This uses lesson 5: check whether your board needs it.</b> <b>Fay says:</b> 30% of a shop&rsquo;s batteries come from supplier S and the rest from supplier T. 8% of S&rsquo;s batteries are faulty and 3% of T&rsquo;s. A battery is faulty, so the probability that it came from S is 0.08. What went wrong?</p>
       <ul class="options">
         <li data-correct>0.08 is P(faulty given S). P(S given faulty) is 0.024 divided by 0.045, about 0.533</li>
@@ -756,7 +762,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="8/15" data-mode="exact">
+    <div class="q" data-answers="8/15" data-mode="exact" data-context="music art">
       <p class="qtext">Of 150 students, 60 study art, and 24 of those also study music. 45 of the 150 study music. A music student is chosen at random. Find the probability that they also study art. Give your answer as a fraction in its simplest form.</p>
       <ol class="ladder"><li>Music is given: the whole is the 45 music students.</li><li>24 students study both.</li></ol>
       <ul class="wrong">
@@ -804,7 +810,7 @@
       </ul>
       <div class="solution"><p>{m:P(A given B)=0.15}, so {m:P(A' given B)=1-0.15=0.85}. Check: {m:frac(0.4-0.06, 0.4)=0.85}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="engineering">
       <p class="qtext">A machine is started either from cold or after a warm-up. It jams with probability 0.45 after a cold start, and with probability 0.45 after a warm-up. Are &ldquo;cold start&rdquo; and &ldquo;jams&rdquo; independent?</p>
       <ul class="options">
         <li data-correct>Yes: a jam has the same probability whichever way the machine starts</li>
@@ -940,7 +946,7 @@
     </div>
     <h3>Question 4 (6 marks)</h3>
     <p>A garden centre buys 75% of its bulbs from grower G and the rest from grower H. A bulb from G flowers with probability 0.94, and a bulb from H with probability 0.8. Part (b) works a tree backwards: check whether your board needs it.</p>
-    <div class="q" data-answers="0.905" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.905" data-mode="value" data-marks="2" data-context="nature">
       <p class="qtext"><b>(a)</b> [2 marks] A bulb is chosen at random. Find the probability that it flowers. Give your answer as an exact decimal. Type the number only.</p>
       <ol class="ladder"><li>Two paths end in &ldquo;flowers&rdquo;.</li><li>{m:0.75*0.94+0.25*0.8}.</li></ol>
       <ul class="wrong">
@@ -952,7 +958,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:0.75*0.94+0.25*0.8}</li><li><b>A1</b> for 0.905</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.526" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.526" data-mode="value" data-marks="3" data-context="nature">
       <p class="qtext"><b>(b)</b> [3 marks] A bulb does not flower. Find the probability that it came from grower H, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>The H path that does not flower: {m:0.25*0.2}.</li><li>P(does not flower) is {m:1-0.905}. Divide.</li></ol>
       <ul class="wrong">
@@ -1013,7 +1019,7 @@
       </ul>
       <div class="solution"><p>Every bead is equally likely to be in every place in the row. So look at the last place first: it holds one red bead. The other 15 beads, 4 of them red, are equally likely to be in the first place.</p><p>So P(first red {m:given} last red) {m:=frac(4, 15)}.</p><p>The order in which you find things out does not matter. This is the same as P(second red {m:given} first red), and P(last red) is {m:frac(5, 16)}, the same as P(first red).</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="medicine">
       <p class="qtext">These figures are made up. Treatment A cures 19 of 20 mild cases and 48 of 80 severe cases. Treatment B cures 72 of 80 mild cases and 10 of 20 severe cases. A report says that B is better, because it cures more of its 100 patients. Which is the best reply?</p>
       <ul class="options">
         <li data-correct>A does better on mild cases and on severe cases; its total is lower because most of its patients were severe cases</li>
@@ -1022,6 +1028,28 @@
       </ul>
       <ol class="ladder"><li>Find P(cured {m:given} mild) and P(cured {m:given} severe) for each treatment.</li><li>Now find P(cured) for each treatment. Which kind of patient did each treatment mostly get?</li></ol>
       <div class="solution"><p>Mild cases: A cures {m:frac(19, 20)=0.95} and B cures {m:frac(72, 80)=0.9}. Severe cases: A cures {m:frac(48, 80)=0.6} and B cures {m:frac(10, 20)=0.5}. A is ahead both times.</p><p>All patients: A cures {m:frac(67, 100)=0.67} and B cures {m:frac(82, 100)=0.82}. Now B is ahead.</p><p>Severe cases are cured less often, and A was given 80 of them while B was given 20. So A does better on mild cases and on severe cases; its total is lower because most of its patients were severe cases. A fair comparison is given the kind of case as well as the treatment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="conditional">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain what {m:P(A given B)} means, why you divide by {m:P(B)}, and why it differs from {m:P(B given A)}. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>A museum had 200 visitors. 50 were children ({m:C}), 70 bought a guide ({m:G}) and 16 were children who bought a guide. Given that a visitor is a child, only the 50 children matter, so {m:P(G given C)=frac(16, 50)=frac(8, 25)}. That is not {m:P(G)=frac(70, 200)=frac(7, 20)}, because knowing {m:C} changes the group you choose from.</p>
+      <p>The formula does the same: {m:P(G intersect C)=frac(16, 200)} and {m:P(C)=frac(50, 200)}, and dividing gives {m:frac(16, 200)/frac(50, 200)=frac(16, 50)}. The event after the bar sets the denominator. Swapping the events gives a different answer: {m:P(C given G)=frac(16, 70)=frac(8, 35)}.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that knowing the given event rules out every outcome outside it, so that event becomes the whole group you choose from <a class="explain-back" href="#s-1-conditional-probability-from-a-two-way">Look again: Conditional probability from a two-way table</a></li>
+        <li>says {m:P(A given B)} is {m:P(A intersect B)} divided by {m:P(B)} <a class="explain-back" href="#s-2-the-conditional-probability-formula">Look again: The conditional probability formula</a></li>
+        <li>says the event after the bar gives the denominator <a class="explain-back" href="#s-2-the-conditional-probability-formula">Look again: The conditional probability formula</a></li>
+        <li>says {m:P(A given B)} and {m:P(B given A)} are usually different, because they divide by different totals <a class="explain-back" href="#s-1-conditional-probability-from-a-two-way">Look again: Conditional probability from a two-way table</a></li>
+      </ul>
     </div>
   </div>
 </section>

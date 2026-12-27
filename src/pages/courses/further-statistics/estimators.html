@@ -109,7 +109,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: statistics, estimators and estimates</h2>
-    <div class="q" data-answers="84" data-mode="value">
+    <div class="q" data-answers="84" data-mode="value" data-context="food">
       <p class="qtext">The masses, in grams, of a random sample of 6 tomatoes are 82, 91, 77, 85, 90 and 79. Find an estimate of the population mean mass. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>The estimator of a population mean is the sample mean.</li><li>Add the six values, then divide by the number of values.</li></ol>
       <ul class="wrong">
@@ -175,6 +175,7 @@
       <h3>Worked example: two unbiased estimators</h3>
       <p>A population has variance 20, and a random sample of 4 values is taken. Compare {m:X_1} and {m:bar(X)} as estimators of {m:mu}.</p>
       <ol class="steps"><li>Both are unbiased, with {m:E(X_1)=mu} and {m:E(bar(X))=mu}.</li><li>{m:Var(X_1)=20} and {m:Var(bar(X))=frac(20, 4)=5}.</li><li>The sample mean has the smaller variance, so it is the better estimator.</li></ol>
+          <figure class="figure-lg">{fig:estimators-two-unbiased}<figcaption>The two estimators, drawn for a normal population. Both curves are centred on the true mean, so both are right on average. The mean of 4 values is usually closer to it.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -241,6 +242,7 @@
   <div class="wrap narrow">
     <h2>3. Why the variance estimate divides by n &minus; 1</h2>
     <p><b>An example first.</b> To estimate the variance {m:sigma^2} of a population you might copy the formula for the variance of data and divide the sum of the squared deviations by {m:n}. Does that work? A population small enough to list every possible sample lets you find out. Suppose the population has three equally likely values, 1, 3 and 8. Its mean is {m:mu=4} and its variance is {m:sigma^2=frac(9+1+16, 3)=frac(26, 3)}. Take every possible sample of size 2, drawing with replacement, so that there are 9 equally likely samples, and compute two estimates from each. {m:V} divides the sum of squared deviations from the sample mean by 2, and {m:s^2} divides it by 1.</p>
+        <figure class="figure-lg">{fig:estimators-deviations}<figcaption>One sample, 1 and 3. The sample mean always sits among its own values, so the distances to it are short. The true mean can lie off to one side. So the squared deviations from the sample mean add up to too little, and dividing by a smaller number makes up for it.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: every sample of size 2</h3>
       <p>Find the average value of {m:V} and of {m:s^2} over the 9 equally likely samples.</p>
@@ -258,6 +260,7 @@
       </div>
       <ol class="steps"><li>The values of {m:s^2} add up to {m:3*0+2*2+2*24.5+2*12.5=78} over the 9 samples, so their mean is {m:frac(78, 9)=frac(26, 3)}.</li><li>The values of {m:V} add up to {m:3*0+2*1+2*12.25+2*6.25=39}, so their mean is {m:frac(39, 9)=frac(13, 3)}.</li><li>The mean of {m:s^2} is exactly {m:sigma^2}, so dividing by {m:n-1} is unbiased. The mean of {m:V} is half of {m:sigma^2}, so dividing by {m:n} is too small.</li></ol>
     </div>
+        <figure class="figure-lg">{fig:estimators-two-divisors}<figcaption>The nine samples in the table, one dot each. Dividing by {m:n-1} gives estimates whose average (the diamond) is exactly the true variance. Dividing by {m:n} gives an average that is too small.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the unbiased estimate of the variance divides by {m:n-1}:</p>
       <p>{md:s^2=frac(1, n-1) sum(i=1, n) (x_i-bar(x))^2}</p>
@@ -805,7 +808,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:sqrt(frac(96, 40))}</li><li><b>A1</b> for 1.55</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.0289" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.0289" data-mode="value" data-marks="3" data-context="food">
       <p class="qtext"><b>(d)</b> [3 marks] A second random sample of 60 plums is taken from the same orchard. Take the population mean and the population variance to be your answers to parts (a) and (b). Use the central limit theorem to find the probability that the mean mass of the 60 plums is more than 39.4, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Find the mean and the variance of the sample mean of 60 values, from your answers to parts (a) and (b).</li><li>Use the normal distribution function on your calculator, with the standard deviation, not the variance.</li></ol>
       <ul class="wrong">
@@ -992,6 +995,27 @@
         <p>The variance is then {m:frac(2, 3)*frac(36, 49)+4*frac(1, 49)=frac(4, 7)}, or 4/7.</p>
         <p>The multipliers are {m:frac(4, 7)}, {m:frac(2, 7)} and {m:frac(1, 7)}, in the ratio of 1 to {m:frac(1, 2)} to {m:frac(1, 4)}: one over each variance. Working in two stages loses nothing, because in the best combination the first two must already be shared in their own best way.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="estimators">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why the unbiased estimate of a population variance divides the sum of squared deviations by {m:n-1} and not by {m:n}. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>An {term:estimator|estimator} is {term:unbiased|unbiased} when it is right on average, over every possible sample. Deviations are measured from {m:bar(x)}, the centre that makes the sum of their squares least, so that sum is never more than the sum measured from the true mean {m:mu}, and is usually less. So dividing by {m:n} gives a value that is too small on average, and dividing by {m:n-1} makes up for it.</p>
+      <p>Take a population of two equally likely values, 7 and 33, with variance {m:13^2=169}. Draw 2 values at random, with replacement. Of the four equally likely samples, two (7, 7 and 33, 33) have a sum of squared deviations of 0 and two (7, 33 and 33, 7) have {m:13^2+13^2=338}. The average sum is 169. Dividing by {m:n-1=1} gives 169, which is {m:sigma^2}. Dividing by {m:n=2} gives only 84.5.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that unbiased means right on average over all possible samples, not right every time <a class="explain-back" href="#s-2-unbiased-right-on-average">Look again: Unbiased: right on average</a></li>
+        <li>says that deviations from {m:bar(x)} give a sum of squares that is too small, because {m:bar(x)} is the centre of the sample itself <a class="explain-back" href="#s-3-why-the-variance-estimate-divides-by-n">Look again: Why the variance estimate divides by n &minus; 1</a></li>
+        <li>uses an example with numbers where dividing by {m:n-1} averages to {m:sigma^2} and dividing by {m:n} does not <a class="explain-back" href="#s-3-why-the-variance-estimate-divides-by-n">Look again: Why the variance estimate divides by n &minus; 1</a></li>
+      </ul>
     </div>
   </div>
 </section>

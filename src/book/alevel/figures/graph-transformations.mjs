@@ -59,10 +59,13 @@ function draw(p, id, curves) {
   }
 }
 
-/** A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve and every other label. */
-function mark(p, id, { name, x, y, text }) {
+/**
+ * A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve and every other label.
+ * `spot` ([dx, dy] in pixels from the point) fixes where the label starts instead; it must pass the same checks.
+ */
+function mark(p, id, { name, x, y, text, spot }) {
   ITEMS[id].push({ name, kind: 'point', x, y });
-  PENDING[id].points.push({ name, x, y, text });
+  PENDING[id].points.push({ name, x, y, text, spot });
 }
 
 /** An asymptote: a dashed guide line across the picture. Its equation is written beside it, near `at` (graph units). */
@@ -137,6 +140,7 @@ function place(p, id) {
         cands.push({ anchor, x: px(q.x) + dx, y: py(q.y) + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 });
       }
     }
+    if (q.spot) cands.splice(0, cands.length, { anchor: 'start', x: px(q.x) + q.spot[0], y: py(q.y) + q.spot[1], cost: 0 });
     cands.sort((a, b) => a.cost - b.cost);
     let best = null;
     for (const c of cands) {
@@ -170,6 +174,26 @@ function place(p, id) {
   for (const t of out) p.raw(t);
 }
 
+/**
+ * An arrow from one spot to another (graph units), flat or upright, for a move that one point makes. It stops short of
+ * both spots so it never covers a marker. Its words sit at `at` (pixels from the middle of the arrow).
+ */
+function move(p, id, { from, to, text, at, anchor = 'middle' }) {
+  const [x1, y1, x2, y2] = [p.X(from[0]), p.Y(from[1]), p.X(to[0]), p.Y(to[1])];
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  const [ux, uy] = [(x2 - x1) / len, (y2 - y1) / len];
+  const [ax, ay, bx, by] = [x1 + ux * 11, y1 + uy * 11, x2 - ux * 11, y2 - uy * 11];
+  p.raw(`<line class="line" x1="${f2(ax)}" y1="${f2(ay)}" x2="${f2(bx - ux * 10)}" y2="${f2(by - uy * 10)}"/>`);
+  p.raw(`<polygon class="arrowhead" points="${f2(bx)},${f2(by)} ${f2(bx - ux * 13 - uy * 8)},${f2(by - uy * 13 + ux * 8)} ${f2(bx - ux * 13 + uy * 8)},${f2(by - uy * 13 - ux * 8)}"/>`);
+  const tx = (x1 + x2) / 2 + at[0];
+  const ty = (y1 + y2) / 2 + at[1];
+  p.note(tx, ty, text, { anchor });
+  const width = text.length * CHAR;
+  const x0 = anchor === 'start' ? tx : anchor === 'end' ? tx - width : tx - width / 2;
+  PENDING[id].taken.push({ x0: Math.min(ax, bx) - 9, x1: Math.max(ax, bx) + 9, y0: Math.min(ay, by) - 9, y1: Math.max(ay, by) + 9 });
+  PENDING[id].taken.push({ x0, x1: x0 + width, y0: ty - 26, y1: ty + 8 });
+}
+
 /** Labels get a halo in the page colour, so a label that crosses an axis or a guide stays readable. */
 const finish = (p, meta) => {
   place(p, meta.id);
@@ -191,6 +215,13 @@ const hyper6Moved = (x) => 6 / (x - 3) + 1;
 const hyperNeg3 = (x) => -3 / x;
 const hyperNeg3Moved = (x) => -3 / (x + 1) + 1;
 const quadCombo = (x) => 2 * (x - 1) ** 2 + 3;
+const quadRight = (x) => (x - 1) ** 2;
+const quadTall = (x) => 2 * (x - 1) ** 2;
+const upThenFlip = (x) => -(x ** 2) - 3;
+const flipped = (x) => -(x ** 2);
+const flipThenUp = (x) => -(x ** 2) + 3;
+const cubMoved = (x) => cub(2 * x - 4);
+const cubFourRight = (x) => cub(x - 4);
 const sinD = (x) => Math.sin(rad(x));
 const sinTwice = (x) => 2 * Math.sin(rad(x));
 const sinRight = (x) => Math.sin(rad(x - 60));
@@ -370,6 +401,159 @@ export const FIGURES = {
       id,
       title: 'The graph of y = 2(x - 1) squared + 3 is the graph of y = x squared moved right, stretched and moved up, with its lowest point at (1, 3)',
       desc: `Two U-shaped curves. The solid curve is y equals x squared, with its lowest point at the marked point (0, 0). The dashed curve is y equals 2 times (x minus 1) squared, plus 3. It is narrower and higher, and its lowest point is the marked point (1, 3). It meets the y-axis at the marked point (0, 5). The line x = 1 is its line of symmetry.`,
+    });
+  },
+
+  // ---- 5. the three changes to y = x^2, one picture each: before is solid, after is dashed ----
+  'graph-transformations-step-right': () => {
+    const id = 'graph-transformations-step-right';
+    const p = sketch(id, { xmin: -2.6, xmax: 3.6, ymin: -3.5, ymax: 8, rows: 2 });
+    keyRow(p, id, 0, 'curve', 'before: y = x^2');
+    keyRow(p, id, 1, 'curve-b', 'after: y = (x - 1)^2');
+    draw(p, id, [{ name: 'before', fn: sq }, { name: 'after', cls: 'curve-b', fn: quadRight }]);
+    for (const x of [0, 1]) p.line(x, 0, x, -1.7, { cls: 'guide-dot' });
+    mark(p, id, { name: 'a', x: 0, y: 0, text: '(0, 0)' });
+    mark(p, id, { name: 'b', x: 1, y: 0, text: '(1, 0)' });
+    move(p, id, { from: [0, -1.7], to: [1, -1.7], text: '1 right', at: [-28, 36], anchor: 'start' });
+    return finish(p, {
+      id,
+      title: 'Step 1: the graph of y = x squared moves 1 to the right',
+      desc: 'Two U-shaped curves of the same shape. The solid curve is y equals x squared, before the step. The dashed curve is y equals (x minus 1) squared, after the step. An arrow labelled 1 right goes from below the lowest point of the solid curve, the marked point (0, 0), to below the lowest point of the dashed curve, the marked point (1, 0).',
+    });
+  },
+
+  'graph-transformations-step-stretch': () => {
+    const id = 'graph-transformations-step-stretch';
+    const p = sketch(id, { xmin: -1.4, xmax: 5.8, ymin: -1, ymax: 5, rows: 2 });
+    keyRow(p, id, 0, 'curve', 'before: y = (x - 1)^2');
+    keyRow(p, id, 1, 'curve-b', 'after: y = 2(x - 1)^2');
+    draw(p, id, [{ name: 'before', fn: quadRight }, { name: 'after', cls: 'curve-b', fn: quadTall }]);
+    mark(p, id, { name: 'low', x: 1, y: 0, text: '(1, 0)' });
+    mark(p, id, { name: 'a', x: 2, y: 1, text: '(2, 1)' });
+    mark(p, id, { name: 'b', x: 2, y: 2, text: '(2, 2)' });
+    for (const y of [1, 2]) p.line(2, y, 3.4, y, { cls: 'guide-dot' });
+    move(p, id, { from: [3.4, 1], to: [3.4, 2], text: 'twice as high', at: [14, 8], anchor: 'start' });
+    return finish(p, {
+      id,
+      title: 'Step 2: every height is doubled, so the graph of y = (x - 1) squared is stretched in the y-direction',
+      desc: 'Two U-shaped curves. The solid curve is y equals (x minus 1) squared, before the step. The dashed curve is y equals 2 times (x minus 1) squared, after the step, and it is narrower. Both have their lowest point at the marked point (1, 0). Dotted lines carry the heights of the marked points (2, 1) on the solid curve and (2, 2) on the dashed curve out to the right. There an arrow labelled twice as high goes up from the first height to the second.',
+    });
+  },
+
+  'graph-transformations-step-up': () => {
+    const id = 'graph-transformations-step-up';
+    const p = sketch(id, { xmin: -1.4, xmax: 3.4, ymin: -1.5, ymax: 9, rows: 2 });
+    keyRow(p, id, 0, 'curve', 'before: y = 2(x - 1)^2');
+    keyRow(p, id, 1, 'curve-b', 'after: y = 2(x - 1)^2 + 3');
+    draw(p, id, [{ name: 'before', fn: quadTall }, { name: 'after', cls: 'curve-b', fn: quadCombo }]);
+    mark(p, id, { name: 'a', x: 1, y: 0, text: '(1, 0)' });
+    mark(p, id, { name: 'b', x: 1, y: 3, text: '(1, 3)' });
+    move(p, id, { from: [1, 0], to: [1, 3], text: '3 up', at: [14, 8], anchor: 'start' });
+    return finish(p, {
+      id,
+      title: 'Step 3: the graph of y = 2(x - 1) squared moves 3 up',
+      desc: 'Two U-shaped curves of the same shape. The solid curve is y equals 2 times (x minus 1) squared, before the step. The dashed curve is 3 higher, after the step. An arrow labelled 3 up goes from the lowest point of the solid curve, the marked point (1, 0), to the lowest point of the dashed curve, the marked point (1, 3).',
+    });
+  },
+
+  // ---- 5. the order of two changes matters: the same axes, the two orders ----
+  'graph-transformations-up-first': () => {
+    const id = 'graph-transformations-up-first';
+    const p = sketch(id, { xmin: -3, xmax: 3, ymin: -9, ymax: 9, rows: 2, height: 600 });
+    keyRow(p, id, 0, 'curve-b', 'moved up 3: y = x^2 + 3');
+    keyRow(p, id, 1.15, 'curve', 'then reflected: y = -x^2 - 3');
+    draw(p, id, [{ name: 'middle', cls: 'curve-b', fn: sqUp }, { name: 'final', fn: upThenFlip }]);
+    mark(p, id, { name: 'mid', x: 0, y: 3, text: '(0, 3)' });
+    mark(p, id, { name: 'end', x: 0, y: -3, text: '(0, -3)' });
+    return finish(p, {
+      id,
+      title: 'Move up 3 and then reflect in the x-axis: the highest point of the final graph is (0, -3)',
+      desc: 'A dashed U-shaped curve, y equals x squared plus 3, with its lowest point at the marked point (0, 3). Its mirror image in the x-axis is the solid curve, y equals minus x squared minus 3, an upside-down U with its highest point at the marked point (0, -3). The solid curve is the final graph.',
+    });
+  },
+
+  'graph-transformations-reflect-first': () => {
+    const id = 'graph-transformations-reflect-first';
+    const p = sketch(id, { xmin: -3, xmax: 3, ymin: -9, ymax: 9, rows: 2, height: 600 });
+    keyRow(p, id, 0, 'curve-b', 'reflected: y = -x^2');
+    keyRow(p, id, 1, 'curve', 'then moved up 3: y = -x^2 + 3');
+    draw(p, id, [{ name: 'middle', cls: 'curve-b', fn: flipped }, { name: 'final', fn: flipThenUp }]);
+    mark(p, id, { name: 'mid', x: 0, y: 0, text: '(0, 0)' });
+    mark(p, id, { name: 'end', x: 0, y: 3, text: '(0, 3)' });
+    return finish(p, {
+      id,
+      title: 'Reflect in the x-axis and then move up 3: the highest point of the final graph is (0, 3)',
+      desc: 'Two upside-down U-shaped curves. The dashed curve, y equals minus x squared, has its highest point at the marked point (0, 0). The solid curve, y equals minus x squared plus 3, is the dashed curve moved up 3, with its highest point at the marked point (0, 3). The solid curve is the final graph.',
+    });
+  },
+
+  // ---- 5. f(2x - 4) = f(2(x - 2)): follow one crossing point, one step in each picture ----
+  'graph-transformations-halve': () => {
+    const id = 'graph-transformations-halve';
+    const p = sketch(id, { xmin: -0.3, xmax: 4.1, ymin: -5, ymax: 5, rows: 2, height: 640 });
+    keyRow(p, id, 0, 'curve', 'y = f(x)');
+    keyRow(p, id, 1, 'curve-b', 'y = f(2x)');
+    draw(p, id, [{ name: 'f', fn: cub }, { name: 'halved', cls: 'curve-b', fn: cubNarrow }]);
+    for (const x of [1.5, 3]) p.line(x, 0, x, -4.2, { cls: 'guide-dot' });
+    mark(p, id, { name: 'start', x: 3, y: 0, text: '(3, 0)' });
+    mark(p, id, { name: 'half', x: 1.5, y: 0, text: '(1.5, 0)' });
+    move(p, id, { from: [3, -4.2], to: [1.5, -4.2], text: 'halve', at: [0, 34] });
+    return finish(p, {
+      id,
+      title: 'First step for y = f(2x - 4): a crossing point of y = f(x) is halved towards the y-axis',
+      desc: 'Two cubic curves. The solid curve is y equals f(x) and the dashed curve is y equals f(2x). An arrow labelled halve goes from below the marked point (3, 0) on the solid curve to below the marked point (1.5, 0) on the dashed curve.',
+    });
+  },
+
+  'graph-transformations-then-right': () => {
+    const id = 'graph-transformations-then-right';
+    const p = sketch(id, { xmin: -0.1, xmax: 4.12, ymin: -6, ymax: 5, rows: 2, height: 640 });
+    keyRow(p, id, 0, 'curve-b', 'y = f(2x)');
+    keyRow(p, id, 1, 'curve-c', 'y = f(2x - 4)');
+    draw(p, id, [{ name: 'halved', cls: 'curve-b', fn: cubNarrow }, { name: 'moved', cls: 'curve-c', fn: cubMoved }]);
+    for (const x of [1.5, 3.5]) p.line(x, 0, x, -4.2, { cls: 'guide-dot' });
+    mark(p, id, { name: 'half', x: 1.5, y: 0, text: '(1.5, 0)', spot: [10, 40] });
+    mark(p, id, { name: 'end', x: 3.5, y: 0, text: '(3.5, 0)', spot: [8, 54] });
+    move(p, id, { from: [1.5, -4.2], to: [3.5, -4.2], text: '2 right', at: [0, 34] });
+    return finish(p, {
+      id,
+      title: 'Second step for y = f(2x - 4): the crossing point of y = f(2x) moves 2 to the right',
+      desc: 'Two cubic curves of the same shape. The dashed curve is y equals f(2x) and the dotted curve is y equals f(2x minus 4). An arrow labelled 2 right goes from below the marked point (1.5, 0) on the dashed curve to below the marked point (3.5, 0) on the dotted curve.',
+    });
+  },
+
+  // ---- 5. the other route to f(2x - 4): 4 to the right first, then halve ----
+  'graph-transformations-four-right': () => {
+    const id = 'graph-transformations-four-right';
+    const p = sketch(id, { xmin: -1.3, xmax: 8, ymin: -5.5, ymax: 7, rows: 2, height: 560 });
+    keyRow(p, id, 0, 'curve', 'y = f(x)');
+    keyRow(p, id, 1, 'curve-b', 'y = f(x - 4)');
+    draw(p, id, [{ name: 'f', fn: cub }, { name: 'moved', cls: 'curve-b', fn: cubFourRight }]);
+    for (const x of [3, 7]) p.line(x, 0, x, -4.2, { cls: 'guide-dot' });
+    mark(p, id, { name: 'start', x: 3, y: 0, text: '(3, 0)' });
+    mark(p, id, { name: 'moved', x: 7, y: 0, text: '(7, 0)' });
+    move(p, id, { from: [3, -4.2], to: [7, -4.2], text: '4 right', at: [0, 34] });
+    return finish(p, {
+      id,
+      title: 'The other route to y = f(2x - 4), first step: a crossing point of y = f(x) moves 4 to the right',
+      desc: 'Two cubic curves of the same shape. The solid curve is y equals f(x) and the dashed curve is y equals f(x minus 4). An arrow labelled 4 right goes from below the marked point (3, 0) on the solid curve to below the marked point (7, 0) on the dashed curve.',
+    });
+  },
+
+  'graph-transformations-then-halve': () => {
+    const id = 'graph-transformations-then-halve';
+    const p = sketch(id, { xmin: -0.2, xmax: 8, ymin: -6, ymax: 10, rows: 2, height: 560 });
+    keyRow(p, id, 0, 'curve-b', 'y = f(x - 4)');
+    keyRow(p, id, 1, 'curve-c', 'y = f(2x - 4)');
+    draw(p, id, [{ name: 'moved', cls: 'curve-b', fn: cubFourRight }, { name: 'halved', cls: 'curve-c', fn: cubMoved }]);
+    for (const x of [3.5, 7]) p.line(x, 0, x, -4.2, { cls: 'guide-dot' });
+    mark(p, id, { name: 'moved', x: 7, y: 0, text: '(7, 0)' });
+    mark(p, id, { name: 'end', x: 3.5, y: 0, text: '(3.5, 0)', spot: [0, 60] });
+    move(p, id, { from: [7, -4.2], to: [3.5, -4.2], text: 'halve', at: [0, 34] });
+    return finish(p, {
+      id,
+      title: 'The other route to y = f(2x - 4), second step: the crossing point of y = f(x - 4) is halved towards the y-axis',
+      desc: 'Two cubic curves. The dashed curve is y equals f(x minus 4) and the dotted curve is y equals f(2x minus 4). An arrow labelled halve goes from below the marked point (7, 0) on the dashed curve to below the marked point (3.5, 0) on the dotted curve.',
     });
   },
 

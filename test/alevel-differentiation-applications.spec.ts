@@ -603,6 +603,7 @@ const EXPECTED: Record<string, Fn[]> = {
   'q-tangent': [(x) => x * x - 2 * x + 3],
   'tangent-normal': [C1],
   'normal-vertical': [C1],
+  'quarter-turn': [],
   'q-normal': [sq],
   'increasing-decreasing': [F3, F3, F3],
   'sign-chart': [],
@@ -613,6 +614,8 @@ const EXPECTED: Record<string, Fn[]> = {
   'gradient-test-min': [C1],
   'optimise-rectangle': [(x) => x * (20 - x)],
   'q-box-net': [],
+  'setup-rectangle': [],
+  'setup-wall': [],
   'flip-minimum': [(x) => x * x - 6 * x + 7],
 };
 // the straight lines of each figure, in the order they are drawn: y = m x + c, or the vertical line x = a
@@ -621,12 +624,14 @@ const EXPECTED_LINES: Record<string, ({ m: number; c: number } | { x: number })[
   'tangent-normal': [{ m: 2, c: -4 }, { m: -0.5, c: 3.5 }],
   'normal-vertical': [{ m: 0, c: 1 }, { x: 2 }],
   'q-normal': [{ m: -0.25, c: 4.5 }],
+  // tangent and normal at (3, 2), then the step across 1 and up 2, and the same step turned: up 1 and back 2
+  'quarter-turn': [{ m: 2, c: -4 }, { m: -0.5, c: 3.5 }, { m: 0, c: 2 }, { x: 4 }, { x: 3 }, { m: 0, c: 3 }],
   'stationary-cubic': [{ m: 0, c: 16 }, { m: 0, c: -16 }],
   'gradient-test-min': [{ m: -2, c: 4 }, { m: 0, c: 1 }, { m: 2, c: -4 }],
   'optimise-rectangle': [{ m: 0, c: 100 }, { x: 10 }],
   'flip-minimum': [{ m: 0, c: -2 }],
 };
-const RAW = new Set(['tangent-method', 'sign-chart', 'q-box-net']); // drawn from boxes and numbers, not from a graph
+const RAW = new Set(['tangent-method', 'sign-chart', 'q-box-net', 'setup-rectangle', 'setup-wall']); // drawn from boxes and numbers, not from a graph
 // the true minus sign and the zero-width space the figure library writes, spelled by code so this file stays ASCII
 const MINUS = String.fromCharCode(0x2212);
 const ZW = String.fromCharCode(0x200b);
@@ -781,6 +786,9 @@ test('the labels that name a value are right', async () => {
   expect(d1(F3, 3)).toBeCloseTo(0, 6);
   // the box net: a 12 cm sheet and a corner square of side x
   expect(labelsOf(FIGURES[`${P0}q-box-net`]())).toEqual(expect.arrayContaining(['12 cm', 'x', 'base']));
+  // the set-up shapes of lesson 6: a perimeter of 40 gives 20 - x, and 60 m of fence on three sides gives 60 - 2x
+  expect(labelsOf(FIGURES[`${P0}setup-rectangle`]())).toEqual(['x', '20 - x']);
+  expect(labelsOf(FIGURES[`${P0}setup-wall`]())).toEqual(['wall', 'x', 'x', '60 - 2x']);
 });
 
 test('a question figure describes the picture and never gives the answer away', async () => {

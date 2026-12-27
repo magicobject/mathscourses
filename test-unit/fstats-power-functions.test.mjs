@@ -10,7 +10,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, NULL_PROBABILITY, TEST_A, TEST_B, powerOf } from '../src/book/fstats/figures/power-functions.mjs';
+import { FIGURES, NULL_PROBABILITY, TEST_A, TEST_B, powerOf, HIVE_TEST, HIVE_VALUES, COASTGUARD_NULL_MEAN, COASTGUARD_LARGEST_REJECTED, coastguardPower, HALF_POWER_MEAN } from '../src/book/fstats/figures/power-functions.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/power-functions.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/power-functions.mjs';
 import { TOPICS } from '../src/book/fstats/topics.mjs';
@@ -18,6 +18,7 @@ import { binomialCdf, binomialPmf, poissonCdf } from '../scripts/fstats-distribu
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { barsOf, hatchedValuesOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const pageFolder = join(root, 'src', 'pages', 'courses', 'further-statistics');
@@ -364,8 +365,25 @@ test('the figure is drawn from its own numbers: two power curves, solid and dash
   }
   const text = `${/<title[^>]*>([\s\S]*?)<\/title>/.exec(svg)[1]} ${/<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1]}`;
   assert.doesNotMatch(text, /\d\.\d/, 'the figure description prints no decimal');
-  assert.equal([...page.matchAll(/\{fig:/g)].length, 1);
+  assert.equal([...page.matchAll(/\{fig:/g)].length, 6);
   assert.ok(page.indexOf('{fig:power-functions-two-tests}') > page.indexOf('<h2>4. Comparing') && page.indexOf('{fig:power-functions-two-tests}') < page.indexOf('<h2>Flip it'));
+});
+
+test('lesson 3 draws a rising and a falling power function, from the two tests of lesson 2', () => {
+  assert.deepEqual([HIVE_TEST, HIVE_VALUES], [{ trials: 5, smallestRejected: 4 }, [0.25, 0.5, 0.75, 1]]);
+  for (const p of [0, 0.25, 0.4, 0.75, 1]) assert.ok(near(powerOf(HIVE_TEST)(p), 5 * p ** 4 - 4 * p ** 5), `the page's formula at ${p}`);
+  const rising = FIGURES['power-functions-rising']();
+  assert.deepEqual([...rising.matchAll(/data-point-x="([^"]*)"/g)].map((m) => Number(m[1])), HIVE_VALUES);
+  assert.deepEqual([...rising.matchAll(/data-point-y="([^"]*)"/g)].map((m) => Number(m[1]).toFixed(4)), ['0.0156', '0.1875', '0.6328', '1.0000'], 'the heights the page gives');
+  assert.ok(COASTGUARD_NULL_MEAN === 5 && COASTGUARD_LARGEST_REJECTED === 1);
+  for (const mean of [0.5, 1, 3, 5]) assert.ok(near(coastguardPower(mean), Math.exp(-mean) * (1 + mean)));
+  assert.ok(near(coastguardPower(HALF_POWER_MEAN), 0.5) && HALF_POWER_MEAN > 1.6 && HALF_POWER_MEAN < 1.7, 'between the two means the page tries');
+  const falling = FIGURES['power-functions-falling']();
+  assert.match(falling, /data-reading-x="1\.6\d*" data-reading-y="0\.5"/);
+  assert.match(falling, /data-band="x" data-from="0" data-to="1\.6/);
+  for (const svg of [rising, falling]) assert.doesNotMatch(/<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg).slice(1).join(' '), /\d\.\d/, 'the words give no value');
+  const placed = ['rising', 'falling'].map((name) => page.indexOf(`{fig:power-functions-${name}}`));
+  assert.ok(placed[0] > page.indexOf('<h2>3. Drawing') && placed[0] < placed[1] && placed[1] < page.indexOf('<h2>Check your knowledge: drawing'));
 });
 
 test('the wording: never called a book, no banned word, plain ASCII with LF line endings', () => {
@@ -430,4 +448,27 @@ test('the power at 0.65, 0.75 and 0.85 of the check question, and the beekeeper\
   const sixTrials = (p) => binomialUpper(6, p, 5);
   assert.ok(sixTrials(0.65) < 0.6 && sixTrials(0.75) < 0.6 && sixTrials(0.85) >= 0.6);
   assert.deepEqual([sixTrials(0.75), sixTrials(0.85)].map((v) => v.toFixed(6)), ['0.533936', '0.776484']);
+});
+
+test('the three rose charts share one scale: equal probabilities are drawn at equal heights', () => {
+  const readingsOf = (svg) => {
+    const [tallest] = [...svg.matchAll(/<rect [^>]*data-p="([^"]*)"[^>]* height="([^"]*)"/g)].map((match) => [Number(match[1]), Number(match[2])]).sort((a, b) => b[0] - a[0]);
+    return { heightOfOne: tallest[1] / tallest[0], marks: [...svg.matchAll(/ data-tick-y="([^"]*)"/g)].map((match) => match[1]) };
+  };
+  const [first, ...others] = [1, 2, 3].map((tenths) => readingsOf(FIGURES[`power-functions-roses-${tenths}`]()));
+  assert.ok(first.marks.length > 0);
+  for (const other of others) {
+    assert.deepEqual(other.marks, first.marks);
+    assert.ok(Math.abs(other.heightOfOne / first.heightOfOne - 1) < 1e-3);
+  }
+});
+
+test('the rose test: the same critical region under three true probabilities', () => {
+  [0.1, 0.2, 0.3].forEach((probability, i) => {
+    const svg = FIGURES[`power-functions-roses-${i + 1}`]();
+    const hatched = hatchedValuesOf(svg);
+    assert.equal(hatched[0], 5);
+    const inRegion = barsOf(svg).filter(([x]) => x >= 5).reduce((sum, [, height]) => sum + height, 0);
+    assert.ok(isClose(inRegion, binomialUpper(20, probability, 5), 1e-4), `at ${probability}: ${inRegion}`);
+  });
 });

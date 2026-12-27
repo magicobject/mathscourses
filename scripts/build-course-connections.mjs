@@ -4,6 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CONNECTIONS } from '../src/site/connections.mjs';
+import { isContextId } from '../src/site/contexts.mjs';
 import { loadStarters } from '../src/starters/load.mjs';
 
 export const CONNECTION_CLASS = 'connect';
@@ -12,7 +13,7 @@ const ROADMAP = '<nav class="roadmap"';
 const STORY_PANEL = '<section class="st-panel st-story"';
 const REQUIRED_TEXT = ['course', 'topic', 'interest', 'becomes', 'how', 'question', 'answer', 'story'];
 
-/** Throws on a missing field, a tag in the text, a topic listed twice or a story that does not exist. */
+/** Throws on a missing field, a tag in the text, a topic listed twice, a story that does not exist or a context that is not in src/site/contexts.mjs. */
 export function checkConnections(connections, startersBySlug) {
   const seen = new Set();
   for (const entry of connections) {
@@ -24,6 +25,9 @@ export function checkConnections(connections, startersBySlug) {
     }
     if (!entry.also?.length || entry.also.some((door) => !door.interest?.trim() || !door.use?.trim())) {
       throw new Error(`${where}: needs "also", each with "interest" and "use"`);
+    }
+    for (const context of [entry.context, ...entry.also.map((door) => door.context)]) {
+      if (!isContextId(context)) throw new Error(`${where}: no context called "${context}" in src/site/contexts.mjs`);
     }
     const texts = [...REQUIRED_TEXT.map((field) => entry[field]), ...entry.also.flatMap((door) => [door.interest, door.use])];
     if (texts.some((text) => /[<>]/.test(text))) throw new Error(`${where}: plain text only, no tags or links`);

@@ -183,8 +183,8 @@ function splitThenDifferentiate() {
   p.note(385, 182, 'divide each term by x.', { cls: 'alt' });
   p.note(385, 252, 'Step 2: differentiate', { cls: 'alt' });
   p.note(385, 284, 'each term.', { cls: 'alt' });
-  p.note(40, 396, 'Never differentiate the numerator and', { cls: 'small' });
-  p.note(40, 418, 'the denominator separately.', { cls: 'small' });
+  p.note(40, 390, 'Never differentiate the numerator and', { cls: 'small' });
+  p.note(40, 421, 'the denominator separately.', { cls: 'small' });
   return p.svg({
     id: `${P}split-then-differentiate`,
     title: 'Expand and split first, then differentiate term by term',

@@ -233,6 +233,8 @@
       <li><b>The roots that are not real come in conjugate pairs.</b> {m:omega^(n-k)=omega^(-k)=e^(-i frac(2pi k, n))}, which is the conjugate of {m:omega^k}.</li>
       <li><b>The roots add up to zero.</b> For {m:n>=2}, {m:1+omega+omega^2+"..."+omega^(n-1)=0}. The reason is a geometric series: the sum is {m:frac(1-omega^n, 1-omega)}, the numerator is {m:1-1=0}, and the denominator is not zero because {m:omega} is not 1. The picture agrees: the points are spread evenly round the origin, so their average is the origin.</li>
     </ul>
+    <figure class="figure-lg">{fig:complex-roots-fifth-roots}<figcaption>The five fifth roots of unity, on the unit circle. Each is {m:frac(2pi, 5)} further round than the one before. The dashed lines join the conjugate pairs: {m:omega} with {m:omega^4}, and {m:omega^2} with {m:omega^3}.</figcaption></figure>
+    <figure class="figure-lg">{fig:complex-roots-sum-zero}<figcaption>The same five numbers added as arrows, each starting where the last one ended. They make a regular pentagon and finish back at the origin, so {m:1+omega+omega^2+omega^3+omega^4=0}.</figcaption></figure>
     <p>The third fact has a useful partner. Multiply out {m:(z-1)(z^2+z+1)}: {m:z^3+z^2+z-z^2-z-1=z^3-1}. The middle terms cancel in pairs. The same happens for any {m:n}:</p>
     <p>{m:z^n-1=(z-1)(z^(n-1)+z^(n-2)+"..."+z+1)}</p>
     <p>A root of unity that is not 1 makes {m:z^n-1} zero and {m:z-1} not zero, so it makes the long bracket zero. For {m:n=3}, the two complex {term:cube-roots-of-unity|cube roots of unity} are the roots of {m:z^2+z+1=0}.</p>
@@ -353,6 +355,7 @@
     <p>The {m:n} roots of {m:z^n=w} all have the same modulus, {m:r=abs(w)^(frac(1, n))}, so they lie on one circle centred on the origin. Their arguments go up by the same amount, {m:frac(2pi, n)}, so the gaps round the circle are equal. Points on a circle at equal gaps are the corners of a <b>{term:root-polygon|regular polygon}</b>. So the roots of {m:z^n=w} are the corners of a regular {m:n}-sided polygon, centred on the origin, with {m:r} as its distance from the centre to each corner.</p>
     <p>Going from one root to the next anticlockwise adds {m:frac(2pi, n)} to the argument and leaves the modulus alone. That is the same as multiplying by {m:omega=e^(i frac(2pi, n))}. So if you know <i>one</i> corner {m:z_0} of a regular {m:n}-gon centred on the origin, you know all of them: they are {m:z_0, z_0 omega, z_0 omega^2, "...", z_0 omega^(n-1)}. To go clockwise, multiply by {m:omega^(-1)=e^(-i frac(2pi, n))}.</p>
     <p>Two measurements of the polygon come straight from the numbers. Take the corners {m:z_0} and {m:z_0 omega}, with {m:abs(z_0)=r}. The side of the polygon is the distance between them, {m:abs(z_0 omega-z_0)=r*abs(omega-1)}. To find {m:abs(omega-1)}, take out {m:e^(i frac(pi, n))}: {m:omega-1} is {m:e^(i frac(pi, n))} times {m:e^(i frac(pi, n))-e^(-i frac(pi, n))}. Multiply out to check: {m:e^(i frac(2pi, n))-1}. The second factor is {m:2i sin frac(pi, n)}, because the cosines cancel and the sines add. The first factor has modulus 1. So {m:abs(omega-1)=2sin frac(pi, n)}. For a square, {m:abs(i-1)=sqrt(2)} and {m:2sin frac(pi, 4)=sqrt(2)}. The area is made of {m:n} thin triangles with their tips at the centre. Each has two sides of length {m:r} with an angle {m:frac(2pi, n)} between them, so each has area {m:frac(1, 2)r^2 sin frac(2pi, n)}.</p>
+    <figure class="figure-lg">{fig:complex-roots-triangle}<figcaption>A polygon with {m:n} sides cut into {m:n} equal triangles (here {m:n=6}). The dashed line cuts one triangle in half, so half a side is {m:r sin frac(pi, n)} and the whole side is {m:2r sin frac(pi, n)}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the roots of {m:z^n=w} are the corners of a regular {m:n}-gon centred on the origin, {m:r=abs(w)^(frac(1, n))} from the centre. Anticlockwise from one corner to the next is multiplying by {m:omega=e^(i frac(2pi, n))}. The side is {m:2r sin frac(pi, n)} and the area is {m:frac(n, 2)r^2 sin frac(2pi, n)}. If the centre is a point {m:c} instead of the origin, the corners are {m:c} plus the roots of {m:z^n=w}: that is the solutions of {m:(z-c)^n=w}.</p>
     </div>
@@ -384,6 +387,7 @@
       </ol>
       <p>These are the corners of an equilateral triangle with its centre at {m:2}, not at the origin. The whole picture has been moved two units to the right.</p>
     </div>
+    <figure class="figure-lg">{fig:complex-roots-moved-centre}<figcaption>The dashed triangle has its corners at the three cube roots of unity. Adding 2 to each one moves the whole triangle two units to the right, to the solutions of {m:(z-2)^3=1}. The size does not change.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: from two opposite corners</h3>
       <p>Two opposite corners of a square are {m:1} and {m:5+4i}. Find the other two.</p>
@@ -393,6 +397,7 @@
         <li>Add them to the centre: {m:3+2i+(-2+2i)=1+4i} and {m:3+2i-(-2+2i)=5}.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:complex-roots-square}<figcaption>The square with opposite corners 1 and {m:5+4i}. Turning the arrow {m:2+2i} a quarter of a turn about the centre, one way and then the other, gives the arrows to {m:1+4i} and 5.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A regular hexagon has its centre at the origin and one corner at 2. Find the next corner anticlockwise.</p>
@@ -621,6 +626,9 @@
         <li>Add the centre back: {m:z'=3+2+2i=5+2i}.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:complex-roots-about-point-1}<figcaption>Step 1. The centre is {m:c=3} and the point is {m:z=1+2i}. The arrow from {m:c} to {m:z} is {m:z-c=-2+2i}.</figcaption></figure>
+    <figure class="figure-lg">{fig:complex-roots-about-point-2}<figcaption>Step 2. Draw that arrow from the origin. Multiplying by {m:-i} turns it a quarter turn clockwise, to {m:2+2i}.</figcaption></figure>
+    <figure class="figure-lg">{fig:complex-roots-about-point-3}<figcaption>Step 3. Put the turned arrow back at {m:c}. It ends at the image, {m:z'=5+2i}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a distance between roots</h3>
       <p>Find the distance between the cube roots of unity {m:1} and {m:omega=-frac(1, 2)+frac(sqrt(3), 2)i}.</p>

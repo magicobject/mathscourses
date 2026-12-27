@@ -404,3 +404,70 @@ test('the blanks in every "Now you finish it" example are right', () => {
     String(25 - 9), String((25 - 9) / 2),
   ]);
 });
+
+// ---------- the lesson pictures that carry a step of the explanation ----------
+
+test('the two apple charts share their classes: one is as tall as the frequency, the other as the frequency density', () => {
+  const apples = [[100, 120, 8], [120, 130, 14], [130, 140, 16], [140, 160, 12]];
+  const barsOf = (id) => [...FIGURES[id]().matchAll(/<rect class="stat-bar" data-lo="([^"]+)" data-hi="([^"]+)" data-f="([^"]+)" data-height="([^"]+)" x="([^"]+)" y="[^"]+" width="([^"]+)" height="([^"]+)"/g)].map((m) => m.slice(1).map(Number));
+  const misleading = barsOf('single-variable-apples-misleading');
+  const density = barsOf('single-variable-apples-density');
+  assert.deepEqual(misleading.map((bar) => bar.slice(0, 4)), apples.map(([lo, hi, f]) => [lo, hi, f, f]));
+  assert.deepEqual(density.map((bar) => bar.slice(0, 4)), apples.map(([lo, hi, f]) => [lo, hi, f, f / (hi - lo)]));
+  assert.deepEqual(misleading.map((bar) => bar[4]), density.map((bar) => bar[4]), 'one x scale');
+  // On the page, the drawn heights follow the frequency, and the drawn areas of the histogram do.
+  const ratios = (values) => values.map((value, i) => value / apples[i][2]);
+  for (const list of [ratios(misleading.map((bar) => bar[6])), ratios(density.map((bar) => bar[5] * bar[6]))]) {
+    for (const ratio of list) assert.ok(Math.abs(ratio / list[0] - 1) < 0.002, `${list}`);
+  }
+  for (const [, , f] of apples) assert.ok(FIGURES['single-variable-apples-density']().includes(`>area ${f}<`));
+});
+
+test('the museum read-off crosses the graph at the median, and the close-up is that segment to scale', () => {
+  const median = 40 + ((60 - 36) / (74 - 36)) * 20;
+  const graph = FIGURES['single-variable-museum']();
+  assert.match(graph, new RegExp(`data-read-off="60" data-read-value="${median.toFixed(2)}"`));
+  const dots = [...graph.matchAll(/data-x="(\d+)" data-cf="(\d+)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  const [first, last] = [dots[0], dots[dots.length - 1]];
+  const foot = /data-read-value="[^"]*"><line [^>]*x2="([\d.]+)" y2="([\d.]+)"/.exec(graph).slice(1).map(Number);
+  assert.ok(Math.abs(foot[0] - (first[2] + (median / 120) * (last[2] - first[2]))) < 0.05, 'the line falls at the median');
+  assert.ok(Math.abs(foot[1] - (first[3] + (60 / 120) * (last[3] - first[3]))) < 0.05, 'from the height 60');
+  const close = FIGURES['single-variable-museum-close-up']();
+  const [low, middle, high] = [...close.matchAll(/<circle class="pt" cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.ok(Math.abs((middle[0] - low[0]) / (high[0] - low[0]) - 24 / 38) < 1e-3, 'the same fraction across');
+  assert.ok(Math.abs((middle[1] - low[1]) / (high[1] - low[1]) - 24 / 38) < 1e-3, 'and up');
+  for (const text of ['24', '38', '20 minutes', '?', '(40, 36)', '(60, 74)']) assert.ok(close.includes(`>${text}<`), text);
+});
+
+test('the hatched part of the journeys histogram is the estimate the worked example finds', () => {
+  const pieces = [...FIGURES['single-variable-journeys-part']().matchAll(/data-part-from="(\d+)" data-part-to="(\d+)" data-part-area="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.deepEqual(pieces, [[12, 15, 16.2], [15, 20, 40], [20, 25, 22.5]]);
+  assert.ok(SOURCE.includes('{m:16.2+40+22.5=78.7}'));
+});
+
+test('the squared-paper bars have the widths and heights the page gives', () => {
+  const svg = FIGURES['single-variable-squared-paper']();
+  const bars = [...svg.matchAll(/data-width-cm="([\d.]+)" data-height-cm="([\d.]+)"[^>]*width="([\d.]+)" height="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.deepEqual(bars.map(([w, h]) => [w, h]), [[2, 3], [4, 2.5]]);
+  for (const [w, h, wide, tall] of bars) assert.ok(Math.abs(wide / w - tall / h) < 1e-9, 'drawn to one scale');
+  assert.doesNotMatch(svg, />75/, 'the second bar is left as a question');
+});
+
+test('the named box plot has a longer tail to the right, and its bracket is the interquartile range', () => {
+  const [, five] = /data-box="([^"]+)"/.exec(FIGURES['single-variable-box-named']());
+  const [low, q1, median, q3, high] = five.split(' ').map(Number);
+  assert.ok(low < q1 && q1 < median && median < q3 && q3 < high);
+  assert.ok(high - q3 > q1 - low && q3 - median > median - q1);
+});
+
+test('the frequency polygon is at the midpoints and the frequency densities of the apples', () => {
+  const points = [...FIGURES['single-variable-polygon']().matchAll(/<circle class="pt" data-x="([\d.]+)" data-y="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(points, [[110, 0.4], [125, 1.4], [135, 1.6], [150, 0.6]]);
+});
+
+test('the time-series graph is 24 months of the data set in date order', () => {
+  const rows = readFileSync(join(ROOT, 'src/book/stats/data-set/met-office-stations-v1.csv'), 'utf8').split(/\r?\n/).filter((line) => /^Tiree,201[89],/.test(line)).map((line) => line.split(','));
+  const drawn = [...FIGURES['single-variable-time-series']().matchAll(/data-month="(\d+)" data-value="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.equal(rows.length, 24);
+  assert.deepEqual(drawn, rows.map((cells) => [(cells[1] - 2018) * 12 + Number(cells[2]) - 1, Number(cells[3])]).sort((a, b) => a[0] - b[0]));
+});

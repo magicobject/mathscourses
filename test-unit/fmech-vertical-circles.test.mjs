@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/vertical-circles.mjs';
+import { FIGURES, TANGENT_ANGLE, tensionAt as drawnTensionAt } from '../src/book/fmech/figures/vertical-circles.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/vertical-circles.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/vertical-circles.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -222,4 +222,18 @@ test('the letters keep one meaning: no period as T, no centrifugal, no "book", n
   const text = fullPage.replace(/\{md?:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /centrifugal|\bbook\b/i);
   assert.doesNotMatch(fullPage, /particle[s]? P\b|\bQ\b/);
+});
+
+test('the tension graph runs from 23.92 N to 0.4 N, and does not print them', () => {
+  for (const degrees of [0, 60, 90, 180]) assert.ok(Math.abs(drawnTensionAt(degrees) - (12.16 + 11.76 * Math.cos((degrees * Math.PI) / 180))) < 1e-9);
+  const svg = FIGURES['vertical-circles-tension']();
+  assert.match(svg, /data-ends="23\.92,0\.4"/);
+  assert.doesNotMatch(svg.replace(/<[^>]*>/g, ' '), /23\.9|0\.4/);
+});
+
+test('the tangent picture is drawn at the 40 degrees of the opening example, with two parts of the acceleration', () => {
+  assert.equal(TANGENT_ANGLE, 40);
+  const svg = FIGURES['vertical-circles-tangent']();
+  assert.match(svg, /data-tangent-angle="40"/);
+  assert.equal([...svg.matchAll(/data-kind="acceleration"/g)].length, 2);
 });

@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/hookes-law.mjs';
+import { FIGURES, TWO_STRINGS, SAME_MATERIAL } from '../src/book/fmech/figures/hookes-law.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/hookes-law.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/hookes-law.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -229,6 +229,15 @@ test('every figure the page uses exists, and every figure is used on the page', 
   assert.equal(new Set(used).size, used.length, 'no figure is used twice');
 });
 
+test('the two-strings picture is to scale, from the worked example: equal tensions, and lengths that add up to the distance', () => {
+  const { natural, extensions, between } = TWO_STRINGS;
+  const tensions = [16, 36].map((modulus, index) => (modulus * extensions[index]) / natural[index]);
+  assert.ok(Math.abs(tensions[0] - 7.2) < 1e-9 && Math.abs(tensions[1] - 7.2) < 1e-9);
+  const stops = attrs(FIGURES['hookes-law-two-lengths'](), 'data-stops')[0].split(',').map(Number);
+  const lengths = stops.slice(1).map((stop, index) => ((stop - stops[index]) * between) / (stops[4] - stops[0]));
+  [natural[0], extensions[0], extensions[1], natural[1]].forEach((expected, index) => assert.ok(Math.abs(lengths[index] - expected) < 0.001, `length ${index}: ${lengths[index]}`));
+});
+
 test('the natural-length figure draws the string at its natural length and with a particle, with the extension marked', () => {
   const svg = FIGURES['hookes-law-natural-length']();
   assert.match(svg, /data-figure="springLine" data-kind="string" data-orientation="vertical" data-rows="2"/);
@@ -284,4 +293,13 @@ test('the page uses the letters it defines: lambda and k, never e for the extens
   // every subscripted letter and the distance letter the lessons use is defined with the letters
   const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   for (const letter of ['x_1', 'x_2', 'k_1', 'k_2', 'l_1', 'l_2', 'T_1', 'T_2', 'd']) assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined in the letters paragraph`);
+});
+
+test('the two strings of one material: each 1 m piece stretches by 0.05 m under the 10 N pull', () => {
+  const { piece, stretch, pull } = SAME_MATERIAL;
+  assert.equal((200 * stretch) / piece, pull, 'the modulus of 200 N the lesson finds');
+  const svg = FIGURES['hookes-law-two-pieces']();
+  assert.equal([...svg.matchAll(/data-label="0\.05"/g)].length, 3, 'one extension on the short string and two on the long one');
+  assert.equal([...svg.matchAll(/data-force="10 N"/g)].length, 2, 'the same pull on both');
+  assert.ok(page.includes('four times as large'), 'the caption says the stretches are not to scale');
 });

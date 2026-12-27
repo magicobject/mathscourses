@@ -5,7 +5,11 @@
 //   a.point(3, -2, { label: 'z' });                       // the complex number 3 - 2i as a point
 //   a.vector(1, 2, { label: 'w' });                       // the complex number 1 + 2i as an arrow from the origin
 //   a.vector(1, 1, { from: [3, -2], label: 'u' });         // the same kind of arrow, from another point
+//   a.segment([1, 2], [1, -2]);                           // a dashed join between two numbers (class 'curve-b'; { cls } for another)
+//   a.arc(1.5, 0, Math.PI / 6);                           // part of the circle of that radius about 0 (or { centre }), from one angle to the other
+//   a.text(2, 1, 'z', { anchor: 'start', dx: 8 });        // words at a complex number
 //   return a.svg({ id: 'complex-arithmetic-sum', title: '...', desc: '...' });
+//   (argand({ hideTicks: { re: [1] } }) leaves out the number beside a tick that a line has to run through.)
 //
 //   const t = transform([[0, -1], [1, 0]]);                // a transformation drawn FROM its 2 by 2 matrix: the unit square (dashed),
 //   t.shape([[1, 1], [3, 1], [2, 3]], { label: 'T' });     // its image (shaded) and the images of i and j (arrows); and a shape of your own
@@ -82,7 +86,7 @@ function equalScalePlane(name, { x, y, step, width, xlabel, ylabel, xtickFormat 
  * An arrow from (fromX, fromY) by (dx, dy), in graph units, drawn on plane `p`, inside a <g> with `groupAttributes` (class and data).
  * `side` is 1 or -1 for the side of the arrow its label sits on. Throws (starting with `name`) for an arrow of length 0.
  */
-function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, groupAttributes, zeroLengthHint = '' }) {
+function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, along = 0.5, groupAttributes, zeroLengthHint = '' }) {
   const startX = p.X(fromX);
   const startY = p.Y(fromY);
   const tipX = p.X(fromX + dx);
@@ -102,7 +106,7 @@ function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, groupA
     const normalX = -unitY * side;
     const normalY = unitX * side;
     const anchor = Math.abs(normalX) > 0.5 ? (normalX > 0 ? 'start' : 'end') : 'middle';
-    out += `<text class="svg-t" x="${fmt((startX + tipX) / 2 + normalX * offset)}" y="${fmt((startY + tipY) / 2 + normalY * offset + 8)}" text-anchor="${anchor}">${label(text)}</text>`;
+    out += `<text class="svg-t" x="${fmt(startX + (tipX - startX) * along + normalX * offset)}" y="${fmt(startY + (tipY - startY) * along + normalY * offset + 8)}" text-anchor="${anchor}">${label(text)}</text>`;
   }
   return `${out}</g>`;
 }
@@ -113,8 +117,10 @@ function arrowMarkup(name, p, { fromX, fromY, dx, dy, text, side, offset, groupA
  *   `re` and `im` are the ranges shown on the real and imaginary axes (each must contain 0 or lie to one side of it, and be wider than 0),
  *   `step` the distance between ticks on both axes, `width` the picture's width in SVG units.
  */
-export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {}) {
-  const { p, unit } = equalScalePlane('argand', { x: re, y: im, step, width, xlabel: 'Re', ylabel: 'Im', ytickFormat: imaginaryTick, rightMargin: ARGAND_RIGHT_MARGIN });
+export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600, hideTicks = {} } = {}) {
+  const { re: hiddenRe = [], im: hiddenIm = [] } = hideTicks;
+  const tickWords = (hidden, words) => (value) => (hidden.includes(value) ? '' : words(value));
+  const { p, unit } = equalScalePlane('argand', { x: re, y: im, step, width, xlabel: 'Re', ylabel: 'Im', xtickFormat: tickWords(hiddenRe, (value) => String(Math.round(value * 1000) / 1000)), ytickFormat: tickWords(hiddenIm, imaginaryTick), rightMargin: ARGAND_RIGHT_MARGIN });
 
   // ---- helpers for the loci methods (all work in graph units, and draw on plane `p`) ----
   const rect = { xMin: re[0], xMax: re[1], yMin: im[0], yMax: im[1] };
@@ -173,6 +179,29 @@ export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {
         fromX: fromRe, fromY: fromIm, dx: reValue, dy: imValue, text, side, offset, zeroLengthHint: ': use point()',
         groupAttributes: `class="argand-vector" data-z="${reValue},${imValue}"${origin}`,
       }));
+      return api;
+    },
+    /** A straight join from one complex number to another ([re, im] each), dashed unless `cls` says otherwise. */
+    segment(from, to, { cls = 'curve-b' } = {}) {
+      checkPair('segment', 'from', from);
+      checkPair('segment', 'to', to);
+      p.raw(`<line class="${cls} argand-segment" data-from="${from.map(number)}" data-to="${to.map(number)}" x1="${fmt(p.X(from[0]))}" y1="${fmt(p.Y(from[1]))}" x2="${fmt(p.X(to[0]))}" y2="${fmt(p.Y(to[1]))}"/>`);
+      return api;
+    },
+    /** Part of the circle of radius `radius` about `centre`, turning anticlockwise from `start` to `end` (radians, less than one turn): an angle mark, or part of a curve. */
+    arc(radius, start, end, { centre = [0, 0], cls = 'curve' } = {}) {
+      checkNumbers('arc', radius, start, end);
+      checkPair('arc', 'centre', centre);
+      if (!(radius > 0) || !(end > start) || end - start >= 2 * Math.PI) throw new Error('argand.arc: the radius must be above 0 and end above start by less than one turn');
+      const at = (angle) => `${fmt(p.X(centre[0] + radius * Math.cos(angle)))} ${fmt(p.Y(centre[1] + radius * Math.sin(angle)))}`;
+      const pixels = fmt(radius * unit);
+      p.raw(`<path class="${cls} argand-arc" data-centre="${centre.map(number)}" data-r="${number(radius)}" data-start="${number(start)}" data-end="${number(end)}" d="M${at(start)} A${pixels} ${pixels} 0 ${end - start > Math.PI ? 1 : 0} 0 ${at(end)}"/>`);
+      return api;
+    },
+    /** Words at the complex number re + im i, moved by `dx`, `dy` pixels. */
+    text(reValue, imValue, words, { dx = 0, dy = 0, anchor = 'middle' } = {}) {
+      checkNumbers('text', reValue, imValue);
+      p.raw(`<text class="svg-t" x="${fmt(p.X(reValue) + dx)}" y="${fmt(p.Y(imValue) + dy)}" text-anchor="${anchor}">${label(words)}</text>`);
       return api;
     },
     /**
@@ -290,6 +319,7 @@ export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600 } = {
       const height = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(picture)[1]);
       const legendHeight = LEGEND_ROW_HEIGHT * legend.length;
       return picture
+        .replace(/<text [^>]*><\/text>/g, '') // a hidden tick number
         .replace('<svg ', `<svg data-unit="${fmt(unit)}" `)
         .replace(/viewBox="0 0 ([\d.]+) [\d.]+"/, `viewBox="0 0 $1 ${fmt(height + legendHeight)}"`)
         .replace(/<\/svg>$/, `${legendMarkup(height)}</svg>`);
@@ -306,11 +336,11 @@ const pointsText = (points) => points.map(([x, y]) => `${number(x)},${number(y)}
  * It draws the unit square (dashed outline) and its image (shaded), and the images of i and j, which are the matrix's two columns (arrows),
  * with the SAME scale on both axes. Every object and image carries its points as data-points="x,y x,y ..." so a test can read the figure back.
  * @param {number[][]} matrix 2 by 2
- * @param {{ x?: [number, number], y?: [number, number], step?: number, width?: number, square?: boolean, basis?: boolean, basisLabels?: [string, string] }} options
+ * @param {{ x?: [number, number], y?: [number, number], step?: number, width?: number, square?: boolean, basis?: boolean, basisLabels?: [string, string], basisLabelAlong?: number | [number, number] }} options
  *   `x` and `y` are the ranges shown; `square: false` leaves the unit square out; `basis: false` leaves the two arrows out;
- *   `basisLabels` names the two arrows. A shape or image outside the ranges is an error: widen the ranges.
+ *   `basisLabels` names the two arrows, each name `basisLabelAlong` of the way from the origin to the tip (0.5 is half way; two numbers give each its own). A shape or image outside the ranges is an error: widen the ranges.
  */
-export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 600, square = true, basis = true, basisLabels = ['', ''] } = {}) {
+export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 600, square = true, basis = true, basisLabels = ['', ''], basisLabelAlong = 0.5 } = {}) {
   if (!Array.isArray(matrix) || matrix.length !== 2 || matrix.some((row) => !Array.isArray(row) || row.length !== 2)) throw new Error('transform: the matrix must be 2 by 2, like [[1, 0], [0, 1]]');
   if (!matrix.flat().every((entry) => Number.isFinite(entry))) throw new Error('transform: every entry of the matrix must be a number');
   const [[a, b], [c, d]] = matrix;
@@ -327,8 +357,9 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
     unit,
     X: p.X,
     Y: p.Y,
-    /** A shape of your own (3 or more corners, in order, as [x, y]) and its image. `label` names the shape; its image is named `imageLabel` (default the same with a prime). */
-    shape(points, { label: text = '', imageLabel = text ? `${text}\u2032` : '' } = {}) {
+    /** A shape of your own (3 or more corners, in order, as [x, y]) and its image. `label` names the shape; its image is named `imageLabel` (default the same with a prime).
+     * `labelAt` moves the middle of the name of the shape itself (default the mean of its corners), for a shape too thin there to hold it. */
+    shape(points, { label: text = '', imageLabel = text ? `${text}\u2032` : '', labelAt = null } = {}) {
       if (!Array.isArray(points) || points.length < 3) throw new Error('transform.shape: a shape needs at least 3 points');
       if (!points.every((point) => Array.isArray(point) && point.length === 2 && point.every((value) => Number.isFinite(value)))) throw new Error('transform.shape: every point must be [x, y] with two numbers');
       const moved = points.map(image);
@@ -336,8 +367,17 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
       let out = `<g class="transform-image" data-points="${pointsText(moved)}">${polygon(moved, 'shade')}${polygon(moved, 'curve')}`;
       if (imageLabel) out += caption(centre(moved), imageLabel);
       out += `</g><g class="transform-object" data-points="${pointsText(points)}">${polygon(points, 'curve-b')}`;
-      if (text) out += caption(centre(points), text);
+      if (text) out += caption(labelAt ?? centre(points), text);
       p.raw(`${out}</g>`);
+      return api;
+    },
+    /** The mirror line y = slope x of a reflection, dashed and named, from one side of the picture to the other. `at` is the middle of its name.
+     * `gap` is a stretch of x where the line is left out, so that it does not run through the O of the origin. */
+    mirrorLine(slope, { label: text = 'mirror line', at, gap = null }) {
+      if (!Number.isFinite(slope) || !Array.isArray(at)) throw new Error('transform.mirrorLine: give the gradient and the place of the name');
+      p.raw(`<g data-mirror="${number(slope)}">`);
+      for (const [from, to] of gap ? [[x[0], gap[0]], [gap[1], x[1]]] : [x]) p.line(from, slope * from, to, slope * to, { cls: 'guide' });
+      p.raw(`</g>${caption(at, text)}`);
       return api;
     },
     /** The finished <svg>; `id` makes its title and description ids unique on the page. The title and description must not give away an answer. */
@@ -354,7 +394,7 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
       checkInside([dx, dy]);
       if (Math.hypot(p.X(dx) - p.X(0), p.Y(dy) - p.Y(0)) < 1) return; // a column of zeros: nothing to draw
       p.raw(arrowMarkup('transform', p, {
-        fromX: 0, fromY: 0, dx, dy, text: basisLabels[index], side: 1, offset: 22,
+        fromX: 0, fromY: 0, dx, dy, text: basisLabels[index], side: 1, offset: 22, along: Array.isArray(basisLabelAlong) ? basisLabelAlong[index] : basisLabelAlong,
         groupAttributes: `class="transform-basis" data-column="${index + 1}" data-z="${number(dx)},${number(dy)}"`,
       }));
     });
@@ -457,3 +497,42 @@ function lineCoefficients(spec) {
 function checkNumbers(what, ...values) {
   if (!values.every((value) => Number.isFinite(value))) throw new Error(`argand.${what}: every coordinate must be a number`);
 }
+
+/**
+ * A right-angled triangle for a lesson picture, drawn to the shape given: the corner A at the bottom left, the right angle at B at the
+ * bottom right and C above B. `across` and `up` are the lengths of AB and BC (any unit: only their ratio matters); `acrossPixels` is how
+ * wide AB is drawn. `sides` names the three sides, `angles` the angle at A and, if wanted, the angle at C. `reach` is how far from its
+ * corner the name of the angle at A sits (along the line that halves it), and how far below C the name of the angle at C sits (midway
+ * between the two sides there).
+ */
+export function rightTriangle({ id, title, desc, across, up, acrossPixels = 400, width = 520, sides, angles, reach = {} }) {
+  const upPixels = (acrossPixels * up) / across;
+  const left = (width - acrossPixels) / 2 - 20;
+  const height = upPixels + 112;
+  const graph = plane({ xmin: 0, xmax: width, ymin: 0, ymax: height, width, height, left: 0, right: 0, top: 0, bottom: 0, grid: false, axes: false, ticks: false });
+  const a = [left, 64];
+  const b = [left + acrossPixels, 64];
+  const c = [left + acrossPixels, 64 + upPixels];
+  for (const [from, to] of [[a, b], [b, c], [c, a]]) graph.line(...from, ...to, { cls: 'line', clip: false });
+  const corner = (value) => Math.round(value * 100) / 100;
+  graph.raw(`<path class="right-angle" style="fill:none;stroke:var(--ink);stroke-width:2.5" d="M${corner(b[0] - 20)} ${corner(height - b[1])} L${corner(b[0] - 20)} ${corner(height - b[1] - 20)} L${corner(b[0])} ${corner(height - b[1] - 20)}"/>`);
+  const angleA = Math.atan2(up, across);
+  const arc = (centre, radius, from, to) => graph.parametric((t) => centre[0] + radius * Math.cos(t), (t) => centre[1] + radius * Math.sin(t), from, to, { cls: 'line', samples: 40 });
+  // each angle's arc is drawn just inside its name, so that it is plain which angle the name belongs to
+  arc(a, Math.max(56, (reach.a ?? 130) - 80), 0, angleA);
+  const reachA = reach.a ?? 130;
+  graph.text(a[0] + reachA * Math.cos(angleA / 2), a[1] + reachA * Math.sin(angleA / 2), angles.a, { dy: 8 });
+  if (angles.c) {
+    // at C the angle lies between CB (straight down) and CA
+    const down = -Math.PI / 2;
+    const toA = -Math.PI + angleA;
+    arc(c, Math.max(42, (reach.c ?? 140) - 45), toA, down);
+    const depth = reach.c ?? 140;
+    graph.text(c[0] - (depth * across) / up / 2, c[1] - depth, angles.c, { dy: 8 });
+  }
+  graph.text((a[0] + b[0]) / 2, a[1], sides.across, { dy: 44 });
+  graph.text(b[0], (b[1] + c[1]) / 2, sides.up, { anchor: 'start', dx: 14, dy: 8 });
+  graph.text((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, sides.slope, { anchor: 'end', dx: -12, dy: -12 });
+  return graph.svg({ id, title, desc });
+}
+

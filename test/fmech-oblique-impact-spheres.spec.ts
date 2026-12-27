@@ -64,6 +64,9 @@ test.describe('the oblique impact of spheres page is well formed', () => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="obliqueImpact"]')).toHaveCount(4);
     await expect(page.locator('svg.graph-svg[data-figure="obliqueImpact"][data-kind="spheres"]')).toHaveCount(4);
+    for (const [kind, count] of [['contactTriangle', 1], ['sphereParts', 2], ['collisionLine', 1], ['deflection', 1]] as const) {
+      await expect(page.locator(`svg.graph-svg[data-figure="${kind}"]`)).toHaveCount(count);
+    }
     await expect(page.locator('table.data-table')).toHaveCount(9);
   });
 
@@ -79,7 +82,7 @@ test.describe('the oblique impact of spheres page is well formed', () => {
   test('every label of every figure is inside its picture at 320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(PAGE_PATH);
-    const outside = await page.evaluate(() => [...document.querySelectorAll('svg[data-figure="obliqueImpact"]')].flatMap((svg) => {
+    const outside = await page.evaluate(() => [...document.querySelectorAll('figure svg[data-figure]')].flatMap((svg) => {
       const picture = svg.getBoundingClientRect();
       return [...svg.querySelectorAll('text')]
         .map((t) => ({ text: t.textContent, box: t.getBoundingClientRect() }))

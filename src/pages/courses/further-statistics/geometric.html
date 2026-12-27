@@ -141,7 +141,7 @@
       <ol class="ladder"><li>What is the fewest trials you can need?</li><li>Is there a most?</li></ol>
       <div class="solution"><p>The first success can come on the first trial, so the smallest value is 1, and it can take any number of trials, so there is no largest value.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="nature">
       <p class="qtext">A seed is planted each week until one grows. The record reads: no, no, no, no, yes. In this course, what is the value of {m:X}?</p>
       <ul class="options">
         <li data-correct>5</li>
@@ -202,7 +202,7 @@
       </ul>
       <div class="solution"><p>{m:P(X=3)=0.75^2*0.25=0.140625}, which is 0.1406.</p></div>
     </div>
-    <div class="q" data-answers="0.0531" data-mode="value">
+    <div class="q" data-answers="0.0531" data-mode="value" data-context="money">
       <p class="qtext">Each ticket in a scratch-card game wins with probability 0.1, independently. Find the probability that the first winning ticket is the seventh one bought, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim "Geo"(0.1)}, and you want {m:P(X=7)}.</li><li>Six losing tickets, then a winner.</li></ol>
       <ul class="wrong">
@@ -247,6 +247,8 @@
       </ul>
       <p>List the values to be sure: &ldquo;more than 3&rdquo; is 4, 5, 6, &hellip;, which needs 3 failures first.</p>
     </div>
+    <figure class="figure-lg">{fig:geometric-first-three-fail}<figcaption>Needing more than 3 rolls says only that the first 3 are failures. What comes next can be anything.</figcaption></figure>
+    <figure class="figure-lg">{fig:geometric-more-than-three}<figcaption>The same event on the bars of {m:"Geo"(frac(1, 6))}. The hatched bars, from 4 on for ever, add up to {m:P(X>3)}, and the three failures give their total in one step: {m:(frac(5, 6))^3}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: more than 5 for a penalty taker</h3>
       <p>A penalty taker scores each penalty with probability 0.8, independently. {m:X} is the number of penalties up to and including her first miss. Find {m:P(X>5)}.</p>
@@ -446,7 +448,7 @@
       </ul>
       <div class="solution"><p>{m:0.8^n<=0.1}, so {m:n>=frac(ln 0.1, ln 0.8)=10.32}, and the smallest whole number is 11. Check: {m:1-0.8^11=0.9141}.</p></div>
     </div>
-    <div class="q" data-answers="99" data-mode="value">
+    <div class="q" data-answers="99" data-mode="value" data-context="money">
       <p class="qtext">Each lottery ticket wins a prize with probability 0.03, independently. Find the smallest number of tickets {m:n} such that the probability of at least one prize among them is at least 0.95. Type the number only.</p>
       <ol class="ladder"><li>Let {m:X} be the number of tickets up to and including the first prize. What is its distribution?</li><li>&ldquo;At least one prize among {m:n} tickets&rdquo; is {m:P(X<=n)}. Write it with a power, then use logarithms.</li></ol>
       <ul class="wrong">
@@ -483,6 +485,7 @@
     <p>Let {m:p} be the probability that she scores a long shot. {m:H_0}: {m:p=0.4} and {m:H_1}: {m:p<0.4}. If {m:p} is smaller, the first score tends to come later, so <em>large</em> values of {m:X} are evidence for {m:H_1}. If {m:H_0} is true, {m:X sim "Geo"(0.4)}, and the p-value is the probability of a wait at least as long as 8:</p>
     <p>{m:P(X>=8)=P(X>7)=0.6^7=0.0280} to 4 decimal places.</p>
     <p>That is less than 0.05, so at the 5% level, reject {m:H_0}. There is evidence at the 5% level to suggest that she scores less than 40% of her long shots.</p>
+    <figure class="figure-lg">{fig:geometric-p-value}<figcaption>{m:"Geo"(0.4)}, the distribution if {m:H_0} is true. The p-value is the hatched tail: the bar at 8, the observed value, and every bar beyond it. The bars fall away from the left, so only long waits are unusual.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a test about {m:p} from the trial of the first success. If {m:H_0} is true, {m:X sim "Geo"(p)} with the value of {m:p} in {m:H_0}, and the observed value is {m:x}.</p>
       <ul class="tick">
@@ -502,6 +505,7 @@
       <p>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p<0.3}, at the 5% level. Find the critical region for {m:X}, the trial of the first success, and its actual significance level.</p>
       <ol class="steps"><li>Long waits are evidence, so the region is {m:X>=c}, with {m:P(X>=c)=0.7^(c-1)<=0.05}.</li><li>{m:(c-1) ln 0.7<=ln 0.05}, so {m:c-1>=frac(ln 0.05, ln 0.7)=8.40}. The smallest whole number is {m:c-1=9}, so {m:c=10}.</li><li>Check: {m:P(X>=10)=0.7^9=0.0404}, at most 0.05, and {m:P(X>=9)=0.7^8=0.0576}, more than 0.05.</li></ol>
       <p>The critical region is {m:X>=10}, with actual significance level 0.0404.</p>
+      <figure class="figure-lg">{fig:geometric-critical-region}<figcaption>{m:"Geo"(0.3)}, the distribution if {m:H_0} is true. The critical region is the hatched tail from 10 on. The whole tail has probability 0.0404. Starting it one value earlier, at 9, would take in more than 0.05.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -540,7 +544,7 @@
       </ul>
       <div class="solution"><p>{m:(c-1) ln 0.65<=ln 0.01}, so {m:c-1>=frac(ln 0.01, ln 0.65)=10.69}, which gives {m:c-1=11} and {m:c=12}. Check: {m:P(X>=12)=0.65^11=0.0088}, at most 0.01, and {m:P(X>=11)=0.65^10=0.0135}, more than 0.01.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="money">
       <p class="qtext">A player thinks a slot machine pays out less often than the 5% its owner claims. Which hypotheses should she test?</p>
       <ul class="options">
         <li data-correct>{m:H_0}: {m:p=0.05}, {m:H_1}: {m:p<0.05}, where {m:p} is the probability that one play pays out</li>
@@ -566,7 +570,7 @@
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise a geometric model, name the condition that fails, and say why it fails <em>in this context</em>.</p>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">A student models the number of attempts it takes her to pass her driving test as geometric. Why might the model fail?</p>
       <ul class="options">
         <li data-correct>She learns from each failed attempt, so her probability of passing is likely to change from one attempt to the next</li>
@@ -842,7 +846,7 @@
         <ul class="markscheme"><li><b>B1</b> for 16.67</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="38" data-mode="value" data-marks="4">
+    <div class="q" data-answers="38" data-mode="value" data-marks="4" data-context="geography">
       <p class="qtext"><b>(b)</b> [4 marks] Find the smallest number of wells {m:n} such that the probability that she has struck water within the first {m:n} is at least 0.9. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Write the condition with {m:0.94^n}.</li><li>Take logarithms. What happens when you divide by {m:ln 0.94}?</li></ol>
       <ul class="wrong">
@@ -944,6 +948,28 @@
         <p>The next waits have probabilities {m:frac(4, 6)}, {m:frac(3, 6)}, {m:frac(2, 6)} and {m:frac(1, 6)}, so their means are {m:frac(6, 4)}, {m:frac(6, 3)}, {m:frac(6, 2)} and 6.</p>
         <p>The mean total is {m:1+1.2+1.5+2+3+6=14.7}. The last new score alone takes 6 rolls on average, which is why sets of cards are so slow to finish.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="geometric">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why a geometric probability is a run of failures and then one success, and why the most likely wait is 1 trial even when the average wait is long. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Each time you play a game, you win a rare badge with probability 0.02, independently. {m:X} is the number of plays up to and including the first badge, so {m:X sim "Geo"(0.02)}. For {m:X=3} you need no badge, no badge, then a badge: {m:0.98*0.98*0.02=0.0192} to 4 decimal places.</p>
+      <p>Each extra failure multiplies the probability by 0.98, so every value is less likely than the one before, and 1 is the most likely. But long waits can happen, and they pull the average up. In the long run one play in 50 wins a badge, so the mean wait is {m:E(X)=frac(1, 0.02)=50} plays.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says the {term:trial|trials} are independent, with the same probability of success every time <a class="explain-back" href="#s-1-waiting-for-the-first-success">Look again: Waiting for the first success</a></li>
+        <li>says that {m:X=x} means {m:x-1} failures and then a success, so the probabilities multiply <a class="explain-back" href="#s-2-the-formula">Look again: The formula</a></li>
+        <li>says each probability is {m:1-p} times the one before, so the most likely value is 1 <a class="explain-back" href="#s-2-the-formula">Look again: The formula</a></li>
+        <li>says why the mean is {m:frac(1, p)}: in the long run a fraction {m:p} of the trials are successes, so successes are {m:frac(1, p)} trials apart on average <a class="explain-back" href="#s-4-mean-and-variance">Look again: Mean and variance</a></li>
+      </ul>
     </div>
   </div>
 </section>

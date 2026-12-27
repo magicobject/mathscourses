@@ -12,7 +12,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, meanOfDiceTable, totalOfDice } from '../src/book/fstats/figures/central-limit-theorem.mjs';
+import { FIGURES, meanOfDiceTable, totalOfDice, ONE_LOAF, LOAVES_IN_SAMPLE, MEAN_OF_LOAVES, LIGHT_WEIGHT, normalDensity, chanceUnderLightWeight } from '../src/book/fstats/figures/central-limit-theorem.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/central-limit-theorem.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/central-limit-theorem.mjs';
 import { TOPICS } from '../src/book/fstats/topics.mjs';
@@ -20,6 +20,7 @@ import { normalCdf, normalUpper, poissonCdf, binomialPmf } from '../scripts/fsta
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { barsOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const page = readFileSync(join(root, 'src', 'pages', 'courses', 'further-statistics', 'central-limit-theorem.html'), 'utf8');
@@ -430,6 +431,25 @@ test('the lesson 2 figures are the exact distributions of the mean of 1, 2, 5 an
   assert.deepEqual([...placed].sort((a, b) => a - b), placed);
 });
 
+test('lesson 3 draws one loaf and the mean of 4 loaves on the same scales, with the areas the page gives', () => {
+  assert.deepEqual([ONE_LOAF, LOAVES_IN_SAMPLE, MEAN_OF_LOAVES, LIGHT_WEIGHT], [{ mu: 800, sigma: 20 }, 4, { mu: 800, sigma: 10 }, 790]);
+  assert.match(page, /has probability 0\.3085\.[\s\S]*under 790 g is only 0\.1587/);
+  const [oneLoaf, meanOfLoaves] = ['one-loaf', 'mean-of-loaves'].map((name) => FIGURES[`central-limit-theorem-${name}`]());
+  for (const [curve, printed, svg, region] of [[ONE_LOAF, '0.3085', oneLoaf, 'shaded-region'], [MEAN_OF_LOAVES, '0.1587', meanOfLoaves, 'shaded-region-b']]) {
+    let area = 0; // the trapezium rule, far enough to the left to miss nothing
+    for (let strip = 0; strip < 1900; strip += 1) area += (normalDensity(curve)(600 + strip / 10) + normalDensity(curve)(600 + (strip + 1) / 10)) * 0.05;
+    assert.ok(Math.abs(area - Number(printed)) < 6e-5, `area ${area}`);
+    assert.equal(chanceUnderLightWeight(curve), printed);
+    assert.match(svg, new RegExp(`class="${region}" data-from="740" data-to="790"`));
+    assert.match(svg, new RegExp(`>area ${printed}<`));
+    assert.doesNotMatch(/<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg).slice(1).join(' '), /\d\.\d/, 'the words give no value');
+  }
+  const solid = (svg) => /<path class="curve" d="([^"]*)"/.exec(svg)[1];
+  assert.equal(solid(oneLoaf), solid(meanOfLoaves), 'one loaf is the same curve in both, so the scales are the same');
+  const placed = ['one-loaf', 'mean-of-loaves'].map((name) => page.indexOf(`{fig:central-limit-theorem-${name}}`));
+  assert.ok(placed[0] > page.indexOf('<h2>3. Probabilities') && placed[0] < placed[1] && placed[1] < page.indexOf('<h2>Check your knowledge: probabilities for a sample mean'));
+});
+
 test('the wording: not called a book, numerator and denominator, no banned word, plain ASCII with LF line endings', () => {
   const text = page.replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\bbook\b/i);
@@ -523,4 +543,20 @@ test('the answers that come from an unrounded z say so, and the Spot the mistake
   const spot = questions.filter((q) => q.block.includes('says:'));
   assert.equal(spot.length, 5);
   for (const q of spot) assert.equal((q.block.match(/data-correct/g) ?? []).length, 1);
+});
+
+test('the mean of 1, 2, 5 and 30 repair counts: exact, with the same mean and a variance divided by n', () => {
+  const single = barsOf(FIGURES['central-limit-theorem-repairs-1']());
+  assert.deepEqual(single, [[0, 0.5], [1, 0.2], [2, 0.2], [4, 0.1]]);
+  const momentsOf = (bars) => { const mean = bars.reduce((sum, [x, p]) => sum + x * p, 0); return [mean, bars.reduce((sum, [x, p]) => sum + (x - mean) ** 2 * p, 0)]; };
+  const [, variance] = momentsOf(single);
+  for (const count of [2, 5, 30]) {
+    const bars = barsOf(FIGURES[`central-limit-theorem-repairs-${count}`]());
+    const [mean, varianceOfMean] = momentsOf(bars);
+    assert.ok(isClose(bars.reduce((sum, [, p]) => sum + p, 0), 1, 1e-4) && isClose(mean, 1, 1e-3) && isClose(varianceOfMean, variance / count, 1e-3), `${count}: mean ${mean}, variance ${varianceOfMean}`);
+  }
+});
+
+test('the standard error bars are the four the lesson works out', () => {
+  assert.deepEqual([...FIGURES['central-limit-theorem-standard-errors']().matchAll(/ data-value="([^"]*)"/g)].map((match) => Number(match[1])), [10, 5, 2, 1]);
 });

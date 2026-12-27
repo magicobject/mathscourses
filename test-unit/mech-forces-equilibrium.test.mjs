@@ -282,7 +282,7 @@ test('the worked examples give the numbers the page says', () => {
 
 // ---------- the figures ----------
 
-const USED_FIGURES = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
+const USED_FIGURES = [...FULL_SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
 
 const forcesOf = (svg) => [...svg.matchAll(/data-force="([^"]*)" data-angle="([^"]*)" data-kind="([^"]*)"/g)].map((m) => ({ label: m[1], angle: Number(m[2]), kind: m[3] }));
 
@@ -314,12 +314,22 @@ test('each figure draws the forces the page says, each starting on the body and 
     'q-lantern': [['W', 270], ['T', 90]],
     'q-sled': [['W', 270], ['R', 90], ['48 N', 0], ['D', 180]],
     'two-directions': [['8 N', 0], ['P', 180], ['6 N', 90], ['Q', 270]],
+    'trolley-three': [['73 N', 0], ['56 N', 180], ['29 N', 180]],
+    'crate-dragged': [['W', 270], ['R', 90], ['T', 0], ['D', 180], ['v', 0]],
+    'p-and-q': [['7 N', 0], ['3 N', 180], ['P', 180], ['Q', 90], ['W', 270], ['6 N', 270]],
     'q-weight-and-pull': [['14 N', 0], ['P', 180], ['Q', 90], ['W', 270]],
     components: [['3i + 4j', 53.13], ['3i', 0], ['4j', 90]],
     'block-pressed': [['R', 90], ['W', 270], ['20 N', 270]],
     'two-rights': [['9 N', 0], ['4 N', 0], ['P', 180], ['R', 90], ['5 N', 90], ['W', 270]],
     'model-smooth': [['W', 270], ['R', 90], ['15 N', 0]],
     'model-rough': [['W', 270], ['R', 90], ['15 N', 0], ['D', 180]],
+    'not-a-pair': [['W', 270], ['R', 90]],
+    'contact-pair': [['R', 90], ['push of the laptop on the table', 270]],
+    'gravity-pair': [['W', 270], ['pull of the laptop on the Earth', 90]],
+    'scales-pair': [['R', 90], ['push of the person on the scales', 270]],
+    'holding-two': [['(4i - 3j) N', -36.87], ['(-7i + 5j) N', 144.46], ['resultant', 146.31]],
+    'holding-three': [['(4i - 3j) N', -36.87], ['(-7i + 5j) N', 144.46], ['resultant', 146.31], ['X', -33.69]],
+    'q-painter': [], // a set-up: which forces act is what the question asks the reader to work out
   };
   assert.deepEqual(Object.keys(expected).map((name) => `forces-equilibrium-${name}`).sort(), Object.keys(FIGURES).sort());
   for (const [name, forces] of Object.entries(expected)) {
@@ -386,4 +396,46 @@ test('the page keeps the mechanics conventions: modelling section, g = 9.8, no "
 
 test('the page follows the book-wide accuracy convention (plan section 7a)', () => {
   assertAccuracyConvention(SOURCE);
+});
+
+test('a third-law pair is drawn as two equal and opposite forces, each starting on a different body', () => {
+  for (const name of ['contact-pair', 'gravity-pair', 'scales-pair']) {
+    const svg = FIGURES[`forces-equilibrium-${name}`]();
+    const arrows = [...svg.matchAll(/data-angle="(\d+)" data-kind="force" data-on="([^"]*)"><line [^>]*y1="([\d.]+)"[^>]*\/><polygon [^>]*points="[\d.]+,([\d.]+)/g)].map(([, angle, on, start, tip]) => ({ angle: Number(angle), on, start: Number(start), length: Math.abs(tip - start) }));
+    assert.equal(arrows.length, 2, name);
+    assert.notEqual(arrows[0].on, arrows[1].on, `${name}: on different bodies`);
+    assert.equal(Math.abs(arrows[0].angle - arrows[1].angle), 180, `${name}: opposite`);
+    assert.equal(arrows[0].length, arrows[1].length, `${name}: equal`);
+  }
+});
+
+test('the particle held still: both pictures are drawn to one scale from the page\'s vectors, and X is the dashed resultant reversed', () => {
+  const given = [[4, -3], [-7, 5]];
+  for (const [i, j] of given) assert.ok(SOURCE.includes(`<b>i</b> ${j < 0 ? '&minus;' : '+'} ${Math.abs(j)}<b>j</b>`), `the page gives ${i}i and ${j}j`);
+  const resultant = [given[0][0] + given[1][0], given[0][1] + given[1][1]];
+  const vectors = [...given, resultant, [-resultant[0], -resultant[1]]];
+  const arrows = [...FIGURES['forces-equilibrium-holding-three']().matchAll(/data-angle="([^"]*)" data-kind="([^"]*)"[^>]*><line [^>]*x1="([^"]*)" y1="([^"]*)"[^>]*\/><polygon [^>]*points="([^," ]*),([^," ]*)/g)]
+    .map((m) => ({ angle: Number(m[1]), kind: m[2], length: Math.hypot(Number(m[5]) - Number(m[3]), Number(m[6]) - Number(m[4])) }));
+  assert.deepEqual(arrows.map(({ kind }) => kind), ['force', 'force', 'motion', 'force']);
+  const unitsPerNewton = arrows[1].length / Math.hypot(...given[1]);
+  arrows.forEach(({ angle, length }, index) => {
+    const [i, j] = vectors[index];
+    assert.ok(Math.abs(angle - (Math.atan2(j, i) * 180) / Math.PI) < 0.01, `arrow ${index + 1} points along (${i}, ${j})`);
+    assert.ok(Math.abs(length - unitsPerNewton * Math.hypot(i, j)) < 0.2, `arrow ${index + 1} is to scale`);
+  });
+});
+
+test('no picture on a "Now you finish it" example shows the number a blank asks for', () => {
+  const page = readFileSync(join(import.meta.dirname, '..', 'src/pages/courses/a-level-mechanics/forces-equilibrium.html'), 'utf8');
+  const examples = [...page.matchAll(/<div class="worked faded">([\s\S]*?)<details/g)].map((found) => found[1]).filter((example) => example.includes('{fig:'));
+  assert.ok(examples.length >= 2, `${examples.length} examples with a picture`);
+  const numbersIn = (text) => (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  for (const example of examples) {
+    const [token, id] = /\{fig:([a-z0-9-]+)\}/.exec(example);
+    const onFigure = numbersIn([...FIGURES[id]().matchAll(/<(?:text|title|desc)[^>]*>([\s\S]*?)<\/(?:text|title|desc)>/g)].map((found) => found[1]).join(' ').replace(/<tspan[^>]*>[-\u2212]\d<\/tspan>/g, '')); // without the power in a unit, as in m s^-1
+    const given = numbersIn(example.slice(0, example.indexOf('<ol')).replace(token, ''));
+    for (const [, answers] of example.matchAll(/data-answers="([^"]*)"/g)) {
+      for (const answer of numbersIn(answers)) assert.ok(given.includes(answer) || !onFigure.includes(answer), `${id} shows ${answer}`);
+    }
+  }
 });

@@ -2,17 +2,31 @@
 
 Everything still to do, in the order I would do it. "PR" numbers are `magicobject/mathscourses`. Items marked **The owner** need a decision or a merge from the owner. Where something has a plan document, the plan is the detail and this is only the list.
 
-## Current list, checked against `main` on 21 Dec 2026 (start here)
+## Current list, checked against `main` on 25 Dec 2026 (start here)
 
-This section replaces the older priority order below where they differ. The sections further down keep their detail and are marked **Done (21 Dec)** where the check found the work merged.
+This is the only list of what is left. The sections below it are kept for their detail and history: where they differ from this list, this list is right.
 
-### Checked and done since 17 Dec
-- **A-level Mechanics book (16 topics): live.** All 16 topic pages, the glossary and the route exist, and the Courses page, the home page and the A-level home page link to it. (The "skeleton" wording in `CLAUDE.md` was stale and is fixed in this PR.) Its 16 topic pages are now in `public/sitemap.xml` too, and `test/mech-book.spec.ts` checks the exact list (21 Dec 2026).
-- **Further Mechanics (31 topics), Beyond A-level book, Big Ideas strand pilot, route through the course for every book, glossary diagrams for every book:** merged (#297, #351 to #403, #333, #334 to #338, #342 to #356).
-- **KS1:** engine stages 1 to 12 and 37 of 66 missions are merged; the course is live as a work in progress, the Courses card says "Coming January 2027", and it stays `noindex` until the owner has reviewed it.
-- **Games:** word search (hover meanings, glossary links, print, all directions), Target Number (30, 60 or 90 second rounds) and the finish celebration for every game are built (#294, #299, #320, #326, #327, #340).
-- **Clarity review progress:** A-level batches 1 to 9 merged; Further Pure batches 1 to 6 merged (#206 to #216, #240); GCSE batches 1 to 11 merged; KS2 batches 1a, 1b, 2a, 2b merged (#300, #301, #312, #313).
-- **Decisions of 17 Dec:** the seven new prerequisites (#311), the course map "foundations first" step 1 (#302), the "Parents & Carers" menu label and its phone spacing (#292, #410).
+### Next, in the order I would do it
+1. **Small content fixes left over** (the rest were done or found already fixed, 25 Dec): the A-level `area-between-curves` strip hatch at 375px (not reproduced in Chromium; Firefox and Safari not tried); two sine and cosine figures said to be in old proportions (not identified: the labelled triangles measured match their numbers, the bearing drawings were not measured); and the course map and banned-word items under "Small content fixes" below, which were not rechecked.
+2. **Tests and tooling:** the personal-details timing test (`test-unit/personal-details.test.mjs`, "became") is unchanged and has failed on its own before; browser tests time out on a busy laptop; many old worktrees sit beside the repo (85 entries in `git worktree list`, some in use).
+3. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
+
+### Waiting on the owner
+- **KS1 review.** All 66 missions are built. The course stays "Work in progress", `noindex` and unlinked from the home page until the owner has reviewed it; then the links stage.
+- **Formula booklets:** open the AQA and Edexcel booklets by hand, to check the board claims on A-level and Further Pure pages (and whether any writes the vector product as a wedge b).
+- **`secret-guard`:** loosen it, or leave it.
+- **Draft pull requests from other sessions:** GCSE lesson plans (#580) and syncing progress across devices (#572).
+- **Priority calls before new work:** International GCSE, AQA Level 2 Further Maths and OCR Additional Maths ([plan](igcse-further-gcse-plan.md)); "Where you will see this" ([plan](maths-everywhere-plan.md)); the "My notes" page and the rest of [Explain it](explain-it-plan.md); more for parents; reward and enjoyment; a logic course; a Discrete Maths book (low).
+
+### Checked and finished (no further work)
+- **Notation sweep leftovers** (26 Dec): the pinned "top" and "bottom" wordings and plain x times signs are fixed.
+- **Maths checks owed**, and the answer keys, which now show the whole question (25 Dec).
+- **Stretch questions** ("Push it!"): built for KS2, KS3, GCSE, A-level, Further Pure, Statistics, Mechanics and Big Ideas. Not built: KS1, and the KS3 scatter graphs idea, which needs an optional section.
+- **"Explain the idea"** box: GCSE, A-level, Further Pure, KS2, KS3, Statistics and Mechanics. The Beyond A-level and KS1 pages do not have it.
+- **Clarity review:** the KS2 and KS3 batches are merged, as are the A-level and Further Pure batches recorded before. Whether any A-level or Further Pure page was never reviewed was not checked.
+- **Owner decisions of 22 Dec:** optional marking, the trigonometry question and memory aid, bar models to scale, numerator and denominator by position, and the "a prime" reading. Figures: KS3 and the KS2 fraction bars are drawn; the other courses' proposed figures were not checked.
+- **GCSE narration** (25 Dec): every GCSE Listen sentence has a recording again, and 32 out-of-date clips are removed. All four recorded courses are complete.
+- **Housekeeping:** unused narration clips removed (#570).
 
 ### Owner decisions, 22 Dec 2026 (clarity review questions)
 1. A section marked optional stays optional, and every later question that relies on it is marked optional too.
@@ -24,41 +38,13 @@ This section replaces the older priority order below where they differ. The sect
 7. Fix the Listen voice reading "a prime" as "eigh prime" and grouped thousands digit by digit.
 8. Keep the other defaults (xy and πr² with no times sign, standard form times signs, C and c, 0.1 drawing tolerance, two-question Flip sections, revision repeats). Add a sine, cosine and tangent memory aid to the finding-sides page.
 
-### Pushing the maths further (decision, 23 Dec 2026)
-Lists of stretch questions for every course (reverse, clever choice, find every case, break the claim and so on), with answers checked by a second agent, are in [stretch/](stretch/README.md). Nothing is built. Start from each file's "Start here" list.
-
-### Added 23 Dec 2026 (from the review of how the site is built)
-
-- **Turn the maths on its head (owner, 23 Dec 2026):** add questions that run an idea backwards, course by course, as `course-lessons.md` section 2 describes. Do it inside the clarity batches; new questions go at the end of a set so saved progress does not move.
-- **Times signs and slanted letters:** × between letters or brackets in the Further books; "dθ", "2kπ" and "√D" set wrongly; "k ln a a^(kx)" to read "k a^(kx) ln a".
-- **Contexts and cast:** a short guide to varied contexts (sport, music, games, animals, building, money, art, nature, space) and character names, added to `course-lessons.md`.
-- **Housekeeping:** the untracked `pr-body-*.md` files in the main checkout; browser tests that time out on a busy laptop.
-
-- **"Explain the idea" roll-out (owner, 23 Dec 2026: "I really like that!"):** the five GCSE pilot pages are live (#514). Roll the box out to every topic of every course, in batches, in this order: **GCSE** (the other 42 live topics: in progress, 23 Dec 2026), A-level Pure, Further Pure, KS3, KS2 (spoken only, no typing), then Statistics and Mechanics (A-level and Further). Each batch: written by one agent, every model explanation and checklist point checked by another (the maths accuracy gate), and no example that matches a question or worked example on the page. Still to do after the roll-out: the "My notes" page, printing notes (needs its own security review), counting the box towards "Secure", and the pair activity in the lesson plans. Plan: [explain-it-plan.md](explain-it-plan.md); design: [explain-the-idea-design.md](explain-the-idea-design.md).
-
-### Priority order now
-1. **Clarity review (still the top priority):** KS2 is done, Years 3 to 6 (22 Dec 2026: Year 4 #448 to #450, Year 5 #456, #457, #459, Year 6 #461 to #463), and KS3 Year 7 is done (#470, #472, #473). KS3 Year 8 is in: #483 and #484 merged, #481 (8a) open at the time of writing; Year 9 (30 units, batches 9a to 9c) was in progress. Every batch is reviewed by Fable, fixed by Opus and independently maths-checked. Next: the rest of Further Pure (batch 6 onwards, then re-check polar-area); the A-level batch 3 maths check and any A-level batches not yet merged. Fold in each batch's banned-word allowances and the page header. Apply the 17 Dec owner decisions inside the batches: GCSE histogram and conditional probability wording, unsourced-claim wording. Owner questions collected from the KS2 and KS3 PRs (each PR body lists its own): (1) keep adding an existing unit to `needs` when a page uses an untaught skill, or teach the step on the page (the fixers did the first where the graph stayed acyclic); (2) the shared `barModel` in `public/js/ks2.mjs` computes `widest` but never uses it, so ratio bars are not drawn to scale (its own PR: shared code runs the whole suite); (3) widen `ks2-answer-nearby.test.mjs`, which skips `data-say` questions; (4) the speech code reads "a prime" as "eigh prime" and a thousands number grouped with a non-breaking space as "ten zero zero zero" (`public/js/book-speech.mjs`; shared, needs re-recordings); (5) Flip sections with only two questions (adding a third would shift saved progress); (6) the glossary entries for numerator and denominator say "top number" and "bottom number", which is why the notation-sweep pin list cannot shrink to empty: reword them in their own PR; (7) KS3: standard form keeps times signs between brackets, the `power` glossary entry defines the index only, and the letters C and c mean several things in formulae; (8) new figures proposed but not drawn (angle names, area reasons, Venn diagram, factor trees, kite, circle slices, grouped bar chart, plan and elevations).
-2. **Maths-accuracy checks owed** (independent checker, not the author): the A-level mixed questions (`modulus`, `algebraic-fractions`), the GCSE Higher gap topics, the faded-example changes, A-level fixes #135 to #156.
-3. ~~Sitemap, A-level Mechanics topic pages~~ **Done (21 Dec 2026).**
-4. **Narration:** re-record changed sentences (GCSE batches 3 to 11, KS2 batches 1 and 2) and prune about 1,100 unused recordings, per page.
-5. **Tests and tooling:** the flaky personal-details timing test; the 90 s local web-server limit; remove about 40 merged worktrees; the two local-only failures at 320px.
-6. **Course map step 2 ("Secure", due-for-review badges)**; the decided rule is in "Owner decisions, 17 Dec".
-7. **Notation sweep leftovers (22 Dec 2026, `test-unit/course-notation-sweep.test.mjs`):** the pinned pages still say top/bottom for a fraction (KS2 and KS3 glossary entries and the pages that carry them, a few GCSE, A-level and Further Mechanics pages) or write a plain x for times (KS2 glossary, two KS3 pages); fixing the narrated ones needs re-recording, so do them with the next KS2 and KS3 clarity batches and delete each pin as you go. Not yet checked: × between letters and brackets (`x×x`, `k×ln a`) in A-level and Further, which is a judgement call per page.
-7b. **Small content fixes:** sine and cosine figure proportions, circle equation Q56, A-level figure COULD items, KS3 `y7-angles-parallel` labels, GCSE `td24`, KS2 parents page Listen claim, the course-map card width.
-8. **KS1:** the remaining 29 missions, then the owner's review and the links stage.
-9. **Beyond A-level and Further Pure follow-ups:** board claims against specifications and formula booklets (owner to open the booklets by hand). While there, note whether any of them writes the vector product as a ∧ b: the Further Pure `vector-product` page says only that some books, mostly older ones, do.
-10. **New work, each needs the owner's priority call first:** "Explain it", International GCSE and AQA Level 2 Further Maths (syllabus check started 24 Dec 2026), general feedback form (security gates), "Where you will see this", more for parents (six items), reward and enjoyment design, logic course, syllabuses outside England, Discrete Maths book (low).
-- **Cloudflare preview builds:** switched off by the owner (21 Dec 2026): the "Builds for Preview branches" toggle under the Previews Base tab of the Worker's Builds settings. Check that the next `claude/` PR shows no "Workers Builds" check.
-- **Owner only:** loosen `secret-guard`; open the AQA and Edexcel formula booklets.
-- **Not verified in this check:** whether the flaky timing test or the 40 worktrees still exist beyond what `git worktree list` shows.
-
 ## Priority order (owner, 7 Dec 2026; revised 9 Dec 2026; top item added 11 Dec 2026)
 
 **Top priority (owner, 11 Dec 2026): a clarity review of every course, in the order A-level, Further Pure, GCSE, KS2, then KS3 (KS3 added by the owner, 11 Dec 2026).** The maths checks test that answers are correct, not that an explanation makes sense to a student meeting it for the first time; the owner found such a leap in Further Pure `recurrence-relations` (fixed in #192). A reviewer reads each topic as a student and flags every step that is asserted rather than shown, every new idea with no example before the letters, and every formula that appears without its reason. Fixes are written by Opus and independently maths-checked; Haiku only for purely mechanical follow-ups. KS3 is included (owner, 11 Dec 2026), after KS2.
 
 **Folded into the clarity batches (owner, 13 Dec 2026):** each batch also fixes, for its own pages, the known breaches pinned by `test-unit/course-lessons-sweep.test.mjs` (banned words, a "Type it like" sample that is the answer, a figure that gives the answer; PR 225) and deletes their allowlist entries; the "still there" tests fail until it does. When a course is done, the generated page header (page facts, tried on Mechanics) and the roadmap (PR 224) are rolled out to it in the same batches. Courses with no recordings (A-level and beyond, owner 13 Dec 2026) need no re-recording.
 - **Step 1, done (11 Dec 2026): which model reviews.** The same brief was run twice, by Fable 5.2 and by Opus, on three hard topics (A-level `integration-parts` and `proof-contradiction`, Further Pure `complex-loci`). Fable 5.2 found 21 findings (3 high), Opus 13 (1 high). Two of the high-severity gaps were found only by Fable, mostly by checking the prerequisite pages a topic relies on (the reverse chain rule that `integration-standard` says is not covered yet; the negation of "if A then B", which no earlier page teaches). **Owner's decision:** Fable 5.2 reviews, Opus writes the fixes, and a separate agent maths-checks them. The reviewer's brief must require checking every prerequisite page a topic relies on, and reading every question block (hints, wrong-answer messages and solutions as well as the lessons).
-  - A-level reviewed and fixed so far (11 Dec 2026): `integration-parts` and `proof-contradiction` (with Further Pure `complex-loci`, #194); batch 1, #196: `integration-substitution`, `differential-equations`, `differentiation-implicit-param`, `trig-compound`, `binomial-general`; batch 2, #195: `functions`, `parametric`, `vectors-3d`, `trig-reciprocal-inverse`, `exp-modelling`; batch 3, #198, awaiting the independent maths check: `sequences`, `series-arithmetic`, `series-geometric`, `iteration`, `trig-identities`. Every finding of each review was applied unless its PR says why not.
+  - A-level reviewed and fixed so far (11 Dec 2026): `integration-parts` and `proof-contradiction` (with Further Pure `complex-loci`, #194); batch 1, #196: `integration-substitution`, `differential-equations`, `differentiation-implicit-param`, `trig-compound`, `binomial-general`; batch 2, #195: `functions`, `parametric`, `vectors-3d`, `trig-reciprocal-inverse`, `exp-modelling`; batch 3, #198, maths-checked 25 Dec 2026: `sequences`, `series-arithmetic`, `series-geometric`, `iteration`, `trig-identities`. Every finding of each review was applied unless its PR says why not.
   - Triangle figure labels were made consistent across all courses in #197.
 - **Step 2:** the full review, a few topics at a time, in the course order above, hardest topics first within each course.
 
@@ -99,27 +85,27 @@ Next programme item: **challenge and extension material on the topic pages**, wh
 
 ### Known gaps in finished Year 2 pages (small follow-up PRs, not blockers)
 
-- `iteration`: the word "continuous" is used as a condition (lessons and Why it works) but is not defined on the page or in its needs chain apart from `roots-change-of-sign`. Define it in plain words at first use and link `{term:continuous-function}` (found in the batch 4 clarity review, PR 200; `definite-integrals` and `area-between-curves` are covered by batch 5).
-- Corrections applied after the last independent look and **not independently re-checked**: #152's exam wheel change (14 m, answer 6 or 18); #154, #155, #156 final fixes; #148's second round; #135, #136, #137, #138 first-round fixes. Worth one sweep by a fresh reviewer per page when there is capacity.
+- ~~`iteration`: the word "continuous" is used as a condition (lessons and Why it works) but is not defined on the page or in its needs chain apart from `roots-change-of-sign`. Define it in plain words at first use and link `{term:continuous-function}` (found in the batch 4 clarity review, PR 200; `definite-integrals` and `area-between-curves` are covered by batch 5).~~ **Done (25 Dec 2026).**
+- ~~Corrections applied after the last independent look and not independently re-checked.~~ **Done (25 Dec 2026).**
 - **Board claims rest on the syllabus doc, not the booklets.** The AQA and Edexcel formula booklets could not be downloaded in any session (URLs return HTML or 404). Every `[Given]` claim for those two boards is inferred from the specification's "formulae to learn" lists. Someone should open both booklets by hand and check: sum formulae, tan kx, sec/cosec/cot, quotient rule, Newton-Raphson, addition formulae, trapezium rule, sec² kx. Record the answers in `docs/alevel-pure-syllabus.md` section 5.
 - ~~`parametric`: the lesson 4 text says to draw the direction arrow, but no figure has arrowheads. Add them to `parametric-sketch` (and the points, circle and wheel figures).~~ **Done (10 Dec 2026), branch `claude/alevel-parametric-arrows`:** direction arrowheads (increasing t) on `parametric-points`, `parametric-circle`, `parametric-sketch`, `parametric-wheel` and `parametric-ellipse`; titles and descriptions say so. `test-unit/alevel-parametric-arrows.test.mjs` recomputes the curve at t and just after it for every arrowhead and checks it points that way, sits on the curve and clears every label and marked point.
-- `differentiation-rules` sec-gradient: the "(π/4, √2)" label crosses the right asymptote (found in the PR 191 designer re-check). Move it left of the point or below it.
+- ~~`differentiation-rules` sec-gradient: the "(π/4, √2)" label crosses the right asymptote (found in the PR 191 designer re-check). Move it left of the point or below it.~~ **Done (25 Dec 2026).**
 - `area-between-curves` strip-between: at 375px the thin strip draws its hatch as "\" while the swatch beside it shows "/" (PR 191 designer re-check). Draw the hatch as a diagonal line inside the tile instead of using `patternTransform` rotate(45).
 - ~~`differentiation-rules`: figure marks were dropped so automatic label placement could succeed (flat tangent on the sec figure, asymptotes drawn only in their upper part). Check by eye.~~ **Done (11 Dec 2026), branch `claude/alevel-figure-ux`:** the flat tangent at the origin is back on `combine-stationary`, the sec asymptotes run the full height of the plot, and every tangent and its "gradient" label share the tangent colour.
 - ~~New figure styles that no `ux-designer` has seen: mapping diagrams, the function-machine chain, number-line validity pictures in binomial-general, cobweb-out with an asymptote, hatched strip figures, the 3D cuboid and pyramid.~~ **Reviewed (11 Dec 2026), with fixes in branch `claude/alevel-figure-ux`:** hatch contrast (2.78:1 to 4.12:1 on its fill, 4.43:1 on the paper) and a 1.5px outline and stronger fill on every strip, three labelled bars on the `line-both` validity line, arrowheads on `cobweb-out` and `stair-out`, the pyramid's dimensions and foot M, spread arrowheads on the mapping diagram and captions under their values on the function machine. `test-unit/alevel-figure-ux.test.mjs` checks each. The review's smaller findings are the open items below.
 - **Figure review, still open (the designer's COULD items):**
-  - `series-geometric`: tick labels on the machine figure, and the label on the fourth dot.
-  - `area-between-curves` `strips-line`: the x-axis has no ticks.
-  - `differentiation-rules` `product-gradient`: the flat tangent overlaps the x-axis.
-  - `differentiation-rules` `rates-area`: the superscript spacing in the labels.
-  - `vectors-3d`: edge dimensions on the cuboid, and the proportions of `q-cuboid`.
+  - ~~`series-geometric`: tick labels on the machine figure, and the label on the fourth dot.~~ **Done (25 Dec 2026).**
+  - ~~`area-between-curves` `strips-line`: the x-axis has no ticks.~~ **Done (25 Dec 2026).**
+  - ~~`differentiation-rules` `product-gradient`: the flat tangent overlaps the x-axis.~~ **Done (25 Dec 2026).**
+  - ~~`differentiation-rules` `rates-area`: the superscript spacing in the labels.~~ **Done (25 Dec 2026).**
+  - ~~`vectors-3d`: edge dimensions on the cuboid, and the proportions of `q-cuboid`.~~ **Done (25 Dec 2026).**
   - On a phone, the floating Top and Calculator buttons cover figure labels.
 - **Step-through figure not built.** The Year 2 plan describes one optional step-through control per figure; the figures are static.
 - ~~**Mixed pages have no teacher answer keys**~~ Done (10 Dec 2026): `scripts/build-alevel.mjs` builds `courses/a-level/key/mixed-*.html` from each Mixed page's own questions, noindex and out of the sitemap, like the topic keys; `test/alevel-key.spec.ts` checks one entry per question. Like the topic keys, they are not linked from any page.
 - **The "mixed-area twice per topic" rule is met by all 26 Year 2 topics and tested** (`test-unit/alevel-mixed-area.test.mjs`: each Exam style section needs at least two questions whose "Also uses:" line links a live topic from a different strand; Year 1 topics count, owner decision, 11 Dec 2026). The last two questions (`modulus`: solve |ln x| = 1, linking Exponentials and logarithms; `algebraic-fractions`: the integral of 3/((x+1)(x+2)) from 0 to 1, linking Integrating standard functions) **await an independent maths check** (answers, wrong-answer messages, hints and solutions by someone other than their author).
-- KS3 `y7-angles-parallel`: figures `figt`, `figu` and `figv` label angles p, q, r, s, w and x that the worked examples beside them never name. Name them in the working, or drop the labels.
-- `vectors-3d`: the pyramid figure labels a vector c that its worked example never uses. Use it in the working, or drop the label.
-- GCSE `three-d-pythagoras-trig` `td24`: the description says the angle at A is marked "?", but the "?" is only on the separate small triangle, not on the cuboid. Make the description and the drawing agree.
+- ~~KS3 `y7-angles-parallel`: figures `figt`, `figu` and `figv` label angles p, q, r, s, w and x that the worked examples beside them never name. Name them in the working, or drop the labels.~~ **Done (25 Dec 2026).**
+- ~~`vectors-3d`: the pyramid figure labels a vector c that its worked example never uses. Use it in the working, or drop the label.~~ **Done (25 Dec 2026).**
+- ~~GCSE `three-d-pythagoras-trig` `td24`: the description says the angle at A is marked "?", but the "?" is only on the separate small triangle, not on the cuboid. Make the description and the drawing agree.~~ **Done (25 Dec 2026).**
 - Rendered-page checks nobody has done: screen-reader reading of `{m:...}` ellipses, forced colours on the new figures, 200% zoom on the calculator sheet.
 
 ## 2. Decisions waiting for the owner
@@ -316,7 +302,7 @@ The plan is in [igcse-further-gcse-plan.md](igcse-further-gcse-plan.md).
 2. Fill the International GCSE gaps inside the GCSE book, labelled by qualification, and add a GCSE Boards page.
 3. Build a new short book for AQA Level 2 Further Maths.
 
-Result of step 1 (24 Dec 2026, independently reviewed; coverage rests on headings and searches, not full page reads). Statements covered / partly / gap: AQA 8365 54 / 3 / 0; OCR Additional Maths 58 / 2 / 2 (linear programming); Edexcel 4MA1 222 / 13 / 7; Cambridge 107 / 18 / 0. Main gaps: differentiation, arithmetic series, domain and range, intersecting chords. Many AQA items are covered only by pages pitched above Level 2. Records: [l2-further-maths-syllabus.md](l2-further-maths-syllabus.md), [ocr-additional-maths-syllabus.md](ocr-additional-maths-syllabus.md), [igcse-syllabus.md](igcse-syllabus.md).
+Result of step 1 (24 Dec 2026, independently reviewed; the International GCSE figures merged from two readings on 26 Dec 2026, and that merge independently checked the same day; coverage rests on headings and searches, not full page reads). Statements covered / partly / gap: AQA 8365 54 / 3 / 0; OCR Additional Maths 58 / 2 / 2 (linear programming); Edexcel 4MA1 207 / 25 / 10; Cambridge 83 / 42 / 0 (content taught only in KS3 now counts as partly). Main gaps: differentiation, arithmetic series, domain and range, intersecting chords. The International GCSE work is estimated at one new topic (4 or 5 lessons), 16 or 17 further lessons and 19 small additions. Many AQA items are covered only by pages pitched above Level 2. Records: [l2-further-maths-syllabus.md](l2-further-maths-syllabus.md), [ocr-additional-maths-syllabus.md](ocr-additional-maths-syllabus.md), [igcse-syllabus.md](igcse-syllabus.md).
 
 Owner decisions: whether to include Edexcel Further Pure (4PM1), the public names, and whether the International GCSE content goes in the GCSE book or a separate book. Waiting on the owner's priority call.
 
@@ -381,13 +367,13 @@ Added 17 Dec 2026 so the backlog holds everything in one place. The detail is in
 - **Sine and cosine rules:**
   - Two figures are still drawn to the old proportions (both say "Not drawn to scale").
   - Two "Stretch: beyond GCSE" labels are left on 3D Pythagoras and trigonometry.
-- **Circle equation Q56:** the figure description names a radius "OP" that the question never names.
+- ~~**Circle equation Q56:** the figure description names a radius "OP" that the question never names.~~ **Done (25 Dec 2026).**
 - **Banned-word allowances:** a test should fail when an allowance is higher than its page needs, so the list keeps shrinking (tester's suggestion, #287).
 - **Course map:**
   - Cards on phones could use the full width (pre-existing).
   - The nav reads "Parents& Carers" (missing space).
   - The A-level hub's intro could link to the map.
-- **KS2 parents page:** it says every clue has a Listen button, but Listen reads only the question and the key ideas.
+- ~~**KS2 parents page:** it says every clue has a Listen button, but Listen reads only the question and the key ideas.~~ **Done (25 Dec 2026).**
 - **The cyclic quadrilateral proof on circle theorems** prints the proof that a later question asks for. The owner chose to keep it (17 Dec 2026). That question could be reworded to test something new.
 
 ### Owner decisions, 17 Dec 2026

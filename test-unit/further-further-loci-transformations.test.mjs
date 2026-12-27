@@ -23,7 +23,7 @@ import { expandMath } from '../scripts/book-math.mjs';
 import { readComplexAnswer } from '../public/js/book-answer-complex.mjs';
 import { assessModArg, readModArg, readModArgSettings } from '../public/js/book-answer-modarg.mjs';
 import {
-  FIGURES, circlePoint, SHIFT_TURN, INVERSE_LINE, APOLLONIUS, ARC, SQUARE, squareImageHeight, QUESTION_CIRCLE, QUESTION_PARABOLA, questionParabolaHeight,
+  FIGURES, INVERSE_CIRCLE_THROUGH_ORIGIN, INVERSE_CIRCLE, MOBIUS_START, mobiusStage, RING_PART, ringPartEdge, ringPartImage, circlePoint, SHIFT_TURN, INVERSE_LINE, APOLLONIUS, ARC, SEMICIRCLE, SMALL_ARC, SQUARE, squareImageHeight, QUESTION_CIRCLE, QUESTION_PARABOLA, questionParabolaHeight,
 } from '../src/book/further/figures/further-loci-transformations.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
@@ -581,7 +581,7 @@ test('the faded blanks hold the numbers worked out above', () => {
 });
 
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['further-loci-transformations-apollonius', 'further-loci-transformations-arc', 'further-loci-transformations-inverse-line', 'further-loci-transformations-shift-turn', 'further-loci-transformations-square', 'further-loci-transformations-which-circle', 'further-loci-transformations-which-parabola']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['further-loci-transformations-apollonius', 'further-loci-transformations-arc', 'further-loci-transformations-inverse-circle', 'further-loci-transformations-inverse-circle-origin', 'further-loci-transformations-inverse-line', 'further-loci-transformations-ring-w', 'further-loci-transformations-ring-z', 'further-loci-transformations-semicircle', 'further-loci-transformations-shift-turn', 'further-loci-transformations-small-arc', 'further-loci-transformations-square', 'further-loci-transformations-steps-1', 'further-loci-transformations-steps-2', 'further-loci-transformations-steps-3', 'further-loci-transformations-steps-4', 'further-loci-transformations-which-circle', 'further-loci-transformations-which-parabola']);
   // shift-turn
   const shifted = imageOfCircle(affine(c(0, 2), c(1, 1)), c(...SHIFT_TURN.centre), SHIFT_TURN.radius);
   assert.ok(same(shifted.centre, c(...SHIFT_TURN.imageCentre)) && near(shifted.radius, SHIFT_TURN.imageRadius), 'the image circle');
@@ -605,6 +605,19 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   }
   assert.ok(same(c(...onArc(ARC.from)), c(...ARC.p), 1e-9) && same(c(...onArc(ARC.to)), c(...ARC.q), 1e-9), 'the arc runs from p to q');
   assert.ok(near(argument(div(sub(c(...ARC.sample), c(2)), add(c(...ARC.sample), c(2)))), PI / 4, 1e-9), 'the labelled point is on the arc');
+  // the three angle loci: every point of the solid part has the argument, no point of the dotted part has, and the marked angles are the ones in the text
+  const argumentAt = ([x, y]) => argument(div(sub(c(x, y), c(2)), add(c(x, y), c(2))));
+  for (const [name, locus, angleAtCentre] of [['semicircle', SEMICIRCLE, null], ['arc', ARC, PI / 2], ['small-arc', SMALL_ARC, PI / 2]]) {
+    const onCircle = circlePoint(locus.centre, locus.radius);
+    for (const part of [0.05, 0.3, 0.6, 0.95]) {
+      assert.ok(near(argumentAt(onCircle(locus.from + part * (locus.to - locus.from))), locus.theta, 1e-9), `${name}: a solid point has the argument`);
+      assert.ok(near(argumentAt(onCircle(locus.to + part * (2 * PI - locus.to + locus.from))), locus.theta - PI, 1e-9), `${name}: a dotted point does not`);
+    }
+    assert.ok(near(argumentAt(locus.sample), locus.theta, 1e-9) && near(Math.hypot(locus.sample[0] - locus.centre[0], locus.sample[1] - locus.centre[1]), locus.radius, 1e-9), `${name}: z is on the arc`);
+    const marks = Object.fromEntries([...FIGURES[`further-loci-transformations-${name}`]().matchAll(/angle-mark" data-name="(\w+)" data-angle="([\d.]+)"/g)].map((found) => [found[1], Number(found[2])]));
+    assert.ok(near(marks.z, locus.theta, 1e-5), `${name}: the angle marked at z`);
+    if (angleAtCentre === null) assert.equal(marks.centre, undefined); else assert.ok(near(marks.centre, angleAtCentre, 1e-5), `${name}: the angle marked at the centre`);
+  }
   // square
   for (const v of [-9, -4, 0, 5, 9]) { const y = v / 4; const w = squaring(c(SQUARE.lineX, y)); assert.ok(near(w.im, v, 1e-9) && near(w.re, squareImageHeight(v), 1e-9), `v = ${v}`); }
   assert.ok(near(squareImageHeight(0), SQUARE.vertex), 'the vertex');
@@ -624,6 +637,51 @@ test('the figures are drawn from curves that satisfy their equations, with the d
     const spokenText = [/<title[^>]*>([^<]*)<\/title>/.exec(svg)[1], /<desc[^>]*>([^<]*)<\/desc>/.exec(svg)[1]].join(' ');
     assert.ok(!/parabola|vertex|centre|radius|image|equation|answer/i.test(spokenText),`${id}: the title and description do not give the answer away`);
     assert.match(SOURCE, new RegExp(`<figure class="figure qfig qfig-lg">\\{fig:${id}\\}`), `${id} is a large question figure`);
+  }
+});
+
+test('the pictures of 1/z, of the steps and of the region are drawn from the maps', () => {
+  // w = 1/z on a circle through the origin, and on one that misses it
+  const { centre, radius, imageLineX, point, imagePoint } = INVERSE_CIRCLE_THROUGH_ORIGIN;
+  assert.ok(near(Math.hypot(...centre), radius), 'the first circle passes through the origin');
+  for (const t of [0, 0.7, 1.9, 2.8, 4.4]) assert.ok(near(reciprocal(c(...circlePoint(centre, radius)(t))).re, imageLineX, 1e-9), 'every image point has u = 1/2');
+  assert.ok(same(reciprocal(c(...point)), c(...imagePoint)), 'P goes to P dash');
+  const missing = imageOfCircle(reciprocal, c(...INVERSE_CIRCLE.centre), INVERSE_CIRCLE.radius);
+  assert.ok(same(missing.centre, c(...INVERSE_CIRCLE.imageCentre)) && near(missing.radius, INVERSE_CIRCLE.imageRadius), 'the image of |z - 2| = 1');
+  INVERSE_CIRCLE.ends.forEach((end, at) => assert.ok(same(reciprocal(c(...end)), c(...INVERSE_CIRCLE.imageEnds[at])), 'the ends of the diameter'));
+  // the four stages of w = (z + 3)/(z - 1)
+  const { centre: startCentre, radius: startRadius } = MOBIUS_START;
+  const stages = [(z) => z, (z) => sub(z, c(1)), (z) => reciprocal(sub(z, c(1))), mobius(1, 3, 1, -1)];
+  const expected = [[1, 2, '3', '1 + 2i'], [0, 2, '2', '2i'], [0, 0.5, '1/2', '\u2212i/2'], [1, 2, '3', '1 \u2212 2i']];
+  stages.forEach((map, at) => {
+    const stage = mobiusStage(at);
+    for (const t of [0, 0.9, 2.2, 3.5, 5.1]) assert.ok(same(c(...stage.at(t)), map(c(...circlePoint(startCentre, startRadius)(t))), 1e-9), `stage ${at + 1} is the map`);
+    const [middle, size, right, top] = expected[at];
+    const shape = imageOfCircle(map, c(...startCentre), startRadius);
+    assert.ok(same(shape.centre, c(middle), 1e-9) && near(shape.radius, size, 1e-9), `stage ${at + 1}: centre and radius`);
+    assert.ok(same(c(...stage.right), map(c(3)), 1e-9) && same(c(...stage.top), map(c(1, 2)), 1e-9), `stage ${at + 1}: the marked points`);
+    const svg = FIGURES[`further-loci-transformations-steps-${at + 1}`]();
+    for (const words of [right, top]) assert.ok(svg.includes(`>${words}</text>`), `stage ${at + 1} labels ${words}`);
+  });
+  // the region and its image under z^2
+  const edge = ringPartEdge(RING_PART);
+  ringPartImage().forEach((moved, at) => assert.ok(same(c(...moved), squaring(c(...edge[at])), 1e-9), 'the image edge is the squares of the edge'));
+  for (const [x, y] of edge) assert.ok(hypot(x, y) > 1 - 1e-9 && hypot(x, y) < 2 + 1e-9 && atan2(y, x) > -1e-9 && atan2(y, x) < PI / 3 + 1e-9, 'the edge stays in the region');
+  const readRing = (id) => ['inner', 'outer', 'angle'].map((name) => Number(new RegExp(`data-${name}="([^"]*)"`).exec(FIGURES[id]())[1]));
+  const [before, after] = [readRing('further-loci-transformations-ring-z'), readRing('further-loci-transformations-ring-w')];
+  assert.ok(before[0] === 1 && before[1] === 2 && near(before[2], PI / 3, 1e-5), 'the region');
+  assert.ok(after[0] === 1 && after[1] === 4 && near(after[2], (2 * PI) / 3, 1e-5), 'its image');
+  // each picture comes after the example it shows, and before the next one
+  const examples = [['a circle through the origin', ['inverse-circle-origin']], ['a circle that misses the origin', ['inverse-circle']], ['splitting into steps', ['steps-1', 'steps-2', 'steps-3', 'steps-4']], ['a region', ['ring-z', 'ring-w']]];
+  for (const [example, ids] of examples) {
+    let place = SOURCE.indexOf(`<h3>Worked example: ${example}</h3>`);
+    assert.ok(place > 0, example);
+    const next = SOURCE.indexOf('<h3>', place + 5);
+    for (const id of ids) {
+      const figure = SOURCE.indexOf(`{fig:further-loci-transformations-${id}}`);
+      assert.ok(figure > place && figure < next, `${id} follows its example`);
+      place = figure;
+    }
   }
 });
 

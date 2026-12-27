@@ -1,5 +1,5 @@
 // Figures for the Binomial expansion (positive whole-number powers) topic page (src/pages/courses/a-level/binomial-positive.html).
-// Both are drawn in pixels only. Pascal's triangle is built by adding, from row 0, so the numbers on the picture
+// All are drawn in pixels only. Pascal's triangle is built by adding, from row 0, so the numbers on the picture
 // cannot disagree with the rule they illustrate.
 import { plane } from '../figure-lib.mjs';
 
@@ -53,6 +53,34 @@ export const FIGURES = {
       id: 'binomial-positive-pascal',
       title: "Pascal's triangle, rows 0 to 6",
       desc: "Pascal's triangle drawn as boxes in seven rows, row 0 at the top. Each row starts and ends with 1. Row 0 is 1. Row 1 is 1 1. Row 2 is 1 2 1. Row 3 is 1 3 3 1. Row 4 is 1 4 6 4 1. Row 5 is 1 5 10 10 5 1. Row 6 is 1 6 15 20 15 6 1. In row 6 the box 20 is highlighted, and so are the two boxes marked 10 in row 5 above it, to show that 10 + 10 = 20.",
+    });
+  },
+
+  // ---- the three ways of getting a^2 b from (a + b)(a + b)(a + b): one bracket gives b, the other two give a ----
+  'binomial-positive-choose': () => {
+    // 480 wide, so the letters stay large on a phone
+    const p = plane({ grid: false, axes: false, ticks: false, tickLabels: false, width: 480, height: 384, top: 40 });
+    const boxWidth = 120;
+    const left = (bracket) => 30 + bracket * (boxWidth + 30);
+    for (const bracket of [0, 1, 2]) p.note(left(bracket) + boxWidth / 2, 40, '(a + b)', { anchor: 'middle' });
+    [0, 1, 2].forEach((bracketGivingB, row) => {
+      const y = 66 + row * 76;
+      for (const bracket of [0, 1, 2]) {
+        const picked = bracket === bracketGivingB ? 'b' : 'a';
+        box(p, left(bracket), y, boxWidth, 56);
+        for (const [letter, x] of [['a', left(bracket) + 34], ['b', left(bracket) + boxWidth - 34]]) {
+          if (letter === picked) p.raw(`<rect data-picked="${row}-${bracket}-${letter}" x="${x - 22}" y="${y + 8}" width="44" height="40" rx="8" style="fill:#ffd966;stroke:var(--ink);stroke-width:3"/>`);
+          p.note(x, y + 37, letter, { anchor: 'middle' });
+        }
+      }
+    });
+    p.note(240, 318, '3 ways to get a^2 b,', { anchor: 'middle', cls: 'alt' });
+    p.note(240, 364, 'so the coefficient is 3', { anchor: 'middle', cls: 'alt' });
+    // no halo here: every label sits on a plain fill, and a halo would ring the letters in the highlighted boxes
+    return p.svg({
+      id: 'binomial-positive-choose',
+      title: 'The three ways of getting a squared b from three brackets (a + b)',
+      desc: 'Three brackets (a + b) head three columns of boxes. Each box holds the letters a and b, and the letter picked from that bracket is highlighted. There are three rows. In the first row b is picked from the first bracket and a from the other two. In the second row b is picked from the second bracket. In the third row b is picked from the third bracket. Each row gives a squared b. Underneath: 3 ways to get a squared b, so the coefficient is 3.',
     });
   },
 

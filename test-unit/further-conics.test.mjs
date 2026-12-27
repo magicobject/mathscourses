@@ -22,7 +22,10 @@ import { matches } from '../public/js/book-answer.mjs';
 import {
   FIGURES, ellipsePoint, ELLIPSE_POINTS, hyperbolaRightPoint, hyperbolaLeftPoint, HYPERBOLA_POINTS, HYPERBOLA_ASYMPTOTE_SLOPE, parabolaPoint,
   PARABOLA_POINTS, rectangularHeight, RECTANGULAR_POINTS, movedEllipsePoint, MOVED_ELLIPSE_POINTS, questionUpperPoint, questionLowerPoint, QUESTION_POINTS,
+  STRETCH, TURN, imageUnder, unitCirclePoint, turnedCurvePoint, LINE_ELLIPSE_K, lineEllipsePoint, lineEllipseMeetings, PARABOLA_LINES,
+  CONE_CUTS,
 } from '../src/book/further/figures/conics.mjs';
+import { RADIUS_PER_HEIGHT, HEIGHT } from '../src/book/further/cone-lib.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -621,7 +624,7 @@ test('the show-that parts are true: tested with numbers', () => {
 });
 
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['conics-ellipse', 'conics-hyperbola', 'conics-moved-ellipse', 'conics-parabola', 'conics-rectangular', 'conics-which-conic']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['conics-ellipse', 'conics-four-cuts', 'conics-hyperbola', 'conics-moved-ellipse', 'conics-parabola', 'conics-parallel-line', 'conics-rectangular', 'conics-stretch', 'conics-three-lines', 'conics-turn', 'conics-which-conic']);
   for (const t of [0, 0.4, 1.9, 4.2]) {
     assert.ok(onCurve(ellipseF(9, 4), ellipsePoint(t)));
     assert.ok(onCurve(parabolaF(8), parabolaPoint(t - 2)));
@@ -651,12 +654,57 @@ test('the figures are drawn from curves that satisfy their equations, with the d
     const svg = FIGURES[id]();
     assert.match(svg, new RegExp(`<title id="${id}-t">[^<]{20,}</title>`));
     assert.match(svg, new RegExp(`<desc id="${id}-d">[^<]{80,}</desc>`));
-    assert.ok(!/<text[^>]*>[^<]*(?:hyperbola|ellipse|parabola)/i.test(svg), `${id}: no label names the curve`);
+    if (id !== 'conics-four-cuts') assert.ok(!/<text[^>]*>[^<]*(?:hyperbola|ellipse|parabola)/i.test(svg), `${id}: no label names the curve`);
   }
   const questionSvg = FIGURES['conics-which-conic']();
   assert.ok(!/hyperbola|ellipse|parabola|asymptote|equation/i.test(/<title[\s\S]*?<\/desc>/.exec(questionSvg)[0]), 'the question figure does not name the curve');
   const figure = /<figure class="figure qfig">\{fig:conics-which-conic\}/;
   assert.match(SOURCE, figure);
+});
+
+/** The points of the arrows "from a point to its image" in a figure, in graph units, as the figure's own data gives them. */
+const movesOf = (svg) => [...svg.matchAll(/data-moves="([^" ]*) ([^"]*)"/g)].map((found) => [found[1], found[2]].map((pair) => pair.split(',').map(Number)));
+
+test('the two transformed conics are the images the worked examples find, and each arrow joins a point to its image', () => {
+  assert.deepEqual(STRETCH, [[3, 0], [0, 2]]);
+  assert.ok(SOURCE.includes('Find the image of {m:x^2+y^2=1} under {m:mat(3, 0; 0, 2)}.'));
+  assert.ok(SOURCE.includes('with matrix {m:frac(1, sqrt(2))mat(1, -1; 1, 1)}'));
+  for (const row of [0, 1]) for (const column of [0, 1]) assert.ok(close(TURN[row][column], [[1, -1], [1, 1]][row][column] / Math.sqrt(2)));
+  for (const t of [0, 0.4, 1.9, 4.2]) {
+    assert.ok(close(Math.hypot(...unitCirclePoint(t)), 1) && onCurve(ellipseF(9, 4), imageUnder(STRETCH, unitCirclePoint(t))));
+  }
+  const upright = (x, y) => y * y - x * x - 4;
+  for (const u of [-1, -0.2, 0, 0.7]) for (const side of [1, -1]) {
+    assert.ok(onCurve(rectangularF(2), turnedCurvePoint(u, side)) && onCurve(upright, imageUnder(TURN, turnedCurvePoint(u, side))));
+  }
+  const stretched = movesOf(FIGURES['conics-stretch']());
+  assert.deepEqual(stretched, [[[1, 0], [3, 0]], [[0, 1], [0, 2]]]);
+  const [[start, end]] = movesOf(FIGURES['conics-turn']());
+  assert.ok(close(start[0], Math.sqrt(2), 1e-5) && close(start[1], Math.sqrt(2), 1e-5) && close(end[0], 0) && close(end[1], 2));
+  assert.equal((FIGURES['conics-turn']().match(/class="guide-dot"/g) ?? []).length, 2, 'two asymptotes');
+});
+
+test('the lines cut, touch and miss as they are labelled, and the picture before the worked example gives no value of k', () => {
+  const { twoPoints, tangent, misses } = LINE_ELLIPSE_K;
+  for (const [k, count] of [[twoPoints, 2], [tangent, 1], [misses, 0]]) {
+    const meetings = lineEllipseMeetings(k);
+    assert.equal(meetings.length, count, `k = ${k}`);
+    for (const [x, y] of meetings) assert.ok(close(y, x + k) && onCurve(ellipseF(4, 1), [x, y]));
+  }
+  // counted again without the discriminant: how often x + k - y changes sign round the ellipse
+  const crossings = (k) => { let changes = 0; let before = null; for (let step = 0; step <= 3600; step += 1) { const [x, y] = lineEllipsePoint((step * Math.PI) / 1800 + 1e-4); const side = Math.sign(x + k - y); if (before !== null && side !== before) changes += 1; before = side; } return changes; };
+  assert.deepEqual([crossings(twoPoints), crossings(tangent - 0.01), crossings(tangent + 0.01), crossings(misses)], [2, 2, 0, 0]);
+  const lines = FIGURES['conics-three-lines']();
+  assert.equal((lines.match(/class="pt"/g) ?? []).length, 3, 'two dots and one');
+  const words = [...lines.matchAll(/<(text|title|desc)[^>]*>([\s\S]*?)<\/\1>/g)].map((found) => found[2]).join(' ');
+  assert.doesNotMatch(words, /[0-9]|root|k =/, 'no number on the picture or in its description');
+  assert.ok(SOURCE.indexOf('{fig:conics-three-lines}') < SOURCE.indexOf('that give a tangent</h3>'));
+  // the parabola: the tangent has one repeated point, the line parallel to the axis one ordinary one, and both are (2, 4)
+  const { point: [x, y], tangentIntercept, parallelY } = PARABOLA_LINES;
+  assert.ok(onCurve(parabolaF(8), [x, y]) && close(y, x + tangentIntercept) && close(y, parallelY));
+  assert.ok(close((2 * tangentIntercept - 8) ** 2 - 4 * tangentIntercept ** 2, 0), 'x^2 + (2c - 8)x + c^2 = 0 has a repeated root');
+  assert.ok(close(parallelY ** 2 / 8, x));
+  assert.ok(SOURCE.indexOf('The line touches the curve at {m:(2, 4)}.') < SOURCE.indexOf('{fig:conics-parallel-line}'), 'the point of contact is found before it is shown');
 });
 
 test('the page has the planned shape: questions, check sets, help and mark schemes', () => {
@@ -731,4 +779,37 @@ test('the page builds on the four prerequisites and nothing else, and the topic 
   assert.match(extras, /ellipse/);
   const figures = readFileSync(join(ROOT, 'src', 'book', 'further', 'figures', 'conics.mjs'), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(figures), 'the figures file is plain ASCII');
+});
+
+test('each cut of the cone is worked out: its points are on the cone and on the sheet, and the sheet is tilted as the name needs', () => {
+  const svg = FIGURES['conics-four-cuts']();
+  const read = (text) => text.split(' ').map((point) => point.split(',').map(Number));
+  const pictures = [...svg.matchAll(/<g data-cone="(\w+)">([\s\S]*?)<\/g>/g)].map((found) => ({
+    name: found[1],
+    corners: read(/data-sheet="([^"]*)"/.exec(found[2])[1]),
+    cut: [...found[2].matchAll(/data-cut="([^"]*)"/g)].flatMap((run) => read(run[1])),
+    side: /data-side="([^"]*)"/.exec(found[2])?.[1],
+  }));
+  assert.deepEqual(pictures.map(({ name }) => name), ['circle', 'ellipse', 'parabola', 'hyperbola']);
+  assert.deepEqual(CONE_CUTS.map(({ name }) => name), ['circle', 'ellipse', 'parabola', 'hyperbola']);
+  const sideSlope = 1 / RADIUS_PER_HEIGHT;
+  const slopes = { circle: 0, ellipse: -0.55, parabola: -sideSlope };
+  for (const { name, corners, cut } of pictures) {
+    assert.ok(cut.length > 60, name);
+    const isOnSheet = ([x, , z]) => (name === 'hyperbola' ? close(x, corners[0][0], 1e-4) : close(z - corners[0][2], slopes[name] * (x - corners[0][0]), 1e-4));
+    for (const corner of corners) assert.ok(isOnSheet(corner), `${name}: a corner of the sheet`);
+    for (const point of cut) {
+      assert.ok(isOnSheet(point), `${name}: on the sheet`);
+      assert.ok(close(Math.hypot(point[0], point[1]), RADIUS_PER_HEIGHT * Math.abs(point[2]), 1e-4), `${name}: on the cone`);
+    }
+  }
+  const heights = (name) => pictures.find((picture) => picture.name === name).cut.map((point) => point[2]);
+  assert.ok(Math.max(...heights('circle')) - Math.min(...heights('circle')) < 1e-5, 'a level sheet');
+  assert.ok(Math.abs(slopes.ellipse) < sideSlope && Math.max(...heights('ellipse')) < HEIGHT - 0.05 && Math.min(...heights('ellipse')) > 0, 'the ellipse closes inside the cone that is drawn');
+  assert.ok(Math.min(...heights('parabola')) > 0 && Math.max(...heights('parabola')) > HEIGHT - 0.05, 'the parabola is in the upper half and runs out of it');
+  assert.ok(Math.min(...heights('hyperbola')) < 0 && Math.max(...heights('hyperbola')) > 0, 'the hyperbola is in both halves');
+  // the marked side of the cone is on the cone and parallel to the sheet of the parabola
+  const [low, high] = read(pictures[2].side);
+  for (const [x, y, z] of [low, high]) assert.ok(close(Math.hypot(x, y), RADIUS_PER_HEIGHT * Math.abs(z), 1e-4));
+  assert.ok(close((high[2] - low[2]) / (high[0] - low[0]), slopes.parabola, 1e-4) && low[1] === high[1]);
 });

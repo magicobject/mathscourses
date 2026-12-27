@@ -6,7 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/conservation-of-energy.mjs';
+import { FIGURES, PENDULUM, HELD_POT, LEDGE_HEIGHT } from '../src/book/fmech/figures/conservation-of-energy.mjs';
+import { drawnArrow, drawnPolygon } from '../test/support/fmech-drawn-marks.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/conservation-of-energy.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/conservation-of-energy.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -213,6 +214,14 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
   for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n    <\/div>\r?\n/)[0], /\{term:/);
 });
 
+test('the pendulum picture is to scale and does not print the height fallen', () => {
+  const svg = FIGURES['conservation-of-energy-pendulum']();
+  const fall = PENDULUM.length * (1 - Math.cos((PENDULUM.angle * Math.PI) / 180));
+  assert.ok(Math.abs(fall - 0.4) < 1e-9);
+  assert.ok(Math.abs(Number(/data-fall="([^"]+)"/.exec(svg)[1]) - fall) < 0.001);
+  assert.doesNotMatch(svg.replace(/<[^>]*>/g, ' '), /0\.4\b/);
+});
+
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
   assert.ok(names.length >= 3);
@@ -376,4 +385,25 @@ test('the roller-coaster wrong message names the 15 metres from O and the 7 metr
 test('the topic accuracy note gives a negative answer that is not a worked answer on the page', () => {
   const sample = /as in (-[\d.]+)\./.exec(TOPIC_EXTRAS.facts.accuracyNotes)[1];
   assert.equal(page.includes(sample), false, `${sample} is on the page`);
+});
+
+test('the pot, the ledge and the three paths are drawn at the heights the page states', () => {
+  assert.equal(potentialEnergy(3, HELD_POT.pot).toFixed(2), '58.80');
+  assert.equal(potentialEnergy(3, HELD_POT.pot - HELD_POT.deskTop).toFixed(2), '35.28');
+  assert.match(FIGURES['conservation-of-energy-pot-levels'](), /data-heights="2,1\.2"/);
+  assert.equal(potentialEnergy(0.5, LEDGE_HEIGHT).toFixed(1), '-58.8');
+  assert.match(FIGURES['conservation-of-energy-quarry'](), /h = \u221212 m/);
+  const falls = /data-falls="([^"]+)"/.exec(FIGURES['conservation-of-energy-same-fall']())[1].split(',').map(Number);
+  assert.deepEqual(falls, [falls[0], falls[0], falls[0]], 'every path falls the same height');
+});
+
+test('one sack rises as far as the other falls', () => {
+  const svg = FIGURES['conservation-of-energy-sacks']();
+  assert.deepEqual([...svg.matchAll(/data-metres="([\d.]+)" data-direction="(up|down)"/g)].map(([, metres, direction]) => [metres, direction]), [['1.5', 'down'], ['1.5', 'up']]);
+  const riseOnPage = (direction) => { const { from, to } = drawnArrow(svg, 'direction', direction); return from[1] - to[1]; };
+  assert.ok(riseOnPage('up') > 0);
+  const [heavySackX, lightSackX] = ['3 kg', '2 kg'].map((name) => drawnPolygon(svg, `data-body="${name}"`)[0][0]);
+  assert.ok(drawnArrow(svg, 'direction', 'down').from[0] < heavySackX && heavySackX < lightSackX && lightSackX < drawnArrow(svg, 'direction', 'up').from[0], 'the heavier sack is the one beside the arrow down');
+  assert.equal(riseOnPage('down'), -riseOnPage('up'), 'the two arrows are as long as each other and opposite');
+  for (const text of ['3 kg', '2 kg', '1.5 m down', '1.5 m up']) assert.ok(svg.includes(`>${text}<`), text);
 });

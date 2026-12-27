@@ -39,9 +39,9 @@ test('moving one across keeps the whole and stops at the edge', () => {
 });
 
 test('the words say what moved, both parts and the whole, and which part is empty', () => {
-  assert.equal(partWholeWords({ first: 7, second: 3 }, 1), 'One goes to part 1. 7 and 3 make 10.');
-  assert.equal(partWholeWords({ first: 10, second: 0 }, 1, false), 'Part 2 is empty. 10 and 0 make 10.');
-  assert.equal(partWholeWords({ first: 0, second: 10 }, 2, false), 'Part 1 is empty. 0 and 10 make 10.');
+  assert.equal(partWholeWords({ first: 7, second: 3 }, 1), 'One goes to part 1. 7 add 3 makes 10.');
+  assert.equal(partWholeWords({ first: 10, second: 0 }, 1, false), 'Part 2 is empty. 10 add 0 makes 10.');
+  assert.equal(partWholeWords({ first: 0, second: 10 }, 2, false), 'Part 1 is empty. 0 add 10 makes 10.');
   assert.equal(moreLabel(2), 'Move one to part 2');
   assert.equal(groupLabel({ first: 6, second: 4 }), 'The whole is 10. Part 1 is 6. Part 2 is 4.');
 });

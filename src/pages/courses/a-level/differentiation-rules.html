@@ -81,6 +81,7 @@
     <h2>1. The chain rule</h2>
     <p>Some functions are built in two steps. Take {m:y=(3x+1)^5}. First work out {m:3x+1}. Then raise the result to the power 5. The first step is the {term:inner-and-outer-function|inner function}. The second step is the outer function. A function built like this is a {term:composite-function|function of a function}.</p>
     <p>The power rule does not work on the whole bracket, because the bracket is not x. Think about how fast each step changes. Call the value of the bracket u. At any moment u changes 3 times as fast as x, because {m:frac(du, dx)=3}. And y changes {m:5u^4} times as fast as u, because {m:frac(dy, du)=5u^4}. So y changes {m:5u^4} times 3 times as fast as x. The two rates multiply.</p>
+    <figure class="figure-lg">{fig:differentiation-rules-chain-links}<figcaption>Look at the two short arrows. Going from x to y passes through u, and the two rates multiply to give {m:frac(dy, dx)}.</figcaption></figure>
     <figure class="figure-lg">{fig:differentiation-rules-chain-gradient}<figcaption>This is a different function of a function, {m:y=e^(x^2)}. Here the inside is {m:u=x^2} and the outside is {m:e^u}. Look at the point (1, e). The inside has the value 1 there and is changing at the rate {m:2x=2}. The outside, {m:e^u}, is changing at the rate {m:e^1=e}. The two rates multiply, so the gradient is 2e, about 5.44. At (0, 1) the inside is changing at the rate 0, so the gradient is 0. The second worked example below does this step by step.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the {term:chain-rule|chain rule}. <b>[Learn]</b></p>
@@ -730,6 +731,7 @@
     <div class="worked">
       <h3>Worked example: a spreading ripple</h3>
       <p>A circular ripple has radius r cm. The radius increases at 0.6 cm per second. Find the rate at which the area increases when {m:r=8}.</p>
+      <figure class="figure-lg">{fig:differentiation-rules-ripple-ring}<figcaption>Look at the thin ring. When r grows by a small amount {m:Delta r}, the area grows by about {m:2 pi r Delta r}.</figcaption></figure>
       <ol class="steps">
         <li>You know {m:frac(dr, dt)=0.6}. You want {m:frac(dA, dt)}. The formula is {m:A=pi r^2}, so {m:frac(dA, dr)=2 pi r}.</li>
         <li>Use the chain rule: {m:frac(dA, dt)=frac(dA, dr)frac(dr, dt)=2 pi r*0.6=1.2 pi r}.</li>
@@ -1151,6 +1153,7 @@
     </div>
     <div class="q" data-answers="78.5" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] An inverted cone has its point at the bottom. Water is poured in at a constant rate of 20 cm&sup3; per second. When the depth of the water is h cm, the volume of water is {m:V=frac(pi, 12)h^3} cm&sup3;. Find {m:frac(dV, dh)} when {m:h=10}, to 3 significant figures. Type only the number.</p>
+      <figure class="qfig-lg">{fig:differentiation-rules-q-cone}</figure>
       <ol class="ladder"><li>Differentiate {m:V} with respect to h. The power of h comes down and goes down by one.</li><li>Put in {m:h=10} at the end.</li></ol>
       <ul class="wrong"><li data-if="785">You did not lower the power. The derivative of {m:h^3} is {m:3h^2}, not {m:3h^3}.</li><li data-if="26.2">You left out the 3 that comes down from the power. The derivative of {m:frac(pi, 12)h^3} is {m:frac(pi, 12)*3h^2}.</li></ul>
       <div class="solution">
@@ -1193,7 +1196,10 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why the chain rule multiplies.</b> Suppose x increases by a small amount h. Then u increases by about {m:frac(du, dx)h}, and y increases by about {m:frac(dy, du)} times that amount. So y increases by about {m:frac(dy, du)frac(du, dx)h}. Dividing by h gives the product. A full proof needs more care at a value of x where u does not change when x does.</li>
-      <li><b>Why the product rule has two terms.</b> When x increases by a small amount h, u changes by a small amount. Call that change {m:Delta u}, read as "delta u", and call the change in v {m:Delta v}. So u becomes {m:u+Delta u} and v becomes {m:v+Delta v}. The change in the product is {m:(u+Delta u)(v+Delta v)-uv=u Delta v+v Delta u+Delta u Delta v}. Divide by h. As h tends to 0, {m:frac(Delta v, h)} tends to {m:frac(dv, dx)} and {m:frac(Delta u, h)} tends to {m:frac(du, dx)}, so the first two terms give {m:u*frac(dv, dx)+v*frac(du, dx)}. The last term is {m:Delta u*frac(Delta v, h)}, and {m:Delta u} tends to 0 as h does, so this term tends to 0.</li>
+      <li><b>Why the product rule has two terms.</b> When x increases by a small amount h, u changes by a small amount. Call that change {m:Delta u}, read as "delta u", and call the change in v {m:Delta v}. So u becomes {m:u+Delta u} and v becomes {m:v+Delta v}. The change in the product is {m:(u+Delta u)(v+Delta v)-uv=u Delta v+v Delta u+Delta u Delta v}. Divide by h. As h tends to 0, {m:frac(Delta v, h)} tends to {m:frac(dv, dx)} and {m:frac(Delta u, h)} tends to {m:frac(du, dx)}, so the first two terms give {m:u*frac(dv, dx)+v*frac(du, dx)}. The last term is {m:Delta u*frac(Delta v, h)}, and {m:Delta u} tends to 0 as h does, so this term tends to 0.
+        <p>The pictures show the same change as areas. Here all four of u, v, {m:Delta u} and {m:Delta v} are positive.</p>
+        <figure class="figure-lg">{fig:differentiation-rules-product-area}<figcaption>Look at the product {m:uv}. It is the area of a rectangle u wide and v tall.</figcaption></figure>
+        <figure class="figure-lg">{fig:differentiation-rules-product-area-grown}<figcaption>Look at the three new pieces. The two hatched strips give the two terms of the rule. The corner {m:Delta u Delta v} is tiny.</figcaption></figure></li>
       <li><b>Why the quotient rule has that shape.</b> Write {m:frac(u, v)=uv^(-1)} for {m:v != 0}. The product rule gives {m:u*frac(d, dx)(v^(-1))+v^(-1)*frac(du, dx)}. By the chain rule, {m:frac(d, dx)(v^(-1))=-v^(-2)*frac(dv, dx)}. So the derivative is {m:frac(-u*frac(dv, dx), v^2)+frac(frac(du, dx), v)}. Put this over {m:v^2} to get {m:frac(v*frac(du, dx)-u*frac(dv, dx), v^2)}.</li>
       <li><b>Why the inverse rule turns the derivative upside down.</b> A reflection in the line {m:y=x} swaps the run and the rise of a tangent. A gradient {m:frac("rise", "run")} becomes {m:frac("run", "rise")}, which is its reciprocal, when neither is 0. The chain rule gives the same result: {m:frac(dy, dx)frac(dx, dy)=frac(dy, dy)=1}.</li>
       <li><b>Why the derivatives of sec, cosec and cot have those forms.</b> Each is a power or a quotient of sine and cosine. The worked examples in lesson 5 derive two of them. The derivative of {m:cosec(x)=(sin(x))^(-1)} follows in the same way as the derivative of {m:sec(x)}, with sine in place of cosine.</li>

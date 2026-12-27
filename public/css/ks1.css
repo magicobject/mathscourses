@@ -12,10 +12,17 @@
 }
 @media (max-width: 400px) { .ks1 { font-size: 1.25rem; } }
 html.read-tint .ks1 { --ks1-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; }
+/* book.css's tint gives these a fixed cream, under the dark theme's pale ink (1.06:1). --white is the same cream in light and
+   the dark surface in the dark. */
+html.read-tint .ks1 :is(.card, .q, .worked, .bys, .g-entry) { background: var(--white); }
+/* book.css's right, wrong and clue tints are light only, so both dark blocks give them again: without them a marked answer
+   and the clues are pale words on a pale box. Figures in docs/ks1-design.md section 2 ("Feedback colours"). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ks1 {
     --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1d1a2b; --paper: #15131f; --paper-dim: #24203a;
     --ink: #f4f2ff; --ink-soft: #c9c5dc; --line: #4a4566;
+    --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
+    --strand: #c19a49;
     --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
     --ks1-ink: #f4f2ff; --ks1-paper: #15131f;
     --y1: #ff8fc4; --y1-tint: #3d1228;
@@ -25,6 +32,8 @@ html.read-tint .ks1 { --ks1-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 :root[data-theme="dark"] .ks1 {
   --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1d1a2b; --paper: #15131f; --paper-dim: #24203a;
   --ink: #f4f2ff; --ink-soft: #c9c5dc; --line: #4a4566;
+  --c-term: #7fd8d0; --t-term: #123a38; --c-right: #7be0a0; --t-right: #123a22; --c-oops: #ffb0a0; --t-oops: #4a1f1a;
+  --strand: #c19a49;
   --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
   --ks1-ink: #f4f2ff; --ks1-paper: #15131f;
   --y1: #ff8fc4; --y1-tint: #3d1228;
@@ -110,7 +119,10 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-step { padding: .5rem 0; }
 .ks1-step h2 { font-size: 1.75rem; margin: 0 0 .75rem; color: var(--ks1-ink); }
 .ks1-step h2:focus { outline: none; }
-.ks1-step .say { font-size: 1.75rem; font-weight: 700; max-width: 20ch; }
+/* The sentences of a step sit close together, so they read as one piece under their picture (owner, 25 Dec 2026). */
+.ks1-step .say { font-size: 1.75rem; font-weight: 700; max-width: 20ch; line-height: 1.3; margin: .35rem 0; }
+/* More room before the next picture, so each one reads with the words under it and not the words above. */
+.ks1-step .say + :not(.say) { margin-top: 2rem; }
 .ks1-stage-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
 .ks1-nav { min-height: 56px; min-width: 7rem; padding: .75rem 1.5rem; border-radius: 999px; border: 3px solid var(--ks1-ink); background: var(--ks1-paper); color: var(--ks1-ink); font: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer; }
 .ks1-nav-next { background: var(--ks1-tint, var(--y1-tint)); }
@@ -301,20 +313,142 @@ html.ks1-calm .ks1-sparkle { display: none; }
 @media (max-width: 400px) { .ks1-q { padding: .5rem .125rem; border-width: 2px; } .ks1-q.q-correct { border-width: 5px; } .ks1-q > * { margin-left: .25rem; margin-right: .25rem; } .ks1-q > .manip { margin-left: 0; margin-right: 0; } }
 /* Messages in these questions are the page's ink on its paper (about 17:1 in light and 16:1 in dark, computed from the two tokens), so
    they pass in every theme; the kind is told by the sign in front (tick, arrow) and by the words, not by colour. */
-.ks1-q .q-feedback, .ks1-q .q-feedback.ok, .ks1-q .q-feedback.oops, .ks1-q .q-feedback.nearly { color: var(--ks1-ink); font-weight: 700; min-height: 2.4rem; }
-.ks1-q .q-feedback.oops::before { content: "\2192\00a0"; }
-.ks1-q .q-feedback.nearly::before { content: "\2192\00a0"; }
+/* Every KS1 question, the shared kind (.q) too: what the page says to an answer is ink on paper (16.82 light, 16.59
+   dark), never red and never told by colour; a tick marks right and an arrow marks "have another go" (design section 2). */
+.ks1-q .q-feedback, .ks1-q .q-feedback.ok, .ks1-q .q-feedback.oops, .ks1-q .q-feedback.nearly,
+.ks1 .q .q-feedback, .ks1 .q .q-feedback.ok, .ks1 .q .q-feedback.oops, .ks1 .q .q-feedback.nearly { color: var(--ks1-ink); font-weight: 700; min-height: 2.4rem; }
+.ks1-q .q-feedback.oops::before, .ks1 .q .q-feedback.oops::before { content: "\2192\00a0"; content: "\2192\00a0" / ""; }
+.ks1-q .q-feedback.nearly::before, .ks1 .q .q-feedback.nearly::before { content: "\2192\00a0"; content: "\2192\00a0" / ""; }
+/* The question itself is as big as the lines read to the child: 28px, and 22px on a narrow phone (design section 3). */
+.ks1 .q .qtext, .ks1-q .qtext { font-size: 1.75rem; font-weight: 700; line-height: 1.3; color: var(--ks1-ink); }
+@media (max-width: 400px) { .ks1 .q .qtext, .ks1-q .qtext { font-size: 1.375rem; } }
 
 /* Counting pictures (src/book/ks1/figures.mjs): thick ink outline, the shape tells the kind, never colour alone. */
 .ks1-objects { max-width: 22rem; width: 100%; height: auto; display: block; margin: .5rem 0; }
+/* Two groups to compare in one question: a dashed line keeps them from being counted as one. */
+.ks1 .q .ks1-objects + .ks1-objects { border-top: 3px dashed var(--ks1-ink); padding-top: 1rem; margin-top: 1rem; }
+.ks1-parts { max-width: 14rem; }
+.ks1-part { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 3; stroke-linejoin: round; }
+/* The shaded part against the paper: 6.6:1 light, above 3:1 in the dark (--y1 is computed at the top of this file). */
+.ks1-part-shaded { fill: var(--y1); }
+.ks1-money { max-width: 22rem; }
+.ks1-coin-edge { stroke: #1d1b2e; stroke-width: 3; stroke-linejoin: round; }
+.ks1-note-ring { stroke: #1d1b2e; stroke-width: 2; }
+/* Dark ink on every coin and note fill, in both themes: the fills are fixed light colours. */
+.ks1-coin-value { fill: #1d1b2e; font-size: 18px; font-weight: 700; }
+.ks1-clock { max-width: 16rem; }
+.ks1-clock-face { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 5; }
+.ks1-clock-number { fill: var(--ks1-ink); font-size: 18px; font-weight: 700; }
+.ks1-clock-hour { stroke: var(--ks1-ink); stroke-width: 9; stroke-linecap: round; }
+.ks1-clock-minute { stroke: var(--y1); stroke-width: 5; stroke-linecap: round; }
+.ks1-clock-pin { fill: var(--ks1-ink); }
+.ks1-gauge-jug, .ks1-gauge-thermometer { max-width: 13rem; }
+.ks1-gauge-dial { max-width: 16rem; }
+.ks1-gauge-outline { fill: none; stroke: var(--ks1-ink); stroke-width: 4; }
+.ks1-gauge-body { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 3; stroke-linejoin: round; }
+.ks1-gauge-tick { stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-gauge-pointer { stroke: var(--y1); stroke-width: 6; stroke-linecap: round; }
+.ks1-gauge-fill { fill: var(--y1); }
+.ks1-gauge-water { fill: #9fd3f2; }
+.ks1-gauge-number { fill: var(--ks1-ink); font-size: 14px; font-weight: 700; }
+.ks1-gauge-ruler, .ks1-strips { max-width: 26rem; }
+.ks1-strips .ks1-gauge-number, .ks1-seesaw .ks1-gauge-number { font-size: 18px; }
+.ks1-shapes, .ks1-scene { max-width: 22rem; }
+.ks1-arrow-picture { max-width: 9rem; }
+.ks1-counted { max-width: 16rem; }
+.ks1-counted-side { stroke: var(--y1); stroke-width: 7; stroke-linecap: round; }
+.ks1-counted-corner { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 2; }
+.ks1-counted-number { font-size: 28px; }
+.ks1-sort-box { fill: none; stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-shape { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 3; stroke-linejoin: round; }
+.ks1-shape-top, .ks1-shape-side { fill: var(--y1-tint); }
+.ks1-shape-line { fill: none; stroke: var(--ks1-ink); stroke-width: 2; stroke-dasharray: 5 5; }
+.ks1-shape-letter, .ks1-scene-name { fill: var(--ks1-ink); font-size: 18px; font-weight: 700; }
+.ks1-mirror { stroke: var(--y1); stroke-width: 4; stroke-dasharray: 8 6; }
+.ks1-scene-cell { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 2; }
+.ks1-arrow { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 3; stroke-linejoin: round; }
+.ks1-chart { max-width: 26rem; }
+.ks1-chart-row { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 2; }
+.ks1-chart-name { fill: var(--ks1-ink); font-size: 18px; font-weight: 700; }
+.ks1-tally { stroke: var(--ks1-ink); stroke-width: 4; stroke-linecap: round; }
+.ks1-chart-picture, .ks1-chart-block { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 2; }
+.ks1-money-buttons, .ks1-clock-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.ks1-tool-words { font-weight: 700; min-height: 1.6em; }
 .ks1-obj { stroke: var(--ks1-ink); stroke-width: 3; stroke-linejoin: round; }
+.ks1-pair-loop, .ks1-left-over { fill: none; stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-left-over { stroke-dasharray: 6 5; }
+/* A second part (hollow counters, or a ring round each thing) and things taken away (faded under an ink cross): told apart by
+   shape. Ratios are in docs/ks1-design.md section 2. */
+.ks1-obj-hollow { fill: var(--ks1-paper); }
+.ks1-obj-hollow-ring { fill: none; stroke: var(--y1); stroke-width: 4; }
+.ks1-obj-ring { fill: none; stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-obj-eye-white { fill: #ffffff; stroke: #1d1b2e; stroke-width: 2; }
+.ks1-gone { opacity: .35; }
+.ks1-cross { fill: none; stroke: var(--ks1-ink); stroke-width: 5; stroke-linecap: round; }
+/* Number lines, tens and ones, bars, halves and patterns (src/book/ks1/number-pictures.mjs). */
+.ks1-line, .ks1-tens-ones, .ks1-bars, .ks1-pattern { max-width: 26rem; }
+.ks1-pic-number { fill: var(--ks1-ink); font-size: 21px; font-weight: 700; }
+.ks1-pic-digit { fill: var(--ks1-ink); font-size: 18px; font-weight: 700; }
+.ks1-pic-fraction-line { stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-number-square { max-width: 26rem; }
+.ks1-square-cell { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 1.5; }
+.ks1-square-picked { fill: var(--y1-tint); }
+.ks1-square-ring { fill: none; stroke: var(--ks1-ink); stroke-width: 5; }
+.ks1-square-number { fill: var(--ks1-ink); font-size: 17px; font-weight: 700; }
+.ks1-line-base { stroke: var(--ks1-ink); stroke-width: 4; stroke-linecap: round; }
+.ks1-line-start { fill: var(--ks1-ink); stroke: var(--ks1-paper); stroke-width: 2; }
+.ks1-jump { fill: none; stroke: var(--y1); stroke-width: 4; }
+.ks1-jump-head { fill: var(--y1); }
+.ks1-jump-label { font-size: 19px; }
+.ks1-ten { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-ten-cuts { fill: none; stroke: var(--ks1-paper); stroke-width: 2; }
+.ks1-ten-cuts-added { stroke: var(--ks1-ink); }
+.ks1-one { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-ten-added, .ks1-one-added { fill: var(--ks1-paper); }
+.ks1-ring-ten { fill: none; stroke: var(--ks1-ink); stroke-width: 3.5; stroke-dasharray: 8 5; }
+.ks1-pic-sign { font-size: 32px; }
+.ks1-bar { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-bar-whole { fill: var(--y1-tint); }
+.ks1-bar-number { font-size: 40px; }
+.ks1-halves { max-width: 24rem; }
+.ks1-part-second { fill: var(--y1-tint); }
+.ks1-empty-box { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 3; stroke-dasharray: 6 5; }
+/* Turns, see-through solids and clocks with minutes (src/book/ks1/space-pictures.mjs). */
+.ks1-turn-picture { max-width: 12rem; }
+.ks1-turn-start { fill: none; stroke: var(--ks1-ink); stroke-width: 2.5; stroke-dasharray: 5 4; }
+.ks1-turn-arc { fill: none; stroke: var(--ks1-ink); stroke-width: 5; }
+.ks1-turn-head { fill: var(--ks1-ink); }
+.ks1-corner-mark { fill: none; stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-wire { max-width: 22rem; }
+.ks1-net { max-width: 22rem; }
+/* The days of the week (src/book/ks1/week-picture.mjs): a marked day has a thick outline and a word beside it. */
+.ks1-week { max-width: 26rem; }
+.ks1-week-day { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 2; }
+.ks1-week-marked { fill: var(--y1-tint); stroke-width: 5; }
+.ks1-week-hop { fill: none; stroke: var(--ks1-ink); stroke-width: 4; }
+.ks1-pic-word { fill: var(--ks1-ink); font-size: 21px; font-weight: 700; }
+.ks1-net-word { font-size: 18px; }
+.ks1-hidden-edge { fill: none; stroke: var(--ks1-ink); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.ks1-marked-face { fill: var(--y1); }
+.ks1-marked-edge { fill: none; stroke: var(--y1); stroke-width: 10; stroke-linecap: round; }
+.ks1-marked-corner { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-pointer { fill: none; stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-pointer-hidden { stroke-dasharray: 3 4; }
+.ks1-pointer-end { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 2.5; }
+.ks1-minutes { max-width: 20rem; }
+.ks1-minute { font-size: 20px; }
+.ks1-clock-part { fill: var(--y1-tint); }
+.ks1-clock-band { fill: none; stroke: var(--y1); stroke-width: 9; }
+.ks1-clock-split { stroke: var(--ks1-ink); stroke-width: 3; }
 .ks1-obj-apple { fill: #f4a3a3; }
+/* The green apple carries a ring as well, so it is not told apart by colour alone. */
+.ks1-obj-greenapple { fill: #a9dc8c; }
 .ks1-obj-star { fill: #f6d86b; }
 .ks1-obj-bird { fill: #9fd3f2; }
 .ks1-obj-counter { fill: var(--y1); }
 .ks1-obj-bird-head { fill: #9fd3f2; stroke: var(--ks1-ink); stroke-width: 3; }
 .ks1-obj-beak { fill: #f6d86b; stroke: var(--ks1-ink); stroke-width: 2; stroke-linejoin: round; }
-.ks1-obj-eye { fill: var(--ks1-ink); }
+.ks1-obj-eye { fill: #1d1b2e; } /* dark in both themes: the bird under it stays pale */
 .ks1-obj-stem { stroke: var(--ks1-ink); stroke-width: 3; stroke-linecap: round; }
 .ks1-obj-leaf { fill: #8fd48f; stroke: var(--ks1-ink); stroke-width: 2; }
 .ks1-wip-line { display: inline-block; margin: 0 0 .5rem; padding: 0 .75rem; border: 2px dashed var(--ks1-ink); border-radius: 999px; font-size: 1rem; }
@@ -351,3 +485,21 @@ html.ks1-calm .ks1-sparkle { display: none; }
 }
 @media (forced-colors:active){.ks1-print-btn{border-color:ButtonText;}}
 @media print{.ks1-print-tools{display:none !important;}}
+
+/* The end of a mission (src/book/ks1/ending.mjs): a medal, then the way on. Colours are pairings already in
+   docs/ks1-design.md section 2: ink on paper, ink on the year tint, and star gold with the thick ink outline. */
+.ks1-ending { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 3px solid var(--ks1-ink); border-radius: 1.5rem; background: var(--ks1-paper); color: var(--ks1-ink); }
+.ks1-medal { display: block; margin: 0 auto .75rem; }
+.ks1-medal path, .ks1-medal circle, .ks1-medal polygon { stroke: var(--ks1-ink); stroke-width: 4; stroke-linejoin: round; }
+.ks1-medal-ribbon { fill: var(--ks1-tint, var(--y1-tint)); }
+.ks1-medal-disc { fill: #ffc400; }
+.ks1-medal-star { fill: var(--ks1-paper); }
+.ks1 .ks1-ending-lead { font-size: 1.5rem; font-weight: 700; margin: 0 0 .25rem; color: var(--ks1-ink); }
+.ks1-ending-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 .75rem; }
+.ks1 .ks1-ending-go { display: inline-flex; align-items: center; min-height: 56px; padding: .75rem 1.5rem; border-radius: 999px; border: 3px solid var(--ks1-ink); background: var(--ks1-tint, var(--y1-tint)); color: var(--ks1-ink); font-size: 1.5rem; font-weight: 700; text-decoration: none; }
+.ks1 .ks1-ending-go:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+/* The medal pops once when the last step is shown; never in Calm or with reduced motion (design section 5). */
+@keyframes ks1-medal-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.ks1-step:not([hidden]) .ks1-medal { animation: ks1-medal-pop .4s ease-out 1; }
+.ks1-calm .ks1-medal { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ks1-medal { animation: none !important; } }

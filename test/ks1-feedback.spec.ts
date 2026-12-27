@@ -1,0 +1,198 @@
+import { test, expect } from './support/fixtures';
+import { violations } from './support/axe-violations';
+import { readFileSync } from 'node:fs';
+
+// What a KS1 mission says to a right and a wrong answer (public/js/book-praise.mjs), said aloud unless Play is off
+// (public/js/ks1-voice.mjs), and how a mission ends: a medal and the way on (src/book/ks1/ending.mjs).
+const MISSION = '/courses/ks1/y1-bonds-10.html';
+const PREVIEW = '/courses/ks1/feedback-preview.html';
+
+const FIRST_GO = ['Yes! You did it first go.', 'That is right. Good thinking.', 'Yes! You got it.', 'Right first go. Well done!'];
+const AFTER_A_SLIP = ['You did it! You did not stop.', 'Yes! You had another go. Well done.', 'That is right now. Good work.'];
+
+async function goToStep(page: import('@playwright/test').Page, heading: string) {
+  await page.goto(MISSION);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  while (!(await page.locator('section.ks1-step:not([hidden]) h2').innerText()).includes(heading)) await page.getByRole('button', { name: 'Next', exact: true }).click();
+}
+
+test('/courses/ks1/y1-bonds-10.html: a wrong answer is "Have another go", the second one opens a clue, and the praise is true of how the child got there', async ({ page }) => {
+  await goToStep(page, 'Try it');
+  const question = page.locator('section.ks1-step:not([hidden]) .q').first();
+  const feedback = question.locator('.q-feedback');
+  const answer = question.getByLabel('Your answer');
+  const check = question.getByRole('button', { name: 'Check' });
+
+  await answer.fill('5'); // no message of its own for 5
+  await check.click();
+  await expect(feedback).toHaveText('Have another go.');
+  await expect(question.locator('.rungs li')).toHaveCount(0);
+
+  await answer.fill('6');
+  await check.click();
+  await expect(feedback).toHaveText('Have another go. Here is a clue.');
+  await expect(question.locator('.rungs li')).toHaveCount(1); // the first clue opened by itself
+  await expect(question.locator('.rungs li')).toContainText('Look at the frame.');
+
+  await answer.fill('4');
+  await check.click();
+  await expect(question.locator('.rungs li')).toHaveCount(1); // only once
+
+  await answer.fill('2');
+  await check.click();
+  await expect(question).toHaveClass(/q-correct/);
+  await expect(feedback).toHaveText(/Here is why\.$/); // the message is written a moment after the answer is marked
+  const words = await feedback.innerText();
+  expect(AFTER_A_SLIP.map((line) => `${line} Here is why.`)).toContain(words);
+  await expect(question.locator('.solution')).toBeVisible();
+  await expect(question.getByRole('button', { name: 'Another way to see it' })).toBeHidden();
+  await expect(page.getByText(/Nailed it|Not yet|worked solution/)).toHaveCount(0);
+});
+
+test('/courses/ks1/y1-bonds-10.html: right first go says so, and two right answers in a row get different words', async ({ page }) => {
+  await goToStep(page, 'Try it');
+  const questions = page.locator('section.ks1-step:not([hidden]) .q:not([data-type="mc"])');
+  const said: string[] = [];
+  for (const at of [0, 1]) {
+    const question = questions.nth(at);
+    await question.getByLabel('Your answer').fill((await question.getAttribute('data-answers'))!.split(';')[0]);
+    await question.getByRole('button', { name: 'Check' }).click();
+    await expect(question).toHaveClass(/q-correct/);
+    await expect(question.locator('.q-feedback')).toHaveText(/Here is why\.$/);
+    said.push(await question.locator('.q-feedback').innerText());
+  }
+  for (const words of said) expect(FIRST_GO.map((line) => `${line} Here is why.`)).toContain(words);
+  expect(said[0]).not.toEqual(said[1]);
+});
+
+test('/courses/ks1/y1-bonds-10.html: the clues end with "Ask a friend", in words a child knows', async ({ page }) => {
+  await goToStep(page, 'Try it');
+  const question = page.locator('section.ks1-step:not([hidden]) .q').first();
+  const clue = question.locator('.btn-stuck');
+  for (let press = 0; press < 3; press += 1) await clue.click();
+  await expect(question.locator('.rungs li').last()).toHaveText('Need more help? Ask a friend.');
+  await expect(question.getByText(/take a photo|Talk it through/)).toHaveCount(0);
+});
+
+test('/courses/ks1/y1-bonds-10.html: feedback is said aloud from the start, and not at all with Play off', async ({ page }) => {
+  const clips: string[] = [];
+  page.on('request', (request) => { if (/\/audio\/book\/[0-9a-f]+\.ogg$/.test(request.url())) clips.push(request.url()); });
+  await goToStep(page, 'Try it');
+  const questions = page.locator('section.ks1-step:not([hidden]) .q:not([data-type="mc"])');
+  const answerRight = async (at: number) => {
+    const question = questions.nth(at);
+    await question.getByLabel('Your answer').fill((await question.getAttribute('data-answers'))!.split(';')[0]);
+    await question.getByRole('button', { name: 'Check' }).click();
+    await expect(question).toHaveClass(/q-correct/);
+    await expect(question.locator('.q-feedback')).toHaveText(/Here is why\.$/);
+  };
+  await answerRight(0); // no Listen button has been pressed
+  await expect.poll(() => clips.length, 'the praise is said without being asked').toBeGreaterThan(0);
+
+  await page.getByRole('button', { name: 'Play: on' }).click(); // the classroom's quiet switch
+  await expect(page.getByRole('button', { name: 'Play: off' })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('status').filter({ hasText: 'Play is off. Press Listen to hear the words.' })).toHaveCount(1);
+  await page.waitForTimeout(300); // anything already asked for has been asked for by now
+  const whenTurnedOff = clips.length;
+  await answerRight(1);
+  await page.waitForTimeout(500);
+  expect(clips.length, 'a quiet page stays quiet').toBe(whenTurnedOff);
+
+  await page.locator('section.ks1-step:not([hidden]) .ks1-listen').click(); // Listen still reads when it is pressed
+  await expect.poll(() => clips.length).toBeGreaterThan(whenTurnedOff);
+
+  await page.reload(); // the choice is kept on this device
+  await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();
+});
+
+test('/courses/ks1/y1-bonds-10.html: turning Play off does not stop a step that Listen is reading', async ({ page }) => {
+  await page.goto(MISSION);
+  const listen = page.locator('section.ks1-step:not([hidden]) .ks1-listen');
+  await listen.click();
+  await expect(listen).toHaveText('Stop');
+  await page.getByRole('button', { name: 'Play: on' }).click();
+  await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();
+  await expect(listen, 'the child asked for this reading').toHaveText('Stop');
+});
+
+test('/courses/ks1/y1-bonds-10.html: the last step shows a medal and leads on to the next mission', async ({ page }) => {
+  await goToStep(page, 'You did it!');
+  const ending = page.locator('section.ks1-step:not([hidden]) .ks1-ending');
+  await expect(ending.getByRole('heading', { level: 3, name: 'What comes next?' })).toBeVisible();
+  await expect(ending.locator('svg.ks1-medal')).toBeVisible();
+  expect(await ending.locator('.say').count(), 'a taste of the next mission').toBeGreaterThan(0);
+  const go = ending.getByRole('link', { name: /^Go to the next one/ });
+  const box = await go.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(56);
+  await go.click();
+  await expect(page).toHaveURL(/\/courses\/ks1\/y[12]-[a-z0-9-]+(\.html)?$/);
+  await expect(page).not.toHaveURL(/y1-bonds-10/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('section.ks1-step:not([hidden])')).toHaveCount(1); // the next mission's stage, at its first step
+});
+
+test('/courses/ks1/y1-bonds-10.html: a wrong typed answer is shown in ink with an arrow, not red, and the question is as big as the design says', async ({ page }) => {
+  await goToStep(page, 'Try it');
+  const question = page.locator('section.ks1-step:not([hidden]) .q').first();
+  await question.getByLabel('Your answer').fill('5');
+  await question.getByRole('button', { name: 'Check' }).click();
+  const feedback = question.locator('.q-feedback');
+  await expect(feedback).toHaveText('Have another go.');
+  const ink = await page.locator('main.ks1').evaluate((main) => getComputedStyle(main).color);
+  expect(await feedback.evaluate((box) => getComputedStyle(box).color), 'ink, as the rest of the page').toBe(ink);
+  expect(await feedback.evaluate((box) => getComputedStyle(box, '::before').content), 'an arrow, not a colour, marks it').toContain('\u2192');
+  const questionSize = () => question.locator('.qtext').evaluate((words) => getComputedStyle(words).fontSize);
+  expect(await questionSize()).toBe('28px');
+  await page.setViewportSize({ width: 320, height: 640 });
+  expect(await questionSize()).toBe('22px');
+});
+
+test('/courses/ks1/y1-bonds-10.html: the mission\'s own message for a slip is said in the recorded voice', async ({ page }) => {
+  const manifest = JSON.parse(readFileSync('public/audio/book/manifest.json', 'utf8')) as Record<string, string>;
+  const clips: string[] = [];
+  page.on('request', (request) => { if (request.url().includes('/audio/book/') && request.url().endsWith('.ogg')) clips.push(request.url()); });
+  await goToStep(page, 'Try it');
+  const question = page.locator('section.ks1-step:not([hidden]) .q').first();
+  await question.getByLabel('Your answer').fill('8'); // the counters, not the empty squares: the mission has words for this slip
+  await question.getByRole('button', { name: 'Check' }).click();
+  const feedback = question.locator('.q-feedback');
+  await expect(feedback).toHaveText('That is how many counters there are. Count the empty ones.');
+  const hashes = await feedback.evaluate(async (box) => {
+    const { splitSentences, toSpoken } = await import('/js/book-speech.mjs');
+    const { hashText } = await import('/js/book-audio.mjs');
+    return splitSentences(toSpoken(box.textContent ?? '')).map((sentence: { text: string }) => hashText(sentence.text) as string);
+  });
+  expect(hashes.length).toBeGreaterThan(0);
+  expect(hashes.filter((hash) => !manifest[hash]), 'every sentence of the message has a recording').toEqual([]);
+  await expect.poll(() => clips.some((url) => url.endsWith(`/${manifest[hashes[0]]}`))).toBe(true);
+});
+
+test('/courses/ks1/feedback-preview.html: every sentence a mission can say to an answer has a recording', async ({ page }) => {
+  const manifest = JSON.parse(readFileSync('public/audio/book/manifest.json', 'utf8')) as Record<string, string>;
+  await page.goto(PREVIEW);
+  const units = await page.evaluate(async () => (await import('/js/book-audio.mjs')).speechUnits(document) as { hash: string; text: string }[]);
+  expect(units.length).toBeGreaterThanOrEqual(20);
+  expect(units.filter((unit) => !manifest[unit.hash]).map((unit) => unit.text), 'record them: docs/ks1-plan.md, "Giving a mission its voice"').toEqual([]);
+  // What the page says to an answer is these same sentences, split the same way.
+  const said = await page.evaluate(async () => {
+    const { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } = await import('/js/book-praise.mjs');
+    const { splitSentences, toSpoken } = await import('/js/book-speech.mjs');
+    const { hashText } = await import('/js/book-audio.mjs');
+    const lines: string[] = [...Object.values(KS1_PRAISE).flat().map((line) => `${line} ${KS1_HERE_IS_WHY}`), ...KS1_NUDGES, KS1_STILL_STUCK];
+    return lines.flatMap((line) => splitSentences(toSpoken(line)).map((sentence: { text: string }) => ({ text: sentence.text, hash: hashText(sentence.text) })));
+  });
+  expect(said.filter((sentence) => !manifest[sentence.hash]).map((sentence) => sentence.text)).toEqual([]);
+});
+
+test('/courses/ks1/feedback-preview.html: is noindex, is not in the sitemap and is axe clean at 320px, light and dark', async ({ page, request }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PREVIEW);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    expect(await violations(page), scheme).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  }
+  for (const sitemap of ['/sitemap.xml', '/sitemap-pages.xml']) expect(await (await request.get(sitemap)).text()).not.toContain('feedback-preview');
+});

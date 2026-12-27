@@ -161,6 +161,7 @@
         <li>For a target at the launch level, {m:y=0}. Divide the equation by the number on {m:k^2}: the number term becomes 1. In Quadratics the number term is the product of the two solutions, so the two values of {m:k} multiply to 1: one is {m:tan theta_1} and the other is {m:frac(1, tan theta_1)}. In a right-angled triangle with an angle {m:theta_1}, the other angle is {m:90deg-theta_1}, and the opposite and adjacent sides swap, so {m:tan(90deg-theta_1)=frac(1, tan theta_1)}. Check: {m:tan 30deg=0.5774} and {m:tan 60deg=1.732=frac(1, 0.5774)}. So the two angles add up to {m:90deg}.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:projectile-path-reach}<figcaption>Three paths at one speed. Two of them pass through the lower target, one flat and one steep. No path at this speed reaches the other target, whatever the launch angle.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: two angles for a target</h3>
       <p>A ball is hit at 28 metres per second. Find the angles above the horizontal that send it through a target 48 metres across and 10 metres above the launch point, to 1 decimal place.</p>
@@ -369,9 +370,10 @@
     <div class="worked">
       <h3>Worked example: which angles clear a wall</h3>
       <p>A ball is hit from level ground at 21 metres per second towards a wall 2.5 metres high, which stands 30 metres away. Find the angles at which the ball grazes the top of the wall, and say which angles clear it.</p>
-      <figure class="figure-lg">{fig:projectile-path-worked-wall}<figcaption>Two paths that touch the top of the wall. The wall stands 30 metres across, and its top is the marked point.</figcaption></figure>
+      <figure class="figure-lg">{fig:projectile-path-worked-wall}<figcaption>Two paths that touch the top of the wall, which stands 30 metres across.</figcaption></figure>
       <ol class="steps"><li>The number {m:frac(g x^2, 2u^2)=frac(9.8*30^2, 2*21^2)=frac(8820, 882)=10}.</li><li>At the top of the wall, {m:2.5=30k-10(1+k^2)}, so {m:10k^2-30k+12.5=0}. Divide by 2.5: {m:4k^2-12k+5=0}.</li><li>Factorise: {m:(2k-1)(2k-5)=0}, so {m:k=0.5} or {m:k=2.5}.</li><li>The angles are {m:tan^(-1)(0.5)=26.6deg} and {m:tan^(-1)(2.5)=68.2deg}.</li><li>The height of the path at the wall is {m:30k-10-10k^2}. It is above 2.5 between the two solutions. Test the middle, {m:k=1}: {m:30-10-10=10}, which is above 2.5.</li></ol>
       <p>The ball grazes the wall at {m:26.6deg} and at {m:68.2deg}. Any launch angle between them clears it.</p>
+      <figure class="figure-lg">{fig:projectile-path-worked-wall-between}<figcaption>The path for {m:k=1} (dotted) lies between the two grazing paths and is 10 metres up at the wall.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: the speed for a given angle</h3>
@@ -731,6 +733,28 @@
         <li data-if="53.1">You used 24 metres as the range. The ball is still 6 metres up at the second wall.</li>
       </ul>
       <div class="solution"><p>The path is at the same height at 6 metres and at 24 metres, so its highest point is halfway between, at 15 metres. The range is twice this, {m:X=30} metres. No speed is needed.</p><p>At the first wall, {m:6=6k(1-frac(6, 30))=4.8k}. So {m:k=1.25} and the angle is {m:tan^(-1)(1.25)=51.3deg}. As a check, at the second wall {m:1.25*24*(1-frac(24, 30))=6} metres.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="projectile-path">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain how you get the equation of a projectile&rsquo;s path from its two motions, why the time disappears, and what the equation lets you find. Then say how you would run it backwards, from a point the ball must pass through to the launch angle. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>A ball is launched from level ground with velocity 17.5<b>i</b> + 38.5<b>j</b> metres per second. Across, {m:x=17.5t}, so {m:t=frac(x, 17.5)}. Up, {m:y=38.5t-4.9t^2}. The time {m:t} is the same in both motions, so put the first into the second and the time disappears: {m:y=38.5*frac(x, 17.5)-4.9*frac(x^2, 306.25)=2.2x-0.016x^2}. This is a quadratic with a negative {m:x^2} term, so the path is a parabola.</p>
+      <p>The equation links height to distance directly. At 65 metres across, {m:y=2.2*65-0.016*65^2=143-67.6=75.4} metres. The ball lands where {m:y=0}: {m:x(2.2-0.016x)=0}, so {m:x=frac(2.2, 0.016)=137.5} metres (the other answer, {m:x=0}, is the launch).</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>writes the across motion as x = pt and the up motion as y = qt &minus; 4.9t&sup2;, and says the time is the same in both <a class="explain-back" href="#s-1-the-equation-of-the-path">Look again: 1. The equation of the path</a></li>
+        <li>gets t from the across equation and puts it in the up equation, so y is in terms of x <a class="explain-back" href="#s-1-the-equation-of-the-path">Look again: 1. The equation of the path</a></li>
+        <li>says the equation answers where questions (the height at a distance, the landing point where y = 0) and not when <a class="explain-back" href="#s-3-range-greatest-height-and-greatest-ran">Look again: 3. Range, greatest height and greatest range</a></li>
+        <li>runs it backwards: a point the path must pass through, put into the equation, gives the launch angle <a class="explain-back" href="#s-2-the-launch-angle-for-a-target">Look again: 2. The launch angle for a target</a></li>
+      </ul>
     </div>
   </div>
 </section>

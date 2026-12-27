@@ -6,6 +6,7 @@
 // solution of the equation (test-unit/further-series-solutions-de.test.mjs checks it against an independent, much finer solution);
 // the two polynomials are written from the coefficients that the test recomputes with exact fractions.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { yNameBesideAxis } from '../graph-marks.mjs';
 
 /** The Taylor polynomials of the solution of y' = x + y^2, y(0) = 1: the series 1 + x + 3/2 x^2 + 4/3 x^3 + 17/12 x^4. */
 export const threeTerms = (x) => 1 + x + 1.5 * x * x;
@@ -43,14 +44,14 @@ export const FIGURES = {
     graph.curve(solution, { from: 0, to: 0.8 });
     graph.curve(threeTerms, { cls: 'curve-b', from: 0, to: 0.8 });
     graph.curve(fiveTerms, { cls: 'curve-c', from: 0, to: 0.8 });
-    graph.point(0, 1, { label: '(0, 1)', dx: 14, dy: 26 });
+    graph.point(0, 1, { label: '(0, 1)', dx: 14, dy: 42 });
     graph.text(0.03, 5.5, 'solid: the solution', { anchor: 'start' });
-    graph.text(0.03, 4.8, 'dotted: five terms', { anchor: 'start' });
-    graph.text(0.03, 4.1, 'dashed: three terms', { anchor: 'start' });
-    return graph.svg({
+    graph.text(0.03, 4.6, 'dotted: five terms', { anchor: 'start' });
+    graph.text(0.03, 3.7, 'dashed: three terms', { anchor: 'start' });
+    return yNameBesideAxis(graph.svg({
       id: 'series-solutions-de-curves',
       title: 'The solution of y prime equals x plus y squared with y equal to 1 at x equal to 0, and two polynomials from its Taylor series',
       desc: 'A graph with x from minus 0.1 to 0.9 and y from minus a half to 6. Three curves start together at the dot at 0, 1 and rise to the right. The solid curve is the solution, and it climbs faster and faster, reaching about 5.5 near x equal to 0.75. The dashed curve, made from three terms of the series, rises more slowly: by x equal to 0.6 it is at about 2.1 while the solution is near 3. The dotted curve, made from five terms, stays close to the solution for longer, but it also falls below it, ending at about 4 when x is 0.8. The solid curve leaves the top of the graph at about x equal to 0.77.',
-    });
+    }));
   },
 };

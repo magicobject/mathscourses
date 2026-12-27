@@ -49,9 +49,6 @@ function sourceFiles(dir) {
 }
 const numbers = (text) => (text.match(/\d+(\.\d+)?/g) ?? []).sort();
 
-// The plain-text form can run neighbouring numbers together ("log_10 2" reads "log_102"), so it is compared digit by digit.
-const digits = (text) => (text.match(/[\d.]/g) ?? []).filter((c) => c !== '.').sort().join('');
-
 test('no formula in src/ loses a number when drawn or written out', () => {
   let checked = 0;
   const lost = [];
@@ -65,7 +62,7 @@ test('no formula in src/ loses a number when drawn or written out', () => {
         continue; // not a real formula (a documented example); the build fails on a real one
       }
       checked += 1;
-      if (String(numbers(drawn(math).join(' '))) !== String(numbers(src)) || digits(linear) !== digits(src)) lost.push(`${file}: {m:${src}}`);
+      if (String(numbers(drawn(math).join(' '))) !== String(numbers(src)) || String(numbers(linear)) !== String(numbers(src))) lost.push(`${file}: {m:${src}}`);
     }
   }
   assert.deepEqual(lost, []);

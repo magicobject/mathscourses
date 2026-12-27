@@ -281,6 +281,7 @@
     </div>
     <p>A {term:stationary-point|stationary point} of an implicit curve is a point where the tangent is flat, so {m:frac(dy, dx)=0}. A fraction is 0 when its {term:numerator|numerator} is 0 and its {term:denominator|denominator} is not. So set the numerator of {m:frac(dy, dx)} equal to 0, put the result into the equation of the curve, and solve. In the same way the tangent is vertical where the denominator is 0 and the numerator is not.</p>
     <figure class="figure-lg">{fig:differentiation-implicit-param-stationary}<figcaption>The curve {m:x^2-2xy+2y^2=4}. The tangent is flat at the two marked points, one at the top right and one at the bottom left.</figcaption></figure>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-vertical}<figcaption>Look at the same curve. At the two marked points the tangent is vertical. There the denominator of {m:frac(dy, dx)} is 0 and the numerator is not.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> stationary points of an implicit curve</p>
       <ul class="tick">
@@ -353,6 +354,7 @@
     <h2>4. Differentiating parametric equations</h2>
     <p>A curve can be given by {term:parametric-equations|parametric equations}, such as {m:x=t^2} and {m:y=2t}. The letter t is the {term:parameter}. You want {m:frac(dy, dx)}, the gradient of the curve, but x and y are written in terms of t.</p>
     <p>The {term:chain-rule|chain rule} links them: {m:frac(dy, dx)=frac(dy, dt)frac(dt, dx)}. The inverse rule says {m:frac(dt, dx)=frac(1, dx/dt)}. So {m:frac(dy, dx)} is {m:frac(dy, dt)} divided by {m:frac(dx, dt)}. This is {term:parametric-differentiation}.</p>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-step}<figcaption>Look at the small step along the curve. The symbol &delta;t is read as &ldquo;delta t&rdquo;, a small step in t. The run is about {m:frac(dx, dt)} times &delta;t, and the rise is about {m:frac(dy, dt)} times &delta;t. Divide the rise by the run and &delta;t cancels.</figcaption></figure>
     <figure class="figure-lg">{fig:differentiation-implicit-param-parabola}<figcaption>The curve {m:x=t^2}, {m:y=2t}, with its tangent at the point where {m:t=2}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the gradient of a parametric curve. <b>[Rebuild]</b> (from the chain rule)</p>
@@ -382,8 +384,9 @@
         <li>{m:frac(dy, dx)=frac(2 cos(t), -3 sin(t))=-frac(2, 3) cot(t)}.</li>
         <li>At {m:t=frac(pi, 4)}, {m:cot(t)=1}, so {m:frac(dy, dx)=-frac(2, 3)}.</li>
       </ol>
-      <!-- No figure: the next lesson draws a curve with its tangent. The angle is in radians. -->
+      <!-- The picture is below this box, where it has the full width. The angle is in radians. -->
     </div>
+    <figure class="figure-lg">{fig:differentiation-implicit-param-sine-cosine}<figcaption>Look at the tangent for the worked example above. At {m:t=frac(pi, 4)} it falls 2 for every 3 across, so its gradient is {m:-frac(2, 3)}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a straight stretch of working</h3>
       <p>Find {m:frac(dy, dx)} for {m:x=2t+1}, {m:y=t^2-4t}, and its value at {m:t=3}.</p>
@@ -597,13 +600,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: forming a differential equation from words</h2>
-    <div class="q" data-answers="ka;k*a;ak;a*k" data-mode="exact">
+    <div class="q" data-answers="ka;k*a;ak;a*k" data-mode="exact" data-context="biology">
       <p class="qtext">The area a of a growing patch of mould increases, with time t, at a rate proportional to a. Use k for the constant. Type the right-hand side of {m:frac(da, dt)=} like k*w.</p>
       <ol class="ladder"><li>The rate of change of a is {m:frac(da, dt)}.</li><li>Proportional to a means a constant times a.</li></ol>
       <ul class="wrong"><li data-if="k/a">That says the rate is inversely proportional to a. Proportional means the rate is k times a.</li><li data-if="k">That is a constant rate. The sentence says the rate depends on a, so a must be in the equation.</li></ul>
       <div class="solution"><p>The rate of change of a is {m:frac(da, dt)}. It is proportional to a, so {m:frac(da, dt)=k a}.</p></div>
     </div>
-    <div class="q" data-answers="-kn;-k*n;-nk;-n*k" data-mode="exact">
+    <div class="q" data-answers="-kn;-k*n;-nk;-n*k" data-mode="exact" data-context="biology">
       <p class="qtext">The number n of bacteria in a dish decreases, with time t, at a rate proportional to n. Use k for a positive constant. Type the right-hand side of {m:frac(dn, dt)=} like k*w.</p>
       <ol class="ladder"><li>The number is decreasing, so the rate of change is negative.</li><li>Write the proportional relationship first, then decide the sign.</li></ol>
       <ul class="wrong"><li data-if="kn;k*n;nk;n*k">With k positive, this is an increase. A decrease needs a minus sign in front of k.</li></ul>

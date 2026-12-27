@@ -84,7 +84,7 @@
       <ol class="steps"><li>Asha&rsquo;s line gives 3, 5, 7 and 9 at {m:x=1}, 2, 3, 4. The points minus these are 0, {m:-1}, 1, 0, and the squares add up to {m:0+1+1+0=2}.</li><li>The second line gives 2.7, 4.9, 7.1 and 9.3. The points minus these are 0.3, {m:-0.9}, 0.9, {m:-0.3}, and the squares add up to {m:0.09+0.81+0.81+0.09=1.8}.</li></ol>
       <p>1.8 is less than 2, so the second line fits better by the least squares rule. It is in fact the least squares line for these points: lesson 2 finds it.</p>
     </div>
-    <figure class="figure-lg">{fig:regression-squares}<figcaption>The four points, the least squares line {m:y=0.5+2.2x}, and the vertical distance from each point to that line.</figcaption></figure>
+    <figure class="figure-lg">{fig:regression-squares}<figcaption>The four points with Asha&rsquo;s line and with the least squares line {m:y=0.5+2.2x}. Each distance from a point to a line has a square drawn on it. The sum of the squares is the total hatched area: 2 for Asha&rsquo;s line, and 1.8 for the best line.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Three points are (0, 2), (2, 3) and (4, 7). Judge the line {m:y=1.5+1.5x}.</p>
@@ -96,7 +96,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: least squares</h2>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="nature">
       <p class="qtext">A gardener chooses how much water each pot gets, and measures how tall each plant grows. Which is the explanatory variable?</p>
       <ul class="options">
         <li data-correct>The amount of water</li>
@@ -245,6 +245,7 @@
       <h3>Worked example: a prediction outside the data</h3>
       <p>The farmer wonders about 200 grams per square metre. Comment.</p>
       <ol class="steps"><li>200 is far outside the range 10 to 50: this would be extrapolation.</li><li>Too much fertiliser can harm a crop, so the straight-line pattern may not go on. The line should not be used there.</li></ol>
+      <figure class="figure-lg">{fig:regression-beyond-the-data}<figcaption>The thick part of the axis is the range of the data. At 25 there are points on both sides, so this is interpolation. 200 is four times as far along the axis as the last point, 50: this is extrapolation, and nothing shows that the line still holds there.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -257,7 +258,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: using the line</h2>
-    <div class="q" data-answers="134.4" data-mode="value">
+    <div class="q" data-answers="134.4" data-mode="value" data-context="cycling">
       <p class="qtext">For 15 cyclists riding at speeds from 10 to 30 km per hour, the regression line of {m:y}, the heart rate in beats per minute, on {m:x}, the speed in km per hour, is {m:y=64+3.2x}. Predict the heart rate at 22 km per hour. Type the number only.</p>
       <ol class="ladder"><li>Put {m:x=22} into the line.</li><li>Remember to add the 64.</li></ol>
       <ul class="wrong">
@@ -265,7 +266,7 @@
       </ul>
       <div class="solution"><p>{m:64+3.2*22=64+70.4=134.4} beats per minute.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">For a school, the regression line of {m:y}, the gas used in a month in kWh, on {m:x}, the mean outdoor temperature that month in &deg;C, is {m:y=9200-850x}. What does the {m:-850} mean?</p>
       <ul class="options">
         <li data-correct>Each extra degree goes with a predicted fall in gas use of 850 kWh a month</li>
@@ -275,7 +276,7 @@
       <ol class="ladder"><li>Which letter does {m:-850} multiply?</li><li>What does the gradient mean?</li></ol>
       <div class="solution"><p>{m:-850} is the gradient: each increase of 1 &deg;C predicts a change of {m:-850} kWh, a fall of 850 kWh a month.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A shop found a regression line of weekly sales on weekly advertising spend from weeks when it spent &pound;1000 to &pound;5000. It uses the line to predict sales for a spend of &pound;20&thinsp;000. What is the best comment?</p>
       <ul class="options">
         <li data-correct>It is extrapolation, far outside the data, so the prediction is unreliable</li>
@@ -327,7 +328,9 @@
       <ol class="steps"><li>The line predicts 26, 31.2, 36.4, 41.6, 46.8 and 52 for 2, 4, 6, 8, 10 and 12 parcels.</li><li>Observed minus predicted: the residuals are 0, 0.8, 1.6, {m:-4.6}, 1.2 and 1. They add up to 0.</li><li>Five residuals are within 2 minutes of 0. The round with 8 parcels, at {m:-4.6}, stands out.</li></ol>
       <p>That round was unusually quick: perhaps the parcels were all in one street. The courier could check before trusting it.</p>
     </div>
+    <figure class="figure-lg">{fig:regression-courier}<figcaption>The six rounds and the regression line. Each dotted line up or down to the line is a residual. The round with 8 parcels has the longest, below the line, so its residual is negative.</figcaption></figure>
     <figure class="figure-lg">{fig:regression-residual-plot}<figcaption>The six residuals plotted against the number of parcels. One sits far below the rest.</figcaption></figure>
+    <figure class="figure-lg">{fig:regression-residual-arch}<figcaption>The residuals of a different data set. They are negative, then positive, then negative again: a curve, not a random scatter, so a straight line is the wrong model for that data.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the residual sum of squares [Edexcel]</h3>
       <p>Find the residual sum of squares for the courier&rsquo;s data, in two ways. For these data {m:S_(xx)=70}, {m:S_(yy)=500} and {m:S_(xy)=182}.</p>
@@ -745,7 +748,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:15-1.7*4}</li><li><b>A1</b> for {m:a=8.2}, with the line {m:y=8.2+1.7x}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="14.15" data-mode="value" data-marks="2">
+    <div class="q" data-answers="14.15" data-mode="value" data-marks="2" data-context="engineering">
       <p class="qtext"><b>(d)</b> [2 marks] Use your line to estimate the bending of a beam under a load of 3.5 kN, in mm. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Put {m:x=3.5} into your line.</li><li>Keep {m:a}.</li></ol>
       <ul class="wrong">
@@ -756,7 +759,7 @@
         <ul class="markscheme"><li><b>M1</b> for putting {m:x=3.5} into their line</li><li><b>A1</b> for 14.15</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="1">
+    <div class="q" data-type="show" data-marks="1" data-context="engineering">
       <p class="qtext"><b>(e)</b> [1 mark] The engineer wants to use the line for a load of 25 kN. Comment. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>What range of loads was used?</li><li>Is 25 kN inside it?</li></ol>
       <div class="solution">
@@ -764,7 +767,7 @@
         <ul class="markscheme"><li><b>B1</b> for saying it is extrapolation (outside 2 to 6 kN), so unreliable</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.806" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.806" data-mode="value" data-marks="2" data-context="engineering">
       <p class="qtext"><b>(f)</b> [2 marks] Find the product moment correlation coefficient between load and bending, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Find {m:S_(yy)} from the summary.</li><li>{m:r=frac(S_(xy), sqrt(S_(xx)S_(yy)))}.</li></ol>
       <ul class="wrong">
@@ -835,7 +838,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:frac(S_(xy), S_(yy))}</li><li><b>A1</b> for 0.425</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="25.7" data-mode="value" data-marks="2">
+    <div class="q" data-answers="25.7" data-mode="value" data-marks="2" data-context="animals">
       <p class="qtext"><b>(b)</b> [2 marks] Estimate the mass of a dog of this breed that is 64 cm tall, in kg. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Find {m:c} from the means.</li><li>Put {m:y=64} into the line of {m:x} on {m:y}.</li></ol>
       <ul class="wrong">
@@ -904,7 +907,7 @@
         <p>The lines meet at the means, so you also know that {m:bar(x)=7.5} and {m:bar(y)=8}.</p>
       </div>
     </div>
-    <div class="q" data-answers="2.22" data-mode="value">
+    <div class="q" data-answers="2.22" data-mode="value" data-context="physics">
       <p class="qtext">[Edexcel, MEI] A spring with no load has no extension, so its line must pass through the origin: {m:y=bx}. The data points are (4, 9), (5, 9) and (8, 19). Find the value of {m:b} that makes the sum of the squared residuals as small as possible, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>The usual formula for {m:b} allows the line to have any constant {m:a}. Here {m:a} is fixed at 0, so start again from the sum of the squares of {m:y-bx}.</li><li>The sum of squares is a quadratic in {m:b}. Differentiate it, or complete the square.</li></ol>
       <ul class="wrong">
@@ -917,6 +920,28 @@
         <p>In general the sum of {m:(y-bx)^2} is least when {m:b} is the sum of {m:xy} divided by the sum of {m:x^2}. No means are needed.</p>
         <p>The residuals are 0.124, {m:-2.095} and 1.248. They add up to {m:-0.724}, not 0. Residuals add up to 0 only when the line is free to choose its own constant.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="regression">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain what &ldquo;least squares&rdquo; means, why the best line passes through the mean point, and when you can trust a prediction from it. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Take the points {m:(0, 1)}, {m:(3, 10)} and {m:(6, 13)}. The means are 3 and 8, {m:S_(xx)=18} and {m:S_(xy)=36}, so {m:b=2} and {m:a=8-2*3=2}. The {term:least-squares-regression-line|least squares regression line} is {m:y=2+2x}. It predicts 2, 8 and 14, and the line predicts {m:y}, so each miss is measured vertically: {m:-1}, 2 and {m:-1}. The squares add up to 6.</p>
+      <p>No other line has a smaller total: {m:y=3+2x} gives 9. The misses of the best line add up to 0, because otherwise moving it up or down would fit better. That is why it goes through the mean point. Trust it for {m:x} from 0 to 6. Beyond that, nothing shows that the pattern goes on.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that the line makes the sum of the squared vertical distances as small as it can be <a class="explain-back" href="#s-1-the-best-line-least-squares">Look again: The best line: least squares</a></li>
+        <li>says why the distances are vertical: the line predicts {m:y}, so a miss is measured in the {m:y} direction <a class="explain-back" href="#s-1-the-best-line-least-squares">Look again: The best line: least squares</a></li>
+        <li>uses {m:b=frac(S_(xy), S_(xx))} and the mean point to find the line, and says why the line passes through that point <a class="explain-back" href="#s-2-finding-the-line-of-y-on-x">Look again: Finding the line of y on x</a></li>
+        <li>says that a prediction outside the range of the data is unreliable <a class="explain-back" href="#s-3-using-and-interpreting-the-line">Look again: Using and interpreting the line</a></li>
+      </ul>
     </div>
   </div>
 </section>

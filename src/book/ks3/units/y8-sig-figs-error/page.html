@@ -145,25 +145,25 @@
 <section class="ckw">
 <div class="wrap narrow">
 <h2>Check: sensible accuracy</h2>
-<div class="q" data-answers="3" data-mode="value">
+<div class="q" data-answers="3" data-mode="value" data-context="home">
 <p class="qtext" data-say="A tin of paint covers 12 square metres. A wall has an area of 25 square metres. The calculator shows 25 divided by 12 equals 2.0833, and so on. How many tins must be bought?">A tin of paint covers 12 square metres. A wall has an area of 25 square metres. The calculator shows {nb:25 &divide; 12 = 2.0833&hellip;} How many tins must be bought?</p>
 <ol class="ladder"><li>Can you buy part of a tin?</li><li>Will the wall be finished with the number you chose?</li></ol>
 <ul class="wrong"><li data-if="2">Two tins cover only 24 square metres, so part of the wall would be left unpainted.</li><li data-if="2.08">You cannot buy part of a tin, so the answer must be a whole number.</li></ul>
 <div class="solution"><p>2 tins cover 24 square metres, which is not enough. So you must round up to 3 tins.</p></div>
 </div>
-<div class="q" data-answers="7.14;&pound;7.14" data-mode="value">
+<div class="q" data-answers="7.14;&pound;7.14" data-mode="value" data-context="money">
 <p class="qtext" data-say="Fifty pounds is shared equally between 7 people. The calculator shows 7.142857, and so on. How much does each person get, in pounds, to the nearest penny?">&pound;50 is shared equally between 7 people. The calculator shows {nb:50 &divide; 7 = 7.142857&hellip;} How much does each person get, in pounds, to the nearest penny?</p>
 <ol class="ladder"><li>A penny is one hundredth of a pound.</li><li>Round to the number of decimal places that pennies need.</li></ol>
 <ul class="wrong"><li data-if="7.1;7.10">That is to the nearest 10 pence. The question asks for the nearest penny.</li><li data-if="7.15">The third decimal digit is 2, which is less than 5, so the answer does not round up.</li></ul>
 <div class="solution"><p>The nearest penny is 2 decimal places. The third decimal digit is 2, so round down: &pound;7.14.</p></div>
 </div>
-<div class="q" data-type="mc">
+<div class="q" data-type="mc" data-context="athletics">
 <p class="qtext">A runner covers exactly 200 metres in 21 seconds. The calculator shows a speed of 9.52380952 metres per second. The time was measured to 2 significant figures. Which answer is the most sensible?</p>
 <ul class="options"><li data-why="That shows far more accuracy than a time measured to 2 significant figures can support.">9.52380952 metres per second</li><li data-correct>9.5 metres per second</li><li data-why="10 has only 1 significant figure, so it throws away accuracy that the time had.">10 metres per second</li></ul>
 <ol class="ladder"><li>An answer should not claim more accuracy than the numbers it came from.</li><li>How many significant figures does 21 have?</li></ol>
 <div class="solution"><p>The time has 2 significant figures, so give the speed to 2 significant figures: 9.5 metres per second.</p></div>
 </div>
-<div class="q" data-answers="260" data-mode="value">
+<div class="q" data-answers="260" data-mode="value" data-context="food">
 <p class="qtext" data-say="A recipe uses 150 grams of flour for 4 people. For 7 people you need 262.5 grams. The scales measure to the nearest 10 grams. What mass of flour should you weigh, in grams?">A recipe uses 150 grams of flour for 4 people. For 7 people you need 262.5 grams. The scales measure to the nearest 10 grams. What mass of flour should you weigh, in grams?</p>
 <ol class="ladder"><li>Round to the accuracy of the scales.</li><li>Look at the digit in the ones place to decide whether to round up.</li></ol>
 <ul class="wrong"><li data-if="270">The digit in the ones place is 2, which is less than 5, so the tens digit stays the same.</li><li data-if="263">The scales cannot show single grams. They measure to the nearest 10 grams.</li><li data-if="262.5">The scales cannot show that accuracy. They measure to the nearest 10 grams.</li></ul>
@@ -179,7 +179,7 @@
 <p>A rounded number could have been a little more or less. The {term:error-interval|error interval} shows all the possible values.</p>
 <p>Go half a rounding step either side. A mass of 340 g to the nearest 10 g is from 335 g up to, but not including, 345 g. Write x for the mass: {nb:335 &le; x &lt; 345}. The sign &le; means less than or equal to.</p>
 </div>
-<div class="worked"><h3>Worked example</h3><p>A length is 46 cm, to the nearest centimetre. Write the error interval for the length x.</p><ol class="steps"><li>The rounding step is 1 cm, so go half a step, 0.5 cm, either side of 46.</li><li>The lowest value is {nb:46 &minus; 0.5 = 45.5}. It rounds up to 46, so it is included. That uses the sign &le;.</li><li>The highest value is {nb:46 + 0.5 = 46.5}. It would round up to 47, so it is not included. It uses the sign &lt;, because &lt; leaves the end value out.</li><li>The error interval is {nb:45.5 &le; x &lt; 46.5}.</li></ol></div>
+<div class="worked"><h3>Worked example</h3><p>A length is 46 cm, to the nearest centimetre. Write the error interval for the length x.</p><ol class="steps"><li>The rounding step is 1 cm, so go half a step, 0.5 cm, either side of 46.</li><li>The lowest value is {nb:46 &minus; 0.5 = 45.5}. It rounds up to 46, so it is included. That uses the sign &le;.</li><li>The highest value is {nb:46 + 0.5 = 46.5}. It would round up to 47, so it is not included. It uses the sign &lt;, because &lt; leaves the end value out.</li><li>The error interval is {nb:45.5 &le; x &lt; 46.5}.</li></ol><figure class="figure qfig"><svg viewBox="0 0 320 118" role="img" aria-labelledby="y8err-line-t y8err-line-d" class="geo-svg"><title id="y8err-line-t">Error interval for a length of 46 cm on a number line</title><desc id="y8err-line-d">A number line from 45 to 47 with 46 in the middle. The stretch from 45.5 to 46.5 is shaded. A filled circle shows that 45.5 is included. An empty circle shows that 46.5 is not included. Underneath: x is at least 45.5 and less than 46.5.</desc><rect x="95" y="36" width="130" height="28" fill="currentColor" fill-opacity="0.2"/><line x1="16" y1="50" x2="219" y2="50" stroke="currentColor" stroke-width="2"/><line x1="231" y1="50" x2="304" y2="50" stroke="currentColor" stroke-width="2"/><line x1="30" y1="42" x2="30" y2="58" stroke="currentColor" stroke-width="2"/><line x1="160" y1="42" x2="160" y2="58" stroke="currentColor" stroke-width="2"/><line x1="290" y1="42" x2="290" y2="58" stroke="currentColor" stroke-width="2"/><circle cx="95" cy="50" r="6" fill="currentColor" stroke="currentColor" stroke-width="2"/><circle cx="225" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="2"/><text x="30" y="82" text-anchor="middle" font-size="14" fill="currentColor">45</text><text x="95" y="82" text-anchor="middle" font-size="14" fill="currentColor">45.5</text><text x="160" y="82" text-anchor="middle" font-size="14" fill="currentColor">46</text><text x="225" y="82" text-anchor="middle" font-size="14" fill="currentColor">46.5</text><text x="290" y="82" text-anchor="middle" font-size="14" fill="currentColor">47</text><text x="95" y="24" text-anchor="middle" font-size="13" fill="currentColor">included</text><text x="225" y="24" text-anchor="middle" font-size="13" fill="currentColor">not included</text><text x="160" y="110" text-anchor="middle" font-size="15" fill="currentColor">45.5 &le; x &lt; 46.5</text></svg></figure></div>
 <div class="worked faded"><h3>Now you finish it</h3><p>A mass is 230 g, to the nearest 10 g. Write the error interval for the mass x.</p><ol class="steps"><li>The rounding step is 10 g, so go half a step either side.</li><li>The lower limit is included. The upper limit is not.</li><li>Write the interval with &le; and &lt;.</li></ol><details class="check-line"><summary>Check my answer</summary><p>Half a step is 5 g. The lower limit is {nb:230 &minus; 5 = 225} and the upper limit is {nb:230 + 5 = 235}. The interval is {nb:225 &le; x &lt; 235}.</p></details></div>
 </div>
 </section>
@@ -187,7 +187,7 @@
 <section class="ckw">
 <div class="wrap narrow">
 <h2>Check: error intervals</h2>
-<div class="q" data-answers="635&lt;=x&lt;645" data-mode="exact" data-keys="x &lt; &gt; =">
+<div class="q" data-answers="635&lt;=x&lt;645" data-mode="exact" data-keys="x &lt; &gt; =" data-context="travel">
 <p class="qtext" data-say="A journey is 640 kilometres, to the nearest 10 kilometres. Write the error interval for the distance x.">A journey is 640 km, to the nearest 10 km. Write the error interval for the distance x. Type it like 20&lt;=x&lt;30.</p>
 <ol class="ladder"><li>Work out half of the rounding step.</li><li>Take it away from the rounded value for the lower limit, and add it for the upper limit.</li></ol>
 <ul class="wrong"><li data-if="630&lt;=x&lt;650">That goes a whole step either side. It should be half a step.</li><li data-if="635&lt;=x&lt;=645">The upper limit would round up to the next ten, so it must not be included.</li></ul>

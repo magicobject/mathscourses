@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { BEYOND_BOOK_PATH, BEYOND_PAGES, BEYOND_TOPICS, BEYOND_TOPIC_DATA } from './support/beyond-pages';
 import { servedPath } from '../scripts/served-path.mjs';
 
@@ -27,6 +27,7 @@ test.describe('the Beyond A-level book is live and linked', () => {
     }
     const others = ALL_PAGES.map((p) => p.path).filter((path) => path !== '/index.html' && path !== '/courses/');
     for (const path of [...others, '/courses/a-level/', '/courses/further-pure/']) {
+      if (PAGES_FREE_TO_LINK_TO_COURSES.includes(path)) continue;
       await page.goto(path);
       await expect(page.locator(toBook), `${path} links to the Beyond A-level book`).toHaveCount(0);
     }

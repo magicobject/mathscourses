@@ -68,7 +68,7 @@ export const GRAPH_FIGURES = {
 
   exponential: figure('A curve that starts very flat, then climbs steeper and steeper to the right',
     bareAxes(40, 170, 260, 150), curve(smooth((x) => 2 ** x, -1, 4.1, 60, (x) => 80 + 50 * x, (y) => 170 - 9 * y), 's-blue bold'),
-    text(112, 128, 'slow at first', 'sm'), text(190, 70, 'then very steep', 'sm', 'end'), text(236, 196, 'y = 2', 'lg c-blue'), text(256, 186, 'x', 'sup c-blue')),
+    text(112, 128, 'slow at first', 'sm'), text(190, 70, 'then very steep', 'sm', 'end'), text(236, 196, 'y = 2<tspan class="sup" dy="-8">x</tspan>', 'lg c-blue')),
 
   'inverse-proportion': figure('A smooth curve that falls steeply and then flattens out, getting close to both axes without touching them',
     bareAxes(40, 170, 260, 150, 'x', 'y'), curve(smooth((x) => 12 / x, 1, 12, 80, (x) => 40 + 20 * x, (y) => 170 - 11 * y), 's-blue bold'),
@@ -97,7 +97,7 @@ export const GRAPH_FIGURES = {
   'rate-of-change': figure('Two straight lines rising from the corner of two axes, a steep one and a gentle one, each with a step of the same width drawn under it',
     bareAxes(40, 165, 260, 145, 'time', 'amount'), line(40, 165, 190, 35, 's-blue bold'), line(40, 165, 290, 100, 's-plum bold'),
     line(110, 104.3, 150, 104.3, 's-teal bold'), line(150, 104.3, 150, 69.7, 's-hl bold'), line(110, 146.8, 150, 146.8, 's-teal bold'), line(150, 146.8, 150, 136.4, 's-plum bold'),
-    text(160, 96, 'big change', 'sm c-hl', 'start'), text(215, 152, 'small change', 'sm c-plum'), text(136, 124, 'same step', 'sm c-teal'),
+    text(160, 96, 'big change', 'sm c-hl', 'start'), text(244, 138, 'small change', 'sm c-plum'), text(104, 120, 'same step', 'sm c-teal', 'start'),
     text(160, 194, 'change in amount for each step of time', 'sm')),
 
   'piece-wise-graph': figure('A graph made of two straight pieces: a flat piece first, then a rising piece that starts where the flat one ends',

@@ -55,8 +55,10 @@ test.describe('the rigid bodies in equilibrium page marks answers as it promises
 test.describe('the rigid bodies in equilibrium page is well formed', () => {
   test('the figures are drawn', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('svg.graph-svg[data-figure="ladder"]')).toHaveCount(2);
-    await expect(page.locator('svg.graph-svg[data-figure="rod"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="ladder"]')).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="rod"]')).toHaveCount(6);
+    await expect(page.locator('svg.graph-svg[data-figure="plank"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="hingeForce"]')).toHaveCount(1);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

@@ -14,6 +14,7 @@ import { FIGURES, CONKERS_TREE_A, CONKERS_TREE_B } from '../src/book/fstats/figu
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/wilcoxon-rank-sum.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/wilcoxon-rank-sum.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, textDataOf } from '../test/support/fstats-figure-readings.mjs';
 
 const pageFolder = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics');
 const page = readFileSync(join(pageFolder, 'wilcoxon-rank-sum.html'), 'utf8').replace(/\r\n/g, '\n'); // CRLF on a Windows checkout
@@ -399,4 +400,12 @@ test('the figure is drawn from the page\'s data with two marker shapes, and its 
   assert.doesNotMatch(svg, /data-centre=/, 'two samples have no centre line');
   const desc = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1];
   assert.doesNotMatch(desc, /\b(47|21)\b|reject|sum|\bW\b/i);
+});
+
+test('the varnish times carry their ranks, and the dots hold the lowest places and then the highest', () => {
+  const varnish = FIGURES['wilcoxon-rank-sum-varnish']();
+  const times = numberDataOf(varnish, 'x');
+  assert.deepEqual(numberDataOf(varnish, 'rank'), times.map((time) => times.filter((other) => other <= time).length));
+  assert.equal(textDataOf(varnish, 'group').filter((group) => group === 'first').length, 4);
+  assert.deepEqual(numberDataOf(FIGURES['wilcoxon-rank-sum-low-and-high'](), 'rank'), [1, 2, 3, 4, 5, 1, 2, 3, 4, 5]);
 });

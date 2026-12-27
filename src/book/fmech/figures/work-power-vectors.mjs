@@ -3,9 +3,27 @@
 // point with the angle between them marked, from the numbers the page states. That mode's key says "velocity", so the
 // key here is renamed for a force and a displacement. A figure carries only values the page has already given.
 import { momentumTriangle } from '../figure-lib.mjs';
+import { arrowSvg, pointAlong, sketch, squaredPaper, words } from '../figure-parts.mjs';
 
 /** momentumTriangle's key names the two dashed arrows "velocity"; say what they are on this page instead. */
 const withKeyText = (svg, keyText) => svg.replace('data-key="velocity"', `data-key="${keyText}"`).replace('>velocity</text>', `>${keyText}</text>`);
+
+/** Lesson 2's sledge: the two forces (newtons) and the displacement (metres), as [i, j]. */
+export const SLEDGE = Object.freeze({ rope: [10, 4], skater: [-3, 6], displacement: [5, 2] });
+
+/** The skater's force and then the rope's, end to end; their resultant; and the displacement from the same point. */
+function sledgeFigure(meta) {
+  const { rope, skater, displacement } = SLEDGE;
+  const resultant = [rope[0] + skater[0], rope[1] + skater[1]];
+  const { at, drawing } = squaredPaper({ origin: [230, 506], unit: 42, x: [-4, 9], y: [0, 11] });
+  const vector = (from, to, name, kind = 'force') => arrowSvg(...at(from), ...at(to), { kind, data: ` data-vector="${name}" data-from="${from.join()}" data-to="${to.join()}"` });
+  const beside = ([x, y], [dx, dy], text, anchor) => words([at([x, y])[0] + dx, at([x, y])[1] + dy], text, { anchor, small: true });
+  return sketch('sledge', meta, 720, 536, [
+    drawing,
+    vector([0, 0], skater, 'skater'), vector(skater, resultant, 'rope'), vector([0, 0], resultant, 'resultant'), vector([0, 0], displacement, 'displacement', 'velocity'),
+    beside([-1.5, 3], [-16, 8], 'skater', 'end'), beside([1, 7.6], [0, -22], 'rope', 'middle'), beside([4, 5.7], [16, 14], 'resultant', 'start'), beside(displacement, [14, 10], 'displacement', 'start'),
+  ], `data-resultant="${resultant.join()}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: work as a scalar product ----
@@ -43,4 +61,11 @@ export const FIGURES = {
     angleLabel: '90°',
     step: 1,
   }), 'tension and velocity'),
+
+  // ---- lesson 2: the resultant of two forces, and the displacement ----
+  'work-power-vectors-sledge': () => sledgeFigure({
+    id: 'work-power-vectors-sledge',
+    title: 'Two forces on a sledge drawn end to end, their resultant, and the displacement',
+    desc: 'A grid with the i direction to the right and the j direction up. A solid arrow labelled skater goes from the origin to the point (−3, 6). A solid arrow labelled rope goes on from there, 10 to the right and 4 up, to the point (7, 10). A solid arrow labelled resultant goes straight from the origin to (7, 10). A dashed arrow labelled displacement goes from the origin to the point (5, 2).',
+  }),
 };

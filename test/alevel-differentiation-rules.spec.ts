@@ -625,12 +625,18 @@ const cubeInv = (x: number) => { let lo = -4; let hi = 4; for (let i = 0; i < 80
 const FIG: Record<string, Fig> = {
   'differentiation-rules-chain-gradient': { curves: [{ cls: 'curve', fn: (x) => ex(x * x) }], points: [['a', 0, 1], ['b', 1, E]], segs: [[0, 1, 0], [1, E, 2 * E]], desc: ['(0, 1)', '(1, e)', 'gradient 0', 'gradient 2e'] },
   'differentiation-rules-chain-ln': { curves: [{ cls: 'curve', fn: (x) => ln(x * x + 1) }], points: [['a', 1, ln(2)]], segs: [[1, ln(2), 1]], desc: ['(1, ln 2)', 'gradient 1'] },
+  'differentiation-rules-product-area': { curves: [], points: [], segs: [], desc: ['u wide and v tall', 'area uv'] },
+  'differentiation-rules-product-area-grown': { curves: [], points: [], segs: [], desc: ['v Δu', 'u Δv', 'Δu Δv', 'tiny'] },
   'differentiation-rules-product-gradient': { curves: [{ cls: 'curve', fn: (x) => x * ex(x) }], points: [['low', -1, -1 / E]], segs: [[-1, -1 / E, 0]], desc: ['(-1, -1/e)', 'gradient 0'] },
   'differentiation-rules-quotient-gradient': { curves: [{ cls: 'curve', fn: (x) => ln(x) / x, from: 0.05 }], points: [['top', E, 1 / E]], segs: [[E, 1 / E, 0]], desc: ['(e, 1/e)', 'gradient 0', '(1, 0)'] },
   'differentiation-rules-sec-gradient': { curves: [{ cls: 'curve', fn: sec, from: -1.55, to: 1.55 }], points: [['q', PI / 4, Math.SQRT2]], segs: [[PI / 4, Math.SQRT2, Math.SQRT2]], desc: ['(pi/4, root 2)', 'gradient root 2', '-pi/2', 'pi/2'] },
   'differentiation-rules-inverse-reflection': { curves: [{ cls: 'curve', fn: (x) => x ** 3 + x }, { cls: 'curve-b', fn: cubeInv }], points: [['a', 1, 2], ['b', 2, 1]], segs: [[1, 2, 4], [2, 1, 0.25], [0, 0, 1]], desc: ['(1, 2)', '(2, 1)', 'gradient 4', 'gradient 1/4', 'y = x'] },
   'differentiation-rules-rates-area': { curves: [{ cls: 'curve', fn: (r) => PI * r * r, from: 0, to: 5.3 }], points: [['a', 3, 9 * PI]], segs: [[3, 9 * PI, 6 * PI]], desc: ['(3, 9pi)', 'gradient 6pi'] },
   'differentiation-rules-combine-stationary': { curves: [{ cls: 'curve', fn: (x) => x * x * ex(-x), from: -1 }], points: [['o', 0, 0], ['m', 2, 4 / E ** 2]], segs: [[0, 0, 0], [2, 4 / E ** 2, 0]], desc: ['(0, 0)', '(2, 0.54)', 'gradient 0'] },
+  // pictures drawn from shapes: no curve, dot or tangent, only what the text alternative must say
+  'differentiation-rules-chain-links': { curves: [], points: [], segs: [], desc: ['du/dx = 3', 'dy/du = 5u^4', 'u = 3x + 1', 'y = u^5', 'dy/dx'] },
+  'differentiation-rules-ripple-ring': { curves: [], points: [], segs: [], desc: ['radius r', 'area about 2\u03c0r \u0394r', '0.6 cm per second'], notDesc: ['1.2', '9.6', '30.2'] },
+  'differentiation-rules-q-cone': { curves: [], points: [], segs: [], desc: ['point at the bottom', 'labelled h'], notDesc: ['20', '10', '78.5', '0.255'] },
   'differentiation-rules-q-wave': { curves: [{ cls: 'curve', fn: wave, from: 0, to: PI }], points: [], segs: [], desc: ['x = pi'], notDesc: ['2.68', '2.678', '-1/2', 'e^(2x)'] },
   'differentiation-rules-q-fraction': { curves: [{ cls: 'curve', fn: frac2 }], points: [['P', 0, 0.5]], segs: [], desc: ['point P'], notDesc: ['0.732', '1/2', 'x + 1'] },
 };
@@ -731,6 +737,7 @@ test('every figure on the page exists, is used once, and every figure file entry
   // the question figures sit in a question, straight after the question text
   expect(SOURCE).toMatch(/<\/p>\r?\n      <figure class="qfig-lg">\{fig:differentiation-rules-q-wave\}/);
   expect(SOURCE).toMatch(/<\/p>\r?\n      <figure class="qfig-lg">\{fig:differentiation-rules-q-fraction\}/);
+  expect(SOURCE).toMatch(/<\/p>\r?\n      <figure class="qfig-lg">\{fig:differentiation-rules-q-cone\}/);
 });
 
 test('at 320px every figure label is at least 12px tall and nothing leaves its picture', async ({ page }) => {

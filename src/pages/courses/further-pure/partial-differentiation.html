@@ -130,6 +130,7 @@
         <li>{m:f_x=2x sin(xy)+(x^2+1) y cos(xy)}.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:partial-differentiation-surface}<figcaption>The surface {m:z=x^2+2y^2}. The heavy curve is where the plane {m:y=1} cuts it. The heights are drawn smaller than they are, to fit.</figcaption></figure>
     <figure class="figure-lg">{fig:partial-differentiation-slice}<figcaption>The surface {m:z=x^2+2y^2} cut by the plane {m:y=1} is the curve {m:z=x^2+2}. Its tangent at the point {m:(1, 3)} has gradient 2, which is {m:f_x(1, 1)=2x=2}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the meaning, from a slice</h3>
@@ -389,6 +390,8 @@
       <p><b>Key idea:</b> a stationary point of {m:z=f(x, y)} is where {m:f_x=0} and {m:f_y=0}. At such a point, work out {m:D=f_(xx) f_(yy)-f_(xy)^2}, which is the determinant {m:dmat(f_(xx), f_(xy); f_(xy), f_(yy))}. If {m:D>0} and {m:f_(xx)>0}, it is a <b>minimum</b>. If {m:D>0} and {m:f_(xx)<0}, it is a <b>maximum</b>. If {m:D<0}, it is a <b>{term:saddle-point|saddle point}</b>: a minimum in one direction and a maximum in another, like the middle of a pass. If {m:D=0}, the test does not decide, and you look at the surface another way. (The reason for the test is in &ldquo;Why it works&rdquo;, near the end of the page.)</p>
     </div>
     <figure class="figure-lg">{fig:partial-differentiation-contours}<figcaption>{term:contour-line|Contour lines} of {m:z=x^2+2y^2}. Each oval joins the points of one height, written beside it. The heights rise outwards, so the origin is at the lowest point of a bowl: a minimum.</figcaption></figure>
+    <figure class="figure-lg">{fig:partial-differentiation-saddle-contours}<figcaption>Contour lines of {m:z=x^2-2y^2}. The heights rise as you leave the origin along the {m:x}-axis and fall as you leave it along the {m:y}-axis. The two lines of height 0 cross at the origin, which is a saddle point.</figcaption></figure>
+    <figure class="figure-lg">{fig:partial-differentiation-saddle}<figcaption>The same surface, {m:z=x^2-2y^2}. The solid curve through the origin has its lowest point there, and the dotted curve has its highest point there. The heights are drawn smaller than they are, to fit.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a minimum</h3>
       <p>Find and classify the stationary point of {m:f(x, y)=x^2+y^2-4x+6y}.</p>
@@ -533,6 +536,7 @@
     </div>
     <p>Check that this plane does its job. Put {m:x=a} and {m:y=b}: the right-hand side is 0, so {m:z=f(a, b)}, the right height. Now hold {m:y} at {m:b}: what is left is a straight line in {m:x} with gradient {m:f_x(a, b)}. Hold {m:x} at {m:a} instead, and the gradient in {m:y} is {m:f_y(a, b)}. So the height and both slopes match the surface.</p>
     <p>The small-change formula is the same plane. Move from {m:(a, b)} by {m:delta x} and {m:delta y}. Then {m:x-a=delta x} and {m:y-b=delta y}, so the height of the plane changes by {m:f_x delta x+f_y delta y}.</p>
+    <figure class="figure-lg">{fig:partial-differentiation-small-change}<figcaption>The surface {m:z=x^2 y} cut by the plane {m:y=3}, so that only {m:x} changes. The same cut through the tangent plane gives the tangent line. After a step {m:delta x}, the tangent has risen by {m:f_x delta x}, and the error is the gap left up to the curve. The step is drawn much larger than a small change would be.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the equation of a tangent plane</h3>
       <p>Find the tangent plane to {m:z=x^2 y} at {m:(2, 3)}.</p>

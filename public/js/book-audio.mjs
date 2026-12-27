@@ -3,7 +3,7 @@
 // old recording stop matching (the browser voice reads it instead) and the build
 // tooling lists it as needing a new one. Clips are plain files on this site:
 // nothing is fetched from anywhere else.
-import { toSpoken } from './book-speech.mjs';
+import { formulaAsPrinted, toSpoken } from './book-speech.mjs';
 
 export const AUDIO_DIR = '/audio/book/';
 export const AUDIO_TYPES = ['mp3', 'm4a', 'ogg', 'wav'];
@@ -52,6 +52,8 @@ export function unitText(node) {
   if (entry) clone.querySelectorAll('.chip, .g-see, .g-used, .g-fig').forEach((n) => n.remove());
   clone.querySelectorAll('.listen, .qnum, .term-pop').forEach((n) => n.remove());
   if (!entry) dropLeadingLabels(clone);
+  // A drawn formula is read by its spoken version (the alttext the build wrote): its text content would run "2 to the power of 5" together as "25".
+  clone.querySelectorAll('math[alttext]').forEach((m) => m.replaceWith(` ${formulaAsPrinted(m.getAttribute('alttext'))} `));
   if (entry) {
     clone.querySelector('h3')?.append('. ');
     clone.querySelectorAll('p, .g-line, p > b').forEach((n) => n.append(' '));

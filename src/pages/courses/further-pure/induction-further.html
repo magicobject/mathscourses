@@ -78,6 +78,7 @@
   <div class="wrap narrow">
     <h2>1. Inequalities with powers</h2>
     <p>A statement such as {m:2^n>n^2} is an <b>inequality</b>. It is not true for every positive whole number. Try some values: {m:n=1} gives {m:2>1}, which is true, but {m:n=2} gives {m:4>4}, and {m:n=3} gives {m:8>9}, and {m:n=4} gives {m:16>16}. None of these three is true. From {m:n=5} on it is true: {m:32>25}. So the claim is &ldquo;for all whole numbers {m:n} from 5 onwards&rdquo;, and the basis is {m:n=5}.</p>
+    <figure class="figure-lg">{fig:induction-further-start}<figcaption>The two numbers {m:2^n} and {m:n^2} side by side. They are equal at {m:n=2} and {m:n=4}, and {m:n^2} is greater at {m:n=3}. From {m:n=5} on, {m:2^n} stays ahead, so the proof starts there.</figcaption></figure>
     <p>An induction proof for an inequality has the same four parts, with two differences.</p>
     <ol class="steps">
       <li><b>Basis.</b> Check the first value that the claim starts at, not always 1.</li>
@@ -442,6 +443,7 @@
     <h2>4. Inequalities with sums and {m:(1+x)^n}</h2>
     <p>Two more kinds of inequality come up. In the first, a power of a bracket is compared with a straight line, as in {m:(1+x)^n>=1+nx}. In the second, a sum is shown to be never more than a simple expression, as in {m:sum(r=1, n)frac(1, r^2)<=2-frac(1, n)}.</p>
     <p>For the bracket, the step multiplies the assumption by {m:(1+x)}. That is only safe if {m:1+x} is positive, so the condition {m:x>-1} is used there, and nowhere else. For the sum, the step adds the next term to the bound, and then shows that the result is at most the new bound. That means proving a small inequality in {m:k} alone, and the way to do it is to work out the difference between the two sides.</p>
+    <figure class="figure-lg">{fig:induction-further-curve-and-line}<figcaption>The bracket with {m:n=3}. The curve {m:y=(1+x)^3} and the dashed line {m:y=1+3x} touch at {m:(0, 1)}. To the right of {m:x=-1} the curve is on or above the line. Far enough to the left, it goes below.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> multiplying an inequality by a positive bracket keeps the sign, and a bound for a sum is carried on by adding the next term and then proving one small inequality about {m:k}.</p>
     </div>
@@ -1211,7 +1213,7 @@
         <p>So every four derivatives multiply by {m:-4}. After twelve, {m:w=(-4)^3=-64}.</p>
         <p>This is an induction in steps of 4. {m:P(n)}: the derivative of order {m:4n} is {m:(-4)^n y}. The four lines above are the basis, and also the step, because {m:(-4)^k} is a constant and stays in front.</p></div>
     </div>
-    <div class="q" data-answers="18" data-mode="value">
+    <div class="q" data-answers="18" data-mode="value" data-context="money">
       <p class="qtext">A post office sells only 4 p stamps and 7 p stamps, as many as you want of each. Every whole number of pence from {m:N} upwards can be paid exactly, and {m:N} is as small as possible. Find {m:N}. Type only the number.</p>
       <ol class="ladder"><li>Adding one 4 p stamp turns a way to pay {m:k} into a way to pay {m:k+4}. How many amounts in a row does the basis then need?</li><li>List the amounts that can be made, and look for the first run of four in a row.</li></ol>
       <ul class="wrong">

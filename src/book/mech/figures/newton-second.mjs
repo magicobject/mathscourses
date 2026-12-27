@@ -1,11 +1,17 @@
 // Figures for the Newton's second law topic page (src/pages/courses/a-level-mechanics/newton-second.html).
-// Every figure is a force diagram drawn by forceDiagram() in src/book/mech/figure-lib.mjs, from the numbers it shows, so a
+// Every figure is a force diagram drawn by forceDiagram() in src/book/mech/figure-lib.mjs, or bodies in a line drawn by bodyLine()
+// in src/book/mech/body-line.mjs, from the numbers it shows, so a
 // picture cannot disagree with the working on the page. A force is a solid arrow that starts on the body. Velocity is
 // dashed and acceleration dotted, each beside the forces (spreadParallel), so an acceleration is never mistaken for a
 // force and never lies on top of the force that points the same way. A figure on a question carries only the question's
 // given values: an unknown force is drawn at one neutral length with a letter, never a number. Directions are in degrees
 // anticlockwise from the right: 0 right, 90 up, 180 left, 270 down.
 import { forceDiagram } from '../figure-lib.mjs';
+import { bodyLine } from '../body-line.mjs';
+import { DRAWING_HELPERS } from '../figure-lib.mjs';
+import { label } from '../../alevel/figure-lib.mjs';
+
+const { fmt, esc, wrap, arrowSvg, keySvg } = DRAWING_HELPERS;
 
 const RIGHT = 0;
 const UP = 90;
@@ -37,7 +43,56 @@ const inAir = (id, { title, desc, bodyLabel, forces, body = 'block' }) => forceD
   id: `newton-second-${id}`, title, desc, body, bodyLabel, spreadParallel: true, key: forces.some((force) => force.kind), forces,
 });
 
+// A whole arrangement in a line, before its bodies are separated: only the forces along the line are drawn. A length is in
+// drawing units; a longer arrow is a bigger force, and a tension or an unknown driving force is drawn at a neutral length.
+const inLine = (id, options) => bodyLine({ id: `newton-second-${id}`, ...options });
+const towedCar = [{ name: 'trailer', mass: '500 kg' }, { name: 'car', mass: '1000 kg', forces: [{ label: '3000 N', direction: 'right', length: 110 }] }];
+
+// The three trolleys of "An example first", drawn to one scale: forceDiagram's lengths (0.5 to 1.4) cannot show an arrow four
+// times as long as another, and its block has one height. Only the resultant force along the floor and the acceleration are drawn.
+const TROLLEY_UNITS_PER_NEWTON = 20;
+const TROLLEY_UNITS_PER_ACCELERATION = 28;
+
+/** A trolley of mass `mass` kg with a resultant force of `force` N to the right and the acceleration that gives it. */
+const trolley = (id, { title, desc, force, mass }) => {
+  const [left, halfWidth, floorY] = [180, 52, 190];
+  const height = mass === 2 ? 64 : 128;
+  const right = left + 2 * halfWidth;
+  const [forceY, accelerationY] = [floorY - 18, floorY - 54];
+  const acceleration = force / mass;
+  const data = (name, kind) => ` data-force="${esc(name)}" data-angle="0" data-kind="${kind}"`;
+  const words = (x, y, text, cls = '') => `<text class="svg-t${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="start">${label(text)}</text>`;
+  const hatching = Array.from({ length: 22 }, (_, i) => `<line class="ground-hatch" x1="${104 + i * 26}" y1="${floorY + 4}" x2="${90 + i * 26}" y2="${floorY + 20}"/>`).join('');
+  const forceTip = right + force * TROLLEY_UNITS_PER_NEWTON;
+  const accelerationTip = right + acceleration * TROLLEY_UNITS_PER_ACCELERATION;
+  const pieces = [
+    `<g class="surface" data-surface="below"><line class="ground" x1="80" y1="${floorY}" x2="660" y2="${floorY}"/>${hatching}</g>`,
+    `<rect class="body-block" x="${left}" y="${floorY - height}" width="${2 * halfWidth}" height="${height}"/>`,
+    `<text class="svg-t small" x="${left + halfWidth}" y="${floorY - height / 2 + 7}" text-anchor="middle">${mass} kg</text>`,
+    arrowSvg(right, forceY, forceTip, forceY, { data: data(`${force} N`, 'force') }) + words(forceTip + 14, forceY + 8, `${force} N`),
+    arrowSvg(right, accelerationY, accelerationTip, accelerationY, { kind: 'acceleration', data: data(`${acceleration} m s^-2`, 'acceleration') })
+      + words(accelerationTip + 14, accelerationY + 2, `${acceleration} m s^-2`, ' alt'),
+    keySvg(['force', 'acceleration'], 244),
+  ];
+  return wrap('forceDiagram', { id: `newton-second-${id}`, title, desc }, 720, 260, pieces.join(''), ` data-body="block" data-surface="below" data-mass="${mass}"`, '', 40);
+};
+
 export const FIGURES = {
+  'newton-second-trolley-first': () => trolley('trolley-first', {
+    title: 'A 2 kg trolley with a resultant force of 6 N',
+    desc: 'A block labelled 2 kilograms on a smooth level floor. A solid arrow labelled 6 newtons points to the right. A dotted arrow with two heads, the acceleration, points to the right and is labelled 3 metres per second squared. Weight and normal reaction, which cancel, are not drawn.',
+    force: 6, mass: 2,
+  }),
+  'newton-second-trolley-double-force': () => trolley('trolley-double-force', {
+    title: 'The same trolley with twice the force',
+    desc: 'The same block of 2 kilograms. A solid arrow labelled 12 newtons points to the right, twice as long as the 6 newton arrow. The dotted acceleration arrow, labelled 6 metres per second squared, is also twice as long as before. Weight and normal reaction are not drawn.',
+    force: 12, mass: 2,
+  }),
+  'newton-second-trolley-double-mass': () => trolley('trolley-double-mass', {
+    title: 'Twice the mass with a resultant force of 6 N',
+    desc: 'A block twice as tall, labelled 4 kilograms, standing for one trolley on top of another. A solid arrow labelled 6 newtons points to the right, as long as the first one. The dotted acceleration arrow, labelled 1.5 metres per second squared, is half as long as the first. Weight and normal reaction are not drawn.',
+    force: 6, mass: 4,
+  }),
   // ---- lesson 1: force, mass and acceleration ----
   'newton-second-crate-pushed': () => onSurface('crate-pushed', {
     title: 'A crate pushed along a smooth floor',
@@ -49,7 +104,7 @@ export const FIGURES = {
     title: 'A trolley speeding up along a track',
     desc: 'A block labelled 12 kilograms on a level track. An arrow labelled W points down and an arrow labelled R points up. A dotted arrow to the right is labelled with the acceleration, a equals 0.75 metres per second squared. No force along the track is drawn.',
     bodyLabel: '12 kg',
-    forces: [weight, reaction, acceleration('a = 0.75 m s^-2', RIGHT)],
+    forces: [weight, reaction, acceleration('0.75 m s^-2', RIGHT)],
   }),
   // ---- lesson 2: horizontal motion ----
   'newton-second-car-driving': () => onSurface('car-driving', {
@@ -226,6 +281,12 @@ export const FIGURES = {
     bodyLabel: 'train',
     forces: [weight, reaction, unknownForce('P', RIGHT), resistance('4000 N', 0.6), acceleration('a = 0.2 m s^-2', RIGHT)],
   }),
+  'newton-second-coaches': () => onSurface('coaches', {
+    title: 'The two coaches treated as one particle',
+    desc: 'A block labelled coaches, the two coaches together with a mass of 20000 kilograms, on level track. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, the pull of the coupling to the engine, and an arrow labelled 1600 N points to the left. A dotted arrow labelled a shows the acceleration to the right.',
+    bodyLabel: 'coaches',
+    forces: [weight, reaction, unknownForce('T', RIGHT), resistance('1600 N', 0.6), acceleration('a', RIGHT)],
+  }),
   'newton-second-q-caravan': () => onSurface('q-caravan', {
     title: 'A caravan on a tow-bar',
     desc: 'A block labelled caravan, mass 600 kilograms, on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, along the tow-bar, and an arrow labelled 250 N points to the left. A dotted arrow to the right is labelled a equals 0.8 metres per second squared.',
@@ -250,5 +311,84 @@ export const FIGURES = {
     desc: 'A block labelled trailer on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, along the tow-bar, and an arrow labelled D points to the left. A dotted arrow labelled a shows the acceleration to the right.',
     bodyLabel: 'trailer',
     forces: [weight, reaction, unknownForce('T', RIGHT), resistance('D', 0.6), acceleration('a', RIGHT)],
+  }),
+  // ---- lesson 6: the bodies joined, before one is taken alone ----
+  'newton-second-tow-bar': () => inLine('tow-bar', {
+    title: 'A car towing a trailer, with the pull of the tow-bar on each',
+    desc: 'Two blocks on a level road, joined by a tow-bar. The trailer, 500 kilograms, is behind on the left and the car, 1000 kilograms, is in front on the right. An arrow labelled 3000 N starts on the car and points right. The tow-bar pulls each body towards the other: an arrow labelled T starts on the trailer and points right, and an equal arrow labelled T starts on the car and points left. A dotted arrow labelled a points right.',
+    bodies: towedCar, links: [{ gap: 170, tension: 'T' }], acceleration: 'a',
+  }),
+  'newton-second-tow-bar-system': () => inLine('tow-bar-system', {
+    title: 'The car and the trailer taken together as one system',
+    desc: 'The same car and trailer, inside one dashed outline labelled system, 1500 kilograms. The two arrows labelled T are both inside the outline and are joined by a bracket labelled internal. Only the arrow labelled 3000 N crosses the outline. A dotted arrow labelled a points right.',
+    bodies: towedCar, links: [{ gap: 170, tension: 'T', bracket: 'internal' }], acceleration: 'a', system: { from: 0, to: 1, label: 'system, 1500 kg' },
+  }),
+  'newton-second-train-bodies': () => inLine('train-bodies', {
+    title: 'An engine pulling two coaches, with the forces along the track',
+    desc: 'Three blocks joined in a line on a level track: two coaches, each 10000 kilograms, and in front of them on the right an engine, 30000 kilograms. An arrow labelled P starts on the engine and points right. Resistances point left: 2400 N on the engine and 800 N on each coach. At the coupling between the engine and the first coach, an arrow labelled T pulls the coach right and an equal arrow labelled T pulls the engine left. A dotted arrow labelled a points right.',
+    bodies: [
+      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 40 }] },
+      { name: 'coach', mass: '10000 kg', sameNameAllowed: true, forces: [{ label: '800 N', direction: 'left', length: 40 }] },
+      { name: 'engine', mass: '30000 kg', forces: [{ label: '2400 N', direction: 'left', length: 44 }, { label: 'P', direction: 'right', length: 96, unknown: true }] },
+    ],
+    links: [{ gap: 92 }, { gap: 116, tension: 'T', length: 48 }], acceleration: 'a',
+  }),
+  // ---- Low findings: a lift that slows down, the load whose mass is asked, and the "Now you finish it" examples ----
+  'newton-second-lift-slowing': () => inAir('lift-slowing', {
+    title: 'A lift that is moving up and slowing down',
+    desc: 'A block labelled lift. No forces are drawn. A dashed arrow labelled v points up: the lift is moving up. A dotted arrow labelled a points down: the acceleration is the other way, so the lift is slowing down.',
+    bodyLabel: 'lift',
+    forces: [velocity('v', UP), acceleration('a', DOWN)], // the forces are left out: a question later in the lesson asks which of them is larger
+  }),
+  'newton-second-load-mass-unknown': () => inAir('load-mass-unknown', {
+    title: 'A load of unknown mass raised by a cable',
+    desc: 'A block labelled m. An arrow labelled mg points down and a longer arrow labelled 6180 N points up, along the cable. A dotted arrow beside them, labelled a equals 0.5 metres per second squared, shows the acceleration upwards.',
+    bodyLabel: 'm',
+    forces: [{ label: 'mg', angle: DOWN, unknown: true }, { label: '6180 N', angle: UP, length: 1.3 }, acceleration('a = 0.5 m s^-2', UP)],
+  }),
+  'newton-second-faded-cart': () => onSurface('faded-cart', {
+    title: 'A cart with a resultant force along the floor',
+    desc: 'A block labelled cart on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow to the right is labelled 54 N, and a dotted arrow to the right is labelled a equals 0.9 metres per second squared.',
+    bodyLabel: 'cart',
+    forces: [weight, reaction, push('54 N'), acceleration('a = 0.9 m s^-2', RIGHT)],
+  }),
+  'newton-second-faded-particle-left': () => onSurface('faded-particle-left', {
+    title: 'A particle with a resultant force to the left',
+    desc: 'A block labelled 5 kilograms on a level surface. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 15 N points to the left. No acceleration is drawn.',
+    bodyLabel: '5 kg',
+    forces: [weight, reaction, resistance('15 N')],
+  }),
+  'newton-second-faded-sledge': () => onSurface('faded-sledge', {
+    title: 'A sledge pulled along level snow',
+    desc: 'A block labelled 40 kilograms on level snow. An arrow labelled W points down and an arrow labelled R points up. A long arrow labelled 95 N points to the right and a shorter arrow labelled 35 N points to the left. A dotted arrow labelled a points to the right.',
+    bodyLabel: '40 kg',
+    forces: [weight, reaction, push('95 N', 1.4), resistance('35 N', 0.52), acceleration('a', RIGHT)],
+  }),
+  'newton-second-faded-lift-raised': () => inAir('faded-lift-raised', {
+    title: 'A lift raised by a cable, accelerating upwards',
+    desc: 'A block labelled 800 kilograms. An arrow labelled W points down and an arrow labelled T points up, along the cable. A dotted arrow beside them, labelled a equals 0.25 metres per second squared, shows the acceleration upwards.',
+    bodyLabel: '800 kg',
+    forces: [{ ...weight, length: 0.6 }, unknownForce('T', UP), acceleration('a = 0.25 m s^-2', UP)],
+  }),
+  'newton-second-faded-trolley-from-rest': () => onSurface('faded-trolley-from-rest', {
+    title: 'A trolley on a smooth floor, starting from rest',
+    desc: 'A block labelled 90 kilograms on a smooth level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 36 N points to the right.',
+    bodyLabel: '90 kg',
+    forces: [weight, reaction, push('36 N')],
+  }),
+  'newton-second-faded-cyclist-slowing': () => onSurface('faded-cyclist-slowing', {
+    title: 'A cyclist slowing down with no pedalling',
+    desc: 'A block labelled 75 kilograms on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled D, the resistance, points to the left. A dashed arrow to the right is labelled u equals 8 metres per second. No force points to the right.',
+    bodyLabel: '75 kg',
+    forces: [weight, reaction, unknownForce('D', LEFT), velocity('u = 8 m s^-1', RIGHT)],
+  }),
+  'newton-second-faded-lorry-trailer': () => inLine('faded-lorry-trailer', {
+    title: 'A lorry towing a trailer, with the forces along the road',
+    desc: 'Two blocks on a level road, joined by a tow-bar. The trailer, 1000 kilograms, is behind on the left and the lorry, 4000 kilograms, is in front on the right. An arrow labelled 6500 N starts on the lorry and points right. Resistances point left: 300 N on the trailer and D on the lorry. An arrow labelled T starts on the trailer and points right, and an equal arrow labelled T starts on the lorry and points left. A dotted arrow labelled a points right.',
+    bodies: [
+      { name: 'trailer', mass: '1000 kg', forces: [{ label: '300 N', direction: 'left', length: 40 }] },
+      { name: 'lorry', mass: '4000 kg', forces: [{ label: '6500 N', direction: 'right', length: 100 }, { label: 'D', direction: 'left', length: 50, unknown: true }] },
+    ],
+    links: [{ gap: 170, tension: 'T' }], acceleration: 'a',
   }),
 };

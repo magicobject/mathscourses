@@ -11,7 +11,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, CURVES, BOX, sinPolynomial, lnPolynomial, TOO_BIG } from '../src/book/further/figures/maclaurin.mjs';
+import { withoutPushIt }from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'maclaurin.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -669,7 +670,29 @@ test('the page names the boards carefully, the calculator advice and the earlier
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
+  assert.equal(SOURCE.split('{fig:').length, 4, 'three figures');
+});
+
+test('the figure draws sin x and its polynomials of degree 1, 3 and 5, and prints no coefficient', () => {
+  assert.equal(SOURCE.split('{fig:maclaurin-sine}').length, 2, 'the figure is on the page once');
+  const svg = FIGURES['maclaurin-sine']();
+  // the polynomials again, from the page's standard series x - x^3/3! + x^5/5!
+  const series = { 1: (x) => x, 3: (x) => x - x ** 3 / 6, 5: (x) => x - x ** 3 / 6 + x ** 5 / 120 };
+  const expected = [['curve', Math.sin], ['curve-c', series[1]], ['curve-b', series[3]], ['tangent', series[5]]];
+  assert.deepEqual(CURVES.map((curve) => curve.degree), [null, 1, 3, 5]);
+  for (const degree of [1, 3, 5]) for (const x of [-2, -0.3, 0.7, 3]) assert.ok(Math.abs(sinPolynomial(degree)(x) - series[degree](x)) < 1e-12, `degree ${degree} at ${x}`);
+  // the plot is 600 wide with 40 each side, and 420 high from 44 down
+  const toGraph = (px, py) => [BOX.xmin + ((px - 40) / 520) * (BOX.xmax - BOX.xmin), BOX.ymax - ((py - 44) / 420) * (BOX.ymax - BOX.ymin)];
+  for (const [className, curve] of expected) {
+    const found = new RegExp(`<path class="${className}"[^>]* d="([^"]+)"`).exec(svg);
+    assert.ok(found, `${className} is drawn`);
+    const points = [...found[1].matchAll(/([0-9.]+) ([0-9.]+)/g)].map((pair) => toGraph(Number(pair[1]), Number(pair[2])));
+    assert.ok(points.length > 100, `${className}: enough points`);
+    for (const [x, y] of points) assert.ok(Math.abs(curve(x) - y) < 0.01, `${className}: (${x.toFixed(3)}, ${y.toFixed(3)}) is on its curve`);
+  }
+  assert.ok(svg.includes('<path class="tangent" stroke-dasharray='), 'the degree 5 curve is broken into dashes, not told apart by colour alone');
+  const words = svg.replace(/<path[^>]*>/g, '').replace(/<[^>]+>/g, ' ');
+  assert.doesNotMatch(words, /\/\s*[0-9]|[0-9]!|x\^|\b120\b/, 'no coefficient is printed');
 });
 
 test('the first Key box links the topics the page builds on, and each exists', () => {
@@ -686,4 +709,16 @@ test('the page covers the syllabus row (a polynomial built from derivatives, the
   assert.doesNotMatch(words, /l'h.pital|leibniz/i);
   assert.ok((words.match(/Taylor/g) ?? []).length <= 2, 'Taylor series belong to the next topic');
   assert.doesNotMatch(SOURCE, /data-answers="[^"]*[<>]/, 'no inequality is the answer to a question');
+});
+
+test('the pictures of ln(1 + x) use its own series: close inside the range, swinging away at x = 2', () => {
+  assert.ok(Math.abs(lnPolynomial(6)(0.5) - Math.log(1.5)) < 2e-3, 'degree 6 is close at x = 0.5');
+  assert.ok(Math.abs(lnPolynomial(6)(2) - Math.log(3)) > Math.abs(lnPolynomial(2)(2) - Math.log(3)), 'and worse than degree 2 at x = 2');
+  const totals = [2, 0, 8 / 3, -4 / 3, 76 / 15];
+  totals.forEach((total, index) => assert.ok(Math.abs(lnPolynomial(index + 1)(TOO_BIG.x) - total) < 1e-9, `total ${index + 1}`));
+  const dots = [...FIGURES['maclaurin-too-big']().matchAll(/<circle class="pt" cx="[\d.]+" cy="([\d.]+)"/g)].map((found) => Number(found[1]));
+  assert.equal(dots.length, 5);
+  const pixelsPerUnit = (dots[1] - dots[0]) / (totals[0] - totals[1]);
+  dots.forEach((dot, index) => assert.ok(Math.abs(dot - (dots[0] + pixelsPerUnit * (totals[0] - totals[index]))) < 0.05, `dot ${index + 1}`));
+  for (const id of ['maclaurin-log-range', 'maclaurin-too-big']) assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
 });

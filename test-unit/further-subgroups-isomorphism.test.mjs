@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
-import { FIGURES, START, ROWS } from '../src/book/further/figures/subgroups-isomorphism.mjs';
+import { FIGURES, flipLevel, flipUpright, halfTurn, START, ROWS, COSETS, SUBGROUP, MODULUS } from '../src/book/further/figures/subgroups-isomorphism.mjs';
 
 const PAGES = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure');
 const SOURCE = withoutPushIt(readFileSync(join(PAGES, 'subgroups-isomorphism.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -182,7 +182,7 @@ const TYPED = [
   ['has 11 left cosets in a group G. Find the order of G', () => 6 * 11, () => [6 + 11]],
   ['A cyclic group has exactly 5 subgroups', () => range(11, 49).filter((n) => divisorsOf(n).length === 5)[0], () => [5]],
   ['generates a cyclic group of order 40. How many elements of the group have order 8', () => totient(8), () => [1]],
-  ['Find k with 5^k=17', () => powersOf(5, 1, multiplication(23)).indexOf(17) + 1, () => [6]],
+  ['Find k with 5^k==17', () => powersOf(5, 1, multiplication(23)).indexOf(17) + 1, () => [6]],
   ['A group has order 90. A subgroup of it has an order greater than 40 and less than 60', () => divisorsOf(90).filter((d) => d > 40 && d < 60)[0], () => [60]],
   ['f(x)=5x is an isomorphism from the rational numbers under addition to itself', () => '-3/5', () => [-3 * 5]],
   // mixed review
@@ -482,9 +482,12 @@ test('every chain of arithmetic in a worked line or solution is true, or true mo
     for (const found of block.matchAll(/\{m:([^{}]*)\}/g)) {
       const formula = found[1].replace(/~"[^"]*"/g, '');
       if (!formula.includes('=') || /[<>]/.test(formula) || /mat\(|frac\(|[a-zA-Z]/.test(formula.replace(/\bmod\b/g, ''))) continue;
-      const sides = formula.split('=').map((side) => evaluateSegment(side));
+      const sides = formula.split(/==?/).map((side) => evaluateSegment(side));
+      const signs = formula.match(/==?/g);
       if (sides.some((value) => value === null)) continue;
       chains += 1;
+      // "=" joins numbers that are exactly equal, and "==" (the congruence sign) joins different ones
+      signs.forEach((sign, step) => { if (sign !== (sides[step] === sides[step + 1] ? '=' : '==')) failures.push(`{m:${found[1]}}: "${sign}" between ${sides[step]} and ${sides[step + 1]}`); });
       // each "=" is exact, or "is the same as, modulo n" for a modulus the same question names; the last value is the reduced one
       const congruentSteps = [];
       for (let i = 1; i < sides.length; i += 1) if (sides[i] !== sides[i - 1]) congruentSteps.push(i);
@@ -790,4 +793,62 @@ test('the visible text has no doubled word', () => {
   assert.deepEqual(doubled, []);
   const reasons = [...SOURCE.matchAll(/data-(?:why|if)="([^"]*)"/g)].map((found) => found[1]);
   assert.deepEqual(reasons.filter((reason) => /\b([A-Za-z]{2,})\s+\1\b/i.test(reason)), []);
+});
+
+test('the grid of cosets holds each element of addition modulo 24 once, one coset in each row', () => {
+  const [, modulus] = /Start with the subgroup &lbrace;0, 6, 12, 18&rbrace; of addition modulo (\d+)/.exec(SOURCE);
+  assert.equal(MODULUS, Number(modulus));
+  assert.deepEqual([...SUBGROUP], [0, 6, 12, 18]);
+  const svg = FIGURES['subgroups-isomorphism-cosets']();
+  assert.ok(SOURCE.includes('{fig:subgroups-isomorphism-cosets}'));
+  assert.match(svg, /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/);
+  const drawn = [...svg.matchAll(/<g data-row="(\d+)" data-coset="([\d,]+)">([\s\S]*?)<\/g>/g)];
+  assert.equal(drawn.length, MODULUS / SUBGROUP.length);
+  const seen = [];
+  drawn.forEach(([, row, , body], a) => {
+    const words = [...body.matchAll(/<text[^>]*>([^<]+)<\/text>/g)].map((found) => found[1]);
+    assert.equal(Number(row), a);
+    assert.equal(words.pop(), a === 0 ? 'H' : `${a} + H`);
+    const values = words.map(Number);
+    assert.deepEqual(values, SUBGROUP.map((h) => (a + h) % MODULUS));
+    assert.deepEqual([...COSETS[a]], values);
+    assert.equal(body.includes('class="shade"'), a % 2 === 0, 'every other row is tinted');
+    seen.push(...values);
+  });
+  assert.deepEqual(seen.sort((x, y) => x - y), Array.from({ length: MODULUS }, (_, i) => i));
+  assert.ok(svg.includes('>4 in each coset</text>') && svg.includes('>6 \u00d7 4 = 24</text>'));
+});
+
+test('the two small tables have one pattern, and the renaming is an isomorphism', () => {
+  const svg = FIGURES['subgroups-isomorphism-same-pattern']();
+  const cells = (table) => [...svg.matchAll(new RegExp(`data-table="${table}" data-kind="(\\d)" data-value="(\\d)"`, 'g'))].map((found) => ({ kind: Number(found[1]), value: Number(found[2]) }));
+  const [added, multiplied] = [cells('0'), cells('1')];
+  const headings = [1, 2, 4, 3];
+  assert.deepEqual(added.map(({ value }) => value), [0, 1, 2, 3].flatMap((a) => [0, 1, 2, 3].map((b) => (a + b) % 4)));
+  assert.deepEqual(multiplied.map(({ value }) => value), headings.flatMap((a) => headings.map((b) => (a * b) % 5)));
+  assert.deepEqual(added.map(({ kind }) => kind), multiplied.map(({ kind }) => kind), 'cell by cell, the same pattern');
+  added.forEach(({ kind, value }, at) => assert.ok(kind === value && multiplied[at].value === headings[value], 'each cell is renamed'));
+  assert.deepEqual(cells('old-name').map(({ value }) => value), [0, 1, 2, 3]);
+  assert.deepEqual(cells('new-name').map(({ value }) => value), headings);
+  const place = SOURCE.indexOf('{fig:subgroups-isomorphism-same-pattern}');
+  assert.ok(SOURCE.indexOf('Suppose you rename the elements of a Cayley table') < place && place < SOURCE.indexOf('First, a word you need'));
+});
+
+test('the two reflections of a rectangle, one after the other, make the half turn', () => {
+  const svg = FIGURES['subgroups-isomorphism-rectangle-moves']();
+  const cornersOf = (number) => Object.fromEntries([...svg.matchAll(new RegExp(`data-rectangle="${number}" data-place="(\\w+)"[^>]*>(\\d)<`, 'g'))].map((found) => [found[1], Number(found[2])]));
+  // each reflection moves the number at a place to the place across its mirror line
+  const across = { level: { topLeft: 'bottomLeft', bottomLeft: 'topLeft', topRight: 'bottomRight', bottomRight: 'topRight' }, upright: { topLeft: 'topRight', topRight: 'topLeft', bottomLeft: 'bottomRight', bottomRight: 'bottomLeft' } };
+  const moved = (corners, places) => Object.fromEntries(Object.keys(corners).map((place) => [place, corners[places[place]]]));
+  const [start, afterA, afterB] = [1, 2, 3].map(cornersOf);
+  assert.deepEqual(start, { ...START });
+  assert.deepEqual(afterA, moved(start, across.level));
+  assert.deepEqual(afterB, moved(afterA, across.upright));
+  assert.deepEqual(afterB, moved(start, { topLeft: 'bottomRight', bottomRight: 'topLeft', topRight: 'bottomLeft', bottomLeft: 'topRight' }), 'the half turn');
+  assert.deepEqual(flipUpright(flipLevel(START)), halfTurn(START));
+  for (const move of [flipLevel, flipUpright, halfTurn]) assert.deepEqual(move(move(START)), { ...START }, 'each has order 2');
+  assert.match(svg, /data-mirror="a"[\s\S]*data-mirror="b"/);
+  assert.match(svg, /the same as[\s\S]*the half turn c/);
+  const place = SOURCE.indexOf('{fig:subgroups-isomorphism-rectangle-moves}');
+  assert.ok(place > 0 && place < SOURCE.indexOf('Worked example: counting elements of order 2'));
 });

@@ -14,6 +14,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/product-moment-correlati
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/product-moment-correlation.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'product-moment-correlation.html'), 'utf8');
 
@@ -364,4 +365,20 @@ test('no glossary example uses the numbers of a question on the page (a linked t
       assert.ok(shared.length < 3, `${entry.id} shares ${shared.join(', ')} with: ${q.text.slice(0, 60)}`);
     }
   }
+});
+
+test('the two clouds: an oval that rises, and an arch that turns down again', () => {
+  const correlationOf = (svg) => {
+    const [xs, ys] = [numberDataOf(svg, 'x'), numberDataOf(svg, 'y')];
+    const mean = (list) => list.reduce((sum, value) => sum + value, 0) / list.length;
+    const [xMean, yMean] = [mean(xs), mean(ys)];
+    const sumOf = (term) => xs.reduce((sum, x, i) => sum + term(x - xMean, ys[i] - yMean), 0);
+    return sumOf((dx, dy) => dx * dy) / Math.sqrt(sumOf((dx) => dx * dx) * sumOf((dx, dy) => dy * dy));
+  };
+  const [oval, bent] = ['oval', 'bent'].map((name) => FIGURES[`product-moment-correlation-${name}`]());
+  for (const svg of [oval, bent]) assert.equal(numberDataOf(svg, 'x').length, 40);
+  assert.ok(correlationOf(oval) > 0.5 && correlationOf(oval) < 0.9, `${correlationOf(oval)}`);
+  const heights = numberDataOf(bent, 'y');
+  const meanHeight = (from, to) => heights.slice(from, to).reduce((sum, height) => sum + height, 0) / (to - from);
+  assert.ok(meanHeight(16, 24) > meanHeight(0, 8) + 3 && meanHeight(16, 24) > meanHeight(32, 40) + 3, 'highest in the middle');
 });

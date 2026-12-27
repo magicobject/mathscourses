@@ -225,16 +225,16 @@ test('/courses/ks1/stage-preview.html: the part-whole tool moves one across, kee
   const status = tool.getByRole('status');
   const more1 = tool.getByRole('button', { name: 'Move one to part 1', exact: true });
   await more1.click();
-  await expect(status).toHaveText('One goes to part 1. 7 and 3 make 10.');
+  await expect(status).toHaveText('One goes to part 1. 7 add 3 makes 10.');
   await expect(more1).toBeFocused();
   await expect(tool).toHaveAttribute('data-first', '7');
   const more2 = tool.getByRole('button', { name: 'Move one to part 2', exact: true });
   await more2.focus();
   await page.keyboard.press('Enter');
-  await expect(status).toHaveText('One goes to part 2. 6 and 4 make 10.');
+  await expect(status).toHaveText('One goes to part 2. 6 add 4 makes 10.');
   for (let i = 0; i < 7; i += 1) await more2.click();
   await expect(tool).toHaveAttribute('data-first', '0');
-  await expect(status).toHaveText('Part 1 is empty. 0 and 10 make 10.');
+  await expect(status).toHaveText('Part 1 is empty. 0 add 10 makes 10.');
   await expect(tool.locator('.ks1-pw-whole .ks1-pw-number')).toHaveText('10');
   for (const button of await tool.getByRole('button').all()) {
     const box = await button.boundingBox();

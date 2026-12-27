@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, lnCurve, lnDegreeOne, lnDegreeThree } from '../src/book/further/figures/taylor-series-limits.mjs';
+import { FIGURES, lnCurve, lnDegreeOne, lnDegreeThree, exponentialLessOne, sineThree } from '../src/book/further/figures/taylor-series-limits.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -550,10 +550,10 @@ test('the figure shows the true Taylor polynomials of ln x about 1', () => {
   const figure = FIGURES['taylor-series-limits-ln']();
   assert.equal(typeof figure, 'string');
   assert.ok(figure.includes('taylor-series-limits-ln') && figure.includes('<title') && figure.includes('<desc'), 'the figure has an id, a title and a description');
-  assert.deepEqual(Object.keys(FIGURES), ['taylor-series-limits-ln']);
+  assert.deepEqual(Object.keys(FIGURES), ['taylor-series-limits-ln', 'taylor-series-limits-slopes']);
   const description = /<desc[^>]*>([^<]*)<\/desc>/.exec(figure)[1];
   assert.ok(description.includes('lies above') && !/below/.test(description), 'the description says both polynomials lie above the curve, and never below');
-  assert.equal([...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]).join(','), 'taylor-series-limits-ln');
+  assert.equal([...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]).join(','), 'taylor-series-limits-ln,taylor-series-limits-slopes');
 });
 
 test('every show-that and proof statement is true: tested with numbers', () => {
@@ -700,4 +700,13 @@ test('the ranges of validity stated for the estimating series are right, and the
   assert.ok(/as \{m:x\} tends to 0 from above\?/.test(SOURCE), 'the e^x-1-x question says from above');
   assert.ok(!/find that number/.test(SOURCE) && /close to the first omitted term/.test(SOURCE));
   assert.ok(/After \{m:j\} uses/.test(SOURCE) && !/After \{m:r\} uses/.test(SOURCE), 'j counts the uses of the rule');
+});
+
+test('the two curves of the slopes picture are 0 at 0, with the gradients 2 and 3 that the tangents show', () => {
+  for (const [curve, slope] of [[exponentialLessOne, 2], [sineThree, 3]]) {
+    assert.equal(curve(0), 0);
+    assert.ok(Math.abs((curve(1e-6) - curve(-1e-6)) / 2e-6 - slope) < 1e-6);
+  }
+  const svg = FIGURES['taylor-series-limits-slopes']();
+  for (const words of ['y = 2x', 'y = 3x', 'y = sin 3x']) assert.ok(svg.includes(`>${words}</text>`), words);
 });

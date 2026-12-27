@@ -165,6 +165,7 @@ const facts = (lengths = [], angles = [], areas = []) => ({ lengths, angles, are
 // `hidden`: measurements used to draw the triangle but not stated or labelled (the question asks for them).
 const SPECS = {
   'trig-triangles-labels': { given: { a: 8, b: 7, c: 5 }, base: ['B', 'C'], schematic: true, title: 'A triangle with its corners and sides labelled', desc: 'Triangle ABC. The corners are labelled A at the top, B at the bottom left and C at the bottom right. The side opposite corner A is labelled a, the side opposite B is labelled b, and the side opposite C is labelled c. Small arcs mark the three angles.' },
+  'trig-triangles-sine-height': { given: { A: 48, B: 66, c: 9 }, base: ['A', 'B'], schematic: true, angleMarks: ['A', 'B'], height: { from: 'C', onto: ['A', 'B'], label: 'h' }, title: 'The height of a triangle from C to the side c', desc: 'Triangle ABC with the side c, AB, along the bottom. The angles at A and at B are both acute and are marked with small arcs. Side b joins A to C and side a joins B to C. A dashed line labelled h runs from corner C straight down to the side c, at a right angle. It makes two right-angled triangles: one with longest side b on the left, and one with longest side a on the right.' },
   'trig-triangles-sine-side': { given: { A: 40, B: 65, b: 12 }, unknown: 'a', base: ['B', 'C'], title: 'Triangle ABC with two angles and one side', desc: 'Triangle ABC with angle A equal to 40 degrees, angle B equal to 65 degrees and side b equal to 12 centimetres. The side a, opposite A, is the one to find and is labelled a.' },
   'trig-triangles-sine-angle': { given: { a: 12, A: 70, b: 9 }, unknown: 'B', base: ['B', 'C'], title: 'Triangle ABC with two sides and one angle', desc: 'Triangle ABC with side a equal to 12 centimetres, angle A equal to 70 degrees and side b equal to 9 centimetres. The angle at B is the one to find and is marked with a question mark.' },
   'trig-triangles-choose': { given: { A: 38, B: 60, a: 7 }, unknown: 'c', base: ['A', 'B'], title: 'Triangle ABC with two angles and one side', desc: 'Triangle ABC with angle A equal to 38 degrees, angle B equal to 60 degrees and side a equal to 7 centimetres. The side c, opposite C, is the one to find and is labelled c.' },
@@ -210,6 +211,7 @@ function buildSingle(id) {
     const others = ANGLES.filter((o) => o !== K);
     const shown = spec.schematic ? '' : spec.given[K] != null ? `${num(spec.given[K])}${DEG}` : spec.unknown === K ? '?' : null;
     if (shown === null && !spec.schematic) continue;
+    if (spec.angleMarks && !spec.angleMarks.includes(K)) continue;
     markAngle(p, corners[K], corners[others[0]], corners[others[1]], t[K], shown);
     if (spec.given[K] != null && !spec.schematic) angles.push({ at: K, from: others[0], to: others[1], value: spec.given[K] });
   }
@@ -293,6 +295,77 @@ function buildAmbiguous(id) {
     kind: 'shape',
     edges: p.edges,
     sideLabels: p.sideLabels,
+  };
+}
+
+// ---- the other two cases: the side a is too short to reach the line from A, or only touches it ----
+// CASES states what is drawn. `short`: the worked example with no triangle (A = 40, b = 9, a = 5). `touch`: the same A and b,
+// with a exactly the distance from C to the line, so a = b sin(A). Letters only, because a question asks about a case with numbers.
+const CASES = {
+  'trig-triangles-no-triangle': { A: 40, b: 9, a: 5 },
+  'trig-triangles-one-triangle': { A: 40, b: 9, a: 9 * sin(40) },
+};
+
+function buildReach(id) {
+  const { A, b, a } = CASES[id];
+  const short = a < b * sin(A);
+  const unitPx = 41;
+  const at = (x, y) => [70 + unitPx * x, 90 + unitPx * y];
+  const k = { A: at(0, 0), C: at(b * cos(A), b * sin(A)), F: at(b * cos(A), 0) };
+  const end = [600, k.A[1]];
+  const onCircle = (degrees) => [k.C[0] + unitPx * a * sin(degrees), k.C[1] - unitPx * a * cos(degrees)]; // degrees from straight down
+  const p = canvas();
+  p.line(...k.A, ...end, { cls: 'line', clip: false });
+  p.line(...k.A, ...k.C, { cls: 'line', clip: false });
+  drawCircleBetween(p, k.C, onCircle(-50), onCircle(50));
+  drawArc(p, k.A, [1, 0], unit(sub(k.C, k.A)), 40);
+  if (short) p.text(k.A[0] + 88, k.A[1] + 24, `40${DEG}`, { dy: 8 });
+  p.text(k.A[0] - 16, k.A[1] - 6, 'A', { cls: 'alt', anchor: 'end', dy: 8 });
+  p.text(k.C[0], k.C[1] + 30, 'C', { cls: 'alt', dy: 8 });
+  const m = mid(k.A, k.C);
+  p.text(m[0] - 18, m[1] + 24, short ? '9' : 'b', { anchor: 'end', dy: 8 });
+  const reach = short ? onCircle(38) : k.F;
+  if (short) {
+    p.line(...k.C, ...k.F, { cls: 'curve-b', clip: false });
+    drawRightAngle(p, k.F, [-1, 0], [0, 1]);
+    p.text(k.F[0] - 14, k.F[1] + 92, '5.79', { anchor: 'end', dy: 8 });
+    p.line(...k.C, ...reach, { cls: 'curve', clip: false });
+    p.text(mid(k.C, reach)[0] + 18, mid(k.C, reach)[1] + 14, 'a = 5', { anchor: 'start', dy: 8 });
+  } else {
+    p.line(...k.C, ...k.F, { cls: 'curve', clip: false });
+    drawRightAngle(p, k.F, [-1, 0], [0, 1]);
+    p.text(k.F[0], k.F[1] - 30, 'B', { cls: 'alt', dy: 8 });
+    p.text(k.F[0] + 18, mid(k.C, k.F)[1] + 10, 'a = b sin(A)', { anchor: 'start', dy: 8 });
+  }
+  const meta = short
+    ? { title: 'Side a is too short, so there is no triangle', desc: 'Corner A at the left and corner C above and to the right of it. The side AC is 9 and the angle at A, between AC and the bottom line, is 40 degrees. A dashed line from C meets the bottom line at a right angle: it is the shortest distance from C to the line, 5.79. A solid line of length 5 runs from C and stops above the bottom line. A dotted curve, part of the circle of radius 5 round C, passes above the bottom line and never meets it.' }
+    : { title: 'Side a just reaches the line, so there is one right-angled triangle', desc: 'Corner A at the left and corner C above and to the right of it. The side AC is labelled b. The side from C, labelled a = b sin(A), meets the bottom line at the corner B at a right angle. A dotted curve, part of the circle of radius a round C, touches the bottom line at B and nowhere else.' };
+  return { svg: finish(p, { id, ...meta }), corners: { ...k, reach }, ...facts(), unknown: null, kind: 'reach', states: { A, b, a, unitPx } };
+}
+
+// ---- the sine graph from 0 to 180 degrees: two angles with the same sine ----
+const SINE_PAIR = 44.8; // the principal value in the worked example beside it
+
+function buildSinePair(id) {
+  const p = plane({ xmin: 0, xmax: 180, ymin: 0, ymax: 1.2, xstep: 90, ystep: 1, width: 520, height: 360, left: 56, right: 56, top: 52, bottom: 60, xtickFormat: () => '' });
+  const h = sin(SINE_PAIR);
+  p.line(90, 0, 90, 1.2, { cls: 'guide-dot', clip: false });
+  p.line(0, h, 180, h, { cls: 'guide', clip: false });
+  for (const x of [SINE_PAIR, 180 - SINE_PAIR]) p.line(x, 0, x, h, { cls: 'guide', clip: false });
+  p.curve((x) => sin(x));
+  p.point(SINE_PAIR, h);
+  p.point(180 - SINE_PAIR, h);
+  const foot = p.Y(0) + 34;
+  p.note(p.X(SINE_PAIR), foot, 'α', { anchor: 'middle' });
+  p.note(p.X(90), foot, `90${DEG}`, { cls: 'small', anchor: 'middle' });
+  p.note(p.X(180 - SINE_PAIR), foot, `180${DEG} - α`, { anchor: 'middle' });
+  p.note(p.X(90) + 12, p.Y(1.1), 'mirror line', { cls: 'alt' });
+  return {
+    svg: finish(p, { id, title: 'Two angles with the same sine', desc: 'The graph of y = sin(x) from 0 to 180 degrees, a single arch with its highest point at 90 degrees. A dotted vertical mirror line is drawn at 90 degrees. A dashed horizontal line meets the curve at two marked points at the same height. Dashed lines drop from them to the x-axis, where the angles are labelled alpha and 180 degrees minus alpha. The two points are the same distance from the mirror line.' }),
+    corners: { left: [p.X(SINE_PAIR), p.Y(h)], right: [p.X(180 - SINE_PAIR), p.Y(h)], O: [p.X(0), p.Y(0)], top: [p.X(90), p.Y(1)] },
+    ...facts(),
+    unknown: null,
+    kind: 'graph',
   };
 }
 
@@ -502,12 +575,57 @@ function buildBearing(id) {
   return { svg: finish(p, { id, title: spec.title, desc: spec.desc }), corners: pos, bearings, kind: 'bearing' };
 }
 
+// The ship's journey again, seen from P: the two angles that add up to the bearing of R from P. No computed value is drawn.
+function buildBearingAtP(id) {
+  const [PQ, QR] = BEARINGS['trig-triangles-bearing-legs'].legs;
+  const step = (leg) => [leg.km * sin(leg.bearing), leg.km * cos(leg.bearing)];
+  const scale = 27;
+  const P = [70, 60];
+  const Q = [P[0] + scale * step(PQ)[0], P[1] + scale * step(PQ)[1]];
+  const R = [Q[0] + scale * step(QR)[0], Q[1] + scale * step(QR)[1]];
+  const toR = (Math.atan2(R[0] - P[0], R[1] - P[1]) / RAD + 360) % 360; // the bearing of R from P: drawn, never written
+  // narrower than the other canvases, so the labels stay large on a phone
+  const p = plane({ width: 600, height: H, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: 600, ymin: 0, ymax: H, grid: false, axes: false, ticks: false });
+  p.line(...P, ...Q, { cls: 'line', clip: false });
+  p.line(...Q, ...R, { cls: 'line', clip: false });
+  p.line(...R, ...P, { cls: 'curve-b', clip: false });
+  const arrow = 308;
+  p.line(P[0], P[1], P[0], P[1] + arrow, { cls: 'guide', clip: false });
+  p.raw(`<polygon class="arrowhead" points="${P[0]},${H - P[1] - arrow - 8} ${P[0] - 7},${H - P[1] - arrow + 8} ${P[0] + 7},${H - P[1] - arrow + 8}"/>`);
+  p.text(P[0] - 16, P[1] + arrow + 4, 'N', { anchor: 'end', dy: 8 });
+  const along = (r, b) => [P[0] + r * sin(b), P[1] + r * cos(b)];
+  const bearingArc = (r, from, to, cls, name) => {
+    const pts = [];
+    for (let i = 0; i <= 36; i += 1) { const [x, y] = along(r, from + ((to - from) * i) / 36); pts.push(`${x.toFixed(1)} ${(H - y).toFixed(1)}`); }
+    p.raw(`<path class="${cls}" data-arc="${name}" style="stroke-width:3.5;fill:none" d="M${pts.join(' L')}"/>`);
+  };
+  bearingArc(62, 0, PQ.bearing, 'curve', 'bearing-q');
+  bearingArc(130, PQ.bearing, toR, 'curve', 'angle-qpr');
+  bearingArc(300, 0, toR, 'curve-b', 'bearing-r');
+  p.text(...along(100, 30), `0${PQ.bearing}${DEG}`, { dy: 8 });
+  p.text(P[0] + 144, P[1] + 40, 'angle QPR', { anchor: 'start' });
+  p.text(P[0] + 130, P[1] + 300, 'bearing of R from P = ?', { anchor: 'start' });
+  for (const [v, name, dx, dy] of [[P, 'P', -22, -18], [Q, 'Q', 0, 28], [R, 'R', 26, -8]]) {
+    p.raw(`<circle class="pt" cx="${v[0].toFixed(1)}" cy="${(H - v[1]).toFixed(1)}" r="7"/>`);
+    p.text(v[0] + dx, v[1] + dy, name, { cls: 'alt', dy: 8 });
+  }
+  const meta = {
+    id,
+    title: 'The bearing of R from P, made from two angles at P',
+    desc: 'The same journey from P to Q and then to R, with a north arrow at P only. A small arc from north to the line PQ is marked 060 degrees. A second arc from the line PQ to the dashed line PR is marked angle QPR. A large dashed arc from north all the way to PR is marked bearing of R from P, with a question mark.',
+  };
+  return { svg: finish(p, meta), corners: { P, Q, R }, bearings: [], kind: 'bearing-at-p' };
+}
+
 const BUILDERS = {};
 for (const id of Object.keys(SPECS)) BUILDERS[id] = () => buildSingle(id);
 BUILDERS['trig-triangles-ambiguous'] = () => buildAmbiguous('trig-triangles-ambiguous');
+for (const id of Object.keys(CASES)) BUILDERS[id] = () => buildReach(id);
+BUILDERS['trig-triangles-sine-pair'] = () => buildSinePair('trig-triangles-sine-pair');
 BUILDERS['trig-triangles-flip-area'] = () => buildFlipArea('trig-triangles-flip-area');
 BUILDERS['trig-triangles-field'] = () => buildField('trig-triangles-field');
 for (const id of Object.keys(BEARINGS)) BUILDERS[id] = () => buildBearing(id);
+BUILDERS['trig-triangles-bearing-at-p'] = () => buildBearingAtP('trig-triangles-bearing-at-p');
 
 export const FIGURES = Object.fromEntries(Object.keys(BUILDERS).map((id) => [id, () => BUILDERS[id]().svg]));
 

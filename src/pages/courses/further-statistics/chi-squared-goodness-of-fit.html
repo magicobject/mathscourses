@@ -163,6 +163,7 @@
       </tbody>
     </table>
     </div>
+    <figure class="figure-lg">{fig:chi-squared-goodness-of-fit-die}<figcaption>The model is flat: every hatched bar is 20. The observed bars are not. The test asks whether gaps as big as these are likely by chance, if the die is fair.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a model given in full.</p>
       <ul class="tick">
@@ -198,7 +199,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: uniform and given ratios</h2>
-    <div class="q" data-answers="3" data-mode="value">
+    <div class="q" data-answers="3" data-mode="value" data-context="business">
       <p class="qtext">A call centre takes 150 calls in a week, on 5 weekdays: 36, 24, 27, 33 and 30. Find the chi-squared statistic for a test of whether calls are spread evenly over the days, exactly. Type the number only.</p>
       <ol class="ladder"><li>Each expected frequency is 150 shared equally between the days.</li><li>Add the five contributions.</li></ol>
       <ul class="wrong">
@@ -559,6 +560,8 @@
       <h3>Worked example: combining the tail</h3>
       <p>Test, at the 5% level, whether a Poisson model fits the errors.</p>
       <ol class="steps"><li>{m:E=100P(R=r)}, where {m:R} is the number of errors on a page: 40.66, 36.59, 16.47, 4.94, 1.11 and 0.23 for 5 or more. The last three are below 5.</li><li>Combine 3, 4 and 5 or more into &ldquo;3 or more&rdquo;: observed 8, expected 6.29. Every expected frequency is now at least 5.</li><li>{m:H_0}: the errors have a Poisson distribution. {m:H_1}: they do not.</li><li>The contributions are 0.464, 0.854, 0.013 and 0.468, so {m:X^2=1.7990}, which is 1.80.</li><li>4 classes, {m:lambda} estimated: {m:nu=4-1-1=2}, and the 5% critical value is 5.991. 1.80 is less, so do not reject {m:H_0}.</li></ol>
+      <figure class="figure-lg">{fig:chi-squared-goodness-of-fit-before}<figcaption>Before: three classes, hatched, have an expected frequency below the dashed line at 5.</figcaption></figure>
+      <figure class="figure-lg">{fig:chi-squared-goodness-of-fit-after}<figcaption>After: the last three classes are joined, and the new class reaches above the line.</figcaption></figure>
       <p>There is not enough evidence at the 5% level to suggest that a Poisson model does not fit the number of errors on a page.</p>
     </div>
     <div class="worked faded">
@@ -783,7 +786,7 @@
         <ul class="markscheme"><li><b>M1</b> for the expected frequencies 50</li><li><b>M1</b> for adding {m:frac((O-E)^2, E)}</li><li><b>A1</b> for 5.71</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="3">
+    <div class="q" data-type="show" data-marks="3" data-context="food">
       <p class="qtext"><b>(c)</b> [3 marks] Test, at the 5% level, whether the meals are chosen in the ratio 2 : 1 : 1 : 1. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>State the hypotheses about the ratio.</li><li>Find {m:nu} and the critical value, then compare.</li></ol>
       <div class="solution">
@@ -860,7 +863,7 @@
         <ul class="markscheme"><li><b>B1</b> for 0.2</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="food">
       <p class="qtext"><b>(b)</b> [2 marks] The expected frequencies for 3, 4 and 5 cracked eggs are 5.12, 0.64 and 0.032. Explain why classes must be combined, and say which. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Which expected frequencies are below 5?</li><li>Combine them with a neighbour until the class is at least 5.</li></ol>
       <div class="solution">
@@ -941,6 +944,28 @@
         <p>55% is {m:frac(11, 20)}, so {m:N} must be a multiple of 20. The first multiple of 20 from 385 up is 400.</p>
         <p>A normal test of the same coin has {m:z=frac(0.05N, sqrt(0.25N))}, and {m:z^2=0.01N} again. The critical values match too: {m:1.96^2=3.84}. With two classes, the chi-squared test and the two-tailed normal test are the same test.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="chi-squared-goodness-of-fit">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain how a goodness of fit test judges a model, and why estimating a parameter from the data costs a degree of freedom. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>In 2800 homes with 2 smoke alarms each, 84 have no working alarm, 672 have 1 and 2044 have 2. So 4760 of the 5600 alarms work: estimate {m:p=0.85}. The model {m:B(2, 0.85)} expects 63, 714 and 2023 homes, and the gaps give {m:X^2=9.69}.</p>
+      <p>The model now agrees with the data on two totals: homes, and working alarms. Each is a {term:constraint|constraint}: once you know one gap, they fix the others, so {m:nu=3-1-1=1}. 9.69 is more than the 5% critical value, 3.841, so there is evidence at the 5% level to suggest that the model does not fit. Alarms in one home may not be independent.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says each expected frequency is the model&rsquo;s probability for that class times the total <a class="explain-back" href="#s-1-does-a-model-fit-expected-frequencies-">Look again: Does a model fit? Expected frequencies from probabilities</a></li>
+        <li>says that a big {m:X^2} means the data are far from what the model predicts <a class="explain-back" href="#s-1-does-a-model-fit-expected-frequencies-">Look again: Does a model fit? Expected frequencies from probabilities</a></li>
+        <li>says that an {term:estimated-parameter|estimated parameter} makes the model agree with the data on one more thing, so one more degree of freedom goes <a class="explain-back" href="#s-3-estimating-a-parameter-costs-a-degree-">Look again: Estimating a parameter costs a degree of freedom</a></li>
+        <li>says what the result means for the model in context, such as which condition may fail <a class="explain-back" href="#s-4-fitting-a-binomial-distribution">Look again: Fitting a binomial distribution</a></li>
+      </ul>
     </div>
   </div>
 </section>

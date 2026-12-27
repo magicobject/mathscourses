@@ -11,6 +11,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, STRIP, MEETING_XS, upperCurve, lowerCurve, ROOT_SOLID, BOWL, CONE, SPHERE, coneLine, halfCircle } from '../src/book/further/figures/volumes-of-revolution.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'volumes-of-revolution.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -495,7 +496,6 @@ test('the page names the boards carefully, the calculator advice and how to type
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
   assert.doesNotMatch(SOURCE, /data-answers="[^"]*[<>]/, 'no inequality is the answer to a question');
 });
 
@@ -515,4 +515,70 @@ test('the page covers the syllabus row: spinning an area into a solid and adding
   // the topic row in the graph: the page needs exactly the three A-level topics it links
   const row = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics.mjs'), 'utf8').split('\n').find((line) => line.includes("t('volumes-of-revolution'"));
   assert.ok(row.includes("['al:definite-integrals', 'al:integration-substitution', 'al:parametric']"));
+});
+
+test('the region and the washer are drawn from y = x and y = x^2, the two heights of one strip', () => {
+  for (const id of ['volumes-of-revolution-between-curves', 'volumes-of-revolution-washer']) {
+    assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, id);
+    assert.match(FIGURES[id](), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/);
+  }
+  // the curves meet where the figure says they do
+  for (const x of MEETING_XS) assert.equal(upperCurve(x), lowerCurve(x));
+  const region = FIGURES['volumes-of-revolution-between-curves']();
+  const height = (name) => Number(new RegExp(`data-measure="${name}" data-from="[^"]*" data-to="[^",]*,([^"]*)"`).exec(region)[1]);
+  assert.ok(Math.abs(height('y1') - upperCurve(STRIP.x)) < 1e-6 && Math.abs(height('y2') - lowerCurve(STRIP.x)) < 1e-6);
+  assert.ok(height('y1') > height('y2'), 'the upper curve is the outer radius');
+  // the washer's two circles are in the ratio of the two heights
+  const [outer, inner] = [...FIGURES['volumes-of-revolution-washer']().matchAll(/data-radius="([^"]*)"/g)].map((found) => Number(found[1]));
+  assert.ok(Math.abs(inner / outer - height('y2') / height('y1')) < 1e-5);
+});
+
+test('the cone and the sphere are drawn from the line and the half-circle of their worked examples, with letters only', () => {
+  const { r, h } = CONE;
+  assert.ok(near(coneLine(0), 0) && near(coneLine(h), r), 'the line runs from the origin to (h, r)');
+  assert.ok(near(halfCircle(0), SPHERE.r) && near(halfCircle(SPHERE.r), 0) && near(halfCircle(-SPHERE.r), 0));
+  /** The drawn curve (class "curve") and its mirror image, as fractions of the picture's own unit, measured from the two axes. */
+  const drawn = (id) => {
+    const svg = FIGURES[id]();
+    const [[, axisY], [axisX]] = [...svg.matchAll(/<line class="axis" x1="([^"]*)" y1="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+    const path = (cls) => new RegExp(`<path class="${cls}" d="M([^"]*)"`).exec(svg)[1].split(' L').map((pair) => pair.split(' ').map(Number)).map(([px, py]) => [px - axisX, axisY - py]);
+    return { svg, curve: path('curve'), mirror: path('curve-b') };
+  };
+  const cone = drawn('volumes-of-revolution-cone');
+  const unit = cone.curve.at(-1)[0] / h;
+  for (const [x, y] of cone.curve) assert.ok(Math.abs(y / unit - coneLine(x / unit)) < 1e-3);
+  cone.curve.forEach(([x, y], index) => assert.ok(Math.abs(cone.mirror[index][0] - x) < 0.02 && Math.abs(cone.mirror[index][1] + y) < 0.02, 'the mirror image'));
+  assert.match(cone.svg, new RegExp(`class="solid-section" data-at="${h}" data-radius="${r}"`), 'the base has radius r');
+  assert.match(cone.svg, new RegExp(`data-region="0,${h}"`));
+  assert.match(cone.svg, new RegExp(`data-measure="h" data-from="0,[^"]*" data-to="${h},`));
+  const ball = drawn('volumes-of-revolution-sphere');
+  const ballUnit = ball.curve.at(-1)[0] / SPHERE.r;
+  // the picture's height is a whole number of units, so its two scales differ by a hair: 0.2 of a unit in a radius of about 164
+  for (const [x, y] of ball.curve) assert.ok(Math.abs(Math.hypot(x, y) - SPHERE.r * ballUnit) < 0.2, 'every point is r from the centre');
+  for (const { svg } of [cone, ball]) {
+    assert.match(svg, />r</);
+    const words = [...svg.matchAll(/<(text|title|desc)[^>]*>([\s\S]*?)<\/\1>/g)].map((found) => found[2]).join(' ');
+    assert.doesNotMatch(words, /third|1\/3|4\/3|volume|\u03c0|pi\b/i, 'the result to be shown is not on the picture');
+  }
+});
+
+test('the pictures of the solid and the bowl are drawn from the functions and the limits of their worked examples', () => {
+  assert.ok(SOURCE.includes('The region under {m:y=sqrt(x)} between {m:x=0} and {m:x=4} is spun about the x-axis'));
+  assert.deepEqual([ROOT_SOLID.from, ROOT_SOLID.to, ROOT_SOLID.radius(4)], [0, 4, 2]);
+  assert.ok(SOURCE.includes('The region between {m:y=x^2} (with {m:x>=0}), the y-axis and the lines {m:y=1} and {m:y=9} is spun about the y-axis'));
+  assert.deepEqual([BOWL.from, BOWL.to, BOWL.radius(1), BOWL.radius(9)], [1, 9, 1, 3]);
+  // the volumes the page gives, from many thin discs of the radius drawn
+  const stacked = ({ radius, from, to }) => { const count = 4000; const step = (to - from) / count; let sum = 0; for (let index = 0; index < count; index += 1) sum += radius(from + (index + 0.5) * step) ** 2 * step; return sum; };
+  assert.ok(Math.abs(stacked(ROOT_SOLID) - 8) < 1e-6, '8 pi');
+  assert.ok(Math.abs(stacked(BOWL) - 40) < 1e-6, '40 pi');
+  const solid = FIGURES['volumes-of-revolution-solid']();
+  assert.match(solid, /class="solid-of-revolution" data-axis="x" data-from="0" data-to="4"/);
+  assert.match(solid, /class="disc-slice" data-axis="x" data-from="2.1" data-to="2.3"/);
+  assert.match(FIGURES['volumes-of-revolution-region'](), /data-strip="2.2"/, 'the disc is where the strip was');
+  const bowl = FIGURES['volumes-of-revolution-bowl']();
+  assert.match(bowl, /class="solid-of-revolution" data-axis="y" data-from="1" data-to="9"/);
+  assert.match(bowl, /class="disc-slice" data-axis="y"/);
+  assert.match(bowl, /data-length="x"/);
+  assert.match(FIGURES['volumes-of-revolution-disc'](), /data-length="delta-x"/);
+  for (const id of Object.keys(FIGURES)) assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `${id} is on the page once`);
 });

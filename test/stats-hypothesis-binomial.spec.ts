@@ -110,6 +110,13 @@ test.describe('the figures and the notation are drawn', () => {
     await expect(q.locator('.qtext + figure.qfig-lg svg')).toHaveCount(1);
   });
 
+  test('the p-value charts hatch 15 alone, then 15 to 20', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    for (const [id, hatched] of [['one-bar', 1], ['p-value', 6]] as const) {
+      await expect(page.locator(`svg[aria-labelledby^="hypothesis-binomial-${id}-t"] rect.bar-hatch[data-highlight="true"]`), id).toHaveCount(hatched);
+    }
+  });
+
   test('H0 and X sim B(n, p) are drawn as maths and read out', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const alternatives = await page.locator(`${P_VALUE} .qtext math`).evaluateAll((nodes) => nodes.map((node) => node.getAttribute('alttext') ?? ''));

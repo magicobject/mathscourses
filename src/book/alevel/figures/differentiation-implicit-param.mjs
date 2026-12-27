@@ -145,6 +145,25 @@ export const FIGURES = {
     });
   },
 
+  // ---- 4b. the upright tangents of the same oval: the denominator of dy/dx, 2y - x, is 0 ----
+  [`${P}vertical`]: () => {
+    const id = `${P}vertical`;
+    const p = sketch(id, { xmin: -4.8, xmax: 5.4, ymin: -3.2, ymax: 4.2, equal: true });
+    drawParametric(p, id, 'oval', (t) => ovalTwo(t)[0], (t) => ovalTwo(t)[1], 0, TWO_PI);
+    const [x, y] = [2 * Math.SQRT2, Math.SQRT2]; // where 2y - x = 0 meets the oval
+    piece(p, id, 'upright right', x, y - 1.5, x, y + 1.5);
+    piece(p, id, 'upright left', -x, -y - 1.5, -x, -y + 1.5);
+    mark(p, id, x, y, '');
+    mark(p, id, -x, -y, '');
+    words(p, -4.7, 3.75, 'tangent vertical:');
+    words(p, -4.7, 2.75, 'denominator 0');
+    return p.svg({
+      id,
+      title: 'The curve x squared minus 2 x y plus 2 y squared equals 4, with a vertical tangent at each of two marked points',
+      desc: 'The same tilted oval as the picture of its flat tangents. At the point furthest to the right, and at the point furthest to the left, the tangent is a vertical line. A note says: tangent vertical, denominator 0.',
+    });
+  },
+
   // ---- 5. x = t^2, y = 2t with its tangent at t = 2 ----
   [`${P}parabola`]: () => {
     const id = `${P}parabola`;
@@ -158,6 +177,61 @@ export const FIGURES = {
       id,
       title: 'The curve x equals t squared, y equals 2 t, with its tangent at the point where t is 2',
       desc: 'A parabola lying on its side, opening to the right, with its lowest point at the left on the x-axis. A straight tangent touches it at the point (4, 4) in the upper half. The tangent slopes gently upwards to the right and is labelled with the gradient 1/2.',
+    });
+  },
+
+  // ---- 5b. a small step in t moves the point along x = t^2, y = 2t: a run and a rise (here from t = 2 to t = 2.5) ----
+  [`${P}step`]: () => {
+    const id = `${P}step`;
+    const [xmin, xmax, ymin, ymax] = [2.2, 9, 3, 5.8];
+    const height = Math.round(TOP + BOTTOM + (plotW * (ymax - ymin)) / (xmax - xmin));
+    GEOM[id] = { width: W, height, left: LEFT, right: RIGHT, top: TOP, bottom: BOTTOM, xmin, xmax, ymin, ymax };
+    CURVES[id] = [];
+    ITEMS[id] = [];
+    const p = plane({ grid: false, ticks: false, tickLabels: false, axes: false, width: W, height, top: TOP, left: LEFT, right: RIGHT, bottom: BOTTOM, xmin, xmax, ymin, ymax });
+    const [fx, fy] = [(t) => t * t, (t) => 2 * t];
+    const [t, step] = [2, 0.5];
+    const [x1, y1, x2, y2] = [fx(t), fy(t), fx(t + step), fy(t + step)];
+    p.raw(`<polygon class="shade" points="${[[x1, y1], [x2, y1], [x2, y2]].map(([x, y]) => `${p.X(x)},${p.Y(y)}`).join(' ')}"/>`);
+    drawParametric(p, id, 'parabola', fx, fy, 1.6, 2.85);
+    for (const [name, ax, ay, bx, by] of [['run', x1, y1, x2, y1], ['rise', x2, y1, x2, y2]]) {
+      ITEMS[id].push({ name, kind: 'line', x1: ax, y1: ay, x2: bx, y2: by });
+      p.line(ax, ay, bx, by, { cls: 'line' });
+    }
+    for (const [name, x, y] of [['t', x1, y1], ['t + step', x2, y2]]) {
+      ITEMS[id].push({ name, kind: 'point', x, y, text: '' });
+      p.point(x, y, { label: '' });
+    }
+    words(p, x1, y1, 't', { anchor: 'end', dx: -12, dy: -12 });
+    words(p, x2, y2, 't + \u03b4t', { anchor: 'end', dx: -10, dy: -16 });
+    words(p, (x1 + x2) / 2, y1, '(dx/dt) \u03b4t', { anchor: 'middle', dy: 32 });
+    words(p, x2, (y1 + y2) / 2, '(dy/dt) \u03b4t', { dx: 12, dy: 8 });
+    return p.svg({
+      id,
+      title: 'A small step in t moves a point a little way along a curve, making a small run across and a small rise up',
+      desc: 'Part of the curve x = t^2, y = 2t, rising to the right. Two points close together on it are marked t and t + \u03b4t, where \u03b4t is a small step in t. A small shaded right-angled triangle joins them. Its horizontal side, the run, is labelled (dx/dt) \u03b4t. Its vertical side, the rise, is labelled (dy/dt) \u03b4t.',
+    });
+  },
+
+  // ---- 5c. x = 3 cos(t), y = 2 sin(t) with its tangent at t = pi/4 ----
+  [`${P}sine-cosine`]: () => {
+    const id = `${P}sine-cosine`;
+    const p = sketch(id, { xmin: -3.8, xmax: 6.2, ymin: -2.8, ymax: 3.8, equal: true });
+    const [fx, fy] = [(t) => 3 * Math.cos(t), (t) => 2 * Math.sin(t)];
+    drawParametric(p, id, 'oval', fx, fy, 0, TWO_PI);
+    const t = Math.PI / 4;
+    const slope = (2 * Math.cos(t)) / (-3 * Math.sin(t)); // (dy/dt) / (dx/dt)
+    const [x, y] = [fx(t), fy(t)];
+    piece(p, id, 'tangent', x - 2, y - 2 * slope, x + 2.8, y + 2.8 * slope);
+    mark(p, id, x, y, '');
+    words(p, x, y, 't = \u03c0/4', { anchor: 'end', dx: 2, dy: 44 });
+    words(p, 2.5, 2.2, 'gradient -2/3');
+    words(p, -3.7, 3.6, 'x = 3 cos(t)');
+    words(p, -3.7, 2.6, 'y = 2 sin(t)');
+    return p.svg({
+      id,
+      title: 'The oval x equals 3 cos(t), y equals 2 sin(t), with its tangent at the point where t is pi over 4',
+      desc: 'An oval centred on the origin, wider than it is tall. A point on its upper right side is marked t = \u03c0/4. A straight tangent touches the oval there and slopes down to the right. It is labelled with the gradient -2/3.',
     });
   },
 

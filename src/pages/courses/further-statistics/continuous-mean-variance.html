@@ -403,12 +403,14 @@
       <h3>Worked example: a triangle, in two pieces</h3>
       <p>{m:X} has density {m:f(x)=frac(x, 9)} for {m:x} from 0 to 3, {m:f(x)=frac(6-x, 9)} for {m:x} from 3 to 6, and 0 otherwise. Find {m:E(X)} by integrating, and check it against the symmetry.</p>
       <ol class="steps"><li>First piece: {m:int(0, 3) x*frac(x, 9) dx=[frac(x^3, 27)]_0^3=1}.</li><li>Second piece: {m:int(3, 6) x*frac(6-x, 9) dx=frac(1, 9)[3x^2-frac(x^3, 3)]_3^6=frac(1, 9)(36-18)=2}.</li><li>{m:E(X)=1+2=3}, which is the centre of the triangle, as symmetry says.</li></ol>
+      <figure class="figure-lg">{fig:continuous-mean-variance-fold}<figcaption>Fold the triangle along the dashed line and the two halves match, so the mean is on the fold.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: a density in two pieces that is not symmetrical</h3>
       <p>{m:X} has density {m:f(x)=0.25} for {m:x} from 0 to 2, {m:f(x)=0.125} for {m:x} from 2 to 6, and 0 otherwise. Find {m:E(X)}.</p>
       <ol class="steps"><li>First piece: {m:int(0, 2) 0.25x dx=[0.125x^2]_0^2=0.5}.</li><li>Second piece: {m:int(2, 6) 0.125x dx=[0.0625x^2]_2^6=2.25-0.25=2}.</li><li>{m:E(X)=0.5+2=2.5}.</li></ol>
       <p>The interval runs from 0 to 6 and its middle is 3, but the mean is lower: more of the area is on the left.</p>
+      <figure class="figure-lg">{fig:continuous-mean-variance-two-steps}<figcaption>No fold makes the two sides of this density match. The mean is not at the middle of the interval.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -732,7 +734,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:int x f(x) dx} over each piece, with its own limits</li><li><b>M1</b> for adding the two integrals</li><li><b>A1</b> for 3.1</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.468;117/250" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.468;117/250" data-mode="value" data-marks="2" data-context="business">
       <p class="qtext"><b>(b)</b> [2 marks] Find the probability that a customer waits longer than the mean. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>The mean is more than 2, so only the second piece applies.</li><li>The area above 3.1 is a rectangle.</li></ol>
       <ul class="wrong">
@@ -849,6 +851,28 @@
         <p>So {m:4=2.5+E(X)}, and {m:E(X)=1.5}.</p>
         <p>The rectangle from 0 to 4 with height 1 has area 4. The graph of {m:F(x)} cuts it in two: 2.5 below, and the mean, 1.5, above. The later the graph climbs, the more area is left above it, and the larger the mean is.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="continuous-mean-variance">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why the mean of a continuous random variable is the integral of {m:x f(x)} and not of {m:f(x)}, and why {m:E(X^2)} on its own is not the variance. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>A discrete mean adds each value times its probability. For a continuous variable, a thin strip at {m:x} has probability {m:f(x)} times its width, so multiply by {m:x} and integrate. If {m:f(x)=frac(x, 450)} for {m:x} from 0 to 30, then {m:E(X)=int(0, 30) frac(x^2, 450) dx=20}. That is above the middle, 15, because more of the area is on the right. Integrating {m:f(x)} alone gives 1, the total probability.</p>
+      <p>{m:E(X^2)=int(0, 30) frac(x^3, 450) dx=450} is the mean squared distance from 0. The {term:variance-of-a-random-variable|variance} measures spread about the mean, so take away the square of the mean: {m:450-20^2=50}.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that each value is multiplied by the probability of its strip, and that the integral adds the results <a class="explain-back" href="#s-1-the-mean-as-a-balance-point">Look again: The mean as a balance point</a></li>
+        <li>says that the integral of {m:f(x)} alone is always 1 <a class="explain-back" href="#s-1-the-mean-as-a-balance-point">Look again: The mean as a balance point</a></li>
+        <li>checks the mean against the shape: the balance point is on the side with more area <a class="explain-back" href="#s-1-the-mean-as-a-balance-point">Look again: The mean as a balance point</a></li>
+        <li>takes the square of the mean from {m:E(X^2)} to get the variance <a class="explain-back" href="#s-2-variance">Look again: Variance</a></li>
+      </ul>
     </div>
   </div>
 </section>

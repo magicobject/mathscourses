@@ -301,6 +301,17 @@ test('every bearing diagram is drawn from its bearings and distances', async () 
   expect(problems).toEqual([]);
 });
 
+test('the picture at P adds the angle QPR to the bearing of Q, and writes no computed value', async () => {
+  const { geo } = await allGeometry();
+  const g = geo('trig-triangles-bearing-at-p');
+  const bearingOf = (from: string, to: string) => (Math.atan2(g.corners[to][0] - g.corners[from][0], g.corners[to][1] - g.corners[from][1]) / RAD + 360) % 360;
+  expect(bearingOf('P', 'Q')).toBeCloseTo(60, 1);
+  expect(bearingOf('Q', 'R')).toBeCloseTo(130, 1);
+  expect(dist(g.corners.Q, g.corners.R) / dist(g.corners.P, g.corners.Q)).toBeCloseTo(9 / 12, 3);
+  expect(bearingOf('P', 'R')).toBeCloseTo(89.3, 1); // the value the worked example finds
+  expect(textOf(g.svg).sort()).toEqual(['060°', 'N', 'P', 'Q', 'R', 'angle QPR', 'bearing of R from P = ?'].sort());
+});
+
 test('a question figure is drawn to the question and its picture never gives the answer', async () => {
   const { ids, geo } = await allGeometry();
   const qs = questions();
@@ -347,6 +358,31 @@ test('the ambiguous figure shows two triangles that both fit, and the flip figur
   const fs = dist(f.A, f.C) / 12;
   expect(drawnArea(f, ['A', 'B_1', 'C']) / (fs * fs)).toBeCloseTo(40, 1);
   expect(drawnArea(f, ['A', 'B_2', 'C']) / (fs * fs)).toBeCloseTo(40, 1);
+});
+
+test('the no-triangle and one-triangle figures: the circle round C misses the line, or touches it at a right angle', async () => {
+  const { geo } = await allGeometry();
+  const none = geo('trig-triangles-no-triangle').corners;
+  const scale = dist(none.A, none.C) / 9;
+  expect(drawnAngle(none, 'A', 'F', 'C')).toBeCloseTo(40, 1);
+  expect(dist(none.C, none.reach) / scale).toBeCloseTo(5, 2);
+  expect(dist(none.C, none.F) / scale).toBeCloseTo(5.79, 2); // the shortest distance the text states
+  expect(none.C[1] - 5 * scale).toBeGreaterThan(none.A[1]); // the lowest point of the circle is above the line
+  const one = geo('trig-triangles-one-triangle').corners;
+  expect(drawnAngle(one, 'F', 'A', 'C')).toBeCloseTo(90, 1);
+  expect(drawnAngle(one, 'A', 'F', 'C')).toBeCloseTo(40, 1);
+  const oneScale = dist(one.A, one.C) / 9;
+  expect(dist(one.C, one.F) / oneScale).toBeCloseTo(9 * Math.sin((40 * Math.PI) / 180), 2); // the circle's radius is the shortest distance
+});
+
+test('the sine figure marks two angles at the same height, the same distance from 90 degrees', async () => {
+  const { geo } = await allGeometry();
+  const { left, right, top, O } = geo('trig-triangles-sine-pair').corners;
+  expect(left[1]).toBeCloseTo(right[1], 6);
+  expect(top[0] - left[0]).toBeCloseTo(right[0] - top[0], 6);
+  const degrees = (90 * (left[0] - O[0])) / (top[0] - O[0]);
+  expect(degrees).toBeCloseTo(44.8, 1);
+  expect((O[1] - left[1]) / (O[1] - top[1])).toBeCloseTo(Math.sin((degrees * Math.PI) / 180), 3);
 });
 
 test('a defined word is linked with its plain name, with no bracketed extra in the link text', async ({ page }) => {

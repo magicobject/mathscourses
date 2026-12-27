@@ -262,13 +262,76 @@ const finish = (p, meta) => {
 const COOLING_K = Math.LN2 / 10; // the cooling picture: the temperature halves its distance from 20 every 10 minutes
 const EXAM_COOLING_K = 0.05;
 const family = (c) => (x) => x * x + c;
+const growth = (a) => (x) => a * Math.exp(3 * x);
+const shifted = (a) => (x) => a * Math.exp(2 * x) - 1;
+const zeroLine = () => 0;
+const squareOf = (k) => (x) => (x + k) ** 2;
+const minusOne = () => -1;
 const reciprocal = (x) => 1 / (1 - x * x);
 const cooling = (t) => 20 + 60 * Math.exp(-COOLING_K * t);
 const tankFromEmpty = (t) => 40 - 40 * Math.exp(-0.2 * t);
 const tankFromFull = (t) => 40 + 20 * Math.exp(-0.2 * t);
 const examCooling = (t) => 20 + 60 * Math.exp(-EXAM_COOLING_K * t);
 
+/** The short gradient marks of the slope field: { x, y } is the middle of each mark. */
+export const FIELD = [];
+
+/** A short mark of gradient `slope` centred on (x, y), the same length on screen wherever it is. */
+function gradientMark(p, id, x, y, slope) {
+  const xScale = p.X(1) - p.X(0);
+  const yScale = p.Y(0) - p.Y(1);
+  const halfLength = 15; // pixels
+  const k = halfLength / Math.hypot(xScale, slope * yScale);
+  p.line(x - k, y - slope * k, x + k, y + slope * k, { cls: 'tick' });
+  PENDING[id].taken.push({ m: 2, x0: p.X(x - k), x1: p.X(x + k), y0: Math.min(p.Y(y - slope * k), p.Y(y + slope * k)), y1: Math.max(p.Y(y - slope * k), p.Y(y + slope * k)) });
+}
+
 export const FIGURES = {
+  // ---- 1. what dy/dx = 2x says: a gradient at every point ----
+  'differential-equations-slope-field': () => {
+    const id = 'differential-equations-slope-field';
+    const p = sketch(id, { xmin: -2.6, xmax: 2.8, ymin: -1.6, ymax: 7.8, rows: 2, height: 620 });
+    keyRow(p, id, 0, 'tick', 'gradient 2x at each point');
+    keyRow(p, id, 1, 'curve', 'y = x^2 + 2');
+    FIELD.length = 0;
+    for (let x = -2; x <= 2.01; x += 0.5) {
+      for (let y = 0; y <= 7; y += 1) {
+        if (x > 1.2 && (y === 2 || y === 3)) continue; // room for the label of the point
+        FIELD.push({ x, y });
+        gradientMark(p, id, x, y, 2 * x);
+      }
+    }
+    draw(p, id, [{ name: 'c=2', fn: family(2), from: -2.3, to: 2.3 }]);
+    mark(p, id, { name: 'a', x: 1, y: 3, text: '(1, 3)' });
+    return finish(p, {
+      id,
+      title: 'Short marks showing the gradient 2x at many points, with one solution curve',
+      desc: 'Many short straight marks on a grid. Each has gradient 2x at its own point, so the marks are flat on the y-axis, lean down on the left of it and up on the right, more steeply further out. Marks in one upright column lean the same way. A solid curve y = x^2 + 2 runs along the marks and passes through the marked point (1, 3).',
+    });
+  },
+
+  // ---- dy/dx = 2 sqrt(y): two right-hand halves of parabolas, and the solution y = 0 that no constant gives ----
+  'differential-equations-square-root': () => {
+    const id = 'differential-equations-square-root';
+    const p = sketch(id, { xmin: -3.0, xmax: 2.6, ymin: -0.8, ymax: 9.4, rows: 3, height: 640 });
+    keyRow(p, id, 0, 'curve', 'y = (x + 2)^2');
+    keyRow(p, id, 1, 'curve-b', 'y = (x + 1)^2');
+    keyRow(p, id, 2, 'curve-c', 'y = 0 is also a solution');
+    draw(p, id, [
+      { name: 'k=2', fn: squareOf(2), from: -2, to: 0.95 },
+      { name: 'k=1', cls: 'curve-b', fn: squareOf(1), from: -1, to: 1.95 },
+      { name: 'zero', cls: 'curve-c', fn: zeroLine, from: -3.0, to: 2.6 },
+    ]);
+    mark(p, id, { name: 'a', x: 0, y: 4, text: '(0, 4)' });
+    PENDING[id].taken.push({ m: 0, x0: p.X(0) - 22, x1: p.X(0), y0: p.Y(4) - 50, y1: p.Y(4) + 50 }); // keeps the label well clear of the curve
+    // y = 0 lies along the axis: a solid line in another colour, heavier than a curve, so it does not read as the axis
+    return finish(p, {
+      id,
+      title: 'Two solution curves of dy/dx equals 2 root y, and the solution y equals 0',
+      desc: 'The solid curve y = (x + 2)^2 starts on the horizontal axis at x = -2 and rises through the marked point (0, 4). The dashed curve y = (x + 1)^2 has the same shape and starts one unit further right. The horizontal axis is drawn as a heavy line, and the key above the graph says y = 0 is also a solution.',
+    }).replaceAll('class="curve-c"', 'class="curve-c" style="stroke-width:7;stroke-dasharray:none"');
+  },
+
   // ---- 1. the family of solutions of dy/dx = 2x ----
   'differential-equations-family-direct': () => {
     const id = 'differential-equations-family-direct';
@@ -302,6 +365,48 @@ export const FIGURES = {
       id,
       title: 'The solution curve that passes through (0, 1), between two dashed vertical lines',
       desc: 'A single curve between the dashed vertical lines x = -1 and x = 1. It has its lowest point at the marked point (0, 1) on the vertical axis. It rises on both sides, slowly at first and then steeply, and it climbs towards each dashed line without touching it.',
+    });
+  },
+
+  // ---- 2. y = A e^(3x): positive, zero and negative A ----
+  'differential-equations-growth-family': () => {
+    const id = 'differential-equations-growth-family';
+    const p = sketch(id, { xmin: -1.2, xmax: 0.9, ymin: -4.5, ymax: 6.5, rows: 4, height: 700 });
+    keyRow(p, id, 0, 'curve', 'y = 2e^(3x)');
+    keyRow(p, id, 1, 'curve-b', 'y = e^(3x)');
+    keyRow(p, id, 2, 'curve-c', 'y = -e^(3x)');
+    keyRow(p, id, 3, 'tangent', 'A = 0 gives y = 0');
+    draw(p, id, [
+      { name: 'zero', cls: 'tangent', fn: zeroLine, from: -1.1, to: 0.85 },
+      { name: 'A=2', fn: growth(2), from: -1.1, to: 0.4 },
+      { name: 'A=1', cls: 'curve-b', fn: growth(1), from: -1.1, to: 0.6 },
+      { name: 'A=-1', cls: 'curve-c', fn: growth(-1), from: -1.1, to: 0.5 },
+    ]);
+    mark(p, id, { name: 'start', x: 0, y: 2, text: '(0, 2)' });
+    p.note(p.X(0.62), p.Y(0.35), 'A = 0', { cls: 'alt', anchor: 'middle' });
+    return finish(p, {
+      id,
+      title: 'The curves y = A e to the 3x for A = 2, 1, 0 and -1',
+      desc: 'Four solutions of dy/dx = 3y. The solid curve, A = 2, passes through the marked point (0, 2) and rises steeply. The dashed curve, A = 1, lies below it. The dotted curve, A = -1, is below the x-axis and falls steeply. The line along the x-axis, labelled A = 0, stays at y = 0. To the left all the curves come close to it.',
+    });
+  },
+
+  // ---- 2. y = A e^(2x) - 1: the constant solution the others leave ----
+  'differential-equations-shifted-family': () => {
+    const id = 'differential-equations-shifted-family';
+    const p = sketch(id, { xmin: -1.7, xmax: 0.9, ymin: -5, ymax: 6.5, rows: 3, height: 660 });
+    keyRow(p, id, 0, 'curve', 'y = 3e^(2x) - 1');
+    keyRow(p, id, 1, 'curve-c', 'y = -e^(2x) - 1');
+    keyRow(p, id, 2, 'curve-b', 'y = -1, the constant solution');
+    draw(p, id, [
+      { name: 'one', cls: 'curve-b', fn: minusOne, from: -1.6, to: 0.85 },
+      { name: 'A=3', fn: shifted(3), from: -1.6, to: 0.46 },
+      { name: 'A=-1', cls: 'curve-c', fn: shifted(-1), from: -1.6, to: 0.68 },
+    ]);
+    return finish(p, {
+      id,
+      title: 'Two curves of y = A e to the 2x minus 1 and the constant solution y = -1',
+      desc: 'A dashed flat line, named in the key: y = \u22121, the constant solution. A solid curve y = 3e^(2x) - 1 starts close above the line on the left and climbs away from it. A dotted curve y = -e^(2x) - 1 starts close below the line on the left and falls away from it.',
     });
   },
 

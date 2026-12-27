@@ -11,6 +11,7 @@ import { FIGURES } from '../src/book/fstats/figures/arrangements-selections.mjs'
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/arrangements-selections.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/arrangements-selections.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { textDataOf } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'arrangements-selections.html'), 'utf8');
 
@@ -334,4 +335,15 @@ test('the figures are rows of places to fill, with the described labels', () => 
 
 test('the page prints no statistical table', () => {
   assert.doesNotMatch(page, /\{table-/);
+});
+
+test('the counting figures list every order once, and pair the ones that count as the same', () => {
+  const orders = textDataOf(FIGURES['arrangements-selections-tree'](), 'order');
+  assert.deepEqual(orders, ['123', '132', '213', '231', '312', '321']);
+  const alike = FIGURES['arrangements-selections-alike']();
+  assert.equal(textDataOf(alike, 'ring').length, 3);
+  assert.equal(new Set(textDataOf(FIGURES['arrangements-selections-block'](), 'block')).size, 2);
+  const choices = textDataOf(FIGURES['arrangements-selections-pairs'](), 'choice');
+  assert.equal(new Set(choices).size, 12);
+  assert.equal(new Set(choices.map((choice) => [...choice].sort().join(''))).size, textDataOf(FIGURES['arrangements-selections-pairs'](), 'ring').length);
 });

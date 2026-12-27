@@ -88,6 +88,7 @@ const DATA = {
 
 /** The points a built figure plots, read back from its data-x and data-y attributes. */
 const plotted = (id) => [...FIGURES[id]().matchAll(/<circle class="pt" data-x="([^"]+)" data-y="([^"]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+const squares = (id) => [...FIGURES[id]().matchAll(/<rect class="pt-open" data-x="([^"]+)" data-y="([^"]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
 
 /** The clean data set's rows. */
 const ROWS = (() => {
@@ -225,7 +226,8 @@ test('lesson 7 and the exam: every value of r and every line is worked out again
   assert.equal(oxfordLowest, 157);
   assert.equal(Math.max(...oxfordJuly.map(([s]) => s)), 303.7);
   assert.ok(lerwickJuly.filter(([s]) => s < oxfordLowest).length > 15, 'most Lerwick Julys are below Oxford\'s lowest');
-  assert.deepEqual(plotted('bivariate-july-two-stations'), [...lerwickJuly, ...oxfordJuly], 'the figure plots the CSV');
+  assert.deepEqual(plotted('bivariate-july-two-stations'), oxfordJuly, 'the circles are the Oxford rows of the CSV');
+  assert.deepEqual(squares('bivariate-july-two-stations'), lerwickJuly, 'the squares are the Lerwick rows');
   // The Oxford July line (faded example) and its use for Lerwick.
   const oxfordLine = regression(oxfordJuly);
   assert.equal(dp(oxfordLine.a, 2), 14.93); assert.equal(sf(oxfordLine.b, 3), 0.0383);
@@ -363,4 +365,54 @@ test('every question with marks has a mark scheme with one line per mark, and ev
     assert.equal(options, 3, q.text.slice(0, 50));
     assert.equal((q.block.match(/data-correct/g) ?? []).length, 1, q.text.slice(0, 50));
   }
+});
+
+test('every small cloud has the r its label claims, worked out from the points drawn', () => {
+  const panelsOf = (id) => FIGURES[id]().split('<g data-panel="').slice(1).map((part) => ({
+    name: part.slice(0, part.indexOf('"')),
+    points: [...part.matchAll(/data-x="([^"]+)" data-y="([^"]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]),
+  }));
+  const kinds = Object.fromEntries(panelsOf('bivariate-kinds').map(({ name, points }) => [name, regression(points).r]));
+  // The page's own words: strong above about 0.7, weak below about 0.4.
+  assert.ok(kinds['strong positive'] > 0.7 && kinds['strong negative'] < -0.7);
+  assert.ok(kinds['weak positive'] > 0.2 && kinds['weak positive'] < 0.4 && kinds['weak negative'] < -0.2 && kinds['weak negative'] > -0.4);
+  assert.ok(Math.abs(kinds['no correlation']) < 0.01 && Math.abs(kinds['a curve, not linear']) < 0.1);
+  assert.equal(Object.keys(kinds).length, 6);
+  for (const id of ['bivariate-scale-of-r', 'bivariate-steep-shallow']) {
+    for (const { name, points } of panelsOf(id)) {
+      assert.equal(points.length, 12);
+      assert.ok(Math.abs(regression(points).r - Number(/r = (-?[\d.]+)/.exec(name)[1])) < 0.005, `${id}: ${name}`);
+    }
+  }
+  assert.deepEqual(panelsOf('bivariate-scale-of-r').map(({ name }) => name), ['r = -1', 'r = 1', 'r = -0.65', 'r = 0.65', 'r = 0']);
+});
+
+test('the sugar line picture has the worked example\'s range and its two predictions', () => {
+  const svg = FIGURES['bivariate-sugar-range']();
+  assert.match(svg, /data-range-from="20" data-range-to="60"/);
+  const points = [...svg.matchAll(/<circle class="pt" data-x="([^"]+)" data-y="([^"]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(points, [35, 95].map((x) => [x, Number((84.5 - 0.92 * x).toFixed(1))]));
+});
+
+test('each vertical distance runs from a cafe point to the given line', () => {
+  const svg = FIGURES['bivariate-cafe-distances']();
+  const points = plotted('bivariate-cafe-distances');
+  const distances = [...svg.matchAll(/data-distance="(-?[\d.]+)"/g)].map((m) => Number(m[1]));
+  assert.equal(points.length, 10);
+  points.forEach(([x, y], i) => assert.ok(Math.abs(distances[i] - (y + 14.2 - 2.76 * x)) < 0.006, `x = ${x}`));
+});
+
+test('the invented sections do what their captions say', () => {
+  const panels = FIGURES['bivariate-sections']().split('data-panel=').slice(1).map((panel) => panel.split('data-section=').slice(1).map((section) => [...section.matchAll(/data-x="([^"]+)" data-y="([^"]+)"/g)].map((m) => [Number(m[1]), Number(m[2])])));
+  const [apart, crossed] = panels.map((sections) => ({ each: sections.map((points) => regression(points).r), all: regression(sections.flat()).r }));
+  assert.ok(apart.each.every((r) => Math.abs(r) < 0.01) && apart.all > 0.8, JSON.stringify(apart));
+  assert.ok(crossed.each[0] > 0.9 && crossed.each[1] < -0.9 && Math.abs(crossed.all) < 0.05, JSON.stringify(crossed));
+});
+
+test('the cafe points are all in the top right and bottom left of the two means', () => {
+  const [, meanX, meanY] = /data-mean-x="([\d.]+)" data-mean-y="([\d.]+)"/.exec(FIGURES['bivariate-cafe-quarters']()).map(Number);
+  assert.deepEqual([meanX, meanY], [20.2, 41.6]);
+  const points = plotted('bivariate-cafe-quarters');
+  assert.equal(points.filter(([x, y]) => x > meanX && y > meanY).length, 5);
+  assert.equal(points.filter(([x, y]) => x < meanX && y < meanY).length, 5);
 });

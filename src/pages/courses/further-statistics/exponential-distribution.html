@@ -110,7 +110,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: waiting for the next event</h2>
-    <div class="q" data-answers="4.5;9/2" data-mode="value">
+    <div class="q" data-answers="4.5;9/2" data-mode="value" data-context="business">
       <p class="qtext">A switchboard receives 27 calls at random in 6 hours. Estimate the rate, in calls per hour. Type the number only.</p>
       <ol class="ladder"><li>The rate is a count per unit of time.</li><li>Divide the number of calls by the number of hours.</li></ol>
       <ul class="wrong">
@@ -118,7 +118,7 @@
       </ul>
       <div class="solution"><p>The rate is {m:frac(27, 6)=4.5} calls per hour.</p></div>
     </div>
-    <div class="q" data-answers="5.2;26/5" data-mode="value">
+    <div class="q" data-answers="5.2;26/5" data-mode="value" data-context="business">
       <p class="qtext">Customers reach a till at random, at an average rate of 0.8 a minute. Find the mean number of customers in 6.5 minutes. Type the number only.</p>
       <ol class="ladder"><li>The mean number of events is the rate times the length of time.</li><li>Both must use the same unit of time, here minutes.</li></ol>
       <ul class="wrong">
@@ -166,6 +166,7 @@
         <li>{m:F(x)=1-e^(-lambda x)} is not {m:e^(-lambda x)}: one is the chance of waiting no longer than {m:x}, and the other is the chance of waiting longer.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:exponential-distribution-two-areas}<figcaption>The area on the left of {m:x} is the chance that the wait is over by then. The tail on the right is the chance of waiting longer. The two add up to 1.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: write down f and F</h3>
       <p>The wait {m:X} minutes for a bus at a quiet stop has {m:X sim "Exp"(0.25)}. Write down {m:f(x)} and {m:F(x)}, and find {m:P(X<=6)}.</p>
@@ -238,6 +239,7 @@
         <li>The median is not the mean. The mean is {m:frac(1, lambda)}, found in lesson 4, and it is larger than the median.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:exponential-distribution-median-mean}<figcaption>Half the area lies to the left of the median. A few very long waits, in the tail, pull the mean further to the right.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: more than a time</h3>
       <p>Calls reach a helpline at a rate of 0.4 a minute. Find the probability that the wait for the next call is more than 5 minutes.</p>
@@ -367,7 +369,7 @@
       </ul>
       <div class="solution"><p>{m:Var(X)=frac(1, 1.6^2)=frac(1, 2.56)=0.390625}.</p></div>
     </div>
-    <div class="q" data-answers="0.025;1/40" data-mode="value">
+    <div class="q" data-answers="0.025;1/40" data-mode="value" data-context="travel">
       <p class="qtext">The mean wait for a bus is 40 minutes, and buses arrive at random. Find the rate, in buses per minute, as an exact value. Type the number only.</p>
       <ol class="ladder"><li>The mean wait is one over the rate.</li><li>The rate is one over the mean wait.</li></ol>
       <ul class="wrong">
@@ -398,6 +400,7 @@
   <div class="wrap narrow">
     <h2>5. From Poisson counts to exponential waits</h2>
     <p><b>An example first.</b> Calls reach a helpline at 3 an hour. The number of calls in 20 minutes, one third of an hour, is Poisson with mean {m:3*frac(1, 3)=1}. The wait for the next call is longer than 20 minutes exactly when there are no calls in those 20 minutes. So the chance of waiting longer than 20 minutes is the Poisson chance of a count of 0, which is {m:e^(-1)}.</p>
+    <figure class="figure-lg">{fig:exponential-distribution-empty-window}<figcaption>&ldquo;The wait is longer than {m:t}&rdquo; and &ldquo;there are no events from 0 to {m:t}&rdquo; are two ways to say the same thing.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> events at a rate {m:lambda} per unit of time give a count {m:N sim "Po"(lambda t)} in a time {m:t}. The wait {m:X} is longer than {m:t} exactly when {m:N=0}:</p>
       <p>{md:P(X>t)=P(N=0)=e^(-lambda t)}</p>
@@ -436,7 +439,7 @@
       </ul>
       <div class="solution"><p>{m:N sim "Po"(2.4)}, so {m:P(N>=1)=1-e^(-2.4)=0.909}.</p></div>
     </div>
-    <div class="q" data-answers="0.165" data-mode="value">
+    <div class="q" data-answers="0.165" data-mode="value" data-context="travel">
       <p class="qtext">Trains pass a signal at random, at 5.4 an hour. Find the probability that the wait for the next one is more than 20 minutes, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Turn 20 minutes into hours, as a fraction.</li><li>Multiply by the rate to get the exponent, then use {m:e} to the minus that exponent.</li></ol>
       <ul class="wrong">
@@ -444,7 +447,7 @@
       </ul>
       <div class="solution"><p>The mean number of trains in one third of an hour is {m:5.4*frac(1, 3)=1.8}, so {m:P(X>frac(1, 3))=e^(-1.8)=0.165}.</p></div>
     </div>
-    <div class="q" data-answers="3.75;15/4" data-mode="value">
+    <div class="q" data-answers="3.75;15/4" data-mode="value" data-context="business">
       <p class="qtext">Customers arrive at random, at a rate of 16 an hour. Find the mean wait for the next customer, in minutes. Type the number only.</p>
       <ol class="ladder"><li>The mean wait is one over the rate, in hours.</li><li>Turn the answer into minutes.</li></ol>
       <ul class="wrong">
@@ -483,6 +486,8 @@
       <p>The wait {m:X} minutes for a call has {m:X sim "Exp"(0.2)}. No call has come in the first 5 minutes. Find the probability that the call takes at least 4 minutes more.</p>
       <ol class="steps"><li>By lack of memory, the 5 minutes already waited does not matter.</li><li>{m:P(X>5+4 "given" X>5)=P(X>4)=e^(-0.8)=0.449}, to 3 significant figures.</li></ol>
     </div>
+    <figure class="figure-lg">{fig:exponential-distribution-tail}<figcaption>The density of the wait in the worked example. No call has come in the first 5 minutes, so only the waits in the hatched tail are still possible.</figcaption></figure>
+    <figure class="figure-lg">{fig:exponential-distribution-tail-moved}<figcaption>Start the clock again now: move the tail back to 0 (dotted). The area under it is less than 1, so divide its height by that area to make it a density again (dashed). The dashes lie exactly along the density you started with (solid).</figcaption></figure>
     <div class="worked">
       <h3>Worked example: why it works</h3>
       <p>Show that {m:P(X>s+t "given" X>s)=P(X>t)} for {m:X sim "Exp"(lambda)}.</p>
@@ -516,7 +521,7 @@
       </ul>
       <div class="solution"><p>{m:E(X)=frac(1, 0.08)=12.5} minutes, whatever time has already passed.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">The wait for a train has an exponential distribution. A passenger has waited 20 minutes. Which statement is correct?</p>
       <ul class="options">
         <li data-correct>The further wait has the same distribution as the wait of a passenger who has newly arrived</li>
@@ -550,7 +555,7 @@
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise an exponential model, name the condition that fails (a steady rate, independence, or no wear) <em>in this context</em>.</p>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="electronics">
       <p class="qtext">A student models the time until a light bulb fails as exponential. Why might the model fail?</p>
       <ul class="options">
         <li data-correct>A bulb wears out, so one that has lasted a long time is more likely to fail soon than a new one, and the model has no memory</li>
@@ -560,7 +565,7 @@
       <ol class="ladder"><li>The model says the age of the bulb does not matter.</li><li>Is that true for a bulb?</li></ol>
       <div class="solution"><p>An exponential model needs the chance of failing soon to be the same at any age, which wear breaks.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">Calls to a help desk are much more frequent between 9 and 10 in the morning than in the afternoon. Why is one exponential wait for the whole day a poor model?</p>
       <ul class="options">
         <li data-correct>The rate is not constant through the day, so the gaps in the morning are shorter than the gaps in the afternoon</li>
@@ -635,7 +640,7 @@
       </ul>
       <div class="solution"><p>{m:e^(-6 lambda)=0.2}, so {m:lambda=frac(ln 5, 6)=0.268}.</p></div>
     </div>
-    <div class="q" data-answers="17.3" data-mode="value">
+    <div class="q" data-answers="17.3" data-mode="value" data-context="travel">
       <p class="qtext">The median wait for a bus is 12 minutes. Find the mean wait, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the rate from the median first.</li><li>The mean is one over the rate.</li></ol>
       <ul class="wrong">
@@ -731,7 +736,7 @@
       </ul>
       <div class="solution"><p>{m:sigma=frac(1, lambda)=4.8}, so {m:lambda=frac(1, 4.8)=0.208}.</p></div>
     </div>
-    <div class="q" data-answers="0.105" data-mode="value">
+    <div class="q" data-answers="0.105" data-mode="value" data-context="travel">
       <p class="qtext">Buses arrive at random, at 0.9 an hour. Find the probability that the wait for the next bus is more than 2.5 hours, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>The rate and the time are both in hours.</li><li>The chance of waiting longer is {m:e} to the minus the rate times the time.</li></ol>
       <ul class="wrong">
@@ -739,7 +744,7 @@
       </ul>
       <div class="solution"><p>{m:P(X>2.5)=e^(-0.9*2.5)=e^(-2.25)=0.105}.</p></div>
     </div>
-    <div class="q" data-answers="0.0884" data-mode="value">
+    <div class="q" data-answers="0.0884" data-mode="value" data-context="travel">
       <p class="qtext">The median wait for a taxi is 10 minutes. Find the probability that the wait is more than 35 minutes, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the rate from the median first.</li><li>Then find the chance of waiting longer than 35.</li></ol>
       <ul class="wrong">
@@ -921,7 +926,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Push it!</h2>
-    <div class="q" data-answers="2/3" data-mode="value">
+    <div class="q" data-answers="2/3" data-mode="value" data-context="travel">
       <p class="qtext">Bus A arrives after an exponential wait with mean 3 minutes. Bus B arrives after an independent exponential wait with mean 6 minutes. You take whichever comes first. Find the probability that you take bus A, as a fraction in its simplest form.</p>
       <ol class="ladder"><li>Suppose bus A arrives at a time close to {m:t}. What must bus B do for you to take bus A?</li><li>Multiply the density of A&rsquo;s wait at {m:t} by the probability that B&rsquo;s wait is longer than {m:t}. Then integrate over every {m:t} from 0 upwards.</li></ol>
       <ul class="wrong">
@@ -935,7 +940,7 @@
         <p>In general the rates add, and each bus wins with probability equal to its share of the total rate.</p>
       </div>
     </div>
-    <div class="q" data-answers="6.8" data-mode="value">
+    <div class="q" data-answers="6.8" data-mode="value" data-context="travel">
       <p class="qtext">The gaps between buses are 4 minutes, then 16 minutes, then 4, then 16, and so on. The mean gap is 10 minutes. You arrive at a random moment. Find your mean wait for the next bus, in minutes. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Are you equally likely to arrive in a short gap and in a long one? Think about one full cycle of the two gaps.</li><li>Find your mean wait if you land in a short gap, and if you land in a long one. Then weight the two by how likely each is.</li></ol>
       <ul class="wrong">
@@ -947,6 +952,28 @@
         <p>In a long gap your mean wait is 8 minutes, and in a short one it is 2 minutes. The mean wait is {m:0.8*8+0.2*2=6.8} minutes, more than half of the mean gap.</p>
         <p>Exponential gaps are more extreme still. If they have mean 10 minutes, there is no memory, so from the moment you arrive the mean wait is the full 10 minutes. Long gaps catch more people, so passengers find buses rarer than the timetable suggests.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="exponential-distribution">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why the chance of waiting longer than a time {m:x} is {m:e^(-lambda x)}, and what it means to say that the wait has no memory. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>A detector clicks at random, independently, at a constant average rate of 1.7 a second. The wait is longer than 2 seconds exactly when there are no clicks in that time. The rate is per second and the time is in seconds, so the number of clicks is Poisson with mean {m:1.7*2=3.4}, so the chance of none is {m:e^(-3.4)=0.0334}. For any time {m:x}, the mean count is {m:lambda x} and the chance of none is {m:e^(-lambda x)}.</p>
+      <p>Now suppose 3 seconds pass with no click. The chance of at least 2 seconds more is {m:frac(e^(-1.7*5), e^(-1.7*3))=e^(-3.4)}, the same as before. That is {term:lack-of-memory|lack of memory}: the clicks are independent, so a click is never overdue.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>gives the conditions: events at random, independent, at a constant average rate <a class="explain-back" href="#s-1-waiting-for-the-next-event">Look again: Waiting for the next event</a></li>
+        <li>says that waiting longer than {m:x} means no events in the time {m:x}, a Poisson count of 0 <a class="explain-back" href="#s-5-from-poisson-counts-to-exponential-wai">Look again: From Poisson counts to exponential waits</a></li>
+        <li>matches the unit of the wait to the unit of the rate <a class="explain-back" href="#s-5-from-poisson-counts-to-exponential-wai">Look again: From Poisson counts to exponential waits</a></li>
+        <li>says that the time already waited does not change the chance of a further wait <a class="explain-back" href="#s-6-no-memory">Look again: No memory</a></li>
+      </ul>
     </div>
   </div>
 </section>

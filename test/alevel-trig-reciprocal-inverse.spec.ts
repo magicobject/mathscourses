@@ -825,6 +825,7 @@ type Stated = {
   segs?: Record<string, { a: Pt; b: Pt }>;
   tags?: Record<string, Pt>;
   equal?: boolean; // the same scale on both axes
+  span?: [number, number]; // one function drawn as several pieces: the x-range they cover together
   pole?: number[]; // the curve is drawn in pieces, one fewer than the number of asymptotes inside it plus one
 };
 const TH = THETA;
@@ -840,6 +841,33 @@ const STATED: Record<string, Stated> = {
     points: {}, labels: { adj: '4', opp: '3', hyp: '5', ang: TH }, desc: {}, on: {},
     segs: { adj: { a: [0, 0], b: [4, 0] }, opp: { a: [4, 0], b: [4, 3] }, hyp: { a: [0, 0], b: [4, 3] } },
     tags: { ang: [2.5 * Math.cos(TH0 / 2), 2.5 * Math.sin(TH0 / 2)] }, equal: true,
+  },
+  // the identity triangles: base 1 (tan and sec) or upright 1 (cot and cosec), for an acute angle of 40 degrees
+  [`${ID}-identity-tan`]: {
+    curves: [{ cls: 'curve-b', f: arcFn(0.3), from: 0.3 * C(40), to: 0.3 }], points: {}, on: {}, desc: {},
+    labels: { adj: '1', opp: `tan(${TH})`, hyp: `sec(${TH})`, ang: TH },
+    segs: { adj: { a: [0, 0], b: [1, 0] }, opp: { a: [1, 0], b: [1, T(40)] }, hyp: { a: [0, 0], b: [1, T(40)] } },
+    tags: { ang: [0.45 * C(20), 0.45 * S(20)] }, equal: true,
+  },
+  [`${ID}-identity-cot`]: {
+    curves: [{ cls: 'curve-b', f: arcFn(0.3), from: 0.3 * C(40), to: 0.3 }], points: {}, on: {}, desc: {},
+    labels: { adj: `cot(${TH})`, opp: '1', hyp: `cosec(${TH})`, ang: TH },
+    segs: { adj: { a: [0, 0], b: [1 / T(40), 0] }, opp: { a: [1 / T(40), 0], b: [1 / T(40), 1] }, hyp: { a: [0, 0], b: [1 / T(40), 1] } },
+    tags: { ang: [0.45 * C(20), 0.45 * S(20)] }, equal: true,
+  },
+  // the two exact-value examples: cos(alpha) = 3/5, and sin(alpha) = -5/13
+  [`${ID}-alpha-triangle`]: {
+    curves: [{ cls: 'curve-b', f: arcFn(1), from: 3 / 5, to: 1 }], points: {}, on: {}, desc: {},
+    labels: { adj: '3', opp: 'b', hyp: '5', ang: '\u03b1' },
+    segs: { adj: { a: [0, 0], b: [3, 0] }, opp: { a: [3, 0], b: [3, 4] }, hyp: { a: [0, 0], b: [3, 4] } },
+    tags: { ang: [1.55 * Math.cos(Math.acos(3 / 5) / 2), 1.55 * Math.sin(Math.acos(3 / 5) / 2)] }, equal: true,
+  },
+  [`${ID}-negative-angle`]: {
+    curves: [{ cls: 'curve-b', f: (x) => -arcFn(5)(x), from: (5 * 12) / 13, to: 5 }],
+    points: { p: [12, -5] }, on: { p: [] }, desc: { p: '(12, -5)' },
+    labels: { p: '(12, -5)', adj: '12', opp: '5', hyp: '13', ang: 'negative \u03b1' },
+    segs: { adj: { a: [0, 0], b: [12, 0] }, opp: { a: [12, 0], b: [12, -5] }, hyp: { a: [0, 0], b: [12, -5] } },
+    tags: { ang: [7 * Math.cos(Math.asin(-5 / 13) / 2), 7 * Math.sin(Math.asin(-5 / 13) / 2)] }, equal: true,
   },
   [`${ID}-sec`]: {
     curves: [{ cls: 'curve', f: SECF, from: 0, to: 360 }, { cls: 'curve-b', f: COSF, from: 0, to: 360 }],
@@ -858,6 +886,29 @@ const STATED: Record<string, Stated> = {
     points: { m1: [45, 1], m2: [90, 0], m3: [135, -1] }, on: { m1: [0], m2: [0], m3: [0] },
     labels: { m1: `(45${DEG}, 1)`, m2: `(90${DEG}, 0)`, m3: `(135${DEG}, -1)`, v1: `x = 180${DEG}`, v2: `x = 360${DEG}` },
     desc: { m1: `(45${DEG}, 1)`, m2: `(90${DEG}, 0)`, m3: `(135${DEG}, -1)` }, vlines: { v1: 180, v2: 360 }, pole: [0, 180, 360],
+  },
+  [`${ID}-piece-sin`]: {
+    curves: [{ cls: 'curve-b', f: S, from: -360, to: -90 }, { cls: 'curve', f: S, from: -90, to: 90 }, { cls: 'curve-b', f: S, from: 90, to: 360 }],
+    points: { s1: [-330, 0.5], s2: [-210, 0.5], s3: [30, 0.5], s4: [150, 0.5], e1: [-90, -1], e2: [90, 1] },
+    on: { s1: [0], s2: [0], s3: [1], s4: [2], e1: [0, 1], e2: [1, 2] },
+    labels: { s1: `-330${DEG}`, s2: `-210${DEG}`, s3: `30${DEG}`, s4: `150${DEG}`, e1: `(-90${DEG}, -1)`, e2: `(90${DEG}, 1)`, k: 'y = 0.5' },
+    desc: { s1: `(-330${DEG}, 0.5)`, s2: `(-210${DEG}, 0.5)`, s3: `(30${DEG}, 0.5)`, s4: `(150${DEG}, 0.5)`, e1: `(-90${DEG}, -1)`, e2: `(90${DEG}, 1)` }, hlines: { k: 0.5 }, span: [-360, 360],
+  },
+  [`${ID}-same-sine`]: {
+    // lesson 7, "outside the range": sin(150) = 0.5 and sin^-1(0.5) = 30. The arrow line stops under its arrowhead, at 50.
+    curves: [{ cls: 'curve', f: S, from: -90, to: 90 }, { cls: 'curve-b', f: S, from: 90, to: 360 }],
+    points: { s3: [30, 0.5], s4: [150, 0.5] }, on: { s3: [0], s4: [1] },
+    labels: { s3: `30${DEG}`, s4: `150${DEG}`, k: 'y = 0.5' }, desc: { s3: `(30${DEG}, 0.5)`, s4: `(150${DEG}, 0.5)` }, hlines: { k: 0.5 }, span: [-90, 360],
+    segs: { move: { a: [150, 0.5], b: [50, 0.5] } },
+  },
+  [`${ID}-piece-cos`]: {
+    curves: [{ cls: 'curve-b', f: C, from: -360, to: 0 }, { cls: 'curve', f: C, from: 0, to: 180 }, { cls: 'curve-b', f: C, from: 180, to: 360 }],
+    points: { e1: [0, 1], e2: [180, -1] }, on: { e1: [0, 1], e2: [1, 2] },
+    labels: { e1: `(0${DEG}, 1)`, e2: `(180${DEG}, -1)` }, desc: { e1: `(0${DEG}, 1)`, e2: `(180${DEG}, -1)` },
+  },
+  [`${ID}-piece-tan`]: {
+    curves: [{ cls: 'curve-b', f: (x) => Math.tan(x * RAD), from: -225, to: -90 }, { cls: 'curve', f: (x) => Math.tan(x * RAD), from: -90, to: 90 }, { cls: 'curve-b', f: (x) => Math.tan(x * RAD), from: 90, to: 225 }],
+    points: {}, on: {}, labels: { v1: `x = -90${DEG}`, v2: `x = 90${DEG}` }, desc: {}, vlines: { v1: -90, v2: 90 },
   },
   [`${ID}-sec-solve`]: {
     curves: [{ cls: 'curve', f: SECF, from: 0, to: 360 }],
@@ -993,7 +1044,7 @@ test('every curve is read back from its drawn path and is the function the page 
     for (const [name, k] of Object.entries(st.hlines ?? {})) {
       const onLine = Object.entries(st.points).filter(([, p]) => Math.abs(p[1] - k) < 5e-4).map(([n]) => n);
       if (onLine.length === 0) continue;
-      const meets = sols((x) => st.curves[0].f(x) - k, st.curves[0].from, st.curves[0].to).map((v) => Math.round(v * 1e3) / 1e3);
+      const meets = sols((x) => st.curves[0].f(x) - k, ...(st.span ?? [st.curves[0].from, st.curves[0].to])).map((v) => Math.round(v * 1e3) / 1e3);
       const markedX = onLine.map((n) => st.points[n][0]).sort((a, b) => a - b);
       if (JSON.stringify(markedX) !== JSON.stringify(meets)) problems.push(`${id}: the marked points on ${name} are ${markedX}, but the curve meets the line at ${meets}`);
     }

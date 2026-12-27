@@ -18,7 +18,7 @@ const degreesOf = (dx, dy) => ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360
 
 const WIDTH = 720;
 const LEFT = 64;
-const RIGHT = 100;
+const RIGHT = 126;
 const TOP = 56;
 const ARROWHEAD_LENGTH = 20;
 const ARROWHEAD_HALF_WIDTH = 8;
@@ -60,9 +60,9 @@ function arcSvg(cx, cy, { from, to, label: text, radius = 56 }) {
  * the same on both. `path`: { fx, fy, from, to } the particle's path as functions of t. `points`: [{ x, y, label?, dx?, dy?,
  * anchor? }] dots. `vectors`: [{ at: [x, y], by: [across, up], kind, label, labelAt?: { dx, dy, anchor } }] arrows drawn
  * in the plane's own units. `guides`: [[x1, y1, x2, y2]] dashed lines (components, a path's extension). `angle`: { at,
- * from, to, label }. `key: true` adds a key of the arrow styles drawn.
+ * from, to, label }. `words`: [{ x, y, text }] a name beside a guide. `key: true` adds a key of the arrow styles drawn.
  */
-export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vectors = [], guides = [], angle = null, key = false, id, title, desc }) {
+export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vectors = [], guides = [], words = [], angle = null, key = false, id, title, desc }) {
   const [xmin, xmax, xstep] = x;
   const [ymin, ymax, ystep] = y;
   const shape = (ymax - ymin) / (xmax - xmin);
@@ -71,6 +71,8 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
   const [bottom, plotWidth] = [key ? 104 : 56, WIDTH - LEFT - RIGHT];
   const height = TOP + bottom + plotWidth * shape;
   const p = plane({ xmin, xmax, ymin, ymax, xstep, ystep, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom, xlabel: axisUnit ? `x (${axisUnit})` : 'x', ylabel: '' });
+  // The x axis's name stands a little further out than plane() puts it, clear of the last number at the size it is on a phone.
+  const nameClearOfNumbers = (svg) => (xmin > 0 ? svg.replace(/<text[^<]*>O<\/text>/, '') : svg).replace(`x="${fmt(p.X(xmax) + 18)}" y="`, `x="${fmt(p.X(xmax) + 28)}" y="`);
   p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(p.X(Math.min(Math.max(0, xmin), xmax)) + 14)}" y="${fmt(p.Y(ymax) + 4)}" text-anchor="start">${axisUnit ? `y (${axisUnit})` : 'y'}</text>`);
   for (const [x1, y1, x2, y2] of guides) p.line(x1, y1, x2, y2, { cls: 'guide', clip: false });
   if (path) {
@@ -97,6 +99,7 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
     p.raw(`<circle class="pt" data-x="${num(point.x)}" data-y="${num(point.y)}" cx="${fmt(p.X(point.x))}" cy="${fmt(p.Y(point.y))}" r="7"/>`);
     if (point.label) p.raw(`<text class="svg-t small" x="${fmt(p.X(point.x) + (point.dx ?? 12))}" y="${fmt(p.Y(point.y) + (point.dy ?? -12))}" text-anchor="${point.anchor ?? 'start'}">${label(point.label)}</text>`);
   }
+  for (const word of words) p.raw(`<text class="svg-t" x="${fmt(p.X(word.x))}" y="${fmt(p.Y(word.y))}" text-anchor="middle">${label(word.text)}</text>`);
   if (key && kinds.length > 0) {
     const present = KINDS.filter((kind) => kinds.includes(kind));
     p.raw(`<g class="key">${present.map((kind, index) => {
@@ -104,7 +107,7 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
       return `<g class="key-item" data-key="${kind}">${arrowSvg(keyX, height - 16 - 8, keyX + 56, height - 16 - 8, kind)}<text class="svg-t small" x="${keyX + 70}" y="${height - 16}" text-anchor="start">${KIND_WORDS[kind]}</text></g>`;
     }).join('')}</g>`);
   }
-  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
+  return nameClearOfNumbers(p.svg({ id, title, desc })).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
 }
 
 /** The rules the page's figures draw, as functions of t in seconds. */
@@ -112,6 +115,7 @@ export const PATHS = {
   droneWorked: { fx: (t) => 3 * t, fy: (t) => 4 * t },
   start: { fx: (t) => 2 + 3 * t, fy: (t) => 7 - 2 * t },
   crossAxis: { fx: (t) => 9 - 3 * t, fy: (t) => 1 + 2 * t },
+  introAccelerating: { fx: (t) => 3 * t + (t * t) / 2, fy: (t) => 2 * t - t * t },
   secondDegree: { fx: (t) => t * t + 2 * t, fy: (t) => t ** 3 - 3 * t },
   cubicWorked: { fx: (t) => t ** 3 + 3 * t, fy: (t) => 2 * t * t },
   forceWorked: { fx: (t) => 2 * t ** 3, fy: (t) => t * t - 4 * t },
@@ -178,7 +182,7 @@ export const FIGURES = {
     desc: 'A graph of y against x with equal scales. A dot at the point where x is minus 3 and y is 4 is labelled t = 0. A dashed arrow from the dot points steeply up and to the right. It is labelled v.',
   }),
   'vectors-kinematics-question-start': xy({
-    id: 'vectors-kinematics-question-start', x: [0, 16, 2], y: [-2, 12, 2], points: [{ x: 4, y: -1, label: 't = 0', dx: 12, dy: -14 }],
+    id: 'vectors-kinematics-question-start', x: [0, 16, 2], y: [-2, 12, 2], points: [{ x: 4, y: -1, label: 't = 0', dx: 0, dy: 50 }],
     vectors: [{ at: [4, -1], by: [2, 3], kind: 'velocity', label: 'v', labelAt: { dx: -6, dy: -2 } }], key: true,
     title: 'A particle that starts just below the x-axis and moves up and to the right with a constant velocity',
     desc: 'A graph of y against x, in metres, with equal scales. A dot at the point where x is 4 and y is minus 1 is labelled t = 0. A dashed arrow from the dot points up and to the right and is labelled v.',
@@ -190,6 +194,15 @@ export const FIGURES = {
     title: 'A particle at the origin with an initial velocity that points up and to the right and an acceleration that points down and slightly right',
     desc: 'A graph of y against x with equal scales. From the origin, a dashed arrow labelled u points up and to the right. A dotted arrow with a double head, labelled a, points down and slightly to the right.',
   }),
+  'vectors-kinematics-accelerating-path': xy({
+    id: 'vectors-kinematics-accelerating-path', x: [0, 28, 4], y: [-16, 8, 4],
+    path: { ...PATHS.introAccelerating, from: 0, to: 4 },
+    points: [0, 1, 2, 3, 4].map((t) => ({ x: PATHS.introAccelerating.fx(t), y: PATHS.introAccelerating.fy(t), ...(t === 4 ? { label: 't = 4', dx: 14, dy: -10 } : {}) })),
+    vectors: [{ at: [0, 0], by: [3, 2], kind: 'velocity', label: 'u' }, { at: [20, -8], by: [7, -6], kind: 'velocity', label: 'v', labelAt: { dx: -24, dy: 0 } }],
+    guides: [[0, 0, 20, -8]], words: [{ x: 9, y: -5.6, text: 's' }],
+    title: 'The path of the particle for 4 seconds, bending down and to the right',
+    desc: 'A graph of y against x in metres with equal scales. A curved path starts at the origin, rises slightly and then bends downwards, with a dot at each second from 0 to 4 seconds. The last dot is at 20 across and 8 below the x axis. A dashed arrow labelled u at the origin points up and to the right along the path. A longer dashed arrow labelled v at the last dot points down and to the right along the path, 7 across and 6 down. A thin dashed straight line labelled s joins the origin to the last dot.',
+  }),
   'vectors-kinematics-worked-two-vectors': xy({
     id: 'vectors-kinematics-worked-two-vectors', axisUnit: '', x: [-4, 10, 2], y: [-6, 6, 2],
     vectors: [{ at: [0, 0], by: [6, -4], kind: 'velocity', label: 'u', labelAt: { dy: 6 } }, { at: [0, 0], by: [-2, 3], kind: 'acceleration', label: 'a', labelAt: { dx: -6 } }], key: true,
@@ -198,9 +211,9 @@ export const FIGURES = {
   }),
   'vectors-kinematics-worked-change': xy({
     id: 'vectors-kinematics-worked-change', axisUnit: '', x: [0, 16, 2], y: [-8, 4, 2],
-    vectors: [{ at: [0, 0], by: [2, -7], kind: 'velocity', label: 'u', labelAt: { dx: 10, dy: 4 } }, { at: [0, 0], by: [14, 2], kind: 'velocity', label: 'v', labelAt: { dy: -6 } }], key: true,
-    title: 'Two velocity arrows from the origin: the velocity at the start, which points steeply down, and the velocity 3 seconds later, which points to the right',
-    desc: 'A graph of y against x with equal scales. From the origin a short dashed arrow labelled u points down and slightly right, and a long dashed arrow labelled v points almost along the x-axis to the right and a little up.',
+    vectors: [{ at: [0, 0], by: [2, -7], kind: 'velocity', label: 'u', labelAt: { dx: 10, dy: 4 } }, { at: [0, 0], by: [14, 2], kind: 'velocity', label: 'v', labelAt: { dy: -6 } }, { at: [2, -7], by: [12, 9], kind: 'velocity', label: 'v \u2212 u', labelAt: { dx: -206, dy: 196, anchor: 'start' } }], key: true,
+    title: 'Two velocity arrows from the origin, at the start and 3 seconds later, and the arrow from the tip of the first to the tip of the second',
+    desc: 'A graph of y against x with equal scales. From the origin a short dashed arrow labelled u points down and slightly right, and a long dashed arrow labelled v points almost along the x-axis to the right and a little up. A third dashed arrow, labelled v minus u, goes from the tip of u to the tip of v and closes the triangle.',
   }),
   'vectors-kinematics-worked-components': componentGraph({
     id: 'vectors-kinematics-worked-components', kind: 'velocity-time', first: { label: 'i part', points: [[0, 8], [5, 18]] }, second: { label: 'j part', points: [[0, 12], [5, -8]] },

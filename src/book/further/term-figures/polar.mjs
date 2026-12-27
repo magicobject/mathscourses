@@ -158,7 +158,7 @@ function polarAreaFormula() {
   p.text(3.1 * Math.cos(t0), 3.1 * Math.sin(t0), ALPHA, { cls: 'big', dx: 14, dy: 8 });
   p.text(2.5 * Math.cos(t1), 2.5 * Math.sin(t1), BETA, { cls: 'big', dx: -6, dy: -4 });
   p.note(24, 40, `area = 1/2 integral of r^2 d${THETA}`, { cls: 'alt' });
-  p.note(24, 72, `from ${THETA} = ${ALPHA} to ${THETA} = ${BETA}`, {});
+  p.note(24, 82, `from ${THETA} = ${ALPHA} to ${THETA} = ${BETA}`, {});
   return p.svg(opts('polar-area-formula', 'The area enclosed by a polar curve',
     'A polar curve drawn from the pole, with two half-lines from the pole at angles alpha and beta. The shaded region lies between the two half-lines and the curve. Its area is one half of the integral of r squared with respect to theta, from alpha to beta.'));
 }

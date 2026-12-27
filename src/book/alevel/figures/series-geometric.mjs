@@ -73,6 +73,16 @@ function guide(p, id, { name, y, text, at }) {
   PENDING[id].lines.push({ name, y, text, at });
 }
 
+/** A short tick across the n-axis at each whole number from 1 to `count`, with the number under it. */
+function numberNAxis(p, id, count) {
+  const axisY = p.Y(0);
+  for (let n = 1; n <= count; n += 1) {
+    p.raw(`<line class="tick" x1="${f2(p.X(n))}" y1="${f2(axisY - 6)}" x2="${f2(p.X(n))}" y2="${f2(axisY + 6)}"/>`);
+    p.note(p.X(n), axisY + 32, String(n), { anchor: 'middle' });
+    PENDING[id].taken.push({ x0: p.X(n) - CHAR / 2, x1: p.X(n) + CHAR / 2, y0: axisY + 6, y1: axisY + 40 });
+  }
+}
+
 /**
  * Place every label. A label is a box (14px a character, 34px tall) that must: stay inside the picture; keep clear of every
  * dot, key line and other label; and sit nearer its own dot (or line) than any other dot. Candidates are tried from the
@@ -166,6 +176,17 @@ const geometric = (a, r, count) => Array.from({ length: count }, (_, i) => a * r
 /** The sums of the first n terms, for n = 1 ... count. */
 const sums = (terms) => terms.map((_, i) => terms.slice(0, i + 1).reduce((x, y) => x + y, 0));
 
+// ---- drawn pictures that are not dot plots: a cut bar and the falls and rises of a ball. Both are in pixels. ----
+/** A picture drawn in pixels only (no axes). */
+const canvas = (height) => plane({ grid: false, axes: false, ticks: false, tickLabels: false, width: W, height, top: 40 });
+const rule = (p, x1, y1, x2, y2, cls = 'line') => p.raw(`<line class="${cls}" x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}"/>`);
+/** An upright arrow from y = from to y = to (pixels), with a solid head at `to`. */
+function upright(p, x, from, to, attributes) {
+  const way = Math.sign(to - from);
+  p.raw(`<line class="line" ${attributes} x1="${x}" y1="${f2(from)}" x2="${x}" y2="${f2(to - way * 12)}"/>`);
+  p.raw(`<polygon class="arrowhead" points="${x},${f2(to)} ${x - 8},${f2(to - way * 14)} ${x + 8},${f2(to - way * 14)}"/>`);
+}
+
 export const FIGURES = {
   // ---- 1. a growing geometric sequence: each dot is twice the one before ----
   'series-geometric-growth': () => {
@@ -220,6 +241,70 @@ export const FIGURES = {
     });
   },
 
+  // ---- 3. why the sums never pass 16: each new term is half of what is left of a bar of length 16 ----
+  'series-geometric-bar': () => {
+    const p = canvas(250);
+    const [left, unit, top, height] = [44, 32, 116, 60]; // 16 units are 512px
+    const at = (length) => left + length * unit;
+    let used = 0;
+    for (const piece of geometric(8, 0.5, 5)) {
+      p.raw(`<rect class="shade" style="stroke:var(--ink);stroke-width:2.5" data-piece="${piece}" x="${at(used)}" y="${top}" width="${piece * unit}" height="${height}"/>`);
+      if (piece >= 2) p.note(at(used + piece / 2), top + 40, String(piece), { anchor: 'middle' });
+      used += piece;
+    }
+    p.raw(`<rect data-rest="${16 - used}" x="${at(used)}" y="${top}" width="${(16 - used) * unit}" height="${height}" style="fill:none;stroke:var(--ink);stroke-width:2.5"/>`);
+    // the length of the whole bar
+    rule(p, at(0), 40, at(16), 40);
+    for (const end of [0, 16]) rule(p, at(end), 30, at(end), 50);
+    p.note(at(8), 30, '16', { anchor: 'middle' });
+    // the two small pieces are labelled underneath, and what is left is named above
+    const pointer = (piece, middle, labelAt) => {
+      p.raw(`<line class="line" data-points-to="${piece}" x1="${at(middle)}" y1="${top + height}" x2="${at(labelAt)}" y2="${top + height + 16}"/>`);
+      return at(labelAt);
+    };
+    p.note(pointer(1, 14.5, 14.3), top + height + 44, '1', { anchor: 'middle' });
+    p.note(pointer(0.5, 15.25, 15.7), top + height + 44, '0.5', { anchor: 'middle' });
+    rule(p, at(15.75), top, at(15.75), 94);
+    p.note(at(16), 84, 'what is left halves each time', { anchor: 'end', cls: 'alt' });
+    return p.svg({
+      id: 'series-geometric-bar',
+      title: 'A bar of length 16 cut into pieces of 8, 4, 2, 1 and 0.5, with a small piece left over',
+      desc: 'A long bar labelled 16. Working from the left, it is cut into shaded pieces of length 8, 4, 2, 1 and 0.5. Each piece is half of what was still left of the bar. A small unshaded piece remains at the right end, labelled what is left halves each time.',
+    });
+  },
+
+  // ---- 5. a dropped ball: one fall, then every later height is travelled up and down ----
+  'series-geometric-bounces': () => {
+    const p = canvas(520);
+    const [ground, metre] = [380, 62]; // pixels
+    const top = (h) => ground - h * metre;
+    rule(p, 40, ground, 590, ground, 'axis');
+    rule(p, 40, ground, 40, 30, 'axis');
+    p.raw('<polygon class="arrowhead" points="40,20 33,34 47,34"/>');
+    p.note(56, 34, 'height', { cls: 'alt' });
+    upright(p, 100, top(5), ground, 'data-arrow="down" data-height="5"');
+    p.note(114, top(5) + 24, '5 m', {});
+    const pairs = geometric(3, 0.6, 3).map((h) => Math.round(h * 100) / 100);
+    pairs.forEach((h, i) => {
+      const x = 195 + i * 130;
+      upright(p, x, ground, top(h), `data-arrow="up" data-height="${h}"`);
+      upright(p, x + 40, top(h), ground, `data-arrow="down" data-height="${h}"`);
+      p.note(x + 20, top(h) - 16, `${h} m`, { anchor: 'middle' });
+      // the pair is bracketed under the ground
+      rule(p, x - 8, ground + 16, x + 48, ground + 16);
+      for (const end of [x - 8, x + 48]) rule(p, end, ground + 6, end, ground + 16);
+    });
+    p.note(575, ground - 20, '...', { anchor: 'middle' });
+    p.note(100, ground + 40, 'once', { anchor: 'middle', cls: 'alt' });
+    p.note(345, ground + 62, 'each of these heights', { anchor: 'middle', cls: 'alt' });
+    p.note(345, ground + 106, 'is travelled twice', { anchor: 'middle', cls: 'alt' });
+    return p.svg({
+      id: 'series-geometric-bounces',
+      title: 'The falls and rises of a ball dropped from 5 m: one fall, then each later height travelled up and down',
+      desc: 'A height axis and the ground. First, one arrow points down, labelled 5 m, marked once. Then come three pairs of arrows, one up and one down, with heights 3 m, 1.8 m and 1.08 m, each shorter than the pair before. Three dots show that the pairs carry on. Each pair is bracketed, and the words underneath say each of these heights is travelled twice.',
+    });
+  },
+
   // ---- 3. a negative common ratio: the sums jump about the dashed line and still close in on it ----
   'series-geometric-jump': () => {
     const id = 'series-geometric-jump';
@@ -253,12 +338,40 @@ export const FIGURES = {
     const id = 'series-geometric-machine';
     const p = sketch(id, { xmin: 0, xmax: 6, ymin: -400, ymax: 8600, height: 700, ylabel: 'V' });
     keyRow(p, id, 0, 'V = 10000 × 0.75^n');
-    dots(id, geometric(7500, 0.75, 4), { label: [1, 2, 3] });
+    dots(id, geometric(7500, 0.75, 4), { label: [1, 2, 3, 4] });
+    numberNAxis(p, id, 4);
     guide(p, id, { name: 'limit', y: 5000, text: 'y = 5000', at: [4.8, 5000] });
     return finish(p, {
       id,
       title: 'The value V of a machine after n years for n = 1 to 4, drawn as four dots that fall, with a dashed line at y = 5000',
-      desc: 'Four separate dots at n = 1 to 4 that fall from left to right. A dashed horizontal line, labelled y = 5000, runs across the picture. The first two dots are above the line and the last two are below it. The marked dots are (1, 7500), (2, 5625) and (3, 4218.75).',
+      desc: 'Four separate dots at n = 1 to 4 that fall from left to right. A dashed horizontal line, labelled y = 5000, runs across the picture. The first two dots are above the line and the last two are below it. The marked dots are (1, 7500), (2, 5625), (3, 4218.75) and (4, 3164.0625). The n-axis is numbered 1 to 4.',
+    });
+  },
+
+  // ---- 5. a savings plan: three payments on one timeline, each growing until the end of year 3 ----
+  'series-geometric-savings': () => {
+    const p = canvas(348);
+    const [left, year, end] = [44, 108, 3];
+    const at = (t) => left + t * year;
+    rule(p, at(0), 250, at(end), 250, 'axis');
+    for (let t = 0; t <= end; t += 1) {
+      rule(p, at(t), 243, at(t), 257, 'tick');
+      p.note(at(t), 288, String(t), { anchor: 'middle' });
+    }
+    p.note(at(end / 2), 336, 'years from the first payment', { anchor: 'middle', cls: 'alt' });
+    rule(p, at(end), 50, at(end), 250, 'guide');
+    p.note(at(end), 30, 'end of year 3', { anchor: 'middle', cls: 'alt' });
+    // one bar for each payment, from the day it is paid in to the end of year 3
+    [0, 1, 2].forEach((paid, i) => {
+      const [y, height, years] = [60 + i * 62, 40, end - paid];
+      p.raw(`<rect class="shade" style="stroke:var(--ink);stroke-width:2.5" data-paid="${paid}" data-years="${years}" x="${at(paid)}" y="${y}" width="${years * year}" height="${height}"/>`);
+      p.note(at(paid) + 12, y + 28, '£1200', {});
+      p.note(at(end) + 14, y + 28, years === 1 ? '1200 × 1.05' : `1200 × 1.05^${years}`, {});
+    });
+    return p.svg({
+      id: 'series-geometric-savings',
+      title: 'A timeline of three payments of £1200, each drawn as a bar that runs to the end of year 3',
+      desc: 'A time axis marked 0, 1, 2 and 3 years from the first payment, with a dashed line at the end of year 3. Three bars labelled £1200 start at 0, 1 and 2 years, and all end at the dashed line. They are 3, 2 and 1 years long. At their ends they are labelled 1200 × 1.05 cubed, 1200 × 1.05 squared and 1200 × 1.05.',
     });
   },
 

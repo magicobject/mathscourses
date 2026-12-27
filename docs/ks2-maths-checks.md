@@ -145,3 +145,97 @@ Before this file existed, each release PR recorded its check in one summary line
 | y6-sats-arithmetic | Clarity fixes, batch 6c: needs y6-order-operations, y6-fractions-add-sub; question 18 slip 18.9 corrected and slip 189 added; numerator and denominator for top and bottom; section 3 Key split into four short Keys; stray 72 = 36 + 36 bar model removed (SA-7); questions 11, 19, 25 new data (275 / 6 is 45 and 5/6; 5 + 6 x 3 = 23; 140 children in 16-seat minibuses is 9); Always/Sometimes/Never fixed order | pending: independent agent (tester) | pending | Author's own check: every typed key and slip on the page run through `matches()` | pending |
 | y6-sats-reasoning | Clarity fixes, batch 6c: needs y6-ratio; questions 17, 20, 25, 27 new data or wording (pears 30 degrees of 120 pupils is 10; 9 times on a line is 18; Dot 72 degrees is 1/5; statement without "always"); check lines read as sentences; Always/Sometimes/Never fixed order (Always, Sometimes, Never); allow-list entry removed | pending: independent agent (tester) | pending | Author's own check: every typed key and slip on the page run through `matches()` | pending |
 | y6-ready-secondary | Clarity fixes, batch 6c: needs y6-scale, y6-negative, y5-squares-cubes; the false claim that algebra is not in the Year 6 tests removed; numerator and denominator for top and bottom; like terms taught (3n + 4n = 7n); questions 18, 20, 23, 27, 30 new data or wording (2:7 with 6 blue is 21; 12:20 is 3:5; 3x + 5 = 29; 3/8 of a class is 15, class of 40; bigger denominator); covers says KS3; Always/Sometimes/Never fixed order (Always, Sometimes, Never) | pending: independent agent (tester) | pending | Author's own check: every typed key and slip on the page run through `matches()` | pending |
+| y3-clocks | Diagrams, High findings KS2A-14, KS2A-15 (#682); no question changed | independent agent (did not draw) | 26 Dec 2026 | no wrong answer or maths error. Fixed before the PR: clock hour changed so the two hands do not merge | not recorded separately |
+| y3-column-add | Diagrams, High findings KS2A-04 (#681); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y3-column-sub | Diagrams, High findings KS2A-05 (#681); no question changed | independent agent (did not draw) | 26 Dec 2026 | no wrong answer or maths error. Fixed before the PR: a table row label that was cut off at 320px | not recorded separately |
+| y3-divide | Diagrams, High findings KS2A-07 (#681); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y3-shapes | Diagrams, High findings KS2A-18 (#683); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y4-area | Diagrams, High findings KS2A-38 (#685); no question changed | independent agent (did not draw) | 26 Dec 2026 | no wrong answer or maths error. Fixed before the PR: caption position and outline width | not recorded separately |
+| y4-column-add-sub | Diagrams, High findings KS2A-25 (#684); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y4-perimeter | Diagrams, High findings KS2A-36 (#685); no question changed | independent agent (did not draw) | 26 Dec 2026 | no wrong answer or maths error. Fixed before the PR: wording of a picture description | not recorded separately |
+| y4-symmetry | Diagrams, High findings KS2A-43 (#685); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y4-tables-to-12 | Diagrams, High findings KS2A-26 (#683); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y4-time | Diagrams, High findings KS2A-39 (#682); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y5-factors-primes | Diagrams, High findings KS2B-07 (#688); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y5-percentages | Diagrams, High findings KS2B-17 (#686); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y5-perimeter-area | Diagrams, High findings KS2B-19 (#690); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y5-reflection-translation | Diagrams, High findings KS2B-21 (#690); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y5-squares-cubes | Diagrams, High findings KS2B-26 (#691); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y6-angles | Diagrams, High findings KS2B-29 (#690); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y6-area-shapes | Diagrams, High findings KS2B-30 (#690); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y6-decimals | Diagrams, High findings KS2B-36 (#687); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y6-draw-shapes | Diagrams, High findings KS2B-38, KS2B-39 (#691); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y6-fractions-add-sub | Diagrams, High findings KS2B-45 (#687); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y6-fractions-mult-div | Diagrams, High findings KS2B-46 (#687); no question changed | independent agent (did not draw) | 26 Dec 2026 | no wrong answer or maths error. Fixed before the PR: view box widened | not recorded separately |
+| y6-mean | Diagrams, High findings KS2B-48 (#689); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y6-scale | Diagrams, High findings KS2B-53 (#690); no question changed | independent agent (did not draw) | 26 Dec 2026 | no wrong answer or maths error. Fixed before the PR: view box widened | not recorded separately |
+| y6-sequences | Diagrams, High findings KS2B-55 (#688); no question changed | independent agent (did not draw) | 26 Dec 2026 | none | n/a |
+| y3-angles-turns | Diagrams, Medium findings KS2A-20 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | no wrong answer or maths error. Fixed before the PR: direction dials that answered a question, redrawn | fixed and re-rendered by the checker |
+| y3-clocks | Diagrams, Medium findings KS2A-16 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-column-add | Diagrams, Medium findings KS2A-03 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-estimate-check | Diagrams, Medium findings KS2A-06 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-lines | Diagrams, Medium findings KS2A-21 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-md-problems | Diagrams, Medium findings KS2A-09 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-measure | Diagrams, Medium findings KS2A-12 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-mental-add-sub | Diagrams, Medium findings KS2A-02 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-money | Diagrams, Medium findings KS2A-11 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-perimeter | Diagrams, Medium findings KS2A-13 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-shapes | Diagrams, Medium findings KS2A-19 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-angles | Diagrams, Medium findings KS2A-41, KS2A-42 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | no wrong answer or maths error. Fixed before the PR: a clock picture that answered a question, redrawn | fixed and re-rendered by the checker |
+| y4-area | Diagrams, Medium findings KS2A-37 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-convert-units | Diagrams, Medium findings KS2A-34 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-coordinates | Diagrams, Medium findings KS2A-46, KS2A-47 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | no wrong answer or maths error. Fixed before the PR: a label across the map outline | fixed and re-rendered by the checker |
+| y4-decimals | Diagrams, Medium findings KS2A-29, KS2A-30 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-decimals-compare-round | Diagrams, Medium findings KS2A-31 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-md-problems | Diagrams, Medium findings KS2A-28 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-mental-mult | Diagrams, Medium findings KS2A-27 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-negative | Diagrams, Medium findings KS2A-23 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-npv-problems | Diagrams, Medium findings KS2A-24 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-perimeter | Diagrams, Medium findings KS2A-35 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-symmetry | Diagrams, Medium findings KS2A-45 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-time | Diagrams, Medium findings KS2A-40 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | no wrong answer or maths error. Fixed before the PR: a label touching a line | fixed and re-rendered by the checker |
+| y4-translation | Diagrams, Medium findings KS2A-48 (#788); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-angle-facts | Diagrams, Medium findings KS2B-01 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-angles-measure | Diagrams, Medium findings KS2B-02, KS2B-03 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-convert-units | Diagrams, Medium findings KS2B-04, KS2B-05 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-decimals | Diagrams, Medium findings KS2B-06 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-fractions-add-sub | Diagrams, Medium findings KS2B-08 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-fractions-compare | Diagrams, Medium findings KS2B-09 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-line-graphs | Diagrams, Medium findings KS2B-11 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | no wrong answer or maths error. Fixed before the PR: two labels that ran together | fixed and re-rendered by the checker |
+| y5-long-mult | Diagrams, Medium findings KS2B-12 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-md-problems | Diagrams, Medium findings KS2B-13 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-mixed-improper | Diagrams, Medium findings KS2B-14 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-negative | Diagrams, Medium findings KS2B-15, KS2B-16 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | no wrong answer or maths error. Fixed before the PR: a label at the edge and hyphens used as minus signs | fixed and re-rendered by the checker |
+| y5-perimeter-area | Diagrams, Medium findings KS2B-18, KS2B-20 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-reflection-translation | Diagrams, Medium findings KS2B-22 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | no wrong answer or maths error. Fixed before the PR: an axis label cut off at the top | fixed and re-rendered by the checker |
+| y5-shapes | Diagrams, Medium findings KS2B-23, KS2B-24 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-short-div | Diagrams, Medium findings KS2B-25 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y5-volume | Diagrams, Medium findings KS2B-27, KS2B-28 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-area-shapes | Diagrams, Medium findings KS2B-31 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-circles | Diagrams, Medium findings KS2B-32 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-convert-units | Diagrams, Medium findings KS2B-33, KS2B-34 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-coordinates | Diagrams, Medium findings KS2B-35 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-draw-shapes | Diagrams, Medium findings KS2B-37 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-factors-multiples | Diagrams, Medium findings KS2B-40 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-fdp | Diagrams, Medium findings KS2B-41, KS2B-42 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-formulae | Diagrams, Medium findings KS2B-43 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-fractions-add-sub | Diagrams, Medium findings KS2B-44 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-fractions-simplify | Diagrams, Medium findings KS2B-47 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-negative | Diagrams, Medium findings KS2B-49 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-ratio | Diagrams, Medium findings KS2B-51 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-sats-reasoning | Diagrams, Medium findings KS2B-52 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-scale | Diagrams, Medium findings KS2B-54 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-volume | Diagrams, Medium findings KS2B-56 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-counting | Diagrams, Low finding KS2A-01; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-divide | Diagrams, Low finding KS2A-08; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-fractions-add-sub | Diagrams, Low finding KS2A-10; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-time-units | Diagrams, Low finding KS2A-17; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-negative | Diagrams, Low finding KS2A-22; no question changed | independent agent (did not draw) | 27 Dec 2026 | no maths error or answer leak. Fixed before the PR: thermometer far too tall on a wide screen | fixed and re-rendered by the checker |
+| y4-hundredths | Diagrams, Low finding KS2A-32; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-money | Diagrams, Low finding KS2A-33; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-symmetry | Diagrams, Low finding KS2A-44; no question changed | independent agent (did not draw) | 27 Dec 2026 | no maths error or answer leak. Fixed before the PR: finished grid drawn at a different size from the start grid | fixed and re-rendered by the checker |
+| y5-fractions-mult | Diagrams, Low finding KS2B-10; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-pie-charts | Diagrams, Low finding KS2B-50; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-symmetry | faded example of section 3 reworded so the pupil counts the distance (columns numbered, line between 10 and 11, square in column 3, answer 8) | independent agent (did not write) | 27 Dec 2026 | first draft reused the worked example's column 2: changed to the numbers shown | numbers applied as the checker gave them; not re-read after |
+| y5-percentages | warm-up 1/2 = ?/100 (answered later on the page) is now 3/20 = ?/100, key 15, slips 3 and 83 | independent agent (did not write) | 27 Dec 2026 | none | n/a |
+| y6-angles | Challenge triangle x, x + 15, x + 45 (the old answer was drawn in section 1), key 40, slips 60 and 120 | independent agent (did not write) | 27 Dec 2026 | none | n/a |

@@ -16,14 +16,14 @@ const THETA = String.fromCharCode(0x3b8);
 const f = (n) => (Math.round(n * 100) / 100).toString();
 
 /** A plane with step 1, the origin inside, and the same pixels per unit on both axes. */
-function vplane(xmin, xmax, ymin, ymax, { width = 600 } = {}) {
+function vplane(xmin, xmax, ymin, ymax, { width = 600, numbers = true } = {}) {
   const left = 64;
   const right = 48;
   const top = 44;
   const bottom = 52;
   const unit = (width - left - right) / (xmax - xmin);
   const height = Math.round(unit * (ymax - ymin) + top + bottom);
-  return plane({ xmin, xmax, ymin, ymax, width, height, left, right, top, bottom });
+  return plane({ xmin, xmax, ymin, ymax, width, height, left, right, top, bottom, ticks: numbers, tickLabels: numbers });
 }
 
 /** An arrow from `from` by the vector `vec` (graph units). `text` is its label, set `off` pixels to one side (side 1 or -1). */
@@ -73,6 +73,59 @@ function arc(p, cx, cy, r, a0, a1) {
   p.raw(`<path class="guide" d="${d.trim()}"/>`);
 }
 
+/** An arc from the positive x-axis (0 degrees) or back to it, with a small head at its end, showing which way the angle turns. */
+function turn(p, r, a0, a1) {
+  arc(p, 0, 0, r, a0, a1);
+  const a = (a1 * Math.PI) / 180;
+  const tip = [p.X(r * Math.cos(a)), p.Y(r * Math.sin(a))];
+  const along = [-Math.sin(a), -Math.cos(a)]; // the way the arc is travelling at its end, in pixels
+  const back = [tip[0] - 14 * along[0], tip[1] - 14 * along[1]];
+  p.raw(`<polygon class="turn-head" points="${f(tip[0])},${f(tip[1])} ${f(back[0] - 7 * along[1])},${f(back[1] + 7 * along[0])} ${f(back[0] + 7 * along[1])},${f(back[1] - 7 * along[0])}" style="fill:var(--ink)"/>`);
+}
+
+/**
+ * One of the four cases of a direction: an arrow from the origin, the turn from the positive x-axis, and the acute angle
+ * against the x-axis (the same arc in the first case).
+ */
+function quadrant({ id, range, vec, rule, ruleAt, acuteAt, radius = 1.2, title, desc }) {
+  const p = vplane(...range, { width: 520, numbers: false }); // the angles are the point, so no scale numbers
+  const angle = ((Math.atan2(vec[1], vec[0]) * 180) / Math.PI + 360) % 360;
+  arrow(p, { name: 'v', from: [0, 0], vec });
+  turn(p, radius, 0, angle);
+  p.text(ruleAt[0], ruleAt[1], rule, { anchor: ruleAt[2] });
+  if (acuteAt) {
+    const [from, to] = angle < 270 ? [180, angle] : [angle, 360];
+    arc(p, 0, 0, 2.4, Math.min(from, to), Math.max(from, to));
+    p.text(acuteAt[0], acuteAt[1], 'acute', { anchor: acuteAt[2] });
+  }
+  return finish(p, { id, title, desc });
+}
+
+/**
+ * The parallelogram OABC of the worked example, with OA = a and OC = c, drawn to the same numbers in both pictures so that
+ * the second picture only adds to the first. `both` adds the diagonal AC and the point where the diagonals cross.
+ */
+function diagonals(id, both, meta) {
+  const p = vplane(0, 9, 0, 6, { width: 560 });
+  p.line(2, 4, 8, 5, { cls: 'line', clip: false });
+  arrow(p, { name: 'a', from: [0, 0], vec: [6, 1], text: 'a', side: -1, off: 26 });
+  arrow(p, { name: 'c', from: [0, 0], vec: [2, 4], text: 'c', side: -1, off: 26 });
+  arrow(p, { name: 'AB', from: [6, 1], vec: [2, 4], text: 'c', side: 1, off: 26 });
+  arrow(p, { name: 'OB', from: [0, 0], vec: [8, 5], cls: 'curve-b', text: 'a + c', side: 1, off: 18, t: 0.66 });
+  p.point(0, 0);
+  p.point(6, 1, { label: 'A', dx: 14, dy: 28 });
+  p.point(8, 5, { label: 'B', dx: 12, dy: -14 });
+  p.point(2, 4, { label: 'C', dx: -14, dy: -12, anchor: 'end' });
+  if (both) {
+    arrow(p, { name: 'AC', from: [6, 1], vec: [-4, 3], cls: 'curve-c', text: `c ${MINUS} a`, side: -1, off: 18, t: 0.27 });
+    p.point(4, 2.5);
+    p.line(3.05, 2.5, 3.8, 2.5, { cls: 'line', clip: false }); // ties the words to the crossing point
+    p.text(2.48, 2.82, 'half of', {});
+    p.text(2.3, 2.12, '(a + c)', {});
+  }
+  return finish(p, { id, ...meta });
+}
+
 export const FIGURES = {
   // ---- lesson 1: vectors, column vectors, i and j ----
   'vectors-2d-equal': () => {
@@ -119,6 +172,13 @@ export const FIGURES = {
     arrow(p, { name: 'sum', from: [0, 0], vec: [5, 4], cls: 'curve-b', text: 'a + b', side: 1, off: 36, ldx: -10 });
     return finish(p, { id: 'vectors-2d-parallelogram', title: 'The parallelogram law', desc: 'Two arrows a and b start at the same point, the origin. Dotted copies of each are drawn on the opposite sides to complete a parallelogram. A dashed arrow from the origin along the diagonal to the far corner is labelled a + b.' });
   },
+  'vectors-2d-subtract': () => {
+    const p = vplane(0, 8, 0, 5, { width: 520 });
+    arrow(p, { name: 'a', from: [0, 0], vec: [6, 1], text: 'a', side: -1, off: 24, t: 0.6 });
+    arrow(p, { name: 'neg-b', from: [6, 1], vec: [-2, 3], text: `${MINUS}b`, side: -1, off: 30 });
+    arrow(p, { name: 'diff', from: [0, 0], vec: [4, 4], cls: 'curve-b', text: `a ${MINUS} b`, side: -1, off: 30, t: 0.7 });
+    return finish(p, { id: 'vectors-2d-subtract', title: 'Subtracting b is adding minus b', desc: 'The arrow a goes 6 across and 1 up from the origin. The arrow minus b starts where a ends and goes 2 to the left and 3 up. A dashed arrow from the origin to the end of minus b is labelled a minus b: it goes 4 across and 4 up.' });
+  },
   'vectors-2d-scalar': () => {
     const p = vplane(-1, 7, -1, 6, { width: 560 });
     arrow(p, { name: 'a', from: [0, 4], vec: [2, 1], text: 'a', side: 1, off: 26 });
@@ -151,6 +211,12 @@ export const FIGURES = {
     return finish(p, { id: 'vectors-2d-direction', title: 'The direction of a vector', desc: 'An arrow a goes from the origin up and to the left, to the point (-3, 4). A dotted arc runs anticlockwise from the positive x-axis to the arrow, marked with the angle theta. A second, wider arc marks the acute angle between the arrow and the negative x-axis. Dashed lines show the arrow as 3 to the left and 4 up.' });
   },
 
+  // the four cases of where the acute angle sits
+  'vectors-2d-quadrant-1': () => quadrant({ id: 'vectors-2d-quadrant-1', range: [-2, 6, -2, 4], vec: [4, 3], rule: 'acute angle', ruleAt: [2.7, 0.6, 'start'], radius: 2.4, title: 'Up and to the right: the direction is the acute angle', desc: 'An arrow goes from the origin up and to the right. A dotted arc turns anticlockwise from the positive x-axis to the arrow. It is the acute angle.' }),
+  'vectors-2d-quadrant-2': () => quadrant({ id: 'vectors-2d-quadrant-2', range: [-5, 4, -2, 4], vec: [-4, 3], rule: `180${DEG} ${MINUS} acute`, ruleAt: [0.6, 1.5, 'start'], acuteAt: [-2.9, 0.5, 'end'], title: 'Up and to the left: the direction is 180 degrees minus the acute angle', desc: `An arrow goes from the origin up and to the left. A dotted arc turns anticlockwise from the positive x-axis to the arrow, labelled 180${DEG} minus acute. A second arc marks the acute angle between the arrow and the negative x-axis.` }),
+  'vectors-2d-quadrant-3': () => quadrant({ id: 'vectors-2d-quadrant-3', range: [-6, 5, -3, 3], vec: [-5, -2], rule: `180${DEG} + acute`, ruleAt: [0.3, 1.6, 'start'], acuteAt: [-3.4, -0.82, 'middle'], title: 'Down and to the left: the direction is 180 degrees plus the acute angle', desc: `An arrow goes from the origin 5 to the left and 2 down. A dotted arc turns anticlockwise from the positive x-axis, past the negative x-axis, to the arrow. It is labelled 180${DEG} + acute. A second arc marks the acute angle between the arrow and the negative x-axis.` }),
+  'vectors-2d-quadrant-4': () => quadrant({ id: 'vectors-2d-quadrant-4', range: [-3, 6, -5, 3], vec: [3, -4], rule: `360${DEG} ${MINUS} acute`, ruleAt: [0.3, 1.6, 'start'], acuteAt: [2.5, -1.3, 'start'], title: 'Down and to the right: the direction is 360 degrees minus the acute angle', desc: `An arrow goes from the origin down and to the right. A dotted arc turns anticlockwise from the positive x-axis, most of the way round, to the arrow. It is labelled 360${DEG} minus acute. A second arc marks the acute angle between the arrow and the positive x-axis.` }),
+
   // ---- lesson 4: position vectors and the vector between two points ----
   'vectors-2d-position': () => {
     const p = vplane(0, 7, 0, 5);
@@ -169,6 +235,25 @@ export const FIGURES = {
     p.point(3, 2, { label: 'P', dx: 12, dy: 30 });
     p.point(7, 4, { label: 'B', dx: 14, dy: 28 });
     return finish(p, { id: 'vectors-2d-ratio', title: 'A point that divides a line in a ratio', desc: 'A line from A at (1, 1) to B at (7, 4). The point P at (3, 2) lies on it. The part from A to P is marked 1 part and the part from P to B is marked 2 parts, so P is one third of the way along.' });
+  },
+
+  // ---- lesson 5: a ratio, with letters ----
+  'vectors-2d-ratio-letters': () => {
+    const p = vplane(0, 11, 0, 9, { width: 520, numbers: false });
+    p.line(6, 4, 2, 8, { cls: 'line', clip: false });
+    arrow(p, { name: 'a', from: [0, 0], vec: [8, 2], text: 'a', side: -1, off: 26 });
+    arrow(p, { name: 'b', from: [0, 0], vec: [2, 8], text: 'b', side: 1, off: 26 });
+    arrow(p, { name: 'AP', from: [8, 2], vec: [-2, 2], cls: 'curve-c' });
+    arrow(p, { name: 'OP', from: [0, 0], vec: [6, 4], cls: 'curve-b' });
+    p.point(0, 0, { label: 'O', dx: -14, dy: 28, anchor: 'end' });
+    p.point(8, 2, { label: 'A', dx: 14, dy: 28 });
+    p.point(2, 8, { label: 'B', dx: -14, dy: -10, anchor: 'end' });
+    p.point(6, 4, { label: 'P', dx: 12, dy: -8 });
+    p.text(4.2, 6.3, '2 parts', { anchor: 'start' });
+    p.text(7.2, 4.6, '1 part', { anchor: 'start' });
+    p.text(7.9, 3.5, 'one third of', { anchor: 'start' });
+    p.text(7.9, 2.55, `(b ${MINUS} a)`, { anchor: 'start' });
+    return finish(p, { id: 'vectors-2d-ratio-letters', title: 'The route from O to P through A', desc: 'A triangle OAB. Arrows a and b go from O to A and from O to B. P is on the side AB, with 1 part from A to P and 2 parts from P to B. A dotted arrow from A to P is marked as one third of (b - a). A dashed arrow goes straight from O to P.' });
   },
 
   // ---- lesson 5: geometric proof ----
@@ -194,6 +279,16 @@ export const FIGURES = {
     p.point(7, 4, { label: 'C', dx: 14, dy: 30 });
     return finish(p, { id: 'vectors-2d-collinear', title: 'Three points on one line', desc: 'Three points A at (1, 1), B at (3, 2) and C at (7, 4) lie on one straight line. The arrow from A to B is labelled AB. The arrow from B to C is labelled BC and is twice as long, pointing the same way.' });
   },
+
+  // ---- lesson 5: the diagonals of a parallelogram, one step at a time ----
+  'vectors-2d-diagonal': () => diagonals('vectors-2d-diagonal', false, {
+    title: 'The parallelogram OABC and its diagonal OB',
+    desc: 'A parallelogram with corners O, A, B and C in order. An arrow a goes from O to A and an arrow c goes from O to C. An arrow from A to B is also labelled c. A dashed arrow along the diagonal from O to B is labelled a + c.',
+  }),
+  'vectors-2d-diagonals': () => diagonals('vectors-2d-diagonals', true, {
+    title: 'Both diagonals of the parallelogram OABC and the point where they cross',
+    desc: 'The same parallelogram OABC with both diagonals. A dashed arrow from O to B is labelled a + c. A dotted arrow from A to C is labelled c - a. A dot marks where the two diagonals cross, labelled half of (a + c). It is halfway along each diagonal.',
+  }),
 
   // ---- the flip: magnitude and direction back to components ----
   'vectors-2d-flip': () => {

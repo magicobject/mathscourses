@@ -7,6 +7,7 @@
 // unknown is a letter, and `hideDerived` takes off the derived data-* (flight time, range, greatest height), so no figure
 // says an answer, even in its markup.
 import { projectilePath, motionGraph, forceDiagram } from '../figure-lib.mjs';
+import { insertBefore, placesOn } from '../graph-places.mjs';
 
 const GRAVITY = 9.8;
 const DEGREE = '\u00b0';
@@ -48,11 +49,45 @@ const pathGraph = ({ id, title, desc, speed, tangents, names = ['', ''], x, y, m
   return motionGraph({ kind: 'displacement-time', ...first, second, lineLabel: second ? names[0] : '', labelAt, xName: 'x', xUnit: 'm', yName: 'y', yUnit: 'm', x, y, marks, tickHalo: true, id, title, desc });
 };
 
+const STEEP_NAME_AT = Object.freeze({ dx: -88, dy: -284, anchor: 'start' }); // beside the top of the steep path, away from the wall
+
+/** A dotted path at `speed` with tan(angle) = `tangent`. `at` gives the place of (across, up) on the graph it is added to. */
+const thirdPath = (at, speed, tangent) => {
+  const [height, end] = [pathHeight(speed, tangent), levelRange(speed, tangent)];
+  const points = Array.from({ length: 81 }, (_, i) => (end * i) / 80).map((across) => at(across, height(across)).join(','));
+  return `<polyline class="curve-c" data-tangent="${tangent}" points="${points.join(' ')}"/>`;
+};
+
+/**
+ * The same graph with the wall drawn, from the ground to its top at `wall` = { x, height }, and, when `between` is given (tan of
+ * a third launch angle), a dotted path between the two. The places come from the graph's own tick marks.
+ */
+const wallGraph = ({ wall, between = null, ...options }) => {
+  const svg = pathGraph(options);
+  const at = placesOn(svg, options);
+  const [[wallX, footY], [, topY]] = [at(wall.x, 0), at(wall.x, wall.height)];
+  let extra = `<line class="support" style="stroke-width:8" data-wall="${wall.x},${wall.height}" x1="${wallX}" y1="${footY}" x2="${wallX}" y2="${topY}"/>`;
+  if (between) {
+    const [nameX, nameY] = at(between.nameAt.x, between.nameAt.y);
+    extra += `${thirdPath(at, options.speed, between.tangent)}<text class="svg-t small halo" x="${nameX}" y="${nameY}" text-anchor="middle">${between.name}</text>`;
+  }
+  return insertBefore(svg, '<circle class="pt"', extra);
+};
+
+/** Three paths at one speed (tan of each launch angle): solid, dashed and dotted. */
+const threePaths = ({ tangents: [first, second, third], ...options }) => {
+  const svg = pathGraph({ ...options, tangents: [first, second] });
+  return insertBefore(svg, '<circle class="pt"', thirdPath(placesOn(svg, options), options.speed, third));
+};
+
 /** A sight line from the launch point to a target: the given values only, no path, so no angle is shown. */
 const targetSketch = ({ id, title, desc, across, up, targetLabel, x, y }) => motionGraph({
   kind: 'displacement-time', points: [[0, 0], [across, up]], xName: 'x', xUnit: 'm', yName: 'y', yUnit: 'm', x, y,
   marks: [{ t: across, y: up, label: targetLabel, dx: -12, dy: up >= 0 ? -14 : 24, anchor: 'end' }], tickHalo: true, id, title, desc,
 });
+
+/** Where the paths with tan(angle) 0.75 and 2 cross at a speed of 20: the two values of k for one target add up to 2u^2/(gx). */
+const REACH_CROSSING = (() => { const x = (2 * 20 * 20) / (GRAVITY * (0.75 + 2)); return { x, y: pathHeight(20, 0.75)(x) }; })();
 
 export const FIGURES = {
   // ---- section 1: from two motions to one equation ----
@@ -184,11 +219,19 @@ export const FIGURES = {
   }),
 
   // ---- section 4: hitting a target and clearing a wall ----
-  'projectile-path-worked-wall': () => pathGraph({
+  'projectile-path-worked-wall': () => wallGraph({
+    wall: { x: 30, height: 2.5 }, secondLabelAt: STEEP_NAME_AT,
     id: 'projectile-path-worked-wall', speed: 21, tangents: [0.5, 2.5], names: ['flat', 'steep'],
     x: [0, 50, 10], y: [0, 20, 5], marks: [{ t: 30, y: 2.5, label: 'top of wall', dx: 14, dy: -16 }],
     title: 'Two paths at 21 metres per second that touch the top of a wall 30 metres away',
-    desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both pass through the marked point, the top of a wall that stands 30 metres across with its top 2.5 metres up. The solid curve is flat and the dashed curve is steep. The wall itself is not drawn.',
+    desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both pass through the marked point, the top of a wall that stands 30 metres across with its top 2.5 metres up. The solid curve is flat and the dashed curve is steep. The wall is an upright line from the ground to the marked point.',
+  }),
+  'projectile-path-worked-wall-between': () => wallGraph({
+    id: 'projectile-path-worked-wall-between', speed: 21, tangents: [0.5, 2.5], names: ['flat', 'steep'],
+    secondLabelAt: STEEP_NAME_AT, wall: { x: 30, height: 2.5 }, between: { tangent: 1, name: 'between: clears', nameAt: { x: 38, y: 12 } },
+    x: [0, 50, 10], y: [0, 20, 5], marks: [{ t: 30, y: 2.5, label: 'wall', dx: 16, dy: -10 }],
+    title: 'A path between the two grazing paths, passing well above the wall',
+    desc: 'The same two curves and the same wall, 30 metres across and 2.5 metres high. The solid curve is flat, the dashed curve is steep, and both pass through the top of the wall. A third, dotted curve is launched at an angle between the other two. It is labelled between: clears, and it is 10 metres up when it reaches the wall, well above the top.',
   }),
   'projectile-path-worked-speed': () => flight({
     id: 'projectile-path-worked-speed', speed: speedToClear(40, 25, 3), angle: 40,
@@ -280,5 +323,12 @@ export const FIGURES = {
     labels: { speed: `30 ${SPEED_UNIT}`, angle: `40${DEGREE}`, range: 'X' }, walls: [{ x: 45, height: 2.4, label: 'fence 2.4 m' }],
     title: 'A ball hit at 30 metres per second and 40 degrees towards a fence',
     desc: 'The path of a ball hit from level ground at 30 metres per second at 40 degrees above the horizontal, drawn to scale. The launch velocity is a long arrow with the 40 degree angle marked. A fence 2.4 metres high stands 45 metres across, drawn as a post labelled fence 2.4 m. The horizontal distance from the launch point to the landing point is a dimension line labelled X.',
+  }),
+  // ---- section 2: how many launch angles a target has ----
+  'projectile-path-reach': () => threePaths({
+    id: 'projectile-path-reach', speed: 20, tangents: [0.75, 2, 1.2], names: ['flat', 'steep'], labelAt: { dx: -300, dy: -34 }, secondLabelAt: { dx: -110, dy: -260, anchor: 'start' }, x: [0, 50, 10], y: [0, 20, 5],
+    marks: [{ t: REACH_CROSSING.x, y: REACH_CROSSING.y, label: 'two paths', dx: -12, dy: 32, anchor: 'end' }, { t: 38, y: 13, label: 'out of reach', dx: 0, dy: -18, anchor: 'middle' }],
+    title: 'Three paths at one speed, a target that two of them pass through and a target that is out of reach',
+    desc: 'A graph of height in metres against distance in metres. Three curved paths leave the origin at the same speed and different angles: a flat solid one, a steep dashed one and a dotted one between them. The solid and dashed paths cross at a marked point labelled two paths. Another marked point, further to the right and higher up, is labelled out of reach. All three paths pass below it.',
   }),
 };

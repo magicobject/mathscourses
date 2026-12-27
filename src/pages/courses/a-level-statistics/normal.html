@@ -92,6 +92,7 @@
     <p><b>An example first.</b> A machine fills bags of rice. 500 bags are weighed, to the nearest 0.1 gram, and the histogram below shows the masses.</p>
     <figure class="figure-lg">{fig:normal-rice-histogram}<figcaption>500 bags of rice. The bars are highest in the middle, near 1005 grams, and fall away the same on both sides.</figcaption></figure>
     <p>The shape has one peak, in the middle. It is symmetrical. Most bags are close to the middle, and very few are far from it. In Diagrams for one variable you scaled a histogram so that its total area is 1: then the area over an interval is the probability that a bag chosen at random is in it. Scaled like that, these bars follow a smooth bell-shaped curve. That curve is a <em>normal curve</em>.</p>
+    <figure class="figure-lg">{fig:normal-rice-scaled}<figcaption>The same bars, scaled so that their total area is 1, with a normal curve over them.</figcaption></figure>
     <p>A normal curve is fixed by two numbers: its mean {m:mu}, where the peak is, and its standard deviation {m:sigma}, which says how spread out it is. The 500 masses have a mean of about 1005 grams and a standard deviation of about 4 grams (worked out as in Location and spread), so for the rice take {m:mu=1005} and {m:sigma=4}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:X sim N(mu, sigma^2)}, read &ldquo;{m:X} has the normal distribution with mean {m:mu} and variance {m:sigma^2}&rdquo;. The second number is the <em>variance</em>, the square of the standard deviation: {m:N(1005, 16)} and {m:N(1005, 4^2)} are the same distribution, with {m:sigma=4}.</p>
@@ -105,6 +106,7 @@
       </ul>
     </div>
     <figure class="figure-lg">{fig:normal-rice-curve}<figcaption>The model {m:X sim N(1005, 4^2)} for the mass of a bag. The dots are the points of inflection, one standard deviation either side of the mean. The axis is marked at the mean and at 1, 2 and 3 standard deviations either side.</figcaption></figure>
+    <figure class="figure-lg">{fig:normal-rice-bands}<figcaption>The area within 1, 2 and 3 standard deviations of the mean.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: reading the model</h3>
       <p>The mass {m:X} grams of a bag of rice is modelled by {m:X sim N(1005, 16)}. Find the standard deviation, the points of inflection of the curve, and the interval that holds about 95% of the masses.</p>
@@ -115,6 +117,7 @@
       <h3>Worked example: a percentage from the symmetry</h3>
       <p>With the same model, about what percentage of bags weigh more than 1009 grams?</p>
       <ol class="steps"><li>1009 is {m:mu+sigma}: one standard deviation above the mean.</li><li>About 68% are within 1 standard deviation, so about {m:100-68=32}% are outside, on the two sides together.</li><li>The curve is symmetrical, so half of that is above: {m:32/2=16}%.</li></ol>
+      <figure class="figure-lg">{fig:normal-rice-tails}<figcaption>The middle 68% leaves 32%, shared equally between the two tails. All three percentages are approximate.</figcaption></figure>
       <p>So about 16% of the bags weigh more than 1009 grams.</p>
     </div>
     <div class="worked faded">
@@ -136,7 +139,7 @@
       </ul>
       <div class="solution"><p>{m:sigma=sqrt(2.25)=1.5}, so the point of inflection on the right is at {m:24+1.5=25.5}.</p></div>
     </div>
-    <div class="q" data-answers="1.8" data-mode="value">
+    <div class="q" data-answers="1.8" data-mode="value" data-context="nature">
       <p class="qtext">The heights, in cm, of plants of one kind are modelled by a normal distribution. Its curve has points of inflection at 14.2 cm and 17.8 cm. Find the standard deviation, exactly. Type the number only.</p>
       <ol class="ladder"><li>The points of inflection are one standard deviation either side of the mean.</li><li>The gap between them, {m:17.8-14.2}, is two standard deviations.</li></ol>
       <ul class="wrong">
@@ -218,12 +221,14 @@
     <div class="worked">
       <h3>Worked example: less than</h3>
       <p>{m:X sim N(1005, 16)}. Find {m:P(X<1001.4)}, to 4 decimal places.</p>
+      <figure class="figure-lg">{fig:normal-rice-less-than}<figcaption>Less than: the area to the left of 1001.4.</figcaption></figure>
       <ol class="steps"><li>{m:sigma=sqrt(16)=4}. A lower value 10 standard deviations below the mean is {m:1005-40=965}.</li><li>Lower value 965, upper value 1001.4, {m:sigma=4}, {m:mu=1005}: the calculator gives 0.184060&hellip;</li></ol>
       <p>So {m:P(X<1001.4)=0.1841} to 4 decimal places.</p>
     </div>
     <div class="worked">
       <h3>Worked example: more than</h3>
       <p>With the same model, find {m:P(X>1012)}, to 4 decimal places.</p>
+      <figure class="figure-lg">{fig:normal-rice-more-than}<figcaption>More than: the area to the right of 1012.</figcaption></figure>
       <ol class="steps"><li>Lower value 1012, upper value {m:1005+40=1045}, {m:sigma=4}, {m:mu=1005}: the calculator gives 0.040059&hellip;</li><li>Or, with an upper value only: {m:P(X<1012)=0.959941}, so {m:P(X>1012)=1-0.959941=0.040059}.</li></ol>
       <p>So {m:P(X>1012)=0.0401} to 4 decimal places. About 4 bags in every 100 weigh more than 1012 grams.</p>
     </div>
@@ -271,7 +276,7 @@
       </ul>
       <div class="solution"><p>{m:P(6.8<X<8.1)=0.804174}, which is 0.8042. From a table (lesson 3), {m:0.9192-0.1151=0.8041}: both are accepted.</p></div>
     </div>
-    <div class="q" data-answers="0.3085" data-mode="value">
+    <div class="q" data-answers="0.3085" data-mode="value" data-context="nature">
       <p class="qtext">The heights of a kind of sunflower, in cm, are modelled by {m:N(165, 144)}. Find the probability that a sunflower chosen at random is taller than 171 cm, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Let {m:H} be the height: {m:H sim N(165, 144)}, so {m:sigma=12}.</li><li>You want {m:P(H>171)}.</li></ol>
       <ul class="wrong">
@@ -287,7 +292,7 @@
       </ul>
       <div class="solution"><p>{m:P(45<X<55)=0.788700}, which is 0.7887. From a table (lesson 3), {m:0.8944-0.1056=0.7888}: both are accepted.</p></div>
     </div>
-    <div class="q" data-answers="0.0591;0.0594" data-mode="value">
+    <div class="q" data-answers="0.0591;0.0594" data-mode="value" data-context="electronics">
       <p class="qtext">The time, in hours, that a fully charged phone battery lasts is modelled by {m:N(38.5, 2.56)}. Find the probability that a battery lasts less than 36 hours, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:sigma=sqrt(2.56)=1.6}.</li><li>Lower value far below 38.5, upper value 36.</li></ol>
       <ul class="wrong">
@@ -313,6 +318,7 @@
     <h2>3. The standard normal distribution</h2>
     <p><b>An example first.</b> A bag of rice weighs 1011 grams. The model is {m:X sim N(1005, 4^2)}, so the bag is 6 grams above the mean, which is {m:frac(1011-1005, 4)=1.5} standard deviations. That number, how many standard deviations a value is above the mean, is its <em>z-value</em>. A value below the mean has a negative z-value.</p>
     <p>Every normal curve has the same shape once you measure in standard deviations from the mean (Why it works, near the end of the page, says why). So the probability that a bag weighs less than 1011 grams is the same as the probability that a normal value is less than 1.5 standard deviations above its mean. The normal distribution with mean 0 and standard deviation 1 is called the <em>standard normal distribution</em>, and its variable is called {m:Z}.</p>
+    <figure class="figure-lg">{fig:normal-two-scales}<figcaption>One curve, two scales. The hatched area is {m:P(X<1011)} on the scale of grams and {m:P(Z<1.5)} on the scale of {m:z}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:Z sim N(0, 1)}. If {m:X sim N(mu, sigma^2)}, a value {m:x} has z-value</p>
       <p>{m:z=frac(x-mu, sigma)}, and {m:P(X<x)=P(Z<z)}.</p>
@@ -335,7 +341,8 @@
       <ol class="steps"><li>{m:sigma=2}, so {m:z=frac(13.32-15, 2)=-0.84}.</li><li>{m:P(X>13.32)=P(Z>-0.84)}. By symmetry, {m:P(Z>-0.84)=P(Z<0.84)}.</li><li>The calculator (with {m:sigma=1}, {m:mu=0}) gives {m:P(Z<0.84)=0.799546} (a table gives 0.7995).</li><li>In the same way, the area to the left of {m:-0.84} is {m:P(Z<-0.84)=P(Z>0.84)=1-0.799546=0.200454}.</li></ol>
       <p>So {m:P(X>13.32)=0.7995} to 4 decimal places.</p>
     </div>
-    <figure class="figure-lg">{fig:normal-standard-shaded}<figcaption>{m:P(Z>-0.84)}: the hatched area. By symmetry it is the same size as the area to the left of 0.84.</figcaption></figure>
+    <figure class="figure-lg">{fig:normal-standard-shaded}<figcaption>{m:P(Z>-0.84)}: the hatched area.</figcaption></figure>
+    <figure class="figure-lg">{fig:normal-standard-mirror}<figcaption>{m:P(Z<0.84)}: the mirror image, so by symmetry the same size.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:X sim N(90, 64)}. Find {m:P(X<99.2)}, to 4 decimal places, by standardising.</p>
@@ -389,7 +396,7 @@
       </ul>
       <div class="solution"><p>{m:P(Z<1.26)-P(Z<-0.5)=0.587628}, which is 0.5876. From a table, {m:0.8962-0.3085=0.5877}: both are accepted.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="athletics">
       <p class="qtext">In a 100 metre race, runner A&rsquo;s time is 12.9 seconds; times in A&rsquo;s age group are modelled by {m:N(13.5, 0.16)}. Runner B&rsquo;s time is 12.4 seconds; times in B&rsquo;s age group are modelled by {m:N(13.1, 0.25)}. Which runner did better, compared with their own age group?</p>
       <ul class="options">
         <li data-correct>Runner A, who is 1.5 standard deviations faster than the group mean, against 1.4 for runner B</li>
@@ -432,18 +439,21 @@
       <h3>Worked example: the value below which 90% lie</h3>
       <p>{m:X sim N(1005, 16)}. Find {m:a} such that {m:P(X<a)=0.9}, to 1 decimal place.</p>
       <ol class="steps"><li>Inverse normal: area 0.9, {m:sigma=4}, {m:mu=1005}. The calculator gives 1010.126&hellip;</li><li>Or: area 0.9 with {m:sigma=1}, {m:mu=0} gives {m:z=1.2816}, and {m:a=1005+1.2816*4=1010.126}.</li></ol>
+      <figure class="figure-lg">{fig:normal-flip-lower-area}<figcaption>The area to the left of {m:a} is known, so enter it: 0.9.</figcaption></figure>
       <p>So {m:a=1010.1} grams to 1 decimal place: 90% of bags weigh less than this.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the heaviest 5%</h3>
       <p>With the same model, find {m:b} such that {m:P(X>b)=0.05}, to 1 decimal place.</p>
       <ol class="steps"><li>The area to the right of {m:b} is 0.05, so the area to the left is {m:1-0.05=0.95}.</li><li>Inverse normal: area 0.95, {m:sigma=4}, {m:mu=1005} gives 1011.579&hellip;</li></ol>
+      <figure class="figure-lg">{fig:normal-flip-upper-area}<figcaption>The hatched area is to the right of {m:b}. The calculator needs the rest, to the left: 0.95.</figcaption></figure>
       <p>So {m:b=1011.6} grams to 1 decimal place.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the middle 95%</h3>
       <p>With the same model, find the limits of the middle 95% of masses, each to 1 decimal place.</p>
       <ol class="steps"><li>The middle 95% leaves {m:0.05} outside, {m:0.025} in each tail.</li><li>Lower limit: area 0.025 gives 997.160&hellip;</li><li>Upper limit: area {m:1-0.025=0.975} gives 1012.8399&hellip;</li></ol>
+      <figure class="figure-lg">{fig:normal-flip-middle-area}<figcaption>The lower limit has 0.025 to its left. The upper limit has {m:0.025+0.95=0.975} to its left.</figcaption></figure>
       <p>So the middle 95% lies between 997.2 and 1012.8 grams, {m:1.96*4=7.84} grams either side of the mean. Lesson 1&rsquo;s rule gave 997 to 1013.</p>
     </div>
     <div class="worked faded">
@@ -482,7 +492,7 @@
       </ul>
       <div class="solution"><p>The inverse normal gives 0.5244, which is 0.52 to 2 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="166.9;166.8" data-mode="value">
+    <div class="q" data-answers="166.9;166.8" data-mode="value" data-context="food business">
       <p class="qtext">The masses of apples from an orchard, in grams, are modelled by {m:N(150, 144)}. The heaviest 8% are sold as &ldquo;large&rdquo;. Find the least mass of a large apple, to 1 decimal place. Type the number only.</p>
       <ol class="ladder"><li>Let {m:M} be the mass, and {m:m} the least mass of a large apple: {m:P(M>m)=0.08}.</li><li>Area to the left 0.92, {m:sigma=12}, {m:mu=150}.</li></ol>
       <ul class="wrong">
@@ -530,6 +540,7 @@
     <div class="worked">
       <h3>Worked example: an unknown mean</h3>
       <p>{m:X sim N(mu, 9)} and {m:P(X<20)=0.85}. Find {m:mu}, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:normal-unknown-mean}<figcaption>More than half of the area is to the left of 20, so 20 is above the mean.</figcaption></figure>
       <ol class="steps"><li>Area 0.85 gives {m:z=1.036433}, and {m:sigma=3}.</li><li>{m:frac(20-mu, 3)=1.036433}, so {m:20-mu=3.109300}.</li><li>{m:mu=20-3.109300=16.890700}.</li></ol>
       <p>So {m:mu=16.9} to 3 significant figures. Check: with {m:mu=16.8907}, {m:P(X<20)=0.85}.</p>
     </div>
@@ -542,6 +553,7 @@
     <div class="worked">
       <h3>Worked example: both unknown</h3>
       <p>{m:X sim N(mu, sigma^2)}, {m:P(X<31)=0.1} and {m:P(X>58)=0.25}. Find {m:sigma} and {m:mu}, each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:normal-both-unknown}<figcaption>31 cuts off a lower tail of 0.1, and 58 an upper tail of 0.25. So the mean is between them.</figcaption></figure>
       <ol class="steps"><li>Area 0.1 gives {m:z=-1.281552}: {m:31-mu=-1.281552 sigma}.</li><li>Area {m:1-0.25=0.75} gives {m:z=0.674490}: {m:58-mu=0.674490 sigma}.</li><li>Subtract the first equation from the second: the {m:mu} goes. {m:58-31=27} and {m:0.674490-(-1.281552)=1.956042}, so {m:27=1.956042 sigma} and {m:sigma=13.8034}.</li><li>{m:mu=31+1.281552*13.8034=48.6898}.</li></ol>
       <p>So {m:sigma=13.8} and {m:mu=48.7}, to 3 significant figures. Check: 31 is below the mean and 58 is above it, as the probabilities say.</p>
     </div>
@@ -572,7 +584,7 @@
       </ul>
       <div class="solution"><p>{m:z=-1.036433}, so {m:sigma=frac(-3, -1.036433)=2.8945}, which is 2.89. With {m:z} from a table, {m:-1.04}, you get 2.88: both are accepted.</p></div>
     </div>
-    <div class="q" data-answers="50.09" data-mode="value">
+    <div class="q" data-answers="50.09" data-mode="value" data-context="engineering">
       <p class="qtext">A machine cuts bolts whose lengths, in mm, are modelled by {m:N(mu, 0.04)}. 2% of the bolts are longer than 50.5 mm. Find {m:mu}, to 2 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The area to the left of 50.5 is {m:1-0.02=0.98}, and {m:sigma=0.2}.</li><li>Area 0.98 gives {m:z=2.0537}.</li></ol>
       <ul class="wrong">
@@ -598,7 +610,7 @@
       <ol class="ladder"><li>The area to the left of 80 is 0.95. Is 80 above or below the mean?</li><li>Area 0.95 gives {m:z=1.6449}.</li></ol>
       <div class="solution"><p>{m:frac(80-mu, sigma)=1.6449}: the z-value of 80, from an area of 0.95 to its left.</p></div>
     </div>
-    <div class="q" data-answers="19.1;19.2" data-mode="value">
+    <div class="q" data-answers="19.1;19.2" data-mode="value" data-context="food">
       <p class="qtext">The masses of pears in a crate, in grams, are modelled by {m:N(180, sigma^2)}. 30% of the pears weigh less than 170 grams. Find {m:sigma}, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Area 0.3 gives {m:z=-0.5244}.</li><li>{m:frac(170-180, sigma)=-0.5244}.</li></ol>
       <ul class="wrong">
@@ -634,6 +646,7 @@
       <h3>Worked example: a sample that does not fit</h3>
       <p>50 parcels at a depot have a mean mass of 2.1 kg, a median of 1.5 kg and a standard deviation of 1.6 kg. Is a normal model reasonable?</p>
       <ol class="steps"><li>The mean is well above the median, so a few heavy parcels pull the mean up: the masses are not symmetrical.</li><li>{m:N(2.1, 1.6^2)} gives {m:P(X<0)=0.0947}: about 9% of parcels would have a negative mass, which is impossible.</li></ol>
+      <figure class="figure-lg">{fig:normal-parcels}<figcaption>{m:N(2.1, 1.6^2)}. The hatched area is the probability that the model gives to masses below 0 kg.</figcaption></figure>
       <p>So a normal model is not reasonable for these masses.</p>
     </div>
     <div class="worked faded">
@@ -648,7 +661,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: does the model fit?</h2>
     <p>The first three questions use the course&rsquo;s practice data set: <a href="data-set.html">the practice data set</a> describes it and has the file to download. The column <b>tmax_degC</b> is the mean daily maximum temperature for the month, in degrees Celsius: the average, over the days of that month, of each day&rsquo;s highest temperature. The column <b>rain_mm</b> is the total rainfall in the month, in millimetres.</p>
-    <div class="q" data-answers="0.138" data-mode="value">
+    <div class="q" data-answers="0.138" data-mode="value" data-context="weather">
       <p class="qtext">At Oxford, the 30 values of tmax_degC for July (one for each year from 1991 to 2020) have mean 23.05 &deg;C and standard deviation 1.79 &deg;C (dividing by 30). Model the July tmax_degC at Oxford by a normal distribution with this mean and standard deviation. Find the probability the model gives to a July with tmax_degC above 25 &deg;C, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>{m:T sim N(23.05, 1.79^2)}. You want {m:P(T>25)}.</li><li>Lower value 25, an upper value far above 23.05, {m:sigma=1.79}, {m:mu=23.05}.</li></ol>
       <ul class="wrong">
@@ -656,7 +669,7 @@
       </ul>
       <div class="solution"><p>{m:P(T>25)=1-P(T<25)=1-0.862008=0.137992}, which is 0.138.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
+    <div class="q" data-answers="4" data-mode="value" data-context="weather">
       <p class="qtext">Open the practice data set. In how many of the 30 Julys at Oxford, from 1991 to 2020, was tmax_degC above 25 &deg;C? Give a whole number. Type the number only.</p>
       <ol class="ladder"><li>Keep the rows where the station is Oxford and the month is 7.</li><li>Count the values of tmax_degC that are more than 25.</li></ol>
       <ul class="wrong">
@@ -664,7 +677,7 @@
       </ul>
       <div class="solution"><p>The Julys of 1995 (25.1), 2006 (27.1), 2013 (25.5) and 2018 (27.4): 4 of them. The normal model expects about {m:30*0.138=4.14}, so on this count the model agrees well with the data.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">The histogram shows the monthly rainfall at Oxford, rain_mm in the practice data set, for all 360 months from 1991 to 2020. Is a normal model reasonable for the monthly rainfall?</p>
       <figure class="qfig-lg">{fig:normal-oxford-rain}</figure>
       <ul class="options">
@@ -720,7 +733,7 @@
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise a normal model, name the feature of the data that does not fit and say <em>why</em> it does not fit in this context. &ldquo;The data are skewed&rdquo; is a start; &ldquo;a few very large claims give a long tail to the right&rdquo; says why.</p>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="money">
       <p class="qtext">Why may a normal model be poor for the yearly incomes of the households in a town?</p>
       <ul class="options">
         <li data-correct>A small number of households earn far more than the rest, which gives a long tail to the right</li>
@@ -890,7 +903,7 @@
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Write the distribution and the probability in symbols before the number.</p>
     <h3>Question 1 (7 marks)</h3>
     <p>The mass {m:M} grams of a mango from a grower is modelled by {m:M sim N(210, 30^2)}.</p>
-    <div class="q" data-answers="0.0912;0.0918" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.0912;0.0918" data-mode="value" data-marks="2" data-context="food">
       <p class="qtext"><b>(a)</b> [2 marks] Find the probability that a mango weighs more than 250 grams, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:sigma=30}. You want {m:P(M>250)}.</li><li>Lower value 250 and an upper value far above 210, or {m:1-P(M<250)}.</li></ol>
       <ul class="wrong">
@@ -912,7 +925,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:P(M<255)-P(M<195)}, or the normal function from 195 to 255</li><li><b>A1</b> for 0.6247</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="166" data-mode="value" data-marks="3">
+    <div class="q" data-answers="166" data-mode="value" data-marks="3" data-context="food">
       <p class="qtext"><b>(c)</b> [3 marks] The lightest 7% of mangoes are rejected. Find the greatest mass of a rejected mango, to the nearest gram. Type the number only.</p>
       <ol class="ladder"><li>Let {m:m} be the greatest mass of a rejected mango: {m:P(M<m)=0.07}.</li><li>Area 0.07 gives a negative z-value: {m:z=-1.4758}.</li></ol>
       <ul class="wrong">
@@ -947,7 +960,7 @@
         <ul class="markscheme"><li><b>M1</b> for substituting {m:sigma} into one equation</li><li><b>A1</b> for 50.8</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="travel weather">
       <p class="qtext"><b>(c)</b> [2 marks] In stormy weather, crossings take a good deal longer. Explain why this may make one normal model unsuitable for all the crossings in a year. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Do stormy crossings and calm crossings have the same mean time?</li><li>What would a histogram of a whole year&rsquo;s crossings look like?</li></ol>
       <div class="solution">
@@ -968,7 +981,7 @@
         <ul class="markscheme"><li><b>B1</b> for 14 and 15.6</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.1587" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.1587" data-mode="value" data-marks="2" data-context="travel">
       <p class="qtext"><b>(b)</b> [2 marks] Find the probability that a journey chosen at random takes less than 14 minutes, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>You want {m:P(T<14)}, with {m:sigma=0.8}.</li><li>14 is one standard deviation below the mean.</li></ol>
       <ul class="wrong">
@@ -979,7 +992,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:P(T<14)} with the normal function, or {m:P(Z<-1)}</li><li><b>A1</b> for 0.1587</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.0283" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.0283" data-mode="value" data-marks="3" data-context="travel">
       <p class="qtext"><b>(c)</b> [3 marks] Five journeys are chosen at random, and their times are independent. Find the probability that exactly 3 of them take less than 14 minutes, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Each journey is a trial: a success is a time under 14 minutes, with the probability from part (b).</li><li>The number of successes {m:Y} has {m:Y sim B(5, 0.158655)}. You want {m:P(Y=3)}.</li></ol>
       <ul class="wrong">
@@ -1037,6 +1050,28 @@
         <li data-if="0.0787">That is half of the probability for one group. Add the half from the other group.</li>
       </ul>
       <div class="solution"><p>Adults: from 165 to 175 is from 3 to 1 standard deviations below 180. The probability is {m:0.998650-0.841345=0.157305}.</p><p>Juniors: 165 to 175 is from 1 to 3 standard deviations above 160. By symmetry the probability is the same.</p><p>Half of 0.157305 from each group adds up to 0.157305 for all the members, which is 0.1573. From a table, {m:0.9987-0.8413=0.1574}: both are accepted.</p><p>The single model says 0.345, more than twice as much. Its mean and standard deviation are right, but its peak is at 170, where the real distribution has a dip between two humps. Two good normal models mixed together need not make a normal one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="normal">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why a normal probability is an area, how standardising helps you find it, and why {m:P(X=a)} is 0. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>A normal curve is bell-shaped and the total area under it is 1. The probability that {m:X} falls in an interval is the area over that interval. A single value has no width, so {m:P(X=a)=0}.</p>
+      <p>Let {m:X sim N(73, 6^2)} be the mass of a plum in grams. To find {m:P(X>81.7)}, standardise: {m:z=frac(81.7-73, 6)=1.45}, so 81.7 is 1.45 standard deviations above the mean. Then {m:P(X>81.7)=P(Z>1.45)=1-0.9265=0.0735}. About 7.4% of plums weigh more than 81.7 grams.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that probability is area under the curve, and the total area is 1 <a class="explain-back" href="#s-1-the-shape-of-the-normal-curve">Look again: 1. The shape of the normal curve</a></li>
+        <li>says why a single value has probability 0: it has no width <a class="explain-back" href="#s-1-the-shape-of-the-normal-curve">Look again: 1. The shape of the normal curve</a></li>
+        <li>standardises with {m:z=frac(x-mu, sigma)} and says what {m:z} means <a class="explain-back" href="#s-3-the-standard-normal-distribution">Look again: 3. The standard normal distribution</a></li>
+        <li>gives the answer as a probability or proportion, in the words of the context <a class="explain-back" href="#s-2-probabilities-from-your-calculator">Look again: 2. Probabilities from your calculator</a></li>
+      </ul>
     </div>
   </div>
 </section>

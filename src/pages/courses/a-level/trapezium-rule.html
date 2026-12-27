@@ -466,8 +466,8 @@
         <li>From 1 to 2, every x is above 0.577, so {m:f''(x)>0}. The curve bends upwards, so the estimate is too big.</li>
         <li>From 0 to 1, the curve bends downwards for {m:x<0.577} and upwards after that. The shape cannot decide, so you cannot tell from the shape alone.</li>
       </ol>
-      <!-- No figure: this shows how to use the second derivative. -->
     </div>
+    <figure class="figure-lg">{fig:trapezium-rule-both}<figcaption>Look at the curve {m:y=frac(1, 1+x^2)} with 2 strips. The first straight top lies under the curve, and the second lies over it.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a curve below the x-axis</h3>
       <p>The curve {m:y=x^2-9} is below the x-axis for {m:0<=x<=2}. The trapezium rule is used to estimate the area between the curve and the x-axis. Is the estimate too big or too small?</p>
@@ -476,8 +476,8 @@
         <li>With 2 strips, the estimate of the integral is{md:frac(1, 2)*1*[-9-5+2(-8)]=-15}The exact integral is {m:frac(8, 3)-18=-15.33"..."}. So {m:-15} is bigger than {m:-15.33}: an over-estimate of the integral.</li>
         <li>The area is the negative of the integral. The estimated area is 15, and the exact area is 15.33. So the estimate of the area is too small.</li>
       </ol>
-      <!-- No figure: this uses the same idea as the first picture of this lesson, with the curve moved below the axis. -->
     </div>
+    <figure class="figure-lg">{fig:trapezium-rule-below}<figcaption>Look at the trapezia hanging below the axis. The hatched pieces are part of the area, but the trapezia leave them out.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Is the trapezium rule estimate of {m:int(0, 1) e^x dx} too big or too small? Use this fact from a later topic: the derivative of {m:e^x} is {m:e^x}.</p>
@@ -598,8 +598,8 @@
         <li>{m:R=0.5(frac(2, 3)+frac(1, 2)+frac(2, 5)+frac(1, 3))=0.95}. {m:T=frac(67, 60)=1.1166"..."}.</li>
         <li>Round the lower bound down and the upper bound up:{md:0.950<=int(1, 3) frac(1, x) dx<=1.12}</li>
       </ol>
-      <!-- No figure: this is a calculation. The shape of the curve is the same as the first picture of lesson 4, turned to fall. -->
     </div>
+    <figure class="figure-lg">{fig:trapezium-rule-falls}<figcaption>Look at the curve {m:y=frac(1, x)}. It falls, so the left-hand rectangles are the tall ones.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find bounds between which {m:int(1, 4) sqrt(x) dx} lies, using 3 strips. The curve only rises and bends downwards, so {m:T<=int(1, 4) sqrt(x) dx<=R}. Give the bounds to 3 significant figures.</p>
@@ -669,6 +669,9 @@
         <tr><td>8</td><td>2.6875</td><td>{m:frac(1, 48)=0.0208}</td></tr>
       </tbody>
     </table>
+    <figure class="figure-lg">{fig:trapezium-rule-error-2}<figcaption>Look at the gaps with 2 strips.</figcaption></figure>
+    <figure class="figure-lg">{fig:trapezium-rule-error-4}<figcaption>Look at the gaps with 4 strips.</figcaption></figure>
+    <figure class="figure-lg">{fig:trapezium-rule-error-8}<figcaption>Look at the gaps with 8 strips. They are now almost too thin to see.</figcaption></figure>
     <p>Each time the number of strips doubles, the error is a quarter of what it was. That pattern is exact for {m:x^2}. For most smooth curves the error shrinks by about the same factor once there are enough strips.</p>
     <div class="key">
       <p><b>Key idea:</b> error and percentage error. <b>[Learn]</b></p>

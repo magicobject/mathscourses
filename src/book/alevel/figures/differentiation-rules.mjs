@@ -155,17 +155,24 @@ function place(p, id) {
     const step = Math.max(1, Math.floor(l.pts.length / 40));
     const anchors = l.pts.filter((_, i) => i % step === 0);
     const want = l.prefer ? { x: p.X(l.prefer[0]), y: p.Y(l.prefer[1]) } : null;
-    const cands = [];
-    const dys = [-10, -14, -20, -28, -38, -50, -64, 0, 6, 12, 20, 28, 38, 50, 66, 84];
-    for (const a of anchors) {
-      const away = want ? Math.hypot(a.x - want.x, a.y - want.y) * 0.6 : 0;
-      for (const [anchor, dxs] of [['start', [10, 16, 24, 34, 46, 60]], ['end', [-10, -16, -24, -34, -46, -60]], ['middle', [-60, -48, -36, -24, -12, 0, 12, 24, 36, 48, 60]]]) {
-        for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: a.x + dx, y: a.y + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 + away });
+    // the spots round the thing, cheapest first, as boxes
+    const spots = (dys, middleDxs) => {
+      const cands = [];
+      for (const a of anchors) {
+        const away = want ? Math.hypot(a.x - want.x, a.y - want.y) * 0.6 : 0;
+        for (const [anchor, dxs] of [['start', [10, 16, 24, 34, 46, 60]], ['end', [-10, -16, -24, -34, -46, -60]], ['middle', middleDxs]]) {
+          for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: a.x + dx, y: a.y + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 + away });
+        }
       }
-    }
-    cands.sort((u, v) => u.cost - v.cost);
-    const boxes = cands.map((c) => ({ ...c, b: boxOf(width, c.x, c.y, c.anchor) }));
-    const best = boxes.find((c) => clear(c.b, l)) ?? boxes.find((c) => clear(c.b, l, true));
+      cands.sort((u, v) => u.cost - v.cost);
+      return cands.map((c) => ({ ...c, b: boxOf(width, c.x, c.y, c.anchor) }));
+    };
+    const boxes = spots([-10, -14, -20, -28, -38, -50, -64, 0, 6, 12, 20, 28, 38, 50, 66, 84], [-60, -48, -36, -24, -12, 0, 12, 24, 36, 48, 60]);
+    // a point's label never crosses an asymptote: when the usual spots are all taken it is searched for on a finer grid. Only a
+    // label for a line may fall back to crossing one
+    const everyOther = (from, to) => Array.from({ length: (to - from) / 2 + 1 }, (_, i) => from + 2 * i);
+    const best = boxes.find((c) => clear(c.b, l))
+      ?? (l.kind === 'point' ? spots(everyOther(-90, 90), everyOther(-60, 60)).find((c) => clear(c.b, l)) : boxes.find((c) => clear(c.b, l, true)));
     if (!best) throw new Error(`${id}: no place for the label of "${l.name}"`);
     placed.push(best.b);
     out.push(`<text style="${HALO}" class="svg-t${l.tone}" data-for="${l.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${label(l.text)}</text>`);
@@ -182,11 +189,52 @@ const start = (id, opts) => {
   PENDING[id].curves = {};
   return p;
 };
+/** A superscript starts a little to the right of its letter: its halo is painted over the letter and would cut it. */
+const spaceSuperscripts = (svg) => svg.replaceAll('<tspan dy="-0.5em"', '<tspan dx="4" dy="-0.5em"');
 const finish = (p, meta) => {
   place(p, meta.id);
-  return p.svg(meta);
+  return spaceSuperscripts(p.svg(meta));
 };
 
+
+/**
+ * The product rule rectangle: u wide and v tall (area uv), and, when `grown`, u + Δu by v + Δv. No axes: the picture is in
+ * pixels, so both stages share one size and the first rectangle stays where it was.
+ */
+function productRectangle(id, grown, meta) {
+  const width = W;
+  const lift = grown ? 0 : 110; // the first stage has no top strip, so it loses that empty band
+  const height = 420 - lift;
+  GEOM[id] = { width, height, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: width, ymin: 0, ymax: height };
+  CURVES[id] = [];
+  ITEMS[id] = [];
+  const p = plane({ axes: false, grid: false, ticks: false, tickLabels: false, width, height, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: width, ymin: 0, ymax: height });
+  const x0 = 84;
+  const x1 = 414; // x1 - x0 is u
+  const x2 = 554; // x2 - x1 is Δu
+  const yBase = 360 - lift;
+  const yTop = 140 - lift; // yBase - yTop is v
+  const yNew = 30; // yTop - yNew is Δv
+  const box = (cls, left, top, right, bottom, extra = '') => p.raw(`<polygon class="${cls}"${extra} points="${left},${top} ${right},${top} ${right},${bottom} ${left},${bottom}"/>`);
+  const word = (x, y, text, halo = true) => p.raw(`<text${halo ? ` style="${HALO}"` : ''} class="svg-t" x="${x}" y="${y}" text-anchor="middle">${label(text)}</text>`);
+  box('shade strip', x0, yTop, x1, yBase);
+  word((x0 + x1) / 2, (yTop + yBase) / 2 + 8, 'area uv', false);
+  word((x0 + x1) / 2, yBase + 40, 'u');
+  word(x0 - 40, (yTop + yBase) / 2 + 8, 'v');
+  if (grown) {
+    const hatched = ' fill="url(#hatch)"';
+    box('shade-hatch strip', x1, yTop, x2, yBase, hatched);
+    box('shade-hatch strip', x0, yNew, x1, yTop, hatched);
+    box('strip', x1, yNew, x2, yTop, ' fill="var(--paper,#fff)"');
+    word((x1 + x2) / 2, (yTop + yBase) / 2 + 8, 'v Δu');
+    word((x0 + x1) / 2, (yNew + yTop) / 2 + 8, 'u Δv');
+    word((x1 + x2) / 2, (yNew + yTop) / 2 - 8, 'Δu Δv');
+    word((x1 + x2) / 2, (yNew + yTop) / 2 + 30, '(tiny)');
+    word((x1 + x2) / 2, yBase + 40, 'Δu');
+    word(x0 - 40, (yNew + yTop) / 2 + 8, 'Δv');
+  }
+  return p.svg({ id, ...meta });
+}
 
 const P = 'differentiation-rules-';
 const E = Math.E;
@@ -204,7 +252,81 @@ const cubeInverse = (x) => {
   return (lo + hi) / 2;
 };
 
+/** A picture drawn from shapes, not from a graph, in a frame `height` units tall and 600 wide. */
+function shapes(id, height) {
+  GEOM[id] = { width: W, height, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: W, ymin: 0, ymax: height };
+  CURVES[id] = [];
+  ITEMS[id] = [];
+  return plane({ axes: false, grid: false, ticks: false, tickLabels: false, width: W, height, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: W, ymin: 0, ymax: height });
+}
+
+const say = (p, x, y, text, anchor = 'middle', tone = '') => p.raw(`<text class="svg-t${tone}" x="${x}" y="${y}" text-anchor="${anchor}">${label(text)}</text>`);
+
+/** The solid head of an arrow whose tip is at (x, y), pointing along (ux, uy), a unit vector. */
+function head(p, x, y, ux, uy) {
+  const bx = x - ux * 16;
+  const by = y - uy * 16;
+  p.raw(`<polygon points="${x},${y} ${f2(bx - uy * 8)},${f2(by + ux * 8)} ${f2(bx + uy * 8)},${f2(by - ux * 8)}" style="fill:var(--ink)"/>`);
+}
+
 export const FIGURES = {
+  // ---- 1. the chain x -> u -> y: the two rates multiply ----
+  [`${P}chain-links`]: () => {
+    const id = `${P}chain-links`;
+    const p = shapes(id, 440);
+    for (const [y, text] of [[20, 'x'], [190, 'u = 3x + 1'], [360, 'y = u^5']]) {
+      p.raw(`<rect class="box" x="90" y="${y}" width="200" height="60" rx="10"/>`);
+      say(p, 190, y + 39, text);
+    }
+    for (const [from, to, text] of [[84, 186, 'du/dx = 3'], [254, 356, 'dy/du = 5u^4']]) {
+      p.raw(`<line class="axis" x1="190" y1="${from}" x2="190" y2="${to - 8}"/>`);
+      head(p, 190, to, 0, 1);
+      say(p, 212, (from + to) / 2 + 9, text, 'start');
+    }
+    p.raw('<polyline class="axis" points="290,50 450,50 450,390 302,390"/>');
+    head(p, 294, 390, -1, 0);
+    say(p, 472, 229, 'dy/dx', 'start', ' alt');
+    return spaceSuperscripts(p.svg({
+      id,
+      title: 'A chain of three boxes: x, then u = 3x + 1, then y = u to the power 5',
+      desc: 'Three boxes, one under another, joined by arrows pointing down. The top box holds x, the middle box u = 3x + 1 and the bottom box y = u^5. The arrow from x to u is labelled du/dx = 3. The arrow from u to y is labelled dy/du = 5u^4. One long arrow runs beside them, from x to y, labelled dy/dx.',
+    }));
+  },
+
+  // ---- 7. the ripple: a small growth in the radius adds a thin ring ----
+  [`${P}ripple-ring`]: () => {
+    const id = `${P}ripple-ring`;
+    const p = shapes(id, 550);
+    p.raw('<circle class="shade-hatch" cx="300" cy="260" r="174" fill="url(#hatch)"/>');
+    p.raw('<circle class="axis" cx="300" cy="260" r="174"/>');
+    p.raw('<circle class="box" cx="300" cy="260" r="146"/>');
+    p.raw('<line class="axis" x1="300" y1="260" x2="403.24" y2="156.76"/>');
+    p.raw('<circle class="pt" cx="300" cy="260" r="7"/>');
+    say(p, 368, 232, 'r', 'start');
+    say(p, 300, 62, 'area about 2\u03c0r \u0394r');
+    say(p, 108, 269, '\u0394r', 'end');
+    // the width of the ring: a line across it, with a tick on each edge
+    p.raw('<line class="axis" x1="126" y1="260" x2="154" y2="260"/>');
+    for (const x of [126, 154]) p.raw(`<line class="axis" x1="${x}" y1="240" x2="${x}" y2="280"/>`);
+    p.raw('<line class="axis" x1="300" y1="440" x2="300" y2="482"/>');
+    head(p, 300, 490, 0, 1);
+    say(p, 300, 526, 'r grows 0.6 cm per second', 'middle', ' alt');
+    return p.svg({
+      id,
+      title: 'A circle of radius r with a thin ring round it, as the radius grows',
+      desc: 'A circle of radius r with a thin hatched ring of width \u0394r round its edge. A short line with a tick at each end crosses the ring and shows that width. The ring is labelled: area about 2\u03c0r \u0394r. An arrow pointing outwards is labelled: r grows 0.6 cm per second.',
+    });
+  },
+
+  // ---- why the product rule has two terms: the product uv as the area of a rectangle, then the rectangle grown ----
+  [`${P}product-area`]: () => productRectangle(`${P}product-area`, false, {
+    title: 'The product uv drawn as the area of a rectangle',
+    desc: 'A rectangle u wide and v tall. It is shaded and labelled area uv.',
+  }),
+  [`${P}product-area-grown`]: () => productRectangle(`${P}product-area-grown`, true, {
+    title: 'The rectangle grown to u plus delta u wide and v plus delta v tall',
+    desc: 'The same shaded rectangle of area uv, now grown by delta u in width and delta v in height. Three new pieces appear. A hatched strip on the right is labelled v Δu. A hatched strip on the top is labelled u Δv. A small unshaded corner is labelled Δu Δv, tiny.',
+  }),
   // ---- 1. the chain rule: y = e^(x^2) ----
   [`${P}chain-gradient`]: () => {
     const id = `${P}chain-gradient`;
@@ -246,11 +368,11 @@ export const FIGURES = {
     const id = `${P}product-gradient`;
     const fn = (x) => x * Math.exp(x);
     const dfn = (x) => (1 + x) * Math.exp(x);
-    const p = start(id, { xmin: -4.6, xmax: 1.7, ymin: -1.2, ymax: 8.5, height: 480 });
+    const p = start(id, { xmin: -4.6, xmax: 1.7, ymin: -1.2, ymax: 4.4, height: 480 });
     curve(p, id, 'xex', fn);
     tangentAt(p, id, 'flat', fn, dfn, -1, 1.1, { text: 'gradient 0', prefer: [-1.9, -0.6] });
     dot(p, id, 'low', -1, -1 / E, '(-1, -1/e)');
-    tag(p, id, 'eq', 'xex', 1.2, fn(1.2), 'y = x e^x');
+    tag(p, id, 'eq', 'xex', 0.9, fn(0.9), 'y = x e^x');
     return finish(p, {
       id,
       title: 'The curve y = x e to the x, with its lowest point at (minus 1, minus 1 over e)',
@@ -280,11 +402,11 @@ export const FIGURES = {
     const id = `${P}sec-gradient`;
     const fn = (x) => 1 / Math.cos(x);
     const dfn = (x) => Math.sin(x) / Math.cos(x) ** 2;
-    const p = start(id, { xmin: -2.2, xmax: 2.2, ymin: -0.7, ymax: 4.6, height: 480 });
+    const p = start(id, { xmin: -2.2, xmax: 2.2, ymin: -0.7, ymax: 4.6, height: 560 });
     curve(p, id, 'sec', fn, { from: -1.55, to: 1.55 });
     seg(p, id, 'asymR', Math.PI / 2, -0.7, Math.PI / 2, 4.6, { cls: 'guide', text: `x = ${PIC}/2`, prefer: [Math.PI / 2, 3.6] });
     seg(p, id, 'asymL', -Math.PI / 2, -0.7, -Math.PI / 2, 4.6, { cls: 'guide', text: `x = ${MINUS}${PIC}/2`, prefer: [-Math.PI / 2, 3.6] });
-    tangentAt(p, id, 't1', fn, dfn, Math.PI / 4, 0.5, { text: `gradient ${ROOT}2`, prefer: [1.2, 1.4] });
+    tangentAt(p, id, 't1', fn, dfn, Math.PI / 4, 0.25, { text: `gradient ${ROOT}2`, prefer: [1.2, 1.4] });
     dot(p, id, 'q', Math.PI / 4, Math.SQRT2, `(${PIC}/4, ${ROOT}2)`);
     tag(p, id, 'eq', 'sec', 0, 1, 'y = sec(x)');
     return finish(p, {
@@ -351,6 +473,29 @@ export const FIGURES = {
       id,
       title: 'The curve y = x squared times e to the minus x, with flat tangents at (0, 0) and (2, 0.54)',
       desc: 'The curve y = x^2 e^(-x). On the left it falls steeply to the origin (0, 0), where the tangent is flat, with gradient 0 (the tangent there is the x-axis itself). It then rises to a highest point at (2, 0.54), about 4/e^2, where the tangent is flat again, with gradient 0. After that it falls slowly towards the x-axis on the right.',
+    });
+  },
+
+  // ---- exam: the inverted cone of water. No numbers: the question's depth and rate are in its words ----
+  [`${P}q-cone`]: () => {
+    const id = `${P}q-cone`;
+    const p = shapes(id, 500);
+    p.raw('<polygon class="shade" points="180,240 380,240 280,460"/>');
+    p.raw('<line class="axis" x1="180" y1="240" x2="380" y2="240"/>');
+    p.raw('<polyline class="axis" points="110,86 280,460 450,86"/>');
+    p.raw('<ellipse class="axis" cx="280" cy="86" rx="170" ry="16"/>');
+    p.raw('<line class="axis" x1="280" y1="16" x2="280" y2="170"/>');
+    head(p, 280, 182, 0, 1);
+    say(p, 298, 44, 'water in', 'start');
+    for (const y of [240, 460]) p.raw(`<line class="guide" x1="${y === 240 ? 386 : 288}" y1="${y}" x2="490" y2="${y}"/>`);
+    p.raw('<line class="axis" x1="474" y1="254" x2="474" y2="446"/>');
+    head(p, 474, 240, 0, -1);
+    head(p, 474, 460, 0, 1);
+    say(p, 496, 359, 'h', 'start');
+    return p.svg({
+      id,
+      title: 'A cone with its point at the bottom, partly filled with water',
+      desc: 'The side view of a cone with its point at the bottom. Water fills it part of the way up. The depth of the water, from the point to the surface, is labelled h. An arrow at the top shows water being poured in.',
     });
   },
 

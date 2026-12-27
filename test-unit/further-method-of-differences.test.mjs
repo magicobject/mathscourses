@@ -660,7 +660,7 @@ test('the flip-it formulas hold: u_r = S_r - S_(r-1) for each series the page gi
 test('the figure is drawn from the partial sums of the series, which agree with adding the terms', () => {
   for (const n of TERMS_SHOWN) assert.ok(same(F(Math.round(partialSum(n) * (n + 1)), n + 1), bruteSum(1, n, printedTerm('frac(1, r(r+1))'))), `S_${n}`);
   assert.equal(SUM_TO_INFINITY, 1);
-  assert.deepEqual(Object.keys(FIGURES), ['method-of-differences-partial-sums']);
+  assert.deepEqual(Object.keys(FIGURES), ['method-of-differences-partial-sums', 'method-of-differences-pairs', 'method-of-differences-gap-two']);
   const svg = FIGURES['method-of-differences-partial-sums']();
   assert.match(svg, /role="img" aria-labelledby="method-of-differences-partial-sums-t method-of-differences-partial-sums-d"/);
   const dots = [...svg.matchAll(/<circle class="pt" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
@@ -823,4 +823,26 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   for (const word of ['telescoping', 'partial fractions', 'sum to infinity', 'converge', 'diverge', 'surds', 'factorial', 'logarithms']) assert.ok(words.includes(word), word);
   assert.match(SOURCE, /<h2>1\. Cancelling in pairs<\/h2>/, 'the skip link goes to the first lesson heading');
   assert.ok(SOURCE.includes('href="#s-1-cancelling-in-pairs"'));
+});
+
+test('in the pictures of the cancelling pieces, each link joins equal pieces of opposite sign and only the survivors are boxed', () => {
+  for (const [id, survivors] of [['method-of-differences-pairs', ['+1', '\u22121/6']], ['method-of-differences-gap-two', ['+1', '+1/2', '\u22121/(n+1)', '\u22121/(n+2)']]]) {
+    const svg = FIGURES[id]();
+    const pieces = [...svg.matchAll(/<text class="svg-t " x="([\d.]+)" y="([\d.]+)" text-anchor="middle">([+\u2212][^<]*)<\/text>/g)].map((found) => ({ x: Number(found[1]), y: Number(found[2]), words: found[3] }));
+    const at = (x, y) => pieces.find((piece) => piece.x === x && piece.y === y);
+    let joined = 0;
+    for (const found of svg.matchAll(/<line class="line cancel-link" x1="([\d.]+)" y1="([\d.]+)" x2="[\d.]+" y2="([\d.]+)"/g)) {
+      const [x, top, bottom] = found.slice(1).map(Number);
+      const upper = at(x, top - 18);
+      const lower = at(x, bottom + 34);
+      if (!upper || !lower) continue; // a link to a term that is not shown
+      assert.equal(upper.words.slice(1), lower.words.slice(1), `${id}: the same size`);
+      assert.deepEqual([upper.words[0], lower.words[0]], ['\u2212', '+'], `${id}: opposite signs`);
+      joined += 1;
+    }
+    assert.equal(joined, id.endsWith('pairs') ? 4 : 2);
+    const boxed = [...svg.matchAll(/<rect class="kept"[^>]*\/><text class="svg-t " x="[\d.]+" y="[\d.]+" text-anchor="middle">([^<]*)<\/text>/g)].map((found) => found[1]);
+    assert.deepEqual(boxed.sort(), [...survivors].sort(), id);
+  }
+  for (const id of ['method-of-differences-pairs', 'method-of-differences-gap-two']) assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
 });

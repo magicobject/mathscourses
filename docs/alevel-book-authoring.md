@@ -46,6 +46,7 @@ Minimums per topic page (the tests enforce them): at least 30 questions (`.q`), 
 | `{m:lim(x -> 0) frac(sin x, x)}` | a limit |
 | `{m:sin(30deg)}`, `{m:30deg}` | degrees |
 | `{m:x >= 2}`, `{m:x <= 2}`, `{m:x != 2}`, `{m:a*b}`, `{m:-3}` | ≥ ≤ ≠ × and a true minus |
+| `{m:17==3~"(mod 7)"}` | a congruence, 17 ≡ 3 (mod 7), read "is congruent to". Keep `=` for numbers that are exactly equal: `{m:7^2=49==9~"(mod 10)"}` |
 | `{m:pi}`, `{m:theta}`, `{m:alpha}`, `{m:Delta}`, `{m:infinity}` | Greek letters and ∞ |
 | `{m:"for all x"}` | words inside an equation |
 | `{m:vec(AB)}`, `{m:hat(a)}` | a vector arrow, a unit-vector hat |

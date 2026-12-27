@@ -61,14 +61,15 @@ test.describe('the combining random variables page marks answers as it promises'
 });
 
 test.describe('the combining random variables page is well formed', () => {
-  test('its figures are drawn: the total of two dice, and three normal curves', async ({ page }) => {
+  test('its figures are drawn: the total of two dice, double one die, three normal curves, the bolt and the triangle of standard deviations', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const bars = page.locator('svg.graph-svg[data-figure="distributionBars"]');
-    await expect(bars).toHaveCount(1);
-    await expect(bars.first().locator('rect[data-x]')).toHaveCount(11);
+    await expect(bars).toHaveCount(2);
+    for (const [index, barCount] of [11, 6].entries()) await expect(bars.nth(index).locator('rect[data-x]')).toHaveCount(barCount);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
-    await expect(curves).toHaveCount(1);
-    await expect(curves.first()).toHaveAttribute('data-curves', '3');
+    await expect(curves).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="spreadTriangle"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[aria-labelledby="linear-combinations-difference-t linear-combinations-difference-d"]')).toHaveAttribute('data-curves', '3');
   });
 
   test('the page fits a 320px screen with no sideways scroll, and every formula fits its column, light and dark', async ({ page }) => {

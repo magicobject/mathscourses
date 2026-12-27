@@ -170,6 +170,7 @@
       <h3>Worked example: darts at a board</h3>
       <p>A dart lands a distance {m:R} cm from the centre of a board, and a model has density {m:f(x)=frac(x, 18)} for {m:x} from 0 to 6, so {m:F(x)=frac(x^2, 36)}. Of 144 darts, 20, 17, 30 and 77 land in the classes 0 to 2, 2 to 3, 3 to 4 and 4 to 6 cm. Test, at the 5% level, whether the model fits.</p>
       <ol class="steps"><li>{m:H_0}: {m:R} has density {m:frac(x, 18)} for {m:x} from 0 to 6. {m:H_1}: it does not.</li><li>The cumulative probabilities are {m:F(2)=frac(4, 36)}, {m:F(3)=frac(9, 36)} and {m:F(4)=frac(16, 36)}, so the probabilities are {m:frac(4, 36)}, {m:frac(5, 36)}, {m:frac(7, 36)} and {m:frac(20, 36)}.</li><li>{m:E=16}, 20, 28 and 80. The contributions are 1, 0.45, 0.142857 and 0.1125, so {m:X^2=1.705357}, which is 1.71.</li><li>{m:nu=4-1=3}, and the 5% critical value is 7.815. 1.71 is less, so do not reject {m:H_0}.</li></ol>
+          <figure class="figure-lg">{fig:goodness-of-fit-continuous-darts}<figcaption>The model for the darts. Each class has its own area, and that area times 144 is its expected frequency.</figcaption></figure>
       <p>There is not enough evidence at the 5% level to suggest that the density does not fit the distances.</p>
     </div>
     <div class="worked">
@@ -374,7 +375,7 @@
       </ul>
       <div class="solution"><p>{m:nu=12-1-2=9}.</p></div>
     </div>
-    <div class="q" data-answers="0.16;4/25" data-mode="value">
+    <div class="q" data-answers="0.16;4/25" data-mode="value" data-context="travel">
       <p class="qtext">The gaps between buses have a mean of 6.25 minutes. An exponential model has its rate estimated from the data. Find {m:lambda}, as an exact value. Type the number only.</p>
       <ol class="ladder"><li>What is the mean of an exponential distribution in terms of {m:lambda}?</li><li>Rearrange to make {m:lambda} the subject.</li></ol>
       <ul class="wrong">
@@ -408,6 +409,7 @@
     <h2>5. Open end classes and combining</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> In an exponential model, the class &ldquo;more than 6&rdquo; is far out in the tail, so it may expect only a handful of values. With a rate of 0.5 and 40 observations, its probability is {m:e^(-3)=0.0498}, so it expects only {m:0.0498*40=1.99}. The chi-squared test is unreliable when an expected frequency is below 5, so such a class is joined to its neighbour.</p>
+        <figure class="figure-lg">{fig:goodness-of-fit-continuous-open-tail}<figcaption>The exponential model with rate 0.5. The last class has no right-hand end, but it holds very little of the area.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> open end classes and combining.</p>
       <ul class="tick">
@@ -824,6 +826,28 @@
         <p>{m:H_0}: the model {m:U[0, 4]} fits. With four classes {m:nu=3} and the critical value is 7.815, so 14.8 rejects {m:H_0} firmly. The same values and the same model give opposite verdicts.</p>
         <p>The values crowd at both ends and avoid the middle. Each wide class joins a crowded part to an empty one, so the pattern disappears. Classes should be fixed before looking at the data, and combined only when an expected frequency is too small.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="goodness-of-fit-continuous">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain how a chi-squared test can check a continuous model when there is no list of values to count, and why each estimated parameter costs a degree of freedom. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>A continuous variable hits any one exact value with probability 0, so count the values in each class. Suppose 140 gaps between deliveries have a mean of 40 minutes. For an exponential model, {m:lambda=frac(1, 40)=0.025}. The class from 10 to 30 minutes has probability {m:F(30)-F(10)=e^(-0.25)-e^(-0.75)=0.3064}, so it expects {m:140*0.3064=42.9} gaps.</p>
+      <p>The rate came from the same data, so the model is pulled towards the data and {m:X^2} tends to be smaller. To allow for that, take off one more degree of freedom. With 10 classes, {m:nu=10-1-1=8}. If the rate had been given, {m:nu} would be 9.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says why the values must be sorted into classes: any one exact value has probability 0 <a class="explain-back" href="#s-1-classes-for-a-continuous-variable">Look again: Classes for a continuous variable</a></li>
+        <li>finds a class probability as {m:F(b)-F(a)}, then multiplies by the total to get an expected frequency <a class="explain-back" href="#s-2-expected-frequencies-from-a-density">Look again: Expected frequencies from a density</a></li>
+        <li>says that an estimate makes the model fit the data more closely, so it costs a degree of freedom <a class="explain-back" href="#s-4-estimated-parameters-and-degrees-of-fr">Look again: Estimated parameters and degrees of freedom</a></li>
+        <li>counts the degrees of freedom: the number of classes, minus 1, minus 1 for each estimated parameter <a class="explain-back" href="#s-4-estimated-parameters-and-degrees-of-fr">Look again: Estimated parameters and degrees of freedom</a></li>
+      </ul>
     </div>
   </div>
 </section>

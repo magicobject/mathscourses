@@ -97,3 +97,6 @@ Fair shares (modelling and chance), one loop of string (generalisation), squares
 
 ## Four hook pages (24 Dec 2026, owner's go-ahead to publish)
 Hooks from philosophy, literature, horse riding and football: doubling a square (Plato's *Meno*), Alice's times tables, horse heights in hands, and the football's twelve pentagons. The strand now has 60 pages.
+
+## Every counting number in one small gap (26 Dec 2026, owner's idea)
+The rule that sends n to 1/n lands every counting number between 0 and 1 (infinity, ages 11 and up, `every-number-in-a-gap`). The page then fits a copy into any gap, a copy into every gap at once (the hotel's infinitely many coaches, as a picture), and in "Push it!" hides every landing place under as little paper as you like. It has questions that run the rule backwards. The hub's oldest age band is now headed "Ready to take the next step" (owner's wording). The strand now has 61 pages.

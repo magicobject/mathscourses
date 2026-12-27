@@ -20,7 +20,7 @@ test('/courses/ks1/answers-preview.html: a property question accepts every way, 
   await check.click();
   await expect(feedback).toHaveText('Well done! You have 1 of 7.');
   await expect(feedback).toHaveClass(/ok/);
-  await expect(question.locator('.ks1-q-found')).toHaveText('You have: 3 and 3');
+  await expect(question.locator('.ks1-q-found')).toHaveText('You have: 3 add 3');
   await check.click();
   await expect(feedback).toHaveText('You have that one. Try another.');
   await expect(question).not.toHaveClass(/q-correct/);
@@ -36,7 +36,7 @@ test('/courses/ks1/answers-preview.html: a property question accepts every way, 
   await expect(feedback).toBeFocused(); // focus stays on the page when Check switches off
   await expect(question.locator('.solution')).toBeVisible();
   await expect(page.locator('.ks1-star').first()).toHaveAttribute('data-state', 'done');
-  await expect(question.locator('.ks1-q-found')).toHaveText('You have: 3 and 3, 4 and 2, 5 and 1, 6 and 0, 2 and 4, 1 and 5, 0 and 6');
+  await expect(question.locator('.ks1-q-found')).toHaveText('You have: 3 add 3, 4 add 2, 5 add 1, 6 add 0, 2 add 4, 1 add 5, 0 add 6');
 });
 
 test('/courses/ks1/answers-preview.html: clues come one at a time and the last one runs out', async ({ page }) => {

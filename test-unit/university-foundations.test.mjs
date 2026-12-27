@@ -3,6 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
+import { FIGURES, LAST_POSITION_DRAWN, MISSED_OUTPUT, SHARED_OUTPUT, inputsGiving, isRepeat, listedIntegers, walkedFractions } from '../src/book/university/figures/foundations.mjs';
+import { MAPPINGS } from '../src/book/university/term-figures/foundations.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const questions = questionsOf(PAGE_SOURCES['foundations.html']);
@@ -65,4 +67,38 @@ test('the last puzzle boxes the diagonal digits, and its worked answer differs f
   assert.deepEqual(numbers.map(({ place }) => place), [0, 1, 2, 3], 'the boxed digits run down the diagonal');
   const built = numbers.map(({ digits, place }) => (digits[place] === '5' ? '4' : '5')).join('');
   assert.ok(page.includes(`0.${built}&hellip;`), `the page shows 0.${built}`);
+});
+
+test('each mapping picture passes and fails the tests that its name says', () => {
+  const kinds = { injective: [true, false], surjective: [false, true], bijective: [true, true] };
+  for (const [kind, expected] of Object.entries(kinds)) {
+    const { outputOf, outputCount } = MAPPINGS[kind];
+    const outputsUsed = new Set(outputOf).size;
+    assert.deepEqual([outputsUsed === outputOf.length, outputsUsed === outputCount], expected, kind);
+    assert.ok(FIGURES[`foundations-${kind}`]().includes('<figcaption>'), kind);
+  }
+});
+
+test('the picture of the square function and the hops along the integers agree with the page', () => {
+  assert.deepEqual(inputsGiving(SHARED_OUTPUT), [-3, 3]);
+  assert.deepEqual(inputsGiving(MISSED_OUTPUT), []);
+  assert.deepEqual(listedIntegers(LAST_POSITION_DRAWN).map((integer) => integer + 0), [0, 1, -1, 2, -2, 3, -3]);
+});
+
+test('the path through the table of fractions moves to a neighbour each time, visits every place once, and rings the repeats', () => {
+  const walk = walkedFractions(20);
+  assert.deepEqual(walk.slice(0, 6).map(({ numerator, denominator }) => numerator + '/' + denominator), ['1/1', '2/1', '1/2', '1/3', '2/2', '3/1']);
+  walk.slice(1).forEach(({ numerator, denominator }, index) => {
+    const before = walk[index];
+    assert.ok(Math.abs(numerator - before.numerator) <= 1 && Math.abs(denominator - before.denominator) <= 1);
+  });
+  const places = new Set(walk.map(({ numerator, denominator }) => numerator + '/' + denominator));
+  assert.equal(places.size, walk.length);
+  for (const numerator of integers(1, 10)) for (const denominator of integers(1, 10)) assert.ok(places.has(numerator + '/' + denominator));
+  const valuesMet = new Set();
+  for (const fraction of walk) {
+    const value = fraction.numerator / fraction.denominator;
+    assert.equal(isRepeat(fraction), valuesMet.has(value), JSON.stringify(fraction));
+    valuesMet.add(value);
+  }
 });

@@ -40,12 +40,47 @@ Magenta and teal sit between KS2's orange, green, blue and purple without repeat
 | Pairing | Light | Dark |
 |---|---|---|
 | "Right!" badge: white on `#15702f` | 6.19 | ink `#1d1a2b` on `#7be0a0`: 10.54 |
-| "Have another go" note: `#7a4a00` on `#fff3d6` (amber, **not red**) | 6.78 | to be computed with the dark tokens in phase 1 |
+| "Have another go" note: `#7a4a00` on `#fff3d6` (amber, **not red**). Not used as built: the note is ink on paper (section 12, point 6) | 6.78 | not needed while the note is ink on paper |
+
+Marked answers and clues take their colours from book.css, whose tints are light only; KS1's two dark themes give their own (computed 27 Dec 2026):
+
+| Pairing in the dark (4.5:1 needed for words, 3:1 for a border) | Ratio |
+|---|---|
+| Ink `#f4f2ff` on the right tint `#123a22` (a right choice, a right typed answer) | 11.48 |
+| Ink on the wrong tint `#4a1f1a` (a choice that is not this one) | 12.64 |
+| Ink on the clue tint `#123a38` (the clue list and "Ask a friend") | 11.25 |
+| "correct" `#7be0a0` on the right tint | 7.87 |
+| "not this one" `#ffb0a0` on the wrong tint | 7.97 |
+| "Clue A" `#7fd8d0` on the clue tint | 7.49 |
+| "Tinted page" on in the dark: questions keep their dark paper `#1d1a2b` (ink on it 15.38), not the tint's cream (1.06) | 15.38 |
+| Right and wrong borders on the mission stage `#12263d` | 9.50 / 8.73 |
+| Right border `#7be0a0` on question paper `#1d1a2b` / page `#15131f` | 10.54 / 11.37 |
+| Wrong border `#ffb0a0` on question paper / page | 9.69 / 10.46 |
+
+The question number and "Why:" take the strand colour, gold by default. In light it is book.css's darker gold `#856322` (5.52:1 on white, 5.30:1 tinted); in the dark themes `#c19a49` on question paper `#1d1a2b` is 6.47:1, with or without "Tinted page".
+
+The words "correct" and "not this one" say which is which, so colour is never the only sign.
 
 Wrong answers never use red. Right and "have another go" are told apart by **icon (tick or arrow), words and voice**, never colour alone.
 
 ### The star (rewards)
 Star gold `#ffc400` is **1.60:1 on white**, so it fails 3:1 on its own. It is therefore never the only mark: every star has a **thick ink outline** (ink on gold 10.53; ink on paper 16.82) and an unlit star is an outline with a dotted fill, a lit star is filled and has a small shine mark, so lit and unlit differ by shape and not colour. On dark backgrounds gold on `#15131f` is 11.48.
+
+### Picture kinds of the diagrams review (computed 26 Dec 2026)
+Pictures stand on the sky stage or on question paper. Every difference that carries meaning is also a difference of shape: a second part is a hollow counter or has a ring, a thing taken away has a cross, a shaded part of a clock has a thick band on the rim, a hidden edge is dashed.
+
+| Pairing (3:1 needed; 4.5:1 for numbers) | Light | Dark |
+|---|---|---|
+| Ink cross on a faded counter (accent at 35% on sky) | 7.81 | 6.84 |
+| Ink cross on a faded bird (`#9fd3f2` at 35% on sky) | 13.05 | 5.73 |
+| Jumps, clock band and marked edge: accent on sky | 5.73 | 7.28 |
+| The same on paper | 6.63 | 8.72 |
+| Clock band on the tinted part of the face: accent on tint | 5.41 | 7.58 |
+| The ten squares of a ten: paper lines on accent (ink lines would be 2.54 and 1.90, so they are used only on a hollow ten) | 6.63 | 8.72 |
+| Numbers and words on tint: ink on tint | 13.74 | 14.44 |
+| A front-on bird's eye: `#1d1b2e` on `#ffffff`, both themes | 16.82 | 16.82 |
+| A side-on bird's eye: `#1d1b2e` on `#9fd3f2`, both themes | 10.47 | 10.47 |
+| Edge of a green apple (`#a9dc8c`): ink outline on the fill in light, the fill itself on dark sky. A ring round each also tells it from a red one | 10.66 | 9.71 |
 
 ## 3. Type and size
 | | KS2 | KS1 |
@@ -108,7 +143,7 @@ These are tested (a unit test scans the CSS and JS for the first three).
 | `bloom` | the map place changes when a mission finishes | (the finish message) |
 
 ## 6. Sound
-Short synthesised chimes (WebAudio, no files), always quieter than the voice, with their own mute inside the Voice menu. Right answer: a rising two-note chime. Have another go: a soft single low note (never a buzzer). Star: a little "ting". Nothing plays on page load, nothing plays without a tap first, and nothing is louder than the voice. Until the Voice menu exists, the mute is a **Play** switch beside Calm, labelled "Play: on" or "Play: off" and announced as "Play is on. The voice is not changed." (owner decision, 20 Dec 2026: keep it a separate switch beside Calm, sound on by default and not muted by Calm; no new word is added to the word list for it, so the label uses only words already on it); move it into the Voice menu when that is built. A right-answer or star chime is never the only sign: the written message and the star say it too. No low note for an empty answer or for "nearly" (owner decision, 20 Dec 2026: keep). **The star rewards finishing a step, not moving on to the next** (owner decision, 20 Dec 2026): a step is finished when every question in it is answered right, or, for a step with no question to answer, when the child has gone on past it (`isStepFinished` in `ks1-stage.mjs`). The star lights, with its one ting, at that moment: right after the last right answer, still on the same step. A step passed by with a question unanswered stays unlit ("still to do"). One ting per star per page visit; lit and unlit differ by shape; nothing is drawn in Calm or reduced motion. The sticker, habit stamps and map bloom wait for the missions stage.
+Short synthesised chimes (WebAudio, no files), always quieter than the voice, with their own mute inside the Voice menu. Right answer: a rising two-note chime. Have another go: a soft single low note (never a buzzer). Star: a little "ting". Nothing plays on page load, nothing plays without a tap first, and nothing is louder than the voice. Until the Voice menu exists, the mute is a **Play** switch beside Calm, labelled "Play: on" or "Play: off" and announced as "Play is on. You will hear the words." or "Play is off. Press Listen to hear the words." (until 25 Dec 2026 it said "The voice is not changed"; Play now also stops the page speaking by itself: section 12, point 3) (owner decision, 20 Dec 2026: keep it a separate switch beside Calm, sound on by default and not muted by Calm; no new word is added to the word list for it, so the label uses only words already on it); move it into the Voice menu when that is built. A right-answer or star chime is never the only sign: the written message and the star say it too. No low note for an empty answer or for "nearly" (owner decision, 20 Dec 2026: keep). **The star rewards finishing a step, not moving on to the next** (owner decision, 20 Dec 2026): a step is finished when every question in it is answered right, or, for a step with no question to answer, when the child has gone on past it (`isStepFinished` in `ks1-stage.mjs`). The star lights, with its one ting, at that moment: right after the last right answer, still on the same step. A step passed by with a question unanswered stays unlit ("still to do"). One ting per star per page visit; lit and unlit differ by shape; nothing is drawn in Calm or reduced motion. The sticker, habit stamps and map bloom wait for the missions stage.
 
 ## 7. The map ("Number Island")
 Two islands, one per year, each with eight places, one per strand (placeholder icons; the final art is drawn in phase 1 in the style above, all inline SVG): beach (number & place value), workshop (addition & subtraction), market (multiplication & division), bakery (fractions), clock tower (measurement), shape garden (shape), treasure trail (position & direction), harbour (statistics). Each place is a **button with a label and icon**; its state is told by the picture changing **and** by a spoken and written word ("3 of 7 done"), never by colour alone. A finished mission changes its place (a flower, a lit lamp, a boat arrives). Unwritten missions show their title and "coming soon". The map is also a plain list in the same order for a screen reader, and a plain list view is available to everyone.
@@ -145,7 +180,7 @@ The sticker (the medal with one of the cast, chosen from the mission id) goes on
 
 ## 10. Not yet decided (for phase 1 and the prototype)
 - Final artwork for characters, map places and stickers (drawn once the prototype shape is approved).
-- The dark-mode value for the amber "have another go" note, and the dark map and book backdrops beyond sky and sun.
+- The dark-mode value for the amber "have another go" note (only if the amber note is ever used: section 12, point 6), and the dark map and book backdrops beyond sky and sun.
 - Whether the star path runs along the top (shown) or the bottom on phones.
 
 ## 11. Keep it simple: the owner's decisions of 21 Dec 2026
@@ -158,3 +193,15 @@ The sticker (the medal with one of the cast, chosen from the mission id) goes on
 6. **"Skip the basics" is removed.**
 7. **Print Worksheet and Print with answers become icons**, placed at the side with the same Top button the other courses have.
 8. **Claims are asked as "Is it true?" (owner decision, 22 Dec 2026).** The prompt of every claim question on every mission starts with "Is it true?" (the plan's wording), followed by one plain statement that can be yes, some of the time, or no. The three answer choices (Yes every time, Some of the time, No not once) and the "Pick one that shows it" step are unchanged. `test-unit/ks1-pages.test.mjs` checks that every claim question starts this way.
+9. **Pictures sit above their words in every step (owner decision, 25 Dec 2026).** A picture or tool goes above the sentences that lead up to it, not only in questions, and the sentences sit close together. `test-unit/ks1-pages.test.mjs` checks that a step with a picture opens with it.
+10. **A sum is said with "add" (owner decision, 25 Dec 2026):** "7 add 3 makes 10", not "7 and 3 make 10". "And" stays where nothing is being added: "12 is 1 ten and 2 ones", "Look at 9, 3 and 6".
+
+## 12. What the page says to an answer, and how a mission ends (25 Dec 2026)
+From the review of the course against the research on feedback and motivation (feedback about the task and how the child got there works; praise of the child, and bare "right" or "wrong", does not; a child should leave wanting the next thing).
+1. **Right answers.** A typed or choose-one question says a line that is true of how the child got there: right first go, used a clue, had another go, or after the answer was shown (`KS1_PRAISE` in `public/js/book-praise.mjs`, the KS2 idea in KS1 words). The line changes from one right answer to the next. "Here is why." follows when there is a worked answer. Nothing more to press after a right answer (no "Another way to see it").
+2. **Wrong answers.** The mission's own message for that slip comes first, as before. With none, the page says "Have another go." After the **second** wrong answer with no clue open, the first clue opens by itself and the page says "Here is a clue." (said only when one opens; a child who already has clues open is told "Look at the clues.") The checker's guesses written for older courses ("10 times too big") are never shown. The clues end "Need more help? Ask a friend."
+3. **Said aloud, from the start (owner decision, 25 Dec 2026).** What the page says to an answer is spoken as well as written, with no Listen press first, because many of these children cannot read it yet (`public/js/ks1-voice.mjs`). The owner's reason and its limit: right for a child working alone, annoying in a classroom. So the **Play switch is the classroom's quiet switch**: with Play off the page makes no sound by itself, neither the chimes nor the spoken feedback, and the choice is remembered on that device. A Listen button still reads its step when pressed. Turning Play off stops feedback that is being said. The switch is announced as "Play is on. You will hear the words." and "Play is off. Press Listen to hear the words." (this replaces "The voice is not changed" of section 6, which was true only while the page never spoke by itself). Using Play for this, and not a new switch, follows section 11 (fewer things on the page); it is for the owner to overrule.
+4. **Recordings.** Every sentence of 1 and 2 is recorded on its own in the course voice. They are listed on `/courses/ks1/feedback-preview.html` (noindex, unlinked, built from the module), which is where the recordings job finds them and where they can be read and heard in one place. A mission's own wrong-answer messages are recorded too (25 Dec 2026): the build reads them from each live mission's page (`src/book/ks1/slip-messages.mjs`), splits them into sentences as the page does, and lists them on the same preview page under the mission's title, so a new mission's messages show up in the recordings job with its other lines. `test-unit/ks1-slip-messages.test.mjs` stops the build's reader meeting an HTML entity it does not know.
+5. **The ending.** The build adds to every mission's last step a medal (star gold with the ink outline of section 2; it pops once, never in Calm) and "What comes next?": the next mission's title, its own hook as a taste of it (the picture and the lines up to its question, no tool), and a 56px "Go to the next one" link (`src/book/ks1/ending.mjs`). The next mission is the next live one in the course's order (year, then how much it builds on, then id): one line through the course, so no mission is skipped and none comes before one it needs. The last mission says "That is the last one." and links back to all missions; the page does not know what the child has finished, so it never says "all done". Nothing is typed per mission, so a better hook makes a better taste. The sticker book and the map are still to come.
+6. **Look (25 Dec 2026).** On every KS1 question, of either kind, what the page says to an answer is ink on paper, bold, with a tick for right and an arrow for "have another go": never red, and never told by colour (section 2; the shared question style of the older courses showed it in dark red). The question's own words are 28px bold, 22px at 400px wide or less (section 3; they were 16px). The amber note of section 2 is not used: ink on paper is the one pairing, 16.82 light and 16.59 dark, already recorded there. A printed worksheet has the question words at the same large size. **Still read by the on-device voice:** the short lines the picture questions say by themselves ("Look at each one.", "Pick another one.", "You have 2 of 3." and the like, in `public/js/ks1-answers.mjs`); they are not recorded yet.
+7. All of these words are held to the word list and 8 words a sentence by `test-unit/book-praise.test.mjs` and `test-unit/ks1-ending.test.mjs`; the behaviour is in `test/ks1-feedback.spec.ts`.

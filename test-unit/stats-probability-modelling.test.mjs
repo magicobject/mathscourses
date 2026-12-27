@@ -557,7 +557,7 @@ test('every figure shows the numbers the page uses, gives them in its descriptio
     'probability-modelling-oxford-frost': DATA.oxfordFrostyByMonth,
     'probability-modelling-q-lerwick': DATA.lerwickWetByMonth,
   };
-  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(trees), ...Object.keys(bars)].sort());
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(trees), ...Object.keys(bars), 'probability-modelling-equal-days', 'probability-modelling-weighted-days'].sort());
   for (const [id, [first, afterOne, afterTwo]] of Object.entries(trees)) {
     const svg = FIGURES[id]();
     const branches = branchesOf(svg);
@@ -671,4 +671,18 @@ test('the notation is defined before use, the board claim has its source, and th
   assert.doesNotMatch(SOURCE, /top and bottom/i);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
+});
+
+test('the two charts of days share one scale, and their weekends add up to the two answers', () => {
+  const read = (id) => [...FIGURES[id]().matchAll(/data-day="(\w+)" data-weight="(\d+)" data-total="(\d+)"[^>]* height="([\d.]+)"/g)].map((found) => ({ day: found[1], weight: Number(found[2]), total: Number(found[3]), height: Number(found[4]) }));
+  const [equal, weighted] = ['probability-modelling-equal-days', 'probability-modelling-weighted-days'].map(read);
+  assert.deepEqual(equal.map((bar) => bar.weight), [1, 1, 1, 1, 1, 1, 1]);
+  assert.deepEqual(weighted.map((bar) => bar.weight), [1, 1, 1, 1, 1, 3, 3]);
+  for (const [days, answer] of [[equal, '2/7'], [weighted, '6/11']]) {
+    const weekend = days.filter((bar) => bar.day.startsWith('S')).reduce((sum, bar) => sum + bar.weight, 0);
+    assert.equal(`${weekend}/${days[0].total}`, answer);
+    for (const bar of days) assert.equal(bar.total, days.reduce((sum, { weight }) => sum + weight, 0));
+  }
+  const scale = equal[0].height * 7;
+  for (const bar of [...equal, ...weighted]) assert.ok(Math.abs(bar.height - (scale * bar.weight) / bar.total) < 0.1, bar.day);
 });

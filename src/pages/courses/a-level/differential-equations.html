@@ -71,6 +71,7 @@
   <div class="wrap narrow">
     <h2>1. General and particular solutions</h2>
     <p>A {term:differential-equation} is an equation with a derivative in it. {m:frac(dy, dx)=2x} is one. It tells you the gradient of a curve at every x, but not the curve. It is first order because the highest derivative in it is the first derivative.</p>
+    <figure class="figure-lg">{fig:differential-equations-slope-field}<figcaption>Look at the short marks. Each shows the gradient {m:2x} at that point. A solution curve follows them.</figcaption></figure>
     <p>You solve it by finding every function y that fits. For {m:frac(dy, dx)=2x}, integrating gives {m:y=x^2+c}. This is the {term:general-solution}. It has one arbitrary constant, so it describes a whole {term:family-of-solution-curves}, one curve for each value of c. Extra information, called an {term:initial-condition}, picks one curve. The result is a {term:particular-solution}.</p>
     <figure class="figure-lg">{fig:differential-equations-family-direct}<figcaption>Three curves from the family y = x&sup2; + c. They are shifted up and down, so at the same x they have the same gradient, 2x. The solid curve passes through the marked point (1, 3). A worked example below finds its equation.</figcaption></figure>
     <div class="key">
@@ -204,8 +205,8 @@
         <li>Write A for {m:e^c} or {m:-e^c}. Then {m:y=A e^(3x)}, and A can be any positive or negative number. {m:A=0} gives {m:y=0}, which also fits the equation, so A can be any number.</li>
         <li>Put in {m:x=0}, {m:y=2}: {m:A=2}. So {m:y=2 e^(3x)}.</li>
       </ol>
-      <!-- No figure: the graph of an exponential is drawn in Exponential modelling. -->
     </div>
+    <figure class="figure-lg">{fig:differential-equations-growth-family}<figcaption>Look at the curves for different A. When A is 0, the curve is the flat line on the x-axis.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a product of x and y</h3>
       <p>Solve {m:frac(dy, dx)=x y}, for {m:y>0}, given that {m:y=2} when {m:x=0}.</p>
@@ -235,8 +236,8 @@
         <li>So {m:y+1=A e^(2x)}. Put in {m:x=0}, {m:y=2}: {m:3=A}.</li>
         <li>The solution is {m:y=3 e^(2x)-1}. The line {m:y=-1} is a constant solution. Check: if {m:y=-1} for every x, then {m:frac(dy, dx)=0} and {m:2(y+1)=0}, so both sides agree. It is in the general solution {m:y=A e^(2x)-1} when {m:A=0}.</li>
       </ol>
-      <!-- No figure: the graph is an exponential shifted down by 1. -->
     </div>
+    <figure class="figure-lg">{fig:differential-equations-shifted-family}<figcaption>Look at the dashed line. It is a solution, and the other curves move away from it.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Solve {m:frac(dy, dx)=3x^2 y}, given that {m:y=5} when {m:x=0}.</p>
@@ -315,8 +316,8 @@
         <li>So {m:sqrt(y)=x+2} and {m:y=(x+2)^2}.</li>
         <li>The line {m:y=0} is also a solution: its gradient is 0, and {m:2 sqrt(0)=0}, so both sides agree. You lost it in step 1, because you divided by {m:sqrt(y)}, which is not allowed when {m:y=0}. No choice of the constant gives it.</li>
       </ol>
-      <!-- No figure: this is a one-line integration. -->
     </div>
+    <figure class="figure-lg">{fig:differential-equations-square-root}<figcaption>Look at the solutions for the worked example above. The solid curve goes through (0, 4). The dashed curve is another member of the same family. The heavy line is {m:y=0}, which no choice of the constant gives.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a logarithm on each side</h3>
       <p>Solve {m:frac(dy, dx)=frac(y, x+1)}, given that {m:y=6} when {m:x=2}, for {m:x>-1} and {m:y>0}.</p>
@@ -458,7 +459,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: forming a differential equation from words</h2>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="biology">
       <p class="qtext">The number N of bacteria grows at a rate proportional to N. Which equation models this, with {m:k>0}?</p>
       <ul class="options">
         <li data-correct>dN/dt = kN</li>
@@ -468,13 +469,13 @@
       <ol class="ladder"><li>Find the words &ldquo;rate of change&rdquo;. Which symbol is that?</li><li>Then decide what the rate is proportional to.</li></ol>
       <div class="solution"><p>The rate of change of N is {m:frac(dN, dt)}. Proportional to N means a constant times N. So {m:frac(dN, dt)=k N}.</p></div>
     </div>
-    <div class="q" data-answers="0.075" data-mode="value">
+    <div class="q" data-answers="0.075" data-mode="value" data-context="medicine">
       <p class="qtext">The mass m grams of a drug in the blood decreases at a rate proportional to m, so {m:frac(dm, dt)=-k m}, with {m:k>0}. When {m:m=80}, the mass is decreasing at 6 grams per hour. Find k. Type only the number.</p>
       <ol class="ladder"><li>The rate of change is {m:-6}, because the mass is falling. Put it and m into the equation.</li><li>{m:-6=-80k}.</li></ol>
       <ul class="wrong"><li data-if="13.3;40/3;13.33">You divided 80 by 6. The rate equals k times m, so k is the rate divided by m.</li><li data-if="480">You multiplied 6 by 80. The rate equals k times m, so you divide the rate by m.</li></ul>
       <div class="solution"><p>{m:-6=-80k}, so {m:k=frac(6, 80)=0.075}.</p></div>
     </div>
-    <div class="q" data-answers="0.06" data-mode="value">
+    <div class="q" data-answers="0.06" data-mode="value" data-context="physics">
       <p class="qtext">A cup of coffee at {m:theta} degrees cools in a room at 20 degrees, with {m:frac(d theta, dt)=-k(theta-20)}. When {m:theta=50}, the coffee is cooling at 1.8 degrees per minute. Find k. Type only the number.</p>
       <ol class="ladder"><li>The rate of change is {m:-1.8}. Put in {m:theta=50}, but remember the bracket.</li><li>The bracket {m:theta-20} is the temperature above the room.</li></ol>
       <ul class="wrong"><li data-if="0.036;9/250">You divided by the temperature 50. The rate depends on the difference {m:theta-20}, not on the temperature itself.</li></ul>
@@ -703,7 +704,7 @@
   <div class="wrap narrow">
     <h2>Exam style</h2>
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value.</p>
-    <div class="q" data-answers="0.05" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.05" data-mode="value" data-marks="2" data-context="physics">
       <p class="qtext"><b>(a)</b> [2 marks] A cup of tea is at temperature {m:theta} degrees Celsius at time t minutes. It cools in a room at 20 degrees, and {m:frac(d theta, dt)=-k(theta-20)}, where k is a positive constant. At {m:t=0}, {m:theta=80} and {m:frac(d theta, dt)=-3}. Find the value of k. Type only the number.</p>
       <figure class="qfig-lg">{fig:differential-equations-q-cooling}</figure>
       <ol class="ladder"><li>Put {m:theta=80} and {m:frac(d theta, dt)=-3} into the equation.</li><li>The bracket {m:theta-20} is not 80.</li></ol>
@@ -718,7 +719,7 @@
       <div class="solution"><p>{m:int() frac(1, theta-20) d theta=int() -0.05 dt} gives {m:ln(theta-20)=-0.05t+c}. No bars are needed: {m:theta} starts at 80, so {m:theta-20} starts at 60, which is positive. So {m:theta-20=A e^(-0.05t)}. At {m:t=0}, {m:theta=80}: {m:A=60}. So {m:theta=20+60 e^(-0.05t)}.</p>
         <ul class="markscheme"><li><b>M1</b> for separating the variables</li><li><b>M1</b> for integrating both sides</li><li><b>A1</b> for {m:ln(theta-20)=-0.05t+c}</li><li><b>M1</b> for using {m:theta=80} when {m:t=0}</li><li><b>A1</b> for {m:theta=20+60 e^(-0.05t)}</li></ul></div>
     </div>
-    <div class="q" data-answers="13.9" data-mode="value" data-marks="3">
+    <div class="q" data-answers="13.9" data-mode="value" data-marks="3" data-context="physics">
       <p class="qtext"><b>(c)</b> [3 marks] Find the time at which the tea cools to 50 degrees. Give your answer to 1 decimal place. Type only the number. <span class="uses"><b>Also uses:</b> <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
       <ol class="ladder"><li>Put {m:theta=50} into {m:theta=20+60 e^(-0.05t)}. Subtract 20 before you take a logarithm.</li><li>You get {m:e^(-0.05t)=frac(1, 2)}.</li></ol>
       <ul class="wrong"><li data-if="3.6;3.65">You divided 50 by 60. The equation is {m:50=20+60 e^(-0.05t)}, so subtract 20 from both sides first.</li><li data-if="0.03;0.035">You multiplied ln 2 by 0.05. From {m:e^(-0.05t)=frac(1, 2)} you get {m:-0.05t=-ln 2}, so you divide by 0.05.</li></ul>

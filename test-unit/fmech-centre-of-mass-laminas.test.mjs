@@ -6,7 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/centre-of-mass-laminas.mjs';
+import { FIGURES, FOLDED_CENTRES, FOLDED_G, sectorCentre as drawnSectorCentre, centreOfSemicircleOnRectangle, SQUARE_WITH_HOLE, SQUARE_WITH_HOLE_G, ENLARGED_REGION } from '../src/book/fmech/figures/centre-of-mass-laminas.mjs';
+import { drawnCross, drawnPolygon } from '../test/support/fmech-drawn-marks.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-laminas.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-laminas.mjs';
 import { STANDARD_RESULTS } from '../src/book/fmech/standard-results.mjs';
@@ -302,7 +303,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 6);
+  assert.equal(names.length, 13);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const attribute = (svg, name) => [...svg.matchAll(new RegExp(`${name}="([^"]*)"`, 'g'))].map((m) => m[1]);
   const triangleFigure = FIGURES['centre-of-mass-laminas-triangle']();
@@ -321,6 +322,22 @@ test('the figures are drawn from the numbers the page states', () => {
   const wireFigure = FIGURES['centre-of-mass-laminas-wire']();
   assert.match(wireFigure, /data-style="frame" data-points="0,0 4,0 0,3"/);
   assert.match(wireFigure, /data-mark="G" data-at="1.5,1"/);
+  // the sector and semicircle: the booklet result, and G at that fraction of the radius
+  assert.ok(Math.abs(drawnSectorCentre(Math.PI / 2) - 4 / (3 * Math.PI)) < 1e-12);
+  assert.ok(Math.abs(6 * drawnSectorCentre(Math.PI / 3) - (6 * Math.sqrt(3)) / Math.PI) < 1e-12);
+  for (const [name, radius] of [['sector', 300], ['semicircle', 220]]) {
+    const svg = FIGURES[`centre-of-mass-laminas-${name}`]();
+    const alpha = (Number(attribute(svg, 'data-half-angle')[0]) * Math.PI) / 180;
+    const markY = Number(svg.match(/data-mark="G" d="M \S+ (\S+)/)[1]) + 10;
+    const centreY = Number(svg.match(/<circle class="body-particle" cx="\S+" cy="([^"]+)"/)[1]);
+    assert.ok(Math.abs((centreY - markY) / radius - (2 * Math.sin(alpha)) / (3 * alpha)) < 1e-3, `${name}: G is at the booklet distance`);
+  }
+  // the fold: the centres and G of the worked example
+  assert.deepEqual({ ...FOLDED_CENTRES }, { single: 4.5, flapBefore: 10.5, flapAfter: 7.5 });
+  assert.equal(FOLDED_G, 378 / 72);
+  assert.deepEqual(attribute(FIGURES['centre-of-mass-laminas-fold-before'](), 'data-x'), ['4.5', '10.5']);
+  assert.deepEqual(attribute(FIGURES['centre-of-mass-laminas-fold-after'](), 'data-x'), ['4.5', '7.5', '5.25']);
+  assert.match(FIGURES['centre-of-mass-laminas-fold-after'](), /data-layers="2" data-from="6" data-to="9"/);
   // a figure on a question carries no centre of mass and no answer
   const questionFigure = FIGURES['centre-of-mass-laminas-q-l']();
   assert.doesNotMatch(questionFigure, /data-mark=|lamina-mark/);
@@ -374,4 +391,42 @@ test('the review fixes of batch 5 are pinned: the sector multiple choice, the fo
   assert.match(fullPage, /\{m:k\} is a number that two areas or masses are compared by/);
   assert.match(fullPage, /The lamina that is left is symmetrical about the x-axis and has a mass of 8 kg\./);
   assert.match(fullPage, /adds the hole&rsquo;s area and moment|adds the hole's area and moment/);
+});
+
+test('the semicircle on a rectangle has its centres where the worked example finds them, and does not print the answer', () => {
+  const { semicircleCentre, total } = centreOfSemicircleOnRectangle();
+  assert.ok(Math.abs(semicircleCentre - (4 + 4 / Math.PI)) < 1e-9);
+  assert.equal(total.toFixed(4), '3.2134');
+  assert.doesNotMatch(FIGURES['centre-of-mass-laminas-semicircle-rectangle']().replace(/<[^>]*>/g, ' '), /3\.2/);
+});
+
+test('the symmetry figure marks G on all three shapes', () => {
+  assert.equal([...FIGURES['centre-of-mass-laminas-symmetry']().matchAll(/data-mark="G"/g)].length, 3);
+});
+
+test('the hole moves the centre of mass a little to the left, and its edge passes through the centre of the square', () => {
+  const { side, holeAt, holeRadius } = SQUARE_WITH_HOLE;
+  const holeArea = Math.PI * holeRadius ** 2;
+  assert.ok(Math.abs(SQUARE_WITH_HOLE_G - (side ** 2 * (side / 2) - holeArea * holeAt) / (side ** 2 - holeArea)) < 1e-9);
+  assert.equal(SQUARE_WITH_HOLE_G.toFixed(2), '4.71');
+  assert.equal(holeAt - holeRadius, side / 2, 'the caption says C is on the edge of the hole');
+  assert.match(FIGURES['centre-of-mass-laminas-round-hole'](), /data-hole="7,5" data-hole-radius="2"/);
+  // the enlarged view is the dashed box: the same shape, with G and the hole's edge at C in their places
+  const svg = FIGURES['centre-of-mass-laminas-round-hole']();
+  const { left, right, bottom, top } = ENLARGED_REGION;
+  for (const [view, originX, originY] of [['box', 60, 372], ['enlarged', null, null]]) {
+    const [topLeft, topRight, bottomRight] = drawnPolygon(svg, `data-view="${view}"`);
+    const metre = (topRight[0] - topLeft[0]) / (right - left);
+    assert.ok(Math.abs((bottomRight[1] - topRight[1]) / (top - bottom) - metre) < 0.1, `${view}: one scale across and up`);
+    if (view === 'box') {
+      assert.ok(Math.abs(originX + left * metre - topLeft[0]) < 0.1 && Math.abs(originY - top * metre - topLeft[1]) < 0.1, 'the box is where the region is');
+    } else {
+      const place = (x, y) => [topLeft[0] + (x - left) * metre, topLeft[1] + (top - y) * metre];
+      const near = (point, expected) => point.every((value, index) => Math.abs(value - expected[index]) < 0.1);
+      assert.ok(near(drawnCross(svg, 'G'), place(SQUARE_WITH_HOLE_G, side / 2)), 'G is drawn to the scale of the enlarged view');
+      const edgeOfHole = svg.match(/<polyline class="line" fill="none" points="([^"]+)"/)[1].split(' ').map((point) => point.split(',').map(Number));
+      assert.ok(near(edgeOfHole[(edgeOfHole.length - 1) / 2], place(side / 2, side / 2)), 'the edge of the hole passes through C');
+      assert.ok(svg.includes(`cx="${place(side / 2, side / 2)[0]}"`), 'C is marked there');
+    }
+  }
 });

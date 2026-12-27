@@ -10,13 +10,14 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, DICE_TOTAL_TABLE, MACHINE_X, MACHINE_Y, MACHINE_DIFFERENCE, normalDensity } from '../src/book/fstats/figures/linear-combinations.mjs';
+import { FIGURES, DICE_TOTAL_TABLE, DOUBLED_DIE_TABLE, MACHINE_X, MACHINE_Y, MACHINE_DIFFERENCE, normalDensity } from '../src/book/fstats/figures/linear-combinations.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/linear-combinations.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/linear-combinations.mjs';
 import { normalCdf, normalUpper } from '../scripts/fstats-distributions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, hatchedStretchesOf } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const page = readFileSync(join(root, 'src', 'pages', 'courses', 'further-statistics', 'linear-combinations.html'), 'utf8');
@@ -302,6 +303,24 @@ test('the two figures are drawn from their own numbers, and no description gives
   const placed = (id) => page.indexOf(`{fig:${id}}`);
   assert.ok(placed('linear-combinations-dice-total') > page.indexOf('<h2>3. Multiples') && placed('linear-combinations-dice-total') < page.indexOf('<h2>4. Normal'));
   assert.ok(placed('linear-combinations-difference') > page.indexOf('<h2>5. Comparing') && placed('linear-combinations-difference') < page.indexOf('<h2>6. Totals'));
+});
+
+test('lesson 3 draws double one die beside the total of two dice, on the same scales, with the variances of the caption', () => {
+  const momentsOf = (table) => {
+    const mean = table.reduce((sum, [value, chance]) => sum + value * chance, 0);
+    return { mean, variance: table.reduce((sum, [value, chance]) => sum + (value - mean) ** 2 * chance, 0) };
+  };
+  const [total, doubled] = [DICE_TOTAL_TABLE, DOUBLED_DIE_TABLE].map(momentsOf);
+  assert.ok(near(total.mean, 7, 1e-12) && near(doubled.mean, 7, 1e-12));
+  assert.ok(near(total.variance, 35 / 6, 1e-9) && near(doubled.variance, 35 / 3, 1e-9));
+  assert.ok(page.includes('{m:4*frac(35, 12)=frac(35, 3)}, twice the {m:frac(35, 6)} of the total'));
+  const [totalBars, doubledBars] = ['dice-total', 'doubled-die'].map((name) => FIGURES[`linear-combinations-${name}`]());
+  assert.deepEqual([...doubledBars.matchAll(/data-x="([^"]*)"/g)].map((m) => Number(m[1])), [2, 4, 6, 8, 10, 12]);
+  for (const tick of ['data-tick-x="2"', 'data-tick-x="12"', 'data-tick-y="0.05"', 'data-tick-y="0.15"']) {
+    const at = (svg) => new RegExp(`${tick} x="([\\d.]+)" y="([\\d.]+)"`).exec(svg).slice(1);
+    assert.deepEqual(at(doubledBars), at(totalBars), `${tick} is in the same place in both pictures`);
+  }
+  assert.ok(page.indexOf('{fig:linear-combinations-doubled-die}') > page.indexOf('{fig:linear-combinations-dice-total}') && page.indexOf('{fig:linear-combinations-doubled-die}') < page.indexOf('<h2>4. Normal'));
 });
 
 test('the numbers printed in the lessons and worked examples are the recomputed ones', () => {
@@ -593,4 +612,12 @@ test('the exam questions that use a difference carry the tag for the boards that
   assert.match(page, /can lose a mark in an exam/);
   // a machine is never named with the letter of a variable
   assert.doesNotMatch(page, /Machine \{m:[XY]\}/);
+});
+
+test('the triangle of standard deviations is right-angled, and the bolt fits when the difference is above 0', () => {
+  const triangle = FIGURES['linear-combinations-triangle']();
+  const [first, second, sum] = ['first', 'second', 'sum'].map((name) => numberDataOf(triangle, name)[0]);
+  assert.equal(first ** 2 + second ** 2, sum ** 2);
+  const bolt = FIGURES['linear-combinations-bolt']();
+  assert.deepEqual([hatchedStretchesOf(bolt)[0][0], numberDataOf(bolt, 'mark')], [0, [0]]);
 });

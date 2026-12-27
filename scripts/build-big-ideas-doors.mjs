@@ -5,19 +5,21 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DOORS } from '../src/pages/big-ideas/doors.mjs';
 import { BIG_IDEAS_DOORS, BIG_IDEAS_FOLDER } from '../src/pages/big-ideas/pages.mjs';
+import { isContextId } from '../src/site/contexts.mjs';
 import { loadStarters } from '../src/starters/load.mjs';
 
 export const DOORS_PLACEHOLDER = '<div data-bi-doors></div>';
 
 const REQUIRED_TEXT = ['title', 'question', 'answer', 'topic'];
 
-/** Throws on a missing field, a tag in the text, a repeated door or a story that does not exist. */
+/** Throws on a missing field, a tag in the text, a repeated door, a story that does not exist or a context that is not in src/site/contexts.mjs. */
 export function checkDoors(doors, startersBySlug) {
   const seen = new Set();
   for (const door of doors) {
     if (!door.id || !door.interest?.trim()) throw new Error('doors: every door needs an "id" and an "interest"');
     if (seen.has(door.id)) throw new Error(`doors: ${door.id} is listed twice`);
     seen.add(door.id);
+    if (!isContextId(door.context)) throw new Error(`doors: ${door.id}: no context called "${door.context}" in src/site/contexts.mjs`);
     if (door.hooks.length < 3) throw new Error(`doors: ${door.id} needs at least three hooks`);
     for (const hook of door.hooks) {
       const where = `doors: ${door.id}, "${hook.title}"`;

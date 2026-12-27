@@ -14,6 +14,9 @@ import { fillBigIdeasHub } from './build-big-ideas-hub.mjs';
 import { addBigIdeaLines } from './build-big-ideas-course-lines.mjs';
 import { addDoors } from './build-big-ideas-doors.mjs';
 import { addLegends } from './build-big-ideas-legends.mjs';
+import { addTrails } from './build-big-ideas-trails.mjs';
+import { checkContexts } from '../src/site/contexts.mjs';
+import { checkQuestionContexts } from './question-contexts-lib.mjs';
 import { addCourseConnections } from './build-course-connections.mjs';
 import { NAV, PAGES } from '../src/pages.config.mjs';
 import { STRANDS, TOPICS } from '../src/book/topics.mjs';
@@ -28,6 +31,7 @@ import { figureRenderer } from './deck-figures.mjs';
 import { deckQuestions, forSlides, lessonDeck, memoised } from './lesson-deck.mjs';
 import { writePptx } from './pptx-lib.mjs';
 import { namesOnly } from './know-more-lib.mjs';
+import { checkInternationalOnlyFlags, INTERNATIONAL_ONLY_LABEL } from './international-only.mjs';
 import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import {
   buildGraph, expandInline, addQuestionIds, countQuestions, checkClosedAttributes,
@@ -45,12 +49,17 @@ import { copyPersonalDetailsScreen, copyReplyAddressCheck, writeFeedbackPageList
 import { writeTokenedModules } from './module-tokens.mjs';
 import { writeSiteSwitchFiles } from './site-switch.mjs';
 import { checkBuiltPrivacyPage } from './privacy-placeholders.mjs';
+import { fillCourseMap } from './course-map.mjs';
 import { fillContactRoute } from './privacy-contact.mjs';
 import { fillContactPage } from './contact-page.mjs';
 import { TEACHING_RESEARCH_PAGES, fillTeachingResearchPage } from './teaching-research-page.mjs';
 import { bindThousandsInBuiltSite } from './thousands-spacing.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// First, because it is quick: a question tagged with a context that is not in src/site/contexts.mjs stops the build.
+checkContexts();
+console.log(`checked the contexts of ${checkQuestionContexts(root)} tagged questions`);
 const read = (path) => readFileSync(join(root, path), 'utf8');
 
 const shell = loadShell(root);
@@ -61,6 +70,7 @@ const topics = TOPICS.map((t) => ({ ...t, strandName: STRANDS[t.strand].short })
 const graph = buildGraph(topics, {
   hasPage: (id) => existsSync(join(root, `src/pages/courses/gcse/${id}.html`)),
 });
+checkInternationalOnlyFlags(graph);
 const glossaryById = new Map(GLOSSARY.map((g) => [g.id, g]));
 if (glossaryById.size !== GLOSSARY.length) throw new Error('glossary: duplicate term id');
 for (const g of GLOSSARY) {
@@ -130,7 +140,7 @@ const bookTopicPages = liveTopics.map((t) => ({
   slug: `courses/gcse/${t.id}`,
   bookTopic: t.id,
   title: `${t.title} | GCSE Maths Course | Maths Courses`,
-  description: `GCSE maths: ${t.title}. Explanations, worked examples and check-your-knowledge questions with help when you are stuck.`,
+  description: `${t.internationalOnly ? 'International GCSE' : 'GCSE'} maths: ${t.title}. Explanations, worked examples and check-your-knowledge questions with help when you are stuck.`,
 }));
 
 // Teacher answer keys: one printable page per live topic, generated from the same source as the questions.
@@ -191,13 +201,18 @@ const lessonPages = [lessonIndexPage, ...lessonPlans.map((plan) => ({
   description: `A teacher's lesson plan for ${plan.topicTitle}, lesson ${plan.number}: a starter, a main lesson and a plenary, with links into the course.`,
 }))];
 
+function tierName(topic) {
+  if (topic.internationalOnly) return INTERNATIONAL_ONLY_LABEL;
+  return topic.tier === 'H' ? 'Higher' : 'Foundation and Higher';
+}
+
 function renderTeacherTable() {
   const rows = [...liveTopics].sort((a, b) => a.layer - b.layer || a.title.localeCompare(b.title)).map((t) => {
     const items = extractKey(read(`src/pages/courses/gcse/${t.id}.html`));
     const marked = items.filter((r) => r.marks).length;
     const marks = items.reduce((n, r) => n + r.marks, 0);
     const refs = (SPEC_REFS[t.id] ?? []).join(', ') || '–';
-    return `<tr><th scope="row"><a href="${t.id}.html">${t.title}</a></th><td>${t.tier === 'H' ? 'Higher' : 'Foundation and Higher'}</td><td>${t.strandName}</td><td>${items.length}</td><td>${marked} (${marks} marks)</td><td>${Math.max(1, Math.ceil(items.length / 12))}</td><td>${refs}</td><td><a href="key/${t.id}.html">Answer key</a></td><td>${lessonPlansCell(t.id, lessonPlans)}</td></tr>`;
+    return `<tr><th scope="row"><a href="${t.id}.html">${t.title}</a></th><td>${tierName(t)}</td><td>${t.strandName}</td><td>${items.length}</td><td>${marked} (${marks} marks)</td><td>${Math.max(1, Math.ceil(items.length / 12))}</td><td>${refs}</td><td><a href="key/${t.id}.html">Answer key</a></td><td>${lessonPlansCell(t.id, lessonPlans)}</td></tr>`;
   });
   for (const p of PAPERS) {
     const items = extractKey(read(`src/pages/courses/gcse/${p.id}.html`));
@@ -219,6 +234,7 @@ function renderRoutes() {
     if (id.startsWith('@')) return `<a href="${EXTRA[id].href}">${EXTRA[id].title}</a>`;
     const t = graph.get(id);
     if (!t || t.status !== 'live') throw new Error(`route: "${id}" is not a live topic`);
+    if (t.internationalOnly) throw new Error(`route: "${id}" is ${INTERNATIONAL_ONLY_LABEL}, and the routes are for English GCSE`);
     return `<a href="${id}.html">${t.title}</a>${t.tier === 'H' ? ' <span class="tier-tag">Higher</span>' : ''}`;
   };
   return ROUTES.map((r) => `<section class="route" id="route-${r.id}"><h2>${r.title}</h2><p>${r.blurb}</p><ol class="route-weeks">${r.weeks.map((w, i) => `<li><b>Week ${i + 1}:</b> ${w.map(link).join(', ')}</li>`).join('')}</ol></section>`).join('\n');
@@ -240,7 +256,7 @@ function searchPageFor(page, html) {
     href: `${page.slug.replace('courses/gcse/', '')}.html`,
     title: plainText(page.title.split(' | ')[0]),
     kind: topic ? 'Topic' : 'Page',
-    sub: topic ? topic.strandName : 'Course',
+    sub: topic ? [topic.strandName, topic.internationalOnly && INTERNATIONAL_ONLY_LABEL].filter(Boolean).join(', ') : 'Course',
     snippet: topic ? topic.flip : page.description,
     sections: page.searchSections,
     aliases: [page.searchWords, topic?.aka, ...(topic?.words ?? []).map((id) => glossaryById.get(id)?.term)].filter(Boolean).join(' '),
@@ -277,6 +293,7 @@ for (const page of ordered) {
   // The privacy page's route to the contact page depends on the contact page's own go-live gate.
   if (merged.slug === 'privacy') content = fillContactRoute(content);
   if (merged.slug === 'contact') content = fillContactPage(content);
+  if (merged.slug === 'introduction') content = fillCourseMap(content, read('src/pages/courses/index.html'));
   if (merged.slug.startsWith('big-ideas/')) content = fillBigIdeasHub(content, merged.slug);
   if (Object.hasOwn(TEACHING_RESEARCH_PAGES, merged.slug)) content = fillTeachingResearchPage(content, TEACHING_RESEARCH_PAGES[merged.slug]);
   if (isBook && !merged.keyTopic && !merged.lessonHtml) {
@@ -333,5 +350,6 @@ checkBuiltPrivacyPage(root); // fails the build if the site is live and the priv
 console.log(`added "Why learn this?" to ${await addCourseConnections(root)} course topic pages`); // after every course builder, like the line below
 console.log(`filled ${await addDoors(root)} doors on "What do you like?"`); // after every course builder: it names each topic from its page
 console.log(`filled ${await addLegends(root)} cards on "True or legend?"`);
+console.log(`filled ${addTrails(root)} interest trails, and listed them on "What do you like?"`); // after every course builder: it names each course page from its heading
 console.log(`added the Big Ideas line to ${addBigIdeaLines(root)} course topic pages`); // after every course builder: it edits their built pages
 console.log(`built public/sitemap-pages.xml (${writePagesSitemap(root)} pages)`); // last: it reads every built page

@@ -20,6 +20,7 @@ import { tUpper } from '../scripts/fstats-distributions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const pageFolder = join(root, 'src', 'pages', 'courses', 'further-statistics');
@@ -554,4 +555,11 @@ test('the wrong option 3.63 divides by one less than the total sample size, and 
   assert.equal([...page.matchAll(/Assume both populations are normal with equal variances, and the samples are random and independent\./g)].length, 2);
   assert.match(page, /a random sample of 8 calves[\s\S]*An independent random sample of 10 calves/);
   assert.match(page, /A random sample of 6 of the first brand[\s\S]*An independent random sample of 7 of the second/);
+});
+
+test('the drivers: the same ten scores in pairs and in two rows', () => {
+  const paired = FIGURES['paired-pooled-t-drivers-paired']();
+  const [before, after] = [numberDataOf(paired, 'first'), numberDataOf(paired, 'second')];
+  assert.ok(before.every((score, i) => after[i] > score), 'every driver improves');
+  assert.deepEqual(numberDataOf(FIGURES['paired-pooled-t-drivers-separate'](), 'at'), [...before, ...after]);
 });

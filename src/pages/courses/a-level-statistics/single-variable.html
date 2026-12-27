@@ -65,7 +65,7 @@
       </ul>
       <div class="solution"><p>The quartiles are 19 and 34, so the interquartile range is {m:34-19=15}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="nature">
       <p class="qtext">A forester wants a sample of 50 of the 1,200 trees in a wood. Which of these is a simple random sample?</p>
       <ul class="options">
         <li data-correct>Number the trees from 1 to 1,200 and choose 50 different numbers at random</li>
@@ -83,7 +83,9 @@
   <div class="wrap narrow">
     <h2>1. Histograms with unequal class widths</h2>
     <p><b>An example first.</b> The masses of 50 apples are grouped like this: 8 apples in {m:100<=m<120} grams, 14 in {m:120<=m<130}, 16 in {m:130<=m<140} and 12 in {m:140<=m<160}. Suppose you drew each bar with the frequency as its height. The last bar would be 12 tall and twice as wide as the 16 bar, so it would look like the biggest group. But its 12 apples are spread over 20 grams, while the 16 apples are packed into 10 grams.</p>
+    <figure class="figure-lg">{fig:single-variable-apples-misleading}<figcaption>The frequency as the height. This chart misleads: the last bar covers the most space, but the class from 130 to 140 grams has more apples.</figcaption></figure>
     <p>So divide each frequency by its class width. That gives the <em>frequency density</em>, the number of apples per gram: {m:8/20=0.4}, {m:14/10=1.4}, {m:16/10=1.6} and {m:12/20=0.6}. Draw each bar with the frequency density as its height. Then a bar&rsquo;s area is its height times its width, which is the frequency again: for the last bar, {m:0.6*20=12}.</p>
+    <figure class="figure-lg">{fig:single-variable-apples-density}<figcaption>The histogram of the same 50 apples. Now the height is the frequency density, and the area of each bar is its frequency.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> in a histogram the vertical axis is frequency density, and the <em>area</em> of each bar is its frequency.</p>
       <p>{m:"frequency density"=frac("frequency", "class width")}</p>
@@ -167,6 +169,7 @@
     <p>Area is frequency, so a histogram can be read backwards: the frequency of a class is its bar&rsquo;s height times its width.</p>
     <p><b>Part of a bar.</b> For part of a class, use the width of that part. This is an <em>estimate</em>: it assumes the values in the class are spread evenly across it. If they are not, the estimate can be far out, and the histogram cannot tell you.</p>
     <p><b>When the scale is not frequency density.</b> Sometimes a histogram is drawn on squared paper with no scale on the vertical axis, and you are told what one bar stands for. Areas are still in proportion to frequencies (see Why it works, near the end of the page), so every square centimetre stands for the same number of values. An example first: a bar 2&nbsp;cm wide and 3&nbsp;cm tall has area 6&nbsp;cm&sup2; and stands for 45 cars. So 1&nbsp;cm&sup2; stands for {m:45/6=7.5} cars. Another bar, 4&nbsp;cm wide and 2.5&nbsp;cm tall, has area 10&nbsp;cm&sup2;, so it stands for {m:10*7.5=75} cars.</p>
+    <figure class="figure-lg">{fig:single-variable-squared-paper}<figcaption>The two bars on 1&nbsp;cm squares. There is no scale up the side, so compare the areas.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b></p>
       <ul class="tick">
@@ -180,6 +183,7 @@
       <p>The histogram shows the journey times of 150 commuters. Estimate how many took between 12 and 25 minutes.</p>
       <figure class="figure-lg">{fig:single-variable-journeys}<figcaption>Journey times of 150 commuters. The area of each bar is the number of commuters in that class.</figcaption></figure>
       <ol class="steps"><li>From 12 to 15 is 3 minutes of the 10 to 15 bar, which has height 5.4: {m:3*5.4=16.2}.</li><li>All of the 15 to 20 bar: {m:5*8=40}.</li><li>From 20 to 25 is 5 minutes of the 20 to 30 bar, which has height 4.5: {m:5*4.5=22.5}.</li><li>Total: {m:16.2+40+22.5=78.7}.</li></ol>
+      <figure class="figure-lg">{fig:single-variable-journeys-part}<figcaption>The estimate is the hatched area, in three pieces: part of one bar, a whole bar and half of the next.</figcaption></figure>
       <p>About 79 commuters took between 12 and 25 minutes. It is an estimate, because the times inside each class may not be spread evenly.</p>
     </div>
     <div class="worked">
@@ -214,7 +218,7 @@
       </ul>
       <div class="solution"><p>Width {m:45-20=25}, so the frequency is {m:3.4*25=85}.</p></div>
     </div>
-    <div class="q" data-answers="54" data-mode="value">
+    <div class="q" data-answers="54" data-mode="value" data-context="computing">
       <p class="qtext">A histogram of times taken to run a computer program is drawn on squared paper. The bar for 20 to 30 seconds is 3&nbsp;cm wide and 5&nbsp;cm tall, and stands for 90 runs. The bar for 60 to 80 seconds is 6&nbsp;cm wide and 1.5&nbsp;cm tall. How many runs does it stand for, as a whole number? Type the number only.</p>
       <ol class="ladder"><li>Find how many runs 1 cm&sup2; stands for, from the bar you know.</li><li>{m:90/15=6} runs per cm&sup2;. Now find the area of the other bar.</li></ol>
       <ul class="wrong">
@@ -240,7 +244,7 @@
       </ul>
       <div class="solution"><p>The part from 13 to 18 is 5 wide: {m:5*6.5=32.5}. It is an estimate: it assumes the values are spread evenly across the class.</p></div>
     </div>
-    <div class="q" data-answers="65" data-mode="value">
+    <div class="q" data-answers="65" data-mode="value" data-context="computing">
       <p class="qtext">The histogram shows the times taken to load a web page. Find the total number of page loads it shows, as a whole number. Type the number only.</p>
       <figure class="qfig-lg">{fig:single-variable-q-total}</figure>
       <ol class="ladder"><li>The total frequency is the total area of the bars.</li><li>Work out each bar&rsquo;s height times its width, then add.</li></ol>
@@ -331,7 +335,7 @@
       </ul>
       <div class="solution"><p>The area is {m:6/40=0.15} and the width is 5, so the height is {m:0.15/5=0.03}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A machine packs bags of rice all day. Which histogram gives the best estimate of the distribution of the masses of all the bags packed that day?</p>
       <ul class="options">
         <li data-correct>A histogram of 400 bags chosen at random from the whole day</li>
@@ -349,12 +353,14 @@
     <h2>4. Cumulative frequency and interpolation</h2>
     <p>A cumulative frequency graph plots each upper class boundary against the number of values up to that boundary, starting at the lowest boundary with 0. At GCSE you joined the points with a smooth curve; in this course the points are joined by straight lines. A straight line between two points assumes that the values in that class are spread evenly across it. The readings from the two differ a little, and both are estimates, because a grouped table does not keep the exact values.</p>
     <p><b>An example first.</b> The graph shows how long 120 visitors spent in a museum. The median is at height {m:120/2=60}. The point (40, 36) is below 60 and the point (60, 74) is above it, so the median is between 40 and 60 minutes. On the straight line between them, the graph rises 38 over 20 minutes. To rise from 36 to 60 it needs {m:frac(60-36, 38)} of the way along: {m:frac(24, 38)*20=12.6} minutes, to 1 decimal place. So the median is about {m:40+12.6=52.6} minutes.</p>
-    <figure class="figure-lg">{fig:single-variable-museum}<figcaption>Times spent in a museum by 120 visitors. Between two plotted points the graph is a straight line.</figcaption></figure>
+    <figure class="figure-lg">{fig:single-variable-museum}<figcaption>Times spent in a museum by 120 visitors. Between two plotted points the graph is a straight line. The dashed line goes across from height 60 to the graph, then down to the median.</figcaption></figure>
+    <figure class="figure-lg">{fig:single-variable-museum-close-up}<figcaption>The same graph, close up between 40 and 60 minutes. The median is 24 of the 38 visitors up this line, so it is the same fraction, {m:frac(24, 38)}, of the 20 minutes across.</figcaption></figure>
     <p>Working along the straight line like this is called <em>linear interpolation</em>. It gives exactly what you would read from the graph, without the reading error.</p>
     <p><b>Where to read.</b> With {m:n} values, read the median at height {m:frac(n, 2)}, the lower quartile at {m:frac(n, 4)}, the upper quartile at {m:frac(3n, 4)} and the 90th percentile at {m:frac(90n, 100)}. For grouped data this course uses {m:frac(n, 2)} for the median, not {m:frac(n+1, 2)}: the values are not listed, so you want the point that has half of them below it. Some textbooks use {m:frac(n+1, 2)}; for a large {m:n} the difference is tiny.</p>
     <div class="key">
       <p><b>Key idea:</b> to find the value at a cumulative frequency {m:p} (the height you read at), find the class it falls in. Call its lower class boundary {m:L}, its class width {m:w} and its frequency {m:f}, and let {m:b} be the cumulative frequency before the class: the number of values below {m:L}. Then</p>
       <p>{m:"value"=L+frac(p-b, f)w}.</p>
+      <p>In the close-up above, {m:L=40}, {m:p-b=24}, {m:f=38} and {m:w=20}.</p>
       <p>To go the other way, the cumulative frequency at a value {m:x} in that class is {m:b+frac(x-L, w)f}.</p>
     </div>
     <p>Edexcel names linear interpolation for grouped data; the other boards&rsquo; specifications do not, but reading the graph is the same idea. Location and spread, in this course, uses it to find a median from a grouped table.</p>
@@ -424,7 +430,7 @@
       </ul>
       <div class="solution"><p>The cumulative frequency at 130 is {m:14+15=29}, and {m:frac(29, 160)*100=18.125}, so about 18.1%.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="psychology">
       <p class="qtext">Two students group the same 90 reaction times. One uses classes 10 milliseconds wide and the other classes 25 milliseconds wide. Each draws a cumulative frequency graph and estimates the median by interpolation. Which statement is right?</p>
       <ul class="options">
         <li data-correct>Neither need be the true median: each assumes the values are spread evenly inside its own classes</li>
@@ -441,6 +447,7 @@
   <div class="wrap narrow">
     <h2>5. Box plots</h2>
     <p>A box plot shows five numbers on one scale: the smallest value, the lower quartile, the median, the upper quartile and the largest value. The four parts it makes (the two whiskers and the two halves of the box) each hold about a quarter of the values. The box holds the middle half, and its length is the interquartile range.</p>
+    <figure class="figure-lg">{fig:single-variable-box-named}<figcaption>The five numbers, and the four parts between them. Each part holds about a quarter of the values, so a longer part means values that are more spread out. This one has a longer tail to the right.</figcaption></figure>
     <p>Sometimes a value far from the rest is marked with a cross as an <em>outlier</em>, and the whisker stops at the most extreme value that is not one. Outliers and cleaning data, in this course, says how to decide which values are outliers.</p>
     <p><b>Shape.</b> Compare the two sides of the median. If the upper whisker and the upper half of the box are longer than the lower ones, the values are more spread out above the median: the distribution has a longer tail to the right (this is sometimes called positive skew). If the two sides match, the distribution is roughly symmetrical.</p>
     <div class="key">
@@ -478,7 +485,7 @@
     <h2>Check your knowledge: box plots</h2>
     <p>Questions 1 to 3 use this box plot of the lengths of 120 trout.</p>
     <figure class="figure-lg">{fig:single-variable-trout}<figcaption>The lengths of 120 trout: smallest 21, lower quartile 26, median 29, upper quartile 33 and largest 45 centimetres.</figcaption></figure>
-    <div class="q" data-answers="7" data-mode="value">
+    <div class="q" data-answers="7" data-mode="value" data-context="animals">
       <p class="qtext">Find the interquartile range of the lengths of the trout, in centimetres, as a whole number. Type the number only.</p>
       <ol class="ladder"><li>The box runs from the lower quartile to the upper quartile.</li><li>Subtract the lower quartile from the upper quartile.</li></ol>
       <ul class="wrong">
@@ -487,7 +494,7 @@
       </ul>
       <div class="solution"><p>{m:33-26=7} centimetres.</p></div>
     </div>
-    <div class="q" data-answers="30" data-mode="value">
+    <div class="q" data-answers="30" data-mode="value" data-context="animals">
       <p class="qtext">About how many of the 120 trout are shorter than 26 centimetres? Give a whole number. Type the number only.</p>
       <ol class="ladder"><li>26 centimetres is the lower quartile.</li><li>What fraction of the values is below the lower quartile?</li></ol>
       <ul class="wrong">
@@ -496,7 +503,7 @@
       </ul>
       <div class="solution"><p>A quarter of the trout are below the lower quartile: {m:120/4=30}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="animals">
       <p class="qtext">Which describes the shape of the distribution of the trout lengths?</p>
       <ul class="options">
         <li data-correct>A longer tail to the right: the upper whisker is more than twice as long as the lower one</li>
@@ -506,7 +513,7 @@
       <ol class="ladder"><li>Compare the two whiskers: {m:26-21} and {m:45-33}.</li><li>Which side of the median is more spread out?</li></ol>
       <div class="solution"><p>The upper whisker is {m:45-33=12} long and the lower one {m:26-21=5}. The upper half of the box, 4, is also longer than the lower half, 3. The lengths have a longer tail to the right.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">Two machines fill bottles. The five numbers of the volumes, in millilitres, are 495, 498, 501, 503 and 507 for machine P, and 497, 503, 506, 512 and 519 for machine Q. Which comparison is right?</p>
       <ul class="options">
         <li data-correct>Q fills more on average (median 506 against 501), and P&rsquo;s volumes are more consistent (interquartile range 5 against 9)</li>
@@ -556,6 +563,8 @@
     </table>
     </div>
     <p>A <em>frequency polygon</em> plots each class&rsquo;s frequency (or frequency density, when the widths differ) at the midpoint of the class, and joins the points with straight lines. A <em>time-series graph</em> plots the values in time order, with time along the horizontal axis. The practice data set is monthly, so its values form a time series: <a href="sampling.html">Populations and samples</a> shows the yearly cycle in Oxford&rsquo;s temperatures.</p>
+    <figure class="figure-lg">{fig:single-variable-polygon}<figcaption>The apples from lesson 1. The classes have different widths, so the points of the polygon are at the frequency densities, above the midpoints 110, 125, 135 and 150.</figcaption></figure>
+    <figure class="figure-lg">{fig:single-variable-time-series}<figcaption>A time-series graph from the practice data set: 24 months at Tiree, joined in date order.</figcaption></figure>
     <p><b>The practice data set.</b> <a href="data-set.html">The practice data set</a> holds monthly weather at Lerwick (Shetland), Tiree (Inner Hebrides) and Oxford, from 1991 to 2020. Three of its columns are used below. <code>tmax_degC</code> is the <em>mean daily maximum temperature</em> for the month, in degrees Celsius: each day&rsquo;s highest temperature, averaged over the month. <code>sun_hours</code> is the total sunshine in the month, in hours. <code>rain_mm</code> is the total rainfall in the month, in millimetres.</p>
     <div class="worked">
       <h3>Worked example: January at Lerwick and Oxford, from the data set</h3>
@@ -573,7 +582,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: choosing and comparing</h2>
-    <div class="q" data-answers="34" data-mode="value">
+    <div class="q" data-answers="34" data-mode="value" data-context="weather">
       <p class="qtext">The histogram shows the total sunshine in each of the 360 months at Lerwick in <a href="data-set.html">the practice data set</a>. Estimate the number of months with more than 175 hours of sunshine, as a whole number. Type the number only.</p>
       <figure class="qfig-lg">{fig:single-variable-lerwick-sunshine}</figure>
       <ol class="ladder"><li>Use part of the bar from 150 to 200, and all of the bar from 200 to 270.</li><li>The part from 175 to 200 is 25 hours wide.</li></ol>
@@ -583,7 +592,7 @@
       </ul>
       <div class="solution"><p>From 175 to 200: {m:25*0.8=20}. From 200 to 270: {m:70*0.2=14}. The estimate is {m:20+14=34} months. In fact the data set has 26 such months, so the estimate is too high.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">From the practice data set, the total July sunshine, in hours, over the 30 years has five numbers 64.4, 94.2, 121.8, 137.8 and 184.2 at Lerwick, and 157, 179.4, 201.35, 235.4 and 303.7 at Oxford. Which comparison is right?</p>
       <ul class="options">
         <li data-correct>Oxford has more July sunshine in a typical year (median 201.35 against 121.8 hours), and its July totals vary more (interquartile range 56 against 43.6 hours)</li>
@@ -602,7 +611,7 @@
       </ul>
       <div class="solution"><p>The width is {m:50-20=30}, so the height is {m:66/30=2.2}. The point is plotted at the midpoint, {m:x=35}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="weather">
       <p class="qtext">A student draws a histogram of all 360 monthly rainfall totals, <code>rain_mm</code>, at Lerwick in the data set, to see whether Lerwick became wetter over the 30 years. Why does this not work, and what should she draw instead?</p>
       <ul class="options">
         <li data-correct>The histogram groups the months by rainfall and loses their order; a time-series graph puts them back in date order, so any change over the years shows</li>
@@ -893,7 +902,7 @@
         <ul class="markscheme"><li><b>M1</b> for the lower quartile, 17.07</li><li><b>M1</b> for the upper quartile, 39.23</li><li><b>A1</b> for 22.2</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="business">
       <p class="qtext"><b>(c)</b> [2 marks] At a second garden centre, the times spent by 200 customers have median 31.5 minutes and interquartile range 12.4 minutes. Compare the times spent at the two garden centres. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Compare the medians, then the interquartile ranges.</li><li>Say what each means for the customers.</li></ol>
       <div class="solution">
@@ -904,7 +913,7 @@
     <h3>Question 3 (9 marks)</h3>
     <p>The histogram shows the total rainfall, <code>rain_mm</code>, in each of the 360 months at Oxford in <a href="data-set.html">the practice data set</a>. Each class includes its lower boundary: the first class is from 0 millimetres up to, but not including, 20 millimetres.</p>
     <figure class="figure-lg">{fig:single-variable-oxford-rain}<figcaption>Total monthly rainfall at Oxford, 1991 to 2020. The area of each bar is the number of months in that class.</figcaption></figure>
-    <div class="q" data-answers="143.5" data-mode="value" data-marks="2">
+    <div class="q" data-answers="143.5" data-mode="value" data-marks="2" data-context="weather">
       <p class="qtext"><b>(a)</b> [2 marks] Estimate the number of months with a total rainfall from 50 up to 100 millimetres. Give the value your method gives, to 1 decimal place. Type the number only.</p>
       <ol class="ladder"><li>Use half of the 40 to 60 bar, all of the 60 to 80 bar and half of the 80 to 120 bar.</li><li>The heights are 4.7, 3 and 1.825.</li></ol>
       <ul class="wrong">
@@ -915,7 +924,7 @@
         <ul class="markscheme"><li><b>M1</b> for at least two of 47, 60 and 36.5</li><li><b>A1</b> for 143.5</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="52.3" data-mode="value" data-marks="3">
+    <div class="q" data-answers="52.3" data-mode="value" data-marks="3" data-context="weather">
       <p class="qtext"><b>(b)</b> [3 marks] Use linear interpolation to estimate the median of the 360 monthly rainfall totals, in millimetres, to 1 decimal place. Type the number only.</p>
       <ol class="ladder"><li>Find the frequencies of the first three classes from the areas: 40, 82 and 94.</li><li>The median is at cumulative frequency 180, in the class from 40 to 60.</li></ol>
       <ul class="wrong">
@@ -926,7 +935,7 @@
         <ul class="markscheme"><li><b>M1</b> for the frequencies 40, 82 and 94, or the cumulative frequency 122 at 40</li><li><b>M1</b> for {m:40+frac(58, 94)*20}</li><li><b>A1</b> for 52.3</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="weather">
       <p class="qtext"><b>(c)</b> [2 marks] In the data set itself, 162 of the months have rainfall from 50 up to 100 millimetres, and the median of the 360 values is 53.1 millimetres. Give a reason why your estimates in (a) and (b) differ from these values. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>What did your method assume about the months inside each class?</li><li>Is that assumption true for these months?</li></ol>
       <div class="solution">
@@ -934,7 +943,7 @@
         <ul class="markscheme"><li><b>B1</b> for &ldquo;the estimates assume the values are spread evenly within each class&rdquo;</li><li><b>B1</b> for &ldquo;the grouped data have lost the exact values&rdquo;, or a comment that the months are not spread evenly</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.225" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.225" data-mode="value" data-marks="2" data-context="weather">
       <p class="qtext"><b>(d)</b> [2 marks] One of the 360 months is chosen at random. Use the histogram to estimate the probability that its rainfall was less than 30 millimetres, to 3 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Find the area of the histogram below 30: the whole first bar and half of the second.</li><li>{m:40+10*4.1}. Divide by the total area, 360.</li></ol>
       <ul class="wrong">
@@ -995,6 +1004,28 @@
         <li data-if="22.6">That is the mean of the five numbers you can see. There are seven numbers, and two are hidden.</li>
       </ul>
       <div class="solution"><p>The 3rd number is from 14 to 20, and the 5th is from 20 to 26. The five known numbers add up to 113. So the total is from {m:113+14+20=147} to {m:113+20+26=159}.</p><p>The only multiples of 7 from 147 to 159 are 147 and 154, so the mean can only be {m:147/7=21} or {m:154/7=22}.</p><p>Both can happen. Hidden numbers 14 and 20 give 147, and hidden numbers 18 and 23 give 154. So the greatest value is 22, and the box plot alone does not tell you which of the two it is.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="single-variable">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why a histogram with unequal class widths uses frequency density, and how you find a frequency from a bar. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>At a school, 28 pupils live 0 to 4 km away and 22 live 4 to 15 km away. If the bar heights were the frequencies, the bars would cover {m:28*4=112} and {m:22*11=242} squares, and the wide second bar would look more than twice as big although it holds fewer pupils. The eye reads area, so area must show frequency.</p>
+      <p>So the height is the frequency density, frequency divided by class width: {m:28/4=7} and {m:22/11=2} pupils per kilometre. Height times width gives back the frequency, {m:7*4=28} and {m:2*11=22}. Backwards: a bar 5 km wide and 4.6 tall holds {m:4.6*5=23} pupils.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that when class widths differ, bar height alone would mislead, because a wide class looks bigger <a class="explain-back" href="#s-1-histograms-with-unequal-class-widths">Look again: Histograms with unequal class widths</a></li>
+        <li>says frequency density is the frequency divided by the class width <a class="explain-back" href="#s-1-histograms-with-unequal-class-widths">Look again: Histograms with unequal class widths</a></li>
+        <li>says the area of a bar, height times width, is the frequency <a class="explain-back" href="#s-1-histograms-with-unequal-class-widths">Look again: Histograms with unequal class widths</a></li>
+        <li>runs it backwards: finds a frequency from a bar by multiplying its height by its width <a class="explain-back" href="#s-2-frequencies-from-a-histogram">Look again: Frequencies from a histogram</a></li>
+      </ul>
     </div>
   </div>
 </section>

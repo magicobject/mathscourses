@@ -45,7 +45,7 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height, equal = false, y
   GEOM[id] = { width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax };
   CURVES[id] = [];
   ITEMS[id] = [];
-  PENDING[id] = { points: [], levels: [], vlevels: [], segs: [], tags: [], taken: [] };
+  PENDING[id] = { points: [], levels: [], vlevels: [], segs: [], tags: [], ghosts: [], taken: [] };
   return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, top, xmin, xmax, ymin, ymax, ylabel });
 }
 
@@ -73,7 +73,7 @@ const upperArc = (r) => (x) => Math.sqrt(Math.max(0, r * r - x * x));
 /** The arc of the circle of radius r about the origin from angle a0 to angle a1 (0 <= a0 < a1 <= pi), as a function of x. */
 const arcOf = (name, r, a0, a1, cls = 'curve') => ({ name, cls, fn: upperArc(r), from: r * Math.cos(a1), to: r * Math.cos(a0), arc: { r, a0, a1 } });
 
-/** A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve and every other label. */
+/** A marked point. Its label is placed by finish(), at the nearest spot that is clear of every curve and every other label. An empty text means a dot with no label. */
 function mark(p, id, { name, x, y, text }) {
   ITEMS[id].push({ name, kind: 'point', x, y, text });
   PENDING[id].points.push({ name, x, y, text });
@@ -106,6 +106,22 @@ function seg(p, id, { name, x1, y1, x2, y2, text = '' }) {
   PENDING[id].segs.push({ name, x1, y1, x2, y2, text });
 }
 
+/** A dashed guide from one point to another: it carries no label, and no other label may touch it. */
+function dashed(p, id, { x1, y1, x2, y2 }) {
+  PENDING[id].ghosts.push({ x1, y1, x2, y2 });
+  p.line(x1, y1, x2, y2, { cls: 'guide', clip: false });
+}
+
+/** Where something was before a turn: a faint dotted line (no label may touch it). */
+function ghost(p, id, x1, y1, x2, y2) {
+  PENDING[id].ghosts.push({ x1, y1, x2, y2 });
+  p.raw(`<line class="guide-dot" x1="${f2(p.X(x1))}" y1="${f2(p.Y(y1))}" x2="${f2(p.X(x2))}" y2="${f2(p.Y(y2))}"/>`);
+}
+
+/** The two pictures of the cos(A - B) proof share one range, so the circle and the chord PQ are drawn the same size. */
+const PROOF = { xmin: -0.2, xmax: 2.1, ymin: -0.3, ymax: 1.3, rows: 2, equal: true };
+const onCircle = (angle, r = 1) => [r * Math.cos(angle), r * Math.sin(angle)];
+
 /** The distance from the pixel (qx, qy) to the segment from (ax, ay) to (bx, by). */
 function distToSeg(qx, qy, ax, ay, bx, by) {
   const dx = bx - ax;
@@ -121,7 +137,7 @@ function distToSeg(qx, qy, ax, ay, bx, by) {
  */
 function place(p, id) {
   const g = GEOM[id];
-  const { points, levels, vlevels, segs, tags, taken } = PENDING[id];
+  const { points, levels, vlevels, segs, tags, ghosts, taken } = PENDING[id];
   const px = (x) => p.X(x);
   const py = (y) => p.Y(y);
   // the drawn curves and segments as pixel points, as the test samples them
@@ -142,7 +158,7 @@ function place(p, id) {
       dots.push([px(x), py(y)]);
     }
   }
-  for (const s of segs) {
+  for (const s of [...segs, ...ghosts]) {
     for (let i = 0; i <= 200; i += 1) dots.push([px(s.x1 + ((s.x2 - s.x1) * i) / 200), py(s.y1 + ((s.y2 - s.y1) * i) / 200)]);
   }
   // the axes and the guide lines are thin boxes that no label may touch
@@ -203,7 +219,7 @@ function place(p, id) {
     placed.push(best.b);
     out.push(`<text class="svg-t${cls}" data-for="${own.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${label(text)}</text>`);
   };
-  for (const q of points) put(items.find((i) => i.name === q.name), q.text, around(px(q.x), py(q.y)), true, '');
+  for (const q of points) if (q.text) put(items.find((i) => i.name === q.name), q.text, around(px(q.x), py(q.y)), true, '');
   for (const l of levels) {
     const cands = [];
     for (const [anchor, dy] of [['start', -14], ['end', -14], ['start', 36], ['end', 36]]) {
@@ -271,26 +287,64 @@ export const FIGURES = {
     });
   },
 
-  // ---- 2. the unit circle proof: P at the angle A, Q at the angle B ----
+  // ---- 2. the unit circle proof, before the turn: P at the angle A, Q at the angle B ----
   'trig-compound-circle': () => {
     const id = 'trig-compound-circle';
-    const p = sketch(id, { xmin: -1.5, xmax: 1.5, ymin: -0.35, ymax: 1.4, rows: 3, equal: true });
-    keyRow(p, id, 0, '', 'P is the point (cos(A), sin(A))');
-    keyRow(p, id, 1, '', 'Q is the point (cos(B), sin(B))');
-    keyRow(p, id, 2, '', 'The angle POQ is A - B');
-    draw(p, id, [arcOf('circle', 1, 0, Math.PI), arcOf('angle', 0.3, UNIT.b, UNIT.a, 'curve-b')]);
-    const P = [Math.cos(UNIT.a), Math.sin(UNIT.a)];
-    const Q = [Math.cos(UNIT.b), Math.sin(UNIT.b)];
+    const p = sketch(id, PROOF);
+    keyRow(p, id, 0, '', 'Before the turn');
+    keyRow(p, id, 1, '', 'The angle POQ is A - B');
+    draw(p, id, [arcOf('circle', 1, 0, rad(100)), arcOf('angle', 0.3, UNIT.b, UNIT.a, 'curve-b')]);
+    const P = onCircle(UNIT.a);
+    const Q = onCircle(UNIT.b);
     seg(p, id, { name: 'op', x1: 0, y1: 0, x2: P[0], y2: P[1], text: '' });
     seg(p, id, { name: 'oq', x1: 0, y1: 0, x2: Q[0], y2: Q[1], text: '' });
     seg(p, id, { name: 'pq', x1: P[0], y1: P[1], x2: Q[0], y2: Q[1], text: 'PQ' });
     mark(p, id, { name: 'p', x: P[0], y: P[1], text: 'P' });
     mark(p, id, { name: 'q', x: Q[0], y: Q[1], text: 'Q' });
-    tag(p, id, { name: 'ang', x: 0.68 * Math.cos((UNIT.a + UNIT.b) / 2), y: 0.68 * Math.sin((UNIT.a + UNIT.b) / 2), text: 'A - B' });
+    tag(p, id, { name: 'cp', x: 0.74, y: 1.08, text: '(cos(A), sin(A))' });
+    tag(p, id, { name: 'cq', x: 1.5, y: Q[1], text: '(cos(B), sin(B))' });
+    tag(p, id, { name: 'ang', x: onCircle((UNIT.a + UNIT.b) / 2, 0.5)[0], y: onCircle((UNIT.a + UNIT.b) / 2, 0.5)[1], text: 'A - B' });
     return finish(p, {
       id,
-      title: 'The top half of the unit circle, with the points P and Q joined to the centre O and to each other',
-      desc: `The top half of a circle of radius 1 with its centre at the origin O. The point P is on the circle at the angle A from the positive x-axis, and the point Q is on the circle at a smaller angle B. In the picture A is 70${DEG} and B is 20${DEG}. Solid lines join O to P, O to Q, and P to Q. A small dashed arc at O between the lines OP and OQ is the angle POQ, labelled A - B. The line PQ is labelled PQ. A key says P is the point (cos(A), sin(A)) and Q is the point (cos(B), sin(B)).`,
+      title: 'Before the turn: the points P and Q on the unit circle, joined to the centre O and to each other',
+      desc: `Part of a circle of radius 1 with its centre at the origin O. The point P is on the circle at the angle A from the positive x-axis, with coordinates (cos(A), sin(A)). The point Q is on the circle at a smaller angle B, with coordinates (cos(B), sin(B)). In the picture A is 70${DEG} and B is 20${DEG}. Solid lines join O to P, O to Q, and P to Q. A small dashed arc at O between the lines OP and OQ is the angle POQ, labelled A - B. The line PQ is labelled PQ.`,
+    });
+  },
+
+  // ---- 2b. the same picture after the turn by B clockwise: Q at (1, 0), P at the angle A - B ----
+  'trig-compound-circle-turned': () => {
+    const id = 'trig-compound-circle-turned';
+    const p = sketch(id, PROOF);
+    keyRow(p, id, 0, '', 'After the turn by B clockwise');
+    keyRow(p, id, 1, '', 'PQ is the same length as before');
+    const diff = UNIT.a - UNIT.b;
+    const P = onCircle(diff);
+    const Q = onCircle(0);
+    const oldP = onCircle(UNIT.a);
+    const oldQ = onCircle(UNIT.b);
+    ghost(p, id, 0, 0, ...oldP);
+    ghost(p, id, ...oldP, ...oldQ);
+    for (const old of [oldP, oldQ]) p.raw(`<circle class="pt-open" cx="${f2(p.X(old[0]))}" cy="${f2(p.Y(old[1]))}" r="6"/>`);
+    // the arrow shows the turn of Q: from its old place down to (1, 0)
+    const R = 1.12;
+    const tip = 0.02;
+    draw(p, id, [arcOf('circle', 1, 0, rad(100)), arcOf('angle', 0.3, 0, diff, 'curve-b'), arcOf('turn', R, tip, UNIT.b, 'curve-c')]);
+    const [tx, ty] = onCircle(tip, R);
+    p.raw(`<polygon class="arrowhead" points="${f2(p.X(tx))},${f2(p.Y(ty) + 8)} ${f2(p.X(tx) - 8)},${f2(p.Y(ty) - 9)} ${f2(p.X(tx) + 9)},${f2(p.Y(ty) - 8)}"/>`);
+    seg(p, id, { name: 'op', x1: 0, y1: 0, x2: P[0], y2: P[1], text: '' });
+    seg(p, id, { name: 'oq', x1: 0, y1: 0, x2: Q[0], y2: Q[1], text: '' });
+    seg(p, id, { name: 'pq', x1: P[0], y1: P[1], x2: Q[0], y2: Q[1], text: '' });
+    mark(p, id, { name: 'p', x: P[0], y: P[1], text: 'P' });
+    mark(p, id, { name: 'q', x: Q[0], y: Q[1], text: 'Q' });
+    tag(p, id, { name: 'cp', x: 1.34, y: 0.86, text: '(cos(A - B), sin(A - B))' });
+    tag(p, id, { name: 'cq', x: 1.13, y: -0.17, text: '(1, 0)' });
+    tag(p, id, { name: 'ang', x: onCircle(rad(23), 0.52)[0], y: onCircle(rad(23), 0.52)[1], text: 'A - B' });
+    tag(p, id, { name: 'pqt', x: 0.73, y: 0.42, text: 'PQ' });
+    tag(p, id, { name: 'by', x: 1.48, y: 0.24, text: 'turn by B' });
+    return finish(p, {
+      id,
+      title: 'After the turn: Q is at (1, 0) and P is at the angle A minus B',
+      desc: `The same circle of radius 1, at the same size, after the whole picture has turned about O by the angle B clockwise. The point Q has moved to (1, 0) on the x-axis. The point P is on the circle at the angle A - B, with coordinates (cos(A - B), sin(A - B)). Solid lines join O to P, O to Q, and P to Q, and the line PQ is the same length as before. A small dashed arc at O is the angle POQ, labelled A - B. Faint dotted lines show where OP and PQ were before the turn, and small open circles show where P and Q were. A curved arrow labelled turn by B shows Q moving down to its new place.`,
     });
   },
 
@@ -362,6 +416,55 @@ export const FIGURES = {
       id,
       title: 'The graph of y = 3 sin(x) + 4 cos(x) from 0 degrees to 360 degrees, with its greatest value 5 and its least value minus 5',
       desc: `The graph of y = 3 sin(x) + 4 cos(x) from 0${DEG} to 360${DEG}, a smooth wave. It starts at the marked point (0${DEG}, 4) on the y-axis, rises to its greatest value at the marked point (36.9${DEG}, 5), falls through the x-axis, and reaches its least value at the marked point (216.9${DEG}, -5), then rises again. Two dashed horizontal lines, labelled y = 5 and y = -5, touch the wave at its greatest and least points.`,
+    });
+  },
+
+  // ---- 6. the two parts and their sum: at one angle the two heights add ----
+  'trig-compound-sum': () => {
+    const id = 'trig-compound-sum';
+    const p = sketch(id, { xmin: -40, xmax: 400, ymin: -6.4, ymax: 6.8, rows: 4, height: 740 });
+    keyRow(p, id, 0, 'curve', 'the sum, 3 sin(x) + 4 cos(x)');
+    keyRow(p, id, 1, 'curve-b', 'y = 3 sin(x)');
+    keyRow(p, id, 2, 'curve-c', 'y = 4 cos(x)');
+    keyRow(p, id, 3, '', `at 30${DEG}: 1.5 + 3.46 = 4.96`); // the three dots
+    const sinPart = (x) => 3 * sinD(x);
+    const cosPart = (x) => 4 * cosD(x);
+    draw(p, id, [{ name: 'f', fn: wave, from: 0, to: 360 }, { name: 'a', cls: 'curve-b', fn: sinPart, from: 0, to: 360 }, { name: 'b', cls: 'curve-c', fn: cosPart, from: 0, to: 360 }]);
+    vlevel(p, id, { name: 'v', x: 30, text: `x = 30${DEG}`, at: -5.4 });
+    mark(p, id, { name: 'sum', x: 30, y: wave(30), text: '' });
+    mark(p, id, { name: 'cos', x: 30, y: cosPart(30), text: '' });
+    mark(p, id, { name: 'sin', x: 30, y: sinPart(30), text: '' });
+    return finish(p, {
+      id,
+      title: 'The graphs of 3 sin(x), 4 cos(x) and their sum from 0 degrees to 360 degrees, with the three heights at 30 degrees marked by dots',
+      desc: `Three waves from 0${DEG} to 360${DEG}. The dashed curve is y = 3 sin(x), the dotted curve is y = 4 cos(x) and the solid curve is their sum. A dashed vertical line, labelled x = 30${DEG}, crosses all three. On it, the height of 3 sin(x) is 1.5, at the marked point (30${DEG}, 1.5). The height of 4 cos(x) is 3.46, at (30${DEG}, 3.46). The height of the sum is 4.96, at (30${DEG}, 4.96): it is the first two heights added.`,
+    });
+  },
+
+  // ---- 6. the sum is sin(x) made 5 times as tall and moved 53.1 degrees to the left ----
+  'trig-compound-shift': () => {
+    const id = 'trig-compound-shift';
+    const p = sketch(id, { xmin: -40, xmax: 400, ymin: -6.4, ymax: 6.8, rows: 2, height: 660 });
+    keyRow(p, id, 0, 'curve', 'y = 5 sin(x + 53.1' + DEG + ')');
+    keyRow(p, id, 1, 'curve-b', 'y = sin(x)');
+    const shift = Math.atan2(4, 3) / Math.PI * 180;
+    const tall = (x) => 5 * sinD(x + shift);
+    draw(p, id, [{ name: 'f', fn: tall, from: 0, to: 360 }, { name: 'g', cls: 'curve-b', fn: sinD, from: 0, to: 360 }]);
+    // both waves fall through zero once: sin(x) at 180 degrees, the tall wave 53.1 degrees sooner
+    const height = 2.4;
+    const fallOfTall = 180 - shift;
+    dashed(p, id, { x1: fallOfTall, y1: 0, x2: fallOfTall, y2: height });
+    dashed(p, id, { x1: 180, y1: 0, x2: 180, y2: height });
+    seg(p, id, { name: 'move', x1: 180, y1: height, x2: fallOfTall, y2: height, text: `53.1${DEG}` });
+    const tip = p.X(fallOfTall);
+    const y = p.Y(height);
+    p.raw(`<polygon class="arrowhead" points="${f2(tip)},${f2(y)} ${f2(tip + 16)},${f2(y - 9)} ${f2(tip + 16)},${f2(y + 9)}"/>`);
+    mark(p, id, { name: 'h5', x: 90 - shift, y: 5, text: '5' });
+    mark(p, id, { name: 'h1', x: 90, y: 1, text: '1' });
+    return finish(p, {
+      id,
+      title: 'The graph of y = sin(x), made 5 times as tall and moved 53.1 degrees to the left to give y = 5 sin(x + 53.1 degrees)',
+      desc: `Two waves from 0${DEG} to 360${DEG}. The dashed curve is y = sin(x), with greatest height 1, at the marked point (90${DEG}, 1). The solid curve is y = 5 sin(x + 53.1${DEG}), with greatest height 5, at the marked point (36.9${DEG}, 5). Each falls through zero once: y = sin(x) at 180${DEG} and the solid curve at 126.9${DEG}. A horizontal arrow, labelled 53.1${DEG}, runs from above 180${DEG} to above 126.9${DEG}: the whole wave has moved that far to the left.`,
     });
   },
 

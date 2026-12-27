@@ -335,7 +335,7 @@ test('every figure the page uses exists, every figure is used once, ids are uniq
     assert.match(build(), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/, `${id} has a title and a desc`);
     kinds.add(/data-figure="([A-Za-z]+)"/.exec(build())[1]);
   }
-  assert.deepEqual([...kinds].sort(), ['forceDiagram', 'motionGraph', 'projectilePath']);
+  assert.deepEqual([...kinds].sort(), ['droppedParcel', 'forceDiagram', 'motionGraph', 'projectilePath', 'timedPath', 'velocitiesOnPath']);
   assert.ok(USED_FIGURES.length >= 30, 'every worked example and many questions have a figure');
 });
 
@@ -395,6 +395,17 @@ test('each path figure draws the launch the page gives (speed, angle, height) an
   assert.ok(Math.abs(dataOf(fig('worked-landing'), 'flight-time') - 3) < 1e-6);
 });
 
+test('the timed path has a dot every half second, where the launch 14i + 24.5j puts the ball', () => {
+  const dots = [...FIGURES['projectiles-two-motions']().matchAll(/data-t="([^"]*)" data-x="([^"]*)" data-y="([^"]*)" cx="([^"]*)" cy="([^"]*)"/g)].map((m) => m.slice(1).map(Number));
+  assert.equal(dots.length, 11, 'from 0 to 5 seconds');
+  const pixels = (dots[10][3] - dots[0][3]) / dots[10][1]; // the same scale both ways
+  dots.forEach(([t, x, y, cx, cy], index) => {
+    assert.equal(t, index / 2);
+    assert.ok(Math.abs(x - 14 * t) < 0.01 && Math.abs(y - (24.5 * t - 4.9 * t * t)) < 0.01, `the position at ${t} s`);
+    assert.ok(Math.abs(cx - dots[0][3] - x * pixels) < 0.1 && Math.abs(dots[0][4] - cy - y * pixels) < 0.1, `the dot at ${t} s is drawn there`);
+  });
+});
+
 test('the walls stand where the page puts them', () => {
   const walls = (name) => [...FIGURES[`projectiles-${name}`]().matchAll(/data-wall-x="([^"]*)" data-wall-height="([^"]*)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
   assert.deepEqual(walls('worked-wall'), [[10.8, 2.4]]);
@@ -448,4 +459,14 @@ test('the page keeps the book\'s plain-words rules: no "just", no personal refer
   assert.ok(!/\bjust\b/i.test(words), 'the word "just"');
   assert.ok(!/href="https?:/.test(FULL_SOURCE), 'an external link');
   assert.ok(!/\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b/i.test(FULL_SOURCE), 'an email address');
+});
+
+test('the dropped parcel is below the plane at each time, 19.6 metres down after 2 seconds, and the velocities keep one across part', () => {
+  const parcel = FIGURES['projectiles-dropped-parcel']();
+  assert.deepEqual([...parcel.matchAll(/data-t="([^"]*)" data-fallen="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]), [[1, 4.9], [2, 19.6]]);
+  const flying = FIGURES['projectiles-velocity-along-path']();
+  const velocities = [...flying.matchAll(/data-kind="velocity" data-across="([^"]*)" data-up="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.deepEqual(velocities.map(([across]) => across), [9, 9, 9]);
+  const [rising, highest, falling] = velocities.map(([, upNow]) => upNow);
+  assert.ok(Math.abs(rising - (13 - 9.8 * 0.5)) < 1e-6 && Math.abs(highest) < 1e-6 && Math.abs(falling + rising) < 1e-6, 'up, level, then down by the same amount');
 });

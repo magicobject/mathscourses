@@ -33,7 +33,7 @@ const f2 = (n) => (Math.round(n * 100) / 100).toString();
 const PENDING = {};
 
 /** A plane with no grid and no scale numbers, and a key above it of `rows` lines (none when rows is 0). `equal` gives both axes the same scale. */
-function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = 'y', xlabel = 'x', equal = false }) {
+function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = 'y', xlabel = 'x', equal = false, axes = true }) {
   const top = rows === 0 ? 64 : 64 + ROW * (rows - 1) + 46;
   const h = equal ? Math.round(top + BOTTOM + ((W - LEFT - RIGHT) * (ymax - ymin)) / (xmax - xmin)) : height;
   GEOM[id] = { width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax };
@@ -42,7 +42,7 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = '
   ARROWS[id] = [];
   ITEMS[id] = [];
   PENDING[id] = { points: [], lines: [], taken: [] };
-  return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax, xlabel, ylabel });
+  return plane({ grid: false, ticks: false, tickLabels: false, width: W, height: h, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax, xlabel, ylabel, axes });
 }
 
 /** A key row: a sample of how a curve is drawn, then what it is. */
@@ -263,8 +263,65 @@ const nrCycle = (x) => x ** 3 - 2 * x + 2;
 export const START = { stair: 0.5, cobweb: 1, stairOut: 1.7, cobwebOut: 1.65, qStair: 2.5, qCobweb: 4 };
 
 const r3 = (v) => (Math.round(v * 1000) / 1000).toString();
+const expThird = (x) => Math.exp(x) / 3; // x(n+1) = e^(x_n) / 3
+const lnThree = (x) => Math.log(3 * x); // x(n+1) = ln(3 x_n)
+export const ROOTS_EXP = [0.6190612867, 1.5121345517]; // the two roots of e^x = 3x
+
+/** One staircase of "which root does it find?": the path, an arrow up its first step, and its start on the x-axis. */
+function stairFrom(p, id, rule, x0, steps, name) {
+  const path = pathOf(rule, x0, steps);
+  route(p, id, path, name);
+  arrowhead(p, id, name, [p.X(x0), p.Y(path[1][1] / 2)], [0, -1]);
+  mark(p, id, { name, x: x0, y: 0, text: `x_0 = ${x0}` });
+}
+
+/**
+ * A close view of one step near a fixed point a: the line y = x, the tangent to y = g(x) with gradient `slope`, the path from
+ * x_n to x_(n+1), and under the picture the two distances from a. `start` is x_n - a in grid units. No axes: it is a close view.
+ */
+function closeUp(id, { slope, start, tangentTo, tangentLabel, title, desc }) {
+  const unit = 75;
+  const [crossX, crossY, base] = [150, 365, 440]; // the rows of distances sit below the letters under the axis
+  const X = (u) => crossX + u * unit;
+  const Y = (u) => crossY - u * unit; // heights are measured from the crossing point
+  const next = slope * start;
+  const line = (cls, x1, y1, x2, y2, extra = '') => `<line class="${cls}"${extra} x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}"/>`;
+  const text = (x, y, words, anchor = 'middle', cls = '') => `${HALO}${cls}" x="${f2(x)}" y="${f2(y)}" text-anchor="${anchor}">${label(words)}</text>`;
+  let body = line('axis', 80, base, 560, base);
+  body += line('curve-b', X(-0.8), Y(-0.8), X(4.3), Y(4.3), ' data-name="identity"');
+  const tangentFrom = Math.max((crossY - base) / unit / slope, -0.9); // stop at the axis under the picture, or just past the crossing
+  body += line('curve', X(tangentFrom), Y(slope * tangentFrom), X(tangentTo), Y(slope * tangentTo), ' data-name="tangent"');
+  body += line('line', X(start), base, X(start), Y(next), ' data-name="up"');
+  body += line('line', X(start), Y(next), X(next), Y(next), ' data-name="across"');
+  body += line('guide', X(next), Y(next), X(next), base);
+  body += line('guide', X(0), crossY, X(0), base);
+  const towards = Math.sign(next - start);
+  const middle = X((start + next) / 2);
+  body += `<polygon class="arrowhead direction" points="${f2(middle + 10 * towards)},${f2(Y(next))} ${f2(middle - 8 * towards)},${f2(Y(next) - 9)} ${f2(middle - 8 * towards)},${f2(Y(next) + 9)}"/>`;
+  for (const [name, x, y] of [['crossing', X(0), crossY], ['on-tangent', X(start), Y(next)], ['on-identity', X(next), Y(next)]]) body += `<circle class="pt" data-name="${name}" cx="${f2(x)}" cy="${f2(y)}" r="7"/>`;
+  for (const [u, words] of [[0, 'a'], [next, 'x_(n+1)'], [start, 'x_n']]) body += line('tick', X(u), base - 8, X(u), base + 8) + text(X(u), base + 40, words);
+  for (const [u, words, y, name] of [[next, 'x_(n+1) - a', base + 90, 'after'], [start, 'x_n - a', base + 146, 'before']]) {
+    body += line('line', X(0), y, X(u), y, ` data-distance="${name}"`) + line('tick', X(0), y - 10, X(0), y + 10) + line('tick', X(u), y - 10, X(u), y + 10);
+    body += text(X(u) + 16, y + 8, words, 'start', ' alt');
+  }
+  body += text(X(4.3) + 14, Y(4.3) + 14, 'y = x', 'start', ' alt');
+  body += text(tangentLabel.x, tangentLabel.y, 'tangent to', tangentLabel.anchor, ' alt') + text(tangentLabel.x, tangentLabel.y + 46, 'y = g(x)', tangentLabel.anchor, ' alt');
+  return `<svg class="graph-svg" viewBox="0 0 ${W} ${base + 172}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><desc id="${id}-d">${desc}</desc>${body}</svg>`;
+}
 
 export const FIGURES = {
+  // ---- 4. why the gradient decides: one step near a, with a shallow tangent and with a steep one ----
+  'iteration-gradient-shallow': () => closeUp('iteration-gradient-shallow', {
+    slope: 0.4, start: 4, tangentTo: 4.6, tangentLabel: { x: 590, y: 150, anchor: 'end' },
+    title: 'One step near the fixed point a when the tangent to y = g(x) is shallow',
+    desc: 'A dashed line y = x and a shallow tangent to y = g(x) cross above the point a. A path goes up from x_n to the tangent and across to the line y = x, which gives x_(n+1). Under the picture, the distance x_(n+1) - a is shorter than the distance x_n - a.',
+  }),
+  'iteration-gradient-steep': () => closeUp('iteration-gradient-steep', {
+    slope: 2, start: 1.6, tangentTo: 2.1, tangentLabel: { x: 250, y: 70, anchor: 'end' },
+    title: 'One step near the fixed point a when the tangent to y = g(x) is steep',
+    desc: 'A dashed line y = x and a steep tangent to y = g(x) cross above the point a. A path goes up from x_n to the tangent and across to the line y = x, which gives x_(n+1). Under the picture, the distance x_(n+1) - a is longer than the distance x_n - a.',
+  }),
+
   // ---- 1. the terms of an iteration, plotted against n ----
   'iteration-values': () => {
     const id = 'iteration-values';
@@ -377,6 +434,42 @@ export const FIGURES = {
     });
   },
 
+  // ---- 4. which root does it find? x = e^x / 3 from 0 and from 1.6 ----
+  'iteration-which-exp': () => {
+    const id = 'iteration-which-exp';
+    const p = sketch(id, { xmin: 0, xmax: 2.4, ymin: 0, ymax: 2.4, rows: 2, equal: true });
+    keyRow(p, id, 0, 'curve', 'y = e^x / 3');
+    keyRow(p, id, 1, 'curve-b', 'y = x');
+    draw(p, id, [{ name: 'g', fn: expThird, from: 0 }, { name: 'line', cls: 'curve-b', fn: identity }]);
+    stairFrom(p, id, expThird, 0, 5, 'low');
+    stairFrom(p, id, expThird, 1.6, 4, 'high');
+    mark(p, id, { name: 'r1', x: ROOTS_EXP[0], y: ROOTS_EXP[0], text: '0.619' });
+    mark(p, id, { name: 'r2', x: ROOTS_EXP[1], y: ROOTS_EXP[1], text: '1.512' });
+    return finish(p, {
+      id,
+      title: 'Two staircases for x(n+1) = e to the x(n) over 3, starting at 0 and at 1.6',
+      desc: 'The curve y = e^x / 3 and the dashed line y = x meet twice, at (0.619, 0.619) and (1.512, 1.512). One staircase starts at (0, 0) on the x-axis and closes in on the first meeting point. A second starts at (1.6, 0) and climbs away from the second meeting point. An arrow on each shows the first step.',
+    });
+  },
+
+  // ---- 4. the other rearrangement, x = ln(3x), from 1 and from 0.7 ----
+  'iteration-which-ln': () => {
+    const id = 'iteration-which-ln';
+    const p = sketch(id, { xmin: 0, xmax: 1.85, ymin: 0, ymax: 1.85, rows: 2, equal: true });
+    keyRow(p, id, 0, 'curve', 'y = ln(3x)');
+    keyRow(p, id, 1, 'curve-b', 'y = x');
+    draw(p, id, [{ name: 'g', fn: lnThree, from: 0.34 }, { name: 'line', cls: 'curve-b', fn: identity }]);
+    stairFrom(p, id, lnThree, 1, 5, 'high');
+    stairFrom(p, id, lnThree, 0.7, 4, 'low');
+    mark(p, id, { name: 'r1', x: ROOTS_EXP[0], y: ROOTS_EXP[0], text: '0.619' });
+    mark(p, id, { name: 'r2', x: ROOTS_EXP[1], y: ROOTS_EXP[1], text: '1.512' });
+    return finish(p, {
+      id,
+      title: 'Two staircases for x(n+1) = ln(3 x(n)), starting at 1 and at 0.7',
+      desc: 'The curve y = ln(3x) and the dashed line y = x meet twice, at (0.619, 0.619) and (1.512, 1.512). One staircase starts at (1, 0) on the x-axis and closes in on the second meeting point. A second starts at (0.7, 0), close to the first meeting point, and moves away from it. An arrow on each shows the first step.',
+    });
+  },
+
   // ---- 5. a Newton-Raphson step: the tangent meets the x-axis at the next value ----
   'iteration-newton': () => {
     const id = 'iteration-newton';
@@ -385,13 +478,65 @@ export const FIGURES = {
     draw(p, id, [{ name: 'f', fn: nrSquare, from: -0.4 }]);
     seg(p, id, { name: 'tangent', cls: 'curve-b', from: [1.2, 2 + 4 * (1.2 - 2)], to: [2.4, 2 + 4 * (2.4 - 2)] });
     seg(p, id, { name: 'drop', cls: 'guide', from: [2, 0], to: [2, 2] });
+    // the three sides of the triangle the formula uses, each named where it is
+    for (const [a, b] of [[[1.5, -1.3], [2, -1.3]], [[1.5, -1.15], [1.5, -1.45]], [[2, -1.15], [2, -1.45]]]) p.line(a[0], a[1], b[0], b[1], { cls: 'tick' });
+    p.note(p.X(1.75), p.Y(-2.1), 'x_0 - x_1 = 0.5', { cls: 'alt', anchor: 'middle' });
+    p.note(p.X(2) + 16, p.Y(0.9), 'f(x_0\u2009) = 2', { cls: 'alt' });
+    p.note(p.X(2.15), p.Y(3.7), 'gradient 4', { cls: 'alt', anchor: 'end' });
     mark(p, id, { name: 'a', x: 2, y: 2, text: '(2, 2)' });
     mark(p, id, { name: 'x0', x: 2, y: 0, text: 'x_0 = 2' });
     mark(p, id, { name: 'x1', x: 1.5, y: 0, text: 'x_1 = 1.5' });
     return finish(p, {
       id,
       title: 'The curve y = x squared - 2 with its tangent at (2, 2), which meets the x-axis at (1.5, 0)',
-      desc: 'A U-shaped curve, y = x squared - 2, that crosses the x-axis a little to the left of the marked point (1.5, 0). The marked point (2, 2) is on the curve, above the marked point (2, 0) on the x-axis, joined to it by a thin dashed vertical guide. A dashed straight line, the tangent to the curve at (2, 2), rises steeply to the right. It meets the x-axis at the marked point (1.5, 0). The two marked points on the x-axis are labelled x_0 = 2 and x_1 = 1.5.',
+      desc: 'A U-shaped curve, y = x squared - 2, that crosses the x-axis a little to the left of the marked point (1.5, 0). The marked point (2, 2) is on the curve, above the marked point (2, 0) on the x-axis, joined to it by a thin dashed vertical guide. A dashed straight line, the tangent to the curve at (2, 2), rises steeply to the right. It meets the x-axis at the marked point (1.5, 0). The two marked points on the x-axis are labelled x_0 = 2 and x_1 = 1.5. They make a triangle with the point (2, 2). Its upright side is labelled f(x_0) = 2. The stretch of the axis between the two points is labelled x_0 - x_1 = 0.5. The tangent is labelled gradient 4.',
+    });
+  },
+
+  // ---- 5. two Newton-Raphson steps: a new tangent at x_1 ----
+  'iteration-newton-two': () => {
+    const id = 'iteration-newton-two';
+    // the picture is a close view from 1.2 to 2.1, so there is no y-axis (x = 0 is far off the left edge); the x-axis is the true y = 0
+    const p = sketch(id, { xmin: 1.2, xmax: 2.15, ymin: -0.75, ymax: 2.6, rows: 1, height: 700, axes: false });
+    keyRow(p, id, 0, 'curve', 'y = f(x) = x^2 - 2');
+    seg(p, id, { name: 'axis', cls: 'axis', from: [1.2, 0], to: [2.15, 0] });
+    p.note(p.X(2.15) + 14, p.Y(0) + 8, 'x', { cls: 'alt' });
+    draw(p, id, [{ name: 'f', fn: nrSquare, from: 1.2 }]);
+    seg(p, id, { name: 'tangent0', cls: 'curve-b', from: [1.3, 2 + 4 * (1.3 - 2)], to: [2.1, 2 + 4 * (2.1 - 2)] });
+    seg(p, id, { name: 'drop0', cls: 'guide', from: [2, 0], to: [2, 2] });
+    seg(p, id, { name: 'drop1', cls: 'guide', from: [1.5, 0], to: [1.5, 0.25] });
+    seg(p, id, { name: 'tangent1', cls: 'curve-c', from: [1.25, 0.25 + 3 * (1.25 - 1.5)], to: [2.08, 0.25 + 3 * (2.08 - 1.5)] });
+    mark(p, id, { name: 'touch', x: 1.5, y: 0.25, text: '' });
+    mark(p, id, { name: 'x0', x: 2, y: 0, text: 'x_0' });
+    mark(p, id, { name: 'x1', x: 1.5, y: 0, text: 'x_1' });
+    mark(p, id, { name: 'x2', x: 1.5 - 0.25 / 3, y: 0, text: 'x_2' });
+    return finish(p, {
+      id,
+      title: 'Two Newton-Raphson steps on y = x squared - 2, starting at x_0 = 2',
+      desc: 'A close view of the curve y = x squared - 2 between x = 1.2 and x = 2.15. A dashed tangent at x_0 comes down to meet the x-axis at x_1. A thin dashed guide goes up from x_1 to the curve. A new dotted tangent there comes down to meet the axis at x_2, a little to the left of x_1. A dot at (1.5, 0.25) on the curve shows where the second tangent touches it. The marked points on the x-axis are (2, 0), (1.5, 0) and (1.417, 0).',
+    });
+  },
+
+  // ---- 6. a start near a stationary point: the tangent runs far to the left ----
+  'iteration-newton-far': () => {
+    const id = 'iteration-newton-far';
+    const p = sketch(id, { xmin: -3, xmax: 2.5, ymin: -3, ymax: 4.6, rows: 1, height: 560 });
+    keyRow(p, id, 0, 'curve', 'y = f(x) = x^3 - 3x + 1');
+    draw(p, id, [{ name: 'f', fn: nrCubic }]);
+    const x0 = 0.95;
+    const slope = 3 * x0 * x0 - 3;
+    const x1 = x0 - nrCubic(x0) / slope;
+    seg(p, id, { name: 'tangent', cls: 'curve-b', from: [-2.7, nrCubic(x0) + slope * (-2.7 - x0)], to: [1.8, nrCubic(x0) + slope * (1.8 - x0)] });
+    seg(p, id, { name: 'drop', cls: 'guide', from: [x0, 0], to: [x0, nrCubic(x0)] });
+    mark(p, id, { name: 'start', x: x0, y: nrCubic(x0), text: 'x_0 = 0.95' });
+    mark(p, id, { name: 'next', x: x1, y: 0, text: 'x_1' });
+    mark(p, id, { name: 'r1', x: -1.8793852416, y: 0, text: '-1.879' });
+    mark(p, id, { name: 'r2', x: 0.3472963553, y: 0, text: '0.347' });
+    mark(p, id, { name: 'r3', x: 1.5320888862, y: 0, text: '1.532' });
+    return finish(p, {
+      id,
+      title: 'A tangent at x_0 = 0.95 on y = x cubed - 3x + 1 runs far to the left before it meets the axis',
+      desc: 'A cubic curve with three roots on the x-axis, marked (-1.879, 0), (0.347, 0) and (1.532, 0). The point (0.95, -0.993) on the curve is marked x_0 = 0.95, near the low point. A dashed tangent there is nearly flat. It runs a long way to the left and meets the x-axis at (-2.444, 0), marked x_1, beyond the root -1.879.',
     });
   },
 

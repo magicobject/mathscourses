@@ -55,6 +55,8 @@
   <div class="wrap narrow">
     <h2>1. Splitting a fraction so that terms cancel</h2>
     <p><b>An example first.</b> Add the first four terms of {m:frac(1, r(r+1))}: {m:frac(1, 2)+frac(1, 6)+frac(1, 12)+frac(1, 20)}. A common denominator works, but there is a faster way. Each term splits into partial fractions: {m:frac(1, r(r+1))=frac(1, r)-frac(1, r+1)}. Write the four terms that way and the second part of each cancels the first part of the next. A sum like this is a {term:telescoping-sum}. The sum of the first {m:n} terms is a {term:partial-sum}, and here it is {m:1-frac(1, n+1)}: only the very first piece and the very last piece survive.</p>
+    {fig:step-sums-telescoping-chain}
+    {fig:step-sums-telescoping-gaps}
     <div class="key">
       <p><b>Key idea:</b> write the term as a difference, list the first few and last few terms, and cross out what cancels.</p>
       <ul class="tick">
@@ -223,6 +225,7 @@
   <div class="wrap narrow">
     <h2>3. Gaps of two, and what survives</h2>
     <p><b>An example first.</b> Not every sum cancels in pairs. Take {m:frac(1, r)-frac(1, r+2)}. The first term is {m:1-frac(1, 3)}, the second {m:frac(1, 2)-frac(1, 4)}, the third {m:frac(1, 3)-frac(1, 5)}. The {m:-frac(1, 3)} in the first term cancels with the {m:frac(1, 3)} in the third term, but {m:1} and {m:frac(1, 2)} at the front have nothing to cancel with, and so for the last two terms. When the gap is 2 there are 4 survivors; when it is 3 there are 6. To use this, split {m:frac(1, r(r+2))=frac(1, 2)(frac(1, r)-frac(1, r+2))}. Then write out the first few terms and the last few, and read off what survives. The same method gives the sum to infinity when the last pieces shrink to zero.</p>
+    {fig:step-sums-telescoping-gap-two}
     <div class="key">
       <p><b>Key idea:</b> for a gap of {m:g}, the {m:g} positive pieces at the front and the {m:g} negative pieces at the back survive: {m:2g} pieces in all, when {m:n} is at least {m:g}.</p>
       <ul class="tick">

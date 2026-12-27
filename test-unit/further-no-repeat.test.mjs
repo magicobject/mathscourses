@@ -272,8 +272,8 @@ const ALLOWED_REUSE = [
   },
   {
     page: 'modular-arithmetic',
-    reused: 'x=1~"(mod 3)"',
-    question: 'satisfies both congruences in part (a) and also {m:x=1~"(mod 3)"}',
+    reused: 'x==1~"(mod 3)"',
+    question: 'satisfies both congruences in part (a) and also {m:x==1~"(mod 3)"}',
     reason: 'the worked example joins x = 1 (mod 3) to other moduli; the exam part joins it to the answer of its own part (a), so the working and the answer are new',
   },
   {
@@ -507,7 +507,7 @@ export function mainExpressionOf(questionText) {
 }
 
 /** What a worked example has worked: each of its {m:...}, whole and split at each "=". */
-const workedExpressionsIn = (block) => mathStringsIn(block).flatMap((math) => [math, ...math.split('=')]);
+const workedExpressionsIn = (block) => mathStringsIn(block).flatMap((math) => [math, ...math.split(/==?/)]);
 
 /** Each worked example (faded ones too) as its whole block, up to the next example, question or the end of its section, with where it starts. */
 const workedBlocksOf = (html) =>

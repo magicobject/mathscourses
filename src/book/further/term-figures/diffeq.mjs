@@ -155,11 +155,12 @@ function equilibrium() {
 }
 
 function predatorPrey() {
-  const p = equal({ xmin: -4.5, xmax: 4.5, cy: 0, right: 110, xstep: 1, ystep: 1, grid: false, ticks: false, xlabel: 'x (prey)', ylabel: 'y (predators)' });
+  const p = equal({ xmin: -4.5, xmax: 4.5, cy: 0, right: 126, xstep: 1, ystep: 1, grid: false, ticks: false, xlabel: 'x (prey)', ylabel: 'y (predators)' });
   p.parametric((t) => 3.5 * Math.cos(t), (t) => 2 * Math.sin(t), 0, 2 * Math.PI, { cls: 'curve' });
   garrow(p, 2.56, 1.36, 1.89, 1.68, { colour: 'strand', width: 4 });
   garrow(p, -2.56, -1.36, -1.89, -1.68, { colour: 'strand', width: 4 });
-  p.point(0, 0, { label: 'equilibrium', dx: 10, dy: -12, cls: 'small' });
+  p.point(0, 0);
+  p.text(0, 0, 'equilibrium', { cls: 'small', dy: 46 });
   return p.svg(opts('predator-prey-model', 'A predator-prey cycle', 'The numbers of prey x and predators y, measured from their equilibrium levels, drawn against each other. The points go round a closed oval anticlockwise about the equilibrium at the centre: when prey is high, predators rise; then prey falls, then predators fall, then prey rises again, and the cycle repeats.'));
 }
 

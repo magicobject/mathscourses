@@ -6,6 +6,7 @@
 //   words              sin cos tan sec cosec cot arcsin arccos arctan sinh cosh tanh sech cosech coth arsinh arcosh artanh (and arcsinh arccosh arctanh) ln log exp lim   (upright)
 //   greek              pi theta alpha beta gamma delta Delta lambda mu sigma phi omega
 //   operators          + - * = < > <= >= != ~= -> , ; : /     ("-" is drawn as a true minus, "*" as a times sign)
+//   congruence         17==3~"(mod 7)"        (drawn as \u2261, read "is congruent to"; "=" stays for numbers that are exactly equal)
 //   powers, subscripts x^2   x^(n+1)   e^(2x)   u_n   u_(n+1)   (a power binds to the thing just before it)
 //   brackets           ( ) [ ]
 //   fraction           frac(a, b)             square root   sqrt(x)         nth root   root(3, x)
@@ -51,7 +52,8 @@ const SPOKEN_SIGNS = {
 const SPOKEN_NAMED = { mapsto: 'maps to', implies: 'implies', iff: 'if and only if', plusminus: 'plus or minus', sim: 'is distributed as', given: 'given' };
 const IS_COMPARISON = new Set(['<=', '>=']);
 const IS_INEQUALITY = new Set(['<', '>', '<=', '>=']);
-const OPS = [['<=>', '⇔', '<=>'], ['=>', '⇒', '=>'], ['+-', '±', '+-'], ['<=', '≤', '<='], ['>=', '≥', '>='], ['!=', '≠', '!='], ['~=', '≈', '≈'], ['->', '→', '->'], ['+', '+', '+'], ['-', '−', '-'], ['*', '×', '*'], ['=', '=', '='], ['<', '&lt;', '<'], ['>', '&gt;', '>'], [',', ',', ','], [';', ';', ';'], [':', ':', ':'], ['/', '/', '/'], ['!', '!', '!']];
+const CONGRUENT = '\u2261'; // typed "=="
+const OPS = [['==', CONGRUENT, CONGRUENT], ['<=>', '⇔', '<=>'], ['=>', '⇒', '=>'], ['+-', '±', '+-'], ['<=', '≤', '<='], ['>=', '≥', '>='], ['!=', '≠', '!='], ['~=', '≈', '≈'], ['->', '→', '->'], ['+', '+', '+'], ['-', '−', '-'], ['*', '×', '*'], ['=', '=', '='], ['<', '&lt;', '<'], ['>', '&gt;', '>'], [',', ',', ','], [';', ';', ';'], [':', ':', ':'], ['/', '/', '/'], ['!', '!', '!']];
 
 function fail(src, msg) {
   throw new Error(`maths shorthand {m:${src}}: ${msg}`);
@@ -337,7 +339,7 @@ const endsWithName = (text) => /[A-Za-z]{2,}$/.test(text);
 function linSeq(items) {
   let out = '';
   items.forEach((n, i) => {
-    const text = lin(n);
+    let text = lin(n);
     const prev = items[i - 1];
     // A fraction next to other terms must be bracketed, or "(1/2)x" reads as "1/2x" and "27^(2/3)" as "27^2/3".
     if (n.k === 'func' && n.name === 'frac' && ((prev && prev.k !== 'op') || (items[i + 1] && items[i + 1].k !== 'op'))) { out += `${prev?.k === 'func' && (speaking || ['int', 'sum', 'lim'].includes(prev.name)) ? ' ' : ''}(${text})`; return; }
@@ -355,7 +357,15 @@ function linSeq(items) {
       // The typed form too (answer keys, search): "a sin(x)", never "asin(x)", and "e^c e^(2x)", never "e^ce^(2x)".
       const lettersMeet = !speaking && prev && prev.k !== 'op' && !(prev.k === 'var' && prev.v === 'd' && (n.k === 'greek' || (n.k === 'sup' && n.base.k === 'greek'))) && /[A-Za-z]$/.test(lin(prev)) && /^[A-Za-z]/.test(text) && (startsWithName(text) || endsWithName(lin(prev)));
       const powersMeet = !speaking && prev?.k === 'sup' && n.k === 'sup';
-      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix || afterSpokenScript || besideName || lettersMeet || powersMeet ? ` ${text}` : text;
+      // Numbers never run together: "log_10 2" not "log_102", "cos^2 30°" not "cos^230°", "m 6^2" not "m6^2".
+      const numberMeets = !measuring && prev && prev.k !== 'op' && !afterBigOperator && /^\d/.test(text) && (prev.k === 'sup' || prev.k === 'sub' || /[A-Za-z\d]$/.test(out));
+      // Nor does a letter run into a subscript: "log_a x" not "log_ax" (the base "ax"). "u_(n+1)x" is clear already.
+      const letterMeetsSubscript = !speaking && !measuring && prev?.k === 'sub' && /[A-Za-z\d]$/.test(out) && /^[A-Za-z]/.test(text);
+      // A choose starts with a number too: "4(6C2)", never "46C2". Two chooses side by side only need the space.
+      const isChoose = (node) => node?.k === 'func' && node.name === 'nCr';
+      const bracketChoose = numberMeets && isChoose(n) && !isChoose(prev) && prev.k !== 'word';
+      if (bracketChoose) text = `(${text})`;
+      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix || afterSpokenScript || besideName || lettersMeet || letterMeetsSubscript || powersMeet || (numberMeets && !bracketChoose) ? ` ${text}` : text;
       return;
     }
     // "a, b"  "n!"  "-3" (a sign at the start or after another operator) and "x - 1" (a sum).
@@ -371,6 +381,13 @@ function linSeq(items) {
 // Only the operator changes: a quoted "*" (the conjugate z^("*")) stays a star.
 let speaking = false;
 
+// Where a long formula may be cut is judged without the spaces that only keep numbers apart, so they never move a line break.
+let measuring = false;
+function measuredLength(items) {
+  measuring = true;
+  try { return linSeq(items).length; } finally { measuring = false; }
+}
+
 function lin(n) {
   switch (n.k) {
     case 'num': case 'var': return n.v;
@@ -382,7 +399,7 @@ function lin(n) {
     case 'deg': return '°';
     case 'partial': return 'partial';
     case 'space': return ' ';
-    case 'op': if (n.lin === '*' && speaking) return '×'; return n.lin === '&lt;' ? '<' : n.lin === '&gt;' ? '>' : n.lin === '-' ? '-' : n.lin;
+    case 'op': if (n.lin === '*' && speaking) return '×'; if (n.lin === CONGRUENT && speaking) return 'is congruent to'; return n.lin === '&lt;' ? '<' : n.lin === '&gt;' ? '>' : n.lin === '-' ? '-' : n.lin;
     case 'group': return `${n.open}${linSeq(n.body)}${n.close}`;
     case 'row': return linSeq(n.body);
     case 'sup': return speaking ? spokenPower(n) : `${lin(n.base)}^${scriptLin(n.arg)}`;
@@ -473,7 +490,7 @@ function mathElement(tree, display = false, continuation = false) {
 }
 
 /**
- * Inline maths for running text. A formula with equals signs is cut before each top-level "=" into separate <math>
+ * Inline maths for running text. A formula with equals or congruence signs is cut before each one at the top level into separate <math>
  * elements joined by a space, so a long chain such as a = b = c wraps at an equals sign on a narrow screen instead of
  * running off the line (a <math> element never breaks inside itself). Punctuation straight after the formula goes
  * inside a no-break .mw span with the last piece, so it can never land alone on a line.
@@ -482,7 +499,7 @@ const LONG_PIECE = 16; // characters of plain text; shorter pieces stay in one <
 
 export function toInlineMathML(src, punct = '') {
   const tree = parse(src);
-  if (linSeq(tree).length <= LONG_PIECE) { // short: never split
+  if (measuredLength(tree) <= LONG_PIECE) { // short: never split
     const whole = mathElement(tree);
     assertNumbersKept(src, whole);
     return punct ? `<span class="mw">${whole}${punct}</span>` : whole;
@@ -490,13 +507,13 @@ export function toInlineMathML(src, punct = '') {
   const pieces = [];
   let current = [];
   for (const node of tree) {
-    if (node.k === 'op' && node.v === '=' && current.length) { pieces.push(current); current = []; }
+    if (node.k === 'op' && (node.v === '=' || node.v === CONGRUENT) && current.length) { pieces.push(current); current = []; }
     current.push(node);
   }
   pieces.push(current);
   // A long piece may also break before a top-level + or -, or between two brackets, as printed maths does.
   const wrapped = pieces.flatMap((piece) => {
-    if (linSeq(piece).length <= LONG_PIECE) return [piece];
+    if (measuredLength(piece) <= LONG_PIECE) return [piece];
     const parts = [];
     let part = [];
     piece.forEach((node, i) => {

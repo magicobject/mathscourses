@@ -576,3 +576,36 @@ test('the page uses no {m:} for the bar or the capital sigma, and its own MathML
     if (found[2].includes('&Sigma;')) assert.match(found[1], /sum of/, `the alttext "${found[1]}" says "sum of"`);
   }
 });
+
+test('the spread pictures plot the page\'s sets, about their own mean', () => {
+  const dotsOf = (svg) => [...svg.matchAll(/data-value="([\d.]+)" cx="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  const same = FIGURES['measures-same-mean']();
+  assert.deepEqual(dotsOf(same).map(([value]) => value), [6, 7, 8, 9, 10, 2, 5, 8, 11, 14]);
+  assert.match(same, /data-mean="8"/);
+  const arrows = FIGURES['measures-deviations']();
+  const values = [6, 9, 11, 4, 10];
+  assert.deepEqual(dotsOf(arrows).map(([value]) => value), values);
+  const deviations = [...arrows.matchAll(/data-deviation="([^"]+)"/g)].map((m) => Number(m[1]));
+  assert.deepEqual(deviations, values.map((value) => value - 8));
+  assert.equal(deviations.reduce((a, b) => a + b, 0), 0);
+  for (const words of ['\u22122', '+1', '+3', '\u22124', '+2']) assert.ok(arrows.includes(`>${words}<`), words);
+});
+
+test('the read-offs on the calls graph are the values the worked example finds', () => {
+  const found = [...FIGURES['measures-calls-read-off']().matchAll(/data-read-off="(\d+)" data-read-value="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(found.map(([height]) => height), [20, 40, 60, 72]);
+  found.forEach(([, value], i) => assert.ok(Math.abs(value - [2.22, 4.44, 8.41, 13.85][i]) < 0.006, `${value}`));
+});
+
+test('adding moves the mean and keeps the range; multiplying by 2 doubles both', () => {
+  const rowsOf = (id) => [...FIGURES[id]().matchAll(/data-mean="([\d.]+)" data-range="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(rowsOf('measures-adding'), [[6, 8], [13, 8]]);
+  assert.deepEqual(rowsOf('measures-multiplying'), [[6, 8], [12, 16]]);
+});
+
+test('the load times picture has the worked example values, its median and its mean', () => {
+  const svg = FIGURES['measures-extreme-value']();
+  assert.deepEqual([...svg.matchAll(/data-value="([\d.]+)"/g)].map((m) => Number(m[1])), [1.2, 1.4, 1.3, 1.1, 1.5, 1.3, 9.8]);
+  assert.deepEqual([...svg.matchAll(/data-average="([\d.]+)"/g)].map((m) => m[1]), ['1.30', '2.51']);
+  assert.ok(SOURCE.includes('1.2, 1.4, 1.3, 1.1, 1.5, 1.3 and 9.8 seconds'));
+});

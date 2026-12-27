@@ -531,9 +531,12 @@ const PINNED = {
   motionLineKey: '76cd0ec4084653f8',
   projectileLevel: '7b08585e4a8414e2',
   projectileWall: '0996130a2d84c10a',
-  projectileBelow: 'abf9782c2a5b3f17',
-  projectileHidden: '4fbfc27f8739db2d',
+  projectileBelow: 'aea10c565e3e97d1',
+  projectileHidden: 'f1d036b75a6e74d5',
   projectileCliff: '54166a1c6c050836',
+  bodyLineTension: '59df752f235e7493',
+  bodyLineSystem: 'b04e189d73aa097a',
+  bodyLineTrain: '03fb343d60617b8e',
 };
 
 test('every figure is deterministic and its output is pinned', () => {

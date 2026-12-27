@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, reciprocalSquare, areaUnderReciprocalSquare, SHADED_UP_TO, MEAN_INTERVAL, meanOfSquare, areaUnderSquare } from '../src/book/further/figures/improper-integrals-mean-value.mjs';
+import { FIGURES, reciprocalSquare, areaUnderReciprocalSquare, SHADED_UP_TO, MEAN_INTERVAL, meanOfSquare, areaUnderSquare, reciprocalRoot, START_AT } from '../src/book/further/figures/improper-integrals-mean-value.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -418,7 +418,7 @@ test('mean-value results hold, as the lessons give them', () => {
 });
 
 test('the figures are drawn from the functions they show', () => {
-  assert.deepEqual(Object.keys(FIGURES), ['improper-integrals-mean-value-to-infinity', 'improper-integrals-mean-value-mean-rectangle']);
+  assert.deepEqual(Object.keys(FIGURES), ['improper-integrals-mean-value-to-infinity', 'improper-integrals-mean-value-mean-rectangle', 'improper-integrals-mean-value-near-zero', 'improper-integrals-mean-value-both-sides']);
   assert.ok(close(reciprocalSquare(2), 1 / 4) && close(areaUnderReciprocalSquare(SHADED_UP_TO), integrate((x) => x ** -2, 1, SHADED_UP_TO)));
   assert.ok(close(areaUnderSquare(MEAN_INTERVAL.to), 9) && close(meanOfSquare(), 3) && close(meanOfSquare() * (MEAN_INTERVAL.to - MEAN_INTERVAL.from), integrate((x) => x * x, 0, 3)));
   const first = FIGURES['improper-integrals-mean-value-to-infinity']();
@@ -592,4 +592,30 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   for (const word of ['improper integral', 'converges', 'diverges', 'mean value', 'infinity', 'integration by parts', 'undefined', 'x^k ln x', 'exponential beats', 'width']) assert.ok(words.includes(word) || words.toLowerCase().includes(word.toLowerCase()) || /x\^k ln x/.test(SOURCE), word);
   assert.ok(SOURCE.includes('href="#s-1-integrating-to-infinity"'));
   assert.match(SOURCE, /<h2>1\. Integrating to infinity<\/h2>/, 'the skip link goes to the first lesson heading');
+});
+
+test('the picture near x = 0 shades the area 2 - 2 root s under 1 over root x', () => {
+  const svg = FIGURES['improper-integrals-mean-value-near-zero']();
+  assert.equal(reciprocalRoot(0.25), 2);
+  // 520 by 500 with margins 64, 48, 44 and 52: x from 0 to 1.4, y from 0 to 4.4
+  const toGraph = ([px, py]) => [((px - 64) / (520 - 112)) * 1.4, ((500 - 52 - py) / (500 - 96)) * 4.4];
+  const points = /<polygon class="shade" points="([^"]+)"/.exec(svg)[1].split(' ').map((pair) => toGraph(pair.split(',').map(Number)));
+  let twice = 0;
+  points.forEach(([x1, y1], index) => { const [x2, y2] = points[(index + 1) % points.length]; twice += x1 * y2 - x2 * y1; });
+  assert.ok(Math.abs(Math.abs(twice) / 2 - (2 - 2 * Math.sqrt(START_AT))) < 2e-3);
+  for (const id of ['improper-integrals-mean-value-near-zero']) assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
+});
+
+test('the picture of 1 over x squared on both sides of 0 stays above the axis', () => {
+  const id = 'improper-integrals-mean-value-both-sides';
+  const svg = FIGURES[id]();
+  // 520 by 480 with margins 20, 20, 24 and 60: x from -1.5 to 1.5, y from 0 to 7
+  const toGraph = ([px, py]) => [-1.5 + ((px - 20) / 480) * 3, ((420 - py) / 396) * 7];
+  const paths = [...svg.matchAll(/<path class="curve" d="([^"]+)"/g)].map((found) => [...found[1].matchAll(/[ML]([\d.]+) ([\d.]+)/g)].map((point) => toGraph([Number(point[1]), Number(point[2])])));
+  assert.equal(paths.length, 2, 'one branch each side');
+  assert.ok(paths[0].every(([x]) => x < 0) && paths[1].every(([x]) => x > 0));
+  for (const [x, y] of paths.flat()) assert.ok(y > 0 && Math.abs(Math.abs(x) - 1 / Math.sqrt(y)) < 0.01, `(${x}, ${y}) is on the curve, above the axis`);
+  assert.equal([...svg.matchAll(/<polygon class="shade"/g)].length, 2);
+  assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
+  assert.ok(SOURCE.indexOf('<h3>Worked example: a point in the middle</h3>') < SOURCE.indexOf(`{fig:${id}}`), 'after the example');
 });

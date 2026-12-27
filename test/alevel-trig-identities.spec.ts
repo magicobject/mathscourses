@@ -523,6 +523,7 @@ type Stated = {
   short?: boolean; // the label of a point is just its x-coordinate (the guide line gives the height)
   circle?: boolean;
   tan?: boolean;
+  labels?: Record<string, string>; // labels that are words, not coordinates
 };
 const half = (s: number): Fx => (x) => s * Math.sqrt(Math.max(0, 1 - x * x));
 const P50: Pt = [C(50), S(50)];
@@ -537,6 +538,11 @@ const STATED: Record<string, Stated> = {
     curves: [{ cls: 'curve', f: half(1), from: -1, to: 1 }, { cls: 'curve', f: half(-1), from: -1, to: 1 }],
     points: { p: [-0.8, 0.6], f: [-0.8, 0] }, on: { p: [0], f: [] }, circle: true,
     segs: { op: { a: [0, 0], b: [-0.8, 0.6], text: '1' }, pf: { a: [-0.8, 0], b: [-0.8, 0.6], text: `sin(${TH})` }, of: { a: [0, 0], b: [-0.8, 0], text: `cos(${TH})` } },
+  },
+  'trig-identities-two-points': {
+    curves: [{ cls: 'curve', f: half(1), from: -1, to: 1 }, { cls: 'curve', f: half(-1), from: -1, to: 1 }],
+    points: { acute: [0.8, 0.6], obtuse: [-0.8, 0.6], right: [0.8, 0], left: [-0.8, 0] }, on: { acute: [0], obtuse: [0], right: [], left: [] },
+    hlines: { k: 0.6 }, labels: { acute: 'acute', obtuse: 'obtuse', right: '0.8', left: '-0.8' },
   },
   'trig-identities-sin-wide': { curves: [{ cls: 'curve', f: S, from: -360, to: 360 }], points: { s1: [-330, 0.5], s2: [-210, 0.5], s3: [30, 0.5], s4: [150, 0.5] }, on: { s1: [0], s2: [0], s3: [0], s4: [0] }, hlines: { k: 0.5 }, unit: DEG, short: true },
   'trig-identities-sin-2x': { curves: [{ cls: 'curve', f: (x) => S(2 * x), from: 0, to: 360 }], points: { s1: [15, 0.5], s2: [75, 0.5], s3: [195, 0.5], s4: [255, 0.5] }, on: { s1: [0], s2: [0], s3: [0], s4: [0] }, hlines: { k: 0.5 }, unit: DEG, short: true },
@@ -573,6 +579,7 @@ function measure(svg: string, g: Geom) {
 }
 const expectedLabel = (st: Stated, name: string): string => {
   const [x] = st.points[name];
+  if (st.labels) return st.labels[name];
   return st.short ? `${x}${st.unit ?? ''}` : `(${t3(x)}${st.unit ?? ''}, ${t3(st.points[name][1])})`;
 };
 const descPoint = (st: Stated, name: string): string => `(${t3(st.points[name][0])}${st.unit ?? ''}, ${t3(st.points[name][1])})`;

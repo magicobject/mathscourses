@@ -24,13 +24,13 @@ function changeOfSignGraph() {
 
 function discontinuityGraph() {
   const f = (x) => 1 / (x - 1);
-  const p = graph({ xmin: -1.6, xmax: 2.6, ymin: -4, ymax: 4, xstep: 1, ystep: 2 }, 2);
+  const p = graph({ xmin: -1.6, xmax: 2.6, ymin: -4, ymax: 4, xstep: 1, ystep: 2 }, 3);
   p.vline(1);
   p.curve(f);
-  p.point(0, f(0), { label: 'f(0) = \u22121', dx: -12, dy: 30, anchor: 'end' });
+  p.point(0, f(0), { label: 'f(0) = \u22121', dx: -40, dy: 34, anchor: 'end' });
   p.point(2, f(2), { label: 'f(2) = 1', dx: 12, dy: -10 });
   p.text(1, -3.4, 'asymptote x = 1', { cls: 'small', anchor: 'start', dx: 10 });
-  notes(p, 'f changes sign between 0 and 2,', 'but there is no root: the graph is broken at x = 1');
+  notes(p, 'f changes sign between 0 and 2,', 'but there is no root:', 'the graph is broken at x = 1');
   return p.svg({ id: 'tf-discontinuity', title: 'A sign change at a discontinuity', desc: 'The curve y equals 1 over (x minus 1), in two separate pieces either side of the vertical dashed asymptote x equals 1. The point (0, minus 1) is on the left piece and the point (2, 1) is on the right piece. The function changes sign between them, but the graph never crosses the x-axis.', cls: TERM });
 }
 

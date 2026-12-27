@@ -73,6 +73,7 @@
     <h2>1. Mass goes with area, and symmetry comes first</h2>
     <p><b>An example first.</b> A sheet of metal of the same thickness all over is 6 metres by 4 metres and has a mass of 48 kilograms. Its area is {m:6*4=24} square metres, so every square metre has a mass of {m:frac(48, 24)=2} kilograms. A piece of 5 square metres has a mass of {m:5*2=10} kilograms. The mass of any piece is the same number times its area.</p>
     <p>A flat body so thin that its thickness does not matter is called a {term:lamina|lamina}, and a lamina made of the same material all the way through is {term:uniform|uniform}. For a uniform lamina the mass of a piece is in proportion to its area. That means areas can stand in for masses when you find a centre of mass: the number that turns an area into a mass is the same for every piece, so it cancels, in the same way that {m:g} cancelled for particles.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-laminas-symmetry}<figcaption>Two lines of symmetry fix G: it is where they cross. One line tells you that G is on it, but not how far along.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> for a uniform lamina, mass is in proportion to area, and the centre of mass lies on any line of symmetry.</p>
       <ul class="tick">
@@ -242,6 +243,8 @@
   <div class="wrap narrow">
     <h2>3. Sectors and semicircles</h2>
     <p><b>An example first.</b> A sector of a circle is the shape of a slice of pizza. If the angle at the centre is {m:2alpha} radians, the formulae booklets give the distance of its centre of mass from the centre of the circle, along the line of symmetry. That result is in the box above, and a semicircle is the sector with {m:alpha=pi/2}, because half a turn is {m:pi} radians and {m:2 alpha=pi}. For a semicircle of radius {m:r} the sector result becomes {m:frac(2 r sin(pi/2), 3(pi/2))=frac(2 r*1, frac(3 pi, 2))=frac(4 r, 3 pi)}, which is about {m:0.42 r}. So the centre of mass of a semicircular lamina is a little less than half the way from the diameter to the arc.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-laminas-sector}<figcaption>A sector with angle {m:2alpha} at the centre. The line of symmetry cuts the angle in two, and {m:G} is on that line.</figcaption></figure>
+    <figure class="figure-lg">{fig:centre-of-mass-laminas-semicircle}<figcaption>A semicircle is the sector with {m:alpha=pi/2}. Its centre of mass {m:G} is measured from the middle of the diameter.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> for a sector, put the half angle {m:alpha} in radians into the booklet result.</p>
       <ul class="tick">
@@ -342,6 +345,7 @@
     <div class="worked">
       <h3>Worked example: a semicircle on a rectangle</h3>
       <p>A uniform lamina is a rectangle 6 m wide and 4 m high with a semicircle of radius 3 m above it, the diameter of the semicircle being the top side of the rectangle. Find the distance of the centre of mass from the bottom side, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:centre-of-mass-laminas-semicircle-rectangle}<figcaption>The crosses 1 and 2 are the centres of the pieces, and G is the centre of mass of the whole. The centre of the semicircle is measured from its own diameter, so add the 4 m below it.</figcaption></figure>
       <ol class="steps"><li>The rectangle has area {m:6*4=24} and its centre is at height {m:frac(4, 2)=2}, so its moment about the bottom side is {m:24*2=48}.</li><li>The semicircle has area {m:frac(1, 2) pi*3^2=4.5 pi}, and its centre is at height {m:4+frac(4*3, 3 pi)=4+frac(4, pi)}. Its moment is {m:4.5 pi(4+frac(4, pi))=18 pi+18}, because the {m:pi} cancels in the second part.</li><li>The total area is {m:24+4.5 pi=38.137} and the total moment is {m:48+18 pi+18=122.55}.</li><li>{m:bar(y)=frac(122.55, 38.137)=3.2134}.</li></ol>
       <p>The centre of mass is 3.21 metres above the bottom side, on the line of symmetry. The semicircle is lighter than the rectangle, so the centre of mass is below the join at 4 metres.</p>
     </div>
@@ -441,6 +445,7 @@
       </tbody></table></div>
       <ol class="steps"><li>The area of the hole is {m:pi*2^2=4 pi}, taken as negative because it has been removed.</li><li>{m:bar(x)=frac(412.035, 87.434)=4.7126}.</li></ol>
       <p>The centre of mass is 4.71 metres from the left side. It is to the left of the middle of the square, away from the hole on the right. The square is symmetrical about the line {m:y=5}, so {m:bar(y)=5}.</p>
+      <figure class="figure-lg">{fig:centre-of-mass-laminas-round-hole}<figcaption>C is the centre of the whole square and H is the centre of the hole. C is on the edge of the hole. The dashed box is drawn again on the right, much larger: the centre of mass G of what is left is a little to the left of C, away from the hole.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: a particle attached to a lamina</h3>
@@ -451,7 +456,9 @@
     <div class="worked">
       <h3>Worked example: a folded lamina</h3>
       <p>A uniform rectangular lamina runs from {m:(0, 0)} to {m:(12, 6)}. The part with {m:x} between 9 and 12 is folded over along the line {m:x=9}, so that it lies over the rest of the lamina. Find the x-coordinate of the centre of mass of the folded lamina.</p>
+      <figure class="figure-lg">{fig:centre-of-mass-laminas-fold-before}<figcaption>Before folding. The cross marked 1 is the centre of the part that stays. The cross marked 2 is the centre of the flap.</figcaption></figure>
       <ol class="steps"><li>The part that stays in place runs from {m:x=0} to {m:x=9}. Its area is {m:9*6=54} and its centre is at {m:x=4.5}.</li><li>The part that is folded had its centre at {m:x=10.5}. Folding reflects it in the line {m:x=9}, so its centre is now at {m:x=9-1.5=7.5}. Its area is {m:3*6=18}.</li><li>{m:bar(x)=frac(54*4.5+18*7.5, 54+18)=frac(378, 72)=5.25}.</li></ol>
+      <figure class="figure-lg">{fig:centre-of-mass-laminas-fold-after}<figcaption>After folding. The flap now lies on the strip from 6 to 9, so that strip has two layers. The cross marked 1 has not moved. The cross marked 2 (ringed) has moved with the flap. {m:G} is between them, nearer to the cross marked 1.</figcaption></figure>
       <p>The centre of mass is at {m:x=5.25}. The total mass has not changed, but it is now spread over a shorter lamina, so the centre of mass has moved to the left, from the unfolded value 6 to 5.25.</p>
     </div>
     <div class="worked faded">
@@ -938,6 +945,28 @@
         <p>The line cuts off a triangle similar to the whole one, with scale factor {m:frac(2, 3)}. Its area is {m:(frac(2, 3))^2=frac(4, 9)} of the whole, which is 0.444 to 3 significant figures.</p>
         <p>So the claim is false. Balancing needs equal moments, not equal areas. The smaller part reaches further from the line, so its mass counts for more.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="centre-of-mass-laminas">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why you can use areas in place of masses for a uniform lamina, and why a piece cut out is given a negative area. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>In a {term:uniform|uniform} {term:lamina|lamina} every square metre has the same mass. So each mass is the same number times an area, and that number cancels. Each piece acts as a particle at its own centre.</p>
+      <p>A rectangle runs from {m:(0, 0)} to {m:(18, 7)}, in metres. A hole of area 21 square metres is cut with its centre at {m:x=13}. What is left and the piece cut out make the whole, so their moments add up to the whole moment. That is why the hole is subtracted: {m:bar(x)=frac(126*9-21*13, 126-21)=frac(861, 105)=8.2}. This is left of the middle, {m:x=9}, because mass was taken from the right.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that mass is in proportion to area, so the mass of each square metre cancels <a class="explain-back" href="#s-1-mass-goes-with-area-and-symmetry-comes">Look again: Mass goes with area, and symmetry comes first</a></li>
+        <li>treats each piece as a particle at its own centre of mass <a class="explain-back" href="#s-4-built-up-shapes-a-particle-for-each-pi">Look again: Built-up shapes: a particle for each piece</a></li>
+        <li>says that what is left and the piece cut out together make the whole <a class="explain-back" href="#s-5-a-piece-cut-out-folded-or-added">Look again: A piece cut out, folded or added</a></li>
+        <li>checks the answer: the centre of mass moves away from the hole <a class="explain-back" href="#s-5-a-piece-cut-out-folded-or-added">Look again: A piece cut out, folded or added</a></li>
+      </ul>
     </div>
   </div>
 </section>

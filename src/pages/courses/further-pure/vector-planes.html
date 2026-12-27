@@ -245,6 +245,7 @@
       <ol class="steps"><li>{m:b=vec(AB)=col(3, 1, 1)-col(1, 0, 2)=col(2, 1, -1)} and {m:c=vec(AC)=col(2, 2, 4)-col(1, 0, 2)=col(1, 2, 2)}. {m:b} and {m:c} are not multiples of each other, so the three points fix a plane: {m:r=col(1, 0, 2)+lambda col(2, 1, -1)+mu col(1, 2, 2)}.</li><li>Let {m:n=col(u, v, w)}. {m:n"."b=0} gives {m:2u+v-w=0}, and {m:n"."c=0} gives {m:u+2v+2w=0}.</li><li>The first gives {m:w=2u+v}. Put that into the second: {m:u+2v+2(2u+v)=5u+4v=0}.</li><li>Choose {m:u=4}, so that {m:v} and {m:w} are whole numbers. (Choosing 1 gives the same normal divided by 4.) Then {m:v=-5} and {m:w=2*4-5=3}, so {m:n=col(4, -5, 3)}. Check: {m:n"."b=8-5-3=0} and {m:n"."c=4-10+6=0}.</li><li>{m:h=a"."n=1*4+0*(-5)+2*3=4+0+6=10}.</li></ol>
       <p>The Cartesian equation is {m:4x-5y+3z=10}. Check {m:B}: {m:12-5+3=10}. Check {m:C}: {m:8-10+12=10}.</p>
     </div>
+    <figure class="figure-lg">{fig:vector-planes-two-directions}<figcaption>The plane through {m:A}, {m:B} and {m:C}. The lines parallel to {m:b} and {m:c} cover it with a grid, drawn here with the lines half a step apart. The point {m:R} has {m:lambda=1} and {m:mu=1}: one step along {m:b} and one along {m:c}, in either order.</figcaption></figure>
 
 
     <div class="worked">
@@ -350,6 +351,8 @@
       <li><b>{m:d"."n=0} and {m:a"."n=h}.</b> The equation is true for every {m:t}, so every point of the line is on the plane: the line lies in the plane.</li>
     </ul>
     <figure class="figure-lg">{fig:vector-planes-meet}<figcaption>The line {m:r=col(1, 2, 0)+t col(1, -1, 2)} crossing the plane {m:2x+y-z=2} at the point {m:P}, the first worked example below. The picture is not to scale along the x-axis.</figcaption></figure>
+    <figure class="figure-lg">{fig:vector-planes-apart}<figcaption>The second case. The line {m:l}, {m:r=col(1, 0, 1)+t col(1, 2, 0)}, is parallel to the plane {m:2x-y+3z=9} and never meets it. The dashed line on the plane is straight above {m:l}. The two uprights have the same height, so the gap between {m:l} and the plane never closes.</figcaption></figure>
+    <figure class="figure-lg">{fig:vector-planes-within}<figcaption>The third case. The same line lies in the plane {m:2x-y+3z=5}, so every point of the line is on the plane.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> substitute the line into the plane to get one equation in {m:t}. A non-zero coefficient of {m:t}, {m:d"."n}, gives one point. If {m:d"."n=0} the line is parallel to the plane: it lies in the plane if the numbers agree, and never meets it if they do not.</p>
     </div>
@@ -495,6 +498,7 @@
     <p>{m:cos theta=frac(abs(n_1"."n_2), abs(n_1)abs(n_2))}</p>
     <p>If {m:n_1"."n_2=0} the planes are perpendicular. If the normals are multiples of each other, the planes are parallel.</p>
     <figure class="figure-lg">{fig:vector-planes-two-planes}<figcaption>The planes {m:2x-2y+z=4} and {m:2x-2y-z=0} crossing along a line through the point {m:C}, with a normal drawn from {m:C} for each plane, the second worked example below. The picture is not to scale along the x-axis.</figcaption></figure>
+    <figure class="figure-lg">{fig:vector-planes-edge-on}<figcaption>The same two planes, seen from the end of the line where they meet, so each plane looks like a straight line. This picture is flat, so its angles are true. Each normal is at a right angle to its own plane, so the angle {m:theta} between the normals is the same as the angle {m:theta} between the planes.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the angle between a line and a plane has {m:sin theta=frac(abs(d"."n), abs(d)abs(n))}, with a sine, because the normal is 90 degrees away from the plane. The angle between two planes has {m:cos theta=frac(abs(n_1"."n_2), abs(n_1)abs(n_2))}, the angle between the normals. Use the modulus of the numerator to get the acute angle.</p>
     </div>

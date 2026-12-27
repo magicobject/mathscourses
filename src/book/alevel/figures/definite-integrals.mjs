@@ -26,10 +26,9 @@ export const POINTS = {};
 export const SHADES = {};
 
 /** The key: a sample of each curve's style, then its equation. It sits just right of the y-axis, above the picture's top edge. */
-function key(p, rows) {
-  const x0 = p.X(0) + 24;
+function key(p, rows, { x0 = p.X(0) + 24, gap = 48 } = {}) {
   rows.forEach(([cls, text], i) => {
-    const y = 34 + 48 * i;
+    const y = 34 + gap * i;
     p.raw(`<line class="${cls}" x1="${x0}" y1="${y - 8}" x2="${x0 + 56}" y2="${y - 8}"/>`);
     p.note(x0 + 70, y, text, { cls: 'alt' });
   });
@@ -69,6 +68,25 @@ const sq = (x) => x * x;
 
 // y = x^2 - 4 is used by three figures
 const quad4 = (x) => x * x - 4;
+
+/** One of the two pictures of the same region, before and after both graphs move up by `up`. */
+function movedPair(id, up, title, desc, curveName, lineName) {
+  const lower = (x) => x * x - 4 + up;
+  const upper = (x) => x - 2 + up;
+  return make(id, { xs: [2], xmin: -2.5, xmax: 3, ymin: -5, ymax: 5, ystep: 2 }, title, desc,
+    ({ p, curve, shade, point }) => {
+      shade(upper, lower, -1, 2);
+      p.shade(upper, lower, 0.98, 1.22, { cls: 'shade strip' });
+      curve(lower, 'curve', up ? -1.85 : -2, up ? 2.2 : 3);
+      curve(upper, 'curve-b', -2, 2.6);
+      point(-1, lower(-1));
+      point(2, lower(2));
+      // the name sits under the curve, where there is room at phone width; a short line joins it to the strip
+      p.line(1.1, lower(1.1) + 0.5, 1.5, lower(1.1) - 0.15, { cls: 'tick' });
+      p.text(1.54, lower(1.1) - 0.5, 'strip', { anchor: 'start' });
+      key(p, [['curve', curveName], ['curve-b', lineName]], { x0: 8, gap: 52 });
+    });
+}
 
 /** @type {import('../figure-records').FigureMap} */
 export const FIGURES = {
@@ -148,6 +166,25 @@ export const FIGURES = {
       key(p, [['curve', 'y = x^2 - 4']]);
     }),
 
+  // ---- lesson 4: the curve reflected in the x-axis makes a region of the same size ----
+  'definite-integrals-reflect': () => make('definite-integrals-reflect',
+    { xs: [2], xmin: -1, xmax: 3.5, ymin: -5, ymax: 7, ystep: 2 },
+    'The region below the axis and its mirror image above the axis are the same size',
+    'Two graphs from x = 0 to x = 2. The solid curve is y equals x squared minus 4, below the x-axis. The dashed curve is y equals 4 minus x squared, its mirror image above the x-axis. The region between the solid curve and the axis is shaded. The region between the dashed curve and the axis is hatched. Each is labelled same size. The curves meet on the axis at the marked point (2, 0). The marked points (0, -4) and (0, 4) start the two curves.',
+    ({ p, curve, shade, point }) => {
+      const mirror = (x) => 4 - x * x;
+      shade(zero, quad4, 0, 2);
+      p.shade(mirror, zero, 0, 2, { cls: 'shade-hatch' });
+      curve(quad4, 'curve', 0, 2);
+      curve(mirror, 'curve-b', 0, 2);
+      point(0, -4);
+      point(0, 4);
+      point(2, 0);
+      p.text(0.68, -1.55, 'same size');
+      p.text(0.68, 0.8, 'same size');
+      key(p, [['curve', 'y = x^2 - 4'], ['curve-b', 'y = 4 - x^2']], { gap: 58 });
+    }),
+
   // ---- lesson 5: a region that crosses the axis ----
   'definite-integrals-split': () => make('definite-integrals-split',
     { xs: [2, 3], xmin: -1, xmax: 4.3, ymin: -5, ymax: 6 },
@@ -208,6 +245,17 @@ export const FIGURES = {
       point(2, 4);
       key(p, [['curve', 'y = x^2'], ['curve-b', 'y = 2x']]);
     }),
+
+  // Moving both graphs up by 4: the same region, with a strip of the same height in each picture.
+  'definite-integrals-move-low': () => movedPair('definite-integrals-move-low', 0,
+    'Before the move: the region between y = x - 2 and y = x squared minus 4',
+    'A graph of the curve y equals x squared minus 4 (solid) and the straight line y equals x minus 2 (dashed). They cross at (-1, -3) and (2, 0). The line is above the curve between those points. The region between them is shaded, and all of it is below the x-axis. One thin upright strip of the region, at x = 1.1, is outlined and labelled strip.',
+    'y = x^2 - 4', 'y = x - 2'),
+
+  'definite-integrals-move-up': () => movedPair('definite-integrals-move-up', 4,
+    'After moving both graphs up 4: the region between y = x + 2 and y = x squared',
+    'The same two graphs, both moved up 4. They are now the curve y equals x squared (solid) and the straight line y equals x plus 2 (dashed). They cross at (-1, 1) and (2, 4). The shaded region has the same shape and size as before, and all of it is above the x-axis. The strip at x = 1.1 has the same height as before.',
+    'y = x^2', 'y = x + 2'),
 
   // ---- flip it: from a to b, and from b to a ----
   'definite-integrals-flip-forward': () => make('definite-integrals-flip-forward',

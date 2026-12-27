@@ -84,7 +84,8 @@ test('a browser with no audio, or broken storage, is survived', () => {
 test('the switch says the same in words for the eye and the screen reader', () => {
   assert.match(soundSwitchWords(false).label, /on/);
   assert.match(soundSwitchWords(true).label, /Play: off/);
-  assert.match(soundSwitchWords(true).announcement, /voice is not changed/);
+  assert.equal(soundSwitchWords(true).announcement, 'Play is off. Press Listen to hear the words.');
+  assert.equal(soundSwitchWords(false).announcement, 'Play is on. You will hear the words.');
 });
 
 function fakePage() {

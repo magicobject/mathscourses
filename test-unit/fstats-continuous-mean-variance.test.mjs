@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, balanceDensity, BALANCE_MEAN, skewDensity, SKEW_MODE, SKEW_MEDIAN, SKEW_MEAN } from '../src/book/fstats/figures/continuous-mean-variance.mjs';
+import { FIGURES, balanceDensity, BALANCE_MEAN, skewDensity, SKEW_MODE, SKEW_MEDIAN, SKEW_MEAN, foldingDensity, twoStepDensity, TWO_STEP_MEAN } from '../src/book/fstats/figures/continuous-mean-variance.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/continuous-mean-variance.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/continuous-mean-variance.mjs';
 import { matches } from '../public/js/book-answer.mjs';
@@ -486,4 +486,19 @@ test('a and b are only the coding multiplier and constant; limits, joins, the li
   // the skew question no longer prints the keys of the two questions before it
   const skew = questions.find((q) => q.text.includes('the mode is 0. Use your mean and median'));
   assert.ok(skew && !/4\.69|5\.33/.test(skew.text));
+});
+
+test('lesson 5: the folding density matches itself about its mean, and the two-step mean is not in the middle', () => {
+  const meanOfDensity = (density) => {
+    const width = 6 / 60000;
+    let total = 0;
+    for (let i = 0; i < 60000; i += 1) total += (i + 0.5) * width * density((i + 0.5) * width) * width;
+    return total;
+  };
+  for (const distance of [0.5, 1, 2, 2.9]) assert.ok(Math.abs(foldingDensity(3 - distance) - foldingDensity(3 + distance)) < 1e-12);
+  assert.ok(Math.abs(meanOfDensity(foldingDensity) - 3) < 1e-6);
+  assert.ok(Math.abs(meanOfDensity(twoStepDensity) - TWO_STEP_MEAN) < 1e-6);
+  const marksOf = (svg) => [...svg.matchAll(/data-mark="([^"]*)"/g)].map((match) => Number(match[1]));
+  assert.deepEqual(marksOf(FIGURES['continuous-mean-variance-fold']()), [3]);
+  assert.deepEqual(marksOf(FIGURES['continuous-mean-variance-two-steps']()), [TWO_STEP_MEAN, 3]);
 });

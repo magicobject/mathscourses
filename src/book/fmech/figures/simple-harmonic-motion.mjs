@@ -3,6 +3,7 @@
 // displacements the worked examples use (the angle of each point is the inverse cosine of x over the amplitude), so a
 // picture cannot disagree with its working. No figure sits on a question.
 import { motionGraph, motionLine, referenceCircle, largerTextOnPhones } from '../figure-lib.mjs';
+import { curveThrough, dot, fmt, guideLine, plainAxes, sketch, solidLine, surface, words } from '../figure-parts.mjs';
 
 /** Lesson 4: amplitude 0.5 metres and omega = pi/2 radians per second (period 4 seconds). */
 export const SINE_START = (t) => 0.5 * Math.sin((Math.PI / 2) * t);
@@ -12,6 +13,52 @@ export const SPEED_AT = (x) => 2 * Math.sqrt(Math.max(0, 0.25 - x * x));
 /** The angle, in degrees below the diameter, of the point on the reference circle whose shadow is at x. */
 export const lowerAngle = (x, amplitude) => -(Math.acos(x / amplitude) * 180) / Math.PI;
 const twoPlaces = (degrees) => Math.round(degrees * 100) / 100;
+
+// ---------- pictures put together in this file ----------
+
+/** Lesson 7's motion, x = 0.5 cos 2t: the displacement, the velocity and the acceleration at time t. */
+export const LESSON_SEVEN = Object.freeze({
+  omega: 2,
+  quantities: Object.freeze([
+    Object.freeze({ name: 'x', greatest: 0.5, at: (t) => 0.5 * Math.cos(2 * t) }),
+    Object.freeze({ name: 'v', greatest: 1, at: (t) => -Math.sin(2 * t) }),
+    Object.freeze({ name: 'acceleration', greatest: 2, at: (t) => -2 * Math.cos(2 * t) }),
+  ]),
+});
+
+/** Three graphs on one time scale, with guides where the particle is at O and where it is at an end. */
+function threeGraphsFigure(meta) {
+  const { omega, quantities } = LESSON_SEVEN;
+  const period = (2 * Math.PI) / omega;
+  const [originX, width, half, rowHeight] = [46, 596, 58, 200];
+  const x = (t) => originX + (t / period) * width;
+  const axisY = (index) => 134 + rowHeight * index;
+  const bottom = axisY(2) + half + 16;
+  const moments = [[period / 4, 'at O'], [period / 2, 'at an end']];
+  return sketch('threeGraphs', meta, 720, bottom + 50, [
+    moments.map(([t, name]) => [guideLine([x(t), axisY(0) - half - 6], [x(t), bottom]), words([x(t), bottom + 28], name, { small: true })]),
+    quantities.map(({ name, greatest, at }, index) => [
+      plainAxes({ origin: [originX, axisY(index)], width: width + 30, height: half + 8, below: half + 8, xName: 't', yName: name, originName: '' }),
+      curveThrough(Array.from({ length: 97 }, (_, step) => [x((period * step) / 96), axisY(index) - (at((period * step) / 96) / greatest) * half]), 'curve'),
+      moments.map(([t]) => dot([x(t), axisY(index) - (at(t) / greatest) * half], 7)),
+    ]),
+  ], `data-period="${fmt(period)}"`);
+}
+
+/** Lesson 8's slip: the places in metres from the wall, and the same places measured from the centre O. */
+export const FROM_THE_WALL = Object.freeze({ ends: [1.4, 2.6], centre: 2, place: 1.7 });
+function wallAndCentreFigure(meta) {
+  const { ends: [near, far], centre, place } = FROM_THE_WALL;
+  const [wallX, unit, y] = [56, 226, 130];
+  const at = (metres) => wallX + metres * unit;
+  const marks = [[near, '-a'], [place, `-${fmt(centre - place)}`], [centre, 'O'], [far, 'a']];
+  return sketch('wallAndCentre', meta, 720, 230, [
+    surface([wallX, y - 60], [wallX, y + 60], [-14, 12]), solidLine([wallX, y], [at(far) + 30, y]), solidLine([at(near), y], [at(far), y], 'curve'),
+    marks.map(([metres, fromCentre]) => [solidLine([at(metres), y - 10], [at(metres), y + 10], 'tick'), words([at(metres), y - 24], metres.toFixed(1), { small: true }), words([at(metres), y + 42], fromCentre, { small: true })]),
+    dot([at(place), y], 9),
+    words([wallX + 14, y - 24], 'from the wall (m)', { anchor: 'start', small: true, alt: true }), words([wallX + 14, y + 42], 'from the centre (m)', { anchor: 'start', small: true, alt: true }),
+  ]);
+}
 
 const DRAWN_FIGURES = {
   // ---- lesson 1: back and forth about a centre ----
@@ -98,5 +145,21 @@ const DRAWN_FIGURES = {
   }),
 };
 
-/** Every figure on this page, with the larger phone text (see largerTextOnPhones in figure-lib.mjs). */
-export const FIGURES = Object.fromEntries(Object.entries(DRAWN_FIGURES).map(([name, draw]) => [name, () => largerTextOnPhones(draw())]));
+/** Every figure on this page. The ones from figure-lib.mjs take the larger phone text (largerTextOnPhones); the ones put together here have it already. */
+export const FIGURES = {
+  ...Object.fromEntries(Object.entries(DRAWN_FIGURES).map(([name, draw]) => [name, () => largerTextOnPhones(draw())])),
+
+  // ---- lesson 7: where each quantity is greatest ----
+  'simple-harmonic-motion-three-graphs': () => threeGraphsFigure({
+    id: 'simple-harmonic-motion-three-graphs',
+    title: 'The displacement, the velocity and the acceleration against time for one period, one above the other',
+    desc: 'Three graphs against time t, one above the other on the same time scale, for a particle that starts at rest at its greatest displacement. Two dashed vertical lines run through all three. At the first, marked at O, the displacement x is zero, the velocity v has its greatest size, and the acceleration is zero. At the second, marked at an end, the displacement has its greatest size, the velocity is zero, and the acceleration has its greatest size, with the opposite sign to the displacement.',
+  }),
+
+  // ---- lesson 8: distances measured from the wrong point ----
+  'simple-harmonic-motion-wall': () => wallAndCentreFigure({
+    id: 'simple-harmonic-motion-wall',
+    title: 'The same four places measured from a wall and from the centre of the motion',
+    desc: 'A line runs to the right from a wall. Above it the distances from the wall are marked, in metres: 1.4 at the nearer end, 1.7 at the point, 2.0 at the centre and 2.6 at the further end. Below it the same places are marked by their displacement from the centre O: minus a, minus 0.3, O and a, where a is the amplitude.',
+  }),
+};

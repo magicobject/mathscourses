@@ -116,10 +116,11 @@
       </ol>
     </div>
     <p>For arccos, notice that {m:arccos(x)=frac(pi, 2)-arcsin(x)}. Here is why, for {m:x} between 0 and 1. Draw a right-angled triangle with hypotenuse 1 and one side {m:x}. One acute angle has sine {m:x}, so it is {m:arcsin(x)}. The other acute angle has cosine {m:x}, so it is {m:arccos(x)}. The two acute angles of a right-angled triangle add up to {m:frac(pi, 2)}. The triangle covers only {m:x} between 0 and 1; the Prove it section proves it for every {m:x} from {m:-1} to 1. The {m:frac(pi, 2)} is a constant, so it disappears when you differentiate, and {term:derivative-of-arccos|only the sign changes}.</p>
+    <figure class="figure-lg">{fig:inverse-trig-calculus-complement}<figcaption>One acute angle has sine {m:x} and the other has cosine {m:x}. Together they fill a right angle.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:frac(d, dx)arcsin(x)=frac(1, sqrt(1-x^2))}, {m:frac(d, dx)arccos(x)=-frac(1, sqrt(1-x^2))} and {m:frac(d, dx)arctan(x)=frac(1, 1+x^2)}. Put a function {m:u} inside, and the chain rule multiplies each one by {m:u'}. For example, {m:frac(d, dx)arctan(u)=frac(u', 1+u^2)}. The two square-root results hold for {m:x} strictly between {m:-1} and 1, and the picture shows why.</p>
     </div>
-    <figure class="figure-lg">{fig:inverse-trig-calculus-arcsin-graph}<figcaption>The graph of {m:y=arcsin(x)}. The dashed line is the tangent at the origin, where the gradient is {m:frac(1, sqrt(1-0))=1}. The curve gets steeper and steeper towards the two end points, where {m:frac(1, sqrt(1-x^2))} grows without limit, so the derivative does not exist at {m:x=1} or {m:x=-1}.</figcaption></figure>
+    <figure class="figure-lg">{fig:inverse-trig-calculus-arcsin-graph}<figcaption>The graph of {m:y=arcsin(x)}. The straight line is the tangent at the origin, where the gradient is {m:frac(1, sqrt(1-0))=1}. The curve gets steeper and steeper towards the two end points, where {m:frac(1, sqrt(1-x^2))} grows without limit, so the derivative does not exist at {m:x=1} or {m:x=-1}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a multiple of x inside</h3>
       <p>Differentiate {m:arcsin(3x)}.</p>
@@ -174,6 +175,7 @@
       </ol>
       <p>This is the derivative of {m:-arctan(x)}, which fits: for positive {m:x}, {m:arctan(x)+arctan(frac(1, x))=frac(pi, 2)}, and the right side is a constant. To see why, draw a right-angled triangle whose two shorter sides are 1 and {m:x}. One acute angle has tan {m:x} and the other has tan {m:frac(1, x)}, and the two add up to a right angle.</p>
     </div>
+    <figure class="figure-lg">{fig:inverse-trig-calculus-reciprocal}<figcaption>The triangle of the worked example above. For positive {m:x}, {m:arctan(x)+arctan(frac(1, x))=frac(pi, 2)}.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Differentiate {m:arcsin(5x)}.</p>
@@ -761,6 +763,8 @@
     <div class="key">
       <p><b>Key idea:</b> for {m:a^2-x^2}, put {m:x=a sin(theta)}. Then {m:a^2-x^2=a^2-a^2sin^2(theta)=a^2cos^2(theta)}. For angles between {m:-frac(pi, 2)} and {m:frac(pi, 2)} cos is not negative, so the root is {m:sqrt(a^2-x^2)=a cos(theta)}. Differentiate {m:x} with respect to {m:theta}: {m:frac(dx, d theta)=a cos(theta)}, so {m:dx=a cos(theta)d theta}. For {m:a^2+x^2}, put {m:x=a tan(theta)}. Then {m:a^2+x^2=a^2sec^2(theta)}, and {m:dx=a sec^2(theta)d theta}. Change the limits as well: find the value of {m:theta} for each value of {m:x}, between {m:-frac(pi, 2)} and {m:frac(pi, 2)}.</p>
     </div>
+    <figure class="figure-lg">{fig:inverse-trig-calculus-sine-substitution}<figcaption>For {m:x=a sin(theta)}, the root {m:sqrt(a^2-x^2)} is the side next to {m:theta}.</figcaption></figure>
+    <figure class="figure-lg">{fig:inverse-trig-calculus-tan-substitution}<figcaption>For {m:x=a tan(theta)}, the root {m:sqrt(a^2+x^2)} is the longest side.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the area of a quarter circle</h3>
       <p>Find {m:int(0, 1)sqrt(1-x^2)dx}.</p>

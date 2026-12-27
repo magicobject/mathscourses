@@ -125,7 +125,7 @@ export const SHAPE_FIGURES = {
 
   'inverse-trig': figure('A right-angled triangle with the angle at the left marked with a question mark, the sides opposite and next to it picked out, and the rule for finding the angle from the sides written above',
     poly([A, B, T], 'fb thin'), rightMark(...B, -1, -1, 16), arc(...A, 42, 0, 30.1, 's-hl'), text(112, 156, '?', 'xl c-hl'), line(...B, ...T, 's-teal bold'), line(...A, ...B, 's-teal bold'), text(268, 112, 'O', 'lg c-teal'), text(155, 187, 'A', 'lg c-teal'),
-    text(24, 30, 'angle = tan', 'lg', 'start'), text(112, 22, '&minus;1', 'sup', 'start'), text(124, 30, '(O &divide; A)', 'lg', 'start')),
+    text(24, 30, 'angle = tan<tspan class="sup" dy="-8">&minus;1</tspan><tspan dy="8"> (O &divide; A)</tspan>', 'lg', 'start')),
 
   'pythagorean-triple': figure('A right-angled triangle with a square drawn on each of its three sides, the squares having areas written inside them',
     poly([[160, 140], [160, 98], [160 - 3 * unit, 98], [160 - 3 * unit, 140]], 'fb'),

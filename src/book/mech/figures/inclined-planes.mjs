@@ -6,7 +6,7 @@
 // the forces, so neither is mistaken for a force. A figure on a question carries only the question's given values: an
 // unknown force is drawn at one neutral length with a letter, never a number. The slope rises to the right. In the
 // slope's own frame an angle of 0 is up the slope, 90 away from it, 180 down the slope and 270 into it.
-import { inclinedPlane, forceDiagram } from '../figure-lib.mjs';
+import { inclinedPlane, forceDiagram, DRAWING_HELPERS } from '../figure-lib.mjs';
 
 const radians = (degrees) => (degrees * Math.PI) / 180;
 /** An arrow length for the library: a multiple of its standard length, to two decimal places, kept between 0.5 and 1.4. */
@@ -29,10 +29,10 @@ const acceleration = (direction, label = 'a') => ({ label, angle: direction, fra
 const velocity = (direction, label) => ({ label, angle: direction, frame: 'slope', kind: 'velocity' });
 /** The two parts of a weight drawn with length `weightLength`: along the slope and into it, dashed, to the same scale. */
 // A number for the weight (49) is a force in newtons, so its parts carry the unit too; a letter (W) does not.
-const partsOfWeight = (angle, weightLength, weightText = 'W') => {
+const partsOfWeight = (angle, weightLength, weightText = 'W', { sinSide } = {}) => {
   const unit = /^\d/.test(weightText) ? ' N' : '';
   return [
-    alongSlope(`${weightText} sin ${angle}\u00b0${unit}`, DOWN_SLOPE, drawn(weightLength * sinOf(angle)), { kind: 'motion' }),
+    alongSlope(`${weightText} sin ${angle}\u00b0${unit}`, DOWN_SLOPE, drawn(weightLength * sinOf(angle)), { kind: 'motion', ...(sinSide ? { labelSide: sinSide } : {}) }),
     alongSlope(`${weightText} cos ${angle}\u00b0${unit}`, INTO_SLOPE, drawn(weightLength * cosOf(angle)), { kind: 'motion' }),
   ];
 };
@@ -40,7 +40,28 @@ const unknown = { unknown: true };
 
 const slope = (name, angle, forces, title, desc, extra = {}) => inclinedPlane({ id: `inclined-planes-${name}`, angle, forces, title, desc, ...extra });
 
+/** The right-angled triangle for an angle given by its sine, `opposite` over `longest`. The third side is written as a question mark. */
+function sineTriangle({ id, title, desc, opposite, longest }) {
+  const [unit, footX, footY] = [70, 190, 250];
+  const [cornerX, topY] = [footX + Math.sqrt(longest ** 2 - opposite ** 2) * unit, footY - opposite * unit];
+  const [arcRadius, square] = [70, 26];
+  const angle = Math.asin(opposite / longest);
+  const { fmt, wrap } = DRAWING_HELPERS;
+  const words = (x, y, text, anchor = 'middle') => `<text class="svg-t" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${text}</text>`;
+  return wrap('sineTriangle', { id, title, desc }, 720, footY + 56, [
+    `<path class="body-block" data-opposite="${opposite}" data-longest="${longest}" d="M${footX} ${footY} L${fmt(cornerX)} ${footY} L${fmt(cornerX)} ${topY} Z"/>`,
+    `<polyline class="angle-mark" data-corner="right" points="${fmt(cornerX - square)},${footY} ${fmt(cornerX - square)},${footY - square} ${fmt(cornerX)},${footY - square}"/>`,
+    `<path class="angle-mark" d="M${footX + arcRadius} ${footY} A${arcRadius} ${arcRadius} 0 0 0 ${fmt(footX + arcRadius * Math.cos(angle))} ${fmt(footY - arcRadius * Math.sin(angle))}"/>`,
+    words(footX + 92, footY - 18, '\u03b8'), words((footX + cornerX) / 2 - 18, (footY + topY) / 2 - 14, longest, 'end'), words(cornerX + 18, (footY + topY) / 2 + 8, opposite, 'start'), words((footX + cornerX) / 2, footY + 36, '?'),
+  ].join(''));
+}
+
 export const FIGURES = {
+  'inclined-planes-ratio-triangle': () => sineTriangle({
+    id: 'inclined-planes-ratio-triangle', opposite: 3, longest: 5,
+    title: 'A right-angled triangle with the angle theta, where sin theta is 3 over 5',
+    desc: 'A right-angled triangle with the angle theta at its left foot and the right angle at its right foot. The side opposite theta, which is upright, is 3. The longest side, which slopes, is 5. The level side at the bottom is labelled with a question mark.',
+  }),
   // ---- lesson 1: the weight along and across a slope ----
   'inclined-planes-weight-parts': () => slope('weight-parts', 30, [weight(1.2, '49 N'), reaction(drawn(1.2 * cosOf(30))), ...partsOfWeight(30, 1.2, '49')],
     'A block on a smooth slope at 30 degrees, with its weight split into two parts',
@@ -59,13 +80,13 @@ export const FIGURES = {
   'inclined-planes-gentle-25': () => slope('gentle-25', 25, [weight(1.4, '30 N', { labelSide: 'below' }), reaction(drawn(1.4 * cosOf(25))), ...partsOfWeight(25, 1.4, '30')],
     'A weight of 30 newtons on a slope at 25 degrees',
     'A slope at 25 degrees with a block on it. A solid arrow labelled 30 N points straight down, and R points away from the slope. Dashed arrows show the two parts of the weight: a short one down the slope and a long one into the slope.'),
-  'inclined-planes-steep-55': () => slope('steep-55', 55, [weight(1.4, '30 N'), reaction(drawn(1.4 * cosOf(55))), ...partsOfWeight(55, 1.4, '30')],
+  'inclined-planes-steep-55': () => slope('steep-55', 55, [weight(1.4, '30 N'), reaction(drawn(1.4 * cosOf(55))), ...partsOfWeight(55, 1.4, '30', { sinSide: 'above' })],
     'A weight of 30 newtons on a slope at 55 degrees',
     'A slope at 55 degrees with a block on it. A solid arrow labelled 30 N points straight down, and R points away from the slope. Dashed arrows show the two parts of the weight: a long one down the slope and a short one into the slope.'),
-  'inclined-planes-faded-parts-38': () => slope('faded-parts-38', 38, [weight(1.4), reaction(drawn(1.4 * cosOf(38))), ...partsOfWeight(38, 1.4)],
+  'inclined-planes-faded-parts-38': () => slope('faded-parts-38', 38, [weight(1.4), reaction(drawn(1.4 * cosOf(38))), ...partsOfWeight(38, 1.4, 'W', { sinSide: 'below' })],
     'A block on a smooth slope at 38 degrees, with the two parts of its weight',
     'A slope at 38 degrees with a block on it. Solid arrows: W straight down and R away from the slope. Dashed arrows: W sin 38 degrees down the slope and W cos 38 degrees into the slope.'),
-  'inclined-planes-faded-perp-40': () => slope('faded-perp-40', 40, [weight(0.8), reaction(drawn(0.8 * cosOf(40))), ...partsOfWeight(40, 0.8)],
+  'inclined-planes-faded-perp-40': () => slope('faded-perp-40', 40, [weight(0.8), reaction(drawn(0.8 * cosOf(40))), ...partsOfWeight(40, 0.8, 'W', { sinSide: 'below' })],
     'A crate on a smooth slope at 40 degrees, with the two parts of its weight',
     'A slope at 40 degrees with a crate on it. Solid arrows: W straight down and R away from the slope. Dashed arrows: W sin 40 degrees down the slope and W cos 40 degrees into the slope.'),
   'inclined-planes-q-parts-20': () => slope('q-parts-20', 20, [weight(1.4), reaction(drawn(1.4 * cosOf(20)))],
@@ -115,7 +136,7 @@ export const FIGURES = {
   'inclined-planes-pull-up-30': () => slope('pull-up-30', 30, [weight(1.4), reaction(drawn(1.4 * cosOf(30))), alongSlope('10 N', UP_SLOPE, 0.5), acceleration(DOWN_SLOPE)],
     'A block on a smooth slope at 30 degrees, pulled up the slope by a force of 10 newtons',
     'A slope at 30 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and a force of 10 N up the slope. A dotted arrow with two heads, labelled a, points down the slope.'),
-  'inclined-planes-pull-up-35': () => slope('pull-up-35', 35, [weight(1.0), reaction(drawn(1.0 * cosOf(35))), alongSlope('40 N', UP_SLOPE, 1.36), acceleration(UP_SLOPE)],
+  'inclined-planes-pull-up-35': () => slope('pull-up-35', 35, [weight(1.0), reaction(drawn(1.0 * cosOf(35))), alongSlope('40 N', UP_SLOPE, 1.36), { ...acceleration(UP_SLOPE), offset: 20 }],
     'A particle on a smooth slope at 35 degrees, pulled up the slope by a force of 40 newtons',
     'A slope at 35 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and a long arrow of 40 N up the slope. A dotted arrow with two heads, labelled a, also points up the slope.'),
   'inclined-planes-faded-slide-32': () => slope('faded-slide-32', 32, [weight(1.4), reaction(drawn(1.4 * cosOf(32))), acceleration(DOWN_SLOPE)],
@@ -133,7 +154,7 @@ export const FIGURES = {
   'inclined-planes-q-slide-36': () => slope('q-slide-36', 36, [weight(1.4), reaction(undefined, unknown), acceleration(DOWN_SLOPE)],
     'A box sliding down a smooth slope at 36 degrees',
     'A slope at 36 degrees with a box on it. Solid arrows: W straight down and R away from the slope at a right angle. A dotted arrow with two heads, labelled a, points down the slope.'),
-  'inclined-planes-q-push-30': () => slope('q-push-30', 30, [weight(0.86), reaction(drawn(0.86 * cosOf(30))), alongSlope('40 N', UP_SLOPE, 1.4), acceleration(UP_SLOPE)],
+  'inclined-planes-q-push-30': () => slope('q-push-30', 30, [weight(0.86), reaction(drawn(0.86 * cosOf(30))), alongSlope('40 N', UP_SLOPE, 1.4), { ...acceleration(UP_SLOPE), offset: 20 }],
     'A particle on a smooth slope at 30 degrees, pushed up the slope by a force of 40 newtons',
     'A slope at 30 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and a long arrow of 40 N up the slope. A dotted arrow with two heads, labelled a, also points up the slope.'),
 

@@ -801,13 +801,14 @@ test('a question that asks for two named values accepts them typed with their le
 
 // ---------- the pictures ----------
 type Geom = { width: number; height: number; left: number; right: number; top: number; bottom: number; xmin: number; xmax: number; ymin: number; ymax: number };
-type Stated = { terms: [number, number][]; labelled: number[]; hline?: number; key?: string; words: string; ylabel?: string };
+type Stated = { terms: [number, number][]; labelled: number[]; hline?: number; hlineText?: string; key?: string; words: string; ylabel?: string };
 const withN = (values: number[]): [number, number][] => values.map((v, i) => [i + 1, v]);
 const STATED: Record<string, Stated> = {
   'series-arithmetic-dots': { terms: withN(terms(3, 4, 6)), labelled: [1, 2, 3, 6], key: 'un = 3 + 4(n - 1)', words: 'Six' },
   'series-arithmetic-falling': { terms: withN(terms(20, -3, 6)), labelled: [1, 2, 3, 6], key: 'un = 20 - 3(n - 1)', words: 'Six' },
   'series-arithmetic-miss': { terms: withN(terms(3, 4, 9)), labelled: [7, 8], hline: 30, key: 'un = 3 + 4(n - 1)', words: 'Nine' },
   'series-arithmetic-sums': { terms: withN(terms(3, 4, 7).map((_, i) => sumFirst(3, 4, i + 1))), labelled: [5, 6], hline: 60, key: 'a = 3, d = 4, Sn = 2n2 + n', words: 'Seven', ylabel: 'Sn' },
+  'series-arithmetic-turn': { terms: withN(terms(15, -2, 12).map((_, i) => sumFirst(15, -2, i + 1))), labelled: [5, 11], hline: 55, hlineText: 'Sn = 55', key: '15 + 13 + 11 + ..., Sn = n(16 - n)', words: 'Twelve', ylabel: 'Sn' },
   'series-arithmetic-leak': { terms: withN(terms(25, -4, 9)), labelled: [1, 8], key: 'un = 25 - 4(n - 1)', words: 'Nine' },
   'series-arithmetic-q-read': { terms: withN(FIG_Q), labelled: [1, 2, 5], words: 'Five' },
 };
@@ -815,6 +816,8 @@ const COLUMN_FIGS: Record<string, number[]> = {
   'series-arithmetic-reverse': terms(3, 4, 5),
   'series-arithmetic-staircase': terms(1, 1, 5),
 };
+/** The strip of terms and steps: the terms drawn, in order. */
+const STEP_FIGS: Record<string, number[]> = { 'series-arithmetic-steps': [7, 11, 15, 19, 23] };
 const clean = (t: string) => t.replace(/<[^>]+>/g, '').replace(/\u200b/g, '').replace(/\u2212/g, '-');
 
 function measure(svg: string, g: Geom) {
@@ -835,7 +838,7 @@ const figs = async () => (await import('../src/book/alevel/figures/series-arithm
 
 test('every dot is read back from the picture and is the term (or sum) the page states, and every guide line is where the page says', async () => {
   const { FIGURES, GEOM, TERMS } = await figs();
-  expect(Object.keys(FIGURES).sort()).toEqual([...Object.keys(STATED), ...Object.keys(COLUMN_FIGS)].sort());
+  expect(Object.keys(FIGURES).sort()).toEqual([...Object.keys(STATED), ...Object.keys(COLUMN_FIGS), ...Object.keys(STEP_FIGS)].sort());
   const problems: string[] = [];
   let dotsChecked = 0;
   for (const [id, st] of Object.entries(STATED)) {
@@ -889,6 +892,11 @@ test('the dot pictures show what the page says about them: steps, direction, lin
   expect(sm.map((v, i) => v === sumFirst(3, 4, i + 1))).toEqual(Array(7).fill(true));
   expect(sm.map((v, i) => v === 2 * (i + 1) ** 2 + (i + 1))).toEqual(Array(7).fill(true));
   expect(gaps(sm).every((v, i) => i === 0 || v > gaps(sm)[i - 1])).toBe(true);
+  // the turn: on the line at n = 5 and n = 11, above it between them, below it elsewhere
+  const turn = t('series-arithmetic-turn');
+  expect(turn.map((v, i) => Math.sign(v - 55) === (i === 4 || i === 10 ? 0 : i > 4 && i < 10 ? 1 : -1))).toEqual(Array(12).fill(true));
+  expect(turn.map((v, i) => v === (i + 1) * (16 - (i + 1)))).toEqual(Array(12).fill(true));
+  expect(turn.indexOf(Math.max(...turn))).toBe(7);
   // the leak: positive up to n = 7 (height 1), then below the axis at n = 8 and 9 (heights -3 and -7)
   const lk = t('series-arithmetic-leak');
   expect(lk.slice(0, 7).every((v) => v > 0)).toBe(true);
@@ -925,7 +933,7 @@ test('every label says the coordinates of its own dot, is nearest its own dot, a
       const mine = own.at(cx, cy);
       for (const other of items.filter((it) => it !== own && (!own.point || it.point))) if (other.at(cx, cy) < mine) problems.push(`${id}: label "${l.text}" is ${Math.round(other.at(cx, cy))}px from "${other.name}" but ${Math.round(mine)}px from its own "${own.name}"`);
       if (l.for === 'limit') {
-        if (l.text !== `y = ${st.hline}`) problems.push(`${id}: the guide-line label "${l.text}" is not "y = ${st.hline}"`);
+        if (l.text !== (st.hlineText ?? `y = ${st.hline}`)) problems.push(`${id}: the guide-line label "${l.text}" is not "${st.hlineText ?? `y = ${st.hline}`}"`);
       } else {
         const [n, u] = st.terms[Number(l.for.slice(1)) - 1];
         if (l.text !== `(${n}, ${u})`) problems.push(`${id}: the label "${l.text}" is not the coordinates (${n}, ${u}) of "${l.for}"`);
@@ -956,6 +964,19 @@ test('every label says the coordinates of its own dot, is nearest its own dot, a
   }
   expect(labelled).toBeGreaterThan(14);
   expect(problems).toEqual([]);
+});
+
+test('the strip of steps draws each term with one step fewer than there are terms, each labelled with the common difference', async () => {
+  const { FIGURES } = await figs();
+  for (const [id, ts] of Object.entries(STEP_FIGS)) {
+    const svg = FIGURES[id]();
+    expect([...svg.matchAll(/data-term="(\d+)"/g)].map((m) => Number(m[1])), id).toEqual(ts);
+    expect([...svg.matchAll(/data-step="/g)], id).toHaveLength(ts.length - 1);
+    const texts = [...svg.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => clean(m[1]));
+    expect(texts.filter((t) => t === '+4'), id).toHaveLength(4);
+    expect(texts, id).toContain('4 steps');
+    expect(texts, id).toContain('5 terms');
+  }
 });
 
 test('every column picture is read back: heights are the terms, the reversed bars sit on top, every column is the same height, and each label is inside its own bar', async () => {
@@ -1038,14 +1059,14 @@ test('every column picture is read back: heights are the terms, the reversed bar
 test('every figure states every marked coordinate and guide line in its text alternative, names the rule in its key, and a question figure does not give the answer', async () => {
   const { FIGURES, ITEMS } = await figs();
   const problems: string[] = [];
-  const count: Record<string, string> = { Five: '5', Six: '6', Seven: '7', Nine: '9' };
+  const count: Record<string, string> = { Five: '5', Six: '6', Seven: '7', Nine: '9', Twelve: '12' };
   for (const [id, st] of Object.entries(STATED)) {
     const svg = FIGURES[id]();
     const title = /<title id="[^"]*">([^<]*)<\/title>/.exec(svg)?.[1] ?? '';
     const desc = /<desc id="[^"]*">([^<]*)<\/desc>/.exec(svg)?.[1] ?? '';
     for (const it of ITEMS[id]) {
       if (it.kind === 'point' && !desc.includes(`(${it.x}, ${it.y})`)) problems.push(`${id}: the description does not name (${it.x}, ${it.y})`);
-      if (it.kind === 'hline' && !desc.includes(`y = ${it.y}`)) problems.push(`${id}: the description does not name y = ${it.y}`);
+      if (it.kind === 'hline' && !desc.includes(`${STATED[id].ylabel ? 'S_n' : 'y'} = ${it.y}`) && !desc.includes(`y = ${it.y}`)) problems.push(`${id}: the description does not name the line at ${it.y}`);
     }
     expect(desc.startsWith(`${st.words} separate dots`), `${id}: the dot count in the description`).toBe(true);
     expect(st.terms.length, `${id}: ${count[st.words]} dots`).toBe(Number(count[st.words]));
@@ -1105,7 +1126,7 @@ test('every figure on the page exists, is used once, and every figure file entry
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(8);
+  expect(used.length).toBe(10);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {

@@ -111,6 +111,7 @@ export function enhanceExplain(section, bookId) {
   if (!TOPIC_ID.test(topic) || !model || pointItems.length === 0) return;
   const spokenOnly = isSpokenOnly(bookId);
   const storage = spokenOnly ? null : browserStorage();
+  addHelp(section);
   const checkBody = el('div', { class: 'explain-check-body', id: `explain-check-${topic}` });
   checkBody.hidden = true;
   model.before(checkBody);
@@ -119,6 +120,18 @@ export function enhanceExplain(section, bookId) {
   const checkButton = el('button', { type: 'button', class: 'btn btn-navy explain-check-button', 'aria-expanded': 'false', 'aria-controls': checkBody.id, text: 'Check my explanation' });
   if (spokenOnly) wireSpokenOnly(section, checkBody, checkButton, pointItems);
   else wireWithNotes(section, checkBody, checkButton, pointItems, topic, bookId, storage);
+}
+
+// A short, fixed note on how to explain well (the Feynman technique). Plain text built here, so every book's box gets the same words.
+function addHelp(section) {
+  const prompt = section.querySelector('.explain-prompt');
+  if (!prompt) return;
+  const help = el('details', { class: 'explain-help' },
+    el('summary', { text: 'How to explain well' }),
+    el('p', { text: 'Explain the idea as if to someone who has never met it. Listen to yourself as you go. Notice any point where you skip a step, slow down or hand wave ("and then it works out"). That is a gap in your understanding. Go back to the lesson, fill the gap, then explain again, in simpler words.' }),
+    el('p', { text: 'This way of learning is often called the Feynman technique.' }));
+  const sayLine = prompt.nextElementSibling;
+  (sayLine?.tagName === 'P' ? sayLine : prompt).after(help);
 }
 
 function wireSpokenOnly(section, checkBody, checkButton, pointItems) {

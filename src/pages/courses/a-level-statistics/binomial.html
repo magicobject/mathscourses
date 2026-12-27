@@ -107,6 +107,7 @@
       <h3>Worked example: a situation that is not binomial</h3>
       <p>Five cards are dealt from a full pack of 52, one after another, without putting any back. {m:X} is the number of hearts. Is {m:X} binomial?</p>
       <ol class="steps"><li>There are 5 trials, each a heart or not a heart. So far it fits.</li><li>The first card is a heart with probability {m:frac(13, 52)}. If it is a heart, the second card is a heart with probability {m:frac(12, 51)}. If it is not, the probability is {m:frac(13, 51)}.</li><li>The probability changes with what happened before, so the trials are not independent and {m:p} is not fixed.</li></ol>
+      <figure class="figure-lg">{fig:binomial-two-cards}<figcaption>The first two cards. The second-stage branches are different after a heart and after a card that is not a heart, so {m:p} is not fixed.</figcaption></figure>
       <p>So {m:X} is not binomial. If each card were put back and the pack shuffled before the next, it would be: {m:X sim B(5, frac(1, 4))}.</p>
     </div>
     <div class="worked faded">
@@ -140,7 +141,7 @@
       <ol class="ladder"><li>Work out the probability that the second counter is red when the first one was red.</li><li>It is {m:frac(4, 9)}, not {m:frac(5, 10)}.</li></ol>
       <div class="solution"><p>After a red counter is taken, 4 of the 9 left are red, so the probability changes from {m:frac(5, 10)} to {m:frac(4, 9)}. The trials depend on each other.</p></div>
     </div>
-    <div class="q" data-answers="0.2" data-mode="value">
+    <div class="q" data-answers="0.2" data-mode="value" data-context="nature">
       <p class="qtext">Each seed in a packet grows with probability 0.8, independently of the others. 24 seeds are planted and {m:X} is the number that do <em>not</em> grow. {m:X} is binomial. Find its parameter {m:p}, exactly. Type the number only.</p>
       <ol class="ladder"><li>What is a &ldquo;success&rdquo; here? It is the outcome that {m:X} counts.</li><li>{m:X} counts seeds that do not grow.</li></ol>
       <ul class="wrong">
@@ -160,7 +161,7 @@
       </ul>
       <div class="solution"><p>Two of the six equally likely scores are more than 4, so {m:p=frac(2, 6)=frac(1, 3)}, and {m:X sim B(30, frac(1, 3))}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="sport">
       <p class="qtext">In basketball practice, a player takes 12 free throws. {m:X} is the number she scores. Which assumption is needed to model {m:X} as {m:B(12, p)}?</p>
       <ul class="options">
         <li data-correct>Each throw scores with the same probability, whatever happened on the throws before</li>
@@ -189,6 +190,7 @@
     <p><b>An example first.</b> A fair dice is rolled 4 times, and {m:X} is the number of sixes, so {m:X sim B(4, frac(1, 6))}. What is {m:P(X=2)}?</p>
     <p>Write S for a six and F for any other score. One way to get two sixes is SSFF. The rolls are independent, so multiply: {m:frac(1, 6)*frac(1, 6)*frac(5, 6)*frac(5, 6)=frac(25, 1296)}.</p>
     <p>But SSFF is not the only order. The two sixes can be on any 2 of the 4 rolls: SSFF, SFSF, SFFS, FSSF, FSFS and FFSS. That is 6 orders, and each has the same probability, {m:frac(25, 1296)}. The number of orders is the number of ways to choose which 2 of the 4 rolls are sixes, {m:nCr(4, 2)=6}. It is the same counting as choosing brackets in a binomial expansion.</p>
+    <figure class="figure-lg">{fig:binomial-six-orders}<figcaption>Every row has two sixes and two other scores, so every row has the same four factors, in a different order.</figcaption></figure>
     <p>So {m:P(X=2)=6*frac(25, 1296)=frac(150, 1296)=0.1157} to 4 decimal places.</p>
     <p><b>The general rule.</b> For {m:x} successes in {m:n} trials, each order has {m:x} successes, probability {m:p^x}, and {m:n-x} failures, probability {m:(1-p)^(n-x)}. There are {m:nCr(n, x)} orders.</p>
     <div class="key">
@@ -401,6 +403,7 @@
     <p><b>An example first.</b> Go back to {m:X sim B(5, 0.4)}. &ldquo;At least 2&rdquo; is {m:X>=2}: the values 2, 3, 4 and 5. Every other value, 0 or 1, is in {m:X<=1}. The two lists cover every value once, and all the probabilities add up to 1. So</p>
     <p>{m:P(X>=2)=1-P(X<=1)=1-0.33696=0.66304}.</p>
     <p>Notice that the complement of {m:X>=2} ends at 1, not 2. Ending it at 2 is a common slip.</p>
+    <figure class="figure-lg">{fig:binomial-at-least}<figcaption>{m:X sim B(5, 0.4)}. The hatched bars, 2 to 5, are at least 2. The plain bars, 0 and 1, are the complement, {m:X<=1}.</figcaption></figure>
     <table class="data">
       <caption>From words to the calculator, for a count of 5</caption>
       <thead><tr><th scope="col">In words</th><th scope="col">In symbols</th><th scope="col">From the binomial cumulative function</th></tr></thead>
@@ -411,6 +414,7 @@
         <tr><th scope="row">more than 5</th><td>{m:X>=6}</td><td>{m:1-P(X<=5)}</td></tr>
       </tbody>
     </table>
+    <figure class="figure-lg">{fig:binomial-number-lines}<figcaption>The same four phrases for a count that runs from 0 to 10, as it would with 10 trials. A filled dot means the value is counted.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:P(X>=x)=1-P(X<=x-1)} and {m:P(X>x)=1-P(X<=x)}.</p>
       <p>Write the complement step in your working, so that your method can be followed and checked.</p>
@@ -511,6 +515,7 @@
     <p>The binomial cumulative function up to 3, with {m:n=5}, {m:p=0.4}, gives {m:P(X<=3)=0.91296}, and {m:P(X<=1)=0.33696} from lesson 3. So</p>
     <p>{m:P(2<=X<=3)=P(X<=3)-P(X<=1)=0.91296-0.33696=0.576}.</p>
     <p>Check with the binomial probability function: {m:P(X=2)+P(X=3)=0.3456+0.2304=0.576}.</p>
+    <figure class="figure-lg">{fig:binomial-between}<figcaption>{m:P(X<=3)} is the bars 0 to 3. Take away {m:P(X<=1)}, the bars 0 and 1, and the hatched bars 2 and 3 are left.</figcaption></figure>
     <p>The value you take away ends one below the lower value: to keep 2, take away up to 1. For a strict inequality, change it to &ldquo;less than or equal to&rdquo; first: {m:3<X} means {m:X>=4}, and {m:X<9} means {m:X<=8}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:P(a<=X<=b)=P(X<=b)-P(X<=a-1)}.</p>
@@ -581,7 +586,7 @@
       <ol class="ladder"><li>Which values must you take away from 0 to 11 to leave 6 to 11?</li><li>The values from 0 up to one below 6.</li></ol>
       <div class="solution"><p>Take away the values 0 to 5: {m:P(6<=X<=11)=P(X<=11)-P(X<=5)}.</p></div>
     </div>
-    <div class="q" data-answers="0.7618" data-mode="value">
+    <div class="q" data-answers="0.7618" data-mode="value" data-context="business">
       <p class="qtext">A shop&rsquo;s model says each of 60 customers pays in cash with probability 0.12, independently of the others. Find the probability that between 5 and 10 customers, inclusive, pay in cash, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(60, 0.12)}. You want {m:P(5<=X<=10)}.</li><li>{m:P(X<=10)-P(X<=4)}.</li></ol>
       <ul class="wrong">
@@ -785,7 +790,7 @@
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise a binomial model, name the condition that fails and say <em>why</em> it fails in this context. &ldquo;The trials are not independent&rdquo; is not enough on its own. &ldquo;People in the same house pass a cold to each other, so the trials are not independent&rdquo; says why.</p>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">8 trains run one after another along the same line each morning. {m:X} is the number of them that arrive late. Why may {m:B(8, p)} be a poor model for {m:X}?</p>
       <ul class="options">
         <li data-correct>A late train holds up the trains behind it, so whether one is late changes the chance for the next</li>
@@ -795,7 +800,7 @@
       <ol class="ladder"><li>If the first train is late, what happens to the trains behind it on the same line?</li><li>Which condition is about one trial affecting another?</li></ol>
       <div class="solution"><p>Trains on one line queue behind each other, so one late train makes the next ones more likely to be late. The trials are not independent.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A machine packs bags of flour all day. A part wears as the day goes on, so bags packed later are more likely to be underweight. 100 bags from the day are checked. Why may a binomial model for the number underweight be poor?</p>
       <ul class="options">
         <li data-correct>The probability of an underweight bag is not the same for every bag</li>
@@ -852,7 +857,7 @@
       <ol class="ladder"><li>Is 3 meant to be included?</li><li>To keep 3, take away the values 0, 1 and 2.</li></ol>
       <div class="solution"><p>{m:P(3<=X<=7)=P(X<=7)-P(X<=2)=0.7244} to 4 decimal places. Cara&rsquo;s version gives 0.6781, which leaves out {m:X=3}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext"><b>Dev says:</b> a learner driver practises parking 20 times in one afternoon. She parks well on 40% of her first attempts, so the number of good parks is {m:B(20, 0.4)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>She gets better with practice, so her chance of a good park is not the same on every attempt</li>
@@ -914,7 +919,7 @@
       </ul>
       <div class="solution"><p>{m:P(X<=5)-P(X<=2)=0.596819-0.077385=0.519434}, which is 0.5194.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
+    <div class="q" data-answers="4" data-mode="value" data-context="computing">
       <p class="qtext">A spam filter&rsquo;s model says each of 80 emails is spam with probability 0.05, independently. Find the mean number of spam emails, exactly. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(80, 0.05)}.</li><li>The mean is {m:np}.</li></ol>
       <ul class="wrong">
@@ -977,7 +982,7 @@
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact or value. Give probabilities to 4 decimal places, and write the distribution and the probability in symbols before the number.</p>
     <h3>Question 1 (7 marks)</h3>
     <p>A gardener plants 20 seeds of a new kind. Each seed grows with probability 0.85, independently of the others. {m:X} is the number of seeds that grow.</p>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="nature">
       <p class="qtext"><b>(a)</b> [2 marks] State two conditions, in the context of the seeds, that are needed for a binomial model of {m:X}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Think about how the seeds could affect each other, and whether every seed has the same chance.</li><li>Say each condition about the seeds, not in general.</li></ol>
       <div class="solution">
@@ -985,7 +990,7 @@
         <ul class="markscheme"><li><b>B1</b> for one condition in context, such as &ldquo;seeds grow independently of each other&rdquo;</li><li><b>B1</b> for a second condition in context, such as &ldquo;each seed has the same probability of growing&rdquo;</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.2293" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.2293" data-mode="value" data-marks="2" data-context="nature">
       <p class="qtext"><b>(b)</b> [2 marks] Find the probability that exactly 18 seeds grow, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(20, 0.85)}, and you want {m:P(X=18)}.</li><li>{m:nCr(20, 18)=190}.</li></ol>
       <ul class="wrong">
@@ -996,7 +1001,7 @@
         <ul class="markscheme"><li><b>M1</b> for {m:nCr(20, 18)*0.85^18*0.15^2}, or the binomial probability function with {m:x=18}, {m:n=20}, {m:p=0.85}</li><li><b>A1</b> for 0.2293</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.6477" data-mode="value" data-marks="3">
+    <div class="q" data-answers="0.6477" data-mode="value" data-marks="3" data-context="nature">
       <p class="qtext"><b>(c)</b> [3 marks] Find the probability that at least 17 seeds grow, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>At least 17 is {m:X>=17}. Its complement is {m:X<=16}.</li><li>{m:P(X<=16)=0.352275}.</li></ol>
       <ul class="wrong">
@@ -1071,7 +1076,7 @@
     </div>
     <h3>Question 4 (5 marks)</h3>
     <p>A model assumes that each adult in a large town cycles to work with probability 0.35, independently of the others. 32 adults from the town are chosen at random. {m:X} is the number who cycle to work.</p>
-    <div class="q" data-answers="11.2" data-mode="value" data-marks="1">
+    <div class="q" data-answers="11.2" data-mode="value" data-marks="1" data-context="cycling">
       <p class="qtext"><b>(a)</b> [1 mark] Find the mean number of adults in the sample who cycle to work, exactly. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim B(32, 0.35)}.</li><li>The mean is {m:np}.</li></ol>
       <ul class="wrong">
@@ -1151,6 +1156,28 @@
         <li data-if="0.3456">That is the probability of winning exactly 3 of 5 games. Winning 4 or 5 of them wins the match too.</li>
       </ul>
       <div class="solution"><p>Imagine that 5 games are always played. If Mia wins 3 or more of them, the other player wins at most 2, so Mia reaches 3 first. If she wins 2 or fewer, the other player wins at least 3 and reaches 3 first. So Mia wins the match exactly when she wins at least 3 of the 5 games.</p><p>The number she wins is now {m:X sim B(5, 0.6)}, and {m:P(X>=3)=1-P(X<=2)=1-0.31744=0.68256}, which is 0.6826.</p><p>The extra games are never played, but imagining them turns a match of unknown length into a binomial question.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="binomial">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain when a situation is binomial, and why the probability of exactly {m:x} successes is {m:nCr(n, x)p^x(1-p)^(n-x)}. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Count the successes in a fixed number {m:n} of trials. Each is a success or a failure, with the same probability {m:p} every time, and the trials are independent. Then {m:X sim B(n, p)}.</p>
+      <p>A player takes 5 penalties and scores each with probability 0.7, independently, so {m:X sim B(5, 0.7)}. One order with exactly 3 scored, such as the first three, has probability {m:0.7^3*0.3^2}, because independent probabilities multiply. There are {m:nCr(5, 3)=10} such orders, equally likely and mutually exclusive, so add: {m:P(X=3)=10*0.7^3*0.3^2=0.3087}.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>lists the conditions: a fixed number of trials, success or failure, the same {m:p}, independent trials <a class="explain-back" href="#s-1-when-is-a-situation-binomial">Look again: 1. When is a situation binomial?</a></li>
+        <li>says why one order has probability {m:p^x(1-p)^(n-x)}: independent probabilities multiply <a class="explain-back" href="#s-2-the-probability-of-exactly-x-successes">Look again: 2. The probability of exactly x successes</a></li>
+        <li>says why {m:nCr(n, x)} is there: the number of orders, each with the same probability, added because they cannot happen together <a class="explain-back" href="#s-2-the-probability-of-exactly-x-successes">Look again: 2. The probability of exactly x successes</a></li>
+        <li>gives an example with numbers, says what a trial and a success are in it, and writes {m:X sim B(n, p)} <a class="explain-back" href="#s-1-when-is-a-situation-binomial">Look again: 1. When is a situation binomial?</a></li>
+      </ul>
     </div>
   </div>
 </section>

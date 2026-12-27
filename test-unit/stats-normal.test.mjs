@@ -566,7 +566,7 @@ test('the multiple-choice questions have the right option, and the facts they qu
 // ---------- the figures ----------
 
 test('every figure is drawn from the data it names, and the page uses each one once', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-leaves-histogram', 'normal-oxford-rain', 'normal-rice-between', 'normal-rice-curve', 'normal-rice-histogram', 'normal-standard-shaded']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-both-unknown', 'normal-flip-lower-area', 'normal-flip-middle-area', 'normal-flip-upper-area', 'normal-leaves-histogram', 'normal-oxford-rain', 'normal-parcels', 'normal-rice-bands', 'normal-rice-between', 'normal-rice-curve', 'normal-rice-histogram', 'normal-rice-less-than', 'normal-rice-more-than', 'normal-rice-scaled', 'normal-rice-tails', 'normal-standard-mirror', 'normal-standard-shaded', 'normal-two-scales', 'normal-unknown-mean']);
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `${id} is used once`);
   // the rice histogram is N(1005, 4 squared) for 500 bags, rounded, symmetrical, with the two ends holding the tails
   const expected = RICE_CLASSES.map(([lo, hi], i) => {
@@ -592,6 +592,16 @@ test('every figure is drawn from the data it names, and the page uses each one o
   assert.match(curve('normal-rice-between'), /class="shaded-region" data-from="998" data-to="1008"/);
   assert.match(curve('normal-standard-shaded'), /data-mu="0" data-sigma="1"/);
   assert.match(curve('normal-standard-shaded'), /class="shaded-region" data-from="-0.84" data-to="4"/);
+  // the labelled areas are the areas hatched, worked out again with this file's Phi
+  const areaOf = (id) => { const [from, to] = /data-from="([^"]+)" data-to="([^"]+)"/.exec(curve(id)).slice(1).map((x) => (Number(x) - 1005) / 4); return (to >= 4 ? 1 : Phi(to)) - (from <= -4 ? 0 : Phi(from)); };
+  const bands = [...curve('normal-rice-bands').matchAll(/data-within="(\d)" data-from="(\d+)" data-to="(\d+)" data-percent="([\d.]+)"/g)].map((found) => found.slice(1).map(Number));
+  assert.deepEqual(bands, [[1, 1001, 1009, 68], [2, 997, 1013, 95], [3, 993, 1017, 99.7]]);
+  for (const [k, , , percent] of bands) assert.ok(Math.abs(100 * (2 * Phi(k) - 1) - percent) < 0.5, `${percent}%`);
+  assert.equal(Math.round(100 * areaOf('normal-rice-tails')), 16);
+  assert.ok(curve('normal-rice-tails').includes('>16%<') && curve('normal-rice-tails').includes('>68%<'));
+  assert.match(curve('normal-two-scales'), /data-to="1011" data-z="1.5"/);
+  assert.equal((1011 - 1005) / 4, 1.5);
+  for (const [id, area] of [['normal-flip-lower-area', 0.9], ['normal-flip-upper-area', 0.05], ['normal-flip-middle-area', 0.95]]) assert.ok(Math.abs(areaOf(id) - area) < 1e-4, id);
   // the question figure gives its data, never its shape
   const rain = curve('normal-oxford-rain');
   const words = /<title[^>]*>([\s\S]*?)<\/title><desc[^>]*>([\s\S]*?)<\/desc>/.exec(rain);
@@ -697,4 +707,39 @@ test('the exam\'s binomial part uses the probability from part (b), and both rou
   assert.equal(round(choose(5, 3) * 0.1587 ** 3 * 0.8413 ** 2, 4), 0.0283);
   assert.deepEqual(b.keys, ['0.0283']);
   assert.ok(b.working.includes('{m:Y sim B(5, 0.158655)}'));
+});
+
+/** What a picture says: its title, its description and the words drawn on it. */
+const saysOf = (svg) => svg.replace(/<[^>]*>/g, ' ');
+
+test('the scaled rice histogram has a total area of 1, and the curve passes near the middle of every bar top', () => {
+  const svg = FIGURES['normal-rice-scaled']();
+  const bars = [...svg.matchAll(/data-lo="(\d+)" data-hi="(\d+)" data-density="([\d.]+)"/g)].map((found) => found.slice(1).map(Number));
+  assert.deepEqual(bars.map(([lo, hi, density]) => [lo, hi, Math.round(density * (hi - lo) * 500)]), RICE_CLASSES);
+  assert.ok(Math.abs(bars.reduce((area, [lo, hi, density]) => area + (hi - lo) * density, 0) - 1) < 1e-9);
+  for (const [lo, hi, density] of bars) {
+    const middle = Math.exp(-((((lo + hi) / 2 - 1005) / 4) ** 2) / 2) / (4 * Math.sqrt(2 * Math.PI));
+    assert.ok(Math.abs(middle - density) < (density > 0.02 ? 0.05 * density : 0.001), `${lo} to ${hi}`);
+  }
+});
+
+test('the less than, more than and mirror pictures hatch the area their example asks for', () => {
+  for (const [id, from, to] of [['normal-rice-less-than', 989, 1001.4], ['normal-rice-more-than', 1012, 1021], ['normal-standard-mirror', -4, 0.84]]) {
+    const [, start, end] = /class="shaded-region" data-from="([-\d.]+)" data-to="([-\d.]+)"/.exec(FIGURES[id]());
+    assert.deepEqual([Number(start), Number(end)], [from, to], id);
+  }
+});
+
+test('the sketches with unknowns carry the given areas and never the mean or standard deviation asked for', () => {
+  const edges = (id) => [...FIGURES[id]().matchAll(/data-edge="(\d+)" data-below="([\d.]+)"/g)].map((found) => [found[1], Number(found[2])]);
+  assert.deepEqual(edges('normal-unknown-mean'), [['20', 0.85]]);
+  assert.deepEqual(edges('normal-both-unknown'), [['31', 0.1], ['58', 1 - 0.25]]);
+  for (const id of ['normal-unknown-mean', 'normal-both-unknown']) assert.doesNotMatch(saysOf(FIGURES[id]()), /16\.8|16\.9|13\.8|48\.[67]/, id);
+});
+
+test('the parcels curve is the model on the page, with the area below 0 hatched', () => {
+  const svg = FIGURES['normal-parcels']();
+  assert.match(svg, /data-mu="2.1" data-sigma="1.6"/);
+  assert.match(svg, /class="shaded-region" data-from="-4" data-to="0"/);
+  assert.ok(SOURCE.includes('{m:P(X<0)=0.0947}'));
 });

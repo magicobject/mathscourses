@@ -110,9 +110,32 @@ test('9 (push it): the tangent to x = 3t, y = 2/t cuts off a triangle of area 12
 });
 
 // Brackets on every trig function (spec 3.3, B5, docs/specs/improvements/a-level/trig-identities.md). The page source writes
-// each sin, cos, tan, sec, cosec and cot with its angle in brackets, so 2 sin(t) cos(t) is never misread. This page has no
-// figures, so the page source is the whole check.
-test('every sin, cos, tan, sec, cosec and cot on the page takes its angle in brackets', () => {
+// each sin, cos, tan, sec, cosec and cot with its angle in brackets, so 2 sin(t) cos(t) is never misread.
+test('every sin, cos, tan, sec, cosec and cot on the page and in its figures takes its angle in brackets', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/mixed-parametric-calculus.mjs');
+  const figureText = Object.values(FIGURES as Record<string, () => string>).map((draw) => draw());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
-  expect(unbracketedTrigSnippets(pageSourceWithoutAnswers)).toEqual([]);
+  expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+test('the triangle picture sits under question 9, draws the curve and a tangent that touches it at P, and gives no length or area', async () => {
+  const { FIGURES, CURVE, AT } = await import('../src/book/alevel/figures/mixed-parametric-calculus.mjs');
+  const id = 'mixed-parametric-calculus-q-triangle';
+  expect(Object.keys(FIGURES)).toEqual([id]);
+  expect(SOURCE).toMatch(new RegExp(`<b>9\\.</b>[^\\n]*</p>\\r?\\n      <figure class="qfig-lg">\\{fig:${id}\\}</figure>`));
+  for (const t of [0.5, AT, 2]) expect([CURVE.fx(t), CURVE.fy(t)]).toEqual([3 * t, 2 / t]);
+  const svg = (FIGURES as Record<string, () => string>)[id]();
+  // the corners of the shaded triangle are the origin and the two places the tangent at P meets the axes: (6t, 0) and (0, 4/t)
+  const corners = /<polygon class="shade" points="([^"]*)"/.exec(svg)![1].split(' ').map((pair) => pair.split(',').map(Number));
+  const [origin, onX, onY] = corners;
+  const unitX = (onX[0] - origin[0]) / (6 * AT);
+  const unitY = (origin[1] - onY[1]) / (4 / AT);
+  const dot = /<circle class="pt" cx="([\d.]+)" cy="([\d.]+)"/.exec(svg)!;
+  // P is half way along the sloping side
+  expect((+dot[1] - origin[0]) / unitX).toBeCloseTo(3 * AT, 1);
+  expect((origin[1] - +dot[2]) / unitY).toBeCloseTo(2 / AT, 1);
+  const labels = [...svg.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+  expect(labels.sort()).toEqual(['O', 'P', 'x', 'x = 3t, y = 2/t', 'y']);
+  const words = [...svg.matchAll(/<(title|desc) [^>]*>([^<]*)</g)].map((m) => m[2]).join(' ');
+  expect(words).not.toMatch(/\b12\b|\b6t\b|4\/t|midpoint|area/i);
 });

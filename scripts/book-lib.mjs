@@ -1,6 +1,7 @@
 // Pure helpers for building the GCSE course (public/courses/gcse/). No file I/O
 // here so test-unit/book-lib.test.mjs can exercise every function directly.
 
+import { INTERNATIONAL_ONLY_LABEL } from './international-only.mjs';
 import { expandMath, mathToLinear, toLinear } from './book-math.mjs';
 import { ANSWER_MODES } from '../public/js/book-answer.mjs';
 import { checkComplexKey } from '../public/js/book-answer-complex.mjs';
@@ -330,7 +331,17 @@ export function renderLearnEarly() {
 export function renderUnlocks(id, graph, wording = 'standard') {
   const t = graph.get(id);
   if (t.unlocks.length === 0) return '';
-  const items = t.unlocks.map((u) => {
+  // An International GCSE topic is named on a line of its own, which the printed English GCSE books leave out (data-print="").
+  const internationalLinks = t.unlocks.filter((u) => graph.get(u).internationalOnly).map((u) => link(u, graph));
+  const internationalLine = internationalLinks.length ? `<p data-print="">${INTERNATIONAL_ONLY_LABEL}: ${internationalLinks.join(', ')}</p>` : '';
+  const courseUnlocks = t.unlocks.filter((u) => !graph.get(u).internationalOnly);
+  if (courseUnlocks.length === 0) {
+    return `<aside class="bys unlocks" aria-labelledby="unlocks-title" data-print="">
+    <h2 id="unlocks-title">What this unlocks</h2>
+    ${internationalLine}
+  </aside>`;
+  }
+  const items = courseUnlocks.map((u) => {
     const up = graph.get(u);
     return `<li class="${up.status}">${link(u, graph)} ${chip(up)}</li>`;
   }).join('\n      ');
@@ -339,13 +350,44 @@ export function renderUnlocks(id, graph, wording = 'standard') {
     <p>${wording === 'young' ? 'When you are good at this, you can try:' : 'Get this secure and these topics open up:'}</p>
     <ul class="needs">
       ${items}
-    </ul>
+    </ul>${internationalLine ? `\n    ${internationalLine}` : ''}
   </aside>`;
+}
+
+/** One topic's box on the map. `isOnTheSteps` gives it the list of foundations that book.mjs needs to mark it "Ready for you". */
+function renderPyramidNode(t, graph, { isOnTheSteps }) {
+  const builtOn = [...t.needs.map((n) => graph.get(n).title), ...(t.externalNeeds ?? []).map((e) => `${e.bookLabel} ${e.title}`)];
+  const needs = builtOn.length
+    ? `<span class="needs-line">builds on ${builtOn.join(', ')}</span>`
+    : '<span class="needs-line">the very base</span>';
+  const inner = `<span class="node-title">${t.title}${t.tier === 'H' && !t.internationalOnly ? ' <span class="tier-tag">Higher</span>' : ''}${t.year === 2 ? ' <span class="tier-tag">Year 2</span>' : ''}</span>${needs}`;
+  const body = t.status === 'live'
+    ? `<a href="${t.id}.html" data-topic-id="${t.id}">${inner}</a>`
+    : `<span class="planned-node">${inner}<span class="soon">coming soon</span></span>`;
+  const progress = t.status === 'live'
+    ? `<span class="node-progress" data-progress-for="${t.id}" data-total="{qcount:${t.id}}"></span>`
+    : '';
+  // The topics this one builds on in the same book, for the "Ready for you" mark drawn by book.mjs.
+  const needsAttr = isOnTheSteps && t.status === 'live' ? ` data-needs="${t.needs.join(' ')}"` : '';
+  return `<li class="pyr-node strand-${strandClass(t.strand)} ${t.status}"${needsAttr}>${body}${progress}</li>`;
+}
+
+/** The International GCSE topics, under the map: no step number and no "Ready for you", because a student in England can skip them. */
+function renderInternationalTopics(graph) {
+  const topics = [...graph.values()].filter((t) => t.internationalOnly);
+  if (topics.length === 0) return '';
+  return `
+    <h3 class="layer-label international-label">${INTERNATIONAL_ONLY_LABEL}</h3>
+    <p class="international-note">English GCSE Maths does not include this, so skip it if you are taking GCSE Maths in England.</p>
+    <ul class="pyr-row">
+        ${topics.map((t) => renderPyramidNode(t, graph, { isOnTheSteps: false })).join('\n        ')}
+    </ul>`;
 }
 
 export function renderPyramid(graph) {
   const layers = new Map();
   for (const t of graph.values()) {
+    if (t.internationalOnly) continue;
     if (!layers.has(t.layer)) layers.set(t.layer, []);
     layers.get(t.layer).push(t);
   }
@@ -353,22 +395,7 @@ export function renderPyramid(graph) {
   const rows = [];
   // The foundations come first: a page is read from the top, so the first box a student meets is where to start.
   for (let layer = 0; layer <= top; layer += 1) {
-    const nodes = (layers.get(layer) ?? []).map((t) => {
-      const builtOn = [...t.needs.map((n) => graph.get(n).title), ...(t.externalNeeds ?? []).map((e) => `${e.bookLabel} ${e.title}`)];
-      const needs = builtOn.length
-        ? `<span class="needs-line">builds on ${builtOn.join(', ')}</span>`
-        : '<span class="needs-line">the very base</span>';
-      const inner = `<span class="node-title">${t.title}${t.tier === 'H' ? ' <span class="tier-tag">Higher</span>' : ''}${t.year === 2 ? ' <span class="tier-tag">Year 2</span>' : ''}</span>${needs}`;
-      const body = t.status === 'live'
-        ? `<a href="${t.id}.html" data-topic-id="${t.id}">${inner}</a>`
-        : `<span class="planned-node">${inner}<span class="soon">coming soon</span></span>`;
-      const progress = t.status === 'live'
-        ? `<span class="node-progress" data-progress-for="${t.id}" data-total="{qcount:${t.id}}"></span>`
-        : '';
-      // The topics this one builds on in the same book, for the "Ready for you" mark drawn by book.mjs.
-      const needsAttr = t.status === 'live' ? ` data-needs="${t.needs.join(' ')}"` : '';
-      return `<li class="pyr-node strand-${strandClass(t.strand)} ${t.status}"${needsAttr}>${body}${progress}</li>`;
-    }).join('\n        ');
+    const nodes = (layers.get(layer) ?? []).map((t) => renderPyramidNode(t, graph, { isOnTheSteps: true })).join('\n        ');
     const label = layer === 0 ? 'Step 1: start here' : `Step ${layer + 1}`;
     rows.push(`      <li class="pyr-layer"><h3 class="layer-label">${label}</h3>
         <ul class="pyr-row">
@@ -378,10 +405,10 @@ export function renderPyramid(graph) {
   }
   return `<ol class="pyramid" aria-label="Topic map, foundations first">
 ${rows.join('\n')}
-    </ol>`;
+    </ol>${renderInternationalTopics(graph)}`;
 }
 
-const defaultLevelChip = (g) => (g.level === 'H' ? '<span class="chip chip-higher">Higher</span>' : '');
+const defaultLevelChip = (g) => (g.internationalOnly ? `<span class="tier-tag">${INTERNATIONAL_ONLY_LABEL}</span>` : g.level === 'H' ? '<span class="chip chip-higher">Higher</span>' : '');
 
 export function renderGlossaryPage(glossary, usage, graph, strands, figures = {}, patterns = [], { levelChip = defaultLevelChip } = {}) {
   const sorted = [...glossary].sort((a, b) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' }));
@@ -392,7 +419,7 @@ export function renderGlossaryPage(glossary, usage, graph, strands, figures = {}
   const entryHtml = (g) => {
     const used = usage.get(g.id) ? [...usage.get(g.id)].sort() : [];
     const usedHtml = used.length
-      ? `<p class="g-used"><b>Taught in:</b> ${used.map((s) => `<a href="${s}.html">${graph.get(s)?.title ?? s}</a>`).join(', ')}</p>`
+      ? `<p class="g-used"><b>Taught in:</b> ${used.map((s) => `<a href="${s}.html">${graph.get(s)?.title ?? s}</a>${graph.get(s)?.internationalOnly ? ` (${INTERNATIONAL_ONLY_LABEL})` : ''}`).join(', ')}</p>`
       : '';
     const see = (g.see ?? []).filter((s) => byId.has(s))
       .map((s) => `<a href="#${s}">${byId.get(s).term}</a>`).join(', ');
@@ -449,7 +476,7 @@ export function renderWords(id, graph, glossaryById, wording = 'standard') {
 /** Topic checkboxes for the mixed-practice page. */
 export function renderPracticeTopics(graph) {
   const live = [...graph.values()].filter((t) => t.status === 'live').sort((a, b) => a.layer - b.layer || a.title.localeCompare(b.title));
-  const items = live.map((t) => `<li><label><input type="checkbox" name="practice-topic" value="${t.id}"${t.layer <= 3 ? ' checked' : ''}> ${t.title}</label></li>`).join('\n        ');
+  const items = live.map((t) => `<li><label><input type="checkbox" name="practice-topic" value="${t.id}"${t.layer <= 3 && !t.internationalOnly ? ' checked' : ''}> ${t.title}${t.internationalOnly ? ` (${INTERNATIONAL_ONLY_LABEL})` : ''}</label></li>`).join('\n        ');
   return `<fieldset class="practice-topics">
       <legend>Topics to mix (the lower layers are ticked: add more when you are ready)</legend>
       <ul>
@@ -586,6 +613,75 @@ export function keyAnswer({ type, correct = '', answers = '' }) {
 /** The question's `<p>`: any attribute order, any extra attributes, and `qtext` as one class among others (not `qtext-note`). Group 2 is its content. */
 const QUESTION_TEXT = /<p\b(?=[^>]*\sclass=(["'])(?:[^"']*\s)?qtext(?:\s[^"']*)?\1)[^>]*>([\s\S]*?)<\/p>/;
 
+/**
+ * @typedef {{ kind: 'text', text: string }
+ *   | { kind: 'list', ordered: boolean, items: string[] }
+ *   | { kind: 'table', caption: string, rows: { text: string, header: 'row' | 'col' | null }[][] }} ContextBlock
+ */
+
+/** The question block alone: up to the </div> that closes <div class="q">, so a following section is not read as part of it. */
+function questionBlock(part) {
+  let depth = 0;
+  for (const tag of part.matchAll(/<div\b|<\/div>/g)) {
+    depth += tag[0] === '</div>' ? -1 : 1;
+    if (depth === 0) return part.slice(0, tag.index);
+  }
+  return part;
+}
+
+/** A paragraph, list or table of a question, as plain text in its own shape; \`restore\` puts the maths back. */
+function contextBlock(tag, attrs, inner, restore) {
+  const text = (html) => plainText(restore(html));
+  if (tag === 'p') return { kind: 'text', text: text(inner) };
+  if (tag === 'ul' || tag === 'ol') return { kind: 'list', ordered: tag === 'ol', items: [...inner.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => text(m[1])) };
+  const rows = [...inner.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((row) => [...row[1].matchAll(/<(th|td)\b([^>]*)>([\s\S]*?)<\/\1>/g)]
+    .map(([, cellTag, cellAttrs, cell]) => ({ text: text(cell), header: cellTag === 'td' ? null : /scope="row"/.test(cellAttrs) ? 'row' : 'col' })));
+  return { kind: 'table', caption: text(/<caption\b[^>]*>([\s\S]*?)<\/caption>/.exec(inner)?.[1] ?? ''), rows };
+}
+
+/**
+ * What a student reads with the question besides its first qtext: facts, lead-in lines, tables and numbered statements,
+ * in page order. Clues, wrong-answer messages, options, figures, the hidden text version of a figure and the solution
+ * are left out.
+ * @returns {{ before: ContextBlock[], after: ContextBlock[] }}
+ */
+function questionContext(part) {
+  // Maths is set aside first: its < would otherwise read as the start of a tag.
+  const maths = [];
+  const stashed = part.replace(/\{[^{}]*\}/g, (m) => `\u0003${maths.push(m) - 1}\u0004`);
+  const restore = (html) => html.replace(/\u0003(\d+)\u0004/g, (_, i) => maths[Number(i)]);
+  const shown = questionBlock(stashed)
+    .split('<div class="solution">')[0]
+    .replace(/<figure\b[\s\S]*?<\/figure>/g, '')
+    .replace(/<div class="sr-only"[^>]*>[\s\S]*?<\/div>/g, '')
+    .replace(/<(ol|ul) class="(?:ladder|wrong|options)"[^>]*>[\s\S]*?<\/\1>/g, '');
+  const context = { before: [], after: [] };
+  let side = context.before;
+  for (const [whole, tag, attrs, inner] of shown.matchAll(/<(p|ul|ol|table)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
+    if (side === context.before && QUESTION_TEXT.test(whole)) side = context.after;
+    else side.push(contextBlock(tag, attrs, inner, restore));
+  }
+  return context;
+}
+
+function renderContextBlock(block) {
+  if (block.kind === 'text') return `<p>${esc(block.text)}</p>`;
+  if (block.kind === 'list') {
+    const tag = block.ordered ? 'ol' : 'ul';
+    return `<${tag}>${block.items.map((item) => `<li>${esc(item)}</li>`).join('')}</${tag}>`;
+  }
+  const cell = ({ text, header }) => (header ? `<th scope="${header}">${esc(text)}</th>` : `<td>${esc(text)}</td>`);
+  const caption = block.caption ? `<caption>${esc(block.caption)}</caption>` : '';
+  return `<table class="key-data">${caption}<tbody>${block.rows.map((row) => `<tr>${row.map(cell).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+/** The "Question" cell of an answer key: everything the student reads, then the figure's title. */
+export function renderKeyQuestion({ text, figure, context }) {
+  const before = context.before.map(renderContextBlock).join('');
+  const after = context.after.map(renderContextBlock).join('');
+  return `${before}${esc(text)}${after}${figure ? ` [Figure: ${esc(figure)}]` : ''}`;
+}
+
 /** One entry per question on a topic page: number, text, answer, marks and mark scheme. */
 export function extractKey(raw) {
   const parts = raw.split(/(?=<div class="q")/).filter((p) => p.startsWith('<div class="q"'));
@@ -605,7 +701,7 @@ export function extractKey(raw) {
     const solution = /<div class="solution">([\s\S]*?)<\/div>\s*<\/div>/.exec(part)?.[1] ?? /<div class="solution">([\s\S]*?)<\/div>/.exec(part)?.[1] ?? '';
     const scheme = [...solution.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plainText(m[1]));
     const working = plainText(solution.replace(/<ul class="markscheme">[\s\S]*?<\/ul>/, ''));
-    return { n: i + 1, type: type ?? 'typed', text: qtext, figure, answer, also, marks, scheme: marks > 0 ? scheme : [], working };
+    return { n: i + 1, type: type ?? 'typed', text: qtext, context: questionContext(part), figure, answer, also, marks, scheme: marks > 0 ? scheme : [], working };
   });
 }
 
@@ -613,12 +709,11 @@ export function extractKey(raw) {
 export function renderAnswerKey(topic, raw, { openHref = `../${topic.id}.html`, backHref = '../teachers.html', backText = 'Back to the teacher page', bookId = null } = {}) {
   const rows = extractKey(raw);
   const body = rows.map((r) => {
-    const q = r.text + (r.figure ? ` [Figure: ${r.figure}]` : '');
     const also = r.also.length ? ` <span class="muted">(also accept: ${esc(r.also.join(', '))})</span>` : '';
     const marksCell = r.marks ? `${r.marks}` : '';
     const scheme = r.scheme.length ? `<ol class="key-scheme">${r.scheme.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>` : '';
     const working = r.working ? `<div class="key-working"><b>Working:</b> ${esc(r.working.length > 700 ? `${r.working.slice(0, 697)}...` : r.working)}</div>` : '';
-    return `<tr id="q${r.n}"><th scope="row">${r.n}</th><td>${esc(q)}</td><td><b>${esc(r.answer)}</b>${also}${scheme}${working}</td><td>${marksCell}</td></tr>`;
+    return `<tr id="q${r.n}"><th scope="row">${r.n}</th><td>${renderKeyQuestion(r)}</td><td><b>${esc(r.answer)}</b>${also}${scheme}${working}</td><td>${marksCell}</td></tr>`;
   }).join('\n');
   const total = rows.reduce((n, r) => n + r.marks, 0);
   return `<main class="book" data-book-page="key"${bookId ? ` data-book-id="${bookId}" data-audio="off"` : ''}>

@@ -14,6 +14,9 @@ const sketch = (opts) => plane({ grid: false, ticks: false, tickLabels: false, t
 /** A picture drawn in pixels only (no axes). */
 const canvas = (height) => plane({ grid: false, axes: false, ticks: false, tickLabels: false, top: 40, height });
 
+/** A narrower pixel picture, so the labels stay readable on a phone. */
+const narrowCanvas = (width, height) => plane({ grid: false, axes: false, ticks: false, tickLabels: false, top: 40, width, height });
+
 /** The equation (left) and a note (right) in the band above the graph. */
 function band(p, left, right = '') {
   p.note(64, 50, left, { cls: 'alt' });
@@ -90,6 +93,28 @@ export const FIGURES = {
       id: 'indices-surds-diagonal',
       title: 'The diagonal of a square of side 1',
       desc: 'A square with every side 1 and a diagonal drawn from the bottom left corner to the top right corner. By Pythagoras the diagonal squared is 1 plus 1, which is 2, so the diagonal is the square root of 2, about 1.41421356 and a decimal that never stops or repeats.',
+    });
+  },
+
+  // ---- why root 2 + root 3 is not root 5: the three sides of one right-angled triangle ----
+  'indices-surds-not-root-five': () => {
+    const p = narrowCanvas(520, 350);
+    const unit = 160; // pixels per unit, so the sides are drawn to scale
+    const shorter = Math.SQRT2 * unit;
+    const longer = Math.sqrt(3) * unit;
+    const x0 = 140;
+    const y0 = 290;
+    const xEnd = (x0 + longer).toFixed(1);
+    const yEnd = (y0 - shorter).toFixed(1);
+    p.raw(`<polygon class="shade" points="${x0},${y0} ${xEnd},${y0} ${x0},${yEnd}" style="stroke:var(--ink);stroke-width:3"/>`);
+    p.raw(`<polyline points="${x0 + 28},${y0} ${x0 + 28},${y0 - 28} ${x0},${y0 - 28}" fill="none" style="stroke:var(--ink);stroke-width:3"/>`);
+    p.note(x0 + longer / 2, y0 + 44, `${R}3`, { anchor: 'middle' });
+    p.note(x0 - 18, y0 - shorter / 2 + 8, `${R}2`, { anchor: 'end' });
+    p.note(x0 + longer / 2 + 14, y0 - shorter / 2 - 20, `${R}5`, { anchor: 'start', cls: 'alt' });
+    return finish(p, {
+      id: 'indices-surds-not-root-five',
+      title: 'A right-angled triangle with sides root 2, root 3 and root 5',
+      desc: 'A right-angled triangle drawn to scale. The two shorter sides are root 2 and root 3, about 1.41 and 1.73, and the hypotenuse is root 5, about 2.24. The two shorter sides together are longer than the hypotenuse.',
     });
   },
 
@@ -211,6 +236,25 @@ export const FIGURES = {
     });
   },
 
+  // ---- worked example: a square with diagonal 6 cm ----
+  'indices-surds-square-diagonal': () => {
+    const p = narrowCanvas(520, 390);
+    const x0 = 120;
+    const y0 = 60;
+    const side = 260;
+    rect(p, x0, y0, side, side);
+    p.raw(`<line class="curve" x1="${x0}" y1="${y0}" x2="${x0 + side}" y2="${y0 + side}"/>`);
+    p.raw(`<polyline points="${x0 + 28},${y0 + side} ${x0 + 28},${y0 + side - 28} ${x0},${y0 + side - 28}" fill="none" style="stroke:var(--ink);stroke-width:3"/>`);
+    p.note(x0 - 18, y0 + side / 2 + 8, 's', { anchor: 'end' });
+    p.note(x0 + side / 2, y0 + side + 44, 's', { anchor: 'middle' });
+    p.note(x0 + side / 2 + 24, y0 + side / 2 - 8, '6 cm', { anchor: 'start', cls: 'alt' });
+    return finish(p, {
+      id: 'indices-surds-square-diagonal',
+      title: 'A square with a diagonal of 6 cm',
+      desc: 'A square with a diagonal drawn from the top left corner to the bottom right corner, labelled 6 cm. The left side and the bottom side are each labelled s, and the right angle between them is marked. The diagonal is the hypotenuse of the triangle they make.',
+    });
+  },
+
   // ---- question figures (they must not give the answer) ----
   'indices-surds-rect': () => {
     const p = canvas(300);
@@ -234,7 +278,7 @@ export const FIGURES = {
     p.note(x0 + 220, y0 + 44, `(${R}3 + 1) cm`, { anchor: 'middle' });
     p.note(x0 - 14, y0 - 66, `(${R}3 ${MINUS} 1) cm`, { anchor: 'end' });
     p.note(x0 + 240, y0 - 90, '? cm', { anchor: 'start' });
-    p.note(400, 316, 'Not drawn to scale', { anchor: 'middle', cls: 'small' });
+    p.note(400, 324, 'Not drawn to scale', { anchor: 'middle', cls: 'small' });
     return finish(p, {
       id: 'indices-surds-q-triangle',
       title: 'A right-angled triangle with surd side lengths',

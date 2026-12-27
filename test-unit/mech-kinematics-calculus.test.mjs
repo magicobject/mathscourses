@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expandedMechPageSource } from './support/mech-page-source.mjs';
 import { matches, splitList } from '../public/js/book-answer.mjs';
-import { FIGURES, RULES } from '../src/book/mech/figures/kinematics-calculus.mjs';
+import { FIGURES, RULES, crossingPosition } from '../src/book/mech/figures/kinematics-calculus.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/kinematics-calculus.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
@@ -345,7 +345,7 @@ test('every figure the page uses exists, every figure is used once, ids are uniq
     assert.ok(id.startsWith('kinematics-calculus-'), id);
     assert.equal(build(), build(), `${id} is deterministic`);
     assert.match(build(), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/, `${id} has a title and a desc`);
-    assert.match(build(), /data-figure="motionGraph"/, `${id} is a motion graph`);
+    assert.match(build(), id.endsWith('-journey') ? /data-figure="journey"/ : /data-figure="motionGraph"/, `${id} is a motion graph (or a journey along a line)`);
   }
   assert.ok(USED_FIGURES.length >= 20, 'every worked example and several questions have a figure');
 });
@@ -406,6 +406,20 @@ test('the marks and the shaded areas on a figure are the ones the page gives', (
   assert.deepEqual(shadeOf(FIGURES['kinematics-calculus-faded-velocity']()), [[0, 7]]);
   assert.deepEqual(shadeOf(FIGURES['kinematics-calculus-question-velocity']()), [[0, 6]]);
   assert.deepEqual(shadeOf(FIGURES['kinematics-calculus-cyclist-velocity']()), [[0, 10]]);
+});
+
+test('the journey and the labelled regions of the worked example agree with the velocity and with each other', () => {
+  for (const t of [0.5, 2, 3.7, 5.5]) assert.ok(Math.abs((crossingPosition(t + 1e-5) - crossingPosition(t - 1e-5)) / 2e-5 - RULES.crossingVelocity(t)) < 1e-4, 'the position differentiates to the velocity');
+  assert.deepEqual([0, 1, 5, 6].map(crossingPosition), [0, 7, -25, -18]);
+  assert.ok(RULES.crossingVelocity(1) === 0 && RULES.crossingVelocity(5) === 0, 'it turns round at 1 and 5 seconds');
+  const journey = FIGURES['kinematics-calculus-crossing-journey']();
+  const legs = [...journey.matchAll(/data-from="([^"]*)" data-to="([^"]*)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(legs, [[0, 7], [7, -25], [-25, -18]]);
+  const words = figureWords(journey);
+  for (const shown of ['7 m', '32 m', 't = 1', 't = 5', 't = 6']) assert.ok(words.includes(shown), shown);
+  const regions = FIGURES['kinematics-calculus-crossing-regions']();
+  assert.deepEqual(shadeOf(regions), [[0, 6]]);
+  for (const shown of ['+7 m', '\u221232 m']) assert.ok(figureWords(regions).includes(shown), shown);
 });
 
 test('the straight-line figures are drawn through the points the page gives', () => {
@@ -493,4 +507,26 @@ test('the glossary entries are well formed and are complete', () => {
 
 test('the page title is the topic title', () => {
   assert.match(SOURCE, /<h1>Variable acceleration<\/h1>/);
+});
+
+/** The dashed second lines of a graph, each as its list of [t, value] points. */
+const dashedLinesOf = (svg) => [...svg.matchAll(/class="curve curve-b"[^>]*data-points="([^"]*)"/g)].map((found) => found[1].split(' ').map((pair) => pair.split(',').map(Number)));
+const gradientOf = ([[t0, s0], [t1, s1]]) => (s1 - s0) / (t1 - t0);
+const near = (actual, expected, what) => assert.ok(Math.abs(actual - expected) < 1e-6, `${what}: ${actual}, not ${expected}`);
+
+test('the chords, the tangent, the family of curves and the two stages agree with the working on the page', () => {
+  const s = RULES.introDisplacement;
+  const chords = dashedLinesOf(FIGURES['kinematics-calculus-intro-chords']());
+  assert.equal(chords.length, 2);
+  const at = (line, t) => line[0][1] + gradientOf(line) * (t - line[0][0]);
+  const [later, earlier] = chords.sort((a, b) => gradientOf(b) - gradientOf(a));
+  near(gradientOf(earlier), 9, 'the first chord'); near(gradientOf(later), 13, 'the second chord');
+  for (const [line, times] of [[earlier, [1, 2]], [later, [2, 3]]]) for (const t of times) near(at(line, t), s(t), `the chord meets the curve at ${t}`);
+  const [tangent] = dashedLinesOf(FIGURES['kinematics-calculus-intro-tangent']());
+  near(gradientOf(tangent), 11, 'the velocity at 2 seconds'); near(at(tangent, 2), s(2), 'the tangent touches at 2 seconds');
+  const legs = [...FIGURES['kinematics-calculus-resting-journey']().matchAll(/data-from="([^"]*)" data-to="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.deepEqual(legs, [[0, 11], [11, -16], [-16, -5]]);
+  const second = (t) => 10 * t - t * t - 16;
+  assert.equal(second(4), 2 * 4, 'the velocity does not jump'); assert.equal(second(8), 0);
+  assert.match(FIGURES['kinematics-calculus-two-stage-velocity'](), /data-t="4" data-y="8"/);
 });

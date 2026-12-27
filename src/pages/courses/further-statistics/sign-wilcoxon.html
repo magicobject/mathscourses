@@ -44,7 +44,7 @@
       </ul>
       <div class="solution"><p>In order: 7, 9, 10, 12, 15, 16, 19, 22. The two middle values are 12 and 15, so the median is {m:frac(12+15, 2)=13.5}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="money">
       <p class="qtext">The incomes of the people in a town are strongly skewed: a few are very large. Which describes a typical income better?</p>
       <ul class="options">
         <li data-correct>The median, because a few very large incomes do not pull it up</li>
@@ -105,7 +105,7 @@
       <ol class="ladder"><li>What does &ldquo;parametric&rdquo; refer to: a named distribution with parameters, such as a mean and a variance?</li><li>Which of these is still needed for any test?</li></ol>
       <div class="solution"><p>A non-parametric test makes no assumption about the shape of the population. It still needs a random sample.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="business">
       <p class="qtext">A garage says that the median time for a car service is 50 minutes. A customer thinks it is less. Which hypotheses fit?</p>
       <ul class="options">
         <li data-correct>{m:H_0}: the population median is 50 minutes; {m:H_1}: the population median is less than 50 minutes</li>
@@ -154,12 +154,14 @@
       <h3>Worked example: the seedlings</h3>
       <p>Test, at the 5% level, whether the median height of the seedlings is less than 15 cm. There are 2 plus signs from 8 seedlings.</p>
       <ol class="steps"><li>{m:H_0}: the population median height is 15 cm. {m:H_1}: the population median height is less than 15 cm.</li><li>If {m:H_0} is true, {m:X sim B(8, 0.5)}, and few plus signs support {m:H_1}.</li><li>{m:P(X<=2)=frac(1+8+28, 256)=frac(37, 256)=0.144531}, which is 0.1445.</li><li>0.1445 is more than 0.05, so do not reject {m:H_0}.</li></ol>
+          <figure class="figure-lg">{fig:sign-wilcoxon-seedlings}<figcaption>{m:B(8, 0.5)}. The hatched bars, for 0, 1 and 2 plus signs, add up to the p-value. The bar at 0 is almost too short to see.</figcaption></figure>
       <p>There is not enough evidence at the 5% level to suggest that the median height of the seedlings is less than 15 cm.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a two-tailed critical region</h3>
       <p>A sign test uses 15 values, with {m:H_1}: the median is not the stated value. Find the critical region at the 5% level, and its actual significance level.</p>
       <ol class="steps"><li>Two tails at 5%: each tail may have probability at most 0.025.</li><li>With {m:X sim B(15, 0.5)}, {m:P(X<=3)=0.0176} and {m:P(X<=4)=0.0592}. So the lower tail is {m:X<=3}.</li><li>{m:B(15, 0.5)} is symmetric, so the upper tail is {m:X>=12}, also with probability 0.0176.</li><li>The critical region is {m:X<=3} or {m:X>=12}. Its actual significance level is {m:2*0.017578=0.035156}, which is 0.0352.</li></ol>
+          <figure class="figure-lg">{fig:sign-wilcoxon-two-ends}<figcaption>{m:B(15, 0.5)}. The hatched bars at the two ends are the critical region. The chart is symmetric, so the two ends match.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -353,7 +355,7 @@
       <ol class="ladder"><li>What single sample does a paired test use?</li><li>Are hypotheses about a sample or a population?</li></ol>
       <div class="solution"><p>A paired test turns each pair into one difference and tests those differences as one sample: {m:H_0} is that their population median is 0.</p></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
+    <div class="q" data-answers="6" data-mode="value" data-context="animals">
       <p class="qtext">Seven dogs&rsquo; times, in seconds, for an agility course before and after a training block are: before 31.4, 29.8, 33.2, 30.5, 28.9, 32.6, 34.1; after 29.1, 33.9, 27.6, 29.1, 29.4, 28.8, 27.2, in the same order. Taking before minus after, find {m:T}. Type the number only.</p>
       <ol class="ladder"><li>Find the seven differences, before minus after.</li><li>Rank their sizes, add the ranks of the negative ones and of the positive ones, and take the smaller sum.</li></ol>
       <ul class="wrong">
@@ -395,6 +397,7 @@
         <li>With a symmetric population the median and the mean are equal, so the signed-rank test is then also a test of the mean.</li>
       </ul>
     </div>
+        <figure class="figure-lg">{fig:sign-wilcoxon-shapes}<figcaption>The test that makes the most use of the data for each shape. A test also works for the shapes to its right: the sign test for all three, and the signed-rank test for any symmetric population.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: choosing a test</h3>
       <p>Twelve households record their monthly water use. A few households use far more than the rest. Which test of the median use is best?</p>
@@ -411,7 +414,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: sign, Wilcoxon or t?</h2>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="computing">
       <p class="qtext">[OCR A] The sizes of the files saved on a shared drive are strongly skewed: most are small, a few very large. Which test of the median file size suits them?</p>
       <ul class="options">
         <li data-correct>The sign test, because it assumes nothing about the shape</li>
@@ -688,7 +691,7 @@
       </ul>
       <div class="solution"><p>Mean {m:frac(28*29, 4)=203}, variance {m:frac(28*29*57, 24)=1928.5}. {m:z=frac(105.5-203, sqrt(1928.5))=-2.220214}, which is {m:-2.22}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="medicine">
       <p class="qtext">[OCR A] Twenty people rate their pain before and after a treatment. The differences are very skewed: most are small, a few are large. Which test of the median difference suits them?</p>
       <ul class="options">
         <li data-correct>A sign test on the differences</li>
@@ -715,7 +718,7 @@
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Use the tables in lessons 3 and 6.</p>
     <h3>Question 1 (5 marks) [OCR A]</h3>
     <p>A council says that the median age of the cars parked in a town centre is 6 years. A campaigner thinks the cars are older. She records the ages of 20 cars: 1 is exactly 6 years old, 14 are older and 5 are younger.</p>
-    <div class="q" data-answers="0.0318" data-mode="value" data-marks="2">
+    <div class="q" data-answers="0.0318" data-mode="value" data-marks="2" data-context="travel">
       <p class="qtext"><b>(a)</b> [2 marks] For a sign test, find the probability, if the median is 6 years, of at least as many older cars as she found, to 4 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>What happens to the car that is exactly 6 years old?</li><li>Find the upper tail of the binomial distribution for the cars that are left.</li></ol>
       <ul class="wrong">
@@ -877,6 +880,28 @@
         <p>So it is between them with probability {m:1-2*0.01074=0.9785}.</p>
         <p>This is a 97.9% confidence interval for a median, found with no normal model, no standard deviation and no formula: write the ten values in order and read off the second from each end. It is the sign test turned round.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="sign-wilcoxon">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why a very small {m:T} in a Wilcoxon signed-rank test is evidence against {m:H_0}, and why this test can find evidence that a sign test misses. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>{m:H_0}: the median time to boil is 210 seconds. {m:H_1}: it is less. Of 18 kettles chosen at random, 6 are above 210, the rest below. If {m:H_0} is true, the number above is from {m:B(18, 0.5)}, and {m:P(X<=6)=0.1189}, so the {term:sign-test|sign test} does not reject {m:H_0} at 5%.</p>
+      <p>That test ignores distance from 210. The positive differences have ranks 1, 2, 3, 5, 7, 10, so {m:T} = W<sub>+</sub> = 28. For a symmetric population, if {m:H_0} is true, each {term:rank} is equally likely to be plus or minus, so W<sub>+</sub> averages 85.5. As 28 is at most 47, the 5% one-tail critical value, there is evidence to suggest that the median is less.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that if {m:H_0} is true, each value is above the median with probability 0.5 <a class="explain-back" href="#s-1-tests-that-do-not-assume-a-normal-popu">Look again: Tests that do not assume a normal population</a></li>
+        <li>ranks the sizes of the differences, ignoring their signs, and says why a very small {m:T} is unlikely if {m:H_0} is true <a class="explain-back" href="#s-3-ranking-the-differences-the-wilcoxon-s">Look again: Ranking the differences: the Wilcoxon signed-rank test</a></li>
+        <li>says that the signed-rank test uses how far away the values are, but the sign test does not <a class="explain-back" href="#s-5-sign-wilcoxon-or-t">Look again: Sign, Wilcoxon or t?</a></li>
+        <li>says that the signed-rank test needs a symmetric population, but not a normal one <a class="explain-back" href="#s-5-sign-wilcoxon-or-t">Look again: Sign, Wilcoxon or t?</a></li>
+      </ul>
     </div>
   </div>
 </section>

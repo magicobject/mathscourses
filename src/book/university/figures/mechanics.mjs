@@ -38,6 +38,39 @@ function cannon() {
   return `<figure class="figure-lg">${picture}<figcaption>The same mountain and the same gravity, at four different speeds. (The mountain is drawn far too tall, so that you can see the paths.)</figcaption></figure>`;
 }
 
+/** The launch speeds in the picture of the paths beyond the circle, as fractions of the speed that gives a circle. */
+export const FASTER_SPEEDS = { ellipse: 1.2, open: 1.6 };
+
+/** The place, in Earth radii from the centre of the Earth (y upwards), of a ball that has gone round by an angle. */
+export function placeOnPath(angle, speed) {
+  const distance = distanceAt(angle, speed);
+  return { x: distance * Math.sin(angle), y: distance * Math.cos(angle) };
+}
+
+/** The cannon again, with two balls fired faster than the circle needs. */
+function escape() {
+  const earth = { x: 152, y: 144, radius: 64 };
+  const onPicture = ({ x, y }) => [earth.x + earth.radius * x, earth.y - earth.radius * y];
+  const pathOf = (speed, lastDegree) => Array.from({ length: lastDegree + 1 }, (_, degrees) => onPicture(placeOnPath((degrees * Math.PI) / 180, speed)));
+  const curve = (points, cls, style = '') => '<polyline class="' + cls + '" points="' + points.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ') + '" style="fill:none' + style + '"/>';
+  const openPath = pathOf(FASTER_SPEEDS.open, 100).filter(([x]) => x < 384);
+  const [beforeEnd, end] = openPath.slice(-2);
+  const [launchX, launchY] = onPicture(placeOnPath(0, 1));
+  const base = earth.y - earth.radius + 3;
+  const mountain = '<polygon class="line" points="' + (launchX - 16) + ',' + base + ' ' + launchX + ',' + launchY + ' ' + (launchX + 16) + ',' + base + '" style="fill:' + TINT + '"/>';
+  const headLength = Math.hypot(end[0] - beforeEnd[0], end[1] - beforeEnd[1]);
+  const along = [(end[0] - beforeEnd[0]) / headLength, (end[1] - beforeEnd[1]) / headLength];
+  const body = ring(earth.x, earth.y, earth.radius, { fill: TINT }) + mountain
+    + curve(pathOf(1, 360), 'line', ';stroke-dasharray:5 5') + curve(pathOf(FASTER_SPEEDS.ellipse, 360), 'curve') + curve(openPath, 'curve', ';stroke:var(--ink)')
+    + arrow(end[0], end[1], end[0] + along[0] * 20, end[1] + along[1] * 20)
+    + dot(launchX, launchY, 5) + dot(earth.x, earth.y, 6) + text(earth.x, earth.y + 34, 'Earth')
+    + text(launchX, launchY - 22, 'fired from here') + text(334, 60, 'faster still') + text(earth.x, 374, 'a little faster');
+  const picture = frame('mechanics-escape', 'Two balls fired faster than the circle needs',
+    'The Earth with a very tall mountain, and a dashed circle round it through the peak. Two more balls are fired level from the same peak. The one marked a little faster follows a closed oval, an ellipse. It touches the circle at the peak and is farthest from the Earth on the opposite side, and the centre of the Earth is much nearer one end of it than the other. The one marked faster still follows a dark open curve that bends a little and leaves the picture.',
+    body, { width: 420, height: 392 }).replace('<svg ', '<svg style="max-width:560px" ');
+  return '<figure class="figure-lg">' + picture + '<figcaption>The same mountain again, with its circle dashed. The dot at the centre of the Earth is a focus of the ellipse. The other ball never comes back.</figcaption></figure>';
+}
+
 /** Steady motion in a circle: position, velocity along the tangent, acceleration towards the centre. */
 function circle() {
   const centre = { x: 230, y: 190 };
@@ -55,4 +88,40 @@ function circle() {
   return `<figure class="figure-lg">${picture}<figcaption>The velocity points along the circle. The acceleration points to the centre.</figcaption></figure>`;
 }
 
-export const FIGURES = { 'mechanics-cannon': cannon, 'mechanics-circle': circle };
+/**
+ * The Moon's path for one short time, with the angle it turns through drawn far too large. The straight line is the
+ * tangent at the start. The fall is measured from that line towards the Earth, so it lies along the line to the centre.
+ */
+export function moonFall({ centre, orbitRadius, turnedDegrees }) {
+  const turned = (turnedDegrees * Math.PI) / 180;
+  const onOrbit = (angle) => ({ x: centre.x + orbitRadius * Math.sin(angle), y: centre.y - orbitRadius * Math.cos(angle) });
+  return {
+    start: onOrbit(0),
+    straightOn: { x: centre.x + orbitRadius * Math.tan(turned), y: centre.y - orbitRadius },
+    later: onOrbit(turned),
+    onOrbit,
+  };
+}
+
+/** The Moon falling away from the straight line it would otherwise follow. */
+function moon() {
+  const centre = { x: 74, y: 372 };
+  const { start, straightOn, later, onOrbit } = moonFall({ centre, orbitRadius: 270, turnedDegrees: 38 });
+  const arc = Array.from({ length: 56 }, (_, step) => onOrbit(((step - 12) * Math.PI) / 180))
+    .map(({ x, y }) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  const body = `<polyline class="curve" points="${arc}" style="fill:none"/>`
+    + seg(centre.x, centre.y, start.x, start.y, 'guide') + seg(centre.x, centre.y, later.x, later.y, 'guide')
+    + arrow(start.x, start.y, 392, start.y, { dash: '12 8' })
+    + arrow(straightOn.x, straightOn.y, later.x, later.y, { colour: 'red', width: 6 })
+    + ring(centre.x, centre.y, 36, { fill: TINT }) + text(centre.x + 46, centre.y + 10, 'Earth', { anchor: 'start' })
+    + dot(start.x, start.y, 11) + ring(straightOn.x, straightOn.y, 10, { fill: 'var(--white)' }) + dot(later.x, later.y, 11)
+    + text(12, 40, 'Moon now', { anchor: 'start' }) + text(412, 40, 'straight on', { anchor: 'end' })
+    + text((straightOn.x + later.x) / 2 + 22, (straightOn.y + later.y) / 2 + 4, 'the fall', { anchor: 'start' })
+    + text(later.x + 6, later.y + 40, 'Moon one', { anchor: 'start' }) + text(later.x + 6, later.y + 74, 'second later', { anchor: 'start' });
+  const picture = frame('mechanics-moon', 'The Moon falling away from a straight line',
+    'The Earth, and part of the Moon\u2019s orbit curving round it. From the Moon\u2019s present position a dashed straight line runs along the direction it is moving. A hollow dot on it shows where the Moon would have been one second later, but the Moon is not there. It is on the curved orbit, a little nearer the Earth. A short arrow from the straight line to the Moon, pointing towards the centre of the Earth, is labelled the fall.',
+    body, { width: 420, height: 420 }).replace('<svg ', '<svg style="max-width:560px" ');
+  return `<figure class="figure-lg">${picture}<figcaption>Not to scale: one second of the Moon&rsquo;s path is stretched enormously, so that the gap can be seen. The hollow dot is where the Moon would have been.</figcaption></figure>`;
+}
+
+export const FIGURES = { 'mechanics-cannon': cannon, 'mechanics-circle': circle, 'mechanics-moon': moon, 'mechanics-escape': escape };

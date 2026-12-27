@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
-import { FIGURES, START, ROWS } from '../src/book/further/figures/groups.mjs';
+import { FIGURES, START, ROWS, SYMMETRIES } from '../src/book/further/figures/groups.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure', 'groups.html');
 const SOURCE = readFileSync(PAGE, 'utf8');
@@ -188,9 +188,9 @@ test('the typed answer of every number question equals what the question asks fo
     'how many of the six elements have order 2': () => Object.keys(TRIANGLE).filter((name) => orderOf(name, 'e', triangleOperation) === 2).length,
     'find the order of {m:r^2}': () => orderOf('r^2', 'e', triangleOperation),
     // lesson 7
-    'solve {m:x+8=3}': () => range(0, 10).filter((x) => (x + 8) % 11 === 3)[0],
-    'solve {m:5x=4}': () => range(1, 6).filter((x) => (5 * x) % 7 === 4)[0],
-    'solve {m:7x=2}': () => [1, 2, 4, 5, 7, 8].filter((x) => (7 * x) % 9 === 2)[0],
+    'solve {m:x+8==3}': () => range(0, 10).filter((x) => (x + 8) % 11 === 3)[0],
+    'solve {m:5x==4}': () => range(1, 6).filter((x) => (5 * x) % 7 === 4)[0],
+    'solve {m:7x==2}': () => [1, 2, 4, 5, 7, 8].filter((x) => (7 * x) % 9 === 2)[0],
     'Find {m:(ab)^(-1)}': () => inverseOf((4 * 6) % 13, range(1, 12), multiplication(13), 1),
     // prove it has no typed answers. flip it
     'the row of 3 reads 3, 6, 2, ?, 1, 4': () => range(1, 6).find((x) => ![3, 6, 2, 1, 4].includes(x)),
@@ -203,19 +203,19 @@ test('the typed answer of every number question equals what the question asks fo
     'find the inverse of 9': () => inverseOf(9, range(1, 12), multiplication(13), 1),
     'find the order of 3. Type only the number': () => orderOf(3, 1, multiplication(13)),
     '2 is a generator. How many generators does it have': () => range(1, 12).filter((a) => orderOf(a, 1, multiplication(13)) === 12).length,
-    'solve {m:x+9=5}': () => range(0, 11).filter((x) => (x + 9) % 12 === 5)[0],
+    'solve {m:x+9==5}': () => range(0, 11).filter((x) => (x + 9) % 12 === 5)[0],
     'How many generators does the group of addition modulo 15 have': () => range(1, 14).filter((a) => orderOf(a, 0, addition(15)) === 15).length,
     // exam
     '[1 mark] Find the inverse of 3': () => inverseOf(3, unitsMod(14), multiplication(14), 1),
     '[2 marks] Find the order of 3': () => orderOf(3, 1, multiplication(14)),
-    'Solve {m:9x=5} in this group': () => unitsMod(14).filter((x) => (9 * x) % 14 === 5)[0],
+    'Solve {m:9x==5} in this group': () => unitsMod(14).filter((x) => (9 * x) % 14 === 5)[0],
     '[2 marks] Find the order of 12': () => orderOf(12, 0, addition(18)),
     '[1 mark] Find the inverse of 7': () => inverseOf(7, range(0, 17), addition(18), 0),
     '[2 marks] How many generators does the group have': () => range(1, 17).filter((a) => orderOf(a, 0, addition(18)) === 18).length,
     'There is exactly one element of order 2': () => { const found = range(1, 17).filter((a) => orderOf(a, 0, addition(18)) === 2); assert.equal(found.length, 1); return found[0]; },
     '[1 mark] State the order of {m:P}': () => matOrder(namedMatrix(SOURCE, 'P')),
     'The inverse of {m:P} is {m:P^k}': () => { const P = namedMatrix(SOURCE, 'P'); return [1, 2].filter((k) => matSame(matMul(P, matPower(P, k)), IDENTITY2))[0]; },
-    'how many elements {m:x} satisfy {m:x^2=1}': () => [1, 9, 11, 19].filter((x) => (x * x) % 20 === 1).length,
+    'how many elements {m:x} satisfy {m:x^2==1}': () => [1, 9, 11, 19].filter((x) => (x * x) % 20 === 1).length,
     'How many elements of this group have order exactly 2': () => [1, 9, 11, 19].filter((x) => orderOf(x, 1, multiplication(20)) === 2).length,
   };
   const checked = new Set();
@@ -310,7 +310,7 @@ test('the options of the multiple-choice questions about sets, rows and orders a
   // spot the mistake: closure fails in Ana's set, the numbers given are right
   assert.equal((2 * 3) % 6, 0);
   assert.equal((2 * 5) % 10, 0);
-  assert.match(correct('Ana says'), /^\{m:2\*5=10=0\}/);
+  assert.match(correct('Ana says'), /^\{m:2\*5=10==0\}/);
   assert.ok(!isGroup(range(1, 9), multiplication(10)));
   assert.ok(isGroup([1, 3, 7, 9], multiplication(10)));
   assert.ok(!isGroup(range(1, 8), multiplication(9)));
@@ -476,9 +476,12 @@ test('every chain of arithmetic in a worked line or solution is true, or true mo
     for (const found of block.matchAll(/\{m:([^{}]*)\}/g)) {
       const formula = found[1].replace(/~"[^"]*"/g, '');
       if (!formula.includes('=') || /[<>]/.test(formula) || /mat\(|frac\(|[a-zA-Z]/.test(formula.replace(/\bmod\b/g, ''))) continue;
-      const sides = formula.split('=').map((side) => evaluateSegment(side));
+      const sides = formula.split(/==?/).map((side) => evaluateSegment(side));
+      const signs = formula.match(/==?/g);
       if (sides.some((value) => value === null)) continue;
       chains += 1;
+      // "=" joins numbers that are exactly equal, and "==" (the congruence sign) joins different ones
+      signs.forEach((sign, step) => { if (sign !== (sides[step] === sides[step + 1] ? '=' : '==')) failures.push(`{m:${found[1]}}: "${sign}" between ${sides[step]} and ${sides[step + 1]}`); });
       // each "=" is either exact, or "is the same as, modulo n" for a modulus the same question names; the last value of such a chain
       // is the reduced one (from 0 to n - 1)
       const congruentSteps = [];
@@ -590,13 +593,13 @@ test('the numbers named in the wrong-answer messages are what the slips produce'
   assert.equal(mod(-5, 11), 6);
   assert.equal(mod(-4, 12), 8);
   assert.equal(mod(-7, 18), 11);
-  assert.deepEqual(wrongsOf('solve {m:x+8=3}'), ['-5']);
-  assert.deepEqual(wrongsOf('solve {m:x+9=5}'), ['-4']);
+  assert.deepEqual(wrongsOf('solve {m:x+8==3}'), ['-5']);
+  assert.deepEqual(wrongsOf('solve {m:x+9==5}'), ['-4']);
   // solving: the inverse given instead of the solution
-  assert.deepEqual(wrongsOf('solve {m:5x=4}'), ['3', '4/5']);
+  assert.deepEqual(wrongsOf('solve {m:5x==4}'), ['3', '4/5']);
   assert.equal(inverseOf(5, range(1, 6), multiplication(7), 1), 3);
-  assert.deepEqual(wrongsOf('solve {m:7x=2}'), [String(inverseOf(7, [1, 2, 4, 5, 7, 8], multiplication(9), 1))]);
-  assert.deepEqual(wrongsOf('Solve {m:9x=5} in this group'), [String(inverseOf(9, unitsMod(14), multiplication(14), 1))]);
+  assert.deepEqual(wrongsOf('solve {m:7x==2}'), [String(inverseOf(7, [1, 2, 4, 5, 7, 8], multiplication(9), 1))]);
+  assert.deepEqual(wrongsOf('Solve {m:9x==5} in this group'), [String(inverseOf(9, unitsMod(14), multiplication(14), 1))]);
   assert.deepEqual(wrongsOf('Find {m:(ab)^(-1)}'), [String((4 * 6) % 13)]);
   // the powers stop too early
   assert.deepEqual(wrongsOf('find the order of 2. Type only the number'), ['3']);
@@ -628,7 +631,7 @@ test('the numbers named in the wrong-answer messages are what the slips produce'
   assert.equal(mod(-2, 7), 5);
   assert.equal(2 + 7, 9);
   assert.equal(key('has order 7. Then {m:a^(-2)'), '5');
-  assert.deepEqual(wrongsOf('how many elements {m:x} satisfy {m:x^2=1}'), ['3']);
+  assert.deepEqual(wrongsOf('how many elements {m:x} satisfy {m:x^2==1}'), ['3']);
   assert.deepEqual(wrongsOf('How many elements of this group have order exactly 2'), ['4']);
   assert.deepEqual(wrongsOf('How many elements of order 5 are there in the group of addition modulo 15'), ['5']);
   assert.deepEqual(wrongsOf('What is the largest order of any element'), ['8']);
@@ -849,4 +852,35 @@ test('one meaning per letter: the names paragraph lists the letters, and the pag
   assert.deepEqual([...matrixNames].sort(), ['A', 'B', 'N', 'P', 'R', 'U', 'W', 'Z']);
   // no lowercase letter other than a, b, c is used as a matrix, and no group element is called x
   assert.doesNotMatch(SOURCE, /\{m:[a-z]=mat\(/);
+});
+
+test('the two rings join the multiples of 3 and of 6 modulo 16', () => {
+  for (const [step, howMany] of [[3, 16], [6, 8]]) {
+    const svg = FIGURES[`groups-ring-${step}`]();
+    const multiples = range(0, howMany - 1).map((k) => (k * step) % 16);
+    assert.equal((howMany * step) % 16, 0, 'the last arrow comes back to 0');
+    const arrows = [...svg.matchAll(/data-from-to="(\d+),(\d+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+    assert.deepEqual(arrows, multiples.map((value) => [value, (value + step) % 16]));
+    const read = (name) => [...svg.matchAll(new RegExp(`data-${name}="(\\d+)"`, 'g'))].map((found) => Number(found[1]));
+    assert.deepEqual(read('reached'), range(0, 15).filter((value) => multiples.includes(value)));
+    assert.deepEqual(read('missed'), range(0, 15).filter((value) => !multiples.includes(value)));
+  }
+  const places = [3, 6].map((step) => SOURCE.indexOf(`{fig:groups-ring-${step}}`));
+  assert.ok(SOURCE.indexOf('They reach all 16 elements, so 3 is a generator') < places[0] && places[0] < places[1]);
+});
+
+test('the six triangles are the six symmetries of the table, each with the corners in different places', () => {
+  const placeNames = ['highest', 'left', 'right'];
+  assert.deepEqual(SYMMETRIES.map(({ name }) => name), ['e', 'r', 'r^2', 's', 'sr', 'sr^2']);
+  for (const { name, corners } of SYMMETRIES) {
+    const moved = {};
+    placeNames.forEach((place, i) => { moved[placeNames[TRIANGLE[name][i]]] = START[place]; });
+    assert.deepEqual(placeNames.map((place) => corners[place]), placeNames.map((place) => moved[place]), name);
+  }
+  const svg = FIGURES['groups-six-symmetries']();
+  const drawn = [...svg.matchAll(/<text class="svg-t big"[^>]*>(\d)<\/text>/g)].map((found) => Number(found[1]));
+  assert.deepEqual(drawn, SYMMETRIES.flatMap(({ corners }) => placeNames.map((place) => corners[place])));
+  assert.equal(new Set(SYMMETRIES.map(({ corners }) => placeNames.map((place) => corners[place]).join(''))).size, 6);
+  const place = SOURCE.indexOf('{fig:groups-six-symmetries}');
+  assert.ok(SOURCE.indexOf('<b>Why there are six.</b>') < place && place < SOURCE.indexOf('<caption>The symmetries of an equilateral triangle</caption>'));
 });

@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, SINE_START, COSINE_START, SPEED_AT, lowerAngle } from '../src/book/fmech/figures/simple-harmonic-motion.mjs';
+import { FIGURES, SINE_START, COSINE_START, SPEED_AT, lowerAngle, FROM_THE_WALL, LESSON_SEVEN } from '../src/book/fmech/figures/simple-harmonic-motion.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/simple-harmonic-motion.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/simple-harmonic-motion.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -329,4 +329,20 @@ test('review fixes are pinned: the lesson 2 options, the recap key, and the 0.12
   assert.deepEqual(piston.keys, ['9.05']);
   assert.match(page, /0\.12 metres, and it makes 24 complete oscillations/);
   assert.match(page, /\(the angle 1 is in radians\)/, 'the angle in radians is said in words');
+});
+
+test('the three graphs are one motion: v is the rate of change of x, and the acceleration is that of v', () => {
+  const [x, v, acceleration] = LESSON_SEVEN.quantities;
+  const small = 1e-5;
+  for (const t of [0.1, 0.7, 1.9, 2.8]) {
+    assert.ok(Math.abs((x.at(t + small) - x.at(t - small)) / (2 * small) - v.at(t)) < 1e-6);
+    assert.ok(Math.abs((v.at(t + small) - v.at(t - small)) / (2 * small) - acceleration.at(t)) < 1e-6);
+  }
+  assert.deepEqual([x.greatest, v.greatest, acceleration.greatest], [0.5, 0.5 * LESSON_SEVEN.omega, 0.5 * LESSON_SEVEN.omega ** 2]);
+});
+
+test('the wall picture has its centre half way between the ends, and leaves the amplitude as a letter', () => {
+  const { ends: [near, far], centre } = FROM_THE_WALL;
+  assert.ok(Math.abs((near + far) / 2 - centre) < 1e-9);
+  assert.doesNotMatch(FIGURES['simple-harmonic-motion-wall']().replace(/<[^>]*>/g, ' '), /0\.6/);
 });

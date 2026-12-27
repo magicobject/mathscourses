@@ -137,3 +137,19 @@
   .graph-svg.term-big .svg-t.small{font-size:16px;}
   .graph-svg.term-big .svg-t.big{font-size:20px;}
 }
+/* The A-level Mechanics book only (its pages are strand-me-*; Further Mechanics shares this file and keeps the sizes above).
+   On a phone its figure text is never under 12px at 320px (test/mech-figure-text.spec.ts): 32 units of a 720-wide picture drawn
+   272px wide is 12.1px. Every figure in a box, a numbered step or a "Check my answer" box bleeds out to that width. */
+@media (max-width:480px){
+  .book[class*="strand-me-"] .worked{--box-side:23px;}
+  .book[class*="strand-me-"] .flip-side{--box-side:22px;}
+  .book[class*="strand-me-"] .q{--box-side:21px;}
+  .book[class*="strand-me-"] :is(.worked,.flip-side,.q) > :is(.figure-lg,.qfig-lg,.qfig){margin-left:calc(-1 * var(--box-side));margin-right:calc(-1 * var(--box-side));}
+  .book[class*="strand-me-"] :is(.worked,.flip-side,.q) > :is(.figure-lg,.qfig-lg,.qfig) > figcaption{padding:0 var(--box-side);}
+  .book[class*="strand-me-"] li > .figure-lg{margin-left:-28px;}
+  .book[class*="strand-me-"] .steps > li > .figure-lg{margin-left:-51px;margin-right:-23px;}
+  .book[class*="strand-me-"] .check-line > .figure-lg{margin-left:-46px;margin-right:-46px;}
+  .book[class*="strand-me-"] .graph-svg.mech-fig:is([data-figure],[data-kind]) .svg-t,.book[class*="strand-me-"] .graph-svg.mech-fig:is([data-figure],[data-kind]) .svg-t.small{font-size:32px;}
+}
+/* Its large glossary pictures: 18px is 12.4px in the narrowest card. */
+:is(.book[class*="strand-me-"],.g-entry[class*="strand-me-"]) .graph-svg.term-big .svg-t.small{font-size:18px;}

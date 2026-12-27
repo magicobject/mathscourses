@@ -57,6 +57,7 @@ test.describe('the centre of mass of particles page is well formed', () => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="beam"]')).toHaveCount(2);
     await expect(page.locator('svg.graph-svg[data-figure="lamina"]')).toHaveCount(4);
+    await expect(page.locator('svg.graph-svg[data-figure="oneWeightForTwo"]')).toHaveCount(1);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

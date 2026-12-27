@@ -33,7 +33,7 @@
       </ul>
       <div class="solution"><p>{m:s=0*4+frac(1, 2)*3*4^2=frac(1, 2)*3*16=24} metres.</p></div>
     </div>
-    <div class="q" data-answers="36" data-mode="value">
+    <div class="q" data-answers="36" data-mode="value" data-context="cycling">
       <p class="qtext">A cyclist is moving at 12 metres per second. She brakes with a constant deceleration of 2 metres per second squared until she stops. Find the distance she travels while braking, in metres, exactly. Type the number only.</p>
       <ol class="ladder"><li>She stops, so {m:v=0}. She is slowing down in the positive direction, so {m:a=-2} metres per second squared. You want {m:s}, and the time is not needed.</li><li>Use {m:v^2=u^2+2as}.</li></ol>
       <ul class="wrong">
@@ -41,7 +41,7 @@
       </ul>
       <div class="solution"><p>{m:0=12^2+2*(-2)s=144-4*s}, so {m:4*s=144} and {m:s=36} metres.</p></div>
     </div>
-    <div class="q" data-answers="-3" data-mode="value">
+    <div class="q" data-answers="-3" data-mode="value" data-context="engineering">
       <p class="qtext">A lift is moving downwards at 3 metres per second. Take up as the positive direction. What is the velocity of the lift, in metres per second, exactly? Type the number only, with a minus sign if it is negative.</p>
       <ol class="ladder"><li>Velocity has a direction. Which way is positive?</li><li>The lift moves the opposite way.</li></ol>
       <ul class="wrong">
@@ -91,6 +91,7 @@
       <li><b>Up is positive.</b> A quantity that points up is positive, and one that points down is negative. Gravity points down, so {m:a=-g=-9.8} metres per second squared.</li>
       <li><b>Down is positive.</b> Gravity points down, so {m:a=+g=+9.8} metres per second squared.</li>
     </ul>
+    <figure class="figure-lg">{fig:vertical-motion-two-sign-choices}<figcaption>The same falling stone, twice, with its velocity dashed and its acceleration dotted. The motion is the same. Only the direction called positive has changed, and with it the signs.</figcaption></figure>
     <p>Choosing which way is positive is the {term:sign-convention|sign convention}. Both choices give the same physical answer, with different signs. When an object only falls, down is the neat choice, because the numbers come out positive. When an object is thrown up, up is the neat choice, because it starts with a positive velocity. Whichever you pick, write it down and keep it for the whole question.</p>
     <div class="worked">
       <h3>Worked example: an apple falls (down is positive)</h3>
@@ -287,6 +288,7 @@
     <div class="worked">
       <h3>Worked example: thrown up from a balcony</h3>
       <p>A ball is thrown straight up at 7 metres per second from a balcony that is 12 metres above the ground. Find the time until it hits the ground, and its speed then. Give both to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:vertical-motion-balcony-setting}<figcaption>The set-up. The displacement {m:s} is measured from the balcony, so the ground is at {m:s=-12} metres.</figcaption></figure>
       <ol class="steps"><li>Up is positive. {m:u=7} metres per second, {m:a=-9.8} metres per second squared, and the ground is 12 metres below the start, so {m:s=-12} metres.</li><li><b>Route 1: the quadratic.</b> {m:s=ut+frac(1, 2)at^2} gives {m:-12=7t-4.9t^2}, so {m:4.9t^2-7t-12=0}.</li><li>In {m:4.9t^2-7t-12=0} the number in front of {m:t^2} is 4.9. The discriminant is {m:7^2+4*4.9*12=284.2}, and the denominator is {m:2*4.9=9.8}. (It is twice 4.9. It only happens to equal {m:g}.) So {m:t=frac(7+-sqrt(284.2), 9.8)}. The two roots are {m:2.43} and {m:-1.01}. A negative time is before the throw, so {m:t=2.43}.</li><li><b>Route 2: find v first.</b> {m:v^2=u^2+2as=49+2*(-9.8)*(-12)=49+235.2=284.2}. The ball is moving down when it lands, so {m:v=-sqrt(284.2)=-16.9} metres per second.</li><li>Then {m:t=frac(v-u, a)=frac(-16.86-7, -9.8)=2.43} seconds. Both routes agree.</li></ol>
       <p>The ball hits the ground after 2.43 seconds, at a speed of 16.9 metres per second.</p>
     </div>
@@ -430,7 +432,8 @@
     <div class="worked">
       <h3>Worked example: a thrown stone and a dropped stone</h3>
       <p>A tower is 50 metres high. A stone is dropped from rest from the top. At the same moment, another stone is thrown straight up from the ground at 25 metres per second. When do the stones meet, and how high above the ground are they? Give the height to 3 significant figures.</p>
-      <ol class="steps"><li>Measure the height above the ground, with up as positive. The dropped stone has {m:u=0}, so its displacement from where it starts is {m:s=0t+frac(1, 2)*(-9.8)t^2=-4.9t^2}. Its height above the ground is 50 plus that: {m:50-4.9t^2}.</li><li>The thrown stone starts at height 0 with {m:u=25} metres per second, so its height is {m:s=25t-4.9t^2}.</li><li>They meet when the heights are equal: {m:50-4.9t^2=25t-4.9t^2}. The {m:4.9t^2} terms cancel, so {m:50=25t} and {m:t=2}.</li><li>The height: {m:25*2-4.9*2^2=50-19.6=30.4}.</li><li>Check against the story. The dropped stone lands when {m:50=4.9t^2}, so at {m:t=sqrt(frac(50, 4.9))=3.19} seconds. The thrown stone lands when {m:25t-4.9t^2=0}, so at {m:t=frac(25, 4.9)=5.10} seconds. So both stones, are still in the air at 2 seconds.</li></ol>
+      <figure class="figure-lg">{fig:vertical-motion-tower-setting}<figcaption>The two stones at the start. Heights are measured up from the ground.</figcaption></figure>
+      <ol class="steps"><li>Measure the height above the ground, with up as positive. The dropped stone has {m:u=0}, so its displacement from where it starts is {m:s=0t+frac(1, 2)*(-9.8)t^2=-4.9t^2}. Its height above the ground is 50 plus that: {m:50-4.9t^2}.</li><li>The thrown stone starts at height 0 with {m:u=25} metres per second, so its height is {m:s=25t-4.9t^2}.</li><li>They meet when the heights are equal: {m:50-4.9t^2=25t-4.9t^2}. The {m:4.9t^2} terms cancel, so {m:50=25t} and {m:t=2}.</li><li>The height: {m:25*2-4.9*2^2=50-19.6=30.4}.</li><li>Check against the story. The dropped stone lands when {m:50=4.9t^2}, so at {m:t=sqrt(frac(50, 4.9))=3.19} seconds. The thrown stone lands when {m:25t-4.9t^2=0}, so at {m:t=frac(25, 4.9)=5.10} seconds. So both stones are still in the air at 2 seconds.</li></ol>
       <p>They meet after 2 seconds, 30.4 metres above the ground. The {m:4.9t^2} terms cancel because gravity pulls both stones the same distance from where they would otherwise be. So the stones approach each other at a steady 25 metres per second, and the time does not depend on {m:g}.</p>
     </div>
     <figure class="figure-lg">{fig:vertical-motion-meeting}<figcaption>The heights of the two stones. The curves cross where the heights are equal.</figcaption></figure>
@@ -455,7 +458,7 @@
       </ul>
       <div class="solution"><p>{m:v=0+10*3=30} metres per second.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
+    <div class="q" data-answers="4" data-mode="value" data-context="space">
       <p class="qtext">On a small planet the acceleration due to gravity is 2.5 metres per second squared. A ball is dropped from rest from a height of 20 metres. How long does it take to reach the ground, in seconds, exactly? Type the number only.</p>
       <ol class="ladder"><li>Down is positive: {m:u=0}, {m:a=2.5} metres per second squared and {m:s=20} metres. You want {m:t}.</li><li>{m:20=frac(1, 2)*2.5t^2}.</li></ol>
       <ul class="wrong">
@@ -473,7 +476,7 @@
       <ol class="ladder"><li>Down is positive: {m:u=0}, {m:a=g} and {m:s=h}.</li><li>Use {m:v^2=u^2+2as}, then take a square root.</li></ol>
       <div class="solution"><p>{m:v^2=0+2gh}, so {m:v=sqrt(2gh)}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="space">
       <p class="qtext">A ball is thrown straight up with speed {m:u} on a planet where the acceleration due to gravity is {m:g}. Which expression gives its speed when it passes a point at height {m:h} above the thrower&rsquo;s hand, on the way up?</p>
       <ul class="options">
         <li data-correct>{m:sqrt(u^2-2gh)}</li>
@@ -825,6 +828,28 @@
         <li data-if="29.7">That makes them meet while the second stone is still rising. They can also meet while it is falling.</li>
       </ul>
       <div class="solution"><p>The heights are equal when {m:90-4.9t^2=ut-4.9t^2}. The {m:t^2} terms cancel, so {m:t=frac(90, u)}.</p><p>The second stone is back on the ground when {m:ut-4.9t^2=0}, at {m:t=frac(u, 4.9)}. They meet in the air when {m:frac(90, u) < frac(u, 4.9)}, so {m:u^2 > 441} and {m:u > 21}. The value is 21 metres per second.</p><p>The second stone is still rising when they meet only if {m:frac(90, u) < frac(u, 9.8)}, which needs {m:u^2 > 882}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="vertical-motion">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain what happens to the velocity and the acceleration of a ball thrown straight up, including at the highest point, and why it takes as long to rise as to fall. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Take up as positive, and ignore air resistance. Gravity pulls down for the whole flight, so {m:a=-9.8} metres per second squared. A ball thrown up at {m:u=12.74} metres per second has {m:v=12.74-9.8t}, which is 0 at {m:t=1.3} seconds: the {term:highest-point|highest point}. The velocity is 0 for an instant, but it is changing from positive to negative, so the acceleration is still {m:-9.8}.</p>
+      <p>From {m:v^2=u^2+2as}, {m:0=12.74^2+2*(-9.8)s}, so the height is {m:s=8.281} metres. The velocity graph has the same gradient throughout, so the fall mirrors the rise. At {m:t=2.6} seconds the ball is back with {m:v=12.74-9.8*2.6=-12.74}: the same speed, now downwards.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says the acceleration is the same, {m:-g} with up positive, on the way up, at the top and on the way down <a class="explain-back" href="#s-3-objects-thrown-upwards">Look again: 3. Objects thrown upwards</a></li>
+        <li>says the velocity is 0 at the highest point but the acceleration is not, because the velocity is changing <a class="explain-back" href="#s-3-objects-thrown-upwards">Look again: 3. Objects thrown upwards</a></li>
+        <li>explains the symmetry: the time up equals the time down, and it returns at the same speed in the opposite direction <a class="explain-back" href="#s-3-objects-thrown-upwards">Look again: 3. Objects thrown upwards</a></li>
+        <li>states which way is positive and keeps it for the whole question <a class="explain-back" href="#s-1-gravity-g-and-the-signs">Look again: 1. Gravity, g and the signs</a></li>
+      </ul>
     </div>
   </div>
 </section>

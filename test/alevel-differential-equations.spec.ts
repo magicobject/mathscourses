@@ -638,7 +638,11 @@ test('the answer checker accepts the usual typings and refuses the usual slips',
 type FigureWant = { rhs: Rhs; curves: { name: string; fn: Fn; from: number; to: number; at?: [number, number][] }[]; points: [number, number][]; guides: { kind: 'vguide' | 'hguide'; at: number; text: string }[]; labels: string[] };
 const KC = ln(2) / 10;
 const DESC: Record<string, FigureWant> = {
+  'differential-equations-square-root': { rhs: (_x, y) => 2 * Math.sqrt(y), curves: [{ name: 'k=2', fn: (x) => (x + 2) * (x + 2), from: -2, to: 0.95, at: [[0, 4], [-2, 0]] }, { name: 'k=1', fn: (x) => (x + 1) * (x + 1), from: -1, to: 1.95, at: [[-1, 0]] }, { name: 'zero', fn: () => 0, from: -3.0, to: 2.6 }], points: [[0, 4]], guides: [], labels: ['(0, 4)', 'y = 0 is also a solution'] },
   'differential-equations-family-direct': { rhs: (x) => 2 * x, curves: [{ name: 'c=2', fn: (x) => x * x + 2, from: -2.4, to: 2.4, at: [[1, 3]] }, { name: 'c=0', fn: (x) => x * x, from: -2.4, to: 2.4 }, { name: 'c=-2', fn: (x) => x * x - 2, from: -2.4, to: 2.4 }], points: [[1, 3]], guides: [], labels: ['(1, 3)'] },
+  'differential-equations-slope-field': { rhs: (x) => 2 * x, curves: [{ name: 'c=2', fn: (x) => x * x + 2, from: -2.3, to: 2.3, at: [[1, 3]] }], points: [[1, 3]], guides: [], labels: ['(1, 3)'] },
+  'differential-equations-growth-family': { rhs: (_x, y) => 3 * y, curves: [{ name: 'zero', fn: () => 0, from: -1.1, to: 0.85 }, { name: 'A=2', fn: (x) => 2 * exp(3 * x), from: -1.1, to: 0.4, at: [[0, 2]] }, { name: 'A=1', fn: (x) => exp(3 * x), from: -1.1, to: 0.6 }, { name: 'A=-1', fn: (x) => -exp(3 * x), from: -1.1, to: 0.5 }], points: [[0, 2]], guides: [], labels: ['(0, 2)', 'A = 0'] },
+  'differential-equations-shifted-family': { rhs: (_x, y) => 2 * (y + 1), curves: [{ name: 'one', fn: () => -1, from: -1.6, to: 0.85 }, { name: 'A=3', fn: (x) => 3 * exp(2 * x) - 1, from: -1.6, to: 0.46 }, { name: 'A=-1', fn: (x) => -exp(2 * x) - 1, from: -1.6, to: 0.68 }], points: [], guides: [], labels: ['y = \u22121, the constant solution'] },
   'differential-equations-reciprocal-solution': { rhs: (x, y) => 2 * x * y * y, curves: [{ name: 'solution', fn: (x) => 1 / (1 - x * x), from: -0.88, to: 0.88, at: [[0, 1]] }], points: [[0, 1]], guides: [{ kind: 'vguide', at: -1, text: 'x = -1' }, { kind: 'vguide', at: 1, text: 'x = 1' }], labels: ['(0, 1)'] },
   'differential-equations-cooling': { rhs: (_t, th) => -KC * (th - 20), curves: [{ name: 'cooling', fn: (t) => 20 + 60 * exp(-KC * t), from: 0, to: 44, at: [[0, 80], [10, 50]] }], points: [[0, 80], [10, 50]], guides: [{ kind: 'hguide', at: 20, text: '\u03b8 = 20' }], labels: ['(0, 80)', '(10, 50)'] },
   'differential-equations-tank-family': { rhs: (_t, v) => 8 - 0.2 * v, curves: [{ name: 'empty', fn: (t) => 40 - 40 * exp(-0.2 * t), from: 0, to: 21, at: [[0, 0]] }, { name: 'full', fn: (t) => 40 + 20 * exp(-0.2 * t), from: 0, to: 21, at: [[0, 60]] }], points: [[0, 60]], guides: [{ kind: 'hguide', at: 40, text: 'V = 40' }], labels: ['(0, 60)'] },
@@ -687,6 +691,24 @@ test('every figure is the one the page says: each curve solves the equation, and
     for (const l of want.labels) if (!desc.includes(l)) problems.push(`${id}: the text alternative does not state ${l}`);
   }
   expect(problems).toEqual([]);
+});
+
+test('the slope field has a mark of gradient 2x, about 30 pixels long, at every point it names', async () => {
+  const { FIGURES, FIELD, GEOM } = await import('../src/book/alevel/figures/differential-equations.mjs');
+  const id = 'differential-equations-slope-field';
+  const svg = FIGURES[id]();
+  const g = (GEOM as Record<string, { width: number; height: number; left: number; right: number; top: number; bottom: number; xmin: number; xmax: number; ymin: number; ymax: number }>)[id];
+  const xScale = (g.width - g.left - g.right) / (g.xmax - g.xmin);
+  const yScale = (g.height - g.top - g.bottom) / (g.ymax - g.ymin);
+  const marks = [...svg.matchAll(/<line class="tick" x1="([\d.-]+)" y1="([\d.-]+)" x2="([\d.-]+)" y2="([\d.-]+)"/g)].map((m) => m.slice(1).map(Number)).slice(1); // the first is the sample in the key
+  expect(marks.length).toBe(FIELD.length);
+  expect(marks.length).toBeGreaterThan(40);
+  marks.forEach(([x1, y1, x2, y2], i) => {
+    const x = g.xmin + ((x1 + x2) / 2 - g.left) / xScale;
+    expect(x).toBeCloseTo(FIELD[i].x, 1);
+    expect(((y1 - y2) / yScale) / ((x2 - x1) / xScale)).toBeCloseTo(2 * FIELD[i].x, 0);
+    expect(Math.hypot(x2 - x1, y2 - y1)).toBeCloseTo(30, 0);
+  });
 });
 
 test('every figure on the page exists and is used once, and no question figure gives its answer', async () => {

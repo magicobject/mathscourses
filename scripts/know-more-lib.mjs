@@ -5,6 +5,8 @@
 // never carry an A-level link and a renamed topic can never leave a dead one. No profile ever produces an external link,
 // and nothing here uses question markup (qtext, qtag, data-q), so a panel puzzle can never be counted, tracked or
 // recorded as a question.
+import { INTERNATIONAL_ONLY_LABEL } from './international-only.mjs';
+
 /** A graph node that stands for a topic of another book (the KS2 stubs in the KS3 graph carry an `href` into that book). */
 const isOtherBook = (topic) => Boolean(topic.href);
 
@@ -67,7 +69,8 @@ function sameCourseItem(graph, id, why) {
   const name = topic.status === 'live'
     ? `<a href="${topic.href ?? `${id}.html`}">${topic.title}</a>`
     : `${topic.title} <span class="soon">coming soon</span>`;
-  return `<li>${name} &ndash; ${why}</li>`;
+  const label = topic.internationalOnly ? ` (${INTERNATIONAL_ONLY_LABEL})` : '';
+  return `<li>${name}${label} &ndash; ${why}</li>`;
 }
 
 /** A line about a topic in another book: linked when the resolver gives an href, named when it does not. */

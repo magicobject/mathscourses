@@ -9,12 +9,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, medianDensity, medianCumulative, MEDIAN_OF_EXAMPLE } from '../src/book/fstats/figures/cumulative-distribution-functions.mjs';
+import { FIGURES, parcelDensity, parcelCumulative, PARCEL_AREAS, medianDensity, medianCumulative, MEDIAN_OF_EXAMPLE } from '../src/book/fstats/figures/cumulative-distribution-functions.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/cumulative-distribution-functions.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/cumulative-distribution-functions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, hatchedStretchesOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'cumulative-distribution-functions.html'), 'utf8');
 
@@ -414,6 +415,27 @@ test('the figure draws the page\'s density, cumulative function and median, and 
   assert.deepEqual([medianDensity(0), medianDensity(2), medianCumulative(0), medianCumulative(2)], [0.25, 0.75, 0, 1]);
 });
 
+test('lesson 1 draws the area so far up to 3, then up to 4, then both areas as heights of F', () => {
+  const written = (fraction) => { const [numerator, denominator] = fraction.split('/').map(Number); return numerator / denominator; };
+  const names = ['area-to-3', 'area-to-4'].map((name) => `cumulative-distribution-functions-${name}`);
+  PARCEL_AREAS.forEach(({ mass, area, height }, i) => {
+    assert.ok(Math.abs(simpson(parcelDensity, 1, mass) - written(area)) < 1e-9, `the area up to ${mass} is ${area}`);
+    assert.ok(Math.abs(parcelCumulative(mass) - written(area)) < 1e-12 && Math.abs(parcelDensity(mass) - written(height)) < 1e-12);
+    const svg = FIGURES[names[i]]();
+    assert.match(svg, new RegExp(`class="shaded-region" data-from="1" data-to="${mass}"`));
+    assert.match(svg, new RegExp(`>area so far = ${area}<`));
+    assert.match(svg, new RegExp(`>${height}<`), 'the height of the right-hand side');
+  });
+  assert.deepEqual([parcelCumulative(0.5), parcelCumulative(1), parcelCumulative(5), parcelCumulative(8)], [0, 0, 1, 1]);
+  const graph = FIGURES['cumulative-distribution-functions-graph-of-f']();
+  assert.deepEqual([...graph.matchAll(/data-reading-x="([^"]*)"/g)].map((m) => Number(m[1])), [3, 4]);
+  assert.deepEqual([...graph.matchAll(/data-reading-y="([^"]*)"/g)].map((m) => Number(m[1])), [0.333333, 0.625]);
+  for (const svg of [...names.map((name) => FIGURES[name]()), graph]) assert.doesNotMatch(/<title[^>]*>([\s\S]*?)<\/title>[\s\S]*?<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg).slice(1).join(' '), /\d[./]\d/, 'the words give no value');
+  const placed = [...names, 'cumulative-distribution-functions-graph-of-f'].map((name) => page.indexOf(`{fig:${name}}`));
+  assert.deepEqual([...placed].sort((a, b) => a - b), placed, 'in order');
+  assert.ok(placed[0] > page.indexOf('<h2>1. The area so far') && placed[2] < page.indexOf('<h2>Check your knowledge: the area so far'));
+});
+
 test('no glossary example uses three numbers of a question on the page (a linked term would give the answer away)', () => {
   const numbersOf = (text) => (text.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
   for (const entry of GLOSSARY_ENTRIES) {
@@ -449,4 +471,16 @@ test('the wording and data of the review fixes hold', () => {
   assert.match(page, /medical statistics often plots survival curves/);
   // the two AQA exam parts that ask for a probability ask for the exact value
   assert.equal([...page.matchAll(/waits (at most 2|more than 3) minutes\. Give the exact value\./g)].length, 2);
+});
+
+test('the added figures: a difference of areas, the quartiles read across, the join and the jump', () => {
+  const between = FIGURES['cumulative-distribution-functions-between']();
+  assert.deepEqual([hatchedStretchesOf(between), hatchedStretchesOf(between, 'shaded-region-other')], [[[1, 4]], [[1, 2]]]);
+  const quartiles = FIGURES['cumulative-distribution-functions-quartiles']();
+  assert.deepEqual(numberDataOf(quartiles, 'reading-y'), [0.25, 0.5, 0.75]);
+  const levels = numberDataOf(quartiles, 'reading-x').map((mass) => (mass * mass - 1) / 24);
+  levels.forEach((level, i) => assert.ok(isClose(level, [0.25, 0.5, 0.75][i]), `F is ${level}`));
+  const pieces = FIGURES['cumulative-distribution-functions-pieces']();
+  assert.deepEqual([hatchedStretchesOf(pieces), hatchedStretchesOf(pieces, 'shaded-region-other')], [[[0, 3]], [[3, 4]]]);
+  assert.deepEqual(numberDataOf(FIGURES['cumulative-distribution-functions-jump'](), 'jump'), [0.3]);
 });

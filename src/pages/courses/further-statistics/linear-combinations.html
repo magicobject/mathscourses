@@ -144,7 +144,7 @@
       <ol class="ladder"><li>Think about the 100 rolls of the pair of dice. Where was independence used?</li><li>Was it needed to add up the two columns?</li></ol>
       <div class="solution"><p>Adding up two columns of numbers does not depend on how the columns are related, so the means add.</p></div>
     </div>
-    <div class="q" data-answers="165" data-mode="value">
+    <div class="q" data-answers="165" data-mode="value" data-context="business">
       <p class="qtext">The takings of a stall each week have a mean of &pound;480, and its costs have a mean of &pound;315. Profit is takings less costs. Find the mean weekly profit, in pounds. Type the number only.</p>
       <ol class="ladder"><li>Profit is the takings minus the costs, a difference.</li><li>The mean of a difference is the difference of the means.</li></ol>
       <ul class="wrong">
@@ -249,8 +249,9 @@
   <div class="wrap narrow">
     <h2>3. Multiples and sums: 3X is not X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub></h2>
     <p><b>An example first.</b> Roll one die and double the score. That is {m:2X}, and it takes the values 2, 4, 6, 8, 10 and 12, each with probability {m:frac(1, 6)}. Now roll two dice and add. That is {m:X_1+X_2}, which can take any total from 2 to 12.</p>
-    <p>Both have a mean of 7. But the spreads are different. The largest value, 12, has probability {m:frac(1, 6)} for {m:2X}, because one six is enough. For {m:X_1+X_2} it needs two sixes, so it has probability {m:frac(1, 36)}. The picture shows the total of two dice: the middle totals are the most likely, because a high score on one die is often balanced by a low score on the other. That cannot happen with {m:2X}, which uses the same score twice.</p>
-    <figure class="figure-lg">{fig:linear-combinations-dice-total}<figcaption>The total of two fair dice. The extreme totals are rare, because two separate dice need to agree. Doubling one die would make 2 and 12 much more likely.</figcaption></figure>
+    <p>Both have a mean of 7. But the spreads are different. The largest value, 12, has probability {m:frac(1, 6)} for {m:2X}, because one six is enough. For {m:X_1+X_2} it needs two sixes, so it has probability {m:frac(1, 36)}. The first picture shows the total of two dice: the middle totals are the most likely, because a high score on one die is often balanced by a low score on the other. That cannot happen with {m:2X}, which uses the same score twice, so in the second picture no value is more likely than another.</p>
+    <figure class="figure-lg">{fig:linear-combinations-dice-total}<figcaption>The total of two fair dice. The extreme totals are rare, because two separate dice need to agree.</figcaption></figure>
+    <figure class="figure-lg">{fig:linear-combinations-doubled-die}<figcaption>Double the score of one die, on the same scales. Here 2 and 12 are as likely as any other value, so {m:2X} is more spread out. Its variance is {m:4*frac(35, 12)=frac(35, 3)}, twice the {m:frac(35, 6)} of the total.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> for independent {m:X} and {m:Y},</p>
       <p>{md:Var(aX+bY+c)=a^2Var(X)+b^2Var(Y)}</p>
@@ -429,6 +430,7 @@
       <h3>Worked example: does the bolt fit?</h3>
       <p>The width of a hole is {m:X sim N(10.5, 0.0036)} mm and the width of a bolt is {m:Y sim N(10.4, 0.0016)} mm, independently. The bolt fits when the hole is wider than the bolt. Find the probability that a bolt fits a hole.</p>
       <ol class="steps"><li>The bolt fits when {m:D=X-Y} is above 0. {m:E(D)=10.5-10.4=0.1} and {m:Var(D)=0.0036+0.0016=0.0052}, so {m:D sim N(0.1, 0.0052)}.</li><li>The standard deviation is {m:sqrt(0.0052)=0.0721}, so {m:z=frac(0-0.1, 0.0721)=-1.39}, and {m:P(D>0)=0.917}, to 3 significant figures.</li></ol>
+          <figure class="figure-lg">{fig:linear-combinations-bolt}<figcaption>The curve of the difference {m:D}. The bolt fits when {m:D} is above 0, and that is the hatched area.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: who is quicker?</h3>
@@ -535,7 +537,7 @@
       </ul>
       <div class="solution"><p>The load is {m:N(252, 80.64)}, and {m:P(T>267)=0.0474}.</p></div>
     </div>
-    <div class="q" data-answers="0.0313" data-mode="value">
+    <div class="q" data-answers="0.0313" data-mode="value" data-context="food">
       <p class="qtext">A box holds 6 bars of chocolate, each with mass {m:N(40, 2.25)} g, and a wrapper with mass {m:N(12, 0.64)} g, all independent. Find the probability that the total mass is under 245 g, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>The total is six separate bars and one wrapper. Find its mean and its variance.</li><li>Use the normal cumulative distribution function with 245 as the upper value.</li></ol>
       <ul class="wrong">
@@ -543,7 +545,7 @@
       </ul>
       <div class="solution"><p>The total is {m:N(252, 14.14)}, since {m:6*2.25+0.64=14.14}. Then {m:P(T<245)=0.0313}.</p></div>
     </div>
-    <div class="q" data-answers="0.0495" data-mode="value">
+    <div class="q" data-answers="0.0495" data-mode="value" data-context="money">
       <p class="qtext">A caterer buys 4 trays of sandwiches at a price {m:X sim N(13, 2.25)} pounds each, and 3 trays of cakes at a price {m:Y sim N(16, 4)} pounds each, plus a fixed charge of &pound;50. The cost is {m:C=50+4X+3Y}, and the prices are independent. Find the probability that the cost is under &pound;136, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>All the trays of one kind share one price, so each price is counted several times. Square the multipliers.</li><li>Use the normal cumulative distribution function with 136 as the upper value.</li></ol>
       <ul class="wrong">
@@ -559,7 +561,7 @@
       </ul>
       <div class="solution"><p>{m:Var=20*0.8^2=12.8}, so the standard deviation is {m:sqrt(12.8)=3.58}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="engineering">
       <p class="qtext">The weights of the people in a lift are modelled as independent and normal. Which assumption must be stated, to use the total in a calculation?</p>
       <ul class="options">
         <li data-correct>That the weights of the people are independent of each other</li>
@@ -626,7 +628,7 @@
       </ul>
       <div class="solution"><p>{m:Var(X-Y)=Var(X)+Var(Y)}, so {m:Var(Y)=15.4-9.6=5.8}.</p></div>
     </div>
-    <div class="q" data-answers="26" data-mode="value">
+    <div class="q" data-answers="26" data-mode="value" data-context="food">
       <p class="qtext">Sacks of rice each have a mass {m:N(5.5, 0.16)} kg, independently. Find the largest number of sacks for which the probability that their total mass is under 150 kg is above 0.99. Type the whole number only.</p>
       <ol class="ladder"><li>Try values of {m:n}. The total of {m:n} sacks has a mean and variance that are {m:n} times those of one sack.</li><li>Find the probability for each value of {m:n} you try, until it falls below 0.99.</li></ol>
       <ul class="wrong">
@@ -908,6 +910,7 @@
       <li><b>Why 3X is not three separate values.</b> {m:3X} uses one value three times, so a high value is tripled, and nothing balances it. Three separate values can partly cancel, so their total varies less.</li>
       <li><b>Why the normal is special.</b> The sum of two independent normal variables is again normal. For other distributions, such as the total of two dice, the sum has a different shape.</li>
     </ul>
+        <figure class="figure-lg">{fig:linear-combinations-triangle}<figcaption>Independent variables with standard deviations 6 and 8. The variances are the squares on the sides, and the two smaller squares add up to the largest: {m:36+64=100}. So the sum has standard deviation 10, not 14. The difference {m:X-Y} has the same triangle.</figcaption></figure>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Subtracting variances for a difference. The variances add.</li>
@@ -932,7 +935,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Push it!</h2>
-    <div class="q" data-answers="2" data-mode="value">
+    <div class="q" data-answers="2" data-mode="value" data-context="money">
       <p class="qtext">Two independent investments have the same mean return. Their returns have variances 3 and 6. You put a fraction {m:a} of your money in the first and the rest in the second. Find the smallest possible variance of your return. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>Write your return as {m:aX+(1-a)Y}. The mean is the same whatever {m:a} is. What is the variance?</li><li>The variance is a quadratic in {m:a}. Complete the square, or differentiate.</li></ol>
       <ul class="wrong">
@@ -959,6 +962,28 @@
         <p>Means add for any variables, so the mean is {m:50*frac(1, 50)=1}. With 5 people or 5 million the answer is the same.</p>
         <p>The variables are not independent. If 49 people have their own hats, so has the last. The rule for means does not need independence, and that is what makes this work. The rule for variances does.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="linear-combinations">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why the variances of independent variables add even for a difference, and why {m:3X} varies more than the total of three separate values of {m:X}. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>Let {m:X} and {m:Y} be {term:independent-random-variables|independent}, with {m:Var(X)=46} and {m:Var(Y)=75}. {m:X-Y} is {m:X+(-1)Y}, and a multiplier is squared in a variance, so {m:Var(X-Y)=46+(-1)^2*75=121}. That is the same as {m:Var(X+Y)}. Taking away an uncertain value adds uncertainty.</p>
+      <p>{m:3X} is one value counted three times. A high value is tripled and nothing balances it, so {m:Var(3X)=3^2*46=414}. In {m:X_1+X_2+X_3} there are three separate, independent values, and a high one can be partly cancelled by a low one. Their variances add: {m:3*46=138}. The means are equal, but the spreads are not.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that the {m:-1} is squared, so the variances add for a difference <a class="explain-back" href="#s-2-variances-add-even-for-a-difference">Look again: Variances add, even for a difference</a></li>
+        <li>says that the variables must be independent for the variances to add <a class="explain-back" href="#s-2-variances-add-even-for-a-difference">Look again: Variances add, even for a difference</a></li>
+        <li>tells one value multiplied by 3 from three separate values added <a class="explain-back" href="#s-3-multiples-and-sums-3x-is-not-x-1-x-2-x">Look again: Multiples and sums: 3X is not X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub></a></li>
+        <li>says that the two have the same mean, and that {m:3X} has the larger variance <a class="explain-back" href="#s-3-multiples-and-sums-3x-is-not-x-1-x-2-x">Look again: Multiples and sums: 3X is not X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub></a></li>
+      </ul>
     </div>
   </div>
 </section>

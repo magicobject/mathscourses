@@ -61,14 +61,17 @@ test.describe('the exponential distribution page marks answers as it promises', 
 });
 
 test.describe('the exponential distribution page is well formed', () => {
-  test('its figures are drawn: the calls on a time line, and two densities', async ({ page }) => {
+  test('its figures are drawn: the calls on a time line, two densities, and the tail for lack of memory', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const timeLines = page.locator('svg.graph-svg[data-figure="eventLine"]');
     await expect(timeLines).toHaveCount(1);
     await expect(timeLines.first().locator('.event-mark')).toHaveCount(9);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
-    await expect(curves).toHaveCount(1);
+    await expect(curves).toHaveCount(5);
+    await expect(page.locator('svg.graph-svg[data-figure="emptyWindow"]')).toHaveCount(1);
     await expect(curves.first()).toHaveAttribute('data-curves', '2');
+    await expect(page.locator('svg.graph-svg[aria-labelledby="exponential-distribution-tail-t exponential-distribution-tail-d"]').locator('.shaded-region')).toHaveCount(1);
+    await expect(curves.last()).toHaveAttribute('data-curves', '3');
   });
 
   test('the page fits a 320px screen with no sideways scroll, and every formula fits its column, light and dark', async ({ page }) => {

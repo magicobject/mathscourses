@@ -72,6 +72,6 @@ export const TRANSFORM_FIGURES = {
       const x = (v) => 40 + (v - 11.25) * 160;
       return [rect(x(11.5), 84, x(12.5) - x(11.5), 36, 'fg'), line(24, 102, 296, 102, 'thin'), ...[11.5, 12, 12.5].map((v) => line(x(v), 92, x(v), 112, 'thin')),
         ...[[11.5, '11.5'], [12, '12'], [12.5, '12.5']].map(([v, l]) => text(x(v), 140, l, 'sm')), line(x(12), 62, x(12), 120, 's-hl bold'), text(x(12), 52, 'target 12 cm', 'lg c-hl'),
-        arrow(x(12) + 6, 160, x(12.5) - 1, 160, 's-teal'), text(x(12.25), 182, 'tolerance 0.5 cm', 'sm c-teal'), text(48, 80, 'too short', 'sm'), text(272, 80, 'too long', 'sm'), text(x(12.25) + 8, 76, 'accepted', 'sm')];
+        arrow(x(12) + 6, 160, x(12.5) - 1, 160, 's-teal'), text(x(12.25), 182, 'tolerance 0.5 cm', 'sm c-teal'), text(48, 62, 'too short', 'sm'), text(272, 62, 'too long', 'sm'), text(x(12.25) + 8, 76, 'accepted', 'sm')];
     })()),
 };

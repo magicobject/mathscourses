@@ -114,7 +114,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: waiting for the r-th success</h2>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">A mechanic inspects cars one at a time, each with a faulty brake light independently with the same probability. Which variable is best modelled by a negative binomial distribution?</p>
       <ul class="options">
         <li data-correct>The number of cars inspected until she has found 3 with a faulty brake light</li>
@@ -152,7 +152,7 @@
       <ol class="ladder"><li>How many successes are being waited for?</li><li>Which distribution waits for one?</li></ol>
       <div class="solution"><p>{m:r=1} means waiting for the first success, which is the geometric distribution {m:"Geo"(0.3)}.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="food">
       <p class="qtext">A taster keeps trying cheeses until she has found 3 that she likes. Her record, in order, is: no, yes, no, no, yes, yes. In this course, what is the value of {m:X}?</p>
       <ul class="options">
         <li data-correct>6</li>
@@ -216,7 +216,7 @@
       </ul>
       <div class="solution"><p>{m:P(X=5)=nCr(4, 2)*0.25^3*0.75^2=6*0.015625*0.5625=0.052734}, which is 0.0527.</p></div>
     </div>
-    <div class="q" data-answers="0.1323" data-mode="value">
+    <div class="q" data-answers="0.1323" data-mode="value" data-context="money">
       <p class="qtext">Each passer-by gives to a street fundraiser with probability 0.3, independently. Find the probability that her 2nd gift is from the 4th person she asks. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim "NB"(2, 0.3)}, and you want {m:P(X=4)}.</li><li>The 4th person gives. Which of the first 3 people also gave?</li></ol>
       <ul class="wrong">
@@ -260,6 +260,7 @@
     <h2>3. Mean and variance</h2>
     <p><b>An example first.</b> A fair coin shows a head on average once in every 2 tosses, so the average wait for the first head is 2 tosses. To get 3 heads, the wait for the first head, then the wait from there for the second, then the wait from there for the third, are three waits, each with mean 2. So the mean number of tosses for 3 heads is {m:3*2=6}, which is {m:frac(r, p)} with {m:r=3} and {m:p=0.5}.</p>
     <p>The variance works in the same way. Each wait is geometric, with variance {m:frac(1-0.5, 0.5^2)=2}. The three waits are independent, because the trials start afresh after each success, so their variances add: {m:3*2=6}.</p>
+        <figure class="figure-lg">{fig:negative-binomial-three-waits}<figcaption>The seven trials of lesson 1, cut after each success. The three waits add up to the whole: {m:2+3+2=7}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> if {m:X sim "NB"(r, p)}, then</p>
       <p>{md:E(X)=frac(r, p)}</p>
@@ -354,6 +355,7 @@
       <p>{md:P(X<=x)=P(Y>=r)}</p>
       <p>This turns &ldquo;at most {m:x} trials&rdquo; into a binomial calculation, and so does its other side: {m:P(X>x)=P(Y<=r-1)}.</p>
     </div>
+        <figure class="figure-lg">{fig:negative-binomial-three-models}<figcaption>In the first row the number of trials is fixed, and the successes are counted. In the other two the number of successes is fixed, and the trials are counted.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: three situations</h3>
       <p>A contestant spells each word correctly with probability 0.3, independently. Say which model fits each variable, and give its parameters.</p>
@@ -387,7 +389,7 @@
       <ol class="ladder"><li>What is fixed in advance, and what is counted?</li><li>How many successes does the researcher wait for?</li></ol>
       <div class="solution"><p>The number of successes, 8, is fixed and the number of trials is counted: negative binomial.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="medicine">
       <p class="qtext">A clinic treats 25 patients, and each recovers with the same probability, independently. Which model fits the number of patients who recover?</p>
       <ul class="options">
         <li data-correct>Binomial: a fixed number of trials, with the successes counted</li>
@@ -406,7 +408,7 @@
       </ul>
       <div class="solution"><p>{m:P(X<=5)=P(Y>=3)=1-P(Y<=2)}, where {m:Y sim B(5, 0.55)}. {m:P(Y<=2)=0.406873}, so {m:P(X<=5)=0.593127}, which is 0.5931.</p></div>
     </div>
-    <div class="q" data-answers="0.0972" data-mode="value">
+    <div class="q" data-answers="0.0972" data-mode="value" data-context="music">
       <p class="qtext">A choir needs 3 tenors, and each volunteer who auditions is a tenor with probability 0.3, independently. Find the probability that the 3rd tenor is the 7th volunteer to audition, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>{m:X sim "NB"(3, 0.3)}, and you want {m:P(X=7)}.</li><li>The 7th volunteer is a tenor, and 2 of the first 6 are as well.</li></ol>
       <ul class="wrong">
@@ -450,7 +452,7 @@
       <ol class="ladder"><li>After a heart is dealt, is the chance that the next card is a heart still the same?</li><li>Which condition is about each trial not affecting the next?</li></ol>
       <div class="solution"><p>The probability that the next card is a heart depends on the cards already dealt, so the trials are not independent and {m:p} is not constant. In fact at most 42 cards can be needed, but a negative binomial variable has no largest value.</p></div>
     </div>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-context="sport">
       <p class="qtext">A student models the number of attempts a learner needs to land a skateboard trick 4 times as {m:"NB"(4, p)}. Why might the model fail?</p>
       <ul class="options">
         <li data-correct>The learner improves with practice, so the probability of landing it is likely to rise from one attempt to the next</li>
@@ -817,6 +819,28 @@
         <p>They are the most likely values too. In general {m:frac(P(X=x+1), P(X=x))=frac(x(1-p), x-3)}, which gets smaller as {m:x} grows. So the probabilities rise until this ratio is 1, and fall after that.</p>
         <p>The mean is {m:frac(4, 0.25)=16}, well above 12 and 13, because the distribution has a long tail to the right.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="negative-binomial">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain where each part of the formula for {m:P(X=x)} comes from when {m:X sim "NB"(r, p)}, and why the last trial is treated differently from the others. Say how this differs from a binomial count. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>An archer shoots until she has hit the centre 6 times. Each shot hits with probability 0.6, independently. The number of hits is fixed and the shots are counted, so the number of shots is {m:X sim "NB"(6, 0.6)}. A binomial model would fix the number of shots and count the hits.</p>
+      <p>For {m:X=9}, shot 9 must be the 6th hit, because that is what makes her stop. So the first 8 shots hold exactly 5 hits, in {m:nCr(8, 5)=56} orders. Each order has 6 hits and 3 misses, and the shots are independent, so its probability is {m:0.6^6*0.4^3}. Then {m:P(X=9)=56*0.6^6*0.4^3=0.1672}. Choosing from all 9 shots would let the 6th hit come too early.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that the number of successes is fixed and the number of trials is counted, with independent trials and the same {m:p} <a class="explain-back" href="#s-1-waiting-for-the-r-th-success">Look again: Waiting for the r-th success</a></li>
+        <li>says that the last trial must be a success, so the other {m:r-1} successes are chosen from the first {m:x-1} trials <a class="explain-back" href="#s-2-building-the-formula">Look again: Building the formula</a></li>
+        <li>says why every order has the same probability, {m:p^r (1-p)^(x-r)} <a class="explain-back" href="#s-2-building-the-formula">Look again: Building the formula</a></li>
+        <li>says how this differs from a binomial count, where the number of trials is fixed <a class="explain-back" href="#s-4-binomial-geometric-or-negative-binomia">Look again: Binomial, geometric or negative binomial?</a></li>
+      </ul>
     </div>
   </div>
 </section>

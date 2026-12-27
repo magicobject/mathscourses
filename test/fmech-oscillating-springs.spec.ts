@@ -54,6 +54,7 @@ test.describe('the oscillating springs page is well formed', () => {
   test('the five figures are drawn', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg[data-figure="springLine"]')).toHaveCount(2);
+    for (const kind of ['twoSprings', 'tableStrings', 'verticalStrings']) await expect(page.locator(`svg[data-figure="${kind}"]`)).toHaveCount(1);
     await expect(page.locator('svg[data-figure="referenceCircle"]')).toHaveCount(1);
     await expect(page.locator('svg[data-figure="motionGraph"]')).toHaveCount(1);
     await expect(page.locator('svg[data-figure="forceDiagram"]')).toHaveCount(1);

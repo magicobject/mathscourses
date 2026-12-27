@@ -285,6 +285,8 @@
         <li>To find {m:sec(theta)} from {m:tan(theta)}, take a square root, and choose the sign from the quadrant. Secant has the sign of cosine.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-identity-tan}<figcaption>Look at the triangle with base 1, for an acute angle {m:theta}. Its upright side is {m:tan(theta)} and its longest side is {m:sec(theta)}. Pythagoras' theorem gives the first identity.</figcaption></figure>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-identity-cot}<figcaption>Look at the triangle with upright side 1. Its base is {m:cot(theta)} and its longest side is {m:cosec(theta)}. Pythagoras' theorem gives the second identity.</figcaption></figure>
     <span id="proof-tan-squared-sec-squared"></span>
     <div class="key">
       <p><b>Proof you should be able to write.</b> Show that {m:1+tan^2(theta)=sec^2(theta)} for {m:cos(theta) != 0}.</p>
@@ -506,6 +508,9 @@
     <h2>5. Inverse trigonometric functions</h2>
     <p>A calculator key such as {m:sin^(-1)} takes a ratio and gives back an angle. It undoes sine. In <a href="functions.html">Functions</a> you saw that only a one-to-one function has an inverse. Sine is not one-to-one: {m:sin(30deg)=0.5} and {m:sin(150deg)=0.5}, and infinitely many other angles have a sine of 0.5 too. If it had an inverse, that inverse would have to give more than one answer for the input 0.5. A function gives one output for each input.</p>
     <p>The fix is a {term:restricted-domain|restricted domain}. Choose one piece of the graph where each value appears once and every value of the function is reached. The inverse of that piece is the function. Each of the three has its own piece, and the answer a calculator gives is the {term:principal-value|principal value}.</p>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-piece-sin}<figcaption>Look at the line {m:y=0.5}. It meets the wave four times here, but it meets the solid piece once, at {m:30deg}.</figcaption></figure>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-piece-cos}<figcaption>Look at the solid piece of the cosine wave. It falls from 1 to {m:-1}, from {m:0deg} to {m:180deg}.</figcaption></figure>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-piece-tan}<figcaption>Look at the solid branch of the tangent graph, between the two asymptotes. It takes every value once.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the inverse trigonometric functions. <b>[Learn]</b></p>
       <ul class="tick">
@@ -747,7 +752,7 @@
         <li>{m:sin(150deg)=0.5}, and {m:sin^(-1)(0.5)=30deg}. So {m:sin^(-1)(sin(150deg))=30deg}, not 150&deg;. The angle 150&deg; is outside the range of {m:sin^(-1)}.</li>
         <li>{m:cos(200deg)=cos(160deg)}, because the cosine is symmetric about 180&deg; ({m:360-200=160}). And 160&deg; is in the range 0&deg; to 180&deg;. So {m:cos^(-1)(cos(200deg))=160deg}.</li>
       </ol>
-      <!-- No figure: the arcsin and arccos figures show the ranges. -->
+      <figure class="figure-lg">{fig:trig-reciprocal-inverse-same-sine}<figcaption>Look at the arrow. 150&deg; and 30&deg; have the same sine, and only 30&deg; is on the solid piece.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: tangent</h3>
@@ -766,8 +771,9 @@
         <li>{m:sin^2(alpha)=1-frac(9, 25)=frac(16, 25)}, so {m:sin(alpha)=frac(4, 5)} or {m:-frac(4, 5)}.</li>
         <li>{m:alpha} is between 0&deg; and 180&deg;, where sine is not negative. So {m:sin(cos^(-1)(frac(3, 5)))=frac(4, 5)}. This is the 3-4-5 triangle.</li>
       </ol>
-      <!-- No figure: the 3-4-5 triangle in lesson 1 shows these sides. -->
+      <!-- The picture is below this box, where it has the full width. -->
     </div>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-alpha-triangle}<figcaption>Look at the triangle for the example above. The side next to the angle {m:alpha} is 3 and the longest side is 5, so {m:cos(alpha)=frac(3, 5)}. The third side is b.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a negative value</h3>
       <p>Find {m:tan(sin^(-1)(-frac(5, 13)))}.</p>
@@ -776,8 +782,9 @@
         <li>{m:cos^2(alpha)=1-frac(25, 169)=frac(144, 169)}. The angle is in the range of {m:sin^(-1)}, where cosine is not negative, so {m:cos(alpha)=frac(12, 13)}.</li>
         <li>{m:tan(alpha)=frac(sin(alpha), cos(alpha))=frac(-5/13, 12/13)=-frac(5, 12)}.</li>
       </ol>
-      <!-- No figure: this is an exact value from the identity. -->
+      <!-- The picture is below this box, where it has the full width. -->
     </div>
+    <figure class="figure-lg">{fig:trig-reciprocal-inverse-negative-angle}<figcaption>Look at the point {m:(12, -5)}, for the example above. The angle {m:alpha} turns clockwise from the x-axis, so it is negative. The upright side is 5 long, and the point is below the axis. So its sine is negative and its cosine is positive.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find {m:cos(sin^(-1)(frac(3, 5)))}.</p>

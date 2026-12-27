@@ -7,7 +7,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, CYLINDER_CONE_G, SCOOPED_G } from '../src/book/fmech/figures/centre-of-mass-solids.mjs';
+import { FIGURES, CYLINDER_CONE_G, ROOT_SOLID_G, SCOOPED_G, DENSER_ROD } from '../src/book/fmech/figures/centre-of-mass-solids.mjs';
+import { drawnCross, drawnPolygon } from '../test/support/fmech-drawn-marks.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-solids.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-solids.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -315,7 +316,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the solids the page states, and question figures carry no G', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 8);
+  assert.equal(names.length, 13);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const pointsOf = (svg) => [...svg.matchAll(/data-points="([^"]*)"/g)].map((m) => m[1].split(' ').map((pair) => pair.split(',').map(Number)));
   const onProfile = (points, curve) => points.every(([x, y]) => Math.abs(Math.abs(y) - curve(x)) < 1e-5);
@@ -324,6 +325,14 @@ test('the figures are drawn from the solids the page states, and question figure
   assert.match(FIGURES['centre-of-mass-solids-cone-vertex'](), new RegExp(`data-mark="G" data-at="${exactText(CONE_FRACTION * 4)},0"`));
   assert.match(FIGURES['centre-of-mass-solids-cone-base'](), new RegExp(`data-mark="G" data-at="0,${exactText(coneCentreAboveBase(4))}"`));
   assert.match(FIGURES['centre-of-mass-solids-hemisphere'](), new RegExp(`data-mark="G" data-at="${exactText(hemisphereCentre(3))},0"`));
+  // lesson 3's row of particles balances where the integrals put G, and the lifted disc is the one the section shows
+  assert.ok(Math.abs(ROOT_SOLID_G - 8 / 3) < 1e-12);
+  const particles = FIGURES['centre-of-mass-solids-particles']();
+  const discs = [...particles.matchAll(/data-disc-centre="([^"]+)"[^>]* r="([^"]+)"/g)].map((m) => [Number(m[1]), Number(m[2]) ** 2]);
+  assert.equal(discs.length, 8);
+  const balance = discs.reduce((sum, [x, mass]) => sum + x * mass, 0) / discs.reduce((sum, [, mass]) => sum + mass, 0);
+  assert.ok(Math.abs(balance - ROOT_SOLID_G) < 0.02, `the drawn dots balance at ${balance}`);
+  assert.match(FIGURES['centre-of-mass-solids-lifted-disc'](), /data-disc-at="2.5" data-disc-radius="1.58"/);
   for (const name of ['centre-of-mass-solids-q-toy', 'centre-of-mass-solids-q-frustum']) assert.doesNotMatch(FIGURES[name](), /data-mark=|lamina-mark/, name);
 });
 
@@ -349,4 +358,20 @@ test('the page keeps the course letters: no P or Q particles, no "book", no "cen
   assert.doesNotMatch(fullPage, /\{m:[PQ]\}/);
   const letters = /<p><b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   for (const letter of ['{m:O}', '{m:G}', '{m:bar(x)}', '{m:y}', '{m:delta x}', '{m:C}', '{m:V}', '{m:M}', '{m:rho}', '{m:h}', '{m:r}', '{m:H}', '{m:a}', '{m:A}', '{m:B}', '{m:k}']) assert.ok(letters.includes(letter), `${letter} is defined`);
+});
+
+test('the denser rod has its centre of mass where the worked example finds it', () => {
+  const { length, massPerMetre, centre } = DENSER_ROD;
+  const pieces = Array.from({ length: 3000 }, (_, piece) => ((piece + 0.5) * length) / 3000);
+  const mass = pieces.reduce((sum, x) => sum + massPerMetre(x), 0);
+  const moment = pieces.reduce((sum, x) => sum + x * massPerMetre(x), 0);
+  assert.ok(Math.abs(moment / mass - centre) < 1e-4);
+  assert.match(FIGURES['centre-of-mass-solids-denser-rod'](), /data-length="3" data-centre="2"/);
+  const svg = FIGURES['centre-of-mass-solids-denser-rod']();
+  const [endA, topB, bottomB] = drawnPolygon(svg, 'class="beam-bar"');
+  assert.ok(Math.abs((drawnCross(svg, 'G')[0] - endA[0]) / (topB[0] - endA[0]) - centre / length) < 0.001, 'G is two thirds of the way along the drawn rod');
+  const [pieceTopLeft, pieceTopRight, , pieceBottomLeft] = drawnPolygon(svg, 'data-piece=');
+  const thicknessPerMetre = (bottomB[1] - topB[1]) / (topB[0] - endA[0]);
+  assert.ok(Math.abs((pieceBottomLeft[1] - pieceTopLeft[1]) / (pieceTopLeft[0] - endA[0]) - thicknessPerMetre) < 0.001, 'the thickness is in proportion to the distance from A');
+  assert.ok(pieceTopRight[0] > pieceTopLeft[0]);
 });

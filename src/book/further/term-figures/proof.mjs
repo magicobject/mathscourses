@@ -9,16 +9,17 @@ function proofByInduction() {
   const cy = 150;
   const w = 58;
   const h = 56;
-  const centres = [45, 135, 225, 365, 465];
+  const centres = [45, 135, 225, 350, 458];
+  const widths = [w, w, w, w, 84];
   const names = ['P(1)', 'P(2)', 'P(3)', 'P(k)', 'P(k+1)'];
   let body = '';
-  centres.forEach((cx, i) => { body += labelledBox(cx, cy, w, h, names[i], { fill: i === 0 ? TINT : '' }); });
-  for (const [a, b] of [[0, 1], [1, 2], [3, 4]]) body += arrow(centres[a] + w / 2 + 4, cy, centres[b] - w / 2 - 4, cy, { colour: 'strand', width: 4 });
-  body += text(295, cy + 8, '...', { cls: 'big' });
-  body += text(45, cy - 56, 'basis', { cls: 'small' }) + text(45, cy - 36, 'true', { cls: 'small' });
-  body += text(415, cy - 56, 'step', { cls: 'small' });
-  body += text(260, 262, 'P(1) is true, and each one makes the next one true,', { cls: 'small' });
-  body += text(260, 292, 'so every P(n) is true', { cls: 'small' });
+  centres.forEach((cx, i) => { body += labelledBox(cx, cy, widths[i], h, names[i], { fill: i === 0 ? TINT : '' }); });
+  for (const [a, b] of [[0, 1], [1, 2], [3, 4]]) body += arrow(centres[a] + widths[a] / 2 + 4, cy, centres[b] - widths[b] / 2 - 4, cy, { colour: 'strand', width: 4 });
+  body += text(288, cy + 8, '...', { cls: 'big' });
+  body += text(45, cy - 76, 'basis', { cls: 'small' }) + text(45, cy - 40, 'true', { cls: 'small' });
+  body += text(398, cy - 56, 'step', { cls: 'small' });
+  body += text(260, 262, 'P(1) is true, and each one', { cls: 'small' }) + text(260, 298, 'makes the next one true,', { cls: 'small' });
+  body += text(260, 334, 'so every P(n) is true', { cls: 'small' });
   return frame('proof-by-induction', 'How proof by induction works', 'A row of boxes labelled P of 1, P of 2, P of 3, a gap marked with dots, then P of k and P of k plus 1. The first box is shaded and marked basis, true. An arrow runs from each box to the next, and the arrow from P of k to P of k plus 1 is marked step. Below, the sentence says that P of 1 is true and each one makes the next one true, so every P of n is true.', body);
 }
 

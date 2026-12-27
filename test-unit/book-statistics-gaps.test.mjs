@@ -753,7 +753,7 @@ test('the symbol multiple-choice questions: the right option says what the quest
 
 test('set notation worked and faded examples: every number is recomputed from the Venn diagram and the formula', () => {
   const workedSection = probabilityRegion.slice(probabilityRegion.indexOf('<h2>12. Set notation'), probabilityRegion.indexOf('Find n(A), n(A'));
-  const counts = numericCounts(readVennCounts(/<svg[\s\S]*?<\/svg>/.exec(workedSection)[0]));
+  const counts = numericCounts(readVennCounts(/<svg(?=[^>]*aria-labelledby="pbs-venn-13-t )[\s\S]*?<\/svg>/.exec(workedSection)[0]));
   const total = sum(Object.values(counts));
   const worked = blockWith(probabilityBlocks, 'Find n(A), n(A').text;
   assert.ok(worked.includes('40 items') && total === 40);

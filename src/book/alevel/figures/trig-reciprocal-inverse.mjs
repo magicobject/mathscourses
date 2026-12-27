@@ -238,6 +238,7 @@ const finish = (p, meta) => {
 const rad = (d) => (d * Math.PI) / 180;
 const sinD = (x) => Math.sin(rad(x));
 const cosD = (x) => Math.cos(rad(x));
+const tanD = (x) => Math.tan(rad(x));
 const secD = (x) => 1 / Math.cos(rad(x));
 const cosecD = (x) => 1 / Math.sin(rad(x));
 const cotD = (x) => Math.cos(rad(x)) / Math.sin(rad(x));
@@ -247,6 +248,20 @@ const arccosF = (x) => Math.acos(clamp1(x));
 const t3 = (v) => (Math.round(v * 1000) / 1000).toString();
 const half = (x) => x; // y = x
 const THETA0 = Math.atan2(3, 4); // the angle of the 3-4-5 triangle
+const ALPHA = String.fromCharCode(0x3b1);
+const IDENTITY_ANGLE = (40 * Math.PI) / 180; // any acute angle: the identity triangles are labelled with letters only
+
+/** A right-angled triangle with the angle theta at the origin, base `base` and upright `height`, the sides named by `tags`. */
+function identityTriangle(id, { base, height, ymax, keyText, tags }) {
+  const p = sketch(id, { xmin: -0.3, xmax: 1.7, ymin: -0.35, ymax, rows: 1, equal: true });
+  keyRow(p, id, 0, '', keyText);
+  seg(p, id, { name: 'adj', x1: 0, y1: 0, x2: base, y2: 0, text: tags.base });
+  seg(p, id, { name: 'opp', x1: base, y1: 0, x2: base, y2: height, text: tags.height });
+  seg(p, id, { name: 'hyp', x1: 0, y1: 0, x2: base, y2: height, text: tags.hyp });
+  draw(p, id, [arcOf('angle', 0.3, 0, IDENTITY_ANGLE, 'curve-b')]);
+  tag(p, id, { name: 'ang', x: 0.45 * Math.cos(IDENTITY_ANGLE / 2), y: 0.45 * Math.sin(IDENTITY_ANGLE / 2), text: THETA });
+  return p;
+}
 
 export const FIGURES = {
   // ---- 1. the 3-4-5 triangle: cos, sin, tan and their reciprocals ----
@@ -265,6 +280,71 @@ export const FIGURES = {
       id,
       title: 'A right-angled triangle with sides 4, 3 and 5, and the angle theta at the origin',
       desc: `A right-angled triangle. Its base runs along the x-axis from the origin to the point (4, 0) and is labelled 4. Its upright side runs from (4, 0) up to the point (4, 3) and is labelled 3. Its longest side, the hypotenuse, runs from the origin to (4, 3) and is labelled 5. The angle ${THETA} is at the origin, between the base and the hypotenuse, marked with a small dashed arc. The key above the triangle gives the three ratios and their reciprocals: cos(${THETA}) = 4/5 and sec(${THETA}) = 5/4, sin(${THETA}) = 3/5 and cosec(${THETA}) = 5/3, tan(${THETA}) = 3/4 and cot(${THETA}) = 4/3.`,
+    });
+  },
+
+  // ---- 3. the identities as triangles: Pythagoras on base 1, and on upright 1 ----
+  'trig-reciprocal-inverse-identity-tan': () => {
+    const id = 'trig-reciprocal-inverse-identity-tan';
+    const t = Math.tan(IDENTITY_ANGLE);
+    const p = identityTriangle(id, { base: 1, height: t, ymax: 1.15, keyText: `1 + tan^2(${THETA}) = sec^2(${THETA})`, tags: { base: '1', height: `tan(${THETA})`, hyp: `sec(${THETA})` } });
+    return finish(p, {
+      id,
+      title: 'A right-angled triangle with base 1, upright side tan(theta) and longest side sec(theta)',
+      desc: `A right-angled triangle for an acute angle ${THETA}, which is at the origin and marked with a small dashed arc. The base is labelled 1. The upright side, on the right, is labelled tan(${THETA}). The longest side, from the origin to the top corner, is labelled sec(${THETA}). The key above reads 1 + tan squared of ${THETA} = sec squared of ${THETA}.`,
+    });
+  },
+
+  'trig-reciprocal-inverse-identity-cot': () => {
+    const id = 'trig-reciprocal-inverse-identity-cot';
+    const c = 1 / Math.tan(IDENTITY_ANGLE);
+    const p = identityTriangle(id, { base: c, height: 1, ymax: 1.35, keyText: `1 + cot^2(${THETA}) = cosec^2(${THETA})`, tags: { base: `cot(${THETA})`, height: '1', hyp: `cosec(${THETA})` } });
+    return finish(p, {
+      id,
+      title: 'A right-angled triangle with base cot(theta), upright side 1 and longest side cosec(theta)',
+      desc: `A right-angled triangle for an acute angle ${THETA}, which is at the origin and marked with a small dashed arc. The base is labelled cot(${THETA}). The upright side, on the right, is labelled 1. The longest side, from the origin to the top corner, is labelled cosec(${THETA}). The key above reads 1 + cot squared of ${THETA} = cosec squared of ${THETA}.`,
+    });
+  },
+
+  // ---- 7. exact values: a triangle for an inverse cosine, and a point below the x-axis for an inverse sine of a negative value ----
+  'trig-reciprocal-inverse-alpha-triangle': () => {
+    const id = 'trig-reciprocal-inverse-alpha-triangle';
+    const alpha = Math.acos(3 / 5);
+    const p = sketch(id, { xmin: -1.5, xmax: 5.5, ymin: -1.2, ymax: 4.8, rows: 1, equal: true });
+    keyRow(p, id, 0, '', `cos(${ALPHA}) = 3/5`);
+    seg(p, id, { name: 'adj', x1: 0, y1: 0, x2: 3, y2: 0, text: '3' });
+    seg(p, id, { name: 'opp', x1: 3, y1: 0, x2: 3, y2: 4, text: 'b' });
+    seg(p, id, { name: 'hyp', x1: 0, y1: 0, x2: 3, y2: 4, text: '5' });
+    draw(p, id, [arcOf('angle', 1, 0, alpha, 'curve-b')]);
+    tag(p, id, { name: 'ang', x: 1.55 * Math.cos(alpha / 2), y: 1.55 * Math.sin(alpha / 2), text: ALPHA });
+    return finish(p, {
+      id,
+      title: 'A right-angled triangle with the angle alpha, the side next to it 3 and the longest side 5',
+      desc: `A right-angled triangle. The angle ${ALPHA} is at the origin, marked with a small dashed arc. The side along the x-axis, next to the angle, is labelled 3. The longest side, from the origin to the top corner, is labelled 5. The third side, upright on the right, is labelled b. The key above reads cos(${ALPHA}) = 3/5.`,
+    });
+  },
+
+  'trig-reciprocal-inverse-negative-angle': () => {
+    const id = 'trig-reciprocal-inverse-negative-angle';
+    const alpha = Math.asin(-5 / 13);
+    const r = 5;
+    const p = sketch(id, { xmin: -1.5, xmax: 14.5, ymin: -7.5, ymax: 3, rows: 1, equal: true });
+    keyRow(p, id, 0, '', `sin(${ALPHA}) = -5/13`);
+    seg(p, id, { name: 'adj', x1: 0, y1: 0, x2: 12, y2: 0, text: '12' });
+    seg(p, id, { name: 'opp', x1: 12, y1: 0, x2: 12, y2: -5, text: '5' });
+    seg(p, id, { name: 'hyp', x1: 0, y1: 0, x2: 12, y2: -5, text: '13' });
+    draw(p, id, [{ name: 'angle', cls: 'curve-b', fn: (x) => -Math.sqrt(Math.max(0, r * r - x * x)), from: r * Math.cos(alpha), to: r, arc: { r, a0: alpha, a1: 0 } }]);
+    // the arrowhead shows that the angle turns clockwise, from the x-axis down to OP
+    const [ex, ey] = [p.X(r * Math.cos(alpha)), p.Y(r * Math.sin(alpha))];
+    const [ux, uy] = [Math.sin(alpha), Math.cos(alpha)]; // the clockwise direction at the end of the arc, in pixels
+    const at = (along, across) => `${f2(ex + ux * along - uy * across)},${f2(ey + uy * along + ux * across)}`;
+    p.raw(`<polygon class="arrowhead" points="${at(0, 0)} ${at(-13, 7)} ${at(-13, -7)}"/>`);
+    tag(p, id, { name: 'ang', x: 7 * Math.cos(alpha / 2), y: 7 * Math.sin(alpha / 2), text: `negative ${ALPHA}` });
+    mark(p, id, { name: 'p', x: 12, y: -5, text: '(12, -5)' });
+    return finish(p, {
+      id,
+      title: 'The point (12, -5) joined to the origin, with the negative angle alpha turning clockwise from the x-axis',
+      desc: `A pair of axes with the same scale on both. The marked point (12, -5) is below the x-axis and is joined to the origin by a solid line labelled 13. A solid line labelled 12 runs along the x-axis from the origin, and a solid line labelled 5 drops from its end to the point, which is 5 below the axis. A dashed arc with an arrowhead turns clockwise from the x-axis down to the longest side. It is labelled negative ${ALPHA}, because a clockwise angle is negative. The key above reads sin(${ALPHA}) = -5/13.`,
     });
   },
 
@@ -320,6 +400,76 @@ export const FIGURES = {
       id,
       title: 'The graph of y = cot(x) from 0 degrees to 360 degrees, with vertical asymptotes at 0, 180 and 360 degrees',
       desc: `The graph of y = cot(x) from 0${DEG} to 360${DEG}, in two pieces that each fall from left to right. Dashed vertical lines, labelled x = 180${DEG} and x = 360${DEG}, are asymptotes, and the y-axis is the asymptote at 0${DEG}. In the first piece the curve comes down from far above, passes through the marked point (45${DEG}, 1), crosses the x-axis at the marked point (90${DEG}, 0), passes through the marked point (135${DEG}, -1) and goes down towards the asymptote at 180${DEG}. The second piece is the same shape, 180${DEG} further to the right.`,
+    });
+  },
+
+  // ---- lesson 5: the one piece of sine, cosine and tangent that is kept (solid), and the rest (dashed) ----
+  'trig-reciprocal-inverse-piece-sin': () => {
+    const id = 'trig-reciprocal-inverse-piece-sin';
+    const p = sketch(id, { xmin: -400, xmax: 400, ymin: -2.2, ymax: 2.2, rows: 2, height: 500 });
+    keyRow(p, id, 0, 'curve', `kept: ${MINUS}90${DEG} to 90${DEG}`);
+    keyRow(p, id, 1, 'curve-b', 'the rest of y = sin(x)');
+    draw(p, id, [{ name: 'left', cls: 'curve-b', fn: sinD, from: -360, to: -90 }, { name: 'kept', fn: sinD, from: -90, to: 90 }, { name: 'right', cls: 'curve-b', fn: sinD, from: 90, to: 360 }]);
+    level(p, id, { name: 'k', y: 0.5, text: 'y = 0.5', at: 400 });
+    for (const [name, x] of [['s1', -330], ['s2', -210], ['s3', 30], ['s4', 150]]) mark(p, id, { name, x, y: 0.5, text: `${x}${DEG}` });
+    mark(p, id, { name: 'e1', x: -90, y: -1, text: `(-90${DEG}, -1)` });
+    mark(p, id, { name: 'e2', x: 90, y: 1, text: `(90${DEG}, 1)` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = sin(x) from -360 degrees to 360 degrees, with only the piece from -90 degrees to 90 degrees kept',
+      desc: `The sine wave from -360${DEG} to 360${DEG}. The piece from -90${DEG} to 90${DEG} is solid. It rises all the way from the marked end point (-90${DEG}, -1) to the marked end point (90${DEG}, 1). The rest of the wave is dashed. A thin dashed horizontal line, labelled y = 0.5, meets the wave at four marked points: (-330${DEG}, 0.5), (-210${DEG}, 0.5), (30${DEG}, 0.5) and (150${DEG}, 0.5). Only (30${DEG}, 0.5) is on the solid piece.`,
+    });
+  },
+
+  // ---- lesson 7: the angle in the range with the same sine is a move along a horizontal line ----
+  'trig-reciprocal-inverse-same-sine': () => {
+    const id = 'trig-reciprocal-inverse-same-sine';
+    const p = sketch(id, { xmin: -130, xmax: 400, ymin: -1.3, ymax: 1.7, rows: 2, height: 640 });
+    keyRow(p, id, 0, 'curve', `kept: ${MINUS}90${DEG} to 90${DEG}`);
+    keyRow(p, id, 1, 'curve-b', 'the rest of y = sin(x)');
+    draw(p, id, [{ name: 'kept', fn: sinD, from: -90, to: 90 }, { name: 'rest', cls: 'curve-b', fn: sinD, from: 90, to: 360 }]);
+    level(p, id, { name: 'k', y: 0.5, text: 'y = 0.5', at: 330 });
+    // the arrow runs along the line, from the angle outside the range to the angle inside it
+    seg(p, id, { name: 'move', x1: 150, y1: 0.5, x2: 50, y2: 0.5 });
+    const tip = p.X(30) + 10;
+    const y = p.Y(0.5);
+    p.raw(`<polygon class="arrowhead" points="${f2(tip)},${f2(y)} ${f2(tip + 18)},${f2(y - 10)} ${f2(tip + 18)},${f2(y + 10)}"/>`);
+    mark(p, id, { name: 's3', x: 30, y: 0.5, text: `30${DEG}` });
+    mark(p, id, { name: 's4', x: 150, y: 0.5, text: `150${DEG}` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = sin(x): an arrow along the line y = 0.5 goes from 150 degrees back to 30 degrees, which is on the kept piece',
+      desc: `The sine wave from -90${DEG} to 360${DEG}. The kept piece, from -90${DEG} to 90${DEG}, is solid, and the rest is dashed. A dashed horizontal line, labelled y = 0.5, crosses the wave at the marked points (30${DEG}, 0.5) and (150${DEG}, 0.5). A solid arrow runs along the line from (150${DEG}, 0.5) on the dashed part to (30${DEG}, 0.5) on the solid piece. Both angles have the same sine, and only 30${DEG} is in the range.`,
+    });
+  },
+
+  'trig-reciprocal-inverse-piece-cos': () => {
+    const id = 'trig-reciprocal-inverse-piece-cos';
+    const p = sketch(id, { xmin: -400, xmax: 400, ymin: -2.2, ymax: 2.2, rows: 2, height: 500 });
+    keyRow(p, id, 0, 'curve', `kept: 0${DEG} to 180${DEG}`);
+    keyRow(p, id, 1, 'curve-b', 'the rest of y = cos(x)');
+    draw(p, id, [{ name: 'left', cls: 'curve-b', fn: cosD, from: -360, to: 0 }, { name: 'kept', fn: cosD, from: 0, to: 180 }, { name: 'right', cls: 'curve-b', fn: cosD, from: 180, to: 360 }]);
+    mark(p, id, { name: 'e1', x: 0, y: 1, text: `(0${DEG}, 1)` });
+    mark(p, id, { name: 'e2', x: 180, y: -1, text: `(180${DEG}, -1)` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = cos(x) from -360 degrees to 360 degrees, with only the piece from 0 degrees to 180 degrees kept',
+      desc: `The cosine wave from -360${DEG} to 360${DEG}. The piece from 0${DEG} to 180${DEG} is solid. It falls all the way from the marked end point (0${DEG}, 1) to the marked end point (180${DEG}, -1). The rest of the wave is dashed.`,
+    });
+  },
+
+  'trig-reciprocal-inverse-piece-tan': () => {
+    const id = 'trig-reciprocal-inverse-piece-tan';
+    const p = sketch(id, { xmin: -240, xmax: 240, ymin: -5, ymax: 5, rows: 2, height: 600 });
+    keyRow(p, id, 0, 'curve', `kept: between ${MINUS}90${DEG} and 90${DEG}`);
+    keyRow(p, id, 1, 'curve-b', 'the rest of y = tan(x)');
+    draw(p, id, [{ name: 'left', cls: 'curve-b', fn: tanD, from: -225, to: -90 }, { name: 'kept', fn: tanD, from: -90, to: 90 }, { name: 'right', cls: 'curve-b', fn: tanD, from: 90, to: 225 }]);
+    vlevel(p, id, { name: 'v1', x: -90, text: `x = ${MINUS}90${DEG}`, at: 3.8 });
+    vlevel(p, id, { name: 'v2', x: 90, text: `x = 90${DEG}`, at: -3.8 });
+    return finish(p, {
+      id,
+      title: 'The graph of y = tan(x), with only the branch between -90 degrees and 90 degrees kept',
+      desc: `The graph of y = tan(x) from -225${DEG} to 225${DEG}. Dashed vertical lines, labelled x = -90${DEG} and x = 90${DEG}, are asymptotes. The branch between them is solid. It rises through the origin, from far below to far above, so it takes every value once. The branches on each side are dashed.`,
     });
   },
 

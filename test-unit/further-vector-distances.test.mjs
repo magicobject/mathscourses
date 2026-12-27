@@ -16,7 +16,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
-import { FIGURES, SHAPES } from '../src/book/further/figures/vector-distances.mjs';
+import { FIGURES, SHAPES, turnedView } from '../src/book/further/figures/vector-distances.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -798,7 +798,7 @@ test('the figures are drawn from the lines, planes and points they stand for', (
 
 test('every figure has a title and a description, an id from the topic, and the question figure does not give the answer', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 4);
+  assert.equal(ids.length, 8);
   for (const id of ids) {
     assert.ok(id.startsWith('vector-distances-'), id);
     const svg = FIGURES[id]();
@@ -995,4 +995,70 @@ test('the page covers what the syllabus lists for this topic and leaves the late
     assert.ok(text.includes(word), word);
   }
   assert.doesNotMatch(SOURCE, /\u00d7/);
+});
+
+test('the reflection figure draws P, its foot and its image in the plane, with the two lengths equal', () => {
+  const svg = FIGURES['vector-distances-reflection']();
+  const { P, foot } = SHAPES.pointPlane;
+  const segments = Object.fromEntries(guidesOf(svg).map((found) => [found.name, found]));
+  assert.deepEqual([segments['to-foot'].from, segments['to-foot'].to], [P, foot]);
+  assert.deepEqual([segments.beyond.from, segments.beyond.to], [foot, [-1, 0, -1]], 'the image the worked example finds');
+  assert.ok(SOURCE.includes("The reflection is {m:P'(-1, 0, -1)}"));
+  const corners = /data-face="plane" data-corners="([^"]*)"/.exec(svg)[1].split(' ').map((corner) => corner.split(',').map(Number));
+  for (const [x, y, z] of corners) assert.ok(Math.abs(2 * x + y + 2 * z - 5) < 1e-6, 'the strip is on the plane');
+  assert.deepEqual(segments['to-foot'].to.map((entry, axis) => entry - P[axis]), [-2, -1, -2], 'along the normal (2, 1, 2)');
+  assert.equal((svg.match(/data-equal="/g) ?? []).length, 2);
+});
+
+test('the parallelogram on AP and d has PF as its height', () => {
+  const { line, P, foot } = SHAPES.pointLine;
+  const A = line.point;
+  const svg = FIGURES['vector-distances-parallelogram']();
+  const arrows = Object.fromEntries(arrowsOf(svg).map((arrow) => [arrow.name, arrow]));
+  assert.deepEqual([arrows.d.from, arrows.d.vec, arrows.AP.from, arrows.AP.vec], [A, line.direction, A, minus(P, A)]);
+  const corners = /data-face="parallelogram" data-corners="([^"]*)"/.exec(svg)[1].split(' ').map((corner) => corner.split(',').map(Number));
+  assert.deepEqual(corners, [A, plus(A, line.direction), plus(P, line.direction), P]);
+  const height = guidesOf(svg).find((found) => found.name === 'height');
+  assert.deepEqual([height.from, height.to], [P, foot]);
+  assert.ok(isNormalTo(minus(foot, P), line.direction), 'the height is at a right angle to the base');
+  equalNumber(distanceBetweenPoints(P, foot) * Math.hypot(...line.direction), Math.hypot(...crossProduct(minus(P, A), line.direction)));
+  assert.match(svg, /data-square="F"/);
+  assert.deepEqual(marksOf(svg).sort(), ['A', 'F', 'P']);
+});
+
+test('the two parallel planes are drawn from their equations, with the distance along the normal they share', () => {
+  assert.ok(SOURCE.includes('the planes {m:2x-y+2z=3} and {m:4x-2y+4z=18}'));
+  const svg = FIGURES['vector-distances-parallel-planes']();
+  const planes = { first: { normal: [2, -1, 2], k: 3 }, second: { normal: [2, -1, 2], k: 9 } };
+  for (const [name, equation] of Object.entries(planes)) {
+    const edges = edgesOf(svg).filter((found) => found.name.startsWith(`${name}-`));
+    assert.equal(edges.length, 4, name);
+    for (const { from } of edges) assert.ok(isOnPlane(equation, from), `${name}: a corner is on the plane`);
+  }
+  const { from: A, to: B } = shortestOf(svg);
+  assert.ok(isOnPlane(planes.first, A) && isOnPlane(planes.second, B) && isMultiple(minus(B, A), [2, -1, 2]), 'from one plane to the other along the normal');
+  assert.deepEqual(A, [1, 3, 2]);
+  equalNumber(distanceBetweenPoints(A, B), 2); // the answer of the worked example
+  const normalArrow = arrowsOf(svg).find((found) => found.name === 'n');
+  assert.ok(sameVector(normalArrow.from, B) && isMultiple(normalArrow.vec, [2, -1, 2]));
+});
+
+test('the second picture of the skew lines shows b - a as longer than its part along n, which is as long as AB', () => {
+  const svg = FIGURES['vector-distances-skew-component']();
+  const segments = Object.fromEntries([...svg.matchAll(/data-segment="([^"]*)" data-from="([^"]*)" data-to="([^"]*)"/g)].map((found) => [found[1], { from: found[2].split(',').map(Number), to: found[3].split(',').map(Number) }]));
+  assert.deepEqual(Object.keys(segments), ['l1', 'l2', 'shortest', 'across', 'n', 'b-a']);
+  const { first, second, A, B } = SHAPES.skew;
+  const run = (name) => minus(segments[name].to, segments[name].from);
+  assert.ok(sameVector(segments['b-a'].from, first.point) && sameVector(segments['b-a'].to, second.point) && sameVector(run('b-a'), [-1, 2, 3]));
+  assert.ok(sameVector(run('n'), [1, 2, 2]) && isNormalTo(run('n'), first.direction, second.direction) && sameVector(segments.n.from, first.point));
+  assert.ok(sameVector(segments.across.from, segments.n.to) && sameVector(segments.across.to, second.point) && isNormalTo(run('across'), run('n')), 'a right angle at the tip of n');
+  assert.ok(sameVector(segments.shortest.from, A) && sameVector(segments.shortest.to, B) && sameVector(run('shortest'), run('n')));
+  assert.ok(Math.hypot(...run('b-a')) > Math.hypot(...run('n')));
+  for (const [name, line] of [['l1', first], ['l2', second]]) {
+    assert.ok(isMultiple(run(name), line.direction) && isZeroVector(crossProduct(minus(segments[name].from, line.point), line.direction).map((entry) => (Math.abs(entry) < 1e-5 ? 0 : entry))), name);
+  }
+  // in the picture n and AB point straight up, and the whole of l_2 is above the whole of l_1, so the two lines plainly do not meet
+  for (const name of ['n', 'shortest']) assert.ok(Math.abs(turnedView(segments[name].from)[0] - turnedView(segments[name].to)[0]) < 1e-9, name);
+  const heights = (name) => [segments[name].from, segments[name].to].map((end) => turnedView(end)[1]);
+  assert.ok(Math.min(...heights('l2')) > Math.max(...heights('l1')) + 1);
 });

@@ -529,7 +529,9 @@ test('every figure is drawn from the numbers the page uses, and the page uses ea
     'probability-laws-archers': [['1', '0.75'], ['1.1', '0.8'], ['1.2', '0.2'], ['2', '0.25'], ['2.1', '0.8'], ['2.2', '0.2']],
     'probability-laws-q-tree': [['1', '0.95'], ['1.1', '0.92'], ['1.2', '0.08'], ['2', '0.05'], ['2.1', '0.92'], ['2.2', '0.08']],
   };
-  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees)].sort());
+  const symbols = ['probability-laws-symbols', 'probability-laws-a-or-not-b']; // no numbers: their own test is below
+  const lessonPictures = ['cards-at-most-8', 'cards-more-than-14', 'put-back', 'not-put-back', 'agree-tree', 'agree-venn', 'area-model'].map((name) => `probability-laws-${name}`); // checked by the tests at the end of this file
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees), ...symbols, ...lessonPictures].sort());
   for (const [id, regions] of Object.entries(venns)) {
     const svg = FIGURES[id]();
     assert.deepEqual(regionsOf(svg), regions, id);
@@ -551,6 +553,23 @@ test('every figure is drawn from the numbers the page uses, and the page uses ea
   // the second worked example's diagram comes from P(A) = 0.55, P(B) = 0.35, P(A or B) = 0.74
   const overlap = sum('0.55', '0.35').minus('0.74');
   assert.deepEqual([overlap, P('0.55').minus(overlap), P('0.35').minus(overlap), one.minus('0.74')].map(String), ['4/25', '39/100', '19/100', '13/50']);
+});
+
+test('each hatched Venn diagram covers exactly the regions its symbol means', () => {
+  // Each event as a rule on (in A, in B), so the regions are worked out here and not copied.
+  const rules = {
+    notA: ['A\u2032: not A', (a) => !a], both: ['A \u2229 B: A and B', (a, b) => a && b], either: ['A \u222a B: A or B', (a, b) => a || b],
+    onlyA: ['A \u2229 B\u2032: A but not B', (a, b) => a && !b], neither: ['A\u2032 \u2229 B\u2032: neither', (a, b) => !a && !b], aOrNotB: ['A \u222a B\u2032: A or not B', (a, b) => a || !b],
+  };
+  const regions = { onlyA: [true, false], both: [true, true], onlyB: [false, true], neither: [false, false] };
+  const panels = ['probability-laws-symbols', 'probability-laws-a-or-not-b'].flatMap((id) => FIGURES[id]().split('<g data-event="').slice(1));
+  assert.deepEqual(panels.map((panel) => panel.slice(0, panel.indexOf('"'))), Object.keys(rules));
+  for (const panel of panels) {
+    const [name, rule] = rules[panel.slice(0, panel.indexOf('"'))];
+    assert.ok(panel.includes(`>${name}<`), name);
+    const hatched = [...panel.matchAll(/data-hatched="(\w+)"/g)].map((found) => found[1]).sort();
+    assert.deepEqual(hatched, Object.keys(regions).filter((region) => rule(...regions[region])).sort(), name);
+  }
 });
 
 test('each Venn diagram of the cards uses the letters the text around it uses', () => {
@@ -662,4 +681,43 @@ test('review points: lesson text is not replayed as a later answer, and the fade
   assert.match(lesson4, /This is the <em>multiplication rule<\/em>/);
   const partB = findQuestion('fails at least one', typed).keys[0];
   assert.ok(!findQuestion('fails exactly one', typed).wrongs.some((wrong) => wrong.value === partB));
+});
+
+// ---------- the lesson pictures of cards, counters and areas ----------
+
+const treeOf = (svg) => Object.fromEntries([...svg.matchAll(/data-path="([\d.]+)" data-p="([\d.]+)"/g)].map((m) => [m[1], Number(m[2])]));
+
+test('the card grids ring the multiples of 4 and outline the event', () => {
+  for (const [id, from, to, inside] of [['probability-laws-cards-at-most-8', 1, 8, [4, 8]], ['probability-laws-cards-more-than-14', 15, 20, [16, 20]]]) {
+    const svg = FIGURES[id]();
+    const ringed = [...svg.matchAll(/data-unit="(\d+)" data-chosen="true"/g)].map((m) => Number(m[1]));
+    assert.deepEqual(ringed, [4, 8, 12, 16, 20]);
+    assert.match(svg, new RegExp(`data-from="${from}" data-to="${to}"`));
+    assert.deepEqual(ringed.filter((card) => card >= from && card <= to), inside);
+  }
+});
+
+test('the counter trees: the same second stage when the first is put back, a different one when it is not', () => {
+  const back = treeOf(FIGURES['probability-laws-put-back']());
+  const kept = treeOf(FIGURES['probability-laws-not-put-back']());
+  assert.deepEqual([back['1.1'], back['2.1']], [0.6, 0.6]);
+  assert.deepEqual([kept['1.1'], kept['2.1']], [0.5, 0.75]);
+});
+
+test('the tree and the Venn diagram of the same events agree', () => {
+  const p = treeOf(FIGURES['probability-laws-agree-tree']());
+  const region = Object.fromEntries([...FIGURES['probability-laws-agree-venn']().matchAll(/data-region="(\w+)" data-value="([\d.]+)"/g)].map((m) => [m[1], Number(m[2])]));
+  const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} and ${b}`);
+  close(p['1'] * p['1.1'], region.both);
+  close(p['1'] * p['1.2'], region.onlyA);
+  close(p['2'] * p['2.1'], region.onlyB);
+  close(p['2'] * p['2.2'], region.neither);
+});
+
+test('the hatched part of the area model is 0.3 of 0.5 of the square', () => {
+  const svg = FIGURES['probability-laws-area-model']();
+  const area = (pattern) => { const m = pattern.exec(svg); return Number(m[1]) * Number(m[2]); };
+  const share = area(/data-share="both"[^>]*width="([\d.]+)" height="([\d.]+)"/) / area(/<rect class="line"[^>]*width="([\d.]+)" height="([\d.]+)"/);
+  assert.ok(Math.abs(share - 0.15) < 1e-9);
+  for (const text of ['A: 0.3', 'not A: 0.7', 'B: 0.5', 'not B: 0.5', '0.15']) assert.ok(svg.includes(`>${text}<`), text);
 });

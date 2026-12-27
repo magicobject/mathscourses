@@ -1,10 +1,10 @@
 // The order and numbers of the chapters. Nothing here is stored: the order comes from the topic graph, so a new base topic
 // renumbers the chapters and each print run is an edition.
 
-/** Live topics in course order: base of the pyramid first (layer), then alphabetical by title. */
+/** Live topics in course order: base of the pyramid first (layer), then alphabetical by title. The books are for English GCSE, so no International GCSE topic. */
 export function chapterOrder(graph) {
   return [...graph.values()]
-    .filter((t) => t.status === 'live')
+    .filter((t) => t.status === 'live' && !t.internationalOnly)
     .sort((a, b) => a.layer - b.layer || a.title.localeCompare(b.title));
 }
 

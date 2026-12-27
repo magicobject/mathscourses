@@ -22,6 +22,8 @@ export function linesOf(html) {
     const text = plain(body);
     if (text && !lines.some(([, existing]) => existing === text)) lines.push(['spoken', text]);
   }
+  // The voice reads data-say in place of the words on the screen, so those words are held to the same rules.
+  for (const [, cls, say] of source.matchAll(/<p class="(qtext|say)" data-say="([^"]*)"/g)) lines.push([cls === 'qtext' ? 'qtext' : 'spoken', decode(say)]);
   return lines;
 }
 
@@ -41,7 +43,7 @@ for (const mission of live) {
     for (const [index, question] of questions.entries()) {
       assert.ok(/<ol class="ladder"><li>/.test(question), `question ${index + 1} has a clue ladder`);
       assert.ok(/<div class="solution">/.test(question), `question ${index + 1} has a solution`);
-      assert.ok(/<p class="qtext">/.test(question), `question ${index + 1} has a qtext`);
+      assert.ok(/<p class="qtext"[^>]*>/.test(question), `question ${index + 1} has a qtext`);
     }
     for (const found of html.matchAll(/data-(?:answers|if)="([^"]*)"/g)) assert.ok(found[1].length > 0);
     assert.ok(/data-step-label="Play first"/.test(html) || /data-manip=/.test(html), 'a play step with a tool');
@@ -69,7 +71,21 @@ for (const mission of live) {
   });
   test(`${mission.id}: a picture that belongs to a question comes before its words`, () => {
     // Owner decision (21 Dec 2026): the picture sits at the top of the question.
-    assert.doesNotMatch(html, /<p class="qtext">[^\n]*<\/p>\s*(\{(?:objects|ten-frame):[^}]*\}|<div class="manip")/);
+    assert.doesNotMatch(html, /<p class="qtext">[^\n]*<\/p>\s*(\{(?:objects|ten-frame|parts|coins|clock|gauge|strips|seesaw|shapes|solids|mirror|scene|arrow|chart|line|number-square|tens-ones|bar|rods|halves|pattern|turn|wire|week|fold|counted|sorted|net|minutes):[^}]*\}|<div class="manip")/);
+  });
+  test(`${mission.id}: a step with a picture or tool opens with it, above the words`, () => {
+    // Owner decision (25 Dec 2026): words above a picture push it away from what they are about. The questions have their own
+    // rule above, so only the part of each step before its first question is read here.
+    for (const section of html.match(/<section class="ks1-step"[\s\S]*?<\/section>/g) ?? []) {
+      const lead = section.split(/<div class="(?:q|ks1-q)"/)[0];
+      const picture = lead.search(/^  (\{[a-z-]+:[^}]*\}|<div class="manip")/m);
+      const words = lead.indexOf('<p class="say"');
+      if (picture !== -1 && words !== -1) assert.ok(picture < words, section.match(/<h2[^>]*>([^<]*)/)[1]);
+      // The step's instructions go under the first question's picture too, not above its box.
+      if (/^  <div class="(?:q|ks1-q)"[^\n]*\n\s*(\{[a-z-]+:|<div class="manip")/m.exec(section)?.index === lead.length) {
+        assert.equal(words, -1, section.match(/<h2[^>]*>([^<]*)/)[1]);
+      }
+    }
   });
   test(`${mission.id}: a multiple-choice question has exactly one right option and a reason for each wrong one`, () => {
     for (const block of html.match(/<ul class="options">[\s\S]*?<\/ul>/g) ?? []) {

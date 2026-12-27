@@ -10,9 +10,9 @@ const R3 = `${SQRT}3`;
 const sketch = (opts) => plane({ grid: false, ticks: false, tickLabels: false, top: 96, height: 500, ...opts });
 
 /** The equation (left) and a note (right) in the band above the graph. */
-function band(p, left, right = '') {
+function band(p, left, right = '', rightEdge = 672) {
   p.note(64, 50, left, { cls: 'alt' });
-  if (right) p.note(672, 50, right, { anchor: 'end' });
+  if (right) p.note(rightEdge, 50, right, { anchor: 'end' });
 }
 
 /** Labels get a halo in the page colour, so a label that crosses an axis or a guide line stays readable. */
@@ -41,7 +41,35 @@ function pen(p, { bottom, inside, footnote }) {
   p.note(360, 440, footnote, { cls: 'small', anchor: 'middle' });
 }
 
+/** The first two stages of the sketch of y = x^2 - 2x - 3: the intercepts, then the line of symmetry and the vertex. */
+function sketchStage(withVertex, meta) {
+  const p = sketch({ xmin: -3, xmax: 5, ymin: -6, ymax: 3, width: 540, height: 540, top: 130, left: 40, right: 40 });
+  band(p, 'y = x^2 - 2x - 3');
+  p.point(-1, 0, { label: '(-1, 0)', dx: -12, dy: -18, anchor: 'end' });
+  p.point(3, 0, { label: '(3, 0)', dx: 12, dy: -18 });
+  p.point(0, -3, { label: '(0, -3)', dx: -18, dy: 8, anchor: 'end' });
+  if (withVertex) {
+    p.line(1, -4, 1, 1.6, { cls: 'guide' });
+    p.point(1, -4, { label: '(1, -4)', dx: 0, dy: 48, anchor: 'middle' });
+    p.text(1, 2.1, 'x = 1', { cls: 'alt' });
+  }
+  return finish(p, meta);
+}
+
 export const FIGURES = {
+  // ---- sketching, in stages ----
+  'quadratics-sketch-intercepts': () => sketchStage(false, {
+    id: 'quadratics-sketch-intercepts',
+    title: 'Sketching y = x squared minus 2x minus 3: the intercepts',
+    desc: 'A pair of axes with three marked points and no curve yet: (-1, 0) and (3, 0) on the x-axis, and (0, -3) on the y-axis.',
+  }),
+
+  'quadratics-sketch-vertex': () => sketchStage(true, {
+    id: 'quadratics-sketch-vertex',
+    title: 'Sketching y = x squared minus 2x minus 3: the line of symmetry and the vertex',
+    desc: 'The same axes and three points, still with no curve. A dashed vertical line x = 1 has been added, halfway between the two points on the x-axis, with the vertex (1, -4) marked on it.',
+  }),
+
   // ---- solving by factorising ----
   'quadratics-roots': () => {
     const p = sketch({ xmin: -4, xmax: 5, ymin: -8, ymax: 6 });
@@ -193,6 +221,28 @@ export const FIGURES = {
     });
   },
 
+  // ---- finding k: one curve moved up as k grows ----
+  'quadratics-k-family': () => {
+    const p = sketch({ xmin: -6, xmax: 2, ymin: -6, ymax: 10, width: 540, height: 620, top: 170, left: 40, right: 40 });
+    const rows = [['curve', 'k = 0: crosses twice'], ['curve-b', 'k = 4: touches'], ['curve-c', 'k = 7: misses']];
+    rows.forEach(([cls, text], i) => {
+      const y = 36 + 40 * i;
+      p.raw(`<line class="${cls}" x1="60" y1="${y - 8}" x2="116" y2="${y - 8}"/>`);
+      p.note(132, y, text, { cls: 'alt' });
+    });
+    p.curve(parab(1, 4, 0));
+    p.curve(parab(1, 4, 4), { cls: 'curve-b' });
+    p.curve(parab(1, 4, 7), { cls: 'curve-c' });
+    p.point(-4, 0);
+    p.point(0, 0);
+    p.point(-2, 0, { label: '(-2, 0)', dx: 0, dy: 34, anchor: 'middle' });
+    return finish(p, {
+      id: 'quadratics-k-family',
+      title: 'The graph of y = x squared plus 4x plus k for k = 0, 4 and 7',
+      desc: 'Three upward-opening parabolas of the same shape, one above another. The solid curve, k = 0, crosses the x-axis twice. The dashed curve, k = 4, touches the x-axis at (-2, 0). The dotted curve, k = 7, stays above the x-axis.',
+    });
+  },
+
   // ---- sketching ----
   'quadratics-sketch': () => {
     const p = sketch({ xmin: -3, xmax: 5, ymin: -6, ymax: 6 });
@@ -292,7 +342,37 @@ export const FIGURES = {
     });
   },
 
+  // ---- the greatest area: A = 40x - 2x^2 against x ----
+  'quadratics-pen-graph': () => {
+    const p = sketch({ xmin: -1.5, xmax: 23, ymin: -35, ymax: 250, width: 540, height: 500, left: 40, right: 40, ylabel: 'A' });
+    p.note(64, 40, 'A = 40x - 2x^2', { cls: 'alt' });
+    p.curve((x) => 40 * x - 2 * x * x, { from: 0, to: 20 });
+    p.line(10, 0, 10, 200, { cls: 'guide' });
+    p.point(10, 200, { label: '(10, 200)', dx: 0, dy: -18, anchor: 'middle' });
+    p.point(0, 0, { label: '(0, 0)', dx: 10, dy: 34 });
+    p.point(20, 0, { label: '(20, 0)', dx: 0, dy: 34, anchor: 'middle' });
+    p.text(10, 80, 'x = 10', { cls: 'alt', anchor: 'start', dx: 12 });
+    return finish(p, {
+      id: 'quadratics-pen-graph',
+      title: 'The area A = 40x minus 2x squared drawn against x',
+      desc: 'A downward-opening parabola that starts at (0, 0), rises to its highest point at (10, 200) and falls back to (20, 0). A dashed vertical line, x = 10, is its axis of symmetry.',
+    });
+  },
+
   // ---- flip it ----
+  'quadratics-from-vertex': () => {
+    const p = sketch({ xmin: -2, xmax: 5, ymin: -3, ymax: 14, width: 540, height: 580, top: 130, left: 40, right: 40 });
+    band(p, 'y = a(x - 1)^2 + 2', 'a = ?', 500);
+    p.curve((x) => 2 * (x - 1) ** 2 + 2);
+    p.point(1, 2, { label: '(1, 2)', dx: 16, dy: 26 });
+    p.point(3, 10, { label: '(3, 10)', dx: 18, dy: 10 });
+    return finish(p, {
+      id: 'quadratics-from-vertex',
+      title: 'A parabola with vertex (1, 2) through the point (3, 10)',
+      desc: 'An upward-opening parabola with its lowest point, the vertex, marked at (1, 2), and a second marked point (3, 10) to its right. The equation is written as y = a(x - 1) squared plus 2, with the number a still to find.',
+    });
+  },
+
   'quadratics-from-graph': () => {
     const p = sketch({ xmin: -2, xmax: 7, ymin: -6, ymax: 10 });
     band(p, 'y = a(x - 1)(x - 4)');

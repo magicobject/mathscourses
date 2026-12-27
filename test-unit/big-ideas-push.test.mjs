@@ -20,7 +20,7 @@ function pushSectionOf(id) {
 }
 
 test('the pages the stretch list has ideas for have a "Push it!" section', () => {
-  assert.equal(pushedIds.length, 42);
+  assert.equal(pushedIds.length, 43);
 });
 
 for (const id of pushedIds) {
@@ -123,3 +123,26 @@ function fewestMoves(discs, pegs, mayMove) {
   }
   throw new Error('no way to move the tower');
 }
+
+test('every number in a gap: the paper pieces add up to 1/9 and 1/99, and each copy stays in its own gap', () => {
+  // Whole-number arithmetic: after `places` pieces, 9 (or 99) times the total is 1 short of a whole in the last place.
+  for (const places of [5, 12, 30]) {
+    const tenths = wholeNumbers(1, places).reduce((total, k) => total + 10n ** BigInt(places - k), 0n);
+    assert.equal(9n * tenths, 10n ** BigInt(places) - 1n);
+    const hundredths = wholeNumbers(1, places).reduce((total, k) => total + 100n ** BigInt(places - k), 0n);
+    assert.equal(99n * hundredths, 100n ** BigInt(places) - 1n);
+  }
+  answerSays('every-number-in-a-gap', 'exactly 1/9');
+  answerSays('every-number-in-a-gap', 'which is 1/99');
+  // Number k of the copy in gap n lands at 1/(n+1) + 1/(n(n+1)k) = (nk + 1)/(n(n+1)k): above 1/(n+1), at most 1/n.
+  for (const gap of wholeNumbers(1, 12)) {
+    for (const k of wholeNumbers(1, 50)) {
+      const numerator = gap * k + 1;
+      const denominator = gap * (gap + 1) * k;
+      assert.ok(numerator * (gap + 1) > denominator, `gap ${gap}, number ${k} is above the start of its gap`);
+      assert.ok(numerator * gap <= denominator, `gap ${gap}, number ${k} is no further than the end of its gap`);
+    }
+  }
+  const page = sourceOf('every-number-in-a-gap');
+  for (const text of ['1, 3/4, 2/3, 5/8', '1/3 + 1/12 = 5/12', '1/3 + 1/18 = 7/18', '25 lands on 0.04']) assert.ok(page.includes(text), text);
+});

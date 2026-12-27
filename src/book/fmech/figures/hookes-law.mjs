@@ -1,8 +1,9 @@
 // Figures for the Hooke's law topic page (src/pages/courses/further-mechanics/hookes-law.html). Every figure is drawn by
-// springLine(), forceGraph(), forceDiagram() or inclinedPlane() (src/book/fmech/figure-lib.mjs) from the numbers and
+// springLine(), forceGraph(), forceDiagram() or inclinedPlane() (src/book/fmech/figure-lib.mjs), or by twoStringsRow() below, from the numbers and
 // letters it shows, so a picture cannot disagree with the working on the page. A force is a solid arrow. A figure on a
 // question carries only the question's given values: no title or description gives an answer.
 import { forceDiagram, forceGraph, inclinedPlane, springLine } from '../figure-lib.mjs';
+import { arrowSvg, dimension, dot, fmt, sketch, solidLine, surface, words } from '../figure-parts.mjs';
 
 const RIGHT = 0;
 const UP = 90;
@@ -10,6 +11,45 @@ const LEFT = 180;
 const DOWN = 270;
 
 const weight = { label: 'mg', angle: DOWN };
+
+/** Lesson 6's worked example, in metres: the two natural lengths, the two extensions and the distance between the fixed points. */
+export const TWO_STRINGS = Object.freeze({ natural: [0.8, 1.2], extensions: [0.36, 0.24], between: 2.6 });
+
+/** Two taut strings in one line, to scale, with the natural lengths and the extensions adding up to the distance between the fixed points. */
+function twoStringsRow(meta) {
+  const { natural: [left, right], extensions: [leftStretch, rightStretch], between } = TWO_STRINGS;
+  const [startX, y] = [60, 104];
+  const at = (metres) => [startX + (600 * metres) / between, y];
+  const stops = [0, left, left + leftStretch, left + leftStretch + rightStretch, between].map(at);
+  const above = ['l_1', 'x_1', 'x_2', 'l_2'].map((name, index) => dimension(stops[index], stops[index + 1], 40, name, [0, -14, 'middle']));
+  return sketch('twoStrings', meta, 720, 210, [
+    above, dimension(stops[0], stops[4], -46, 'd', [0, 36, 'middle']),
+    solidLine(stops[0], stops[4], 'line'), dot(stops[0], 7), dot(stops[4], 7), dot(stops[2], 14),
+  ], `data-stops="${stops.map(([x]) => fmt(x)).join(',')}"`);
+}
+
+/** Lesson 3's strings of one material, in metres: the shorter natural length, and the stretch of each such piece under the same pull. */
+export const SAME_MATERIAL = Object.freeze({ piece: 1, stretch: 0.05, pull: 10 });
+
+/** One piece stretched; two pieces end to end at their natural length; the two pieces stretched by the same pull. */
+function piecesFigure(meta) {
+  const { piece, stretch, pull } = SAME_MATERIAL;
+  const [startX, unit, stretchDrawn] = [56, 245, 4]; // the stretches are drawn four times as large as the lengths, as the caption says
+  const [natural, extra] = [piece * unit, stretch * stretchDrawn * unit];
+  const row = (y, pieces, isStretched, heading) => {
+    const stops = [startX];
+    for (let index = 0; index < pieces; index += 1) stops.push(stops.at(-1) + natural, ...(isStretched ? [stops.at(-1) + natural + extra] : []));
+    const end = [stops.at(-1), y];
+    const joins = stops.filter((_, index) => index > 0 && index < stops.length - 1 && index % (isStretched ? 2 : 1) === 0);
+    return [
+      words([24, y - 86], heading, { anchor: 'start', small: true }), surface([startX, y - 30], [startX, y + 30], [-14, 12]), solidLine([startX, y], end, 'line'),
+      stops.slice(1).map((x, index) => dimension([stops[index], y], [x, y], 28, `${isStretched && index % 2 === 1 ? stretch : piece}`, [0, -12, 'middle'])),
+      [...joins, end[0]].map((x) => dot([x, y], 7)),
+      isStretched ? [arrowSvg(end[0] + 8, y, end[0] + 58, y, { data: ` data-force="${pull} N"` }), words([end[0] + 58, y + 36], `${pull} N`, { anchor: 'end', small: true })] : '',
+    ];
+  };
+  return sketch('piecesOfString', meta, 720, 510, [row(120, 1, true, 'the 1 m string, pulled'), row(286, 2, false, 'the 2 m string, not stretched'), row(452, 2, true, 'the 2 m string, pulled')], `data-stretch-drawn="${stretchDrawn}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: natural length and extension ----
@@ -76,6 +116,11 @@ export const FIGURES = {
   }),
 
   // ---- lesson 6: two strings, and a slope ----
+  'hookes-law-two-lengths': () => twoStringsRow({
+    id: 'hookes-law-two-lengths',
+    title: 'A particle between two stretched strings, with every length marked along one line',
+    desc: 'Two fixed points with a particle between them on a straight line, a string from each point to the particle. Above the line four lengths are marked end to end: l 1, the natural length of the left string; x 1, its extension, which reaches the particle; x 2, the extension of the right string; and l 2, its natural length. Below the line one length d runs from one fixed point to the other, so the four lengths add up to d.',
+  }),
   'hookes-law-two-strings': () => forceDiagram({
     id: 'hookes-law-two-strings',
     title: 'A particle at rest on a smooth table between two elastic strings',
@@ -102,5 +147,12 @@ export const FIGURES = {
     angleLabel: '30°',
     bodyLabel: '4 kg',
     forces: [weight, { label: 'R', angle: UP, frame: 'slope', rightAngle: true }, { label: 'T', angle: RIGHT, frame: 'slope' }],
+  }),
+
+  // ---- lesson 3: the longer string is two shorter ones joined ----
+  'hookes-law-two-pieces': () => piecesFigure({
+    id: 'hookes-law-two-pieces',
+    title: 'A 1 metre string and a 2 metre string of the same material, each pulled with 10 newtons',
+    desc: 'Three rows, with lengths in metres. In the first the 1 metre string is pulled with 10 newtons and its length is marked as 1 and then 0.05, its extension. In the second the 2 metre string is not stretched, and a dot at its middle marks it as two pieces of 1 metre each. In the third the 2 metre string is pulled with 10 newtons, and each of its two pieces is marked as 1 and then 0.05, so its end has moved by two extensions.',
   }),
 };

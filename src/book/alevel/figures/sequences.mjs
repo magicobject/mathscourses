@@ -122,6 +122,8 @@ function place(p, id) {
     for (const [anchor, dxs] of [['start', [16, 22, 30, 40, 52, 66, 84, 104]], ['end', [-16, -22, -30, -40, -52, -66, -84, -104]], ['middle', [0]]]) {
       for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: px(q.x) + dx, y: py(q.y) + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 });
     }
+    // a label beside the vertical axis can start a little left of its dot, when the picture asks for that
+    if (PENDING[id].startsLeftOfDot) for (const dx of [-24, -12, 0]) for (const dy of dys) cands.push({ anchor: 'start', x: px(q.x) + dx, y: py(q.y) + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 });
     cands.sort((a, b) => a.cost - b.cost);
     let best = null;
     for (const c of cands) {
@@ -166,6 +168,7 @@ const doubling = (u) => 2 * u + 1;
 const cycle = (u) => 1 / (1 - u);
 const halfPlus3 = (u) => 0.5 * u + 3;
 const minusTwice = (u) => -2 * u;
+const minusHalfPlus9 = (u) => -0.5 * u + 9;
 const medicine = (u) => 0.8 * u + 50;
 const range = (count, fn) => Array.from({ length: count }, (_, i) => fn(i + 1));
 
@@ -236,6 +239,20 @@ export const FIGURES = {
     });
   },
 
+  // ---- 4. a convergent sequence that jumps from one side of its limit to the other ----
+  'sequences-alternate': () => {
+    const id = 'sequences-alternate';
+    const p = sketch(id, { xmin: 0, xmax: 8, ymin: -1, ymax: 11, height: 620 });
+    keyRow(p, id, 0, 'u_1 = 0, u_(n+1) = -0.5u_n + 9');
+    dots(id, run(0, minusHalfPlus9, 7), { label: [1, 2, 3] });
+    guide(p, id, { name: 'limit', y: 6, text: 'y = 6', at: [6.5, 6] });
+    return finish(p, {
+      id,
+      title: 'Seven terms of a sequence whose dots jump from one side of the dashed line y = 6 to the other, closer each time',
+      desc: 'Seven separate dots at n = 1 to 7. A dashed horizontal line, labelled y = 6, runs across the picture. The dots are below the line, then above, then below, and so on, and each is closer to it than the dot before. The marked dots are (1, 0), (2, 9) and (3, 4.5).',
+    });
+  },
+
   // ---- 4. a divergent sequence: the dots jump above and below, further each time ----
   'sequences-diverge': () => {
     const id = 'sequences-diverge';
@@ -260,6 +277,22 @@ export const FIGURES = {
       id,
       title: 'Eight terms of a model for the amount of a medicine, which rises towards the dashed line y = 250',
       desc: 'Eight separate dots at n = 1 to 8 that rise from left to right, steeply at first and then more slowly. A dashed horizontal line, labelled y = 250, runs across the picture, and every dot is below it. The marked dots are (1, 50), (2, 90) and (3, 122).',
+    });
+  },
+
+  // ---- 5. a model that breaks down: the terms start below 300 and fall away from it faster each year ----
+  'sequences-breakdown': () => {
+    const id = 'sequences-breakdown';
+    const p = sketch(id, { xmin: 0, xmax: 14, ymin: -45, ymax: 340, height: 700 });
+    keyRow(p, id, 0, 'u_1 = 200, u_(n+1) = 1.1u_n - 30');
+    PENDING[id].startsLeftOfDot = true;
+    // to 1 decimal place, as the lesson writes the terms (166.9)
+    dots(id, run(200, (u) => 1.1 * u - 30, 13).map((u) => Math.round(u * 10) / 10), { label: [1, 13] });
+    guide(p, id, { name: 'limit', y: 300, text: 'stays the same at 300', at: [7, 300] });
+    return finish(p, {
+      id,
+      title: 'Thirteen terms of the fish model, which fall away from the dashed line y = 300 faster each year until a term is negative',
+      desc: 'Thirteen separate dots at n = 1 to 13. A dashed horizontal line, y = 300, runs across the top of the picture and is labelled stays the same at 300. Every dot is below it. The dots fall from left to right, slowly at first and then more and more steeply, moving further from the line. The first dot, (1, 200), is marked. The last dot, (13, -13.8), is the first term below the n-axis.',
     });
   },
 

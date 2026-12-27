@@ -5,7 +5,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { REGIONS } from '../src/book/alevel/figures/proof-logic.mjs';
+import { EIGHTS, FIGURES, FOUR_CASES, NINES_AND_FIFTEENS, RAYS, REGIONS } from '../src/book/alevel/figures/proof-logic.mjs';
 
 const PAGE = readFileSync(new URL('../src/pages/courses/a-level/proof-logic.html', import.meta.url), 'utf8');
 
@@ -366,4 +366,32 @@ test('the nested-sets figure puts every number it shows in the right region', ()
   }
   // the regions do not overlap and cover the positive integers
   for (const n of POSITIVE_INTEGERS) assert.equal(Object.values(REGIONS).filter((region) => region.rule(n)).length, 1, `n = ${n}`);
+});
+
+test('the four-cases grid and the multiples-of-8 picture put each sample number where its rule says', () => {
+  const isEven = isMultipleOf(2);
+  assert.ok(isMultipleOf(10)(FOUR_CASES.multipleAndEven) && isEven(FOUR_CASES.multipleAndEven));
+  assert.ok(!isMultipleOf(10)(FOUR_CASES.notMultipleAndEven) && isEven(FOUR_CASES.notMultipleAndEven));
+  assert.ok(!isMultipleOf(10)(FOUR_CASES.notMultipleAndOdd) && !isEven(FOUR_CASES.notMultipleAndOdd));
+  assert.ok(EIGHTS.inner.every(isMultipleOf(8)));
+  assert.ok(EIGHTS.outerOnly.every((n) => isEven(n) && !isMultipleOf(8)(n)));
+  assert.ok(!isEven(EIGHTS.outside));
+});
+
+test('the two rays put 2.5 above 2 and not above 3, and the page shows the picture', () => {
+  assert.ok(RAYS.gap > RAYS.wider && !(RAYS.gap > RAYS.narrower));
+  assert.deepEqual([RAYS.wider, RAYS.narrower, RAYS.gap], [2, 3, 2.5]);
+  const svg = FIGURES['proof-logic-rays']();
+  assert.equal((svg.match(/class="pt-open"/g) ?? []).length, 2);
+  assert.equal((svg.match(/class="pt"/g) ?? []).length, 1);
+  assert.ok(PAGE.includes('{fig:proof-logic-rays}'));
+});
+
+test('the overlapping ovals put 9, 15 and 45 in the right places, and the page shows the picture', () => {
+  const { onlyFirst, onlySecond, both } = NINES_AND_FIFTEENS;
+  assert.deepEqual([onlyFirst, onlySecond, both], [9, 15, 45]);
+  assert.ok(isMultipleOf(9)(onlyFirst) && !isMultipleOf(15)(onlyFirst));
+  assert.ok(isMultipleOf(15)(onlySecond) && !isMultipleOf(9)(onlySecond));
+  assert.ok(isMultipleOf(9)(both) && isMultipleOf(15)(both));
+  assert.ok(PAGE.includes('{fig:proof-logic-overlap}'));
 });

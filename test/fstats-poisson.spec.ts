@@ -68,8 +68,10 @@ test.describe('the Poisson page is well formed', () => {
     await region.focus();
     await expect(region).toBeFocused();
     await expect(page.locator('svg.graph-svg[data-figure="eventLine"]')).toHaveCount(1);
-    await expect(page.locator('svg.graph-svg[data-figure="distributionBars"]')).toHaveCount(4);
-    await expect(page.locator('svg.graph-svg .mean-mark')).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="distributionBars"]')).toHaveCount(6);
+    await expect(page.locator('svg.graph-svg[data-figure="comparisonBars"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="eventRows"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg .mean-mark')).toHaveCount(5);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

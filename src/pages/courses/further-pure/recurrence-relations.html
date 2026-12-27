@@ -255,21 +255,25 @@
       <p>{m:u_1=18} and {m:u_(n+1)=frac(1, 3)u_n+4}. Describe what happens to the terms.</p>
       <ol class="steps"><li><b>Fixed point.</b> {m:L=frac(1, 3)L+4} gives {m:frac(2, 3)L=4}, so {m:L=6}.</li><li><b>Formula.</b> {m:u_1-L=12}, so {m:u_n=6+12*(frac(1, 3))^(n-1)}.</li><li><b>Behaviour.</b> The multiplier {m:frac(1, 3)} is between {m:-1} and 1, so {m:(frac(1, 3))^(n-1)} tends to 0. The terms {m:18, 10, frac(22, 3), "..."} decrease towards 6, and are always above 6.</li></ol>
     </div>
+    <figure class="figure-lg">{fig:recurrence-relations-above}<figcaption>The rule {m:u_(n+1)=frac(1, 3)u_n+4} with {m:u_1=18}. Each gap from {m:L} is a third of the one before.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: convergence from both sides</h3>
       <p>{m:u_1=2} and {m:u_(n+1)=-frac(1, 2)u_n+12}. Describe what happens to the terms.</p>
       <ol class="steps"><li><b>Fixed point.</b> {m:L=-frac(1, 2)L+12} gives {m:frac(3, 2)L=12}, so {m:L=8}.</li><li><b>Formula.</b> {m:u_1-L=-6}, so {m:u_n=8-6*(-frac(1, 2))^(n-1)}.</li><li><b>Behaviour.</b> The multiplier is between {m:-1} and 0, so the terms swing either side of 8 and get closer: {m:2, 11, frac(13, 2), frac(35, 4), "..."}. They converge to 8.</li></ol>
     </div>
+    <figure class="figure-lg">{fig:recurrence-relations-both-sides}<figcaption>The rule {m:u_(n+1)=-frac(1, 2)u_n+12} with {m:u_1=2}. The terms change sides every time, and each gap from {m:L} is half the one before.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a multiplier above 1</h3>
       <p>{m:u_1=11} and {m:u_(n+1)=2u_n-10}. Find the first term that is more than 1000.</p>
       <ol class="steps"><li><b>Formula.</b> {m:L=10}, so {m:u_n=10+2^(n-1)}. The terms {m:11, 12, 14, 18, "..."} increase without limit.</li><li><b>Search.</b> {m:u_n>1000} needs {m:2^(n-1)>990}. Now {m:2^9=512} is too small and {m:2^10=1024} is big enough, so {m:n-1=10}.</li><li><b>Answer.</b> {m:n=11}, and {m:u_11=10+1024=1034}. Check: {m:u_10=10+512=522}, which is below 1000.</li></ol>
     </div>
+    <figure class="figure-lg">{fig:recurrence-relations-away}<figcaption>The rule {m:u_(n+1)=2u_n-10} with {m:u_1=11}. The terms start close to {m:L}, but each gap is twice the one before, so they move away.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a multiplier of {m:-1}</h3>
       <p>{m:u_1=2} and {m:u_(n+1)=6-u_n}. Describe what happens to the terms.</p>
       <ol class="steps"><li><b>Terms.</b> {m:u_2=6-2=4}, {m:u_3=6-4=2} and so on: the terms are {m:2, 4, 2, 4, "..."}.</li><li><b>Fixed point.</b> {m:L=-L+6} gives {m:L=3}. The formula is {m:u_n=3-(-1)^(n-1)=3+(-1)^n}, which is 2 for odd {m:n} and 4 for even {m:n}.</li><li><b>Behaviour.</b> The sequence alternates between 2 and 4. It never settles, so it does not converge, and it never reaches 3.</li></ol>
     </div>
+    <figure class="figure-lg">{fig:recurrence-relations-alternating}<figcaption>The rule {m:u_(n+1)=6-u_n} with {m:u_1=2}. The gap from {m:L} is always 1, so the terms never get closer.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the limit without a closed form</h3>
       <p>{m:u_(n+1)=frac(4, 5)u_n+3}. The terms settle down for every starting value. Find the number they settle at.</p>
@@ -352,7 +356,7 @@
       <ol class="ladder"><li>Put {m:u_1=L} into {m:u_n=L+(u_1-L)a^(n-1)}.</li><li>What is {m:u_1-L}?</li></ol>
       <div class="solution"><p>{m:u_1-L=0}, so {m:u_n=L+0=L} for every {m:n}. A fixed point is a value that the rule leaves alone.</p></div>
     </div>
-    <div class="q" data-answers="150" data-mode="value">
+    <div class="q" data-answers="150" data-mode="value" data-context="medicine">
       <p class="qtext">Each day one fifth of the drug in a patient&rsquo;s body is lost, and then a 30 mg dose is taken. So {m:u_(n+1)=frac(4, 5)u_n+30}. In the long run the amount settles at {m:L} mg. Type {m:L}.</p>
       <ol class="ladder"><li>The limit satisfies {m:L=frac(4, 5)L+30}.</li><li>{m:frac(1, 5)L=30}.</li></ol>
       <ul class="wrong">
@@ -1283,7 +1287,7 @@
       <ol class="ladder"><li>Find the fixed point from {m:L=frac(4, 5)L+150}.</li><li>The gap {m:u_1-L} is multiplied by {m:frac(4, 5)} at each step.</li></ol>
       <div class="solution"><p>The fixed point satisfies {m:L=frac(4, 5)L+150}, so {m:frac(1, 5)L=150} and {m:L=750}. The gap is {m:u_1-L=1200-750=450}, and it is multiplied by {m:frac(4, 5)} at each step. So {m:u_n=750+450*(frac(4, 5))^(n-1)}.</p><ul class="markscheme"><li><b>B1</b> for the fixed point {m:L=750}</li><li><b>M1</b> for the form {m:u_n=L+(u_1-L)(frac(4, 5))^(n-1)}</li><li><b>B1</b> for the gap {m:u_1-L=450}</li><li><b>A1</b> for {m:u_n=750+450*(frac(4, 5))^(n-1)}</li></ul></div>
     </div>
-    <div class="q" data-answers="750" data-mode="value" data-marks="1">
+    <div class="q" data-answers="750" data-mode="value" data-marks="1" data-context="animals">
       <p class="qtext"><b>(c)</b> [1 mark] In the long run the number of insects settles down. Type the number it settles at.</p>
       <ol class="ladder"><li>The multiplier {m:frac(4, 5)} is between {m:-1} and 1.</li><li>The limit is the fixed point.</li></ol>
       <ul class="wrong">

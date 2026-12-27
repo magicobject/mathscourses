@@ -197,6 +197,7 @@
       <h3>Worked example: a 95% value</h3>
       <p>Find the value {m:t} with {m:P(T>t)=0.025} for 7 degrees of freedom, and say what it means.</p>
       <ol class="steps"><li>Go to the row 7 and the column 0.025: {m:t=2.365}.</li><li>By symmetry, {m:P(T < -2.365)=0.025} too, so {m:P(-2.365 < T < 2.365)=0.95}.</li><li>The normal value is 1.96, so the t value is noticeably larger: a small sample gives a wider interval.</li></ol>
+          <figure class="figure-lg">{fig:t-tests-further-out}<figcaption>The t-distribution with 7 degrees of freedom, with 2.5% in each tail. You have to go out to 2.365 to leave 2.5%. The normal values, at the ends of the thick band, are closer in.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: a two-tailed test at 1%</h3>
@@ -300,7 +301,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: confidence intervals with t</h2>
-    <div class="q" data-answers="46.5" data-mode="value">
+    <div class="q" data-answers="46.5" data-mode="value" data-context="food">
       <p class="qtext">The masses, in grams, of 12 randomly chosen strawberries have a mean of 48.6 and {m:s=3.3}. The masses are normally distributed. Find the lower limit of a 95% confidence interval for the mean mass. Give your answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the standard error, and the t value from the row for the degrees of freedom.</li><li>Take the half-width away from the sample mean.</li></ol>
       <ul class="wrong">
@@ -311,7 +312,7 @@
         <p>The standard error is {m:frac(3.3, sqrt(12))=0.95263}. There are 11 degrees of freedom and the column 0.025 gives {m:t=2.201}, so the half-width is {m:2.201*0.95263=2.0967}. The lower limit is {m:48.6-2.0967=46.503}, which is 46.5 to 3 significant figures.</p>
       </div>
     </div>
-    <div class="q" data-answers="8.04" data-mode="value">
+    <div class="q" data-answers="8.04" data-mode="value" data-context="art">
       <p class="qtext">The times, in minutes, that 5 randomly chosen volunteers take to fold a paper crane have a mean of 7.42 and {m:s=0.65}. The times are normally distributed. Find the upper limit of a 90% confidence interval for the mean time. Give your answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>A 90% interval leaves 5% in each tail. Which column is that?</li><li>Add the half-width to the sample mean.</li></ol>
       <ul class="wrong">
@@ -367,6 +368,7 @@
       <h3>Worked example: a one-tailed test</h3>
       <p>A seed company says that its cress seeds sprout in 30 hours on average, and a gardener thinks they are quicker. The sprouting times of a random sample of 10 seeds have a mean of 28.9 hours and {m:s=1.6}. The times are normally distributed. Test, at the 5% level, whether the mean sprouting time is less than 30 hours.</p>
       <ol class="steps"><li>{m:H_0}: {m:mu=30} and {m:H_1}: {m:mu<30}.</li><li>The standard error is {m:frac(1.6, sqrt(10))=0.50596}, so {m:t=frac(28.9-30, 0.50596)=-2.174}.</li><li>There are 9 degrees of freedom. One tail at 5% uses the column 0.05: 1.833, so the critical value is {m:-1.833}.</li><li>{m:-2.174<-1.833}, so reject {m:H_0}.</li></ol>
+          <figure class="figure-lg">{fig:t-tests-lower-tail}<figcaption>The cress seeds. The critical region is the lower tail only, beyond {m:-1.833}, and the test statistic is inside it.</figcaption></figure>
       <p>There is evidence at the 5% level to suggest that the mean sprouting time is less than 30 hours. This assumes the sample is random and the sprouting times are normal.</p>
     </div>
     <div class="worked">
@@ -387,7 +389,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: the one-sample t-test</h2>
-    <div class="q" data-answers="-2.08" data-mode="value">
+    <div class="q" data-answers="-2.08" data-mode="value" data-context="travel">
       <p class="qtext">A tram company says that a trip across the city takes 17 minutes on average. The times of a random sample of 7 trips have a mean of 15.9 minutes and {m:s=1.4}. The times are normally distributed. Find the test statistic for the claim. Give your answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the standard error from {m:s} and the square root of the sample size.</li><li>Divide the gap by it, keeping the sign of the gap.</li></ol>
       <ul class="wrong">
@@ -410,7 +412,7 @@
         <p>{m:nu=7}, and the column 0.025 gives 2.365. The statistic 2.21 is not beyond it, so there is not enough evidence to reject {m:H_0}.</p>
       </div>
     </div>
-    <div class="q" data-answers="1.73" data-mode="value">
+    <div class="q" data-answers="1.73" data-mode="value" data-context="animals">
       <p class="qtext">A fish farm says that its young trout are 21.5 cm long on average. The lengths, in cm, of a random sample of six trout are 21.5, 22.7, 20.9, 23.2, 21.8 and 22.5. The lengths are normally distributed. Find the test statistic for the claim. Give your answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the sample mean and {m:s}, with divisor {m:n-1}.</li><li>Then divide the gap by the standard error.</li></ol>
       <ul class="wrong">
@@ -450,6 +452,7 @@
         <li>Every t interval and t-test assumes a random sample from a normal population. Say so in your answer.</li>
       </ul>
     </div>
+        <figure class="figure-lg">{fig:t-tests-which-method}<figcaption>Three questions choose the method. For a large sample from a population of unknown shape, use {m:s} in place of {m:sigma} if you do not know {m:sigma}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: z or t in four situations</h3>
       <p>Which method suits each sample? (a) 50 values, population of unknown shape, {m:sigma} unknown. (b) 10 values, normal population, {m:sigma} known. (c) 10 values, normal population, {m:sigma} unknown. (d) 10 values, strongly skewed population, {m:sigma} unknown.</p>
@@ -692,7 +695,7 @@
         <p>{m:nu=7}, and the column 0.01 gives 2.998. The statistic is not beyond it, so {m:H_0} is not rejected.</p>
       </div>
     </div>
-    <div class="q" data-answers="4.12" data-mode="value">
+    <div class="q" data-answers="4.12" data-mode="value" data-context="engineering">
       <p class="qtext">The diameters, in mm, of a random sample of 5 ball bearings have a mean of 3.86 and {m:s=0.21}. The diameters are normally distributed. Find the upper limit of a 95% confidence interval for the mean diameter. Give your answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the standard error and the t value for a 95% interval.</li><li>Add the half-width to the sample mean.</li></ol>
       <ul class="wrong">
@@ -703,7 +706,7 @@
         <p>The standard error is {m:frac(0.21, sqrt(5))=0.093915}. There are 4 degrees of freedom and the column 0.025 gives 2.776, so the half-width is {m:2.776*0.093915=0.26071}. The upper limit is {m:3.86+0.26071=4.1207}, which is 4.12 to 3 significant figures.</p>
       </div>
     </div>
-    <div class="q" data-answers="776" data-mode="value">
+    <div class="q" data-answers="776" data-mode="value" data-context="food">
       <p class="qtext">A baker says that a loaf weighs 800 g on average. The masses, in grams, of a random sample of 6 loaves have a mean of 786 and {m:s=12}. The masses are normally distributed. Find the lower limit of a 90% confidence interval for the mean mass. Give your answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the standard error and the t value for a 90% interval.</li><li>Take the half-width away from the sample mean.</li></ol>
       <ul class="wrong">
@@ -733,7 +736,7 @@
         <ul class="markscheme"><li><b>M1</b> for the sum of squared deviations 6.8 and divisor 8</li><li><b>A1</b> for 0.922</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="12.71" data-mode="value" data-marks="3">
+    <div class="q" data-answers="12.71" data-mode="value" data-marks="3" data-context="food">
       <p class="qtext"><b>(b)</b> [3 marks] Find the upper limit of a 95% confidence interval for the mean protein content, to 2 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Find the degrees of freedom and the t value for a 95% interval.</li><li>Is the upper limit above or below the sample mean?</li></ol>
       <ul class="wrong">
@@ -758,7 +761,7 @@
         <ul class="markscheme"><li><b>B1</b> for {m:sigma} unknown, estimated by {m:s}, with a normal population</li></ul>
       </div>
     </div>
-    <div class="q" data-type="show" data-marks="2">
+    <div class="q" data-type="show" data-marks="2" data-context="food">
       <p class="qtext"><b>(d)</b> [2 marks] The maker says that the mean protein content is 12.5 g. Find the lower limit in the same way and use the interval to say what a two-tailed test of the claim would decide at the 5% level. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Is the claim inside the interval, or outside it?</li><li>A two-tailed test at 5% matches a 95% interval.</li></ol>
       <div class="solution">
@@ -934,6 +937,28 @@
         <p>{m:x_1+x_2=12.706(x_2-x_1)} gives {m:13.706x_1=11.706x_2}, so {m:frac(x_2, x_1)=frac(13.706, 11.706)=1.17}.</p>
         <p>Two values can give a significant result, but only if they agree to within about 17%. That is what a critical value as large as 12.706 means.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="explain-idea" id="explain-the-idea" data-explain="t-tests">
+  <div class="wrap narrow">
+    <h2>Explain the idea</h2>
+    <p class="explain-prompt">Explain why a small sample with an unknown population standard deviation needs the t-distribution and not the normal distribution, and what you have to assume. Use an example with numbers.</p>
+    <p>Say it out loud to a friend, a brother or sister, or a parent or carer. Or write notes for your future self, to read before a test. Then check your explanation.</p>
+    <div class="explain-model">
+      <h3>A model explanation</h3>
+      <p>With {m:sigma} unknown you use {m:s}, which changes from sample to sample. From a few values it can be much too small, which puts the test statistic far from 0. So the {term:t-distribution|t-distribution} has heavier tails and larger critical values than the normal.</p>
+      <p>A bus route is said to take 33 minutes on average. A random sample of 4 trips has a mean of 37.42 minutes and {m:s=3.4}. Assume the times are normal. {m:H_0}: {m:mu=33} and {m:H_1}: {m:mu != 33}, so {m:t=frac(37.42-33, 3.4/sqrt(4))=2.6}. There are {m:nu=4-1=3} degrees of freedom, so the critical value for two tails at 5% is 3.182. Since {m:2.6<3.182}, do not reject {m:H_0}: there is not enough evidence at the 5% level to suggest that the mean differs from 33 minutes. The normal value, 1.96, would have rejected {m:H_0}.</p>
+    </div>
+    <div class="explain-points-wrap">
+      <h3>Did your explanation include&hellip;</h3>
+      <ul class="explain-points">
+        <li>says that {m:s} varies from sample to sample, and that this gives heavier tails <a class="explain-back" href="#s-1-small-samples-why-the-normal-is-not-en">Look again: Small samples: why the normal is not enough</a></li>
+        <li>uses {m:nu=n-1}, and says that the t value is larger than the normal value <a class="explain-back" href="#s-2-the-t-distribution-and-its-table">Look again: The t-distribution and its table</a></li>
+        <li>compares the test statistic with the t value and says what the decision means <a class="explain-back" href="#s-4-the-one-sample-t-test">Look again: The one-sample t-test</a></li>
+        <li>states the assumptions: a random sample from a normal population <a class="explain-back" href="#s-5-assumptions-and-z-or-t">Look again: Assumptions, and z or t?</a></li>
+      </ul>
     </div>
   </div>
 </section>

@@ -237,7 +237,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 5);
+  assert.equal(names.length, 7);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const crane = FIGURES['power-crane']();
   assert.match(crane, /data-figure="forceDiagram"/);
@@ -429,4 +429,33 @@ test('review fixes: the hills lesson opens with its "Just enough" box, the pump 
   const flipSet = page.slice(page.indexOf('Check your knowledge: flip it'), page.indexOf('Spot the mistake'));
   assert.equal([...flipSet.matchAll(/<div class="q"/g)].length, 5);
   assert.equal([...flipSet.matchAll(/<b>On a hill\.<\/b>/g)].length, 3, 'two of the five are on a level road, so AQA AS students get two');
+});
+
+test('the forces along the slope balance, going up and going down, and gravity points down both times', () => {
+  const svg = FIGURES['power-up-and-down']();
+  const forces = [...svg.matchAll(/data-force="([^"]+)" data-size="([\d.]+)" data-direction="(up|down)"/g)].map(([, name, size, direction]) => ({ name, size: Number(size), direction }));
+  assert.equal(forces.length, 6);
+  for (const [panel, drivingForceDirection] of [[forces.slice(0, 3), 'up'], [forces.slice(3), 'down']]) {
+    assert.equal(panel.reduce((sum, { size, direction }) => sum + (direction === 'up' ? size : -size), 0), 0, 'a steady speed');
+    const directionOf = (name) => panel.find((force) => force.name === name).direction;
+    assert.equal(directionOf('F'), drivingForceDirection);
+    assert.notEqual(directionOf('D'), drivingForceDirection, 'the resistance is against the motion');
+    assert.equal(directionOf('mg sin \u03b8'), 'down');
+  }
+});
+
+test('the boat figure marks the crossing with a letter and does not number it', () => {
+  const svg = FIGURES['power-growing-resistance']();
+  const [, markX, markY] = svg.match(/<circle class="pt"[^>]* cx="([^"]+)" cy="([^"]+)"/).map(Number);
+  const heightAtMark = (points) => {
+    const after = points.findIndex(([x]) => x >= markX);
+    const [[x1, y1], [x2, y2]] = [points[after - 1], points[after]];
+    return y1 + ((y2 - y1) * (markX - x1)) / (x2 - x1);
+  };
+  const lines = [...svg.matchAll(/<polyline class="curve[^"]*"[^>]* points="([^"]+)"/g)].map(([, points]) => points.split(' ').map((point) => point.split(',').map(Number)));
+  assert.equal(lines.length, 2);
+  for (const line of lines) assert.ok(Math.abs(heightAtMark(line) - markY) < 0.5, 'A is on the curve and on the line');
+  assert.ok(svg.includes('>A<') && svg.includes('>D<'));
+  for (const answer of ['20', '500']) assert.doesNotMatch(svg, new RegExp(`>${answer}<`));
+  assert.doesNotMatch(svg.match(/<title[^]*<\/desc>/)[0], /\b(20|500)\b/);
 });
