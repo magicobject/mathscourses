@@ -119,13 +119,45 @@ function samePatternPicture() {
   });
 }
 
+/** Lesson 7: the reflections of a rectangle in the level line and in the upright line through its centre, and the half turn. */
+export const flipLevel = (corners) => ({ topLeft: corners.bottomLeft, bottomLeft: corners.topLeft, bottomRight: corners.topRight, topRight: corners.bottomRight });
+export const flipUpright = (corners) => ({ topLeft: corners.topRight, topRight: corners.topLeft, bottomLeft: corners.bottomRight, bottomRight: corners.bottomLeft });
+export const halfTurn = (corners) => ({ topLeft: corners.bottomRight, bottomRight: corners.topLeft, topRight: corners.bottomLeft, bottomLeft: corners.topRight });
+
+function rectangleMovesPicture() {
+  const row = [START, flipLevel(START), flipUpright(flipLevel(START))];
+  if (JSON.stringify(Object.entries(row[2]).sort()) !== JSON.stringify(Object.entries(halfTurn(START)).sort())) throw new Error('the two reflections must make the half turn');
+  const p = plane({ width: 540, height: 284, left: 0, right: 0, top: 0, bottom: 0, axes: false, grid: false, ticks: false });
+  const [halfWidth, halfHeight, y] = [50, 32, 100];
+  const centres = [76, 270, 464];
+  row.forEach((corners, index) => {
+    const x = centres[index];
+    const place = `x="${x - halfWidth}" y="${y - halfHeight}" width="${2 * halfWidth}" height="${2 * halfHeight}"`;
+    p.raw(`<rect class="shade" ${place}/><rect class="line" fill="none" ${place}/>`);
+    for (const [name, across, down] of [['topLeft', -1, -1], ['topRight', 1, -1], ['bottomLeft', -1, 1], ['bottomRight', 1, 1]]) {
+      p.raw(`<text class="svg-t" data-rectangle="${index + 1}" data-place="${name}" x="${x + across * (halfWidth - 6)}" y="${y + down * halfHeight + (down < 0 ? -14 : 33)}" text-anchor="middle">${corners[name]}</text>`);
+    }
+  });
+  // the mirror line of the move that comes next, and an arrow with its name
+  const [level, upright] = centres;
+  p.raw(`<line class="guide-dot" data-mirror="a" x1="${level - 62}" y1="${y}" x2="${level + 62}" y2="${y}"/><line class="guide-dot" data-mirror="b" x1="${upright}" y1="${y - 60}" x2="${upright}" y2="${y + 60}"/>`);
+  ['a', 'b'].forEach((move, index) => {
+    const [from, tip] = [centres[index] + 70, centres[index + 1] - 62];
+    p.raw(`<line class="line" x1="${from}" y1="${y}" x2="${tip - 13}" y2="${y}"/><polygon class="arrowhead" points="${tip},${y} ${tip - 14},${y - 7} ${tip - 14},${y + 7}"/>`);
+    p.note((from + tip) / 2, y - 18, move, { cls: 'alt', anchor: 'middle' });
+  });
+  p.note(76, 212, 'start', { anchor: 'middle' });
+  p.note(532, 212, 'the same as', { anchor: 'end' });
+  p.note(532, 252, 'the half turn c', { anchor: 'end' });
+  const words = ({ topLeft, topRight, bottomRight, bottomLeft }) => `${topLeft}, ${topRight}, ${bottomRight}, ${bottomLeft}`;
+  return p.svg({
+    id: 'subgroups-isomorphism-rectangle-moves',
+    title: 'A rectangle reflected in the horizontal line and then in the vertical line, which ends as a half turn would',
+    desc: `Three rectangles in a row with numbered corners, joined by arrows. The corners are listed clockwise from the upper left. The first rectangle is the start: ${words(row[0])}. A dotted horizontal line through its centre is the mirror line of the reflection a. After a the corners are ${words(row[1])}. A dotted vertical line through the centre of the second rectangle is the mirror line of the reflection b. After b the corners are ${words(row[2])}. Under the last rectangle is written: the same as the half turn c.`,
+  });
+}
+
 export const FIGURES = {
-  // ---- lesson 5: one pattern under two sets of names ----
-  'subgroups-isomorphism-same-pattern': samePatternPicture,
-
-  // ---- lesson 3: the cosets as equal rows that fill the group ----
-  'subgroups-isomorphism-cosets': () => cosetsPicture(),
-
   // ---- lesson 2: reflect then turn, against turn three times then reflect ----
   'subgroups-isomorphism-square-moves': () => movesPicture({
     rows: ROWS,
@@ -136,4 +168,13 @@ export const FIGURES = {
     title: 'Two ways to move a square that end with the corners in the same places',
     desc: `Two rows of three squares with numbered corners, joined by arrows. Both rows start with the same square: ${inWords(START)}. In row 1 the first arrow is the reflection s: ${inWords(ROWS[0].corners[1])}. The second arrow is the quarter turn r: ${inWords(ROWS[0].corners[2])}. In row 2 the first arrow is three quarter turns, r cubed: ${inWords(ROWS[1].corners[1])}. The second arrow is the reflection s: ${inWords(ROWS[1].corners[2])}. The last squares of the two rows match.`,
   }),
+
+  // ---- lesson 3: the cosets as equal rows that fill the group ----
+  'subgroups-isomorphism-cosets': () => cosetsPicture(),
+
+  // ---- lesson 5: one pattern under two sets of names ----
+  'subgroups-isomorphism-same-pattern': samePatternPicture,
+
+  // ---- lesson 7: the two reflections of a rectangle make its half turn ----
+  'subgroups-isomorphism-rectangle-moves': () => rectangleMovesPicture(),
 };

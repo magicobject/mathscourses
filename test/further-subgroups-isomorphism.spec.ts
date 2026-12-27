@@ -158,7 +158,7 @@ test.describe('the tables are drawn and the grids fit the answers', () => {
       description: node.querySelector('desc')?.textContent ?? '',
       right: node.getBoundingClientRect().right,
     })));
-    expect(figures.length).toBe(3);
+    expect(figures.length).toBe(4);
     for (const figure of figures) {
       expect(figure.title.length).toBeGreaterThan(0);
       expect(figure.description.length).toBeGreaterThan(0);
@@ -175,7 +175,7 @@ test.describe('the tables are drawn and the grids fit the answers', () => {
 
 test.describe('the figures are legible', () => {
   // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or curve lies inside it
-  for (const figureId of ['subgroups-isomorphism-same-pattern']) {
+  for (const figureId of ['subgroups-isomorphism-same-pattern', 'subgroups-isomorphism-rectangle-moves']) {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
       test(`${figureId}: no label touches a line, a curve or another label at ${viewport.width}px`, async ({ page }) => {
         await page.setViewportSize(viewport);

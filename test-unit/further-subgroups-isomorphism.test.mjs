@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
-import { FIGURES, START, ROWS, COSETS, SUBGROUP, MODULUS } from '../src/book/further/figures/subgroups-isomorphism.mjs';
+import { FIGURES, flipLevel, flipUpright, halfTurn, START, ROWS, COSETS, SUBGROUP, MODULUS } from '../src/book/further/figures/subgroups-isomorphism.mjs';
 
 const PAGES = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure');
 const SOURCE = withoutPushIt(readFileSync(join(PAGES, 'subgroups-isomorphism.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -832,4 +832,23 @@ test('the two small tables have one pattern, and the renaming is an isomorphism'
   assert.deepEqual(cells('new-name').map(({ value }) => value), headings);
   const place = SOURCE.indexOf('{fig:subgroups-isomorphism-same-pattern}');
   assert.ok(SOURCE.indexOf('Suppose you rename the elements of a Cayley table') < place && place < SOURCE.indexOf('First, a word you need'));
+});
+
+test('the two reflections of a rectangle, one after the other, make the half turn', () => {
+  const svg = FIGURES['subgroups-isomorphism-rectangle-moves']();
+  const cornersOf = (number) => Object.fromEntries([...svg.matchAll(new RegExp(`data-rectangle="${number}" data-place="(\\w+)"[^>]*>(\\d)<`, 'g'))].map((found) => [found[1], Number(found[2])]));
+  // each reflection moves the number at a place to the place across its mirror line
+  const across = { level: { topLeft: 'bottomLeft', bottomLeft: 'topLeft', topRight: 'bottomRight', bottomRight: 'topRight' }, upright: { topLeft: 'topRight', topRight: 'topLeft', bottomLeft: 'bottomRight', bottomRight: 'bottomLeft' } };
+  const moved = (corners, places) => Object.fromEntries(Object.keys(corners).map((place) => [place, corners[places[place]]]));
+  const [start, afterA, afterB] = [1, 2, 3].map(cornersOf);
+  assert.deepEqual(start, { ...START });
+  assert.deepEqual(afterA, moved(start, across.level));
+  assert.deepEqual(afterB, moved(afterA, across.upright));
+  assert.deepEqual(afterB, moved(start, { topLeft: 'bottomRight', bottomRight: 'topLeft', topRight: 'bottomLeft', bottomLeft: 'topRight' }), 'the half turn');
+  assert.deepEqual(flipUpright(flipLevel(START)), halfTurn(START));
+  for (const move of [flipLevel, flipUpright, halfTurn]) assert.deepEqual(move(move(START)), { ...START }, 'each has order 2');
+  assert.match(svg, /data-mirror="a"[\s\S]*data-mirror="b"/);
+  assert.match(svg, /the same as[\s\S]*the half turn c/);
+  const place = SOURCE.indexOf('{fig:subgroups-isomorphism-rectangle-moves}');
+  assert.ok(place > 0 && place < SOURCE.indexOf('Worked example: counting elements of order 2'));
 });
