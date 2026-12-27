@@ -85,8 +85,10 @@ test.describe('the sign and Wilcoxon page is well formed', () => {
     }
   });
 
-  test('its figure is drawn: eight batteries, six above 50 hours as dots and two below as squares', async ({ page }) => {
+  test('its figures are drawn: two bar charts, three shapes, and eight batteries, six above 50 hours as dots and two below as squares', async ({ page }) => {
     await page.goto(PAGE_PATH);
+    await expect(page.locator('svg.graph-svg[data-figure="distributionBars"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="populationShapes"]')).toHaveCount(1);
     const figure = page.locator('svg.graph-svg[data-figure="rankLine"]');
     await expect(figure).toHaveCount(1);
     await expect(figure.locator('circle.pt[data-group="first"]')).toHaveCount(6);

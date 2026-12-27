@@ -85,9 +85,12 @@ test.describe('the rank-sum page is well formed', () => {
     }
   });
 
-  test('its figure is drawn: five conkers from tree A as dots and seven from tree B as squares, with no centre line', async ({ page }) => {
+  test('its figures are drawn: the shift, the lowest and highest rank sums, the varnish, and five conkers from tree A as dots and seven from tree B as squares, with no centre line', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    const figure = page.locator('svg.graph-svg[data-figure="rankLine"]');
+    await expect(page.locator('svg.graph-svg[data-figure="densityCurve"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="lowAndHighRanks"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="rankLine"]')).toHaveCount(2);
+    const figure = page.locator('svg.graph-svg[aria-labelledby="wilcoxon-rank-sum-conkers-t wilcoxon-rank-sum-conkers-d"]');
     await expect(figure).toHaveCount(1);
     await expect(figure.locator('circle.pt[data-group="first"]')).toHaveCount(5);
     await expect(figure.locator('rect.pt-open[data-group="second"]')).toHaveCount(7);

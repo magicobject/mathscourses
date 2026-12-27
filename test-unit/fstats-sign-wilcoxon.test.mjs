@@ -14,6 +14,7 @@ import { FIGURES, BATTERY_HOURS, BATTERY_MEDIAN } from '../src/book/fstats/figur
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/sign-wilcoxon.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/sign-wilcoxon.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { barsOf, hatchedValuesOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'sign-wilcoxon.html'), 'utf8');
 
@@ -422,4 +423,14 @@ test('the figure is drawn from the page\'s data, and its description gives no su
   assert.ok(page.includes(BATTERY_HOURS.map((h) => (Number.isInteger(h) ? h.toFixed(1) : String(h))).join(', ').replace(/, (64\.0)$/, ' and $1')));
   const desc = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1];
   assert.doesNotMatch(desc, /\b(7|29|36)\b|reject|W/);
+});
+
+test('the two sign-test charts hatch the tail and the critical region the page finds', () => {
+  const hatchedTotal = (svg) => { const hatched = new Set(hatchedValuesOf(svg)); return barsOf(svg).filter(([x]) => hatched.has(x)).reduce((sum, [, p]) => sum + p, 0); };
+  const seedlings = FIGURES['sign-wilcoxon-seedlings']();
+  assert.deepEqual(hatchedValuesOf(seedlings), [0, 1, 2]);
+  assert.ok(isClose(hatchedTotal(seedlings), 0.1445));
+  const twoEnds = FIGURES['sign-wilcoxon-two-ends']();
+  assert.deepEqual(hatchedValuesOf(twoEnds), [0, 1, 2, 3, 12, 13, 14, 15]);
+  assert.ok(isClose(hatchedTotal(twoEnds), 0.0352, 1e-4));
 });

@@ -154,12 +154,14 @@
       <h3>Worked example: the seedlings</h3>
       <p>Test, at the 5% level, whether the median height of the seedlings is less than 15 cm. There are 2 plus signs from 8 seedlings.</p>
       <ol class="steps"><li>{m:H_0}: the population median height is 15 cm. {m:H_1}: the population median height is less than 15 cm.</li><li>If {m:H_0} is true, {m:X sim B(8, 0.5)}, and few plus signs support {m:H_1}.</li><li>{m:P(X<=2)=frac(1+8+28, 256)=frac(37, 256)=0.144531}, which is 0.1445.</li><li>0.1445 is more than 0.05, so do not reject {m:H_0}.</li></ol>
+          <figure class="figure-lg">{fig:sign-wilcoxon-seedlings}<figcaption>{m:B(8, 0.5)}. The hatched bars, for 0, 1 and 2 plus signs, add up to the p-value. The bar at 0 is almost too short to see.</figcaption></figure>
       <p>There is not enough evidence at the 5% level to suggest that the median height of the seedlings is less than 15 cm.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a two-tailed critical region</h3>
       <p>A sign test uses 15 values, with {m:H_1}: the median is not the stated value. Find the critical region at the 5% level, and its actual significance level.</p>
       <ol class="steps"><li>Two tails at 5%: each tail may have probability at most 0.025.</li><li>With {m:X sim B(15, 0.5)}, {m:P(X<=3)=0.0176} and {m:P(X<=4)=0.0592}. So the lower tail is {m:X<=3}.</li><li>{m:B(15, 0.5)} is symmetric, so the upper tail is {m:X>=12}, also with probability 0.0176.</li><li>The critical region is {m:X<=3} or {m:X>=12}. Its actual significance level is {m:2*0.017578=0.035156}, which is 0.0352.</li></ol>
+          <figure class="figure-lg">{fig:sign-wilcoxon-two-ends}<figcaption>{m:B(15, 0.5)}. The hatched bars at the two ends are the critical region. The chart is symmetric, so the two ends match.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -395,6 +397,7 @@
         <li>With a symmetric population the median and the mean are equal, so the signed-rank test is then also a test of the mean.</li>
       </ul>
     </div>
+        <figure class="figure-lg">{fig:sign-wilcoxon-shapes}<figcaption>The test that makes the most use of the data for each shape. A test also works for the shapes to its right: the sign test for all three, and the signed-rank test for any symmetric population.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: choosing a test</h3>
       <p>Twelve households record their monthly water use. A few households use far more than the rest. Which test of the median use is best?</p>
