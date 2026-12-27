@@ -32,6 +32,13 @@ const diagram = (id, { title, desc, forces, body = 'block', bodyLabel = '', mark
 
 const words = (x, y, text, { anchor = 'start', cls = 'small' } = {}) => `<text class="svg-t ${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(text)}</text>`;
 
+// Lesson 5, the force that holds a particle still. Each arrow is (i, j) newtons, drawn to one scale across both pictures: the
+// largest force, (-7i + 5j) N, is 1.4 of the standard arrow. The forces lie within a few degrees of one line, so the particle is
+// drawn as a block and the arrows are set side by side.
+const directionOf = (i, j) => Math.round(((Math.atan2(j, i) * 180) / Math.PI) * 100) / 100;
+const HOLDING_LARGEST = Math.hypot(-7, 5);
+const vectorForce = (name, i, j, offset, kind = 'force', extra = {}) => [name, directionOf(i, j), Math.round(((1.4 * Math.hypot(i, j)) / HOLDING_LARGEST) * 1000) / 1000, kind, { offset, ...extra }];
+
 const PAIR_X = 232; // the line both bodies and both arrows of a pair are centred on
 const PAIR_ARROW = 84; // the two forces of a pair are equal, so there is one length
 const PAIR_BODY_HEIGHT = 56;
@@ -237,6 +244,16 @@ export const FIGURES = {
     ...FLOOR,
     spreadParallel: true,
     forces: [['9 N', RIGHT], ['4 N', RIGHT], ['P', LEFT], ['R', UP, 0, 'force', SQUARE], ['5 N', UP], ['W', DOWN]],
+  }),
+  'forces-equilibrium-holding-two': () => diagram('holding-two', {
+    title: 'Two forces on a particle and their resultant',
+    desc: 'The particle is drawn as a block so that the arrows can be set side by side. A solid arrow for the force 4i minus 3j newtons points down and to the right. A solid arrow for the force minus 7i plus 5j newtons points up and to the left. A shorter dashed arrow beside it, labelled resultant, points up and to the left: it is the two forces added, minus 3i plus 2j newtons, and not an extra force. The arrows are drawn to scale.',
+    forces: [vectorForce('(4i - 3j) N', 4, -3, 0), vectorForce('(-7i + 5j) N', -7, 5, 16), vectorForce('resultant', -3, 2, -28, 'motion', { labelSide: 'above' })],
+  }),
+  'forces-equilibrium-holding-three': () => diagram('holding-three', {
+    title: 'The third force X holds the particle still',
+    desc: 'The same block and the same two solid arrows, 4i minus 3j newtons and minus 7i plus 5j newtons, with the dashed resultant of the two. A third solid arrow labelled X, the force 3i minus 2j newtons, points down and to the right. X is the same length as the dashed resultant and points the opposite way. The dashed arrow is not an extra force. The arrows are drawn to scale.',
+    forces: [vectorForce('(4i - 3j) N', 4, -3, -16), vectorForce('(-7i + 5j) N', -7, 5, 16), vectorForce('resultant', -3, 2, -28, 'motion', { labelSide: 'above' }), vectorForce('X', 3, -2, 28, 'force', { labelSide: 'right' })],
   }),
   // Modelling assumptions
   'forces-equilibrium-model-smooth': () => diagram('model-smooth', {

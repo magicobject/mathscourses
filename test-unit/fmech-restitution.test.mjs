@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/restitution.mjs';
+import { FIGURES, DRAWN_E } from '../src/book/fmech/figures/restitution.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/restitution.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/restitution.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -353,4 +353,10 @@ test('review fixes: Ali, the lesson 7 letter question, the lesson 5 head-on swap
   // the 0.5 answers are varied: the find-e question and the flip question 2 now have their own values
   assert.equal(exactText(2 / 5), '0.4');
   assert.equal(exactText(4.2 / 0.7), '6');
+});
+
+test('the bounce on a floor is to scale: the rebound height is e squared times the drop', () => {
+  const [drop, rebound] = /data-heights="([^"]+)"/.exec(FIGURES['restitution-floor-bounce']())[1].split(',').map(Number);
+  assert.ok(Math.abs(rebound / drop - DRAWN_E ** 2) < 1e-6);
+  assert.ok(page.includes(`{m:e=${DRAWN_E}}`), 'the caption names the value of e that is drawn');
 });

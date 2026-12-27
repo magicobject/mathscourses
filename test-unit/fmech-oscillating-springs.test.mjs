@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, TWO_SPRINGS, TABLE_STRINGS, VERTICAL_STRINGS, SLACK_EXAMPLE, TIME_TO_SLACK, SPEED_AT_SLACK, TIME_SLACK, SHM_STAGE, SLACK_STAGE, SLACK_ANGLE } from '../src/book/fmech/figures/oscillating-springs.mjs';
+import { FIGURES, TWO_SPRINGS, TABLE_STRINGS, VERTICAL_STRINGS, SLACK_EXAMPLE, TIME_TO_SLACK, SPEED_AT_SLACK, TIME_SLACK, SHM_STAGE, SLACK_STAGE, SLACK_ANGLE, RELEASED_BELOW, SLACK_OR_TAUT } from '../src/book/fmech/figures/oscillating-springs.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/oscillating-springs.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/oscillating-springs.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -380,4 +380,13 @@ test('no two typed keys in one check set are the same', () => {
     const keys = [...section.split('</section>')[0].matchAll(/<div class="q" data-answers="([^"]*)"/g)].map((m) => m[1]);
     assert.equal(new Set(keys).size, keys.length, keys.join(', '));
   }
+});
+
+test('the amplitude picture and the taut-or-slack picture use the extensions of the opening examples', () => {
+  assert.ok(Math.abs(49 * RELEASED_BELOW.equilibrium - 0.5 * 9.8) < 1e-9, 'the weight of 0.5 kg on 49 N per metre');
+  const [equilibriumDrop, releaseDrop] = /data-levels="([^"]+)"/.exec(FIGURES['oscillating-springs-amplitude']())[1].split(',').map(Number);
+  assert.ok(Math.abs(releaseDrop / equilibriumDrop - RELEASED_BELOW.release / RELEASED_BELOW.equilibrium) < 1e-6);
+  assert.equal(SLACK_OR_TAUT.equilibrium, RELEASED_BELOW.equilibrium);
+  const [small, large] = SLACK_OR_TAUT.amplitudes;
+  assert.ok(small < SLACK_OR_TAUT.equilibrium && large > SLACK_OR_TAUT.equilibrium);
 });

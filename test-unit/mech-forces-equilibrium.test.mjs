@@ -324,6 +324,8 @@ test('each figure draws the forces the page says, each starting on the body and 
     'contact-pair': [['R', 90], ['push of the laptop on the table', 270]],
     'gravity-pair': [['W', 270], ['pull of the laptop on the Earth', 90]],
     'scales-pair': [['R', 90], ['push of the person on the scales', 270]],
+    'holding-two': [['(4i - 3j) N', -36.87], ['(-7i + 5j) N', 144.46], ['resultant', 146.31]],
+    'holding-three': [['(4i - 3j) N', -36.87], ['(-7i + 5j) N', 144.46], ['resultant', 146.31], ['X', -33.69]],
     'q-painter': [], // a set-up: which forces act is what the question asks the reader to work out
   };
   assert.deepEqual(Object.keys(expected).map((name) => `forces-equilibrium-${name}`).sort(), Object.keys(FIGURES).sort());
@@ -402,4 +404,20 @@ test('a third-law pair is drawn as two equal and opposite forces, each starting 
     assert.equal(Math.abs(arrows[0].angle - arrows[1].angle), 180, `${name}: opposite`);
     assert.equal(arrows[0].length, arrows[1].length, `${name}: equal`);
   }
+});
+
+test('the particle held still: both pictures are drawn to one scale from the page\'s vectors, and X is the dashed resultant reversed', () => {
+  const given = [[4, -3], [-7, 5]];
+  for (const [i, j] of given) assert.ok(SOURCE.includes(`<b>i</b> ${j < 0 ? '&minus;' : '+'} ${Math.abs(j)}<b>j</b>`), `the page gives ${i}i and ${j}j`);
+  const resultant = [given[0][0] + given[1][0], given[0][1] + given[1][1]];
+  const vectors = [...given, resultant, [-resultant[0], -resultant[1]]];
+  const arrows = [...FIGURES['forces-equilibrium-holding-three']().matchAll(/data-angle="([^"]*)" data-kind="([^"]*)"[^>]*><line [^>]*x1="([^"]*)" y1="([^"]*)"[^>]*\/><polygon [^>]*points="([^," ]*),([^," ]*)/g)]
+    .map((m) => ({ angle: Number(m[1]), kind: m[2], length: Math.hypot(Number(m[5]) - Number(m[3]), Number(m[6]) - Number(m[4])) }));
+  assert.deepEqual(arrows.map(({ kind }) => kind), ['force', 'force', 'motion', 'force']);
+  const unitsPerNewton = arrows[1].length / Math.hypot(...given[1]);
+  arrows.forEach(({ angle, length }, index) => {
+    const [i, j] = vectors[index];
+    assert.ok(Math.abs(angle - (Math.atan2(j, i) * 180) / Math.PI) < 0.01, `arrow ${index + 1} points along (${i}, ${j})`);
+    assert.ok(Math.abs(length - unitsPerNewton * Math.hypot(i, j)) < 0.2, `arrow ${index + 1} is to scale`);
+  });
 });

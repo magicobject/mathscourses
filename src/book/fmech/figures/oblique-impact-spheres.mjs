@@ -102,6 +102,37 @@ function deflectionFigure(meta) {
   ], `data-alpha="${fmt(alpha)}" data-theta="${fmt(theta)}"`);
 }
 
+/** Lesson 4's unequal masses (1 kg and 3 kg, e = 0.5): parts along and across the line of centres, in metres per second. */
+export const UNEQUAL = Object.freeze({ before: { along: 5, across: 8.66 }, after: { along: -0.625, across: 8.66, along_B: 1.875 } });
+
+/** The unequal spheres before and after, side by side, with A's parts after the impact as thin dashed legs. */
+function bouncesBackFigure(meta) {
+  const scale = 22; // drawing units for 1 m s^-1
+  const { before, after } = UNEQUAL;
+  const pair = (x, y, name) => [
+    `<line class="guide" data-line-of-centres="${name}" x1="${x - 90}" y1="${y}" x2="${x + 190}" y2="${y}"/>`,
+    [['A', x], ['B', x + 2 * BALL]].map(([sphere, at]) => [`<circle class="body-block" cx="${at}" cy="${y}" r="${BALL}"/>`, words([at, y + 9], sphere)]),
+  ];
+  const [beforeA, afterA] = [[180, 110], [460, 340]];
+  const arrival = directionOf(before.along, before.across);
+  const tip = pointAlong(beforeA, CLEAR_OF_BALL, arrival + 180);
+  const tail = [tip[0] - before.along * scale, tip[1] + before.across * scale];
+  const start = [afterA[0], afterA[1] - CLEAR_OF_BALL];
+  const corner = [start[0], start[1] - after.across * scale];
+  const end = [corner[0] + after.along * scale, corner[1]];
+  const startB = [afterA[0] + 2 * BALL + CLEAR_OF_BALL, afterA[1]];
+  return sketch('bouncesBack', meta, 720, 440, [
+    pair(...beforeA, 'before'), pair(...afterA, 'after'),
+    words([beforeA[0], beforeA[1] - BALL - 14], '1 kg', { small: true }), words([beforeA[0] + 2 * BALL, beforeA[1] - BALL - 14], '3 kg', { small: true }),
+    words([24, 34], 'Before', { anchor: 'start' }), words([370, 34], 'After', { anchor: 'start' }),
+    arrowSvg(...tail, ...tip, { kind: 'velocity', data: ' data-whole="10" data-of="A" data-row="before"' }), words([(tail[0] + tip[0]) / 2 + 18, (tail[1] + tip[1]) / 2 + 24], '10 m s^-1', { anchor: 'start', small: true }),
+    guideLine(start, corner), guideLine(corner, end),
+    arrowSvg(...start, ...end, { kind: 'velocity', data: ` data-of="A" data-row="after" data-along="${after.along}" data-across="${after.across}"` }),
+    words([start[0] + 14, (start[1] + corner[1]) / 2 + 8], `${after.across} across`, { anchor: 'start', small: true }), words([end[0] - 2, end[1] - 16], `${-after.along} back`, { small: true }),
+    arrowSvg(...startB, startB[0] + after.along_B * scale, startB[1], { kind: 'velocity', data: ` data-of="B" data-row="after" data-along="${after.along_B}"` }), words([startB[0] + 24, startB[1] + 62], `B: ${after.along_B} along`, { small: true }),
+  ]);
+}
+
 export const FIGURES = {
   // ---- lesson 1: the running example before the impact (12 along the line of centres and 5 across it) ----
   'oblique-impact-spheres-line': () => obliqueImpact({
@@ -185,5 +216,12 @@ export const FIGURES = {
       { label: 'A', mass: '0.5 kg', before: { angle: 60, label: '6 m s^-1', angleLabel: '60°' } },
       { label: 'B', mass: '0.5 kg', before: { angle: 180, label: '2 m s^-1' } },
     ],
+  }),
+
+  // ---- lesson 4: unequal masses, A bounces back along the line of centres ----
+  'oblique-impact-spheres-bounces-back': () => bouncesBackFigure({
+    id: 'oblique-impact-spheres-bounces-back',
+    title: 'A light sphere hitting a heavier one: it bounces back along the line of centres and keeps its part across it',
+    desc: 'Two pictures side by side, each with the spheres A and B touching and the line of centres dashed through them. Before: A arrives from the lower left at 10 metres per second and B is at rest. After: A moves up the page and slightly back to the left. Thin dashed lines show its two parts, 8.66 across the line of centres and 0.625 back along it. B moves to the right along the line of centres at 1.875 metres per second.',
   }),
 };

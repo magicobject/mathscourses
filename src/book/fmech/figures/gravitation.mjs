@@ -3,12 +3,39 @@
 // drawn from the pull of the Earth on a 1 kg mass (the same law the page states), and the orbit is circleFromAbove().
 // No figure sits on a question.
 import { circleFromAbove, forceGraph, planetLine } from '../figure-lib.mjs';
+import { curveThrough, dot, fmt, guideLine, plainAxes, sketch, solidLine, words } from '../figure-parts.mjs';
 
 /** The Earth on this page: radius in millions of metres, and g at the surface. */
 export const EARTH_RADIUS_MILLIONS = 6.4;
 export const EARTH_G = 9.8;
 /** The pull of the Earth, in newtons, on a 1 kg mass at x million metres from the centre: g R^2 / x^2. */
 export const PULL_ON_ONE_KILOGRAM = (x) => (EARTH_G * EARTH_RADIUS_MILLIONS ** 2) / (x * x);
+
+// ---------- pictures put together in this file ----------
+
+/** Three launches from the surface: the square of the launch speed divided by 2gR, so 1 is the escape speed. */
+export const LAUNCHES = Object.freeze({ above: 1.4, escape: 1, below: 0.7 });
+/** The square of the speed, divided by 2gR, at a distance of `radii` planet radii from the centre. */
+export const squaredSpeedAt = (launch, radii) => launch - 1 + 1 / radii;
+
+/** The square of the speed against the distance from the centre for the three launches. */
+function escapeFigure(meta) {
+  const { above, escape, below } = LAUNCHES;
+  const [originX, originY, unitX, unitY, farthest] = [146, 366, 88, 200, 6];
+  const at = (launch, radii) => [originX + radii * unitX, originY - squaredSpeedAt(launch, radii) * unitY];
+  const greatest = 1 / (1 - below);
+  const curve = (launch, end, cls, name) => `<g data-launch="${name}">${curveThrough(Array.from({ length: 81 }, (_, step) => at(launch, 1 + ((end - 1) * step) / 80)), cls)}</g>`;
+  const levelY = originY - (above - 1) * unitY;
+  const key = [['curve', 'above the escape speed'], ['curve-b', 'at the escape speed'], ['curve-c', 'below the escape speed']];
+  return sketch('escapeGraph', meta, 720, 576, [
+    plainAxes({ origin: [originX, originY], width: farthest * unitX + 14, height: 300, xName: 'x', yName: 'v^2' }),
+    guideLine([originX, levelY], [originX + farthest * unitX, levelY]), words([originX - 12, levelY + 8], 'u^2 - 2gR', { anchor: 'end', small: true }),
+    solidLine([originX + unitX, originY - 7], [originX + unitX, originY + 7], 'tick'), words([originX + unitX, originY + 34], 'R', { small: true }),
+    curve(above, farthest, 'curve', 'above'), curve(escape, farthest, 'curve-b', 'escape'), curve(below, greatest, 'curve-c', 'below'),
+    dot(at(below, greatest), 8), words([at(below, greatest)[0], originY + 34], 'greatest distance', { small: true }),
+    key.map(([cls, name], index) => [curveThrough([[originX, originY + 88 + 40 * index], [originX + 80, originY + 88 + 40 * index]], cls), words([originX + 100, originY + 96 + 40 * index], name, { anchor: 'start', small: true })]),
+  ], `data-greatest="${fmt(greatest)}" data-level="${fmt(above - 1)}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: the inverse square law ----
@@ -60,5 +87,12 @@ export const FIGURES = {
     speedLabel: 'v',
     forces: [{ label: 'mgR^2/x^2' }],
     accelerationLabel: 'v^2/x',
+  }),
+
+  // ---- lesson 5: escape speed ----
+  'gravitation-escape': () => escapeFigure({
+    id: 'gravitation-escape',
+    title: 'The square of the speed against the distance from the centre of the planet for three launch speeds',
+    desc: 'A graph of v squared against the distance x from the centre, starting at x equals R, the surface. Three curves fall as x grows, each less and less steeply. A dotted curve, launched below the escape speed, meets the x axis at a marked point, the greatest distance. A dashed curve, launched at the escape speed, gets closer and closer to the axis and never meets it. A solid curve, launched above the escape speed, levels off towards a dashed horizontal line at u squared minus 2 g R, for the solid curve\u2019s launch speed u, which is above the axis.',
   }),
 };
