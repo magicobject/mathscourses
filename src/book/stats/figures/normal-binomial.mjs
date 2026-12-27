@@ -4,10 +4,6 @@
 // with the working on the page), the normal curve from its mean and standard deviation. Each bar chart's description lists every bar's height to 4 decimal places, so a reader who cannot see the
 // picture has the same data. The question figure's title and description give the heights and never the shape: the
 // shape is the question.
-//
-// Lesson 1 (the mean and variance) and lesson 4 (comparing with the exact value) have no figure: lesson 1 is
-// arithmetic with n and p, and lesson 4's worked examples use standard deviations such as 3.7947, whose curve would be
-// marked at awkward values; the lesson 2 and 3 pictures already show the shapes it compares.
 import { distributionBars, frame, finish } from '../figure-lib.mjs';
 import { HATCH, picture, stroke, words, wordsOnHatch } from '../figure-extras.mjs';
 
