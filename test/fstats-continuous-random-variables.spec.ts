@@ -70,7 +70,8 @@ test.describe('the continuous random variables page marks answers as it promises
 test.describe('the continuous random variables page is well formed', () => {
   test('its figures are drawn: a histogram, the density, a hatched area, a density in pieces and a mode', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('svg.graph-svg rect.stat-bar')).toHaveCount(4);
+    await expect(page.locator('svg.graph-svg[aria-labelledby="continuous-random-variables-histogram-t continuous-random-variables-histogram-d"]').locator('rect.stat-bar')).toHaveCount(4);
+    await expect(page.locator('svg.graph-svg[data-figure="narrowClasses"]')).toHaveCount(1);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
     await expect(curves).toHaveCount(4);
     await expect(curves.nth(1).locator('.shaded-region[data-from="1"][data-to="3"]')).toHaveCount(1);
