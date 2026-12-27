@@ -27,8 +27,8 @@ export const RULES = {
   flipFadedVelocity: (t) => 12 * t - 3 * t * t,
 };
 
-const curveGraph = ({ id, kind, rule, domain, x, y, title, desc, marks = [], shade = null }) => () => motionGraph({
-  kind, curve: RULES[rule], domain, x, y, id, title, desc, marks, shade,
+const curveGraph = ({ id, kind, rule, domain, x, y, title, desc, marks = [], shade = null, xLabelShift = {} }) => () => motionGraph({
+  kind, curve: RULES[rule], domain, x, y, id, title, desc, marks, shade, xLabelShift,
 });
 
 const lineGraph = ({ id, kind, points, x, y, title, desc, marks = [], shade = null }) => () => motionGraph({
@@ -158,6 +158,7 @@ export const FIGURES = {
   }),
   'kinematics-calculus-crossing-regions': velocityCurve({
     id: 'kinematics-calculus-crossing-regions', rule: 'crossingVelocity', domain: [0, 6], x: [0, 7, 1], y: [-15, 20, 5], shade: { from: 0, to: 6 },
+    xLabelShift: { 1: -18, 5: 18 }, // the curve passes through these two numbers' ticks: each steps to the side it is clear on
     marks: [
       { t: 0.5, y: 5, label: '+7 m', style: 'none', dx: 26, dy: -26 },
       { t: 3, y: -6, label: '\u221232 m', style: 'none', dx: 0, dy: 20, anchor: 'middle' },

@@ -747,7 +747,7 @@ function lineNameSvg(p, name, samples, { labelAt = {}, cls = '' }) {
 const ORIGIN_ROOM = 56; // a first negative number nearer the axis than this would sit on the O
 const TICK_LABEL_ROOM = 38; // the least distance between two numbers up an axis, at the size they are on a phone
 
-export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yName, xUnit = 's', yUnit, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, tickHalo = false, hideTickLabels = {}, rightMargin = 100, id, title, desc }) {
+export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yName, xUnit = 's', yUnit, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, tickHalo = false, hideTickLabels = {}, xLabelShift = {}, rightMargin = 100, id, title, desc }) {
   notingTheBook(id);
   if (!(kind in GRAPH_KINDS)) throw new Error(`motionGraph: kind must be one of ${Object.keys(GRAPH_KINDS).join(', ')}, not "${kind}"`);
   const quantity = yName ?? GRAPH_KINDS[kind].yName;
@@ -779,7 +779,7 @@ export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yN
   const laterText = [];
   const hiddenTicks = { x: hideTickLabels.x ?? [], y: hideTickLabels.y ?? [] };
   for (const t of stepsOf(Math.ceil(xmin / xstep) * xstep, xmax, xstep).filter((tick) => Math.abs(tick) > 1e-9)) {
-    const text = hiddenTicks.x.includes(t) ? '' : `<text class="svg-t small${haloClass}" data-tick-x="${num(t)}" x="${fmt(p.X(t))}" y="${fmt(axisY + 32)}" text-anchor="middle">${label(num(t))}</text>`;
+    const text = hiddenTicks.x.includes(t) ? '' : `<text class="svg-t small${haloClass}" data-tick-x="${num(t)}" x="${fmt(p.X(t) + (xLabelShift[t] ?? 0))}" y="${fmt(axisY + 32)}" text-anchor="middle">${label(num(t))}</text>`;
     p.raw(`<line class="tick" x1="${fmt(p.X(t))}" y1="${fmt(axisY - 6)}" x2="${fmt(p.X(t))}" y2="${fmt(axisY + 6)}"/>${tickHalo ? '' : text}`);
     if (tickHalo) laterText.push(text);
   }
