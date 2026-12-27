@@ -10,6 +10,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/geometric.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/geometric.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { barsOf, hatchedValuesOf, textDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'geometric.html'), 'utf8');
 
@@ -289,5 +290,16 @@ test('every ladder says what to do and with what, and prints no evaluated number
     assert.doesNotMatch(ladder, /\d\s*[*/^+-]\s*\d[^}]*=\s*-?\d/, `a ladder prints a sum worked out: ${ladder.slice(0, 90)}`);
     assert.doesNotMatch(ladder, /(?<!G\(1)[)!]\s*=\s*-?\d+(?:\.\d+)?(?=\s*[},]|\.(?!\d))/, `a ladder prints the value of a function or factorial: ${ladder.slice(0, 90)}`);
     assert.doesNotMatch(ladder, /\b[a-z]\s*[+*-]\s*[a-z0-9.]+\s*=\s*-?\d/, `a ladder prints an equation with its value in it: ${ladder.slice(0, 90)}`);
+  }
+});
+
+test('the added figures: three failures first, and three tails hatched on the page\u2019s own distributions', () => {
+  assert.deepEqual(textDataOf(FIGURES['geometric-first-three-fail'](), 'outcome'), ['F', 'F', 'F', '?', '?', '?']);
+  for (const [name, p, firstHatched] of [['more-than-three', 1 / 6, 4], ['p-value', 0.4, 8], ['critical-region', 0.3, 10]]) {
+    const svg = FIGURES[`geometric-${name}`]();
+    for (const [x, probability] of barsOf(svg)) assert.ok(isClose(probability, p * (1 - p) ** (x - 1), 0.001), `${name}: P(X = ${x}) is ${probability}`);
+    const hatched = hatchedValuesOf(svg);
+    assert.equal(hatched[0], firstHatched, name);
+    assert.equal(hatched.at(-1), barsOf(svg).at(-1)[0], `${name}: hatched to the end`);
   }
 });

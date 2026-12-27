@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, AT_MOST_SEVEN } from '../src/book/stats/figures/normal-binomial.mjs';
+import { AT_MOST_SEVEN, CORRECTION_ROWS, FIGURES } from '../src/book/stats/figures/normal-binomial.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -550,7 +550,7 @@ test('the multiple-choice questions have the right option, and the facts they qu
 // ---------- the figures ----------
 
 test('every figure is drawn from the n and p it names, and the page uses each one once', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-binomial-at-most-bars', 'normal-binomial-at-most-blocks', 'normal-binomial-at-most-curve', 'normal-binomial-skewed', 'normal-binomial-symmetric', 'normal-binomial-which-fit']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-binomial-at-most-bars', 'normal-binomial-at-most-blocks', 'normal-binomial-at-most-curve', 'normal-binomial-correction-strips', 'normal-binomial-flip-boundary', 'normal-binomial-more-than-28', 'normal-binomial-poor', 'normal-binomial-skewed', 'normal-binomial-skewed-curve', 'normal-binomial-symmetric', 'normal-binomial-symmetric-curve', 'normal-binomial-which-fit']);
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `${id} is used once`);
   for (const [id, n, p] of [['normal-binomial-symmetric', 16, 0.5], ['normal-binomial-skewed', 16, 0.1], ['normal-binomial-at-most-bars', 16, 0.5], ['normal-binomial-at-most-blocks', 16, 0.5], ['normal-binomial-which-fit', 24, 0.1]]) {
     const svg = FIGURES[id]();
@@ -709,4 +709,49 @@ test('no distribution the binomial page sets is set again here', () => {
   const here = pairsIn(SOURCE);
   assert.ok(here.size >= 40, `${here.size} distributions`);
   assert.deepEqual([...here].filter((pair) => binomialPage.has(pair)), []);
+});
+
+test('the curves over the bars have the mean and variance of the binomial they are drawn over', () => {
+  for (const [id, n, p, last] of [['normal-binomial-symmetric-curve', 16, 0.5, 16], ['normal-binomial-skewed-curve', 16, 0.1, 8], ['normal-binomial-poor', 40, 0.05, 8]]) {
+    const svg = FIGURES[id]();
+    const [mu, sigma] = /data-mu="([\d.]+)" data-sigma="([\d.]+)"/.exec(svg).slice(1).map(Number);
+    assert.ok(Math.abs(mu - n * p) < 1e-6 && Math.abs(sigma ** 2 - n * p * (1 - p)) < 1e-5, id);
+    const ways = (x) => { let total = 1; for (let i = 1; i <= x; i += 1) total = (total * (n - x + i)) / i; return total; };
+    const height = (x) => ways(x) * p ** x * (1 - p) ** (n - x);
+    const bars = [...svg.matchAll(/data-x="(\d+)" data-p="([\d.e-]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+    assert.deepEqual(bars.map(([x]) => x), Array.from({ length: last + 1 }, (_, x) => x), id);
+    for (const [x, drawn] of bars) assert.ok(Math.abs(drawn - height(x)) < 1e-6, `${id} at ${x}`);
+    for (let x = last + 1; x <= n; x += 1) assert.ok(height(x) < 0.001, `${id}: ${x} is too short to see`);
+  }
+  assert.match(FIGURES['normal-binomial-skewed-curve'](), /data-to="0"/);
+  assert.match(FIGURES['normal-binomial-poor'](), /data-to="-0.5"/);
+});
+
+test('each correction strip hatches exactly the whole numbers its wording wants, up to the boundary', () => {
+  const [a, b] = [10, 12];
+  const wants = { 'at most a': (x) => x <= a, 'less than a': (x) => x < a, 'at least a': (x) => x >= a, 'more than a': (x) => x > a, 'exactly a': (x) => x === a, 'from a to b': (x) => x >= a && x <= b };
+  const value = (name) => { const [, letter, sign, step] = /^([ab])(?: ([+\u2212]) ([\d.]+))?$/.exec(name); return (letter === 'a' ? a : b) + (sign === '+' ? 1 : -1) * Number(step ?? 0); };
+  assert.deepEqual(CORRECTION_ROWS.map((row) => row.name), Object.keys(wants));
+  for (const { name, blocks, wanted, edges } of CORRECTION_ROWS) {
+    const numbers = blocks.map((block) => (block === '\u2026' ? 11 : value(block)));
+    assert.deepEqual(numbers, Array.from({ length: 5 }, (_, i) => numbers[0] + i), name);
+    assert.deepEqual(wanted, numbers.flatMap((x, i) => (wants[name](x) ? [i] : [])), name);
+    for (const { before, name: edge } of edges) {
+      assert.equal(value(edge), numbers[before] - 0.5, `${name}: ${edge}`);
+      assert.notEqual(wanted.includes(before - 1), wanted.includes(before), `${name}: the boundary is where the hatching stops`);
+    }
+  }
+});
+
+test('the curves that do not fit miss their bars where the descriptions say they do', () => {
+  const read = (id) => {
+    const svg = FIGURES[id]();
+    const [mu, sigma] = /data-mu="([\d.]+)" data-sigma="([\d.]+)"/.exec(svg).slice(1).map(Number);
+    const bars = [...svg.matchAll(/data-x="(\d+)" data-p="([\d.e-]+)"/g)].map((found) => Number(found[2]));
+    return { bars, curve: (y) => Math.exp(-(((y - mu) / sigma) ** 2) / 2) / (sigma * Math.sqrt(2 * Math.PI)) };
+  };
+  const skewed = read('normal-binomial-skewed-curve');
+  assert.ok(skewed.curve(0) < 0.8 * skewed.bars[0] && skewed.curve(3) > skewed.bars[3]);
+  const poor = read('normal-binomial-poor');
+  assert.ok(poor.curve(0) < poor.bars[0] && poor.curve(1) < poor.bars[1]);
 });

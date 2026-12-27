@@ -48,6 +48,31 @@ const pathGraph = ({ id, title, desc, speed, tangents, names = ['', ''], x, y, m
   return motionGraph({ kind: 'displacement-time', ...first, second, lineLabel: second ? names[0] : '', labelAt, xName: 'x', xUnit: 'm', yName: 'y', yUnit: 'm', x, y, marks, tickHalo: true, id, title, desc });
 };
 
+const STEEP_NAME_AT = Object.freeze({ dx: -88, dy: -284, anchor: 'start' }); // beside the top of the steep path, away from the wall
+
+/**
+ * The same graph with the wall drawn, from the ground to its top at `wall` = { x, height }, and, when `between` is given (tan of
+ * a third launch angle), a dotted path between the two. The places come from the graph's own tick marks.
+ */
+const wallGraph = ({ wall, between = null, ...options }) => {
+  const svg = pathGraph(options);
+  const tick = (axis, value) => Number(new RegExp(`data-tick-${axis}="${value}" x="([^"]*)" y="([^"]*)"`).exec(svg)[axis === 'x' ? 1 : 2]);
+  const [[, xmax, xstep], [, ymax, ystep]] = [options.x, options.y];
+  const [pixelsAcross, pixelsUp] = [(tick('x', xmax) - tick('x', xstep)) / (xmax - xstep), (tick('y', ystep) - tick('y', ymax)) / (ymax - ystep)];
+  const at = (across, up) => [tick('x', xstep) + (across - xstep) * pixelsAcross, tick('y', ystep) - 7 - (up - ystep) * pixelsUp];
+  const [[wallX, footY], [, topY]] = [at(wall.x, 0), at(wall.x, wall.height)];
+  const round = (value) => Math.round(value * 100) / 100;
+  let extra = `<line class="support" style="stroke-width:8" data-wall="${wall.x},${wall.height}" x1="${round(wallX)}" y1="${round(footY)}" x2="${round(wallX)}" y2="${round(topY)}"/>`;
+  if (between) {
+    const [height, end] = [pathHeight(options.speed, between.tangent), levelRange(options.speed, between.tangent)];
+    const points = Array.from({ length: 81 }, (_, i) => (end * i) / 80).map((across) => at(across, height(across)).map(round).join(','));
+    const [nameX, nameY] = at(between.nameAt.x, between.nameAt.y);
+    extra += `<polyline class="curve-c" data-tangent="${between.tangent}" points="${points.join(' ')}"/><text class="svg-t small halo" x="${round(nameX)}" y="${round(nameY)}" text-anchor="middle">${between.name}</text>`;
+  }
+  const markAt = svg.indexOf('<circle class="pt"');
+  return svg.slice(0, markAt) + extra + svg.slice(markAt);
+};
+
 /** A sight line from the launch point to a target: the given values only, no path, so no angle is shown. */
 const targetSketch = ({ id, title, desc, across, up, targetLabel, x, y }) => motionGraph({
   kind: 'displacement-time', points: [[0, 0], [across, up]], xName: 'x', xUnit: 'm', yName: 'y', yUnit: 'm', x, y,
@@ -184,11 +209,19 @@ export const FIGURES = {
   }),
 
   // ---- section 4: hitting a target and clearing a wall ----
-  'projectile-path-worked-wall': () => pathGraph({
+  'projectile-path-worked-wall': () => wallGraph({
+    wall: { x: 30, height: 2.5 }, secondLabelAt: STEEP_NAME_AT,
     id: 'projectile-path-worked-wall', speed: 21, tangents: [0.5, 2.5], names: ['flat', 'steep'],
     x: [0, 50, 10], y: [0, 20, 5], marks: [{ t: 30, y: 2.5, label: 'top of wall', dx: 14, dy: -16 }],
     title: 'Two paths at 21 metres per second that touch the top of a wall 30 metres away',
-    desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both pass through the marked point, the top of a wall that stands 30 metres across with its top 2.5 metres up. The solid curve is flat and the dashed curve is steep. The wall itself is not drawn.',
+    desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both pass through the marked point, the top of a wall that stands 30 metres across with its top 2.5 metres up. The solid curve is flat and the dashed curve is steep. The wall is an upright line from the ground to the marked point.',
+  }),
+  'projectile-path-worked-wall-between': () => wallGraph({
+    id: 'projectile-path-worked-wall-between', speed: 21, tangents: [0.5, 2.5], names: ['flat', 'steep'],
+    secondLabelAt: STEEP_NAME_AT, wall: { x: 30, height: 2.5 }, between: { tangent: 1, name: 'between: clears', nameAt: { x: 38, y: 12 } },
+    x: [0, 50, 10], y: [0, 20, 5], marks: [{ t: 30, y: 2.5, label: 'wall', dx: 16, dy: -10 }],
+    title: 'A path between the two grazing paths, passing well above the wall',
+    desc: 'The same two curves and the same wall, 30 metres across and 2.5 metres high. The solid curve is flat, the dashed curve is steep, and both pass through the top of the wall. A third, dotted curve is launched at an angle between the other two. It is labelled between: clears, and it is 10 metres up when it reaches the wall, well above the top.',
   }),
   'projectile-path-worked-speed': () => flight({
     id: 'projectile-path-worked-speed', speed: speedToClear(40, 25, 3), angle: 40,
