@@ -118,6 +118,17 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
   .graph-svg .svg-t.small{font-size:23px;}
   .graph-svg .svg-t.big{font-size:31px;}
 }
+/* On a phone the side padding of a worked example, a question or a "Flip it" box costs a figure a sixth of its width, so its labels
+   shrink too (10px, not 12px, at 320px). On the A-level pages a figure in a box reaches the box's outer edge, so it is as wide as one
+   in the open page. --box-side is that box's padding and border; the caption stays in line with the box's text. The other books that
+   load this file are not strand-al-*, so they keep their own rules. */
+@media (max-width:480px){
+  .book[class*="strand-al-"] .worked{--box-side:23px;}
+  .book[class*="strand-al-"] .flip-side{--box-side:22px;}
+  .book[class*="strand-al-"] .q{--box-side:21px;}
+  .book[class*="strand-al-"] :is(.worked,.flip-side,.q) > :is(.figure-lg,.qfig-lg){margin-left:calc(-1 * var(--box-side));margin-right:calc(-1 * var(--box-side));}
+  .book[class*="strand-al-"] :is(.worked,.flip-side,.q) > :is(.figure-lg,.qfig-lg) > figcaption{padding:0 var(--box-side);}
+}
 @media (forced-colors:active){
   .graph-svg .curve,.graph-svg .curve-b,.graph-svg .curve-c,.graph-svg .line,.graph-svg .axis,.graph-svg .tangent,.graph-svg .guide-dot{stroke:CanvasText;}
   .graph-svg .shade{fill:Canvas;stroke:CanvasText;}
