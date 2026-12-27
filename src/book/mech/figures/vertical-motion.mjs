@@ -42,7 +42,7 @@ function twoSignChoices({ id, title, desc }) {
     return `<g data-panel="${positive}">${words(left + 180, 44, `${positive} is positive`, { anchor: 'middle', cls: '' })}${axis}<circle class="body-particle" cx="${stoneX}" cy="${stoneY}" r="11"/>`
       + `${arrow(stoneX, 'velocity', 'v')}${arrow(stoneX + 90, 'acceleration', 'a')}${words(left + 180, 336, velocity, { anchor: 'middle' })}${words(left + 180, 374, acceleration, { anchor: 'middle' })}</g>`;
   };
-  return wrap('twoSignChoices', { id, title, desc }, 720, 396, `${panel(0, 'up', 'v is negative', 'a = \u22129.8')}<line class="guide" x1="360" y1="20" x2="360" y2="380"/>${panel(360, 'down', 'v is positive', 'a = +9.8')}`);
+  return wrap('twoSignChoices', { id, title, desc }, 720, 396, `${panel(0, 'up', 'v is negative', 'a = \u22129.8 m s^-2')}<line class="guide" x1="360" y1="20" x2="360" y2="380"/>${panel(360, 'down', 'v is positive', 'a = +9.8 m s^-2')}`);
 }
 
 /**
@@ -138,7 +138,7 @@ export const FIGURES = {
   'vertical-motion-balcony-setting': () => setting({
     id: 'vertical-motion-balcony-setting', wall: [-12, 0],
     levels: [{ at: (7 * 7) / (2 * GRAVITY), label: 'highest point' }, { at: 0, label: 'balcony, s = 0' }, { at: -12, label: 'ground, s = \u221212' }],
-    bodies: [{ at: 0, velocity: '7 m s^-1', arrow: 40, labelDrop: 10 }], span: { from: -12, to: 0, label: '12 m' },
+    bodies: [{ at: 0, velocity: '7 m s^-1', arrow: 28, labelDrop: 6 }], span: { from: -12, to: 0, label: '12 m' },
     title: 'The balcony, the ground 12 metres below it, and the highest point above it',
     desc: 'A building with its top at the balcony. Three levels are named. The balcony is where s = 0. The ground is 12 metres below it, where s = minus 12, and a vertical line marks the 12 metres. The highest point is a little above the balcony. The ball is at the balcony, with a dashed arrow pointing up labelled 7 metres per second. An arrow marked plus points up, the positive direction.',
   }),

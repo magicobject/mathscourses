@@ -347,7 +347,10 @@ test('the two sign choices show the same motion, and the set-ups show given valu
   const balcony = FIGURES['vertical-motion-balcony-setting']();
   const levels = [...balcony.matchAll(/class="level" data-at="([^"]*)"/g)].map((found) => Number(found[1]));
   assert.deepEqual(levels, [49 / 19.6, 0, -12]);
-  assert.doesNotMatch(balcony.replace(/data-at="[^"]*"/g, ''), /2\.43|16\.9|2\.5/);
+  /** Everything a reader sees or hears: the labels, the title and the description, without the tags and their coordinates. */
+  const wordsOf = (svg) => svg.replace(/<[^>]+>/g, ' ');
+  assert.match(wordsOf(balcony), /highest point/);
+  assert.doesNotMatch(wordsOf(balcony), /2\.43|16\.9|2\.5/);
   const tower = FIGURES['vertical-motion-tower-setting']();
-  assert.doesNotMatch(tower.replace(/ [xy12c]+="[^"]*"/g, ''), /30\.4|meet/, 'where they meet is not shown');
+  assert.doesNotMatch(wordsOf(tower), /30\.4|meet/, 'where they meet is not shown');
 });
