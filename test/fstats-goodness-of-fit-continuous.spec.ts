@@ -73,9 +73,9 @@ test.describe('the continuous goodness of fit page is well formed', () => {
     await expect(region.locator('tbody tr').filter({ has: page.locator('th', { hasText: /^4$/ }) })).toContainText('9.488');
   });
 
-  test('its figures are drawn: the flour curve with its four class lines, and the observed and expected bars', async ({ page }) => {
+  test('its figures are drawn: the darts, the flour curve with its four class lines, the observed and expected bars, and an open tail', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('svg.graph-svg[data-figure="densityCurve"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="densityCurve"]')).toHaveCount(3);
     for (const boundary of ['485', '495', '505', '515']) await expect(page.locator(`svg.graph-svg [data-mark="${boundary}"]`)).toHaveCount(1);
     await expect(page.locator('svg.graph-svg .shaded-region[data-from="495"]')).toHaveCount(1);
     const bars = page.locator('svg.graph-svg[data-figure="comparisonBars"]');

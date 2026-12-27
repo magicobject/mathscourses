@@ -23,6 +23,13 @@ export const gapOfSide = (x) => (x < 2 || x > 4 ? NaN : 5 - x);
 export const AREA_LEVEL = { y: 10, side: Math.sqrt(10) };
 export const GAP_LEVEL = { y: 2, side: 3 };
 
+/** Lesson 4: the sides up to this one (hatched under f) are exactly the areas up to its square (hatched under g). */
+export const HATCHED_SIDE = 3;
+export const HATCHED_PROBABILITY = '5/12';
+/** Flip it, first worked example: G(y) = y^2/4 for 0 <= y <= 2, read backwards from a value of X between 0 and 1. */
+export const risingCumulative = (y) => (y <= 0 ? 0 : y >= 2 ? 1 : (y * y) / 4);
+export const BACKWARDS = { x: 0.25, y: 1 };
+
 export const FIGURES = {
   // ---- lesson 1: an increasing function, so a small Y comes from a small X ----
   'functions-of-random-variables-increasing': () => densityCurve({
@@ -60,24 +67,43 @@ export const FIGURES = {
   'functions-of-random-variables-side': () => densityCurve({
     fn: sideDensity,
     domain: [2, 4],
+    shade: [{ from: 2, to: HATCHED_SIDE }],
+    callouts: [{ x: 2.35, y: 0.66, text: `area ${HATCHED_PROBABILITY}`, to: [2.6, 0.25] }],
     xticks: [2, 2.5, 3, 3.5, 4],
     ymax: 0.8,
     xlabel: 'x (side, cm)',
     ylabel: 'f(x)',
     id: 'functions-of-random-variables-side',
     title: 'The density of the side of a badge',
-    desc: 'A straight line rising from left to right across the interval from 2 to 4: a large side is more likely than a small one.',
+    desc: 'A straight line rising from left to right across the interval from 2 to 4: a large side is more likely than a small one. The area under it from 2 to 3 is hatched and labelled 5/12.',
   }),
   // ---- lesson 4: the density of the area ----
   'functions-of-random-variables-area': () => densityCurve({
     fn: areaDensity,
     domain: [4, 16],
-    xticks: [4, 6, 8, 10, 12, 14, 16],
+    shade: [{ from: 4, to: HATCHED_SIDE * HATCHED_SIDE }],
+    callouts: [{ x: 6.2, y: 0.15, text: `area ${HATCHED_PROBABILITY}`, to: [6.8, 0.05] }],
+    xticks: [4, 9, 12, 16],
     ymax: 0.2,
     xlabel: 'y (area, square cm)',
     ylabel: 'g(y)',
     id: 'functions-of-random-variables-area',
     title: 'The density of the area of a badge',
-    desc: 'A level line across the interval from 4 to 16: every area in that interval is equally likely.',
+    desc: 'A level line across the interval from 4 to 16: every area in that interval is equally likely. The part under it from 4 to 9 is hatched and labelled 5/12: the same probability as in the picture of the side, over a longer stretch.',
+  }),
+
+  // ---- Flip it: G read backwards ----
+  'functions-of-random-variables-backwards': () => densityCurve({
+    fn: risingCumulative,
+    domain: [0, 2.4],
+    ymax: 1.15,
+    xticks: [0, 0.5, { at: BACKWARDS.y, text: `h(${BACKWARDS.x}) = ${BACKWARDS.y}` }, 1.5, 2],
+    yticks: [0, BACKWARDS.x, 1],
+    readings: [{ x: BACKWARDS.y }],
+    xlabel: 'y',
+    ylabel: 'x = G(y)',
+    id: 'functions-of-random-variables-backwards',
+    title: 'The graph of G, read from a value on the vertical axis across to the curve and down',
+    desc: 'A curve that rises from 0 at y = 0 to 1 at y = 2, getting steeper. A dashed line runs from 0.49 on the vertical axis across to the curve, and then down to the horizontal axis, where it meets 1.4, labelled h(0.49) = 1.4.',
   }),
 };

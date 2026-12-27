@@ -14,6 +14,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/probability-generating-f
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/probability-generating-functions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'probability-generating-functions.html'), 'utf8');
 
@@ -395,4 +396,10 @@ test('every ladder says what to do and with what, and prints no evaluated number
     assert.doesNotMatch(ladder, /(?<!G\(1)[)!]\s*=\s*-?\d+(?:\.\d+)?(?=\s*[},]|\.(?!\d))/, `a ladder prints the value of a function or factorial: ${ladder.slice(0, 90)}`);
     assert.doesNotMatch(ladder, /\b[a-z]\s*[+*-]\s*[a-z0-9.]+\s*=\s*-?\d/, `a ladder prints an equation with its value in it: ${ladder.slice(0, 90)}`);
   }
+});
+
+test('the product grid has every pair of terms, and the two with the same power are joined', () => {
+  const svg = FIGURES['probability-generating-functions-product-grid']();
+  assert.deepEqual([numberDataOf(svg, 'power'), numberDataOf(svg, 'coefficient')], [[0, 1, 1, 2], [0.25, 0.25, 0.25, 0.25]]);
+  assert.match(svg, /total: 0\.25 \+ 0\.5t \+ 0\.25t/);
 });

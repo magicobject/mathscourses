@@ -170,6 +170,7 @@
       <h3>Worked example: darts at a board</h3>
       <p>A dart lands a distance {m:R} cm from the centre of a board, and a model has density {m:f(x)=frac(x, 18)} for {m:x} from 0 to 6, so {m:F(x)=frac(x^2, 36)}. Of 144 darts, 20, 17, 30 and 77 land in the classes 0 to 2, 2 to 3, 3 to 4 and 4 to 6 cm. Test, at the 5% level, whether the model fits.</p>
       <ol class="steps"><li>{m:H_0}: {m:R} has density {m:frac(x, 18)} for {m:x} from 0 to 6. {m:H_1}: it does not.</li><li>The cumulative probabilities are {m:F(2)=frac(4, 36)}, {m:F(3)=frac(9, 36)} and {m:F(4)=frac(16, 36)}, so the probabilities are {m:frac(4, 36)}, {m:frac(5, 36)}, {m:frac(7, 36)} and {m:frac(20, 36)}.</li><li>{m:E=16}, 20, 28 and 80. The contributions are 1, 0.45, 0.142857 and 0.1125, so {m:X^2=1.705357}, which is 1.71.</li><li>{m:nu=4-1=3}, and the 5% critical value is 7.815. 1.71 is less, so do not reject {m:H_0}.</li></ol>
+          <figure class="figure-lg">{fig:goodness-of-fit-continuous-darts}<figcaption>The model for the darts. Each class has its own area, and that area times 144 is its expected frequency.</figcaption></figure>
       <p>There is not enough evidence at the 5% level to suggest that the density does not fit the distances.</p>
     </div>
     <div class="worked">
@@ -408,6 +409,7 @@
     <h2>5. Open end classes and combining</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> In an exponential model, the class &ldquo;more than 6&rdquo; is far out in the tail, so it may expect only a handful of values. With a rate of 0.5 and 40 observations, its probability is {m:e^(-3)=0.0498}, so it expects only {m:0.0498*40=1.99}. The chi-squared test is unreliable when an expected frequency is below 5, so such a class is joined to its neighbour.</p>
+        <figure class="figure-lg">{fig:goodness-of-fit-continuous-open-tail}<figcaption>The exponential model with rate 0.5. The last class has no right-hand end, but it holds very little of the area.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> open end classes and combining.</p>
       <ul class="tick">
