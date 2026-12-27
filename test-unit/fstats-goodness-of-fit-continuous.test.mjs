@@ -13,6 +13,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/goodness-of-fit-continuo
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/goodness-of-fit-continuous.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, hatchedStretchesOf } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'goodness-of-fit-continuous.html'), 'utf8');
 
@@ -438,7 +439,7 @@ test('the glossary terms are the page words this topic owns, used in teaching te
 });
 
 test('the figures draw the flour model with its classes and the tube bars, from the page\'s models', () => {
-  assert.deepEqual(Object.keys(FIGURES), ['goodness-of-fit-continuous-classes', 'goodness-of-fit-continuous-tubes']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['goodness-of-fit-continuous-classes', 'goodness-of-fit-continuous-darts', 'goodness-of-fit-continuous-open-tail', 'goodness-of-fit-continuous-tubes']);
   for (const name of Object.keys(FIGURES)) {
     assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
     assert.match(FIGURES[name](), /<svg/);
@@ -497,4 +498,13 @@ test('the numbers added in the review fixes are recomputed: the tea bags, the 2.
   assert.deepEqual([integrate(bounceDensity, 0, 4) * 100, integrate(bounceDensity, 7, 10) * 100].map((e) => Math.round(e)), [16, 51]);
   assert.equal(String(Math.round(320 * integrate((x) => (3 * x * x) / 64, 2, 4))), '280');
   for (const text of ['The other expected frequencies are 16 and 51.', 'each end class expects 47.60.', '{m:E=frac(5, 16)*240=75}', '{m:0.84134-0.15866=0.68268}', 'and {m:H_0} would not have been rejected.']) assert.ok(page.includes(text), text);
+});
+
+test('the darts\u2019 class areas and the open tail', () => {
+  const darts = FIGURES['goodness-of-fit-continuous-darts']();
+  const classes = [...hatchedStretchesOf(darts), ...hatchedStretchesOf(darts, 'shaded-region-other')].toSorted((a, b) => a[0] - b[0]);
+  assert.deepEqual(classes, [[0, 2], [2, 3], [3, 4], [4, 6]]);
+  for (const [from, to] of classes) assert.ok(darts.includes(`${to * to - from * from}/36`), `the area from ${from} to ${to} is printed`);
+  const tail = FIGURES['goodness-of-fit-continuous-open-tail']();
+  assert.equal(hatchedStretchesOf(tail)[0][0], numberDataOf(tail, 'mark').at(-1));
 });

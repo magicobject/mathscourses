@@ -58,9 +58,10 @@ test.describe('the probability generating functions page marks answers as it pro
 });
 
 test.describe('the probability generating functions page is well formed', () => {
-  test('its figure is drawn: one bar chart with four bars', async ({ page }) => {
+  test('its figures are drawn: one bar chart with four bars, and the grid of a product', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="distributionBars"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="productGrid"] rect[data-power]')).toHaveCount(4);
     await expect(page.locator('svg.graph-svg[data-figure="distributionBars"] [data-x]')).toHaveCount(4);
   });
 

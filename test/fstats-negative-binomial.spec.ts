@@ -57,11 +57,12 @@ test.describe('the negative binomial page marks answers as it promises', () => {
 });
 
 test.describe('the negative binomial page is well formed', () => {
-  test('its figures are drawn: two trial strips and two bar charts', async ({ page }) => {
+  test('its figures are drawn: two trial strips, two bar charts, the three waits and the three models', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="trialStrip"]')).toHaveCount(2);
     await expect(page.locator('svg.graph-svg[data-figure="trialStrip"] [data-outcome="S"]')).toHaveCount(4);
     await expect(page.locator('svg.graph-svg[data-figure="distributionBars"]')).toHaveCount(2);
+    for (const kind of ['waits', 'threeModels']) await expect(page.locator(`svg.graph-svg[data-figure="${kind}"]`), kind).toHaveCount(1);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {
