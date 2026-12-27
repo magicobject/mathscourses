@@ -208,6 +208,20 @@ export const FIGURES = {
     forces: [weight, reaction, push('56 N', 0.8), frictionLeft, velocity('v')],
   }),
   // ---- lesson 3: rough slopes, at rest ----
+  'friction-slope-parts': () => inclinedPlane({
+    id: 'friction-slope-parts',
+    title: 'The weight of a block on a slope, split into two parts',
+    desc: 'A block labelled 2 kilograms on a slope at 30 degrees, marked theta at the foot. Solid arrows: W straight down, R away from the slope at a right angle to it, and F, the friction, up the slope. Two dashed arrows are the parts of W, not extra forces: W sine theta down the slope, as long as F, and W cosine theta into the slope, as long as R. The angle between W and the dashed arrow into the slope is also marked theta.',
+    angle: 30,
+    angleLabel: '\u03b8',
+    bodyLabel: '2 kg',
+    forces: [
+      slopeWeight(30), { ...slopeReaction(30), rightAngle: false }, { label: 'F', angle: 0, frame: 'slope', length: 0.5 },
+      { label: 'W sin \u03b8', angle: 180, frame: 'slope', length: 0.5, kind: 'motion' },
+      { label: 'W cos \u03b8', angle: 270, frame: 'slope', length: slopeReaction(30).length, kind: 'motion' },
+    ],
+    marks: [{ from: 270, to: 300, frame: 'page', label: '\u03b8', radius: 70 }],
+  }),
   'friction-block-slope': () => onSlope('block-slope', {
     title: 'A block on a rough slope',
     desc: 'A block on a slope at 30 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down. An arrow labelled R points away from the slope, at a right angle to it. An arrow labelled F, the friction, points up the slope.',
@@ -318,6 +332,13 @@ export const FIGURES = {
     desc: 'A block on a slope at 35 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it, and an arrow labelled F, the friction, points up the slope.',
     angle: 35,
     reaction: 'unknown', others: [frictionUpSlope],
+  }),
+  'friction-block-slope-contact': () => inclinedPlane({
+    id: 'friction-block-slope-contact',
+    title: 'The same block on the slope, with the contact force',
+    desc: 'A block on a slope at 35 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down and an arrow of the same length labelled C, the contact force, points straight up. C replaces the normal reaction and the friction.',
+    angle: 35,
+    forces: [slopeWeight(35), { label: 'C', angle: UP, length: slopeWeightLength(35) }],
   }),
   // ---- modelling assumptions ----
   'friction-model-smooth': () => onFloor('model-smooth', {

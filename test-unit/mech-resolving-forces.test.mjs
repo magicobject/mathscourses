@@ -337,6 +337,9 @@ test('each figure draws the forces the page says, each in the direction the page
     'q-sixty': [['45 N', 60]],
     'q-angle-to-vertical': [['force', 60]],
     'q-down-right': [['35 N', 310]],
+    'q-eighteen': [['18 N', 325], ['horizontal', 0], ['vertical', 270]],
+    'six-eight': [['6 N', 0], ['8 N', 90], ['resultant 10 N', 53.13]],
+    'three-totals': [['total 10 N', 0], ['total 2.66 N', 90], ['resultant 10.3 N', 14.9]],
     'three-forces': [['15 N', 0], ['10 N', 120], ['6 N', 270]],
     'q-two-angled': [['14 N', 25], ['5 N', 180]],
     sack: [['T', 115], ['P', 0], ['W', 270]],
@@ -421,4 +424,21 @@ test('the page keeps the mechanics conventions: modelling section, g = 9.8, no b
   assert.doesNotMatch(SOURCE, /@|https?:\/\//, 'no email address and no external link');
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'the page source is plain ASCII');
   assert.doesNotMatch(SOURCE, /\bm\/s\b/, 'units are written in words');
+});
+
+test('the resultant pictures are to scale from the page\'s forces, and the 18 N picture gives no component away', () => {
+  const totals = [15 - 10 * cos(60), 10 * sin(60) - 6];
+  for (const [name, [across, up]] of [['six-eight', [6, 8]], ['three-totals', totals]]) {
+    const [first, second, resultant] = arrowsOf(FIGURES[`resolving-forces-${name}`]());
+    assert.equal(resultant.kind, 'velocity', 'the resultant is dashed');
+    assert.ok(Math.abs(resultant.angle - (Math.atan2(up, across) * 180) / Math.PI) < 0.01);
+    assert.ok(Math.abs(second.length / first.length - up / across) < 0.01, `${name}: the sides are in proportion`);
+    assert.ok(Math.abs(resultant.length / first.length - Math.hypot(across, up) / across) < 0.01, `${name}: the diagonal is in proportion`);
+  }
+  const faded = FIGURES['resolving-forces-q-eighteen']();
+  const [force, horizontal, vertical] = arrowsOf(faded);
+  assert.equal(force.angle, 270 + 55);
+  assert.ok(Math.abs(horizontal.length - force.length * sin(55)) < 0.6 && Math.abs(vertical.length - force.length * cos(55)) < 0.6);
+  const words = [...faded.matchAll(/<(?:text|title|desc)[^>]*>(.*?)<\/(?:text|title|desc)>/g)].map((m) => m[1]).join(' ');
+  assert.doesNotMatch(words, /14\.7|10\.3|\bsin|\bcos/);
 });
