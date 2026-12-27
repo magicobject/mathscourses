@@ -27,10 +27,14 @@ export function fig(label, ...parts) {
     + `<rect width="320" height="200" rx="12" fill="${WHITE}"/>${parts.join('')}</svg>`;
 }
 
+/** The smallest lettering on the 320 wide card: it is 12px or more wherever the picture is shown on a 320px phone. */
+const MIN_TEXT_SIZE = 15;
+
 /** A line of text. options: size (16), anchor ('middle'), fill (ink), weight (700), rotate (degrees about x,y). */
 export function text(x, y, words, { size = 16, anchor = 'middle', fill = INK, weight = 700, rotate = 0 } = {}) {
+  const drawn = Math.max(size, MIN_TEXT_SIZE);
   const turn = rotate ? ` transform="rotate(${rotate} ${num(x)} ${num(y)})"` : '';
-  return `<text x="${num(x)}" y="${num(y)}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}" fill="${fill}"${turn}>${words}</text>`;
+  return `<text x="${num(x)}" y="${num(y)}" font-size="${drawn}" font-weight="${weight}" text-anchor="${anchor}" fill="${fill}"${turn}>${words}</text>`;
 }
 
 export function line(x1, y1, x2, y2, { stroke = INK, width = 3, dash = '' } = {}) {
