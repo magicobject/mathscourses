@@ -30,6 +30,16 @@ const ARROWHEAD_HALF_WIDTH = 8;
 const BASE_ARROW_LENGTH = 110;
 const LABEL_GAP = 20;
 
+// The Further Mechanics book draws with this library too. Its pictures keep their labels where they were: the placing that
+// makes room for the A-level book's larger phone text is off while one of them is drawn.
+let isFurtherBook = false;
+/** `draw`, placing labels as the Further Mechanics book has them. */
+export const forFurtherBook = (draw) => (spec) => {
+  const before = isFurtherBook;
+  isFurtherBook = true;
+  try { return draw(spec); } finally { isFurtherBook = before; }
+};
+
 function requireMeta(name, { id, title, desc }) {
   if (!id || !/^[a-z0-9-]+$/.test(id)) throw new Error(`${name}: id must be lower-case letters, digits and hyphens`);
   if (!title || !String(title).trim()) throw new Error(`${name} "${id}": the title must not be empty`);
@@ -107,16 +117,16 @@ function labelBeyond(x, y, angle, text, { cls = '', side = null, floorY = Infini
 const LABEL_FLOOR_CLEARANCE = 8; // the lowest a label's baseline sits above the floor, so neither the line nor the hatching runs through it
 
 /** The label at [x, y, anchor], lifted clear of the floor when the arrow's tip is above it (a label under the floor stays). */
-const clearOfFloor = ([x, y, anchor], tipY, floorY) => [x, tipY <= floorY ? Math.min(y, floorY - LABEL_FLOOR_CLEARANCE) : y, anchor];
+const clearOfFloor = ([x, y, anchor], tipY, floorY) => [x, !isFurtherBook && tipY <= floorY ? Math.min(y, floorY - LABEL_FLOOR_CLEARANCE) : y, anchor];
 
 const LABEL_CHARACTER_WIDTH = 19; // an estimate, in drawing units, of one bold character of an arrow's label (at its largest, on a phone)
-const LABEL_BOX_HEIGHT = 31;
+const labelBoxHeight = () => (isFurtherBook ? 36 : 31);
 
 /** An estimate of the box a label at [x, y, anchor] fills, as [left, top, right, bottom]. */
 function labelBox([x, y, anchor], text) {
   const width = String(text).replace(/[\^_]/g, '').length * LABEL_CHARACTER_WIDTH;
   const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
-  return [left, y - 22, left + width, y - 22 + LABEL_BOX_HEIGHT];
+  return [left, y - 22, left + width, y - 22 + labelBoxHeight()];
 }
 
 const boxesOverlap = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -283,7 +293,7 @@ function layoutForces(name, cx, cy, shape, forces, { frameAngle = 0, floorY = In
 function arrowsSvg(laidOut, avoidBoxes = [], groundLineY = null) {
   const placedBoxes = [...avoidBoxes];
   const arrows = laidOut.map(({ force, kind, angle, offset, startX, startY, tipX, tipY, floorY: shortenFloorY, unknown }) => {
-    const floorY = groundLineY ?? shortenFloorY; // where the floor is drawn (arrows may be shortened above a lower line, or not at all)
+    const floorY = isFurtherBook ? shortenFloorY : groundLineY ?? shortenFloorY; // where the floor is drawn (arrows may be shortened above a lower line, or not at all)
     const data = ` data-force="${esc(force.label)}" data-angle="${num(angle)}" data-kind="${kind}"${offset ? ` data-offset="${num(offset)}"` : ''}${unknown ? ' data-unknown="true"' : ''}`;
     // A label below a downward arrow's tip would sit on the ground line, so beside the tip (and lifted off the ground) instead.
     const isLowDownwardArrow = Math.sin(radians(angle)) < -0.3 && tipY > shortenFloorY - 56;
@@ -376,7 +386,7 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
     surface === null ? '' : surfaceSvg(surface, cx, surfaceY, crossings),
     bodySvg(cx, cy, shape, body === 'block' ? bodyLabel : ''),
     body === 'particle' && bodyLabel ? `<text class="svg-t small" x="${cx + 18}" y="${particleLabelY}" text-anchor="start">${label(bodyLabel)}</text>` : '',
-    arrowsSvg(laidOut, [], surface === 'below' ? surfaceY : Infinity),
+    arrowsSvg(laidOut, [], isFurtherBook ? null : surface === 'below' ? surfaceY : Infinity),
     key ? keySvg(laidOut.map((arrow) => arrow.kind), height - 16) : '',
     ...marks.map((mark) => { requireNumbers('forceDiagram', { 'a mark’s from': mark.from, 'a mark’s to': mark.to }); return angleMarkSvg(cx, cy, mark); }),
   ];
@@ -423,11 +433,11 @@ export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabe
     `<line class="ground" x1="${footX - 40}" y1="${groundY}" x2="${fmt(cornerX + 40)}" y2="${groundY}"/>`,
     hatch,
     `<polyline class="angle-mark" data-corner="right" points="${fmt(cornerX - 26)},${groundY} ${fmt(cornerX - 26)},${groundY - 26} ${fmt(cornerX)},${groundY - 26}"/>`,
-    angleMarkSvg(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : angle < 44 ? 100 : 66 }),
+    angleMarkSvg(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : angle < 44 || isFurtherBook ? 100 : 66 }),
     heightLabel === null ? '' : `<g class="dimension" data-label="${esc(heightLabel)}"><line class="guide" x1="${fmt(cornerX)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 44)}" y2="${fmt(topY)}"/><line class="axis" x1="${fmt(cornerX + 30)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 30)}" y2="${groundY}"/><line class="tick" x1="${fmt(cornerX + 22)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 38)}" y2="${fmt(topY)}"/><line class="tick" x1="${fmt(cornerX + 22)}" y1="${groundY}" x2="${fmt(cornerX + 38)}" y2="${groundY}"/><text class="svg-t small" x="${fmt(cornerX + 44)}" y="${fmt((topY + groundY) / 2 + 7)}" text-anchor="start">${label(heightLabel)}</text></g>`,
     zeroLevelLabel === null ? '' : `<g class="zero-level" data-label="${esc(zeroLevelLabel)}"><text class="svg-t small" x="${fmt(cornerX + 52)}" y="${groundY + 7}" text-anchor="start">${label(zeroLevelLabel)}</text></g>`,
     bodySvg(cx, cy, shape, bodyLabel),
-    forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle, avoid: [angleLabelBox(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : angle < 44 ? 100 : 66 })] }), // an arrow stops short of the ground line
+    forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle, avoid: [angleLabelBox(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : angle < 44 || isFurtherBook ? 100 : 66 })] }), // an arrow stops short of the ground line
     ...marks.map((mark) => {
       requireNumbers('inclinedPlane', { 'a mark’s from': mark.from, 'a mark’s to': mark.to });
       const turn = (mark.frame ?? 'slope') === 'slope' ? angle : 0; // an angle in the slope's frame is measured from up the slope
@@ -758,9 +768,9 @@ export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yN
   p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(axisY)}" x2="${fmt(p.X(xmax))}" y2="${fmt(axisY)}"/><polygon class="arrowhead" points="${fmt(p.X(xmax) + 12)},${fmt(axisY)} ${fmt(p.X(xmax) - 2)},${fmt(axisY - 8)} ${fmt(p.X(xmax) - 2)},${fmt(axisY + 8)}"/>`);
   p.raw(`<line class="axis" x1="${fmt(axisX)}" y1="${fmt(p.Y(ymin))}" x2="${fmt(axisX)}" y2="${fmt(p.Y(ymax))}"/><polygon class="arrowhead" points="${fmt(axisX)},${fmt(p.Y(ymax) - 12)} ${fmt(axisX - 8)},${fmt(p.Y(ymax) + 2)} ${fmt(axisX + 8)},${fmt(p.Y(ymax) + 2)}"/>`);
   // Text is raised on a phone, so where the numbers would sit on each other or on the O, some are left out (the ticks stay).
-  const isCrowdedByOrigin = ymin < 0 && p.Y(-ystep) - axisY < ORIGIN_ROOM;
+  const isCrowdedByOrigin = !isFurtherBook && ymin < 0 && p.Y(-ystep) - axisY < ORIGIN_ROOM;
   if (!isCrowdedByOrigin) p.raw(`<text class="svg-t small" x="${fmt(axisX - 12)}" y="${fmt(axisY + 28)}" text-anchor="end">O</text>`);
-  const yLabelEvery = Math.max(1, Math.ceil(TICK_LABEL_ROOM / Math.abs(p.Y(0) - p.Y(ystep))));
+  const yLabelEvery = isFurtherBook ? 1 : Math.max(1, Math.ceil(TICK_LABEL_ROOM / Math.abs(p.Y(0) - p.Y(ystep))));
   // With tickHalo the numbers are drawn after the line, each on a paper-coloured halo, so the line never strikes through one.
   const haloClass = tickHalo ? ' halo' : '';
   const laterText = [];
@@ -775,8 +785,11 @@ export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yN
     p.raw(`<line class="tick" x1="${fmt(axisX - 6)}" y1="${fmt(p.Y(value))}" x2="${fmt(axisX + 6)}" y2="${fmt(p.Y(value))}"/>${tickHalo ? '' : text}`);
     if (tickHalo) laterText.push(text);
   }
-  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt(Math.min(p.X(xmax) + Math.max(20, String(xmax).length * 9 + 8), WIDTH - `${xName} (${xUnit})`.length * 15.5))}" y="${fmt(axisY + 8)}" text-anchor="start">${label(`${xName} (${xUnit})`)}</text>`);
-  p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(axisX + 14)}" y="${fmt(p.Y(ymax) - 20)}" text-anchor="start">${label(`${quantity} (${unit})`)}</text>`);
+  const name = `${xName} (${xUnit})`;
+  const xNameX = isFurtherBook ? p.X(xmax) + 20 : Math.min(p.X(xmax) + Math.max(20, String(xmax).length * 9 + 8), WIDTH - name.length * 15.5);
+  const [yNameX, yNameY] = isFurtherBook ? [axisX - 24, p.Y(ymax) - 24] : [axisX + 14, p.Y(ymax) - 20];
+  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt(xNameX)}" y="${fmt(axisY + 8)}" text-anchor="start">${label(name)}</text>`);
+  p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(yNameX)}" y="${fmt(yNameY)}" text-anchor="start">${label(`${quantity} (${unit})`)}</text>`);
   if (shade) {
     const { from, to } = shade;
     requireNumbers('motionGraph', { 'shade from': from, 'shade to': to });
