@@ -36,6 +36,7 @@ export const FIGURES = {
     third: (x) => tDensity(x, FEW_DEGREES),
     legend: ['Normal N(0, 1)', `t, ${MORE_DEGREES} degrees of freedom`, `t, ${FEW_DEGREES} degrees of freedom`],
     domain: [-4, 4],
+    ymax: 0.56, // room for the legend above the curves
     xticks: [-4, -2, 0, 2, 4],
     xlabel: 'Value of the variable',
     id: 't-tests-curves',

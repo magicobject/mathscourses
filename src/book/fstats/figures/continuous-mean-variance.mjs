@@ -26,6 +26,11 @@ const labelBeside = (svg, text, side) => svg.replace(
   },
 );
 
+/** Lesson 5's two worked examples: a triangle that is symmetrical about 3, and two steps that are not symmetrical. */
+export const foldingDensity = (x) => (x < 0 || x > 6 ? 0 : x <= 3 ? x / 9 : (6 - x) / 9);
+export const twoStepDensity = (x) => (x < 0 || x > 6 ? 0 : x <= 2 ? 0.25 : 0.125);
+export const TWO_STEP_MEAN = 2.5;
+
 export const FIGURES = {
   // ---- lesson 1: the mean as the balance point of a density ----
   'continuous-mean-variance-balance': () => densityCurve({
@@ -54,5 +59,34 @@ export const FIGURES = {
       desc: 'The density rises in a straight line from 0 at x = 0 to its highest point at x = 1, then falls in a straight line, more slowly, to 0 at x = 6, so it has a long tail on the right. Three dashed vertical lines are marked. The mode is at the highest point. The median and the mean are to its right, close together, with the mean the furthest from the peak.',
     });
     return labelBeside(labelBeside(labelBeside(svg, 'mode', 'end'), 'median', 'end'), 'mean', 'start');
+  },
+
+  // ---- lesson 5: a density that folds onto itself, and one that does not ----
+  'continuous-mean-variance-fold': () => densityCurve({
+    fn: foldingDensity,
+    domain: [0, 6],
+    ymax: 0.72, // room for the name above the peak
+    marks: [{ x: 3, label: 'fold here: the mean' }],
+    xticks: [0, 1, 2, 3, 4, 5, 6],
+    xlabel: 'x',
+    ylabel: 'f(x)',
+    id: 'continuous-mean-variance-fold',
+    title: 'A symmetrical triangular density with its fold line at the mean',
+    desc: 'The density rises in a straight line from 0 at x = 0 to its peak at x = 3, then falls in a straight line, at the same steepness, to 0 at x = 6. A dashed vertical line through the peak is the fold line, and the mean is on it. The left half would land exactly on the right half.',
+  }),
+  'continuous-mean-variance-two-steps': () => {
+    const svg = densityCurve({
+      fn: twoStepDensity,
+      domain: [0, 6],
+      ymax: 0.55, // room for the names above the steps
+      marks: [{ x: TWO_STEP_MEAN, label: 'mean' }, { x: 3, label: 'middle of the interval' }],
+      xticks: [0, 1, 2, 3, 4, 5, 6],
+      xlabel: 'x',
+      ylabel: 'f(x)',
+      id: 'continuous-mean-variance-two-steps',
+      title: 'A density in two steps, with its mean and the middle of its interval marked at different places',
+      desc: 'The density is level at 0.25 from x = 0 to x = 2, then drops to half that height and stays level to x = 6. Two dashed vertical lines are marked. The middle of the interval is at 3. The mean is to its left, because more of the area is on the left.',
+    });
+    return labelBeside(labelBeside(svg, 'mean', 'end'), 'middle of the interval', 'start');
   },
 };

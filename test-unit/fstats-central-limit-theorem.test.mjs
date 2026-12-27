@@ -556,3 +556,7 @@ test('the mean of 1, 2, 5 and 30 repair counts: exact, with the same mean and a 
     assert.ok(isClose(bars.reduce((sum, [, p]) => sum + p, 0), 1, 1e-4) && isClose(mean, 1, 1e-3) && isClose(varianceOfMean, variance / count, 1e-3), `${count}: mean ${mean}, variance ${varianceOfMean}`);
   }
 });
+
+test('the standard error bars are the four the lesson works out', () => {
+  assert.deepEqual([...FIGURES['central-limit-theorem-standard-errors']().matchAll(/ data-value="([^"]*)"/g)].map((match) => Number(match[1])), [10, 5, 2, 1]);
+});

@@ -27,6 +27,7 @@ export const FIGURES = {
     third: normalDensity(MEAN_OF_Y_SAMPLE_MEAN, VARIANCE_OF_EACH_SAMPLE_MEAN),
     legend: ['Difference of the sample means', 'Sample mean of X', 'Sample mean of Y'],
     domain: [-4, 14],
+    ymax: 0.55, // room for the legend above the curves
     shade: [{ from: -4, to: 0 }],
     xticks: [-4, 0, 4, 8, 12],
     xlabel: 'Value of the sample mean, or of the difference',

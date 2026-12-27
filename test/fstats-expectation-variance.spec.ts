@@ -118,6 +118,13 @@ test.describe('the figures, the tables and the lessons are in place', () => {
     }
   });
 
+  test('lesson 6 marks the mode, the median and the mean on one bar chart', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    const figure = page.locator('svg[aria-labelledby="expectation-variance-three-averages-t expectation-variance-three-averages-d"]');
+    await expect(figure.locator('line.mean-mark')).toHaveCount(3);
+    await expect(figure.locator('text.mean-label')).toHaveText(['mode', 'median', 'mean 2.55']);
+  });
+
   test('the six numbered lessons are there in order, each with its check set, and lesson 6 says it is AQA only', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const headings = await page.locator('main h2').allTextContents();

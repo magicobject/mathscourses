@@ -114,7 +114,7 @@ Each batch updates, for every page it touches, the figure count in `test/fstats-
 
 ## Built
 
-The first wave built the High findings, and the second the Medium ones. The Low ones (FS-02, 12, 25, 37 and 43) are not built. Each entry gives the finding and its pull request.
+The first wave built the High findings, the second the Medium ones and the third the Low ones, so every finding is built. Each entry gives the finding and its pull request.
 
 ### Batch 0. Helper additions (#664)
 
@@ -205,3 +205,12 @@ The second wave (#775) adds `src/book/fstats/diagram-lib.mjs`, for pictures that
 - FS-66: the test each shape allows (#797)
 - FS-67: the smallest and largest rank sums, and the varnish times (#797)
 - FS-68: two populations that differ by a shift (#797)
+
+### Low findings, and three older pictures
+
+- FS-02: the mode, the median and the mean on one bar chart (#LOWPR)
+- FS-12: the die's uneven counts beside a flat model (#LOWPR)
+- FS-25: a density that folds onto itself, and one whose mean is not in the middle (#LOWPR)
+- FS-37: the standard error for 4, 16, 100 and 400 loaves (#LOWPR)
+- FS-43: the claimed reaction time outside the interval (#LOWPR)
+- `t-tests-curves`, `difference-of-means-curves` and `type-errors-power-curves` have more room above the curves, so no curve crosses a label (#LOWPR)
