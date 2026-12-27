@@ -49,7 +49,10 @@ const pairBody = (name, top, halfWidth) => `<g data-body="${esc(name)}"><rect cl
 /** One force of a pair: an arrow that starts on its own body, with what it is written beside its middle. */
 function pairForce({ name, text, on, from, angle }) {
   const tip = angle === UP ? from - PAIR_ARROW : from + PAIR_ARROW;
-  return arrowSvg(PAIR_X, from, PAIR_X, tip, { data: ` data-force="${esc(name)}" data-angle="${angle}" data-kind="force" data-on="${esc(on)}"` }) + words(PAIR_X + 20, (from + tip) / 2 + 8, text);
+  const middle = (from + tip) / 2 + 8;
+  const split = text.length > 24 ? text.lastIndexOf(' ', Math.ceil(text.length / 2) + 4) : -1; // a long name goes on two lines, or it runs off a phone's picture
+  const written = split < 0 ? words(PAIR_X + 20, middle, text) : words(PAIR_X + 20, middle - 18, text.slice(0, split)) + words(PAIR_X + 20, middle + 18, text.slice(split + 1));
+  return arrowSvg(PAIR_X, from, PAIR_X, tip, { data: ` data-force="${esc(name)}" data-angle="${angle}" data-kind="force" data-on="${esc(on)}"` }) + written;
 }
 
 /** The bracket at the left that ties the two arrows of a pair together, from the middle of one to the middle of the other. */

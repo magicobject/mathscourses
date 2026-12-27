@@ -65,13 +65,20 @@
 @media (max-width:480px){
   .book .worked > :is(.figure-lg,.qfig-lg),.book .q > :is(.figure-lg,.qfig-lg){margin-left:-18px;margin-right:-18px;}
 }
-/* On a phone the whole 720-wide figure shrinks to the screen (0.37 at 320px, where a figure fills its column), so the text is
-   raised again here: a label that is 24 units high is only 9px tall at 320px; at 29 it is 10.7px and the small labels (20 units on
-   a desktop) are at 26, 9.6px. Only the mechanics figures (.mech-fig), and not the graphs: a graph's axis names and top tick numbers sit
-   too close for the larger size (they overlap on the Kinematics pages), so graphs keep the A-level 27/23. */
+/* On a phone the whole 720-wide figure shrinks to the screen, so text is raised until it is never under 12px at 320px
+   (measured by test/mech-figure-text.spec.ts): 32 units of a 720-wide picture drawn 272px wide is 12.1px. Every figure
+   in a box reaches the box's edge, so it gets that width; the caption stays in line with the box's text. */
 @media (max-width:480px){
-  .graph-svg.mech-fig:not([data-figure="motionGraph"]) .svg-t{font-size:29px;}
-  .graph-svg.mech-fig:not([data-figure="motionGraph"]) .svg-t.small{font-size:26px;}
+  .book .worked{--box-side:23px;}
+  .book .flip-side{--box-side:22px;}
+  .book .q{--box-side:21px;}
+  .book :is(.worked,.flip-side,.q) > :is(.figure-lg,.qfig-lg,.qfig){margin-left:calc(-1 * var(--box-side));margin-right:calc(-1 * var(--box-side));}
+  .book :is(.worked,.flip-side,.q) > :is(.figure-lg,.qfig-lg,.qfig) > figcaption{padding:0 var(--box-side);}
+  /* A figure inside a numbered step or a "Check my answer" box is indented further, so it bleeds back further. */
+  .book li > .figure-lg{margin-left:-28px;}
+  .book .steps > li > .figure-lg{margin-left:-51px;margin-right:-23px;}
+  .book .check-line > .figure-lg{margin-left:-46px;margin-right:-46px;}
+  .graph-svg.mech-fig .svg-t,.graph-svg.mech-fig .svg-t.small{font-size:32px;}
 }
 /* ---------- large glossary pictures (src/book/mech/term-figures/): 320 units wide, so the line weights and the 14 to 16 unit text are set here and not by the 720-wide rules above.
    They do not carry .mech-fig, so the phone rule that raises the text to 29 units does not touch them. Colours are the same pairs as the larger figures:
@@ -134,6 +141,6 @@
 /* On a phone a 320-wide glossary picture shrinks to about 0.72, so its 15 unit text would be under 11px: raise it, as .mech-fig does for the larger figures. */
 @media (max-width:400px){
   .graph-svg.term-big .svg-t{font-size:19px;stroke-width:5px;}
-  .graph-svg.term-big .svg-t.small{font-size:16px;}
+  .graph-svg.term-big .svg-t.small{font-size:18px;}
   .graph-svg.term-big .svg-t.big{font-size:20px;}
 }

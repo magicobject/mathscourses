@@ -99,13 +99,18 @@ function labelPlacement(x, y, angle, side = null) {
 }
 
 /** A text label beyond the tip (x, y) of an arrow that points in direction `angle`. */
-function labelBeyond(x, y, angle, text, { cls = '', side = null } = {}) {
-  const [lx, ly, anchor] = labelPlacement(x, y, angle, side);
+function labelBeyond(x, y, angle, text, { cls = '', side = null, floorY = Infinity } = {}) {
+  const [lx, ly, anchor] = clearOfFloor(labelPlacement(x, y, angle, side), y, floorY);
   return `<text class="svg-t ${cls}" x="${fmt(lx)}" y="${fmt(ly)}" text-anchor="${anchor}">${label(text)}</text>`;
 }
 
+const LABEL_FLOOR_CLEARANCE = 8; // the lowest a label's baseline sits above the floor, so neither the line nor the hatching runs through it
+
+/** The label at [x, y, anchor], lifted clear of the floor when the arrow's tip is above it (a label under the floor stays). */
+const clearOfFloor = ([x, y, anchor], tipY, floorY) => [x, tipY <= floorY ? Math.min(y, floorY - LABEL_FLOOR_CLEARANCE) : y, anchor];
+
 const LABEL_CHARACTER_WIDTH = 19; // an estimate, in drawing units, of one bold character of an arrow's label (at its largest, on a phone)
-const LABEL_BOX_HEIGHT = 36;
+const LABEL_BOX_HEIGHT = 31;
 
 /** An estimate of the box a label at [x, y, anchor] fills, as [left, top, right, bottom]. */
 function labelBox([x, y, anchor], text) {
@@ -275,22 +280,23 @@ function layoutForces(name, cx, cy, shape, forces, { frameAngle = 0, floorY = In
 }
 
 /** The SVG for laid-out arrows: each arrow with its label beyond the tip, then any right-angle marks. */
-function arrowsSvg(laidOut, avoidBoxes = []) {
+function arrowsSvg(laidOut, avoidBoxes = [], groundLineY = null) {
   const placedBoxes = [...avoidBoxes];
-  const arrows = laidOut.map(({ force, kind, angle, offset, startX, startY, tipX, tipY, floorY, unknown }) => {
+  const arrows = laidOut.map(({ force, kind, angle, offset, startX, startY, tipX, tipY, floorY: shortenFloorY, unknown }) => {
+    const floorY = groundLineY ?? shortenFloorY; // where the floor is drawn (arrows may be shortened above a lower line, or not at all)
     const data = ` data-force="${esc(force.label)}" data-angle="${num(angle)}" data-kind="${kind}"${offset ? ` data-offset="${num(offset)}"` : ''}${unknown ? ' data-unknown="true"' : ''}`;
     // A label below a downward arrow's tip would sit on the ground line, so beside the tip (and lifted off the ground) instead.
-    const isLowDownwardArrow = Math.sin(radians(angle)) < -0.3 && tipY > floorY - 56;
+    const isLowDownwardArrow = Math.sin(radians(angle)) < -0.3 && tipY > shortenFloorY - 56;
     const side = force.labelSide ?? (isLowDownwardArrow ? 'rightHigh' : null);
     // A label that would land on one already placed moves to the first free side of its tip (an author's labelSide stays).
     const sides = force.labelSide ? [side] : [side, 'right', 'left', 'above', 'below'];
     const chosen = sides.find((candidate) => {
-      const box = labelBox(labelPlacement(tipX, tipY, angle, candidate), force.label);
+      const box = labelBox(clearOfFloor(labelPlacement(tipX, tipY, angle, candidate), tipY, floorY), force.label);
       return placedBoxes.every((other) => !boxesOverlap(box, other));
     });
     const finalSide = chosen === undefined ? side : chosen;
-    placedBoxes.push(labelBox(labelPlacement(tipX, tipY, angle, finalSide), force.label));
-    return arrowSvg(startX, startY, tipX, tipY, { kind, data }) + labelBeyond(tipX, tipY, angle, force.label, { cls: kind === 'force' ? '' : 'alt', side: finalSide });
+    placedBoxes.push(labelBox(clearOfFloor(labelPlacement(tipX, tipY, angle, finalSide), tipY, floorY), force.label));
+    return arrowSvg(startX, startY, tipX, tipY, { kind, data }) + labelBeyond(tipX, tipY, angle, force.label, { cls: kind === 'force' ? '' : 'alt', side: finalSide, floorY });
   });
   return arrows.join('') + laidOut.map(({ rightAngle }) => rightAngle).join('');
 }
@@ -361,16 +367,16 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
   const height = 460;
   const [cx, cy] = [WIDTH / 2, height / 2];
   const shape = body === 'particle' ? PARTICLE : BLOCK;
-  const laidOut = layoutForces('forceDiagram', cx, cy, shape, forces, { spread: spreadParallel, surfaceAngle: surface === null ? null : 0 });
   const halfHeight = shape.radius ?? shape.halfHeight;
   const surfaceY = surface === 'above' ? cy - halfHeight : cy + halfHeight;
+  const laidOut = layoutForces('forceDiagram', cx, cy, shape, forces, { spread: spreadParallel, surfaceAngle: surface === null ? null : 0 });
   const crossings = laidOut.filter(({ tipY }) => (surface === 'below' ? tipY > surfaceY : tipY < surfaceY)).map(({ startX }) => startX);
   const particleLabelY = surface === 'below' ? cy - 20 : cy + 34; // never on the hatching
   const pieces = [
     surface === null ? '' : surfaceSvg(surface, cx, surfaceY, crossings),
     bodySvg(cx, cy, shape, body === 'block' ? bodyLabel : ''),
     body === 'particle' && bodyLabel ? `<text class="svg-t small" x="${cx + 18}" y="${particleLabelY}" text-anchor="start">${label(bodyLabel)}</text>` : '',
-    arrowsSvg(laidOut),
+    arrowsSvg(laidOut, [], surface === 'below' ? surfaceY : Infinity),
     key ? keySvg(laidOut.map((arrow) => arrow.kind), height - 16) : '',
     ...marks.map((mark) => { requireNumbers('forceDiagram', { 'a mark’s from': mark.from, 'a mark’s to': mark.to }); return angleMarkSvg(cx, cy, mark); }),
   ];
@@ -931,7 +937,7 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
   if (height > 0) {
     parts.push(`<rect class="cliff" x="${CLIFF_LEFT}" y="${fmt(startY)}" width="${left - CLIFF_LEFT}" height="${fmt(groundY - startY)}"/>`);
     // The height is a dashed line and its label to the LEFT of the cliff, so the label never crosses the cliff's edge.
-    if (labels.height) parts.push(`<g class="dimension" data-label="${esc(labels.height)}"><line class="guide" x1="${CLIFF_LEFT - 14}" y1="${fmt(startY)}" x2="${CLIFF_LEFT - 14}" y2="${groundY}"/><text class="svg-t small halo" x="${CLIFF_LEFT - 24}" y="${fmt((startY + groundY) / 2 + 7)}" text-anchor="end">${label(labels.height)}</text></g>`);
+    if (labels.height) parts.push(`<g class="dimension" data-label="${esc(labels.height)}"><line class="guide" x1="${CLIFF_LEFT - 14}" y1="${fmt(startY)}" x2="${CLIFF_LEFT - 14}" y2="${groundY}"/><text class="svg-t small halo" x="${CLIFF_LEFT - 24}" y="${fmt(Math.min((startY + groundY) / 2 + 7, groundY - LABEL_FLOOR_CLEARANCE))}" text-anchor="end">${label(labels.height)}</text></g>`);
   }
   for (const wall of walls) {
     const [wallX, wallTop] = [startX + wall.x * scale, groundY - wall.height * scale];
@@ -957,8 +963,8 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     // A shallow angle's label would sit between the arc and the path; it goes just past the end of the arc, above the launch level, instead.
     const arcRadius = components ? 40 : 54;
     // With the launch velocity's parts drawn (and the angle above the horizontal), the label goes beside the vertical part instead.
-    let labelAt = Math.abs(angle) < SHALLOW_ANGLE ? [startX + arcRadius + 14, startY - 2, 'start'] : null;
-    if (components && angle >= SHALLOW_ANGLE) labelAt = [Math.max(arrowTipX, startX + arcRadius) + 10, startY - 8, 'start'];
+    let labelAt = Math.abs(angle) < SHALLOW_ANGLE ? [startX + arcRadius + 14, angle < 0 ? startY + 34 : Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start'] : null;
+    if (components && angle >= SHALLOW_ANGLE) labelAt = [Math.max(arrowTipX, startX + arcRadius) + 10, Math.min(startY - 8, groundY - LABEL_FLOOR_CLEARANCE), 'start'];
     parts.push(angleMarkSvg(startX, startY, { from: 0, to: angle, label: labels.angle ?? '', radius: arcRadius, labelOffset: components ? 22 : 28, labelAt }));
   }
   if (components) {
@@ -968,11 +974,12 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     const acrossX = arrowTipX;
     const acrossY = startY + (angle < 0 ? -22 : 22); // the horizontal part runs on the side away from the vertical part
     parts.push(arrowSvg(arrowStartX, acrossY, acrossX, acrossY, { kind: 'motion', data: ' data-component="across"' }));
-    if (components.across) parts.push(`<text class="svg-t small alt halo" x="${fmt((arrowStartX + acrossX) / 2)}" y="${fmt(angle < 0 ? startY - 30 : startY + 56)}" text-anchor="middle">${label(components.across)}</text>`);
+    const isBelowOnGround = height > 0 && angle > 0 && startY + 56 > groundY - LABEL_FLOOR_CLEARANCE; // under the arrow would be on the ground, so past its tip
+    if (components.across) parts.push(`<text class="svg-t small alt halo" x="${fmt(isBelowOnGround ? acrossX + 14 : (arrowStartX + acrossX) / 2)}" y="${fmt(angle < 0 ? startY - 30 : isBelowOnGround ? acrossY + 8 : startY + 56)}" text-anchor="${isBelowOnGround ? 'start' : 'middle'}">${label(components.across)}</text>`);
     if (angle !== 0) {
       // A steep angle's vertical part is labelled to its right, above the angle's label; a shallow one inside the triangle, where the angle's label is to the right.
       parts.push(arrowSvg(acrossX, arrowStartY, acrossX, arrowTipY, { kind: 'motion', data: ' data-component="up"' }));
-      if (components.up) parts.push(`<text class="svg-t small alt halo" x="${fmt(angle >= SHALLOW_ANGLE || angle < 0 ? acrossX + 14 : acrossX - 8)}" y="${fmt(angle < 0 ? arrowTipY + 8 : angle >= SHALLOW_ANGLE ? startY - 46 : arrowStartY - 14)}" text-anchor="${angle >= SHALLOW_ANGLE || angle < 0 ? 'start' : 'end'}">${label(components.up)}</text>`);
+      if (components.up) parts.push(`<text class="svg-t small alt halo" x="${fmt(acrossX + 14)}" y="${fmt(angle < 0 ? arrowTipY + 8 : angle >= SHALLOW_ANGLE ? startY - 46 : arrowTipY + 8)}" text-anchor="${'start'}">${label(components.up)}</text>`);
     }
   }
   parts.push(`<circle class="pt" cx="${fmt(startX)}" cy="${fmt(startY)}" r="7"/><circle class="pt" data-landing="true" cx="${fmt(landX)}" cy="${groundY}" r="7"/>`);
