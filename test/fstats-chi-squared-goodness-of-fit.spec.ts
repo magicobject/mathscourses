@@ -79,6 +79,7 @@ test.describe('the goodness of fit page is well formed', () => {
     await expect(page.locator('svg.graph-svg[data-figure="densityCurve"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg [data-mark="7.815"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg .shaded-region[data-from="7.815"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="expectedBars"]')).toHaveCount(2);
     const bars = page.locator('svg.graph-svg[data-figure="comparisonBars"]');
     await expect(bars).toHaveCount(1);
     await expect(bars.locator('rect.stat-bar[data-observed]')).toHaveCount(5);
