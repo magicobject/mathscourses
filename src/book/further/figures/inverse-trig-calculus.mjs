@@ -11,6 +11,9 @@ export const arcsinGradient = (x) => 1 / Math.sqrt(1 - x * x);
 /** The two end points of the graph, as [x, y]. */
 export const END_POINTS = Object.freeze([[-1, -Math.PI / 2], [1, Math.PI / 2]]);
 
+/** x as a fraction of a in the two substitution triangles of lesson 5. */
+export const SUBSTITUTIONS = Object.freeze({ sine: 0.6, tan: 0.75 });
+
 /** How far either side of the origin the tangent is drawn. */
 export const TANGENT_HALF_WIDTH = 0.6;
 
@@ -50,5 +53,19 @@ export const FIGURES = {
     sides: { across: '1', up: 'x', slope: '' }, angles: { a: 'arctan x', c: 'arctan(1/x)' }, reach: { a: 180, c: 165 },
     title: 'A right-angled triangle with shorter sides 1 and x, with arctan x and arctan of 1 over x marked',
     desc: 'A right-angled triangle whose two shorter sides have lengths 1 and x. The angle opposite the side x is labelled arctan x, and the other acute angle, opposite the side 1, is labelled arctan of 1 over x. A small square marks the right angle.',
+  }),
+
+  // ---- lesson 5: each substitution makes the awkward expression one side of a triangle (drawn with x = 0.6 a, and x = 0.75 a) ----
+  'inverse-trig-calculus-sine-substitution': () => rightTriangle({
+    id: 'inverse-trig-calculus-sine-substitution', across: Math.sqrt(1 - SUBSTITUTIONS.sine * SUBSTITUTIONS.sine), up: SUBSTITUTIONS.sine,
+    sides: { across: '\u221a(a\u00b2 \u2212 x\u00b2)', up: 'x', slope: 'a' }, angles: { a: '\u03b8' },
+    title: 'A right-angled triangle for the substitution x equals a sine theta',
+    desc: 'A right-angled triangle. Its longest side has length a. The side opposite the angle theta has length x, and the third side, next to theta, has length the square root of a squared minus x squared. A small square marks the right angle.',
+  }),
+  'inverse-trig-calculus-tan-substitution': () => rightTriangle({
+    id: 'inverse-trig-calculus-tan-substitution', across: 1, up: SUBSTITUTIONS.tan,
+    sides: { across: 'a', up: 'x', slope: '\u221a(a\u00b2 + x\u00b2)' }, angles: { a: '\u03b8' },
+    title: 'A right-angled triangle for the substitution x equals a tan theta',
+    desc: 'A right-angled triangle. The side next to the angle theta has length a and the side opposite theta has length x. The longest side has length the square root of a squared plus x squared. A small square marks the right angle.',
   }),
 };

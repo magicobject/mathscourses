@@ -204,7 +204,7 @@ test.describe('the page is accessible in the states a student sees', () => {
 
 test.describe('the lesson figures are legible', () => {
   // no label may overlap another or be crossed by a line or curve; a tick number may touch its own axis and tick
-  for (const figureId of ['inverse-trig-calculus-complement', 'inverse-trig-calculus-reciprocal']) {
+  for (const figureId of ['inverse-trig-calculus-complement', 'inverse-trig-calculus-reciprocal', 'inverse-trig-calculus-sine-substitution', 'inverse-trig-calculus-tan-substitution']) {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
       test(`${figureId}: no label touches a line, a curve or another label at ${viewport.width}px`, async ({ page }) => {
         await page.setViewportSize(viewport);
