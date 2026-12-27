@@ -58,6 +58,7 @@ test.describe('the centre of mass of laminas page is well formed', () => {
     await expect(page.locator('svg.graph-svg[data-figure="lamina"]')).toHaveCount(6);
     await expect(page.locator('svg.graph-svg[data-figure="sector"]')).toHaveCount(2);
     await expect(page.locator('svg.graph-svg[data-figure="fold"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="squareWithHole"]')).toHaveCount(1);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/work-power-vectors.mjs';
+import { FIGURES, SLEDGE } from '../src/book/fmech/figures/work-power-vectors.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/work-power-vectors.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/work-power-vectors.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -276,7 +276,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 3);
+  assert.equal(names.length, 4);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const angle = FIGURES['work-power-vectors-angle']();
   assert.match(angle, /data-before="3,4" data-after="8,6"/);
@@ -347,4 +347,11 @@ test('no ladder rung prints a number that only the solution works out', () => {
     }
   }
   assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+test('the sledge figure draws the two forces end to end and their resultant from the start', () => {
+  const svg = FIGURES['work-power-vectors-sledge']();
+  const vectors = Object.fromEntries([...svg.matchAll(/data-vector="(\w+)" data-from="([^"]+)" data-to="([^"]+)"/g)].map(([, name, from, to]) => [name, [from, to]]));
+  assert.deepEqual(vectors, { skater: ['0,0', '-3,6'], rope: ['-3,6', '7,10'], resultant: ['0,0', '7,10'], displacement: ['0,0', '5,2'] });
+  assert.equal(dot([7, 10], SLEDGE.displacement), dot(SLEDGE.rope, SLEDGE.displacement) + dot(SLEDGE.skater, SLEDGE.displacement));
 });

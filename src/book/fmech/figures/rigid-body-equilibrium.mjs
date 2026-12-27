@@ -363,6 +363,49 @@ function couplePointsFigure(meta) {
   return sketch('couplePoints', meta, 720, 126 + rowHeight * 2 + 110, points.map(row), `data-force="${force}" data-apart="${apart}" data-points="${points.join(',')}"`);
 }
 
+/** Lesson 1's plank, 3 m long, on vertical strings at A and at C, with the distances that the moments use. */
+function plankOnStringsFigure(meta) {
+  const [endA, metre, plankY, ceilingY] = [96, 176, 220, 40];
+  const x = (metres) => endA + metres * metre;
+  const [middle, stringC, endB] = [1.5, 2, 3];
+  const row = plankY + 160;
+  return sketch('plank', meta, 720, 430, [
+    surface([50, ceilingY], [670, ceilingY], [12, -14]),
+    solidLine([x(0), ceilingY], [x(0), plankY], 'string'), solidLine([x(stringC), ceilingY], [x(stringC), plankY], 'string'),
+    `<rect class="beam-bar" x="${x(0)}" y="${plankY - 8}" width="${endB * metre}" height="16"/>`,
+    namedArrow([x(0), plankY - 8], UP, 100, 'T_A', [16, 30, 'start']), namedArrow([x(stringC), plankY - 8], UP, 100, 'T_C', [16, 30, 'start']),
+    namedArrow([x(middle), plankY + 8], DOWN, 100, '90 N', [-16, -6, 'end']),
+    words([x(0) - 16, plankY + 34], 'A', { anchor: 'end' }), words([x(stringC) + 14, plankY + 42], 'C', { anchor: 'start' }), words([x(endB) + 14, plankY + 34], 'B', { anchor: 'start' }),
+    guideLine([x(0), plankY + 12], [x(0), row]), guideLine([x(middle), plankY + 112], [x(middle), row]), guideLine([x(stringC), plankY + 12], [x(stringC), row]), guideLine([x(endB), plankY + 12], [x(endB), row]),
+    [[0, middle], [middle, stringC], [stringC, endB]].map(([from, to]) => dimension([x(from), row], [x(to), row], 0, `${to - from} m`, [0, 36, 'middle'], { guides: false })),
+  ], `data-length="${endB}" data-weight-at="${middle}" data-string-at="${stringC}"`);
+}
+
+/** Lesson 7: the hinge's force on the rod, and beside it the triangle of its two parts, to one scale and at one angle. */
+export const HINGE_PARTS = Object.freeze({ across: 40, up: 30 });
+function hingeForceFigure(meta) {
+  const { across, up } = HINGE_PARTS;
+  const newton = 4.6;
+  const size = Math.hypot(across, up);
+  const angle = toDegrees(Math.atan2(up, across));
+  const baseY = 250;
+  const [hinge, corner] = [[60, baseY], [395, baseY]];
+  const foot = [corner[0] + across * newton, baseY];
+  const halfway = pointAlong(corner, (size * newton) / 2, angle);
+  return sketch('hingeForce', meta, 720, 330, [
+    surface([hinge[0], 40], [hinge[0], 310], [-18, 12]),
+    `<rect class="beam-bar" x="${hinge[0]}" y="${baseY - 8}" width="270" height="16"/>`,
+    words([hinge[0] + 12, baseY + 42], 'A', { anchor: 'start' }), words([hinge[0] + 270, baseY + 42], 'B'),
+    namedArrow(hinge, angle, size * newton, `${size} N`, [0, -14, 'middle']), `<circle class="support-wheel" cx="${hinge[0]}" cy="${hinge[1]}" r="8"/>`,
+    arcMark(hinge, 84, 0, angle, `${angle.toFixed(1)}\u00b0`, { labelRadius: 134 }),
+    namedArrow(corner, RIGHT, across * newton, `${across} N`, [(-across * newton) / 2, 38, 'middle']),
+    namedArrow(foot, UP, up * newton, `${up} N`, [16, (up * newton) / 2 + 8, 'start']),
+    namedArrow(corner, angle, size * newton, `${size} N`, [halfway[0] - corner[0] - across * newton - 18, halfway[1] - baseY + up * newton - 12, 'end']),
+    rightAngleMark(foot, 90, 30),
+    arcMark(corner, 60, 0, angle, `${angle.toFixed(1)}\u00b0`, { labelRadius: 104 }),
+  ], `data-across="${across}" data-up="${up}" data-size="${size}"`);
+}
+
 export const FIGURES = {
   ...Object.fromEntries(Object.entries(DRAWN_FIGURES).map(([name, draw]) => [name, () => largerTextOnPhones(draw())])),
   ...PARTS_FIGURES,
@@ -372,5 +415,19 @@ export const FIGURES = {
     id: 'rigid-body-equilibrium-couple-points',
     title: 'Two 6 newton forces 0.5 metres apart, with the arm of each force from three different points',
     desc: 'The same picture three times: a straight spanner with a force of 6 newtons up at one place and a force of 6 newtons down 0.5 metres to the right of it. In the first, the point P 1 is where the first force acts, and the arm of the other force is 0.5 metres. In the second, P 2 is half way between the forces, and each arm is 0.25 metres. In the third, P 3 is 0.2 metres to the left of the first force, and the arms are 0.2 metres and 0.7 metres.',
+  }),
+
+  // ---- lesson 1: a plank on two strings ----
+  'rigid-body-equilibrium-plank': () => plankOnStringsFigure({
+    id: 'rigid-body-equilibrium-plank',
+    title: 'A plank hanging from two vertical strings, one at an end and one a metre from the other end',
+    desc: 'A horizontal plank from A on the left to B on the right hangs from a ceiling by two vertical strings, one at A and one at C. Upward arrows along the strings are labelled T with subscript A and T with subscript C. A downward arrow labelled 90 N, the weight, is at the middle of the plank. Below the plank the distances are marked: 1.5 metres from A to the weight, 0.5 metres from the weight to C and 1 metre from C to B.',
+  }),
+
+  // ---- lesson 7: the two parts of the hinge's force ----
+  'rigid-body-equilibrium-hinge-force': () => hingeForceFigure({
+    id: 'rigid-body-equilibrium-hinge-force',
+    title: 'The force of a hinge on a rod, and the right-angled triangle of its two parts',
+    desc: 'On the left a horizontal rod from A at a wall to B. One arrow labelled 50 N starts at the hinge A and points away from the wall and upwards, at 36.9 degrees to the rod. On the right the same arrow is the longest side of a right-angled triangle: an arrow labelled 40 N goes across and an arrow labelled 30 N goes up from its end, and the angle between the 40 N side and the 50 N side is 36.9 degrees.',
   }),
 };

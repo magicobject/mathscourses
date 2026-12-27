@@ -74,6 +74,7 @@ test.describe('the potential energy and conservation of energy page is well form
     await expect(page.locator('svg.graph-svg[data-figure="pendulum"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg[data-figure="inclinedPlane"]')).toHaveCount(3);
     await expect(page.locator('svg.graph-svg[data-figure="energyBars"]')).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="sacks"]')).toHaveCount(1);
   });
 
   test('the weight-down-a-slope box links to the A-level Mechanics pages', async ({ page }) => {

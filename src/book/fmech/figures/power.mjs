@@ -124,4 +124,20 @@ export const FIGURES = {
     title: 'The forces along the slope for the same car going up a hill and going down it, at a steady speed',
     desc: 'Two pictures of a car on a slope at an angle theta, one above the other, showing only the forces along the slope, to one scale. Going up: the driving force F points up the slope, and m g sine theta and the resistance D point down it. F is as long as the other two together. Going down: D points up the slope, and m g sine theta and F point down it. D is as long as the other two together, so F is shorter than before. A dashed arrow labelled v shows the way the car moves in each.',
   }),
+
+  // ---- lesson 3: a resistance that grows with speed ----
+  'power-growing-resistance': () => forceGraph({
+    against: 'speed',
+    curve: (speed) => 10000 / speed,
+    domain: [8.5, 40],
+    lineLabel: 'F',
+    second: { points: [[0, 0], [40, 1000]], label: 'D' },
+    x: [0, 40, 10],
+    y: [0, 1250, 250],
+    hideTickLabels: { x: [20], y: [500] },
+    marks: [{ t: 20, y: 500, label: 'A', dx: 0, dy: -22, anchor: 'middle' }],
+    id: 'power-growing-resistance',
+    title: 'The driving force of a boat at its greatest power, and a resistance that grows with the speed',
+    desc: 'A graph of force in newtons against speed in metres per second. A curve labelled F, the driving force, starts high on the left and falls as the speed rises. A dashed straight line labelled D, the resistance, starts at zero and rises steadily. They cross at one point, marked A. To the left of A the curve is above the line, and to the right of A the line is above the curve.',
+  }),
 };

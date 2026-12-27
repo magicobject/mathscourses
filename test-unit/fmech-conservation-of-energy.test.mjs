@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FIGURES, PENDULUM, HELD_POT, LEDGE_HEIGHT } from '../src/book/fmech/figures/conservation-of-energy.mjs';
+import { drawnArrow, drawnPolygon } from '../test/support/fmech-drawn-marks.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/conservation-of-energy.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/conservation-of-energy.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -394,4 +395,15 @@ test('the pot, the ledge and the three paths are drawn at the heights the page s
   assert.match(FIGURES['conservation-of-energy-quarry'](), /h = \u221212 m/);
   const falls = /data-falls="([^"]+)"/.exec(FIGURES['conservation-of-energy-same-fall']())[1].split(',').map(Number);
   assert.deepEqual(falls, [falls[0], falls[0], falls[0]], 'every path falls the same height');
+});
+
+test('one sack rises as far as the other falls', () => {
+  const svg = FIGURES['conservation-of-energy-sacks']();
+  assert.deepEqual([...svg.matchAll(/data-metres="([\d.]+)" data-direction="(up|down)"/g)].map(([, metres, direction]) => [metres, direction]), [['1.5', 'down'], ['1.5', 'up']]);
+  const riseOnPage = (direction) => { const { from, to } = drawnArrow(svg, 'direction', direction); return from[1] - to[1]; };
+  assert.ok(riseOnPage('up') > 0);
+  const [heavySackX, lightSackX] = ['3 kg', '2 kg'].map((name) => drawnPolygon(svg, `data-body="${name}"`)[0][0]);
+  assert.ok(drawnArrow(svg, 'direction', 'down').from[0] < heavySackX && heavySackX < lightSackX && lightSackX < drawnArrow(svg, 'direction', 'up').from[0], 'the heavier sack is the one beside the arrow down');
+  assert.equal(riseOnPage('down'), -riseOnPage('up'), 'the two arrows are as long as each other and opposite');
+  for (const text of ['3 kg', '2 kg', '1.5 m down', '1.5 m up']) assert.ok(svg.includes(`>${text}<`), text);
 });

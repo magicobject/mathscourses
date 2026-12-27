@@ -71,6 +71,7 @@ test.describe('the work and kinetic energy page is well formed', () => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="forceDiagram"]')).toHaveCount(8);
     await expect(page.locator('svg.graph-svg[data-figure="energyBars"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="angleWithVertical"]')).toHaveCount(1);
   });
 
   test('the resolving-forces box links to the A-level Mechanics page', async ({ page }) => {

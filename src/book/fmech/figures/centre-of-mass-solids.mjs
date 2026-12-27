@@ -5,7 +5,7 @@
 // the profile, a dot is the centre of a disc or of one piece, and a cross marks the centre of mass G. Curved edges are
 // polygons through points worked out here from the curve's own equation. A figure on a question never carries G.
 import { lamina } from '../figure-lib.mjs';
-import { dimension, dot, fmt, guideLine, polygonOf, sketch, solidLine, toRadians, words } from '../figure-parts.mjs';
+import { cross, dimension, dot, fmt, guideLine, polygonOf, sketch, solidLine, toRadians, words } from '../figure-parts.mjs';
 
 const CURVE_POINTS = 40;
 
@@ -153,6 +153,27 @@ function discsAsParticlesFigure(meta) {
   ]);
 }
 
+/** Lesson 8's rod: 3 m long, 2x kilograms in each metre at x from A, so its centre of mass is 2 m from A. */
+export const DENSER_ROD = Object.freeze({ length: 3, massPerMetre: (x) => 2 * x, centre: 18 / 9 });
+
+/** The rod drawn as thick as its mass per metre, with one short piece at x marked out. */
+function denserRodFigure(meta) {
+  const { length, massPerMetre, centre } = DENSER_ROD;
+  const [endA, metre, middleY] = [80, 185, 140];
+  const x = (metres) => endA + metres * metre;
+  const halfThickness = (metres) => 7 * massPerMetre(metres);
+  const [pieceFrom, pieceTo] = [1.1, 1.3];
+  const slice = (from, to) => [[x(from), middleY - halfThickness(from)], [x(to), middleY - halfThickness(to)], [x(to), middleY + halfThickness(to)], [x(from), middleY + halfThickness(from)]];
+  const edge = halfThickness(pieceTo);
+  return sketch('denserRod', meta, 720, 290, [
+    polygonOf(slice(0, length), 'beam-bar'), polygonOf(slice(pieceFrom, pieceTo), 'wedge', `data-piece="${pieceFrom},${pieceTo}"`),
+    words([x(0) - 14, middleY + 8], 'A', { anchor: 'end' }), words([x(length) + 14, middleY + 8], 'B', { anchor: 'start' }),
+    dimension([x(pieceFrom), middleY - edge], [x(pieceTo), middleY - edge], 28, '\u03b4x', [0, -16, 'middle']),
+    dimension([x(0), middleY], [x(pieceFrom), middleY], -70, 'x', [0, 34, 'middle'], { guideGap: [8, edge + 2] }),
+    cross([x(centre), middleY], 'G'), words([x(centre), middleY - halfThickness(centre) - 16], 'G'),
+  ], `data-length="${length}" data-centre="${fmt(centre)}"`);
+}
+
 export const FIGURES = {
   // ---- lesson 1: from the flat region to the solid ----
   'centre-of-mass-solids-region': () => regionToTurnFigure({
@@ -268,5 +289,12 @@ export const FIGURES = {
     axes: { xmin: -7, xmax: 7, ymin: 0, ymax: 13, hidden: true },
     shapes: [{ kind: 'polygon', points: [[-6, 0], [6, 0], [3, 6], [-3, 6]], style: 'lamina' }],
     lines: [[[3, 6], [0, 12]], [[-3, 6], [0, 12]]],
+  }),
+
+  // ---- lesson 8: a rod that is denser at one end ----
+  'centre-of-mass-solids-denser-rod': () => denserRodFigure({
+    id: 'centre-of-mass-solids-denser-rod',
+    title: 'A rod that is heavier towards one end, with one short piece marked out',
+    desc: 'A horizontal rod from A on the left to B on the right, drawn thicker and thicker towards B to show that each metre is heavier there. One short piece is marked out: it is a distance x from A and its length is labelled delta x. The centre of mass G is marked on the rod, past the middle and nearer B.',
   }),
 };

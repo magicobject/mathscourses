@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, decaySpeed, decaySpeedByDistance, risingSpeed } from '../src/book/fmech/figures/further-kinematics.mjs';
+import { FIGURES, decaySpeed, decaySpeedByDistance, risingSpeed, speedByDistance } from '../src/book/fmech/figures/further-kinematics.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/further-kinematics.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/further-kinematics.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -201,7 +201,7 @@ test('the figures are drawn from the solved laws the page states', () => {
   for (const t of [0.5, 1, 2]) near(risingSpeed(t), speedAfterTime((v) => 6 - 2 * v, 0, t), `rising at ${t}`);
   const limit = FIGURES['further-kinematics-limit']();
   assert.match(limit, /data-line="second"/, 'the limit is a dashed second line');
-  for (const svg of Object.values(FIGURES).map((draw) => draw())) assert.match(svg, /data-figure="motionGraph"/);
+  for (const svg of Object.values(FIGURES).map((draw) => draw())) assert.match(svg, /data-figure="(motionGraph|speedByDistance)"/);
 });
 
 test('every exam part has one mark-scheme line per mark, and the four questions total 22 marks', () => {
@@ -280,4 +280,20 @@ test('no two typed keys in one check set are the same', () => {
     const keys = [...section.split('</section>')[0].matchAll(/<div class="q" data-answers="([^"]*)"/g)].map((m) => m[1]);
     assert.equal(new Set(keys).size, keys.length, keys.join(', '));
   }
+});
+
+test('the gradient figure is drawn from v = 2x + 1 at x = 3', () => {
+  const svg = FIGURES['further-kinematics-gradient']();
+  assert.match(svg, /data-point="3,7" data-gradient="2"/);
+  const segment = (cls) => [...svg.matchAll(new RegExp(`<line class="${cls}" x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"`, 'g'))].map((found) => found.slice(1).map(Number));
+  const [[lineX1, lineY1, lineX2, lineY2]] = segment('curve');
+  const [[acrossX1, acrossY1, acrossX2, acrossY2], [upX1, upY1, upX2, upY2]] = segment('line');
+  const onLine = (x) => lineY1 + ((lineY2 - lineY1) * (x - lineX1)) / (lineX2 - lineX1);
+  assert.ok(Math.abs(onLine(acrossX1) - acrossY1) < 0.1 && Math.abs(onLine(upX2) - upY2) < 0.1, 'the triangle starts and ends on the line');
+  const [[originX, originY]] = segment('axis');
+  assert.ok(Math.abs((acrossX1 - originX) / (acrossX2 - acrossX1) - 3) < 0.01, 'the point is at x = 3');
+  assert.ok(Math.abs((originY - acrossY1) / (upY1 - upY2) - 7 / 2) < 0.01, 'and at v = 7, on the scale of the triangle');
+  assert.ok(acrossY1 === acrossY2 && upX1 === upX2 && acrossX2 === upX1 && acrossY2 === upY1, 'one side across, one side up');
+  assert.match(svg, new RegExp(`<circle class="body-particle" cx="${acrossX1}" cy="${acrossY1}"`), 'the marked point is where the triangle starts');
+  assert.equal(speedByDistance(3) * 2, 14, 'the acceleration in the caption and the worked example');
 });

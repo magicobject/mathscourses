@@ -66,6 +66,7 @@ test.describe('the work and power with vectors page is well formed', () => {
     await expect(page.locator('svg.graph-svg[data-figure="momentumTriangle"] .key-item[data-key="force and displacement"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg[data-figure="momentumTriangle"] .key-item[data-key="force and velocity"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg[data-figure="momentumTriangle"] .key-item[data-key="tension and velocity"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="sledge"]')).toHaveCount(1);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {
