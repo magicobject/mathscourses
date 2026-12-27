@@ -84,6 +84,11 @@ test('a solution that is never closed cannot shelter a sketch', () => {
   }
   // Closed only by a stray closer after the next question has started.
   assert.equal(found(`${open('')}${next('{fig:x-a}')}</div>`).length, 2);
+  // Markup the raw-text scan would read differently from a browser is refused outright.
+  const refused = (source) => paperFaults(source, paper).filter((fault) => /HTML comment|div tag/.test(fault)).length;
+  assert.equal(refused(`<div class="q"><!-- <div class="solution"> --><p>{fig:x-a}</p></div>${next('')}`), 1);
+  for (const closer of ['</div >', '</DIV>']) assert.equal(refused(`${open('S')}${closer}<p>{fig:x-a}</p></div>${next('')}`), 1, closer);
+  assert.equal(refused(`${next('')}${next('')}`), 0);
   // A properly closed paper with a sketch in a solution has neither fault.
   assert.deepEqual(found(`${open('{fig:x-a}')}</div></div>${next('')}`), []);
 });

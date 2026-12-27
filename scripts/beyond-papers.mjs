@@ -238,6 +238,9 @@ export function paperFaults(source, paper) {
   if (questions.length !== paper.questions) faults.push(`has ${questions.length} questions, but the registry says ${paper.questions}`);
   if (/<h[12][\s>]/.test(source)) faults.push('has an h1 or h2: the build writes those; use h3 for a group of questions');
   if (/\shref="(?:[a-z]+:|\/\/)/i.test(source)) faults.push('links outside the site');
+  // The sketch check reads the raw text, so it must read it as a browser does: no comments, and divs written one way only.
+  if (source.includes('<!--')) faults.push('has an HTML comment: take it out');
+  if ((source.match(/<\/?div\b[^>]*>?/gi) ?? []).some((tag) => !/^(<div[\s>]|<\/div>$)/.test(tag))) faults.push('has a div tag not written as <div ...> or </div>');
   const { outside, unclosed } = splitAtSolutions(source);
   if (unclosed) faults.push('has a worked solution that is not closed before the next question (a missing </div>)');
   if (outside.includes('{fig:')) faults.push('has a {fig:} outside a worked solution: a sketch may only sit inside <div class="solution">');
