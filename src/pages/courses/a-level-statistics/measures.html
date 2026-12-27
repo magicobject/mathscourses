@@ -323,6 +323,7 @@
       <h3>Worked example: interpolation</h3>
       <p>Use the 80 calls from lesson 2 (above) to estimate the median, the quartiles and the 90th percentile of the call lengths.</p>
       <ol class="steps"><li>Running totals: 18 calls are under 2 minutes, 45 under 5, 67 under 10 and 80 under 20.</li><li>Median: position {m:80/2=40}. It is in the class 2 to 5, after 18 calls, so {m:40-18=22} of the class&rsquo;s 27 calls in: {m:2+frac(22, 27)*3=4.44} minutes (3 significant figures).</li><li>{m:Q_1}: position 20, in the class 2 to 5: {m:2+frac(2, 27)*3=2.22} minutes.</li><li>{m:Q_3}: position 60, in the class 5 to 10, after 45 calls: {m:5+frac(15, 22)*5=8.41} minutes.</li><li>{m:P_90}: position 72, in the class 10 to 20, after 67 calls: {m:10+frac(5, 13)*10=13.8} minutes.</li></ol>
+      <figure class="figure-lg">{fig:measures-calls-read-off}<figcaption>The same four positions, 20, 40, 60 and 72, read off the graph. The calculation finds where each dashed line meets the time axis.</figcaption></figure>
       <p>So the interquartile range is about {m:8.41-2.22=6.19} minutes, and 10% of calls last longer than about 13.8 minutes. The difference {m:P_90-P_10} is the <b>10 to 90 interpercentile range</b>: the spread of the middle 80% of the data.</p>
     </div>
     <div class="worked faded">
@@ -630,7 +631,9 @@
   <div class="wrap narrow">
     <h2>6. Mean and standard deviation of coded data</h2>
     <p><b>An example first.</b> A bakery weighs its cakes, then adds 15 grams of icing to every one. Every mass goes up by 15 grams, so the mean goes up by 15 grams. But the cakes are no more spread out than before: the standard deviation does not change.</p>
+    <figure class="figure-lg">{fig:measures-adding}<figcaption>Adding the same number moves every value along by the same distance. The gaps between them do not change.</figcaption></figure>
     <p>Now a shop changes its prices from euros to pounds by multiplying every price by 0.86. Every price, and every gap between two prices, is multiplied by 0.86. So the mean and the standard deviation are both multiplied by 0.86, and the variance by {m:0.86^2}.</p>
+    <figure class="figure-lg">{fig:measures-multiplying}<figcaption>Multiplying every value by 2 doubles every gap as well, so the spread doubles.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> when the same change is made to every value,</p>
       <ul class="tick">
@@ -838,6 +841,7 @@
       <h3>Worked example: one extreme value</h3>
       <p>A web page takes 1.2, 1.4, 1.3, 1.1, 1.5, 1.3 and 9.8 seconds to load on seven tries. Which average describes a typical load time better?</p>
       <ol class="steps"><li>The mean is {m:17.6/7=2.51} seconds, to 3 significant figures.</li><li>In order: 1.1, 1.2, 1.3, 1.3, 1.4, 1.5, 9.8. The median is 1.3 seconds.</li><li>Six of the seven times are between 1.1 and 1.5 seconds. The 9.8 pulls the mean up to more than any of them.</li></ol>
+      <figure class="figure-lg">{fig:measures-extreme-value}<figcaption>One dot for each try. The mean is where none of the times are.</figcaption></figure>
       <p>The median, 1.3 seconds, is the better description of a typical load time.</p>
     </div>
     <div class="worked">
