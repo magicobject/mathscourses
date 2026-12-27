@@ -530,7 +530,8 @@ test('every figure is drawn from the numbers the page uses, and the page uses ea
     'probability-laws-q-tree': [['1', '0.95'], ['1.1', '0.92'], ['1.2', '0.08'], ['2', '0.05'], ['2.1', '0.92'], ['2.2', '0.08']],
   };
   const symbols = ['probability-laws-symbols', 'probability-laws-a-or-not-b']; // no numbers: their own test is below
-  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees), ...symbols].sort());
+  const lessonPictures = ['cards-at-most-8', 'cards-more-than-14', 'put-back', 'not-put-back', 'agree-tree', 'agree-venn', 'area-model'].map((name) => `probability-laws-${name}`); // checked by the tests at the end of this file
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees), ...symbols, ...lessonPictures].sort());
   for (const [id, regions] of Object.entries(venns)) {
     const svg = FIGURES[id]();
     assert.deepEqual(regionsOf(svg), regions, id);
@@ -680,4 +681,43 @@ test('review points: lesson text is not replayed as a later answer, and the fade
   assert.match(lesson4, /This is the <em>multiplication rule<\/em>/);
   const partB = findQuestion('fails at least one', typed).keys[0];
   assert.ok(!findQuestion('fails exactly one', typed).wrongs.some((wrong) => wrong.value === partB));
+});
+
+// ---------- the lesson pictures of cards, counters and areas ----------
+
+const treeOf = (svg) => Object.fromEntries([...svg.matchAll(/data-path="([\d.]+)" data-p="([\d.]+)"/g)].map((m) => [m[1], Number(m[2])]));
+
+test('the card grids ring the multiples of 4 and outline the event', () => {
+  for (const [id, from, to, inside] of [['probability-laws-cards-at-most-8', 1, 8, [4, 8]], ['probability-laws-cards-more-than-14', 15, 20, [16, 20]]]) {
+    const svg = FIGURES[id]();
+    const ringed = [...svg.matchAll(/data-unit="(\d+)" data-chosen="true"/g)].map((m) => Number(m[1]));
+    assert.deepEqual(ringed, [4, 8, 12, 16, 20]);
+    assert.match(svg, new RegExp(`data-from="${from}" data-to="${to}"`));
+    assert.deepEqual(ringed.filter((card) => card >= from && card <= to), inside);
+  }
+});
+
+test('the counter trees: the same second stage when the first is put back, a different one when it is not', () => {
+  const back = treeOf(FIGURES['probability-laws-put-back']());
+  const kept = treeOf(FIGURES['probability-laws-not-put-back']());
+  assert.deepEqual([back['1.1'], back['2.1']], [0.6, 0.6]);
+  assert.deepEqual([kept['1.1'], kept['2.1']], [0.5, 0.75]);
+});
+
+test('the tree and the Venn diagram of the same events agree', () => {
+  const p = treeOf(FIGURES['probability-laws-agree-tree']());
+  const region = Object.fromEntries([...FIGURES['probability-laws-agree-venn']().matchAll(/data-region="(\w+)" data-value="([\d.]+)"/g)].map((m) => [m[1], Number(m[2])]));
+  const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} and ${b}`);
+  close(p['1'] * p['1.1'], region.both);
+  close(p['1'] * p['1.2'], region.onlyA);
+  close(p['2'] * p['2.1'], region.onlyB);
+  close(p['2'] * p['2.2'], region.neither);
+});
+
+test('the hatched part of the area model is 0.3 of 0.5 of the square', () => {
+  const svg = FIGURES['probability-laws-area-model']();
+  const area = (pattern) => { const m = pattern.exec(svg); return Number(m[1]) * Number(m[2]); };
+  const share = area(/data-share="both"[^>]*width="([\d.]+)" height="([\d.]+)"/) / area(/<rect class="line"[^>]*width="([\d.]+)" height="([\d.]+)"/);
+  assert.ok(Math.abs(share - 0.15) < 1e-9);
+  for (const text of ['A: 0.3', 'not A: 0.7', 'B: 0.5', 'not B: 0.5', '0.15']) assert.ok(svg.includes(`>${text}<`), text);
 });
