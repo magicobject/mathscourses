@@ -112,6 +112,7 @@ export const FIGURES = {
     slides: true,
   }),
   'friction-push-graph': () => motionGraph({
+    rightMargin: 150,
     id: 'friction-push-graph',
     title: 'The friction on the box against the push',
     desc: 'A graph of the friction in newtons against the push in newtons. The line starts at 0 and rises so that the friction equals the push, passing through the points (20, 20) and (40, 40). At a push of 49 newtons it reaches its corner, labelled limiting friction, mu R. From there the line is level at 49 newtons, passing through the point (60, 49). The sloping part is labelled at rest and the level part is labelled slides.',

@@ -160,7 +160,7 @@ export const FIGURES = {
     id: 'kinematics-calculus-crossing-regions', rule: 'crossingVelocity', domain: [0, 6], x: [0, 7, 1], y: [-15, 20, 5], shade: { from: 0, to: 6 },
     marks: [
       { t: 0.5, y: 5, label: '+7 m', style: 'none', dx: 26, dy: -26 },
-      { t: 3, y: -6, label: '\u221232 m', style: 'none', dx: 0, dy: 4, anchor: 'middle' },
+      { t: 3, y: -6, label: '\u221232 m', style: 'none', dx: 0, dy: 20, anchor: 'middle' },
       { t: 5.5, y: 5, label: '+7 m', style: 'none', dx: -14, dy: -26, anchor: 'end' },
     ],
     title: 'The same velocity graph, with the displacement of each part on its region',
@@ -200,7 +200,7 @@ export const FIGURES = {
   }),
   'kinematics-calculus-two-stage-velocity': () => motionGraph({
     kind: 'velocity-time', curve: (t) => (t <= 4 ? 2 * t : 10 * t - t * t - 16), domain: [0, 8], x: [0, 9, 1], y: [0, 10, 2], tickHalo: true,
-    marks: [{ t: 4, y: 8, label: '(4, 8)', dx: -14, dy: -8, anchor: 'end' }, { t: 8, y: 0, label: 'at rest', dx: 4, dy: -20 }],
+    marks: [{ t: 4, y: 8, label: '(4, 8)', dx: -14, dy: -8, anchor: 'end' }, { t: 8, y: 0, label: 'at rest', dx: -18, dy: -20, anchor: 'end' }],
     id: 'kinematics-calculus-two-stage-velocity', title: 'Velocity against time for the two stages, joined at 4 seconds',
     desc: 'A graph with time in seconds across and velocity in metres per second up. A straight line rises from the origin to the point (4, 8), which is marked. There a curve carries on from the same point with no jump: it rises a little more, to 9 at 5 seconds, then falls to the time axis at 8 seconds, marked at rest.',
   }),

@@ -221,7 +221,7 @@ export const FIGURES = {
     desc: 'A particle of mass 3.5 kilograms drawn as a dot. A force of 14 newtons points to the right and a force labelled P points to the left. A force labelled Q points up and the weight labelled W points down.',
     body: 'particle',
     bodyLabel: '3.5 kg',
-    forces: [['14 N', RIGHT, 0.5], ['P', LEFT, 0.5], ['Q', UP], ['W', DOWN]],
+    forces: [['14 N', RIGHT, 0.5, 'force', { labelSide: 'above' }], ['P', LEFT, 0.5], ['Q', UP], ['W', DOWN]],
   }),
   // Lesson 5: forces as vectors
   'forces-equilibrium-components': () => diagram('components', {
@@ -318,7 +318,7 @@ export const FIGURES = {
     ...FLOOR,
     spreadParallel: true,
     key: true,
-    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['T', RIGHT], ['D', LEFT], ['v', RIGHT, 0.8, 'velocity']],
+    forces: [['W', DOWN, 1, 'force', { labelSide: 'right' }], ['R', UP, 0, 'force', SQUARE], ['T', RIGHT], ['D', LEFT], ['v', RIGHT, 0.8, 'velocity']],
   }),
   'forces-equilibrium-p-and-q': () => diagram('p-and-q', {
     title: 'A particle in equilibrium with three forces on each line',

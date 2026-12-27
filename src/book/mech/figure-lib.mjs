@@ -423,11 +423,11 @@ export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabe
     `<line class="ground" x1="${footX - 40}" y1="${groundY}" x2="${fmt(cornerX + 40)}" y2="${groundY}"/>`,
     hatch,
     `<polyline class="angle-mark" data-corner="right" points="${fmt(cornerX - 26)},${groundY} ${fmt(cornerX - 26)},${groundY - 26} ${fmt(cornerX)},${groundY - 26}"/>`,
-    angleMarkSvg(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : 100 }),
+    angleMarkSvg(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : angle < 44 ? 100 : 66 }),
     heightLabel === null ? '' : `<g class="dimension" data-label="${esc(heightLabel)}"><line class="guide" x1="${fmt(cornerX)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 44)}" y2="${fmt(topY)}"/><line class="axis" x1="${fmt(cornerX + 30)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 30)}" y2="${groundY}"/><line class="tick" x1="${fmt(cornerX + 22)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 38)}" y2="${fmt(topY)}"/><line class="tick" x1="${fmt(cornerX + 22)}" y1="${groundY}" x2="${fmt(cornerX + 38)}" y2="${groundY}"/><text class="svg-t small" x="${fmt(cornerX + 44)}" y="${fmt((topY + groundY) / 2 + 7)}" text-anchor="start">${label(heightLabel)}</text></g>`,
     zeroLevelLabel === null ? '' : `<g class="zero-level" data-label="${esc(zeroLevelLabel)}"><text class="svg-t small" x="${fmt(cornerX + 52)}" y="${groundY + 7}" text-anchor="start">${label(zeroLevelLabel)}</text></g>`,
     bodySvg(cx, cy, shape, bodyLabel),
-    forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle, avoid: [angleLabelBox(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : 100 })] }), // an arrow stops short of the ground line
+    forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle, avoid: [angleLabelBox(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : angle < 44 ? 100 : 66 })] }), // an arrow stops short of the ground line
     ...marks.map((mark) => {
       requireNumbers('inclinedPlane', { 'a mark’s from': mark.from, 'a mark’s to': mark.to });
       const turn = (mark.frame ?? 'slope') === 'slope' ? angle : 0; // an angle in the slope's frame is measured from up the slope
@@ -732,6 +732,9 @@ function lineNameSvg(p, name, samples, { labelAt = {}, cls = '' }) {
  *  - a mark's `style`: 'point' (the default, a dot, which also carries data-t and data-y), 'cross' (a small cross, for
  *    a label marker that is not a plotted point) or 'none' (the label alone).
  */
+const ORIGIN_ROOM = 56; // a first negative number nearer the axis than this would sit on the O
+const TICK_LABEL_ROOM = 38; // the least distance between two numbers up an axis, at the size they are on a phone
+
 export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yName, xUnit = 's', yUnit, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, tickHalo = false, hideTickLabels = {}, rightMargin = 100, id, title, desc }) {
   if (!(kind in GRAPH_KINDS)) throw new Error(`motionGraph: kind must be one of ${Object.keys(GRAPH_KINDS).join(', ')}, not "${kind}"`);
   const quantity = yName ?? GRAPH_KINDS[kind].yName;
@@ -754,7 +757,10 @@ export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yN
   const [axisY, axisX] = [p.Y(0), p.X(0)];
   p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(axisY)}" x2="${fmt(p.X(xmax))}" y2="${fmt(axisY)}"/><polygon class="arrowhead" points="${fmt(p.X(xmax) + 12)},${fmt(axisY)} ${fmt(p.X(xmax) - 2)},${fmt(axisY - 8)} ${fmt(p.X(xmax) - 2)},${fmt(axisY + 8)}"/>`);
   p.raw(`<line class="axis" x1="${fmt(axisX)}" y1="${fmt(p.Y(ymin))}" x2="${fmt(axisX)}" y2="${fmt(p.Y(ymax))}"/><polygon class="arrowhead" points="${fmt(axisX)},${fmt(p.Y(ymax) - 12)} ${fmt(axisX - 8)},${fmt(p.Y(ymax) + 2)} ${fmt(axisX + 8)},${fmt(p.Y(ymax) + 2)}"/>`);
-  p.raw(`<text class="svg-t small" x="${fmt(axisX - 12)}" y="${fmt(axisY + 28)}" text-anchor="end">O</text>`);
+  // Text is raised on a phone, so where the numbers would sit on each other or on the O, some are left out (the ticks stay).
+  const isCrowdedByOrigin = ymin < 0 && p.Y(-ystep) - axisY < ORIGIN_ROOM;
+  if (!isCrowdedByOrigin) p.raw(`<text class="svg-t small" x="${fmt(axisX - 12)}" y="${fmt(axisY + 28)}" text-anchor="end">O</text>`);
+  const yLabelEvery = Math.max(1, Math.ceil(TICK_LABEL_ROOM / Math.abs(p.Y(0) - p.Y(ystep))));
   // With tickHalo the numbers are drawn after the line, each on a paper-coloured halo, so the line never strikes through one.
   const haloClass = tickHalo ? ' halo' : '';
   const laterText = [];
@@ -765,12 +771,12 @@ export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yN
     if (tickHalo) laterText.push(text);
   }
   for (const value of stepsOf(Math.ceil(ymin / ystep) * ystep, ymax, ystep).filter((tick) => Math.abs(tick) > 1e-9)) {
-    const text = hiddenTicks.y.includes(value) ? '' : `<text class="svg-t small${haloClass}" data-tick-y="${num(value)}" x="${fmt(axisX - 14)}" y="${fmt(p.Y(value) + 7)}" text-anchor="end">${label(num(value))}</text>`;
+    const text = hiddenTicks.y.includes(value) || Math.round(value / ystep) % yLabelEvery !== 0 ? '' : `<text class="svg-t small${haloClass}" data-tick-y="${num(value)}" x="${fmt(axisX - 14)}" y="${fmt(p.Y(value) + 7)}" text-anchor="end">${label(num(value))}</text>`;
     p.raw(`<line class="tick" x1="${fmt(axisX - 6)}" y1="${fmt(p.Y(value))}" x2="${fmt(axisX + 6)}" y2="${fmt(p.Y(value))}"/>${tickHalo ? '' : text}`);
     if (tickHalo) laterText.push(text);
   }
-  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt(p.X(xmax) + 20)}" y="${fmt(axisY + 8)}" text-anchor="start">${label(`${xName} (${xUnit})`)}</text>`);
-  p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(axisX - 24)}" y="${fmt(p.Y(ymax) - 24)}" text-anchor="start">${label(`${quantity} (${unit})`)}</text>`);
+  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt(Math.min(p.X(xmax) + Math.max(20, String(xmax).length * 9 + 8), WIDTH - `${xName} (${xUnit})`.length * 15.5))}" y="${fmt(axisY + 8)}" text-anchor="start">${label(`${xName} (${xUnit})`)}</text>`);
+  p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(axisX + 14)}" y="${fmt(p.Y(ymax) - 20)}" text-anchor="start">${label(`${quantity} (${unit})`)}</text>`);
   if (shade) {
     const { from, to } = shade;
     requireNumbers('motionGraph', { 'shade from': from, 'shade to': to });
@@ -963,7 +969,8 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     // A shallow angle's label would sit between the arc and the path; it goes just past the end of the arc, above the launch level, instead.
     const arcRadius = components ? 40 : 54;
     // With the launch velocity's parts drawn (and the angle above the horizontal), the label goes beside the vertical part instead.
-    let labelAt = Math.abs(angle) < SHALLOW_ANGLE ? [startX + arcRadius + 14, angle < 0 ? startY + 34 : Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start'] : null;
+    let labelAt = Math.abs(angle) < SHALLOW_ANGLE ? [startX + arcRadius + 14, angle < 0 ? startY + 64 : Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start'] : null;
+    if (components && angle > 0 && angle < SHALLOW_ANGLE) labelAt = [Math.max(arrowTipX + 14, startX + arcRadius + 14), Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start']; // past the upward arrow, not on it
     if (components && angle >= SHALLOW_ANGLE) labelAt = [Math.max(arrowTipX, startX + arcRadius) + 10, Math.min(startY - 8, groundY - LABEL_FLOOR_CLEARANCE), 'start'];
     parts.push(angleMarkSvg(startX, startY, { from: 0, to: angle, label: labels.angle ?? '', radius: arcRadius, labelOffset: components ? 22 : 28, labelAt }));
   }
