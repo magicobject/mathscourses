@@ -8,7 +8,7 @@
 import { DRAWING_HELPERS, projectilePath, motionGraph, forceDiagram } from '../figure-lib.mjs';
 import { label } from '../../alevel/figure-lib.mjs';
 
-const { fmt, num, wrap } = DRAWING_HELPERS;
+const { fmt, num, wrap, arrowSvg } = DRAWING_HELPERS;
 
 const GRAVITY = 9.8;
 const DEGREE = '°';
@@ -58,7 +58,71 @@ function timedPath({ id, title, desc, across, up, step }) {
   return wrap('timedPath', { id, title, desc }, 720, groundY + 58, parts.join(''), ` data-across="${num(across)}" data-up="${num(up)}" data-g="${GRAVITY}" data-step="${num(step)}"`);
 }
 
+const lineBetween = (cls, x1, y1, x2, y2) => `<line class="${cls}" x1="${fmt(x1)}" y1="${fmt(y1)}" x2="${fmt(x2)}" y2="${fmt(y2)}"/>`;
+const curveThrough = (at, end) => `<path class="curve" d="${Array.from({ length: 81 }, (_, i) => at((end * i) / 80)).map(([px, py], i) => `${i ? 'L' : 'M'}${fmt(px)} ${fmt(py)}`).join(' ')}"/>`;
+
+/** A small plane flying to the right, its middle at (x, y). */
+const planeShape = (x, y) => `<path class="body-block" d="M${fmt(x - 34)} ${fmt(y - 18)} l10 11 h40 q18 0 22 7 q-6 8 -22 8 h-44 z"/>`;
+
+/**
+ * A parcel let go by a plane that flies level at `speed`: the plane and the parcel at each of `times`, each pair joined by an
+ * upright guide, and how far the parcel has fallen by the last one. Drawn at equal scales.
+ */
+function droppedParcel({ id, title, desc, speed, times }) {
+  const [left, trackY, width] = [70, 74, 460];
+  const last = times.at(-1);
+  const fallAt = (t) => 0.5 * GRAVITY * t * t;
+  const scale = width / (speed * last);
+  const at = (t) => [left + speed * t * scale, trackY + fallAt(t) * scale];
+  const [endX, endY] = at(last);
+  const rulerX = endX + 56;
+  const parts = [
+    lineBetween('guide', 20, trackY, rulerX + 10, trackY), curveThrough(at, last),
+    ...times.map((t) => { const [px, py] = at(t); return (t === 0 ? '' : lineBetween('guide', px, trackY, px, py)) + planeShape(px, trackY) + (t === 0 ? '' : `<circle class="pt" data-t="${num(t)}" data-fallen="${num(fallAt(t))}" cx="${fmt(px)}" cy="${fmt(py)}" r="7"/>`) + words(px, trackY - 34, t === 0 ? 't = 0' : `t = ${num(t)} s`); }),
+    lineBetween('guide', endX, endY, rulerX + 10, endY),
+    `<g class="dimension" data-label="${num(fallAt(last))} m">${lineBetween('axis', rulerX, trackY, rulerX, endY)}${lineBetween('tick', rulerX - 8, trackY, rulerX + 8, trackY)}${lineBetween('tick', rulerX - 8, endY, rulerX + 8, endY)}${words(rulerX + 12, (trackY + endY) / 2 + 7, `${num(fallAt(last))} m`, { anchor: 'start' })}</g>`,
+    words(left + width * 0.42, trackY + 150, 'parcel', { cls: 'small alt' }),
+  ];
+  return wrap('droppedParcel', { id, title, desc }, 720, endY + 28, parts.join(''), ` data-speed="${num(speed)}"`);
+}
+
+const PIXELS_PER_SPEED = 10; // a velocity of 1 metre per second is drawn this long
+
+/**
+ * The path of a ball launched from level ground with parts `across` and `up`, with its velocity at each of `times` as a dashed
+ * arrow along the path and its two parts as thin dashed lines. Every arrow is to one scale; the across part is labelled.
+ */
+function velocitiesOnPath({ id, title, desc, across, up, times }) {
+  const flightTime = (2 * up) / GRAVITY;
+  const [left, groundY, width] = [50, 290, 560];
+  const scale = width / (across * flightTime);
+  const at = (t) => [left + across * t * scale, groundY - (up * t - 0.5 * GRAVITY * t * t) * scale];
+  const arrows = times.map((t) => {
+    const [px, py] = at(t);
+    const upNow = up - GRAVITY * t;
+    const [tipX, tipY] = [px + across * PIXELS_PER_SPEED, py - upNow * PIXELS_PER_SPEED];
+    const isLevel = Math.abs(upNow) < 1e-9;
+    const partLines = isLevel ? '' : lineBetween('guide', px, py, tipX, py) + lineBetween('guide', tipX, py, tipX, tipY);
+    return partLines
+      + arrowSvg(px, py, tipX, tipY, { kind: 'velocity', data: ` data-force="v" data-kind="velocity" data-across="${num(across)}" data-up="${num(upNow)}"` })
+      + `<circle class="pt" data-t="${num(t)}" cx="${fmt(px)}" cy="${fmt(py)}" r="7"/>`
+      + words((px + tipX) / 2 + 6, upNow > 1e-9 ? py + 30 : py - 16, num(across));
+  });
+  return wrap('velocitiesOnPath', { id, title, desc }, 720, groundY + 24, [lineBetween('ground', 20, groundY, 700, groundY), curveThrough(at, flightTime), ...arrows].join(''), ` data-across="${num(across)}" data-up="${num(up)}"`);
+}
+
 export const FIGURES = {
+  // ---- ideas shown on a picture of their own ----
+  'projectiles-dropped-parcel': () => droppedParcel({
+    id: 'projectiles-dropped-parcel', speed: 20, times: [0, 1, 2],
+    title: 'A parcel dropped from a plane that is flying level, at the start, after 1 second and after 2 seconds',
+    desc: 'A dashed level line at the top is the path of the plane, which is drawn at three equally spaced places: at time 0, at 1 second and at 2 seconds. The parcel leaves the plane at time 0 and its path curves forwards and downwards, getting steeper. At 1 second and at 2 seconds the parcel is a dot directly below the plane, joined to it by an upright dashed line. A dimension line shows that the parcel has fallen 19.6 metres after 2 seconds.',
+  }),
+  'projectiles-velocity-along-path': () => velocitiesOnPath({
+    id: 'projectiles-velocity-along-path', across: 9, up: 13, times: [0.5, 13 / GRAVITY, (2 * 13) / GRAVITY - 0.5],
+    title: 'The velocity of a ball at three points of its path',
+    desc: 'The curved path of a ball launched from level ground, with its velocity drawn as a dashed arrow at three points. Each arrow lies along the path. On the way up it points up and to the right, at the highest point it is level, and on the way down it points down and to the right. Thin dashed lines show the two parts of the velocity. The across part is the same length at all three points and is labelled 9 each time. The up part is upwards on the way up, zero at the highest point and downwards on the way down.',
+  }),
   // ---- lesson 1: the launch velocity and its two parts ----
   'projectiles-intro-kick': () => flight({
     id: 'projectiles-intro-kick', across: 6, up: 8,
