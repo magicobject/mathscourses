@@ -278,7 +278,7 @@ export const FIGURES = {
     p.note(x0 + 220, y0 + 44, `(${R}3 + 1) cm`, { anchor: 'middle' });
     p.note(x0 - 14, y0 - 66, `(${R}3 ${MINUS} 1) cm`, { anchor: 'end' });
     p.note(x0 + 240, y0 - 90, '? cm', { anchor: 'start' });
-    p.note(400, 316, 'Not drawn to scale', { anchor: 'middle', cls: 'small' });
+    p.note(400, 324, 'Not drawn to scale', { anchor: 'middle', cls: 'small' });
     return finish(p, {
       id: 'indices-surds-q-triangle',
       title: 'A right-angled triangle with surd side lengths',

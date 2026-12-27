@@ -272,7 +272,7 @@ export const FIGURES = {
   // ---- modelling ----
   'straight-lines-model': () => {
     const p = plane({ grid: false, ticks: false, tickLabels: false, top: 96, height: 520, xmin: -0.4, xmax: 4.5, ymin: -20, ymax: 190, right: 160, xlabel: 't (hours)', ylabel: 'C (pounds)' });
-    band(p, 'C = 40 + 30t', 'gradient: 30 pounds for each hour');
+    band(p, 'C = 40 + 30t', 'gradient: \u00a330 per hour');
     p.line(0, 40, 4, 160, { cls: 'curve', clip: false });
     p.line(1, 70, 2, 70, { cls: 'guide' });
     p.line(2, 70, 2, 100, { cls: 'guide' });
