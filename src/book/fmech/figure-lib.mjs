@@ -35,17 +35,9 @@
 // and tests, in the batch whose first page uses it (plan section 9), and reviewed before any page uses them.
 // Styles are in public/css/book-mech.css and public/css/book-fmech.css.
 import { label } from '../alevel/figure-lib.mjs';
-import * as mech from '../mech/figure-lib.mjs';
-import { DRAWING_HELPERS, forFurtherBook } from '../mech/figure-lib.mjs';
+import { DRAWING_HELPERS, motionGraph } from '../mech/figure-lib.mjs';
 
-// The Mechanics figure functions, drawing as this book has them (forFurtherBook).
-export const forceDiagram = forFurtherBook(mech.forceDiagram);
-export const inclinedPlane = forFurtherBook(mech.inclinedPlane);
-export const pulleySystem = forFurtherBook(mech.pulleySystem);
-export const beam = forFurtherBook(mech.beam);
-export const motionGraph = forFurtherBook(mech.motionGraph);
-export const motionLine = forFurtherBook(mech.motionLine);
-export const projectilePath = forFurtherBook(mech.projectilePath);
+export { forceDiagram, inclinedPlane, pulleySystem, beam, motionGraph, motionLine, projectilePath } from '../mech/figure-lib.mjs';
 
 const { fmt, num, esc, wrap, arrowSvg, labelBeyond, keySvg, requireMeta, requireNumbers, requireLabel } = DRAWING_HELPERS;
 
