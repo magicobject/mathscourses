@@ -161,8 +161,8 @@ export const FIGURES = {
     for (const height of [1, 4]) {
       // the branches x = +/- sqrt(height + y^2), where x^2 - y^2 = height; each label sits just outside its branch, above the x-axis
       for (const sign of [1, -1]) graph.parametric((t) => sign * Math.sqrt(height + t * t), (t) => t, -3.4, 3.4);
-      graph.text(Math.sqrt(height), 0, String(height), { anchor: 'start', dx: 34, dy: -10 });
-      graph.text(-Math.sqrt(height), 0, String(height), { anchor: 'end', dx: -34, dy: -10 });
+      graph.text(Math.sqrt(height), 0, String(height), { anchor: 'start', dx: height === 4 ? 34 : 27, dy: -10 });
+      graph.text(-Math.sqrt(height), 0, String(height), { anchor: 'end', dx: height === 4 ? -34 : -27, dy: -10 });
     }
     for (const height of [-1, -4]) {
       // the branches y = +/- sqrt(-height + x^2), where x^2 - y^2 = height; each label sits right of the y-axis: the -1 labels in the gap between the two branches, the -4 labels outside them (above one and below the other, clear of the -1 curves)
