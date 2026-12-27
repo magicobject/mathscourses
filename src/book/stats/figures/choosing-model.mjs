@@ -10,7 +10,7 @@
 // the binomial already show the shapes it talks about. Lesson 4's chart hatches the bars that P(X >= 9) adds up, so a
 // student sees why it is 1 minus the cumulative probability up to 8.
 import { distributionBars, finish, frame, histogram, normalCurve } from '../figure-lib.mjs';
-import { drawOver, picture, stroke, words } from '../figure-extras.mjs';
+import { drawOver, picture, stroke, words, wordsOnHatch } from '../figure-extras.mjs';
 
 /** n choose r, multiplied up one factor at a time so it stays a whole number for the small n used here. */
 function choose(n, r) {
@@ -106,9 +106,11 @@ export const FIGURES = {
       xlabel: 'Length of a cable, c (centimetres)',
       id: 'choosing-model-cable-tail',
       title: 'The normal curve with mean 152 and standard deviation 8, with an upper tail hatched',
-      desc: 'A bell-shaped curve, highest at 152 centimetres, with the axis marked from 128 to 176. The tail on the right, starting a little past 160 centimetres, is hatched and labelled 12%. The rest of the area, to its left, is labelled 88%.',
+      desc: 'A bell-shaped curve, highest at 152 centimetres, with the axis marked from 128 to 176. The tail on the right, starting a little past 160 centimetres, is hatched and labelled 12%. All the rest of the area, on both sides of the mean, is labelled 88%.',
     });
-    return drawOver(drawn, words(560, 200, '12%') + stroke(548, 210, 510, 262, 'tick') + words(326, 230, '88%'));
+    // 88% stands across the mean line: it names all of the plain area, on both sides of the mean.
+    const centre = Number(/<line class="guide" x1="([\d.]+)"/.exec(drawn)[1]);
+    return drawOver(drawn, words(560, 200, '12%') + stroke(548, 210, 510, 262, 'tick') + wordsOnHatch(centre, 230, '88%'));
   },
 
   // ---- lesson 1: the spinner with 5 equal sectors, a discrete uniform model ----

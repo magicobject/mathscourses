@@ -94,7 +94,7 @@ export const FIGURES = {
   'conditional-flip-after-not-a': () => flipTree(0.4, [0.3], [0.2, '?', ' '], {
     id: 'conditional-flip-after-not-a',
     title: 'A tree for A and then B, with the branch to B after A\u2032 unknown',
-    desc: 'The first branches are A 0.4 and A\u2032 0.6. After A, the branches are B 0.3 and B\u2032 0.7. After A\u2032, the branch to B is marked with a question mark.',
+    desc: 'The first branches are A 0.4 and A\u2032 0.6. After A, the branches are B 0.3 and B\u2032 0.7. After A\u2032, the branch to B is marked with a question mark and the branch to B\u2032 is left blank.',
   }),
   'conditional-flip-unknown-branch': () => flipTree(0.25, [0.6, 'x', '1 - x'], [0.2], {
     id: 'conditional-flip-unknown-branch',

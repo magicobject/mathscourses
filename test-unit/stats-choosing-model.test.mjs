@@ -793,6 +793,8 @@ test('the cable chart hatches the 12% above 161.4', () => {
   assert.match(svg, /data-from="161\.4"/);
   assert.equal(Math.round(100 * (1 - Phi((161.4 - 152) / 8))), 12);
   assert.ok(svg.includes('>12%<') && svg.includes('>88%<'));
+  const mean = /<line class="guide" x1="([\d.]+)"/.exec(svg)[1];
+  assert.equal(Number(/ x="([\d.]+)"[^>]*>88%</.exec(svg)[1]), Number(mean), '88% stands across the mean, not on one side of it');
 });
 
 test('the decision chart asks the three questions of the key idea and has a way out', () => {
