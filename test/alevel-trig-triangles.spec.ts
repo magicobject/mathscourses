@@ -301,6 +301,17 @@ test('every bearing diagram is drawn from its bearings and distances', async () 
   expect(problems).toEqual([]);
 });
 
+test('the picture at P adds the angle QPR to the bearing of Q, and writes no computed value', async () => {
+  const { geo } = await allGeometry();
+  const g = geo('trig-triangles-bearing-at-p');
+  const bearingOf = (from: string, to: string) => (Math.atan2(g.corners[to][0] - g.corners[from][0], g.corners[to][1] - g.corners[from][1]) / RAD + 360) % 360;
+  expect(bearingOf('P', 'Q')).toBeCloseTo(60, 1);
+  expect(bearingOf('Q', 'R')).toBeCloseTo(130, 1);
+  expect(dist(g.corners.Q, g.corners.R) / dist(g.corners.P, g.corners.Q)).toBeCloseTo(9 / 12, 3);
+  expect(bearingOf('P', 'R')).toBeCloseTo(89.3, 1); // the value the worked example finds
+  expect(textOf(g.svg).sort()).toEqual(['060°', 'N', 'P', 'Q', 'R', 'angle QPR', 'bearing of R from P = ?'].sort());
+});
+
 test('a question figure is drawn to the question and its picture never gives the answer', async () => {
   const { ids, geo } = await allGeometry();
   const qs = questions();

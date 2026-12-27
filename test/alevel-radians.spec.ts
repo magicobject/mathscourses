@@ -706,10 +706,11 @@ type Stated = {
   on: Record<string, number[]>;
   segs?: Record<string, { a: Pt; b: Pt; text: string }>;
   tags?: Record<string, Tag>;
-  hlines?: Record<string, { y: number; text: string }>;
+  hlines?: Record<string, { y: number; text: string; keyOnly?: boolean }>; // keyOnly: the line is named by its key row, with no label beside it
   dashed?: { a: Pt; b: Pt }[]; // dashed straight segments with no label (a drop to the x-axis, a line that halves a shape)
   regions?: { area: number; label: string }[];
   silent?: string[]; // a point whose coordinates are not given in the description (they would give away the answer)
+  unmarkedCrossings?: number[]; // x-values where the curve meets the guide line that are left unnamed, because a question asks for them
   equal?: boolean; // the same scale on both axes
   tan?: boolean;
 };
@@ -759,6 +760,11 @@ const STATED: Record<string, Stated> = {
     curves: [{ cls: 'curve', f: Math.sin, from: 0, to: 2 * PI }],
     points: { s1: [PI / 6, 0.5], s2: [(5 * PI) / 6, 0.5], z1: [PI, 0], z2: [2 * PI, 0] }, labels: { s1: `${PIC}/6`, s2: `5${PIC}/6`, z1: PIC, z2: `2${PIC}` },
     on: { s1: [0], s2: [0], z1: [0], z2: [0] }, hlines: { k: { y: 0.5, text: 'y = 1/2' } },
+  },
+  'radians-cos-graph': {
+    curves: [{ cls: 'curve', f: Math.cos, from: -PI, to: 2 * PI }],
+    points: { s1: [-PI / 3, 0.5], s2: [PI / 3, 0.5], z1: [-PI, -1], z2: [2 * PI, 1] }, labels: { s1: `-${PIC}/3`, s2: `${PIC}/3`, z1: `-${PIC}`, z2: `2${PIC}` },
+    on: { s1: [0], s2: [0], z1: [0], z2: [0] }, hlines: { k: { y: 0.5, text: 'y = 1/2', keyOnly: true } }, unmarkedCrossings: [(5 * PI) / 3],
   },
   'radians-tan-graph': {
     curves: [{ cls: 'curve', f: Math.tan, from: 0, to: 2 * PI }],
@@ -917,7 +923,8 @@ test('every curve is read back from its drawn path and is the function the page 
     for (const [name, { y: k }] of Object.entries(st.hlines ?? {})) {
       const onLine = Object.entries(st.points).filter(([, p]) => Math.abs(p[1] - k) < 5e-4).map(([n]) => n);
       if (onLine.length === 0) continue;
-      const meets = sols((x) => st.curves[0].f(x) - k, st.curves[0].from + 1e-9, st.curves[0].to).map((v) => Math.round(v * 1e4) / 1e4);
+      const unmarked = (st.unmarkedCrossings ?? []).map((v) => Math.round(v * 1e4) / 1e4);
+      const meets = sols((x) => st.curves[0].f(x) - k, st.curves[0].from + 1e-9, st.curves[0].to).map((v) => Math.round(v * 1e4) / 1e4).filter((v) => !unmarked.includes(v));
       const markedX = onLine.map((n) => Math.round(st.points[n][0] * 1e4) / 1e4).sort((a, b) => a - b);
       if (JSON.stringify(markedX) !== JSON.stringify(meets)) problems.push(`${id}: the marked points on ${name} are ${markedX}, but the curve meets the line at ${meets}`);
     }
@@ -1040,7 +1047,7 @@ test('every label says its own point, and is nearest its own item and 4px clear 
     }
     if (st.points.o) expect(m.labels.find((l) => l.for === 'o')?.text, `${id}: the centre is labelled O`).toBe('O');
     // every marked point, guide line and labelled segment has a label (and an unlabelled segment has none)
-    for (const name of [...Object.keys(st.points), ...Object.keys(st.tags ?? {}), ...Object.keys(st.hlines ?? {}), ...Object.entries(st.segs ?? {}).filter(([, s]) => s.text !== '').map(([n]) => n)]) if (!m.labels.some((l) => l.for === name)) problems.push(`${id}: "${name}" has no label`);
+    for (const name of [...Object.keys(st.points), ...Object.keys(st.tags ?? {}), ...Object.entries(st.hlines ?? {}).filter(([, h]) => !h.keyOnly).map(([n]) => n), ...Object.entries(st.segs ?? {}).filter(([, s]) => s.text !== '').map(([n]) => n)]) if (!m.labels.some((l) => l.for === name)) problems.push(`${id}: "${name}" has no label`);
     for (const [name, s] of Object.entries(st.segs ?? {})) if (s.text === '' && m.labels.some((l) => l.for === name)) problems.push(`${id}: the unlabelled segment "${name}" has a label`);
   }
   expect(labelled).toBeGreaterThan(40);

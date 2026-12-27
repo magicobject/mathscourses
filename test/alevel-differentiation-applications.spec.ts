@@ -603,6 +603,7 @@ const EXPECTED: Record<string, Fn[]> = {
   'q-tangent': [(x) => x * x - 2 * x + 3],
   'tangent-normal': [C1],
   'normal-vertical': [C1],
+  'quarter-turn': [],
   'q-normal': [sq],
   'increasing-decreasing': [F3, F3, F3],
   'sign-chart': [],
@@ -623,6 +624,8 @@ const EXPECTED_LINES: Record<string, ({ m: number; c: number } | { x: number })[
   'tangent-normal': [{ m: 2, c: -4 }, { m: -0.5, c: 3.5 }],
   'normal-vertical': [{ m: 0, c: 1 }, { x: 2 }],
   'q-normal': [{ m: -0.25, c: 4.5 }],
+  // tangent and normal at (3, 2), then the step across 1 and up 2, and the same step turned: up 1 and back 2
+  'quarter-turn': [{ m: 2, c: -4 }, { m: -0.5, c: 3.5 }, { m: 0, c: 2 }, { x: 4 }, { x: 3 }, { m: 0, c: 3 }],
   'stationary-cubic': [{ m: 0, c: 16 }, { m: 0, c: -16 }],
   'gradient-test-min': [{ m: -2, c: 4 }, { m: 0, c: 1 }, { m: 2, c: -4 }],
   'optimise-rectangle': [{ m: 0, c: 100 }, { x: 10 }],

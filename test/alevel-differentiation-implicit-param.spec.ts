@@ -605,6 +605,26 @@ test('every curve, point, tangent and normal in a figure is where the page says'
   piece(`${P}stationary`, 'flat top', [2, 2], 0);
   piece(`${P}stationary`, 'flat bottom', [-2, -2], 0);
 
+  everyPointOn(`${P}vertical`, ovalTwo, 1);
+  // the tangent is upright where the partial derivative in y is 0: the two ends of the oval, at x = -2 root 2 and 2 root 2
+  const upright = ITEMS[`${P}vertical`].filter((p) => p.kind === 'line');
+  expect(upright.length).toBe(2);
+  for (const l of upright) {
+    expect(l.x1).toBeCloseTo(l.x2!, 12);
+    const x = l.x1!;
+    const y = x / 2;
+    expect(Math.abs(x)).toBeCloseTo(2 * Math.SQRT2, 12);
+    expect(ovalTwo(x, y)).toBeCloseTo(0, 9);
+    expect(Math.abs(ovalTwo(x + 1e-6, y) - ovalTwo(x, y))).toBeGreaterThan(1e-7);
+    expect(Math.abs(ovalTwo(x, y + 1e-6) - ovalTwo(x, y))).toBeLessThan(1e-9);
+    expect(ITEMS[`${P}vertical`].some((p) => p.kind === 'point' && close(p.x!, x) && close(p.y!, y))).toBe(true);
+  }
+
+  everyPointOn(`${P}sine-cosine`, (x, y) => (x / 3) ** 2 + (y / 2) ** 2 - 1, 1);
+  piece(`${P}sine-cosine`, 'tangent', [3 * Math.cos(Math.PI / 4), 2 * Math.sin(Math.PI / 4)], -2 / 3);
+  const touch = ITEMS[`${P}sine-cosine`].find((p) => p.kind === 'point')!;
+  expect([touch.x, touch.y]).toEqual([3 * Math.cos(Math.PI / 4), 2 * Math.sin(Math.PI / 4)]);
+
   everyPointOn(`${P}parabola`, yy4x, 1);
   point(`${P}parabola`, 4, 4, '(4, 4)');
   piece(`${P}parabola`, 'tangent', [4, 4], gradParametric((t) => t * t, (t) => 2 * t, 2));
@@ -660,7 +680,7 @@ test('the exam figures carry no number, and every figure has a title and a descr
       for (const t of texts) expect(t, `${id}: label "${t}"`).not.toMatch(/\d/);
     }
   }
-  expect(Object.keys(FIGURES).sort()).toEqual(['circle', 'decay', 'ellipse', 'nodal', 'parabola', 'q-hyperbola', 'q-nodal', 'stationary', 'step', 'tangent-normal'].map((n) => `${P}${n}`).sort());
+  expect(Object.keys(FIGURES).sort()).toEqual(['circle', 'decay', 'ellipse', 'nodal', 'parabola', 'q-hyperbola', 'q-nodal', 'sine-cosine', 'stationary', 'step', 'tangent-normal', 'vertical'].map((n) => `${P}${n}`).sort());
 });
 
 test('every figure is placed where the page says, and every lesson has one', () => {
@@ -668,7 +688,7 @@ test('every figure is placed where the page says, and every lesson has one', () 
   for (const chunk of SOURCE.split(/(?=<section[ >])/)) if (/<h2>\d+\. /.test(chunk)) expect(chunk, chunk.slice(0, 90)).toMatch(/\{fig:differentiation-implicit-param-[a-z-]+\}/);
   const used = [...SOURCE.matchAll(/\{fig:(differentiation-implicit-param-[a-z-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size, 'each figure is used once').toBe(used.length);
-  expect(used.length).toBe(10);
+  expect(used.length).toBe(12);
 });
 
 // ---------- hints, messages and the answer checker ----------
@@ -772,7 +792,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
 test('the page at its own address: the built page has its figures, its answer boxes and no stray markup', async ({ page }) => {
   await page.goto('/courses/a-level/differentiation-implicit-param.html');
   await expect(page.locator('h1')).toHaveText('Implicit and parametric differentiation');
-  expect(await page.locator('main svg.graph-svg').count()).toBe(10);
+  expect(await page.locator('main svg.graph-svg').count()).toBe(12);
   expect(await page.locator('.q').count()).toBe(54);
   const text = await page.locator('main').innerText();
   expect(text).not.toMatch(/\{m:|\{fig:|\{term:|\{prereqs\}|\{words\}|\{unlocks\}/);

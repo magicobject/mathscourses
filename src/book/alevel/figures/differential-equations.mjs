@@ -265,6 +265,7 @@ const family = (c) => (x) => x * x + c;
 const growth = (a) => (x) => a * Math.exp(3 * x);
 const shifted = (a) => (x) => a * Math.exp(2 * x) - 1;
 const zeroLine = () => 0;
+const squareOf = (k) => (x) => (x + k) ** 2;
 const minusOne = () => -1;
 const reciprocal = (x) => 1 / (1 - x * x);
 const cooling = (t) => 20 + 60 * Math.exp(-COOLING_K * t);
@@ -307,6 +308,28 @@ export const FIGURES = {
       title: 'Short marks showing the gradient 2x at many points, with one solution curve',
       desc: 'Many short straight marks on a grid. Each has gradient 2x at its own point, so the marks are flat on the y-axis, lean down on the left of it and up on the right, more steeply further out. Marks in one upright column lean the same way. A solid curve y = x^2 + 2 runs along the marks and passes through the marked point (1, 3).',
     });
+  },
+
+  // ---- dy/dx = 2 sqrt(y): two right-hand halves of parabolas, and the solution y = 0 that no constant gives ----
+  'differential-equations-square-root': () => {
+    const id = 'differential-equations-square-root';
+    const p = sketch(id, { xmin: -3.0, xmax: 2.6, ymin: -0.8, ymax: 9.4, rows: 3, height: 640 });
+    keyRow(p, id, 0, 'curve', 'y = (x + 2)^2');
+    keyRow(p, id, 1, 'curve-b', 'y = (x + 1)^2');
+    keyRow(p, id, 2, 'curve-c', 'y = 0 is also a solution');
+    draw(p, id, [
+      { name: 'k=2', fn: squareOf(2), from: -2, to: 0.95 },
+      { name: 'k=1', cls: 'curve-b', fn: squareOf(1), from: -1, to: 1.95 },
+      { name: 'zero', cls: 'curve-c', fn: zeroLine, from: -3.0, to: 2.6 },
+    ]);
+    mark(p, id, { name: 'a', x: 0, y: 4, text: '(0, 4)' });
+    PENDING[id].taken.push({ m: 0, x0: p.X(0) - 22, x1: p.X(0), y0: p.Y(4) - 50, y1: p.Y(4) + 50 }); // keeps the label well clear of the curve
+    // y = 0 lies along the axis: a solid line in another colour, heavier than a curve, so it does not read as the axis
+    return finish(p, {
+      id,
+      title: 'Two solution curves of dy/dx equals 2 root y, and the solution y equals 0',
+      desc: 'The solid curve y = (x + 2)^2 starts on the horizontal axis at x = -2 and rises through the marked point (0, 4). The dashed curve y = (x + 1)^2 has the same shape and starts one unit further right. The horizontal axis is drawn as a heavy line, and the key above the graph says y = 0 is also a solution.',
+    }).replaceAll('class="curve-c"', 'class="curve-c" style="stroke-width:7;stroke-dasharray:none"');
   },
 
   // ---- 1. the family of solutions of dy/dx = 2x ----
