@@ -413,6 +413,7 @@ test('each graph figure marks the points the page gives', () => {
   assert.deepEqual(marks('question-target'), [[20, 4]]);
   assert.deepEqual(marks('question-below'), [[20, -10]]);
   assert.deepEqual(marks('worked-wall'), [[30, 2.5]]);
+  assert.deepEqual(marks('worked-wall-between'), [[30, 2.5]]);
   assert.deepEqual(marks('faded-wall'), [[20, 1.8]]);
   assert.deepEqual(marks('question-wall'), [[40, 2]]);
   assert.deepEqual(marks('flip-worked-points'), [[10, 7], [20, 10]]);
@@ -471,4 +472,18 @@ test('the page keeps the book\'s plain-words rules: no "just", no top or bottom 
   assert.ok(!/\b(on the top|in the top|on the bottom|in the bottom|the bottom of)\b/i.test(words), 'top or bottom of a fraction');
   assert.ok(!/href="https?:/.test(FULL_SOURCE), 'an external link');
   assert.ok(!/\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b/i.test(FULL_SOURCE), 'an email address');
+});
+
+test('the wall is drawn up to the marked point, and the path between the two grazing paths passes 10 metres up there', () => {
+  for (const id of ['projectile-path-worked-wall', 'projectile-path-worked-wall-between']) {
+    const svg = FIGURES[id]();
+    const wall = /data-wall="30,2\.5" x1="([^"]*)" y1="([^"]*)" x2="([^"]*)" y2="([^"]*)"/.exec(svg).slice(1).map(Number);
+    const mark = /class="pt" data-t="30" data-y="2\.5" cx="([^"]*)" cy="([^"]*)"/.exec(svg).slice(1).map(Number);
+    assert.ok(Math.abs(wall[0] - mark[0]) < 0.1 && Math.abs(wall[3] - mark[1]) < 0.1, `${id}: the top of the wall is the marked point`);
+    if (!id.endsWith('between')) { assert.doesNotMatch(svg, /data-tangent/, 'the picture before the working does not show which angles clear'); continue; }
+    const pixelsPerMetreUp = (wall[1] - wall[3]) / 2.5;
+    const points = /data-tangent="1" points="([^"]*)"/.exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
+    const atWall = points.reduce((best, point) => (Math.abs(point[0] - wall[0]) < Math.abs(best[0] - wall[0]) ? point : best));
+    assert.ok(Math.abs((wall[1] - atWall[1]) / pixelsPerMetreUp - 10) < 0.3, 'about 10 metres up');
+  }
 });

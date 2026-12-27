@@ -104,6 +104,7 @@ Figures live in one file per topic, so two batches conflict only when they touch
 
 | Finding | PR |
 |---|---|
+| ALM-40, ALM-43, ALM-44, ALM-45 | #780 |
 | ALM-25, ALM-26, ALM-28, ALM-39 | #777 |
 | ALM-47, ALM-49, ALM-51, ALM-52 | #773 |
 | ALM-16, ALM-20, ALM-29, ALM-31, ALM-36, ALM-37 | #769 |
