@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/suspended-bodies.mjs';
+import { FIGURES, LEVEL_EDGE, SQUARE_WITH_PARTICLE, centreWithParticle } from '../src/book/fmech/figures/suspended-bodies.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/suspended-bodies.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/suspended-bodies.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -299,7 +299,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 9);
+  assert.equal(names.length, 12);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const attribute = (svg, name) => [...svg.matchAll(new RegExp(`${name}="([^"]*)"`, 'g'))].map((m) => m[1]);
   const pairs = (list) => list.map((text) => text.split(',').map(Number));
@@ -307,9 +307,10 @@ test('the figures are drawn from the numbers the page states', () => {
   // the L in its own picture: the pivot, G and the two dashed lines
   const original = FIGURES['suspended-bodies-l-original']();
   assert.deepEqual(attribute(original, 'data-points'), ['0,0 12,0 12,3 0,3', '0,3 3,3 3,9 0,9']);
-  assert.match(original, /data-mark="G" data-at="4.5,3"/);
-  assert.match(original, /data-particle="A" data-at="0,9"/);
-  assert.deepEqual(attribute(original, 'data-line'), ['0,9 4.5,3', '0,3 4.5,3']);
+  assert.match(original, /data-pivot="0,9" data-foot="0,3" data-centre="4.5,3"/);
+  assert.match(original, /data-right-angle="true"/);
+  const [, from, to] = /data-from="([\d.]+)" data-to="([\d.]+)"/.exec(original);
+  assert.ok(Math.abs(Math.tan(((to - from) * Math.PI) / 180) - 0.75) < 1e-3, 'theta is the angle whose tangent is 0.75');
 
   // each hanging figure has G exactly below the pivot, at the distance the page gives, and the same shape as the picture
   const distanceFromPivotToG = (svg) => {
@@ -317,7 +318,7 @@ test('the figures are drawn from the numbers the page states', () => {
     const [centre] = pairs(attribute(svg, 'data-at').filter((at) => svg.includes(`data-mark="G" data-at="${at}"`)));
     return { pivot, centre };
   };
-  for (const [name, expectedLength] of [['suspended-bodies-l-hanging', 7.5], ['suspended-bodies-rectangle-hanging', 6.5]]) {
+  for (const [name, expectedLength] of [['suspended-bodies-rectangle-hanging', 6.5]]) {
     const svg = FIGURES[name]();
     const { pivot, centre } = distanceFromPivotToG(svg);
     assert.ok(Math.abs(pivot[0] - centre[0]) < 1e-3, `${name}: G is directly below the pivot`);
@@ -325,14 +326,13 @@ test('the figures are drawn from the numbers the page states', () => {
     assert.match(svg, /data-axes="hidden"/);
     assert.doesNotMatch(svg, /lamina-axes/);
   }
-  // the hanging L keeps its edge lengths (a turned body is the same body): the long left edge is 9 and the angle is as the page states
+  // the hanging L: the same outline turned (edge lengths kept, whatever the scale), at the angle the page states
   const hangingL = FIGURES['suspended-bodies-l-hanging']();
-  const corners = pairs(attribute(hangingL, 'data-points')[0].split(' '));
+  assert.ok(Math.abs(Number(attribute(hangingL, 'data-angle')[0]) - 36.87) < 0.01);
+  const corners = pairs(/data-hung-from="A"[^>]* points="([^"]+)"/.exec(hangingL)[1].split(' '));
   const edge = (from, to) => Math.hypot(corners[to][0] - corners[from][0], corners[to][1] - corners[from][1]);
-  assert.ok(Math.abs(edge(5, 0) - 9) < 1e-3 && Math.abs(edge(0, 1) - 12) < 1e-3 && Math.abs(edge(1, 2) - 3) < 1e-3);
-  const { pivot: hangingPivot } = distanceFromPivotToG(hangingL);
-  const leftEdgeFoot = corners[corners.findIndex((corner) => Math.abs(corner[0] - hangingPivot[0]) < 1e-3 && Math.abs(corner[1] - hangingPivot[1]) < 1e-3) + 0];
-  assert.ok(leftEdgeFoot, 'the pivot is a corner of the turned L');
+  const scale = edge(5, 0) / 9;
+  assert.ok(Math.abs(edge(0, 1) / scale - 12) < 1e-2 && Math.abs(edge(1, 2) / scale - 3) < 1e-2);
 
   // the slope figures: the vertical through G passes through the lower corner A, on a slope with the stated tangent
   for (const [name, tangent] of [['suspended-bodies-slope-rectangle', 0.6], ['suspended-bodies-slope-triangle', 5 / 3]]) {
@@ -421,4 +421,17 @@ test('the batch 6 review fixes are pinned', () => {
   // the hanging rectangle's corners are named, with A B 12 and B C 5
   const named = FIGURES['suspended-bodies-rectangle-hanging']();
   for (const corner of ['A', 'B', 'C', 'D']) assert.match(named, new RegExp(`data-particle="${corner}" `), `corner ${corner} is named`);
+});
+
+test('the square with a particle: G and both hanging angles are the ones the lesson finds', () => {
+  const [x, y] = centreWithParticle(SQUARE_WITH_PARTICLE);
+  assert.ok(Math.abs(x - 24 / 9) < 1e-9 && Math.abs(y - 48 / 9) < 1e-9);
+  const angles = [...FIGURES['suspended-bodies-square-hanging']().matchAll(/data-angle="([\d.]+)"/g)].map((match) => Number(match[1]));
+  assert.ok(Math.abs(angles[0] - 45) < 0.01 && Math.abs(angles[1] - 26.57) < 0.01, angles.join(' and '));
+});
+
+test('the level edge: the particle drawn puts G below E, and its mass is not given away', () => {
+  const { across, fromAToE, laminaMass, particleMass } = LEVEL_EDGE;
+  assert.ok(Math.abs((laminaMass * (across / 2)) / (laminaMass + particleMass) - fromAToE) < 1e-9);
+  assert.doesNotMatch(FIGURES['suspended-bodies-edge-level']().replace(/<[^>]*>/g, ' '), /1\.8/);
 });

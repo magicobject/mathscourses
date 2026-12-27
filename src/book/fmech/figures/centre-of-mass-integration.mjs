@@ -27,6 +27,7 @@ export const rootCurve = (x) => Math.sqrt(x); // lessons 2 and 3: y = sqrt(x), 0
 export const lineTwoX = (x) => 2 * x; // lesson 6: the upper edge
 export const squareCurve = (x) => x * x; // lesson 6: the lower edge
 export const quarterCircleOfThree = (x) => Math.sqrt(Math.max(0, 9 - x * x)); // lesson 7: radius 3
+export const hillCurve = (x) => 8 * x - 2 * x * x; // lesson 5: the hill, 0 <= x <= 4
 export const examThreeCurve = (x) => 16 - x * x; // exam question 3: y = 16 - x^2, 0 <= x <= 4
 
 const FOUR_STRIP_MIDDLES = [0.5, 1.5, 2.5, 3.5];
@@ -68,6 +69,19 @@ export const FIGURES = {
       ...Array.from({ length: 6 }, (_, i) => ({ kind: 'rectangle', from: [i * SIX_STRIP_WIDTH, 0], to: [(i + 1) * SIX_STRIP_WIDTH, rootCurve((i + 0.5) * SIX_STRIP_WIDTH)], style: 'frame' })),
     ],
     particles: Array.from({ length: 6 }, (_, i) => ({ at: [(i + 0.5) * SIX_STRIP_WIDTH, rootCurve((i + 0.5) * SIX_STRIP_WIDTH) / 2], label: String(i + 1), side: 'above' })),
+  }),
+
+  // ---- lesson 5: strips that match ----
+  'centre-of-mass-integration-hill': () => lamina({
+    id: 'centre-of-mass-integration-hill',
+    title: 'The region under y = 8x minus 2x squared with its line of symmetry and a pair of matching strips',
+    desc: 'Axes from 0 to 5 metres across and 0 to 9 metres up. The shaded region is a hill that starts at the origin, is highest at x = 2, and comes back to the axis at x = 4. A dashed vertical line runs up through x = 2. Two outlined strips of the same width and the same height, 6 metres, stand at x = 1 and x = 3, one on each side of the dashed line and at the same distance from it.',
+    axes: { xmin: 0, xmax: 5, ymin: 0, ymax: 9, step: 1, xLabel: 'x (m)', yLabel: 'y (m)' },
+    shapes: [
+      { kind: 'polygon', points: regionUnder(hillCurve, 0, 4), style: 'lamina' },
+      ...[1, 3].map((middle) => ({ kind: 'rectangle', from: [middle - 0.15, 0], to: [middle + 0.15, hillCurve(middle)], style: 'frame' })),
+    ],
+    lines: [[[2, 0], [2, 8.8]]],
   }),
 
   // ---- lesson 6: between two curves ----
