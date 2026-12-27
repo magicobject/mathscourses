@@ -18,6 +18,9 @@ html.read-tint .ks2 { --ks2-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 /* book.css's tint gives these a fixed cream, under the dark theme's pale ink (1.06:1). --white is the same cream in light and
    the dark surface in the dark. */
 html.read-tint .ks2 :is(.card, .q, .worked, .bys, .g-entry) { background: var(--white); }
+/* book.css's "nearly" message is a dark amber (#7a4a00), about 2.2:1 on the dark card: a pale amber in both dark themes. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ks2 .q-feedback.nearly { color: #ffd27a; } }
+:root[data-theme="dark"] .ks2 .q-feedback.nearly { color: #ffd27a; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ks2 {
   /* book.css has no dark mode; on KS2 pages its own tokens flip too, so shared parts (question cards, hero, clues) follow. */

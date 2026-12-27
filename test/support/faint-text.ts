@@ -27,8 +27,7 @@ export async function faintText(question: Locator) {
         return [/^"(.+)"/.exec(made.content)?.[1]?.trim() ?? '', made.color] as const;
       });
       for (const [words, colour] of [[own || typed, style.color], ...labels] as const) {
-        // The question number (white on a coloured circle) is the same in light and dark: not this test's subject.
-        if (!words || node.classList.contains('qnum')) continue;
+        if (!words) continue;
         const found = ratio(rgba(colour).slice(0, 3), behind(node));
         if (found < 4.5) faint.push(`${node.className || node.tagName} "${words.slice(0, 30)}" ${found.toFixed(2)}`);
       }
