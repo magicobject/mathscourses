@@ -1,7 +1,7 @@
 // Figures for the Proof topic page (src/pages/courses/a-level/proof-methods.html).
 // The completed-square form (x - 3)^2 + 1 as a curve above the x-axis, the two sets of the union and intersection
 // example, and the integers sorted by their remainder on division by 3. Every number drawn is worked out in code.
-import { plane } from '../figure-lib.mjs';
+import { plane, numberLine } from '../figure-lib.mjs';
 
 /** The expression the page proves is always positive: x^2 - 6x + 10 = (x - 3)^2 + 1. A test checks the page text against it. */
 export const ALWAYS_POSITIVE = { a: 1, b: -6, c: 10, p: -3, q: 1 };
@@ -11,6 +11,9 @@ export const VENN_SETS = { A: [1, 2, 3, 4, 5, 6], B: [2, 4, 6, 8, 10] };
 
 /** The stretch of integers drawn in the three-cases picture, and the values of k whose run of three is bracketed. */
 export const CASES_LINE = { from: 9, to: 17, bracketed: [4, 5] };
+
+/** The interval the set-language box names, [-1, 4), and the stretch of the number line drawn round it. */
+export const INTERVAL = { from: -1, to: 4, min: -3, max: 6 };
 
 /** Labels get a halo in the page colour, so a label that crosses an axis or a line stays readable. */
 const finish = (p, meta) => p.svg(meta).replaceAll('<text class="svg-t', '<text style="paint-order:stroke;stroke:var(--paper);stroke-width:8px;stroke-linejoin:round" class="svg-t');
@@ -31,6 +34,22 @@ export const FIGURES = {
       title: 'The graph of y = x squared minus 6x plus 10',
       desc: `An upward-opening parabola whose lowest point is (${vx}, ${vy}). The whole curve is above the x-axis, so the expression is positive for every value of x.`,
     });
+  },
+
+  // ---- sets: an interval as a stretch of the number line ----
+  'proof-methods-interval': () => {
+    const { from, to, min, max } = INTERVAL;
+    const width = 520;
+    const svg = numberLine({
+      min, max, step: 1, width, height: 150,
+      ranges: [{ from, to }],
+      marks: [{ at: from }, { at: to, open: true }],
+      id: 'proof-methods-interval',
+      title: 'The interval [-1, 4) on a number line',
+      desc: `A number line from ${min} to ${max}. A thick line runs from ${from} to ${to}. The dot at ${from} is filled, so ${from} is included. The circle at ${to} is open, so ${to} is not included.`,
+    });
+    const middle = 40 + (((from + to) / 2 - min) / (max - min)) * (width - 80);
+    return svg.replace('</svg>', `<text class="svg-t alt" x="${middle.toFixed(2)}" y="46" text-anchor="middle">[\u2212${-from}, ${to})</text></svg>`);
   },
 
   // ---- sets: the union and intersection example ----

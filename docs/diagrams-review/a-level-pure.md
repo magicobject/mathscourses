@@ -159,7 +159,7 @@ Each topic's figures live in its own module, so batches do not conflict with eac
 
 ## Built
 
-All 15 High findings and all 78 Medium findings. A finding that is not listed is not built.
+All 119 findings: 15 High, 78 Medium and 26 Low.
 
 | Batch | Findings | PR |
 |---|---|---|
@@ -171,6 +171,7 @@ All 15 High findings and all 78 Medium findings. A finding that is not listed is
 | Medium 1: proof, algebra, triangles and trigonometric graphs, curve sketching, strips, 3-D vectors | ALP-01, ALP-03, ALP-04, ALP-05, ALP-09, ALP-10, ALP-13, ALP-14, ALP-18, ALP-20, ALP-21, ALP-51, ALP-52, ALP-55, ALP-56, ALP-82, ALP-83, ALP-84, ALP-86, ALP-87, ALP-91, ALP-116, ALP-117, ALP-118 | #720 |
 | Medium 2: graphs, circles, parametric curves, sequences, radians, exponentials, differentiation | ALP-22, ALP-23, ALP-24, ALP-25, ALP-26, ALP-28, ALP-30, ALP-31, ALP-32, ALP-33, ALP-35, ALP-37, ALP-38, ALP-42, ALP-44, ALP-45, ALP-47, ALP-48, ALP-58, ALP-59, ALP-63, ALP-67, ALP-68, ALP-69, ALP-70, ALP-71, ALP-73, ALP-74, ALP-76, ALP-77, ALP-78, ALP-81 | #733 |
 | Medium 3: integration, numerical methods, 2-D vectors | ALP-89, ALP-90, ALP-92, ALP-93, ALP-94, ALP-96, ALP-97, ALP-98, ALP-99, ALP-101, ALP-103, ALP-104, ALP-105, ALP-106, ALP-108, ALP-109, ALP-110, ALP-111, ALP-112, ALP-113, ALP-115, ALP-119 | #744 |
+| Low: all topics | ALP-02, ALP-06, ALP-07, ALP-08, ALP-11, ALP-12, ALP-19, ALP-27, ALP-29, ALP-34, ALP-39, ALP-43, ALP-46, ALP-49, ALP-53, ALP-57, ALP-61, ALP-64, ALP-65, ALP-72, ALP-79, ALP-80, ALP-95, ALP-100, ALP-102, ALP-107 | #810 |
 
 Built differently from the finding:
 
@@ -183,3 +184,11 @@ Built differently from the finding:
 - ALP-90: the region is wholly below the x-axis, not partly.
 - ALP-99: y = -1 is a dashed curve, not a guide line.
 - ALP-101: the close-up has no y-axis, because x = 0 is far off the picture.
+- ALP-27: the right angle is marked where the line crosses y = x, because the guide asked for lies along the line itself.
+- ALP-43: u_(n+1) = -0.5u_n + 9, with limit 6. The finding's own sequence is a worked example whose limit the reader is asked to find.
+- ALP-61: the crossing at 5π/3 has no mark, because a question asks for it.
+- ALP-64: the third side is called b, because x is the axis.
+- ALP-100: y = 0 is named in the key.
+- ALP-107: positive gradients only.
+
+Since #808, a picture inside a worked example, a question or a "Flip it" box is as wide on a phone as one in the open page.

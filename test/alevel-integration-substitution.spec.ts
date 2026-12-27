@@ -591,7 +591,7 @@ const DESC: Record<string, { fn: Fn; from: number; to: number; area: number; poi
 test('every figure is the one the page says: the curve, the shaded region (by area) and each marked point are where they are named', async () => {
   const mod = await import('../src/book/alevel/figures/integration-substitution.mjs');
   const { FIGURES, CURVES, ITEMS } = mod as unknown as { FIGURES: Record<string, () => string>; CURVES: Record<string, { name: string; fn: Fn; from: number; to: number }[]>; ITEMS: Record<string, { name: string; kind: string; x?: number; y?: number; from?: number; to?: number; text: string }[]> };
-  expect(Object.keys(FIGURES).sort()).toEqual(Object.keys(DESC).sort());
+  expect(Object.keys(FIGURES).sort()).toEqual([...Object.keys(DESC), 'integration-substitution-u-falls'].sort()); // the last has no shaded area: its own test is below
   const problems: string[] = [];
   for (const [id, want] of Object.entries(DESC)) {
     const svg = FIGURES[id]();
@@ -611,6 +611,21 @@ test('every figure is the one the page says: the curve, the shaded region (by ar
     for (const l of want.labels.filter((x) => x.startsWith('('))) if (!desc.includes(l)) problems.push(`${id}: the text alternative does not state ${l}`);
   }
   expect(problems).toEqual([]);
+});
+
+test('the picture of u = 1 - x^2 runs from (0, 1) down to (1, 0), with its arrowhead pointing the way u falls', async () => {
+  const mod = await import('../src/book/alevel/figures/integration-substitution.mjs');
+  const { FIGURES, CURVES, ITEMS } = mod as unknown as { FIGURES: Record<string, () => string>; CURVES: Record<string, { fn: Fn; from: number; to: number }[]>; ITEMS: Record<string, { kind: string; x?: number; y?: number; text: string }[]> };
+  const id = 'integration-substitution-u-falls';
+  const svg = FIGURES[id]();
+  const [curve] = CURVES[id];
+  expect([curve.from, curve.to]).toEqual([0, 1]);
+  for (const x of [0, 0.25, 0.6, 1]) expect(curve.fn(x)).toBeCloseTo(1 - x * x, 12);
+  expect(ITEMS[id].map((i) => [i.kind, i.x, i.y, i.text])).toEqual([['point', 0, 1, '(0, 1)'], ['point', 1, 0, '(1, 0)']]);
+  const corners = /class="arrowhead direction"[^>]*points="([^"]*)"/.exec(svg)![1].split(' ').map((c) => c.split(',').map(Number));
+  // on the screen u falling is downwards (a larger y), and x grows to the right
+  expect(corners[0][0]).toBeGreaterThan((corners[1][0] + corners[2][0]) / 2);
+  expect(corners[0][1]).toBeGreaterThan((corners[1][1] + corners[2][1]) / 2);
 });
 
 test('every figure on the page exists and is used once, and no question figure gives its answer', async () => {

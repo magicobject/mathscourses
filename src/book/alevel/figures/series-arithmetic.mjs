@@ -209,7 +209,34 @@ function columns(id, terms, { height = 560, firstRow, secondRow, title, desc }) 
   return p.svg({ id, title, desc });
 }
 
+/** The strip of terms with the steps between them: the dots are numbered terms, the arcs are the steps of the common difference. */
+function steps(id, values, { title, desc }) {
+  const width = 520;
+  const spacing = 104;
+  const xOf = (i) => 52 + i * spacing;
+  const dotY = 170;
+  const p = plane({ grid: false, ticks: false, tickLabels: false, axes: false, width, height: 310 });
+  const gap = values[1] - values[0];
+  p.note(width / 2, 40, `${values.length - 1} steps`, { cls: 'alt', anchor: 'middle' });
+  values.slice(1).forEach((_, i) => {
+    p.raw(`<path class="line" fill="none" data-step="${i + 1}" d="M${xOf(i)} ${dotY - 14} Q${xOf(i) + spacing / 2} ${dotY - 90} ${xOf(i + 1)} ${dotY - 14}"/>`);
+    p.note(xOf(i) + spacing / 2, dotY - 70, `+${gap}`, { anchor: 'middle' });
+  });
+  values.forEach((value, i) => {
+    p.raw(`<circle class="pt" data-term="${value}" cx="${xOf(i)}" cy="${dotY}" r="8"/>`);
+    p.note(xOf(i), dotY + 50, String(value), { anchor: 'middle' });
+  });
+  p.note(width / 2, dotY + 118, `${values.length} terms`, { cls: 'alt', anchor: 'middle' });
+  return p.svg({ id, title, desc });
+}
+
 export const FIGURES = {
+  // ---- 2. one more term than there are steps ----
+  'series-arithmetic-steps': () => steps('series-arithmetic-steps', ap(7, 4, 5), {
+    title: 'Five terms with four steps between them',
+    desc: 'Five dots in a row, labelled 7, 11, 15, 19 and 23. Four arcs join each dot to the next, each labelled plus 4. There are 4 steps and 5 terms.',
+  }),
+
   // ---- 1. an arithmetic sequence: equal steps, so the dots lie along a straight line ----
   'series-arithmetic-dots': () => {
     const id = 'series-arithmetic-dots';

@@ -240,6 +240,28 @@ export const FIGURES = {
     });
   },
 
+  // ---- 2b. one sine value, two points of the circle: the quadrant chooses the sign of the cosine ----
+  'trig-identities-two-points': () => {
+    const id = 'trig-identities-two-points';
+    const p = sketch(id, { xmin: -1.5, xmax: 1.5, ymin: -1.5, ymax: 1.5, rows: 1, height: 650 });
+    keyRow(p, id, 0, 'guide', `sin(${THETA}) = 0.6`);
+    draw(p, id, [{ name: 'top', fn: upper, from: -1, to: 1 }, { name: 'bottom', fn: lower, from: -1, to: 1 }]);
+    level(p, id, { name: 'k', y: 0.6, text: 'y = 0.6', at: 1.2 });
+    for (const x of [0.8, -0.8]) {
+      p.line(x, 0, x, 0.6, { cls: 'curve-c', clip: false });
+      PENDING[id].taken.push({ x0: p.X(x) - 3, x1: p.X(x) + 3, y0: p.Y(0.6), y1: p.Y(0) });
+    }
+    mark(p, id, { name: 'acute', x: 0.8, y: 0.6, text: 'acute' });
+    mark(p, id, { name: 'obtuse', x: -0.8, y: 0.6, text: 'obtuse' });
+    mark(p, id, { name: 'right', x: 0.8, y: 0, text: '0.8' });
+    mark(p, id, { name: 'left', x: -0.8, y: 0, text: '-0.8' });
+    return finish(p, {
+      id,
+      title: 'The line y = 0.6 meets the unit circle at two points, one for an acute angle and one for an obtuse angle',
+      desc: 'The unit circle and a dashed horizontal line, labelled y = 0.6. The line meets the circle at two marked points: (0.8, 0.6) on the right, labelled acute, and (-0.8, 0.6) on the left, labelled obtuse. A dotted line drops from each to the x-axis, to the marked points (0.8, 0) and (-0.8, 0). Both points have the same sine, 0.6. Their cosines have opposite signs.',
+    });
+  },
+
   // ---- 3. every solution in a wide interval: sin x = 0.5 for -360 <= x <= 360 ----
   'trig-identities-sin-wide': () => {
     const id = 'trig-identities-sin-wide';

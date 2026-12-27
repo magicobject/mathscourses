@@ -829,6 +829,8 @@ type Stated = {
 const STATED: Record<string, Stated> = {
   'algebraic-fractions-hole': { curve: 'frac(x^2-4, x-2)', points: { gap: [2, 4] }, holes: ['gap'], vlines: {}, bottom: 'x-2', top: 'x^2-4' },
   'algebraic-fractions-q-hole': { curve: 'frac(x^2-1, x+1)', points: { gap: [-1, -2] }, holes: ['gap'], vlines: {}, bottom: 'x+1', top: 'x^2-1' },
+  'algebraic-fractions-part-one': { curve: 'frac(2, x-1)', points: {}, holes: [], vlines: { a1: 1 }, pieces: 2, bottom: 'x-1', top: '2' },
+  'algebraic-fractions-part-two': { curve: 'frac(3, x+2)', points: {}, holes: [], vlines: { a1: -2 }, pieces: 2, bottom: 'x+2', top: '3' },
   'algebraic-fractions-two': { curve: 'frac(5x+1, (x-1)(x+2))', points: {}, holes: [], vlines: { a1: -2, a2: 1 }, pieces: 3, bottom: '(x-1)(x+2)', top: '5x+1' },
   'algebraic-fractions-three': { curve: 'frac(12x-6, (x+4)(x+1)(x-2))', points: {}, holes: [], vlines: { a1: -4, a2: -1, a3: 2 }, pieces: 4, bottom: '(x+4)(x+1)(x-2)', top: '12x-6' },
   'algebraic-fractions-repeated': { curve: 'frac(9x+9, (x-1)(x+2)^2)', points: {}, holes: [], vlines: { a1: -2, a2: 1 }, pieces: 3, bottom: '(x-1)(x+2)^2', top: '9x+9' },

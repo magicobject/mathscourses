@@ -1057,6 +1057,14 @@ const STATED: Record<string, Stated> = {
     labels: { right: `(2${ROOTSIGN}2, 2)`, left: `(-2${ROOTSIGN}2, 2)` }, desc: { right: `(2${ROOTSIGN}2, 2)`, left: `(-2${ROOTSIGN}2, 2)` },
     on: { right: [0, 1], left: [0, 1] }, equal: true,
   },
+  [`${ID}-wall`]: {
+    curves: [{ cls: 'curve', fx: (t) => 12 * t, fy: (t) => 16 * t - 5 * t * t, t0: 0, t1: 3.2 }],
+    points: { launch: [0, 0] },
+    labels: { launch: '(0, 0)' },
+    desc: { launch: '(0, 0)' },
+    on: { launch: [0] },
+    equal: true,
+  },
   [`${ID}-projectile`]: {
     curves: [{ cls: 'curve', fx: (t) => 12 * t, fy: (t) => 16 * t - 5 * t * t, t0: 0, t1: 3.2 }],
     points: { launch: [0, 0], top: [19.2, 12.8], land: [38.4, 0] },

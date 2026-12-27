@@ -834,7 +834,7 @@ function measure(svg: string, g: Geom) {
   return { horizontal, vertical, px, py, toX, toY, guides, circles, labels, alts };
 }
 /** The pictures that are not dot plots, checked by their own tests. */
-const DRAWN = ['series-geometric-bar', 'series-geometric-bounces'];
+const DRAWN = ['series-geometric-bar', 'series-geometric-bounces', 'series-geometric-savings'];
 const figs = async () => (await import('../src/book/alevel/figures/series-geometric.mjs')) as { FIGURES: Record<string, () => string>; GEOM: Record<string, Geom>; ITEMS: Record<string, { name: string; kind: string; x?: number; y?: number }[]>; TERMS: Record<string, [number, number][]> };
 
 test('every dot is read back from the picture and is the term (or the sum) the rule gives, and every guide line is where the page says', async () => {
@@ -1123,12 +1123,27 @@ test('at 320px every figure label is 4px clear of every other label', async ({ p
   expect(close4).toEqual([]);
 });
 
+test('the savings timeline has one bar for each payment, as long as the years it grows, and labelled with its value at the end', async () => {
+  const { FIGURES } = await figs();
+  const svg = FIGURES['series-geometric-savings']();
+  const bars = [...svg.matchAll(/data-paid="(\d)" data-years="(\d)" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].map((m) => ({ paid: +m[1], years: +m[2], x: +m[3], width: +m[4] }));
+  expect(bars.map((b) => [b.paid, b.years])).toEqual([[0, 3], [1, 2], [2, 1]]);
+  const year = bars[2].width;
+  for (const b of bars) {
+    expect(b.width).toBeCloseTo(b.years * year, 6);
+    expect(b.x).toBeCloseTo(bars[0].x + b.paid * year, 6);
+  }
+  const words = clean(svg);
+  for (const text of ['1200 × 1.053', '1200 × 1.052', '1200 × 1.05', 'end of year 3']) expect(words).toContain(text);
+  expect(1200 * 1.05 ** 3 + 1200 * 1.05 ** 2 + 1200 * 1.05).toBeCloseTo(3972.15, 2);
+});
+
 test('every figure on the page exists, is used once, and every figure file entry is used', async () => {
   const { FIGURES } = await figs();
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(11);
+  expect(used.length).toBe(12);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {

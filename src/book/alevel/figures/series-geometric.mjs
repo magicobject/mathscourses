@@ -348,6 +348,33 @@ export const FIGURES = {
     });
   },
 
+  // ---- 5. a savings plan: three payments on one timeline, each growing until the end of year 3 ----
+  'series-geometric-savings': () => {
+    const p = canvas(348);
+    const [left, year, end] = [44, 108, 3];
+    const at = (t) => left + t * year;
+    rule(p, at(0), 250, at(end), 250, 'axis');
+    for (let t = 0; t <= end; t += 1) {
+      rule(p, at(t), 243, at(t), 257, 'tick');
+      p.note(at(t), 288, String(t), { anchor: 'middle' });
+    }
+    p.note(at(end / 2), 336, 'years from the first payment', { anchor: 'middle', cls: 'alt' });
+    rule(p, at(end), 50, at(end), 250, 'guide');
+    p.note(at(end), 30, 'end of year 3', { anchor: 'middle', cls: 'alt' });
+    // one bar for each payment, from the day it is paid in to the end of year 3
+    [0, 1, 2].forEach((paid, i) => {
+      const [y, height, years] = [60 + i * 62, 40, end - paid];
+      p.raw(`<rect class="shade" style="stroke:var(--ink);stroke-width:2.5" data-paid="${paid}" data-years="${years}" x="${at(paid)}" y="${y}" width="${years * year}" height="${height}"/>`);
+      p.note(at(paid) + 12, y + 28, '£1200', {});
+      p.note(at(end) + 14, y + 28, years === 1 ? '1200 × 1.05' : `1200 × 1.05^${years}`, {});
+    });
+    return p.svg({
+      id: 'series-geometric-savings',
+      title: 'A timeline of three payments of £1200, each drawn as a bar that runs to the end of year 3',
+      desc: 'A time axis marked 0, 1, 2 and 3 years from the first payment, with a dashed line at the end of year 3. Three bars labelled £1200 start at 0, 1 and 2 years, and all end at the dashed line. They are 3, 2 and 1 years long. At their ends they are labelled 1200 × 1.05 cubed, 1200 × 1.05 squared and 1200 × 1.05.',
+    });
+  },
+
   // ---- question figures: the picture shows the facts, never the answer ----
   'series-geometric-q-terms': () => {
     const id = 'series-geometric-q-terms';

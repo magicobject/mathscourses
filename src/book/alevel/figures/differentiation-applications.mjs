@@ -186,6 +186,43 @@ export const FIGURES = {
     });
   },
 
+  // ---- why it works: the step "across 1, up m" (m = 2) turned a quarter turn is the step "across -m, up 1" ----
+  [`${P}quarter-turn`]: () => {
+    const id = `${P}quarter-turn`;
+    const p = frame(id, { xmin: -0.3, xmax: 5.7, ymin: -0.5, ymax: 5.3, equal: true });
+    line(p, id, 2, -4, 1.9, 4.6, 'line');
+    line(p, id, -0.5, 3.5, 0.2, 5.6, 'line');
+    // the step on the tangent, then the same step turned a quarter turn anticlockwise about A (3, 2)
+    line(p, id, 0, 2, 3, 4, 'guide');
+    vline(p, id, 4, 2, 4, 'guide');
+    vline(p, id, 3, 2, 3, 'guide');
+    line(p, id, 0, 3, 1, 3, 'guide');
+    const radius = p.X(3 + 2.5) - p.X(3);
+    const from = Math.atan2(2, 1);
+    const to = from + Math.PI / 2;
+    const at = (angle) => [p.X(3) + radius * Math.cos(angle), p.Y(2) - radius * Math.sin(angle)];
+    const [sx, sy] = at(from);
+    const [ex, ey] = at(to - 0.05);
+    p.raw(`<path class="line" d="M${sx.toFixed(1)} ${sy.toFixed(1)} A${radius.toFixed(1)} ${radius.toFixed(1)} 0 0 0 ${ex.toFixed(1)} ${ey.toFixed(1)}"/>`);
+    const tip = at(to);
+    const [tx, ty] = [-Math.sin(to), -Math.cos(to)]; // the direction of travel at the tip, in pixels
+    const back = [tip[0] - tx * 16, tip[1] - ty * 16];
+    p.raw(`<polygon class="arrowhead" points="${tip[0].toFixed(1)},${tip[1].toFixed(1)} ${(back[0] - ty * 8).toFixed(1)},${(back[1] + tx * 8).toFixed(1)} ${(back[0] + ty * 8).toFixed(1)},${(back[1] - tx * 8).toFixed(1)}"/>`);
+    say(p, 4.15, 2, 'across 1', { anchor: 'start', dy: 8 });
+    say(p, 4, 3, 'up m', { anchor: 'start', dx: 14, dy: 8 });
+    say(p, 3, 2.68, 'up 1', { anchor: 'end', dx: -8, dy: 8 });
+    say(p, 2, 3, 'across -m', { dy: -16 });
+    say(p, 2.3, 4.9, 'quarter turn');
+    say(p, 2.6, 0.3, 'tangent', { anchor: 'start' });
+    say(p, 0.35, 2.25, 'normal', { anchor: 'start' });
+    mark(p, id, 3, 2, { label: 'A (3, 2)', dx: -36, dy: 36, anchor: 'end' });
+    return finish(p, {
+      id,
+      title: 'A quarter turn swaps the steps of the gradient: the tangent step becomes the normal step',
+      desc: 'A tangent and a normal cross at the marked point A (3, 2), with the same scale on both axes. The picture is drawn with m equal to 2. A dashed step on the tangent goes across 1 and then up m. A curved arrow shows a quarter turn anticlockwise about A. The turned step lies on the normal: it goes up 1 and then across minus m, which is back to the left.',
+    });
+  },
+
   // ---- question (lesson 2): a normal through P and Q ----
   [`${P}q-normal`]: () => {
     const id = `${P}q-normal`;

@@ -99,10 +99,10 @@ function angleMark(p, id, { r, theta, text, at = 0.6 }) {
 }
 
 /** A dashed line across the picture at height y (the right-hand side of an equation). Its equation is written beside it, near `at`. */
-function level(p, id, { name, y, text, at }) {
+function level(p, id, { name, y, text, at, labelled = true }) {
   ITEMS[id].push({ name, kind: 'hline', y, text });
   p.hline(y);
-  PENDING[id].levels.push({ name, y, text, at });
+  PENDING[id].levels.push({ name, y, text, at, labelled });
 }
 
 /** A straight segment, drawn as a solid line, with a tag (a short label such as "r = 5") placed beside it. An empty text means no label. */
@@ -168,7 +168,7 @@ function place(p, id) {
   const circles = points.map((q) => ({ name: q.name, cx: px(q.x), cy: py(q.y) }));
   const items = [
     ...circles.map((c) => ({ name: c.name, at: (qx, qy) => Math.hypot(qx - c.cx, qy - c.cy), point: true })),
-    ...levels.map((l) => ({ name: l.name, at: (qx, qy) => Math.abs(qy - py(l.y)), point: false })),
+    ...levels.filter((l) => l.labelled).map((l) => ({ name: l.name, at: (qx, qy) => Math.abs(qy - py(l.y)), point: false })),
     ...segs.map((s) => ({ name: s.name, at: (qx, qy) => distToSeg(qx, qy, px(s.x1), py(s.y1), px(s.x2), py(s.y2)), point: false })),
     ...tags.map((t) => ({ name: t.name, at: (qx, qy) => Math.hypot(qx - px(t.x), qy - py(t.y)), point: false })),
   ];
@@ -215,7 +215,7 @@ function place(p, id) {
     out.push(`<text class="svg-t${cls}" data-for="${own.name}" x="${f2(best.x)}" y="${f2(best.y)}" text-anchor="${best.anchor}">${label(text)}</text>`);
   };
   for (const q of points) put(items.find((i) => i.name === q.name), q.text, around(px(q.x), py(q.y)), true, '');
-  for (const l of levels) {
+  for (const l of levels.filter((d) => d.labelled)) {
     const cands = [];
     for (const [anchor, dy] of [['start', -14], ['end', -14], ['start', 36], ['end', 36]]) {
       for (let x = LEFT; x < W - 40; x += 14) cands.push({ anchor, x, y: py(l.y) + dy, cost: Math.abs(x - px(l.at)) + (dy > 0 ? 6 : 0) });
@@ -448,6 +448,27 @@ export const FIGURES = {
       id,
       title: 'The graph of y = sin(x) from 0 to 2 pi, cut by the line y = 1/2 at two points',
       desc: `The sine wave from 0 to 2${PI}. It rises to 1 at ${PI}/2, falls through 0 at ${PI} to -1 at 3${PI}/2, and returns to 0 at 2${PI}. The marked points (${t3(Math.PI)}, 0) and (${t3(2 * Math.PI)}, 0) are labelled ${PI} and 2${PI}. A dashed horizontal line, labelled y = 1/2, cuts the wave at two marked points: (${t3(Math.PI / 6)}, 0.5), labelled ${PI}/6, on the way up, and (${t3((5 * Math.PI) / 6)}, 0.5), labelled 5${PI}/6, on the way down.`,
+    });
+  },
+
+  // ---- 6b. cos(x) = 1/2: the graph is symmetrical about the y-axis. The third crossing is left unnamed: a question asks for it ----
+  'radians-cos-graph': () => {
+    const id = 'radians-cos-graph';
+    const p = sketch(id, { xmin: -4, xmax: 7.2, ymin: -1.5, ymax: 2.7, rows: 2, height: 560 });
+    keyRow(p, id, 0, 'curve', 'y = cos(x)');
+    keyRow(p, id, 1, 'guide', 'y = 1/2');
+    draw(p, id, [{ name: 'f', fn: Math.cos, from: -Math.PI, to: 2 * Math.PI }]);
+    level(p, id, { name: 'k', y: 0.5, text: 'y = 1/2', at: 7, labelled: false }); // the key row names the line
+    p.note(p.X(0) + 14, p.Y(1.75), 'line of symmetry', { cls: 'alt' });
+    PENDING[id].taken.push({ x0: p.X(0) + 14, x1: p.X(0) + 14 + 16 * CHAR, y0: p.Y(1.75) - 26, y1: p.Y(1.75) + 8 });
+    mark(p, id, { name: 's1', x: -Math.PI / 3, y: 0.5, text: `\u2212${PI}/3` });
+    mark(p, id, { name: 's2', x: Math.PI / 3, y: 0.5, text: `${PI}/3` });
+    mark(p, id, { name: 'z1', x: -Math.PI, y: -1, text: `\u2212${PI}` });
+    mark(p, id, { name: 'z2', x: 2 * Math.PI, y: 1, text: `2${PI}` });
+    return finish(p, {
+      id,
+      title: 'The graph of y = cos(x) from -pi to 2 pi, symmetrical about the y-axis, with the line y = 1/2',
+      desc: `The cosine wave from -${PI} to 2${PI}. It starts at -1, climbs to 1 on the y-axis, falls to -1 and climbs back to 1. The ends are the marked points (${t3(-Math.PI)}, -1), labelled -${PI}, and (${t3(2 * Math.PI)}, 1), labelled 2${PI}. The y-axis is labelled line of symmetry. A dashed horizontal line, named y = 1/2 in the key above, cuts the wave at the marked points (${t3(-Math.PI / 3)}, 0.5), labelled -${PI}/3, and (${t3(Math.PI / 3)}, 0.5), labelled ${PI}/3. These two are mirror images in the y-axis. The line also cuts the wave once more, further to the right.`,
     });
   },
 

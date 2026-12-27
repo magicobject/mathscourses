@@ -35,13 +35,13 @@ const widthOf = (text) => Math.max(MINW, text.length * CHAR);
 const PENDING = {};
 
 /** A plane with no grid and no scale numbers, and a key above it of `rows` lines. */
-function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520 }) {
+function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520, ylabel = 'y' }) {
   const top = 64 + ROW * (rows - 1) + 46;
   GEOM[id] = { width: W, height, left: LEFT, right: RIGHT, top, bottom: BOTTOM, xmin, xmax, ymin, ymax };
   CURVES[id] = [];
   ITEMS[id] = [];
   PENDING[id] = { points: [], vguides: [], hguides: [], regions: [], taken: [] };
-  return plane({ grid: false, ticks: false, tickLabels: false, xlabel: id.endsWith('-u') ? 'u' : 'x', width: W, height, top, bottom: BOTTOM, xmin, xmax, ymin, ymax });
+  return plane({ grid: false, ticks: false, tickLabels: false, xlabel: id.endsWith('-u') ? 'u' : 'x', ylabel, width: W, height, top, bottom: BOTTOM, xmin, xmax, ymin, ymax });
 }
 
 /** A key row: a sample of how something is drawn, then what it is. */
@@ -265,6 +265,7 @@ const inspection = (x) => x * (x * x + 1) ** 3;
 const xe = (x) => x * Math.exp(x * x);
 const fraction = (x) => x / (x * x + 1);
 const root = (x) => x / Math.sqrt(x + 1);
+const fallingU = (x) => 1 - x * x;
 const given = (x) => 1 / (1 + Math.sqrt(x));
 const examA = (x) => x / Math.sqrt(2 * x + 1);
 const examB = (x) => (6 * x) / (3 * x * x + 1);
@@ -338,6 +339,31 @@ export const FIGURES = {
       id,
       title: 'The same area in u: under y = 1 over 2u, from u = 1 to u = 5',
       desc: 'The horizontal axis is u. The curve y = 1/(2u) falls to the right. The region under it, above the axis, from u = 1 to u = 5 is shaded. Under the limit u = 1 are the words from x = 0. Under the limit u = 5 are the words from x = 2. It is a different region under a different curve, with the same area as before.',
+    });
+  },
+
+  // ---- 3c. u = 1 - x^2 falls as x runs from 0 to 1: the u-limits come out as 1, then 0 ----
+  'integration-substitution-u-falls': () => {
+    const id = 'integration-substitution-u-falls';
+    const p = sketch(id, { xmin: -0.25, xmax: 1.45, ymin: -0.2, ymax: 1.3, rows: 1, height: 500, ylabel: 'u' });
+    keyRow(p, id, 0, 'curve', 'u = 1 - x^2');
+    draw(p, id, [{ name: 'u', fn: fallingU, from: 0, to: 1 }]);
+    // an arrowhead on the curve, pointing the way x increases
+    const at = 0.6;
+    const [tipX, tipY] = [p.X(at), p.Y(fallingU(at))];
+    const [dirX, dirY] = [p.X(at + 0.001) - tipX, p.Y(fallingU(at + 0.001)) - tipY];
+    const size = Math.hypot(dirX, dirY);
+    const [ux, uy] = [dirX / size, dirY / size];
+    const corner = (along, across) => `${f2(tipX + along * ux - across * uy)},${f2(tipY + along * uy + across * ux)}`;
+    p.raw(`<polygon class="arrowhead direction" data-at="${at}" points="${corner(14, 0)} ${corner(-10, 12)} ${corner(-10, -12)}"/>`);
+    p.note(p.X(0.8), p.Y(0.86), 'u falls', { cls: 'alt', anchor: 'middle' });
+    PENDING[id].taken.push({ x0: p.X(0.8) - 50, x1: p.X(0.8) + 50, y0: p.Y(0.86) - 26, y1: p.Y(0.86) + 8 });
+    mark(p, id, { name: 'start', x: 0, y: 1, text: '(0, 1)' });
+    mark(p, id, { name: 'end', x: 1, y: 0, text: '(1, 0)' });
+    return finish(p, {
+      id,
+      title: 'The graph of u = 1 minus x squared, falling as x goes from 0 to 1',
+      desc: 'The horizontal axis is x and the vertical axis is u. The curve u = 1 - x^2 goes from the marked point (0, 1) down to the marked point (1, 0). An arrowhead on the curve points down and to the right, with the words u falls.',
     });
   },
 

@@ -168,6 +168,7 @@ const doubling = (u) => 2 * u + 1;
 const cycle = (u) => 1 / (1 - u);
 const halfPlus3 = (u) => 0.5 * u + 3;
 const minusTwice = (u) => -2 * u;
+const minusHalfPlus9 = (u) => -0.5 * u + 9;
 const medicine = (u) => 0.8 * u + 50;
 const range = (count, fn) => Array.from({ length: count }, (_, i) => fn(i + 1));
 
@@ -235,6 +236,20 @@ export const FIGURES = {
       id,
       title: 'Eight terms of a sequence whose dots get closer and closer to the dashed line y = 6',
       desc: 'Eight separate dots at n = 1 to 8 that rise from left to right, steeply at first and then more and more slowly. A dashed horizontal line, labelled y = 6, runs across the picture. Each dot is below the line, and each is closer to it than the dot before. The marked dots are (1, 1), (2, 3.5) and (3, 4.75).',
+    });
+  },
+
+  // ---- 4. a convergent sequence that jumps from one side of its limit to the other ----
+  'sequences-alternate': () => {
+    const id = 'sequences-alternate';
+    const p = sketch(id, { xmin: 0, xmax: 8, ymin: -1, ymax: 11, height: 620 });
+    keyRow(p, id, 0, 'u_1 = 0, u_(n+1) = -0.5u_n + 9');
+    dots(id, run(0, minusHalfPlus9, 7), { label: [1, 2, 3] });
+    guide(p, id, { name: 'limit', y: 6, text: 'y = 6', at: [6.5, 6] });
+    return finish(p, {
+      id,
+      title: 'Seven terms of a sequence whose dots jump from one side of the dashed line y = 6 to the other, closer each time',
+      desc: 'Seven separate dots at n = 1 to 7. A dashed horizontal line, labelled y = 6, runs across the picture. The dots are below the line, then above, then below, and so on, and each is closer to it than the dot before. The marked dots are (1, 0), (2, 9) and (3, 4.5).',
     });
   },
 

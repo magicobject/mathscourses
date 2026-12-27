@@ -816,6 +816,8 @@ const COLUMN_FIGS: Record<string, number[]> = {
   'series-arithmetic-reverse': terms(3, 4, 5),
   'series-arithmetic-staircase': terms(1, 1, 5),
 };
+/** The strip of terms and steps: the terms drawn, in order. */
+const STEP_FIGS: Record<string, number[]> = { 'series-arithmetic-steps': [7, 11, 15, 19, 23] };
 const clean = (t: string) => t.replace(/<[^>]+>/g, '').replace(/\u200b/g, '').replace(/\u2212/g, '-');
 
 function measure(svg: string, g: Geom) {
@@ -836,7 +838,7 @@ const figs = async () => (await import('../src/book/alevel/figures/series-arithm
 
 test('every dot is read back from the picture and is the term (or sum) the page states, and every guide line is where the page says', async () => {
   const { FIGURES, GEOM, TERMS } = await figs();
-  expect(Object.keys(FIGURES).sort()).toEqual([...Object.keys(STATED), ...Object.keys(COLUMN_FIGS)].sort());
+  expect(Object.keys(FIGURES).sort()).toEqual([...Object.keys(STATED), ...Object.keys(COLUMN_FIGS), ...Object.keys(STEP_FIGS)].sort());
   const problems: string[] = [];
   let dotsChecked = 0;
   for (const [id, st] of Object.entries(STATED)) {
@@ -962,6 +964,19 @@ test('every label says the coordinates of its own dot, is nearest its own dot, a
   }
   expect(labelled).toBeGreaterThan(14);
   expect(problems).toEqual([]);
+});
+
+test('the strip of steps draws each term with one step fewer than there are terms, each labelled with the common difference', async () => {
+  const { FIGURES } = await figs();
+  for (const [id, ts] of Object.entries(STEP_FIGS)) {
+    const svg = FIGURES[id]();
+    expect([...svg.matchAll(/data-term="(\d+)"/g)].map((m) => Number(m[1])), id).toEqual(ts);
+    expect([...svg.matchAll(/data-step="/g)], id).toHaveLength(ts.length - 1);
+    const texts = [...svg.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => clean(m[1]));
+    expect(texts.filter((t) => t === '+4'), id).toHaveLength(4);
+    expect(texts, id).toContain('4 steps');
+    expect(texts, id).toContain('5 terms');
+  }
 });
 
 test('every column picture is read back: heights are the terms, the reversed bars sit on top, every column is the same height, and each label is inside its own bar', async () => {
@@ -1111,7 +1126,7 @@ test('every figure on the page exists, is used once, and every figure file entry
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(9);
+  expect(used.length).toBe(10);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {

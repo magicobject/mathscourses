@@ -101,6 +101,23 @@ export const FIGURES = {
     });
   },
 
+  // ---- 3. f(p) is the height of the curve at x = p: height zero is a factor, any other height is the remainder ----
+  'polynomials-remainder': () => {
+    const f = (x) => x ** 3 + 2 * x ** 2 - 5 * x - 6;
+    const p = sketch({ xmin: -4.2, xmax: 4.6, ymin: -18, ymax: 9, width: 540, height: 640, top: 130, left: 40, right: 40 });
+    p.note(64, 50, 'y = f(x) = x^3 + 2x^2 - 5x - 6', { cls: 'alt' });
+    p.curve(f);
+    p.line(1, 0, 1, f(1), { cls: 'guide' });
+    p.point(2, 0, { label: 'f(2) = 0', dx: -4, dy: -22, anchor: 'end' });
+    p.point(1, f(1));
+    [`f(1) = ${f(1)}:`, '(x - 1) is not', 'a factor'].forEach((line, i) => p.text(0, f(1), line, { anchor: 'start', dx: 14, dy: 48 + 46 * i }));
+    return finish(p, {
+      id: 'polynomials-remainder',
+      title: 'The height of y = f(x) at x = 1 is -8, so x - 1 is not a factor',
+      desc: `The cubic curve y = x cubed + 2x squared - 5x - 6. At x = 2 the curve is on the x-axis, so f(2) = 0. At x = 1 a dashed line drops from the x-axis to the point (1, ${f(1)}) on the curve. The height there is ${f(1)}, not 0, so x - 1 is not a factor.`,
+    });
+  },
+
   // ---- 4. a repeated root: f(x) = x^3 - 3x + 2 = (x - 1)^2 (x + 2) ----
   'polynomials-repeated': () => {
     const f = (x) => x ** 3 - 3 * x + 2;

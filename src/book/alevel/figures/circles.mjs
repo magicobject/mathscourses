@@ -15,11 +15,11 @@ const DEG = '°';
  * A plane with no grid and no scale numbers and the SAME scale on both axes.
  * x runs from xmin to xmax, and y is centred on ymid. `top` leaves a band above the graph for the equation.
  */
-function eq({ xmin, xmax, ymid, top = 130, height = H, ...rest }) {
-  const w = W - LEFT - RIGHT;
+function eq({ xmin, xmax, ymid, top = 130, height = H, width = W, ...rest }) {
+  const w = width - LEFT - RIGHT;
   const h = height - top - BOTTOM;
   const yr = ((xmax - xmin) * h) / w;
-  return plane({ grid: false, ticks: false, tickLabels: false, width: W, height, top, xmin, xmax, ymin: ymid - yr / 2, ymax: ymid + yr / 2, ...rest });
+  return plane({ grid: false, ticks: false, tickLabels: false, width, height, top, xmin, xmax, ymin: ymid - yr / 2, ymax: ymid + yr / 2, ...rest });
 }
 
 /** The equation on the first line and a note on the second, above the graph (the y-axis label sits below both). */
@@ -266,6 +266,33 @@ export const FIGURES = {
       id: 'circles-tangent-radius',
       title: 'A tangent and the radius to the point of contact',
       desc: 'A circle with centre C. A straight line touches the circle at one point P and is the tangent. A dashed radius runs from C to P. The tangent and the radius meet at P at a right angle, marked with a small square.',
+    });
+  },
+
+  // ---- 3. why the line at a right angle to the radius meets the circle only at P: any other point Q is outside ----
+  'circles-tangent-outside': () => {
+    const centre = [1, 2];
+    const contact = [4, 6];
+    const other = [8, 3]; // on the tangent, 5 along from P, so CQ is the longest side of triangle CPQ
+    const radius = Math.hypot(contact[0] - centre[0], contact[1] - centre[1]);
+    const reach = radius / Math.hypot(other[0] - centre[0], other[1] - centre[1]);
+    const crossing = [centre[0] + reach * (other[0] - centre[0]), centre[1] + reach * (other[1] - centre[1])];
+    const p = eq({ xmin: -5, xmax: 10, ymid: 3, width: 600, height: 600 });
+    band(p, 'CQ is longer than r');
+    circle(p, ...centre, radius);
+    p.line(...centre, ...contact, { cls: 'curve-b', clip: false });
+    p.line(...centre, ...other, { cls: 'line', clip: false });
+    p.line(contact[0] - 4.4, contact[1] + 3.3, contact[0] + 5.6, contact[1] - 4.2, { cls: 'tangent', clip: true });
+    rightAngle(p, ...contact, [-3, -4], [4, -3]);
+    p.point(...contact, { label: 'P', dx: 14, dy: -12 });
+    p.point(...centre, { label: 'C', dx: 14, dy: 34 });
+    p.point(...other, { label: 'Q', dx: 12, dy: -14 });
+    p.point(...crossing);
+    p.text((centre[0] + contact[0]) / 2, (centre[1] + contact[1]) / 2, 'r', { anchor: 'end', dx: -14 });
+    return finish(p, {
+      id: 'circles-tangent-outside',
+      title: 'Any other point Q on the tangent is outside the circle',
+      desc: 'A circle with centre C and radius r, and a tangent touching it at P, with a right angle between the tangent and the dashed radius CP. Q is another point on the tangent. The line CQ crosses the circle at a marked point and carries on to Q, outside the circle, so CQ is longer than r.',
     });
   },
 
