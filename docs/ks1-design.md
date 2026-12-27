@@ -57,6 +57,8 @@ Marked answers and clues take their colours from book.css, whose tints are light
 | Right border `#7be0a0` on question paper `#1d1a2b` / page `#15131f` | 10.54 / 11.37 |
 | Wrong border `#ffb0a0` on question paper / page | 9.69 / 10.46 |
 
+The question number and "Why:" take the strand colour, gold by default. In light it is book.css's darker gold `#856322` (5.52:1 on white, 5.30:1 tinted); in the dark themes `#c19a49` on question paper `#1d1a2b` is 6.47:1, with or without "Tinted page".
+
 The words "correct" and "not this one" say which is which, so colour is never the only sign.
 
 Wrong answers never use red. Right and "have another go" are told apart by **icon (tick or arrow), words and voice**, never colour alone.
