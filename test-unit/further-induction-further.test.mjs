@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
-import { FIGURES, BASIS } from '../src/book/further/figures/induction-further.mjs';
+import { FIGURES, BASIS, powerOfBracket, lineBelow, CROSSING_X } from '../src/book/further/figures/induction-further.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'induction-further.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -610,4 +610,20 @@ test('the columns are 2^n and n^2, and the picture says where the inequality is 
   assert.ok(!(2 ** (BASIS - 1) > (BASIS - 1) ** 2), 'and not at the value before');
   const place = SOURCE.indexOf('{fig:induction-further-start}');
   assert.ok(SOURCE.indexOf('and the basis is {m:n=5}') < place && place < SOURCE.indexOf('An induction proof for an inequality has the same four parts'), 'after the values are worked out in the text');
+});
+
+test('the curve (1 + x)^3 touches the line 1 + 3x at (0, 1), is on or above it to the right of x = -1, and goes below it further left', () => {
+  for (let x = -4; x <= 2; x += 0.05) {
+    assert.ok(Math.abs(powerOfBracket(x) - lineBelow(x) - x ** 2 * (x + 3)) < 1e-9, 'the difference is x^2 (x + 3)');
+    if (x > -1) assert.ok(powerOfBracket(x) - lineBelow(x) > -1e-9);
+    if (x < CROSSING_X - 0.01) assert.ok(powerOfBracket(x) < lineBelow(x));
+  }
+  assert.deepEqual([powerOfBracket(0), lineBelow(0), powerOfBracket(CROSSING_X), lineBelow(CROSSING_X)], [1, 1, -8, -8]);
+  const svg = FIGURES['induction-further-curve-and-line']();
+  assert.match(svg, /class="curve"/);
+  assert.match(svg, /class="curve-b"/);
+  assert.match(svg, /class="guide-dot"/);
+  assert.equal((svg.match(/<circle/g) ?? []).length, 1, 'one marked point');
+  const place = SOURCE.indexOf('{fig:induction-further-curve-and-line}');
+  assert.ok(SOURCE.indexOf('a power of a bracket is compared with a straight line') < place && place < SOURCE.indexOf('Worked example: Bernoulli'));
 });
