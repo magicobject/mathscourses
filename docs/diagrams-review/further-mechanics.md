@@ -125,15 +125,15 @@ All 56 findings are built: 13 High, 33 Medium and 10 Low.
 | FM-43 | centre-of-mass-integration | 785 |
 | FM-46, FM-47, FM-48 | toppling-sliding | 789 |
 | FM-54 | rigid-body-equilibrium | 789 |
-| FM-02 | work-kinetic-energy | PRNUM |
-| FM-06 | conservation-of-energy | PRNUM |
-| FM-08 | power | PRNUM |
-| FM-28 | further-kinematics | PRNUM |
-| FM-34 | centre-of-mass-particles | PRNUM |
-| FM-39 | centre-of-mass-laminas | PRNUM |
-| FM-45 | centre-of-mass-solids | PRNUM |
-| FM-49, FM-53 | rigid-body-equilibrium | PRNUM |
-| FM-56 | work-power-vectors | PRNUM |
+| FM-02 | work-kinetic-energy | 812 |
+| FM-06 | conservation-of-energy | 812 |
+| FM-08 | power | 812 |
+| FM-28 | further-kinematics | 812 |
+| FM-34 | centre-of-mass-particles | 812 |
+| FM-39 | centre-of-mass-laminas | 812 |
+| FM-45 | centre-of-mass-solids | 812 |
+| FM-49, FM-53 | rigid-body-equilibrium | 812 |
+| FM-56 | work-power-vectors | 812 |
 
 Two are built differently from their rows. In FM-12 the stretches are drawn four times as large as the lengths, and the caption says so, because 0.05 m beside 1 m cannot be seen on a phone. In FM-39 the middle of the square is drawn a second time, enlarged, because G moves only 0.29 m and its cross would cover the centre of the square.
 
