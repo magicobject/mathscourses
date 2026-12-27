@@ -386,7 +386,9 @@
     <h2>4. Independent events</h2>
     <p>Two events are <em>independent</em> when one happening does not change the probability of the other.</p>
     <p><b>An example first.</b> Go back to the 20 cards, and {m:A}, &ldquo;a multiple of 4&rdquo;. {m:P(A)=frac(5, 20)=frac(1, 4)}. Now let {m:D} be &ldquo;at most 8&rdquo;: the cards 1 to 8. Among those 8 cards, the multiples of 4 are 4 and 8, which is 2 out of 8, or {m:frac(1, 4)}. Knowing {m:D} happened leaves the chance of {m:A} at {m:frac(1, 4)}, so {m:A} and {m:D} are independent. And {m:P(A intersect D)=frac(2, 20)=frac(1, 10)}, which is the same as {m:P(A)P(D)=frac(1, 4)*frac(8, 20)=frac(1, 10)}.</p>
+    <figure class="figure-lg">{fig:probability-laws-cards-at-most-8}<figcaption>The multiples of 4 are ringed. {m:D} holds 2 of them among its 8 cards: one quarter, the same share as 5 among all 20.</figcaption></figure>
     <p>Compare {m:B}, &ldquo;more than 14&rdquo;. Among those 6 cards, the multiples of 4 are 16 and 20: 2 out of 6, or {m:frac(1, 3)}. Knowing {m:B} happened changes the chance of {m:A} from {m:frac(1, 4)} to {m:frac(1, 3)}, so {m:A} and {m:B} are not independent. Here {m:P(A intersect B)=frac(2, 20)=0.1}, but {m:P(A)P(B)=0.25*0.3=0.075}.</p>
+    <figure class="figure-lg">{fig:probability-laws-cards-more-than-14}<figcaption>{m:B} holds 2 of the multiples of 4 among its 6 cards: one third, a larger share than in all 20.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:A} and {m:B} are independent when one happening does not change the probability of the other. Then</p>
       <p>{m:P(A intersect B)=P(A)P(B)}.</p>
@@ -654,6 +656,8 @@
       <li><b>Across paths, add.</b> Two different paths cannot both happen, so they are mutually exclusive and their probabilities add.</li>
     </ul>
     <p>When the stages are independent, the second-stage branches show the same probabilities after every first-stage branch. Taking a counter from a bag, then putting it back before the next one, keeps the stages independent. Not putting it back changes the second-stage probabilities, so the stages are not independent: the second-stage branches then depend on the first pick.</p>
+    <figure class="figure-lg">{fig:probability-laws-put-back}<figcaption>Two counters from a bag of 3 red and 2 blue, with the first put back. The second-stage branches are the same after red and after blue.</figcaption></figure>
+    <figure class="figure-lg">{fig:probability-laws-not-put-back}<figcaption>The same bag, with the first counter not put back. Only 4 counters are left, and the first pick decides which 4, so the second-stage branches differ.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> on a tree of independent stages, the probability of a path is the product along it, and the probability of an event made of several paths is the sum of those paths.</p>
       <p>&ldquo;At least one&rdquo; is everything except &ldquo;none&rdquo;: {m:P("at least one")=1-P("none")}. This works for any number of independent stages: for three, {m:P("none")} is the product of the three &ldquo;not&rdquo; probabilities.</p>
@@ -662,6 +666,8 @@
       <h3>Worked example: a tree and a Venn diagram agree</h3>
       <p>{m:A} and {m:B} are independent, with {m:P(A)=0.3} and {m:P(B)=0.45}. Find the probability that exactly one of {m:A} and {m:B} happens.</p>
       <ol class="steps"><li>Tree: {m:A} then not {m:B} is {m:0.3*0.55=0.165}; not {m:A} then {m:B} is {m:0.7*0.45=0.315}.</li><li>Add the two paths: {m:0.165+0.315=0.48}.</li><li>Check with a Venn diagram: {m:P(A intersect B)=0.3*0.45=0.135}, so {m:P(A union B)=0.3+0.45-0.135=0.615}. Exactly one is the union without the overlap: {m:0.615-0.135=0.48}.</li></ol>
+      <figure class="figure-lg">{fig:probability-laws-agree-tree}<figcaption>The tree. Multiply along the paths for exactly one: 0.165 and 0.315.</figcaption></figure>
+      <figure class="figure-lg">{fig:probability-laws-agree-venn}<figcaption>The Venn diagram of the same events. The two paths are the two regions inside one circle only.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -1209,6 +1215,7 @@
       <li><b>Why exclusive events with probabilities above 0 are not independent.</b> If {m:A} happens, {m:B} cannot, so knowing {m:A} changes the chance of {m:B} to 0. In symbols, {m:P(A intersect B)=0} while {m:P(A)P(B)} is above 0.</li>
       <li><b>Why you add the paths of a tree.</b> Each path is a different outcome of both stages, so no two paths can both happen. They are mutually exclusive, and the addition rule has no overlap to take away.</li>
     </ul>
+    <figure class="figure-lg">{fig:probability-laws-area-model}<figcaption>Independent probabilities as areas. {m:A} takes 0.3 of the width and {m:B} takes 0.5 of the height, so both together take {m:0.3*0.5=0.15} of the square.</figcaption></figure>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Adding {m:P(A)+P(B)} for &ldquo;A or B&rdquo; when the events can both happen. Take away {m:P(A intersect B)}.</li>

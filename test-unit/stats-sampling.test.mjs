@@ -465,3 +465,23 @@ test('the cluster grids choose 2 of 8 clusters of 6: all their members in one st
     onThePageOnce(id);
   }
 });
+
+test('the random grid rings six different members of 60, with no equal steps between them', () => {
+  const svg = FIGURES['sampling-random-grid']();
+  const chosen = ringed(svg);
+  assert.equal(unitsIn(svg), 60);
+  assert.equal(chosen.length, 6);
+  assert.ok(new Set(chosen.slice(1).map((unit, i) => unit - chosen[i])).size > 3, 'uneven gaps');
+  onThePageOnce('sampling-random-grid');
+});
+
+test('the July values figure marks the two samples whose means the page works out', () => {
+  const svg = FIGURES['sampling-july-values']();
+  const marks = [...svg.matchAll(/data-sample="(\w+)" data-year="(\d+)" data-value="([\d.]+)"/g)].map((m) => ({ sample: m[1], year: Number(m[2]), value: Number(m[3]) }));
+  assert.equal(marks.length, 30);
+  const valuesOf = (sample) => marks.filter((mark) => mark.sample === sample).map((mark) => mark.value);
+  assert.deepEqual(valuesOf('A'), [22.2, 22.8, 23.7, 22.4, 22.6]);
+  assert.deepEqual(valuesOf('B'), [24.8, 20.8, 27.1, 20.5, 27.4]);
+  assert.match(svg, /data-mean="23.05"/);
+  onThePageOnce('sampling-july-values');
+});

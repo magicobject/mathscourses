@@ -107,6 +107,7 @@
       <h3>Worked example: a situation that is not binomial</h3>
       <p>Five cards are dealt from a full pack of 52, one after another, without putting any back. {m:X} is the number of hearts. Is {m:X} binomial?</p>
       <ol class="steps"><li>There are 5 trials, each a heart or not a heart. So far it fits.</li><li>The first card is a heart with probability {m:frac(13, 52)}. If it is a heart, the second card is a heart with probability {m:frac(12, 51)}. If it is not, the probability is {m:frac(13, 51)}.</li><li>The probability changes with what happened before, so the trials are not independent and {m:p} is not fixed.</li></ol>
+      <figure class="figure-lg">{fig:binomial-two-cards}<figcaption>The first two cards. The second-stage branches are different after a heart and after another card, so {m:p} is not fixed.</figcaption></figure>
       <p>So {m:X} is not binomial. If each card were put back and the pack shuffled before the next, it would be: {m:X sim B(5, frac(1, 4))}.</p>
     </div>
     <div class="worked faded">
@@ -189,6 +190,7 @@
     <p><b>An example first.</b> A fair dice is rolled 4 times, and {m:X} is the number of sixes, so {m:X sim B(4, frac(1, 6))}. What is {m:P(X=2)}?</p>
     <p>Write S for a six and F for any other score. One way to get two sixes is SSFF. The rolls are independent, so multiply: {m:frac(1, 6)*frac(1, 6)*frac(5, 6)*frac(5, 6)=frac(25, 1296)}.</p>
     <p>But SSFF is not the only order. The two sixes can be on any 2 of the 4 rolls: SSFF, SFSF, SFFS, FSSF, FSFS and FFSS. That is 6 orders, and each has the same probability, {m:frac(25, 1296)}. The number of orders is the number of ways to choose which 2 of the 4 rolls are sixes, {m:nCr(4, 2)=6}. It is the same counting as choosing brackets in a binomial expansion.</p>
+    <figure class="figure-lg">{fig:binomial-six-orders}<figcaption>Every row has two sixes and two other scores, so every row has the same four factors, in a different order.</figcaption></figure>
     <p>So {m:P(X=2)=6*frac(25, 1296)=frac(150, 1296)=0.1157} to 4 decimal places.</p>
     <p><b>The general rule.</b> For {m:x} successes in {m:n} trials, each order has {m:x} successes, probability {m:p^x}, and {m:n-x} failures, probability {m:(1-p)^(n-x)}. There are {m:nCr(n, x)} orders.</p>
     <div class="key">
