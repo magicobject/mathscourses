@@ -68,7 +68,7 @@ const RANDOM_SEVEN = [4, 17, 19, 32, 46, 55, 68];
 /** Lesson 8's two samples of five Oxford Julys, by year. */
 const JULY_SAMPLES = { A: [1991, 1997, 2003, 2009, 2015], B: [1994, 2000, 2006, 2012, 2018] };
 
-/** All 30 Oxford Julys against the year: Sample A as large filled circles, Sample B as open squares, the rest small dots. */
+/** All 30 Oxford Julys against the year: Sample A as large filled circles, Sample B as open squares, the rest small dots (class arrowhead: plain ink). */
 function julyScatter({ id, title, desc }) {
   const julys = oxfordJulyMaxima();
   const mean = meanOf(julys.map((july) => july.value));
@@ -80,13 +80,13 @@ function julyScatter({ id, title, desc }) {
   const mark = (x, y, sample, data) => {
     if (sample === 'A') return `<circle class="pt" data-sample="A"${data} cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="10"/>`;
     if (sample === 'B') return `<rect class="pt-open" data-sample="B"${data} x="${(x - 9).toFixed(2)}" y="${(y - 9).toFixed(2)}" width="18" height="18"/>`;
-    return `<circle data-sample="none"${data} cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4"/>`;
+    return `<circle class="arrowhead" data-sample="none"${data} cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4"/>`;
   };
   p.raw(`<line class="guide" data-mean="${round2(mean)}" x1="${p.X(1990)}" y1="${p.Y(mean).toFixed(2)}" x2="${p.X(2020)}" y2="${p.Y(mean).toFixed(2)}"/>`);
   const sampleOf = (year) => Object.keys(JULY_SAMPLES).find((name) => JULY_SAMPLES[name].includes(year));
   for (const { year, value } of julys) p.raw(mark(p.X(year), p.Y(value), sampleOf(year), ` data-year="${year}" data-value="${value}"`));
   p.raw(words(p.X(2003), p.Y(24.5), 'Sample A') + words(p.X(2006) + 18, p.Y(27.1) + 8, 'Sample B', { anchor: 'start' }));
-  p.raw(words(p.X(2004) + 4, p.Y(mean) - 8, `mean ${round2(mean)}`, { anchor: 'start', size: 'small', alt: true }));
+  p.raw(words(p.X(2004) + 4, p.Y(mean) - 8, 'mean', { anchor: 'start', size: 'small', alt: true }));
   return finish('julySamples', p, { id, title, desc });
 }
 
