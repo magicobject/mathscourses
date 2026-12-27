@@ -61,10 +61,13 @@ test.describe('the confidence intervals page marks answers as it promises', () =
 });
 
 test.describe('the confidence intervals page is well formed', () => {
-  test('its figures are drawn: twenty intervals with one miss, and the normal curve with its central area', async ({ page }) => {
+  test('its figures are drawn: twenty intervals with one miss, the parts of an interval, three levels, two claims, and the normal curve with its central area', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const stack = page.locator('svg.graph-svg[data-figure="intervalStack"]');
     await expect(stack).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="intervalParts"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="intervalRows"]')).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="intervalRows"] line[data-miss="true"]')).toHaveCount(1);
     await expect(stack.locator('line[data-row]')).toHaveCount(20);
     await expect(stack.locator('line[data-miss="true"]')).toHaveCount(1);
     const curve = page.locator('svg.graph-svg[data-figure="densityCurve"]');
