@@ -3,6 +3,7 @@
 // page, and the histogram's bars are the call lengths in lesson 1, so a picture cannot disagree with the working. The
 // descriptions give no answer to a question.
 import { densityCurve, histogram } from '../figure-lib.mjs';
+import { frame, finish } from '../../stats/figure-lib.mjs';
 
 /** Lesson 1 and 2's running example: the length of a phone call, X minutes, f(x) = 3x(4 - x)/32 for 0 <= x <= 4. */
 export const callDensity = (x) => (x < 0 || x > 4 ? 0 : (3 * x * (4 - x)) / 32);
@@ -15,6 +16,14 @@ export const triangleDensity = (x) => (x < 0 || x > 4 ? 0 : x <= 2 ? x / 4 : (4 
 export const modeDensity = (x) => (x < 0 || x > 6 ? 0 : (x * x * (6 - x)) / 108);
 
 const CALL_LABEL = 'Length of call, x (minutes)';
+
+/** The calls' cumulative distribution function, x squared (6 - x)/32, so a class's bar has exactly the area the density gives it. */
+const callCumulative = (x) => (x * x * (6 - x)) / 32;
+/** Lesson 1: the same calls in sixteen classes of a quarter of a minute, as [lower, upper, height of bar]. */
+export const NARROW_CLASSES = Array.from({ length: 16 }, (_, i) => {
+  const [lower, upper] = [i / 4, (i + 1) / 4];
+  return [lower, upper, (callCumulative(upper) - callCumulative(lower)) / (upper - lower)];
+});
 
 export const FIGURES = {
   // ---- lesson 1: the 100 calls as a histogram whose total area is 1 ----
@@ -78,4 +87,16 @@ export const FIGURES = {
     title: 'The density f(x) = x squared times (6 - x), divided by 108, with its highest point marked',
     desc: 'A curve for x from 0 to 6. It starts flat at 0, rises slowly and then faster, reaches its highest point at x = 4, and falls steeply back to 0 at x = 6. The highest point is nearer the right-hand end than the left. A dashed line marks the highest point, where the curve is flat for an instant.',
   }),
+
+  // ---- lesson 1: narrower classes, with the curve drawn over the bars ----
+  'continuous-random-variables-narrow': () => {
+    const p = frame('narrowClasses', { xmin: 0, xmax: 4, ymax: 0.4, xticks: [0, 1, 2, 3, 4], yticks: [0.1, 0.2, 0.3, 0.4], xlabel: CALL_LABEL, ylabel: 'Proportion per minute' });
+    for (const [lower, upper, height] of NARROW_CLASSES) p.raw(`<rect class="stat-bar" data-lo="${lower}" data-hi="${upper}" data-fd="${Number(height.toFixed(6))}" x="${p.X(lower).toFixed(2)}" y="${p.Y(height).toFixed(2)}" width="${(p.X(upper) - p.X(lower)).toFixed(2)}" height="${(p.Y(0) - p.Y(height)).toFixed(2)}"/>`);
+    p.curve(callDensity, { cls: 'curve-b' });
+    return finish('narrowClasses', p, {
+      id: 'continuous-random-variables-narrow',
+      title: 'A histogram of the lengths of calls in sixteen narrow classes, with a smooth curve over it',
+      desc: 'Sixteen touching bars, each a quarter of a minute wide, from 0 to 4 minutes. They rise in small steps to the middle and fall again, the same shape as the four wide bars. A dashed smooth curve runs through the tops of the bars, very close to every one of them.',
+    });
+  },
 };

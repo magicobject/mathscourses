@@ -15,6 +15,7 @@ import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/continuous-uniform
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const page = readFileSync(join(root, 'src', 'pages', 'courses', 'further-statistics', 'continuous-uniform.html'), 'utf8');
@@ -518,4 +519,14 @@ test('no key equals a number printed in its own question', () => {
     const given = q.text.replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(given, new RegExp(`(?<![\\d.])${key.replace(/[.^/()-]/g, '\\$&')}(?![\\d])`), `${key} is printed in its own question: ${given.slice(0, 60)}`);
   }
+});
+
+test('the added figures: equal areas, the ramp of F and the rounding interval', () => {
+  const widths = FIGURES['continuous-uniform-wide-and-narrow']();
+  numberDataOf(widths, 'width').forEach((width, i) => assert.ok(isClose(width * numberDataOf(widths, 'height')[i], 1), `width ${width}`));
+  const ramp = FIGURES['continuous-uniform-ramp']();
+  assert.ok(isClose(numberDataOf(ramp, 'reading-y')[0], (numberDataOf(ramp, 'reading-x')[0] - 20) / 30));
+  const rounding = FIGURES['continuous-uniform-rounding']();
+  const [step, trueTime] = ['step', 'true-time'].map((name) => numberDataOf(rounding, name)[0]);
+  assert.equal(Math.round(trueTime / step) * step, 24, 'the time shown is recorded as 24');
 });
