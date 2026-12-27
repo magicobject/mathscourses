@@ -362,6 +362,9 @@ test('each figure draws the forces the page says, each labelled, with velocity a
   const ACCELERATION = 'acceleration';
   const VELOCITY = 'velocity';
   const expected = {
+    'trolley-first': [['6 N', 0, FORCE], ['3 m s^-2', 0, ACCELERATION]],
+    'trolley-double-force': [['12 N', 0, FORCE], ['6 m s^-2', 0, ACCELERATION]],
+    'trolley-double-mass': [['6 N', 0, FORCE], ['1.5 m s^-2', 0, ACCELERATION]],
     'crate-pushed': [['W', 270, FORCE], ['R', 90, FORCE], ['20 N', 0, FORCE], ['a', 0, ACCELERATION]],
     'trolley-track': [['W', 270, FORCE], ['R', 90, FORCE], ['a = 0.75 m s^-2', 0, ACCELERATION]],
     'car-driving': [['W', 270, FORCE], ['R', 90, FORCE], ['2700 N', 0, FORCE], ['700 N', 180, FORCE], ['a', 0, ACCELERATION]],
@@ -467,4 +470,26 @@ test('the page keeps the mechanics conventions: modelling section, g = 9.8, no b
   assert.doesNotMatch(SOURCE, /\bm\/s\b|\bm s-/, 'units are written in words, or as m s with a true superscript');
   // one meaning per letter: F is the resultant force only, and the resistance and the driving force have their own letters
   assert.doesNotMatch(SOURCE, /\{m:S\b/, 'S is not used (it would clash with the displacement s)');
+});
+
+/** The drawn length of the arrow of a kind: from the start of its line to the furthest tip of its heads. */
+const drawnLength = (svg, kind) => {
+  const group = svg.split(`data-kind="${kind}"`)[1].split('</g>')[0];
+  const start = Number(/ x1="([^"]*)"/.exec(group)[1]);
+  return Math.max(...[...group.matchAll(/points="([^," ]*),/g)].map((m) => Number(m[1]))) - start;
+};
+
+test('the three trolleys are drawn to one scale, from the masses and forces in "An example first"', () => {
+  const unitsPerNewton = [];
+  const unitsPerAcceleration = [];
+  for (const [name, mass, force] of [['first', 2, 6], ['double-force', 2, 12], ['double-mass', 4, 6]]) {
+    const svg = FIGURES[`newton-second-trolley-${name}`]();
+    const acceleration = force / mass;
+    assert.ok(svg.includes(`>${mass} kg<`));
+    assert.ok(svg.includes(`data-force="${force} N"`));
+    assert.ok(svg.includes(`data-force="${acceleration} m s^-2"`));
+    unitsPerNewton.push(drawnLength(svg, 'force') / force);
+    unitsPerAcceleration.push(drawnLength(svg, 'acceleration') / acceleration);
+  }
+  for (const scales of [unitsPerNewton, unitsPerAcceleration]) for (const scale of scales) assert.ok(Math.abs(scale - scales[0]) < 0.01, 'one scale');
 });
