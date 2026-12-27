@@ -352,10 +352,10 @@ function eccentricityFigure() {
   conic(2, 'curve-c');
   p.vline(directrixX);
   p.point(0, 0, { label: 'S', dx: -8, dy: 28, anchor: 'end' });
-  p.text(2.15, 3.3, 'directrix', { cls: 'small', anchor: 'start' });
-  p.text(-8.8, 3.5, 'e = 1/2: ellipse', { cls: 'small', anchor: 'start' });
-  p.text(-8.8, 2.7, 'e = 1: parabola', { cls: 'small', anchor: 'start' });
-  p.text(-8.8, 1.9, 'e = 2: hyperbola', { cls: 'small', anchor: 'start' });
+  p.text(directrixX, p.ymax, 'directrix', { cls: 'small', dy: -10 });
+  p.text(-8.8, 3.7, 'e = 1/2: ellipse', { cls: 'small', anchor: 'start' });
+  p.text(-8.8, 2.55, 'e = 1: parabola', { cls: 'small', anchor: 'start' });
+  p.text(-8.8, 1.4, 'e = 2: hyperbola', { cls: 'small', anchor: 'start' });
   return p.svg(opts('eccentricity', 'How the eccentricity changes the shape', 'Three curves that all share one focus S and one dashed vertical directrix to its right. With e equal to one half the curve is a small closed oval around the focus. With e equal to 1 it is a parabola that opens to the left. With e equal to 2 it is one branch of a hyperbola, which opens more widely to the left.'));
 }
 

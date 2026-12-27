@@ -5,6 +5,7 @@
 // 30 degrees. Only the part of a curve where r >= 0 is drawn, which is the convention the page teaches.
 // The figures that sit beside a question have titles and descriptions that do not give the answer; the others may give the numbers.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { moveOriginName, ticksWithout, withoutEmptyText, yNameBesideAxis } from '../graph-marks.mjs';
 
 const WIDTH = 720;
 const MARGIN = Object.freeze({ left: 64, right: 48, top: 44, bottom: 52 });
@@ -41,15 +42,15 @@ export const RANGES = Object.freeze({
 /** The picture's box in graph units (x then y), the radii of the dashed rings and the length of the rays, per figure. */
 export const BOXES = Object.freeze({
   point: { x: [-1, 5], y: [-1, 5], radii: [1, 2, 3, 4, 5], rayLength: 7 },
-  cardioid: { x: [-1, 2.5], y: [-1.5, 1.5], radii: [1, 2], rayLength: 3 },
+  cardioid: { x: [-1, 2.5], y: [-1.5, 1.5], radii: [1, 2], rayLength: 3, hideY: [-1] },
   limacon: { x: [-3, 5.5], y: [-4, 4], radii: [1, 2, 3, 4, 5], rayLength: 6 },
   loop: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
-  rose: { x: [-2.5, 2.5], y: [-2.5, 2.5], radii: [1, 2], rayLength: 3 },
+  rose: { x: [-2.5, 2.5], y: [-2.5, 2.5], radii: [1, 2], rayLength: 3, hideX: [2] },
   spiral: { x: [-4.5, 4.5], y: [-4.5, 4.5], radii: [1, 2, 3, 4], rayLength: 6 },
   readLimacon: { x: [-2, 8], y: [-5, 5], radii: [1, 2, 3, 4, 5, 6, 7, 8], rayLength: 9 },
   readRose: { x: [-3.5, 3.5], y: [-3.5, 3.5], radii: [1, 2, 3, 4], rayLength: 4 },
-  twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
-  tangents: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5 },
+  twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4, hideY: [-1] },
+  tangents: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5, hideY: [-2] },
   triangle: { x: [-3.5, 5.2], y: [-1.1, 9], radii: [5, 8], rayLength: 11, width: 520, ticks: false },
   line: { x: [-2.9, 3.4], y: [-0.8, 4.4], radii: [], rayLength: 6, width: 520, ticks: false, axes: false },
   diameter: { x: [-0.7, 6.9], y: [-3.4, 4], radii: [], rayLength: 9, width: 520, ticks: false, axes: false },
@@ -65,13 +66,14 @@ const fmt = (value) => (Math.round(value * 100) / 100).toString();
 
 /**
  * A plane with the polar grid drawn: rings (dashed) and rays every 30 degrees. A box may also say its `width` (a narrower picture has larger
- * words on a phone), `ticks: false` (no numbers along the axes) and `axes: false` (no x and y axes: the figure draws its own initial line).
+ * words on a phone), `ticks: false` (no numbers along the axes), `axes: false` (no x and y axes: the figure draws its own initial line) and
+ * `hideX`/`hideY` (scale numbers that a curve runs through, left out).
  */
 export function polarPlane(box) {
-  const { x, y, radii, rayLength, width = WIDTH, ticks = true, axes = true } = box;
+  const { x, y, radii, rayLength, width = WIDTH, ticks = true, axes = true, hideX = [], hideY = [] } = box;
   const graph = plane({
     xmin: x[0], xmax: x[1], ymin: y[0], ymax: y[1], xstep: 1, ystep: 1,
-    width, height: heightFor(box), ...MARGIN, grid: false, ticks, axes,
+    width, height: heightFor(box), ...MARGIN, grid: false, ticks, axes, xtickFormat: ticksWithout(...hideX), ytickFormat: ticksWithout(...hideY),
   });
   for (let step = 0; step < 12; step += 1) {
     const angle = step * RAY_ANGLE_STEP;
@@ -102,7 +104,7 @@ export function drawCurve(graph, equation, ranges, cls = 'curve') {
   }
 }
 
-export const finish = (graph, meta) => graph.svg({ cls: 'graph-svg polar', ...meta });
+export const finish = (graph, meta) => withoutEmptyText(graph.svg({ cls: 'graph-svg polar', ...meta }));
 
 // ---- the four-quarter picture: four small polar grids, each placed where its quarter lies in the plane ----
 
@@ -292,11 +294,12 @@ export const FIGURES = {
     graph.text(1.55, 0.5, '\u03b8', { cls: 'alt' });
     graph.text(0.85, 2.2, 'r', { cls: 'alt', anchor: 'end' });
     graph.point(px, py, { label: 'P', dx: 14, dy: -8 });
-    return finish(graph, {
+    const picture = finish(graph, {
       id: 'polar-coordinates-point',
       title: 'The point P with polar coordinates 4 and pi over 3, on a grid of rings and rays',
       desc: 'A polar grid with the x axis (the initial line) along the bottom and the y axis up the side, from minus 1 to 5. Dashed rings are drawn at distances 1 to 5 from the origin, and faint rays every 30 degrees. The point P is on the ring of radius 4, on the ray 60 degrees (pi over 3) from the initial line. A solid line of length r joins the origin to P, and an arc marks the angle theta between the initial line and that line. Two dashed lines from P reach the axes at x equals 2 and y equals about 3.46.',
     });
+    return yNameBesideAxis(picture);
   },
 
   // ---- lesson 1: the angle in each of the four quarters, with the worked-example points ----
@@ -426,11 +429,12 @@ export const FIGURES = {
     drawCurve(graph, CURVES.loop, RANGES.loop);
     graph.point(3, 0, { label: '(3, 0)', dx: 12, dy: -14 });
     graph.point(0, 0, { open: true });
-    return finish(graph, {
+    const picture = finish(graph, {
       id: 'polar-coordinates-loop',
       title: 'The curve r equals 1 plus 2 cos theta, drawn only where r is not negative, for theta from minus 2 pi over 3 to 2 pi over 3',
       desc: 'A single rounded loop on a polar grid, symmetrical about the initial line. It starts at the origin, leaving along the ray at minus 120 degrees, sweeps round to the point at distance 3 on the positive x axis, where theta is 0, and comes back to the origin along the ray at 120 degrees (2 pi over 3). The origin is drawn as an open dot, because the curve passes through it at both ends.',
     });
+    return yNameBesideAxis(moveOriginName(picture, { dx: -24 }));
   },
 
   // ---- lesson 4: the rose r = 2 cos(3 theta), three petals when r >= 0 ----
@@ -472,11 +476,12 @@ export const FIGURES = {
     graph.point(meetX, meetY, { label: '(3/2, \u03c0/3)', dx: 12, dy: -14 });
     graph.point(meetX, -meetY, { dx: 12, dy: 28 });
     graph.point(0, 0, { open: true });
-    return finish(graph, {
+    const picture = finish(graph, {
       id: 'polar-coordinates-two-curves',
       title: 'The cardioid r equals 1 plus cos theta and the circle r equals 3 cos theta, drawn together',
       desc: 'Two closed curves on a polar grid, both symmetrical about the initial line. The cardioid, drawn as a solid line, is heart-shaped, with a point at the origin. The circle, drawn as a dashed line, passes through the origin and reaches the point at distance 3 on the positive x axis. The curves cross at two points, one above and one below the initial line, at distance 3 over 2 from the origin and at angles pi over 3 and minus pi over 3. They also both pass through the origin.',
     });
+    return yNameBesideAxis(picture);
   },
 
   // ---- lesson 6: the tangents to r = 2(1 + cos(theta)) that are parallel or perpendicular to the initial line ----
@@ -505,11 +510,12 @@ export const FIGURES = {
     graph.point(left, yAt(perpendicularAngle), { label: 'D', dx: -16, dy: -6, anchor: 'end' });
     graph.point(left, -yAt(perpendicularAngle), { label: 'E', dx: -16, dy: 22, anchor: 'end' });
     graph.point(0, 0, { open: true });
-    return finish(graph, {
+    const picture = finish(graph, {
       id: 'polar-coordinates-tangents',
       title: 'The cardioid r equals 2 times 1 plus cos theta, with its two horizontal tangents and two vertical tangents drawn and five points marked',
       desc: 'The heart-shaped cardioid on a polar grid, symmetrical about the initial line, with its point at the origin and its widest part on the right. Two horizontal lines touch it, one at the top and one at the bottom, at height 3 root 3 over 2, about 2.6, above and below the initial line. They touch it at points A and B, where theta is pi over 3 and minus pi over 3 and r is 3. A vertical line touches the far right of the curve at C, at distance 4 on the initial line, and another vertical line touches the left side of the curve at x equal to minus one half, at the points D and E, where theta is 2 pi over 3 and minus 2 pi over 3 and r is 1. The origin is shown as an open dot, where the curve has its point.',
     });
+    return yNameBesideAxis(picture);
   },
 
   // ---- beside a question (flip it): r = a + b cos(theta), to be read off the picture ----
@@ -529,10 +535,11 @@ export const FIGURES = {
     const box = BOXES.readRose;
     const graph = polarPlane(box);
     drawCurve(graph, CURVES.readRose, RANGES.readRose);
-    return finish(graph, {
+    const picture = finish(graph, {
       id: 'polar-coordinates-read-rose',
       title: 'A curve of equal petals meeting at the origin, on a polar grid with rings at distances 1 to 4',
       desc: 'A curve made of equal petals that all meet at the origin, drawn on a polar grid with dashed rings at distances 1 to 4. The petals are evenly spaced round the origin and all the same size. The curve is drawn only where r is not negative.',
     });
+    return moveOriginName(picture, { dx: -8, dy: 10 });
   },
 };

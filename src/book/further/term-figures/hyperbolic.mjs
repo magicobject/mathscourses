@@ -2,6 +2,7 @@
 // ../glossary/hyperbolic.mjs. Every graph is drawn from its function, so a picture cannot disagree with its equation.
 // Greek letters are built from character codes so the source stays plain ASCII.
 import { graph, equal, opts } from '../../alevel/term-figures/draw.mjs';
+import { withoutOriginLabel, unlabelledMinusOne } from './tick-labels.mjs';
 
 const sinh = Math.sinh;
 const cosh = Math.cosh;
@@ -15,11 +16,11 @@ function hyperbolicFunctions() {
   p.curve(cosh, { cls: 'curve' });
   p.curve(sinh, { cls: 'curve-b' });
   p.curve(tanh, { cls: 'curve-c' });
-  p.text(1.9, 3.6, 'cosh x', { cls: 'alt', anchor: 'start', dx: -8 });
+  p.text(1.65, 3.6, 'cosh x', { cls: 'alt', anchor: 'end' });
   p.text(-1.6, -2.1, 'sinh x', { anchor: 'end' });
   p.text(1.9, 0.5, 'tanh x', { cls: 'tangent-t', anchor: 'start', dy: 12 });
-  return p.svg(opts('hyperbolic-functions', 'The graphs of cosh, sinh and tanh',
-    'Three curves on one set of axes. The solid curve, cosh x, is a U shape with its lowest point at 0, 1. The dashed curve, sinh x, rises from bottom left to top right through the origin. The dotted red curve, tanh x, also rises through the origin but flattens out near 1 on the right and near minus 1 on the left.'));
+  return withoutOriginLabel(p.svg(opts('hyperbolic-functions', 'The graphs of cosh, sinh and tanh',
+    'Three curves on one set of axes. The solid curve, cosh x, is a U shape with its lowest point at 0, 1. The dashed curve, sinh x, rises from bottom left to top right through the origin. The dotted red curve, tanh x, also rises through the origin but flattens out near 1 on the right and near minus 1 on the left.')));
 }
 
 function hyperbolicSine() {
@@ -100,7 +101,7 @@ function inversePair(id, title, description, forward, inverse, window, { curveFr
 function arsinhFigure() {
   return inversePair('arsinh', 'The graph of arsinh x',
     'Two curves that mirror each other in the dotted line y equals x. The dashed curve is y equals sinh x. The solid curve is y equals arsinh x, its inverse. Both pass through the origin and both are defined for every x.',
-    sinh, arsinh, { xmin: -4, xmax: 4, cy: 0 }, {
+    sinh, arsinh, { xmin: -4, xmax: 4, cy: 0, xtickFormat: unlabelledMinusOne }, {
       curveFrom: -4, curveTo: 4, forwardFrom: -2.2, forwardTo: 2.2,
       labels: [[3.4, 1.9, 'arsinh x', { cls: 'alt', anchor: 'middle', dy: 36 }], [1.35, 2.7, 'sinh x', { anchor: 'start', dx: -14 }]],
     });
@@ -125,15 +126,15 @@ function artanhFigure() {
 }
 
 function principalValue() {
-  const p = graph({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 5, xstep: 1, ystep: 1 });
+  const p = graph({ xmin: -2.5, xmax: 2.5, ymin: -2, ymax: 5, xstep: 1, ystep: 1, ytickFormat: (y) => (y < 2 ? '' : String(y)) });
   p.curve(cosh);
   const x0 = Math.log(2);
   p.hline(1.25, { cls: 'guide' });
-  p.point(x0, 1.25, { label: 'principal value', dx: 22, dy: -52 });
-  p.point(-x0, 1.25, { label: 'other solution', dx: -22, dy: -52, anchor: 'end' });
-  p.text(1.2, 4.3, 'y = cosh x', { cls: 'alt', anchor: 'start' });
-  return p.svg(opts('principal-value-of-an-inverse-function', 'The principal value of arcosh',
-    'The graph of y equals cosh x with a dashed horizontal line across it at height 1.25. The line meets the curve twice, at plus and minus the same number. The positive one, on the right, is the principal value of arcosh. The other is its negative.'));
+  p.point(x0, 1.25).point(-x0, 1.25);
+  p.text(1.3, -1.8, 'principal value').text(-1.3, -1.8, 'other solution');
+  p.text(1.75, 4.6, 'y = cosh x', { cls: 'alt', anchor: 'end' });
+  return withoutOriginLabel(p.svg(opts('principal-value-of-an-inverse-function', 'The principal value of arcosh',
+    'The graph of y equals cosh x with a dashed horizontal line across it at height 1.25. The line meets the curve twice, at plus and minus the same number. The positive one, on the right, is the principal value of arcosh. The other is its negative.')));
 }
 
 export const FIGS = {
@@ -144,7 +145,7 @@ export const FIGS = {
   'reciprocal-hyperbolic-functions': reciprocalHyperbolicFunctions(),
   'hyperbolic-identity': hyperbolicIdentity(),
   'catenary': catenary(),
-  'arsinh': arsinhFigure(),
+  'arsinh': withoutOriginLabel(arsinhFigure()),
   'arcosh': arcoshFigure(),
   'artanh': artanhFigure(),
   'principal-value-of-an-inverse-function': principalValue(),

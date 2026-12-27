@@ -15,6 +15,20 @@ export function numbersAtEdges(graph, { xstep, ystep, skipX = [], skipY = [] }) 
   for (let y = Math.ceil(graph.ymin / ystep) * ystep; y <= graph.ymax + 1e-9; y += ystep) if (y > graph.ymin && !skipY.includes(y)) write(graph.X(graph.xmin) - 10, graph.Y(y) + 9, y + 0, 'end');
 }
 
+/** A tick format for plane() that leaves out the numbers that would collide with a curve or with another label. */
+export const ticksWithout = (...hidden) => (value) => (hidden.includes(value) ? '' : String(Math.round(value * 1000) / 1000));
+
+/** The finished picture without the empty text elements that ticksWithout() leaves behind. */
+export const withoutEmptyText = (svg) => svg.replace(/<text[^>]*><\/text>/g, '');
+
+/** The finished picture with the name "y" moved from above the axis to beside it, clear of the top scale number. */
+export const yNameBesideAxis = (svg) => svg.replace(/(<text class="svg-t alt" x=")([\d.]+)(" y="[\d.]+" text-anchor=")middle(">y<\/text>)/,
+  (_, open, x, anchor, close) => `${open}${px(Number(x) + 14)}${anchor}start${close}`);
+
+/** The finished picture with the origin's name "O" moved by dx and dy pixels, off the curve that runs through its usual place. */
+export const moveOriginName = (svg, { dx = 0, dy = 0 }) => svg.replace(/(<text class="svg-t small" x=")([\d.]+)(" y=")([\d.]+)(" text-anchor="end">O<\/text>)/,
+  (_, open, x, between, y, close) => `${open}${px(Number(x) + dx)}${between}${px(Number(y) + dy)}${close}`);
+
 /** The part of y = fn(x) from `from` to `to`, drawn heavier than the curve under it and cut where it leaves the picture. */
 export function heavyCurve(graph, fn, from, to, { strokeWidth = 10 } = {}) {
   const samples = 400;

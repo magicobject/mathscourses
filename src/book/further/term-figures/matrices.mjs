@@ -4,6 +4,7 @@
 // entries) and the end-on views of three planes are drawn in pixel coordinates (y measured down). Styled by book-alevel.css.
 // docs/glossary-structure.md, section "Diagrams".
 import { frame, equal, opts, text, seg, rect, poly, arrow, garrow, dot, ring, TINT } from '../../alevel/term-figures/draw.mjs';
+import { withoutOriginLabel, unlabelledMinusOne } from './tick-labels.mjs';
 
 const MINUS = '\u2212';
 const TIMES = '\u00d7';
@@ -66,7 +67,7 @@ function arcArrow(cx, cy, r, a0, a1) {
 // ---------- matrices as grids ----------
 
 function matrixOrder() {
-  const g = grid(170, 110, [['1', '4', '0'], ['-2', '3', '5']], { cw: 100, ch: 60 });
+  const g = grid(130, 110, [['1', '4', '0'], ['-2', '3', '5']], { cw: 120, ch: 60 });
   let body = g.svg;
   [0, 1].forEach((i) => { body += text(g.left - 30, g.cy(i) + 8, `row ${i + 1}`, { cls: 'small alt', anchor: 'end' }); });
   [0, 1, 2].forEach((j) => { body += text(g.cx(j), g.top - 26, `column ${j + 1}`, { cls: 'small alt' }); });
@@ -119,7 +120,7 @@ function minorFig() {
   let body = g.cell(1, 0, TINTED) + g.cell(1, 2, TINTED) + g.cell(2, 0, TINTED) + g.cell(2, 2, TINTED) + g.svg;
   body += seg(g.left - 4, g.cy(0), g.right + 4, g.cy(0), 'tangent') + seg(g.cx(1), g.top - 4, g.cx(1), g.bottom + 4, 'tangent');
   body += ring(g.cx(1), g.cy(0), 24, { cls: 'tangent' });
-  body += text(g.left + 105, 50, 'cross out the row and column of 2', { cls: 'small tangent-t' });
+  body += text(g.left + 138, 50, 'cross out the row and column of 2', { cls: 'small tangent-t' });
   const m = grid(370, 130, [['0', '5'], ['1', '6']], { cw: 50, ch: 52, bars: true });
   body += m.svg;
   body += arrow(g.right + 18, g.cy(1) + 30, m.left - 22, m.cy(0) + 26, { colour: 'strand', width: 3 });
@@ -247,13 +248,13 @@ function inverseFig() {
 
 function singularFig() {
   const p = equal({ xmin: -1, xmax: 7, cy: 2.2, ticks: true, grid: true });
-  p.line(-1, -0.5, 7, 3.5, { cls: 'guide' });
+  p.line(0, 0, 7, 3.5, { cls: 'guide' });
   shape(p, [[0, 0], [1, 0], [1, 1], [0, 1]], 'curve-b', TINT);
   p.line(0, 0, 6, 3, { cls: 'curve' });
   garrow(p, 0, 0, 2, 1, { colour: 'red', width: 4 });
   p.point(4, 2).point(6, 3);
   p.text(2, 1, '(2, 1)', { cls: 'small', dy: 34 }).text(4, 2, '(4, 2)', { cls: 'small', dy: 34 }).text(6, 3, '(6, 3)', { cls: 'small', dy: 34 });
-  p.text(0.1, 4.2, 'the square is squashed onto a line', { cls: 'small', anchor: 'start' });
+  p.text(0.3, 4.35, 'the square is squashed', { cls: 'small', anchor: 'start' }).text(0.3, 3.6, 'onto a line', { cls: 'small', anchor: 'start' });
   return p.svg(opts('singular-matrix', 'A singular matrix squashes the plane', 'The unit square is drawn dashed and shaded. The matrix with columns (2, 1) and (4, 2) has determinant 0. It sends the corners of the square to (0, 0), (2, 1), (4, 2) and (6, 3), which all lie on one dashed line through the origin, so the whole square lands on the thick segment of that line and its area becomes 0.'));
 }
 
@@ -268,7 +269,7 @@ function areaScaleFactor() {
 }
 
 function orientationFig() {
-  const p = equal({ xmin: -4, xmax: 4, cy: 1.2, ticks: true, grid: true });
+  const p = equal({ xmin: -4, xmax: 4, cy: 1.2, ticks: true, grid: true, xtickFormat: unlabelledMinusOne });
   const T = [[1, 0.8], [3, 0.8], [1, 2.6]];
   shape(p, T, 'curve', TINT);
   shape(p, T.map(([x, y]) => [-x, y]), 'curve-b', TINT);
@@ -280,7 +281,7 @@ function orientationFig() {
   p.raw(arcArrow(p.X(1.55), p.Y(1.35), 22, 200, 470));
   p.raw(arcArrow(p.X(-1.55), p.Y(1.35), 22, -20, -290));
   p.text(2.4, 3.45, 'anticlockwise', { cls: 'small alt' }).text(-2.4, 3.45, 'clockwise', { cls: 'small' });
-  return p.svg(opts('orientation', 'A reflection reverses orientation', `A shaded triangle ABC on the right of the y-axis, whose corners go round anticlockwise, shown by a small curved arrow. Its mirror image A${PRIME}B${PRIME}C${PRIME} in the y-axis, on the left, has corners that go round clockwise, shown by a curved arrow the other way. The reflection, with a negative determinant, has reversed the orientation.`));
+  return withoutOriginLabel(p.svg(opts('orientation', 'A reflection reverses orientation', `A shaded triangle ABC on the right of the y-axis, whose corners go round anticlockwise, shown by a small curved arrow. Its mirror image A${PRIME}B${PRIME}C${PRIME} in the y-axis, on the left, has corners that go round clockwise, shown by a curved arrow the other way. The reflection, with a negative determinant, has reversed the orientation.`)));
 }
 
 // ---------- invariant points and lines ----------
@@ -389,9 +390,9 @@ function eigenvalueFig() {
   garrow(p, 0, 0, 1, 1, { colour: 'red', width: 6 });
   garrow(p, 0, 0, -1, 1, { colour: 'strand', width: 5 });
   garrow(p, 0, 0, 1, -1, { colour: 'red', width: 6 });
-  p.text(2.75, 3.45, `${LAMBDA} = 3:`, { cls: 'alt', anchor: 'end' }).text(2.75, 3.05, 'stretched', { cls: 'alt', anchor: 'end' });
-  p.text(-1.15, 1.75, `${LAMBDA} = ${MINUS}1:`, { cls: 'alt', anchor: 'end' }).text(-1.15, 1.35, 'reversed', { cls: 'alt', anchor: 'end' });
-  p.text(1, 1, 'v_1', { cls: 'tangent-t', dx: 14, dy: 14, anchor: 'start' }).text(1, -1, 'v_2', { cls: 'tangent-t', dx: 14, dy: 8, anchor: 'start' });
+  p.text(2.75, 3.65, `${LAMBDA} = 3:`, { cls: 'alt', anchor: 'end' }).text(2.75, 3.0, 'stretched', { cls: 'alt', anchor: 'end' });
+  p.text(-1.15, 1.95, `${LAMBDA} = ${MINUS}1:`, { cls: 'alt', anchor: 'end' }).text(-1.15, 1.25, 'reversed', { cls: 'alt', anchor: 'end' });
+  p.text(1, 1, 'v_1', { cls: 'tangent-t', dx: 14, dy: 14, anchor: 'start' }).text(1, -1, 'v_2', { cls: 'tangent-t', dx: -14, dy: 18, anchor: 'end' });
   return p.svg(opts('eigenvalue', 'Eigenvalues as stretch factors', `Two eigenvector directions of one matrix, drawn as dashed lines through the origin. Along the first, the eigenvector v1 is sent to a vector three times as long in the same direction: its eigenvalue is 3. Along the second, the eigenvector v2 is sent to the same length in the opposite direction: its eigenvalue is minus 1.`));
 }
 

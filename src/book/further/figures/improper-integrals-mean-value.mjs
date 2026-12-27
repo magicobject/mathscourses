@@ -3,6 +3,7 @@
 // Both pictures are drawn FROM the functions they show, so a picture cannot disagree with its equation. Neither carries a
 // question, so their descriptions may give the numbers.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { numbersAtEdges } from '../graph-marks.mjs';
 
 /** The curve of lesson 1: y = 1 / x^2. */
 export const reciprocalSquare = (x) => 1 / (x * x);
@@ -36,7 +37,7 @@ export const FIGURES = {
     graph.curve(reciprocalSquare, { from: 1, to: 9 });
     graph.vline(SHADED_UP_TO);
     graph.text(SHADED_UP_TO + 0.2, 0.55, 'x = t', { anchor: 'start' });
-    graph.text(4.6, 1.05, 'y = 1/x^2', { anchor: 'start' });
+    graph.text(1.9, 1.05, 'y = 1/x^2', { anchor: 'start' });
     return graph.svg({
       id: 'improper-integrals-mean-value-to-infinity',
       title: 'The curve y equals one over x squared from x equals 1, with the area under it from x equals 1 to x equals t shaded',
@@ -47,12 +48,14 @@ export const FIGURES = {
   'improper-integrals-mean-value-mean-rectangle': () => {
     const { from, to } = MEAN_INTERVAL;
     const mean = meanOfSquare();
-    const graph = plane({ xmin: -1, xmax: 4, ymin: -1, ymax: 10, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'y' });
+    const graph = plane({ xmin: -1, xmax: 4, ymin: -1, ymax: 10, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'y', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 2 });
     graph.shade(square, () => 0, from, to);
     graph.curve(square, { from: -1, to: 3.1 });
     graph.line(from, mean, to, mean);
     graph.vline(to);
-    graph.text(3.15, mean + 0.5, 'mean value', { anchor: 'start' });
+    graph.text(3.15, mean + 0.5, 'mean', { anchor: 'start' });
+    graph.text(3.15, mean - 0.9, 'value', { anchor: 'start' });
     graph.text(0.4, 8, 'y = x^2', { anchor: 'start' });
     return graph.svg({
       id: 'improper-integrals-mean-value-mean-rectangle',

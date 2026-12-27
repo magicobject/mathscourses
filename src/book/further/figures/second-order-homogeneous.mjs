@@ -10,6 +10,7 @@
 //   3. y'' + 2y' + 5y = 0 (roots -1 +/- 2i): the solution e^(-x) cos 2x inside its envelope, the curves y = +/- e^(-x).
 //   4. A solution y = 2e^(-0.4x) sin 3x of y'' + 0.8y' + 9.16y = 0 (roots -0.4 +/- 3i), with its first two crossings marked.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { numbersAtEdges } from '../graph-marks.mjs';
 
 /** A solution of y'' + 3y' + 2y = 0 that stays above the x-axis for x > 0: it starts at (0, 2). */
 export const realRootsStaying = (x) => 4 * Math.exp(-x) - 2 * Math.exp(-2 * x);
@@ -40,7 +41,8 @@ export const CROSSING_XS = [Math.PI / 3, (2 * Math.PI) / 3];
 export const FIGURES = {
   // ---- lesson 5: two different real roots, both negative ----
   'second-order-homogeneous-real-roots': () => {
-    const graph = plane({ xmin: -0.5, xmax: 4, ymin: -1, ymax: 3, xstep: 0.5, ystep: 1, xlabel: 'x', ylabel: 'y' });
+    const graph = plane({ xmin: -0.5, xmax: 4, ymin: -1, ymax: 3, xstep: 0.5, ystep: 1, xlabel: 'x', ylabel: 'y', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 1 });
     graph.curve(realRootsStaying, { from: 0, to: 4 });
     graph.curve(realRootsCrossing, { cls: 'curve-b', from: 0, to: 4 });
     graph.point(0, 2, { label: '(0, 2)', dx: 14, dy: -10 });
@@ -55,10 +57,11 @@ export const FIGURES = {
   },
   // ---- lesson 5: a repeated root ----
   'second-order-homogeneous-repeated-root': () => {
-    const graph = plane({ xmin: -0.5, xmax: 4, ymin: -1, ymax: 2, xstep: 0.5, ystep: 0.5, xlabel: 'x', ylabel: 'y' });
+    const graph = plane({ xmin: -0.5, xmax: 4, ymin: -1, ymax: 2, xstep: 0.5, ystep: 0.5, xlabel: 'x', ylabel: 'y', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 1 });
     graph.curve(repeatedRootRising, { from: 0, to: 4 });
     graph.curve(repeatedRootCrossing, { cls: 'curve-b', from: 0, to: 4 });
-    graph.point(0, 1, { label: '(0, 1)', dx: 14, dy: -10 });
+    graph.point(0, 1, { label: '(0, 1)', dx: 14, dy: -40 });
     graph.point(REPEATED_ROOT_CROSSING_X, 0, { label: '(0.33, 0)', dx: 12, dy: -14 });
     graph.text(1.0, 0.95, 'A = 1, B = 3', { anchor: 'start' });
     graph.text(1.6, -0.45, 'A = 1, B = -3', { anchor: 'start' });
@@ -70,7 +73,8 @@ export const FIGURES = {
   },
   // ---- lesson 5: complex roots, oscillating inside an envelope ----
   'second-order-homogeneous-complex-roots': () => {
-    const graph = plane({ xmin: -0.5, xmax: 5, ymin: -1.5, ymax: 1.5, xstep: 0.5, ystep: 0.5, xlabel: 'x', ylabel: 'y' });
+    const graph = plane({ xmin: -0.5, xmax: 5, ymin: -1.5, ymax: 1.5, xstep: 0.5, ystep: 0.5, xlabel: 'x', ylabel: 'y', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 1 });
     graph.curve(complexRootsEnvelope, { cls: 'curve-c', from: 0, to: 5 });
     graph.curve((x) => -complexRootsEnvelope(x), { cls: 'curve-c', from: 0, to: 5 });
     graph.curve(complexRootsSolution, { from: 0, to: 5 });
@@ -112,10 +116,11 @@ export const FIGURES = {
   },
   // ---- lesson 5, question: how far apart are two crossings? (no value of q is given anywhere in the picture) ----
   'second-order-homogeneous-crossings': () => {
-    const graph = plane({ xmin: -0.5, xmax: 3.5, ymin: -2.2, ymax: 2.2, xstep: 0.5, ystep: 1, xlabel: 'x', ylabel: 'y' });
+    const graph = plane({ xmin: -0.5, xmax: 3.5, ymin: -2.2, ymax: 2.2, xstep: 0.5, ystep: 1, xlabel: 'x', ylabel: 'y', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 1 });
     graph.curve(crossingsSolution, { from: 0, to: 3.5 });
     graph.point(CROSSING_XS[0], 0, { label: 'x = 1.05', dx: 12, dy: -16 });
-    graph.point(CROSSING_XS[1], 0, { label: 'x = 2.09', dx: 12, dy: 30 });
+    graph.point(CROSSING_XS[1], 0, { label: 'x = 2.09', dx: 12, dy: 46 });
     return graph.svg({
       id: 'second-order-homogeneous-crossings',
       title: 'A curve that oscillates with falling height and crosses the x-axis at x equal to 1.05 and again at x equal to 2.09',

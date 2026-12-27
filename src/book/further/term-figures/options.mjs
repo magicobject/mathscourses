@@ -113,8 +113,8 @@ function symmetryOfAShape() {
   });
   body += dot(cx, cy, 6, 'pt');
   body += arcArrow(cx, cy, 62, -Math.PI / 2 + 0.3, Math.PI / 6 + 0.1);
-  body += text(cx + 86, cy - 92, 'turn 120 degrees', { cls: 'small alt', anchor: 'start' });
-  body += text(cx + 12, 26, 'mirror line', { cls: 'small', anchor: 'start' });
+  body += text(505, cy - 92, 'turn 120 degrees', { cls: 'small alt', anchor: 'end' });
+  body += text(cx + 12, cy + r / 2 + 40, 'mirror line', { cls: 'small', anchor: 'start' });
   return frame('symmetry-of-a-shape', 'Symmetries of an equilateral triangle', 'An equilateral triangle with corners A at the top, B at the bottom right and C at the bottom left, shaded. A dotted mirror line runs down through corner A and the middle of the opposite side: reflecting in it leaves the triangle looking the same. A curved arrow round the centre shows a turn by 120 degrees, which also leaves it looking the same. These moves are symmetries.', body, { height: 380 });
 }
 
@@ -374,7 +374,7 @@ function sectionOfASurface() {
   }
   body += polyline(section, 'stroke:var(--strand,var(--navy));stroke-width:6');
   const label = P(-1.5, b, 3.6);
-  body += haloText(label[0] + 8, label[1] - 12, 'plane y = b', { cls: 'small', anchor: 'start' });
+  body += haloText(508, label[1] - 12, 'plane y = b', { cls: 'small', anchor: 'end' });
   const end = section[section.length - 1];
   body += haloText(end[0] - 14, end[1] + 40, 'section', { cls: 'alt', anchor: 'end' });
   return frame('section-of-a-surface', 'A section of a surface', 'A bowl-shaped surface drawn as a mesh above x, y and z axes, seen at a slant. A dashed upright rectangle is the plane y equals b, which cuts through the surface. The curve where the plane meets the surface is drawn thick: it is the section. Along it only x changes, so it is an ordinary curve.', body, { height: 390 });

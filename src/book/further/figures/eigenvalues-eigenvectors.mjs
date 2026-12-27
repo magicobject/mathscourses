@@ -48,7 +48,7 @@ export const FIGURES = {
     graph.point(avX, avY, { label: 'Av', dx: 14, dy: 34 });
     graph.point(wX, wY, { label: 'w', dx: 14, dy: -14 });
     graph.point(awX, awY, { label: 'Aw', dx: 14, dy: -14 });
-    graph.text(2.2, 4.2, 'the line y = x', { anchor: 'end' });
+    graph.text(4.4, 5.5, 'the line y = x', { anchor: 'end' });
     graph.text(2.9, -1.7, 'the line y = -2x', { anchor: 'start' });
     return graph.svg({
       id: 'eigenvalues-eigenvectors-lines',

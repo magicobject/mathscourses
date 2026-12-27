@@ -3,6 +3,7 @@
 // pictures that are not graphs (a ring, a triangle) are drawn in pixels with frame(). Every number printed on a picture is
 // computed from the same function that draws it. Source is plain ASCII: Greek letters and signs are built with fromCharCode.
 import { graph, equal, frame, opts, text, seg, ring, poly, arrow, garrow, TINT } from '../../alevel/term-figures/draw.mjs';
+import { withoutOriginLabel } from './tick-labels.mjs';
 
 const PI_SIGN = String.fromCharCode(0x3c0);
 const THETA = String.fromCharCode(0x3b8);
@@ -27,8 +28,8 @@ function maclaurinSeries() {
   p.curve(Math.cos);
   p.curve((x) => 1 - (x * x) / 2, { cls: 'curve-b' });
   p.curve((x) => 1 - (x * x) / 2 + x ** 4 / 24, { cls: 'curve-c' });
-  p.text(0, 2.15, 'y = cos x (solid)', { cls: 'alt' });
-  p.text(0, 1.55, '1 - x^2/2 (dashed)', { cls: 'small' });
+  p.text(0, 2.3, 'y = cos x (solid)', { cls: 'alt' });
+  p.text(0, 1.3, '1 - x^2/2 (dashed)', { cls: 'small' });
   p.text(0, -2.3, 'adding x^4/24: dotted', { cls: 'small tangent-t' });
   return p.svg(opts('maclaurin-series', 'Maclaurin polynomials copying cos x', 'The solid curve y equals cos x. A dashed parabola, 1 minus x squared over 2, and a dotted curve, which also adds x to the power 4 over 24, both lie on top of it near x equals 0. Further from 0 they peel away from the curve, the dashed one first. Each extra term of the Maclaurin series makes the copy good over a wider stretch.'));
 }
@@ -43,10 +44,11 @@ function rangeOfValidity() {
   p.point(1, 0).point(-1, 0, { open: true });
   p.vline(1);
   p.text(2.55, 0.6, 'ln(1 + x)', { cls: 'alt', anchor: 'end' });
-  p.text(0.3, -2.2, `valid for -1 < x ${LE} 1`, { cls: 'small' });
+  p.text(0.12, -1.5, 'valid for', { cls: 'small', anchor: 'start' });
+  p.text(0.12, -2.35, `-1 < x ${LE} 1`, { cls: 'small', anchor: 'start' });
   p.text(1.85, 2.8, '5 terms', { cls: 'small', anchor: 'middle' });
   p.text(1.85, -2.35, '6 terms', { cls: 'small tangent-t', anchor: 'middle' });
-  return p.svg(opts('range-of-validity', 'The range of validity of the series of ln(1 + x)', 'The solid curve y equals ln of 1 plus x, with the sums of the first 5 terms (dashed) and the first 6 terms (dotted) of its series. A thick bar on the x-axis runs from just after minus 1 (an open dot) up to 1 (a filled dot): the range of validity. Inside it the sums lie close to the curve. To the right of the dashed line at x equals 1 the two sums swing apart, one shooting up and the other down, away from the curve.'));
+  return withoutOriginLabel(p.svg(opts('range-of-validity', 'The range of validity of the series of ln(1 + x)', 'The solid curve y equals ln of 1 plus x, with the sums of the first 5 terms (dashed) and the first 6 terms (dotted) of its series. A thick bar on the x-axis runs from just after minus 1 (an open dot) up to 1 (a filled dot): the range of validity. Inside it the sums lie close to the curve. To the right of the dashed line at x equals 1 the two sums swing apart, one shooting up and the other down, away from the curve.')));
 }
 
 // ---------- Taylor series and limits ----------
@@ -85,8 +87,8 @@ function lhopitalRule() {
   p.text(2.5, f(2.5), 'f', { cls: 'alt', anchor: 'end', dy: -14 });
   p.text(1.95, 2.0, 'g (dashed)', { cls: 'small', anchor: 'end' });
   p.text(1.55, 1.1, "gradient f'(a)", { cls: 'small tangent-t', anchor: 'end', dx: -12, dy: -6 });
-  p.text(2.55, -0.95, 'near a, f/g is', { cls: 'small', anchor: 'end' });
-  p.text(2.55, -1.3, "close to f'(a)/g'(a)", { cls: 'small', anchor: 'end' });
+  p.text(2.55, -0.85, 'near a, f/g is', { cls: 'small', anchor: 'end' });
+  p.text(2.55, -1.35, "close to f'(a)/g'(a)", { cls: 'small', anchor: 'end' });
   return p.svg(opts('lhopital-rule', "The idea behind l'Hopital's rule", "Two curves, a solid f and a dashed g, both pass through the point x equals a on the x-axis, so f(a) and g(a) are both 0. The tangent to f at that point is drawn in red. Close to a, each curve is almost its tangent, so f(x) divided by g(x) is almost the ratio of the two gradients, f'(a) divided by g'(a)."));
 }
 
@@ -265,14 +267,14 @@ function trigSubstitution() {
 // ---------- Partial fractions with a quadratic factor ----------
 
 function irreducibleQuadratic() {
-  const p = graph({ xmin: -4.2, xmax: 4.2, ymin: -5.5, ymax: 12, xstep: 1, ystep: 2, tickLabels: false });
+  const p = graph({ xmin: -4.2, xmax: 4.2, ymin: -7, ymax: 12, height: 400, xstep: 1, ystep: 2, tickLabels: false });
   p.curve((x) => x * x + 4);
   p.curve((x) => x * x - 4, { cls: 'curve-b' });
   p.point(-2, 0).point(2, 0);
-  p.text(0, 9.0, 'y = x^2 + 4', { cls: 'alt' });
+  p.text(0, 9.8, 'y = x^2 + 4', { cls: 'alt' });
   p.text(0, 7.4, 'no real roots', { cls: 'small alt' });
   p.text(3.2, -3.2, 'y = x^2 - 4', { cls: 'small', anchor: 'middle' });
-  p.text(0, -5.1, 'roots -2 and 2', { cls: 'small' });
+  p.text(0, -6.6, 'roots -2 and 2', { cls: 'small' });
   return p.svg(opts('irreducible-quadratic', 'An irreducible quadratic and one that factorises', 'Two parabolas. The solid one, y equals x squared plus 4, sits wholly above the x-axis and never meets it, so it has no real roots and cannot be split into real brackets: it is irreducible. The dashed one, y equals x squared minus 4, crosses the axis at the two marked points x equals minus 2 and x equals 2, so it factorises as (x minus 2)(x plus 2).'));
 }
 
@@ -326,9 +328,9 @@ function improvedEuler() {
   p.line(0.75, 2 - 0.5, 1.15, 2 + 0.3, { cls: 'tangent' });
   p.raw(arrow(p.X(0), p.Y(1), p.X(1), p.Y(y1), { colour: 'strand', width: 5 }));
   p.point(0, 1, { label: 'start', dx: 12, dy: 28 }).point(1, 1 + k1, { label: 'Euler point', dx: 14, dy: 26 }).point(1, Math.E);
-  p.text(1, y1, `averaged step: ${round(y1, 2)}`, { cls: 'small alt', anchor: 'start', dx: 14, dy: 12 });
+  p.text(0.88, 3.15, 'averaged', { cls: 'small alt', anchor: 'end' }).text(0.88, 2.6, `step: ${round(y1, 2)}`, { cls: 'small alt', anchor: 'end' });
   p.text(1, Math.E, `exact: e = ${round(Math.E, 3)}`, { cls: 'small tangent-t', anchor: 'start', dx: 14, dy: -10 });
-  p.text(0.75, 1.5, 'slope 2 here', { cls: 'small tangent-t', anchor: 'end', dx: 40, dy: 40 });
+  p.text(0.7, 1.15, 'slope 2 here', { cls: 'small tangent-t', anchor: 'start' });
   return p.svg(opts('improved-euler-method', 'One step of the improved Euler method (averaging form)', 'One step of size 1 for dy by dx equals y, starting at the point (0, 1). A dashed line follows the starting gradient, 1, to the Euler point (1, 2). A short red line shows the gradient there, 2. The step actually taken, a solid arrow, uses the average of the two rises, 1.5, and lands at (1, 2.5). The dotted curve, the exact solution e to the x, reaches about 2.718, so the averaged step lands much closer than the Euler point.'));
 }
 

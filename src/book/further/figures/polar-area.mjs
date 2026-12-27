@@ -5,6 +5,7 @@
 // scale on both axes come from the polar-coordinates figures (polarPlane), which this file imports rather than copies.
 // The figures that sit beside a question have titles and descriptions that do not give the answer; the others may give the numbers.
 import { polarPlane, drawCurve, finish } from './polar-coordinates.mjs';
+import { yNameBesideAxis } from '../graph-marks.mjs';
 
 const SHADE_SAMPLES = 240;
 const THIRD = Math.PI / 3;
@@ -64,16 +65,16 @@ export const CHORD = Object.freeze({ spiral: (theta) => theta, from: THIRD, to: 
 /** The picture's box in graph units (x then y), the radii of the dashed rings and the length of the rays, per figure. */
 export const BOXES = Object.freeze({
   sweep: { x: [-2, 2], y: [-0.5, 1.5], radii: [0.5, 1, 1.5], rayLength: 2.2 },
-  cardioid: { x: [-1, 2.5], y: [-1.5, 1.5], radii: [1, 2], rayLength: 3 },
+  cardioid: { x: [-1, 2.5], y: [-1.5, 1.5], radii: [1, 2], rayLength: 3, hideY: [-1] },
   petal: { x: [-2.5, 2.5], y: [-2.5, 2.5], radii: [1, 2], rayLength: 3 },
-  ring: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5 },
-  twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
+  ring: { x: [-1.5, 4.5], y: [-3, 3], radii: [1, 2, 3, 4], rayLength: 5, hideY: [-2] },
+  twoCurves: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4, hideY: [-1] },
   common: { x: [-0.6, 3.4], y: [-2.3, 2.3], radii: [], rayLength: 5, width: 520, ticks: false },
   chord: { x: [-1.3, 0.8], y: [-0.3, 2.25], radii: [], rayLength: 3, width: 520, ticks: false, axes: false },
   loop: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
   slice: { x: [-0.5, 3], y: [-0.5, 3], radii: [1, 2, 3], rayLength: 3 },
   lineCut: { x: [-0.5, 2.5], y: [-1.25, 1.25], radii: [1, 2], rayLength: 3 },
-  readRose: { x: [-3.5, 3.5], y: [-3.5, 3.5], radii: [1, 2, 3], rayLength: 4 },
+  readRose: { x: [-3.5, 3.5], y: [-3.5, 3.5], radii: [1, 2, 3], rayLength: 4, hideY: [-2] },
 });
 
 /** Shades one region: for each piece, the points of the outer curve from `from` to `to`, then the points of the inner curve back again. */
@@ -176,11 +177,12 @@ export const FIGURES = {
     graph.parametric((t) => 0.7 * Math.cos(t), (t) => 0.7 * Math.sin(t), from, to, { cls: 'line', samples: 40 });
     graph.text(...at(1.4, (from + to) / 2), '\u03b4\u03b8', { cls: 'alt', dy: 8 });
     graph.point(0, 0, { open: true });
-    return finish(graph, {
+    const picture = finish(graph, {
       id: 'polar-area-slice',
       title: 'One thin sector between the circle r equals 2 and the cardioid r equals 2 plus 2 cos theta, with only its outer part shaded',
       desc: 'Part of a cardioid, drawn as a solid curve, and part of a circle of radius 2 about the origin, drawn as a dashed curve, in the first quarter of a polar grid. Two straight lines from the origin, a small angle apart (called delta theta), run out to the cardioid and make one thin sector. The part of the sector inside the circle is not shaded. The part between the circle and the cardioid is shaded. A measuring line beside the lower side, from the origin to the circle, is labelled r. A measuring line beside the upper side, from the origin to the cardioid, is labelled capital R.',
     });
+    return yNameBesideAxis(picture);
   },
 
   // ---- lesson 4: inside the cardioid r = 2 + 2 cos(theta) and outside the circle r = 2 ----

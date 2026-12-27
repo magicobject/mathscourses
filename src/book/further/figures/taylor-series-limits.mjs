@@ -5,6 +5,7 @@
 // is the Taylor polynomial of ln x about 1, by measuring the derivatives of ln x numerically, and that the picture is accurate
 // near x = 1 and drifts away further out.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { numbersAtEdges } from '../graph-marks.mjs';
 
 export const lnCurve = (x) => Math.log(x);
 /** The tangent to y = ln x at x = 1: the degree 1 Taylor polynomial. */
@@ -21,14 +22,15 @@ export const END = 0.65;
 export const FIGURES = {
   // ---- lesson 1: ln x and two Taylor polynomials about x = 1 ----
   'taylor-series-limits-ln': () => {
-    const graph = plane({ xmin: -0.5, xmax: 3, ymin: -2.5, ymax: 1.5, xstep: 0.5, ystep: 0.5, xlabel: 'x', ylabel: 'y' });
+    const graph = plane({ xmin: -0.5, xmax: 3, ymin: -2.5, ymax: 1.5, xstep: 0.5, ystep: 0.5, xlabel: 'x', ylabel: 'y', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 1 });
     graph.curve(lnCurve, { from: 0.12, to: 3 });
     graph.curve(lnDegreeOne, { cls: 'curve-c', from: -0.5, to: 2.5 });
     graph.curve(lnDegreeThree, { cls: 'curve-b', from: 0.12, to: 3 });
-    graph.point(1, 0, { label: '(1, 0)', dx: 14, dy: 22 });
-    graph.text(1.55, 0.22, 'solid: y = ln x', { anchor: 'start' });
-    graph.text(1.55, 0.02, 'dashed: degree 3', { anchor: 'start' });
-    graph.text(1.55, -0.18, 'dotted: degree 1', { anchor: 'start' });
+    graph.point(1, 0, { label: '(1, 0)', dx: 14, dy: 42 });
+    graph.text(1.62, -0.6, 'solid: y = ln x', { anchor: 'start' });
+    graph.text(1.62, -1.15, 'dashed: degree 3', { anchor: 'start' });
+    graph.text(1.62, -1.7, 'dotted: degree 1', { anchor: 'start' });
     return graph.svg({
       id: 'taylor-series-limits-ln',
       title: 'The graph of y equals ln x with its Taylor polynomials of degree 1 and degree 3 about x equals 1',

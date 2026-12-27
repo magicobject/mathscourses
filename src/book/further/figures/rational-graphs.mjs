@@ -75,7 +75,7 @@ export const FIGURES = {
   // ---- lesson 1: a fraction with a linear numerator and a linear denominator ----
   'rational-graphs-linear': () => {
     const graph = picture({ xmin: -4, xmax: 7, ymin: -6, ymax: 8 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipY: [-6] });
     graph.vline(1);
     graph.hline(2);
     graph.curve(linearOverLinear, { from: -4, to: 7 });
@@ -92,7 +92,7 @@ export const FIGURES = {
   // ---- lesson 1: the same shape of fraction, with its branches in the other two corners ----
   'rational-graphs-linear-other': () => {
     const graph = picture({ xmin: -6, xmax: 6, ymin: -8, ymax: 8 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipY: [-8] });
     graph.vline(-1);
     graph.hline(2);
     graph.curve(linearOverLinearOther, { from: -6, to: 6 });
@@ -109,7 +109,7 @@ export const FIGURES = {
   // ---- lesson 1, question: what is the number in front of x in the numerator? (nothing in the picture says) ----
   'rational-graphs-which-numbers': () => {
     const graph = picture({ xmin: -8, xmax: 6, ymin: -8, ymax: 10 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 2, ystep: 4, skipY: [-8] });
     graph.vline(-2);
     graph.hline(4);
     graph.curve(questionLinear, { from: -8, to: 6 });
@@ -122,7 +122,7 @@ export const FIGURES = {
   // ---- lesson 2: two vertical asymptotes, three pieces, and a crossing of the horizontal asymptote ----
   'rational-graphs-three-pieces': () => {
     const graph = picture({ xmin: -4, xmax: 8, ymin: -6, ymax: 6 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipY: [-6] });
     graph.vline(-1);
     graph.vline(3);
     graph.hline(1);
@@ -177,7 +177,7 @@ export const FIGURES = {
   // ---- lesson 2: a common factor cancelled, so one point is missing ----
   'rational-graphs-hole': () => {
     const graph = picture({ xmin: -6, xmax: 6, ymin: -2, ymax: 3 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 1, ystep: 1 });
+    edgeNumbers(graph, { xstep: 1, ystep: 1, skipY: [-2] });
     graph.vline(-2);
     graph.hline(1);
     graph.curve(withHole, { from: -6, to: 6 });
@@ -210,7 +210,7 @@ export const FIGURES = {
   // ---- lesson 3: an oblique asymptote ----
   'rational-graphs-oblique': () => {
     const graph = picture({ xmin: -5, xmax: 9, ymin: -8, ymax: 12 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 2, ystep: 4, skipY: [-8] });
     graph.vline(3);
     graph.line(-5, -3, 9, 11, { cls: 'guide' });
     graph.curve(obliqueCurve, { from: -5, to: 9, samples: 900 });
@@ -228,7 +228,7 @@ export const FIGURES = {
   // ---- lesson 3: a curve that crosses its own oblique asymptote ----
   'rational-graphs-oblique-crossing': () => {
     const graph = picture({ xmin: -6, xmax: 6, ymin: -8, ymax: 8 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 2, skipY: [-8] });
     graph.vline(-2);
     graph.vline(2);
     graph.line(-6, -6, 6, 6, { cls: 'guide' });
@@ -246,7 +246,7 @@ export const FIGURES = {
   // ---- lesson 4: the lines y = 4 and y = -4 touch the curve at its turning points ----
   'rational-graphs-range': () => {
     const graph = picture({ xmin: -5, xmax: 7, ymin: -10, ymax: 10 }, { xstep: 1, ystep: 2 });
-    edgeNumbers(graph, { xstep: 1, ystep: 2 });
+    edgeNumbers(graph, { xstep: 1, ystep: 4, skipY: [-10] });
     graph.vline(1);
     graph.hline(4);
     graph.hline(-4);
@@ -291,7 +291,7 @@ export const FIGURES = {
   // ---- lesson 5, question: where is the curve above the line? (nothing in the picture says) ----
   'rational-graphs-which-region': () => {
     const graph = picture({ xmin: -6, xmax: 9, ymin: -2, ymax: 2 }, { xstep: 1, ystep: 1 });
-    edgeNumbers(graph, { xstep: 1, ystep: 1 });
+    edgeNumbers(graph, { xstep: 2, ystep: 1, skipY: [-2] });
     graph.hline(1);
     graph.curve(bellCurve, { from: -6, to: 9, samples: 600 });
     graph.text(-5.9, 1.25, 'y = 1', { anchor: 'start' });

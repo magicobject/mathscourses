@@ -134,7 +134,8 @@ export const FIGURES = {
   },
   // ---- lesson 2, question: which kind of roots? (nothing in the picture says) ----
   'shm-damping-which-case': () => {
-    const graph = plane({ xmin: -0.5, xmax: 8, ymin: -4.5, ymax: 4.5, xstep: 1, ystep: 1, xlabel: 't', ylabel: 'x' });
+    const graph = plane({ xmin: -0.5, xmax: 8, ymin: -4.5, ymax: 4.5, xstep: 1, ystep: 1, xlabel: 't', ylabel: 'x', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 2 });
     graph.curve(questionMotion, { from: 0, to: 8 });
     graph.point(0, 4, { label: '(0, 4)', dx: 14, dy: -10 });
     return graph.svg({
@@ -145,12 +146,13 @@ export const FIGURES = {
   },
   // ---- lesson 3: light damping inside an envelope ----
   'shm-damping-light-envelope': () => {
-    const graph = plane({ xmin: -0.5, xmax: 5, ymin: -2.5, ymax: 2.5, xstep: 0.5, ystep: 0.5, xlabel: 't', ylabel: 'x' });
+    const graph = plane({ xmin: -0.5, xmax: 5, ymin: -2.5, ymax: 2.5, xstep: 0.5, ystep: 0.5, xlabel: 't', ylabel: 'x', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 1 });
     graph.curve(lightEnvelope, { cls: 'curve-c', from: 0, to: 5 });
     graph.curve((t) => -lightEnvelope(t), { cls: 'curve-c', from: 0, to: 5 });
     graph.curve(lightMotion, { from: 0, to: 5 });
     graph.point(0, 2, { label: '(0, 2)', dx: 14, dy: -10 });
-    graph.text(2.2, 1.5, 'x = e^(-t)(2cos 3t + sin 3t)', { anchor: 'start' });
+    graph.text(5, 1.5, 'x = e^(-t)(2cos 3t + sin 3t)', { anchor: 'end' });
     return graph.svg({
       id: 'shm-damping-light-envelope',
       title: 'The motion x equals e to the minus t times 2 cos 3t plus sin 3t, between the curves x equals plus and minus the square root of 5 times e to the minus t',
@@ -159,13 +161,14 @@ export const FIGURES = {
   },
   // ---- lesson 4: light, critical and heavy damping, all released from rest at x = 1 ----
   'shm-damping-three-cases': () => {
-    const graph = plane({ xmin: -0.5, xmax: 6, ymin: -0.5, ymax: 1.5, xstep: 0.5, ystep: 0.5, xlabel: 't', ylabel: 'x' });
+    const graph = plane({ xmin: -0.5, xmax: 6, ymin: -0.5, ymax: 1.5, xstep: 0.5, ystep: 0.5, xlabel: 't', ylabel: 'x', tickLabels: false });
+    numbersAtEdges(graph, { xstep: 1, ystep: 0.5 });
     graph.curve(lightFromRest, { from: 0, to: 6 });
     graph.curve(criticalFromRest, { cls: 'curve-b', from: 0, to: 6 });
     graph.curve(heavyFromRest, { cls: 'curve-c', from: 0, to: 6 });
     graph.point(0, 1, { label: '(0, 1)', dx: 14, dy: -10 });
-    graph.text(2.3, 0.8, 'dotted: b = 5', { anchor: 'start' });
-    graph.text(2.3, 0.62, 'dashed: b = 4', { anchor: 'start' });
+    graph.text(2.3, 1.05, 'dotted: b = 5', { anchor: 'start' });
+    graph.text(2.3, 0.72, 'dashed: b = 4', { anchor: 'start' });
     graph.text(3.0, -0.28, 'solid: b = 2', { anchor: 'start' });
     return graph.svg({
       id: 'shm-damping-three-cases',

@@ -3,6 +3,7 @@
 // helpers (../../alevel/term-figures/draw.mjs) and styled by public/css/book-alevel.css. Shapes are told apart by line style as well
 // as by colour: solid for the thing being defined, dashed or dotted for helpers.
 import { equal, opts, garrow } from '../../alevel/term-figures/draw.mjs';
+import { withoutOriginLabel } from './tick-labels.mjs';
 
 const THETA = '\u03b8';
 const PI = '\u03c0';
@@ -55,6 +56,7 @@ const point = (modulus, angle) => [modulus * Math.cos(angle), modulus * Math.sin
 
 export const FIGS = {};
 const add = (id, p, title, desc) => { FIGS[id] = p.svg(opts(id, title, desc)); };
+const addWithoutOrigin = (id, p, title, desc) => { add(id, p, title, desc); FIGS[id] = withoutOriginLabel(FIGS[id]); };
 
 // ---- complex-arithmetic ----
 
@@ -92,7 +94,7 @@ const add = (id, p, title, desc) => { FIGS[id] = p.svg(opts(id, title, desc)); }
   garrow(p, 0, 0, 2, -3, { colour: 'red', width: 5 });
   p.point(2, 3, { label: 'z = 2 + 3i', dx: 14, dy: -8 });
   p.point(2, -3, { label: 'z^(*) = 2 - 3i', dx: 14, dy: 28 });
-  add('complex-conjugate', p, 'The complex conjugate', 'The number 2 plus 3i and its conjugate 2 minus 3i drawn as arrows from the origin. They are mirror images of each other in the real axis: the dashed line joining the two points is crossed at right angles by the real axis.');
+  addWithoutOrigin('complex-conjugate', p, 'The complex conjugate', 'The number 2 plus 3i and its conjugate 2 minus 3i drawn as arrows from the origin. They are mirror images of each other in the real axis: the dashed line joining the two points is crossed at right angles by the real axis.');
 }
 
 // ---- argand-modulus-argument ----
@@ -241,7 +243,7 @@ const add = (id, p, title, desc) => { FIGS[id] = p.svg(opts(id, title, desc)); }
   p.point(0, 4, { label: `z_0 ${OMEGA}`, dx: 16, dy: -4 });
   p.point(-4, 0, { label: `z_0 ${OMEGA}^2`, dx: -16, dy: -12, anchor: 'end' });
   p.point(0, -4, { label: `z_0 ${OMEGA}^3`, dx: 16, dy: 22 });
-  p.text(2, 2, '4\u221a2', { cls: 'small', dx: 14, dy: -8 });
+  p.text(2, 2, '4\u221a2', { cls: 'small', anchor: 'end', dx: -10, dy: 20 });
   add('root-polygon', p, 'A regular polygon of roots', 'The four fourth roots of 256 on the Argand diagram: the points 4, 4i, minus 4 and minus 4i, equally spaced on a circle about the origin and joined into a square whose side is 4 root 2. Each corner is labelled as the first corner times a power of omega, which turns it on to the next corner anticlockwise.');
 }
 
@@ -287,7 +289,7 @@ const add = (id, p, title, desc) => { FIGS[id] = p.svg(opts(id, title, desc)); }
   arc(p, 0, 0, 0.68, 0, 3 * theta, 'curve-b');
   p.point(first[0], first[1], { label: 'z', dx: 12, dy: 8 });
   p.point(cubed[0], cubed[1], { label: 'z^3', dx: 12, dy: -10 });
-  p.text(0.5, 0.06, THETA, { cls: 'small' }).text(0.62, 0.5, '3' + THETA, { cls: 'small', dx: -14 });
+  p.text(0.55, 0.03, THETA, { cls: 'small' }).text(0.62, 0.5, '3' + THETA, { cls: 'small', dx: -14 });
   footnote(p, [[`z = cos ${THETA} + i sin ${THETA}`, 'alt']]);
   add('de-moivres-theorem', p, "De Moivre's theorem", 'The unit circle with a point z at angle theta and the point z cubed at angle three theta, both joined to the origin. A solid arc marks the angle theta and a dashed arc marks three theta: cubing a point on the unit circle multiplies its angle by 3 and leaves its distance from the origin at 1.');
 }
@@ -352,8 +354,8 @@ const add = (id, p, title, desc) => { FIGS[id] = p.svg(opts(id, title, desc)); }
   }
   p.point(a[0], a[1], { label: 'a', dx: -12, dy: -12, anchor: 'end' });
   p.point(b[0], b[1], { label: 'b', dx: 12, dy: -12 });
-  p.text(2.4, -0.8, 'locus', { cls: 'big alt', dx: 14, anchor: 'start' });
-  add('perpendicular-bisector-locus', p, 'A perpendicular bisector locus', 'Two points a and b joined by a dashed segment. A solid straight line crosses the segment at its midpoint at a right angle, and a small tick on each half of the segment shows that the two halves are equal. Every point of this line is the same distance from a as from b.');
+  p.text(0.15, 4.6, 'locus', { cls: 'big alt', anchor: 'start' });
+  addWithoutOrigin('perpendicular-bisector-locus', p, 'A perpendicular bisector locus', 'Two points a and b joined by a dashed segment. A solid straight line crosses the segment at its midpoint at a right angle, and a small tick on each half of the segment shows that the two halves are equal. Every point of this line is the same distance from a as from b.');
 }
 
 {
