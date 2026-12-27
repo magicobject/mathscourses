@@ -226,3 +226,13 @@ Before this file existed, each release PR recorded its check in one summary line
 | y6-sats-reasoning | Diagrams, Medium findings KS2B-52 (#783); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
 | y6-scale | Diagrams, Medium findings KS2B-54 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
 | y6-volume | Diagrams, Medium findings KS2B-56 (#784); no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-counting | Diagrams, Low finding KS2A-01; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-divide | Diagrams, Low finding KS2A-08; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-fractions-add-sub | Diagrams, Low finding KS2A-10; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y3-time-units | Diagrams, Low finding KS2A-17; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-negative | Diagrams, Low finding KS2A-22; no question changed | independent agent (did not draw) | 27 Dec 2026 | no maths error or answer leak. Fixed before the PR: thermometer far too tall on a wide screen | fixed and re-rendered by the checker |
+| y4-hundredths | Diagrams, Low finding KS2A-32; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-money | Diagrams, Low finding KS2A-33; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-symmetry | Diagrams, Low finding KS2A-44; no question changed | independent agent (did not draw) | 27 Dec 2026 | no maths error or answer leak. Fixed before the PR: finished grid drawn at a different size from the start grid | fixed and re-rendered by the checker |
+| y5-fractions-mult | Diagrams, Low finding KS2B-10; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y6-pie-charts | Diagrams, Low finding KS2B-50; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
