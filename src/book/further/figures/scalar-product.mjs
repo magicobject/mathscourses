@@ -6,6 +6,7 @@
 //   1. to 3. Two arrows from one point: acute (a.b > 0), a right angle (a.b = 0), obtuse (a.b < 0).
 //   4. The two crossing lines of the lesson 6 worked example, with the angle between their directions and the acute one beside it.
 //   5. The triangle of the lesson 7 worked example, with the inside angle at B and the outside one that AB and BC measure.
+//   6. The triangle with sides a, b and b - a, for the cosine rule proof.
 import { plane } from '../../alevel/figure-lib.mjs';
 
 /** The pairs of vectors in the three sign pictures. The right-angle pair is the page's own (2, 0) and (0, 5). */
@@ -27,6 +28,9 @@ export const crossingPoint = ([first, second]) => {
 
 export const dot = ([ux, uy], [vx, vy]) => ux * vx + uy * vy;
 export const angleBetweenDegrees = (u, v) => (Math.acos(dot(u, v) / (Math.hypot(...u) * Math.hypot(...v))) * 180) / Math.PI;
+
+/** The two sides from one point in the picture for the cosine rule proof. */
+export const PROOF_SIDES = Object.freeze({ a: [5, 0.6], b: [1.8, 3.4] });
 
 const WIDTH = 600;
 const MARGIN = Object.freeze({ left: 30, right: 30, top: 30, bottom: 30 });
@@ -181,6 +185,25 @@ export const FIGURES = {
       id: 'scalar-product-triangle',
       title: 'Triangle ABC with the angle inside at B, and the outside angle between AB carried on and BC',
       desc: 'The triangle with corners A at (1, 2), B at (4, 6) and C at (7, 2), so B is at the top. Solid arrows go from B to A and from B to C, and the angle between them inside the triangle is marked 73.7 degrees. The side AB is carried on past B as a dashed arrow. The angle between that dashed arrow and the arrow from B to C, outside the triangle, is marked 106.3 degrees. The two angles add to 180 degrees.',
+    });
+  },
+  // ---- why it works: the triangle that the cosine rule is used in ----
+  'scalar-product-cosine-rule': () => {
+    const { a, b } = PROOF_SIDES;
+    const graph = blankPlane([-1.4, 6.6], [-0.9, 4.3]);
+    arrow(graph, [0, 0], a, { name: 'a' });
+    arrow(graph, [0, 0], b, { name: 'b' });
+    arrow(graph, a, b, { name: 'b-a' });
+    const middle = angleArc(graph, [0, 0], 0.75, a, b);
+    graph.text(1.15 * Math.cos(middle), 1.15 * Math.sin(middle), '\u03b8', { dy: 8 });
+    graph.text(2.9, -0.35, 'a, length |a|');
+    graph.text(0.55, 2.15, 'b, length |b|', { anchor: 'end' });
+    graph.text(3.85, 2.72, 'b - a,', { anchor: 'start' });
+    graph.text(3.85, 2.12, 'length |b - a|', { anchor: 'start' });
+    return graph.svg({
+      id: 'scalar-product-cosine-rule',
+      title: 'The triangle with sides a, b and b - a, and the angle theta between a and b',
+      desc: 'Two arrows a and b start at the same point, with the angle theta between them marked by an arc. A third arrow, labelled b - a, goes from the tip of a to the tip of b and closes the triangle. The three sides are labelled with their lengths: the modulus of a, the modulus of b and the modulus of b - a.',
     });
   },
 };

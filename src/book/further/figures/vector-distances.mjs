@@ -11,6 +11,7 @@
 // A drawing of space is not to scale along the x-axis and right angles do not look like right angles, so a shortest distance does not
 // look perpendicular. The figure that asks a question says that the picture cannot decide it.
 import { scene, arrow, guide, edge, mark, finish, r } from '../../alevel/figures/vectors-3d.mjs';
+import { plane } from '../../alevel/figure-lib.mjs';
 import { patchCorners, footOnPlane } from './vector-planes.mjs';
 import { shadeFace, equalMarks, squareCorner, words } from '../space-lib.mjs';
 
@@ -40,6 +41,17 @@ function patch(picture, name, plane) {
 /** The part of the line r = point + t direction from t = from to t = to, as an arrow (so it also shows which way t increases). */
 function lineArrow(picture, { name, line, from, to, text = '', at = 0.5, cls = 'curve' }) {
   arrow(picture, { name, from: along(line.point, line.direction, from), vec: line.direction.map((entry) => entry * (to - from)), text, cls, t: at });
+}
+
+const two = (value) => (Math.round(value * 100) / 100).toString();
+/** Lesson 4, second picture: the view turned so that n = (1, 2, 2) points straight up. A unit along n is drawn as cos 20 of a unit, and depth
+ * as sin 20, so the two lines keep different slopes. It gives [to the right, up], measured from the point (1, 0, 2) of l_1. */
+export function turnedView(point) {
+  const offset = point.map((entry, axis) => entry - SHAPES.skew.first.point[axis]);
+  const measuredAlong = (direction) => offset.reduce((sum, entry, axis) => sum + entry * direction[axis], 0) / Math.hypot(...direction);
+  const [level, other, upwards] = [measuredAlong([-2, 0, 1]), measuredAlong([2, -5, 4]), measuredAlong([1, 2, 2])]; // three directions at right angles
+  const [round, tilt] = [(-50 * Math.PI) / 180, (20 * Math.PI) / 180];
+  return [level * Math.cos(round) + other * Math.sin(round), upwards * Math.cos(tilt) + (other * Math.cos(round) - level * Math.sin(round)) * Math.sin(tilt)];
 }
 
 export const FIGURES = {
@@ -122,28 +134,6 @@ export const FIGURES = {
     });
   },
 
-  // ---- lesson 5: the reflection of the same point in the same plane ----
-  'vector-distances-reflection': () => {
-    const { plane, P, foot } = SHAPES.pointPlane;
-    const image = along(foot, between(P, foot), 1);
-    const st = scene('vector-distances-reflection', { axes: { x: 3, y: 3, z: 3 }, maxUnit: 105, maxH: 560 });
-    // A long narrow strip of the plane, so that P is drawn above it and its image below. The far half of the line goes behind the strip.
-    const strip = { ...plane, inPlane: [r(1, -2, 0), r(1, 0, -1)], reach: [0.8, 0.25] };
-    guide(st, { name: 'beyond', from: foot, vec: between(foot, image) });
-    shadeFace(st, { name: 'plane', corners: patchCorners(strip) });
-    patch(st, 'plane', strip);
-    guide(st, { name: 'to-foot', from: P, vec: between(P, foot) });
-    equalMarks(st, { name: 'PF', from: P, to: foot });
-    equalMarks(st, { name: 'FP', from: foot, to: image, at: 0.7 });
-    mark(st, { name: 'P', at: P, text: 'P' });
-    mark(st, { name: 'F', at: foot, text: 'F' });
-    mark(st, { name: 'image', at: image, text: "P'" });
-    return finish(st, {
-      title: 'A point P, the foot F of its perpendicular to a plane, and the reflection P prime the same distance beyond',
-      desc: 'Three axes meet at the origin O, (0, 0, 0). A long shaded strip of the plane 2x + y + 2z = 5 is drawn. A dashed line starts at P, (3, 2, 3), meets the plane at F, (1, 1, 1), and goes on behind the strip in the same direction to P prime, (-1, 0, -1), on the other side. Two short strokes across PF and two across F P prime show that the two lengths are equal. The picture is not to scale along the x-axis, so the line does not look perpendicular to the plane.',
-    });
-  },
-
   // ---- a question: a line alongside a plane (no answer in the title or description) ----
   'vector-distances-alongside': () => {
     const { plane, line, P } = SHAPES.alongside;
@@ -169,6 +159,70 @@ export const FIGURES = {
     return finish(st, {
       title: 'Two skew lines l1 and l2, and the shortest distance between them',
       desc: 'Three axes meet at the origin O, (0, 0, 0). Two straight lines are drawn, each with an arrow. l 1 is r = (1, 0, 2) + s times (0, -1, 1) and l 2 is r = (0, 2, 5) + t times (2, -1, 0). They are not parallel and they never meet, so they are skew. A dashed segment joins the point A of l 1, at (1, -1, 3), to the point B of l 2, at (2, 1, 5). It is the shortest way between the two lines: it meets both at a right angle. The picture is not to scale along the x-axis, so the right angles do not look like right angles.',
+    });
+  },
+
+  // ---- lesson 4: the vector from one line to the other, and its part along n ----
+  'vector-distances-skew-component': () => {
+    const { first, second, A, B } = SHAPES.skew;
+    const [a, b] = [first.point, second.point];
+    const n = between(A, B); // the shortest segment is the part of b - a along n
+    const corner = along(a, n, 1);
+    const graph = plane({ xmin: -1.6, xmax: 2.6, ymin: -0.95, ymax: 3.95, width: 540, height: 630, left: 0, right: 0, top: 0, bottom: 0, axes: false, grid: false, ticks: false });
+    const list = (point) => point.map((entry) => Math.round(entry * 1e6) / 1e6 + 0).join(',');
+    const segment = (cls, name, from, to, hasHead = false) => {
+      const [[x1, y1], [x2, y2]] = [from, to].map((point) => { const [x, y] = turnedView(point); return [graph.X(x), graph.Y(y)]; });
+      const length = Math.hypot(x2 - x1, y2 - y1);
+      const [ux, uy] = [(x2 - x1) / length, (y2 - y1) / length];
+      const stop = hasHead ? 18 : 0;
+      const head = hasHead ? `<polygon class="arrowhead" points="${two(x2)},${two(y2)} ${two(x2 - 20 * ux - 8 * uy)},${two(y2 - 20 * uy + 8 * ux)} ${two(x2 - 20 * ux + 8 * uy)},${two(y2 - 20 * uy - 8 * ux)}"/>` : '';
+      graph.raw(`<g data-segment="${name}" data-from="${list(from)}" data-to="${list(to)}"><line class="${cls}" x1="${two(x1)}" y1="${two(y1)}" x2="${two(x2 - stop * ux)}" y2="${two(y2 - stop * uy)}"/>${head}</g>`);
+    };
+    segment('curve', 'l1', along(a, first.direction, -1.1), along(a, first.direction, 1.7));
+    segment('curve', 'l2', along(b, second.direction, -0.3), along(b, second.direction, 1.35));
+    segment('guide', 'shortest', A, B);
+    segment('guide', 'across', corner, b);
+    const unit = (vec) => vec.map((entry) => entry / Math.hypot(...vec));
+    const [down, side] = [unit(between(corner, a)), unit(between(corner, b))];
+    const square = [along(corner, down, 0.25), along(along(corner, down, 0.25), side, 0.25), along(corner, side, 0.25)].map((point) => { const [x, y] = turnedView(point); return `${two(graph.X(x))} ${two(graph.Y(y))}`; });
+    graph.raw(`<path class="line" fill="none" d="M${square.join(' L')}"/>`);
+    segment('curve-b', 'n', a, corner, true);
+    segment('curve-c', 'b-a', a, b, true);
+    for (const point of [a, b, A, B]) graph.point(...turnedView(point));
+    graph.text(-0.16, 1.5, 'n', { anchor: 'end' });
+    graph.text(0.97, 1.75, 'b - a', { anchor: 'start' });
+    graph.text(-0.12, -0.34, `(${a.join(', ')})`, { anchor: 'end' });
+    graph.text(1.58, 2.98, `(${b.join(', ')})`, { anchor: 'start' });
+    graph.text(-0.92, 0.12, 'A', { anchor: 'end' });
+    graph.text(-0.74, 3.42, 'B');
+    graph.text(0.95, -0.5, 'l_1', { anchor: 'start' });
+    graph.text(2.2, 3.5, 'l_2', { anchor: 'start' });
+    return graph.svg({
+      id: 'vector-distances-skew-component',
+      title: 'The vector b - a from one skew line to the other, and its part along n, which is as long as the shortest segment AB',
+      desc: 'The two skew lines of the picture before, seen from another side, so that n points straight up. The line l 1 is low in the picture and l 2 is high above it. A slanting dotted arrow b - a goes from the point (1, 0, 2) of l 1 to the point (0, 2, 5) of l 2. From (1, 0, 2) a dashed arrow n, (1, 2, 2), goes straight up. A thin dashed line joins its tip to (0, 2, 5), and a square mark shows the right angle at the tip, so the slanting arrow is the longest side of a right-angled triangle. To the left, the shortest segment from A on l 1 to B on l 2 is dashed too. It is parallel to n and has the same length.',
+    });
+  },
+
+  // ---- lesson 5: the reflection of the same point in the same plane ----
+  'vector-distances-reflection': () => {
+    const { plane, P, foot } = SHAPES.pointPlane;
+    const image = along(foot, between(P, foot), 1);
+    const st = scene('vector-distances-reflection', { axes: { x: 3, y: 3, z: 3 }, maxUnit: 105, maxH: 560 });
+    // A long narrow strip of the plane, so that P is drawn above it and its image below. The far half of the line goes behind the strip.
+    const strip = { ...plane, inPlane: [r(1, -2, 0), r(1, 0, -1)], reach: [0.8, 0.25] };
+    guide(st, { name: 'beyond', from: foot, vec: between(foot, image) });
+    shadeFace(st, { name: 'plane', corners: patchCorners(strip) });
+    patch(st, 'plane', strip);
+    guide(st, { name: 'to-foot', from: P, vec: between(P, foot) });
+    equalMarks(st, { name: 'PF', from: P, to: foot });
+    equalMarks(st, { name: 'FP', from: foot, to: image, at: 0.7 });
+    mark(st, { name: 'P', at: P, text: 'P' });
+    mark(st, { name: 'F', at: foot, text: 'F' });
+    mark(st, { name: 'image', at: image, text: "P'" });
+    return finish(st, {
+      title: 'A point P, the foot F of its perpendicular to a plane, and the reflection P prime the same distance beyond',
+      desc: 'Three axes meet at the origin O, (0, 0, 0). A long shaded strip of the plane 2x + y + 2z = 5 is drawn. A dashed line starts at P, (3, 2, 3), meets the plane at F, (1, 1, 1), and goes on behind the strip in the same direction to P prime, (-1, 0, -1), on the other side. Two short strokes across PF and two across F P prime show that the two lengths are equal. The picture is not to scale along the x-axis, so the line does not look perpendicular to the plane.',
     });
   },
 };

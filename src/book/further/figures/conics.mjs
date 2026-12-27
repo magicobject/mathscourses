@@ -14,7 +14,9 @@
 //   6. A question figure: y^2/4 - x^2/9 = 1, labelled only at its two points on the y-axis.
 //   7. Lesson 4: the unit circle and its image under the stretch, and xy = 2 and its image after a turn of 45 degrees.
 //   8. Lesson 5: three parallel lines and an ellipse (words on the lines and no numbers), and a line parallel to the axis of a parabola.
+//   9. Lesson 1: a double cone cut four ways, each edge worked out from the cone and the sheet (../cone-lib.mjs).
 import { plane } from '../../alevel/figure-lib.mjs';
+import { drawCutCone, HEIGHT, RADIUS_PER_HEIGHT } from '../cone-lib.mjs';
 
 /** The ellipse x^2/9 + y^2/4 = 1 as (3 cos t, 2 sin t). */
 export const ellipsePoint = (t) => [3 * Math.cos(t), 2 * Math.sin(t)];
@@ -87,7 +89,33 @@ function arrowAlong(graph, points, name) {
   graph.raw(`<g data-moves="${name}"><path class="tangent" d="${body.map(([x, y], index) => `${index ? 'L' : 'M'}${fmt(x)} ${fmt(y)}`).join(' ')}"/><polygon class="arrowhead" style="fill:var(--c-oops)" points="${fmt(tipX)},${fmt(tipY)} ${fmt(tipX - 15 * ux - 8 * uy)},${fmt(tipY - 15 * uy + 8 * ux)} ${fmt(tipX - 15 * ux + 8 * uy)},${fmt(tipY - 15 * uy - 8 * ux)}"/></g>`);
 }
 
+/** Lesson 1: the four sheets that cut the cone. A side of the cone has the slope 1 / RADIUS_PER_HEIGHT, and the parabola's sheet has it too. */
+const SIDE_SLOPE = 1 / RADIUS_PER_HEIGHT;
+/** The part of the sheet z = height + slope x with x from `from` to `to` and y from -half to half. */
+const slopingSheet = (height, slope, from, to, half) => [[from, -half], [to, -half], [to, half], [from, half]].map(([x, y]) => [x, y, height + slope * x]);
+export const CONE_CUTS = Object.freeze([
+  { name: 'circle', sheet: { slope: 0, height: 0.62 }, corners: slopingSheet(0.62, 0, -0.62, 0.62, 0.62) },
+  { name: 'ellipse', sheet: { slope: -0.55, height: 0.55 }, corners: slopingSheet(0.55, -0.55, -0.72, 0.5, 0.62) },
+  { name: 'parabola', sheet: { slope: -SIDE_SLOPE, height: 0.42 }, corners: slopingSheet(0.42, -SIDE_SLOPE, -0.42, 0.36, 0.68), side: [[RADIUS_PER_HEIGHT * HEIGHT, 0, -HEIGHT], [-RADIUS_PER_HEIGHT * HEIGHT, 0, HEIGHT]] },
+  { name: 'hyperbola', sheet: { x: 0.24 }, corners: [[0.24, -0.66, -1.05], [0.24, -0.66, 1.05], [0.24, 0.66, 1.05], [0.24, 0.66, -1.05]] },
+]);
+
 export const FIGURES = {
+  // ---- lesson 1: a double cone cut four ways ----
+  'conics-four-cuts': () => {
+    const canvas = plane({ width: 540, height: 760, left: 0, right: 0, top: 0, bottom: 0, axes: false, grid: false, ticks: false });
+    CONE_CUTS.forEach(({ name, sheet, corners, side }, index) => {
+      const [centreX, centreY] = [135 + 270 * (index % 2), 168 + 380 * Math.floor(index / 2)];
+      drawCutCone(canvas, { name, centreX, centreY, unit: 122, sheet, corners, side });
+      canvas.note(centreX, centreY + 188, name, { anchor: 'middle' });
+    });
+    return canvas.svg({
+      id: 'conics-four-cuts',
+      title: 'A double cone cut by a flat sheet in four ways, which give a circle, an ellipse, a parabola and a hyperbola',
+      desc: 'Four pictures of the same double cone: two cones that meet at their points, one opening upwards and one opening downwards. In each, a flat sheet cuts the cone and the edge of the cut is drawn heavy, dashed where it goes round the far side. In the first the sheet is level and the edge is a circle. In the second the sheet is tilted a little and the edge is an ellipse, a closed oval. In the third the sheet is parallel to a side of the cone, which is marked with a dashed line, and the edge is a parabola, which stays in the upper cone and never closes. In the fourth the sheet is upright and cuts both cones, and the edge is a hyperbola, in two separate pieces.',
+    });
+  },
+
   // ---- lesson 1: an ellipse centred on the origin ----
   'conics-ellipse': () => {
     const graph = plane({ xmin: -5, xmax: 5, ymin: -3, ymax: 3, xstep: 1, ystep: 1, ...bare });
@@ -102,6 +130,7 @@ export const FIGURES = {
       desc: 'A graph with x from minus 5 to 5 and y from minus 3 to 3. A smooth closed oval is centred on the origin. It is wider than it is tall. It meets the x-axis at the dots at 3, 0 and minus 3, 0, and the y-axis at the dots at 0, 2 and 0, minus 2. The oval is the same on both sides of each axis.',
     });
   },
+
   // ---- lesson 1: a hyperbola with its asymptotes ----
   'conics-hyperbola': () => {
     const graph = plane({ xmin: -7, xmax: 7, ymin: -6, ymax: 6, xstep: 1, ystep: 1, ...HYPERBOLA_FRAME, ...bare });
@@ -120,6 +149,7 @@ export const FIGURES = {
       desc: 'A graph with x from minus 7 to 7 and y from minus 6 to 6, with the same scale on both axes. A curve in two separate pieces: one branch opens to the right from the dot at 2, 0 and the other opens to the left from the dot at minus 2, 0. Two dashed straight lines cross at the origin, with gradients 3 over 2 and minus 3 over 2. Each branch bends towards the dashed lines and gets closer and closer to them without touching them. The curve never meets the y-axis.',
     });
   },
+
   // ---- lesson 1: a parabola ----
   'conics-parabola': () => {
     const graph = plane({ xmin: -1.5, xmax: 7.5, ymin: -6.5, ymax: 6.5, xstep: 1, ystep: 1, ...bare });
@@ -133,6 +163,7 @@ export const FIGURES = {
       desc: 'A graph with x from minus 1.5 to 7.5 and y from minus 6.5 to 6.5. A smooth curve like a sideways U starts at the origin and opens to the right, symmetrical about the x-axis, getting wider as it goes. The dots at 2, 4 and 2, minus 4 are on it, one above the axis and one below it, at the same distance from the y-axis.',
     });
   },
+
   // ---- lesson 1: a rectangular hyperbola ----
   'conics-rectangular': () => {
     const graph = plane({ xmin: -6, xmax: 6, ymin: -5, ymax: 5, xstep: 1, ystep: 1, height: 560, ...bare });
@@ -148,19 +179,7 @@ export const FIGURES = {
       desc: 'A graph with x from minus 6 to 6 and y from minus 5 to 5. A curve in two separate pieces: one in the top-right quarter of the graph and one in the bottom-left quarter, each a mirror image of the other through the origin. The piece in the top-right quarter falls from the dot at 1, 4 through the dot at 2, 2 to the dot at 4, 1, and gets closer and closer to the x-axis and the y-axis without touching either.',
     });
   },
-  // ---- lesson 3: a moved ellipse ----
-  'conics-moved-ellipse': () => {
-    const graph = plane({ xmin: -3, xmax: 9, ymin: -4, ymax: 3, xstep: 1, ystep: 1, ...bare });
-    graph.parametric((t) => movedEllipsePoint(t)[0], (t) => movedEllipsePoint(t)[1], 0, 2 * Math.PI);
-    graph.point(3, -1, { label: '(3, -1)', dx: 12, dy: -14 });
-    graph.point(7, -1, { label: '(7, -1)', dx: 12, dy: 30 });
-    graph.point(-1, -1, { label: '(-1, -1)', dx: -12, dy: 30, anchor: 'end' });
-    return graph.svg({
-      id: 'conics-moved-ellipse',
-      title: 'The ellipse x minus 3 all squared over 16 plus y plus 1 all squared over 4 equals 1, with its centre and its two end points on the line y equals minus 1',
-      desc: 'A graph with x from minus 3 to 9 and y from minus 4 to 3. A smooth closed oval, wider than it is tall, is centred on the dot at 3, minus 1, which is to the right of the y-axis and below the x-axis. The dots at 7, minus 1 and minus 1, minus 1 are the right-hand and left-hand ends of the oval. The oval crosses the x-axis twice and the y-axis twice.',
-    });
-  },
+
   // ---- lesson 2, question: which equation? (nothing in the picture says) ----
   'conics-which-conic': () => {
     const graph = plane({ xmin: -6, xmax: 6, ymin: -5, ymax: 5, xstep: 1, ystep: 1, ...bare });
@@ -175,6 +194,21 @@ export const FIGURES = {
       desc: 'A graph with x from minus 6 to 6 and y from minus 5 to 5. A curve in two separate pieces: one lies above the x-axis and one below it. The upper piece has its lowest point at the dot at 0, 2 and rises on both sides of it, and the lower piece has its highest point at the dot at 0, minus 2 and falls on both sides of it. The two pieces are mirror images of each other in the x-axis, and the curve never meets the x-axis.',
     });
   },
+
+  // ---- lesson 3: a moved ellipse ----
+  'conics-moved-ellipse': () => {
+    const graph = plane({ xmin: -3, xmax: 9, ymin: -4, ymax: 3, xstep: 1, ystep: 1, ...bare });
+    graph.parametric((t) => movedEllipsePoint(t)[0], (t) => movedEllipsePoint(t)[1], 0, 2 * Math.PI);
+    graph.point(3, -1, { label: '(3, -1)', dx: 12, dy: -14 });
+    graph.point(7, -1, { label: '(7, -1)', dx: 12, dy: 30 });
+    graph.point(-1, -1, { label: '(-1, -1)', dx: -12, dy: 30, anchor: 'end' });
+    return graph.svg({
+      id: 'conics-moved-ellipse',
+      title: 'The ellipse x minus 3 all squared over 16 plus y plus 1 all squared over 4 equals 1, with its centre and its two end points on the line y equals minus 1',
+      desc: 'A graph with x from minus 3 to 9 and y from minus 4 to 3. A smooth closed oval, wider than it is tall, is centred on the dot at 3, minus 1, which is to the right of the y-axis and below the x-axis. The dots at 7, minus 1 and minus 1, minus 1 are the right-hand and left-hand ends of the oval. The oval crosses the x-axis twice and the y-axis twice.',
+    });
+  },
+
   // ---- lesson 4: a circle stretched into an ellipse ----
   'conics-stretch': () => {
     const graph = smallPlane([-3.4, 3.4], [-2.5, 2.75]);
@@ -199,6 +233,7 @@ export const FIGURES = {
       desc: 'Axes x and y with the same scale on both. A dashed circle of radius 1, labelled circle, is centred on the origin. Round it is a solid oval, labelled image, with the same centre. It is wider than it is tall. An arrow along the x-axis goes from the dot at 1, 0 on the circle to the dot at 3, 0 on the oval. An arrow along the y-axis goes from the dot at 0, 1 on the circle to the dot at 0, 2 on the oval.',
     });
   },
+
   // ---- lesson 4: xy = 2 turned through 45 degrees ----
   'conics-turn': () => {
     const reach = 3.8;
@@ -228,6 +263,7 @@ export const FIGURES = {
       desc: 'Axes x and y with the same scale on both. A dashed curve labelled x y = 2 has two pieces, one in the top right quarter and one in the bottom left quarter. A solid curve labelled y squared minus x squared = 4 also has two pieces, one above the x-axis and one below it. Two dotted lines, labelled y = x and y = minus x, cross at the origin, and the solid curve gets closer and closer to them. A curved arrow, labelled 45 degrees, goes anticlockwise from the dot at root 2, root 2 on the dashed curve to the dot at 0, 2 on the solid curve.',
     });
   },
+
   // ---- lesson 5: a line that cuts, touches or misses a conic (no numbers: the values of k are asked for below it) ----
   'conics-three-lines': () => {
     const graph = smallPlane([-3.7, 3.5], [-1.95, 2.35]);
@@ -247,6 +283,7 @@ export const FIGURES = {
       desc: 'Axes x and y with the same scale on both. An oval is centred on the origin. It is wider than it is tall. Three parallel lines slope up to the right. The lowest, labelled two points, crosses the oval at two dots. The next one up, labelled tangent, touches the oval at one dot on its upper left side. The highest, labelled misses, does not meet the oval at all.',
     });
   },
+
   // ---- lesson 5: a line that meets a parabola once and is not a tangent ----
   'conics-parallel-line': () => {
     const graph = smallPlane([-3, 8.6], [-4.8, 8.2]);

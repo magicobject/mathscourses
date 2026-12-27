@@ -23,7 +23,9 @@ import {
   FIGURES, ellipsePoint, ELLIPSE_POINTS, hyperbolaRightPoint, hyperbolaLeftPoint, HYPERBOLA_POINTS, HYPERBOLA_ASYMPTOTE_SLOPE, parabolaPoint,
   PARABOLA_POINTS, rectangularHeight, RECTANGULAR_POINTS, movedEllipsePoint, MOVED_ELLIPSE_POINTS, questionUpperPoint, questionLowerPoint, QUESTION_POINTS,
   STRETCH, TURN, imageUnder, unitCirclePoint, turnedCurvePoint, LINE_ELLIPSE_K, lineEllipsePoint, lineEllipseMeetings, PARABOLA_LINES,
+  CONE_CUTS,
 } from '../src/book/further/figures/conics.mjs';
+import { RADIUS_PER_HEIGHT, HEIGHT } from '../src/book/further/cone-lib.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -622,7 +624,7 @@ test('the show-that parts are true: tested with numbers', () => {
 });
 
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['conics-ellipse', 'conics-hyperbola', 'conics-moved-ellipse', 'conics-parabola', 'conics-parallel-line', 'conics-rectangular', 'conics-stretch', 'conics-three-lines', 'conics-turn', 'conics-which-conic']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['conics-ellipse', 'conics-four-cuts', 'conics-hyperbola', 'conics-moved-ellipse', 'conics-parabola', 'conics-parallel-line', 'conics-rectangular', 'conics-stretch', 'conics-three-lines', 'conics-turn', 'conics-which-conic']);
   for (const t of [0, 0.4, 1.9, 4.2]) {
     assert.ok(onCurve(ellipseF(9, 4), ellipsePoint(t)));
     assert.ok(onCurve(parabolaF(8), parabolaPoint(t - 2)));
@@ -652,7 +654,7 @@ test('the figures are drawn from curves that satisfy their equations, with the d
     const svg = FIGURES[id]();
     assert.match(svg, new RegExp(`<title id="${id}-t">[^<]{20,}</title>`));
     assert.match(svg, new RegExp(`<desc id="${id}-d">[^<]{80,}</desc>`));
-    assert.ok(!/<text[^>]*>[^<]*(?:hyperbola|ellipse|parabola)/i.test(svg), `${id}: no label names the curve`);
+    if (id !== 'conics-four-cuts') assert.ok(!/<text[^>]*>[^<]*(?:hyperbola|ellipse|parabola)/i.test(svg), `${id}: no label names the curve`);
   }
   const questionSvg = FIGURES['conics-which-conic']();
   assert.ok(!/hyperbola|ellipse|parabola|asymptote|equation/i.test(/<title[\s\S]*?<\/desc>/.exec(questionSvg)[0]), 'the question figure does not name the curve');
@@ -777,4 +779,37 @@ test('the page builds on the four prerequisites and nothing else, and the topic 
   assert.match(extras, /ellipse/);
   const figures = readFileSync(join(ROOT, 'src', 'book', 'further', 'figures', 'conics.mjs'), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(figures), 'the figures file is plain ASCII');
+});
+
+test('each cut of the cone is worked out: its points are on the cone and on the sheet, and the sheet is tilted as the name needs', () => {
+  const svg = FIGURES['conics-four-cuts']();
+  const read = (text) => text.split(' ').map((point) => point.split(',').map(Number));
+  const pictures = [...svg.matchAll(/<g data-cone="(\w+)">([\s\S]*?)<\/g>/g)].map((found) => ({
+    name: found[1],
+    corners: read(/data-sheet="([^"]*)"/.exec(found[2])[1]),
+    cut: [...found[2].matchAll(/data-cut="([^"]*)"/g)].flatMap((run) => read(run[1])),
+    side: /data-side="([^"]*)"/.exec(found[2])?.[1],
+  }));
+  assert.deepEqual(pictures.map(({ name }) => name), ['circle', 'ellipse', 'parabola', 'hyperbola']);
+  assert.deepEqual(CONE_CUTS.map(({ name }) => name), ['circle', 'ellipse', 'parabola', 'hyperbola']);
+  const sideSlope = 1 / RADIUS_PER_HEIGHT;
+  const slopes = { circle: 0, ellipse: -0.55, parabola: -sideSlope };
+  for (const { name, corners, cut } of pictures) {
+    assert.ok(cut.length > 60, name);
+    const isOnSheet = ([x, , z]) => (name === 'hyperbola' ? close(x, corners[0][0], 1e-4) : close(z - corners[0][2], slopes[name] * (x - corners[0][0]), 1e-4));
+    for (const corner of corners) assert.ok(isOnSheet(corner), `${name}: a corner of the sheet`);
+    for (const point of cut) {
+      assert.ok(isOnSheet(point), `${name}: on the sheet`);
+      assert.ok(close(Math.hypot(point[0], point[1]), RADIUS_PER_HEIGHT * Math.abs(point[2]), 1e-4), `${name}: on the cone`);
+    }
+  }
+  const heights = (name) => pictures.find((picture) => picture.name === name).cut.map((point) => point[2]);
+  assert.ok(Math.max(...heights('circle')) - Math.min(...heights('circle')) < 1e-5, 'a level sheet');
+  assert.ok(Math.abs(slopes.ellipse) < sideSlope && Math.max(...heights('ellipse')) < HEIGHT - 0.05 && Math.min(...heights('ellipse')) > 0, 'the ellipse closes inside the cone that is drawn');
+  assert.ok(Math.min(...heights('parabola')) > 0 && Math.max(...heights('parabola')) > HEIGHT - 0.05, 'the parabola is in the upper half and runs out of it');
+  assert.ok(Math.min(...heights('hyperbola')) < 0 && Math.max(...heights('hyperbola')) > 0, 'the hyperbola is in both halves');
+  // the marked side of the cone is on the cone and parallel to the sheet of the parabola
+  const [low, high] = read(pictures[2].side);
+  for (const [x, y, z] of [low, high]) assert.ok(close(Math.hypot(x, y), RADIUS_PER_HEIGHT * Math.abs(z), 1e-4));
+  assert.ok(close((high[2] - low[2]) / (high[0] - low[0]), slopes.parabola, 1e-4) && low[1] === high[1]);
 });

@@ -306,6 +306,7 @@
     <p>{term:sum-of-cubes-formula|The sum of the cubes} of the first {m:n} whole numbers is</p>
     <p>{m:sum(r=1, n)r^3=1^3+2^3+3^3+"..."+n^3=frac(n^2(n+1)^2, 4)=(frac(n(n+1), 2))^2}.</p>
     <p>The last form says that the sum of the cubes is the <em>square of the sum of the numbers</em>: {m:sum(r=1, n)r^3=(sum(r=1, n)r)^2}. Try it with {m:n=3}: {m:1+8+27=36} and {m:(1+2+3)^2=6^2=36}. It is the easiest of the three results to remember and to use, because you only need {m:frac(n(n+1), 2)}, then square it.</p>
+    <figure class="figure-lg">{fig:sums-of-series-cubes}<figcaption>Why it works for {m:n=3}. The three bands hold {m:1^3=1}, {m:2^3=8} and {m:3^3=27} small squares. Together they fill a square of side {m:1+2+3}.</figcaption></figure>
     <p>It is in most boards&rsquo; formula booklets. Check your own, and learn it if it is not there. As before, test a remembered formula with {m:n=1}: {m:frac(1^2*2^2, 4)=1}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:sum(r=1, n)r^3=(frac(n(n+1), 2))^2}. Work out {m:frac(n(n+1), 2)}, then square it.</p>
@@ -533,6 +534,7 @@
     <p>The standard results all start at {m:r=1}. For {term:sum-from-k|a sum that starts at} {m:r=k}, work out the sum up to {m:n} and take away the terms you do not want, which are the terms up to {m:k-1}:</p>
     <p>{m:sum(r=k, n)f(r)=sum(r=1, n)f(r)-sum(r=1, k-1)f(r)}.</p>
     <p>Take away the sum up to {m:k-1}, not up to {m:k}: the term at {m:r=k} is one you want to keep. The number of terms in {m:sum(r=k, n)f(r)} is {m:n-k+1}, and this matters when the sum has a constant term.</p>
+    <figure class="figure-lg">{fig:sums-of-series-kept}<figcaption>The sum from {m:r=6} to {m:r=15}, with one cell for each term. Here {m:k=6}, so the hatched terms taken away stop at {m:k-1=5}, and the term at {m:r=6} is kept.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> The sum from {m:r=k} to {m:r=n} is the sum up to {m:n} minus the sum up to {m:k-1}. A constant term {m:c} is added {m:n-k+1} times, not {m:n} times.</p>
     </div>
@@ -661,6 +663,7 @@
       <ol class="steps"><li>The {m:r}th term is {m:2r-1}: it gives 1, 3, 5 for {m:r=1, 2, 3}.</li><li>{m:sum(r=1, 15)(2r-1)=2*120-15}, using {m:sum(r=1, 15)r=120}.</li></ol>
       <p>So the sum is {m:240-15=225}. It equals {m:15^2}: the sum of the first {m:n} odd numbers is {m:n^2}.</p>
     </div>
+    <figure class="figure-lg">{fig:sums-of-series-odd-numbers}<figcaption>Why odd numbers add up to a square, shown for the first five. Each band has two more small squares than the band before it, and it turns one square into the next larger one.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find {m:1*4+2*5+3*6+"..."+8*11}.</p>

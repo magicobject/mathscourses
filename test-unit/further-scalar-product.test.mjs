@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
-import { FIGURES, CROSSING_LINES, crossingPoint } from '../src/book/further/figures/scalar-product.mjs';
+import { FIGURES, PROOF_SIDES, CROSSING_LINES, crossingPoint } from '../src/book/further/figures/scalar-product.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'scalar-product.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -814,7 +814,7 @@ test('the wording: a zero scalar product says why the angle is a right angle, th
 
 test('the figures are drawn from their vectors and points, and each is used once on the page', () => {
   const ids = Object.keys(FIGURES);
-  assert.deepEqual(ids, ['scalar-product-acute', 'scalar-product-right', 'scalar-product-obtuse', 'scalar-product-two-lines', 'scalar-product-triangle']);
+  assert.deepEqual(ids, ['scalar-product-acute', 'scalar-product-right', 'scalar-product-obtuse', 'scalar-product-two-lines', 'scalar-product-triangle', 'scalar-product-cosine-rule']);
   for (const id of ids) {
     assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, id);
     assert.match(FIGURES[id](), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/);
@@ -853,4 +853,12 @@ test('the figures are drawn from their vectors and points, and each is used once
   assert.ok(near(carried[0] * 4, carried[1] * 3) && carried[0] > 0, 'the dashed arrow carries AB on');
   assert.ok(triangle.includes(`${oneDecimal(angleBetween(BA, BC))}°`));
   assert.ok(triangle.includes(`${oneDecimal(angleBetween([3, 4], BC))}°`));
+});
+
+test('the triangle for the cosine rule has b - a running from the tip of a to the tip of b', () => {
+  const svg = FIGURES['scalar-product-cosine-rule']();
+  const drawn = Object.fromEntries([...svg.matchAll(/data-arrow="([^"]+)" data-from="([^"]+)" data-to="([^"]+)"/g)].map((found) => [found[1], [found[2], found[3]].map((place) => place.split(',').map(Number))]));
+  assert.deepEqual(drawn, { a: [[0, 0], [...PROOF_SIDES.a]], b: [[0, 0], [...PROOF_SIDES.b]], 'b-a': [[...PROOF_SIDES.a], [...PROOF_SIDES.b]] });
+  const place = SOURCE.indexOf('{fig:scalar-product-cosine-rule}');
+  assert.ok(SOURCE.indexOf('<h2>Why it works</h2>') < place && place < SOURCE.indexOf('Why the two forms of the scalar product agree'));
 });

@@ -120,26 +120,27 @@ test.describe('the maths and the figures are drawn and the page is navigable', (
     await expect(page.locator('main math mfrac').first()).toBeAttached();
   });
 
-  test('the seven figures are drawn, each with a title and a description, and the question figure does not name the answer', async ({ page }) => {
+  test('the eight figures are drawn, each with a title and a description, and the question figure does not name the answer', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const figures = page.locator('main figure svg[role="img"]');
-    await expect(figures).toHaveCount(7);
+    await expect(figures).toHaveCount(8);
     const words = await figures.evaluateAll((nodes) => nodes.map((node) => ({
       title: node.querySelector('title')?.textContent ?? '',
       desc: node.querySelector('desc')?.textContent ?? '',
+      hasNoAxes: (node.getAttribute('aria-labelledby') ?? '').startsWith('vector-distances-skew-component-'), // this view is turned so that n points up
       edges: node.querySelectorAll('line.axis').length,
     })));
     for (const figure of words) {
       expect(figure.title.length).toBeGreaterThan(10);
       expect(figure.desc.length).toBeGreaterThan(80);
-      expect(figure.edges).toBeGreaterThanOrEqual(3);
+      if (!figure.hasNoAxes) expect(figure.edges).toBeGreaterThanOrEqual(3);
     }
     const questionFigures = page.locator('.q figure svg[role="img"]');
     await expect(questionFigures).toHaveCount(1);
     for (const text of await questionFigures.evaluateAll((nodes) => nodes.map((node) => node.textContent ?? ''))) {
       expect(text).not.toMatch(/\b4 units\b|distance is|shortest/i);
     }
-    await expect(page.locator('main figure svg line.guide')).toHaveCount(7); // one shortest segment in five figures, and the two halves of the reflection's line
+    await expect(page.locator('main figure svg line.guide')).toHaveCount(9); // one shortest segment in six figures, the two halves of the reflection's line, and the third side of the triangle on b - a
   });
 
   test('every grid has one named box for each entry of its answer, all columns of three', async ({ page }) => {
@@ -181,7 +182,7 @@ test.describe('the maths and the figures are drawn and the page is navigable', (
 
 test.describe('the later figures are legible', () => {
   // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or arrow lies inside it
-  for (const figureId of ['vector-distances-parallelogram', 'vector-distances-parallel-planes']) {
+  for (const figureId of ['vector-distances-parallelogram', 'vector-distances-parallel-planes', 'vector-distances-skew-component']) {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
       test(`${figureId}: no label touches a line, an arrow or another label at ${viewport.width}px`, async ({ page }) => {
         await page.setViewportSize(viewport);

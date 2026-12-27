@@ -357,8 +357,9 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
     unit,
     X: p.X,
     Y: p.Y,
-    /** A shape of your own (3 or more corners, in order, as [x, y]) and its image. `label` names the shape; its image is named `imageLabel` (default the same with a prime). */
-    shape(points, { label: text = '', imageLabel = text ? `${text}\u2032` : '' } = {}) {
+    /** A shape of your own (3 or more corners, in order, as [x, y]) and its image. `label` names the shape; its image is named `imageLabel` (default the same with a prime).
+     * `labelAt` moves the middle of the name of the shape itself (default the mean of its corners), for a shape too thin there to hold it. */
+    shape(points, { label: text = '', imageLabel = text ? `${text}\u2032` : '', labelAt = null } = {}) {
       if (!Array.isArray(points) || points.length < 3) throw new Error('transform.shape: a shape needs at least 3 points');
       if (!points.every((point) => Array.isArray(point) && point.length === 2 && point.every((value) => Number.isFinite(value)))) throw new Error('transform.shape: every point must be [x, y] with two numbers');
       const moved = points.map(image);
@@ -366,8 +367,17 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
       let out = `<g class="transform-image" data-points="${pointsText(moved)}">${polygon(moved, 'shade')}${polygon(moved, 'curve')}`;
       if (imageLabel) out += caption(centre(moved), imageLabel);
       out += `</g><g class="transform-object" data-points="${pointsText(points)}">${polygon(points, 'curve-b')}`;
-      if (text) out += caption(centre(points), text);
+      if (text) out += caption(labelAt ?? centre(points), text);
       p.raw(`${out}</g>`);
+      return api;
+    },
+    /** The mirror line y = slope x of a reflection, dashed and named, from one side of the picture to the other. `at` is the middle of its name.
+     * `gap` is a stretch of x where the line is left out, so that it does not run through the O of the origin. */
+    mirrorLine(slope, { label: text = 'mirror line', at, gap = null }) {
+      if (!Number.isFinite(slope) || !Array.isArray(at)) throw new Error('transform.mirrorLine: give the gradient and the place of the name');
+      p.raw(`<g data-mirror="${number(slope)}">`);
+      for (const [from, to] of gap ? [[x[0], gap[0]], [gap[1], x[1]]] : [x]) p.line(from, slope * from, to, slope * to, { cls: 'guide' });
+      p.raw(`</g>${caption(at, text)}`);
       return api;
     },
     /** The finished <svg>; `id` makes its title and description ids unique on the page. The title and description must not give away an answer. */

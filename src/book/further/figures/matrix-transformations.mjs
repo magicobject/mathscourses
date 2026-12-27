@@ -23,6 +23,9 @@ export const SPACE_ANGLE_DEG = 40;
 export const REFLECTED_POINT = Object.freeze([2, -1, 4]);
 export const inPlaneZ0 = ([x, y, z]) => [x, y, -z];
 
+/** Lesson 2: the reflection in the line y = -x. */
+export const REFLECT_IN_Y_IS_MINUS_X = Object.freeze([[0, -1], [-1, 0]]);
+
 export const imageUnder = (matrix, [x, y]) => [matrix[0][0] * x + matrix[0][1] * y, matrix[1][0] * x + matrix[1][1] * y];
 export const rotationMatrix = (degrees) => {
   const radians = (degrees * Math.PI) / 180;
@@ -136,74 +139,73 @@ const REFLECT_STEP = Object.freeze({ matrix: REFLECT_IN_X_AXIS, words: 'reflect 
 const TURN_STEP = Object.freeze({ matrix: QUARTER_TURN, words: 'quarter turn anticlockwise' });
 
 export const FIGURES = {
-  // ---- lesson 5: the same two steps in the two orders ----
-  'matrix-transformations-reflect-then-rotate': () => twoStepFigure({
-    id: 'matrix-transformations-reflect-then-rotate',
-    steps: [REFLECT_STEP, TURN_STEP],
-    yRange: [-4, 7.2],
-    mirrorSlope: 1,
-    places: { mirrorReach: [3.4, 6.8], turnRadius: 2.9, straight: 0.5, labels: { T: [6.7, 2.5], T_1: [6.8, -2.5], T_2: [2.5, 6.8], 1: [4.4, -0.75], 2: [0.7, 1.9], 'y = x': [5, 6.6], O: [0.5, -0.75] } },
-    title: 'A triangle T reflected in the x-axis and then turned a quarter turn, which ends as its reflection in the line y = x',
-    desc: 'Axes x and y with the same scale on both and no numbers. A solid triangle T is to the right of the y-axis, just above the x-axis. A straight arrow numbered 1 goes down from it to a dashed triangle T 1, its reflection in the x-axis. A curved arrow numbered 2 goes round the origin O, a quarter turn anticlockwise, from T 1 to a shaded triangle T 2, which is above the x-axis and beside the y-axis. A dashed line y = x runs between T and T 2, and each is the reflection of the other in it. The words below say: 1, reflect in the x-axis; 2, quarter turn anticlockwise.',
-  }),
-  'matrix-transformations-rotate-then-reflect': () => twoStepFigure({
-    id: 'matrix-transformations-rotate-then-reflect',
-    steps: [TURN_STEP, REFLECT_STEP],
-    yRange: [-7, 7.2],
-    mirrorSlope: -1,
-    places: { mirrorReach: [5, 6], turnRadius: 2.9, straight: 0.62, labels: { T: [6.7, 2.5], T_1: [-2.5, 6.8], T_2: [-3.5, -4.2], 1: [2.3, 2.7], 2: [-3.4, 0.8], 'y = -x': [3.1, -5.7], O: [-0.5, -0.75] } },
-    title: 'The same triangle T turned a quarter turn and then reflected in the x-axis, which ends as its reflection in the line y = -x',
-    desc: 'Axes x and y with the same scale on both and no numbers. A solid triangle T is to the right of the y-axis, just above the x-axis, as before. A curved arrow numbered 1 goes round the origin O, a quarter turn anticlockwise, from T to a dashed triangle T 1, which is above the x-axis and to the left of the y-axis. A straight arrow numbered 2 goes down from T 1 to a shaded triangle T 2, its reflection in the x-axis. A dashed line y = -x runs between T and T 2, and each is the reflection of the other in it. The words below say: 1, quarter turn anticlockwise; 2, reflect in the x-axis.',
-  }),
+  // ---- lesson 1: the columns of a matrix are the images of i and j (the worked example gives the numbers, so the description does too) ----
+  'matrix-transformations-columns': () => {
+    const picture = transform([[2, 1], [1, 2]], { x: [-1, 4], y: [-1, 4], basisLabels: [`i${PRIME}`, `j${PRIME}`] });
+    return picture.svg({
+      id: 'matrix-transformations-columns',
+      title: 'The unit square and its image under the matrix with rows 2, 1 and 1, 2',
+      desc: 'Axes marked x and y with the same scale on both. The dashed unit square has corners at (0, 0), (1, 0), (1, 1) and (0, 1). Its shaded image has corners at (0, 0), (2, 1), (3, 3) and (1, 2). Two arrows from the origin, labelled i prime and j prime, go to (2, 1) and (1, 2): the columns of the matrix.',
+    });
+  },
 
-  // ---- lesson 7: rotations and a reflection in space ----
-  'matrix-transformations-about-z': () => {
-    const angle = (SPACE_ANGLE_DEG * Math.PI) / 180;
-    const st = scene('matrix-transformations-about-z', { axes: { x: 1, y: 1, z: 1 }, maxUnit: 190, maxH: 520 });
-    const turned = (from) => circlePoint({ centre: ORIGIN, u: I, v: J, radius: 1 }, from + angle);
-    arrow(st, { name: 'i', from: ORIGIN, vec: I, text: 'i', t: 0.8, cls: 'curve-b' });
-    arrow(st, { name: 'j', from: ORIGIN, vec: J, text: 'j', t: 0.75, cls: 'curve-b' });
-    arrow(st, { name: 'k', from: ORIGIN, vec: K, text: 'k', t: 0.8 });
-    arrow(st, { name: 'image-i', from: ORIGIN, vec: turned(0), text: "i'", t: 0.9 });
-    arrow(st, { name: 'image-j', from: ORIGIN, vec: turned(Math.PI / 2), text: "j'", t: 0.9 });
-    turn(st, { name: 'turn-i', centre: ORIGIN, u: I, v: J, radius: 0.62, from: 0, to: angle, text: '\u03b8', textRadius: 0.95, head: 14 });
-    turn(st, { name: 'turn-j', centre: ORIGIN, u: I, v: J, radius: 0.7, from: Math.PI / 2, to: Math.PI / 2 + angle, text: '\u03b8', textRadius: 1.2, head: 14 });
-    return finishScene(st, {
-      title: 'A rotation about the z-axis: i turns towards j, j turns by the same angle, and k does not move',
-      desc: 'Three axes meet at the origin. Dashed arrows i and j lie along the x and y axes, and a solid arrow k along the z-axis. Two solid arrows, i prime and j prime, are the images of i and j after a turn about the z-axis. A curved arrow labelled theta goes from i to i prime, on the way towards j. Another, also labelled theta, goes from j to j prime. The arrow k lies along the axis of the rotation and has no image drawn, because it does not move. The picture is not to scale along the x-axis, so the two angles do not look equal.',
+  // ---- questions: no answer in the title or description ----
+  'matrix-transformations-find-matrix': () => {
+    const picture = transform([[2, -1], [0, 1]], { x: [-2, 3], y: [-1, 3], basis: false });
+    return picture.svg({
+      id: 'matrix-transformations-find-matrix',
+      title: 'The unit square and its image under a transformation',
+      desc: 'Axes marked x and y with the same scale on both, each with one unit between ticks. A dashed unit square sits against the axes, and a shaded four-sided shape is its image under the transformation.',
     });
   },
-  'matrix-transformations-axis-cycle': () => {
-    const st = scene('matrix-transformations-axis-cycle', { axes: { x: 1, y: 1, z: 1 }, maxUnit: 190, maxH: 520 });
-    for (const [name, vec] of [['i', I], ['j', J], ['k', K]]) arrow(st, { name, from: ORIGIN, vec, text: name, t: 0.4 });
-    const quarter = { centre: ORIGIN, radius: 1, from: 0.12, to: Math.PI / 2 - 0.12, head: 20 };
-    turn(st, { ...quarter, name: 'about-z', u: I, v: J, text: 'about z' });
-    turn(st, { ...quarter, name: 'about-x', u: J, v: K, text: 'about x', cls: 'curve-b' });
-    turn(st, { ...quarter, name: 'about-y', u: K, v: I, text: 'about y', cls: 'curve-c' });
-    return finishScene(st, {
-      title: 'The three positive turns, i towards j, j towards k and k towards i, making one loop',
-      desc: 'Three axes meet at the origin, with arrows i, j and k along the x, y and z axes. A solid curved arrow labelled about z goes from the tip of i to the tip of j. A dashed curved arrow labelled about x goes from the tip of j to the tip of k. A dotted curved arrow labelled about y goes from the tip of k to the tip of i. The three together go once round, in the order x, y, z.',
+
+  // ---- lesson 2: a reflection in the line y = x ----
+  'matrix-transformations-reflect': () => {
+    const picture = transform([[0, 1], [1, 0]], { x: [-1, 4], y: [-1, 4], width: 480, square: false, basis: false });
+    picture.mirrorLine(1, { at: [2.1, 3.5], gap: [-0.5, -0.04] });
+    picture.shape([[1, 0], [3, 0], [3, 1]], { label: 'T', imageLabel: `T${PRIME}`, labelAt: [2.65, 0.37] });
+    return picture.svg({
+      id: 'matrix-transformations-reflect',
+      title: 'A triangle T and its image T prime under the reflection in the line y = x',
+      desc: 'Axes marked x and y with the same scale on both. A dashed line through the origin, y = x, is labelled mirror line. The triangle T has corners at (1, 0), (3, 0) and (3, 1), below the line. Its shaded image T prime has corners at (0, 1), (0, 3) and (1, 3), above the line.',
     });
   },
-  'matrix-transformations-reflect-z': () => {
-    const image = inPlaneZ0(REFLECTED_POINT);
-    const [x, y, z] = REFLECTED_POINT;
-    const st = scene('matrix-transformations-reflect-z', { axes: { x: 5, y: 2, z: 4 }, maxH: 640 });
-    const corners = [r(0, -2, 0), r(3, -2, 0), r(3, 2, 0), r(0, 2, 0)];
-    // the lower half of the line comes first, so that the plane hides the stretch behind it
-    guide(st, { name: 'below', from: r(x, y, 0), vec: r(0, 0, -z) });
-    shadeFace(st, { name: 'z=0', corners });
-    axisInFace(st, { name: 'x', end: r(3, 0, 0) });
-    axisInFace(st, { name: 'y', end: r(0, 2, 0) });
-    guide(st, { name: 'above', from: REFLECTED_POINT, vec: r(0, 0, -z) });
-    mark(st, { name: 'P', at: REFLECTED_POINT, text: `(${x}, ${y}, ${z})` });
-    mark(st, { name: 'foot', at: r(x, y, 0) });
-    mark(st, { name: 'image', at: image, text: `(${image.join(', ')})` });
-    return finishScene(st, {
-      title: 'A point above the plane z = 0 and its image, the same distance below',
-      desc: 'Three axes meet at the origin. A shaded four-sided patch, lying flat, is part of the plane z = 0, which contains the x-axis and the y-axis. The point (2, -1, 4) is above the plane. A dashed line goes straight down from it, through a dot in the plane, to its image (2, -1, -4), which is the same distance below.',
+
+  // ---- lesson 2: where the reflection in y = -x sends i and j ----
+  'matrix-transformations-reflect-swap-signs': () => {
+    const graph = plane({ xmin: -1.75, xmax: 1.75, ymin: -1.6, ymax: 1.6, width: 540, height: 500, left: 40, right: 50, top: 46, bottom: 42.5, grid: false, ticks: false });
+    const [i, j] = [[1, 0], [0, 1]];
+    graph.raw(`<g data-matrix="${REFLECT_IN_Y_IS_MINUS_X.flat().join(',')}"><g data-mirror="-1">`);
+    graph.straight(-1, 0, { cls: 'guide' });
+    graph.raw('</g>');
+    for (const [name, start] of [['i', i], ['j', j]]) {
+      arrowFromOrigin(graph, start, { isImage: false, data: `data-start="${name}" data-tip="${start.join(',')}"` });
+      arrowFromOrigin(graph, imageUnder(REFLECT_IN_Y_IS_MINUS_X, start), { isImage: true, data: `data-image="${name}" data-tip="${imageUnder(REFLECT_IN_Y_IS_MINUS_X, start).map((entry) => entry + 0).join(',')}"` });
+    }
+    graph.raw('</g>');
+    const minus = '\u2212';
+    graph.text(0.72, 0.13, 'i');
+    graph.text(0.13, 0.62, 'j', { anchor: 'start' });
+    graph.text(-0.17, -1.06, `i${PRIME} (0, ${minus}1)`, { anchor: 'end' });
+    graph.text(-1.0, -0.36, `j${PRIME} (${minus}1, 0)`);
+    graph.text(-0.66, 1.4, 'mirror line');
+    return graph.svg({
+      id: 'matrix-transformations-reflect-swap-signs',
+      title: 'The vectors i and j and their images under the reflection in the line y = -x',
+      desc: 'Axes marked x and y with the same scale on both. A dashed line y = -x goes down to the right through the origin and is labelled mirror line. A dashed arrow i goes from the origin to (1, 0), and its image is a solid arrow i prime straight down to (0, -1). A dashed arrow j goes from the origin up to (0, 1), and its image is a solid arrow j prime to the left, to (-1, 0).',
     });
   },
+
+  'matrix-transformations-describe-a': () => {
+    const picture = transform([[1, 0], [0, -1]], { x: [-4, 4], y: [-3, 3], square: false, basis: false });
+    picture.shape([[1, 1], [3, 1], [1, 2]], { label: 'T', imageLabel: `T${PRIME}` });
+    return picture.svg({
+      id: 'matrix-transformations-describe-a',
+      title: 'A triangle T and its image T prime under a transformation',
+      desc: 'Axes marked x and y with the same scale on both, each with one unit between ticks. A triangle labelled T and its shaded image labelled T prime, in different places.',
+    });
+  },
+
   // ---- lesson 3: a right-angled triangle and the same triangle after a quarter turn ----
   'matrix-transformations-quarter-turn': () => {
     const [x, y] = SAMPLE_POINT;
@@ -272,28 +274,6 @@ export const FIGURES = {
     });
   },
 
-
-  // ---- lesson 1: the columns of a matrix are the images of i and j (the worked example gives the numbers, so the description does too) ----
-  'matrix-transformations-columns': () => {
-    const picture = transform([[2, 1], [1, 2]], { x: [-1, 4], y: [-1, 4], basisLabels: [`i${PRIME}`, `j${PRIME}`] });
-    return picture.svg({
-      id: 'matrix-transformations-columns',
-      title: 'The unit square and its image under the matrix with rows 2, 1 and 1, 2',
-      desc: 'Axes marked x and y with the same scale on both. The dashed unit square has corners at (0, 0), (1, 0), (1, 1) and (0, 1). Its shaded image has corners at (0, 0), (2, 1), (3, 3) and (1, 2). Two arrows from the origin, labelled i prime and j prime, go to (2, 1) and (1, 2): the columns of the matrix.',
-    });
-  },
-
-  // ---- lesson 2: a reflection in the line y = x ----
-  'matrix-transformations-reflect': () => {
-    const picture = transform([[0, 1], [1, 0]], { x: [-1, 4], y: [-1, 4], square: false, basis: false });
-    picture.shape([[1, 0], [3, 0], [3, 1]], { label: 'T', imageLabel: `T${PRIME}` });
-    return picture.svg({
-      id: 'matrix-transformations-reflect',
-      title: 'A triangle T and its image T prime under the reflection in the line y = x',
-      desc: 'Axes marked x and y with the same scale on both. The triangle T has corners at (1, 0), (3, 0) and (3, 1), below the line y = x. Its shaded image T prime has corners at (0, 1), (0, 3) and (1, 3), above the line.',
-    });
-  },
-
   // ---- lesson 3: a rotation of 90 degrees anticlockwise ----
   'matrix-transformations-rotate': () => {
     const picture = transform([[0, -1], [1, 0]], { x: [-4, 4], y: [-1, 4], square: false, basis: false });
@@ -302,6 +282,16 @@ export const FIGURES = {
       id: 'matrix-transformations-rotate',
       title: 'A triangle T and its image T prime under the rotation through 90 degrees anticlockwise about the origin',
       desc: 'Axes marked x and y with the same scale on both. The triangle T has corners at (1, 1), (3, 1) and (3, 2), to the right of the y-axis. Its shaded image T prime has corners at (-1, 1), (-1, 3) and (-2, 3), to the left of the y-axis.',
+    });
+  },
+
+  'matrix-transformations-describe-b': () => {
+    const picture = transform([[0, 1], [-1, 0]], { x: [-1, 5], y: [-5, 3], square: false, basis: false });
+    picture.shape([[2, 1], [4, 1], [4, 2]], { label: 'T', imageLabel: `T${PRIME}` });
+    return picture.svg({
+      id: 'matrix-transformations-describe-b',
+      title: 'A triangle T and its image T prime under a transformation',
+      desc: 'Axes marked x and y with the same scale on both, each with one unit between ticks. A triangle labelled T and its shaded image labelled T prime, in different places.',
     });
   },
 
@@ -314,6 +304,7 @@ export const FIGURES = {
       desc: 'Axes marked x and y with the same scale on both. The dashed unit square has corners at (0, 0), (1, 0), (1, 1) and (0, 1). Its shaded image is a rectangle with corners at (0, 0), (3, 0), (3, 1) and (0, 1). An arrow from the origin to (3, 0) shows where the point (1, 0) goes.',
     });
   },
+
   'matrix-transformations-enlarge': () => {
     const picture = transform([[2, 0], [0, 2]], { x: [-1, 5], y: [-1, 5], square: false, basis: false });
     picture.shape([[1, 1], [2, 1], [1, 2]], { label: 'T', imageLabel: `T${PRIME}` });
@@ -324,31 +315,75 @@ export const FIGURES = {
     });
   },
 
-  // ---- questions: no answer in the title or description ----
-  'matrix-transformations-find-matrix': () => {
-    const picture = transform([[2, -1], [0, 1]], { x: [-2, 3], y: [-1, 3], basis: false });
-    return picture.svg({
-      id: 'matrix-transformations-find-matrix',
-      title: 'The unit square and its image under a transformation',
-      desc: 'Axes marked x and y with the same scale on both, each with one unit between ticks. A dashed unit square sits against the axes, and a shaded four-sided shape is its image under the transformation.',
+  // ---- lesson 5: the same two steps in the two orders ----
+  'matrix-transformations-reflect-then-rotate': () => twoStepFigure({
+    id: 'matrix-transformations-reflect-then-rotate',
+    steps: [REFLECT_STEP, TURN_STEP],
+    yRange: [-4, 7.2],
+    mirrorSlope: 1,
+    places: { mirrorReach: [3.4, 6.8], turnRadius: 2.9, straight: 0.5, labels: { T: [6.7, 2.5], T_1: [6.8, -2.5], T_2: [2.5, 6.8], 1: [4.4, -0.75], 2: [0.7, 1.9], 'y = x': [5, 6.6], O: [0.5, -0.75] } },
+    title: 'A triangle T reflected in the x-axis and then turned a quarter turn, which ends as its reflection in the line y = x',
+    desc: 'Axes x and y with the same scale on both and no numbers. A solid triangle T is to the right of the y-axis, just above the x-axis. A straight arrow numbered 1 goes down from it to a dashed triangle T 1, its reflection in the x-axis. A curved arrow numbered 2 goes round the origin O, a quarter turn anticlockwise, from T 1 to a shaded triangle T 2, which is above the x-axis and beside the y-axis. A dashed line y = x runs between T and T 2, and each is the reflection of the other in it. The words below say: 1, reflect in the x-axis; 2, quarter turn anticlockwise.',
+  }),
+
+  'matrix-transformations-rotate-then-reflect': () => twoStepFigure({
+    id: 'matrix-transformations-rotate-then-reflect',
+    steps: [TURN_STEP, REFLECT_STEP],
+    yRange: [-7, 7.2],
+    mirrorSlope: -1,
+    places: { mirrorReach: [5, 6], turnRadius: 2.9, straight: 0.62, labels: { T: [6.7, 2.5], T_1: [-2.5, 6.8], T_2: [-3.5, -4.2], 1: [2.3, 2.7], 2: [-3.4, 0.8], 'y = -x': [3.1, -5.7], O: [-0.5, -0.75] } },
+    title: 'The same triangle T turned a quarter turn and then reflected in the x-axis, which ends as its reflection in the line y = -x',
+    desc: 'Axes x and y with the same scale on both and no numbers. A solid triangle T is to the right of the y-axis, just above the x-axis, as before. A curved arrow numbered 1 goes round the origin O, a quarter turn anticlockwise, from T to a dashed triangle T 1, which is above the x-axis and to the left of the y-axis. A straight arrow numbered 2 goes down from T 1 to a shaded triangle T 2, its reflection in the x-axis. A dashed line y = -x runs between T and T 2, and each is the reflection of the other in it. The words below say: 1, quarter turn anticlockwise; 2, reflect in the x-axis.',
+  }),
+
+  // ---- lesson 7: rotations and a reflection in space ----
+  'matrix-transformations-about-z': () => {
+    const angle = (SPACE_ANGLE_DEG * Math.PI) / 180;
+    const st = scene('matrix-transformations-about-z', { axes: { x: 1, y: 1, z: 1 }, maxUnit: 190, maxH: 520 });
+    const turned = (from) => circlePoint({ centre: ORIGIN, u: I, v: J, radius: 1 }, from + angle);
+    arrow(st, { name: 'i', from: ORIGIN, vec: I, text: 'i', t: 0.8, cls: 'curve-b' });
+    arrow(st, { name: 'j', from: ORIGIN, vec: J, text: 'j', t: 0.75, cls: 'curve-b' });
+    arrow(st, { name: 'k', from: ORIGIN, vec: K, text: 'k', t: 0.8 });
+    arrow(st, { name: 'image-i', from: ORIGIN, vec: turned(0), text: "i'", t: 0.9 });
+    arrow(st, { name: 'image-j', from: ORIGIN, vec: turned(Math.PI / 2), text: "j'", t: 0.9 });
+    turn(st, { name: 'turn-i', centre: ORIGIN, u: I, v: J, radius: 0.62, from: 0, to: angle, text: '\u03b8', textRadius: 0.95, head: 14 });
+    turn(st, { name: 'turn-j', centre: ORIGIN, u: I, v: J, radius: 0.7, from: Math.PI / 2, to: Math.PI / 2 + angle, text: '\u03b8', textRadius: 1.2, head: 14 });
+    return finishScene(st, {
+      title: 'A rotation about the z-axis: i turns towards j, j turns by the same angle, and k does not move',
+      desc: 'Three axes meet at the origin. Dashed arrows i and j lie along the x and y axes, and a solid arrow k along the z-axis. Two solid arrows, i prime and j prime, are the images of i and j after a turn about the z-axis. A curved arrow labelled theta goes from i to i prime, on the way towards j. Another, also labelled theta, goes from j to j prime. The arrow k lies along the axis of the rotation and has no image drawn, because it does not move. The picture is not to scale along the x-axis, so the two angles do not look equal.',
     });
   },
-  'matrix-transformations-describe-a': () => {
-    const picture = transform([[1, 0], [0, -1]], { x: [-4, 4], y: [-3, 3], square: false, basis: false });
-    picture.shape([[1, 1], [3, 1], [1, 2]], { label: 'T', imageLabel: `T${PRIME}` });
-    return picture.svg({
-      id: 'matrix-transformations-describe-a',
-      title: 'A triangle T and its image T prime under a transformation',
-      desc: 'Axes marked x and y with the same scale on both, each with one unit between ticks. A triangle labelled T and its shaded image labelled T prime, in different places.',
+
+  'matrix-transformations-axis-cycle': () => {
+    const st = scene('matrix-transformations-axis-cycle', { axes: { x: 1, y: 1, z: 1 }, maxUnit: 190, maxH: 520 });
+    for (const [name, vec] of [['i', I], ['j', J], ['k', K]]) arrow(st, { name, from: ORIGIN, vec, text: name, t: 0.4 });
+    const quarter = { centre: ORIGIN, radius: 1, from: 0.12, to: Math.PI / 2 - 0.12, head: 20 };
+    turn(st, { ...quarter, name: 'about-z', u: I, v: J, text: 'about z' });
+    turn(st, { ...quarter, name: 'about-x', u: J, v: K, text: 'about x', cls: 'curve-b' });
+    turn(st, { ...quarter, name: 'about-y', u: K, v: I, text: 'about y', cls: 'curve-c' });
+    return finishScene(st, {
+      title: 'The three positive turns, i towards j, j towards k and k towards i, making one loop',
+      desc: 'Three axes meet at the origin, with arrows i, j and k along the x, y and z axes. A solid curved arrow labelled about z goes from the tip of i to the tip of j. A dashed curved arrow labelled about x goes from the tip of j to the tip of k. A dotted curved arrow labelled about y goes from the tip of k to the tip of i. The three together go once round, in the order x, y, z.',
     });
   },
-  'matrix-transformations-describe-b': () => {
-    const picture = transform([[0, 1], [-1, 0]], { x: [-1, 5], y: [-5, 3], square: false, basis: false });
-    picture.shape([[2, 1], [4, 1], [4, 2]], { label: 'T', imageLabel: `T${PRIME}` });
-    return picture.svg({
-      id: 'matrix-transformations-describe-b',
-      title: 'A triangle T and its image T prime under a transformation',
-      desc: 'Axes marked x and y with the same scale on both, each with one unit between ticks. A triangle labelled T and its shaded image labelled T prime, in different places.',
+
+  'matrix-transformations-reflect-z': () => {
+    const image = inPlaneZ0(REFLECTED_POINT);
+    const [x, y, z] = REFLECTED_POINT;
+    const st = scene('matrix-transformations-reflect-z', { axes: { x: 5, y: 2, z: 4 }, maxH: 640 });
+    const corners = [r(0, -2, 0), r(3, -2, 0), r(3, 2, 0), r(0, 2, 0)];
+    // the lower half of the line comes first, so that the plane hides the stretch behind it
+    guide(st, { name: 'below', from: r(x, y, 0), vec: r(0, 0, -z) });
+    shadeFace(st, { name: 'z=0', corners });
+    axisInFace(st, { name: 'x', end: r(3, 0, 0) });
+    axisInFace(st, { name: 'y', end: r(0, 2, 0) });
+    guide(st, { name: 'above', from: REFLECTED_POINT, vec: r(0, 0, -z) });
+    mark(st, { name: 'P', at: REFLECTED_POINT, text: `(${x}, ${y}, ${z})` });
+    mark(st, { name: 'foot', at: r(x, y, 0) });
+    mark(st, { name: 'image', at: image, text: `(${image.join(', ')})` });
+    return finishScene(st, {
+      title: 'A point above the plane z = 0 and its image, the same distance below',
+      desc: 'Three axes meet at the origin. A shaded four-sided patch, lying flat, is part of the plane z = 0, which contains the x-axis and the y-axis. The point (2, -1, 4) is above the plane. A dashed line goes straight down from it, through a dot in the plane, to its image (2, -1, -4), which is the same distance below.',
     });
   },
 };

@@ -749,6 +749,21 @@ test('the figures are drawn from the lines they stand for', () => {
   const lineFigure = arrowsOf(draw('vector-lines-3d-line'));
   assert.ok(lineFigure.some((arrow) => arrow.name === 'a' && sameVector(arrow.vec, LINES.line.point)), 'the position vector a');
   assert.ok(lineFigure.some((arrow) => arrow.name === 'l' && liesAlong(arrow, LINES.line)));
+  // the two parallel lines of the worked example: each arrow is the direction vector the page prints, lying along its line
+  const parallelSvg = draw('vector-lines-3d-parallel');
+  const { first: parallelFirst, second: parallelSecond } = LINES.parallel;
+  const parallelArrows = arrowsOf(parallelSvg);
+  for (const [name, line] of [['d1', parallelFirst], ['d2', parallelSecond]]) {
+    const direction = parallelArrows.find((arrow) => arrow.name === name);
+    assert.ok(liesAlong(direction, line) && sameVector(direction.vec, line.direction), name);
+  }
+  const edges = [...parallelSvg.matchAll(/data-edge="(l[12])" data-from="([^"]*)" data-to="([^"]*)"/g)];
+  assert.deepEqual(edges.map((found) => found[1]), ['l1', 'l2']);
+  for (const [, name, ...ends] of edges) for (const end of ends) assert.ok(isOnLine(LINES.parallel[name === 'l1' ? 'first' : 'second'], end.split(',').map(Number)), name);
+  assert.ok(isMultiple(parallelFirst.direction, parallelSecond.direction) && !isOnLine(parallelFirst, parallelSecond.point));
+  assert.deepEqual([parallelSecond.point, parallelFirst.direction, parallelSecond.direction].map((vec) => [...vec]), [[0, 1, 5], [2, -4, 6], [-1, 2, -3]]);
+  assert.ok(SOURCE.includes('{m:l_1} is {m:r=col(1, 2, 3)+lambda col(2, -4, 6)} and {m:l_2} is {m:r=col(0, 1, 5)+mu col(-1, 2, -3)}'));
+  assert.ok(SOURCE.indexOf('so they are different parallel lines.') < SOURCE.indexOf('{fig:vector-lines-3d-parallel}'), 'after the example it draws');
   const meetFigure = arrowsOf(draw('vector-lines-3d-meet'));
   assert.ok(liesAlong(meetFigure.find((arrow) => arrow.name === 'l1'), LINES.meet.first));
   assert.ok(liesAlong(meetFigure.find((arrow) => arrow.name === 'l2'), LINES.meet.second));
@@ -782,7 +797,7 @@ test('the figures agree with the geometry: where lines meet, where they pass, an
 
 test('every figure has a title and a description, an id from the topic, and the question figures do not give the answer', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 5);
+  assert.equal(ids.length, 6);
   for (const id of ids) {
     assert.ok(id.startsWith('vector-lines-3d-'), id);
     const svg = FIGURES[id]();
