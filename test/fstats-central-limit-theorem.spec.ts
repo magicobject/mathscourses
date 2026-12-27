@@ -61,10 +61,10 @@ test.describe('the sample mean page marks answers as it promises', () => {
 });
 
 test.describe('the sample mean page is well formed', () => {
-  test('its figures are drawn: the mean of 1, 2, 5 and 30 dice, then one loaf and the mean of 4 loaves', async ({ page }) => {
+  test('its figures are drawn: the mean of 1, 2, 5 and 30 dice, the same for the repairs, then one loaf and the mean of 4 loaves', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const bars = page.locator('svg.graph-svg[data-figure="distributionBars"]');
-    await expect(bars).toHaveCount(4);
+    await expect(bars).toHaveCount(8);
     for (const [index, barCount] of [6, 11, 26, 151].entries()) await expect(bars.nth(index).locator('rect[data-x]')).toHaveCount(barCount);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
     await expect(curves).toHaveCount(2);
