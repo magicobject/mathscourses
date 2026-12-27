@@ -56,15 +56,16 @@ const stopTime = (departure, ...legs) => departure + legs.reduce((sum, leg) => s
 export const SPEC = {
   // =========================== shapes-angles ===========================
   'shapes-angles': [
-    { id: 'sq1', find: 'lines of symmetry does a rectangle', mode: 'value', key: () => 2, slips: [
+    { id: 'sq1', find: 'equal in length and bisect each other, but they do not cross', mode: 'value', key: () => 2, slips: [
       { because: 'a square has four', value: () => 4 }, { because: 'no lines at all', value: () => 0 }] },
-    { id: 'sq2', find: 'order of rotational symmetry of a parallelogram', mode: 'value', key: () => 2, slips: [
+    { id: 'sq2', find: 'bisect each other, and it has no lines of symmetry', mode: 'value', key: () => 2, slips: [
       { because: 'no rotational symmetry (order 1)', value: () => 1 }, { because: 'the order of a square', value: () => 4 }] },
-    { id: 'sq3', find: 'diagonals that are always equal in length', choice: 'A rectangle' },
+    { id: 'sq3', find: 'true for a rectangle that is not a square, but not true for a rhombus', choice: 'They are equal in length' },
     { id: 'sq4', find: 'always has four equal sides', choice: 'A rhombus' },
     { id: 'sq5', find: 'exactly one line of symmetry and exactly one pair of equal opposite angles', choice: 'A kite' },
-    { id: 'sq6', find: 'diagonals of a rhombus cross at P', mode: 'value', key: () => 90, slips: [
-      { because: 'a straight line', value: () => 180 }, { because: 'all the way round P', value: () => 360 }] },
+    { id: 'sq6', find: 'lengths of the two diagonals add up to 38 cm', mode: 'value', key: () => (38 - 2 * 12) / 2, slips: [
+      { because: 'only AP taken from the total', value: () => 38 - 12 }, { because: 'the whole of BD', value: () => 38 - 2 * 12 },
+      { because: 'AP taken away once, then halved', value: () => (38 - 12) / 2 }] },
     { id: 'sq7', find: 'pairs of parallel sides does a trapezium', mode: 'value', key: () => 1, slips: [
       { because: 'two pairs, as in a parallelogram', value: () => 2 }, { because: 'no parallel sides', value: () => 0 }] },
     { id: 'sq8', find: 'How many of the six always have four right angles', mode: 'value',
