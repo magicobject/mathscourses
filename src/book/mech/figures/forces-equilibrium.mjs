@@ -315,7 +315,7 @@ export const FIGURES = {
     ...FLOOR,
     spreadParallel: true,
     key: true,
-    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['T', RIGHT], ['D', LEFT, 0.8], ['v', RIGHT, 0.8, 'velocity']],
+    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['T', RIGHT], ['D', LEFT], ['v', RIGHT, 0.8, 'velocity']],
   }),
   'forces-equilibrium-p-and-q': () => diagram('p-and-q', {
     title: 'A particle in equilibrium with three forces on each line',

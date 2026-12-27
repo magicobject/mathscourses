@@ -336,9 +336,9 @@ export const FIGURES = {
   // ---- Low findings: a lift that slows down, the load whose mass is asked, and the "Now you finish it" examples ----
   'newton-second-lift-slowing': () => inAir('lift-slowing', {
     title: 'A lift that is moving up and slowing down',
-    desc: 'A block labelled lift. A long arrow labelled W points down and a shorter arrow labelled T points up, along the cable. A dashed arrow labelled v points up: the lift is moving up. A dotted arrow labelled a points down: the acceleration is the other way, so the lift is slowing down.',
+    desc: 'A block labelled lift. No forces are drawn. A dashed arrow labelled v points up: the lift is moving up. A dotted arrow labelled a points down: the acceleration is the other way, so the lift is slowing down.',
     bodyLabel: 'lift',
-    forces: [{ ...weight, length: 1 }, { label: 'T', angle: UP, length: 0.65 }, { ...velocity('v', UP), labelSide: 'left' }, acceleration('a', DOWN)],
+    forces: [velocity('v', UP), acceleration('a', DOWN)], // the forces are left out: a question later in the lesson asks which of them is larger
   }),
   'newton-second-load-mass-unknown': () => inAir('load-mass-unknown', {
     title: 'A load of unknown mass raised by a cable',

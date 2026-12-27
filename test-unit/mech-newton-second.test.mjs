@@ -396,7 +396,7 @@ test('each figure draws the forces the page says, each labelled, with velocity a
     'train-bodies': [['T', 0, FORCE], ['T', 180, FORCE], ['800 N', 180, FORCE], ['800 N', 180, FORCE], ['2400 N', 180, FORCE], ['P', 0, FORCE], ['a', 0, ACCELERATION]],
     'model-smooth': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 0, FORCE], ['a', 0, ACCELERATION]],
     'model-rough': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 0, FORCE], ['5 N', 180, FORCE], ['a', 0, ACCELERATION]],
-    'lift-slowing': [['W', 270, FORCE], ['T', 90, FORCE], ['v', 90, VELOCITY], ['a', 270, ACCELERATION]],
+    'lift-slowing': [['v', 90, VELOCITY], ['a', 270, ACCELERATION]],
     'load-mass-unknown': [['mg', 270, FORCE], ['6180 N', 90, FORCE], ['a = 0.5 m s^-2', 90, ACCELERATION]],
     'faded-cart': [['W', 270, FORCE], ['R', 90, FORCE], ['54 N', 0, FORCE], ['a = 0.9 m s^-2', 0, ACCELERATION]],
     'faded-particle-left': [['W', 270, FORCE], ['R', 90, FORCE], ['15 N', 180, FORCE]],

@@ -402,7 +402,7 @@ function spannerPair(id, { title, desc, newtons, pushes }) {
       + `<circle class="pulley" cx="${nutX}" cy="${y + BEAM_THICKNESS / 2}" r="26"/><circle class="pulley-axle" cx="${nutX}" cy="${y + BEAM_THICKNESS / 2}" r="6"/>`
       + forceArrow(pushX, y - push, DOWN, push, `${newtons} N`, { labelAbove: true })
       + dimensionLine(nutX, pushX, y + 78, `${at} m`, y + BEAM_THICKNESS)
-      + `<text class="svg-t alt" x="560" y="${y + 16}" text-anchor="start">${moment} N m</text></g>`;
+      + `<text class="svg-t small" x="${nutX - 36}" y="${y + 16}" text-anchor="end">nut</text><text class="svg-t small alt" x="542" y="${y + 16}" text-anchor="start">moment ${moment} N m</text></g>`;
   });
   return wrapFigure('spannerPair', { id: `moments-${id}`, title, desc }, 720, 120 + (pushes.length - 1) * 210 + 106, rows.join(''));
 }

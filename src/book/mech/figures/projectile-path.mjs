@@ -326,8 +326,8 @@ export const FIGURES = {
   }),
   // ---- section 2: how many launch angles a target has ----
   'projectile-path-reach': () => threePaths({
-    id: 'projectile-path-reach', speed: 20, tangents: [0.75, 2, 1.2], names: ['flat', 'steep'], secondLabelAt: { dx: -110, dy: -260, anchor: 'start' }, x: [0, 50, 10], y: [0, 20, 5],
-    marks: [{ t: REACH_CROSSING.x, y: REACH_CROSSING.y, label: 'two paths', dx: 14, dy: -8 }, { t: 38, y: 13, label: 'out of reach', dx: 0, dy: -18, anchor: 'middle' }],
+    id: 'projectile-path-reach', speed: 20, tangents: [0.75, 2, 1.2], names: ['flat', 'steep'], labelAt: { dx: -300, dy: -34 }, secondLabelAt: { dx: -110, dy: -260, anchor: 'start' }, x: [0, 50, 10], y: [0, 20, 5],
+    marks: [{ t: REACH_CROSSING.x, y: REACH_CROSSING.y, label: 'two paths', dx: -12, dy: 32, anchor: 'end' }, { t: 38, y: 13, label: 'out of reach', dx: 0, dy: -18, anchor: 'middle' }],
     title: 'Three paths at one speed, a target that two of them pass through and a target that is out of reach',
     desc: 'A graph of height in metres against distance in metres. Three curved paths leave the origin at the same speed and different angles: a flat solid one, a steep dashed one and a dotted one between them. The solid and dashed paths cross at a marked point labelled two paths. Another marked point, further to the right and higher up, is labelled out of reach. All three paths pass below it.',
   }),
