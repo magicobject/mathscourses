@@ -396,6 +396,15 @@ test('each figure draws the forces the page says, each labelled, with velocity a
     'train-bodies': [['T', 0, FORCE], ['T', 180, FORCE], ['800 N', 180, FORCE], ['800 N', 180, FORCE], ['2400 N', 180, FORCE], ['P', 0, FORCE], ['a', 0, ACCELERATION]],
     'model-smooth': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 0, FORCE], ['a', 0, ACCELERATION]],
     'model-rough': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 0, FORCE], ['5 N', 180, FORCE], ['a', 0, ACCELERATION]],
+    'lift-slowing': [['W', 270, FORCE], ['T', 90, FORCE], ['v', 90, VELOCITY], ['a', 270, ACCELERATION]],
+    'load-mass-unknown': [['mg', 270, FORCE], ['6180 N', 90, FORCE], ['a = 0.5 m s^-2', 90, ACCELERATION]],
+    'faded-cart': [['W', 270, FORCE], ['R', 90, FORCE], ['54 N', 0, FORCE], ['a = 0.9 m s^-2', 0, ACCELERATION]],
+    'faded-particle-left': [['W', 270, FORCE], ['R', 90, FORCE], ['15 N', 180, FORCE]],
+    'faded-sledge': [['W', 270, FORCE], ['R', 90, FORCE], ['95 N', 0, FORCE], ['35 N', 180, FORCE], ['a', 0, ACCELERATION]],
+    'faded-lift-raised': [['W', 270, FORCE], ['T', 90, FORCE], ['a = 0.25 m s^-2', 90, ACCELERATION]],
+    'faded-trolley-from-rest': [['W', 270, FORCE], ['R', 90, FORCE], ['36 N', 0, FORCE]],
+    'faded-cyclist-slowing': [['W', 270, FORCE], ['R', 90, FORCE], ['D', 180, FORCE], ['u = 8 m s^-1', 0, VELOCITY]],
+    'faded-lorry-trailer': [['T', 0, FORCE], ['T', 180, FORCE], ['300 N', 180, FORCE], ['6500 N', 0, FORCE], ['D', 180, FORCE], ['a', 0, ACCELERATION]],
     'model-trailer': [['W', 270, FORCE], ['R', 90, FORCE], ['T', 0, FORCE], ['D', 180, FORCE], ['a', 0, ACCELERATION]],
   };
   const vectorFigures = {
@@ -492,4 +501,19 @@ test('the three trolleys are drawn to one scale, from the masses and forces in "
     unitsPerAcceleration.push(drawnLength(svg, 'acceleration') / acceleration);
   }
   for (const scales of [unitsPerNewton, unitsPerAcceleration]) for (const scale of scales) assert.ok(Math.abs(scale - scales[0]) < 0.01, 'one scale');
+});
+
+test('no picture on a "Now you finish it" example shows the number a blank asks for', () => {
+  const page = readFileSync(join(import.meta.dirname, '..', 'src/pages/courses/a-level-mechanics/newton-second.html'), 'utf8');
+  const examples = [...page.matchAll(/<div class="worked faded">([\s\S]*?)<details/g)].map((found) => found[1]).filter((example) => example.includes('{fig:'));
+  assert.ok(examples.length >= 8, `${examples.length} examples with a picture`);
+  const numbersIn = (text) => (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  for (const example of examples) {
+    const [token, id] = /\{fig:([a-z0-9-]+)\}/.exec(example);
+    const onFigure = numbersIn([...FIGURES[id]().matchAll(/<(?:text|title|desc)[^>]*>([\s\S]*?)<\/(?:text|title|desc)>/g)].map((found) => found[1]).join(' ').replace(/<tspan[^>]*>[-\u2212]\d<\/tspan>/g, '')); // without the power in a unit, as in m s^-1
+    const given = numbersIn(example.slice(0, example.indexOf('<ol')).replace(token, ''));
+    for (const [, answers] of example.matchAll(/data-answers="([^"]*)"/g)) {
+      for (const answer of numbersIn(answers)) assert.ok(given.includes(answer) || !onFigure.includes(answer), `${id} shows ${answer}`);
+    }
+  }
 });

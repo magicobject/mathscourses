@@ -197,3 +197,11 @@ test('the page keeps the Mechanics conventions', () => {
   assert.ok(!/m\/s/.test(text), 'm/s is written in running text');
   assert.match(SOURCE, /{m:g=9\.8}/);
 });
+
+test('the triangle for sin theta = 3/5 is a 3, 4, 5 triangle drawn to scale, and its third side is left to find', () => {
+  const svg = FIGURES['inclined-planes-ratio-triangle']();
+  const [footX, footY, cornerX, , , topY] = /d="M(\S+) (\S+) L(\S+) (\S+) L(\S+) (\S+) Z"/.exec(svg).slice(1).map(Number);
+  assert.ok(Math.abs((footY - topY) / (cornerX - footX) - 3 / 4) < 1e-9);
+  const words = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((found) => found[1]);
+  assert.deepEqual(words.sort(), ['3', '5', '?', '\u03b8'].sort());
+});

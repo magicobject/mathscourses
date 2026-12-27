@@ -364,7 +364,7 @@ test('each figure draws its forces the right way: weight down, reaction at right
     const svg = build();
     if (id === 'friction-push-graph') continue; // a graph, with no forces drawn on it: tested on its own below
     const arrows = arrowsOf(svg);
-    assert.ok(arrows.length >= (id === 'friction-block-slope-contact' ? 2 : 3), `${id}: enough arrows`); // W and C alone once R and F are one force
+    assert.ok(arrows.length >= (['friction-block-slope-contact', 'friction-faded-trunk'].includes(id) ? 2 : 3), `${id}: enough arrows`); // W and C alone once R and F are one force; nothing pushes the trunk along the floor
     const onSlope = svg.includes('data-figure="inclinedPlane"');
     const theta = onSlope ? slopeAngleOf(svg) : 0;
     const labels = arrows.map((arrow) => arrow.label);
@@ -499,4 +499,19 @@ test('the split of the weight is to scale at 30 degrees, and C on the slope is a
   assert.equal(slopeAngleOf(contact), 35);
   assert.deepEqual(arrowsOf(contact).map(({ label, angle }) => [label, angle]), [['W', 270], ['C', 90]]);
   assert.ok(Math.abs(length(contact, 'W') - length(contact, 'C')) < 1);
+});
+
+test('no picture on a "Now you finish it" example shows the number a blank asks for', () => {
+  const page = readFileSync(join(import.meta.dirname, '..', 'src/pages/courses/a-level-mechanics/friction.html'), 'utf8');
+  const examples = [...page.matchAll(/<div class="worked faded">([\s\S]*?)<details/g)].map((found) => found[1]).filter((example) => example.includes('{fig:'));
+  assert.ok(examples.length >= 8, `${examples.length} examples with a picture`);
+  const numbersIn = (text) => (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  for (const example of examples) {
+    const [token, id] = /\{fig:([a-z0-9-]+)\}/.exec(example);
+    const onFigure = numbersIn([...FIGURES[id]().matchAll(/<(?:text|title|desc)[^>]*>([\s\S]*?)<\/(?:text|title|desc)>/g)].map((found) => found[1]).join(' ').replace(/<tspan[^>]*>[-\u2212]\d<\/tspan>/g, '')); // without the power in a unit, as in m s^-1
+    const given = numbersIn(example.slice(0, example.indexOf('<ol')).replace(token, ''));
+    for (const [, answers] of example.matchAll(/data-answers="([^"]*)"/g)) {
+      for (const answer of numbersIn(answers)) assert.ok(given.includes(answer) || !onFigure.includes(answer), `${id} shows ${answer}`);
+    }
+  }
 });

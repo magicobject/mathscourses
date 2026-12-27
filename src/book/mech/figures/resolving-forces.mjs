@@ -308,6 +308,19 @@ export const FIGURES = {
     forces: [['16 N', 50, 1.4], ['9 N', LEFT, lengthOf(9, 16)], ['6 N', DOWN, lengthOf(6, 16)]],
     marks: [arc(RIGHT, 50, '50')],
   }),
+  // Low findings: the first example of lesson 3, and the reverse question of Flip it
+  'resolving-forces-first-equilibrium': () => diagram('first-equilibrium', {
+    title: 'A particle at rest under three forces, with the horizontal part of one of them',
+    desc: `A particle drawn as a dot. Solid arrows: 5 N to the right, W straight down, and A up and to the left at 60 degrees above the leftward horizontal, which is marked with an arc. A dashed arrow labelled A cos 60 degrees points to the left and is as long as the 5 N arrow. It is a part of A, not another force.`,
+    forces: [['5 N', RIGHT, 0.7], ['W', DOWN, 1.212], ['A', 120, 1.4], dashed(`A cos 60${DEGREE}`, LEFT, 0.7)],
+    marks: [arc(120, LEFT, '60')],
+  }),
+  'resolving-forces-angle-from-part': () => diagram('angle-from-part', {
+    title: 'A 40 N force whose horizontal component is 30 N',
+    desc: `A particle drawn as a dot. A solid arrow labelled 40 N points up and to the right, at an angle ${THETA} above the horizontal, which is marked with an arc. A dashed arrow labelled 30 N points to the right and a dashed arrow labelled with a question mark points straight up. The dashed arrows are the parts of the solid arrow.`,
+    forces: withComponents('40 N', degrees(Math.acos(30 / 40)), 1.4, '30 N', '?'),
+    marks: [{ from: RIGHT, to: degrees(Math.acos(30 / 40)), label: THETA }],
+  }),
 };
 
 // Two more worked-example figures: a force written with i and j, and three forces that close into a triangle.

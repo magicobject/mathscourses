@@ -209,9 +209,9 @@ export const FIGURES = {
   }),
   'vectors-kinematics-worked-change': xy({
     id: 'vectors-kinematics-worked-change', axisUnit: '', x: [0, 16, 2], y: [-8, 4, 2],
-    vectors: [{ at: [0, 0], by: [2, -7], kind: 'velocity', label: 'u', labelAt: { dx: 10, dy: 4 } }, { at: [0, 0], by: [14, 2], kind: 'velocity', label: 'v', labelAt: { dy: -6 } }], key: true,
-    title: 'Two velocity arrows from the origin: the velocity at the start, which points steeply down, and the velocity 3 seconds later, which points to the right',
-    desc: 'A graph of y against x with equal scales. From the origin a short dashed arrow labelled u points down and slightly right, and a long dashed arrow labelled v points almost along the x-axis to the right and a little up.',
+    vectors: [{ at: [0, 0], by: [2, -7], kind: 'velocity', label: 'u', labelAt: { dx: 10, dy: 4 } }, { at: [0, 0], by: [14, 2], kind: 'velocity', label: 'v', labelAt: { dy: -6 } }, { at: [2, -7], by: [12, 9], kind: 'velocity', label: 'v \u2212 u', labelAt: { dx: -170, dy: 208, anchor: 'start' } }], key: true,
+    title: 'Two velocity arrows from the origin, at the start and 3 seconds later, and the arrow from the tip of the first to the tip of the second',
+    desc: 'A graph of y against x with equal scales. From the origin a short dashed arrow labelled u points down and slightly right, and a long dashed arrow labelled v points almost along the x-axis to the right and a little up. A third dashed arrow, labelled v minus u, goes from the tip of u to the tip of v and closes the triangle.',
   }),
   'vectors-kinematics-worked-components': componentGraph({
     id: 'vectors-kinematics-worked-components', kind: 'velocity-time', first: { label: 'i part', points: [[0, 8], [5, 18]] }, second: { label: 'j part', points: [[0, 12], [5, -8]] },

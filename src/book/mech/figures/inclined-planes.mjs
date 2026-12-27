@@ -6,7 +6,7 @@
 // the forces, so neither is mistaken for a force. A figure on a question carries only the question's given values: an
 // unknown force is drawn at one neutral length with a letter, never a number. The slope rises to the right. In the
 // slope's own frame an angle of 0 is up the slope, 90 away from it, 180 down the slope and 270 into it.
-import { inclinedPlane, forceDiagram } from '../figure-lib.mjs';
+import { inclinedPlane, forceDiagram, DRAWING_HELPERS } from '../figure-lib.mjs';
 
 const radians = (degrees) => (degrees * Math.PI) / 180;
 /** An arrow length for the library: a multiple of its standard length, to two decimal places, kept between 0.5 and 1.4. */
@@ -40,7 +40,28 @@ const unknown = { unknown: true };
 
 const slope = (name, angle, forces, title, desc, extra = {}) => inclinedPlane({ id: `inclined-planes-${name}`, angle, forces, title, desc, ...extra });
 
+/** The right-angled triangle for an angle given by its sine, `opposite` over `longest`. The third side is written as a question mark. */
+function sineTriangle({ id, title, desc, opposite, longest }) {
+  const [unit, footX, footY] = [70, 190, 250];
+  const [cornerX, topY] = [footX + Math.sqrt(longest ** 2 - opposite ** 2) * unit, footY - opposite * unit];
+  const [arcRadius, square] = [70, 26];
+  const angle = Math.asin(opposite / longest);
+  const { fmt, wrap } = DRAWING_HELPERS;
+  const words = (x, y, text, anchor = 'middle') => `<text class="svg-t" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${text}</text>`;
+  return wrap('sineTriangle', { id, title, desc }, 720, footY + 56, [
+    `<path class="body-block" data-opposite="${opposite}" data-longest="${longest}" d="M${footX} ${footY} L${fmt(cornerX)} ${footY} L${fmt(cornerX)} ${topY} Z"/>`,
+    `<polyline class="angle-mark" data-corner="right" points="${fmt(cornerX - square)},${footY} ${fmt(cornerX - square)},${footY - square} ${fmt(cornerX)},${footY - square}"/>`,
+    `<path class="angle-mark" d="M${footX + arcRadius} ${footY} A${arcRadius} ${arcRadius} 0 0 0 ${fmt(footX + arcRadius * Math.cos(angle))} ${fmt(footY - arcRadius * Math.sin(angle))}"/>`,
+    words(footX + 92, footY - 18, '\u03b8'), words((footX + cornerX) / 2 - 18, (footY + topY) / 2 - 14, longest, 'end'), words(cornerX + 18, (footY + topY) / 2 + 8, opposite, 'start'), words((footX + cornerX) / 2, footY + 36, '?'),
+  ].join(''));
+}
+
 export const FIGURES = {
+  'inclined-planes-ratio-triangle': () => sineTriangle({
+    id: 'inclined-planes-ratio-triangle', opposite: 3, longest: 5,
+    title: 'A right-angled triangle with the angle theta, where sin theta is 3 over 5',
+    desc: 'A right-angled triangle with the angle theta at its left foot and the right angle at its right foot. The side opposite theta, which is upright, is 3. The longest side, which slopes, is 5. The level side at the bottom is labelled with a question mark.',
+  }),
   // ---- lesson 1: the weight along and across a slope ----
   'inclined-planes-weight-parts': () => slope('weight-parts', 30, [weight(1.2, '49 N'), reaction(drawn(1.2 * cosOf(30))), ...partsOfWeight(30, 1.2, '49')],
     'A block on a smooth slope at 30 degrees, with its weight split into two parts',

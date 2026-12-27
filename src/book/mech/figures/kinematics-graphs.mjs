@@ -5,6 +5,7 @@
 // reader who cannot see the picture has the same data. A figure on a question carries the given data only: its title and
 // description never say the answer (a gradient, an area, a time) and its marks, when it has any, are given points.
 import { motionGraph } from '../figure-lib.mjs';
+import { insertBefore, placesOn } from '../graph-places.mjs';
 import { journey } from '../journey.mjs';
 
 const QUANTITY = {
@@ -33,7 +34,31 @@ const tramDisplacement = (t) => {
   return 117 + 9 * (t - 16) - 1.125 * (t - 16) ** 2; // deceleration 2.25
 };
 
+/** Flat-topped rectangles of equal width under a straight velocity line, each as high as the line is at the middle of its width. */
+function thinRectangles({ from, to, count, named, name, ...graph }) {
+  const [[startTime, startVelocity], [endTime, endVelocity]] = graph.points;
+  const velocityAt = (t) => startVelocity + ((endVelocity - startVelocity) * (t - startTime)) / (endTime - startTime);
+  const svg = motionGraph({ kind: 'velocity-time', tickHalo: true, ...graph });
+  const at = placesOn(svg, graph);
+  const width = (to - from) / count;
+  const rectangles = Array.from({ length: count }, (_, i) => {
+    const [start, height] = [from + i * width, velocityAt(from + (i + 0.5) * width)];
+    const [[left, top], [right, bottom]] = [at(start, height), at(start + width, 0)];
+    return `<rect class="body-block" data-start="${start}" data-width="${width}" data-height="${height}" x="${left}" y="${top}" width="${Math.round((right - left) * 100) / 100}" height="${Math.round((bottom - top) * 100) / 100}"/>`;
+  });
+  const [pointX, pointY] = at(from + (named + 0.5) * width, velocityAt(from + (named + 0.5) * width) / 2);
+  const [nameX, nameY] = at(...name.at);
+  const pointer = `<line class="guide" x1="${nameX}" y1="${nameY + 12}" x2="${pointX}" y2="${pointY}"/><circle class="pt" cx="${pointX}" cy="${pointY}" r="5"/><text class="svg-t small halo" x="${nameX}" y="${nameY}" text-anchor="middle">${name.text}</text>`;
+  return insertBefore(svg, '<polyline class="curve"', rectangles.join('')).replace('</svg>', () => `${pointer}</svg>`);
+}
+
 export const FIGURES = {
+  'kinematics-graphs-thin-rectangles': () => thinRectangles({
+    id: 'kinematics-graphs-thin-rectangles', points: [[0, 2], [8, 10]], x: [0, 9, 1], y: [0, 12, 2],
+    from: 0, to: 8, count: 8, named: 4, name: { at: [3, 10.2], text: 'area = velocity \u00d7 short time' },
+    title: 'The area under a sloping velocity line, made of eight thin rectangles',
+    desc: 'A graph with time in seconds across and velocity in metres per second up. A straight line slopes upwards from 2 at time 0 to 10 at 8 seconds. Under it stand eight thin upright rectangles side by side, each 1 second wide and as high as the line is at the middle of that second, so they climb like a staircase. One of them is labelled: area equals velocity times short time.',
+  }),
   // ---- lesson 1: position, displacement and distance ----
   'kinematics-graphs-runner-track': () => journey({
     id: 'kinematics-graphs-runner-track', times: [0, 6, 10], position: (t) => (t <= 6 ? 5 * t : 30 - 2.5 * (t - 6)), range: [-5, 35], names: { 30: 'A', 20: 'B' },

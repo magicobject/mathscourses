@@ -392,7 +392,72 @@ function tiltingFigure(id, { title, desc, loadAt, turned = 0 }) {
   return wrapFigure('tilting', { id: `moments-${id}`, title, desc }, 720, 462, parts.join(''));
 }
 
+/** Two spanners, one above the other and to one scale: the same push at two distances from the nut. Each is { at (metres), moment }. */
+function spannerPair(id, { title, desc, newtons, pushes }) {
+  const [nutX, pixelsPerMetre, handleMetres, push] = [120, 1200, 0.34, 70];
+  const rows = pushes.map(({ at, moment }, index) => {
+    const y = 120 + index * 210;
+    const pushX = nutX + at * pixelsPerMetre;
+    return `<g data-at="${at}" data-moment="${moment}"><rect class="beam-bar" x="${nutX}" y="${y}" width="${handleMetres * pixelsPerMetre}" height="${BEAM_THICKNESS}"/>`
+      + `<circle class="pulley" cx="${nutX}" cy="${y + BEAM_THICKNESS / 2}" r="26"/><circle class="pulley-axle" cx="${nutX}" cy="${y + BEAM_THICKNESS / 2}" r="6"/>`
+      + forceArrow(pushX, y - push, DOWN, push, `${newtons} N`, { labelAbove: true })
+      + dimensionLine(nutX, pushX, y + 78, `${at} m`, y + BEAM_THICKNESS)
+      + `<text class="svg-t alt" x="560" y="${y + 16}" text-anchor="start">${moment} N m</text></g>`;
+  });
+  return wrapFigure('spannerPair', { id: `moments-${id}`, title, desc }, 720, 120 + (pushes.length - 1) * 210 + 106, rows.join(''));
+}
+
+/** A 1 m ruler with a lump at its right-hand end, balanced on a finger `balance` metres from its light end. */
+function balancedRuler(id, { title, desc, balance }) {
+  const [left, metre, barY] = [100, 520, 150];
+  const x = (metres) => left + metres * metre;
+  const under = barY + BEAM_THICKNESS;
+  return wrapFigure('balancedRuler', { id: `moments-${id}`, title, desc }, 720, 350, [
+    `<rect class="beam-bar" x="${left}" y="${barY}" width="${metre}" height="${BEAM_THICKNESS}"/><rect class="body-block" x="${x(1) - 34}" y="${barY - 24}" width="34" height="24"/>`,
+    `<text class="svg-t small" x="${x(1) - 17}" y="${barY - 38}" text-anchor="middle">lump</text>`,
+    `<line class="tick" data-midpoint="0.5" x1="${x(0.5)}" y1="${barY - 10}" x2="${x(0.5)}" y2="${under}"/><text class="svg-t small" x="${x(0.5) - 8}" y="${barY - 20}" text-anchor="end">midpoint</text>`,
+    forceArrow(x(balance), barY - 90, DOWN, 90, 'W', { labelAbove: true }),
+    dimensionLine(x(0), x(balance), 262, `${balance} m`, under, '', under),
+    dimensionLine(x(0), x(1), 322, '1 m', under),
+    `<polygon class="support-triangle" data-at="${balance}" points="${x(balance)},${under} ${x(balance) - 24},${under + SUPPORT_HEIGHT} ${x(balance) + 24},${under + SUPPORT_HEIGHT}"/><text class="svg-t small" x="${x(balance) + 36}" y="${under + 32}" text-anchor="start">finger</text>`,
+  ].join(''));
+}
+
+/** A uniform rod as short equal pieces, one pair at equal distances from the midpoint marked, and the same rod with one weight. */
+function matchingPieces(id, { title, desc }) {
+  const [pieces, pieceWidth, left, topBar, lowerBar, pairFrom] = [12, 44, 96, 110, 400, 4];
+  const middle = left + (pieces / 2) * pieceWidth;
+  const pin = (y) => `<polygon class="support-triangle" points="${middle},${y} ${middle - 24},${y + SUPPORT_HEIGHT} ${middle + 24},${y + SUPPORT_HEIGHT}"/>`;
+  const distance = (pairFrom + 0.5) * pieceWidth;
+  const cells = Array.from({ length: pieces }, (_, i) => {
+    const isPaired = Math.abs(i + 0.5 - pieces / 2) === pairFrom + 0.5;
+    return `<rect class="${isPaired ? 'body-block' : 'beam-bar'}" data-piece="${isPaired ? 'pair' : 'other'}" x="${left + i * pieceWidth}" y="${topBar}" width="${pieceWidth}" height="26"${isPaired ? ' style="stroke-width:7"' : ''}/>`;
+  }).sort((one, other) => Number(one.includes('"pair"')) - Number(other.includes('"pair"'))).join(''); // the pair last, so its thicker edges are on top
+  const weightOf = (x) => forceArrow(x, topBar + 13, DOWN, 74, 'w', { labelSide: 'right' });
+  return wrapFigure('matchingPieces', { id: `moments-${id}`, title, desc }, 720, 490, [
+    cells, weightOf(middle - distance), weightOf(middle + distance),
+    dimensionLine(middle - distance, middle, topBar - 36, 'd', topBar), dimensionLine(middle, middle + distance, topBar - 36, 'd', topBar), pin(topBar + 26),
+    `<text class="svg-t small" x="${middle}" y="272" text-anchor="middle">the same as</text>`,
+    `<rect class="beam-bar" x="${left}" y="${lowerBar}" width="${pieces * pieceWidth}" height="26"/>`, pin(lowerBar + 26),
+    forceArrow(middle, lowerBar - 66, DOWN, 66, 'W', { labelSide: 'tail-right' }),
+  ].join(''));
+}
+
 export const FIGURES = {
+  'moments-spanner-two-distances': () => spannerPair('spanner-two-distances', {
+    title: 'The same push on a spanner at two distances from the nut',
+    desc: 'Two pictures of the same spanner, one above the other, each with the nut at its left end. In the first a push of 20 N acts at right angles to the spanner, 0.1 metres from the nut, and the moment is 2 newton metres. In the second the same push acts 0.3 metres from the nut, and the moment is 6 newton metres.',
+    newtons: 20, pushes: [{ at: 0.1, moment: 2 }, { at: 0.3, moment: 6 }],
+  }),
+  'moments-ruler-lump': () => balancedRuler('ruler-lump', {
+    title: 'A ruler with a lump of metal at one end, balanced on a finger',
+    desc: 'A level ruler, 1 metre long, with a lump of metal at its right-hand end. It balances on a finger 0.6 metres from the left-hand end, the light end. Its weight, W, acts straight down through the point above the finger. The midpoint is marked, a little to the left of the finger.',
+    balance: 0.6,
+  }),
+  'moments-matching-pieces': () => matchingPieces('matching-pieces', {
+    title: 'A uniform rod in short pieces that match in pairs, and the same rod with one weight at its midpoint',
+    desc: 'Two pictures, one above the other. In the first a rod on a pivot at its midpoint is cut into twelve short equal pieces. Two of them are picked out, one on each side of the midpoint, each at the distance d from it, with equal arrows labelled w pointing down. In the second the same rod, not cut, has one arrow labelled W pointing down at its midpoint, over the pivot.',
+  }),
   // ---- lesson 3: a beam tipping, in three stages ----
   'moments-tilt-both-press': () => tiltingFigure('tilt-both-press', {
     loadAt: 3, title: 'A beam on two supports, with a load a little beyond C',

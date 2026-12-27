@@ -487,3 +487,14 @@ test('the wall is drawn up to the marked point, and the path between the two gra
     assert.ok(Math.abs((wall[1] - atWall[1]) / pixelsPerMetreUp - 10) < 0.3, 'about 10 metres up');
   }
 });
+
+test('the reach picture: two of its paths meet at the lower target, and no launch angle at that speed reaches the upper one', () => {
+  const svg = FIGURES['projectile-path-reach']();
+  const [near, far] = [...svg.matchAll(/class="pt" data-t="([^"]*)" data-y="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  const squareTerm = (x) => (9.8 * x * x) / (2 * 20 * 20);
+  const discriminant = ([x, y]) => x * x - 4 * squareTerm(x) * (y + squareTerm(x));
+  const root = Math.sqrt(discriminant(near));
+  const tangents = [(near[0] - root) / (2 * squareTerm(near[0])), (near[0] + root) / (2 * squareTerm(near[0]))];
+  assert.ok(Math.abs(tangents[0] - 0.75) < 0.01 && Math.abs(tangents[1] - 2) < 0.01, `${tangents}`);
+  assert.ok(discriminant(far) < 0, 'out of reach');
+});
