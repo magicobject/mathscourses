@@ -72,6 +72,27 @@ test('the paper build refuses a sketch in a question or a clue, and an unknown f
   assert.throws(() => expandPaperFigures('{fig:x-missing}', {}, 'x'), /unknown figure "x-missing"/);
 });
 
+test('a solution that is never closed cannot shelter a sketch', () => {
+  const paper = { id: 'x', kind: 'guided', style: 'mc', questions: 2 };
+  const open = (inSolution) => `<div class="q"><p class="qtext">Q</p><div class="solution">${inSolution}`;
+  const next = (inQuestion) => `<div class="q"><p class="qtext">Q ${inQuestion}</p><div class="solution">S</div></div>`;
+  const found = (source) => paperFaults(source, paper).filter((fault) => /\{fig:\}|not closed/.test(fault));
+  // Never closed: the sketch in the next question, and the one in the open solution itself, are both reported.
+  for (const source of [open('<div>') + next('{fig:x-a}'), open('{fig:x-a}') + next('')]) {
+    assert.equal(found(source).length, 2, source);
+    assert.match(withoutSolutions(source), /\{fig:x-a\}/, source);
+  }
+  // Closed only by a stray closer after the next question has started.
+  assert.equal(found(`${open('')}${next('{fig:x-a}')}</div>`).length, 2);
+  // Markup the raw-text scan would read differently from a browser is refused outright.
+  const refused = (source) => paperFaults(source, paper).filter((fault) => /HTML comment|div tag/.test(fault)).length;
+  assert.equal(refused(`<div class="q"><!-- <div class="solution"> --><p>{fig:x-a}</p></div>${next('')}`), 1);
+  for (const closer of ['</div >', '</DIV>']) assert.equal(refused(`${open('S')}${closer}<p>{fig:x-a}</p></div>${next('')}`), 1, closer);
+  assert.equal(refused(`${next('')}${next('')}`), 0);
+  // A properly closed paper with a sketch in a solution has neither fault.
+  assert.deepEqual(found(`${open('{fig:x-a}')}</div></div>${next('')}`), []);
+});
+
 test('every marked dot lies inside its picture', () => {
   for (const { id, html } of figures) {
     for (const svg of html.match(/<svg[\s\S]*?<\/svg>/g) ?? []) {

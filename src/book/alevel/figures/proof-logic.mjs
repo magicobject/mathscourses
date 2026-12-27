@@ -24,6 +24,12 @@ export const FOUR_CASES = { multipleAndEven: 30, notMultipleAndEven: 4, notMulti
 /** The numbers in the picture for "if n is a multiple of 8, then n is even". */
 export const EIGHTS = { inner: [8, 16], outerOnly: [2, 6], outside: 7 };
 
+/** The worked example "sufficient but not necessary": x > 3 lies inside x > 2, and 2.5 is in the gap. */
+export const RAYS = { wider: 2, narrower: 3, gap: 2.5, min: 0, max: 6 };
+
+/** The numbers in the picture for the worked example "neither": multiples of 9 and of 15. */
+export const NINES_AND_FIFTEENS = { first: 9, second: 15, onlyFirst: 9, onlySecond: 15, both: 45 };
+
 /** Two overlapping circles, A (solid) and B (dashed), in a rectangle of all cases, with one region hatched. */
 const VENN = { r: 100, ax: 180, bx: 300, cy: 165 };
 const vennFigure = (region, meta) => {
@@ -112,6 +118,54 @@ export const FIGURES = {
       id: 'proof-logic-contrapositive',
       title: 'The multiples of 8 sit inside the even numbers, and 7 is outside both',
       desc: `A rectangle stands for all positive integers. Inside it, a dashed oval holds the even numbers, such as ${outerOnly.join(' and ')}. Inside that, a solid oval holds the multiples of 8, such as ${inner.join(' and ')}. The odd number ${outside} is marked outside the big oval, so it is outside the small one too.`,
+    });
+  },
+
+  'proof-logic-rays': () => {
+    const { wider, narrower, gap, min, max } = RAYS;
+    const p = plane({ grid: false, ticks: false, tickLabels: false, axes: false, width: 520, height: 330 });
+    const X = (value) => 40 + ((value - min) * 420) / (max - min);
+    const axisY = 260;
+    p.raw(`<line class="guide" x1="${X(gap)}" y1="52" x2="${X(gap)}" y2="${axisY}"/>`);
+    const ray = (start, y, cls) => {
+      p.raw(`<line class="${cls}" x1="${X(start)}" y1="${y}" x2="490" y2="${y}"/>`);
+      p.raw(`<polygon class="arrowhead" points="504,${y} 488,${y - 8} 488,${y + 8}"/>`);
+      p.raw(`<circle class="pt-open" cx="${X(start)}" cy="${y}" r="9"/>`);
+    };
+    ray(wider, 100, 'curve');
+    ray(narrower, 180, 'curve-b');
+    p.raw(`<circle class="pt" cx="${X(gap)}" cy="100" r="7"/>`);
+    p.note(440, 74, `x > ${wider}`, { cls: 'alt', anchor: 'middle' });
+    p.note(440, 154, `x > ${narrower}`, { cls: 'alt', anchor: 'middle' });
+    p.note(X(gap), 36, String(gap), { anchor: 'middle' });
+    p.raw(`<line class="axis" x1="24" y1="${axisY}" x2="496" y2="${axisY}"/>`);
+    for (let value = min; value <= max; value += 1) {
+      p.raw(`<line class="tick" x1="${X(value)}" y1="${axisY - 8}" x2="${X(value)}" y2="${axisY + 8}"/>`);
+      p.note(X(value), axisY + 42, String(value), { anchor: 'middle' });
+    }
+    return finish(p, {
+      id: 'proof-logic-rays',
+      title: 'The numbers above 3 sit inside the numbers above 2',
+      desc: `Two rays above a number line from ${min} to ${max}. The upper, solid ray starts at an open circle at ${wider} and is labelled x > ${wider}. The lower, dashed ray starts at an open circle at ${narrower} and is labelled x > ${narrower}. A dot at ${gap} lies on the upper ray, and a guide line shows that the lower ray has not yet started there.`,
+    });
+  },
+
+  'proof-logic-overlap': () => {
+    const { first, second, onlyFirst, onlySecond, both } = NINES_AND_FIFTEENS;
+    const p = plane({ grid: false, ticks: false, tickLabels: false, axes: false, width: 520, height: 330 });
+    p.raw('<ellipse class="curve" cx="190" cy="200" rx="165" ry="115"/>');
+    p.raw('<ellipse class="curve-b" cx="330" cy="200" rx="165" ry="115"/>');
+    p.note(130, 34, 'multiple of', { cls: 'alt', anchor: 'middle' });
+    p.note(130, 70, String(first), { cls: 'alt', anchor: 'middle' });
+    p.note(390, 34, 'multiple of', { cls: 'alt', anchor: 'middle' });
+    p.note(390, 70, String(second), { cls: 'alt', anchor: 'middle' });
+    p.note(95, 210, String(onlyFirst), { cls: 'big', anchor: 'middle' });
+    p.note(260, 210, String(both), { cls: 'big', anchor: 'middle' });
+    p.note(425, 210, String(onlySecond), { cls: 'big', anchor: 'middle' });
+    return finish(p, {
+      id: 'proof-logic-overlap',
+      title: 'The multiples of 9 and of 15 overlap, and neither set is inside the other',
+      desc: `Two overlapping ovals. The solid oval holds the multiples of ${first} and the dashed oval holds the multiples of ${second}. ${onlyFirst} is in the solid oval only, ${onlySecond} is in the dashed oval only, and ${both} is in the overlap.`,
     });
   },
 

@@ -5,7 +5,7 @@
 // A force is a solid arrow and the way the body moves is a dashed arrow, so the two are never mistaken for each other.
 // A figure on a question carries only the question's given values: no title or description gives an answer.
 import { forceDiagram, inclinedPlane, energyBars } from '../figure-lib.mjs';
-import { angleArc, curveThrough, dimension, dot, fmt, guideLine, namedArrow, pointAlong, polygonOf, sketch, solidLine, surface, toDegrees, words } from '../figure-parts.mjs';
+import { angleArc, arrowSvg, curveThrough, dimension, dot, fmt, guideLine, namedArrow, pointAlong, polygonOf, sketch, solidLine, surface, toDegrees, words } from '../figure-parts.mjs';
 
 const weight = { label: 'mg', angle: 270 };
 const moves = (label, angle, frame = 'page') => ({ label, angle, kind: 'motion', length: 1.1, frame });
@@ -92,6 +92,28 @@ function samePathsFigure(meta) {
     finalSpeed(slope[1], slopeDirection, [12, 4, 'start']), finalSpeed(track[40], 0, [0, 32, 'middle']), finalSpeed(swing[30], 0, [-10, 34, 'middle']),
     words([112, upper - 24], 'slope', { small: true }), words([300, upper - 24], 'curved track', { small: true }), words([500, upper - 24], 'pendulum', { small: true }),
   ], `data-falls="${[slope[1][1] - slope[0][1], track[40][1] - track[0][1], swing[30][1] - swing[0][1]].map(fmt).join(',')}"`);
+}
+
+/** Lesson 6's sacks on a rope over a pulley: the rope is inextensible, so one rises as far as the other falls. */
+function sacksFigure(meta) {
+  const metre = 80;
+  const distance = 1.5;
+  const [pulleyX, pulleyY, radius] = [360, 96, 58];
+  const startY = 330;
+  const sack = (x, name) => [
+    solidLine([x, pulleyY], [x, startY - 34], 'string'),
+    polygonOf([[x - 46, startY - 34], [x + 46, startY - 34], [x + 46, startY + 34], [x - 46, startY + 34]], 'body-block', `data-body="${name}"`), words([x, startY + 9], name),
+  ];
+  const moves = (x, direction, text, anchor, textX) => [
+    arrowSvg(x, startY, x, startY + direction * distance * metre, { kind: 'velocity', data: ` data-kind="displacement" data-metres="${distance}" data-direction="${direction > 0 ? 'down' : 'up'}"` }),
+    words([textX, startY + (direction * distance * metre) / 2 + 8], text, { anchor }),
+  ];
+  return sketch('sacks', meta, 720, 480, [
+    solidLine([pulleyX - 110, 26], [pulleyX + 110, 26], 'ground'), solidLine([pulleyX, 26], [pulleyX, pulleyY], 'support'),
+    `<circle class="pulley" cx="${pulleyX}" cy="${pulleyY}" r="${radius}"/><circle class="pulley-axle" cx="${pulleyX}" cy="${pulleyY}" r="5"/>`,
+    sack(pulleyX - radius, '3 kg'), sack(pulleyX + radius, '2 kg'),
+    moves(218, 1, `${distance} m down`, 'end', 200), moves(502, -1, `${distance} m up`, 'start', 520),
+  ], `data-distance="${distance}"`);
 }
 
 export const FIGURES = {
@@ -195,5 +217,12 @@ export const FIGURES = {
     id: 'conservation-of-energy-same-fall',
     title: 'Three smooth paths between the same two levels, each ending with the same speed',
     desc: 'Two dashed level lines a height h apart. Three paths each start on the upper line and end on the lower one: a straight slope, a curved track, and the arc of a pendulum bob released with its string level. At the end of each path a dashed arrow of the same length shows the speed, and all three are labelled v.',
+  }),
+
+  // ---- lesson 6: two bodies on a rope ----
+  'conservation-of-energy-sacks': () => sacksFigure({
+    id: 'conservation-of-energy-sacks',
+    title: 'Two sacks on a rope over a pulley: one falls as far as the other rises',
+    desc: 'A pulley fixed to a ceiling with a rope over it. A sack labelled 3 kg hangs on the left and a sack labelled 2 kg hangs on the right, side by side at the start. A dashed arrow beside the 3 kilogram sack points down and is labelled 1.5 m down. A dashed arrow of the same length beside the 2 kilogram sack points up and is labelled 1.5 m up.',
   }),
 };

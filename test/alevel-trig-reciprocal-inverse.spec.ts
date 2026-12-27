@@ -842,6 +842,33 @@ const STATED: Record<string, Stated> = {
     segs: { adj: { a: [0, 0], b: [4, 0] }, opp: { a: [4, 0], b: [4, 3] }, hyp: { a: [0, 0], b: [4, 3] } },
     tags: { ang: [2.5 * Math.cos(TH0 / 2), 2.5 * Math.sin(TH0 / 2)] }, equal: true,
   },
+  // the identity triangles: base 1 (tan and sec) or upright 1 (cot and cosec), for an acute angle of 40 degrees
+  [`${ID}-identity-tan`]: {
+    curves: [{ cls: 'curve-b', f: arcFn(0.3), from: 0.3 * C(40), to: 0.3 }], points: {}, on: {}, desc: {},
+    labels: { adj: '1', opp: `tan(${TH})`, hyp: `sec(${TH})`, ang: TH },
+    segs: { adj: { a: [0, 0], b: [1, 0] }, opp: { a: [1, 0], b: [1, T(40)] }, hyp: { a: [0, 0], b: [1, T(40)] } },
+    tags: { ang: [0.45 * C(20), 0.45 * S(20)] }, equal: true,
+  },
+  [`${ID}-identity-cot`]: {
+    curves: [{ cls: 'curve-b', f: arcFn(0.3), from: 0.3 * C(40), to: 0.3 }], points: {}, on: {}, desc: {},
+    labels: { adj: `cot(${TH})`, opp: '1', hyp: `cosec(${TH})`, ang: TH },
+    segs: { adj: { a: [0, 0], b: [1 / T(40), 0] }, opp: { a: [1 / T(40), 0], b: [1 / T(40), 1] }, hyp: { a: [0, 0], b: [1 / T(40), 1] } },
+    tags: { ang: [0.45 * C(20), 0.45 * S(20)] }, equal: true,
+  },
+  // the two exact-value examples: cos(alpha) = 3/5, and sin(alpha) = -5/13
+  [`${ID}-alpha-triangle`]: {
+    curves: [{ cls: 'curve-b', f: arcFn(1), from: 3 / 5, to: 1 }], points: {}, on: {}, desc: {},
+    labels: { adj: '3', opp: 'b', hyp: '5', ang: '\u03b1' },
+    segs: { adj: { a: [0, 0], b: [3, 0] }, opp: { a: [3, 0], b: [3, 4] }, hyp: { a: [0, 0], b: [3, 4] } },
+    tags: { ang: [1.55 * Math.cos(Math.acos(3 / 5) / 2), 1.55 * Math.sin(Math.acos(3 / 5) / 2)] }, equal: true,
+  },
+  [`${ID}-negative-angle`]: {
+    curves: [{ cls: 'curve-b', f: (x) => -arcFn(5)(x), from: (5 * 12) / 13, to: 5 }],
+    points: { p: [12, -5] }, on: { p: [] }, desc: { p: '(12, -5)' },
+    labels: { p: '(12, -5)', adj: '12', opp: '5', hyp: '13', ang: 'negative \u03b1' },
+    segs: { adj: { a: [0, 0], b: [12, 0] }, opp: { a: [12, 0], b: [12, -5] }, hyp: { a: [0, 0], b: [12, -5] } },
+    tags: { ang: [7 * Math.cos(Math.asin(-5 / 13) / 2), 7 * Math.sin(Math.asin(-5 / 13) / 2)] }, equal: true,
+  },
   [`${ID}-sec`]: {
     curves: [{ cls: 'curve', f: SECF, from: 0, to: 360 }, { cls: 'curve-b', f: COSF, from: 0, to: 360 }],
     points: { m1: [0, 1], m2: [180, -1], m3: [360, 1] }, on: { m1: [0, 1], m2: [0, 1], m3: [0, 1] },

@@ -1,5 +1,5 @@
 // Figures for logic-language: "if P then Q" drawn as one set of cases (P) inside another (Q).
-import { frame, text, dot, ring } from '../../alevel/term-figures/draw.mjs';
+import { frame, text, dot, ring, rect } from '../../alevel/term-figures/draw.mjs';
 
 const wrap = (body, caption) => `<figure class="figure-lg">${body}<figcaption>${caption}</figcaption></figure>`;
 const TINT = 'var(--tint,#e4eefb)';
@@ -40,7 +40,22 @@ function fourDeductions() {
     'Pictures 1 and 2 leave one answer. Pictures 3 and 4 leave two, so nothing follows.');
 }
 
+/** The four cards of the Push it question, showing only what is on the table. */
+function fourCards() {
+  const faces = [
+    { shows: '8' }, { shows: '3' },
+    { shows: 'red', fill: 'var(--t-oops)' }, { shows: 'blue', fill: 'var(--t-al-vectors)' },
+  ];
+  let body = '';
+  faces.forEach(({ shows, fill }, index) => {
+    const x = 20 + index * 125;
+    body += rect(x, 14, 105, 150, { fill, rx: 12 }) + text(x + 52.5, 99, shows, { cls: 'big' });
+  });
+  return `<figure class="figure qfig">${frame('fig-logic-cards', 'Four cards on a table', 'The four cards show 8, 3, red and blue.', body, { height: 180 })}</figure>`;
+}
+
 export const FIGURES = {
+  'logic-language-cards': fourCards,
   'logic-language-rings': threeKinds,
   'logic-language-deductions': fourDeductions,
 };

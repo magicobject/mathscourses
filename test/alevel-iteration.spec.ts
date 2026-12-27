@@ -694,7 +694,7 @@ test('at 320px every figure label is at least 12px tall, 2px clear of the others
     }
     return { small, near, outside, figs: document.querySelectorAll('main svg.graph-svg').length };
   });
-  expect(r.figs).toBe(16);
+  expect(r.figs).toBe(18);
   expect(r.small).toEqual([]);
   expect(r.near).toEqual([]);
   expect(r.outside).toEqual([]);
@@ -705,7 +705,31 @@ test('every figure on the page exists and is used once, and every figure file en
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(16);
+  expect(used.length).toBe(18);
+});
+
+test('the two close views of one step shrink the distance from a for a shallow tangent and stretch it for a steep one', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/iteration.mjs');
+  for (const [name, gradient] of [['shallow', 0.4], ['steep', 2]] as const) {
+    const svg = (FIGURES as Record<string, () => string>)[`${P}gradient-${name}`]();
+    const line = (attribute: string) => new RegExp(`<line class="[a-z-]+" ${attribute} x1="([\\d.-]+)" y1="([\\d.-]+)" x2="([\\d.-]+)" y2="([\\d.-]+)"`).exec(svg)!.slice(1).map(Number);
+    const dot = (which: string) => new RegExp(`data-name="${which}" cx="([\\d.-]+)" cy="([\\d.-]+)"`).exec(svg)!.slice(1).map(Number);
+    const [cx, cy] = dot('crossing');
+    // on screen a gradient of 1 rises as many pixels as it runs
+    for (const [attribute, m] of [['data-name="identity"', 1], ['data-name="tangent"', gradient]] as const) {
+      const [x1, y1, x2, y2] = line(attribute);
+      expect((y1 - y2) / (x2 - x1)).toBeCloseTo(m, 3);
+      expect((y1 - cy) / (cx - x1)).toBeCloseTo(m, 3);
+    }
+    const before = line('data-distance="before"');
+    const after = line('data-distance="after"');
+    expect((after[2] - after[0]) / (before[2] - before[0])).toBeCloseTo(gradient, 3);
+    expect(before[2]).toBeCloseTo(dot('on-tangent')[0], 1);
+    expect(after[2]).toBeCloseTo(dot('on-identity')[0], 1);
+    expect(dot('on-tangent')[1]).toBeCloseTo(dot('on-identity')[1], 1);
+    expect((cy - dot('on-tangent')[1]) / (dot('on-tangent')[0] - cx)).toBeCloseTo(gradient, 3);
+    expect(cy - dot('on-identity')[1]).toBeCloseTo(dot('on-identity')[0] - cx, 1);
+  }
 });
 
 // ---------- general rules pinned with the maths ----------

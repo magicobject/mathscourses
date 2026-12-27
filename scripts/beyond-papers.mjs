@@ -161,21 +161,40 @@ export function questionsOfPaper(html) {
   });
 }
 
-/** The source with every <div class="solution"> removed (divs nest, so their depth is counted). */
-export function withoutSolutions(source) {
-  let out = source;
-  for (let start = out.indexOf('<div class="solution">'); start >= 0; start = out.indexOf('<div class="solution">')) {
+/**
+ * The source split at its worked solutions. `outside` is everything that is not inside a properly closed
+ * <div class="solution"> (divs nest, so their depth is counted). A solution that never closes, or that only closes after
+ * the next question has started, is `unclosed`: nothing of it is treated as inside, so a sketch cannot hide behind it.
+ */
+function splitAtSolutions(source) {
+  const marker = '<div class="solution">';
+  let outside = '';
+  let unclosed = false;
+  let from = 0;
+  for (let start = source.indexOf(marker); start >= 0; start = source.indexOf(marker, from)) {
     const tags = /<div\b|<\/div>/g;
     tags.lastIndex = start;
     let depth = 0;
-    let end = out.length;
-    for (let tag = tags.exec(out); tag; tag = tags.exec(out)) {
+    let end = -1;
+    for (let tag = tags.exec(source); tag; tag = tags.exec(source)) {
       depth += tag[0] === '</div>' ? -1 : 1;
       if (depth === 0) { end = tags.lastIndex; break; }
     }
-    out = out.slice(0, start) + out.slice(end);
+    if (end < 0 || /<div class="q[" ]/.test(source.slice(start, end))) {
+      unclosed = true;
+      outside += source.slice(from, start + marker.length);
+      from = start + marker.length;
+    } else {
+      outside += source.slice(from, start);
+      from = end;
+    }
   }
-  return out;
+  return { outside: outside + source.slice(from), unclosed };
+}
+
+/** The source with every properly closed worked solution removed. */
+export function withoutSolutions(source) {
+  return splitAtSolutions(source).outside;
 }
 
 const FIGURE_TOKEN = /\{fig:([a-z0-9-]+)\}/g;
@@ -219,7 +238,12 @@ export function paperFaults(source, paper) {
   if (questions.length !== paper.questions) faults.push(`has ${questions.length} questions, but the registry says ${paper.questions}`);
   if (/<h[12][\s>]/.test(source)) faults.push('has an h1 or h2: the build writes those; use h3 for a group of questions');
   if (/\shref="(?:[a-z]+:|\/\/)/i.test(source)) faults.push('links outside the site');
-  if (withoutSolutions(source).includes('{fig:')) faults.push('has a {fig:} outside a worked solution: a sketch may only sit inside <div class="solution">');
+  // The sketch check reads the raw text, so it must read it as a browser does: no comments, and divs written one way only.
+  if (source.includes('<!--')) faults.push('has an HTML comment: take it out');
+  if ((source.match(/<\/?div\b[^>]*>?/gi) ?? []).some((tag) => !/^(<div[\s>]|<\/div>$)/.test(tag))) faults.push('has a div tag not written as <div ...> or </div>');
+  const { outside, unclosed } = splitAtSolutions(source);
+  if (unclosed) faults.push('has a worked solution that is not closed before the next question (a missing </div>)');
+  if (outside.includes('{fig:')) faults.push('has a {fig:} outside a worked solution: a sketch may only sit inside <div class="solution">');
   if (isInParts(paper)) {
     // A long-question paper in parts that the student chooses from: every part sits under its question's h3, which states its marks.
     const groups = questionGroupsOfPaper(source);

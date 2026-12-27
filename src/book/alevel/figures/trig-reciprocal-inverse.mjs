@@ -248,6 +248,20 @@ const arccosF = (x) => Math.acos(clamp1(x));
 const t3 = (v) => (Math.round(v * 1000) / 1000).toString();
 const half = (x) => x; // y = x
 const THETA0 = Math.atan2(3, 4); // the angle of the 3-4-5 triangle
+const ALPHA = String.fromCharCode(0x3b1);
+const IDENTITY_ANGLE = (40 * Math.PI) / 180; // any acute angle: the identity triangles are labelled with letters only
+
+/** A right-angled triangle with the angle theta at the origin, base `base` and upright `height`, the sides named by `tags`. */
+function identityTriangle(id, { base, height, ymax, keyText, tags }) {
+  const p = sketch(id, { xmin: -0.3, xmax: 1.7, ymin: -0.35, ymax, rows: 1, equal: true });
+  keyRow(p, id, 0, '', keyText);
+  seg(p, id, { name: 'adj', x1: 0, y1: 0, x2: base, y2: 0, text: tags.base });
+  seg(p, id, { name: 'opp', x1: base, y1: 0, x2: base, y2: height, text: tags.height });
+  seg(p, id, { name: 'hyp', x1: 0, y1: 0, x2: base, y2: height, text: tags.hyp });
+  draw(p, id, [arcOf('angle', 0.3, 0, IDENTITY_ANGLE, 'curve-b')]);
+  tag(p, id, { name: 'ang', x: 0.45 * Math.cos(IDENTITY_ANGLE / 2), y: 0.45 * Math.sin(IDENTITY_ANGLE / 2), text: THETA });
+  return p;
+}
 
 export const FIGURES = {
   // ---- 1. the 3-4-5 triangle: cos, sin, tan and their reciprocals ----
@@ -266,6 +280,71 @@ export const FIGURES = {
       id,
       title: 'A right-angled triangle with sides 4, 3 and 5, and the angle theta at the origin',
       desc: `A right-angled triangle. Its base runs along the x-axis from the origin to the point (4, 0) and is labelled 4. Its upright side runs from (4, 0) up to the point (4, 3) and is labelled 3. Its longest side, the hypotenuse, runs from the origin to (4, 3) and is labelled 5. The angle ${THETA} is at the origin, between the base and the hypotenuse, marked with a small dashed arc. The key above the triangle gives the three ratios and their reciprocals: cos(${THETA}) = 4/5 and sec(${THETA}) = 5/4, sin(${THETA}) = 3/5 and cosec(${THETA}) = 5/3, tan(${THETA}) = 3/4 and cot(${THETA}) = 4/3.`,
+    });
+  },
+
+  // ---- 3. the identities as triangles: Pythagoras on base 1, and on upright 1 ----
+  'trig-reciprocal-inverse-identity-tan': () => {
+    const id = 'trig-reciprocal-inverse-identity-tan';
+    const t = Math.tan(IDENTITY_ANGLE);
+    const p = identityTriangle(id, { base: 1, height: t, ymax: 1.15, keyText: `1 + tan^2(${THETA}) = sec^2(${THETA})`, tags: { base: '1', height: `tan(${THETA})`, hyp: `sec(${THETA})` } });
+    return finish(p, {
+      id,
+      title: 'A right-angled triangle with base 1, upright side tan(theta) and longest side sec(theta)',
+      desc: `A right-angled triangle for an acute angle ${THETA}, which is at the origin and marked with a small dashed arc. The base is labelled 1. The upright side, on the right, is labelled tan(${THETA}). The longest side, from the origin to the top corner, is labelled sec(${THETA}). The key above reads 1 + tan squared of ${THETA} = sec squared of ${THETA}.`,
+    });
+  },
+
+  'trig-reciprocal-inverse-identity-cot': () => {
+    const id = 'trig-reciprocal-inverse-identity-cot';
+    const c = 1 / Math.tan(IDENTITY_ANGLE);
+    const p = identityTriangle(id, { base: c, height: 1, ymax: 1.35, keyText: `1 + cot^2(${THETA}) = cosec^2(${THETA})`, tags: { base: `cot(${THETA})`, height: '1', hyp: `cosec(${THETA})` } });
+    return finish(p, {
+      id,
+      title: 'A right-angled triangle with base cot(theta), upright side 1 and longest side cosec(theta)',
+      desc: `A right-angled triangle for an acute angle ${THETA}, which is at the origin and marked with a small dashed arc. The base is labelled cot(${THETA}). The upright side, on the right, is labelled 1. The longest side, from the origin to the top corner, is labelled cosec(${THETA}). The key above reads 1 + cot squared of ${THETA} = cosec squared of ${THETA}.`,
+    });
+  },
+
+  // ---- 7. exact values: a triangle for an inverse cosine, and a point below the x-axis for an inverse sine of a negative value ----
+  'trig-reciprocal-inverse-alpha-triangle': () => {
+    const id = 'trig-reciprocal-inverse-alpha-triangle';
+    const alpha = Math.acos(3 / 5);
+    const p = sketch(id, { xmin: -1.5, xmax: 5.5, ymin: -1.2, ymax: 4.8, rows: 1, equal: true });
+    keyRow(p, id, 0, '', `cos(${ALPHA}) = 3/5`);
+    seg(p, id, { name: 'adj', x1: 0, y1: 0, x2: 3, y2: 0, text: '3' });
+    seg(p, id, { name: 'opp', x1: 3, y1: 0, x2: 3, y2: 4, text: 'b' });
+    seg(p, id, { name: 'hyp', x1: 0, y1: 0, x2: 3, y2: 4, text: '5' });
+    draw(p, id, [arcOf('angle', 1, 0, alpha, 'curve-b')]);
+    tag(p, id, { name: 'ang', x: 1.55 * Math.cos(alpha / 2), y: 1.55 * Math.sin(alpha / 2), text: ALPHA });
+    return finish(p, {
+      id,
+      title: 'A right-angled triangle with the angle alpha, the side next to it 3 and the longest side 5',
+      desc: `A right-angled triangle. The angle ${ALPHA} is at the origin, marked with a small dashed arc. The side along the x-axis, next to the angle, is labelled 3. The longest side, from the origin to the top corner, is labelled 5. The third side, upright on the right, is labelled b. The key above reads cos(${ALPHA}) = 3/5.`,
+    });
+  },
+
+  'trig-reciprocal-inverse-negative-angle': () => {
+    const id = 'trig-reciprocal-inverse-negative-angle';
+    const alpha = Math.asin(-5 / 13);
+    const r = 5;
+    const p = sketch(id, { xmin: -1.5, xmax: 14.5, ymin: -7.5, ymax: 3, rows: 1, equal: true });
+    keyRow(p, id, 0, '', `sin(${ALPHA}) = -5/13`);
+    seg(p, id, { name: 'adj', x1: 0, y1: 0, x2: 12, y2: 0, text: '12' });
+    seg(p, id, { name: 'opp', x1: 12, y1: 0, x2: 12, y2: -5, text: '5' });
+    seg(p, id, { name: 'hyp', x1: 0, y1: 0, x2: 12, y2: -5, text: '13' });
+    draw(p, id, [{ name: 'angle', cls: 'curve-b', fn: (x) => -Math.sqrt(Math.max(0, r * r - x * x)), from: r * Math.cos(alpha), to: r, arc: { r, a0: alpha, a1: 0 } }]);
+    // the arrowhead shows that the angle turns clockwise, from the x-axis down to OP
+    const [ex, ey] = [p.X(r * Math.cos(alpha)), p.Y(r * Math.sin(alpha))];
+    const [ux, uy] = [Math.sin(alpha), Math.cos(alpha)]; // the clockwise direction at the end of the arc, in pixels
+    const at = (along, across) => `${f2(ex + ux * along - uy * across)},${f2(ey + uy * along + ux * across)}`;
+    p.raw(`<polygon class="arrowhead" points="${at(0, 0)} ${at(-13, 7)} ${at(-13, -7)}"/>`);
+    tag(p, id, { name: 'ang', x: 7 * Math.cos(alpha / 2), y: 7 * Math.sin(alpha / 2), text: `negative ${ALPHA}` });
+    mark(p, id, { name: 'p', x: 12, y: -5, text: '(12, -5)' });
+    return finish(p, {
+      id,
+      title: 'The point (12, -5) joined to the origin, with the negative angle alpha turning clockwise from the x-axis',
+      desc: `A pair of axes with the same scale on both. The marked point (12, -5) is below the x-axis and is joined to the origin by a solid line labelled 13. A solid line labelled 12 runs along the x-axis from the origin, and a solid line labelled 5 drops from its end to the point, which is 5 below the axis. A dashed arc with an arrowhead turns clockwise from the x-axis down to the longest side. It is labelled negative ${ALPHA}, because a clockwise angle is negative. The key above reads sin(${ALPHA}) = -5/13.`,
     });
   },
 

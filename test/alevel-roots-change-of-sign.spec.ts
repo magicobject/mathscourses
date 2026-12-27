@@ -805,6 +805,27 @@ test('the number line puts the two test numbers where the page says, with the st
   expect(svg).toContain('Every number in the shaded stretch rounds to 1.32 to 2 decimal places.');
 });
 
+test('the five number lines shade the intervals of the worked example, with the root inside every one', async () => {
+  const { FIGURES } = await import('../src/book/alevel/figures/roots-change-of-sign.mjs');
+  const svg = (FIGURES as Record<string, () => string>)[`${P}halving`]();
+  const stated = [[1, 2], [1, 1.5], [1.25, 1.5], [1.25, 1.375], [1.3125, 1.375]];
+  const X = (x: number) => 64 + (x - 1) * (600 - 64 - 48);
+  const shaded = [...svg.matchAll(/<line class="curve" data-row="(\d)" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/g)];
+  expect(shaded.length).toBe(stated.length);
+  const rootAt = Number(/data-name="root" x1="([\d.]+)"/.exec(svg)![1]);
+  expect(rootAt).toBeCloseTo(X(1.324718), 1);
+  shaded.forEach((m, row) => {
+    const [low, high] = stated[row];
+    expect(Number(m[2])).toBeCloseTo(X(low), 1);
+    expect(Number(m[3])).toBeCloseTo(X(high), 1);
+    expect(low ** 3 - low - 1).toBeLessThan(0);
+    expect(high ** 3 - high - 1).toBeGreaterThan(0);
+    expect(rootAt).toBeGreaterThan(Number(m[2]));
+    expect(rootAt).toBeLessThan(Number(m[3]));
+    expect(svg).toContain(`>${low} to ${high}<`);
+  });
+});
+
 test('every label says the coordinates of its own point, and is nearest its own item and 4px clear of every other label', async () => {
   const { FIGURES, GEOM } = await import('../src/book/alevel/figures/roots-change-of-sign.mjs');
   const problems: string[] = [];
@@ -961,7 +982,7 @@ test('every figure on the page exists, is used once, and every figure file entry
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(11);
+  expect(used.length).toBe(12);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {

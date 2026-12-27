@@ -275,7 +275,53 @@ function stairFrom(p, id, rule, x0, steps, name) {
   mark(p, id, { name, x: x0, y: 0, text: `x_0 = ${x0}` });
 }
 
+/**
+ * A close view of one step near a fixed point a: the line y = x, the tangent to y = g(x) with gradient `slope`, the path from
+ * x_n to x_(n+1), and under the picture the two distances from a. `start` is x_n - a in grid units. No axes: it is a close view.
+ */
+function closeUp(id, { slope, start, tangentTo, tangentLabel, title, desc }) {
+  const unit = 75;
+  const [crossX, crossY, base] = [150, 365, 440]; // the rows of distances sit below the letters under the axis
+  const X = (u) => crossX + u * unit;
+  const Y = (u) => crossY - u * unit; // heights are measured from the crossing point
+  const next = slope * start;
+  const line = (cls, x1, y1, x2, y2, extra = '') => `<line class="${cls}"${extra} x1="${f2(x1)}" y1="${f2(y1)}" x2="${f2(x2)}" y2="${f2(y2)}"/>`;
+  const text = (x, y, words, anchor = 'middle', cls = '') => `${HALO}${cls}" x="${f2(x)}" y="${f2(y)}" text-anchor="${anchor}">${label(words)}</text>`;
+  let body = line('axis', 80, base, 560, base);
+  body += line('curve-b', X(-0.8), Y(-0.8), X(4.3), Y(4.3), ' data-name="identity"');
+  const tangentFrom = Math.max((crossY - base) / unit / slope, -0.9); // stop at the axis under the picture, or just past the crossing
+  body += line('curve', X(tangentFrom), Y(slope * tangentFrom), X(tangentTo), Y(slope * tangentTo), ' data-name="tangent"');
+  body += line('line', X(start), base, X(start), Y(next), ' data-name="up"');
+  body += line('line', X(start), Y(next), X(next), Y(next), ' data-name="across"');
+  body += line('guide', X(next), Y(next), X(next), base);
+  body += line('guide', X(0), crossY, X(0), base);
+  const towards = Math.sign(next - start);
+  const middle = X((start + next) / 2);
+  body += `<polygon class="arrowhead direction" points="${f2(middle + 10 * towards)},${f2(Y(next))} ${f2(middle - 8 * towards)},${f2(Y(next) - 9)} ${f2(middle - 8 * towards)},${f2(Y(next) + 9)}"/>`;
+  for (const [name, x, y] of [['crossing', X(0), crossY], ['on-tangent', X(start), Y(next)], ['on-identity', X(next), Y(next)]]) body += `<circle class="pt" data-name="${name}" cx="${f2(x)}" cy="${f2(y)}" r="7"/>`;
+  for (const [u, words] of [[0, 'a'], [next, 'x_(n+1)'], [start, 'x_n']]) body += line('tick', X(u), base - 8, X(u), base + 8) + text(X(u), base + 40, words);
+  for (const [u, words, y, name] of [[next, 'x_(n+1) - a', base + 90, 'after'], [start, 'x_n - a', base + 146, 'before']]) {
+    body += line('line', X(0), y, X(u), y, ` data-distance="${name}"`) + line('tick', X(0), y - 10, X(0), y + 10) + line('tick', X(u), y - 10, X(u), y + 10);
+    body += text(X(u) + 16, y + 8, words, 'start', ' alt');
+  }
+  body += text(X(4.3) + 14, Y(4.3) + 14, 'y = x', 'start', ' alt');
+  body += text(tangentLabel.x, tangentLabel.y, 'tangent to', tangentLabel.anchor, ' alt') + text(tangentLabel.x, tangentLabel.y + 46, 'y = g(x)', tangentLabel.anchor, ' alt');
+  return `<svg class="graph-svg" viewBox="0 0 ${W} ${base + 172}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><desc id="${id}-d">${desc}</desc>${body}</svg>`;
+}
+
 export const FIGURES = {
+  // ---- 4. why the gradient decides: one step near a, with a shallow tangent and with a steep one ----
+  'iteration-gradient-shallow': () => closeUp('iteration-gradient-shallow', {
+    slope: 0.4, start: 4, tangentTo: 4.6, tangentLabel: { x: 590, y: 150, anchor: 'end' },
+    title: 'One step near the fixed point a when the tangent to y = g(x) is shallow',
+    desc: 'A dashed line y = x and a shallow tangent to y = g(x) cross above the point a. A path goes up from x_n to the tangent and across to the line y = x, which gives x_(n+1). Under the picture, the distance x_(n+1) - a is shorter than the distance x_n - a.',
+  }),
+  'iteration-gradient-steep': () => closeUp('iteration-gradient-steep', {
+    slope: 2, start: 1.6, tangentTo: 2.1, tangentLabel: { x: 250, y: 70, anchor: 'end' },
+    title: 'One step near the fixed point a when the tangent to y = g(x) is steep',
+    desc: 'A dashed line y = x and a steep tangent to y = g(x) cross above the point a. A path goes up from x_n to the tangent and across to the line y = x, which gives x_(n+1). Under the picture, the distance x_(n+1) - a is longer than the distance x_n - a.',
+  }),
+
   // ---- 1. the terms of an iteration, plotted against n ----
   'iteration-values': () => {
     const id = 'iteration-values';

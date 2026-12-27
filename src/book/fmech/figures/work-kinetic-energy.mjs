@@ -5,6 +5,7 @@
 // moves) is a dashed arrow, so a force and a displacement are never mistaken for each other. A figure on a question
 // carries only the question's given values: a title or description never gives an answer.
 import { forceDiagram, energyBars } from '../figure-lib.mjs';
+import { angleArc, arrowSvg, guideLine, namedArrow, pointAlong, polygonOf, sketch, surface, words } from '../figure-parts.mjs';
 
 const RIGHT = 0;
 const UP = 90;
@@ -18,6 +19,24 @@ const moves = (label) => ({ label, angle: RIGHT, kind: 'motion', length: 1.1 });
 const onFloor = ({ id, title, desc, bodyLabel, forces, marks = [] }) => forceDiagram({
   id, title, desc, body: 'block', bodyLabel, surface: 'below', spreadParallel: true, key: true, forces, marks,
 });
+
+/** A pull whose angle is given with the vertical: the angle with the movement is what is left of 90 degrees. */
+function angleWithVerticalFigure(meta) {
+  const angleWithVertical = 70;
+  const angleWithMovement = 90 - angleWithVertical;
+  const floorY = 330;
+  const pullFrom = [180, floorY - 50];
+  const movementTip = pointAlong(pullFrom, 400, RIGHT);
+  return sketch('angleWithVertical', meta, 720, 370, [
+    surface([40, floorY], [690, floorY], [-12, 14]),
+    polygonOf([[70, floorY - 100], [180, floorY - 100], [180, floorY], [70, floorY]], 'body-block', 'data-body="block"'), words([125, floorY - 40], 'block', { small: true }),
+    guideLine(pullFrom, pointAlong(pullFrom, 235, UP)), words([196, 40], 'vertical', { anchor: 'start', small: true }),
+    namedArrow(pullFrom, angleWithMovement, 400, '50 N', [12, 0, 'start']),
+    arrowSvg(...pullFrom, ...movementTip, { kind: 'velocity', data: ' data-kind="displacement"' }), words([movementTip[0] + 14, movementTip[1] + 8], '4 m', { anchor: 'start' }),
+    angleArc(pullFrom, 90, angleWithMovement, 90, `${angleWithVertical}\u00b0`, { labelRadius: 128 }),
+    angleArc(pullFrom, 190, 0, angleWithMovement, `${angleWithMovement}\u00b0`, { labelRadius: 226 }),
+  ], `data-angle-with-vertical="${angleWithVertical}" data-angle-with-movement="${angleWithMovement}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: a force moving its point of application ----
@@ -107,5 +126,11 @@ export const FIGURES = {
     forces: [{ label: '30 N', angle: 20, length: 1 }, { label: '14 N', angle: LEFT, length: 0.6 }, moves('12 m')],
     marks: [{ from: 0, to: 20, label: '20°' }],
   }),
-};
 
+  // ---- lesson 2: an angle given with the vertical ----
+  'work-kinetic-energy-angle-with-vertical': () => angleWithVerticalFigure({
+    id: 'work-kinetic-energy-angle-with-vertical',
+    title: 'A force at 70 degrees to the upward vertical on a block that moves along the ground',
+    desc: 'A block on level ground. A solid arrow labelled 50 N points from the block to the right and a little upwards. A dashed line points straight up from the same point, and the angle between it and the force is marked 70 degrees. A dashed arrow labelled 4 m points to the right along the ground, the way the block moves, and the angle between it and the force is marked 20 degrees. The two angles together make a right angle.',
+  }),
+};

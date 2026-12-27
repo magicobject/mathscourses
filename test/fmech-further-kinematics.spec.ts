@@ -67,6 +67,7 @@ test.describe('the further kinematics page is well formed', () => {
   test('the three graphs and the choosing table are drawn', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="motionGraph"]')).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="speedByDistance"]')).toHaveCount(1);
     await expect(page.locator('table.data-table', { hasText: 'Which form of the acceleration to use' }).locator('tbody tr')).toHaveCount(4);
   });
 

@@ -575,6 +575,48 @@ function buildBearing(id) {
   return { svg: finish(p, { id, title: spec.title, desc: spec.desc }), corners: pos, bearings, kind: 'bearing' };
 }
 
+// The ship's journey again, seen from P: the two angles that add up to the bearing of R from P. No computed value is drawn.
+function buildBearingAtP(id) {
+  const [PQ, QR] = BEARINGS['trig-triangles-bearing-legs'].legs;
+  const step = (leg) => [leg.km * sin(leg.bearing), leg.km * cos(leg.bearing)];
+  const scale = 27;
+  const P = [70, 60];
+  const Q = [P[0] + scale * step(PQ)[0], P[1] + scale * step(PQ)[1]];
+  const R = [Q[0] + scale * step(QR)[0], Q[1] + scale * step(QR)[1]];
+  const toR = (Math.atan2(R[0] - P[0], R[1] - P[1]) / RAD + 360) % 360; // the bearing of R from P: drawn, never written
+  // narrower than the other canvases, so the labels stay large on a phone
+  const p = plane({ width: 600, height: H, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: 600, ymin: 0, ymax: H, grid: false, axes: false, ticks: false });
+  p.line(...P, ...Q, { cls: 'line', clip: false });
+  p.line(...Q, ...R, { cls: 'line', clip: false });
+  p.line(...R, ...P, { cls: 'curve-b', clip: false });
+  const arrow = 308;
+  p.line(P[0], P[1], P[0], P[1] + arrow, { cls: 'guide', clip: false });
+  p.raw(`<polygon class="arrowhead" points="${P[0]},${H - P[1] - arrow - 8} ${P[0] - 7},${H - P[1] - arrow + 8} ${P[0] + 7},${H - P[1] - arrow + 8}"/>`);
+  p.text(P[0] - 16, P[1] + arrow + 4, 'N', { anchor: 'end', dy: 8 });
+  const along = (r, b) => [P[0] + r * sin(b), P[1] + r * cos(b)];
+  const bearingArc = (r, from, to, cls, name) => {
+    const pts = [];
+    for (let i = 0; i <= 36; i += 1) { const [x, y] = along(r, from + ((to - from) * i) / 36); pts.push(`${x.toFixed(1)} ${(H - y).toFixed(1)}`); }
+    p.raw(`<path class="${cls}" data-arc="${name}" style="stroke-width:3.5;fill:none" d="M${pts.join(' L')}"/>`);
+  };
+  bearingArc(62, 0, PQ.bearing, 'curve', 'bearing-q');
+  bearingArc(130, PQ.bearing, toR, 'curve', 'angle-qpr');
+  bearingArc(300, 0, toR, 'curve-b', 'bearing-r');
+  p.text(...along(100, 30), `0${PQ.bearing}${DEG}`, { dy: 8 });
+  p.text(P[0] + 144, P[1] + 40, 'angle QPR', { anchor: 'start' });
+  p.text(P[0] + 130, P[1] + 300, 'bearing of R from P = ?', { anchor: 'start' });
+  for (const [v, name, dx, dy] of [[P, 'P', -22, -18], [Q, 'Q', 0, 28], [R, 'R', 26, -8]]) {
+    p.raw(`<circle class="pt" cx="${v[0].toFixed(1)}" cy="${(H - v[1]).toFixed(1)}" r="7"/>`);
+    p.text(v[0] + dx, v[1] + dy, name, { cls: 'alt', dy: 8 });
+  }
+  const meta = {
+    id,
+    title: 'The bearing of R from P, made from two angles at P',
+    desc: 'The same journey from P to Q and then to R, with a north arrow at P only. A small arc from north to the line PQ is marked 060 degrees. A second arc from the line PQ to the dashed line PR is marked angle QPR. A large dashed arc from north all the way to PR is marked bearing of R from P, with a question mark.',
+  };
+  return { svg: finish(p, meta), corners: { P, Q, R }, bearings: [], kind: 'bearing-at-p' };
+}
+
 const BUILDERS = {};
 for (const id of Object.keys(SPECS)) BUILDERS[id] = () => buildSingle(id);
 BUILDERS['trig-triangles-ambiguous'] = () => buildAmbiguous('trig-triangles-ambiguous');
@@ -583,6 +625,7 @@ BUILDERS['trig-triangles-sine-pair'] = () => buildSinePair('trig-triangles-sine-
 BUILDERS['trig-triangles-flip-area'] = () => buildFlipArea('trig-triangles-flip-area');
 BUILDERS['trig-triangles-field'] = () => buildField('trig-triangles-field');
 for (const id of Object.keys(BEARINGS)) BUILDERS[id] = () => buildBearing(id);
+BUILDERS['trig-triangles-bearing-at-p'] = () => buildBearingAtP('trig-triangles-bearing-at-p');
 
 export const FIGURES = Object.fromEntries(Object.keys(BUILDERS).map((id) => [id, () => BUILDERS[id]().svg]));
 

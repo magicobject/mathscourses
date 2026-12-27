@@ -189,6 +189,8 @@ test('the figure captions and descriptions name the roots the curves have', asyn
   const { FIGURES } = await import('../src/book/alevel/figures/polynomials.mjs');
   const desc = (id: string) => /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(FIGURES[id]())?.[1] ?? '';
   expect(desc('polynomials-cubic-roots')).toMatch(/\(-3, 0\)/);
+  expect(desc('polynomials-remainder')).toMatch(/\(1, -8\)[\s\S]*not a factor/);
+  expect([1, 2].map((x) => x ** 3 + 2 * x * x - 5 * x - 6)).toEqual([-8, 0]);
   expect(desc('polynomials-repeated')).toMatch(/touches the axis at 1/);
   const f = (x: number) => x ** 3 + 2 * x * x - 5 * x - 6;
   expect([-3, -1, 2].map(f)).toEqual([0, 0, 0]);

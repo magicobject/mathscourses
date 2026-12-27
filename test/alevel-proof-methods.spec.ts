@@ -297,6 +297,19 @@ test('the always-positive figure keeps a single label, clear of the curve', asyn
   expect(labels.filter((t) => t.includes('lowest point'))).toEqual(['lowest point (3, 1)']);
 });
 
+test('the interval picture shows [-1, 4) with a filled end at -1 and an open end at 4', async () => {
+  const { FIGURES, INTERVAL } = await import('../src/book/alevel/figures/proof-methods.mjs');
+  const svg: string = FIGURES['proof-methods-interval']();
+  expect(INTERVAL).toEqual({ from: -1, to: 4, min: -3, max: 6 });
+  // the number line runs from x = 40 (at -3) to x = 480 (at 6)
+  const pixelX = (value: number) => 40 + ((value + 3) * 440) / 9;
+  const centreOf = (className: string) => Number(new RegExp(`<circle class="${className}" cx="([\\d.]+)"`).exec(svg)?.[1]);
+  expect(centreOf('pt')).toBeCloseTo(pixelX(-1), 1);
+  expect(centreOf('pt-open')).toBeCloseTo(pixelX(4), 1);
+  expect(svg).toContain('[\u22121, 4)');
+  expect(SOURCE).toContain('{fig:proof-methods-interval}');
+});
+
 test('the sets picture and the three-cases picture show the numbers the page names', async () => {
   const { FIGURES, VENN_SETS, CASES_LINE } = await import('../src/book/alevel/figures/proof-methods.mjs');
   const labelsOf = (id: string) => [...(FIGURES as Record<string, () => string>)[id]().matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));

@@ -281,3 +281,11 @@ test('no ladder rung prints a number that only the solution works out', () => {
   }
   assert.deepEqual(problems, [], problems.join('\n'));
 });
+
+test('the two angles of the force given with the vertical make a right angle, and each arc measures what it says', () => {
+  const svg = FIGURES['work-kinetic-energy-angle-with-vertical']();
+  const arcs = [...svg.matchAll(/data-from="(\d+)" data-to="(\d+)" data-label="(\d+)°"/g)].map(([, from, to, says]) => [Number(to) - Number(from), Number(says)]);
+  assert.deepEqual(arcs, [[70, 70], [20, 20]]);
+  assert.match(svg, /data-force="50 N" data-angle="20"/);
+  assert.match(svg, /data-kind="displacement"/);
+});

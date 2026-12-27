@@ -7,7 +7,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, COUPLE_POINTS } from '../src/book/fmech/figures/rigid-body-equilibrium.mjs';
+import { FIGURES, COUPLE_POINTS, HINGE_PARTS } from '../src/book/fmech/figures/rigid-body-equilibrium.mjs';
+import { drawnArrow, drawnArrows } from '../test/support/fmech-drawn-marks.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/rigid-body-equilibrium.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/rigid-body-equilibrium.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -352,7 +353,7 @@ test('the scaffolding plan is carried out: the misconceptions are met, and the e
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 10);
+  assert.equal(names.length, 12);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const ladder = FIGURES['rigid-body-equilibrium-ladder']();
   assert.match(ladder, /data-figure="ladder" data-foot-to-wall="2.5" data-height="6" data-wall="smooth"/);
@@ -434,4 +435,31 @@ test('the couple has a moment of 3 N m about each of the three points drawn', ()
   for (const point of points) assert.ok(Math.abs(force * (apart - point) - force * (0 - point) - 3) < 1e-9);
   const arms = [...FIGURES['rigid-body-equilibrium-couple-points']().matchAll(/class="dimension" data-label="([\d.]+) m"/g)].map((match) => match[1]);
   assert.deepEqual(arms, ['0.5', '0.25', '0.25', '0.2', '0.7']);
+});
+
+test('the plank figure shows the three distances, which add to the length, and no tension', () => {
+  const svg = FIGURES['rigid-body-equilibrium-plank']();
+  assert.match(svg, /data-length="3" data-weight-at="1.5" data-string-at="2"/);
+  const distances = [...svg.matchAll(/class="dimension" data-label="([\d.]+) m"/g)].map(([, metres]) => Number(metres));
+  assert.deepEqual(distances, [1.5, 0.5, 1]);
+  for (const answer of ['67.5', '22.5']) assert.ok(!svg.includes(answer));
+  const alongPlank = (name) => drawnArrow(svg, 'force', name).from[0];
+  const [, plankWidth] = svg.match(/class="beam-bar"[^>]* width="([^"]+)"/);
+  assert.equal((alongPlank('90 N') - alongPlank('T_A')) / plankWidth, 1.5 / 3, 'the weight is at the middle');
+  assert.ok(Math.abs((alongPlank('T_C') - alongPlank('T_A')) / plankWidth - 2 / 3) < 1e-9, 'C is 2 m from A');
+});
+
+test('the hinge force and its two parts make a right-angled triangle', () => {
+  const svg = FIGURES['rigid-body-equilibrium-hinge-force']();
+  const { across, up } = HINGE_PARTS;
+  assert.match(svg, /data-across="40" data-up="30" data-size="50"/);
+  assert.equal(Math.hypot(across, up), 50);
+  assert.equal(degrees(Math.atan2(up, across)).toFixed(1), '36.9');
+  assert.equal([...svg.matchAll(/data-label="36.9°"/g)].length, 2);
+  const [atHinge, acrossSide, upSide, longSide] = drawnArrows(svg);
+  assert.deepEqual(acrossSide.from, longSide.from);
+  assert.deepEqual(upSide.from, acrossSide.to, 'the parts are end to end');
+  assert.ok(Math.hypot(upSide.to[0] - longSide.to[0], upSide.to[1] - longSide.to[1]) < 0.1, 'and end where the force ends');
+  const stepOf = ({ from, to }) => [to[0] - from[0], to[1] - from[1]];
+  stepOf(atHinge).forEach((step, index) => assert.ok(Math.abs(step - stepOf(longSide)[index]) < 0.1, 'the same force on the rod'));
 });

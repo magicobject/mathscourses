@@ -178,6 +178,18 @@ const two = (x) => (5 * x + 1) / ((x - 1) * (x + 2));
 const three = (x) => (12 * x - 6) / ((x + 4) * (x + 1) * (x - 2));
 const repeated = (x) => (9 * x + 9) / ((x - 1) * (x + 2) ** 2);
 
+/** One partial fraction on its own, on the same axes as their sum: a / (x - root). */
+function oneFraction(id, { fn, key, root, title, desc }) {
+  const p = sketch(id, { xmin: -5, xmax: 4, ymin: -6, ymax: 6, rows: 2, height: 560 });
+  keyRow(p, id, 0, 'curve', key);
+  keyRow(p, id, 1, 'guide', 'dashed line: asymptote');
+  draw(p, id, [{ name: 'f', fn }]);
+  vlevel(p, id, { name: 'a1', x: root, text: `x = ${root}`, at: 5 });
+  return finish(p, { id, title, desc });
+}
+const partOne = (x) => 2 / (x - 1);
+const partTwo = (x) => 3 / (x + 2);
+
 export const FIGURES = {
   // ---- 1. a fraction that simplifies to a line, with a gap where the denominator is 0 ----
   'algebraic-fractions-hole': () => {
@@ -207,6 +219,23 @@ export const FIGURES = {
       desc: 'A straight line that slopes up to the right. It has one open circle on it, at the point (-1, -2).',
     });
   },
+
+  // ---- 3. the two partial fractions one at a time, each with its own asymptote; the next picture is their sum ----
+  'algebraic-fractions-part-one': () => oneFraction('algebraic-fractions-part-one', {
+    fn: partOne,
+    key: 'y = 2/(x - 1)',
+    root: 1,
+    title: 'The graph of y = 2 over (x minus 1), the first partial fraction',
+    desc: 'A curve in two separate pieces, one on each side of the dashed vertical asymptote x = 1. To the left of the line the curve goes down beside it, and to the right it comes down from above.',
+  }),
+
+  'algebraic-fractions-part-two': () => oneFraction('algebraic-fractions-part-two', {
+    fn: partTwo,
+    key: 'y = 3/(x + 2)',
+    root: -2,
+    title: 'The graph of y = 3 over (x plus 2), the second partial fraction',
+    desc: 'A curve in two separate pieces, one on each side of the dashed vertical asymptote x = -2. To the left of the line the curve goes down beside it, and to the right it comes down from above.',
+  }),
 
   // ---- 3. two distinct linear factors: two vertical asymptotes ----
   'algebraic-fractions-two': () => {

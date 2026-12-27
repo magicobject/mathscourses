@@ -189,6 +189,40 @@ const lineB = (x) => 6 - x;
 const qLeft = (x) => x / 2 - 2;
 const qRight = (x) => 1 + (x - 3) / 2;
 
+const halvingFunction = (x) => x * x * x - x - 1;
+
+/** Five number lines from 1 to 2, one under another: the interval that still holds the root, before and after each halving. */
+function halvingLines(id) {
+  const width = W;
+  const height = 560;
+  const X = (x) => LEFT + (x - 1) * (width - LEFT - RIGHT);
+  const intervals = [[1, 2]];
+  while (intervals.length < 5) {
+    const [low, high] = intervals[intervals.length - 1];
+    const middle = (low + high) / 2;
+    intervals.push(halvingFunction(middle) > 0 ? [low, middle] : [middle, high]);
+  }
+  let [below, above] = intervals[4];
+  for (let i = 0; i < 40; i += 1) {
+    const middle = (below + above) / 2;
+    if (halvingFunction(middle) > 0) above = middle; else below = middle;
+  }
+  const root = below;
+  const rowY = (row) => 110 + 96 * row;
+  let body = `<line class="guide" data-name="root" x1="${f2(X(root))}" y1="56" x2="${f2(X(root))}" y2="${rowY(4) + 24}"/><text class="svg-t alt" x="${f2(X(root))}" y="36" text-anchor="middle">root</text>`;
+  intervals.forEach(([low, high], row) => {
+    const y = rowY(row);
+    body += `<line class="axis" x1="${X(1)}" y1="${y}" x2="${X(2)}" y2="${y}"/>`;
+    body += `<line class="curve" data-row="${row}" x1="${f2(X(low))}" y1="${y}" x2="${f2(X(high))}" y2="${y}" style="stroke-width:12;stroke-linecap:butt"/>`;
+    for (const end of [low, high]) body += `<line class="tick" x1="${f2(X(end))}" y1="${y - 14}" x2="${f2(X(end))}" y2="${y + 14}"/>`;
+    body += `<text class="svg-t" x="${X(2)}" y="${y - 22}" text-anchor="end">${label(`${low} to ${high}`)}</text>`;
+  });
+  for (const end of [1, 2]) body += `<text class="svg-t alt" x="${X(end)}" y="${rowY(4) + 56}" text-anchor="middle">${end}</text>`;
+  const title = 'Five number lines from 1 to 2, showing the interval that holds the root after each halving';
+  const desc = 'Five number lines, one under another, each running from 1 to 2. The shaded stretch is the whole line at the start, then 1 to 1.5, then 1.25 to 1.5, then 1.25 to 1.375, then 1.3125 to 1.375. A dashed upright line marks the root, and it passes through the shaded stretch on every number line.';
+  return `<svg class="graph-svg" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${title}</title><desc id="${id}-d">${desc}</desc>${body}</svg>`;
+}
+
 export const FIGURES = {
   // ---- 1. a continuous curve that goes from below the axis to above it ----
   'roots-change-of-sign-cubic': () => {
@@ -356,6 +390,9 @@ export const FIGURES = {
       desc: 'Two straight pieces that both slope upwards. The left piece starts at the marked point (0, -2) and ends at the marked point (3, -0.5), which is drawn as an open ring because it is not on the graph. The right piece starts at the filled dot at the marked point (3, 1) and ends at the marked point (5, 2).',
     });
   },
+
+  // ---- halving the interval four times on x^3 - x - 1 ----
+  'roots-change-of-sign-halving': () => halvingLines('roots-change-of-sign-halving'),
 
   // ---- 3. the numbers that prove a root is 1.32 to 2 decimal places ----
   'roots-change-of-sign-bounds': () => numberLine({

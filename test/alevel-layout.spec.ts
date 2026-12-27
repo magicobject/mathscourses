@@ -86,3 +86,33 @@ test.describe('A-level figures at 320px', () => {
     });
   }
 });
+
+// A box's side padding used to make its figure a sixth narrower on a phone, so its labels fell to 10px (book-alevel.css, --box-side).
+for (const width of [320, 375]) {
+  test(`at ${width}px a figure in a worked example, a question or a "Flip it" box is as wide as one in the open page`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['exp-modelling', 'curve-sketching', 'graph-transformations', 'vectors-3d', 'definite-integrals', 'quadratics'].map((topic) => `/courses/a-level/${topic}.html`)) {
+      await page.goto(path);
+      const measured = await page.evaluate(() => {
+        const widthsOf = (selector: string) => [...document.querySelectorAll<SVGSVGElement>(selector)].map((svg) => svg.getBoundingClientRect()).filter((box) => box.width > 0);
+        const boxed = widthsOf('main :is(.worked,.flip-side,.q) > :is(.figure-lg,.qfig-lg) > svg.graph-svg');
+        const captionStarts = [...document.querySelectorAll('main .worked > .figure-lg > figcaption')].map((caption) => {
+          const heading = caption.closest('.worked')?.querySelector(':scope > h3, :scope > p');
+          return heading ? Math.abs(caption.getBoundingClientRect().left + parseFloat(getComputedStyle(caption).paddingLeft) - heading.getBoundingClientRect().left) : 0;
+        });
+        return {
+          open: Math.max(...widthsOf('main .figure-lg > svg.graph-svg').map((box) => box.width)),
+          narrowest: Math.min(...boxed.map((box) => box.width)),
+          boxedCount: boxed.length,
+          outside: boxed.filter((box) => box.left < 0 || box.right > window.innerWidth).length,
+          captionsOutOfLine: captionStarts.filter((distance) => distance > 1).length,
+          sideways: document.documentElement.scrollWidth - window.innerWidth,
+        };
+      });
+      expect(measured.boxedCount, path).toBeGreaterThan(0);
+      expect(Math.abs(measured.open - measured.narrowest), `${path}: narrowest boxed figure ${measured.narrowest}px, open ${measured.open}px`).toBeLessThanOrEqual(1);
+      expect(measured, path).toMatchObject({ outside: 0, captionsOutOfLine: 0 });
+      expect(measured.sideways, path).toBeLessThanOrEqual(0);
+    }
+  });
+}

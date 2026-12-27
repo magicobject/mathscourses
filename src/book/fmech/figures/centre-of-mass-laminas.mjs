@@ -5,7 +5,7 @@
 // a question carries the given shape and never G. A filled shape is a lamina; an outline is a wire framework, or, drawn
 // inside a lamina, the place a piece has been cut out.
 import { lamina } from '../figure-lib.mjs';
-import { angleArc, cross, dimension, dot, fmt, guideLine, pointAlong, polygonOf, sketch, solidLine, toRadians, words } from '../figure-parts.mjs';
+import { angleArc, cross, curveThrough, dimension, dot, fmt, guideLine, pointAlong, polygonOf, sketch, solidLine, toRadians, words } from '../figure-parts.mjs';
 
 /** A fraction as a stacked label: `[x, y]` is the middle of its bar. */
 function stackedFraction([x, y], numerator, denominator, width) {
@@ -138,6 +138,48 @@ function semicircleOnRectangleFigure(meta) {
   ], `data-centres="${[height / 2, semicircleCentre, total].map(fmt).join(',')}"`);
 }
 
+/** Lesson 5's square with a circular hole, in metres, and where the centre of mass of what is left lies along y = 5. */
+export const SQUARE_WITH_HOLE = Object.freeze({ side: 10, holeAt: 7, holeRadius: 2 });
+export const SQUARE_WITH_HOLE_G = (100 * 5 - 4 * Math.PI * 7) / (100 - 4 * Math.PI);
+
+/** The part of the square drawn again on the right, in metres: the dashed box and the enlarged view both come from it. */
+export const ENLARGED_REGION = Object.freeze({ left: 4.15, right: 5.55, bottom: 4.4, top: 5.6 });
+
+/** The square and its hole on the left; on the right the middle of the square enlarged, because G moves only 0.29 m. */
+function squareWithHoleFigure(meta) {
+  const { side, holeAt, holeRadius } = SQUARE_WITH_HOLE;
+  const region = ENLARGED_REGION;
+  const [metre, enlargedMetre] = [34, 160];
+  const [left, bottom] = [60, 372];
+  const at = (x, y) => [left + x * metre, bottom - y * metre];
+  const enlargedAt = (x, y) => [470 + (x - region.left) * enlargedMetre, 298 - (y - region.bottom) * enlargedMetre];
+  const outlineOfRegion = (place) => [place(region.left, region.top), place(region.right, region.top), place(region.right, region.bottom), place(region.left, region.bottom)];
+  const [corner, opposite, hole, centre] = [at(0, 0), at(side, side), at(holeAt, side / 2), at(side / 2, side / 2)];
+  const holeSize = holeRadius * metre;
+  const holeEdge = Array.from({ length: 25 }, (_, step) => {
+    const y = region.top + ((region.bottom - region.top) * step) / 24;
+    return enlargedAt(holeAt - Math.sqrt(holeRadius ** 2 - (y - side / 2) ** 2), y);
+  });
+  const [viewTopLeft, , , viewBottomLeft] = outlineOfRegion(enlargedAt);
+  const [centreEnlarged, massCentre] = [enlargedAt(side / 2, side / 2), enlargedAt(SQUARE_WITH_HOLE_G, side / 2)];
+  return sketch('squareWithHole', meta, 720, 430, [
+    `<path class="wedge" fill-rule="evenodd" data-hole="${holeAt},${side / 2}" data-hole-radius="${holeRadius}" d="M ${corner[0]} ${corner[1]} H ${opposite[0]} V ${opposite[1]} H ${corner[0]} Z M ${fmt(hole[0] - holeSize)} ${hole[1]} a ${holeSize} ${holeSize} 0 1 0 ${2 * holeSize} 0 a ${holeSize} ${holeSize} 0 1 0 ${-2 * holeSize} 0 Z"/>`,
+    guideLine(at(0, side / 2), at(side, side / 2)),
+    dot(hole, 6), words([hole[0], hole[1] - 18], 'H'),
+    dot(centre, 6), words([centre[0] - 26, centre[1] - 36], 'C', { anchor: 'end' }),
+    polygonOf(outlineOfRegion(at), 'guide', 'data-view="box"'),
+    ['0', '5', '7', '10'].map((metres) => words([at(Number(metres), 0)[0], bottom + 34], metres, { small: true })),
+    solidLine([hole[0], bottom - 8], [hole[0], bottom + 8], 'tick'), solidLine([centre[0], bottom - 8], [centre[0], bottom + 8], 'tick'),
+    polygonOf([viewTopLeft, ...holeEdge, viewBottomLeft], 'wedge', 'style="stroke:none"'), curveThrough(holeEdge, 'line'),
+    polygonOf(outlineOfRegion(enlargedAt), 'guide', 'data-view="enlarged"'),
+    words([(viewTopLeft[0] + enlargedAt(region.right, 0)[0]) / 2, viewTopLeft[1] - 18], 'the box, enlarged', { small: true }),
+    guideLine(enlargedAt(region.left, side / 2), enlargedAt(region.right, side / 2)),
+    words([centreEnlarged[0] + 26, centreEnlarged[1] + 54], 'hole', { anchor: 'start', small: true }),
+    dot(centreEnlarged, 8), words([centreEnlarged[0] + 16, centreEnlarged[1] - 22], 'C', { anchor: 'start' }),
+    cross(massCentre, 'G'), words([massCentre[0] - 4, massCentre[1] - 26], 'G'),
+  ], `data-g="${fmt(SQUARE_WITH_HOLE_G)}"`);
+}
+
 export const FIGURES = {
   // ---- lesson 2: triangles ----
   'centre-of-mass-laminas-triangle': () => lamina({
@@ -244,5 +286,12 @@ export const FIGURES = {
     id: 'centre-of-mass-laminas-semicircle-rectangle',
     title: 'A rectangle with a semicircle on its top side, with the centre of each piece and the centre of mass of the whole',
     desc: 'A rectangle 6 metres wide and 4 metres high with a semicircle on it, the top side of the rectangle being the diameter. A dashed line of symmetry runs up the middle. On it are three crosses: 1, the centre of the rectangle, half way up it; 2, the centre of the semicircle, a distance 4 r over 3 pi above its diameter; and G, the centre of mass of the whole, between them and a little below the diameter.',
+  }),
+
+  // ---- lesson 5: a hole moves the centre of mass away from it ----
+  'centre-of-mass-laminas-round-hole': () => squareWithHoleFigure({
+    id: 'centre-of-mass-laminas-round-hole',
+    title: 'A square lamina with a circular hole on the right, and its centre of mass a little to the left of the middle',
+    desc: 'A square with its left side at 0 and its right side at 10. A circular hole of radius 2 has its centre H at 7 across, on the dashed line halfway up. C, the centre of the whole square, is at 5 across on the same line, just where the edge of the hole crosses it. A dashed box round C is drawn again beside the square, enlarged: the centre of mass G of what is left is on the dashed line, a little to the left of C, on the side away from the hole.',
   }),
 };

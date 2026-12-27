@@ -1,5 +1,6 @@
-// Figures for habit-symmetry: odd and even functions, and a line of symmetry. Points are computed from each curve.
-import { graph, arrow } from '../../alevel/term-figures/draw.mjs';
+// Figures for habit-symmetry: odd and even functions, a sum paired from both ends, and a line of symmetry. Points are
+// computed from each curve.
+import { graph, arrow, frame, rect, seg, text } from '../../alevel/term-figures/draw.mjs';
 
 const wrap = (body, caption) => `<figure class="figure-lg">${body}<figcaption>${caption}</figcaption></figure>`;
 const signed = (value) => String(value).replace('-', '−');
@@ -79,7 +80,30 @@ function mirrorLine() {
   }), 'Equal distances either side of the mirror line give equal heights.');
 }
 
+/** The numbers 1 to 60 written forwards over the same numbers backwards, with each column's total under it. */
+function pairedSum() {
+  const last = 60;
+  const columns = [1, 2, 3, null, last - 2, last - 1, last]; // null is the column of dots
+  let body = text(260, 24, 'forwards') + text(260, 164, 'backwards');
+  columns.forEach((term, index) => {
+    const x = 56 + index * 68;
+    if (term === null) { body += text(x, 68, '…') + text(x, 124, '…') + text(x, 214, '…'); return; }
+    for (const [top, value] of [[36, term], [92, last + 1 - term]]) body += rect(x - 30, top, 60, 48) + text(x, top + 33, String(value));
+  });
+  columns.forEach((term, index) => {
+    if (term === null) return;
+    const x = 56 + index * 68;
+    body += seg(x - 28, 188, x + 28, 188) + seg(x - 28, 178, x - 28, 188) + seg(x + 28, 178, x + 28, 188);
+    body += text(x, 222, String(term + (last + 1 - term)));
+  });
+  return wrap(frame('fig-sym-pairs', `The numbers 1 to ${last} written forwards and, underneath, backwards`,
+    `Two rows of boxes: 1, 2, 3 and on to ${last}, above ${last}, ${last - 1}, ${last - 2} and back to 1. A bracket under each column shown gives its total, ${last + 1} every time.`,
+    body, { height: 236 }),
+  `Every column adds to ${last + 1}. There are ${last} columns, and the two rows together hold the sum twice.`);
+}
+
 export const FIGURES = {
   'habit-symmetry-odd-even': oddAndEven,
+  'habit-symmetry-pairs': pairedSum,
   'habit-symmetry-mirror-line': mirrorLine,
 };
