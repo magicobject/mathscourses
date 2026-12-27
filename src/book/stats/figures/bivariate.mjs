@@ -5,7 +5,7 @@
 // correlation). The only lines drawn are GIVEN regression lines, written on the page with the same a and b.
 import { readFileSync } from 'node:fs';
 import { scatter, frame, finish } from '../figure-lib.mjs';
-import { picture, stroke, words } from '../figure-extras.mjs';
+import { drawOver, picture, stroke, words } from '../figure-extras.mjs';
 
 const CSV = new URL('../data-set/met-office-stations-v1.csv', import.meta.url);
 
@@ -124,7 +124,64 @@ export const STEEP_AND_SHALLOW = [['steep', 1], ['shallow', 0.25]]
 export const SUGAR_LINE = [84.5, -0.92];
 export const SUGAR_RANGE = [20, 60];
 
+/** An open square, the second marker shape, centred on (x, y). */
+const squareMark = (x, y, data = '') => `<rect class="pt-open"${data} x="${(x - 7).toFixed(2)}" y="${(y - 7).toFixed(2)}" width="14" height="14"/>`;
+
+// Lesson 7's two invented pictures, each of two sections of 12 points, drawn in a box 12 wide and 10 tall.
+const APART = [cloudWith(0, 0), cloudWith(0, 2)].map((cloud, i) => cloud.map(([x, up]) => [0.4 + i * 6.4 + x * 0.4, 2.6 + i * 4.6 + up * 3.4]));
+const CROSSED = [cloudWith(0.95, 0), cloudWith(-0.95, 1)].map((cloud) => cloud.map(([x, up]) => [0.2 + x * 0.93, 5 + up * 8]));
+export const SECTIONS = [{ name: 'a pattern appears', sections: APART }, { name: 'patterns are hidden', sections: CROSSED }];
+
 export const FIGURES = {
+  // ---- lesson 5: the vertical distances whose squares the regression line makes as small as possible ----
+  'bivariate-cafe-distances': () => {
+    const [a, b] = CAFE_LINE;
+    const p = frame('verticalDistances', { xmin: 12, xmax: 30, ymin: 15, ymax: 70, xticks: [15, 20, 25, 30], yticks: [20, 30, 40, 50, 60, 70], xlabel: 'Highest temperature, x (degrees Celsius)', ylabel: 'Cold drinks sold, y', height: 660 });
+    p.line(12, a + b * 12, 30, a + b * 30, { cls: 'line given-line' });
+    for (const [x, y] of DATA.cafe) p.raw(`<g data-distance="${(y - a - b * x).toFixed(2)}">${stroke(p.X(x), p.Y(y), p.X(x), p.Y(a + b * x))}</g>`);
+    for (const [x, y] of DATA.cafe) p.raw(`<circle class="pt" data-x="${x}" data-y="${y}" cx="${p.X(x).toFixed(2)}" cy="${p.Y(y).toFixed(2)}" r="6"/>`);
+    p.raw(stroke(p.X(19) + 6, p.Y(36.6), p.X(21), p.Y(31), 'tick') + words(p.X(21) + 6, p.Y(29.4), 'vertical distance', { anchor: 'start' }));
+    return finish('verticalDistances', p, {
+      id: 'bivariate-cafe-distances',
+      title: 'The cafe data and its regression line, with the vertical distance from each point to the line',
+      desc: `The 10 points of the cafe data, as (temperature, drinks): ${listPairs(DATA.cafe)}, with the dashed regression line y = -14.2 + 2.76x, seen closer up. A short vertical line joins each point to the regression line. One of them, at 19 degrees, is labelled vertical distance. Some points are above the line and some below, and every distance is small.`,
+    });
+  },
+
+  // ---- lesson 7: putting two sections together can make a pattern or hide one ----
+  'bivariate-sections': () => {
+    const markup = SECTIONS.map(({ name, sections }, i) => {
+      const [left, top, width, height] = [40 + i * 350, 50, 300, 260];
+      const [X, Y] = [(x) => left + (x / 12) * width, (y) => top + height - (y / 10) * height];
+      const marks = sections.map((points, section) => `<g data-section="${section + 1}">${points.map(([x, y]) => {
+        const data = ` data-x="${x.toFixed(3)}" data-y="${y.toFixed(3)}"`;
+        return section === 0 ? `<circle class="pt"${data} cx="${X(x).toFixed(2)}" cy="${Y(y).toFixed(2)}" r="8"/>` : squareMark(X(x), Y(y), data);
+      }).join('')}</g>`).join('');
+      return `<g data-panel="${name}">${words(left + width / 2, top - 16, name)}${stroke(left, top, left, top + height, 'axis')}${stroke(left, top + height, left + width, top + height, 'axis')}${marks}</g>`;
+    }).join('');
+    return picture('sections', {
+      id: 'bivariate-sections',
+      title: 'Two pictures, each of two sections of a population, one with filled circles and one with open squares',
+      desc: 'Two small scatter diagrams of invented points. In the first, called a pattern appears, the circles are a loose cloud at the bottom left and the squares a loose cloud at the top right; neither cloud has a pattern of its own, but together they rise. In the second, called patterns are hidden, the circles rise from left to right close to a line and the squares fall from left to right close to a line, crossing in the middle; together they have no pattern.',
+      height: 330,
+    }, markup);
+  },
+
+  // ---- Why it works: the four quarters made by the two means ----
+  'bivariate-cafe-quarters': () => {
+    const [meanX, meanY] = [0, 1].map((i) => sum(DATA.cafe.map((point) => point[i])) / DATA.cafe.length);
+    const p = frame('quarters', { xmin: 10, xmax: 30, ymin: 0, ymax: 80, xticks: [10, 15, 20, 25, 30], yticks: [0, 20, 40, 60, 80], xlabel: 'Highest temperature, x (degrees Celsius)', ylabel: 'Cold drinks sold, y' });
+    p.raw(`<g data-mean-x="${meanX}" data-mean-y="${meanY}">`).vline(meanX).hline(meanY).raw('</g>');
+    p.raw(words(p.X(meanX) + 8, p.Y(75), 'mean of x', { anchor: 'start', size: 'small', alt: true }) + words(p.X(10) + 8, p.Y(meanY) - 10, 'mean of y', { anchor: 'start', size: 'small', alt: true }));
+    for (const [x, y, name] of [[15, 62, 'top left'], [27.4, 47, 'top right'], [16, 8, 'bottom left'], [25.2, 8, 'bottom right']]) p.raw(words(p.X(x), p.Y(y), name));
+    for (const [x, y] of DATA.cafe) p.raw(`<circle class="pt" data-x="${x}" data-y="${y}" cx="${p.X(x).toFixed(2)}" cy="${p.Y(y).toFixed(2)}" r="6"/>`);
+    return finish('quarters', p, {
+      id: 'bivariate-cafe-quarters',
+      title: 'The cafe data split into four quarters by the mean of the x-values and the mean of the y-values',
+      desc: `The 10 points of the cafe data, as (temperature, drinks): ${listPairs(DATA.cafe)}. A dashed vertical line at the mean temperature, ${meanX}, and a dashed horizontal line at the mean number of drinks, ${meanY}, split the diagram into quarters named top left, top right, bottom left and bottom right. Five points are in the top right and five in the bottom left. The other two quarters are empty.`,
+    });
+  },
+
   // ---- lesson 2: the words for correlation, each beside a cloud it describes ----
   'bivariate-kinds': () => scatterPanels({
     panels: KINDS,
@@ -266,7 +323,7 @@ export const FIGURES = {
   'bivariate-july-two-stations': () => {
     const oxford = julyPairs('Oxford');
     const lerwick = julyPairs('Lerwick');
-    return scatter({
+    const drawn = scatter({
       points: [...lerwick, ...oxford],
       x: [50, 350, 50],
       y: [10, 30, 5],
@@ -274,7 +331,14 @@ export const FIGURES = {
       ylabel: 'Mean daily maximum (degrees Celsius)',
       id: 'bivariate-july-two-stations',
       title: 'July at Lerwick and Oxford, 1991 to 2020: mean daily maximum temperature against total sunshine',
-      desc: `A scatter diagram with 60 points, one for each July from 1991 to 2020 at each of two stations. The horizontal axis is the total sunshine in the month, from 50 to 350 hours; the vertical axis is the mean daily maximum temperature, from 10 to 30 degrees Celsius. The points form two separate groups. Lerwick's 30 points, as (sunshine, temperature), are ${listPairs(lerwick)}. Oxford's 30 points are ${listPairs(oxford)}. Every Lerwick point is below 17 degrees Celsius and every Oxford point is above 20 degrees Celsius.`,
+      desc: `A scatter diagram with 60 points, one for each July from 1991 to 2020 at each of two stations. The horizontal axis is the total sunshine in the month, from 50 to 350 hours; the vertical axis is the mean daily maximum temperature, from 10 to 30 degrees Celsius. The points form two separate groups. Lerwick's 30 points, as (sunshine, temperature), are ${listPairs(lerwick)}. Oxford's 30 points are ${listPairs(oxford)}. Every Lerwick point is an open square, below 17 degrees Celsius, and every Oxford point is a filled circle, above 20 degrees Celsius.`,
     });
+    // Lerwick's points come first: turn each of those circles into an open square, the second marker shape.
+    let seen = 0;
+    const marked = drawn.replace(/<circle class="pt"( data-x="[^"]*" data-y="[^"]*") cx="([\d.]+)" cy="([\d.]+)" r="6"\/>/g, (circle, data, x, y) => {
+      seen += 1;
+      return seen <= lerwick.length ? squareMark(Number(x), Number(y), data) : circle;
+    });
+    return drawOver(marked, `<g data-key="stations"><circle class="pt" cx="470" cy="292" r="7"/>${words(488, 300, 'Oxford', { anchor: 'start' })}${squareMark(470, 332)}${words(488, 340, 'Lerwick', { anchor: 'start' })}</g>`);
   },
 };
