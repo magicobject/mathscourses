@@ -653,7 +653,7 @@ test('obliqueImpact refuses bad data', () => {
 });
 
 const PINNED = {
-  verticalOutcomes: '50b1469fdc514190',
+  verticalOutcomes: '7a2ab2f69f634f2f',
   lamina: '652fc6aa43aa7bf0',
   laminaLine: '1b7c2b481cb6cd14',
   laminaTilted: '312c4e8b01dbf5a1',
@@ -671,7 +671,7 @@ const PINNED = {
   collisionLineWall: '6db7e49d3c1328d6',
   conicalPendulum: 'ccec6c01036d6eef',
   conicalPendulumBanked: '74b849463e7770db',
-  conicalPendulumCone: 'e53195c47d5e7a8e',
+  conicalPendulumCone: '3004bf67ac191997',
   conicalPendulumRing: 'a07407db82d17a86',
   conicalPendulumTable: 'dece93474ff75f68',
   conicalPendulumTwoStrings: 'a7bf96d93e4a8c6c',
@@ -688,14 +688,14 @@ const PINNED = {
   momentumTriangleTurn: '547498073c15df52',
   verticalCircle: 'a546f29c96013063',
   verticalCircleTop: 'f1422cb0ac42081b',
-  verticalCircleHoop: 'c95789002c201b93',
-  verticalCircleLeaves: 'b5447d655fd2a04d',
+  verticalCircleHoop: 'a0781856a411a3ed',
+  verticalCircleLeaves: '27ac829958a6494d',
   obliqueImpact: '325b17982840db44',
   obliqueImpactSlope: 'b189a5cf6c2328fb',
   obliqueImpactCorner: 'e7394315323e10bb',
   obliqueImpactSpheres: 'cf31958915dba63b',
   referenceCircle: '2c9b488b8617fdeb',
-  referenceCircleSweep: 'f2247a162eb3a9a3',
+  referenceCircleSweep: 'd424619c541c2570',
   planetLine: '562d24565d16ce39',
   planetLineRising: '9ea23b384cac0975',
 };

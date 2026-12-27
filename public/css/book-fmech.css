@@ -86,13 +86,26 @@
    so a worked example keeps clear of them on the right (as Further Statistics). */
 @media (max-width:320px){
   .book[class*="strand-fm-"] .worked{padding-right:56px;}
-  /* ... but a figure in it takes the whole box (the extra 34px of padding is given back), so its text stays about 11px. */
-  .book[class*="strand-fm-"] .worked > :is(.figure-lg,.qfig-lg){margin-right:-52px;}
 }
-/* On a phone a figure in a "Flip it" box or in a question box takes the whole box, as one in a worked example does. */
+/* Picture text on a phone is never under 12px (measured by test/fmech-figure-text.spec.ts). What a reader sees is the font size in
+   the picture's own units, times the drawn width, over the viewBox width. So on a phone every picture runs from one edge of the
+   screen to the other, wherever it sits (open page, worked example, question, "Flip it" box or glossary card): its labels grow with
+   it and keep their places. In a box, the picture covers the box's border where it runs past it. */
 @media (max-width:480px){
-  .book[class*="strand-fm-"] .flip-side > .figure-lg,.book[class*="strand-fm-"] .q > .qfig{margin-left:-18px;margin-right:-18px;}
+  .book[class*="strand-fm-"],.book[data-book-id="fmech"]{overflow-x:clip;}
+  .book[class*="strand-fm-"] :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg){position:relative;background:inherit;}
+  .book[class*="strand-fm-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg),.g-entry[class*="strand-fm-"] .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
+  .book[class*="strand-fm-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg) > figcaption{padding:0 calc(24px + var(--box-side,0px));}
+  /* A picture is centred on its container. These containers are not centred on the screen, by --lean; a box's caption stays in line with its text. */
+  .book[class*="strand-fm-"] ul.tick li{--lean:14px;}
+  .g-entry[class*="strand-fm-"]{--lean:3px;}
+  .g-entry[class*="strand-fm-"] .g-fig .term-svg{max-width:100%;}
+  .book[class*="strand-fm-"] .worked{--box-side:23px;}
+  .book[class*="strand-fm-"] .flip-side{--box-side:22px;}
+  .book[class*="strand-fm-"] .q{--box-side:21px;}
 }
+/* A worked example keeps 56px clear on its right at 320px (above), so its picture leans 17px the other way. */
+@media (max-width:320px){.book[class*="strand-fm-"] .worked > :is(.figure-lg,.qfig-lg){--lean:-17px;}}
 
 /* Figures that ask for larger text on a phone (largerTextOnPhones in figure-lib.mjs): a 720-wide drawing at 288px wide
    scales 24px text to 9px, so these are raised to 30px, 29px for the small labels and 34px for the big ones, which is

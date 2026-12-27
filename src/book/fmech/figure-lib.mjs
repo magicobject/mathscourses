@@ -450,6 +450,8 @@ export function circleFromAbove({ radiusLabel, speedLabel, accelerationLabel = n
       parts.push(arrowSvg(px - 14, y, px - 14 - CIRCLE_PULL, y, { kind: pull.kind, data })
         + (offset === 0
           ? `<text class="svg-t alt" x="${px - 14 - CIRCLE_PULL - 8}" y="${y + 8}" text-anchor="end">${label(pull.label)}</text>`
+          : offset < 0 && pull.label.length > 7
+          ? `<text class="svg-t alt" x="${px - 16}" y="${y - 16}" text-anchor="end">${label(pull.label)}</text>`
           : `<text class="svg-t alt" x="${px - 14 - CIRCLE_PULL / 2}" y="${y + (offset < 0 ? -10 : 28)}" text-anchor="middle">${label(pull.label)}</text>`));
     });
     const kinds = ['velocity', ...(forces.length ? ['force'] : []), ...(accelerationLabel === null ? [] : ['acceleration'])];
@@ -640,7 +642,7 @@ export function conicalPendulum({ variant = 'plain', angle, angleLabel, lowerAng
     parts.push(`<circle class="body-particle" cx="${axisX}" cy="${vertexY}" r="5" data-point="V"/><text class="svg-t small" x="${axisX}" y="${vertexY + 34}" text-anchor="middle">V</text>`);
     parts.push(`<line class="guide" data-axis="vertical" x1="${axisX}" y1="${vertexY}" x2="${axisX}" y2="${fmt(Math.min(particleY, vertexY - 300 * cos) - 20)}"/>`);
     parts.push(angleMarkSvg(axisX, vertexY, 64, directionOf(axisX, vertexY, particleX, particleY), 90, angleLabel, 'cone'));
-    if (depthLabel !== null) parts.push(`<text class="svg-t small" x="${axisX - 14}" y="${fmt((vertexY + particleY) / 2 + 8)}" text-anchor="end" data-depth="${esc(depthLabel)}">${label(depthLabel)}</text>`);
+    if (depthLabel !== null) parts.push(`<text class="svg-t small" x="${axisX - 14}" y="${fmt(particleY + 46)}" text-anchor="end" data-depth="${esc(depthLabel)}">${label(depthLabel)}</text>`);
     directions.normal = directionOf(0, 0, -cos, -sin);
     directions.weight = -90;
   } else {
@@ -1070,7 +1072,7 @@ function vectorLabelAt([x0, y0], [x1, y1], [awayX, awayY], gap, width) {
  * hideTickLabels:    true to leave the numbers off the axes (a figure on a question that must not show a value).
  * axisLabels:        [horizontal, vertical], the names of the axes ("i", "j" by default).
  */
-export function momentumTriangle({ mode = 'triangle', before, after = null, impulseLabel = 'I', angleLabel = null, legLabels = null, step = 1, hideTickLabels = false, axisLabels = ['i', 'j'], id, title, desc }) {
+export function momentumTriangle({ mode = 'triangle', before, after = null, impulseLabel = 'I', angleLabel = null, legLabels = null, step = 1, hideTickLabels = false, axisLabels = ['i', 'j'], angleLabelRadius = VECTOR_ARC_RADIUS + 34, angleLabelBearing = null, id, title, desc }) {
   requireMeta('momentumTriangle', { id, title, desc });
   if (!VECTOR_MODES.includes(mode)) throw new Error(`momentumTriangle: mode is ${VECTOR_MODES.join(', ')}, not "${mode}"`);
   if (!(Number.isFinite(step) && step > 0)) throw new Error('momentumTriangle: step must be a positive number');
@@ -1112,7 +1114,7 @@ export function momentumTriangle({ mode = 'triangle', before, after = null, impu
     const [startX, startY] = pointAt(origin[0], origin[1], VECTOR_ARC_RADIUS, fromDegrees);
     const [endX, endY] = pointAt(origin[0], origin[1], VECTOR_ARC_RADIUS, toDegrees);
     const sweep = toDegrees > fromDegrees ? 0 : 1;
-    return { path: `<path class="angle-mark" d="M ${fmt(startX)} ${fmt(startY)} A ${VECTOR_ARC_RADIUS} ${VECTOR_ARC_RADIUS} 0 0 ${sweep} ${fmt(endX)} ${fmt(endY)}"/>`, middle: pointAt(origin[0], origin[1], VECTOR_ARC_RADIUS + 34, (fromDegrees + toDegrees) / 2) };
+    return { path: `<path class="angle-mark" d="M ${fmt(startX)} ${fmt(startY)} A ${VECTOR_ARC_RADIUS} ${VECTOR_ARC_RADIUS} 0 0 ${sweep} ${fmt(endX)} ${fmt(endY)}"/>`, middle: pointAt(origin[0], origin[1], angleLabelRadius, angleLabelBearing ?? (fromDegrees + toDegrees) / 2) };
   };
   const bearing = (vector) => (Math.atan2(vector.y, vector.x) * 180) / Math.PI;
   let figureData = '';
@@ -1244,15 +1246,15 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
     parts.push(`<circle class="ground" data-track="${support}" cx="${cx}" cy="${cy}" r="${support === 'inside' ? r + 14 : r - 14}" fill="none"/>`);
   }
   parts.push(`<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${r}" stroke-dasharray="3 9" data-circle="path"/>`);
-  parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx + 12}" y="${cy - 10}" text-anchor="start">O</text>`);
+  parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${positions.some((position) => ((pageAngle(position.angle) % 360) + 360) % 360 < 85) ? cx - 12 : cx + 12}" y="${cy - 10}" text-anchor="${positions.some((position) => ((pageAngle(position.angle) % 360) + 360) % 360 < 85) ? 'end' : 'start'}">O</text>`);
   if (radiusLabel !== null && (support === 'string' || support === 'rod')) {
     // the radius is the string (or rod) of the first position: its label sits beside it, not on a second line
     // on a string whose angle is not marked, on its side away from the angle mark; with one position, on that
     // string, on the side away from its angle mark and its force labels
     const unmarked = positions.length > 1 ? positions.find((position) => position.angleLabel === undefined) : undefined;
     const along = pageAngle((unmarked ?? positions[0]).angle);
-    const [mx, my] = pointAt(cx, cy, r * 0.3, along);
-    const [lx, ly] = pointAt(mx, my, 34, along + (unmarked === undefined ? 90 : -90));
+    const [mx, my] = pointAt(cx, cy, r * (leaves === null ? 0.3 : 0.65), along);
+    const [lx, ly] = pointAt(mx, my, 34, along + (unmarked === undefined || leaves !== null ? 90 : -90));
     parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><text class="svg-t small" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(radiusLabel)}</text></g>`);
   } else if (radiusLabel !== null) {
     const [sx, sy] = pointAt(cx, cy, r, 215);
@@ -1388,7 +1390,7 @@ export function verticalOutcomes({ panels, id, title, desc }) {
     const body = [
       `<line class="guide" data-level="centre" x1="${cx - r - 10}" y1="${cy}" x2="${cx + r + 10}" y2="${cy}"/>`,
       `<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${r}" stroke-dasharray="3 9" data-circle="path"/>`,
-      `<circle class="body-particle" cx="${cx}" cy="${cy}" r="4" data-point="centre"/><text class="svg-t small" x="${cx + 9}" y="${cy - 8}" text-anchor="start">O</text>`,
+      `<circle class="body-particle" cx="${cx}" cy="${cy}" r="4" data-point="centre"/><text class="svg-t small" x="${panel.outcome === 'slack' ? cx - 9 : cx + 9}" y="${cy - 8}" text-anchor="${panel.outcome === 'slack' ? 'end' : 'start'}">O</text>`,
     ];
     if (panel.outcome === 'oscillates') {
       body.push(`<path class="axis" data-path="swing" fill="none" d="${arcPath(cx, -90 - OUTCOME_SWING, -90 + OUTCOME_SWING)}"/>`, stringTo(cx, OUTCOME_SWING), dot(cx, OUTCOME_SWING), dot(cx, -OUTCOME_SWING));
@@ -1494,7 +1496,7 @@ export function referenceCircle({ points, amplitudeLabel = 'a', endLabels = ['-a
     const to = points[1].angle > from ? points[1].angle : points[1].angle + 360;
     const [x0, y0] = pointAt(cx, cy, 64, from);
     const [x1, y1] = pointAt(cx, cy, 64, to);
-    const [tx, ty] = pointAt(cx, cy, r + 34, (from + to) / 2); // outside the circle, clear of the radius labels
+    const [tx, ty] = pointAt(cx, cy, r + 34 + 40 * Math.abs(Math.cos(((from + to) / 2) * (Math.PI / 180))), (from + to) / 2); // outside the circle, clear of the radius labels
     parts.push(`<g class="angle" data-angle-mark="sweep" data-sweep="${num(to - from)}"><path class="angle-mark" d="M ${fmt(x0)} ${fmt(y0)} A 64 64 0 ${to - from > 180 ? 1 : 0} 0 ${fmt(x1)} ${fmt(y1)}"/>`
       + `<text class="svg-t small" x="${fmt(tx)}" y="${fmt(ty + 8)}" text-anchor="middle">${label(sweep.label)}</text></g>`);
   }
@@ -1603,7 +1605,7 @@ function requireObliqueAngle(what, angle) {
  *               on both spheres to draw the Before row only. A velocity before ends at its sphere; a velocity after
  *               starts from it. approach is not used.
  */
-export function obliqueImpact({ kind = 'surface', approach, rebound = null, slope = 0, slopeLabel = null, restitution = null, afterLabels = null, spheres = null, id, title, desc }) {
+export function obliqueImpact({ kind = 'surface', approach, rebound = null, slope = 0, slopeLabel = null, restitution = null, afterLabels = null, spheres = null, slopeLabelBelow = false, id, title, desc }) {
   requireMeta('obliqueImpact', { id, title, desc });
   if (!OBLIQUE_KINDS.includes(kind)) throw new Error(`obliqueImpact: kind is ${OBLIQUE_KINDS.join(', ').replace(/, (?=[^,]*$)/, ' or ')}, not "${kind}"`);
   if (kind === 'spheres') return obliqueSpheres({ spheres, id, title, desc });
@@ -1612,7 +1614,7 @@ export function obliqueImpact({ kind = 'surface', approach, rebound = null, slop
   requireLabel('obliqueImpact', 'the approach', approach.label);
   if (approach.angleLabel != null) requireLabel('obliqueImpact', 'the approach angle', approach.angleLabel);
   return kind === 'surface'
-    ? obliqueSurface({ approach, rebound, slope, slopeLabel, id, title, desc })
+    ? obliqueSurface({ approach, rebound, slope, slopeLabel, slopeLabelBelow, id, title, desc })
     : obliqueCorner({ approach, restitution, afterLabels, id, title, desc });
 }
 
@@ -1633,7 +1635,7 @@ function textItem(x, y, anchor, text, cls = 'small', data = '') {
   return { box: obliqueLabelBox(x, y, anchor, text), draw: (dx, dy) => `<text class="svg-t ${cls}"${data} x="${fmt(x + dx)}" y="${fmt(y + dy)}" text-anchor="${anchor}">${label(text)}</text>` };
 }
 
-function obliqueSurface({ approach, rebound, slope, slopeLabel, id, title, desc }) {
+function obliqueSurface({ approach, rebound, slope, slopeLabel, slopeLabelBelow, id, title, desc }) {
   if (rebound !== null) {
     requireObliqueAngle('the rebound angle', rebound.angle);
     requireLabel('obliqueImpact', 'the rebound', rebound.label);
@@ -1674,7 +1676,8 @@ function obliqueSurface({ approach, rebound, slope, slopeLabel, id, title, desc 
     const baseEnd = [low[0] - 260, low[1]];
     items.push({ box: [baseEnd[0], low[1] - 2, low[0], low[1] + 2], draw: (dx, dy) => `<line class="guide" data-horizontal="true" stroke-dasharray="8 8" x1="${fmt(low[0] + dx)}" y1="${fmt(low[1] + dy)}" x2="${fmt(baseEnd[0] + dx)}" y2="${fmt(baseEnd[1] + dy)}"/>` });
     if (slopeLabel !== null) {
-      const [labelX, labelY] = pointAt(low[0], low[1], 150, 180 - slope / 2);
+      // below the horizontal line when the wedge is too thin to hold the words clear of the surface's hatching
+      const [labelX, labelY] = slopeLabelBelow ? [low[0] - 110, low[1] + 24] : pointAt(low[0], low[1], 150, 180 - slope / 2);
       items.push({ box: [low[0] - 110, low[1] - 110, low[0], low[1] + 2], draw: (dx, dy) => `<path class="angle-mark" d="M ${fmt(low[0] - 110 + dx)} ${fmt(low[1] + dy)} A 110 110 0 0 1 ${fmt(pointAt(low[0], low[1], 110, 180 - slope)[0] + dx)} ${fmt(pointAt(low[0], low[1], 110, 180 - slope)[1] + dy)}"/>` });
       items.push(textItem(labelX, labelY + 8, 'middle', slopeLabel, 'small', ' data-label-of="slope"'));
     }

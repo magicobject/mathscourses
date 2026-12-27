@@ -307,7 +307,7 @@ export const FIGS = {
       const centre = [160, 140];
       canvas.circle(centre[0], centre[1], 88, 'tf-guide');
       canvas.circle(centre[0], centre[1], 34, 'tf-body');
-      canvas.text(centre[0], centre[1] + 5, 'planet', { cls: 'small' });
+      canvas.text(centre[0], centre[1] - 10, 'planet', { cls: 'small' });
       const satellite = polar(centre[0], centre[1], 88, 50);
       const pullTip = polar(satellite[0], satellite[1], 50, 230);
       canvas.arrow(satellite[0], satellite[1], pullTip[0], pullTip[1], { kind: 'force', at: [(satellite[0] + pullTip[0]) / 2 + 12, (satellite[1] + pullTip[1]) / 2 + 12, 'start'], text: 'pull' });

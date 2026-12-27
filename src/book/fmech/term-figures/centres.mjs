@@ -217,7 +217,7 @@ export const FIGS = {
       canvas.ellipse(240, 105, 14, 60, 'tf-plate');
       canvas.ellipse(60, 105, 6, 20, 'tf-plate');
       canvas.line(20, 105, 300, 105, 'tf-curve-dash');
-      canvas.text(298, 98, 'axis', { anchor: 'end', cls: 'small' });
+      canvas.text(30, 98, 'axis', { anchor: 'start', cls: 'small' });
       canvas.turn(240, 105, 44, 100, 10);
       canvas.text(160, 188, 'the region under the curve', { cls: 'small' });
       canvas.text(160, 206, 'turned through a full turn', { cls: 'small' });

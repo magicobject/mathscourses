@@ -93,6 +93,7 @@ export const FIGURES = {
     before: { x: -8, y: 6, label: 'I' },
     legLabels: ['8', '6'],
     angleLabel: '36.9°',
+    angleLabelRadius: 118,
     step: 2,
   }),
 
@@ -105,6 +106,7 @@ export const FIGURES = {
     before: { x: 5, y: 2, label: 'u' },
     after: { x: 4, y: 4, label: 'v' },
     angleLabel: '23.2°',
+    angleLabelRadius: 150,
     step: 1,
   }),
   'momentum-vectors-q-puck': () => momentumTriangle({
