@@ -71,16 +71,24 @@ const inFront = (svg, markup) => svg.replace(/<\/svg>$/, `${markup}</svg>`);
 export const FIGURES = {
   // ---- lesson 1: the three cube roots of 8 (the worked example gives the numbers, so the description does too) ----
   'complex-roots-cube-roots': () => {
-    const diagram = argand({ re: [-3, 3], im: [-3, 3] });
+    // only the axis numbers that nothing runs through are written: the circle passes 2 and -2 on both axes, and the picture stops short of 3 so that the circle is drawn large
+    const diagram = argand({ re: [-2.6, 2.8], im: [-2.6, 2.6], hideTicks: { re: [-2, 2], im: [-2, 2] } });
     diagram.circle([0, 0], 2);
-    diagram.vector(2, 0, { label: 'z0', side: -1 });
-    diagram.vector(-1, SQRT3, { label: 'z1', side: 1 });
-    diagram.vector(-1, -SQRT3, { label: 'z2', side: 1 });
-    return diagram.svg({
+    const roots = [[2, 0], [-1, SQRT3], [-1, -SQRT3]];
+    roots.forEach((root) => diagram.vector(...root));
+    // each name stands just outside the circle, next to its arrow's tip, where no line runs
+    diagram.text(...roots[0], 'z_0', { dx: 14, dy: -18, anchor: 'start' });
+    diagram.text(...roots[1], 'z_1', { dx: -16, dy: -14, anchor: 'end' });
+    diagram.text(...roots[2], 'z_2', { dx: -16, dy: 34, anchor: 'end' });
+    // the radius, written just outside the circle where it crosses the positive real axis
+    diagram.text(2, 0, '2', { dx: 12, dy: 40, anchor: 'start' });
+    const svg = diagram.svg({
       id: 'complex-roots-cube-roots',
       title: 'The three cube roots of 8 drawn as arrows from the origin to points on a circle of radius 2',
-      desc: 'Axes marked Re and Im with the same scale on both, and a circle of radius 2 centred on the origin. Three arrows start at the origin. The arrow z0 goes along the positive real axis to the point 2. The arrow z1 goes to the point minus 1 plus root 3 i, one third of a turn anticlockwise from z0. The arrow z2 goes to the point minus 1 minus root 3 i, another third of a turn on. The three points are the corners of an equilateral triangle.',
+      desc: 'Axes marked Re and Im with the same scale on both, and a circle of radius 2 centred on the origin. Three arrows start at the origin. The arrow z0 goes along the positive real axis to the point 2. The arrow z1 goes to the point minus 1 plus root 3 i, one third of a turn anticlockwise from z0. The arrow z2 goes to the point minus 1 minus root 3 i, another third of a turn on. The number 2 is written where the circle crosses the positive real axis. The three points are the corners of an equilateral triangle.',
     });
+    // the second arrow from the bottom passes through the O beside the origin, so this picture leaves it out
+    return svg.replace(/<text[^>]*>O<\/text>/, '');
   },
 
   // ---- lesson 2: the fifth roots of unity, in conjugate pairs, and their sum ----

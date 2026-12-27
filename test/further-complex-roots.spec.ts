@@ -127,7 +127,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
 test.describe('the figures are legible', () => {
   // for every label of the lesson pictures of roots and polygons (not the axis names or the O, which sit against the axes by design): no other text box overlaps it, and no sampled point of any line or curve lies inside it
-  const figureIds = ['fifth-roots', 'sum-zero', 'triangle', 'moved-centre', 'square'].map((name) => `complex-roots-${name}`);
+  const figureIds = ['cube-roots', 'fifth-roots', 'sum-zero', 'triangle', 'moved-centre', 'square'].map((name) => `complex-roots-${name}`);
   for (const figureId of figureIds) {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
       test(`${figureId}: no label touches a line, a curve or another label at ${viewport.width}px`, async ({ page }) => {

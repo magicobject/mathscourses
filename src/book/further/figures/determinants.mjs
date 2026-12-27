@@ -203,10 +203,13 @@ export const FIGURES = {
   // ---- a question: no answer in the title or description ----
   'determinants-which-area': () => {
     const picture = transform([[2, -1], [1, 3]], { x: [-2, 3], y: [-1, 5], width: 480, basis: false });
-    return picture.svg({
+    const svg = picture.svg({
       id: 'determinants-which-area',
       title: 'The unit square and its image under a transformation',
-      desc: 'Axes marked x and y with the same scale on both, each with one unit between ticks. A dashed unit square sits against the axes, and a shaded four-sided shape is its image under the transformation. One corner of the shaded shape is at the origin.',
+      desc: 'Axes marked x and y with the same scale on both, each with one unit between ticks; the numbers for the y axis are written up the left edge of the grid. A dashed unit square sits against the axes, and a shaded four-sided shape is its image under the transformation. One corner of the shaded shape is at the origin.',
     });
+    // the shaded shape lies over the y axis, so the numbers for that axis go up the left edge of the grid, clear of everything (O stays put)
+    const beside = String(+(picture.X(0) - 12).toFixed(2));
+    return svg.replace(new RegExp(`x="${beside.replace('.', '[.]')}"( y="[^"]*" text-anchor="end">)(?!O<)`, 'g'), `x="${+(picture.X(-2) - 10).toFixed(2)}"$1`);
   },
 };
