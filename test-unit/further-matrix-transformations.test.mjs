@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
-import { FIGURES, SAMPLE_POINT, UNIT_CIRCLE_ANGLE_DEG, SPACE_ANGLE_DEG, REFLECTED_POINT, inPlaneZ0, CARRIED_TRIANGLE } from '../src/book/further/figures/matrix-transformations.mjs';
+import { FIGURES, SAMPLE_POINT, UNIT_CIRCLE_ANGLE_DEG, SPACE_ANGLE_DEG, REFLECTED_POINT, inPlaneZ0, CARRIED_TRIANGLE, REFLECT_IN_Y_IS_MINUS_X } from '../src/book/further/figures/matrix-transformations.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -386,6 +386,8 @@ test('lesson 2 and 3: the claims in the multiple-choice questions about reflecti
   const reflect = FIGURES['matrix-transformations-reflect']();
   assert.match(reflect, /data-points="1,0 3,0 3,1"/);
   assert.match(reflect, /data-points="0,1 0,3 1,3"/);
+  assert.match(reflect, /data-mirror="1">/);
+  assert.match(reflect, />mirror line</);
   // the matrix (0, 1; -1, 0): i goes to (0, -1), straight down
   assert.ok(sameMatrix(mul([[0, 1], [-1, 0]], point(1, 0)), point(0, -1)));
   // which transformation has the matrix (1/2, sqrt(3)/2; -sqrt(3)/2, 1/2): the turn through 60 degrees clockwise, not 60 anticlockwise or 30 clockwise
@@ -918,7 +920,7 @@ test('the pictures of space agree with the 3 by 3 matrices of lesson 7', () => {
 
 test('the figures are drawn from their matrices, and the ones in questions do not give the answer away', () => {
   const ids = Object.keys(FIGURES);
-  assert.equal(ids.length, 15);
+  assert.equal(ids.length, 16);
   for (const id of ids) {
     const svg = FIGURES[id]();
     assert.match(svg, /<svg /);
@@ -977,4 +979,18 @@ test('the two orders of lesson 5: each triangle is the image of the one before, 
   }
   // no question of the page asks for a corner of this triangle
   for (const corner of CARRIED_TRIANGLE) assert.equal(SOURCE.includes(`(${corner.join(', ')})`), false);
+});
+
+test('the picture of the reflection in y = -x sends i and j where its matrix does, across the mirror line it draws', () => {
+  assert.ok(sameMatrix(REFLECT_IN_Y_IS_MINUS_X, reflectionIn(135)));
+  assert.ok(SOURCE.includes('The matrix is {m:mat(0, -1; -1, 0)}'));
+  const svg = FIGURES['matrix-transformations-reflect-swap-signs']();
+  const tip = (kind, name) => new RegExp(`data-${kind}="${name}" data-tip="([^"]*)"`).exec(svg)[1].split(',').map(Number);
+  for (const [name, start] of [['i', [1, 0]], ['j', [0, 1]]]) {
+    assert.deepEqual(tip('start', name), start);
+    assert.ok(sameMatrix(mul(REFLECT_IN_Y_IS_MINUS_X, point(...start)), point(...tip('image', name))), name);
+  }
+  // equal scales: the drawn mirror line goes down as fast as it goes across
+  const [x1, y1, x2, y2] = /data-mirror="-1"><line class="guide" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(svg).slice(1).map(Number);
+  assert.ok(Math.abs((y2 - y1) / (x2 - x1) - 1) < 0.005);
 });
