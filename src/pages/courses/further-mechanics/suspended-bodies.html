@@ -153,7 +153,7 @@
   <div class="wrap narrow">
     <h2>2. The vertical through the pivot</h2>
     <p><b>An example first.</b> An L-shaped lamina is made of two rectangles, the first from {m:(0, 0)} to {m:(12, 3)} and the second from {m:(0, 3)} to {m:(3, 9)}, with the coordinates in metres. The areas are {m:12*3=36} and {m:3*6=18} square metres, and the centres are {m:(6, 1.5)} and {m:(1.5, 6)}. {m:bar(x)=frac(36*6+18*1.5, 54)=frac(243, 54)=4.5} and {m:bar(y)=frac(36*1.5+18*6, 54)=frac(162, 54)=3}, so {m:G} is at {m:(4.5, 3)}. The lamina hangs freely from the corner {m:A} at {m:(0, 9)}. The line {m:A G} is vertical. In the picture, {m:G} is {m:9-3=6} metres below {m:A} and {m:4.5} metres across, so {m:A G=sqrt(4.5^2+6^2)=sqrt(56.25)=7.5} metres. When the lamina hangs, {m:G} is 7.5 metres directly below {m:A}.</p>
-    <figure class="figure-lg">{fig:suspended-bodies-l-original}<figcaption>The L-shaped lamina in its own picture, with the pivot A at the top left. The dashed line from A to G is the line that hangs vertical.</figcaption></figure>
+    <figure class="figure-lg">{fig:suspended-bodies-l-original}<figcaption>The L-shaped lamina in its own picture, with the pivot A at the top left. The dashed line from A to G is the line that hangs vertical. K is the point of the edge level with G: lesson 3 uses the triangle A K G.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> to see how a lamina hangs, find {m:G}, then draw the line from the pivot to {m:G}. That line is vertical.</p>
       <ul class="tick">
@@ -226,7 +226,7 @@
   <div class="wrap narrow">
     <h2>3. The angle with the vertical: a right-angled triangle</h2>
     <p><b>An example first.</b> The L-shaped lamina of the last lesson hangs freely from {m:A} at {m:(0, 9)}, with {m:G} at {m:(4.5, 3)}. How far does the long left-hand edge {m:A O}, from {m:A} down to {m:O} at {m:(0, 0)}, lean from the vertical? Let {m:K} be the point {m:(0, 3)} on that edge, level with {m:G}. Then {m:A K G} is a right-angled triangle with the right angle at {m:K}. The side {m:A K=9-3=6} lies along the edge, the side {m:K G=4.5} is at right angles to it, and the angle {m:theta} at {m:A} is the angle between the edge {m:A O} and the line {m:A G}, which is vertical. So {m:tan(theta)=frac(K G, A K)=frac(4.5, 6)=0.75}, and {m:theta=tan^(-1)(0.75)=36.87}. The edge {m:A O} makes an angle of 36.9 degrees with the vertical.</p>
-    <figure class="figure-lg">{fig:suspended-bodies-l-hanging}<figcaption>The same lamina hanging from A. The dashed vertical line runs from A to G, and the long left-hand edge, from A down to the foot of the L, leans away from it.</figcaption></figure>
+    <figure class="figure-lg">{fig:suspended-bodies-l-hanging}<figcaption>The same lamina hanging from A. The dashed vertical line runs from A through G, and the edge A O leans away from it by the angle {m:theta} in the triangle A K G.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> draw the right-angled triangle with the pivot, {m:G} and the foot of the perpendicular from {m:G} to the edge, then use the tangent.</p>
       <ul class="tick">
@@ -481,6 +481,8 @@
   <div class="wrap narrow">
     <h2>6. Adding a mass to change the angle</h2>
     <p><b>An example first.</b> A uniform square lamina {m:A B C D} has sides of 8 m and a mass of 6 kg, with {m:A} at {m:(0, 0)}, {m:B} at {m:(8, 0)}, {m:C} at {m:(8, 8)} and {m:D} at {m:(0, 8)}. It hangs freely from {m:A}. On its own, {m:G} is at {m:(4, 4)}, so {m:A D} makes 45 degrees with the vertical. A particle of mass 3 kg is attached at {m:D}. The lamina acts as a particle of 6 kg at {m:(4, 4)}, and the new centre of mass {m:G} is found from the sum of the moments divided by the total mass {m:M=6+3=9} kg. The sum of the moments about the y-axis is {m:6*4+3*0=24} and about the x-axis is {m:6*4+3*8=48}, so {m:bar(x)=frac(24, 9)} and {m:bar(y)=frac(48, 9)}. The edge {m:A D} is up the y-axis, so {m:tan(theta)=frac(bar(x), bar(y))=frac(24, 48)=0.5} and {m:theta=tan^(-1)(0.5)=26.57}. The particle makes {m:A D} hang at 26.6 degrees to the vertical, closer to the vertical than before.</p>
+    <figure class="figure-lg">{fig:suspended-bodies-square-particle}<figcaption>G, for the lamina and the particle together, is on the line joining their two centres, nearer to the lamina&rsquo;s because the lamina is heavier.</figcaption></figure>
+    <figure class="figure-lg">{fig:suspended-bodies-square-hanging}<figcaption>The square hung from A, seen turned. The particle moves G towards the edge A D, so that edge hangs closer to the vertical.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the lamina acts as a particle of its own mass at its own centre, so the lamina and the added particle are two particles, and the combined {m:G} is found as before.</p>
       <ul class="tick">
@@ -494,6 +496,7 @@
     <div class="worked">
       <h3>Worked example: an edge made horizontal</h3>
       <p>A uniform rectangular lamina {m:A B C D} has {m:A B=8} m, {m:A D=6} m and a mass of 3 kg. It hangs freely from the point {m:E} on {m:A B}, with {m:A E=2.5} m. A particle of mass {m:m} kg is attached at {m:A}, so that {m:A B} hangs horizontal. Find {m:m}.</p>
+      <figure class="figure-lg">{fig:suspended-bodies-edge-level}<figcaption>The lamina hangs with A B at the top. A B is level when G is straight below E.</figcaption></figure>
       <ol class="steps"><li>Take {m:A} as the origin, with {m:A B} along the x-axis. The lamina acts as 3 kg at {m:(4, 3)}, and the particle is at {m:(0, 0)}.</li><li>{m:A B} hangs horizontal, so the vertical through {m:E} is perpendicular to {m:A B}, and it passes through {m:G}. So {m:bar(x)=2.5}.</li><li>{m:2.5(3+m)=3*4+m*0}, so {m:7.5+2.5 m=12}, {m:2.5 m=4.5} and {m:m=1.8}.</li></ol>
       <p>The particle has a mass of 1.8 kg. Check: {m:frac(12, 4.8)=2.5}.</p>
     </div>

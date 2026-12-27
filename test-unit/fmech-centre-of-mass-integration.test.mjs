@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/centre-of-mass-integration.mjs';
+import { FIGURES, hillCurve } from '../src/book/fmech/figures/centre-of-mass-integration.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-integration.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-integration.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -323,7 +323,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the curves the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 6);
+  assert.equal(names.length, 7);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const pointsOf = (svg) => [...svg.matchAll(/data-points="([^"]*)"/g)].map((m) => m[1].split(' ').map((pair) => pair.split(',').map(Number)));
   const onCurve = (points, curve) => points.filter(([, y]) => y !== 0).every(([x, y]) => Math.abs(y - curve(x)) < 1e-5);
@@ -384,4 +384,11 @@ test('the four-strip table, the lesson 2 worked example and the defined letters 
   assert.doesNotMatch(fullPage, /top limit|bottom limit/);
   // the calculator line names the exponential key
   assert.match(TOPIC_EXTRAS.facts.calculator.use, /exponential key/);
+});
+
+test('the hill is the same height at equal distances from x = 2, and its picture marks no centre of mass', () => {
+  for (const distance of [0.5, 1, 1.7]) assert.ok(Math.abs(hillCurve(2 - distance) - hillCurve(2 + distance)) < 1e-9);
+  const svg = FIGURES['centre-of-mass-integration-hill']();
+  assert.equal([...svg.matchAll(/data-style="frame"/g)].length, 2);
+  assert.doesNotMatch(svg, /data-mark="G"/);
 });

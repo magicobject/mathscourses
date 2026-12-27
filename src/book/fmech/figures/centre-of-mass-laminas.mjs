@@ -92,6 +92,52 @@ function foldFigure(meta, { isFolded }) {
   ], `data-folded="${isFolded}"`, isFolded ? defs : '');
 }
 
+/** Lesson 1's three shapes with their lines of symmetry: G where two lines cross, or somewhere on the only line. */
+function symmetryFigure(meta) {
+  const base = 220;
+  const [width, height] = [200, 130];
+  const [left, triangleX, semicircleX, radius, triangleHeight] = [36, 356, 584, 100, 170];
+  const rectangleCentre = [left + width / 2, base - height / 2];
+  const named = (at, labelBy) => [cross(at, 'G'), words([at[0] + labelBy[0], at[1] + labelBy[1]], 'G', { anchor: 'start' })];
+  return sketch('symmetryLines', meta, 720, 300, [
+    polygonOf([[left, base], [left + width, base], [left + width, base - height], [left, base - height]], 'wedge'),
+    guideLine([rectangleCentre[0], base + 24], [rectangleCentre[0], base - height - 24]), guideLine([left - 24, rectangleCentre[1]], [left + width + 24, rectangleCentre[1]]),
+    named(rectangleCentre, [16, -16]),
+    polygonOf([[triangleX - 74, base], [triangleX + 74, base], [triangleX, base - triangleHeight]], 'wedge'),
+    guideLine([triangleX, base + 24], [triangleX, base - triangleHeight - 24]), named([triangleX, base - triangleHeight / 3], [14, 8]),
+    polygonOf(arcPoints([semicircleX, base], radius, 0, 180), 'wedge'),
+    guideLine([semicircleX, base + 24], [semicircleX, base - radius - 24]), named([semicircleX, base - sectorCentre(Math.PI / 2) * radius], [16, 8]),
+    words([rectangleCentre[0], base + 60], 'two lines'), words([triangleX, base + 60], 'one line'), words([semicircleX, base + 60], 'one line'),
+  ]);
+}
+
+/** Lesson 4's worked example, in metres: a rectangle with a semicircle on its top side. */
+export const SEMICIRCLE_ON_RECTANGLE = Object.freeze({ width: 6, height: 4, radius: 3 });
+export function centreOfSemicircleOnRectangle() {
+  const { width, height, radius } = SEMICIRCLE_ON_RECTANGLE;
+  const [rectangleArea, semicircleArea] = [width * height, (Math.PI * radius ** 2) / 2];
+  const semicircleCentre = height + sectorCentre(Math.PI / 2) * radius;
+  return { semicircleCentre, total: (rectangleArea * (height / 2) + semicircleArea * semicircleCentre) / (rectangleArea + semicircleArea) };
+}
+
+function semicircleOnRectangleFigure(meta) {
+  const { width, height, radius } = SEMICIRCLE_ON_RECTANGLE;
+  const [unit, originX, originY] = [48, 180, 400];
+  const at = (x, y) => [originX + x * unit, originY - y * unit];
+  const middle = at(width / 2, height);
+  const { semicircleCentre, total } = centreOfSemicircleOnRectangle();
+  const [one, two, whole] = [height / 2, semicircleCentre, total].map((y) => at(width / 2, y));
+  const right = at(width, 0)[0] + 44;
+  const named = ([x, y], name) => [cross([x, y], name), words([x - 18, y + 9], name, { anchor: 'end' })];
+  return sketch('compositeLamina', meta, 720, 480, [
+    polygonOf([at(0, 0), at(width, 0), at(width, height), at(0, height)], 'wedge', 'data-piece="1"'), polygonOf(arcPoints(middle, radius * unit, 0, 180), 'wedge', 'data-piece="2"'),
+    guideLine(at(width / 2, 0), at(width / 2, height + radius + 0.4)), named(one, '1'), named(two, '2'), named(whole, 'G'),
+    dimension(at(0, 0), at(width, 0), -34, `${width} m`, [0, 32, 'middle']), dimension(at(0, 0), at(0, height), 34, `${height} m`, [-14, 8, 'end']),
+    guideLine([two[0] + 16, two[1]], [right + 8, two[1]]), dimension([right, two[1]], [right, middle[1]], 0, '', [0, 0, 'start'], { guides: false }), guideLine(at(width, height), [right + 8, middle[1]]),
+    stackedFraction([right + 50, (two[1] + middle[1]) / 2], '4r', '3\u03c0', 56),
+  ], `data-centres="${[height / 2, semicircleCentre, total].map(fmt).join(',')}"`);
+}
+
 export const FIGURES = {
   // ---- lesson 2: triangles ----
   'centre-of-mass-laminas-triangle': () => lamina({
@@ -184,5 +230,19 @@ export const FIGURES = {
     axes: { xmin: -1, xmax: 5, ymin: -1, ymax: 4, xLabel: 'x (m)', yLabel: 'y (m)' },
     shapes: [{ kind: 'triangle', points: [[0, 0], [4, 0], [0, 3]], style: 'frame' }],
     marks: [{ at: [1.5, 1], label: 'G', side: 'right' }],
+  }),
+
+  // ---- lesson 1: lines of symmetry ----
+  'centre-of-mass-laminas-symmetry': () => symmetryFigure({
+    id: 'centre-of-mass-laminas-symmetry',
+    title: 'A rectangle, an isosceles triangle and a semicircle with their lines of symmetry dashed and the centre of mass on them',
+    desc: 'Three laminas in a row. The rectangle has two dashed lines of symmetry, one across and one up, and G is marked where they cross. The isosceles triangle has one dashed line of symmetry, from the middle of its base to its top vertex, and G is marked on it, nearer to the base. The semicircle, with its diameter at the bottom, has one dashed line of symmetry, up from the middle of the diameter, and G is marked on it, nearer to the diameter.',
+  }),
+
+  // ---- lesson 4: a semicircle on a rectangle ----
+  'centre-of-mass-laminas-semicircle-rectangle': () => semicircleOnRectangleFigure({
+    id: 'centre-of-mass-laminas-semicircle-rectangle',
+    title: 'A rectangle with a semicircle on its top side, with the centre of each piece and the centre of mass of the whole',
+    desc: 'A rectangle 6 metres wide and 4 metres high with a semicircle on it, the top side of the rectangle being the diameter. A dashed line of symmetry runs up the middle. On it are three crosses: 1, the centre of the rectangle, half way up it; 2, the centre of the semicircle, a distance 4 r over 3 pi above its diameter; and G, the centre of mass of the whole, between them and a little below the diameter.',
   }),
 };
