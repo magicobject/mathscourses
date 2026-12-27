@@ -38,3 +38,35 @@ for (const course of glossaries) {
     }
   });
 }
+
+// The site's link hover colour is the same pale gold; the book stylesheet only replaced it for links with no class.
+const hovered = [
+  ['courses/a-level/algebraic-fractions', '.explain-back'],
+  ['courses/gcse/foundation', '.qtag-from'],
+  ['university/map', '.uni-more'],
+] as const;
+
+for (const [path, selector] of hovered) {
+  test(`/${path}.html: the ${selector} link is readable under the pointer`, async ({ page }) => {
+    await page.goto(`/${path}.html`);
+    // Some of these links start hidden (a self-check not yet opened): show them all.
+    await page.evaluate(() => { document.querySelectorAll('[hidden]').forEach((node) => node.removeAttribute('hidden')); document.querySelectorAll('details').forEach((node) => { node.open = true; }); });
+    const link = page.locator(selector).filter({ visible: true }).first();
+    await link.hover();
+    expect(await faintText(link)).toEqual([]);
+  });
+}
+
+test('/courses/gcse/percentages.html: a search result is readable under the pointer', async ({ page }) => {
+  await page.goto('/courses/gcse/percentages.html');
+  await page.getByRole('combobox', { name: /search/i }).first().fill('percent');
+  const link = page.locator('.book-search-results a').filter({ visible: true }).first();
+  await link.hover();
+  expect(await faintText(link)).toEqual([]);
+});
+
+test('/courses/gcse/percentages.html: the list ticks are not pale gold', async ({ page }) => {
+  await page.goto('/courses/gcse/percentages.html');
+  const item = page.locator('ul.tick:not(.traps) li').first();
+  expect(await item.evaluate((node) => getComputedStyle(node, '::before').color)).toBe('rgb(133, 99, 34)');
+});
