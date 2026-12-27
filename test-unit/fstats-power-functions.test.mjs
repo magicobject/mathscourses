@@ -450,6 +450,19 @@ test('the power at 0.65, 0.75 and 0.85 of the check question, and the beekeeper\
   assert.deepEqual([sixTrials(0.75), sixTrials(0.85)].map((v) => v.toFixed(6)), ['0.533936', '0.776484']);
 });
 
+test('the three rose charts share one scale: equal probabilities are drawn at equal heights', () => {
+  const readingsOf = (svg) => {
+    const [tallest] = [...svg.matchAll(/<rect [^>]*data-p="([^"]*)"[^>]* height="([^"]*)"/g)].map((match) => [Number(match[1]), Number(match[2])]).sort((a, b) => b[0] - a[0]);
+    return { heightOfOne: tallest[1] / tallest[0], marks: [...svg.matchAll(/ data-tick-y="([^"]*)"/g)].map((match) => match[1]) };
+  };
+  const [first, ...others] = [1, 2, 3].map((tenths) => readingsOf(FIGURES[`power-functions-roses-${tenths}`]()));
+  assert.ok(first.marks.length > 0);
+  for (const other of others) {
+    assert.deepEqual(other.marks, first.marks);
+    assert.ok(Math.abs(other.heightOfOne / first.heightOfOne - 1) < 1e-3);
+  }
+});
+
 test('the rose test: the same critical region under three true probabilities', () => {
   [0.1, 0.2, 0.3].forEach((probability, i) => {
     const svg = FIGURES[`power-functions-roses-${i + 1}`]();
