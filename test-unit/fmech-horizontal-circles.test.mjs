@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/horizontal-circles.mjs';
+import { FIGURES, BOWL } from '../src/book/fmech/figures/horizontal-circles.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/horizontal-circles.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/horizontal-circles.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -289,4 +289,11 @@ test('the letters paragraph defines a and l (a string or a bowl radius), the bow
 test('the period is never written as T, and no outward force is named', () => {
   assert.doesNotMatch(fullPage, /\{m:T\s*=\s*frac\(2 pi/);
   assert.doesNotMatch(fullPage, /centrifugal/i);
+});
+
+test('the bowl is drawn at the angle the worked example gives, and prints neither the depth nor the reaction', () => {
+  const reaction = 0.1 * BOWL.radius * 6 ** 2;
+  assert.ok(Math.abs(reaction * Math.cos((BOWL.angle * Math.PI) / 180) - 0.1 * 9.8) < 1e-9, 'the vertical equation');
+  const text = FIGURES['horizontal-circles-bowl']().replace(/<[^>]*>/g, ' ');
+  assert.doesNotMatch(text, /1\.8|0\.27/);
 });
