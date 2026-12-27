@@ -4,8 +4,35 @@
 // forces as solid arrows and the acceleration as one dotted arrow, horizontal, towards C. A figure on a question carries
 // only the question's given values and letters: no title or description gives an answer.
 import { conicalPendulum, circleFromAbove } from '../figure-lib.mjs';
+import { angleArc, curveThrough, dimension, dot, fmt, guideLine, namedArrow, pointAlong, sketch, solidLine, toDegrees, toRadians, words } from '../figure-parts.mjs';
 
 const WEIGHT = { label: 'mg', along: 'weight' };
+
+/** Lesson 7's bowl: its radius in metres and the angle, in degrees, that the radius to the particle makes with the vertical. */
+export const BOWL = Object.freeze({ radius: 0.5, angle: toDegrees(Math.acos((0.1 * 9.8) / (0.1 * 0.5 * 6 ** 2))) });
+
+/** The bowl cut through its centre: R along the radius to the centre of the sphere, the weight, and the acceleration to C. */
+function bowlFigure(meta) {
+  const { radius, angle } = BOWL;
+  const unit = 520; // drawing units for a metre
+  const sphereCentre = [330, 112];
+  const reaction = 150; // drawing units; the weight is R cos \u03b8, as the vertical equation says
+  const particle = pointAlong(sphereCentre, radius * unit, 270 + angle);
+  const circleCentre = [sphereCentre[0], particle[1]];
+  const wall = Array.from({ length: 61 }, (_, step) => pointAlong(sphereCentre, radius * unit + 13, 180 + 3 * step));
+  return sketch('bowl', meta, 720, 420, [
+    curveThrough(wall, 'ground'), guideLine([40, sphereCentre[1]], [640, sphereCentre[1]]), guideLine(sphereCentre, [sphereCentre[0], 368]),
+    guideLine(sphereCentre, particle), guideLine(circleCentre, particle),
+    angleArc(sphereCentre, 48, 270, 270 + angle, '\u03b8', { labelRadius: 72 }),
+    namedArrow(particle, 90 + angle, reaction, 'R', [-14, 34, 'middle']), namedArrow(particle, 270, reaction * Math.cos(toRadians(angle)), 'mg', [16, 0, 'start']),
+    namedArrow([particle[0] - 16, particle[1]], 180, 78, 'a', [0, 32, 'middle'], { kind: 'acceleration' }),
+    dot(sphereCentre, 6), dot(circleCentre, 6), dot(particle, 13),
+    words([(sphereCentre[0] + particle[0]) / 2 - 24, (sphereCentre[1] + particle[1]) / 2 - 44], `${radius} m`, { anchor: 'start', small: true }), words([circleCentre[0] + 14, circleCentre[1] + 30], 'C', { anchor: 'start' }),
+    words([sphereCentre[0] - 14, sphereCentre[1] - 16], 'centre of sphere', { anchor: 'end', small: true }),
+    dimension([sphereCentre[0] - 40, sphereCentre[1]], [sphereCentre[0] - 40, circleCentre[1]], 0, 'depth', [-14, 8, 'end'], { guides: false }), guideLine([sphereCentre[0] - 48, circleCentre[1]], circleCentre),
+    guideLine(particle, [particle[0], sphereCentre[1] - 48]), dimension([sphereCentre[0], sphereCentre[1] - 40], [particle[0], sphereCentre[1] - 40], 0, `${radius} sin \u03b8`, [0, -14, 'middle'], { guides: false }), guideLine(sphereCentre, [sphereCentre[0], sphereCentre[1] - 48]),
+  ], `data-angle="${fmt(angle)}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: the two equations ----
@@ -156,5 +183,12 @@ export const FIGURES = {
     angle: 35,
     angleLabel: '35°',
     depthLabel: '0.8 m',
+  }),
+
+  // ---- lesson 7: a particle in a bowl ----
+  'horizontal-circles-bowl': () => bowlFigure({
+    id: 'horizontal-circles-bowl',
+    title: 'A particle moving in a horizontal circle on the inside of a hemispherical bowl, seen from the side',
+    desc: 'A bowl drawn in section as the lower half of a circle, with a dashed line across its rim. The centre of the sphere is on that line. A dashed radius of 0.5 metres runs from it down to the particle on the inside of the bowl, at an angle theta to the vertical. The normal reaction R points along that radius, up to the centre of the sphere. The weight mg points down. C, the centre of the particle\u2019s circle, is straight below the centre of the sphere and level with the particle, and a dotted arrow, the acceleration a, points to it. The distance from the rim line down to C is labelled depth, and the distance from C to the particle is labelled 0.5 sine theta.',
   }),
 };
