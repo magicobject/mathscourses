@@ -261,8 +261,8 @@ span.ks1-ct-counter { cursor: default; box-sizing: border-box; }
 .ks1-nt-cell[data-landed="true"] { background: var(--ks1-ink); color: var(--ks1-paper); font-weight: 700; }
 .ks1-nt-cell[data-here="true"] { outline: 2px solid var(--ks1-paper); outline-offset: -4px; text-decoration: underline; }
 .ks1-nt-cell[data-here="true"]:not([data-landed="true"]) { outline-color: var(--ks1-ink); font-weight: 700; }
-.ks1-nt-cell[data-wide="true"] { font-size: .6rem; letter-spacing: -.05em; }
-@media (max-width: 400px) { .ks1-nt-cell { font-size: .7rem; } .ks1-nt-cell[data-wide="true"] { font-size: .6rem; } }
+.ks1-nt-cell[data-wide="true"] { font-size: .75rem; letter-spacing: -.05em; }
+@media (max-width: 400px) { .ks1-nt-cell { font-size: .75rem; } }
 .ks1-nt-said { font-size: 1.25rem; font-weight: 700; margin: .5rem 0 0; min-height: 2.4rem; overflow-wrap: anywhere; }
 .ks1-nt-panel { max-width: 26rem; margin: .75rem 0; padding: .5rem; border: 3px solid var(--ks1-ink); border-radius: 1rem; box-sizing: border-box; }
 .ks1-nt-controls, .ks1-nt-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
@@ -351,6 +351,8 @@ html.ks1-calm .ks1-sparkle { display: none; }
 .ks1-gauge-fill { fill: var(--y1); }
 .ks1-gauge-water { fill: #9fd3f2; }
 .ks1-gauge-number { fill: var(--ks1-ink); font-size: 14px; font-weight: 700; }
+/* The ruler is 348 units wide and drawn about 286px on a 320px phone: 16 units is 13px there (14 was 11.5px). */
+.ks1-gauge-ruler .ks1-gauge-number { font-size: 16px; }
 .ks1-gauge-ruler, .ks1-strips { max-width: 26rem; }
 .ks1-strips .ks1-gauge-number, .ks1-seesaw .ks1-gauge-number { font-size: 18px; }
 .ks1-shapes, .ks1-scene { max-width: 22rem; }
