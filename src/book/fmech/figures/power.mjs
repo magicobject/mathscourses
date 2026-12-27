@@ -4,6 +4,7 @@
 // arrow and the way the body moves is a dashed arrow, so the two are never mistaken for each other. A figure on a
 // question carries only the question's given values: no title or description gives an answer.
 import { forceDiagram, forceGraph, inclinedPlane } from '../figure-lib.mjs';
+import { angleArc, arrowSvg, fmt, pointAlong, polygonOf, sketch, words } from '../figure-parts.mjs';
 
 const RIGHT = 0;
 const UP = 90;
@@ -13,6 +14,48 @@ const DOWN = 270;
 const weight = { label: 'mg', angle: DOWN };
 const reaction = { label: 'R', angle: UP, rightAngle: true };
 const moves = (label, angle, frame = 'page') => ({ label, angle, kind: 'motion', length: 1.1, frame });
+
+/** The forces along the slope for one car on one hill at a steady speed, in drawing units: the driving force makes them balance. */
+export const HILL_FORCES = Object.freeze({ resistance: 140, weightPart: 78 });
+
+/** The same car going up and then down the same hill: only the forces along the slope, to one scale, laid end to end. */
+function upAndDownFigure(meta) {
+  const slope = 12; // degrees
+  const { resistance, weightPart } = HILL_FORCES;
+  const [upSlope, downSlope] = [slope, 180 + slope];
+  const panel = (top, heading, isGoingUp) => {
+    const foot = [40, top + 205];
+    const summit = pointAlong(foot, 645 / Math.cos((slope * Math.PI) / 180), upSlope);
+    const onSurface = pointAlong(foot, 335, upSlope);
+    const centre = pointAlong(onSurface, 20, upSlope + 90);
+    const corner = (along, away) => pointAlong(pointAlong(onSurface, along, upSlope), away, upSlope + 90);
+    const uphill = isGoingUp ? [['F', resistance + weightPart]] : [['D', resistance]];
+    const downhill = isGoingUp ? [['mg sin \u03b8', weightPart], ['D', resistance]] : [['mg sin \u03b8', weightPart], ['F', resistance - weightPart]];
+    const endToEnd = (forces, direction) => {
+      let start = pointAlong(centre, 34, direction);
+      return forces.map(([name, size]) => {
+        const tip = pointAlong(start, size, direction);
+        const label = pointAlong([(start[0] + tip[0]) / 2, (start[1] + tip[1]) / 2], name.includes('sin') ? -48 : 24, upSlope + 90);
+        const arrow = arrowSvg(...start, ...tip, { data: ` data-kind="force" data-force="${name}" data-size="${size}" data-direction="${direction === upSlope ? 'up' : 'down'}"` }) + words([label[0], label[1] + 4], name, { small: true });
+        start = tip;
+        return arrow;
+      });
+    };
+    const motion = isGoingUp ? upSlope : downSlope;
+    const motionFrom = pointAlong(pointAlong(centre, 66, upSlope + 90), 35, motion + 180);
+    const motionTip = pointAlong(motionFrom, 80, motion);
+    return [
+      words([24, top + 34], heading, { anchor: 'start' }),
+      polygonOf([foot, summit, [summit[0], foot[1]]], 'wedge'),
+      angleArc(foot, 130, 0, slope, '\u03b8', { labelRadius: 168 }),
+      polygonOf([corner(-34, 0), corner(34, 0), corner(34, 40), corner(-34, 40)], 'body-block', 'data-body="car"'),
+      endToEnd(uphill, upSlope), endToEnd(downhill, downSlope),
+      arrowSvg(...motionFrom, ...motionTip, { kind: 'velocity', data: ` data-kind="velocity" data-direction="${isGoingUp ? 'up' : 'down'}"` }),
+      words([motionTip[0] + (isGoingUp ? 14 : -14), motionTip[1] + 4], 'v', { anchor: isGoingUp ? 'start' : 'end', small: true }),
+    ];
+  };
+  return sketch('hillForces', meta, 720, 480, [panel(0, 'Going up', true), panel(245, 'Going down', false)], `data-slope="${fmt(slope)}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 2: power, driving force and speed ----
@@ -75,5 +118,10 @@ export const FIGURES = {
     bodyLabel: 'car',
     spreadParallel: true,
     forces: [weight, { label: 'R', angle: UP, frame: 'slope', rightAngle: true }, { label: 'F', angle: RIGHT, frame: 'slope' }, { label: '500 N', angle: LEFT, frame: 'slope' }, moves('10 m s^-1', RIGHT, 'slope')],
+  }),
+  'power-up-and-down': () => upAndDownFigure({
+    id: 'power-up-and-down',
+    title: 'The forces along the slope for the same car going up a hill and going down it, at a steady speed',
+    desc: 'Two pictures of a car on a slope at an angle theta, one above the other, showing only the forces along the slope, to one scale. Going up: the driving force F points up the slope, and m g sine theta and the resistance D point down it. F is as long as the other two together. Going down: D points up the slope, and m g sine theta and F point down it. D is as long as the other two together, so F is shorter than before. A dashed arrow labelled v shows the way the car moves in each.',
   }),
 };
