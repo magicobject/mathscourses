@@ -562,3 +562,9 @@ test('the fences picture has the twelve cycling times, the quartiles and the fen
   const perMinute = (dots[11][2] - dots[0][2]) / (47 - 17);
   for (const [at, x] of drawn) assert.ok(Math.abs(x - (dots[0][2] + (at - 17) * perMinute)) < 0.05, `${at}`);
 });
+
+test('the two-rules picture has the cut-offs the worked example gives', () => {
+  const svg = FIGURES['outliers-cleaning-two-rules']();
+  assert.deepEqual([...svg.matchAll(/data-rule-from="([\d.]+)" data-rule-to="([\d.]+)"/g)].map((m) => [m[1], m[2]]), [['10.50', '34.50'], ['9.00', '39.33']]);
+  assert.match(svg, /data-mean="24.17"/);
+});
