@@ -1,5 +1,5 @@
 // Figures for the "Testing correlation" topic page (src/pages/courses/a-level-statistics/hypothesis-correlation.html).
-// Two figures show how r is distributed when rho = 0. Every other is a scatter diagram drawn from the pairs listed here (or, for the data-set figure, read from the
+// Five figures show how r is distributed when rho = 0. Every other is a scatter diagram drawn from the pairs listed here (or, for the data-set figure, read from the
 // practice data set at build time), and every description lists every pair, so a reader who cannot see the picture has
 // the same data. A question figure's title and description describe the data, never the answer. The only line drawn
 // on one is a GIVEN regression line, written on the page with the same intercept and gradient.
@@ -24,6 +24,10 @@ export const DATA = {
   // Lesson 6: the length (centimetres) and the mass (grams) of 7 fish.
   fish: pairs([12, 15, 18, 21, 24, 27, 30], [23, 39, 73, 109, 173, 226, 328]),
   // When the test misleads: the surface area of 12 ponds (square metres) and the number of dragonfly species seen.
+  // Lesson 4: made-up pairs close to an arch, with almost no linear correlation.
+  arch: pairs([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [9, 15, 22, 25, 29, 29, 30, 28, 26, 21, 16, 9]),
+  // Lesson 6: y = 2 times 5 to the power x.
+  powersOfFive: pairs([0, 1, 2, 3], [2, 10, 50, 250]),
   ponds: pairs([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 24], [14, 9, 12, 8, 13, 10, 15, 9, 12, 11, 10, 24]),
 };
 
@@ -84,7 +88,97 @@ function distributionOfR({ pairCount, critical, tails, percent, sampleR, id, tit
   return finish('distributionOfR', p, { id, title, desc }, ` data-pairs="${pairCount}"`);
 }
 
+/** The line of log y on x for y = 2 times 5 to the power x, as the page gives it: log y = 0.301 + 0.699x. */
+export const POWERS_LINE = [0.301, 0.699];
+
+/** The distribution of r for `pairCount` pairs with the p-value of a sample hatched: the area at and beyond sampleR, and
+ * with two `tails` the matching area on the other side. `critical`, if given, is a dashed line. */
+function pValueOfR({ pairCount, sampleR, tails, critical, tailText, id, title, desc }) {
+  const p = frame('distributionOfR', { xmin: -1, xmax: 1, ymax: 1.1, xticks: [-1, -0.5, 0, 0.5, 1], xlabel: 'Sample correlation coefficient, r', leftAxis: false, height: 420 });
+  const height = (r) => heightOfR(r, pairCount);
+  const tail = tailOfR(Math.abs(sampleR), pairCount);
+  for (const edge of tails === 2 ? [sampleR, -sampleR] : [sampleR]) {
+    const side = Math.sign(edge);
+    p.shade(height, () => 0, Math.min(edge, side), Math.max(edge, side), { cls: 'shade-hatch' });
+    p.raw(`<g data-tail-from="${edge}" data-tail="${tail.toFixed(6)}">${stroke(p.X(edge), p.Y(0.62), p.X(edge), p.Y(0), 'line')}</g>`);
+    p.raw(words(p.X(edge) + side * 8, p.Y(0.6), edge === sampleR ? `r = ${edge}` : `${edge}`, { anchor: side < 0 ? 'end' : 'start' }));
+    p.raw(words(p.X(side * 0.84), p.Y(0.2), tailText, { alt: true }));
+  }
+  if (critical !== undefined) p.raw(stroke(p.X(critical), p.Y(0.9), p.X(critical), p.Y(0), 'guide') + words(p.X(critical) + 4, p.Y(0.93), `critical: ${critical}`, { anchor: 'end' }));
+  p.curve(height, { samples: 400 });
+  return finish('distributionOfR', p, { id, title, desc }, ` data-pairs="${pairCount}"`);
+}
+
 export const FIGURES = {
+  // ---- lesson 3: the p-value as a tail, then as two equal tails ----
+  'hypothesis-correlation-p-one-tail': () => pValueOfR({
+    pairCount: 10, sampleR: -0.578, tails: 1, critical: -0.5494, tailText: '0.040',
+    id: 'hypothesis-correlation-p-one-tail',
+    title: 'How r varies from sample to sample of 10 pairs when rho = 0, with the area at and below -0.578 hatched',
+    desc: 'A symmetrical hump on an axis for r from -1 to 1, highest at 0. A line at r = -0.578 marks the coach\u2019s sample. The area to its left is hatched and labelled 0.040. A dashed line a little to its right marks the critical value, -0.5494.',
+  }),
+  'hypothesis-correlation-p-two-tails': () => pValueOfR({
+    pairCount: 22, sampleR: 0.41, tails: 2, tailText: '0.029',
+    id: 'hypothesis-correlation-p-two-tails',
+    title: 'How r varies from sample to sample of 22 pairs when rho = 0, with the areas beyond -0.41 and 0.41 hatched',
+    desc: 'A symmetrical hump on an axis for r from -1 to 1, highest at 0. A line at r = 0.41 marks the critic\u2019s sample, and another at -0.41 is its mirror image. The area to the right of 0.41 and the area to the left of -0.41 are hatched. They are the same size, and each is labelled 0.029.',
+  }),
+
+  // ---- lesson 4, worked example: few pairs and many pairs on one axis ----
+  'hypothesis-correlation-sample-size': () => {
+    const surveys = [{ pairCount: 6, critical: 0.7293, sampleR: 0.71, floor: 1.35 }, { pairCount: 50, critical: 0.2353, sampleR: 0.25, floor: 0 }];
+    const p = frame('distributionOfR', { xmin: -1, xmax: 1, ymax: 2.5, xticks: [-1, -0.5, 0, 0.5, 1], xlabel: 'Sample correlation coefficient, r', leftAxis: false, height: 640 });
+    for (const { pairCount, critical, sampleR, floor } of surveys) {
+      const curve = (r) => floor + heightOfR(r, pairCount);
+      p.raw(`<g data-pairs="${pairCount}" data-critical="${critical}" data-sample="${sampleR}">`);
+      p.shade(curve, () => floor, critical, 1, { cls: 'shade-hatch' }).curve(curve, { samples: 400 });
+      if (floor > 0) p.raw(stroke(p.X(-1), p.Y(floor), p.X(1), p.Y(floor), 'tick'));
+      p.raw(stroke(p.X(critical), p.Y(floor + 0.62), p.X(critical), p.Y(floor), 'line') + words(p.X(critical) + 10, p.Y(floor + 0.56), String(critical), { anchor: 'start' }));
+      p.raw(stroke(p.X(sampleR), p.Y(floor + 0.92), p.X(sampleR), p.Y(floor), 'guide') + words(p.X(sampleR) + 8, p.Y(floor + 0.84), `r = ${sampleR}`, { anchor: 'start', alt: true }));
+      p.raw(`<circle class="pt" cx="${p.X(sampleR).toFixed(2)}" cy="${p.Y(floor).toFixed(2)}" r="4"/>${words(p.X(-0.98), p.Y(floor + 0.84), `${pairCount} pairs`, { anchor: 'start' })}</g>`);
+    }
+    return finish('distributionOfR', p, {
+      id: 'hypothesis-correlation-sample-size',
+      title: 'How r varies when rho = 0, for samples of 6 pairs and for samples of 50 pairs, on one axis',
+      desc: 'Two humps, one above the other, on the same axis for r from -1 to 1. Each has its upper 5% hatched. For 6 pairs the hump is wide: the hatching starts at 0.7293, and the sample, r = 0.71, is just outside it. For 50 pairs the hump is narrow: the hatching starts at 0.2353, and the sample, r = 0.25, is inside it.',
+    });
+  },
+
+  // ---- lesson 4: a clear curve with almost no linear correlation ----
+  'hypothesis-correlation-arch': () => scatter({
+    points: DATA.arch,
+    x: [0, 14, 2],
+    y: [0, 35, 5],
+    xlabel: 'x',
+    ylabel: 'y',
+    id: 'hypothesis-correlation-arch',
+    title: 'Twelve points that rise and then fall along an arch',
+    desc: `A scatter diagram of 12 points close to an arch. The horizontal axis is x, from 0 to 14, and the vertical axis is y, from 0 to 35. The points are ${listPairs(DATA.arch)}. They rise to the middle and then fall by about as much.`,
+  }),
+
+  // ---- lesson 6: an exponential curve, before and after taking the logarithm of y ----
+  'hypothesis-correlation-powers-curve': () => scatter({
+    points: DATA.powersOfFive,
+    x: [0, 4, 1],
+    y: [0, 300, 50],
+    xlabel: 'x',
+    ylabel: 'y',
+    id: 'hypothesis-correlation-powers-curve',
+    title: 'y against x for y = 2 times 5 to the power x',
+    desc: `Four points on axes from 0 to 4 for x and from 0 to 300 for y: ${listPairs(DATA.powersOfFive)}. They rise faster and faster, along a curve.`,
+  }),
+  'hypothesis-correlation-powers-logs': () => scatter({
+    points: DATA.powersOfFive.map(([x, y]) => [x, log10(y)]),
+    line: POWERS_LINE,
+    x: [0, 4, 1],
+    y: [0, 3, 0.5],
+    xlabel: 'x',
+    ylabel: 'log y',
+    id: 'hypothesis-correlation-powers-logs',
+    title: 'log y against x for y = 2 times 5 to the power x, with a straight line through the points',
+    desc: `The same four values of x, from 0 to 3, with log y on the vertical axis, from 0 to 3. The points are ${listPairs(DATA.powersOfFive.map(([x, y]) => [x, log10(y)]))}. They lie on a dashed straight line with intercept 0.301 and gradient 0.699.`,
+  }),
+
   // ---- lesson 2: the coach's test, one tail ----
   'hypothesis-correlation-one-tail': () => distributionOfR({
     pairCount: 10, critical: 0.5494, tails: 1, percent: 5, sampleR: -0.578,

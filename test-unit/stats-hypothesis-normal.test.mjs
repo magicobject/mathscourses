@@ -529,7 +529,7 @@ test('the multiple-choice questions have the right option, and every number they
 // ---------- the figures ----------
 
 test('every figure is drawn from the numbers the page states, and the page uses each one once', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['hypothesis-normal-cartons-region', 'hypothesis-normal-cartons-two-tails', 'hypothesis-normal-nine-cartons', 'hypothesis-normal-one-carton', 'hypothesis-normal-which-level']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['hypothesis-normal-cartons-region', 'hypothesis-normal-cartons-two-tails', 'hypothesis-normal-close-up', 'hypothesis-normal-nine-cartons', 'hypothesis-normal-one-carton', 'hypothesis-normal-one-scale', 'hypothesis-normal-p-value', 'hypothesis-normal-which-level']);
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `${id} is used once`);
   const svg = (id) => FIGURES[id]();
   const regions = (id) => [...svg(id).matchAll(/class="shaded-region" data-from="([-\d.]+)" data-to="([-\d.]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
@@ -632,4 +632,24 @@ test('the prerequisite box links both topics the page builds on', () => {
   assert.match(box, /<a href="hypothesis-binomial.html">Hypothesis tests with the binomial<\/a>/);
   assert.match(box, /<a href="normal.html">The normal distribution<\/a>/);
   assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'normal.html'), 'utf8').length > 0);
+});
+
+test('the mean of the customer is drawn at 496.3: in the one-tailed region, outside the two-tailed one', () => {
+  for (const [id, to] of [['hypothesis-normal-p-value', 496.3], ['hypothesis-normal-cartons-region', 496.71], ['hypothesis-normal-cartons-two-tails', 496.08]]) {
+    const svg = FIGURES[id]();
+    assert.match(svg, new RegExp(`class="shaded-region" data-from="492" data-to="${to}"`), id);
+    const x = Number(/data-observed="496.3"><line class="guide" x1="([\d.]+)"/.exec(svg)[1]);
+    const tick = (value) => Number(new RegExp(`data-tick-x="${value}"[^>]* x="([\\d.]+)"`).exec(svg)[1]);
+    assert.ok(Math.abs((x - tick(496)) / (tick(498) - tick(496)) - 0.15) < 1e-3, id);
+  }
+  assert.equal(Phi(-1.85).toFixed(4), '0.0322');
+});
+
+test('the close-up is to scale, and only the one-tailed arrow reaches past 496.3', () => {
+  const svg = FIGURES['hypothesis-normal-close-up']();
+  const observed = Number(/data-observed="496.3"><line class="guide" x1="([\d.]+)"/.exec(svg)[1]);
+  const starts = Object.fromEntries([...svg.matchAll(/data-reject-to="([\d.]+)"><line class="line" x1="([\d.]+)"/g)].map((found) => [found[1], Number(found[2])]));
+  assert.deepEqual(Object.keys(starts), ['496.71', '496.08']);
+  assert.ok(starts['496.08'] < observed && observed < starts['496.71']);
+  assert.ok(Math.abs((observed - starts['496.08']) / (starts['496.71'] - starts['496.08']) - 0.22 / 0.63) < 1e-3);
 });
