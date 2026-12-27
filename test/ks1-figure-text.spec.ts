@@ -8,7 +8,7 @@ import { existsSync, readdirSync } from 'node:fs';
 const MIN_RENDERED_LABEL_PX = 12;
 // From the sources, not public/: the specs load before the server has built the site.
 const missions = readdirSync('src/book/ks1/missions').filter((id) => existsSync(`src/book/ks1/missions/${id}/page.html`));
-const pages = ['index', 'stage-preview', ...missions].map((id) => `${id}.html`);
+const pages = ['index', 'stage-preview', 'answers-preview', 'feedback-preview', ...missions].map((id) => `${id}.html`);
 
 test.describe(`KS1 picture text is at least ${MIN_RENDERED_LABEL_PX}px on a 320px phone`, () => {
   test.use({ viewport: { width: 320, height: 800 } });
