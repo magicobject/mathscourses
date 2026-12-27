@@ -466,12 +466,13 @@ test('the cluster grids choose 2 of 8 clusters of 6: all their members in one st
   }
 });
 
-test('the random grid rings six different members of 60, with no equal steps between them', () => {
+test('the random grid rings seven of 70 members, unevenly, as its caption says', () => {
   const svg = FIGURES['sampling-random-grid']();
   const chosen = ringed(svg);
-  assert.equal(unitsIn(svg), 60);
-  assert.equal(chosen.length, 6);
-  assert.ok(new Set(chosen.slice(1).map((unit, i) => unit - chosen[i])).size > 3, 'uneven gaps');
+  assert.equal(unitsIn(svg), 70);
+  assert.equal(chosen.length, 7);
+  const perRow = Array.from({ length: 7 }, (_, row) => chosen.filter((unit) => Math.floor((unit - 1) / 10) === row).length);
+  assert.deepEqual([...perRow].sort(), [0, 1, 1, 1, 1, 1, 2]);
   onThePageOnce('sampling-random-grid');
 });
 

@@ -675,9 +675,13 @@ test('the orders picture has the six orders the page lists, each with two sixes'
   const orders = [...FIGURES['binomial-six-orders']().matchAll(/data-order="([SF]+)"/g)].map((m) => m[1]);
   assert.deepEqual(orders, ['SSFF', 'SFSF', 'SFFS', 'FSSF', 'FSFS', 'FFSS']);
   assert.ok(SOURCE.includes('SSFF, SFSF, SFFS, FSSF, FSFS and FFSS'));
+  assert.equal(FIGURES['binomial-six-orders']().split(`>${5 * 5}/${6 ** 4}<`).length - 1, 6, 'the probability of one order, on every row');
 });
 
 test('the card tree uses the probabilities of the worked example', () => {
   const p = Object.fromEntries([...FIGURES['binomial-two-cards']().matchAll(/data-path="([\d.]+)" data-p="([\d.]+)"/g)].map((m) => [m[1], Number(m[2])]));
-  for (const [path, value] of [['1', 13 / 52], ['1.1', 12 / 51], ['2.1', 13 / 51]]) assert.ok(Math.abs(p[path] - value) < 1e-5, path);
+  for (const [path, count, cards] of [['1', 13, 52], ['2', 39, 52], ['1.1', 12, 51], ['1.2', 39, 51], ['2.1', 13, 51], ['2.2', 38, 51]]) {
+    assert.ok(Math.abs(p[path] - count / cards) < 1e-5, path);
+    assert.ok(FIGURES['binomial-two-cards']().includes(`>${count}/${cards}<`), path);
+  }
 });

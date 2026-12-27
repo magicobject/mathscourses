@@ -62,43 +62,43 @@ const CLUSTERS = [1, 4, 7, 10, 25, 28, 31, 34].map((from, i) => ({ label: `Clust
 /** The unit numbers in a cluster block, from its top-left unit. */
 const unitsOf = ({ from }) => [0, 1, 2].map((i) => from + i).concat([0, 1, 2].map((i) => from + CLUSTER_GRID.columns + i));
 
-/** Six of 60 members, chosen by chance: no row or column pattern. */
-const RANDOM_SIX = [4, 17, 19, 32, 46, 55];
+/** Seven of 70 members, chosen by chance. No question on the page has 70 members. */
+const RANDOM_SEVEN = [4, 17, 19, 32, 46, 55, 68];
 
 /** Lesson 8's two samples of five Oxford Julys, by year. */
 const JULY_SAMPLES = { A: [1991, 1997, 2003, 2009, 2015], B: [1994, 2000, 2006, 2012, 2018] };
 
-/** All 30 Oxford Julys against the year: sample A as large filled circles, sample B as open squares, the rest small dots. */
+/** All 30 Oxford Julys against the year: Sample A as large filled circles, Sample B as open squares, the rest small dots. */
 function julyScatter({ id, title, desc }) {
   const julys = oxfordJulyMaxima();
   const mean = meanOf(julys.map((july) => july.value));
   const p = frame('julySamples', {
-    xmin: 1990, xmax: 2020, ymin: 18, ymax: 32,
+    xmin: 1990, xmax: 2020, ymin: 18, ymax: 29,
     xticks: [1990, 1995, 2000, 2005, 2010, 2015, 2020], yticks: [18, 20, 22, 24, 26, 28],
     xlabel: 'Year', ylabel: 'July maximum (degrees Celsius)',
   });
-  const mark = (x, y, sample, data = '') => {
+  const mark = (x, y, sample, data) => {
     if (sample === 'A') return `<circle class="pt" data-sample="A"${data} cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="10"/>`;
     if (sample === 'B') return `<rect class="pt-open" data-sample="B"${data} x="${(x - 9).toFixed(2)}" y="${(y - 9).toFixed(2)}" width="18" height="18"/>`;
-    return `<circle class="arrowhead" data-sample="none"${data} cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4"/>`;
+    return `<circle data-sample="none"${data} cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4"/>`;
   };
   p.raw(`<line class="guide" data-mean="${round2(mean)}" x1="${p.X(1990)}" y1="${p.Y(mean).toFixed(2)}" x2="${p.X(2020)}" y2="${p.Y(mean).toFixed(2)}"/>`);
   const sampleOf = (year) => Object.keys(JULY_SAMPLES).find((name) => JULY_SAMPLES[name].includes(year));
   for (const { year, value } of julys) p.raw(mark(p.X(year), p.Y(value), sampleOf(year), ` data-year="${year}" data-value="${value}"`));
-  const keyY = p.Y(30.6);
-  for (const [name, x] of [['A', 180], ['B', 440]]) p.raw(mark(x, keyY, name) + words(x + 20, keyY + 8, `Sample ${name}`, { anchor: 'start' }));
+  p.raw(words(p.X(2003), p.Y(24.5), 'Sample A') + words(p.X(2006) + 18, p.Y(27.1) + 8, 'Sample B', { anchor: 'start' }));
+  p.raw(words(p.X(2004) + 4, p.Y(mean) - 8, `mean ${round2(mean)}`, { anchor: 'start', size: 'small', alt: true }));
   return finish('julySamples', p, { id, title, desc });
 }
 
 export const FIGURES = {
-  // ---- lesson 2: a simple random sample from a numbered list of 60 ----
+  // ---- lesson 2: a simple random sample from a numbered list of 70 ----
   'sampling-random-grid': () => populationGrid({
-    count: 60,
+    count: 70,
     columns: 10,
-    chosen: RANDOM_SIX,
+    chosen: RANDOM_SEVEN,
     id: 'sampling-random-grid',
-    title: 'A simple random sample of 6 from a list of 60',
-    desc: `A list of 60 members, numbered 1 to 60, drawn in rows of 10. Members ${listed(RANDOM_SIX)} are ringed. They are scattered through the list with no pattern: one row has two of them, and one row has none.`,
+    title: 'A simple random sample of 7 from a list of 70',
+    desc: `A list of 70 members, numbered 1 to 70, drawn in rows of 10. Members ${listed(RANDOM_SEVEN)} are ringed. They are scattered unevenly: one row has two of them, and one row has none.`,
   }),
 
   // ---- lesson 8, worked example: the five values behind each sample mean ----
@@ -108,7 +108,7 @@ export const FIGURES = {
     return julyScatter({
       id: 'sampling-july-values',
       title: 'All 30 Oxford Julys, 1991 to 2020, with the two samples of five marked',
-      desc: `One mark for the July maximum temperature of each year from 1991 to 2020, in degrees Celsius. In year order they are ${julys.map((july) => july.value).join(', ')}. The five years of sample A are filled circles, with the values ${valuesOf('A')}. The five years of sample B are open squares, with the values ${valuesOf('B')}. The other years are small dots. A dashed horizontal line at ${round2(meanOf(julys.map((july) => july.value)))} is the mean of all 30.`,
+      desc: `One mark for the July maximum temperature of each year from 1991 to 2020, in degrees Celsius. In year order they are ${julys.map((july) => july.value).join(', ')}. The five years of Sample A are filled circles, with the values ${valuesOf('A')}. The five years of Sample B are open squares, with the values ${valuesOf('B')}. The other years are small dots. A dashed horizontal line at ${round2(meanOf(julys.map((july) => july.value)))} is the mean of all 30.`,
     });
   },
 

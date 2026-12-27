@@ -45,8 +45,8 @@ export const FIGURES = {
   'discrete-distributions-two-checks': () => tree({
     first: [{ label: 'pass A', p: 0.9 }, { label: 'fail A', p: 0.1 }],
     second: [
-      [{ label: 'pass B, Y = 2', p: 0.8 }, { label: 'fail B, Y = 1', p: 0.2 }],
-      [{ label: 'pass B, Y = 1', p: 0.8 }, { label: 'fail B, Y = 0', p: 0.2 }],
+      [{ label: 'pass, Y = 2', p: 0.8 }, { label: 'fail, Y = 1', p: 0.2 }],
+      [{ label: 'pass, Y = 1', p: 0.8 }, { label: 'fail, Y = 0', p: 0.2 }],
     ],
     id: 'discrete-distributions-two-checks',
     title: 'A tree diagram for the two checks, with the value of Y at the end of each path',

@@ -64,14 +64,14 @@ function ordersPicture(meta) {
   return picture('orders', { ...meta, height: top + 6 * rowHeight + 48 }, heads + rows + total, HATCH);
 }
 
+/** The two branches for one card from a pack with `hearts` hearts among its `cards` cards. */
+const cardBranches = (hearts, cards) => [['heart', hearts], ['not heart', cards - hearts]].map(([label, count]) => ({ label, p: count / cards, text: `${count}/${cards}` }));
+
 export const FIGURES = {
   // ---- lesson 1, worked example: the first two cards dealt without putting any back ----
   'binomial-two-cards': () => tree({
-    first: [{ label: 'heart', p: 13 / 52, text: '13/52' }, { label: 'not heart', p: 39 / 52, text: '39/52' }],
-    second: [
-      [{ label: 'heart', p: 12 / 51, text: '12/51' }, { label: 'not heart', p: 39 / 51, text: '39/51' }],
-      [{ label: 'heart', p: 13 / 51, text: '13/51' }, { label: 'not heart', p: 38 / 51, text: '38/51' }],
-    ],
+    first: cardBranches(13, 52),
+    second: [cardBranches(12, 51), cardBranches(13, 51)],
     id: 'binomial-two-cards',
     title: 'A tree diagram for the first two cards dealt from a full pack',
     desc: 'First card: a heart with probability 13/52 or not a heart with probability 39/52. After a heart, the second card is a heart with probability 12/51 or not with probability 39/51. After a card that is not a heart, the second is a heart with probability 13/51 or not with probability 38/51.',

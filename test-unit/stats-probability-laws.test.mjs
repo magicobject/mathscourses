@@ -719,4 +719,5 @@ test('the hatched part of the area model is 0.3 of 0.5 of the square', () => {
   const area = (pattern) => { const m = pattern.exec(svg); return Number(m[1]) * Number(m[2]); };
   const share = area(/data-share="both"[^>]*width="([\d.]+)" height="([\d.]+)"/) / area(/<rect class="line"[^>]*width="([\d.]+)" height="([\d.]+)"/);
   assert.ok(Math.abs(share - 0.15) < 1e-9);
+  for (const text of ['A: 0.3', 'not A: 0.7', 'B: 0.5', 'not B: 0.5', '0.15']) assert.ok(svg.includes(`>${text}<`), text);
 });
