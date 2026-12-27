@@ -129,7 +129,7 @@ export const FIGURES = {
     return graph.svg({
       id: 'shm-damping-shm',
       title: 'The motion x equals 3 cos 3t plus 4 sin 3t of simple harmonic motion, with its amplitude 5 and its period 2 pi over 3 marked',
-      desc: 'A graph of x against t. A smooth wave starts at the dot at 0, 3 and swings between the dotted level lines x equals 5 and x equals minus 5. A double arrow between two neighbouring maxima, the dots at 0.31, 5 and 2.40, 5, is labelled period 2 pi over 3: the period, about 2.09. An upright double arrow from the t-axis up to the line x equals 5 is labelled amplitude 5.',
+      desc: 'A graph of x against t, with 5 and minus 5 marked on the x-axis and a dotted level line at each. A smooth wave starts at a dot on the x-axis, below 5, and swings between the two lines. Two neighbouring high points are dots, and a double arrow from one to the other is labelled period 2 pi over 3. An upright double arrow from the t-axis up to the line at 5 is labelled amplitude 5.',
     });
   },
   // ---- lesson 2, question: which kind of roots? (nothing in the picture says) ----

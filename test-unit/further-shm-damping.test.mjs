@@ -884,7 +884,7 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   const firstDots = dots(first);
   assert.equal(firstDots.length, 3);
   for (const [time, value] of [[0, 3], [SHM_FIRST_MAXIMUM_TIME, 5], [SHM_FIRST_MAXIMUM_TIME + SHM_PERIOD, 5]]) assert.ok(firstDots.some(([pixelX, pixelY]) => Math.abs(pixelX - firstScale.x(time)) < 0.01 && Math.abs(pixelY - firstScale.y(value)) < 0.01), `a dot at (${time}, ${value})`);
-  for (const stated of ['0.31, 5', '2.40, 5', 'dot at 0, 3', 'period, about 2.09']) assert.ok(descOf(first).includes(stated), stated);
+  for (const stated of ['dotted level line at each', 'starts at a dot on the x-axis', 'labelled period 2 pi over 3', 'labelled amplitude 5']) assert.ok(descOf(first).includes(stated), stated);
 
   const second = FIGURES['shm-damping-three-cases']();
   const secondPaths = drawnFrom(second, pixels(-0.5, 6, -0.5, 1.5), [lightFromRest, criticalFromRest, heavyFromRest], 3);

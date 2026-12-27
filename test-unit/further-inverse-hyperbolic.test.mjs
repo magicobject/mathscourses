@@ -633,7 +633,7 @@ test('the figures are drawn from the inverse functions: the curves, the guides a
   const secondDots = dots(second);
   assert.equal(secondDots.length, 1);
   assert.ok(Math.abs(secondDots[0][0] - b.x(1)) < 0.01 && Math.abs(secondDots[0][1] - b.y(0)) < 0.01, 'the dot where it starts');
-  for (const stated of ['solid curve labelled y equals inverse cosh x', 'starts at a dot', 'not part of inverse cosh']) assert.ok(descOf(second).includes(stated), stated);
+  for (const stated of ['solid curve labelled y equals inverse cosh x', 'starts at the dot at 1, 0', 'not part of inverse cosh']) assert.ok(descOf(second).includes(stated), stated);
   assert.doesNotMatch(second, /class="svg-t small"/, 'no scale numbers');
 
   const third = FIGURES['inverse-hyperbolic-artanh-graph']();

@@ -85,27 +85,28 @@ export const FIGURES = {
     const graph = plane({ xmin: -0.5, xmax: 4.1, ymin: -2.6, ymax: 2.6, width: 520, height: 460, left: 20, right: 40, top: 48, bottom: 24, grid: false, ticks: false });
     graph.curve((x) => -arcosh(x), { cls: 'curve-c', from: 1, to: 4 });
     graph.curve(arcosh, { from: 1, to: 4 });
-    graph.point(1, 0);
+    graph.point(1, 0, { label: '(1, 0)', dx: -12, dy: -16, anchor: 'end' });
     graph.text(1.3, 2.2, 'y = cosh\u207b\u00b9 x', { anchor: 'start' });
     graph.text(1.3, -2.3, 'y = -cosh\u207b\u00b9 x', { anchor: 'start' });
     return graph.svg({
       id: 'inverse-hyperbolic-arcosh-graph',
       title: 'The graph of y equals inverse cosh x, with its mirror image in the x-axis',
-      desc: 'Axes x and y without scale numbers. A solid curve labelled y equals inverse cosh x starts at a dot on the positive x-axis, leaves the axis steeply and then rises more slowly to the right. A dotted curve below the axis, its mirror image, is labelled y equals minus inverse cosh x. It is not part of inverse cosh.',
+      desc: 'Axes x and y without scale numbers. A solid curve labelled y equals inverse cosh x starts at the dot at 1, 0, leaves the axis steeply and then rises more slowly to the right. A dotted curve below the axis, its mirror image, is labelled y equals minus inverse cosh x. It is not part of inverse cosh.',
     });
   },
   // ---- lesson 3: inverse tanh is tanh reflected in y = x, between x = -1 and x = 1 (equal scales) ----
   'inverse-hyperbolic-artanh-graph': () => {
     const graph = plane({ xmin: -2.5, xmax: 2.5, ymin: -2.5, ymax: 2.5, width: 520, height: 548, left: 20, right: 40, top: 48, bottom: 40, grid: false, ticks: false });
     for (const x of [-1, 1]) graph.vline(x);
-    graph.straight(1, 0, { cls: 'guide-dot' });
+    // the line stops short of the corner, where the name of the solid curve stands
+    graph.line(-2.5, -2.5, 1.6, 1.6, { cls: 'guide-dot' });
     graph.curve((x) => Math.tanh(x), { cls: 'curve-b', from: -2.4, to: 2.4 });
     graph.curve(artanh, { from: -0.9999, to: 0.9999 });
     graph.text(1, -1.6, 'x = 1', { anchor: 'start', dx: 12 });
     graph.text(-1, 1.6, 'x = -1', { anchor: 'end', dx: -12 });
-    graph.text(1, -2.3, 'y = tanh\u207b\u00b9 x', { anchor: 'start', dx: 14 });
+    graph.text(1, 2.3, 'y = tanh\u207b\u00b9 x', { anchor: 'start', dx: 14 });
     graph.text(1.3, 0.4, 'y = tanh x', { anchor: 'start' });
-    graph.text(2, 2, 'y = x', { anchor: 'start', dx: 14, dy: 30 });
+    graph.text(1.6, 1.6, 'y = x', { anchor: 'start', dx: 10 });
     return graph.svg({
       id: 'inverse-hyperbolic-artanh-graph',
       title: 'The graph of y equals inverse tanh x between the lines x equals minus 1 and x equals 1, with y equals tanh x and the line y equals x',
