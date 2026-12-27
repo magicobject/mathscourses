@@ -21,6 +21,30 @@ export const MARKED_X = Math.LN2;
 /** The stretch of x drawn in the picture of cosh halfway between the two powers of e, and the place where the gaps are marked. */
 export const NEAR_ONE = Object.freeze({ from: 0.7, to: 1.5, at: 1 });
 
+/** The height of the level line in the three pictures that count solutions. */
+export const MEETING_HEIGHT = 3;
+
+/** One graph, the line y = 3 and a dot at each place where they meet. No scale numbers: a question asks for the least value of cosh. */
+function countPicture({ name, curve, ymin, ymax, meetings, asymptote = null, title, desc }) {
+  const graph = plane({ xmin: -3, xmax: 3.4, ymin, ymax, width: 520, height: 420, left: 20, right: 44, top: 44, bottom: 24, grid: false, ticks: false });
+  graph.line(-3, MEETING_HEIGHT, 3, MEETING_HEIGHT, { cls: 'curve-b' });
+  if (asymptote !== null) {
+    graph.line(-3, asymptote, 3, asymptote, { cls: 'guide-dot' });
+    graph.text(-3, asymptote, `y = ${asymptote}`, { anchor: 'start', dy: -14 });
+  }
+  graph.curve(curve, { from: -2.4, to: 2.4 });
+  for (const x of meetings) graph.point(x, MEETING_HEIGHT);
+  graph.text(-3, MEETING_HEIGHT, `y = ${MEETING_HEIGHT}`, { anchor: 'start', dy: -14 });
+  graph.text(1.2, ymin, `y = ${name} x`, { anchor: 'start', dy: -16 });
+  return graph.svg({ id: `hyperbolic-functions-count-${name}`, title, desc });
+}
+
+/** A plane with 120 units to 1 along both axes, so that a circle looks like a circle and the two pictures compare. */
+function equalScale({ xmin, xmax, ymin, ymax }) {
+  const scale = 120;
+  return plane({ xmin, xmax, ymin, ymax, width: Math.round((xmax - xmin) * scale) + 60, height: Math.round((ymax - ymin) * scale) + 80, left: 20, right: 40, top: 48, bottom: 32, grid: false, ticks: false });
+}
+
 export const FIGURES = {
   // ---- lesson 1: cosh is halfway between e^x and e^(-x), and sinh is the gap ----
   'hyperbolic-functions-halfway': () => {
@@ -83,6 +107,52 @@ export const FIGURES = {
       id: 'hyperbolic-functions-tanh-graph',
       title: 'The graph of y equals tanh x between the lines y equals 1 and y equals minus 1',
       desc: 'A graph with x along the bottom, from minus 4 to 4, and y up the side, from minus 1.5 to 1.5. Two dashed horizontal lines mark y equals 1 and y equals minus 1. The tanh curve is an S shape through the origin. It rises steadily in the middle, then flattens, getting closer to y equals 1 on the right and to y equals minus 1 on the left without reaching either. A dot marks one point on the curve, in the first quarter.',
+    });
+  },
+
+  // ---- lesson 2: the line y = 3 and each of the three graphs ----
+  'hyperbolic-functions-count-cosh': () => countPicture({
+    name: 'cosh', curve: cosh, ymin: -1, ymax: 5.5, meetings: [-Math.acosh(MEETING_HEIGHT), Math.acosh(MEETING_HEIGHT)],
+    title: 'The graph of y equals cosh x and the dashed line y equals 3, which meet twice',
+    desc: 'The U-shaped graph of y equals cosh x, symmetrical about the y-axis, and a dashed level line labelled y equals 3. There are two dots where they meet, one on each side of the y-axis.',
+  }),
+  'hyperbolic-functions-count-sinh': () => countPicture({
+    name: 'sinh', curve: sinh, ymin: -5, ymax: 5, meetings: [Math.asinh(MEETING_HEIGHT)],
+    title: 'The graph of y equals sinh x and the dashed line y equals 3, which meet once',
+    desc: 'The graph of y equals sinh x, rising all the way through the origin, and a dashed level line labelled y equals 3. There is one dot where they meet, to the right of the y-axis.',
+  }),
+  'hyperbolic-functions-count-tanh': () => countPicture({
+    name: 'tanh', curve: tanh, ymin: -2, ymax: 4, meetings: [], asymptote: 1,
+    title: 'The graph of y equals tanh x stays below the line y equals 1, so it does not meet the dashed line y equals 3',
+    desc: 'The graph of y equals tanh x, rising through the origin and flattening out below a dotted level line labelled y equals 1. A dashed level line labelled y equals 3 is well above it. There is no meeting point.',
+  }),
+
+  // ---- why the name: the same pattern on the circle and on the hyperbola, at one scale ----
+  'hyperbolic-functions-on-circle': () => {
+    const graph = equalScale({ xmin: -1.4, xmax: 2.4, ymin: -1.5, ymax: 1.6 });
+    graph.parametric(Math.cos, Math.sin, 0, 2 * Math.PI);
+    graph.point(Math.cos(MARKED_X), Math.sin(MARKED_X));
+    graph.text(Math.cos(MARKED_X), Math.sin(MARKED_X), '(cos t, sin t)', { anchor: 'start', dx: 18, dy: -12 });
+    graph.text(0.35, -1.3, 'x\u00b2 + y\u00b2 = 1', { anchor: 'start', dx: 24 });
+    return graph.svg({
+      id: 'hyperbolic-functions-on-circle',
+      title: 'The point cos t, sin t on the circle x squared plus y squared equals 1',
+      desc: 'Axes x and y with the same scale on both, and the circle x squared plus y squared equals 1 about the origin. A dot on the circle, above and to the right of the origin, is labelled cos t, sin t.',
+    });
+  },
+  'hyperbolic-functions-on-hyperbola': () => {
+    const graph = equalScale({ xmin: -0.3, xmax: 3.5, ymin: -2.2, ymax: 2.2 });
+    for (const sign of [1, -1]) graph.line(0, 0, 2.05, 2.05 * sign, { cls: 'guide' });
+    graph.parametric(cosh, sinh, -1.35, 1.35);
+    graph.point(cosh(MARKED_X), sinh(MARKED_X));
+    graph.text(cosh(MARKED_X), sinh(MARKED_X), '(cosh t, sinh t)', { anchor: 'start', dx: 18, dy: 30 });
+    graph.text(2.05, 2.05, 'y = x', { anchor: 'start', dx: 12 });
+    graph.text(2.05, -2.05, 'y = \u2212x', { anchor: 'start', dx: 12, dy: 12 });
+    graph.text(2, -0.6, 'x\u00b2 \u2212 y\u00b2 = 1', { anchor: 'start' });
+    return graph.svg({
+      id: 'hyperbolic-functions-on-hyperbola',
+      title: 'The point cosh t, sinh t on the right-hand branch of the hyperbola x squared minus y squared equals 1',
+      desc: 'Axes x and y with the same scale on both. The right-hand branch of the hyperbola x squared minus y squared equals 1 crosses the x-axis at 1 and opens to the right, between the dashed lines y equals x and y equals minus x. A dot on it, above the x-axis, is labelled cosh t, sinh t.',
     });
   },
 };
