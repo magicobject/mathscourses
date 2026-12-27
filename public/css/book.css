@@ -27,10 +27,13 @@
   --c-term:#0a6a6a;        --t-term:#dff1f1;
   --c-right:#15702f;       --t-right:#e1f3e6;
   --c-oops:#a8321f;        --t-oops:#fbe6e1;
-  /* A page with no topic colour: a darker gold than --gold (#c19a49, 2.63:1 on white), because it is used for words and behind them
-     (the question number, "Why:"). #856322: on white 5.52:1, on the tinted card #fffaf0 5.30:1, on --paper #f8f5ee 5.07:1, on the
-     tinted page #fdf1d6 4.92:1; white or #fffaf0 on it, the same figures. KS1's dark themes use --gold. */
-  --strand:#856322;
+  /* Gold for words: darker than --gold (#c19a49, 2.63:1 on white), which stays for decoration and dark backgrounds. #856322: on white
+     5.52:1, on the tinted card #fffaf0 5.30:1, on --paper #f8f5ee 5.07:1, on the tinted page #fdf1d6 4.92:1; white or #fffaf0 on it,
+     the same figures. Used by the glossary's letter headings and, as the strand colour of a page with no topic colour, by the
+     question number and "Why:". KS1's dark themes use --gold for the strand. KS2 and KS3 draw the letters in their ink; only the
+     line under them is this gold (3.3:1 on their dark pages). */
+  --gold-text:#856322;
+  --strand:var(--gold-text);
   --tint:var(--paper-dim);
 }
 
@@ -125,6 +128,13 @@
 .flip-side:last-child{border-style:dashed;}
 .flip-side h3{margin-top:.7em;color:var(--strand);}
 .tick.traps li::before{content:"!";color:var(--c-oops);}
+/* style.css draws the list ticks, a link under the pointer and a link in a banner list in the site's golds, which are for dark
+   backgrounds (about 1.3 to 2.6:1 on the pale cards and pages of the books). Ticks take the .kicker gold #7a5a14: at least
+   5.1:1 on every strand's card tint (--gold-text is just under 4.5 on three of them). */
+.book ul.tick:not(.traps) li::before{color:#7a5a14;}
+.book .hero .key a{color:var(--navy);}
+.book .hero .key a:hover{color:var(--navy-dark);}
+.book a.explain-back:hover,.book a.qtag-from:hover,.book a.uni-more:hover{color:var(--navy-dark);}
 .figure{margin:22px 0;text-align:center;}
 .figure figcaption{color:var(--ink-soft);font-size:.92rem;}
 .pyth-svg{width:100%;max-width:360px;height:auto;margin:0 auto;}
@@ -483,7 +493,7 @@ footer li a{display:inline-block;padding:.45rem .25rem;}
 .q-feedback.nearly::before{content:"\2248\00a0Nearly: ";content:"\2248\00a0Nearly: " / "";}
 /* ---------- glossary ---------- */
 .glossary .g-letter{padding:0;margin-top:28px;}
-.g-letter-h{font-size:2.2rem;color:var(--gold);border-bottom:2px solid var(--gold);margin:0 0 10px;}
+.g-letter-h{font-size:2.2rem;color:var(--gold-text);border-bottom:2px solid var(--gold-text);margin:0 0 10px;}
 .g-entry{background:var(--white);border:1px solid var(--line);border-left:7px solid var(--strand);border-radius:var(--radius);padding:4px 22px 10px;margin:14px 0;}
 .g-entry:target{box-shadow:0 0 0 3px var(--navy);}
 .g-entry.strand-number{--strand:var(--c-number);}
@@ -671,7 +681,7 @@ footer p{color:#c9d3e0;}
 .book-search-results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;list-style:none;margin:0;padding:6px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);max-height:min(26rem,70vh);overflow-y:auto;}
 .book-search-results[hidden],.book-search-empty[hidden]{display:none;}
 .book-search-results a{display:block;padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;}
-.book-search-results a:hover,.book-search-results a[aria-selected="true"]{background:var(--paper-dim);outline:2px solid var(--navy);outline-offset:-2px;}
+.book-search-results a:hover,.book-search-results a[aria-selected="true"]{color:var(--ink);background:var(--paper-dim);outline:2px solid var(--navy);outline-offset:-2px;}
 .book-search-results .bs-title{display:block;font-weight:700;}
 .book-search-results .bs-snippet{display:block;font-size:.88rem;color:var(--ink-soft);line-height:1.4;}
 .book-search-results .bs-badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:1px 9px;margin-bottom:3px;background:var(--paper-dim);color:var(--ink);}
