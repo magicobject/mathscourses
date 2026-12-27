@@ -73,11 +73,13 @@ function tensionPair(link, fromX, toX, y, behind, inFront) {
  * plain which forces cross it. A force to the left on any other body of the system would lie inside the outline and look
  * internal, so it is refused: draw the resistances in the picture without the outline, or as a total on the back body. `acceleration` is a dotted arrow above the line, to the right.
  *
+ * `ground: false` leaves the ground out, for bodies on a string over a pulley drawn as if it were pulled out straight.
+ *
  * It draws bodies that are PULLED along and speed up: a link's force is always a tension, never a thrust (a tow-bar that
  * pushes while the bodies brake needs its arrows the other way round, which this picture does not offer), and the
  * acceleration is always forwards. Give a tension a `length` no shorter than a resistance it beats.
  */
-export function bodyLine({ bodies, links, acceleration = null, system = null, id, title, desc }) {
+export function bodyLine({ bodies, links, acceleration = null, system = null, ground = true, id, title, desc }) {
   checkBodies(bodies, links);
   const labelInset = system ? 20 : 0; // a label starts outside the dashed outline, not on it
   const reach = (body, direction) => Math.max(0, ...(body.forces ?? []).filter((force) => force.direction === direction).map((force) => Math.max(force.length ?? NEUTRAL_LENGTH, labelWidth(force.label) + 8 + labelInset)));
@@ -99,8 +101,8 @@ export function bodyLine({ bodies, links, acceleration = null, system = null, id
   const lefts = bodies.map((_, index) => firstLeft + index * BLOCK_WIDTH + links.slice(0, index).reduce((total, link) => total + link.gap, 0));
 
   const parts = [];
-  parts.push(`<line class="ground" x1="${EDGE}" y1="${fmt(groundY)}" x2="${WIDTH - EDGE}" y2="${fmt(groundY)}"/>`);
-  parts.push(Array.from({ length: 27 }, (_, i) => `<line class="ground-hatch" x1="${EDGE + 16 + i * 26}" y1="${fmt(groundY + 4)}" x2="${EDGE + 2 + i * 26}" y2="${fmt(groundY + 20)}"/>`).join(''));
+  if (ground) parts.push(`<line class="ground" x1="${EDGE}" y1="${fmt(groundY)}" x2="${WIDTH - EDGE}" y2="${fmt(groundY)}"/>`);
+  if (ground) parts.push(Array.from({ length: 27 }, (_, i) => `<line class="ground-hatch" x1="${EDGE + 16 + i * 26}" y1="${fmt(groundY + 4)}" x2="${EDGE + 2 + i * 26}" y2="${fmt(groundY + 20)}"/>`).join(''));
   if (system) {
     if (!(Number.isInteger(system.from) && Number.isInteger(system.to) && system.from >= 0 && system.to > system.from && system.to < bodies.length)) throw new Error(`${NAME}: the system runs from one body to a later one`);
     requireLabel(NAME, 'the system', system.label);

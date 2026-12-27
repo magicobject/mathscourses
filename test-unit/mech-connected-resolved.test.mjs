@@ -385,6 +385,7 @@ test('each figure draws the forces the page says: weights down, reactions at rig
     's3-w3-a': slopeA([force('T'), force('F')]),
     's4-w1-after': [force('W_A'), force('R'), force('F'), 'v|velocity'].sort(),
     's4-w2-after': slopeA([force('F'), 'v|velocity']),
+    's4-w1-stages': ['v|velocity'],
     'mix-q4-after': slopeA([force('F'), 'v|velocity']),
     'model-slack': [force('W_A'), force('R'), force('F'), 'v|velocity'].sort(),
     // only a worked example that has already shown the particles move draws the accelerations; every other table figure draws the same
@@ -549,4 +550,14 @@ test('the worked quantities for the changed exam question and the stage 2 questi
   assert.equal(sigFigs(Math.sqrt(2 * 3.66 * 1.2), 3), 2.96);
   assert.equal(sigFigs(2.83 * 1.5, 3), 4.25);
   assert.equal(sigFigs(connected(5, 8, 52, 0.1, true).acceleration * 1.5, 3), 4.24);
+});
+
+test('the three moments of the landing example are to one scale: A moves the height of B, and then the distance the working finds', () => {
+  const svg = FIGURES['connected-resolved-s4-w1-stages']();
+  const pixelsPerMetre = Number(/data-pixels-per-metre="([^"]*)"/.exec(svg)[1]);
+  const [released, landed, stopped] = [...svg.matchAll(/data-a-at="([^"]*)"/g)].map((found) => Number(found[1]));
+  const speedSquared = 2 * ((2 * 9.8 - 0.25 * 3.5 * 9.8) / 5.5) * 0.9;
+  assert.ok(Math.abs((landed - released) / pixelsPerMetre - 0.9) < 0.001);
+  assert.ok(Math.abs((stopped - landed) / pixelsPerMetre - speedSquared / (2 * 0.25 * 9.8)) < 0.001);
+  assert.deepEqual([...svg.matchAll(/data-slack="([^"]*)"/g)].map((found) => found[1]), ['false', 'false', 'true']);
 });
