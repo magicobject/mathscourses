@@ -20,6 +20,7 @@ import { normalCdf, normalUpper, poissonCdf, binomialPmf } from '../scripts/fsta
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { barsOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const page = readFileSync(join(root, 'src', 'pages', 'courses', 'further-statistics', 'central-limit-theorem.html'), 'utf8');
@@ -542,4 +543,16 @@ test('the answers that come from an unrounded z say so, and the Spot the mistake
   const spot = questions.filter((q) => q.block.includes('says:'));
   assert.equal(spot.length, 5);
   for (const q of spot) assert.equal((q.block.match(/data-correct/g) ?? []).length, 1);
+});
+
+test('the mean of 1, 2, 5 and 30 repair counts: exact, with the same mean and a variance divided by n', () => {
+  const single = barsOf(FIGURES['central-limit-theorem-repairs-1']());
+  assert.deepEqual(single, [[0, 0.5], [1, 0.2], [2, 0.2], [4, 0.1]]);
+  const momentsOf = (bars) => { const mean = bars.reduce((sum, [x, p]) => sum + x * p, 0); return [mean, bars.reduce((sum, [x, p]) => sum + (x - mean) ** 2 * p, 0)]; };
+  const [, variance] = momentsOf(single);
+  for (const count of [2, 5, 30]) {
+    const bars = barsOf(FIGURES[`central-limit-theorem-repairs-${count}`]());
+    const [mean, varianceOfMean] = momentsOf(bars);
+    assert.ok(isClose(bars.reduce((sum, [, p]) => sum + p, 0), 1, 1e-4) && isClose(mean, 1, 1e-3) && isClose(varianceOfMean, variance / count, 1e-3), `${count}: mean ${mean}, variance ${varianceOfMean}`);
+  }
 });

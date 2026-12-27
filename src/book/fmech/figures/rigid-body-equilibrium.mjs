@@ -10,7 +10,7 @@
 //  - Directions are degrees anticlockwise from the right (0 right, 90 up, 180 left, 270 down).
 import { label } from '../../alevel/figure-lib.mjs';
 import { largerTextOnPhones } from '../figure-lib.mjs';
-import { angleArc as arcMark, dimension, dot, guideLine, namedArrow, pointAlong, rightAngleMark, sketch, surface, toDegrees, words } from '../figure-parts.mjs';
+import { angleArc as arcMark, dimension, dot, guideLine, namedArrow, pointAlong, rightAngleMark, sketch, solidLine, surface, toDegrees, words } from '../figure-parts.mjs';
 
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 const esc = (t) => String(t).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -341,7 +341,36 @@ const PARTS_FIGURES = {
 };
 
 /** Every figure on this page; the ones drawn in this file get the larger phone text (see largerTextOnPhones in figure-lib.mjs). */
+/** Lesson 8's couple: two forces in newtons a distance apart in metres, and the three points moments are taken about, measured from the first force. */
+export const COUPLE_POINTS = Object.freeze({ force: 6, apart: 0.5, points: [0, 0.25, -0.2] });
+
+/** The same couple three times, each time with the arms from a different point P. */
+function couplePointsFigure(meta) {
+  const { force, apart, points } = COUPLE_POINTS;
+  const [firstX, unit, rowHeight, arrow] = [230, 640, 210, 84];
+  const x = (metres) => firstX + metres * unit;
+  const row = (place, index) => {
+    const y = 126 + rowHeight * index;
+    const arms = [0, apart].map((at) => [at, Math.abs(at - place)]).filter(([, arm]) => arm > 0);
+    const isOneSided = place < 0;
+    return [
+      solidLine([x(-0.2) - 14, y], [x(apart) + 30, y], 'line'),
+      namedArrow([x(0), y], UP, arrow, `${force} N`, [14, 20, 'start']), namedArrow([x(apart), y - arrow], DOWN, arrow, `${force} N`, [14, 20 - arrow, 'start']),
+      arms.map(([at, arm], order) => dimension([x(Math.min(place, at)), y], [x(Math.max(place, at)), y], isOneSided ? -26 - 40 * order : -30, `${Math.round(arm * 100) / 100} m`, [0, 30, 'middle'])),
+      dot([x(place), y], 9), words([x(place) - 16, y - 16], `P_${index + 1}`, { anchor: 'end' }),
+    ];
+  };
+  return sketch('couplePoints', meta, 720, 126 + rowHeight * 2 + 110, points.map(row), `data-force="${force}" data-apart="${apart}" data-points="${points.join(',')}"`);
+}
+
 export const FIGURES = {
   ...Object.fromEntries(Object.entries(DRAWN_FIGURES).map(([name, draw]) => [name, () => largerTextOnPhones(draw())])),
   ...PARTS_FIGURES,
+
+  // ---- lesson 8: the moment of a couple about three points ----
+  'rigid-body-equilibrium-couple-points': () => couplePointsFigure({
+    id: 'rigid-body-equilibrium-couple-points',
+    title: 'Two 6 newton forces 0.5 metres apart, with the arm of each force from three different points',
+    desc: 'The same picture three times: a straight spanner with a force of 6 newtons up at one place and a force of 6 newtons down 0.5 metres to the right of it. In the first, the point P 1 is where the first force acts, and the arm of the other force is 0.5 metres. In the second, P 2 is half way between the forces, and each arm is 0.25 metres. In the third, P 3 is 0.2 metres to the left of the first force, and the arms are 0.2 metres and 0.7 metres.',
+  }),
 };

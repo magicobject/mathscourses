@@ -61,10 +61,11 @@ test.describe('the estimators page marks answers as it promises', () => {
 });
 
 test.describe('the estimators page is well formed', () => {
-  test('its figures are drawn: the mean of two tokens and the larger of two', async ({ page }) => {
+  test('its figures are drawn: the mean of two tokens, the larger of two, two unbiased estimators, and the two divisors', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const bars = page.locator('svg.graph-svg[data-figure="distributionBars"]');
     await expect(bars).toHaveCount(2);
+    for (const kind of ['densityCurve', 'deviations', 'twoDivisors']) await expect(page.locator(`svg.graph-svg[data-figure="${kind}"]`), kind).toHaveCount(1);
     for (const [index, barCount] of [7, 4].entries()) await expect(bars.nth(index).locator('rect[data-x]')).toHaveCount(barCount);
   });
 
