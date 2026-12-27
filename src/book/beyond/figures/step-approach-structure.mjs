@@ -1,6 +1,6 @@
 // Figures for step-approach-structure: the sketches behind shapes 4, 6 and 9 of the gallery. Curves are drawn from
-// the equations the page names (see docs/diagrams-review/beyond.md, BEY-48 to BEY-50).
-import { graph, equal, frame, rect, text, arrow } from '../../alevel/term-figures/draw.mjs';
+// the equations the page names (see docs/diagrams-review/beyond.md, BEY-48 to BEY-51).
+import { graph, equal, frame, rect, text, arrow, seg, dot } from '../../alevel/term-figures/draw.mjs';
 
 const wrap = (svg, caption) => `<figure class="figure-lg">${svg}<figcaption>${caption}</figcaption></figure>`;
 
@@ -77,7 +77,38 @@ function gameTree() {
   'w is the chance that Ann wins, counted from the start. If both miss, the chance from there on is w again.');
 }
 
+/** Three throws at the same speed over level ground: 15 and 75 degrees land together, 45 degrees goes twice as far. */
+function sameRangeThrows() {
+  // With the greatest range as the unit of length, y = x tan(angle) - x^2 / (2 cos^2(angle)), and the range is sin(2 angle).
+  const [launchX, groundY, pixelsPerUnit] = [40, 260, 440];
+  const radians = (degrees) => (degrees * Math.PI) / 180;
+  const rangeOf = (degrees) => Math.sin(2 * radians(degrees));
+  const X = (x) => launchX + x * pixelsPerUnit;
+  const Y = (y) => groundY - y * pixelsPerUnit;
+  const path = (degrees, cls) => {
+    const points = Array.from({ length: 121 }, (_, index) => {
+      const x = (rangeOf(degrees) * index) / 120;
+      const y = x * Math.tan(radians(degrees)) - (x * x) / (2 * Math.cos(radians(degrees)) ** 2);
+      return `${index ? 'L' : 'M'}${X(x).toFixed(2)} ${Y(y).toFixed(2)}`;
+    });
+    return `<path class="${cls}" d="${points.join(' ')}"/>`;
+  };
+  const [half, full] = [X(rangeOf(15)), X(rangeOf(45))];
+  let body = seg(launchX - 20, groundY, full + 20, groundY, 'axis') + path(45, 'curve-b') + path(15, 'curve') + path(75, 'curve');
+  body += dot(launchX, groundY) + dot(half, groundY) + dot(full, groundY);
+  const apex = (degrees) => Math.sin(radians(degrees)) ** 2 / 2;
+  body += text(X(rangeOf(75) / 2), Y(apex(75)) - 12, '75°') + text(X(rangeOf(45) / 2) + 40, Y(apex(45)) - 14, '45°') + text(X(rangeOf(15) / 2), Y(apex(15)) - 12, '15°');
+  for (const [end, y, words] of [[half, 288, 'half as far'], [full, 340, 'greatest range']]) {
+    body += seg(launchX, y, end, y) + seg(launchX, y - 8, launchX, y + 8) + seg(end, y - 8, end, y + 8) + text((launchX + end) / 2, y + 30, words, { cls: 'small' });
+  }
+  return wrap(frame('fig-structure-throws', 'Three throws at the same speed, at 15, 45 and 75 degrees',
+    'Over level ground, the low path at 15 degrees and the high path at 75 degrees land at the same point. The dashed path at 45 degrees lands twice as far away.',
+    body, { height: 384 }),
+  'Two different angles, one low and one high, give half the greatest range.');
+}
+
 export const FIGURES = {
+  'step-approach-structure-throws': sameRangeThrows,
   'step-approach-structure-family': familyOfParabolas,
   'step-approach-structure-circle': circleAndOrigin,
   'step-approach-structure-game': gameTree,
