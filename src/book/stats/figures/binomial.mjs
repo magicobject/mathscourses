@@ -2,7 +2,8 @@
 // Each is a bar chart drawn from the binomial probabilities it shows, worked out here from n and p, so a picture cannot
 // disagree with the working on the page. Each description lists every bar's height to 4 decimal places, so a reader
 // who cannot see the picture has the same data. The question figure's title and description never name its p.
-import { distributionBars } from '../figure-lib.mjs';
+import { distributionBars, tree } from '../figure-lib.mjs';
+import { HATCH, picture, words, wordsOnHatch } from '../figure-extras.mjs';
 import { numberLines, describeRows } from '../number-lines.mjs';
 
 /** n choose r, multiplied up one factor at a time so it stays a whole number for the small n used here. */
@@ -39,7 +40,50 @@ const SIX_BARS = 'Six thin bars, one for each number of successes from 0 to 5, w
 /** The table of words for a count of 5, as number lines from 0 to 10. */
 const PHRASE_ROWS = [{ words: 'at most 5', from: 0, to: 5 }, { words: 'fewer than 5', from: 0, to: 4 }, { words: 'at least 5', from: 5, to: 10 }, { words: 'more than 5', from: 6, to: 10 }];
 
+/** Every order of `successes` S and `failures` F, those with S first coming first. */
+function ordersOf(successes, failures) {
+  if (successes === 0 || failures === 0) return ['S'.repeat(successes) + 'F'.repeat(failures)];
+  return [...ordersOf(successes - 1, failures).map((rest) => `S${rest}`), ...ordersOf(successes, failures - 1).map((rest) => `F${rest}`)];
+}
+
+/** Rows of four boxes, one row for each order of two sixes (S, hatched) in four rolls, with the row's probability. */
+function ordersPicture(meta) {
+  const [left, top, boxWidth, rowHeight] = [30, 56, 112, 62];
+  const boxX = (column) => left + column * boxWidth;
+  const heads = [1, 2, 3, 4].map((roll) => words(boxX(roll - 1) + boxWidth / 2, top - 20, `roll ${roll}`, { size: 'small' })).join('');
+  const rows = ordersOf(2, 2).map((order, row) => {
+    const y = top + row * rowHeight;
+    const boxes = [...order].map((letter, column) => {
+      const look = letter === 'S' ? 'class="bar-hatch" fill="url(#hatch)"' : 'class="unit-cell"';
+      const write = letter === 'S' ? wordsOnHatch : words;
+      return `<rect ${look} x="${boxX(column) + 6}" y="${y}" width="${boxWidth - 12}" height="${rowHeight - 12}"/>${write(boxX(column) + boxWidth / 2, y + 34, letter)}`;
+    }).join('');
+    return `<g data-order="${order}">${boxes}${words(boxX(4) + 24, y + 34, '25/1296', { anchor: 'start' })}</g>`;
+  }).join('');
+  const total = words(left + 6, top + 6 * rowHeight + 30, '6 orders, each with probability 25/1296', { anchor: 'start', alt: true });
+  return picture('orders', { ...meta, height: top + 6 * rowHeight + 48 }, heads + rows + total, HATCH);
+}
+
+/** The two branches for one card from a pack with `hearts` hearts among its `cards` cards. */
+const cardBranches = (hearts, cards) => [['heart', hearts], ['not heart', cards - hearts]].map(([label, count]) => ({ label, p: count / cards, text: `${count}/${cards}` }));
+
 export const FIGURES = {
+  // ---- lesson 1, worked example: the first two cards dealt without putting any back ----
+  'binomial-two-cards': () => tree({
+    first: cardBranches(13, 52),
+    second: [cardBranches(12, 51), cardBranches(13, 51)],
+    id: 'binomial-two-cards',
+    title: 'A tree diagram for the first two cards dealt from a full pack',
+    desc: 'First card: a heart with probability 13/52 or not a heart with probability 39/52. After a heart, the second card is a heart with probability 12/51 or not with probability 39/51. After a card that is not a heart, the second is a heart with probability 13/51 or not with probability 38/51.',
+  }),
+
+  // ---- lesson 2: the six orders of two sixes in four rolls ----
+  'binomial-six-orders': () => ordersPicture({
+    id: 'binomial-six-orders',
+    title: 'The six orders of two sixes in four rolls of a dice',
+    desc: 'Six rows of four boxes, one box for each roll. S, a six, is hatched and F, any other score, is plain. The rows are SSFF, SFSF, SFFS, FSSF, FSFS and FFSS. Beside every row is the same probability, 25/1296.',
+  }),
+
   // ---- lesson 2: the worked example's distribution, B(8, 0.35) (the worked example above gives its numbers) ----
   'binomial-eight-trials': () => bars(8, 0.35, {
     id: 'binomial-eight-trials',

@@ -5,7 +5,7 @@
 // A force is a solid arrow and the way the body moves is a dashed arrow, so the two are never mistaken for each other.
 // A figure on a question carries only the question's given values: no title or description gives an answer.
 import { forceDiagram, inclinedPlane, energyBars } from '../figure-lib.mjs';
-import { angleArc, curveThrough, dimension, dot, fmt, guideLine, pointAlong, sketch, solidLine, surface, words } from '../figure-parts.mjs';
+import { angleArc, curveThrough, dimension, dot, fmt, guideLine, namedArrow, pointAlong, polygonOf, sketch, solidLine, surface, toDegrees, words } from '../figure-parts.mjs';
 
 const weight = { label: 'mg', angle: 270 };
 const moves = (label, angle, frame = 'page') => ({ label, angle, kind: 'motion', length: 1.1, frame });
@@ -34,6 +34,64 @@ function pendulumFigure(meta) {
     words([release[0] + 28, release[1] - 26], 'released', { small: true }), words([lowest[0] - 24, lowest[1] - 16], 'lowest', { anchor: 'end', small: true }),
     dot(release, 13), dot(lowest, 13),
   ], `data-fall="${fmt((lowest[1] - release[1]) / 450)}"`);
+}
+
+/** Lesson 2's pot: heights in metres above the floor. */
+export const HELD_POT = Object.freeze({ pot: 2, deskTop: 0.8 });
+/** Lesson 2's quarry: the height of the ledge in metres, with the top edge as the zero level. */
+export const LEDGE_HEIGHT = -12;
+
+/** The pot over the desk, from the side, with its height above each of two zero levels. */
+function potLevelsFigure(meta) {
+  const metre = 165;
+  const floorY = 410;
+  const levelOf = (height) => floorY - height * metre;
+  const [potY, deskY] = [levelOf(HELD_POT.pot), levelOf(HELD_POT.deskTop)];
+  const potX = 330;
+  return sketch('levels', meta, 720, 440, [
+    surface([40, floorY], [690, floorY], [-12, 14]),
+    polygonOf([[potX - 24, potY - 44], [potX + 24, potY - 44], [potX + 16, potY], [potX - 16, potY]], 'body-block', 'data-body="pot"'), words([potX + 40, potY - 16], 'pot', { anchor: 'start', small: true }),
+    polygonOf([[potX - 80, deskY], [potX + 80, deskY], [potX + 80, deskY + 14], [potX - 80, deskY + 14]], 'wedge', 'data-body="desk"'),
+    solidLine([potX - 64, deskY + 14], [potX - 64, floorY], 'line'), solidLine([potX + 64, deskY + 14], [potX + 64, floorY], 'line'),
+    guideLine([150, potY], [potX - 18, potY]), guideLine([potX + 18, potY], [510, potY]), guideLine([potX + 82, deskY], [700, deskY]),
+    dimension([150, potY], [150, floorY], 0, `${HELD_POT.pot} m`, [-16, 8, 'end'], { guides: false }),
+    dimension([470, potY], [470, deskY], 0, `${fmt(HELD_POT.pot - HELD_POT.deskTop)} m`, [16, 8, 'start'], { guides: false }),
+    words([700, deskY - 44], 'zero level', { anchor: 'end', small: true }), words([700, deskY - 14], 'at the desk', { anchor: 'end', small: true }),
+    words([700, floorY - 44], 'zero level', { anchor: 'end', small: true }), words([700, floorY - 14], 'at the floor', { anchor: 'end', small: true }),
+  ], `data-heights="${HELD_POT.pot},${fmt(HELD_POT.pot - HELD_POT.deskTop)}"`);
+}
+
+/** The quarry from the side: the top edge is the zero level and the ledge is below it. */
+function quarryFigure(meta) {
+  const [edgeY, ledgeY] = [80, 320];
+  return sketch('levels', meta, 720, 430, [
+    polygonOf([[30, edgeY], [270, edgeY], [270, ledgeY], [420, ledgeY], [420, 410], [30, 410]], 'wedge'),
+    guideLine([270, edgeY], [700, edgeY]), guideLine([420, ledgeY], [570, ledgeY]),
+    words([690, edgeY - 16], 'zero level: the top edge', { anchor: 'end', small: true }),
+    dot([350, ledgeY - 11], 11), words([350, ledgeY - 38], 'pebble', { small: true }), words([350, ledgeY + 44], 'ledge', { small: true }),
+    dimension([540, edgeY], [540, ledgeY], 0, `h = \u2212${-LEDGE_HEIGHT} m`, [16, 8, 'start'], { guides: false }),
+  ], `data-height="${LEDGE_HEIGHT}"`);
+}
+
+/** Three smooth paths between the same two levels: a straight slope, a curved track and a pendulum's arc. */
+function samePathsFigure(meta) {
+  const [upper, lower] = [90, 300];
+  const fall = lower - upper;
+  const slope = [[100, upper], [225, lower]];
+  const track = Array.from({ length: 41 }, (_, step) => [290 + (150 * step) / 40, upper + (fall * (1 - Math.cos((Math.PI * step) / 40))) / 2]);
+  const pivot = [645, upper]; // the string starts level with its fixed point, so the bob falls by the length of the string
+  const swing = Array.from({ length: 31 }, (_, step) => pointAlong(pivot, fall, 180 + 3 * step));
+  const slopeDirection = -toDegrees(Math.atan2(fall, slope[1][0] - slope[0][0]));
+  const finalSpeed = (at, angle, labelBy) => namedArrow(pointAlong(at, 14, angle), angle, 54, 'v', labelBy, { kind: 'velocity', small: true });
+  return sketch('samePaths', meta, 720, 390, [
+    guideLine([24, upper], [700, upper]), guideLine([24, lower], track[40]), guideLine([track[40][0] + 84, lower], swing[30]), // broken under the two velocity arrows
+    dimension([44, upper], [44, lower], 0, 'h', [14, 8, 'start'], { guides: false }),
+    solidLine(...slope, 'line'), curveThrough(track, 'line'),
+    solidLine(pivot, swing[0], 'string'), solidLine(pivot, swing[30], 'string'), curveThrough(swing, 'guide'), surface([pivot[0] - 34, upper - 1], [pivot[0] + 34, upper - 1], [10, -12]),
+    [slope[0], slope[1], track[0], track[40], swing[0], swing[30]].map((at) => dot(at, 10)),
+    finalSpeed(slope[1], slopeDirection, [12, 4, 'start']), finalSpeed(track[40], 0, [0, 32, 'middle']), finalSpeed(swing[30], 0, [-10, 34, 'middle']),
+    words([112, upper - 24], 'slope', { small: true }), words([300, upper - 24], 'curved track', { small: true }), words([500, upper - 24], 'pendulum', { small: true }),
+  ], `data-falls="${[slope[1][1] - slope[0][1], track[40][1] - track[0][1], swing[30][1] - swing[0][1]].map(fmt).join(',')}"`);
 }
 
 export const FIGURES = {
@@ -118,5 +176,24 @@ export const FIGURES = {
     bodyLabel: 'crate',
     spreadParallel: true,
     forces: [weight, { label: 'R', angle: 90, frame: 'slope', rightAngle: true }, { label: 'F', angle: 0, frame: 'slope' }, moves('5 m', 180, 'slope')],
+  }),
+
+  // ---- lesson 2: two zero levels, and a height below the zero level ----
+  'conservation-of-energy-pot-levels': () => potLevelsFigure({
+    id: 'conservation-of-energy-pot-levels',
+    title: 'A pot held above a desk, with its height measured from two different zero levels',
+    desc: 'A side view. A pot is held above a desk that stands on the floor. One dimension line runs from the pot down to the floor and is labelled 2 metres. Another runs from the pot down to the desk top and is labelled 1.2 metres. The floor and the desk top are each named as a zero level.',
+  }),
+  'conservation-of-energy-quarry': () => quarryFigure({
+    id: 'conservation-of-energy-quarry',
+    title: 'A pebble on a ledge below the top edge of a quarry, with the top edge as the zero level',
+    desc: 'A side view of a quarry. A dashed line at the top edge is the zero level. A pebble rests on a ledge below it. A dimension line runs from the zero level down to the ledge and is labelled h equals minus 12 metres.',
+  }),
+
+  // ---- lesson 4: only the height matters ----
+  'conservation-of-energy-same-fall': () => samePathsFigure({
+    id: 'conservation-of-energy-same-fall',
+    title: 'Three smooth paths between the same two levels, each ending with the same speed',
+    desc: 'Two dashed level lines a height h apart. Three paths each start on the upper line and end on the lower one: a straight slope, a curved track, and the arc of a pendulum bob released with its string level. At the end of each path a dashed arrow of the same length shows the speed, and all three are labelled v.',
   }),
 };
