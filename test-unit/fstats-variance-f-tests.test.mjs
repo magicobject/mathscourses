@@ -20,6 +20,7 @@ import { chiSquaredUpper, fUpper, tUpper } from '../scripts/fstats-distributions
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, hatchedStretchesOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const pageFolder = join(root, 'src', 'pages', 'courses', 'further-statistics');
@@ -540,4 +541,14 @@ test('the interval question: 5.4 fits limits 3.1 and 11.8 from 19 values, and th
   assert.match(page, /an independent random sample of 6 from the second/);
   assert.match(page, /a sample of 7 from \{m:A\} and a sample of 5 from \{m:B\}/);
   assert.doesNotMatch(page, /on the numerator/);
+});
+
+test('the added figures: the capsule interval is lopsided, and the screws are in the short lower tail', () => {
+  const interval = FIGURES['variance-f-tests-interval']();
+  const [lower, upper, variance] = ['lower', 'upper', 'centre'].map((name) => numberDataOf(interval, name)[0]);
+  assert.ok(isClose(lower, 1.364, 0.0005) && isClose(upper, 5.989, 0.0005) && variance === 2.5 && variance - lower < upper - variance);
+  const region = FIGURES['variance-f-tests-lower-region']();
+  const [[, lowerCritical], [upperCritical]] = hatchedStretchesOf(region);
+  assert.deepEqual([lowerCritical, upperCritical], [3.247, 20.48]);
+  assert.ok(numberDataOf(region, 'point-x')[0] < lowerCritical);
 });

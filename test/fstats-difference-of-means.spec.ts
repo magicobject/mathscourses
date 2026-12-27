@@ -59,10 +59,11 @@ test.describe('the difference-of-means page marks answers as it promises', () =>
 });
 
 test.describe('the difference-of-means page is well formed', () => {
-  test('its figure is drawn and the normal table opens', async ({ page }) => {
+  test('its figures are drawn and the normal table opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
     await expect(curves).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="intervalRows"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg[data-curves="3"]')).toHaveCount(1);
     await expect(page.locator('main .shaded-region')).toHaveCount(1);
     const box = page.locator('details.table-box');

@@ -18,6 +18,7 @@ import { binomialCdf, binomialPmf, poissonCdf } from '../scripts/fstats-distribu
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { barsOf, hatchedValuesOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const pageFolder = join(root, 'src', 'pages', 'courses', 'further-statistics');
@@ -364,7 +365,7 @@ test('the figure is drawn from its own numbers: two power curves, solid and dash
   }
   const text = `${/<title[^>]*>([\s\S]*?)<\/title>/.exec(svg)[1]} ${/<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1]}`;
   assert.doesNotMatch(text, /\d\.\d/, 'the figure description prints no decimal');
-  assert.equal([...page.matchAll(/\{fig:/g)].length, 3);
+  assert.equal([...page.matchAll(/\{fig:/g)].length, 6);
   assert.ok(page.indexOf('{fig:power-functions-two-tests}') > page.indexOf('<h2>4. Comparing') && page.indexOf('{fig:power-functions-two-tests}') < page.indexOf('<h2>Flip it'));
 });
 
@@ -447,4 +448,14 @@ test('the power at 0.65, 0.75 and 0.85 of the check question, and the beekeeper\
   const sixTrials = (p) => binomialUpper(6, p, 5);
   assert.ok(sixTrials(0.65) < 0.6 && sixTrials(0.75) < 0.6 && sixTrials(0.85) >= 0.6);
   assert.deepEqual([sixTrials(0.75), sixTrials(0.85)].map((v) => v.toFixed(6)), ['0.533936', '0.776484']);
+});
+
+test('the rose test: the same critical region under three true probabilities', () => {
+  [0.1, 0.2, 0.3].forEach((probability, i) => {
+    const svg = FIGURES[`power-functions-roses-${i + 1}`]();
+    const hatched = hatchedValuesOf(svg);
+    assert.equal(hatched[0], 5);
+    const inRegion = barsOf(svg).filter(([x]) => x >= 5).reduce((sum, [, height]) => sum + height, 0);
+    assert.ok(isClose(inRegion, binomialUpper(20, probability, 5), 1e-4), `at ${probability}: ${inRegion}`);
+  });
 });

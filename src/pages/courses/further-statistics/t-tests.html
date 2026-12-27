@@ -197,6 +197,7 @@
       <h3>Worked example: a 95% value</h3>
       <p>Find the value {m:t} with {m:P(T>t)=0.025} for 7 degrees of freedom, and say what it means.</p>
       <ol class="steps"><li>Go to the row 7 and the column 0.025: {m:t=2.365}.</li><li>By symmetry, {m:P(T < -2.365)=0.025} too, so {m:P(-2.365 < T < 2.365)=0.95}.</li><li>The normal value is 1.96, so the t value is noticeably larger: a small sample gives a wider interval.</li></ol>
+          <figure class="figure-lg">{fig:t-tests-further-out}<figcaption>The t-distribution with 7 degrees of freedom, with 2.5% in each tail. You have to go out to 2.365 to leave 2.5%. The normal values, at the ends of the thick band, are closer in.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: a two-tailed test at 1%</h3>
@@ -367,6 +368,7 @@
       <h3>Worked example: a one-tailed test</h3>
       <p>A seed company says that its cress seeds sprout in 30 hours on average, and a gardener thinks they are quicker. The sprouting times of a random sample of 10 seeds have a mean of 28.9 hours and {m:s=1.6}. The times are normally distributed. Test, at the 5% level, whether the mean sprouting time is less than 30 hours.</p>
       <ol class="steps"><li>{m:H_0}: {m:mu=30} and {m:H_1}: {m:mu<30}.</li><li>The standard error is {m:frac(1.6, sqrt(10))=0.50596}, so {m:t=frac(28.9-30, 0.50596)=-2.174}.</li><li>There are 9 degrees of freedom. One tail at 5% uses the column 0.05: 1.833, so the critical value is {m:-1.833}.</li><li>{m:-2.174<-1.833}, so reject {m:H_0}.</li></ol>
+          <figure class="figure-lg">{fig:t-tests-lower-tail}<figcaption>The cress seeds. The critical region is the lower tail only, beyond {m:-1.833}, and the test statistic is inside it.</figcaption></figure>
       <p>There is evidence at the 5% level to suggest that the mean sprouting time is less than 30 hours. This assumes the sample is random and the sprouting times are normal.</p>
     </div>
     <div class="worked">
@@ -450,6 +452,7 @@
         <li>Every t interval and t-test assumes a random sample from a normal population. Say so in your answer.</li>
       </ul>
     </div>
+        <figure class="figure-lg">{fig:t-tests-which-method}<figcaption>Three questions choose the method. For a large sample from a population of unknown shape, use {m:s} in place of {m:sigma} if you do not know {m:sigma}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: z or t in four situations</h3>
       <p>Which method suits each sample? (a) 50 values, population of unknown shape, {m:sigma} unknown. (b) 10 values, normal population, {m:sigma} known. (c) 10 values, normal population, {m:sigma} unknown. (d) 10 values, strongly skewed population, {m:sigma} unknown.</p>
