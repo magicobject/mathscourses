@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
+import { FIGURES, CUBE_SIDES, ODD_SIDES, KEPT, bandCounts } from '../src/book/further/figures/sums-of-series.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure', 'sums-of-series.html');
@@ -427,7 +428,28 @@ test('the page covers what the syllabus lists for this topic and none of the lat
   for (const word of ['sigma', 'sum of the squares', 'sum of the cubes', 'constant', 'k-1']) assert.ok(words.includes(word) || SOURCE.includes(word), word);
   // proof by induction and the method of differences are later topics: named only as "later" or "next", never taught here
   assert.doesNotMatch(SOURCE, /\bData-type="show"|let P\(n\)|assume that .* is true for n = k|partial fractions/i);
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
+  assert.deepEqual([...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]), Object.keys(FIGURES), 'each figure is on the page once, in the order of the module');
   const mentions = [...words.matchAll(/(induction|method of differences)/gi)].map((found) => found[1].toLowerCase());
   assert.ok(mentions.length >= 2 && mentions.length <= 8, `${mentions.length} mentions of the later topics`);
+});
+
+test('the bands of the two squares hold the cubes and the odd numbers, and the strip keeps the terms from 6 to 15', () => {
+  const squaresIn = (svg, band) => (svg.match(new RegExp(`data-band="${band}"`, 'g')) ?? []).length;
+  const cubes = FIGURES['sums-of-series-cubes']();
+  assert.deepEqual(bandCounts(CUBE_SIDES), [1, 2, 3].map((r) => r ** 3));
+  assert.deepEqual([1, 2, 3].map((band) => squaresIn(cubes, band)), [1, 8, 27]);
+  assert.deepEqual([...cubes.matchAll(/data-part="(\d)"/g)].map((found) => Number(found[1])), [1, 2, 3]);
+  assert.equal(CUBE_SIDES.at(-1), 1 + 2 + 3);
+  const odd = FIGURES['sums-of-series-odd-numbers']();
+  assert.deepEqual(bandCounts(ODD_SIDES), [1, 3, 5, 7, 9]);
+  assert.deepEqual(ODD_SIDES.map((side, index) => squaresIn(odd, index + 1)), [1, 3, 5, 7, 9]);
+  const strip = FIGURES['sums-of-series-kept']();
+  const terms = [...strip.matchAll(/data-term="(\d+)" data-kept="(\w+)"/g)].map((found) => ({ r: Number(found[1]), isKept: found[2] === 'true' }));
+  assert.deepEqual(terms.map(({ r }) => r), Array.from({ length: 15 }, (_, index) => index + 1));
+  assert.deepEqual(terms.filter(({ isKept }) => isKept).map(({ r }) => r), [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+  assert.equal(KEPT.to - KEPT.from + 1, terms.filter(({ isKept }) => isKept).length);
+  assert.ok(SOURCE.includes('Work out {m:sum(r=6, 15)r^2}'), 'the first worked example is the one drawn');
+  // no question asks for a total that a picture shows
+  assert.doesNotMatch(plain(SOURCE), /Find 1\+3\+5\+7\+9/);
+  for (const id of Object.keys(FIGURES)) assert.match(FIGURES[id](), new RegExp(`<title id="${id}-t">[^<]{20,}</title><desc id="${id}-d">[^<]{80,}</desc>`));
 });
