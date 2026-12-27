@@ -66,7 +66,7 @@ test('/courses/gcse/percentages.html: a search result is readable under the poin
 });
 
 // List ticks sit on pale cards, some tinted by the strand; one card inside a banner also holds a link.
-for (const path of ['gcse/percentages', 'a-level/differentiation-applications', 'beyond/step-curve-families']) {
+for (const path of ['gcse/percentages', 'a-level/differentiation-rules', 'beyond/step-curve-families']) {
   test(`/courses/${path}.html: the list of ticked points is readable`, async ({ page }) => {
     await page.goto(`/courses/${path}.html`);
     const card = page.locator('.key:has(ul.tick), ul.tick:not(.traps)').first();
