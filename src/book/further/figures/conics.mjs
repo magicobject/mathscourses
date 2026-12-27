@@ -28,7 +28,7 @@ export const hyperbolaLeftPoint = (u) => [-2 * Math.cosh(u), 3 * Math.sinh(u)];
 export const HYPERBOLA_POINTS = [[2, 0], [-2, 0]];
 export const HYPERBOLA_ASYMPTOTE_SLOPE = 1.5;
 /** A frame of 560 by 480 for 14 units by 12 units: 40 pixels to a unit both ways, so the gradient 3/2 looks like 3/2. */
-export const HYPERBOLA_FRAME = { width: 640, height: 560, left: 40, right: 40, top: 40, bottom: 40 };
+export const HYPERBOLA_FRAME = { width: 640, height: 600, left: 40, right: 40, top: 40, bottom: 80 };
 
 /** The parabola y^2 = 8x as (2 t^2, 4 t). */
 export const parabolaPoint = (t) => [2 * t * t, 4 * t];
@@ -141,8 +141,8 @@ export const FIGURES = {
     graph.straight(-HYPERBOLA_ASYMPTOTE_SLOPE, 0, { cls: 'guide' });
     graph.point(2, 0, { label: '(2, 0)', dx: 12, dy: -14 });
     graph.point(-2, 0, { label: '(-2, 0)', dx: -12, dy: -14, anchor: 'end' });
-    graph.text(-3.0, -5.6, 'y = 3x/2', { anchor: 'start' });
-    graph.text(3.0, -5.6, 'y = -3x/2', { anchor: 'end' });
+    graph.text(-4, -6, 'y = 3x/2', { dy: 40 }); // each name sits under the end of its own line, clear of the axis in any font
+    graph.text(4, -6, 'y = -3x/2', { dy: 40 });
     return graph.svg({
       id: 'conics-hyperbola',
       title: 'The hyperbola x squared over 4 minus y squared over 9 equals 1, with its two vertices and its two asymptotes',
