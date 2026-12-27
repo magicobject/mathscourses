@@ -97,7 +97,7 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
     p.raw(`<circle class="pt" data-x="${num(point.x)}" data-y="${num(point.y)}" cx="${fmt(p.X(point.x))}" cy="${fmt(p.Y(point.y))}" r="7"/>`);
     if (point.label) p.raw(`<text class="svg-t small" x="${fmt(p.X(point.x) + (point.dx ?? 12))}" y="${fmt(p.Y(point.y) + (point.dy ?? -12))}" text-anchor="${point.anchor ?? 'start'}">${label(point.label)}</text>`);
   }
-  for (const word of words) p.raw(`<text class="svg-t small" x="${fmt(p.X(word.x))}" y="${fmt(p.Y(word.y))}" text-anchor="middle">${label(word.text)}</text>`);
+  for (const word of words) p.raw(`<text class="svg-t" x="${fmt(p.X(word.x))}" y="${fmt(p.Y(word.y))}" text-anchor="middle">${label(word.text)}</text>`);
   if (key && kinds.length > 0) {
     const present = KINDS.filter((kind) => kinds.includes(kind));
     p.raw(`<g class="key">${present.map((kind, index) => {

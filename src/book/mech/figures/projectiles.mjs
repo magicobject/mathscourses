@@ -81,7 +81,7 @@ function droppedParcel({ id, title, desc, speed, times }) {
     ...times.map((t) => { const [px, py] = at(t); return (t === 0 ? '' : lineBetween('guide', px, trackY, px, py)) + planeShape(px, trackY) + (t === 0 ? '' : `<circle class="pt" data-t="${num(t)}" data-fallen="${num(fallAt(t))}" cx="${fmt(px)}" cy="${fmt(py)}" r="7"/>`) + words(px, trackY - 34, t === 0 ? 't = 0' : `t = ${num(t)} s`); }),
     lineBetween('guide', endX, endY, rulerX + 10, endY),
     `<g class="dimension" data-label="${num(fallAt(last))} m">${lineBetween('axis', rulerX, trackY, rulerX, endY)}${lineBetween('tick', rulerX - 8, trackY, rulerX + 8, trackY)}${lineBetween('tick', rulerX - 8, endY, rulerX + 8, endY)}${words(rulerX + 12, (trackY + endY) / 2 + 7, `${num(fallAt(last))} m`, { anchor: 'start' })}</g>`,
-    words(left + width * 0.42, trackY + 150, 'parcel', { cls: 'small alt' }),
+    words(left + width * 0.42, trackY + 150, 'the parcel\u2019s path', { cls: 'small alt' }),
   ];
   return wrap('droppedParcel', { id, title, desc }, 720, endY + 28, parts.join(''), ` data-speed="${num(speed)}"`);
 }
@@ -121,7 +121,7 @@ export const FIGURES = {
   'projectiles-velocity-along-path': () => velocitiesOnPath({
     id: 'projectiles-velocity-along-path', across: 9, up: 13, times: [0.5, 13 / GRAVITY, (2 * 13) / GRAVITY - 0.5],
     title: 'The velocity of a ball at three points of its path',
-    desc: 'The curved path of a ball launched from level ground, with its velocity drawn as a dashed arrow at three points. Each arrow lies along the path. On the way up it points up and to the right, at the highest point it is level, and on the way down it points down and to the right. Thin dashed lines show the two parts of the velocity. The across part is the same length at all three points and is labelled 9 each time. The up part is upwards on the way up, zero at the highest point and downwards on the way down.',
+    desc: 'The curved path of a ball launched from level ground, with its velocity drawn as a dashed arrow at three points: half a second after the launch, at the highest point and half a second before landing. Each arrow lies along the path. On the way up it points up and to the right, at the highest point it is level, and on the way down it points down and to the right. Thin dashed lines show the two parts of the velocity. The across part is the same length at all three points and is labelled 9 each time. The up part is upwards on the way up, zero at the highest point and downwards on the way down.',
   }),
   // ---- lesson 1: the launch velocity and its two parts ----
   'projectiles-intro-kick': () => flight({
