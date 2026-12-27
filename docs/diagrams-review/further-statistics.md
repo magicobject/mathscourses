@@ -208,9 +208,9 @@ The second wave (#775) adds `src/book/fstats/diagram-lib.mjs`, for pictures that
 
 ### Low findings, and three older pictures
 
-- FS-02: the mode, the median and the mean on one bar chart (#LOWPR)
-- FS-12: the die's uneven counts beside a flat model (#LOWPR)
-- FS-25: a density that folds onto itself, and one whose mean is not in the middle (#LOWPR)
-- FS-37: the standard error for 4, 16, 100 and 400 loaves (#LOWPR)
-- FS-43: the claimed reaction time outside the interval (#LOWPR)
-- `t-tests-curves`, `difference-of-means-curves` and `type-errors-power-curves` have more room above the curves, so no curve crosses a label (#LOWPR)
+- FS-02: the mode, the median and the mean on one bar chart (#806)
+- FS-12: the die's uneven counts beside a flat model (#806)
+- FS-25: a density that folds onto itself, and one whose mean is not in the middle (#806)
+- FS-37: the standard error for 4, 16, 100 and 400 loaves (#806)
+- FS-43: the claimed reaction time outside the interval (#806)
+- `t-tests-curves`, `difference-of-means-curves` and `type-errors-power-curves` have more room above the curves, so no curve crosses a label (#806)
