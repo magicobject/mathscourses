@@ -92,6 +92,7 @@
     <p><b>An example first.</b> A machine fills bags of rice. 500 bags are weighed, to the nearest 0.1 gram, and the histogram below shows the masses.</p>
     <figure class="figure-lg">{fig:normal-rice-histogram}<figcaption>500 bags of rice. The bars are highest in the middle, near 1005 grams, and fall away the same on both sides.</figcaption></figure>
     <p>The shape has one peak, in the middle. It is symmetrical. Most bags are close to the middle, and very few are far from it. In Diagrams for one variable you scaled a histogram so that its total area is 1: then the area over an interval is the probability that a bag chosen at random is in it. Scaled like that, these bars follow a smooth bell-shaped curve. That curve is a <em>normal curve</em>.</p>
+    <figure class="figure-lg">{fig:normal-rice-scaled}<figcaption>The same bars, scaled so that their total area is 1, with a normal curve over them.</figcaption></figure>
     <p>A normal curve is fixed by two numbers: its mean {m:mu}, where the peak is, and its standard deviation {m:sigma}, which says how spread out it is. The 500 masses have a mean of about 1005 grams and a standard deviation of about 4 grams (worked out as in Location and spread), so for the rice take {m:mu=1005} and {m:sigma=4}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:X sim N(mu, sigma^2)}, read &ldquo;{m:X} has the normal distribution with mean {m:mu} and variance {m:sigma^2}&rdquo;. The second number is the <em>variance</em>, the square of the standard deviation: {m:N(1005, 16)} and {m:N(1005, 4^2)} are the same distribution, with {m:sigma=4}.</p>
@@ -220,12 +221,14 @@
     <div class="worked">
       <h3>Worked example: less than</h3>
       <p>{m:X sim N(1005, 16)}. Find {m:P(X<1001.4)}, to 4 decimal places.</p>
+      <figure class="figure-lg">{fig:normal-rice-less-than}<figcaption>Less than: the area to the left of 1001.4.</figcaption></figure>
       <ol class="steps"><li>{m:sigma=sqrt(16)=4}. A lower value 10 standard deviations below the mean is {m:1005-40=965}.</li><li>Lower value 965, upper value 1001.4, {m:sigma=4}, {m:mu=1005}: the calculator gives 0.184060&hellip;</li></ol>
       <p>So {m:P(X<1001.4)=0.1841} to 4 decimal places.</p>
     </div>
     <div class="worked">
       <h3>Worked example: more than</h3>
       <p>With the same model, find {m:P(X>1012)}, to 4 decimal places.</p>
+      <figure class="figure-lg">{fig:normal-rice-more-than}<figcaption>More than: the area to the right of 1012.</figcaption></figure>
       <ol class="steps"><li>Lower value 1012, upper value {m:1005+40=1045}, {m:sigma=4}, {m:mu=1005}: the calculator gives 0.040059&hellip;</li><li>Or, with an upper value only: {m:P(X<1012)=0.959941}, so {m:P(X>1012)=1-0.959941=0.040059}.</li></ol>
       <p>So {m:P(X>1012)=0.0401} to 4 decimal places. About 4 bags in every 100 weigh more than 1012 grams.</p>
     </div>
@@ -338,7 +341,8 @@
       <ol class="steps"><li>{m:sigma=2}, so {m:z=frac(13.32-15, 2)=-0.84}.</li><li>{m:P(X>13.32)=P(Z>-0.84)}. By symmetry, {m:P(Z>-0.84)=P(Z<0.84)}.</li><li>The calculator (with {m:sigma=1}, {m:mu=0}) gives {m:P(Z<0.84)=0.799546} (a table gives 0.7995).</li><li>In the same way, the area to the left of {m:-0.84} is {m:P(Z<-0.84)=P(Z>0.84)=1-0.799546=0.200454}.</li></ol>
       <p>So {m:P(X>13.32)=0.7995} to 4 decimal places.</p>
     </div>
-    <figure class="figure-lg">{fig:normal-standard-shaded}<figcaption>{m:P(Z>-0.84)}: the hatched area. By symmetry it is the same size as the area to the left of 0.84.</figcaption></figure>
+    <figure class="figure-lg">{fig:normal-standard-shaded}<figcaption>{m:P(Z>-0.84)}: the hatched area.</figcaption></figure>
+    <figure class="figure-lg">{fig:normal-standard-mirror}<figcaption>{m:P(Z<0.84)}: the mirror image, so by symmetry the same size.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:X sim N(90, 64)}. Find {m:P(X<99.2)}, to 4 decimal places, by standardising.</p>
@@ -536,6 +540,7 @@
     <div class="worked">
       <h3>Worked example: an unknown mean</h3>
       <p>{m:X sim N(mu, 9)} and {m:P(X<20)=0.85}. Find {m:mu}, to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:normal-unknown-mean}<figcaption>More than half of the area is to the left of 20, so 20 is above the mean.</figcaption></figure>
       <ol class="steps"><li>Area 0.85 gives {m:z=1.036433}, and {m:sigma=3}.</li><li>{m:frac(20-mu, 3)=1.036433}, so {m:20-mu=3.109300}.</li><li>{m:mu=20-3.109300=16.890700}.</li></ol>
       <p>So {m:mu=16.9} to 3 significant figures. Check: with {m:mu=16.8907}, {m:P(X<20)=0.85}.</p>
     </div>
@@ -548,6 +553,7 @@
     <div class="worked">
       <h3>Worked example: both unknown</h3>
       <p>{m:X sim N(mu, sigma^2)}, {m:P(X<31)=0.1} and {m:P(X>58)=0.25}. Find {m:sigma} and {m:mu}, each to 3 significant figures.</p>
+      <figure class="figure-lg">{fig:normal-both-unknown}<figcaption>31 cuts off a lower tail of 0.1, and 58 an upper tail of 0.25. So the mean is between them.</figcaption></figure>
       <ol class="steps"><li>Area 0.1 gives {m:z=-1.281552}: {m:31-mu=-1.281552 sigma}.</li><li>Area {m:1-0.25=0.75} gives {m:z=0.674490}: {m:58-mu=0.674490 sigma}.</li><li>Subtract the first equation from the second: the {m:mu} goes. {m:58-31=27} and {m:0.674490-(-1.281552)=1.956042}, so {m:27=1.956042 sigma} and {m:sigma=13.8034}.</li><li>{m:mu=31+1.281552*13.8034=48.6898}.</li></ol>
       <p>So {m:sigma=13.8} and {m:mu=48.7}, to 3 significant figures. Check: 31 is below the mean and 58 is above it, as the probabilities say.</p>
     </div>
@@ -640,6 +646,7 @@
       <h3>Worked example: a sample that does not fit</h3>
       <p>50 parcels at a depot have a mean mass of 2.1 kg, a median of 1.5 kg and a standard deviation of 1.6 kg. Is a normal model reasonable?</p>
       <ol class="steps"><li>The mean is well above the median, so a few heavy parcels pull the mean up: the masses are not symmetrical.</li><li>{m:N(2.1, 1.6^2)} gives {m:P(X<0)=0.0947}: about 9% of parcels would have a negative mass, which is impossible.</li></ol>
+      <figure class="figure-lg">{fig:normal-parcels}<figcaption>{m:N(2.1, 1.6^2)}. The hatched area is the probability that the model gives to masses below 0 kg.</figcaption></figure>
       <p>So a normal model is not reasonable for these masses.</p>
     </div>
     <div class="worked faded">
