@@ -15,6 +15,7 @@ import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/continuous-random-
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'continuous-random-variables.html'), 'utf8');
 
@@ -403,4 +404,12 @@ test('the two rules are named in the order they are listed, and the wording of t
   assert.doesNotMatch(page, /bottom limit/, 'lower and upper limit');
   assert.doesNotMatch(page, /\bh\(x\)/, 'h is a height on this page, never a function');
   assert.match(page, /mathematics degrees often start from densities/);
+});
+
+test('the narrow classes hold the areas under the curve', () => {
+  const svg = FIGURES['continuous-random-variables-narrow']();
+  const [from, to, heights] = ['lo', 'hi', 'fd'].map((name) => numberDataOf(svg, name));
+  assert.equal(heights.length, 16);
+  assert.ok(isClose(heights.reduce((sum, height, i) => sum + height * (to[i] - from[i]), 0), 1), 'the bars have total area 1');
+  heights.forEach((height, i) => assert.ok(isClose(height, callDensity((from[i] + to[i]) / 2), 0.002), `class ${i + 1}`));
 });
