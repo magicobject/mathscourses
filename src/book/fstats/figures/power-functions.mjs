@@ -46,6 +46,7 @@ const rosesBarsFor = (probability) => {
     xlabel: `Roses that wilt, x, if p = ${probability}`,
     xTickStep: 5,
     yStep: 0.05,
+    ymax: 0.35, // one scale for the three charts, so their bars can be compared
     id: `power-functions-roses-${probability * 10}`,
     title: `A bar chart of the number of roses that wilt if the true probability is ${probability}, with the critical region hatched`,
     desc: `Bars for 0 to 20 roses. ${ROSE_DESCRIPTIONS[probability]}`,
