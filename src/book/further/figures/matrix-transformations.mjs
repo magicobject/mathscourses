@@ -161,9 +161,9 @@ export const FIGURES = {
 
   // ---- lesson 2: a reflection in the line y = x ----
   'matrix-transformations-reflect': () => {
-    const picture = transform([[0, 1], [1, 0]], { x: [-1, 4], y: [-1, 4], square: false, basis: false });
-    picture.mirrorLine(1, { at: [2.45, 3.5], gap: [-0.5, -0.04] });
-    picture.shape([[1, 0], [3, 0], [3, 1]], { label: 'T', imageLabel: `T${PRIME}` });
+    const picture = transform([[0, 1], [1, 0]], { x: [-1, 4], y: [-1, 4], width: 480, square: false, basis: false });
+    picture.mirrorLine(1, { at: [2.1, 3.5], gap: [-0.5, -0.04] });
+    picture.shape([[1, 0], [3, 0], [3, 1]], { label: 'T', imageLabel: `T${PRIME}`, labelAt: [2.65, 0.37] });
     return picture.svg({
       id: 'matrix-transformations-reflect',
       title: 'A triangle T and its image T prime under the reflection in the line y = x',
