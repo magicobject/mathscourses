@@ -219,8 +219,8 @@ export const FIGURES = {
     graph.curve(rectangularHeight, { from, to });
     graph.straight(RECTANGULAR.tangentGradient, RECTANGULAR.tangentIntercept, { cls: 'tangent' });
     graph.point(6, 1.5, { label: 'P', dx: 14, dy: -14 });
-    graph.point(12, 0, { label: '(12, 0)', dx: 0, dy: 40, anchor: 'middle' });
-    graph.point(0, 3, { label: '(0, 3)', dx: -14, dy: 28, anchor: 'end' });
+    graph.point(12, 0, { label: '(12, 0)', dx: 0, dy: 52, anchor: 'middle' });
+    graph.point(0, 3, { label: '(0, 3)', dx: -14, dy: 42, anchor: 'end' });
     return graph.svg({
       id: 'conics-focus-directrix-rectangular',
       title: 'The rectangular hyperbola x y equals 9 with its tangent at the point P, and the two points where the tangent meets the axes',

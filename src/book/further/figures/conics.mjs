@@ -123,7 +123,7 @@ export const FIGURES = {
     graph.point(3, 0, { label: '(3, 0)', dx: 12, dy: -14 });
     graph.point(-3, 0, { label: '(-3, 0)', dx: -12, dy: -14, anchor: 'end' });
     graph.point(0, 2, { label: '(0, 2)', dx: 12, dy: -14 });
-    graph.point(0, -2, { label: '(0, -2)', dx: 12, dy: 30 });
+    graph.point(0, -2, { label: '(0, -2)', dx: 12, dy: 40 });
     return graph.svg({
       id: 'conics-ellipse',
       title: 'The ellipse x squared over 9 plus y squared over 4 equals 1, with the four points where it meets the axes',
@@ -186,7 +186,7 @@ export const FIGURES = {
     const largestParameter = 1.44;
     graph.parametric((u) => questionUpperPoint(u)[0], (u) => questionUpperPoint(u)[1], -largestParameter, largestParameter);
     graph.parametric((u) => questionLowerPoint(u)[0], (u) => questionLowerPoint(u)[1], -largestParameter, largestParameter);
-    graph.point(0, 2, { label: '(0, 2)', dx: 12, dy: 30 });
+    graph.point(0, 2, { label: '(0, 2)', dx: 12, dy: 40 });
     graph.point(0, -2, { label: '(0, -2)', dx: 12, dy: -14 });
     return graph.svg({
       id: 'conics-which-conic',

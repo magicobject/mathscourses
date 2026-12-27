@@ -35,13 +35,14 @@ const HEAVY_STROKE = 7;
 /** The scale numbers, written along the bottom and left edges of the picture (outside the grid, so nothing is drawn through them). */
 function edgeNumbers(graph, { xstep, ystep, skipX = [], skipY = [], xtext = String, ytext = String }) {
   const bottom = graph.Y(graph.ymin) + 36;
-  for (let x = Math.ceil(graph.xmin / xstep) * xstep; x <= graph.xmax + 1e-9; x += xstep) {
-    if (skipX.some((skipped) => Math.abs(skipped - x) < 1e-9)) continue;
-    graph.raw(`<text class="svg-t small" x="${graph.X(x).toFixed(2)}" y="${bottom.toFixed(2)}" text-anchor="middle">${label(xtext(Math.round(x * 1000) / 1000))}</text>`);
-  }
+  // up the side first: the stylesheet lowers a centred number that follows a tick
   for (let y = Math.ceil(graph.ymin / ystep) * ystep; y <= graph.ymax + 1e-9; y += ystep) {
     if (skipY.some((skipped) => Math.abs(skipped - y) < 1e-9)) continue;
     graph.raw(`<text class="svg-t small" x="${(graph.X(graph.xmin) - 10).toFixed(2)}" y="${(graph.Y(y) + 7).toFixed(2)}" text-anchor="end">${label(ytext(Math.round(y * 1000) / 1000))}</text>`);
+  }
+  for (let x = Math.ceil(graph.xmin / xstep) * xstep; x <= graph.xmax + 1e-9; x += xstep) {
+    if (skipX.some((skipped) => Math.abs(skipped - x) < 1e-9)) continue;
+    graph.raw(`<text class="svg-t small" x="${graph.X(x).toFixed(2)}" y="${bottom.toFixed(2)}" text-anchor="middle">${label(xtext(Math.round(x * 1000) / 1000))}</text>`);
   }
 }
 
@@ -80,9 +81,9 @@ export const FIGURES = {
     graph.hline(2);
     graph.curve(linearOverLinear, { from: -4, to: 7 });
     graph.point(-1, 0, { label: '(-1, 0)', dx: -10, dy: 38, anchor: 'end' });
-    graph.point(0, -2, { label: '(0, -2)', dx: -14, dy: 24, anchor: 'end' });
+    graph.point(0, -2, { label: '(0, -2)', dx: -14, dy: 46, anchor: 'end' });
     graph.text(1.2, -4.6, 'x = 1', { anchor: 'start' });
-    graph.text(6.9, 0.9, 'y = 2', { anchor: 'end' });
+    graph.text(-3.9, 2.6, 'y = 2', { anchor: 'start' });
     return graph.svg({
       id: 'rational-graphs-linear',
       title: 'The curve y equals (2x plus 2) over (x minus 1), with its asymptotes x equal to 1 and y equal to 2 and the two points where it meets the axes',
@@ -255,7 +256,7 @@ export const FIGURES = {
     graph.point(-1, -4, { label: '(-1, -4)', dx: -6, dy: -18, anchor: 'end' });
     graph.text(1.15, -8.6, 'x = 1', { anchor: 'start' });
     graph.text(-4.9, 4.8, 'y = 4', { anchor: 'start' });
-    graph.text(6.9, -5.8, 'y = -4', { anchor: 'end' });
+    graph.text(6.9, -6.3, 'y = -4', { anchor: 'end' });
     return graph.svg({
       id: 'rational-graphs-range',
       title: 'The curve y equals (x squared minus 2x plus 5) over (x minus 1), with the horizontal lines y equal to 4 and y equal to minus 4 touching its two turning points',

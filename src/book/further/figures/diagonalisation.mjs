@@ -77,8 +77,9 @@ export const FIGURES = {
   'diagonalisation-settling': () => {
     // the axes cross at (0.5, 0), not the origin, so the tick numbers are written here and the plane's own "O" and end numbers are left out
     const graph = plane({ xmin: 0.5, xmax: 1.1, ymin: 0, ymax: 0.5, xstep: 0.1, ystep: 0.1, width: 720, height: 440, tickLabels: false });
-    for (const x of [0.6, 0.7, 0.8, 0.9, 1]) graph.text(x, 0, String(x), { cls: 'small', dy: 32 });
+    // up the side first: the stylesheet lowers a centred number that follows a tick
     for (const y of [0.1, 0.2, 0.3, 0.4]) graph.text(0.5, y, String(y), { cls: 'small', anchor: 'end', dx: -12, dy: 6 });
+    for (const x of [0.6, 0.7, 0.8, 0.9, 1]) graph.text(x, 0, String(x), { cls: 'small', dy: 40 });
     graph.line(0.5, 0.5, 1, 0, { cls: 'guide' });
     SETTLING_POWERS.forEach((times) => {
       const [x, y] = settlingPoint(times);

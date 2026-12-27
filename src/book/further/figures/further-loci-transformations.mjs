@@ -38,11 +38,12 @@ function equalPlane({ xmin, xmax, ymin, ymax, step, xlabel = 'x', ylabel = 'y', 
 /** The scale numbers, written along the bottom and left edges of the picture (outside the grid, so nothing is drawn through them). */
 function edgeNumbers(graph, { xstep, ystep }) {
   const lowerEdge = graph.Y(graph.ymin) + 46;
-  for (let x = Math.ceil(graph.xmin / xstep) * xstep; x <= graph.xmax + 1e-9; x += xstep) {
-    graph.raw(`<text class="svg-t" x="${graph.X(x).toFixed(2)}" y="${lowerEdge.toFixed(2)}" text-anchor="middle">${label(String(Math.round(x * 1000) / 1000))}</text>`);
-  }
+  // up the side first: the stylesheet lowers a centred number that follows a tick
   for (let y = Math.ceil(graph.ymin / ystep) * ystep; y <= graph.ymax + 1e-9; y += ystep) {
     graph.raw(`<text class="svg-t" x="${(graph.X(graph.xmin) - 18).toFixed(2)}" y="${(graph.Y(y) + 7).toFixed(2)}" text-anchor="end">${label(String(Math.round(y * 1000) / 1000))}</text>`);
+  }
+  for (let x = Math.ceil(graph.xmin / xstep) * xstep; x <= graph.xmax + 1e-9; x += xstep) {
+    graph.raw(`<text class="svg-t" x="${graph.X(x).toFixed(2)}" y="${lowerEdge.toFixed(2)}" text-anchor="middle">${label(String(Math.round(x * 1000) / 1000))}</text>`);
   }
 }
 

@@ -4,6 +4,7 @@
 // matrix keeps in place.
 //   1. The vectors (1, 1) and (1, 0), and their images (5, 5) and (4, 2), with the two invariant lines y = x and y = -2x.
 import { plane } from '../../alevel/figure-lib.mjs';
+import { yNameBesideAxis } from '../graph-marks.mjs';
 
 /** The matrix of the figure. */
 export const FIGURE_MATRIX = [[4, 1], [2, 3]];
@@ -50,11 +51,11 @@ export const FIGURES = {
     graph.point(awX, awY, { label: 'Aw', dx: 14, dy: -14 });
     graph.text(4.4, 5.5, 'the line y = x', { anchor: 'end' });
     graph.text(2.9, -1.7, 'the line y = -2x', { anchor: 'start' });
-    return graph.svg({
+    return yNameBesideAxis(graph.svg({
       id: 'eigenvalues-eigenvectors-lines',
       title: 'Two vectors and their images under the matrix with rows (4, 1) and (2, 3), with the two lines through the origin that the matrix keeps in place',
       desc: 'Axes marked x and y with the same scale on both, from minus 2 to 6 across and from minus 3 to 6 up. Two dashed lines pass through the origin: the line y = x and the line y = -2x. The dot v at (1, 1) and its image Av at (5, 5) are both on the line y = x, so the matrix has sent v to a point five times as far from the origin on the same line. The dot w at (1, 0) is sent to the dot Aw at (4, 2), which is not on the line through the origin and w, so w is turned as well as stretched.',
-    });
+    }));
   },
   'eigenvalues-eigenvectors-mirror': () => {
     const graph = equalPlane([-4, 4.7], [-2, 2.5], 58);
