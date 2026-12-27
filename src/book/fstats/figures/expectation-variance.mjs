@@ -19,6 +19,9 @@ const onSharedScale = (table) => Array.from({ length: 13 }, (_, value) => [value
 const meanOf = (table) => Number(table.reduce((total, [value, probability]) => total + value * probability, 0).toFixed(6));
 const listFares = TAXI_FARES.map(([value, probability]) => `P(Y = ${value}) is ${probability}`).join(', ');
 
+/** Lesson 6's worked example: a distribution whose mode, median and mean all differ. */
+export const THREE_AVERAGES = [[1, 0.3], [2, 0.25], [3, 0.15], [4, 0.2], [5, 0.1]];
+
 export const FIGURES = {
   // ---- lesson 1: the bars balance at the mean ----
   'expectation-variance-balance': () => barsWithMean({
@@ -65,5 +68,16 @@ export const FIGURES = {
     id: 'expectation-variance-fares',
     title: 'A bar chart of the fare for the same journeys, on the same scale from 0 to 12',
     desc: `The same three bars, with the same heights, further to the right and twice as far apart. A dashed line marks the mean, ${meanOf(TAXI_FARES)}. The heights are: ${listFares}.`,
+  }),
+
+  // ---- lesson 6: the mode, the median and the mean of one lopsided distribution ----
+  'expectation-variance-three-averages': () => barsWithMean({
+    table: THREE_AVERAGES,
+    marks: [{ at: 1, label: 'mode', row: 2 }, { at: 2, label: 'median', row: 2 }, { at: meanOf(THREE_AVERAGES), label: `mean ${meanOf(THREE_AVERAGES)}`, row: 1 }],
+    xlabel: 'Value, x',
+    yStep: 0.2,
+    id: 'expectation-variance-three-averages',
+    title: 'A bar chart of a lopsided distribution with its mode, median and mean marked',
+    desc: `Five bars at x = 1 to 5. The tallest is at the left, at 1. The heights are: ${THREE_AVERAGES.map(([x, p]) => `P(X = ${x}) is ${p}`).join(', ')}. Three dashed lines mark the mode, 1, the median, 2, and the mean, ${meanOf(THREE_AVERAGES)}, from left to right.`,
   }),
 };

@@ -507,7 +507,10 @@ test('the figures are drawn from the lesson tables, with the right mean marked, 
   const meanMark = (svg) => Number(/data-mark="([-\d.]+)"/.exec(svg)[1]);
   const meanOf = (pairs) => num(add(...pairs.map(([x, p]) => mul(x, p))));
   const varianceOf = (pairs) => num(sub(add(...pairs.map(([x, p]) => mul(x * x, p))), square(meanOf(pairs))));
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['expectation-variance-balance', 'expectation-variance-close', 'expectation-variance-far', 'expectation-variance-fares', 'expectation-variance-miles']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['expectation-variance-balance', 'expectation-variance-close', 'expectation-variance-far', 'expectation-variance-fares', 'expectation-variance-miles', 'expectation-variance-three-averages']);
+  const averages = FIGURES['expectation-variance-three-averages']();
+  assert.deepEqual(bars(averages), [[1, 0.3], [2, 0.25], [3, 0.15], [4, 0.2], [5, 0.1]]);
+  assert.deepEqual(numberDataOf(averages, 'mark'), [1, 2, meanOf(bars(averages))], 'the mode, the median and the mean');
   const balance = FIGURES['expectation-variance-balance']();
   assert.deepEqual(bars(balance), [[0, 0.5], [1, 0.3], [3, 0.15], [10, 0.05]]);
   assert.equal(meanMark(balance), meanOf(bars(balance)));

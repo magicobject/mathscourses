@@ -61,12 +61,14 @@ test.describe('the continuous mean and variance page marks answers as it promise
 });
 
 test.describe('the continuous mean and variance page is well formed', () => {
-  test('its figures are drawn: the mean as a balance point, and the three averages of a skewed density', async ({ page }) => {
+  test('its figures are drawn: the mean as a balance point, a density that folds and one that does not, and the three averages of a skewed density', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
-    await expect(curves).toHaveCount(2);
+    await expect(curves).toHaveCount(4);
     await expect(curves.nth(0).locator('[data-mark]')).toHaveCount(1);
-    await expect(curves.nth(1).locator('[data-mark]')).toHaveCount(3);
+    await expect(curves.nth(1).locator('[data-mark]')).toHaveCount(1);
+    await expect(curves.nth(2).locator('[data-mark]')).toHaveCount(2);
+    await expect(curves.nth(3).locator('[data-mark]')).toHaveCount(3);
   });
 
   test('the page fits a 320px screen with no sideways scroll, and every formula fits its column, light and dark', async ({ page }) => {

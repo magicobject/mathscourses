@@ -48,6 +48,9 @@ function expectedBars({ classes, ...meta }) {
   return finish('expectedBars', p, meta, ` data-classes="${classes.length}"`);
 }
 
+/** Lesson 2's die, rolled 120 times: how often each face came up. */
+export const DIE_ROLLS = [12, 27, 14, 29, 16, 22];
+
 export const FIGURES = {
   // ---- lesson 2: the 5% critical region with 3 degrees of freedom ----
   'chi-squared-goodness-of-fit-tail': () => densityCurve({
@@ -87,5 +90,17 @@ export const FIGURES = {
     id: 'chi-squared-goodness-of-fit-after',
     title: 'The four expected frequencies after the last three classes are joined, with a dashed line at 5',
     desc: `Four bars: ${ERRORS_AFTER.map(({ name, expected }) => `${name} errors, ${expected.toFixed(2)}`).join('; ')}. Every bar now reaches above the dashed line at 5.`,
+  }),
+
+  // ---- lesson 2: a flat model against uneven counts ----
+  'chi-squared-goodness-of-fit-die': () => comparisonBars({
+    categories: ['1', '2', '3', '4', '5', '6'],
+    observed: DIE_ROLLS,
+    expected: DIE_ROLLS.map(() => 20),
+    xlabel: 'Face of the die',
+    yStep: 10,
+    id: 'chi-squared-goodness-of-fit-die',
+    title: 'Observed and expected frequencies for the six faces of a die rolled 120 times',
+    desc: `Six pairs of bars, one for each face. The hatched expected bars are all the same height, 20. The solid observed bars are uneven: ${DIE_ROLLS.join(', ')}. Three are below 20 and three are above it.`,
   }),
 };

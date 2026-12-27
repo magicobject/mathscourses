@@ -61,16 +61,29 @@ export function eventLine({ length, events, unitLabel, tickEvery = 1, id, title,
 const attributeOf = (tag, name) => Number(new RegExp(`${name}="([-\\d.]+)"`).exec(tag)[1]);
 
 /** distributionBars with a dashed vertical line at `mark.at` (for example the mean) and its label above the picture's
- * top edge of the bars. The line's position is read back from the bars' own positions, so it always agrees with them. */
-export function barsWithMean({ mark, ...barOptions }) {
+ * top edge of the bars. The line's position is read back from the bars' own positions, so it always agrees with them.
+ * `marks` takes several in place of one: [{ at, label, row }], each name centred over its own line, row 1 the highest. Give two
+ * marks that are close different rows, and a yStep that leaves room above the bars. */
+export function barsWithMean({ mark, marks, ...barOptions }) {
   const svg = distributionBars(barOptions);
-  if (!mark || !Number.isFinite(mark.at) || !mark.label) throw new Error('barsWithMean: give mark: { at, label }');
+  if (mark && marks) throw new Error('barsWithMean: give mark or marks, not both');
+  const allMarks = marks ?? [mark];
+  if (!Array.isArray(allMarks) || allMarks.length < 1 || !allMarks.every((each) => each && Number.isFinite(each.at) && each.label)) throw new Error('barsWithMean: give mark: { at, label }, or marks: a list of them');
   const bars = [...svg.matchAll(/<rect [^>]*data-x="[^"]*"[^>]*>/g)].map(([tag]) => ({ x: attributeOf(tag, 'data-x'), centre: attributeOf(tag, ' x') + attributeOf(tag, 'width') / 2, bottom: attributeOf(tag, ' y') + attributeOf(tag, 'height') }));
   if (bars.length < 2) throw new Error('barsWithMean: needs at least two bars to place the line');
   const [first, last] = [bars[0], bars[bars.length - 1]];
-  if (mark.at < first.x || mark.at > last.x) throw new Error(`barsWithMean: the mark at ${mark.at} is outside the bars`);
-  const at = first.centre + ((mark.at - first.x) / (last.x - first.x)) * (last.centre - first.centre);
+  for (const { at: value } of allMarks) if (value < first.x || value > last.x) throw new Error(`barsWithMean: the mark at ${value} is outside the bars`);
+  const placeOf = (value) => first.centre + ((value - first.x) / (last.x - first.x)) * (last.centre - first.centre);
   const top = attributeOf(/<line class="axis" x1="([\d.]+)" y1="[\d.]+" x2="\1"[^>]*>/.exec(svg)[0], 'y2'); // the vertical axis's upper end
+  if (marks) {
+    const named = marks.map(({ at: value, label: name, row = 1 }) => {
+      const baseline = top + 14 + (row - 1) * 28;
+      return `<line class="guide mean-mark" data-mark="${num(value)}" x1="${fmt(placeOf(value))}" y1="${fmt(bars[0].bottom)}" x2="${fmt(placeOf(value))}" y2="${fmt(baseline + 7)}"/>`
+        + `<text class="svg-t small mean-label" x="${fmt(placeOf(value))}" y="${fmt(baseline)}" text-anchor="middle">${label(name)}</text>`;
+    });
+    return svg.replace('</svg>', `${named.join('')}</svg>`);
+  }
+  const at = placeOf(mark.at);
   const anchor = at > 520 ? 'end' : 'start';
   const textX = anchor === 'end' ? at - 8 : at + 8;
   const extra = `<line class="guide mean-mark" data-mark="${num(mark.at)}" x1="${fmt(at)}" y1="${fmt(bars[0].bottom)}" x2="${fmt(at)}" y2="${fmt(top)}"/>`

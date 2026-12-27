@@ -379,3 +379,11 @@ test('the typing errors before and after combining: the small classes add up to 
   assert.deepEqual(textDataOf(before, 'small'), heights.map((height) => String(height < 5)));
   assert.ok(combined.every((height) => height >= 5));
 });
+
+test('the die picture draws the counts of the table, against a flat model with the same total', () => {
+  const figure = FIGURES['chi-squared-goodness-of-fit-die']();
+  const observed = numberDataOf(figure, 'observed');
+  assert.deepEqual(observed, [12, 27, 14, 29, 16, 22]);
+  assert.equal(observed.reduce((total, count) => total + count, 0), 120);
+  assert.deepEqual(numberDataOf(figure, 'expected'), [20, 20, 20, 20, 20, 20]);
+});

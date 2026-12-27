@@ -47,6 +47,9 @@ test('barsWithMean draws every bar and a dashed line at the mark, between the ri
   assert.match(svg, /class="svg-t small mean-label"[^>]*>mean 1\.7</);
   assert.throws(() => barsWithMean({ table: [[0, 0.5], [1, 0.5]], mark: { at: 2, label: 'm' }, xlabel: 'x', ...meta('m') }), /outside/);
   assert.throws(() => barsWithMean({ table: [[0, 0.5], [1, 0.5]], xlabel: 'x', ...meta('m') }), /mark/);
+  assert.throws(() => barsWithMean({ table: [[0, 0.5], [1, 0.5]], marks: [], xlabel: 'x', ...meta('m') }), /mark/);
+  assert.throws(() => barsWithMean({ table: [[0, 0.5], [1, 0.5]], marks: [{ at: 0, label: 'a' }, { at: 2, label: 'b' }], xlabel: 'x', ...meta('m') }), /outside/);
+  assert.throws(() => barsWithMean({ table: [[0, 0.5], [1, 0.5]], mark: { at: 0, label: 'a' }, marks: [{ at: 1, label: 'b' }], xlabel: 'x', ...meta('m') }), /not both/);
   assert.throws(() => barsWithMean({ table: [[0, 1]], mark: { at: 0, label: 'm' }, xlabel: 'x', ...meta('m') }), /two bars/);
   assert.throws(() => barsWithMean({ table: [[0, 0.5], [1, 0.5]], mark: { at: 0.5, label: 'm' }, xlabel: 'x', id: 'm', title: '', desc: 'd' }), /title/);
 });
@@ -339,4 +342,18 @@ test('every added figure is deterministic and its output is pinned', () => {
     const digest = createHash('sha256').update(first).digest('hex').slice(0, 16);
     assert.equal(digest, PINNED[name], `${name} digest`);
   }
+});
+
+test('barsWithMean places several marks on the scale of the bars, each named over its own line, row 2 lower than row 1', () => {
+  const svg = barsWithMean({ table: [[0, 0.5], [1, 0.5]], marks: [{ at: 0.25, label: 'a', row: 2 }, { at: 0.7, label: 'b' }], xlabel: 'x', ...meta('m') });
+  const read = (tag, name) => Number(new RegExp(` ${name}="([^"]*)"`).exec(tag)[1]);
+  const [first, second] = [...svg.matchAll(/<rect [^>]*data-x="[^"]*"[^>]*>/g)].map(([tag]) => read(tag, 'x') + read(tag, 'width') / 2);
+  const lines = [...svg.matchAll(/<line class="guide mean-mark"[^>]*>/g)].map(([tag]) => tag);
+  const names = [...svg.matchAll(/<text class="svg-t small mean-label"[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(lines.length, 2);
+  [0.25, 0.7].forEach((at, i) => {
+    assert.ok(Math.abs(read(lines[i], 'x1') - (first + at * (second - first))) < 0.05, `the line for ${at} is on the scale`);
+    assert.equal(read(names[i], 'x'), read(lines[i], 'x1'));
+  });
+  assert.ok(Math.abs(read(names[0], 'y') - read(names[1], 'y') - 28) < 0.05);
 });

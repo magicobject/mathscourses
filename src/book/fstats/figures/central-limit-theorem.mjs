@@ -3,7 +3,7 @@
 // at a time to the table of totals (a convolution), so the pictures cannot disagree with the text. A description never
 // gives a number a question asks for. The same four charts are drawn for a skewed population, the repairs. Lesson 3 draws one loaf and the mean of 4 loaves on the same
 // scales, each from its own mean and standard deviation, with the area below the same weight hatched on each.
-import { distributionBars, densityCurve } from '../figure-lib.mjs';
+import { distributionBars, densityCurve, horizontalBars } from '../figure-lib.mjs';
 import { normalCdf } from '../../../../scripts/fstats-distributions.mjs';
 
 const FACES = [1, 2, 3, 4, 5, 6];
@@ -85,6 +85,9 @@ const repairsBarsFor = (bicycles) => distributionBars({
   desc: REPAIRS_DESCRIPTIONS[bicycles],
 });
 
+/** Lesson 5: the sample sizes whose standard errors the text compares. */
+export const LOAF_SAMPLE_SIZES = [4, 16, 100, 400];
+
 export const FIGURES = {
   ...Object.fromEntries([1, 2, 5, 30].map((dice) => [`central-limit-theorem-dice-${dice}`, () => barsFor(dice)])),
   // ---- lesson 3: the same weight, on the curve for one loaf and then on the curve for the mean of 4 loaves ----
@@ -113,4 +116,14 @@ export const FIGURES = {
 
   // ---- lesson 2: the same sequence for a skewed population ----
   ...Object.fromEntries([1, 2, 5, 30].map((bicycles) => [`central-limit-theorem-repairs-${bicycles}`, () => repairsBarsFor(bicycles)])),
+
+  // ---- lesson 5: the standard error falls more and more slowly as the sample grows ----
+  'central-limit-theorem-standard-errors': () => horizontalBars({
+    categories: LOAF_SAMPLE_SIZES.map((loaves) => `${loaves} loaves`),
+    values: LOAF_SAMPLE_SIZES.map((loaves) => ONE_LOAF.sigma / Math.sqrt(loaves)),
+    xlabel: 'Standard error, g',
+    id: 'central-limit-theorem-standard-errors',
+    title: 'The standard error of the mean for samples of 4, 16, 100 and 400 loaves',
+    desc: 'Four horizontal bars, each shorter than the one above it. They are 10 g for 4 loaves, 5 g for 16, 2 g for 100 and 1 g for 400. The first two differ by much more than the last two.',
+  }),
 };
