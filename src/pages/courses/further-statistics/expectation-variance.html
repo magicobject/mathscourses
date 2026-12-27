@@ -334,6 +334,8 @@
     <p><b>An example first.</b> A taxi charges &pound;3 plus &pound;2 for every mile. {m:X} is the number of miles in a journey, with {m:P(X=1)=0.4}, {m:P(X=2)=0.4} and {m:P(X=4)=0.2}. The fare is {m:Y=3+2X}. Replace each value of {m:X} by its fare: 1 mile costs 5, 2 miles cost 7 and 4 miles cost 11, with the same probabilities 0.4, 0.4 and 0.2.</p>
     <p>For {m:X}: {m:E(X)=0.4+0.8+0.8=2} and {m:E(X^2)=0.4+1.6+3.2=5.2}, so {m:Var(X)=5.2-4=1.2}. For the fares: {m:E(Y)=5*0.4+7*0.4+11*0.2=7} and {m:E(Y^2)=25*0.4+49*0.4+121*0.2=53.8}, so {m:Var(Y)=53.8-49=4.8}.</p>
     <p>Look at what happened. The mean went from 2 to 7, which is {m:3+2*2}: the same coding as the fare. The variance went from 1.2 to 4.8, which is {m:2^2*1.2}. The &pound;3 did not appear in the variance at all.</p>
+    <figure class="figure-lg">{fig:expectation-variance-miles}<figcaption>The miles, {m:X}, with the mean at 2.</figcaption></figure>
+    <figure class="figure-lg">{fig:expectation-variance-fares}<figcaption>The fare, {m:Y=3+2X}, on the same scale. The bars keep their heights. Multiplying by 2 makes every gap twice as wide, so the distribution spreads out. Adding 3 only slides all the bars and the mean along together, so it changes no distance from the mean.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {term:linear-coding} means changing {m:X} into {m:aX+b}, where {m:a} and {m:b} are constants. Then</p>
       <p>{md:E(aX+b)=a E(X)+b}</p>
