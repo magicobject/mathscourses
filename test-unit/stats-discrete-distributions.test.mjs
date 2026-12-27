@@ -491,7 +491,7 @@ test('every figure is drawn from the distribution worked out here, and is on the
     'discrete-distributions-which-formula': [1, 2, 3, 4].map((x) => [x, frac(5 - x, 10)]),
   };
   for (const id of ['at-most', 'between', 'at-least']) expected[`discrete-distributions-${id}`] = [[0, '0.08'], [1, '0.22'], [2, '0.35'], [3, '0.25'], [4, '0.1']];
-  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'discrete-distributions-number-lines'].sort());
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'discrete-distributions-number-lines', 'discrete-distributions-two-checks'].sort());
   for (const [id, table] of Object.entries(expected)) {
     const svg = FIGURES[id]();
     assert.ok(close(barsOf(svg), table), `${id}: the bars are ${JSON.stringify(barsOf(svg))}`);
@@ -556,4 +556,13 @@ test('every exam part has a mark scheme with one line per mark, and the marks in
     const lines = (/<ul class="markscheme">([\s\S]*?)<\/ul>/.exec(question.block)?.[1].match(/<li>/g) ?? []).length;
     assert.equal(lines, question.marks, plain(question.text).slice(0, 60));
   }
+});
+
+test('the two-checks tree gives the distribution the worked example finds', () => {
+  const svg = FIGURES['discrete-distributions-two-checks']();
+  const branches = [...svg.matchAll(/data-path="([\d.]+)" data-p="([\d.]+)">[\s\S]*?text-anchor="start">([^<]*(?:<tspan[^>]*>[^<]*<\/tspan>[^<]*)*)<\/text>/g)].map((m) => ({ path: m[1], p: Number(m[2]), label: m[3].replace(/<[^>]+>/g, '') }));
+  const first = Object.fromEntries(branches.filter((b) => !b.path.includes('.')).map((b) => [b.path, b.p]));
+  const totals = [0, 0, 0];
+  for (const b of branches.filter((each) => each.path.includes('.'))) totals[Number(b.label.at(-1))] += first[b.path[0]] * b.p;
+  assert.deepEqual(totals.map((t) => Number(t.toFixed(6))), [0.02, 0.26, 0.72]);
 });
