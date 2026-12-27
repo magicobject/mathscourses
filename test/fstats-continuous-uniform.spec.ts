@@ -61,10 +61,11 @@ test.describe('the continuous uniform page marks answers as it promises', () => 
 });
 
 test.describe('the continuous uniform page is well formed', () => {
-  test('its figure is drawn: a rectangle density with one hatched strip', async ({ page }) => {
+  test('its figures are drawn: the rectangle and its area, two widths, one hatched strip, the ramp of F and a rounding error', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
-    await expect(curves).toHaveCount(1);
+    await expect(curves).toHaveCount(2);
+    for (const kind of ['uniformRectangle', 'uniformWidths', 'roundingError']) await expect(page.locator(`svg.graph-svg[data-figure="${kind}"]`), kind).toHaveCount(1);
     await expect(curves.first().locator('.shaded-region')).toHaveCount(1);
   });
 

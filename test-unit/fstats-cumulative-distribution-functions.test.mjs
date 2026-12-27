@@ -15,6 +15,7 @@ import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/cumulative-distrib
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, hatchedStretchesOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'cumulative-distribution-functions.html'), 'utf8');
 
@@ -470,4 +471,16 @@ test('the wording and data of the review fixes hold', () => {
   assert.match(page, /medical statistics often plots survival curves/);
   // the two AQA exam parts that ask for a probability ask for the exact value
   assert.equal([...page.matchAll(/waits (at most 2|more than 3) minutes\. Give the exact value\./g)].length, 2);
+});
+
+test('the added figures: a difference of areas, the quartiles read across, the join and the jump', () => {
+  const between = FIGURES['cumulative-distribution-functions-between']();
+  assert.deepEqual([hatchedStretchesOf(between), hatchedStretchesOf(between, 'shaded-region-other')], [[[1, 4]], [[1, 2]]]);
+  const quartiles = FIGURES['cumulative-distribution-functions-quartiles']();
+  assert.deepEqual(numberDataOf(quartiles, 'reading-y'), [0.25, 0.5, 0.75]);
+  const levels = numberDataOf(quartiles, 'reading-x').map((mass) => (mass * mass - 1) / 24);
+  levels.forEach((level, i) => assert.ok(isClose(level, [0.25, 0.5, 0.75][i]), `F is ${level}`));
+  const pieces = FIGURES['cumulative-distribution-functions-pieces']();
+  assert.deepEqual([hatchedStretchesOf(pieces), hatchedStretchesOf(pieces, 'shaded-region-other')], [[[0, 3]], [[3, 4]]]);
+  assert.deepEqual(numberDataOf(FIGURES['cumulative-distribution-functions-jump'](), 'jump'), [0.3]);
 });

@@ -590,3 +590,22 @@ test('the spread pictures plot the page\'s sets, about their own mean', () => {
   assert.equal(deviations.reduce((a, b) => a + b, 0), 0);
   for (const words of ['\u22122', '+1', '+3', '\u22124', '+2']) assert.ok(arrows.includes(`>${words}<`), words);
 });
+
+test('the read-offs on the calls graph are the values the worked example finds', () => {
+  const found = [...FIGURES['measures-calls-read-off']().matchAll(/data-read-off="(\d+)" data-read-value="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(found.map(([height]) => height), [20, 40, 60, 72]);
+  found.forEach(([, value], i) => assert.ok(Math.abs(value - [2.22, 4.44, 8.41, 13.85][i]) < 0.006, `${value}`));
+});
+
+test('adding moves the mean and keeps the range; multiplying by 2 doubles both', () => {
+  const rowsOf = (id) => [...FIGURES[id]().matchAll(/data-mean="([\d.]+)" data-range="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(rowsOf('measures-adding'), [[6, 8], [13, 8]]);
+  assert.deepEqual(rowsOf('measures-multiplying'), [[6, 8], [12, 16]]);
+});
+
+test('the load times picture has the worked example values, its median and its mean', () => {
+  const svg = FIGURES['measures-extreme-value']();
+  assert.deepEqual([...svg.matchAll(/data-value="([\d.]+)"/g)].map((m) => Number(m[1])), [1.2, 1.4, 1.3, 1.1, 1.5, 1.3, 9.8]);
+  assert.deepEqual([...svg.matchAll(/data-average="([\d.]+)"/g)].map((m) => m[1]), ['1.30', '2.51']);
+  assert.ok(SOURCE.includes('1.2, 1.4, 1.3, 1.1, 1.5, 1.3 and 9.8 seconds'));
+});

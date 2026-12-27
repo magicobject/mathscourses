@@ -61,11 +61,11 @@ test.describe('the large-sample tests page marks answers as it promises', () => 
 });
 
 test.describe('the large-sample tests page is well formed', () => {
-  test('its figure is drawn: the normal curve with both tails hatched', async ({ page }) => {
+  test('its figures are drawn: the critical region, a two-tailed p-value and a lower-tail test', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const curve = page.locator('svg.graph-svg[data-figure="densityCurve"]');
-    await expect(curve).toHaveCount(1);
-    await expect(curve.locator('.shaded-region')).toHaveCount(2);
+    await expect(curve).toHaveCount(3);
+    for (const [index, tails] of [2, 2, 1].entries()) await expect(curve.nth(index).locator('.shaded-region')).toHaveCount(tails);
   });
 
   test('the page fits a 320px screen with no sideways scroll, and every formula fits its column, light and dark', async ({ page }) => {

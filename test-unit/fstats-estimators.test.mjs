@@ -20,6 +20,7 @@ import { normalCdf } from '../scripts/fstats-distributions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const page = readFileSync(join(root, 'src', 'pages', 'courses', 'further-statistics', 'estimators.html'), 'utf8');
@@ -609,4 +610,15 @@ test('the Spot the mistake options are one right in each, and the multiple-choic
   // the right option is not always first or always the longest
   const positions = multipleChoice.map((q) => [...q.block.matchAll(/<li data-(correct|why)/g)].findIndex((m) => m[1] === 'correct'));
   assert.ok(new Set(positions).size >= 3, `the right option is in ${new Set(positions).size} different positions`);
+});
+
+test('the added figures: deviations from two means, and nine estimates for each divisor', () => {
+  const deviations = FIGURES['estimators-deviations']();
+  assert.deepEqual([numberDataOf(deviations, 'value'), numberDataOf(deviations, 'sample-mean'), numberDataOf(deviations, 'true-mean')], [[1, 3], [2], [4]]);
+  const divisors = FIGURES['estimators-two-divisors']();
+  const samples = [1, 3, 8].flatMap((first) => [1, 3, 8].map((second) => (first - second) ** 2 / 2));
+  assert.deepEqual(numberDataOf(divisors, 'estimate'), [...samples, ...samples.map((estimate) => estimate / 2)]);
+  const trueVariance = (1 + 9 + 64) / 3 - 16;
+  const [unbiased, biased] = numberDataOf(divisors, 'average');
+  assert.ok(isClose(unbiased, trueVariance) && isClose(biased, trueVariance / 2));
 });

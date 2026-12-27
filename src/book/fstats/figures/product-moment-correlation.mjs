@@ -14,6 +14,24 @@ export const HALF_PIPE_DISTANCES = [0, 1, 2, 3, 4, 5, 6];
 export const HALF_PIPE_HEIGHTS = HALF_PIPE_DISTANCES.map((x) => (x - 3) ** 2);
 export const OUTLIER_POINTS = [[1, 5], [2, 3], [3, 6], [4, 4], [5, 5], [15, 20]];
 
+// Lesson 5: two clouds of 40 points. Points spread evenly round a spiral, with more of them near the middle, make the
+// first cloud; stretching it along a slope makes the oval. The second cloud bends, so no oval fits it.
+const CLOUD_SIZE = 40;
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+const spiral = Array.from({ length: CLOUD_SIZE }, (_, i) => {
+  const radius = Math.sqrt(-2 * Math.log(1 - (i + 0.5) / CLOUD_SIZE));
+  return [radius * Math.cos(i * GOLDEN_ANGLE), radius * Math.sin(i * GOLDEN_ANGLE)];
+});
+const to1dp = (value) => Math.round(value * 10) / 10;
+// The outermost points are drawn in a little, so that none looks like an outlier.
+const withoutOutliers = ([u, v]) => { const drawnIn = Math.min(1, 2.1 / Math.hypot(u, v)); return [u * drawnIn, v * drawnIn]; };
+export const OVAL_CLOUD = spiral.map(withoutOutliers).map(([u, v]) => [to1dp(10 + 3 * u), to1dp(10 + 3 * (0.75 * u + 0.66 * v))]);
+export const BENT_CLOUD = spiral.map(([, v], i) => {
+  const across = 1.5 + (17 * i) / (CLOUD_SIZE - 1);
+  return [to1dp(across), to1dp(17 - 0.17 * (across - 10) * (across - 10) + 0.9 * v)];
+});
+const cloud = ({ points, ...meta }) => scatter({ points, x: [0, 20, 5], y: [0, 20, 5], xlabel: 'x', ylabel: 'y', ...meta });
+
 export const FIGURES = {
   'product-moment-correlation-quadrants': () => scatterWithGuides({
     points: pairs(REVISION_HOURS, REVISION_MARKS),
@@ -47,5 +65,19 @@ export const FIGURES = {
     id: 'product-moment-correlation-outlier',
     title: 'Five points close together and one point far away',
     desc: 'Five points with x from 1 to 5 and y between 3 and 6, scattered with no clear direction. A sixth point at (15, 20) is far to the right and high above the others.',
+  }),
+
+  // ---- lesson 5: the condition for the test, met and not met ----
+  'product-moment-correlation-oval': () => cloud({
+    points: OVAL_CLOUD,
+    id: 'product-moment-correlation-oval',
+    title: 'Forty points in an oval cloud that slopes upwards',
+    desc: 'Forty points with no gaps and no bend. They are thickest in the middle, near (10, 10), and thin out in every direction, making an oval that leans from bottom left to top right.',
+  }),
+  'product-moment-correlation-bent': () => cloud({
+    points: BENT_CLOUD,
+    id: 'product-moment-correlation-bent',
+    title: 'Forty points along an arch',
+    desc: 'Forty points that rise from the bottom left, level off near the top in the middle, and fall again to the bottom right, making an arch. No oval fits them.',
   }),
 };

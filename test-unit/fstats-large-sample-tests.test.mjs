@@ -19,6 +19,7 @@ import { normalUpper, normalCdf } from '../scripts/fstats-distributions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, hatchedStretchesOf } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const pageFolder = join(root, 'src', 'pages', 'courses', 'further-statistics');
@@ -516,4 +517,14 @@ test('the multiple-choice questions are one right in each, every wrong option ex
   }
   const positions = multipleChoice.map((q) => [...q.block.matchAll(/<li data-(correct|why)/g)].findIndex((m) => m[1] === 'correct'));
   assert.ok(new Set(positions).size >= 3, `the right option is in ${new Set(positions).size} different positions`);
+});
+
+test('the added figures: two equal p-value areas, and a statistic inside the lower tail', () => {
+  const pValue = FIGURES['large-sample-tests-p-value']();
+  const [lower, upper] = hatchedStretchesOf(pValue);
+  assert.equal(lower[1], -upper[0]);
+  assert.equal(numberDataOf(pValue, 'point-x')[0], upper[0]);
+  const lowerTail = FIGURES['large-sample-tests-lower-tail']();
+  assert.deepEqual(numberDataOf(lowerTail, 'point-x'), [-2.5]);
+  assert.ok(-2.5 < hatchedStretchesOf(lowerTail)[0][1], 'the statistic is in the critical region');
 });

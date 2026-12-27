@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES } from '../src/book/stats/figures/conditional.mjs';
+import { FIGURES, WORKED_VENN } from '../src/book/stats/figures/conditional.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -506,7 +506,8 @@ test('every figure shows the numbers the page uses, gives them in its descriptio
     'conditional-q-routes': [[0.6, 0.4], [0.15, 0.85], [0.25, 0.75]],
   };
   const counts = ['conditional-scanner-counts', 'conditional-scanner-alarms']; // bags, not probabilities: their own test is below
-  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees), ...counts].sort());
+  const helpers = ['conditional-new-whole', 'conditional-commute-paths', 'conditional-flip-after-not-a', 'conditional-flip-unknown-branch']; // tested at the end of the file
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(venns), ...Object.keys(trees), ...counts, ...helpers].sort());
   for (const [id, regions] of Object.entries(venns)) {
     const svg = FIGURES[id]();
     assert.deepEqual(regionsOf(svg), regions, id);
@@ -618,4 +619,36 @@ test('the notation is defined before use, the board claim has its source, and th
   assert.doesNotMatch(SOURCE, /top and bottom/i);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
+});
+
+test('the two new wholes are the worked Venn diagram, and the hatched part over the whole is the answer', () => {
+  assert.deepEqual(Object.fromEntries(Object.entries(WORKED_VENN).map(([region, value]) => [region, String(value)])), regionsOf(FIGURES['conditional-venn-worked']()));
+  const panels = [...FIGURES['conditional-new-whole']().matchAll(/data-given="([^"]*)" data-whole="([\d.]+)"[\s\S]*?data-counted="([\d.]+)"/g)].map((found) => [found[1], Number(found[2]), Number(found[3])]);
+  assert.deepEqual(panels, [['B', 0.48, 0.12], ['not B', 0.52, 0.33]]);
+  assert.ok(SOURCE.includes('{m:P(A given B)=frac(0.12, 0.48)=0.25}') && SOURCE.includes('{m:P(A given B\')=frac(0.33, 0.52)=0.6346}'));
+});
+
+test('the commuter tree with path products has the same branches as the lesson 3 tree, and its products are right', () => {
+  const svg = FIGURES['conditional-commute-paths']();
+  const p = branchesOf(svg);
+  assert.deepEqual(p, branchesOf(FIGURES['conditional-commute']()));
+  const products = [['Late', p['1'] * p['1.1']], ['On time', p['1'] * p['1.2']], ['Late', p['2'] * p['2.1']], ['On time', p['2'] * p['2.2']]].map(([name, value]) => [name, Number(value.toFixed(6))]);
+  assert.deepEqual([...svg.matchAll(/>(Late|On time): ([\d.]+)</g)].map((found) => [found[1], Number(found[2])]), products);
+  assert.equal(products.reduce((total, [, value]) => total + value, 0).toFixed(9), '1.000000000');
+  assert.equal((products[0][1] + products[2][1]).toFixed(3), '0.145');
+  assert.deepEqual([(svg.match(/class="curve"/g) ?? []).length, (svg.match(/class="guide"/g) ?? []).length], [2, 2]);
+});
+
+test('the Flip it trees fit the total they are given, and mark the unknown branch without its value', () => {
+  for (const [id, total, unknown, mark] of [['conditional-flip-after-not-a', 0.24, '2.1', '?'], ['conditional-flip-unknown-branch', 0.3, '1.1', 'x']]) {
+    const svg = FIGURES[id]();
+    const p = branchesOf(svg);
+    assert.ok(Math.abs(p['1'] * p['1.1'] + p['2'] * p['2.1'] - total) < 1e-9, id);
+    assert.ok(svg.includes(`>${mark}<`), id);
+    // the value of the unknown branch and of the one beside it are not printed on that pair, nor described
+    const shown = [...svg.matchAll(/data-path="(\d\.\d)"[\s\S]*?<\/g>/g)].filter((found) => found[1][0] === unknown[0]).map((found) => `<g ${found[0]}`.replace(/<[^>]*>/g, ' ')).join(' ');
+    assert.doesNotMatch(shown, /0\.\d/, id);
+  }
+  assert.doesNotMatch(descOf(FIGURES['conditional-flip-after-not-a']()), /0\.2|0\.8/);
+  assert.equal((descOf(FIGURES['conditional-flip-unknown-branch']()).match(/0\.\d+/g) ?? []).join(' '), '0.25 0.75 0.2 0.8');
 });

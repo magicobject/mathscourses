@@ -61,8 +61,9 @@ test.describe('the variance-f-tests page marks answers as it promises', () => {
 test.describe('the variance-f-tests page is well formed', () => {
   test('its figures are drawn and both tables open', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('svg.graph-svg[data-figure="densityCurve"]')).toHaveCount(2);
-    await expect(page.locator('svg.graph-svg[data-figure="densityCurve"] g.shaded-region')).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="densityCurve"]')).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="intervalRows"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="densityCurve"] g.shaded-region')).toHaveCount(5);
     const boxes = page.locator('details.table-box');
     await expect(boxes).toHaveCount(2);
     await boxes.nth(0).locator('summary').click();

@@ -17,6 +17,7 @@ import { normalCdf, normalUpper } from '../scripts/fstats-distributions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, hatchedStretchesOf } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const page = readFileSync(join(root, 'src', 'pages', 'courses', 'further-statistics', 'linear-combinations.html'), 'utf8');
@@ -611,4 +612,12 @@ test('the exam questions that use a difference carry the tag for the boards that
   assert.match(page, /can lose a mark in an exam/);
   // a machine is never named with the letter of a variable
   assert.doesNotMatch(page, /Machine \{m:[XY]\}/);
+});
+
+test('the triangle of standard deviations is right-angled, and the bolt fits when the difference is above 0', () => {
+  const triangle = FIGURES['linear-combinations-triangle']();
+  const [first, second, sum] = ['first', 'second', 'sum'].map((name) => numberDataOf(triangle, name)[0]);
+  assert.equal(first ** 2 + second ** 2, sum ** 2);
+  const bolt = FIGURES['linear-combinations-bolt']();
+  assert.deepEqual([hatchedStretchesOf(bolt)[0][0], numberDataOf(bolt, 'mark')], [0, [0]]);
 });

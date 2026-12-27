@@ -15,6 +15,7 @@ import { FIGURES, JUDGE_ONE_RANKS, JUDGE_TWO_RANKS, CELL_HOURS, CELL_COUNTS } fr
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/spearman-rank.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/spearman-rank.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'spearman-rank.html'), 'utf8');
 
@@ -413,4 +414,16 @@ test('no glossary example uses the numbers of a question on the page (a linked t
       assert.ok(shared.length < 3, `${entry.id} shares ${shared.join(', ')} with: ${q.text.slice(0, 60)}`);
     }
   }
+});
+
+test('the race, the tied values and the curve are ranked by position, and equal values share the mean of their places', () => {
+  const rankOf = (value, values) => values.filter((other) => other < value).length + (values.filter((other) => other === value).length + 1) / 2;
+  for (const name of ['race', 'tied']) {
+    const svg = FIGURES[`spearman-rank-${name}`]();
+    const values = numberDataOf(svg, 'value');
+    assert.deepEqual(numberDataOf(svg, 'rank'), values.map((value) => rankOf(value, values)), name);
+  }
+  const curveRanks = FIGURES['spearman-rank-curve-ranks']();
+  assert.deepEqual(numberDataOf(curveRanks, 'x'), CELL_HOURS.map((hours) => rankOf(hours, CELL_HOURS)));
+  assert.deepEqual(numberDataOf(curveRanks, 'y'), CELL_COUNTS.map((count) => rankOf(count, CELL_COUNTS)));
 });

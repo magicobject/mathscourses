@@ -43,6 +43,33 @@ export function boxPlotSummary(values) {
 export const CYCLING_TIMES = [18, 22, 25, 19, 47, 21, 24, 23, 20, 26, 17, 28];
 
 export const FIGURES = {
+  // ---- lesson 3, worked example: the cut-offs of both rules on one scale ----
+  'outliers-cleaning-two-rules': () => {
+    const { q1, q3 } = boxPlotSummary(CYCLING_TIMES);
+    const mean = CYCLING_TIMES.reduce((total, time) => total + time, 0) / CYCLING_TIMES.length;
+    const sigma = Math.sqrt(CYCLING_TIMES.reduce((total, time) => total + (time - mean) ** 2, 0) / CYCLING_TIMES.length);
+    const p = frame('twoRules', { xmin: 5, xmax: 50, ymax: 1, xticks: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50], xlabel: 'Time to cycle to work (minutes)', height: 460, leftAxis: false });
+    const rules = [
+      { name: '1.5 \u00d7 IQR rule', from: q1 - 1.5 * (q3 - q1), to: q3 + 1.5 * (q3 - q1), y: 190, look: 'guide' },
+      { name: 'mean \u00b1 2 standard deviations', from: mean - 2 * sigma, to: mean + 2 * sigma, y: 90, look: 'guide-dot' },
+    ];
+    for (const { name, from, to, y, look } of rules) {
+      p.raw(`<g data-rule-from="${from.toFixed(2)}" data-rule-to="${to.toFixed(2)}">${[from, to].map((at) => stroke(p.X(at), y, p.X(at), p.Y(0), look)).join('')}${levelSpan(p.X(from), p.X(to), y)}</g>`);
+      p.raw(words(p.X((from + to) / 2), y - 18, name, { size: 'small' }) + words(p.X(to) + 12, y + 8, to.toFixed(look === 'guide' ? 1 : 2), { anchor: 'start', size: 'small', alt: true }));
+    }
+    const [fences, twoSigma] = rules; // the lower ends: the first inside its line, clear of the other rule's line
+    p.raw(words(p.X(fences.from) + 8, fences.y + 32, fences.from.toFixed(1), { anchor: 'start', size: 'small', alt: true }) + words(p.X(twoSigma.from) - 8, twoSigma.y + 32, twoSigma.from.toFixed(2), { anchor: 'end', size: 'small', alt: true }));
+    p.raw(words(p.X(mean), 122, `mean ${mean.toFixed(2)}`, { size: 'small', alt: true }));
+    p.raw(`<g data-mean="${mean.toFixed(2)}">${stroke(p.X(mean), 81, p.X(mean), 99, 'line')}</g>`);
+    for (const time of [...CYCLING_TIMES].sort((a, b) => a - b)) p.raw(`<circle class="pt" data-value="${time}" cx="${p.X(time).toFixed(2)}" cy="300" r="5"/>`);
+    p.raw(words(p.X(47), 280, '47', { alt: true }));
+    return finish('twoRules', p, {
+      id: 'outliers-cleaning-two-rules',
+      title: 'The cut-offs of both rules for the twelve cycling times, on one scale',
+      desc: `Twelve dots on a scale from 5 to 50 minutes, at ${[...CYCLING_TIMES].sort((a, b) => a - b).join(', ')}. Above them are two level bars. The lower one, for the 1.5 times IQR rule, runs from the fence at ${rules[0].from} to the fence at ${rules[0].to}. The upper one, for the mean plus or minus 2 standard deviations, runs from ${rules[1].from.toFixed(2)} to ${rules[1].to.toFixed(2)}, with a mark in its middle at the mean, ${mean.toFixed(2)}. The upper bar is longer at both ends. The dot at 47 is beyond both bars.`,
+    });
+  },
+
   // ---- lesson 1: the fences, 1.5 box-lengths beyond the quartiles, with the twelve times as dots below ----
   'outliers-cleaning-fences': () => {
     const { q1, q3, median, outliers } = boxPlotSummary(CYCLING_TIMES);

@@ -16,6 +16,7 @@ import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/functions-of-rando
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'functions-of-random-variables.html'), 'utf8');
 
@@ -447,7 +448,12 @@ test('the glossary term is the page word this topic owns, used in teaching text,
 });
 
 test('the figures draw the side and the area of lesson 4 side by side, from the page\'s distribution', () => {
-  assert.deepEqual(Object.keys(FIGURES), ['functions-of-random-variables-increasing', 'functions-of-random-variables-decreasing', 'functions-of-random-variables-side', 'functions-of-random-variables-area']);
+  assert.deepEqual(Object.keys(FIGURES), ['functions-of-random-variables-increasing', 'functions-of-random-variables-decreasing', 'functions-of-random-variables-side', 'functions-of-random-variables-area', 'functions-of-random-variables-backwards']);
+  // the two hatched areas are the same probability, seen as a side and as an area
+  const hatchedIn = (name) => ['from', 'to'].map((end) => Number(new RegExp(`shaded-region"[^>]*data-${end}="([^"]*)"`).exec(FIGURES[name]())[1]));
+  const [sides, areas] = ['functions-of-random-variables-side', 'functions-of-random-variables-area'].map(hatchedIn);
+  assert.deepEqual([sides, areas], [[2, 3], [4, 9]]);
+  assert.ok(Math.abs(sideCumulative(sides[1]) - 5 / 12) < 1e-12 && Math.abs(areaCumulative(areas[1]) - 5 / 12) < 1e-12);
   for (const name of Object.keys(FIGURES)) {
     assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
     assert.match(FIGURES[name](), /<svg/);
@@ -502,4 +508,10 @@ test('the university paragraph is 40 to 80 words, hedged, names no institution a
   assert.ok(words >= 40 && words <= 80, `${words} words`);
   assert.doesNotMatch(section, /<a |University of|College/);
   assert.match(section, /\b(often|commonly|can)\b/);
+});
+
+test('lesson 5 reads a function backwards at a value where both ends are exact', () => {
+  const svg = FIGURES['functions-of-random-variables-backwards']();
+  const [y, probability] = ['reading-x', 'reading-y'].map((name) => numberDataOf(svg, name)[0]);
+  assert.ok(isClose(2 * Math.sqrt(probability), y) && isClose((y * y) / 4, probability));
 });

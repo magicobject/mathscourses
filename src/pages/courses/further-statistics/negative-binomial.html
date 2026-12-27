@@ -260,6 +260,7 @@
     <h2>3. Mean and variance</h2>
     <p><b>An example first.</b> A fair coin shows a head on average once in every 2 tosses, so the average wait for the first head is 2 tosses. To get 3 heads, the wait for the first head, then the wait from there for the second, then the wait from there for the third, are three waits, each with mean 2. So the mean number of tosses for 3 heads is {m:3*2=6}, which is {m:frac(r, p)} with {m:r=3} and {m:p=0.5}.</p>
     <p>The variance works in the same way. Each wait is geometric, with variance {m:frac(1-0.5, 0.5^2)=2}. The three waits are independent, because the trials start afresh after each success, so their variances add: {m:3*2=6}.</p>
+        <figure class="figure-lg">{fig:negative-binomial-three-waits}<figcaption>The seven trials of lesson 1, cut after each success. The three waits add up to the whole: {m:2+3+2=7}.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> if {m:X sim "NB"(r, p)}, then</p>
       <p>{md:E(X)=frac(r, p)}</p>
@@ -354,6 +355,7 @@
       <p>{md:P(X<=x)=P(Y>=r)}</p>
       <p>This turns &ldquo;at most {m:x} trials&rdquo; into a binomial calculation, and so does its other side: {m:P(X>x)=P(Y<=r-1)}.</p>
     </div>
+        <figure class="figure-lg">{fig:negative-binomial-three-models}<figcaption>In the first row the number of trials is fixed, and the successes are counted. In the other two the number of successes is fixed, and the trials are counted.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: three situations</h3>
       <p>A contestant spells each word correctly with probability 0.3, independently. Say which model fits each variable, and give its parameters.</p>

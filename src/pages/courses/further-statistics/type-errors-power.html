@@ -101,6 +101,7 @@
         <li>Making one error less likely tends to make the other more likely: a scanner that flags nothing never makes a Type I error, and it makes a Type II error with every dangerous bag.</li>
       </ul>
     </div>
+        <figure class="figure-lg">{fig:type-errors-power-four-cases}<figcaption>The four cases. Each column is what is true, and each row is what the test does. The two hatched cases are the errors.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the scanner</h3>
       <p>A baggage scanner tests each bag. {m:H_0}: the bag is safe. {m:H_1}: the bag holds a prohibited item. Describe a Type I error and a Type II error in this situation.</p>
@@ -479,6 +480,8 @@
       <h3>Worked example: a larger sample</h3>
       <p>The pasta test of lesson 4 has {m:H_0}: {m:mu=500} against {m:H_1}: {m:mu<500} at the 5% level, with a known standard deviation of 6 g. Find the power if the true mean is 497 g, with 9 packets and then with 36.</p>
       <ol class="steps"><li>With 9 packets, the standard error is 2 and {m:c=496.7102}. If the true mean is 497, {m:z=frac(496.7102-497, 2)=-0.1449}, so {m:beta=P(Z>-0.1449)=0.5576}, and the power is {m:1-0.5576=0.4424}.</li><li>With 36 packets, the standard error is {m:frac(6, sqrt(36))=1} and {m:c=500-1.6449*1=498.3551}. Then {m:z=frac(498.3551-497, 1)=1.3551}, so {m:beta=P(Z>1.3551)=0.0877}, and the power is {m:1-0.0877=0.9123}.</li><li>The level is the same, 5%, but four times the sample more than doubles the power.</li></ol>
+          <figure class="figure-lg">{fig:type-errors-power-nine-packets}<figcaption>Nine packets. The critical value is a little below 497, the centre of the dashed curve. The Type II area, under the dashed curve to the right of the critical value, is more than half of that curve.</figcaption></figure>
+          <figure class="figure-lg">{fig:type-errors-power-thirty-six-packets}<figcaption>Thirty-six packets, on the same scales. The curves are narrower and hardly overlap. The Type I area is still 5%, but the Type II area is now small.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -558,6 +561,7 @@
       <h3>Worked example: the pasta test at 10%</h3>
       <p>The pasta test of lesson 4 ({m:H_0}: {m:mu=500}, {m:H_1}: {m:mu<500}, standard error 2 g with 9 packets, true mean 495 g) used the 5% level. Find the probability of a Type II error at the 10% level, and compare.</p>
       <ol class="steps"><li>The lower 10% point is {m:z=1.2816}, so {m:c=500-1.2816*2=497.4368}.</li><li>{m:z=frac(497.4368-495, 2)=1.2184}, so {m:beta=P(Z>1.2184)=0.1115}.</li><li>Doubling the level from 5% to 10% has lowered {m:beta} from 0.1962 to 0.1115, at the cost of doubling {m:alpha}.</li></ol>
+          <figure class="figure-lg">{fig:type-errors-power-ten-percent}<figcaption>The two curves of lesson 4 at the 10% level. The curves have not moved. Only the critical value has, towards 500, so the Type I area is larger and the Type II area is smaller.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: two critical regions for one binomial test</h3>

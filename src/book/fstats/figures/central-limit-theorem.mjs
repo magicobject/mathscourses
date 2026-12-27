@@ -1,7 +1,7 @@
 // Figures for The sample mean and the central limit theorem topic page (src/pages/courses/further-statistics/central-limit-theorem.html).
 // Lesson 2 shows the exact distribution of the mean of 1, 2, 5 and 30 fair dice. Each is computed here by adding one die
 // at a time to the table of totals (a convolution), so the pictures cannot disagree with the text. A description never
-// gives a number a question asks for, and prints no decimal. Lesson 3 draws one loaf and the mean of 4 loaves on the same
+// gives a number a question asks for. The same four charts are drawn for a skewed population, the repairs. Lesson 3 draws one loaf and the mean of 4 loaves on the same
 // scales, each from its own mean and standard deviation, with the area below the same weight hatched on each.
 import { distributionBars, densityCurve } from '../figure-lib.mjs';
 import { normalCdf } from '../../../../scripts/fstats-distributions.mjs';
@@ -57,6 +57,34 @@ const LOAF_PICTURE = {
   ylabel: 'Density',
 };
 
+/** Lesson 1's skewed population: the repairs a bicycle needs in a year, as [repairs, probability]. */
+export const REPAIRS = [[0, 0.5], [1, 0.2], [2, 0.2], [4, 0.1]];
+/** The exact distribution of the mean of `bicycles` values from it, built by adding one bicycle at a time. */
+export function meanOfRepairsTable(bicycles) {
+  let totals = new Map([[0, 1]]);
+  for (let bicycle = 0; bicycle < bicycles; bicycle += 1) {
+    const next = new Map();
+    for (const [total, probability] of totals) for (const [repairs, chance] of REPAIRS) next.set(total + repairs, (next.get(total + repairs) ?? 0) + probability * chance);
+    totals = next;
+  }
+  return [...totals].sort((a, b) => a[0] - b[0]).map(([total, probability]) => [total / bicycles, probability]);
+}
+const REPAIRS_DESCRIPTIONS = {
+  1: 'Four bars, at 0, 1, 2 and 4. The bar at 0 is by far the tallest and the bar at 4 is the shortest, with a gap at 3: a long tail to the right.',
+  2: 'Eight bars. The three tallest are at the left, at 0, 0.5 and 1, and the rest fall away to the right in a long uneven tail.',
+  5: 'Twenty thin bars. There is now a hump, but it is to the left of the middle of the axis, with a longer tail on the right than on the left.',
+  30: 'Many very thin bars in a narrow bell shape near 1. It is almost the same on both sides, with only a slightly longer tail on the right.',
+};
+const repairsBarsFor = (bicycles) => distributionBars({
+  table: meanOfRepairsTable(bicycles),
+  xlabel: bicycles === 1 ? 'Repairs to 1 bicycle' : `Mean repairs, ${bicycles} bicycles`,
+  ylabel: 'Probability',
+  xTickStep: bicycles,
+  id: `central-limit-theorem-repairs-${bicycles}`,
+  title: `A bar chart of the ${bicycles === 1 ? 'repairs to one bicycle' : `mean number of repairs to ${bicycles} bicycles`}`,
+  desc: REPAIRS_DESCRIPTIONS[bicycles],
+});
+
 export const FIGURES = {
   ...Object.fromEntries([1, 2, 5, 30].map((dice) => [`central-limit-theorem-dice-${dice}`, () => barsFor(dice)])),
   // ---- lesson 3: the same weight, on the curve for one loaf and then on the curve for the mean of 4 loaves ----
@@ -82,4 +110,7 @@ export const FIGURES = {
     title: 'The normal curve for the mean weight of 4 loaves, over the curve for one loaf, with the area under 790 g hatched',
     desc: 'Two bell-shaped curves, both centred at 800, on the same scales as the picture for one loaf. The solid curve is one loaf again. The dashed curve, for the mean of 4 loaves, is half as wide and twice as tall. The area under the dashed curve to the left of 790 is hatched and labelled. It is smaller than the area hatched for one loaf.',
   }),
+
+  // ---- lesson 2: the same sequence for a skewed population ----
+  ...Object.fromEntries([1, 2, 5, 30].map((bicycles) => [`central-limit-theorem-repairs-${bicycles}`, () => repairsBarsFor(bicycles)])),
 };

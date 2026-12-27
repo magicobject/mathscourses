@@ -62,9 +62,10 @@ test.describe('the t-tests page is well formed', () => {
   test('its figures are drawn and the t table opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
-    await expect(curves).toHaveCount(2);
+    await expect(curves).toHaveCount(4);
+    await expect(page.locator('svg.graph-svg[data-figure="decisionTree"]')).toHaveCount(1);
     await expect(page.locator('svg.graph-svg[data-curves="3"]')).toHaveCount(1);
-    await expect(page.locator('main .shaded-region')).toHaveCount(1);
+    await expect(page.locator('main .shaded-region')).toHaveCount(4);
     const box = page.locator('details.table-box');
     await expect(box).toHaveCount(1);
     await box.locator('summary').click();

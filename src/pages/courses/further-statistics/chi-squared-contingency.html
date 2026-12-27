@@ -177,6 +177,7 @@
   <div class="wrap narrow">
     <h2>2. Measuring the gap: the chi-squared statistic</h2>
     <p><b>An example first.</b> In the travel table, 46 Year 7s walk where 54 were expected: a gap of {m:46-54=-8}. Adding the gaps does not work: they always add up to 0, because the observed and expected tables have the same totals. Squaring makes every gap count. And a gap of 8 matters more when only 16 were expected than when 54 were, so each squared gap is divided by {m:E}.</p>
+    <figure class="figure-lg">{fig:chi-squared-contingency-gaps}<figcaption>The six cells of the travel table: walk, bus and car for Year 7, then for Year 11. Each pair shows one gap between observed and expected. A gap of 8 is a bigger part of a short expected bar than of a tall one.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the {term:chi-squared-statistic|chi-squared statistic} adds a contribution from every cell:</p>
       <p><math display="block" alttext="X squared = the sum of (O - E) squared over E"><msup><mi>X</mi><mn>2</mn></msup><mo>=</mo><mo>&Sigma;</mo><mfrac><msup><mrow><mo>(</mo><mi>O</mi><mo>&minus;</mo><mi>E</mi><mo>)</mo></mrow><mn>2</mn></msup><mi>E</mi></mfrac></math></p>
@@ -256,6 +257,7 @@
   <div class="wrap narrow">
     <h2>3. Degrees of freedom</h2>
     <p><b>An example first.</b> In the travel table the row totals (120 and 80) and the column totals (90, 70 and 40) are fixed. Fill in Year 7 and walk, and Year 7 and bus: the Year 7 row total then fixes Year 7 and car, and the column totals fix the whole Year 11 row. Only 2 cells were free.</p>
+    <figure class="figure-lg">{fig:chi-squared-contingency-free-two}<figcaption>The travel table with only its totals known. Choose the two hatched cells freely. Then each arrow shows a total fixing the cell it points to.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the number of {term:degrees-of-freedom|degrees of freedom} is the number of cells you can fill in freely once the totals are fixed:</p>
       <p>{md:nu=("rows"-1)("columns"-1)}</p>
@@ -266,6 +268,7 @@
         <li>Big values of {m:X^2} are evidence of association, so the test always uses the upper tail. The critical value at the 5% level is the value that {m:chi^2} is above with probability 0.05.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:chi-squared-contingency-free-four}<figcaption>A 3 by 3 table works in the same way. The last column and the last row are fixed, which leaves {m:(3-1)(3-1)=4} free cells.</figcaption></figure>
     <figure class="figure-lg">{fig:chi-squared-contingency-shapes}<figcaption>The {m:chi^2} distribution with 2, 4 and 8 degrees of freedom. Its mean is the number of degrees of freedom, so with more degrees of freedom the curve sits further right.</figcaption></figure>
     <details class="table-box"><summary>The table of the chi-squared distribution</summary>
     {table-chi-squared}
