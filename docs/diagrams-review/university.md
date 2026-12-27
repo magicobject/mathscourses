@@ -75,13 +75,13 @@ Every finding is built: one pull request for each batch of High and Medium ones,
 
 - UNI-01 and UNI-07: #626
 - UNI-02, UNI-08, UNI-09, UNI-10: #712. For UNI-09 the bundles are stacks of their own terms beside equal parts, not a row of separate bars.
-- UNI-11: #PRNUM
+- UNI-11: #807
 
 ### U2. Foundations
 
 - UNI-03: #668
 - UNI-04, UNI-05: #714
-- UNI-06: #PRNUM
+- UNI-06: #807
 
 ### U3. Linear algebra
 
@@ -92,7 +92,7 @@ Every finding is built: one pull request for each batch of High and Medium ones,
 
 - UNI-17: #670
 - UNI-18, UNI-19, UNI-20: #718. For UNI-18 the clock and the coaster are matched in four rows.
-- UNI-21: #PRNUM
+- UNI-21: #807
 
 ### U5. Calculus
 
@@ -103,4 +103,4 @@ Every finding is built: one pull request for each batch of High and Medium ones,
 
 - UNI-29, UNI-33: #672
 - UNI-27, UNI-30, UNI-31, UNI-32: #725
-- UNI-28: #PRNUM
+- UNI-28: #807
