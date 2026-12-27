@@ -84,12 +84,14 @@ test.describe('the Spearman page is well formed', () => {
     await expect(region.locator('tbody tr').filter({ has: page.locator('th', { hasText: /^7$/ }) })).toContainText('0.7143');
   });
 
-  test('its figures are drawn: the judges\u2019 ranks and the rising curve', async ({ page }) => {
+  test('its figures are drawn: the race and the tied values, the judges\u2019 ranks, and the rising curve with its ranks', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const scatters = page.locator('svg.graph-svg[data-figure="scatter"]');
-    await expect(scatters).toHaveCount(2);
+    await expect(scatters).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="valuesToRanks"]')).toHaveCount(2);
     await expect(scatters.nth(0).locator('circle.pt')).toHaveCount(7);
     await expect(scatters.nth(1).locator('circle.pt')).toHaveCount(6);
+    await expect(scatters.nth(2).locator('circle.pt')).toHaveCount(6);
     await expect(page.locator('svg.graph-svg circle.pt[data-x="5"][data-y="96"]')).toHaveCount(1);
   });
 

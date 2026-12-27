@@ -84,7 +84,7 @@
       <ol class="steps"><li>Asha&rsquo;s line gives 3, 5, 7 and 9 at {m:x=1}, 2, 3, 4. The points minus these are 0, {m:-1}, 1, 0, and the squares add up to {m:0+1+1+0=2}.</li><li>The second line gives 2.7, 4.9, 7.1 and 9.3. The points minus these are 0.3, {m:-0.9}, 0.9, {m:-0.3}, and the squares add up to {m:0.09+0.81+0.81+0.09=1.8}.</li></ol>
       <p>1.8 is less than 2, so the second line fits better by the least squares rule. It is in fact the least squares line for these points: lesson 2 finds it.</p>
     </div>
-    <figure class="figure-lg">{fig:regression-squares}<figcaption>The four points, the least squares line {m:y=0.5+2.2x}, and the vertical distance from each point to that line.</figcaption></figure>
+    <figure class="figure-lg">{fig:regression-squares}<figcaption>The four points with Asha&rsquo;s line and with the least squares line {m:y=0.5+2.2x}. Each distance from a point to a line has a square drawn on it. The sum of the squares is the total hatched area: 2 for Asha&rsquo;s line, and 1.8 for the best line.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Three points are (0, 2), (2, 3) and (4, 7). Judge the line {m:y=1.5+1.5x}.</p>
@@ -245,6 +245,7 @@
       <h3>Worked example: a prediction outside the data</h3>
       <p>The farmer wonders about 200 grams per square metre. Comment.</p>
       <ol class="steps"><li>200 is far outside the range 10 to 50: this would be extrapolation.</li><li>Too much fertiliser can harm a crop, so the straight-line pattern may not go on. The line should not be used there.</li></ol>
+      <figure class="figure-lg">{fig:regression-beyond-the-data}<figcaption>The thick part of the axis is the range of the data. At 25 there are points on both sides, so this is interpolation. 200 is four times as far along the axis as the last point, 50: this is extrapolation, and nothing shows that the line still holds there.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -327,7 +328,9 @@
       <ol class="steps"><li>The line predicts 26, 31.2, 36.4, 41.6, 46.8 and 52 for 2, 4, 6, 8, 10 and 12 parcels.</li><li>Observed minus predicted: the residuals are 0, 0.8, 1.6, {m:-4.6}, 1.2 and 1. They add up to 0.</li><li>Five residuals are within 2 minutes of 0. The round with 8 parcels, at {m:-4.6}, stands out.</li></ol>
       <p>That round was unusually quick: perhaps the parcels were all in one street. The courier could check before trusting it.</p>
     </div>
+    <figure class="figure-lg">{fig:regression-courier}<figcaption>The six rounds and the regression line. Each dotted line up or down to the line is a residual. The round with 8 parcels has the longest, below the line, so its residual is negative.</figcaption></figure>
     <figure class="figure-lg">{fig:regression-residual-plot}<figcaption>The six residuals plotted against the number of parcels. One sits far below the rest.</figcaption></figure>
+    <figure class="figure-lg">{fig:regression-residual-arch}<figcaption>The residuals of a different data set. They are negative, then positive, then negative again: a curve, not a random scatter, so a straight line is the wrong model for that data.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: the residual sum of squares [Edexcel]</h3>
       <p>Find the residual sum of squares for the courier&rsquo;s data, in two ways. For these data {m:S_(xx)=70}, {m:S_(yy)=500} and {m:S_(xy)=182}.</p>

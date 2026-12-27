@@ -81,6 +81,12 @@ test.describe('the chi-squared association page is well formed', () => {
     await expect(page.locator('svg.graph-svg .shaded-region[data-from="9.488"]')).toHaveCount(1);
   });
 
+  test('lessons 1 to 3 draw the gaps in the table, and the cells that are free to choose', async ({ page }) => {
+    await page.goto(PAGE_PATH);
+    await expect(page.locator('svg.graph-svg[data-figure="comparisonBars"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="freeCells"]')).toHaveCount(2);
+  });
+
   test('lesson 7 draws the nine contributions of the grades table as bars, after its worked example', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const bars = page.locator('svg.graph-svg[data-figure="horizontalBars"]');
