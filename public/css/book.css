@@ -926,3 +926,35 @@ section[hidden]{display:none !important;}
 .push-note{margin:.25rem 0 1.25rem;padding:.4rem 1rem;border-left:5px solid var(--strand);}
 .push-badge{display:inline-block;margin-right:.35rem;padding:0 .7rem;border:2px solid currentColor;border-radius:999px;font-weight:700;}
 @media print{.push-note{border-color:#000;}}
+
+/* GCSE picture text on a phone is never under 12px (measured by test/gcse-figure-text.spec.ts). What a reader sees is the
+   font size in the picture's own units, times the drawn width, over the viewBox width. Only GCSE pages have .book.gcse.
+   1. A picture runs from one edge of the screen to the other, wherever it sits, so its labels grow with it.
+   2. Lettering that is still too small then gets a larger size. It is set on each label, so only !important can change it.
+   All inside one @media block: scripts/deck-figures.mjs leaves such blocks out of the lesson slides. */
+@media (max-width:480px){
+  .book.gcse{overflow-x:clip;}
+  .book.gcse :is(.figure,.flipfig):has(> :is(.geo-svg,.scale-svg,.pyth-svg)),.book.gcse .g-fig:has(> .geo-svg){width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
+  /* In a box, the picture covers the box's border where it runs out past it, so no line crosses a label. */
+  .book.gcse :is(.worked,.flip-side,.q) .figure:has(> :is(.geo-svg,.scale-svg,.pyth-svg)),.book.gcse .flip-side .flipfig:has(> .geo-svg){position:relative;background:inherit;}
+  .book.gcse :is(.figure,.flipfig) > figcaption{padding-left:24px;padding-right:24px;}
+  /* A picture is centred on its container. These containers are not centred on the screen, by --lean. */
+  .book.gcse .steps li{--lean:19px;}
+  .book.gcse .g-entry{--lean:3px;}
+  /* A figure in a numbered step may be pulled left by its own style, which this has to beat. */
+  .book.gcse .steps li > .figure[style]{margin-left:calc(50% - 50vw - var(--lean,0px)) !important;}
+  .book.gcse .g-fig .term-svg{max-width:100%;}
+  /* A term's pop-up is added to the end of the page, outside the book, so it is matched from the body. */
+  body:has(.book.gcse) .term-pop:has(.term-pop-fig){width:min(22rem,calc(100vw - 16px));padding-left:8px;padding-right:8px;}
+  body:has(.book.gcse) .term-pop-fig{padding-left:0;padding-right:0;}
+  body:has(.book.gcse) .term-pop-fig svg.term-big{max-width:100%;}
+  /* Canvases up to 320 wide. */
+  .book.gcse .geo-svg text[style*="font-size:11px"]{font-size:12px !important;}
+  /* Wider canvases are drawn smaller than their own size. The attribute selectors read it from viewBox="0 0 WIDTH h". */
+  .book.gcse .geo-svg:is([viewBox^="0 0 326 "],[viewBox^="0 0 328 "],[viewBox^="0 0 330 "],[viewBox^="0 0 334 "],[viewBox^="0 0 343 "],[viewBox^="0 0 344 "],[viewBox^="-24 0 344 "],[viewBox^="-14 0 334 "]) text:is([style*="font-size:11px"],[style*="font-size:12px"]){font-size:13px !important;}
+  .book.gcse .geo-svg[viewBox^="0 0 360 "] text:is([style*="font-size:11px"],[style*="font-size:12px"],[style*="font-size:13px"]){font-size:14px !important;}
+  .book.gcse .geo-svg:is([viewBox^="0 0 382 "],[viewBox^="0 0 392 "]) text:is([style*="font-size:12px"],[style*="font-size:13px"]){font-size:15px !important;}
+  /* The charts 580 wide, with their room at the left. */
+  .book.gcse .geo-svg[viewBox^="-20 0 600 "] text{font-size:23px !important;}
+  .book.gcse .geo-svg[viewBox^="-50 0 630 "] text{font-size:24px !important;}
+}
