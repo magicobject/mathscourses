@@ -166,7 +166,7 @@ One heading for each batch, so that batches merged at the same time do not touch
 
 ### Shared helpers
 
-The solid of revolution, its discs and the surface mesh: `src/book/further/solid-lib.mjs`. Grids of cells, for matrices: `src/book/further/grid-lib.mjs`. Scale numbers at the edge of a graph, and heavy stretches: `src/book/further/graph-marks.mjs`. A ring of numbered circles: `src/book/further/ring-layout.mjs`. A labelled right-angled triangle: `rightTriangle` in `src/book/further/figure-lib.mjs`.
+The solid of revolution, its discs and the surface mesh: `src/book/further/solid-lib.mjs`. Grids of cells, for matrices: `src/book/further/grid-lib.mjs`. Scale numbers at the edge of a graph, and heavy stretches: `src/book/further/graph-marks.mjs`. A ring of numbered circles: `src/book/further/ring-layout.mjs`. A labelled right-angled triangle: `rightTriangle` in `src/book/further/figure-lib.mjs`. A double cone and its cuts: `src/book/further/cone-lib.mjs`.
 
 ### Batch 1
 
@@ -207,12 +207,15 @@ The solid of revolution, its discs and the surface mesh: `src/book/further/solid
 
 ### Batch 4
 
+- FP-06 matrix-transformations: the mirror line drawn in the reflection picture, and the reflection in y = -x (PR [#816](https://github.com/magicobject/mathscourses/pull/816))
 - FP-07 matrix-transformations: the quarter-turned triangle, and i and j on the unit circle (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
 - FP-08 matrix-transformations: a triangle reflected then turned, and turned then reflected (PR [#723](https://github.com/magicobject/mathscourses/pull/723))
 - FP-09 matrix-transformations: a turn about the z-axis, the three positive turns, and reflection in z = 0 (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
 - FP-22 scalar-product: acute, right and obtuse angles (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
 - FP-23 scalar-product: two crossing lines, the obtuse and the acute angle, and one direction reversed (PR [#723](https://github.com/magicobject/mathscourses/pull/723))
 - FP-24 scalar-product: the inside and outside angles of the triangle (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
+- FP-25 scalar-product: the triangle the cosine rule proof is read from (PR [#816](https://github.com/magicobject/mathscourses/pull/816))
+- FP-26 vector-lines-3d: two parallel lines with opposite direction vectors (PR [#816](https://github.com/magicobject/mathscourses/pull/816))
 - FP-35 vector-planes: a grid of steps along two directions (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
 - FP-36 vector-planes: a line that never meets a plane, and a line that lies in one (PR [#723](https://github.com/magicobject/mathscourses/pull/723))
 - FP-37 vector-planes: two planes seen edge-on, with the angle between them and between their normals (PR [#723](https://github.com/magicobject/mathscourses/pull/723))
@@ -220,6 +223,7 @@ The solid of revolution, its discs and the surface mesh: `src/book/further/solid
 - FP-39 vector-product: two planes, their normals, and the line where they meet (PR [#723](https://github.com/magicobject/mathscourses/pull/723))
 - FP-40 vector-distances: the parallelogram on AP and **d**, with the distance as its height (PR [#723](https://github.com/magicobject/mathscourses/pull/723))
 - FP-41 vector-distances: two parallel planes and the distance between them (PR [#723](https://github.com/magicobject/mathscourses/pull/723))
+- FP-42 vector-distances: the slanting arrow between two skew lines and its part along the common normal (PR [#816](https://github.com/magicobject/mathscourses/pull/816))
 - FP-43 vector-distances: a point, its foot and its reflection (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
 - FP-97 vector-product-applications: the floor and the height of the box (PR [#644](https://github.com/magicobject/mathscourses/pull/644))
 - FP-98 vector-product-applications: the tetrahedron inside its box (PR [#723](https://github.com/magicobject/mathscourses/pull/723))
@@ -250,6 +254,7 @@ The solid of revolution, its discs and the surface mesh: `src/book/further/solid
 
 ### Batch 7
 
+- FP-82 conics: a double cone cut four ways (PR [#816](https://github.com/magicobject/mathscourses/pull/816))
 - FP-83 conics: a circle stretched into an ellipse (PR [#743](https://github.com/magicobject/mathscourses/pull/743))
 - FP-84 conics: a quarter turn of a hyperbola (PR [#743](https://github.com/magicobject/mathscourses/pull/743))
 - FP-85 conics-focus-directrix: the set-up with no curve, and e = 1/2, 1 and 2 with one focus and directrix (PR [#646](https://github.com/magicobject/mathscourses/pull/646))
@@ -262,7 +267,9 @@ The solid of revolution, its discs and the surface mesh: `src/book/further/solid
 - FP-45 maclaurin: sin x with its polynomials of degrees 1, 3 and 5 (PR [#641](https://github.com/magicobject/mathscourses/pull/641))
 - FP-46 maclaurin: the approximations of ln(1 + x) inside and outside their range (PR [#748](https://github.com/magicobject/mathscourses/pull/748))
 - FP-51 improper-integrals-mean-value: the area from s to 1 as s goes to 0 (PR [#748](https://github.com/magicobject/mathscourses/pull/748))
+- FP-52 improper-integrals-mean-value: 1/x² on both sides of x = 0, with the area running up without end (PR [#818](https://github.com/magicobject/mathscourses/pull/818))
 - FP-53 inverse-trig-calculus: the triangles for arcsin x and arccos x, and for arctan x and arctan(1/x) (PR [#748](https://github.com/magicobject/mathscourses/pull/748))
+- FP-54 inverse-trig-calculus: the triangles behind x = a sin θ and x = a tan θ (PR [#818](https://github.com/magicobject/mathscourses/pull/818))
 - FP-91 further-numerical-methods: a strip's flat edge tilted into the tangent (PR [#748](https://github.com/magicobject/mathscourses/pull/748))
 - FP-92 further-numerical-methods: Simpson's parabola beside the two chords (PR [#748](https://github.com/magicobject/mathscourses/pull/748))
 - FP-93 further-numerical-methods: one step of the improved Euler method (PR [#748](https://github.com/magicobject/mathscourses/pull/748))
@@ -273,8 +280,14 @@ The solid of revolution, its discs and the surface mesh: `src/book/further/solid
 ### Batch 9
 
 - FP-62 hyperbolic-functions: cosh halfway between e^x and e^(-x), with sinh as the gap (PR [#756](https://github.com/magicobject/mathscourses/pull/756))
+- FP-63 hyperbolic-functions: the line y = 3 meeting cosh twice, sinh once and tanh never (PR [#818](https://github.com/magicobject/mathscourses/pull/818))
+- FP-64 hyperbolic-functions: a point on the circle and a point on the hyperbola (PR [#818](https://github.com/magicobject/mathscourses/pull/818))
 - FP-65 inverse-hyperbolic: why cosh needs a restriction, and the inverse of the half that is kept (PR [#756](https://github.com/magicobject/mathscourses/pull/756))
+- FP-66 inverse-hyperbolic: one crowded picture split into the inverse of cosh and the inverse of tanh (PR [#818](https://github.com/magicobject/mathscourses/pull/818))
+- FP-67 integrating-factor: the tank with salt flowing in and out (PR [#818](https://github.com/magicobject/mathscourses/pull/818))
+- FP-68 second-order-homogeneous: a growing oscillation, and one of constant height (PR [#818](https://github.com/magicobject/mathscourses/pull/818))
 - FP-69 shm-damping: the acceleration always towards the centre; the ends and the centre (PR [#756](https://github.com/magicobject/mathscourses/pull/756))
+- FP-70 shm-damping: the period and the amplitude marked on the graph (PR [#818](https://github.com/magicobject/mathscourses/pull/818))
 - FP-71 shm-damping: two critically damped motions (PR [#756](https://github.com/magicobject/mathscourses/pull/756))
 - FP-72 shm-damping: a transient that dies away (PR [#756](https://github.com/magicobject/mathscourses/pull/756))
 - FP-73 shm-damping: resonance between its two growing lines (PR [#756](https://github.com/magicobject/mathscourses/pull/756))
@@ -285,12 +298,16 @@ The solid of revolution, its discs and the surface mesh: `src/book/further/solid
 
 ### Batch 10
 
+- FP-19 sums-of-series: a square cut into bands of 1, 3, 5, 7, 9, and one cut into 1³, 2³, 3³ (PR [#816](https://github.com/magicobject/mathscourses/pull/816))
+- FP-20 sums-of-series: which terms are kept and which are taken away (PR [#816](https://github.com/magicobject/mathscourses/pull/816))
 - FP-21 induction: the dominoes, and a chain with nothing to start it (PR [#752](https://github.com/magicobject/mathscourses/pull/752))
 - FP-27 induction-further: 2^n against n^2, and where the proof starts (PR [#752](https://github.com/magicobject/mathscourses/pull/752))
+- FP-28 induction-further: a cubic beside the straight line it is compared with (PR [#816](https://github.com/magicobject/mathscourses/pull/816))
 - FP-104 groups: adding 3 reaches every element, adding 6 only the even ones (PR [#752](https://github.com/magicobject/mathscourses/pull/752))
 - FP-105 groups: the six symmetries of a triangle (PR [#752](https://github.com/magicobject/mathscourses/pull/752))
 - FP-106 subgroups-isomorphism: the cosets of a subgroup as equal rows (PR [#643](https://github.com/magicobject/mathscourses/pull/643))
 - FP-107 subgroups-isomorphism: two tables with one pattern (PR [#752](https://github.com/magicobject/mathscourses/pull/752))
+- FP-108 subgroups-isomorphism: two reflections of a rectangle make the half turn (PR [#816](https://github.com/magicobject/mathscourses/pull/816))
 - FP-109 modular-arithmetic: numbers with the same remainder on a line (PR [#752](https://github.com/magicobject/mathscourses/pull/752))
 - FP-110 combinatorics: one round table seen four ways, and four different rows (PR [#752](https://github.com/magicobject/mathscourses/pull/752))
 - FP-111 combinatorics: the gaps between the girls (PR [#752](https://github.com/magicobject/mathscourses/pull/752))
