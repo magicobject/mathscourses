@@ -723,7 +723,8 @@ if (bookMain) {
       const key = `${phoneText.matches}:${Math.round(picture.getBoundingClientRect().width)}`;
       if (picture.dataset.textKey === key || key.endsWith(":0")) continue;
       fitPictureText(picture);
-      picture.dataset.textKey = key;
+      // the width it ended on, so that a picture whose size changed with its labels is not sized again and again
+      picture.dataset.textKey = `${phoneText.matches}:${Math.round(picture.getBoundingClientRect().width)}`;
     }
   };
   // Two frames: the topic pages tell their graphs apart (markQuestionGraphs) in the first.
@@ -732,6 +733,7 @@ if (bookMain) {
   phoneText.addEventListener("change", queueText);
   document.addEventListener("toggle", queueText, true);
   document.addEventListener("click", queueText);
-  new MutationObserver(queueText).observe(document.body, { childList: true, subtree: true });
+  // changes inside a picture are this code's own, and must not start it again
+  new MutationObserver((changes) => { if (changes.some((change) => !(change.target instanceof SVGElement))) queueText(); }).observe(document.body, { childList: true, subtree: true });
   queueText();
 }
