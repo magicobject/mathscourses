@@ -70,6 +70,7 @@ function forceArrow(x, y, angle, length, text, { unknown = false, labelAbove = f
   if (labelAbove) [textX, textY, anchor] = [x, y - 12, 'middle'];
   else if (labelBelow) [textX, textY, anchor] = [x, y + 28, 'middle'];
   else if (labelMid === 'tip-above') [textX, textY, anchor] = [tipX - 6, y - 10, 'end']; // a horizontal arrow near a wall: its label above its tip, on the side away from the wall
+  else if (labelMid === 'above-shaft') [textX, textY, anchor] = [(x + tipX) / 2, y - 14, 'middle']; // over the middle of a level arrow, clear of whatever lies past its tip
   else if (labelSide === 'mid-right') [textX, textY, anchor] = [x + 10, y + length / 2 + 5, 'start']; // a long load pointing down onto a rod under a steep string: beside the middle of its shaft, below the string
   else if (labelSide === 'mid-left') [textX, textY, anchor] = [x - 10, y + length / 2 + 5, 'end']; // beside the middle of the shaft, on the side away from the string and the angle
   else if (labelSide === 'tip-right') [textX, textY, anchor] = [tipX + 10, tipY + 22, 'start']; // a load whose tip is on a rising ladder: below and to the right, clear of the rail
@@ -306,7 +307,7 @@ const WALL_PUSH = 'R_w';
  * reach the wall. `angleText`: the angle at A between the ground and the ladder. `middleDistance`: label the horizontal
  * distance from A to below the middle. `linesOfAction`: dashed lines carrying on the lines of action of R_w and of W.
  */
-function ladderFigure(meta, { footToWall, height, weight, person = null, angleText = null, middleDistance = null, heightText, footText, linesOfAction = false }) {
+function ladderFigure(meta, { footToWall, height, weight, person = null, angleText = null, middleDistance = null, heightText, footText, linesOfAction = false, longestSideArrow = UNKNOWN_ARROW }) {
   const scale = Math.min(70, 290 / height, 400 / footToWall);
   const footX = WALL_X - footToWall * scale;
   const topY = GROUND_Y - height * scale;
@@ -314,7 +315,7 @@ function ladderFigure(meta, { footToWall, height, weight, person = null, angleTe
   const ladderLength = Math.hypot(footToWall, height);
   const along = (fraction) => [footX + (WALL_X - footX) * fraction, GROUND_Y + (topY - GROUND_Y) * fraction];
   const [middleX, middleY] = along(0.5);
-  const sideLength = Math.min(UNKNOWN_ARROW, footToWall * scale - 24); // R_w and F are as long as the room before the wall allows, and no known arrow is longer
+  const sideLength = Math.min(longestSideArrow, footToWall * scale - 24); // R_w and F are as long as the room before the wall allows, and no known arrow is longer
   const [weightLength, personLength] = arrowLengths(person ? [{ force: weight }, { force: person.force }] : [{ force: weight }], Math.min(MAX_ARROW, sideLength));
   const parts = [hatchedLine(40, GROUND_Y, WALL_X + 20, GROUND_Y, [-12, 14]), hatchedLine(WALL_X, topY - 30, WALL_X, GROUND_Y, [16, 12])];
   parts.push(`<line class="ladder-rail" x1="${fmt(footX)}" y1="${GROUND_Y}" x2="${WALL_X}" y2="${fmt(topY)}" stroke-linecap="butt" style="stroke:var(--strand,var(--navy));stroke-width:10"/>`);
@@ -327,7 +328,7 @@ function ladderFigure(meta, { footToWall, height, weight, person = null, angleTe
     const [personX, personY] = along(person.along / ladderLength);
     parts.push(forceArrow(personX, personY - personLength, DOWN, personLength, person.text, { labelAbove: true }));
   }
-  parts.push(forceArrow(WALL_X, topY, LEFT, sideLength, WALL_PUSH, { unknown: true, labelMid: linesOfAction ? 'tip-above' : null }));
+  parts.push(forceArrow(WALL_X, topY, LEFT, sideLength, WALL_PUSH, { unknown: true, labelMid: linesOfAction || longestSideArrow < UNKNOWN_ARROW ? 'above-shaft' : null }));
   parts.push(forceArrow(footX, GROUND_Y, UP, LARGEST_ARROW, 'R', { unknown: true, labelSide: person ? 'left-low' : null }));
   parts.push(forceArrow(footX + 14 / Math.tan(radians(ladderAngle)), GROUND_Y - 14, RIGHT, sideLength, 'F', { unknown: true, labelMid: 'tip-above' }));
   if (angleText) parts.push(angleArc(footX, GROUND_Y, 0, ladderAngle, angleText, 70, 120));
@@ -394,7 +395,7 @@ function tiltingFigure(id, { title, desc, loadAt, turned = 0 }) {
 export const FIGURES = {
   // ---- lesson 3: a beam tipping, in three stages ----
   'moments-tilt-both-press': () => tiltingFigure('tilt-both-press', {
-    loadAt: 2.9, title: 'A beam on two supports, with a load a little beyond C',
+    loadAt: 3, title: 'A beam on two supports, with a load a little beyond C',
     desc: 'A beam rests on a support at its left end, A, and on a support at C, to the right of its middle. Its weight acts down at the middle. An equal load acts down a little to the right of C. Both supports push up on the beam: a short arrow R_A at A and a much longer arrow R_C at C.',
   }),
   'moments-tilt-about-to': () => tiltingFigure('tilt-about-to', {
@@ -828,7 +829,7 @@ export const FIGURES = {
     distances: [{ from: 0, to: 1.5, text: '1.5 m' }],
   }),
   'moments-faded-ladder': () => ladderFigure(rodMeta('faded-ladder', 'A uniform ladder against a smooth wall', 'A uniform ladder leaning against a vertical wall on the right, with its foot on horizontal ground, 4 metres from the wall, and its top 3 metres above the ground. The weight W of the ladder is 150 newtons, at its middle. The wall pushes on the top with R_w, pointing away from the wall. At the foot the ground pushes up with R and friction F points towards the wall. Dimension lines show 4 metres along the ground and 3 metres up the wall.'), {
-    footToWall: 4, height: 3, weight: 150, footText: '4 m', heightText: '3 m',
+    footToWall: 4, height: 3, weight: 150, footText: '4 m', heightText: '3 m', longestSideArrow: 90, // so the wall's push stops short of the weight's arrow
   }),
   'moments-faded-flip-load': () => beamFigure('faded-flip-load', {
     title: 'A light rod with both reactions given and one unknown load',
