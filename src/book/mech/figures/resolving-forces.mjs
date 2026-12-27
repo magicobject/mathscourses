@@ -121,6 +121,28 @@ function rightAngledTriangle(id, meta) {
   return triangleFigure(id, meta, 362, svg + marks);
 }
 
+/**
+ * A resultant built from two arrows at right angles, drawn from one particle to scale (`unitsPerNewton`), with faint lines that
+ * complete the rectangle. `across` and `up` are { name, newtons, kind }; the resultant is dashed, so it is not counted again.
+ */
+function resultantFigure(id, { title, desc, across, up, resultantName, angleName, unitsPerNewton, start, height, arcRadius }) {
+  const [x, y] = start;
+  const [right, top] = [x + across.newtons * unitsPerNewton, y - up.newtons * unitsPerNewton];
+  const angle = degrees(Math.atan2(up.newtons, across.newtons));
+  const data = (name, direction, kind) => ` data-force="${esc(name)}" data-angle="${fmt(direction)}" data-kind="${kind}"`;
+  const arc = (radius) => `${fmt(x + radius * Math.cos(radians(angle)))} ${fmt(y - radius * Math.sin(radians(angle)))}`;
+  const labelAngle = radians(angle / 2);
+  const pieces = [
+    `<line class="guide" x1="${fmt(right)}" y1="${fmt(y)}" x2="${fmt(right)}" y2="${fmt(top)}"/><line class="guide" x1="${fmt(x)}" y1="${fmt(top)}" x2="${fmt(right)}" y2="${fmt(top)}"/>`,
+    arrowSvg(x, y, right, y, { kind: across.kind, data: data(across.name, 0, across.kind) }) + words((x + right) / 2, y + 36, across.name, { cls: '' }),
+    arrowSvg(x, y, x, top, { kind: up.kind, data: data(up.name, 90, up.kind) }) + words(x - 16, (y + top) / 2 + 8, up.name, { anchor: 'end', cls: '' }),
+    arrowSvg(x, y, right, top, { kind: 'velocity', data: data(resultantName, angle, 'velocity') }) + words(right + 10, top - 18, resultantName, { anchor: 'end', cls: 'alt' }),
+    `<g class="angle-group" data-from="0" data-to="${fmt(angle)}" data-label="${esc(angleName)}"><path class="angle-mark" d="M${x + arcRadius} ${y} A${arcRadius} ${arcRadius} 0 0 0 ${arc(arcRadius)}"/>${words(x + (arcRadius + 14) * Math.cos(labelAngle), y - (arcRadius + 14) * Math.sin(labelAngle) + 7, angleName, { anchor: 'start' })}</g>`,
+    `<circle class="body-particle" cx="${x}" cy="${y}" r="11"/>`,
+  ];
+  return wrap('forceDiagram', { id: `resolving-forces-${id}`, title, desc }, 720, height, pieces.join(''), ' data-body="particle"');
+}
+
 export const FIGURES = {
   // Lesson 1: components of a force
   'resolving-forces-general': () => diagram('general', {
@@ -149,7 +171,7 @@ export const FIGURES = {
   }),
   'resolving-forces-q-sixty': () => diagram('q-sixty', {
     title: 'A force at 60 degrees above the horizontal',
-    desc: 'A particle drawn as a dot. A force of 50 newtons points up and to the right, at 60 degrees above the horizontal, which is marked with an arc.',
+    desc: 'A particle drawn as a dot. A force of 45 newtons points up and to the right, at 60 degrees above the horizontal, which is marked with an arc.',
     forces: [['45 N', 60]],
     marks: [arc(RIGHT, 60, '60')],
   }),
@@ -166,7 +188,28 @@ export const FIGURES = {
     marks: [arc(RIGHT, 310, '50')],
   }),
 
+  'resolving-forces-q-eighteen': () => diagram('q-eighteen', {
+    title: 'A force of 18 N at 55 degrees to the downward vertical',
+    desc: 'A particle drawn as a dot. A solid arrow labelled 18 N points down and to the right, at 55 degrees to the downward vertical, which is marked with an arc. A dashed arrow labelled horizontal points to the right and a dashed arrow labelled vertical points straight down. The dashed arrows are the parts of the solid arrow, and their sizes are not given.',
+    forces: withComponents('18 N', 325, 1.4, 'horizontal', 'vertical'),
+    marks: [arc(DOWN, 325, '55')],
+  }),
+
   // Lesson 2: the resultant of forces
+  'resolving-forces-six-eight': () => resultantFigure('six-eight', {
+    title: 'The resultant of 6 N and 8 N at right angles',
+    desc: `A particle drawn as a dot. A solid arrow labelled 6 N points to the right and a solid arrow labelled 8 N points straight up. A dashed arrow labelled resultant 10 N runs along the diagonal of the rectangle they make, at an angle ${THETA} above the horizontal, which is marked with an arc. The resultant is the two forces added, not an extra force. The arrows are drawn to scale.`,
+    across: { name: '6 N', newtons: 6, kind: 'force' },
+    up: { name: '8 N', newtons: 8, kind: 'force' },
+    resultantName: 'resultant 10 N', angleName: THETA, unitsPerNewton: 34, start: [250, 340], height: 400, arcRadius: 70,
+  }),
+  'resolving-forces-three-totals': () => resultantFigure('three-totals', {
+    title: 'The two totals and the resultant of the three forces',
+    desc: `A particle drawn as a dot. A dashed arrow labelled total 10 N points to the right and a much shorter dashed arrow labelled total 2.66 N points straight up. A dashed arrow labelled resultant 10.3 N runs along the diagonal of the rectangle they make, at 14.9 degrees above the horizontal, which is marked with an arc. These are totals of the three forces, not extra forces. The arrows are drawn to scale.`,
+    across: { name: 'total 10 N', newtons: 10, kind: 'velocity' },
+    up: { name: 'total 2.66 N', newtons: 10 * Math.sin(radians(60)) - 6, kind: 'velocity' },
+    resultantName: 'resultant 10.3 N', angleName: `14.9${DEGREE}`, unitsPerNewton: 42, start: [200, 200], height: 260, arcRadius: 190,
+  }),
   'resolving-forces-three-forces': () => diagram('three-forces', {
     title: 'Three forces on a particle',
     desc: 'A particle drawn as a dot. A force of 15 newtons points to the right. A force of 10 newtons points up and to the left, at 60 degrees above the leftward horizontal, which is marked with an arc. A force of 6 newtons points straight down.',

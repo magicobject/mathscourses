@@ -8,6 +8,10 @@
 // anticlockwise from the right: 0 right, 90 up, 180 left, 270 down.
 import { forceDiagram } from '../figure-lib.mjs';
 import { bodyLine } from '../body-line.mjs';
+import { DRAWING_HELPERS } from '../figure-lib.mjs';
+import { label } from '../../alevel/figure-lib.mjs';
+
+const { fmt, esc, wrap, arrowSvg, keySvg } = DRAWING_HELPERS;
 
 const RIGHT = 0;
 const UP = 90;
@@ -44,7 +48,51 @@ const inAir = (id, { title, desc, bodyLabel, forces, body = 'block' }) => forceD
 const inLine = (id, options) => bodyLine({ id: `newton-second-${id}`, ...options });
 const towedCar = [{ name: 'trailer', mass: '500 kg' }, { name: 'car', mass: '1000 kg', forces: [{ label: '3000 N', direction: 'right', length: 110 }] }];
 
+// The three trolleys of "An example first", drawn to one scale: forceDiagram's lengths (0.5 to 1.4) cannot show an arrow four
+// times as long as another, and its block has one height. Only the resultant force along the floor and the acceleration are drawn.
+const TROLLEY_UNITS_PER_NEWTON = 20;
+const TROLLEY_UNITS_PER_ACCELERATION = 28;
+
+/** A trolley of mass `mass` kg with a resultant force of `force` N to the right and the acceleration that gives it. */
+const trolley = (id, { title, desc, force, mass }) => {
+  const [left, halfWidth, floorY] = [180, 52, 190];
+  const height = mass === 2 ? 64 : 128;
+  const right = left + 2 * halfWidth;
+  const [forceY, accelerationY] = [floorY - 18, floorY - 54];
+  const acceleration = force / mass;
+  const data = (name, kind) => ` data-force="${esc(name)}" data-angle="0" data-kind="${kind}"`;
+  const words = (x, y, text, cls = '') => `<text class="svg-t${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="start">${label(text)}</text>`;
+  const hatching = Array.from({ length: 22 }, (_, i) => `<line class="ground-hatch" x1="${104 + i * 26}" y1="${floorY + 4}" x2="${90 + i * 26}" y2="${floorY + 20}"/>`).join('');
+  const forceTip = right + force * TROLLEY_UNITS_PER_NEWTON;
+  const accelerationTip = right + acceleration * TROLLEY_UNITS_PER_ACCELERATION;
+  const pieces = [
+    `<g class="surface" data-surface="below"><line class="ground" x1="80" y1="${floorY}" x2="660" y2="${floorY}"/>${hatching}</g>`,
+    `<rect class="body-block" x="${left}" y="${floorY - height}" width="${2 * halfWidth}" height="${height}"/>`,
+    `<text class="svg-t small" x="${left + halfWidth}" y="${floorY - height / 2 + 7}" text-anchor="middle">${mass} kg</text>`,
+    arrowSvg(right, forceY, forceTip, forceY, { data: data(`${force} N`, 'force') }) + words(forceTip + 14, forceY + 8, `${force} N`),
+    arrowSvg(right, accelerationY, accelerationTip, accelerationY, { kind: 'acceleration', data: data(`${acceleration} m s^-2`, 'acceleration') })
+      + words(accelerationTip + 14, accelerationY + 2, `${acceleration} m s^-2`, ' alt'),
+    keySvg(['force', 'acceleration'], 244),
+  ];
+  return wrap('forceDiagram', { id: `newton-second-${id}`, title, desc }, 720, 260, pieces.join(''), ` data-body="block" data-surface="below" data-mass="${mass}"`, '', 40);
+};
+
 export const FIGURES = {
+  'newton-second-trolley-first': () => trolley('trolley-first', {
+    title: 'A 2 kg trolley with a resultant force of 6 N',
+    desc: 'A block labelled 2 kilograms on a smooth level floor. A solid arrow labelled 6 newtons points to the right. A dotted arrow with two heads, the acceleration, points to the right and is labelled 3 metres per second squared. Weight and normal reaction, which cancel, are not drawn.',
+    force: 6, mass: 2,
+  }),
+  'newton-second-trolley-double-force': () => trolley('trolley-double-force', {
+    title: 'The same trolley with twice the force',
+    desc: 'The same block of 2 kilograms. A solid arrow labelled 12 newtons points to the right, twice as long as the 6 newton arrow. The dotted acceleration arrow, labelled 6 metres per second squared, is also twice as long as before. Weight and normal reaction are not drawn.',
+    force: 12, mass: 2,
+  }),
+  'newton-second-trolley-double-mass': () => trolley('trolley-double-mass', {
+    title: 'Twice the mass with a resultant force of 6 N',
+    desc: 'A block twice as tall, labelled 4 kilograms, standing for one trolley on top of another. A solid arrow labelled 6 newtons points to the right, as long as the first one. The dotted acceleration arrow, labelled 1.5 metres per second squared, is half as long as the first. Weight and normal reaction are not drawn.',
+    force: 6, mass: 4,
+  }),
   // ---- lesson 1: force, mass and acceleration ----
   'newton-second-crate-pushed': () => onSurface('crate-pushed', {
     title: 'A crate pushed along a smooth floor',
@@ -56,7 +104,7 @@ export const FIGURES = {
     title: 'A trolley speeding up along a track',
     desc: 'A block labelled 12 kilograms on a level track. An arrow labelled W points down and an arrow labelled R points up. A dotted arrow to the right is labelled with the acceleration, a equals 0.75 metres per second squared. No force along the track is drawn.',
     bodyLabel: '12 kg',
-    forces: [weight, reaction, acceleration('a = 0.75 m s^-2', RIGHT)],
+    forces: [weight, reaction, acceleration('0.75 m s^-2', RIGHT)],
   }),
   // ---- lesson 2: horizontal motion ----
   'newton-second-car-driving': () => onSurface('car-driving', {
