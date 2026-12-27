@@ -162,7 +162,7 @@ test.describe('the maths and graphs are drawn and the page is navigable', () => 
 
 test.describe('the figures are legible', () => {
   // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or curve lies inside it
-  for (const figureId of ['shm-damping-towards-centre', 'shm-damping-ends-and-centre', 'shm-damping-critical-crossing', 'shm-damping-transient', 'shm-damping-resonance']) {
+  for (const figureId of ['shm-damping-shm', 'shm-damping-towards-centre', 'shm-damping-ends-and-centre', 'shm-damping-critical-crossing', 'shm-damping-transient', 'shm-damping-resonance']) {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
       test(`${figureId}: no label touches a line, a curve or another label at ${viewport.width}px`, async ({ page }) => {
         await page.setViewportSize(viewport);

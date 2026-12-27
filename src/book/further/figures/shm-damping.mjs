@@ -21,6 +21,9 @@ export const SHM_PERIOD = (2 * Math.PI) / 3;
 /** The first time x is at its maximum: 3 cos 3t + 4 sin 3t = 5 cos(3t - alpha) with tan(alpha) = 4/3. */
 export const SHM_FIRST_MAXIMUM_TIME = Math.atan2(4, 3) / 3;
 
+/** Where the upright amplitude arrow stands: at a time when the curve is below the axis. */
+export const AMPLITUDE_ARROW_TIME = SHM_FIRST_MAXIMUM_TIME + 1.5 * SHM_PERIOD;
+
 /** The three motions of x'' + b x' + 4x = 0 that start at x = 1 from rest, for b = 2 (light), b = 4 (critical) and b = 5 (heavy). */
 export const lightFromRest = (t) => Math.exp(-t) * (Math.cos(Math.sqrt(3) * t) + Math.sin(Math.sqrt(3) * t) / Math.sqrt(3));
 export const criticalFromRest = (t) => (1 + 2 * t) * Math.exp(-2 * t);
@@ -103,15 +106,30 @@ export const FIGURES = {
   },
   // ---- lesson 1: the motion of x'' = -9x ----
   'shm-damping-shm': () => {
-    const graph = plane({ xmin: -0.5, xmax: 5, ymin: -6, ymax: 6, xstep: 0.5, ystep: 2, xlabel: 't', ylabel: 'x' });
+    const graph = plane({ xmin: -0.5, xmax: 5, ymin: -6, ymax: 8.6, xstep: 1, ystep: 5, xlabel: 't', ylabel: 'x', width: 540, height: 560, left: 40, right: 40, ticks: false });
+    for (const height of [SHM_AMPLITUDE, -SHM_AMPLITUDE]) graph.line(0, height, 5, height, { cls: 'guide-dot' });
     graph.curve(shmMotion, { from: 0, to: 5 });
-    graph.point(0, 3, { label: '(0, 3)', dx: 14, dy: -10 });
-    graph.point(SHM_FIRST_MAXIMUM_TIME, SHM_AMPLITUDE, { label: '(0.31, 5)', dx: 12, dy: -14 });
-    graph.point(SHM_FIRST_MAXIMUM_TIME + SHM_PERIOD, SHM_AMPLITUDE, { label: '(2.40, 5)', dx: 12, dy: -14 });
+    graph.point(0, 3);
+    for (const [height, words] of [[SHM_AMPLITUDE, '5'], [-SHM_AMPLITUDE, '\u22125']]) graph.text(0, height, words, { anchor: 'end', dx: -10, dy: 8 });
+    const [first, second] = [SHM_FIRST_MAXIMUM_TIME, SHM_FIRST_MAXIMUM_TIME + SHM_PERIOD];
+    for (const time of [first, second]) graph.point(time, SHM_AMPLITUDE);
+    // the period, from one maximum to the next, and the amplitude, from the t-axis up to the maximum height
+    const head = (x, y, dx, dy) => graph.raw(`<polygon class="arrowhead" points="${x},${y} ${x - 14 * dx - 7 * dy},${y - 14 * dy - 7 * dx} ${x - 14 * dx + 7 * dy},${y - 14 * dy + 7 * dx}"/>`);
+    const level = graph.Y(6.3);
+    graph.raw(`<line class="line" data-arrow="period" x1="${graph.X(first)}" y1="${level}" x2="${graph.X(second)}" y2="${level}"/>`);
+    head(graph.X(first), level, -1, 0);
+    head(graph.X(second), level, 1, 0);
+    for (const time of [first, second]) graph.line(time, SHM_AMPLITUDE, time, 6.7, { cls: 'guide' });
+    graph.text((first + second) / 2, 6.3, 'period 2\u03c0/3', { dy: -18 });
+    const upright = graph.X(AMPLITUDE_ARROW_TIME);
+    graph.raw(`<line class="line" data-arrow="amplitude" x1="${upright}" y1="${graph.Y(0)}" x2="${upright}" y2="${graph.Y(SHM_AMPLITUDE)}"/>`);
+    head(upright, graph.Y(0), 0, 1);
+    head(upright, graph.Y(SHM_AMPLITUDE), 0, -1);
+    graph.text(AMPLITUDE_ARROW_TIME, SHM_AMPLITUDE, 'amplitude 5', { dy: -16 });
     return graph.svg({
       id: 'shm-damping-shm',
-      title: 'The motion x equals 3 cos 3t plus 4 sin 3t of simple harmonic motion, with two successive maxima of height 5 marked',
-      desc: 'A graph with t from minus a half to 5 and x from minus 6 to 6. A smooth wave starts at the dot at 0, 3, rises to its first maximum at the dot at 0.31, 5, falls through the t-axis to a minimum of minus 5, and rises again to a second maximum at the dot at 2.40, 5. The swings are the same size every time, five above and five below the axis, and the distance between the two maxima is the period, about 2.09.',
+      title: 'The motion x equals 3 cos 3t plus 4 sin 3t of simple harmonic motion, with its amplitude 5 and its period 2 pi over 3 marked',
+      desc: 'A graph of x against t. A smooth wave starts at the dot at 0, 3 and swings between the dotted level lines x equals 5 and x equals minus 5. A double arrow between two neighbouring maxima, the dots at 0.31, 5 and 2.40, 5, is labelled period 2 pi over 3: the period, about 2.09. An upright double arrow from the t-axis up to the line x equals 5 is labelled amplitude 5.',
     });
   },
   // ---- lesson 2, question: which kind of roots? (nothing in the picture says) ----
