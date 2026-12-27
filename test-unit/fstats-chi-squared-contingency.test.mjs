@@ -13,6 +13,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/chi-squared-contingency.
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/chi-squared-contingency.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, textDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'chi-squared-contingency.html'), 'utf8');
 
@@ -426,4 +427,17 @@ test('every 5% exam test of association states its hypotheses in the solution', 
   const tests = questions.filter((q) => /\] Test, at the 5% level/.test(q.text));
   assert.equal(tests.length, 2);
   for (const q of tests) assert.match(q.solution, /\{m:H_0\}: there is no association between [^;.]+; \{m:H_1\}: there is an association/, q.text.slice(0, 60));
+});
+
+test('the added figures: the travel table\u2019s gaps, and as many free cells as degrees of freedom', () => {
+  const gaps = FIGURES['chi-squared-contingency-gaps']();
+  const [observed, expected] = [numberDataOf(gaps, 'observed'), numberDataOf(gaps, 'expected')];
+  const rowTotals = [observed.slice(0, 3), observed.slice(3)].map((row) => row.reduce((sum, count) => sum + count, 0));
+  const total = rowTotals[0] + rowTotals[1];
+  expected.forEach((value, i) => assert.ok(isClose(value, (rowTotals[Math.floor(i / 3)] * (observed[i % 3] + observed[(i % 3) + 3])) / total), `cell ${i + 1}`));
+  for (const [name, freeCells] of [['free-two', 2], ['free-four', 4]]) {
+    const svg = FIGURES[`chi-squared-contingency-${name}`]();
+    assert.equal(textDataOf(svg, 'free').filter((isFree) => isFree === 'true').length, freeCells, name);
+    assert.equal((numberDataOf(svg, 'rows')[0] - 1) * (numberDataOf(svg, 'columns')[0] - 1), freeCells, name);
+  }
 });

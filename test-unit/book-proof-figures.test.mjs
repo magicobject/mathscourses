@@ -19,8 +19,8 @@ const figures = [...html.matchAll(/<svg[^>]*aria-labelledby="([a-z0-9-]+)-t [\s\
 }));
 const geometryFigures = figures.filter((figure) => !figure.id.startsWith('ff-'));
 
-test('the page has 14 geometry figures and 4 flip-it figures, each with a unique id and a title and description', () => {
-  assert.equal(geometryFigures.length, 14);
+test('the page has 16 geometry figures and 4 flip-it figures, each with a unique id and a title and description', () => {
+  assert.equal(geometryFigures.length, 16);
   assert.equal(figures.filter((figure) => figure.id.startsWith('ff-')).length, 4);
   assert.equal(new Set(figures.map((figure) => figure.id)).size, figures.length);
   for (const figure of figures) assert.ok(figure.title.length > 5 && figure.description.length > 30, figure.id);
