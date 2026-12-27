@@ -157,7 +157,7 @@ export const FORCE_FIGURES = {
         labelledForce(cx, cy, 90, reaction, 'R', 'force', 'right'), labelledForce(cx, cy, 180, friction, 'F', 'force', 'left'),
         arrow(cx, cy, tipX, tipY), labelBeyond(tipX, tipY, 90 + sliding, 'S', { gap: 12 }),
         angleArc(cx, cy, 44, 90, 90 + sliding, '\u03bb', { labelDistance: 12 }),
-        text(110, 64, 'S stays inside', { anchor: 'end', cls: 'small' }), text(110, 82, 'the cone', { anchor: 'end', cls: 'small' }), text(110, 104, 'F \u2264 \u03bcR', { anchor: 'end', cls: 'small' }),
+        text(110, 58, 'S stays inside', { anchor: 'end', cls: 'small' }), text(110, 81, 'the cone', { anchor: 'end', cls: 'small' }), text(110, 106, 'F \u2264 \u03bcR', { anchor: 'end', cls: 'small' }),
       ],
     });
   })(),

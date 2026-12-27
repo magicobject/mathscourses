@@ -6,7 +6,7 @@
 import { motionGraph, forceDiagram, inclinedPlane } from '../figure-lib.mjs';
 
 /** A velocity-time graph through `points` (time in seconds, velocity in metres per second), with the given axes. */
-const velocityGraph = ({ id, title, desc, points, x, y, shade = null, marks = [] }) => motionGraph({ kind: 'velocity-time', points, x, y, shade, marks, tickHalo: true, id, title, desc });
+const velocityGraph = ({ id, title, desc, points, x, y, shade = null, marks = [], rightMargin = undefined }) => motionGraph({ kind: 'velocity-time', points, x, y, shade, marks, tickHalo: true, rightMargin, id, title, desc });
 
 /** A body moving in the positive direction while slowing: a dashed velocity arrow forwards, a dashed acceleration arrow back. */
 const slowingSketch = ({ id, title, desc, bodyLabel, velocity, acceleration }) => forceDiagram({
@@ -113,8 +113,8 @@ export const FIGURES = {
   }),
   'suvat-slope-ball-graph': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 8 * t - t * t, domain: [0, 8], x: [0, 10, 2], y: [0, 20, 4], tickHalo: true,
-    lineLabel: 'ball', labelAt: { dx: -20, dy: -110, anchor: 'start' }, second: { points: [[0, 12], [8.6, 12]], label: '12 m', labelAt: { dx: 8, dy: 8, anchor: 'start' } },
-    marks: [{ t: 2, y: 12, label: 't = 2, going up', dx: 14, dy: 30 }, { t: 6, y: 12, label: 't = 6, coming back', dx: 16, dy: -16 }],
+    lineLabel: 'ball', labelAt: { dx: -20, dy: -110, anchor: 'start' }, second: { points: [[0, 12], [8.6, 12]], label: '12 m', labelAt: { dx: 8, dy: -24, anchor: 'start' } },
+    marks: [{ t: 2, y: 12, label: 't = 2, going up', dx: 14, dy: 30 }, { t: 6, y: 12, label: 't = 6, coming back', dx: 16, dy: 34 }],
     id: 'suvat-slope-ball-graph', title: 'A displacement-time graph of the ball on the slope, with the 12 metre mark',
     desc: 'A curve that starts at the origin, rises to a peak of 16 metres at 4 seconds and falls back to the time axis at 8 seconds. A dashed level line is drawn at 12 metres. The curve crosses it twice: at 2 seconds, marked going up, and at 6 seconds, marked coming back.',
   }),
@@ -126,6 +126,7 @@ export const FIGURES = {
   }),
   // ---- lesson 7 ----
   'suvat-train-journey': () => velocityGraph({
+    rightMargin: 130,
     id: 'suvat-train-journey', points: [[0, 0], [30, 15], [90, 15], [115, 0]], x: [0, 120, 20], y: [0, 20, 5], shade: { from: 0, to: 115 },
     marks: [{ t: 30, y: 15, label: '15', dx: -10, dy: -14, anchor: 'end' }],
     title: 'A velocity-time graph for a train journey in three stages',
@@ -133,7 +134,7 @@ export const FIGURES = {
   }),
   'suvat-catch-up': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 0.75 * t * t, domain: [0, 18], x: [0, 20, 4], y: [0, 250, 50], tickHalo: true,
-    lineLabel: 'motorbike', second: { points: [[0, 0], [18, 216]], label: 'car' },
+    lineLabel: 'motorbike', labelAt: { dx: -14, dy: -12, anchor: 'end' }, second: { points: [[0, 0], [18, 216]], label: 'car' },
     marks: [{ t: 16, y: 192, label: 'caught up', dx: -14, dy: -14, anchor: 'end' }],
     id: 'suvat-catch-up', title: 'A displacement-time graph for a motorbike starting from rest',
     desc: 'A curve that starts at the origin and bends upwards, the displacement of a motorbike that starts from rest with constant acceleration. A point on the curve at 16 seconds is marked as the place where the motorbike catches the car. The car, moving at constant velocity, is a dashed straight line from the origin that meets the curve at that point.',

@@ -18,7 +18,7 @@ const degreesOf = (dx, dy) => ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360
 
 const WIDTH = 720;
 const LEFT = 64;
-const RIGHT = 100;
+const RIGHT = 126;
 const TOP = 56;
 const ARROWHEAD_LENGTH = 20;
 const ARROWHEAD_HALF_WIDTH = 8;
@@ -71,6 +71,8 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
   const [bottom, plotWidth] = [key ? 104 : 56, WIDTH - LEFT - RIGHT];
   const height = TOP + bottom + plotWidth * shape;
   const p = plane({ xmin, xmax, ymin, ymax, xstep, ystep, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom, xlabel: axisUnit ? `x (${axisUnit})` : 'x', ylabel: '' });
+  // The x axis's name stands a little further out than plane() puts it, clear of the last number at the size it is on a phone.
+  const nameClearOfNumbers = (svg) => (xmin > 0 ? svg.replace(/<text[^<]*>O<\/text>/, '') : svg).replace(`x="${fmt(p.X(xmax) + 18)}" y="`, `x="${fmt(p.X(xmax) + 28)}" y="`);
   p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(p.X(Math.min(Math.max(0, xmin), xmax)) + 14)}" y="${fmt(p.Y(ymax) + 4)}" text-anchor="start">${axisUnit ? `y (${axisUnit})` : 'y'}</text>`);
   for (const [x1, y1, x2, y2] of guides) p.line(x1, y1, x2, y2, { cls: 'guide', clip: false });
   if (path) {
@@ -105,7 +107,7 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
       return `<g class="key-item" data-key="${kind}">${arrowSvg(keyX, height - 16 - 8, keyX + 56, height - 16 - 8, kind)}<text class="svg-t small" x="${keyX + 70}" y="${height - 16}" text-anchor="start">${KIND_WORDS[kind]}</text></g>`;
     }).join('')}</g>`);
   }
-  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
+  return nameClearOfNumbers(p.svg({ id, title, desc })).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
 }
 
 /** The rules the page's figures draw, as functions of t in seconds. */
@@ -180,7 +182,7 @@ export const FIGURES = {
     desc: 'A graph of y against x with equal scales. A dot at the point where x is minus 3 and y is 4 is labelled t = 0. A dashed arrow from the dot points steeply up and to the right. It is labelled v.',
   }),
   'vectors-kinematics-question-start': xy({
-    id: 'vectors-kinematics-question-start', x: [0, 16, 2], y: [-2, 12, 2], points: [{ x: 4, y: -1, label: 't = 0', dx: 12, dy: -14 }],
+    id: 'vectors-kinematics-question-start', x: [0, 16, 2], y: [-2, 12, 2], points: [{ x: 4, y: -1, label: 't = 0', dx: 0, dy: 50 }],
     vectors: [{ at: [4, -1], by: [2, 3], kind: 'velocity', label: 'v', labelAt: { dx: -6, dy: -2 } }], key: true,
     title: 'A particle that starts just below the x-axis and moves up and to the right with a constant velocity',
     desc: 'A graph of y against x, in metres, with equal scales. A dot at the point where x is 4 and y is minus 1 is labelled t = 0. A dashed arrow from the dot points up and to the right and is labelled v.',

@@ -213,7 +213,7 @@ export const FIGURES = {
     title: 'The forces on B, hanging from the string',
     desc: 'A block labelled B. A weight arrow W_B points down, longer than the arrow labelled T that points up. A dotted arrow labelled a points down.',
     bodyLabel: 'B, 7 kg',
-    forces: [{ ...weight, label: 'W_B', length: 1.0 }, unknownTension(UP), acceleration(DOWN)],
+    forces: [{ ...weight, label: 'W_B', length: 1.0, labelSide: 'left' }, unknownTension(UP), acceleration(DOWN)],
   }),
   'connected-resolved-s1-w2-system': () => slopeSystem('s1-w2-system', { angle: 50, a: 'A, 8 kg', b: 'B, 3 kg' }),
   'connected-resolved-s1-w2-a': () => onSlope('s1-w2-a', {

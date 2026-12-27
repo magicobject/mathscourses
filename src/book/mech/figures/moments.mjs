@@ -331,7 +331,7 @@ function ladderFigure(meta, { footToWall, height, weight, person = null, angleTe
   parts.push(forceArrow(WALL_X, topY, LEFT, sideLength, WALL_PUSH, { unknown: true, labelMid: linesOfAction || longestSideArrow < UNKNOWN_ARROW ? 'above-shaft' : null }));
   parts.push(forceArrow(footX, GROUND_Y, UP, LARGEST_ARROW, 'R', { unknown: true, labelSide: person ? 'left-low' : null }));
   parts.push(forceArrow(footX + 14 / Math.tan(radians(ladderAngle)), GROUND_Y - 14, RIGHT, sideLength, 'F', { unknown: true, labelMid: 'tip-above' }));
-  if (angleText) parts.push(angleArc(footX, GROUND_Y, 0, ladderAngle, angleText, 70, 120));
+  if (angleText) parts.push(angleArc(footX, GROUND_Y, 0, ladderAngle, angleText, 46, 80));
   const rowY = GROUND_Y + 62;
   if (footText) parts.push(dimensionLine(footX, WALL_X, rowY + (middleDistance ? 52 : 0), footText, GROUND_Y + 16));
   if (middleDistance) parts.push(dimensionLine(footX, middleX, rowY, middleDistance, GROUND_Y + 16));
@@ -402,7 +402,7 @@ function spannerPair(id, { title, desc, newtons, pushes }) {
       + `<circle class="pulley" cx="${nutX}" cy="${y + BEAM_THICKNESS / 2}" r="26"/><circle class="pulley-axle" cx="${nutX}" cy="${y + BEAM_THICKNESS / 2}" r="6"/>`
       + forceArrow(pushX, y - push, DOWN, push, `${newtons} N`, { labelAbove: true })
       + dimensionLine(nutX, pushX, y + 78, `${at} m`, y + BEAM_THICKNESS)
-      + `<text class="svg-t small" x="${nutX - 36}" y="${y + 16}" text-anchor="end">nut</text><text class="svg-t small alt" x="542" y="${y + 16}" text-anchor="start">moment ${moment} N m</text></g>`;
+      + `<text class="svg-t small" x="${nutX - 36}" y="${y + 16}" text-anchor="end">nut</text><text class="svg-t small alt" x="710" y="${y + 58}" text-anchor="end">moment ${moment} N m</text></g>`;
   });
   return wrapFigure('spannerPair', { id: `moments-${id}`, title, desc }, 720, 120 + (pushes.length - 1) * 210 + 106, rows.join(''));
 }

@@ -229,7 +229,7 @@ export const MOTION_FIGURES = {
         line(originX, originY, tipX, originY, 'guide'), line(tipX, originY, tipX, tipY, 'guide'),
         arrow(originX, originY, tipX, tipY, 'velocity'), dot(originX, originY, 5.5),
         text((originX + tipX) / 2, originY + 22, '3i'), text(tipX + 10, (originY + tipY) / 2 + 5, '4j', { anchor: 'start' }),
-        text(tipX + 12, tipY + 4, 'v = 3i + 4j', { anchor: 'start' }), text(originX + 40, originY - 62, 'length = speed', { anchor: 'end', cls: 'small' }),
+        text(tipX + 12, tipY + 4, 'v = 3i + 4j', { anchor: 'start' }), text(originX + 20, originY - 78, 'length', { anchor: 'end', cls: 'small' }), text(originX + 20, originY - 58, '= speed', { anchor: 'end', cls: 'small' }),
         arrow(240, 186, 268, 186, 'force'), text(274, 191, 'i', { anchor: 'start' }), arrow(240, 186, 240, 158, 'force'), text(246, 158, 'j', { anchor: 'start' }),
       ],
     });

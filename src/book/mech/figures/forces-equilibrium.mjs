@@ -49,7 +49,10 @@ const pairBody = (name, top, halfWidth) => `<g data-body="${esc(name)}"><rect cl
 /** One force of a pair: an arrow that starts on its own body, with what it is written beside its middle. */
 function pairForce({ name, text, on, from, angle }) {
   const tip = angle === UP ? from - PAIR_ARROW : from + PAIR_ARROW;
-  return arrowSvg(PAIR_X, from, PAIR_X, tip, { data: ` data-force="${esc(name)}" data-angle="${angle}" data-kind="force" data-on="${esc(on)}"` }) + words(PAIR_X + 20, (from + tip) / 2 + 8, text);
+  const middle = (from + tip) / 2 + 8;
+  const split = text.length > 24 ? text.lastIndexOf(' ', Math.ceil(text.length / 2) + 4) : -1; // a long name goes on two lines, or it runs off a phone's picture
+  const written = split < 0 ? words(PAIR_X + 20, middle, text) : words(PAIR_X + 20, middle - 18, text.slice(0, split)) + words(PAIR_X + 20, middle + 18, text.slice(split + 1));
+  return arrowSvg(PAIR_X, from, PAIR_X, tip, { data: ` data-force="${esc(name)}" data-angle="${angle}" data-kind="force" data-on="${esc(on)}"` }) + written;
 }
 
 /** The bracket at the left that ties the two arrows of a pair together, from the middle of one to the middle of the other. */
@@ -218,7 +221,7 @@ export const FIGURES = {
     desc: 'A particle of mass 3.5 kilograms drawn as a dot. A force of 14 newtons points to the right and a force labelled P points to the left. A force labelled Q points up and the weight labelled W points down.',
     body: 'particle',
     bodyLabel: '3.5 kg',
-    forces: [['14 N', RIGHT, 0.5], ['P', LEFT, 0.5], ['Q', UP], ['W', DOWN]],
+    forces: [['14 N', RIGHT, 0.5, 'force', { labelSide: 'above' }], ['P', LEFT, 0.5], ['Q', UP], ['W', DOWN]],
   }),
   // Lesson 5: forces as vectors
   'forces-equilibrium-components': () => diagram('components', {
@@ -315,7 +318,7 @@ export const FIGURES = {
     ...FLOOR,
     spreadParallel: true,
     key: true,
-    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['T', RIGHT], ['D', LEFT], ['v', RIGHT, 0.8, 'velocity']],
+    forces: [['W', DOWN, 1, 'force', { labelSide: 'right' }], ['R', UP, 0, 'force', SQUARE], ['T', RIGHT], ['D', LEFT], ['v', RIGHT, 0.8, 'velocity']],
   }),
   'forces-equilibrium-p-and-q': () => diagram('p-and-q', {
     title: 'A particle in equilibrium with three forces on each line',
