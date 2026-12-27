@@ -330,3 +330,10 @@ test('the exam platter: the rounded and the unrounded routes to part (c) give th
     assert.ok(Math.abs(value - 28450) > 10 && Math.abs(value - 28350) > 10, `${value} is near a rounding boundary`);
   }
 });
+
+test('the velocities before and after a quarter of a turn are equal in size and at a right angle, and the change is not given', () => {
+  const svg = FIGURES['circular-motion-quarter-turn']();
+  assert.deepEqual([...svg.matchAll(/data-velocity="(?:before|after)" data-speed="(\d+)"/g)].map((match) => match[1]), ['6', '6']);
+  assert.match(svg, /data-right-angle="true"/);
+  assert.doesNotMatch(svg.replace(/<[^>]*>/g, ' '), /8\.4|72/);
+});

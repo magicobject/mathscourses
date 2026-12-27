@@ -98,3 +98,41 @@ export function surface(from, to, hatch) {
   });
   return `<g class="surface">${solidLine(from, to, 'ground')}${marks.join('')}</g>`;
 }
+
+/**
+ * The <defs> of a hatched area named `name` (the fill of hatchedArea): ink stripes, leaning right (45) unless `angle` says
+ * otherwise, so two areas on one graph are told apart by the lean of their stripes and never by colour.
+ */
+export const hatchPattern = (id, name, angle = 45) => `<pattern id="${id}-${name}" class="energy-hatch" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(${fmt(angle)})"><line x1="0" y1="0" x2="0" y2="14"/></pattern>`;
+export const hatchedArea = (points, id, name, data = '') => `<polygon class="shade-hatch" data-area="${esc(name)}"${data ? ` ${data}` : ''} fill="url(#${id}-${name})" points="${points.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join(' ')}"/>`;
+
+/**
+ * A pair of axes for a sketch graph whose numbers a caller marks itself: from `origin` (drawing units), `width` to the right
+ * and `height` up (and `below` down), each with an arrowhead and its name.
+ */
+export function plainAxes({ origin: [x, y], width, height, below = 0, xName, yName, originName = 'O' }) {
+  return [
+    solidLine([x, y], [x + width, y]), `<polygon class="arrowhead" points="${fmt(x + width + 12)},${fmt(y)} ${fmt(x + width - 2)},${fmt(y - 8)} ${fmt(x + width - 2)},${fmt(y + 8)}"/>`,
+    solidLine([x, y + below], [x, y - height]), `<polygon class="arrowhead" points="${fmt(x)},${fmt(y - height - 12)} ${fmt(x - 8)},${fmt(y - height + 2)} ${fmt(x + 8)},${fmt(y - height + 2)}"/>`,
+    originName ? words([x - 14, y + 28], originName, { anchor: 'end', small: true }) : '',
+    `<g data-axis="x">${words([x + width + 12, y + 34], xName, { anchor: 'end', small: true, alt: true })}</g>`,
+    `<g data-axis="y">${words([x - 14, y - height - 26], yName, { anchor: 'start', small: true, alt: true })}</g>`,
+  ].join('');
+}
+
+/**
+ * Squared paper for vectors: whole-number lines from `x` = [least, greatest] and `y` = [least, greatest], `unit` drawing units
+ * apart, with i along and j up through the origin at `origin`. Returns the drawing and `at`, which places a point given in units.
+ */
+export function squaredPaper({ origin, unit, x: [xLeast, xGreatest], y: [yLeast, yGreatest], step = 1 }) {
+  const at = ([x, y]) => [origin[0] + x * unit, origin[1] - y * unit];
+  const lines = [];
+  for (let x = xLeast; x <= xGreatest; x += step) lines.push(solidLine(at([x, yLeast]), at([x, yGreatest]), x === 0 ? 'tick' : 'grid'));
+  for (let y = yLeast; y <= yGreatest; y += step) lines.push(solidLine(at([xLeast, y]), at([xGreatest, y]), y === 0 ? 'tick' : 'grid'));
+  const [iEnd, jEnd] = [at([xGreatest, 0]), at([0, yGreatest])];
+  return { at, drawing: lines.join('') + words([iEnd[0] + 8, iEnd[1] + 7], 'i', { anchor: 'start', small: true }) + words([jEnd[0], jEnd[1] - 10], 'j', { small: true }) };
+}
+
+/** A spring or a slack string that hangs or stands: from [x, top] straight down to [x, bottom]. */
+export const uprightCoil = (x, top, bottom, options = {}) => `<g data-spring="${fmt(top)},${fmt(bottom)}" transform="translate(${fmt(x)} ${fmt(top)}) rotate(90)">${coil(0, bottom - top, 0, options)}</g>`;
+export const slackString = (x, top, bottom) => curveThrough(Array.from({ length: 49 }, (_, step) => [x + 12 * Math.sin((Math.PI * 6 * step) / 48), top + ((bottom - top) * step) / 48]), 'string');

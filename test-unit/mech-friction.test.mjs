@@ -364,7 +364,7 @@ test('each figure draws its forces the right way: weight down, reaction at right
     const svg = build();
     if (id === 'friction-push-graph') continue; // a graph, with no forces drawn on it: tested on its own below
     const arrows = arrowsOf(svg);
-    assert.ok(arrows.length >= 3, `${id}: at least three arrows`);
+    assert.ok(arrows.length >= (id === 'friction-block-slope-contact' ? 2 : 3), `${id}: enough arrows`); // W and C alone once R and F are one force
     const onSlope = svg.includes('data-figure="inclinedPlane"');
     const theta = onSlope ? slopeAngleOf(svg) : 0;
     const labels = arrows.map((arrow) => arrow.label);
@@ -376,9 +376,9 @@ test('each figure draws its forces the right way: weight down, reaction at right
         const alongSurface = [theta, theta + 180].some((angle) => Math.abs(arrow.angle - angle) < 0.01);
         assert.ok(alongSurface, `${id}: F lies along the surface`);
         assert.equal(arrow.kind, 'force');
-        if (!id.startsWith('friction-model-') && id !== 'friction-block-components') assert.equal(arrow.unknown, true, `${id}: the size of F is never drawn`);
+        if (!id.startsWith('friction-model-') && id !== 'friction-block-components' && id !== 'friction-slope-parts') assert.equal(arrow.unknown, true, `${id}: the size of F is never drawn`);
       }
-      if (arrow.kind !== 'force') assert.ok(/^(a|v|u)\b/.test(arrow.label), `${id}: ${arrow.label} is a motion arrow, so it is named a, v or u`);
+      if (arrow.kind !== 'force') assert.ok(/^(a|v|u)\b|^W (sin|cos) /.test(arrow.label), `${id}: ${arrow.label} is dashed or dotted, so it is named a, v or u, or is a part of W`);
     }
     // friction opposes a velocity drawn beside it
     const friction = arrows.find((arrow) => arrow.label === 'F');
@@ -397,7 +397,7 @@ const lengthOf = (svg, label) => {
 test('arrow lengths agree with the sizes: on a slope R is cos(theta) times W and W is not cut short; balanced forces are drawn equal', () => {
   for (const [id, build] of Object.entries(FIGURES)) {
     const svg = build();
-    if (svg.includes('data-figure="inclinedPlane"')) {
+    if (svg.includes('data-figure="inclinedPlane"') && svg.includes('data-force="R"')) {
       const theta = slopeAngleOf(svg);
       const weightLength = lengthOf(svg, 'W');
       assert.ok(weightLength >= 87, `${id}: W is cut short (${weightLength})`);
@@ -477,4 +477,26 @@ test('the pushed box: the push and the friction are drawn to one scale in all th
   }
   for (const scale of unitsPerNewton) assert.ok(Math.abs(scale - unitsPerNewton[0]) < 0.01, 'one scale');
   assert.match(FIGURES['friction-push-graph'](), /data-points="0,0 49,49 80,49"/, 'friction equals the push up to 49 N, then stays there');
+});
+
+test('the split of the weight is to scale at 30 degrees, and C on the slope is as long as W and straight up', () => {
+  const sine = (degrees) => Math.sin((degrees * Math.PI) / 180);
+  const cosine = (degrees) => Math.cos((degrees * Math.PI) / 180);
+  const parts = FIGURES['friction-slope-parts']();
+  const byLabel = Object.fromEntries(arrowsOf(parts).map((arrow) => [arrow.label, arrow]));
+  assert.equal(slopeAngleOf(parts), 30);
+  assert.equal(byLabel['W sin \u03b8'].angle, 210);
+  assert.equal(byLabel['W cos \u03b8'].angle, 300);
+  // lengths, read from whichever kind of line draws the arrow
+  const length = (svg, label) => {
+    const group = svg.split(`data-force="${label}"`)[1];
+    const found = /<line [^>]*x1="([^"]*)" y1="([^"]*)"[^>]*\/><polygon[^>]*points="([^,]*),([^ ]*)/.exec(group);
+    return Math.hypot(Number(found[3]) - Number(found[1]), Number(found[4]) - Number(found[2]));
+  };
+  const weightLength = length(parts, 'W');
+  for (const [label, share] of [['W sin \u03b8', sine(30)], ['F', sine(30)], ['W cos \u03b8', cosine(30)], ['R', cosine(30)]]) assert.ok(Math.abs(length(parts, label) - weightLength * share) < 1.5, label);
+  const contact = FIGURES['friction-block-slope-contact']();
+  assert.equal(slopeAngleOf(contact), 35);
+  assert.deepEqual(arrowsOf(contact).map(({ label, angle }) => [label, angle]), [['W', 270], ['C', 90]]);
+  assert.ok(Math.abs(length(contact, 'W') - length(contact, 'C')) < 1);
 });
