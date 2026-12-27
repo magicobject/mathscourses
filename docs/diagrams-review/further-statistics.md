@@ -114,27 +114,94 @@ Each batch updates, for every page it touches, the figure count in `test/fstats-
 
 ## Built
 
-The first wave builds the High findings only. Each entry gives the finding and its pull request.
+The first wave built the High findings, and the second the Medium ones. The Low ones (FS-02, 12, 25, 37 and 43) are not built. Each entry gives the finding and its pull request.
 
 ### Batch 0. Helper additions (#664)
 
-The part the High findings need: `densityCurve` can take a labelled vertical scale (`yticks`), a point read across and down (`readings`), dots (`points`), named places (`callouts`), a thick stretch of an axis (`axisBands`) and labelled distances (`spans`); `twoNormalCurves` takes `callouts` and `spans` too (FS-48). The other helpers in the batch list wait for the Medium and Low findings.
+The part the High findings need: `densityCurve` can take a labelled vertical scale (`yticks`), a point read across and down (`readings`), dots (`points`), named places (`callouts`), a thick stretch of an axis (`axisBands`) and labelled distances (`spans`); `twoNormalCurves` takes `callouts` and `spans` too (FS-48).
+
+The second wave (#775) adds `src/book/fstats/diagram-lib.mjs`, for pictures that are not graphs: `sketch`, `intervalRows` and `eventRows`. It also adds a second hatching to `densityCurve` (`shadeOther`) and named keys to `comparisonBars` (`keyNames`).
+
+### Batch 1. Part 1 distributions
+
+- FS-01: the miles, then the fares, on the same scale (#779)
+- FS-03: two streams of texts, and both on one line (#779)
+- FS-04: two separate hours against one hour doubled (#779)
+- FS-05: a binomial close to its Poisson model, and one that is not (#779)
+- FS-06: nine events in clusters, at random and evenly spaced (#779)
+- FS-07: three failures first, and the bars beyond 3 (#779)
+- FS-08: the p-value and the critical region (#779)
+
+### Batch 2. Part 1 tests and bivariate data
+
+- FS-09: observed and expected numbers for the six cells of the travel table (#786)
+- FS-10: the free cells of two tables (#786)
+- FS-11: the classes before and after joining (#786)
+- FS-13: an oval cloud and an arch (#786)
+- FS-14: race times and tied values joined to their ranks (#786)
+- FS-15: the ranks of the rising curve (#786)
+- FS-16: squares on the distances to two lines, as two panels (the old figure redrawn) (#786)
+- FS-17: a line far past its data (#786)
+- FS-18: the courier’s residuals, and an arch of residuals (#786)
 
 ### Batch 3. Continuous distributions
 
+- FS-19: narrower classes under the curve (#791)
 - FS-20: the area so far, twice, and the graph of F (#697)
+- FS-21: one area minus another (#791)
+- FS-22: the quartiles read from F (#791)
+- FS-23: a density in two pieces (#791)
+- FS-24: a jump at 0 (#791)
+- FS-26: the rectangle’s area, wide and narrow (#791)
+- FS-27: the ramp of F (#791)
+- FS-28: the rounding interval and its error (#791)
+- FS-29: two areas that make 1, the median and the mean (#791)
+- FS-30: a wait as an empty window (#791)
 - FS-31: the exponential tail, then moved back and scaled up (#697)
 
 ### Batch 4. Sampling and estimation
 
 - FS-32: double one die beside the total of two (#698)
+- FS-33: the right-angled triangle of standard deviations (#792)
+- FS-34: the bolt and the hole (#792)
 - FS-35: one loaf and the mean of 4 loaves (#698)
+- FS-36: the mean of 1, 2, 5 and 30 repair counts (#792)
+- FS-38: two unbiased estimators (#792)
+- FS-39: deviations from two means, and the two divisors as rows of dots, not bars (#792)
+- FS-40: the parts of an interval, and three levels (#792)
+- FS-41: a claim outside and inside (#792)
 
 ### Batch 5. Tests, errors and power
 
+- FS-42: the two-tailed p-value, and a lower-tailed test (#794)
+- FS-44: t values further out than normal ones, and the lower tail (#794)
+- FS-45: three questions that choose z or t (#794)
+- FS-46: the four cases (#794)
+- FS-47: 9 and 36 packets, and the 10% level (#794)
 - FS-48: the distance between the means, split at the critical value (#699)
 - FS-55: a rising and a falling power function (#699)
+- FS-56: one critical region under three true values (#794)
+- FS-62: two intervals against 0 (#794)
+- FS-63: the drivers in pairs and apart (#794)
+- FS-64: the variance interval, and the lower tail (#794)
 
 ### Batch 6. Part 3 counting and distributions
 
+- FS-49: alike counters (#795)
+- FS-50: two friends as one block (#795)
+- FS-51: a tree of orders, and pairs counted twice (#795)
+- FS-52: three waits that add up (#795)
+- FS-53: three models of trials (#795)
+- FS-54: a grid for the product of two generating functions (#795)
 - FS-57: an increasing and a decreasing function, read across and down (#700)
+- FS-58: one probability hatched as a side and as an area (#795)
+- FS-59: a function read backwards (#795)
+- FS-60: the darts’ class areas (#795)
+- FS-61: the open last class (#795)
+
+### Batch 7. Tests without a normal assumption
+
+- FS-65: the seedlings’ tail, and the two ends of a critical region (#797)
+- FS-66: the test each shape allows (#797)
+- FS-67: the smallest and largest rank sums, and the varnish times (#797)
+- FS-68: two populations that differ by a shift (#797)
