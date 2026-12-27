@@ -19,8 +19,9 @@
 //  10. The part of a ring 1 <= |z| <= 2, 0 <= arg z <= pi/3, and its image under w = z^2. The image is drawn from the squares of the points of the first.
 import { plane, label } from '../../alevel/figure-lib.mjs';
 
-const WIDTH = 720;
-const LEFT = 64;
+// 540 units wide keeps the writing at 13px or more on a 320px phone
+const WIDTH = 540;
+const LEFT = 24;
 const RIGHT = 48;
 const TOP = 44;
 const BOTTOM = 52;
@@ -36,12 +37,12 @@ function equalPlane({ xmin, xmax, ymin, ymax, step, xlabel = 'x', ylabel = 'y', 
 
 /** The scale numbers, written along the bottom and left edges of the picture (outside the grid, so nothing is drawn through them). */
 function edgeNumbers(graph, { xstep, ystep }) {
-  const lowerEdge = graph.Y(graph.ymin) + 36;
+  const lowerEdge = graph.Y(graph.ymin) + 46;
   for (let x = Math.ceil(graph.xmin / xstep) * xstep; x <= graph.xmax + 1e-9; x += xstep) {
-    graph.raw(`<text class="svg-t small" x="${graph.X(x).toFixed(2)}" y="${lowerEdge.toFixed(2)}" text-anchor="middle">${label(String(Math.round(x * 1000) / 1000))}</text>`);
+    graph.raw(`<text class="svg-t" x="${graph.X(x).toFixed(2)}" y="${lowerEdge.toFixed(2)}" text-anchor="middle">${label(String(Math.round(x * 1000) / 1000))}</text>`);
   }
   for (let y = Math.ceil(graph.ymin / ystep) * ystep; y <= graph.ymax + 1e-9; y += ystep) {
-    graph.raw(`<text class="svg-t small" x="${(graph.X(graph.xmin) - 10).toFixed(2)}" y="${(graph.Y(y) + 7).toFixed(2)}" text-anchor="end">${label(String(Math.round(y * 1000) / 1000))}</text>`);
+    graph.raw(`<text class="svg-t" x="${(graph.X(graph.xmin) - 18).toFixed(2)}" y="${(graph.Y(y) + 7).toFixed(2)}" text-anchor="end">${label(String(Math.round(y * 1000) / 1000))}</text>`);
   }
 }
 
@@ -154,15 +155,15 @@ function angleLocus(graph, locus, { markSize, showCentre = false }) {
 export const FIGURES = {
   // ---- lesson 1: a circle and its image under w = 2iz + 1 + i ----
   'further-loci-transformations-shift-turn': () => {
-    const graph = equalPlane({ xmin: -5, xmax: 5, ymin: -6, ymax: 3, step: 1 });
+    const graph = equalPlane({ xmin: -4, xmax: 4, ymin: -6, ymax: 2, step: 1 });
     graph.parametric((t) => circlePoint(SHIFT_TURN.centre, SHIFT_TURN.radius)(t)[0], (t) => circlePoint(SHIFT_TURN.centre, SHIFT_TURN.radius)(t)[1], 0, TURN);
     graph.parametric((t) => circlePoint(SHIFT_TURN.imageCentre, SHIFT_TURN.imageRadius)(t)[0], (t) => circlePoint(SHIFT_TURN.imageCentre, SHIFT_TURN.imageRadius)(t)[1], 0, TURN);
-    graph.point(-2, 0, { label: 'C', dx: -12, dy: 40, anchor: 'end' });
+    graph.point(-2, 0, { label: 'C', dx: -6, dy: 39, anchor: 'end' });
     graph.point(1, -3, { label: "C'", dx: 16, dy: 42 });
     return graph.svg({
       id: 'further-loci-transformations-shift-turn',
       title: 'A circle of radius 1 on the left of the picture, and its image under w equals 2i z plus 1 plus i, a larger circle of radius 2 below and to the right, with the two centres C and C dash',
-      desc: 'A graph with x from minus 5 to 5 and y from minus 6 to 3, drawn to the same scale on both axes. A small circle of radius 1 has its centre, the dot C, at minus 2, 0 on the x-axis. A larger circle of radius 2 has its centre, the dot C dash, at 1, minus 3, below the x-axis and to the right of the y-axis. The two circles do not touch.',
+      desc: 'A graph with x from minus 4 to 4 and y from minus 6 to 2, drawn to the same scale on both axes. A small circle of radius 1 has its centre, the dot C, at minus 2, 0 on the x-axis. A larger circle of radius 2 has its centre, the dot C dash, at 1, minus 3, below the x-axis and to the right of the y-axis. The two circles do not touch.',
     });
   },
   // ---- lesson 2: the line x = 2 and its image under w = 1/z ----
@@ -292,7 +293,7 @@ export const FIGURES = {
     const [low, high] = SQUARE.vRange;
     graph.parametric((t) => squareImageHeight(t), (t) => t, low, high);
     graph.vline(SQUARE.lineX, { cls: 'line' });
-    graph.point(2, 2, { label: 'P', dx: 16, dy: -16 });
+    graph.point(2, 2, { label: 'P', dx: -14, dy: -16, anchor: 'end' });
     graph.point(0, 8, { label: "P'", dx: 16, dy: -16 });
     graph.text(2, -7, 'line', { anchor: 'start', dx: 16 });
     graph.text(4.4, 3, 'image', { anchor: 'start' });
@@ -339,7 +340,7 @@ export const FIGURES = {
   },
   // ---- question figure: a circle on numbered axes ----
   'further-loci-transformations-which-circle': () => {
-    const graph = equalPlane({ xmin: -6, xmax: 4, ymin: -3, ymax: 5, step: 1, scaleNumbers: true });
+    const graph = equalPlane({ xmin: -6, xmax: 4, ymin: -3, ymax: 5, step: 1, left: 66, scaleNumbers: true });
     edgeNumbers(graph, { xstep: 1, ystep: 1 });
     const pointOnCircle = circlePoint(QUESTION_CIRCLE.centre, QUESTION_CIRCLE.radius);
     graph.parametric((t) => pointOnCircle(t)[0], (t) => pointOnCircle(t)[1], 0, TURN);
@@ -351,14 +352,14 @@ export const FIGURES = {
   },
   // ---- question figure: a parabola on numbered axes ----
   'further-loci-transformations-which-parabola': () => {
-    const graph = equalPlane({ xmin: -10, xmax: 12, ymin: -12, ymax: 12, step: 2, xlabel: 'u', ylabel: 'v', scaleNumbers: true });
-    edgeNumbers(graph, { xstep: 2, ystep: 2 });
+    const graph = equalPlane({ xmin: -4, xmax: 12, ymin: -12, ymax: 12, step: 2, xlabel: 'u', ylabel: 'v', left: 80, scaleNumbers: true });
+    edgeNumbers(graph, { xstep: 2, ystep: 4 });
     const [low, high] = QUESTION_PARABOLA.vRange;
     graph.parametric((t) => questionParabolaHeight(t), (t) => t, low, high);
     return graph.svg({
       id: 'further-loci-transformations-which-parabola',
       title: 'A curve in the w-plane that opens to the left, drawn on a grid with the numbers along the edges of the picture',
-      desc: 'A graph with u from minus 10 to 12 and v from minus 12 to 12, drawn to the same scale on both axes, with a number every 2 units along the lower and left edges. A smooth curve is symmetrical about the u-axis. It crosses the u-axis once, on the right, and its two ends go up and down to the left of that point.',
+      desc: 'A graph with u from minus 4 to 12 and v from minus 12 to 12, drawn to the same scale on both axes, with a number every 2 units along the lower edge and every 4 units up the left edge. A smooth curve is symmetrical about the u-axis. It crosses the u-axis once, on the right, and its two ends go up and down to the left of that point.',
     });
   },
 };
