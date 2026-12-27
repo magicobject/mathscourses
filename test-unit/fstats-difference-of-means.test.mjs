@@ -21,6 +21,7 @@ import { normalUpper, normalCdf } from '../scripts/fstats-distributions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, textDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const pageFolder = join(root, 'src', 'pages', 'courses', 'further-statistics');
@@ -566,4 +567,11 @@ test('the multiple-choice questions are one right in each, every wrong option ex
   }
   const positions = multipleChoice.map((q) => [...q.block.matchAll(/<li data-(correct|why)/g)].findIndex((m) => m[1] === 'correct'));
   assert.ok(new Set(positions).size >= 3, `the right option is in ${new Set(positions).size} different positions`);
+});
+
+test('the two intervals for the methods: one misses 0 and the wider one contains it', () => {
+  const svg = FIGURES['difference-of-means-levels']();
+  const [lower, upper] = [numberDataOf(svg, 'lower'), numberDataOf(svg, 'upper')];
+  [1.96, 2.576].forEach((z, i) => assert.ok(isClose(lower[i], 2.2 - z) && isClose(upper[i], 2.2 + z)));
+  assert.deepEqual(textDataOf(svg, 'miss'), ['true', 'false']);
 });

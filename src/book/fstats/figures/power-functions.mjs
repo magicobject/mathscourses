@@ -2,9 +2,10 @@
 // Lesson 3 draws the two power functions it is about: the beekeeper's, with the points its table gives, and the
 // coastguard's, read across from a power of 0.5. Lesson 4 draws the power functions of the two tests it compares, the
 // first solid and the second dashed. Every curve comes from the binomial and Poisson engine
-// (scripts/fstats-distributions.mjs), so no picture can disagree with the working on the page. No description prints a
-// decimal or gives the answer to a question.
-import { densityCurve } from '../figure-lib.mjs';
+// (scripts/fstats-distributions.mjs), so no picture can disagree with the working on the page. Lesson 1 has
+// the same critical region under three true probabilities. No description gives the answer to a question.
+import { densityCurve, distributionBars } from '../figure-lib.mjs';
+import { binomialPmf } from '../../../../scripts/fstats-distributions.mjs';
 import { binomialCdf, poissonCdf } from '../../../../scripts/fstats-distributions.mjs';
 
 /** The two tests of lesson 4: H0 p = 0.2 against H1 p > 0.2, each with its number of trials and smallest count in the
@@ -29,6 +30,27 @@ export const HALF_POWER_MEAN = (() => {
   for (let i = 0; i < 60; i += 1) { const middle = (low + high) / 2; if (coastguardPower(middle) > 0.5) low = middle; else high = middle; }
   return (low + high) / 2;
 })();
+
+/** The florist's test of lessons 1 and 2: 20 roses, rejecting H0 if 5 or more wilt, at three true probabilities. */
+export const ROSE_TEST = { trials: 20, smallestRejected: 5 };
+const ROSE_DESCRIPTIONS = {
+  0.1: 'The tallest bars are at 1 and 2. The hatched bars, from 5 upwards, are small: together they are the size of the test.',
+  0.2: 'The tallest bar is at 4. The hatched bars, from 5 upwards, are now a large part of the whole, but less than half.',
+  0.3: 'The tallest bar is at 6. Most of the distribution is now in the hatched bars, from 5 upwards.',
+};
+const rosesBarsFor = (probability) => {
+  const counts = Array.from({ length: ROSE_TEST.trials + 1 }, (_, x) => x);
+  return distributionBars({
+    table: counts.map((x) => [x, binomialPmf(x, ROSE_TEST.trials, probability)]),
+    highlight: counts.filter((x) => x >= ROSE_TEST.smallestRejected),
+    xlabel: `Roses that wilt, x, if p = ${probability}`,
+    xTickStep: 5,
+    yStep: 0.05,
+    id: `power-functions-roses-${probability * 10}`,
+    title: `A bar chart of the number of roses that wilt if the true probability is ${probability}, with the critical region hatched`,
+    desc: `Bars for 0 to 20 roses. ${ROSE_DESCRIPTIONS[probability]}`,
+  });
+};
 
 export const FIGURES = {
   // ---- lesson 3: a rising power function, through the points worked out for it ----
@@ -77,4 +99,7 @@ export const FIGURES = {
     title: 'The power functions of two tests of the same null hypothesis, one solid and one dashed',
     desc: 'Two S-shaped curves that start at 0 on the left and rise to 1 on the right. A marked line shows the value in H0. At that line both curves are low and almost equal: they are the two sizes. To the right of it the dashed curve, for test B with 20 trials, rises sooner and more steeply than the solid curve, for test A with 10 trials, so test B has the higher power from about 21 in 100 upwards.',
   }),
+
+  // ---- lesson 2: one critical region under three true values ----
+  ...Object.fromEntries([0.1, 0.2, 0.3].map((probability) => [`power-functions-roses-${probability * 10}`, () => rosesBarsFor(probability)])),
 };

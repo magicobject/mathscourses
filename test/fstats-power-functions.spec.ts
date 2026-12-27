@@ -62,10 +62,11 @@ test.describe('the power-functions page marks answers as it promises', () => {
 });
 
 test.describe('the power-functions page is well formed', () => {
-  test('its figures are drawn: a rising and a falling power function, then two power curves, one solid and one dashed, with a legend', async ({ page }) => {
+  test('its figures are drawn: the critical region under three true values, a rising and a falling power function, then two power curves, one solid and one dashed, with a legend', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
     await expect(curves).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="distributionBars"]')).toHaveCount(3);
     await expect(curves.first().locator('[data-point-x]')).toHaveCount(4);
     await expect(curves.nth(1).locator('[data-reading-x]')).toHaveCount(1);
     const figure = curves.last();
