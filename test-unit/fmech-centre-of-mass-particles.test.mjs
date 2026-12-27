@@ -6,7 +6,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/centre-of-mass-particles.mjs';
+import { FIGURES, TWO_WEIGHTS } from '../src/book/fmech/figures/centre-of-mass-particles.mjs';
+import { arrowLength, drawnArrow, drawnCross } from '../test/support/fmech-drawn-marks.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-particles.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-particles.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -236,7 +237,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 6);
+  assert.equal(names.length, 7);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const attribute = (svg, name) => [...svg.matchAll(new RegExp(`${name}="([^"]*)"`, 'g'))].map((m) => m[1]);
   const seesaw = FIGURES['centre-of-mass-particles-seesaw']();
@@ -288,4 +289,19 @@ test('no ladder rung prints a number that only the solution works out', () => {
     }
   }
   assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+test('the one weight is as large as the two together, with the same turning effect about O', () => {
+  const { particles, total } = TWO_WEIGHTS;
+  assert.equal(total.mass, particles.reduce((sum, { mass }) => sum + mass, 0));
+  assert.ok(Math.abs(total.mass * total.at - particles.reduce((sum, { mass, at }) => sum + mass * at, 0)) < 1e-9);
+  assert.match(FIGURES['centre-of-mass-particles-one-weight'](), /data-weights="2@1 3@5" data-total="5@3.4"/);
+  const svg = FIGURES['centre-of-mass-particles-one-weight']();
+  const [two, three, five] = ['2g', '3g', '5g'].map((name) => drawnArrow(svg, 'force', name));
+  assert.equal(arrowLength(five), arrowLength(two) + arrowLength(three), 'one arrow as long as the other two together');
+  const metre = (three.from[0] - two.from[0]) / (5 - 1);
+  assert.ok(Math.abs(two.from[0] + (total.at - 1) * metre - five.from[0]) < 0.1, 'the 5g arrow is at 3.4 on the scale of the other two');
+  assert.deepEqual(drawnCross(svg, 'G'), five.from);
+  const [, originX] = svg.match(/<line class="tick" x1="([^"]+)"/).map(Number);
+  assert.ok(Math.abs(two.from[0] - originX - metre) < 0.1, 'the 2 kg particle is 1 m from O');
 });

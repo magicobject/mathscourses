@@ -3,6 +3,28 @@
 // disagree with the working on the page. A centre of mass G is marked only on a figure that belongs to a worked
 // example; a figure on a question carries the given masses and positions and never G.
 import { beam, lamina } from '../figure-lib.mjs';
+import { cross, dimension, dot, fmt, namedArrow, sketch, solidLine, words } from '../figure-parts.mjs';
+
+/** Lesson 2's example: the particles (kilograms, and metres from O) and the one weight that replaces theirs. */
+export const TWO_WEIGHTS = Object.freeze({ particles: [{ mass: 2, at: 1 }, { mass: 3, at: 5 }], total: { mass: 5, at: 17 / 5 } });
+
+/** The two weights above and the single total weight below, on one scale for the distances and one for the arrows. */
+function oneWeightForTwoFigure(meta) {
+  const [originX, metre, newtonsOfG] = [70, 98, 34];
+  const x = (metres) => originX + metres * metre;
+  const line = (y) => [solidLine([originX, y], [x(6.2), y]), solidLine([originX, y - 10], [originX, y + 10], 'tick'), words([originX - 14, y + 8], 'O', { anchor: 'end' })];
+  const weightOf = ({ mass, at }, y) => namedArrow([x(at), y], 270, mass * newtonsOfG, `${mass}g`, [14, 0, 'start']);
+  const [top, bottom] = [80, 330];
+  const { particles, total } = TWO_WEIGHTS;
+  return sketch('oneWeightForTwo', meta, 720, 540, [
+    line(top), line(bottom),
+    particles.map((particle) => [weightOf(particle, top), dot([x(particle.at), top], 11), words([x(particle.at), top - 26], `${particle.mass} kg`, { small: true })]),
+    dimension([originX, top], [x(particles[0].at), top], -32, '1 m', [0, 32, 'middle'], { guideGap: [14, 32] }),
+    dimension([originX, top], [x(particles[1].at), top], -134, '5 m', [0, -12, 'middle'], { guideGap: [14, particles[1].mass * newtonsOfG + 6] }),
+    weightOf(total, bottom), cross([x(total.at), bottom], 'G'), words([x(total.at), bottom - 22], 'G'),
+    dimension([originX, bottom], [x(total.at), bottom], -60, 'x\u0304', [0, -12, 'middle'], { guideGap: [14, 60] }),
+  ], `data-weights="${particles.map(({ mass, at }) => `${mass}@${at}`).join(' ')}" data-total="${total.mass}@${fmt(total.at)}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: the balance point ----
@@ -78,5 +100,12 @@ export const FIGURES = {
       { at: [3.2, 3.6], label: 'C', mass: '5 kg', side: 'above' },
     ],
     marks: [{ at: [3, 2.6], label: 'G', side: 'left' }],
+  }),
+
+  // ---- lesson 2: one weight with the same turning effect as two ----
+  'centre-of-mass-particles-one-weight': () => oneWeightForTwoFigure({
+    id: 'centre-of-mass-particles-one-weight',
+    title: 'Two weights on a line, and the one weight with the same turning effect about O',
+    desc: 'Two pictures of the x-axis from O, one above the other, to the same scale. In the upper one a 2 kilogram particle is 1 metre from O with a downward arrow labelled 2g, and a 3 kilogram particle is 5 metres from O with a longer downward arrow labelled 3g. In the lower one there is a single downward arrow labelled 5g, as long as the other two together, at the point G. Its distance from O is labelled x-bar. G is between the two particles and nearer the 3 kilogram one.',
   }),
 };
