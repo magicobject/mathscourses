@@ -345,3 +345,13 @@ test('the worked head-start example is right: the van is 36 metres ahead and the
 test('the page follows the book-wide accuracy convention (plan section 7a)', () => {
   assertAccuracyConvention(SOURCE);
 });
+
+test('the ball passes 12 metres twice and the car catches the van where the graphs mark it', () => {
+  const marksOf = (id) => [...FIGURES[id]().matchAll(/data-t="([^"]*)" data-y="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.deepEqual(marksOf('suvat-slope-ball-graph'), timesAtDisplacement(8, -2, 12).map((t) => [t, 12]));
+  const [start, meeting] = marksOf('suvat-head-start');
+  assert.deepEqual(start, [0, 9 * 4], 'the head start');
+  assert.equal(displacementFromAcceleration(0, 2, meeting[0]), meeting[1]);
+  assert.equal(36 + 9 * meeting[0], meeting[1]);
+  assert.match(FIGURES['suvat-head-start'](), /data-points="0,36 14.5,166.5"/);
+});

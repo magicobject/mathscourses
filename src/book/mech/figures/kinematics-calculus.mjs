@@ -4,11 +4,9 @@
 // never say the answer (a velocity, a time, a position), and its marks, when it has any, are points the text gives.
 // Where a figure draws a particle's displacement, velocity or acceleration from a rule, the rule is also written as a
 // plain function in RULES, so the unit test can read it back and check the page's numbers against it.
-// The one picture that is not a graph is the journey along the line (journey below), drawn from the same rules.
-import { DRAWING_HELPERS, motionGraph } from '../figure-lib.mjs';
-import { label } from '../../alevel/figure-lib.mjs';
-
-const { fmt, num, wrap, arrowSvg } = DRAWING_HELPERS;
+// The one picture that is not a graph is the journey along the line (journey.mjs), drawn from the same rules.
+import { motionGraph } from '../figure-lib.mjs';
+import { journey } from '../journey.mjs';
 
 /** The rules the page's figures draw, as functions of t in seconds. */
 export const RULES = {
@@ -37,39 +35,23 @@ const lineGraph = ({ id, kind, points, x, y, title, desc, marks = [], shade = nu
   kind, points, x, y, id, title, desc, marks, shade,
 });
 
+/** The two ends of the straight line through (t0, s0) with the given gradient, from one time to another. */
+const lineThrough = ([t0, s0], gradient, start, end) => [start, end].map((t) => [t, s0 + gradient * (t - t0)]);
+
+const SECOND_LINE = '<polyline class="curve curve-b"';
+/** The graph `main` with the dashed second line of `other` drawn on it too. Both must have the same axes, so the line falls in the right place. */
+function withSecondLineOf(main, other) {
+  const start = other.indexOf(SECOND_LINE);
+  const line = other.slice(start, other.indexOf('>', start) + 1);
+  return main.replace(SECOND_LINE, () => `${line}${SECOND_LINE}`);
+}
+
 const displacementCurve = (spec) => curveGraph({ kind: 'displacement-time', ...spec });
 const velocityCurve = (spec) => curveGraph({ kind: 'velocity-time', ...spec });
 const accelerationCurve = (spec) => curveGraph({ kind: 'acceleration-time', ...spec });
 
-const words = (x, y, text, { anchor = 'middle', cls = 'small' } = {}) => `<text class="svg-t ${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(text)}</text>`;
-
 /** The position of the particle in the worked example, in metres from where it starts: the integral of crossingVelocity from 0. */
 export const crossingPosition = (t) => t ** 3 - 9 * t * t + 15 * t;
-
-/**
- * A journey along a straight track, one leg above another so that a leg that goes back over the same ground can be seen.
- * `times` are when the particle starts, turns round and stops; `position` gives where it is at each. Every leg is an arrow
- * from where it starts to where it ends, to scale above a track from `range[0]` to `range[1]` metres.
- */
-function journey({ id, title, desc, times, position, range: [min, max] }) {
-  const [left, right, firstRow, rowGap] = [40, 640, 64, 72];
-  const x = (metres) => left + ((metres - min) / (max - min)) * (right - left);
-  const stops = times.map(position);
-  const trackY = firstRow + (stops.length - 1) * rowGap + 8;
-  const minus = (value) => num(value).replace('-', '\u2212');
-  const legs = stops.slice(1).map((end, index) => {
-    const start = stops[index];
-    const y = firstRow + index * rowGap;
-    const away = end > start ? 1 : -1;
-    const startLabel = index === 0 ? words(x(start) - away * 16, y + 8, `t = ${times[0]}`, { anchor: away > 0 ? 'end' : 'start' }) : '';
-    return `<g class="journey-leg" data-from="${num(start)}" data-to="${num(end)}">${arrowSvg(x(start), y, x(end), y, { kind: 'motion' })}<circle class="body-particle" cx="${fmt(x(start))}" cy="${y}" r="8"/>`
-      + `${words((x(start) + x(end)) / 2, y - 16, `${num(Math.abs(end - start))} m`, { cls: '' })}${words(x(end) + away * 14, y + 8, `t = ${times[index + 1]}`, { anchor: away > 0 ? 'start' : 'end' })}${startLabel}</g>`;
-  }).join('');
-  const guides = stops.map((at, index) => `<line class="guide" x1="${fmt(x(at))}" y1="${firstRow + Math.max(0, index - 1) * rowGap + 10}" x2="${fmt(x(at))}" y2="${trackY}"/>`).join('');
-  const ticks = [...new Set(stops)].map((at) => `<line class="tick" x1="${fmt(x(at))}" y1="${trackY - 8}" x2="${fmt(x(at))}" y2="${trackY + 8}"/>${words(x(at), trackY + 36, at === 0 ? 'O' : minus(at))}`).join('');
-  const track = `<line class="axis" x1="${left - 20}" y1="${trackY}" x2="${right + 34}" y2="${trackY}"/><polygon class="arrowhead" points="${right + 46},${trackY} ${right + 32},${trackY - 8} ${right + 32},${trackY + 8}"/>${words(right + 34, trackY + 36, 's (m)', { cls: 'alt' })}`;
-  return wrap('journey', { id, title, desc }, 720, trackY + 50, guides + track + ticks + legs, ` data-range="${min},${max}"`);
-}
 
 export const FIGURES = {
   // ---- lesson 1: differentiating ----
@@ -77,6 +59,25 @@ export const FIGURES = {
     id: 'kinematics-calculus-intro-displacement', rule: 'introDisplacement', domain: [0, 4], x: [0, 5, 1], y: [0, 50, 10],
     title: 'Displacement against time for a particle whose displacement is 2t squared plus 3t',
     desc: 'A graph with time in seconds across and displacement in metres up. A curve starts at the origin, rises steeply and gets steeper as time goes on, for the first 4 seconds.',
+  }),
+  'kinematics-calculus-intro-chords': () => {
+    // Each chord is drawn on a little past its two points, because the chord itself lies very close to the curve.
+    const graph = (points, name, labelAt, marks) => motionGraph({
+      kind: 'displacement-time', curve: RULES.introDisplacement, domain: [0, 3.2], x: [0, 4, 1], y: [0, 35, 5], tickHalo: true,
+      lineLabel: 'curve', labelAt: { dx: -14, dy: 4, anchor: 'end' }, second: { points, label: name, labelAt }, marks,
+      id: 'kinematics-calculus-intro-chords', title: 'Two chords of the displacement curve, before and after 2 seconds',
+      desc: 'The curve of displacement against time, with the points at 1, 2 and 3 seconds marked, at 5, 14 and 27 metres. Two dashed straight lines are drawn through pairs of these points, and on a little past them. The line through the points at 1 and 2 seconds is less steep, and is labelled 9 metres per second. The line through the points at 2 and 3 seconds is steeper, and is labelled 13 metres per second.',
+    });
+    const points = [{ t: 1, y: 5 }, { t: 2, y: 14 }, { t: 3, y: 27 }];
+    const main = graph(lineThrough([1, 5], 9, 0.5, 3.4), '9 m s^-1', { dx: -4, dy: 36, anchor: 'start' }, [...points, { t: 3.4, y: 32.2, label: '13 m s^-1', style: 'none', dx: 6, dy: -6 }]);
+    return withSecondLineOf(main, graph(lineThrough([2, 14], 13, 1.2, 3.4), 'later', {}, points));
+  },
+  'kinematics-calculus-intro-tangent': () => motionGraph({
+    kind: 'displacement-time', curve: RULES.introDisplacement, domain: [0, 3.2], x: [0, 4, 1], y: [0, 35, 5], tickHalo: true,
+    lineLabel: 'curve', labelAt: { dx: -14, dy: 4, anchor: 'end' }, second: { points: lineThrough([2, 14], 11, 0.8, 3.4), label: 'tangent', labelAt: { dx: -20, dy: 40, anchor: 'start' } },
+    marks: [{ t: 2, y: 14, label: '(2, 14)', dx: 16, dy: 22 }],
+    id: 'kinematics-calculus-intro-tangent', title: 'The tangent to the displacement curve at 2 seconds',
+    desc: 'The same curve of displacement against time, with only the point at 2 seconds, 14 metres, marked. A dashed straight line, the tangent, touches the curve there. Its gradient is the velocity at 2 seconds.',
   }),
   'kinematics-calculus-cubic-displacement': displacementCurve({
     id: 'kinematics-calculus-cubic-displacement', rule: 'cubicDisplacement', domain: [0, 5], x: [0, 6, 1], y: [0, 24, 4],
@@ -88,6 +89,11 @@ export const FIGURES = {
     id: 'kinematics-calculus-resting-displacement', rule: 'restingDisplacement', domain: [0, 5], x: [0, 6, 1], y: [-20, 15, 5],
     title: 'Displacement against time for a particle that goes out, comes back past O and goes further on',
     desc: 'A graph with time in seconds across and displacement in metres up. A curve starts at the origin and rises to a high point above the time axis. It then falls, crosses the time axis and falls to a low point well below it. At the right it rises again.',
+  }),
+  'kinematics-calculus-resting-journey': () => journey({
+    id: 'kinematics-calculus-resting-journey', times: [0, 1, 4, 5], position: RULES.restingDisplacement, range: [-20, 14],
+    title: 'The journey along the line: out to 11 metres, back to minus 16 metres, then forwards again',
+    desc: 'A straight track measured in metres from O. Three dashed arrows above it, one below another, show the three parts of the journey. The first runs forward 11 metres, from O at time 0 to 11 at 1 second. The second runs back 27 metres, through O, to minus 16 at 4 seconds. The third runs forward 11 metres, to minus 5 at 5 seconds.',
   }),
   'kinematics-calculus-faded-displacement': displacementCurve({
     id: 'kinematics-calculus-faded-displacement', rule: 'fadedDisplacement', domain: [0, 3], x: [0, 4, 1], y: [0, 90, 10],
@@ -101,6 +107,13 @@ export const FIGURES = {
   }),
 
   // ---- lesson 2: integrating ----
+  'kinematics-calculus-family': () => motionGraph({
+    kind: 'velocity-time', curve: (t) => t * t + 3, domain: [0, 3], x: [0, 4, 1], y: [0, 14, 2], tickHalo: true,
+    lineLabel: 'v = t^2 + 3', labelAt: { dx: -14, dy: 0, anchor: 'end' }, second: { curve: (t) => t * t, domain: [0, 3], label: 'v = t^2', labelAt: { dx: 12, dy: 10, anchor: 'start' } },
+    marks: [{ t: 0, y: 3, label: '(0, 3)', dx: 14, dy: -20 }],
+    id: 'kinematics-calculus-family', title: 'Two velocity curves with the same gradient at every time, one 3 higher than the other',
+    desc: 'A graph with time in seconds across and velocity in metres per second up. A solid curve, v = t squared + 3, starts at the marked point (0, 3) and gets steeper. A dashed curve, v = t squared, has exactly the same shape but starts at the origin, 3 lower. At every time the two curves have the same gradient.',
+  }),
   'kinematics-calculus-intro-acceleration': lineGraph({
     id: 'kinematics-calculus-intro-acceleration', kind: 'acceleration-time', points: [[0, 0], [4, 8]], x: [0, 5, 1], y: [0, 10, 2],
     title: 'Acceleration against time for a particle whose acceleration is 2t',
@@ -184,6 +197,12 @@ export const FIGURES = {
     id: 'kinematics-calculus-two-stage-acceleration', kind: 'acceleration-time', points: [[0, 2], [4, 2], [9, -8]], x: [0, 10, 1], y: [-10, 4, 2],
     title: 'Acceleration against time for a particle: level for 4 seconds, then falling steadily',
     desc: 'A graph with time in seconds across and acceleration in metres per second squared up. A level line at an acceleration of 2 runs for 4 seconds. It then falls steadily, crossing the time axis, to an acceleration of -8 at 9 seconds.',
+  }),
+  'kinematics-calculus-two-stage-velocity': () => motionGraph({
+    kind: 'velocity-time', curve: (t) => (t <= 4 ? 2 * t : 10 * t - t * t - 16), domain: [0, 8], x: [0, 9, 1], y: [0, 10, 2], tickHalo: true,
+    marks: [{ t: 4, y: 8, label: '(4, 8)', dx: -14, dy: -8, anchor: 'end' }, { t: 8, y: 0, label: 'at rest', dx: 4, dy: -20 }],
+    id: 'kinematics-calculus-two-stage-velocity', title: 'Velocity against time for the two stages, joined at 4 seconds',
+    desc: 'A graph with time in seconds across and velocity in metres per second up. A straight line rises from the origin to the point (4, 8), which is marked. There a curve carries on from the same point with no jump: it rises a little more, to 9 at 5 seconds, then falls to the time axis at 8 seconds, marked at rest.',
   }),
   'kinematics-calculus-faded-quadratic-acceleration': accelerationCurve({
     id: 'kinematics-calculus-faded-quadratic-acceleration', rule: 'fadedAcceleration', domain: [0, 2], x: [0, 3, 1], y: [0, 16, 4],
