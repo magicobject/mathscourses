@@ -63,6 +63,7 @@
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> Three runners, numbered 1, 2 and 3, finish a race with no ties. The possible finishing orders are 123, 132, 213, 231, 312 and 321: six in all. You can count them without listing them. There are 3 choices for the runner in 1st place. Whoever that is, 2 runners are left for 2nd place, and then 1 runner is left for 3rd place. So the number of orders is {m:3*2*1=6}, which is written {m:3! =6}.</p>
     <figure class="figure-lg">{fig:arrangements-selections-places}<figcaption>Three places to fill. The choices for each place are multiplied: 3, then 2, then 1.</figcaption></figure>
+        <figure class="figure-lg">{fig:arrangements-selections-tree}<figcaption>The same count as a tree. Three branches, then two from each, then one: six paths, and each path is one order.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> an {term:arrangement|arrangement} is a way of putting objects in a line, with the order mattering.</p>
       <ul class="tick">
@@ -147,6 +148,7 @@
     <h2>2. Repeated objects</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> A box holds 2 red counters and 1 blue counter, and the counters of one colour look alike. In a line they can go red-red-blue, red-blue-red or blue-red-red: 3 ways. To see why, pretend for a moment that the two red counters can be told apart, as red 1 and red 2. Then three different counters can go in {m:3! =6} orders. But swapping red 1 and red 2 gives a line that looks the same, so every line has been counted twice. The number of different lines is {m:frac(6, 2)=3}.</p>
+        <figure class="figure-lg">{fig:arrangements-selections-alike}<figcaption>The six orders with the reds numbered. The two in each ring differ only by swapping the reds. Take the numbers off, and they are the same line.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> if {m:n} objects go in a line and {m:p} of them are alike, the number of different arrangements is</p>
       <p>{md:frac(n!, p!)}</p>
@@ -228,6 +230,7 @@
     <h2>3. Restrictions: together, apart, fixed places</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> Three friends, numbered 1, 2 and 3, stand in a line, and friends 1 and 2 must stand next to each other. Of the six possible orders only four have 1 and 2 side by side: 123, 213, 312 and 321. To count without listing, treat friends 1 and 2 as one block. The block and friend 3 can go in {m:2! =2} orders. Inside the block, 1 and 2 can swap, which is 2 more ways. So the number of orders is {m:2*2=4}.</p>
+        <figure class="figure-lg">{fig:arrangements-selections-block}<figcaption>The four orders. The ring is the block. The block can come first or last, and in each case the two friends inside it can swap.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> three common restrictions.</p>
       <ul class="tick">
@@ -309,6 +312,7 @@
     <h2>4. Choosing without order</h2>
     <p class="muted">This lesson is for OCR A. The other boards do not list it, so their students can skip it.</p>
     <p><b>An example first.</b> A pair of people is chosen from four, numbered 1 to 4. The pairs are 12, 13, 14, 23, 24 and 34: six in all. The order inside a pair does not matter, because 12 and 21 are the same pair. You can count without listing. The first person has 4 choices and the second has 3, which gives {m:4*3=12} ordered choices. But each pair has been counted twice, once as 12 and once as 21, so the number of pairs is {m:frac(12, 2)=6}.</p>
+        <figure class="figure-lg">{fig:arrangements-selections-pairs}<figcaption>All 12 ordered choices. The two in each ring are the same pair of people, so there are 6 pairs.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a {term:selection|selection} is a group chosen when the order does not matter. The number of ways of choosing {m:r} objects from {m:n} different objects is</p>
       <p>{md:nCr(n, r)=frac(n!, r!(n-r)!)=frac(n(n-1)"..."(n-r+1), r!)}</p>

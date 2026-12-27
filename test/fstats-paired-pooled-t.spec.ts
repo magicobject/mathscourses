@@ -59,10 +59,12 @@ test.describe('the paired-pooled-t page marks answers as it promises', () => {
 });
 
 test.describe('the paired-pooled-t page is well formed', () => {
-  test('its figure is drawn and the t table opens', async ({ page }) => {
+  test('its figures are drawn and the t table opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="pairedDots"][data-pairs="8"]')).toHaveCount(1);
-    await expect(page.locator('svg.graph-svg[data-figure="pairedDots"] line[data-pair]')).toHaveCount(8);
+    await expect(page.locator('svg.graph-svg[data-figure="pairedDots"][data-pairs="8"] line[data-pair]')).toHaveCount(8);
+    await expect(page.locator('svg.graph-svg[data-figure="pairedDots"][data-pairs="5"] line[data-pair]')).toHaveCount(5);
+    await expect(page.locator('svg.graph-svg[data-figure="eventRows"] [data-event-row]')).toHaveCount(10);
     const box = page.locator('details.table-box');
     await expect(box).toHaveCount(1);
     await box.locator('summary').click();

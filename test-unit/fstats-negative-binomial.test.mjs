@@ -13,6 +13,7 @@ import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/negative-binomial.
 import { negativeBinomialPmf } from '../scripts/fstats-distributions.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, textDataOf } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'negative-binomial.html'), 'utf8');
 
@@ -280,4 +281,14 @@ test('the review fixes: the card bound, the Dan slip, the 7th-trial expression, 
   assert.doesNotMatch(page, /\{m:W=2X\+5\}/);
   assert.match(page, />Combining random variables</);
   assert.match(page, /in the numerator and in the denominator/);
+});
+
+test('the seven trials are cut after each success, and the waits add up to seven', () => {
+  const svg = FIGURES['negative-binomial-three-waits']();
+  const outcomes = textDataOf(svg, 'outcome');
+  assert.deepEqual(outcomes, textDataOf(FIGURES['negative-binomial-strip-seven'](), 'outcome'));
+  const successes = outcomes.flatMap((outcome, i) => (outcome === 'S' ? [i + 1] : []));
+  const waits = textDataOf(svg, 'waits')[0].split(',').map(Number);
+  assert.deepEqual(waits, successes.map((trial, i) => trial - (successes[i - 1] ?? 0)));
+  assert.equal(waits.reduce((sum, wait) => sum + wait, 0), 7);
 });

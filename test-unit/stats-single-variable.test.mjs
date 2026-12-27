@@ -438,3 +438,36 @@ test('the museum read-off crosses the graph at the median, and the close-up is t
   assert.ok(Math.abs((middle[1] - low[1]) / (high[1] - low[1]) - 24 / 38) < 1e-3, 'and up');
   for (const text of ['24', '38', '20 minutes', '?', '(40, 36)', '(60, 74)']) assert.ok(close.includes(`>${text}<`), text);
 });
+
+test('the hatched part of the journeys histogram is the estimate the worked example finds', () => {
+  const pieces = [...FIGURES['single-variable-journeys-part']().matchAll(/data-part-from="(\d+)" data-part-to="(\d+)" data-part-area="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.deepEqual(pieces, [[12, 15, 16.2], [15, 20, 40], [20, 25, 22.5]]);
+  assert.ok(SOURCE.includes('{m:16.2+40+22.5=78.7}'));
+});
+
+test('the squared-paper bars have the widths and heights the page gives', () => {
+  const svg = FIGURES['single-variable-squared-paper']();
+  const bars = [...svg.matchAll(/data-width-cm="([\d.]+)" data-height-cm="([\d.]+)"[^>]*width="([\d.]+)" height="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.deepEqual(bars.map(([w, h]) => [w, h]), [[2, 3], [4, 2.5]]);
+  for (const [w, h, wide, tall] of bars) assert.ok(Math.abs(wide / w - tall / h) < 1e-9, 'drawn to one scale');
+  assert.doesNotMatch(svg, />75/, 'the second bar is left as a question');
+});
+
+test('the named box plot has a longer tail to the right, and its bracket is the interquartile range', () => {
+  const [, five] = /data-box="([^"]+)"/.exec(FIGURES['single-variable-box-named']());
+  const [low, q1, median, q3, high] = five.split(' ').map(Number);
+  assert.ok(low < q1 && q1 < median && median < q3 && q3 < high);
+  assert.ok(high - q3 > q1 - low && q3 - median > median - q1);
+});
+
+test('the frequency polygon is at the midpoints and the frequency densities of the apples', () => {
+  const points = [...FIGURES['single-variable-polygon']().matchAll(/<circle class="pt" data-x="([\d.]+)" data-y="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.deepEqual(points, [[110, 0.4], [125, 1.4], [135, 1.6], [150, 0.6]]);
+});
+
+test('the time-series graph is 24 months of the data set in date order', () => {
+  const rows = readFileSync(join(ROOT, 'src/book/stats/data-set/met-office-stations-v1.csv'), 'utf8').split(/\r?\n/).filter((line) => /^Tiree,201[89],/.test(line)).map((line) => line.split(','));
+  const drawn = [...FIGURES['single-variable-time-series']().matchAll(/data-month="(\d+)" data-value="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.equal(rows.length, 24);
+  assert.deepEqual(drawn, rows.map((cells) => [(cells[1] - 2018) * 12 + Number(cells[2]) - 1, Number(cells[3])]).sort((a, b) => a[0] - b[0]));
+});

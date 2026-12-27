@@ -67,10 +67,11 @@ test.describe('the exponential distribution page is well formed', () => {
     await expect(timeLines).toHaveCount(1);
     await expect(timeLines.first().locator('.event-mark')).toHaveCount(9);
     const curves = page.locator('svg.graph-svg[data-figure="densityCurve"]');
-    await expect(curves).toHaveCount(3);
+    await expect(curves).toHaveCount(5);
+    await expect(page.locator('svg.graph-svg[data-figure="emptyWindow"]')).toHaveCount(1);
     await expect(curves.first()).toHaveAttribute('data-curves', '2');
-    await expect(curves.nth(1).locator('.shaded-region')).toHaveCount(1);
-    await expect(curves.nth(2)).toHaveAttribute('data-curves', '3');
+    await expect(page.locator('svg.graph-svg[aria-labelledby="exponential-distribution-tail-t exponential-distribution-tail-d"]').locator('.shaded-region')).toHaveCount(1);
+    await expect(curves.last()).toHaveAttribute('data-curves', '3');
   });
 
   test('the page fits a 320px screen with no sideways scroll, and every formula fits its column, light and dark', async ({ page }) => {

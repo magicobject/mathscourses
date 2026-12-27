@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, FOLDED_CENTRES, FOLDED_G, sectorCentre as drawnSectorCentre } from '../src/book/fmech/figures/centre-of-mass-laminas.mjs';
+import { FIGURES, FOLDED_CENTRES, FOLDED_G, sectorCentre as drawnSectorCentre, centreOfSemicircleOnRectangle } from '../src/book/fmech/figures/centre-of-mass-laminas.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-laminas.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-laminas.mjs';
 import { STANDARD_RESULTS } from '../src/book/fmech/standard-results.mjs';
@@ -302,7 +302,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 10);
+  assert.equal(names.length, 12);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const attribute = (svg, name) => [...svg.matchAll(new RegExp(`${name}="([^"]*)"`, 'g'))].map((m) => m[1]);
   const triangleFigure = FIGURES['centre-of-mass-laminas-triangle']();
@@ -390,4 +390,15 @@ test('the review fixes of batch 5 are pinned: the sector multiple choice, the fo
   assert.match(fullPage, /\{m:k\} is a number that two areas or masses are compared by/);
   assert.match(fullPage, /The lamina that is left is symmetrical about the x-axis and has a mass of 8 kg\./);
   assert.match(fullPage, /adds the hole&rsquo;s area and moment|adds the hole's area and moment/);
+});
+
+test('the semicircle on a rectangle has its centres where the worked example finds them, and does not print the answer', () => {
+  const { semicircleCentre, total } = centreOfSemicircleOnRectangle();
+  assert.ok(Math.abs(semicircleCentre - (4 + 4 / Math.PI)) < 1e-9);
+  assert.equal(total.toFixed(4), '3.2134');
+  assert.doesNotMatch(FIGURES['centre-of-mass-laminas-semicircle-rectangle']().replace(/<[^>]*>/g, ' '), /3\.2/);
+});
+
+test('the symmetry figure marks G on all three shapes', () => {
+  assert.equal([...FIGURES['centre-of-mass-laminas-symmetry']().matchAll(/data-mark="G"/g)].length, 3);
 });

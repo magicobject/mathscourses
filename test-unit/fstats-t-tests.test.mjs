@@ -19,6 +19,7 @@ import { tUpper, tCdf, normalUpper, normalCdf } from '../scripts/fstats-distribu
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, hatchedStretchesOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const pageFolder = join(root, 'src', 'pages', 'courses', 'further-statistics');
@@ -530,4 +531,13 @@ test('the multiple-choice questions are one right in each, every wrong option ex
   }
   const positions = multipleChoice.map((q) => [...q.block.matchAll(/<li data-(correct|why)/g)].findIndex((m) => m[1] === 'correct'));
   assert.ok(new Set(positions).size >= 3, `the right option is in ${new Set(positions).size} different positions`);
+});
+
+test('the added figures: the t value is further out than the normal one, and the cress statistic is in the lower tail', () => {
+  const [left, right] = hatchedStretchesOf(FIGURES['t-tests-further-out']());
+  assert.ok(isClose(right[0], 2.365, 0.0005) && left[1] === -right[0] && right[0] > 1.96);
+  const lowerTail = FIGURES['t-tests-lower-tail']();
+  const [statistic] = numberDataOf(lowerTail, 'point-x');
+  assert.ok(isClose(statistic, -2.174, 0.0005) && isClose(hatchedStretchesOf(lowerTail)[0][1], -1.833, 0.0005));
+  assert.ok(statistic < hatchedStretchesOf(lowerTail)[0][1]);
 });

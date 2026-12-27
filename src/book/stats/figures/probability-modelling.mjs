@@ -7,7 +7,8 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { distributionBars, tree } from '../figure-lib.mjs';
+import { distributionBars, finish, frame, tree } from '../figure-lib.mjs';
+import { words } from '../figure-extras.mjs';
 
 const CSV_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', 'data-set', 'met-office-stations-v1.csv');
 
@@ -51,7 +52,34 @@ function treeDesc(first, second) {
 
 const twoStageTree = ({ first, second, id, title }) => tree({ first, second, id, title, desc: treeDesc(first, second) });
 
+const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+/** The probability of a visit on each day of the week from the days' weights, the weekend hatched, on a scale to 0.3. */
+function dayChart(weights, { id, title, descStart }) {
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const p = frame('dayBars', { xmin: 0, xmax: 8, ymax: 0.3, xticks: [1, 2, 3, 4, 5, 6, 7], yticks: [0.1, 0.2, 0.3], xlabel: 'Day of the visit', ylabel: 'Probability', xtickFormat: (day) => DAYS[day - 1] });
+  weights.forEach((weight, i) => {
+    const [day, height] = [i + 1, weight / total];
+    const look = day > 5 ? 'class="bar-hatch" fill="url(#hatch)"' : 'class="stat-bar"';
+    p.raw(`<rect ${look} data-day="${DAYS[i]}" data-weight="${weight}" data-total="${total}" x="${p.X(day - 0.2).toFixed(2)}" y="${p.Y(height).toFixed(2)}" width="${(p.X(0.4) - p.X(0)).toFixed(2)}" height="${(p.Y(0) - p.Y(height)).toFixed(2)}"/>`);
+    p.raw(words(p.X(day), p.Y(height) - 12, `${weight}/${total}`, { size: 'small' }));
+  });
+  return finish('dayBars', p, { id, title, desc: `${descStart} The bars are: ${weights.map((weight, i) => `${DAYS[i]} ${weight}/${total}`).join(', ')}. The bars for Saturday and Sunday are hatched.` });
+}
+
 export const FIGURES = {
+  // ---- lesson 3, worked example: visits equally likely on every day, then weighted towards the weekend ----
+  'probability-modelling-equal-days': () => dayChart([1, 1, 1, 1, 1, 1, 1], {
+    id: 'probability-modelling-equal-days',
+    title: 'The probability of a visit on each day when every day is equally likely',
+    descStart: 'Seven thin bars of the same height, one for each day from Monday to Sunday, with probability on the vertical axis.',
+  }),
+  'probability-modelling-weighted-days': () => dayChart([1, 1, 1, 1, 1, 3, 3], {
+    id: 'probability-modelling-weighted-days',
+    title: 'The probability of a visit on each day when a weekend day has three times the weight of a weekday',
+    descStart: 'Seven thin bars, one for each day from Monday to Sunday, on the same scale as before. The five weekday bars are shorter than they were, and the two weekend bars are three times as tall as a weekday bar.',
+  }),
+
   // ---- lesson 3, worked example: a main server and a backup that can fail for the same reason ----
   'probability-modelling-servers': () => twoStageTree({
     first: [{ label: 'Main fails', p: 0.02 }, { label: 'Main works', p: 0.98 }],

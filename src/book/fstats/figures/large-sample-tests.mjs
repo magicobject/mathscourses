@@ -1,7 +1,7 @@
 // Figures for The testing a mean with a large sample topic page (src/pages/courses/further-statistics/large-sample-tests.html).
 // Lesson 3: the standard normal curve with the two tails of a two-tailed test at the 5% level hatched. The marked values
-// come from the engine (scripts/fstats-distributions.mjs), so the picture cannot disagree with the text. The description
-// prints no decimal and gives no answer to a question.
+// come from the engine (scripts/fstats-distributions.mjs), so the picture cannot disagree with the text. The worked
+// examples of the p-value and of a lower-tailed test are drawn the same way. No description answers a question.
 import { densityCurve } from '../figure-lib.mjs';
 import { normalUpper } from '../../../../scripts/fstats-distributions.mjs';
 
@@ -9,6 +9,11 @@ import { normalUpper } from '../../../../scripts/fstats-distributions.mjs';
 export const TWO_TAILED_FIVE_PERCENT_CRITICAL_VALUE = normalUpper(0.025);
 
 const standardNormalDensity = (x) => Math.exp(-(x * x) / 2) / Math.sqrt(2 * Math.PI);
+
+/** Lesson 3's worked examples: the page-loading statistic (two tails) and the glow-stick statistic (lower tail). */
+export const PAGES_STATISTIC = (2.6 - 2.4) / (0.9 / Math.sqrt(100));
+export const GLOW_STICK_STATISTIC = (7.75 - 8) / (0.9 / Math.sqrt(81));
+export const ONE_TAILED_FIVE_PERCENT_CRITICAL_VALUE = normalUpper(0.05);
 
 export const FIGURES = {
   'large-sample-tests-critical-region': () => densityCurve({
@@ -24,5 +29,37 @@ export const FIGURES = {
     id: 'large-sample-tests-critical-region',
     title: 'The standard normal curve with both tails hatched, the critical region of a two-tailed test',
     desc: 'A symmetrical bell-shaped curve. The small areas in the two tails, beyond a marked value on the left and a marked value on the right, are hatched. They are the critical region. The large area in the middle is left clear. A test statistic that falls in a hatched tail leads to rejecting the null hypothesis.',
+  }),
+
+  // ---- lesson 3: a two-tailed p-value is two equal areas ----
+  'large-sample-tests-p-value': () => densityCurve({
+    fn: standardNormalDensity,
+    domain: [-4, 4],
+    shade: [{ from: -4, to: -PAGES_STATISTIC }, { from: PAGES_STATISTIC, to: 4 }],
+    points: [PAGES_STATISTIC],
+    xticks: [-4, { at: -PAGES_STATISTIC, text: '\u22122.222' }, 0, { at: PAGES_STATISTIC, text: '2.222' }, 4],
+    callouts: [
+      { x: -2.9, y: 0.16, text: 'half the p-value', to: [-2.4, 0.01] },
+      { x: 2.9, y: 0.16, text: 'half the p-value', to: [2.4, 0.01] },
+    ],
+    xlabel: 'Value of the test statistic',
+    id: 'large-sample-tests-p-value',
+    title: 'The standard normal curve with the areas beyond the test statistic and beyond its negative hatched',
+    desc: 'A bell-shaped curve centred at 0. A dot marks the test statistic, 2.222, and the small area to the right of it is hatched. The matching area to the left of minus 2.222 is hatched too. Each is labelled half the p-value.',
+  }),
+
+  // ---- lesson 3: a one-tailed test has its critical region at one end only ----
+  'large-sample-tests-lower-tail': () => densityCurve({
+    fn: standardNormalDensity,
+    domain: [-4, 4],
+    shade: [{ from: -4, to: -ONE_TAILED_FIVE_PERCENT_CRITICAL_VALUE }],
+    marks: [{ x: -ONE_TAILED_FIVE_PERCENT_CRITICAL_VALUE, label: `\u2212${ONE_TAILED_FIVE_PERCENT_CRITICAL_VALUE.toFixed(3)}` }],
+    points: [GLOW_STICK_STATISTIC],
+    xticks: [-4, -2, 0, 2, 4],
+    callouts: [{ x: -3.1, y: 0.16, text: 'z = \u22122.5', to: [GLOW_STICK_STATISTIC, 0.03] }],
+    xlabel: 'Value of the test statistic',
+    id: 'large-sample-tests-lower-tail',
+    title: 'The standard normal curve with only its lower tail hatched, and the test statistic inside that tail',
+    desc: 'A bell-shaped curve centred at 0. A dashed line marks the critical value, minus 1.645, and the area to the left of it is hatched. A dot for the test statistic, minus 2.5, lies further left, inside the hatched tail. The upper tail is not hatched.',
   }),
 };

@@ -140,7 +140,7 @@ Suggested order: batches 2 and 3 first (they hold the most High findings), then 
 
 ## Built
 
-All 21 High findings, and two the owner decided on later (26 Dec 2026). A finding that is not listed is not built.
+All 21 High and every Medium finding (26 and 27 Dec 2026), with SITE-02 and SITE-03. A finding that is not listed is not built.
 
 | Batch | Findings | PR |
 |---|---|---|
@@ -152,5 +152,8 @@ All 21 High findings, and two the owner decided on later (26 Dec 2026). A findin
 | 6. Solid and twisted | BIG-20, BIG-45, BIG-70 | #662 |
 | 7. Main site | SITE-01 | #722 |
 | 1. Number (letter chart) | BIG-59 | #737 |
+| Medium A. Areas, triangles, counting, games | BIG-02, BIG-03, BIG-05, BIG-13, BIG-14, BIG-19, BIG-26, BIG-27, BIG-39, BIG-40, BIG-43, BIG-47, BIG-48, BIG-49, BIG-53, BIG-54, BIG-56, BIG-57, BIG-63, BIG-72, BIG-73, BIG-74, BIG-75 | #766 |
+| Medium B. Chance, infinity, maps | BIG-06, BIG-07, BIG-09, BIG-15, BIG-17, BIG-22, BIG-23, BIG-32, BIG-37, BIG-55, BIG-61, BIG-66, BIG-76 | #787 |
+| Medium C. Numbers, solids, twists, teaching | BIG-01, BIG-08, BIG-10, BIG-11, BIG-16, BIG-21, BIG-24, BIG-25, BIG-30, BIG-31, BIG-33, BIG-35, BIG-44, BIG-46, BIG-62, SITE-02, SITE-03 | #793 |
 
 BIG-64 is drawn without the dots that would have marked the columns, because counting them gave the answer. BIG-59 charts a count of a passage printed on its page.
