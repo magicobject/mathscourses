@@ -158,7 +158,34 @@ const narrowGap = () => sequenceFigure({
   lastPlaceBefore: 3,
 });
 
+/** The total after each of the first termCount terms. */
+export function runningTotals(termOf, termCount) {
+  let total = 0;
+  return Array.from({ length: termCount }, (_, index) => { total += termOf(index + 1); return total; });
+}
+export const harmonicTerm = (n) => 1 / n;
+export const halvingTerm = (n) => 1 / 2 ** (n - 1);
+const TOTALS_DRAWN = 100;
+
+const twoTotals = () => {
+  const [left, right, top, bottom, highest] = [44, 372, 24, 330, 6];
+  const xAt = (n) => left + (n / TOTALS_DRAWN) * (right - left);
+  const yAt = (total) => bottom - (total / highest) * (bottom - top);
+  const totalsLine = (termOf) => '<polyline class="curve" style="fill:none" points="' + runningTotals(termOf, TOTALS_DRAWN).map((total, index) => xAt(index + 1).toFixed(1) + ',' + yAt(total).toFixed(1)).join(' ') + '"/>';
+  const axes = seg(left, top - 8, left, bottom, 'axis') + seg(left, bottom, right + 8, bottom, 'axis')
+    + [0, 2, 4, 6].map((total) => seg(left - 6, yAt(total), left + 6, yAt(total), 'tick') + text(left - 12, yAt(total) + 8, String(total), { anchor: 'end' })).join('')
+    + [20, 40, 60, 80, 100].map((n) => seg(xAt(n), bottom - 6, xAt(n), bottom + 6, 'tick') + text(xAt(n), bottom + 34, String(n))).join('')
+    + text((left + right) / 2, bottom + 68, 'number of terms');
+  const picture = frame('analysis-two-totals', 'The running totals of two sums, up to 100 terms',
+    'A graph of the total so far against the number of terms, from 1 to 100, with the totals of each sum joined up. The totals of 1 + 1/2 + 1/4 + 1/8 and so on rise at once almost to a dashed level line at 2 and stay just under it. The totals of 1 + 1/2 + 1/3 + 1/4 and so on cross that line at the fourth term and keep rising, more and more slowly, to a little over 5 at 100 terms.',
+    axes + totalsLine(halvingTerm) + totalsLine(harmonicTerm) + seg(left, yAt(2), right + 44, yAt(2), 'guide')
+      + text(xAt(64), yAt(3.55), '1 + 1/2 + 1/3 + \u2026') + text(xAt(64), yAt(2) + 36, '1 + 1/2 + 1/4 + \u2026'),
+    { width: PILE_WIDTH, height: 410 }).replace('<svg ', '<svg style="max-width:560px" ');
+  return '<figure class="figure-lg">' + picture + '<figcaption>The total so far, up to 100 terms. The lower sum never passes 2. Does the upper one stop somewhere too? The picture cannot settle it, because every picture has to end.</figcaption></figure>';
+};
+
 export const FIGURES = {
+  'analysis-two-totals': twoTotals,
   'analysis-books': threeBooks, 'analysis-two-books': twoBooks, 'analysis-four-books': fourBooks,
   'analysis-halving': halving, 'analysis-bundles': bundles,
   'analysis-wide-gap': wideGap, 'analysis-narrow-gap': narrowGap,

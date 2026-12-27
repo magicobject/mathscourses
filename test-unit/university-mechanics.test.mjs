@@ -2,7 +2,7 @@
 // an inverse square law, a different route from the formula the page proves, and checks the other numbers it quotes.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { moonFall } from '../src/book/university/figures/mechanics.mjs';
+import { FASTER_SPEEDS, moonFall, placeOnPath } from '../src/book/university/figures/mechanics.mjs';
 import { questionsOf } from './support/ks3-lints.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
@@ -95,4 +95,27 @@ test('in the Moon picture the fall runs from the tangent straight towards the Ea
   assert.ok(Math.abs(Math.hypot(later.x, later.y) - 100) < 1e-9);
   assert.ok(Math.abs(straightOn.x * later.y - straightOn.y * later.x) < 1e-9);
   assert.ok(Math.hypot(straightOn.x, straightOn.y) > 100);
+});
+
+test('beyond the circle: the picture draws an ellipse with a focus at the centre of the Earth, and a path that leaves', () => {
+  const launch = placeOnPath(0, FASTER_SPEEDS.ellipse);
+  const farthest = placeOnPath(Math.PI, FASTER_SPEEDS.ellipse);
+  const otherFocus = { x: 0, y: launch.y + farthest.y };
+  const longAxis = launch.y - farthest.y;
+  for (let degrees = 0; degrees < 360; degrees += 7) {
+    const { x, y } = placeOnPath((degrees * Math.PI) / 180, FASTER_SPEEDS.ellipse);
+    assert.ok(Math.abs(Math.hypot(x, y) + Math.hypot(x - otherFocus.x, y - otherFocus.y) - longAxis) < 1e-9);
+  }
+  // The same launches followed step by step under an inverse square law, with the launch at distance 1.
+  const farthestReached = (speed) => {
+    let [x, y, vx, vy, highest] = [0, 1, speed, 0, 1];
+    for (let step = 0; step < 40_000; step += 1) {
+      const cubed = Math.hypot(x, y) ** 3;
+      vx -= (x / cubed) * 0.001; vy -= (y / cubed) * 0.001; x += vx * 0.001; y += vy * 0.001;
+      highest = Math.max(highest, Math.hypot(x, y));
+    }
+    return highest;
+  };
+  assert.ok(Math.abs(farthestReached(FASTER_SPEEDS.ellipse) - -farthest.y / launch.y) < 0.01);
+  assert.ok(FASTER_SPEEDS.open > Math.SQRT2 && farthestReached(FASTER_SPEEDS.open) > 25);
 });

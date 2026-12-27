@@ -2,7 +2,7 @@
 // shuffles, a different route from the reasoning on the page.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CARD_MOVE_WORDS, cardTable } from '../src/book/university/figures/groups.mjs';
+import { CARD_MOVE_WORDS, PATTERNS, cardTable } from '../src/book/university/figures/groups.mjs';
 import { questionsOf } from './support/ks3-lints.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
@@ -104,4 +104,15 @@ test('the table of card moves in the picture agrees with the moves themselves', 
     assert.equal(new Set(row).size, 4);
     row.forEach((move, then) => assert.equal(names[move], nameOfMove((point) => CARD_MOVES[names[then]](CARD_MOVES[names[first]](point)))));
   });
+});
+
+test('the two wallpaper patches: one has quarter turns and no mirrors, the other upright mirrors and no turns', () => {
+  const lettersOf = ({ shapes }, move) => shapes.map((shape) => shape.map((point) => move(point).map((value) => value + 0).join(',')).sort().join(' ')).sort().join(' | ');
+  const moves = {
+    alone: ([x, y]) => [x, y], quarter: ([x, y]) => [-y, x], half: ([x, y]) => [-x, -y],
+    upright: ([x, y]) => [-x, y], level: ([x, y]) => [x, -y], sloping: ([x, y]) => [y, x], otherSloping: ([x, y]) => [-y, -x],
+  };
+  const symmetriesOf = (pattern) => Object.keys(moves).filter((name) => lettersOf(pattern, moves[name]) === lettersOf(pattern, moves.alone));
+  assert.deepEqual(symmetriesOf(PATTERNS.turning), ['alone', 'quarter', 'half']);
+  assert.deepEqual(symmetriesOf(PATTERNS.mirrored), ['alone', 'upright']);
 });
