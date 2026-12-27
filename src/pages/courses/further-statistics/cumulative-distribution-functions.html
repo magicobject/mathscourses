@@ -298,6 +298,7 @@
   <div class="wrap narrow">
     <h2>4. Probabilities from F</h2>
     <p><b>An example first.</b> For the parcels, {m:F(4)=frac(15, 24)} and {m:F(2)=frac(3, 24)}. The area up to 4 includes the area up to 2, so the area between 2 and 4 is what is left after taking the smaller one away: {m:frac(15, 24)-frac(3, 24)}. No integral is needed once {m:F} is known.</p>
+    <figure class="figure-lg">{fig:cumulative-distribution-functions-between}<figcaption>All the hatched area is {m:F(4)}. The crossed part is {m:F(2)}. Take it away, and the strip between 2 and 4 is left.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> with {m:F} known, probabilities are subtractions:</p>
       <ul class="tick">
@@ -387,6 +388,7 @@
       <h3>Worked example: quartiles and the interquartile range</h3>
       <p>The parcel mass has {m:F(x)=frac(x^2-1, 24)} for {m:x} from 1 to 5. Find the quartiles and the interquartile range, to 3 significant figures.</p>
       <ol class="steps"><li>Lower quartile: {m:frac(x^2-1, 24)=0.25} gives {m:x^2=7}, so {m:x=2.6458}.</li><li>Upper quartile: {m:frac(x^2-1, 24)=0.75} gives {m:x^2=19}, so {m:x=4.3589}.</li><li>The interquartile range is {m:4.3589-2.6458=1.7131}, which is 1.71.</li></ol>
+      <figure class="figure-lg">{fig:cumulative-distribution-functions-quartiles}<figcaption>To solve {m:F(x)=0.25}, read across from 0.25 to the curve and down to the axis: that is the lower quartile. Read from 0.5 for the median and from 0.75 for the upper quartile.</figcaption></figure>
       <p>Both roots are between 1 and 5. The negative square roots are outside the interval.</p>
     </div>
     <div class="worked faded">
@@ -457,6 +459,7 @@
       <ol class="steps"><li>For {m:x} from 0 to 3: {m:F(x)=int(0, x) frac(2t, 15) dt=frac(x^2, 15)}, so {m:F(3)=frac(9, 15)=0.6}.</li><li>For {m:x} from 3 to 5: {m:F(x)=0.6+int(3, x) frac(5-t, 5) dt=0.6+frac(1, 5)[5t-frac(t^2, 2)]_3^x}.</li><li>{m:frac(1, 5)(5x-frac(x^2, 2)-10.5)=x-frac(x^2, 10)-2.1}, so {m:F(x)=x-frac(x^2, 10)-1.5}.</li><li>Check: {m:F(3)=3-0.9-1.5=0.6}, and {m:F(5)=5-2.5-1.5=1}.</li></ol>
       <p>{m:F(x)=0} below 0 and 1 above 5. Leaving out the 0.6 would give a second piece that ends at 0.4, not 1.</p>
     </div>
+    <figure class="figure-lg">{fig:cumulative-distribution-functions-pieces}<figcaption>The density of the worked example above. For a value {m:x} after the join, the area so far is all of the first piece, 0.6, plus the new area. So the second formula for {m:F} starts from 0.6, not from 0.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: which piece holds the median?</h3>
       <p>Find the median of the same {m:X}, to 3 significant figures.</p>
@@ -527,6 +530,7 @@
       <h3>Worked example: a waiting time that is zero with probability 0.3</h3>
       <p>{m:P(X=0)=0.3}. Otherwise {m:X} has density {m:f(x)=frac(7x, 80)} for {m:x} from 0 to 4. Find {m:F(x)}, then {m:P(X<=2)} and {m:P(0<X<=2)}.</p>
       <ol class="steps"><li>The continuous part has area {m:int(0, 4) frac(7x, 80) dx=frac(7*16, 160)=0.7}, which with 0.3 makes 1.</li><li>For {m:x} from 0 to 4: {m:F(x)=0.3+int(0, x) frac(7t, 80) dt=0.3+frac(7x^2, 160)}. {m:F(x)=0} for {m:x<0}, and {m:F(x)=1} for {m:x>4}.</li><li>{m:P(X<=2)=F(2)=0.3+frac(28, 160)=0.475}.</li><li>{m:P(0<X<=2)=F(2)-F(0)=0.475-0.3=0.175}.</li></ol>
+      <figure class="figure-lg">{fig:cumulative-distribution-functions-jump}<figcaption>The graph of {m:F}. The open dot is not on the graph and the filled dot is, because {m:F(0)=P(X<=0)=0.3} includes the jump.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
