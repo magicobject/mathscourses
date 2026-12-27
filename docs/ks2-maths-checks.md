@@ -236,3 +236,6 @@ Before this file existed, each release PR recorded its check in one summary line
 | y4-symmetry | Diagrams, Low finding KS2A-44; no question changed | independent agent (did not draw) | 27 Dec 2026 | no maths error or answer leak. Fixed before the PR: finished grid drawn at a different size from the start grid | fixed and re-rendered by the checker |
 | y5-fractions-mult | Diagrams, Low finding KS2B-10; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
 | y6-pie-charts | Diagrams, Low finding KS2B-50; no question changed | independent agent (did not draw) | 27 Dec 2026 | none | n/a |
+| y4-symmetry | faded example of section 3 reworded so the pupil counts the distance (columns numbered, line between 10 and 11, square in column 3, answer 8) | independent agent (did not write) | 27 Dec 2026 | first draft reused the worked example's column 2: changed to the numbers shown | numbers applied as the checker gave them; not re-read after |
+| y5-percentages | warm-up 1/2 = ?/100 (answered later on the page) is now 3/20 = ?/100, key 15, slips 3 and 83 | independent agent (did not write) | 27 Dec 2026 | none | n/a |
+| y6-angles | Challenge triangle x, x + 15, x + 45 (the old answer was drawn in section 1), key 40, slips 60 and 120 | independent agent (did not write) | 27 Dec 2026 | none | n/a |
