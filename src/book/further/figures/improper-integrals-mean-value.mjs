@@ -79,4 +79,24 @@ export const FIGURES = {
       desc: 'A graph with x from 0 to 1.4 and y from 0 to 4.4. The curve y equals 1 over the square root of x comes down from the top of the graph, right beside the y-axis, and flattens out to the right. The region under it from a dashed upright line at x equals s to the line x equals 1 is shaded and labelled 2 minus 2 root s, which is its area. Moving the line x equals s towards the y-axis adds a taller and thinner strip.',
     });
   },
+
+  // ---- lesson 3: the curve 1 / x^2 on both sides of x = 0, all of it above the axis ----
+  'improper-integrals-mean-value-both-sides': () => {
+    const graph = plane({ xmin: -1.5, xmax: 1.5, ymin: 0, ymax: 7, width: 520, height: 480, left: 20, right: 20, top: 24, bottom: 60, grid: false, axes: false, ticks: false });
+    const edge = 1 / Math.sqrt(7);
+    for (const [from, to] of [[-1, -0.001], [0.001, 1]]) graph.shade((x) => Math.min(reciprocalSquare(x), 7), () => 0, from, to);
+    graph.line(-1.4, 0, 1.4, 0, { cls: 'axis' });
+    graph.line(0, 0, 0, 7, { cls: 'guide' });
+    for (const x of [-1, 1]) graph.line(x, 0, x, reciprocalSquare(x), { cls: 'line' });
+    graph.curve(reciprocalSquare, { from: -1.4, to: -edge, samples: 600 });
+    graph.curve(reciprocalSquare, { from: edge, to: 1.4, samples: 600 });
+    for (const [x, words] of [[-1, '\u22121'], [0, '0'], [1, '1']]) graph.text(x, 0, words, { dy: 34 });
+    graph.text(0, 3, 'x = 0', { anchor: 'start', dx: 12 });
+    graph.text(-0.65, 4.4, 'y = 1/x\u00b2', { anchor: 'end' });
+    return graph.svg({
+      id: 'improper-integrals-mean-value-both-sides',
+      title: 'The curve y = 1 over x squared rising on both sides of the dashed line x = 0, with the area under it shaded from minus 1 to 1',
+      desc: 'A horizontal axis marked minus 1, 0 and 1. The curve y equals 1 over x squared is above the axis on both sides. Both branches rise steeply as they come towards a dashed upright line at x equals 0, one from the left and one from the right. The region under each branch, between minus 1 and 1, is shaded.',
+    });
+  },
 };
