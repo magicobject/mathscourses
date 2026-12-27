@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/rigid-body-equilibrium.mjs';
+import { FIGURES, COUPLE_POINTS } from '../src/book/fmech/figures/rigid-body-equilibrium.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/rigid-body-equilibrium.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/rigid-body-equilibrium.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -352,7 +352,7 @@ test('the scaffolding plan is carried out: the misconceptions are met, and the e
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 9);
+  assert.equal(names.length, 10);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const ladder = FIGURES['rigid-body-equilibrium-ladder']();
   assert.match(ladder, /data-figure="ladder" data-foot-to-wall="2.5" data-height="6" data-wall="smooth"/);
@@ -427,4 +427,11 @@ test('the page keeps to the house wording: a positive direction, no forbidden wo
   // the letters keep one meaning across the course: no P or Q for a particle or a point, no W for a weight
   assert.doesNotMatch(fullPage, /\{m:[^}]*\b[PQW]\b[^}]*\}/);
   assert.doesNotMatch(fullPage, /\{m:[^}]*\bw\b[^}]*\}/, 'a weight left as a letter is m g');
+});
+
+test('the couple has a moment of 3 N m about each of the three points drawn', () => {
+  const { force, apart, points } = COUPLE_POINTS;
+  for (const point of points) assert.ok(Math.abs(force * (apart - point) - force * (0 - point) - 3) < 1e-9);
+  const arms = [...FIGURES['rigid-body-equilibrium-couple-points']().matchAll(/class="dimension" data-label="([\d.]+) m"/g)].map((match) => match[1]);
+  assert.deepEqual(arms, ['0.5', '0.25', '0.25', '0.2', '0.7']);
 });

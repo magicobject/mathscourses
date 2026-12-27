@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, bodyOnSlope, RUNNING_BLOCK, SLOPE_STAGES } from '../src/book/fmech/figures/toppling-sliding.mjs';
+import { FIGURES, bodyOnSlope, RUNNING_BLOCK, SLOPE_STAGES, SLIDING_ANGLE, TOPPLING_ANGLE, centreOfConeOnCylinder } from '../src/book/fmech/figures/toppling-sliding.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/toppling-sliding.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/toppling-sliding.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -257,4 +257,20 @@ test('the floor figures draw the reaction at the edge only when the block is on 
   for (const name of ['toppling-sliding-floor-gentle', 'toppling-sliding-floor-edge', 'toppling-sliding-pull', 'toppling-sliding-slide-forces']) assert.match(FIGURES[name](), /<svg/);
   assert.match(FIGURES['toppling-sliding-floor-edge'](), /75 N/);
   assert.match(FIGURES['toppling-sliding-floor-gentle'](), /50 N/);
+});
+
+test('the bodies drawn on the point of toppling are at the angles the page works out, which the pictures do not print', () => {
+  const anglesOf = (name) => [...FIGURES[name]().matchAll(/data-topples-at="([\d.]+)"/g)].map((match) => Number(match[1]));
+  const near = (found, wanted) => assert.ok(found.length === wanted.length && found.every((angle, index) => Math.abs(angle - wanted[index]) < 0.01), found.join(', '));
+  near(anglesOf('toppling-sliding-uneven'), [21.8, 47.73]);
+  near(anglesOf('toppling-sliding-composite-slope'), [42.8]);
+  near(anglesOf('toppling-sliding-cone'), [33.69]);
+  assert.doesNotMatch(['uneven', 'cone'].map((name) => FIGURES[`toppling-sliding-${name}`]().replace(/<[^>]*>/g, ' ')).join(' '), /21\.8|47\.7|33\.7|7\.5/);
+});
+
+test('the number line has 24.0 before 26.6, and the composite has its centres at 3, 9 and 5.4', () => {
+  assert.equal(TOPPLING_ANGLE.toFixed(1), '24.0');
+  assert.equal(SLIDING_ANGLE.toFixed(1), '26.6');
+  assert.match(FIGURES['toppling-sliding-composite'](), /data-centres="3,9,5\.4"/);
+  assert.ok(Math.abs(centreOfConeOnCylinder().total - 5.4) < 1e-9);
 });
