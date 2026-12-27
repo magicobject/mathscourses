@@ -101,6 +101,7 @@
       </ul>
       <p>Both hypotheses are about {m:p}, the probability for the whole population. They never use {m:X} or a proportion from the sample.</p>
     </div>
+    <figure class="figure-lg">{fig:hypothesis-binomial-tails}<figcaption>The coin&rsquo;s distribution if {m:H_0} is true. A <b>tail</b> is one end of it. The results that are evidence for {m:H_1} are in the upper tail, the lower tail or both.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a one-tailed test</h3>
       <p>Over a long period, 6% of the bolts made by a machine have been faulty. After a service, the manager believes that the proportion of faulty bolts has gone down. She will check a random sample of 50 bolts made after the service. Write down suitable hypotheses, and the distribution of the test statistic if {m:H_0} is true.</p>
@@ -215,6 +216,7 @@
       <h3>Worked example: a result that is not significant</h3>
       <p>The bolts from lesson 1: {m:H_0}: {m:p=0.06} and {m:H_1}: {m:p<0.06}. In the random sample of 50 bolts, the manager finds 1 faulty bolt. Test, at the 5% level, whether the proportion of faulty bolts has gone down.</p>
       <ol class="steps"><li>If {m:H_0} is true, {m:X sim B(50, 0.06)}, and the observed value is 1.</li><li>{m:H_1} says smaller, so the p-value is {m:P(X<=1)}.</li><li>Cumulative function with {m:n=50}, {m:p=0.06}, up to 1: {m:P(X<=1)=0.190003}.</li><li>0.1900 is more than 0.05, so the result is not significant: do not reject {m:H_0}.</li></ol>
+      <figure class="figure-lg">{fig:hypothesis-binomial-bolts}<figcaption>The hatched bars are the p-value: nearly a fifth of the whole distribution. Only 0 to 12 are drawn, because the other bars are too short to see.</figcaption></figure>
       <p>There is not enough evidence at the 5% level to suggest that the proportion of faulty bolts has gone down. One faulty bolt is fewer than the {m:50*0.06=3} expected, but a result this low would happen about 19% of the time with no change at all.</p>
     </div>
     <div class="worked">
@@ -313,6 +315,7 @@
       <li>{m:P(X>=15)=1-P(X<=14)=0.020695}, at most 0.05;</li>
       <li>{m:P(X>=14)=1-P(X<=13)=0.057659}, more than 0.05.</li>
     </ul>
+    <figure class="figure-lg">{fig:hypothesis-binomial-growing-region}<figcaption>Work down from the top. 16 or more and 15 or more are both under 0.05. With the bar at 14 as well, the total is over 0.05, so 14 stays out.</figcaption></figure>
     <p>So 15 or more heads leads to rejecting {m:H_0}: {m:X>=15} is the <em>critical region</em>, and 15 is the <em>critical value</em>. The other values, {m:X<=14}, are the <em>acceptance region</em>. Adding 14 would push the probability over 0.05.</p>
     <figure class="figure-lg">{fig:hypothesis-binomial-coin-region}<figcaption>The distribution of {m:X} if the coin is fair. The hatched bars, 15 to 20 heads, are the critical region: together they have probability 0.0207.</figcaption></figure>
     <p>If {m:H_0} is true, the probability that {m:X} lands in the critical region is 0.0207. This is the <em>actual significance level</em>: the true probability of rejecting {m:H_0} when it is true. It is below 5% because {m:X} takes only whole numbers, so the tail probabilities go up in steps, and none is exactly 0.05.</p>
