@@ -14,7 +14,6 @@ import { DRAWING_HELPERS } from './figure-lib.mjs';
 const { fmt, esc, wrap, arrowSvg, requireNumbers, requireLabel } = DRAWING_HELPERS;
 
 const WIDTH = 720;
-const NEUTRAL_LENGTH = 62; // an unknown tension: both its arrows are this long, so its size is not shown
 
 const textSvg = (x, y, text, { anchor = 'middle', cls = '' } = {}) => `<text class="svg-t ${cls}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(text)}</text>`;
 const lineSvg = (cls, x1, y1, x2, y2) => `<line class="${cls}" x1="${fmt(x1)}" y1="${fmt(y1)}" x2="${fmt(x2)}" y2="${fmt(y2)}"/>`;
@@ -49,7 +48,8 @@ const CHAIN_GAP = 172;
 
 /**
  * A cable, body A, a string and body B below it. `lengths` are in drawing units: { pull, weightA, weightB, tension }. Without
- * `weightA`, `weightB` and `tension` only the given pull is drawn, which is the picture for a question.
+ * `weightA`, `weightB` and `tension` only the given pull is drawn, which is the picture for a question. The tension's length says
+ * nothing about its size, but it must agree with the way the bodies accelerate: longer than B's weight going up, shorter going down.
  */
 export function hangingChain({ upper, lower, pull, lengths, moves, id, title, desc }) {
   requireNumbers('hangingChain', { 'the pull': lengths.pull });
@@ -86,15 +86,16 @@ const DROP_LINE_X = 620;
 
 /**
  * The table, the pulley, the string and the two bodies, with no forces. `ax` is the middle of A and `by` the middle of B; with
- * a `floorY` the table stands on a floor. `isSlack` lets the string hang loose between the pulley and B.
+ * a `floorY` the table stands on a floor. `isSlack` lets the string hang loose between the pulley and B, in curves that a bigger
+ * `sway` makes wider: the further A has gone on, the more string there is to spare.
  */
-function tableSetUp({ ax, by, tableY, floorY = null, a, b, isSlack = false }) {
+function tableSetUp({ ax, by, tableY, floorY = null, a, b, isSlack = false, sway = 22 }) {
   const stringY = tableY - HALF.height;
   const pulleyY = stringY + PULLEY_RADIUS;
   const bTop = by - HALF.height;
   const drop = (bTop - pulleyY) / 4;
   const hanging = isSlack
-    ? `q22 ${fmt(drop / 2)} 0 ${fmt(drop)} t0 ${fmt(drop)} t0 ${fmt(drop)} t0 ${fmt(drop)}`
+    ? `q${sway} ${fmt(drop / 2)} 0 ${fmt(drop)} t0 ${fmt(drop)} t0 ${fmt(drop)} t0 ${fmt(drop)}`
     : `L${HANGING_X} ${fmt(bTop)}`;
   const parts = [
     `<rect class="wedge" x="${TABLE_LEFT}" y="${fmt(tableY)}" width="${TABLE_EDGE - TABLE_LEFT}" height="${fmt(floorY === null ? 70 : floorY - tableY)}"/>`,
@@ -142,7 +143,7 @@ export function tableDrop({ a, b, height = null, stage = 'above', showForces = f
     parts.push(labelledArrow(ax + 40, 74, 'right', 72, 'a', { kind: 'acceleration', at: BESIDE }));
     parts.push(labelledArrow(HANGING_X, by - HALF.height, 'up', 88, 'T', { on: b, unknown: true, at: { dx: 14, dy: 24 } }));
     parts.push(labelledArrow(HANGING_X, by + HALF.height, 'down', 110, 'W_B', { on: b, at: BESIDE }));
-    parts.push(labelledArrow(HANGING_X + HALF.width + 22, by - 38, 'down', 72, 'a', { kind: 'acceleration', at: { dx: 14, dy: -18 } }));
+    parts.push(labelledArrow(HANGING_X + HALF.width + 22, by - 86, 'down', 72, 'a', { kind: 'acceleration', at: { dx: 14, dy: -18 } }));
   }
   const emptyAbove = hasLanded || showForces ? 0 : 90; // no arrows stand on A, so the picture starts just above it
   return wrap('tableDrop', { id, title, desc }, WIDTH, floorY + 16, parts.join(''), ` data-stage="${stage}"`, '', emptyAbove);
@@ -168,7 +169,7 @@ export function landingStages({ a, b, fall, slide, moments, between, id, title, 
     const top = index * ROW_HEIGHT;
     const [tableY, floorY] = [top + ROW_TABLE_Y, top + ROW_FLOOR_Y];
     const by = top + ROW_HANGING_Y + (index === 0 ? 0 : ROW_DROP);
-    const parts = [textSvg(TABLE_LEFT, top + 34, moment, { anchor: 'start' }), tableSetUp({ ax: places[index], by, tableY, floorY, a, b, isSlack: index === 2 }).svg];
+    const parts = [textSvg(TABLE_LEFT, top + 34, moment, { anchor: 'start' }), tableSetUp({ ax: places[index], by, tableY, floorY, a, b, isSlack: index === 2, sway: 45 }).svg];
     if (index === 0) parts.push(heightOfB(by + HALF.height, floorY, `${fall} m`));
     else parts.push(lineSvg('guide', places[index - 1], tableY - 30, places[index - 1], tableY + 34), lineSvg('guide', places[index], tableY, places[index], tableY + 34), dimensionSvg([places[index - 1], tableY + 26], [places[index], tableY + 26], index === 1 ? `${fall} m` : 's'));
     if (index === 1) parts.push(labelledArrow(places[1] + HALF.width + 14, tableY - 44, 'right', 72, 'v', { kind: 'velocity', at: BESIDE }));
@@ -186,7 +187,7 @@ export function motionPath({ a, b, weight, name = 'direction of motion', id, tit
   const { svg, stringY, pulleyY } = tableSetUp({ ax: FORCES_A_X, by, tableY, a, b });
   const radius = PULLEY_RADIUS + PATH_OFFSET;
   const [pathY, pathX] = [stringY - PATH_OFFSET, HANGING_X + PATH_OFFSET];
-  const path = `<path class="motion-arrow velocity-arrow" data-path="along the string" fill="none" d="M${FORCES_A_X + HALF.width} ${fmt(pathY)} L${PULLEY_X} ${fmt(pathY)} A${radius} ${radius} 0 0 1 ${pathX} ${fmt(pulleyY)} L${pathX} ${fmt(by - 62)}"/>`
+  const path = `<path class="motion-arrow velocity-arrow" data-path="along the string" fill="none" d="M${FORCES_A_X + HALF.width + 20} ${fmt(pathY)} L${PULLEY_X} ${fmt(pathY)} A${radius} ${radius} 0 0 1 ${pathX} ${fmt(pulleyY)} L${pathX} ${fmt(by - 62)}"/>`
     + `<polygon class="arrowhead motion-head" points="${pathX},${fmt(by - 42)} ${pathX - 8},${fmt(by - 62)} ${pathX + 8},${fmt(by - 62)}"/>`;
   return wrap('motionPath', { id, title, desc }, WIDTH, by + HALF.height + 118, [
     svg, path, textSvg(330, pathY - 16, name, { cls: 'alt small' }),

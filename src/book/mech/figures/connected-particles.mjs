@@ -79,7 +79,7 @@ export const FIGURES = {
 
   // ---- lesson 2: one particle hanging below another ----
   'connected-particles-lift-chain': () => hangingChain({
-    upper: 'A, 8 kg', lower: 'B, 2 kg', pull: '120 N', moves: 'up', lengths: { pull: 104, weightA: 70, weightB: 40, tension: 62 },
+    upper: 'A, 8 kg', lower: 'B, 2 kg', pull: '120 N', moves: 'up', lengths: { pull: 120, weightA: 78, weightB: 32, tension: 40 },
     id: 'connected-particles-lift-chain',
     title: 'Block A on the cable, with block B hanging below it',
     desc: 'A vertical line of four things: a cable at the top, block A of 8 kilograms, a string, and block B of 2 kilograms below it. An arrow labelled 120 N points up from A along the cable. The string pulls each block towards the other: an arrow labelled T points down from A, and an equal arrow labelled T points up from B. A weight arrow W_A points down from A and a weight arrow W_B points down from B. A dotted arrow labelled a points up.',
@@ -232,7 +232,7 @@ export const FIGURES = {
     title: 'Two hanging particles with the string drawn as one straight line',
     desc: 'Two blocks joined by a string along one straight line, with no ground. The lighter particle, of mass m, is behind on the left and the heavier particle, of mass M, is in front on the right. The weight Mg starts on the front particle and points forwards, to the right. The weight mg, a shorter arrow, starts on the back particle and points backwards, to the left. The string pulls each towards the other with equal arrows labelled T, and a bracket marks the pair as internal. A dotted arrow labelled a points forwards.',
     ground: false,
-    bodies: [{ name: 'm', forces: [{ ...drag('mg'), length: 60 }] }, { name: 'M', forces: [pull('Mg')] }],
+    bodies: [{ name: 'm', forces: [{ ...drag('mg'), length: 50 }] }, { name: 'M', forces: [pull('Mg')] }],
     links: [{ gap: 170, tension: 'T', bracket: 'internal' }],
   }),
   'connected-particles-system-table': () => diagram('system-table', {

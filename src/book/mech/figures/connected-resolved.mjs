@@ -268,11 +268,11 @@ export const FIGURES = {
   'connected-resolved-s4-w1-system': () => table('s4-w1-system', { a: 'A, 3.5 kg', b: 'B, 2 kg', motion: 'moving' }),
   'connected-resolved-s4-w1-stages': () => landingStages({
     a: 'A', b: 'B', fall: 0.9, slide: LANDING_EXAMPLE.slide,
-    moments: ['1. Released from rest', '2. B lands: both have speed v', '3. A stops'],
-    between: ['stage 1: string taut', 'stage 2: string slack', ''],
+    moments: ['released from rest', 'B lands: both have speed v', 'A stops'],
+    between: ['then stage 1: the string is taut', 'then stage 2: the string is slack', ''],
     id: 'connected-resolved-s4-w1-stages',
     title: 'The two stages in three pictures: released, B landing, and A stopping',
-    desc: 'Three pictures of the same table and pulley, one above another. In the first, A is at the left of the table and B hangs 0.9 metres above the floor. In the second, B has just reached the floor and A has moved 0.9 metres to the right, with a dashed arrow labelled v. In the third, A has moved a further distance s to the right and stopped short of the pulley, B is still on the floor and the string hangs loose. Between the first two is written stage 1, string taut, and between the last two stage 2, string slack.',
+    desc: 'Three pictures of the same table and pulley, one above another. In the first, A is at the left of the table and B hangs 0.9 metres above the floor. In the second, B has just reached the floor and A has moved 0.9 metres to the right, with a dashed arrow labelled v. In the third, A has moved a further distance s to the right and stopped short of the pulley, B is still on the floor and the string hangs loose. Between the first two is written: then stage 1, the string is taut. Between the last two is written: then stage 2, the string is slack.',
   }),
   'connected-resolved-s4-w1-after': () => block('s4-w1-after', {
     title: 'The forces on A after B has reached the floor',
