@@ -180,7 +180,7 @@ The second wave (#775) adds `src/book/fstats/diagram-lib.mjs`, for pictures that
 - FS-47: 9 and 36 packets, and the 10% level (#794)
 - FS-48: the distance between the means, split at the critical value (#699)
 - FS-55: a rising and a falling power function (#699)
-- FS-56: one critical region under three true values (#794), on one vertical scale (#SCALEPR)
+- FS-56: one critical region under three true values (#794), on one vertical scale (#811)
 - FS-62: two intervals against 0 (#794)
 - FS-63: the drivers in pairs and apart (#794)
 - FS-64: the variance interval, and the lower tail (#794)
