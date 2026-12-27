@@ -47,4 +47,26 @@ export const FIGURES = {
       desc: 'A graph with t from minus 2 to 22 and m from minus 2 to 18, and a dotted horizontal line at m equals 15. The curve starts at the origin, where the concentration is 0, and rises steeply at first and then more and more slowly. It passes through the dot at 5, 9.48 and gets closer and closer to the line m equals 15 without reaching it.',
     });
   },
+
+  // ---- lesson 5: the tank of the worked example, one pipe in and one pipe out ----
+  'integrating-factor-tank': () => {
+    const graph = plane({ xmin: 0, xmax: 520, ymin: 0, ymax: 540, width: 520, height: 540, left: 0, right: 0, top: 0, bottom: 0, grid: false, axes: false, ticks: false });
+    const [left, right, base, rim, water] = [110, 410, 150, 400, 330];
+    graph.raw(`<rect class="shade" x="${left}" y="${540 - water}" width="${right - left}" height="${water - base}"/>`);
+    for (const [from, to] of [[[left, rim], [left, base]], [[left, base], [right, base]], [[right, base], [right, rim]], [[left, water], [right, water]]]) graph.line(...from, ...to, { cls: 'line' });
+    const arrow = (name, x, from, to) => graph.raw(`<line class="line" data-arrow="${name}" x1="${x}" y1="${540 - from}" x2="${x}" y2="${540 - to - 14}"/><polygon class="arrowhead" points="${x},${540 - to} ${x - 8},${540 - to - 15} ${x + 8},${540 - to - 15}"/>`);
+    arrow('in', 170, 430, 345);
+    arrow('out', 350, base, 80);
+    graph.text(30, 505, 'in: 2 litres a minute,', { anchor: 'start' });
+    graph.text(30, 465, '3 grams of salt a litre', { anchor: 'start' });
+    graph.text(260, 275, '100 + t litres,');
+    graph.text(260, 235, 'S grams of salt');
+    graph.text(490, 48, 'out: 1 litre a minute,', { anchor: 'end' });
+    graph.text(490, 8, 'S/(100 + t) grams a litre', { anchor: 'end' });
+    return graph.svg({
+      id: 'integrating-factor-tank',
+      title: 'A tank with salt solution flowing in at the top and the mixture flowing out at the bottom',
+      desc: 'A tank partly full of water. An arrow into the tank from above is labelled in: 2 litres a minute, 3 grams of salt a litre. Inside the tank is written 100 plus t litres, S grams of salt. An arrow out of the bottom of the tank is labelled out: 1 litre a minute, S divided by 100 plus t grams a litre.',
+    });
+  },
 };

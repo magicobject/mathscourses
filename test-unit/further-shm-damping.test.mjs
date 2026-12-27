@@ -870,12 +870,21 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   };
   const first = FIGURES['shm-damping-shm']();
   assert.match(first, /role="img" aria-labelledby="shm-damping-shm-t shm-damping-shm-d"/);
-  const firstScale = pixels(-0.5, 5, -6, 6);
-  drawnFrom(first, firstScale, [shmMotion], 1);
+  // 540 by 560 with margins 40, 40, 44 and 52: t from -0.5 to 5, x from -6 to 8.6
+  const firstScale = {
+    x: (value) => 40 + ((value + 0.5) / 5.5) * 460,
+    y: (value) => 44 + 464 - ((value + 6) / 14.6) * 464,
+    graphX: (pixel) => -0.5 + ((pixel - 40) / 460) * 5.5,
+  };
+  const [firstPath] = curvePaths(first);
+  assert.equal(curvePaths(first).length, 1);
+  for (const [pixelX, pixelY] of firstPath.points.filter((_, index) => index % 12 === 0)) assert.ok(Math.abs(pixelY - firstScale.y(shmMotion(firstScale.graphX(pixelX)))) < 0.2, 'the curve is the motion');
+  assert.deepEqual([...first.matchAll(/data-arrow="(\w+)"/g)].map((found) => found[1]), ['period', 'amplitude']);
+  for (const words of ['period 2\u03c0/3', 'amplitude 5']) assert.ok(first.includes(`>${words}</text>`), words);
   const firstDots = dots(first);
   assert.equal(firstDots.length, 3);
   for (const [time, value] of [[0, 3], [SHM_FIRST_MAXIMUM_TIME, 5], [SHM_FIRST_MAXIMUM_TIME + SHM_PERIOD, 5]]) assert.ok(firstDots.some(([pixelX, pixelY]) => Math.abs(pixelX - firstScale.x(time)) < 0.01 && Math.abs(pixelY - firstScale.y(value)) < 0.01), `a dot at (${time}, ${value})`);
-  for (const stated of ['0.31, 5', '2.40, 5', 'dot at 0, 3', 'period, about 2.09']) assert.ok(descOf(first).includes(stated), stated);
+  for (const stated of ['dotted level line at each', 'starts at a dot on the x-axis', 'labelled period 2 pi over 3', 'labelled amplitude 5']) assert.ok(descOf(first).includes(stated), stated);
 
   const second = FIGURES['shm-damping-three-cases']();
   const secondPaths = drawnFrom(second, pixels(-0.5, 6, -0.5, 1.5), [lightFromRest, criticalFromRest, heavyFromRest], 3);

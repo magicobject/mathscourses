@@ -743,7 +743,7 @@ test('the exam solutions and the mixed-review values the page states are right',
 
 // ---- the figures ----
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['second-order-homogeneous-complex-roots', 'second-order-homogeneous-crossings', 'second-order-homogeneous-real-roots', 'second-order-homogeneous-repeated-root']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['second-order-homogeneous-complex-roots', 'second-order-homogeneous-crossings', 'second-order-homogeneous-growing', 'second-order-homogeneous-no-real-part', 'second-order-homogeneous-real-roots', 'second-order-homogeneous-repeated-root']);
   const real = ode(1, 3, 2);
   assert.ok(solves(real, realRootsStaying, [0.2, 1, 2.5, 3.8]) && solves(real, realRootsCrossing, [0.2, 1, 2.5, 3.8]));
   assert.ok(close(realRootsStaying(0), 2) && close(realRootsCrossing(0), 2) && close(realRootsCrossing(REAL_ROOTS_CROSSING_X), 0, 1e-9));
@@ -973,4 +973,18 @@ test('the topic row, the search words and the figure file all name this topic, a
   assert.doesNotMatch(SOURCE, /\b(?:AQA|Edexcel|OCR|MEI)\b/, 'no named exam board: the claim stays general');
   const figures = readFileSync(join(ROOT, 'src', 'book', 'further', 'figures', 'second-order-homogeneous.mjs'), 'utf8');
   assert.doesNotMatch(figures, /[^\x00-\x7f]/); // eslint-disable-line no-control-regex
+});
+
+test('the growing and the steady swings are drawn from their solutions', () => {
+  const read = (svg, xmin, xmax, ymin, ymax, width, height) => [...svg.matchAll(/<path class="curve" d="([^"]+)"/g)].flatMap((found) => [...found[1].matchAll(/[ML]([\d.]+) ([\d.]+)/g)].map((point) => [
+    xmin + ((Number(point[1]) - 20) / (width - 60)) * (xmax - xmin), ymax - ((Number(point[2]) - 48) / (height - 72)) * (ymax - ymin),
+  ]));
+  const growing = read(FIGURES['second-order-homogeneous-growing'](), -0.3, 3.6, -28, 28, 520, 500);
+  const steady = read(FIGURES['second-order-homogeneous-no-real-part'](), -0.4, 4.6, -2, 2.2, 520, 420);
+  assert.ok(growing.length > 50 && steady.length > 50);
+  for (const [x, y] of growing) assert.ok(Math.abs(y - Math.exp(x) * Math.cos(2 * x)) < 0.3, `growing at x = ${x}`);
+  for (const [x, y] of steady) assert.ok(Math.abs(y - Math.cos(3 * x)) < 0.05, `steady at x = ${x}`);
+  for (const [id, title] of [['second-order-homogeneous-growing', 'a growing oscillation'], ['second-order-homogeneous-no-real-part', 'no real part']]) {
+    assert.ok(SOURCE.indexOf(`<h3>Worked example: ${title}</h3>`) < SOURCE.indexOf(`{fig:${id}}`), `${id} follows its example`);
+  }
 });

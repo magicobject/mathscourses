@@ -585,7 +585,7 @@ test('the values and the solutions the lessons work out are right', () => {
 
 // ---- the figures ----
 test('the figures are drawn from sinh, cosh and tanh built from e^x: the curves, the guides and the dots', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['hyperbolic-functions-halfway', 'hyperbolic-functions-sinh-cosh-graph', 'hyperbolic-functions-tanh-graph']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['hyperbolic-functions-count-cosh', 'hyperbolic-functions-count-sinh', 'hyperbolic-functions-count-tanh', 'hyperbolic-functions-halfway', 'hyperbolic-functions-on-circle', 'hyperbolic-functions-on-hyperbola', 'hyperbolic-functions-sinh-cosh-graph', 'hyperbolic-functions-tanh-graph']);
   for (const x of POINTS) { assert.ok(close(pageSinh(x), sinh(x)) && close(pageCosh(x), cosh(x)) && close(pageTanh(x), tanh(x)) && close(halfExponential(x), Math.exp(x) / 2)); }
   assert.ok(close(MARKED_X, Math.log(2)));
   // the picture is 720 by 440 with the margins 64, 48, 44 and 52
@@ -778,4 +778,22 @@ test('near x = 1 the picture has cosh halfway between the two powers of e, and t
   assert.doesNotMatch(descriptionOf(svg), /least value|above 0|equals 0/);
   const place = SOURCE.indexOf('{fig:hyperbolic-functions-halfway}');
   assert.ok(SOURCE.indexOf('These are the <b>hyperbolic functions</b>.') < place && place < SOURCE.indexOf('Worked example: the values at 0'), 'after cosh and sinh are named');
+});
+
+test('the counting pictures have as many dots as solutions, and no scale numbers', () => {
+  for (const [name, dots] of [['cosh', 2], ['sinh', 1], ['tanh', 0]]) {
+    const svg = FIGURES[`hyperbolic-functions-count-${name}`]();
+    assert.equal([...svg.matchAll(/<circle class="pt"/g)].length, dots, name);
+    assert.doesNotMatch(svg, /class="svg-t small"/, `${name}: a question asks for the least value of cosh`);
+    assert.ok(svg.includes('>y = 3</text>'));
+  }
+});
+
+test('the circle and hyperbola pictures share one scale and put their dots on the curves', () => {
+  // 120 units to 1; left margin 20, top margin 48
+  const dotAt = (id, xmin, ymax) => { const found = /<circle class="pt" cx="([\d.]+)" cy="([\d.]+)"/.exec(FIGURES[id]()); return [xmin + (Number(found[1]) - 20) / 120, ymax - (Number(found[2]) - 48) / 120]; };
+  const [a, b] = dotAt('hyperbolic-functions-on-circle', -1.4, 1.6);
+  assert.ok(Math.abs(a * a + b * b - 1) < 1e-2, 'on the circle');
+  const [c, d] = dotAt('hyperbolic-functions-on-hyperbola', -0.3, 2.2);
+  assert.ok(Math.abs(c - 5 / 4) < 1e-2 && Math.abs(d - 3 / 4) < 1e-2, 'the point is (5/4, 3/4)');
 });
