@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
-import { FIGURES, LAST_POSITION_DRAWN, MISSED_OUTPUT, SHARED_OUTPUT, inputsGiving, listedIntegers } from '../src/book/university/figures/foundations.mjs';
+import { FIGURES, LAST_POSITION_DRAWN, MISSED_OUTPUT, SHARED_OUTPUT, inputsGiving, isRepeat, listedIntegers, walkedFractions } from '../src/book/university/figures/foundations.mjs';
 import { MAPPINGS } from '../src/book/university/term-figures/foundations.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
@@ -83,4 +83,22 @@ test('the picture of the square function and the hops along the integers agree w
   assert.deepEqual(inputsGiving(SHARED_OUTPUT), [-3, 3]);
   assert.deepEqual(inputsGiving(MISSED_OUTPUT), []);
   assert.deepEqual(listedIntegers(LAST_POSITION_DRAWN).map((integer) => integer + 0), [0, 1, -1, 2, -2, 3, -3]);
+});
+
+test('the path through the table of fractions moves to a neighbour each time, visits every place once, and rings the repeats', () => {
+  const walk = walkedFractions(20);
+  assert.deepEqual(walk.slice(0, 6).map(({ numerator, denominator }) => numerator + '/' + denominator), ['1/1', '2/1', '1/2', '1/3', '2/2', '3/1']);
+  walk.slice(1).forEach(({ numerator, denominator }, index) => {
+    const before = walk[index];
+    assert.ok(Math.abs(numerator - before.numerator) <= 1 && Math.abs(denominator - before.denominator) <= 1);
+  });
+  const places = new Set(walk.map(({ numerator, denominator }) => numerator + '/' + denominator));
+  assert.equal(places.size, walk.length);
+  for (const numerator of integers(1, 10)) for (const denominator of integers(1, 10)) assert.ok(places.has(numerator + '/' + denominator));
+  const valuesMet = new Set();
+  for (const fraction of walk) {
+    const value = fraction.numerator / fraction.denominator;
+    assert.equal(isRepeat(fraction), valuesMet.has(value), JSON.stringify(fraction));
+    valuesMet.add(value);
+  }
 });
