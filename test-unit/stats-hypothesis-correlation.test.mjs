@@ -689,3 +689,44 @@ test('the pictures of r under rho = 0 hatch tails of the size they are labelled 
     assert.match(readFileSync(new URL('../src/pages/courses/a-level-statistics/hypothesis-correlation.html', import.meta.url), 'utf8'), row, 'the table has it');
   }
 });
+
+/** The area of the distribution of r beyond `size` for n pairs when rho = 0, by the midpoint rule. */
+const tailBeyond = (size, n) => {
+  const area = (from) => { const h = (1 - from) / 20000; let total = 0; for (let i = 0; i < 20000; i += 1) total += (1 - (from + (i + 0.5) * h) ** 2) ** ((n - 4) / 2); return total * h; };
+  return area(size) / area(-1);
+};
+
+test('the p-value pictures hatch the tails at the observed r, and their labels are those areas', () => {
+  for (const [id, n, edges, label, both] of [['hypothesis-correlation-p-one-tail', 10, [-0.578], '0.040', null], ['hypothesis-correlation-p-two-tails', 22, [0.41, -0.41], '0.029', '0.0581']]) {
+    const svg = FIGURES[id]();
+    assert.match(svg, new RegExp(`data-pairs="${n}"`));
+    const drawn = [...svg.matchAll(/data-tail-from="([^"]+)" data-tail="([^"]+)"/g)].map((found) => found.slice(1).map(Number));
+    assert.deepEqual(drawn.map(([edge]) => edge), edges, id);
+    const tail = tailBeyond(Math.abs(edges[0]), n);
+    for (const [, area] of drawn) assert.ok(Math.abs(area - tail) < 1e-5, id);
+    assert.equal(tail.toFixed(3), label, id);
+    assert.ok(svg.includes(`>${label}<`), id);
+    if (both) assert.equal((2 * tail).toFixed(4), both, id);
+  }
+});
+
+test('the two sample sizes have their own upper 5%, with 0.71 outside and 0.25 inside', () => {
+  const panels = [...FIGURES['hypothesis-correlation-sample-size']().matchAll(/data-pairs="(\d+)" data-critical="([\d.]+)" data-sample="([\d.]+)"/g)].map((found) => found.slice(1).map(Number));
+  assert.deepEqual(panels, [[6, 0.7293, 0.71], [50, 0.2353, 0.25]]);
+  for (const [n, critical] of panels) assert.ok(Math.abs(100 * tailBeyond(critical, n) - 5) < 0.02, `${n} pairs`);
+});
+
+test('the arch has the correlation its caption states, and the powers of 5 are on the line the page gives', () => {
+  const source = readFileSync(new URL('../src/pages/courses/a-level-statistics/hypothesis-correlation.html', import.meta.url), 'utf8');
+  const points = pointsIn(FIGURES['hypothesis-correlation-arch']());
+  const mean = (values) => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const [mx, my] = [mean(points.map(([x]) => x)), mean(points.map(([, y]) => y))];
+  const sum = (term) => points.reduce((total, [x, y]) => total + term(x - mx, y - my), 0);
+  const r = sum((dx, dy) => dx * dy) / Math.sqrt(sum((dx) => dx * dx) * sum((dx, dy) => dy * dy));
+  assert.equal(points.length, 12);
+  assert.ok(source.includes(`for these 12 points, {m:r=${r.toFixed(2)}} to 2 decimal places`));
+  const powers = pointsIn(FIGURES['hypothesis-correlation-powers-curve']());
+  assert.deepEqual(powers, [0, 1, 2, 3].map((x) => [x, 2 * 5 ** x]));
+  const logs = pointsIn(FIGURES['hypothesis-correlation-powers-logs']());
+  logs.forEach(([x, logY], i) => { assert.equal(x, i); assert.equal(logY.toFixed(3), Math.log10(powers[i][1]).toFixed(3)); assert.ok(Math.abs(logY - (0.301 + 0.699 * x)) < 0.0011); });
+});

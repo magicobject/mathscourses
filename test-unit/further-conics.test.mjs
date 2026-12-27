@@ -22,6 +22,7 @@ import { matches } from '../public/js/book-answer.mjs';
 import {
   FIGURES, ellipsePoint, ELLIPSE_POINTS, hyperbolaRightPoint, hyperbolaLeftPoint, HYPERBOLA_POINTS, HYPERBOLA_ASYMPTOTE_SLOPE, parabolaPoint,
   PARABOLA_POINTS, rectangularHeight, RECTANGULAR_POINTS, movedEllipsePoint, MOVED_ELLIPSE_POINTS, questionUpperPoint, questionLowerPoint, QUESTION_POINTS,
+  STRETCH, TURN, imageUnder, unitCirclePoint, turnedCurvePoint, LINE_ELLIPSE_K, lineEllipsePoint, lineEllipseMeetings, PARABOLA_LINES,
 } from '../src/book/further/figures/conics.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
@@ -621,7 +622,7 @@ test('the show-that parts are true: tested with numbers', () => {
 });
 
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['conics-ellipse', 'conics-hyperbola', 'conics-moved-ellipse', 'conics-parabola', 'conics-rectangular', 'conics-which-conic']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['conics-ellipse', 'conics-hyperbola', 'conics-moved-ellipse', 'conics-parabola', 'conics-parallel-line', 'conics-rectangular', 'conics-stretch', 'conics-three-lines', 'conics-turn', 'conics-which-conic']);
   for (const t of [0, 0.4, 1.9, 4.2]) {
     assert.ok(onCurve(ellipseF(9, 4), ellipsePoint(t)));
     assert.ok(onCurve(parabolaF(8), parabolaPoint(t - 2)));
@@ -657,6 +658,51 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   assert.ok(!/hyperbola|ellipse|parabola|asymptote|equation/i.test(/<title[\s\S]*?<\/desc>/.exec(questionSvg)[0]), 'the question figure does not name the curve');
   const figure = /<figure class="figure qfig">\{fig:conics-which-conic\}/;
   assert.match(SOURCE, figure);
+});
+
+/** The points of the arrows "from a point to its image" in a figure, in graph units, as the figure's own data gives them. */
+const movesOf = (svg) => [...svg.matchAll(/data-moves="([^" ]*) ([^"]*)"/g)].map((found) => [found[1], found[2]].map((pair) => pair.split(',').map(Number)));
+
+test('the two transformed conics are the images the worked examples find, and each arrow joins a point to its image', () => {
+  assert.deepEqual(STRETCH, [[3, 0], [0, 2]]);
+  assert.ok(SOURCE.includes('Find the image of {m:x^2+y^2=1} under {m:mat(3, 0; 0, 2)}.'));
+  assert.ok(SOURCE.includes('with matrix {m:frac(1, sqrt(2))mat(1, -1; 1, 1)}'));
+  for (const row of [0, 1]) for (const column of [0, 1]) assert.ok(close(TURN[row][column], [[1, -1], [1, 1]][row][column] / Math.sqrt(2)));
+  for (const t of [0, 0.4, 1.9, 4.2]) {
+    assert.ok(close(Math.hypot(...unitCirclePoint(t)), 1) && onCurve(ellipseF(9, 4), imageUnder(STRETCH, unitCirclePoint(t))));
+  }
+  const upright = (x, y) => y * y - x * x - 4;
+  for (const u of [-1, -0.2, 0, 0.7]) for (const side of [1, -1]) {
+    assert.ok(onCurve(rectangularF(2), turnedCurvePoint(u, side)) && onCurve(upright, imageUnder(TURN, turnedCurvePoint(u, side))));
+  }
+  const stretched = movesOf(FIGURES['conics-stretch']());
+  assert.deepEqual(stretched, [[[1, 0], [3, 0]], [[0, 1], [0, 2]]]);
+  const [[start, end]] = movesOf(FIGURES['conics-turn']());
+  assert.ok(close(start[0], Math.sqrt(2), 1e-5) && close(start[1], Math.sqrt(2), 1e-5) && close(end[0], 0) && close(end[1], 2));
+  assert.equal((FIGURES['conics-turn']().match(/class="guide-dot"/g) ?? []).length, 2, 'two asymptotes');
+});
+
+test('the lines cut, touch and miss as they are labelled, and the picture before the worked example gives no value of k', () => {
+  const { twoPoints, tangent, misses } = LINE_ELLIPSE_K;
+  for (const [k, count] of [[twoPoints, 2], [tangent, 1], [misses, 0]]) {
+    const meetings = lineEllipseMeetings(k);
+    assert.equal(meetings.length, count, `k = ${k}`);
+    for (const [x, y] of meetings) assert.ok(close(y, x + k) && onCurve(ellipseF(4, 1), [x, y]));
+  }
+  // counted again without the discriminant: how often x + k - y changes sign round the ellipse
+  const crossings = (k) => { let changes = 0; let before = null; for (let step = 0; step <= 3600; step += 1) { const [x, y] = lineEllipsePoint((step * Math.PI) / 1800 + 1e-4); const side = Math.sign(x + k - y); if (before !== null && side !== before) changes += 1; before = side; } return changes; };
+  assert.deepEqual([crossings(twoPoints), crossings(tangent - 0.01), crossings(tangent + 0.01), crossings(misses)], [2, 2, 0, 0]);
+  const lines = FIGURES['conics-three-lines']();
+  assert.equal((lines.match(/class="pt"/g) ?? []).length, 3, 'two dots and one');
+  const words = [...lines.matchAll(/<(text|title|desc)[^>]*>([\s\S]*?)<\/\1>/g)].map((found) => found[2]).join(' ');
+  assert.doesNotMatch(words, /[0-9]|root|k =/, 'no number on the picture or in its description');
+  assert.ok(SOURCE.indexOf('{fig:conics-three-lines}') < SOURCE.indexOf('that give a tangent</h3>'));
+  // the parabola: the tangent has one repeated point, the line parallel to the axis one ordinary one, and both are (2, 4)
+  const { point: [x, y], tangentIntercept, parallelY } = PARABOLA_LINES;
+  assert.ok(onCurve(parabolaF(8), [x, y]) && close(y, x + tangentIntercept) && close(y, parallelY));
+  assert.ok(close((2 * tangentIntercept - 8) ** 2 - 4 * tangentIntercept ** 2, 0), 'x^2 + (2c - 8)x + c^2 = 0 has a repeated root');
+  assert.ok(close(parallelY ** 2 / 8, x));
+  assert.ok(SOURCE.indexOf('The line touches the curve at {m:(2, 4)}.') < SOURCE.indexOf('{fig:conics-parallel-line}'), 'the point of contact is found before it is shown');
 });
 
 test('the page has the planned shape: questions, check sets, help and mark schemes', () => {

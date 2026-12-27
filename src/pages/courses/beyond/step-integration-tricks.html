@@ -140,6 +140,7 @@
   <div class="wrap narrow">
     <h2>2. The reflection trick</h2>
     <p><b>An example first.</b> Let {m:I=int(0, 6) frac(x^2, x^2+(6-x)^2) d x}. No simple antiderivative is available. Use the {term:reflection-substitution} {m:u=6-x}: the limits swap and then swap back, so they stay 0 to 6, and {m:x^2} becomes {m:(6-x)^2}, so {m:I=int(0, 6) frac((6-x)^2, (6-x)^2+x^2) d x}. Add the two forms of {m:I}: the denominators match, the numerators add up to the denominator, and {m:2I=int(0, 6) 1 d x=6}. So {m:I=3}.</p>
+    {fig:step-integration-tricks-stack}
     <div class="key">
       <p><b>Key idea:</b> over {m:0} to {m:a}, the integral of {m:f(x)} equals the integral of {m:f(a-x)}.</p>
       <ul class="tick">
@@ -148,6 +149,7 @@
         <li>The same fact turns {m:int(0, a) (f(x)+f(a-x)) d x} into {m:2int(0, a) f(x) d x}.</li>
       </ul>
     </div>
+    {fig:step-integration-tricks-mirror}
     <div class="worked">
       <h3>Worked example: using the equality</h3>
       <p>{m:int(0, 5) g(x) d x=7}. Find {m:int(0, 5) (g(x)+g(5-x)) d x}.</p>

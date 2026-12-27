@@ -228,6 +228,7 @@
       <p>The Venn diagram shows the probabilities for events {m:A} and {m:B}. Find {m:P(A given B)}, {m:P(B given A)} and {m:P(A given B')}.</p>
       <figure class="figure-lg">{fig:conditional-venn-worked}</figure>
       <ol class="steps"><li>{m:P(B)=0.12+0.36=0.48}, so {m:P(A given B)=frac(0.12, 0.48)=0.25}.</li><li>{m:P(A)=0.33+0.12=0.45}, so {m:P(B given A)=frac(0.12, 0.45)=frac(4, 15)}, which is 0.267 to 3 significant figures.</li><li>{m:B'} is everything outside circle {m:B}: {m:P(B')=0.33+0.19=0.52}. The part of it inside {m:A} is &ldquo;{m:A} only&rdquo;, 0.33.</li><li>{m:P(A given B')=frac(0.33, 0.52)=0.6346}&hellip;, which is 0.635 to 3 significant figures.</li></ol>
+      <figure class="figure-lg">{fig:conditional-new-whole}<figcaption>The event after the bar becomes the new whole, and the hatched part is what counts. A part with no number is ruled out. First {m:frac(0.12, 0.48)}, then {m:frac(0.33, 0.52)}.</figcaption></figure>
       <p>{m:A} is more likely when {m:B} has not happened than when it has.</p>
     </div>
     <div class="worked">
@@ -533,6 +534,7 @@
     <p><b>Which boards?</b> This lesson finds the probability of a first-stage event given a second-stage one. OCR A and OCR MEI leave it out of A-level Mathematics. Check your board&rsquo;s specification.</p>
     <p><b>An example first.</b> Go back to the commuter in lesson 3. You see the commuter arrive late. What is the probability that it rained? The tree gives {m:P("late" given "rain")=0.25}, but now the order is turned round: you know the second stage and ask about the first. From the tree in lesson 3, {m:P("rain" intersect "late")=0.3*0.25=0.075} and {m:P("late")=0.145}. Use the formula:</p>
     <p>{m:P("rain" given "late")=frac(P("rain" intersect "late"), P("late"))=frac(0.075, 0.145)=0.5172}&hellip;, which is 0.517 to 3 significant figures.</p>
+    <figure class="figure-lg">{fig:conditional-commute-paths}<figcaption>The two paths to late add up to the denominator, {m:0.075+0.07=0.145}. The one through rain, 0.075, is also the numerator.</figcaption></figure>
     <p>Before you knew about the lateness, rain had probability 0.3. Knowing the commuter was late raises it to 0.517.</p>
     <div class="key">
       <p><b>Key idea:</b> to find {m:P(A given B)} when the tree has {m:A} first and {m:B} second:</p>
@@ -623,11 +625,13 @@
     <div class="worked">
       <h3>Worked example: the branch after A'</h3>
       <p>{m:P(A)=0.4}, {m:P(B given A)=0.3} and {m:P(B)=0.24}. Find {m:P(B given A')}.</p>
+      <figure class="figure-lg">{fig:conditional-flip-after-not-a}</figure>
       <ol class="steps"><li>The path through {m:A}: {m:P(A intersect B)=0.4*0.3=0.12}.</li><li>The two paths to {m:B} add up to {m:P(B)}, so {m:P(A' intersect B)=0.24-0.12=0.12}.</li><li>{m:P(A')=0.6}, so {m:P(B given A')=frac(0.12, 0.6)=0.2}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: an unknown branch</h3>
       <p>On a tree, {m:P(A)=0.25}, {m:P(B given A')=0.2} and {m:P(B)=0.3}. The branch {m:P(B given A)} is {m:x}. Find {m:x}.</p>
+      <figure class="figure-lg">{fig:conditional-flip-unknown-branch}</figure>
       <ol class="steps"><li>The two paths to {m:B}: {m:0.25x+0.75*0.2=0.3}.</li><li>{m:0.75*0.2=0.15}, so {m:0.25x=0.15}.</li><li>{m:x=frac(0.15, 0.25)=0.6}.</li></ol>
       <p>Check: {m:0.25*0.6+0.15=0.3}.</p>
     </div>

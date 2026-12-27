@@ -303,6 +303,51 @@ export const FIGURES = {
     });
   },
 
+  // ---- 2. ln|x|: two branches, mirrored, with mirrored tangents ----
+  'integration-standard-ln-abs': () => {
+    const id = 'integration-standard-ln-abs';
+    const fn = (x) => Math.log(Math.abs(x));
+    const p = sketch(id, { xmin: -4.6, xmax: 4.6, ymin: -1.8, ymax: 2.8, rows: 2, height: 540 });
+    keyRow(p, id, 0, 'curve', 'y = ln |x|');
+    keyRow(p, id, 1, 'tangent', 'tangents at x = 2 and x = -2');
+    draw(p, id, [
+      { name: 'left', fn, from: -4.5, to: -0.05 },
+      { name: 'right', fn, from: 0.05, to: 4.5 },
+      { name: 'tl', cls: 'tangent', fn: (x) => Math.log(2) - (x + 2) / 2, from: -3.4, to: -0.8 },
+      { name: 'tr', cls: 'tangent', fn: (x) => Math.log(2) + (x - 2) / 2, from: 0.8, to: 3.4 },
+    ]);
+    mark(p, id, { name: 'l', x: -2, y: Math.log(2), text: 'gradient -1/2' });
+    mark(p, id, { name: 'r', x: 2, y: Math.log(2), text: 'gradient 1/2' });
+    return finish(p, {
+      id,
+      title: 'The two branches of y = ln |x| and the tangents at x = 2 and x = -2',
+      desc: 'The curve y = ln |x| has two branches, one on each side of the y-axis. Each is the mirror image of the other. Both fall steeply near the y-axis. A tangent touches the right branch at x = 2 and is labelled gradient 1/2. A tangent touches the left branch at x = -2 and is labelled gradient -1/2. The two tangents are mirror images too.',
+    });
+  },
+
+  // ---- 2. 1/x on both sides of 0: the same size of region, one counted negative ----
+  'integration-standard-recip-sides': () => {
+    const id = 'integration-standard-recip-sides';
+    const fn = (x) => 1 / x;
+    const p = sketch(id, { xmin: -4, xmax: 4, ymin: -2.4, ymax: 2.4, rows: 3, height: 640 });
+    keyRow(p, id, 0, 'curve', 'y = 1/x');
+    keyRow(p, id, 1, 'shade', 'from x = 1 to x = 3');
+    keyRow(p, id, 2, 'hatch', 'same size, counted negative');
+    fill(p, id, { name: 'right', upper: fn, from: 1, to: 3 });
+    fill(p, id, { name: 'left', upper: zero, lower: fn, from: -3, to: -1, hatch: true });
+    draw(p, id, [{ name: 'left', fn, from: -3.9, to: -0.4 }, { name: 'right', fn, from: 0.4, to: 3.9 }]);
+    PENDING[id].taken.push({ x0: p.X(-3), x1: p.X(-1), y0: p.Y(0), y1: p.Y(-1) }); // no number may sit on the hatching
+    for (const x of [-3, -1, 1, 3]) mark(p, id, { name: `x${x}`, x, y: 0, text: String(x).replace('-', '\u2212') });
+    // the y-axis is the asymptote: the note sits in the empty quarter below the axis, right of it
+    p.note(p.X(0) + 18, p.Y(-1.35), 'no integral', { cls: 'alt' });
+    p.note(p.X(0) + 18, p.Y(-1.35) + 46, 'across x = 0', { cls: 'alt' });
+    return finish(p, {
+      id,
+      title: 'The curve y = 1/x on both sides of 0, with a region on each side',
+      desc: 'The curve y = 1/x has two branches. One is above the x-axis on the right of the y-axis and one is below it on the left. On the right, the region between the curve and the x-axis from x = 1 to x = 3 is shaded. On the left, the region from x = -3 to x = -1 is hatched. It has the same size, but its integral is counted negative. The points -3, -1, 1 and 3 are marked on the x-axis. Below the x-axis, right of the y-axis, the words say: no integral across x = 0.',
+    });
+  },
+
   // ---- 3. sin x: the area under one arch ----
   'integration-standard-sin-area': () => {
     const id = 'integration-standard-sin-area';
@@ -351,6 +396,27 @@ export const FIGURES = {
       id,
       title: 'The area under the curve y = sec squared x from x = 0 to x = pi over 4',
       desc: 'The curve y = sec^2(x), which is 1 over cos^2(x). It starts at the marked point (0, 1) and rises more and more steeply to the marked point (pi/4, 2). The region under the curve, above the x-axis and between x = 0 and x = pi/4, is shaded.',
+    });
+  },
+
+  // ---- 4. sec^2 x from 0 to pi: an asymptote inside the limits ----
+  'integration-standard-sec-gap': () => {
+    const id = 'integration-standard-sec-gap';
+    const top = 6;
+    const upper = (x) => Math.min(sec2(x), top);
+    const p = sketch(id, { xmin: -0.4, xmax: 3.6, ymin: -0.8, ymax: top, rows: 2, height: 620 });
+    keyRow(p, id, 0, 'curve', 'y = sec^2(x)');
+    keyRow(p, id, 1, 'shade', 'area not finite');
+    fill(p, id, { name: 'left', upper, from: 0, to: PI / 2 });
+    fill(p, id, { name: 'right', upper, from: PI / 2, to: PI });
+    draw(p, id, [{ name: 'left', fn: sec2, from: 0, to: PI / 2 - 0.02 }, { name: 'right', fn: sec2, from: PI / 2 + 0.02, to: PI }]);
+    vguide(p, id, { name: 'gap', x: PI / 2, to: top, text: `x = ${PIC}/2` });
+    mark(p, id, { name: 'a', x: 0, y: 1, text: '(0, 1)' });
+    mark(p, id, { name: 'b', x: PI, y: 1, text: `(${PIC}, 1)` });
+    return finish(p, {
+      id,
+      title: 'The curve y = sec squared x from x = 0 to x = pi, with an asymptote at pi over 2',
+      desc: 'The curve y = sec^2(x) from x = 0 to x = pi. It starts at the marked point (0, 1) and ends at the marked point (pi, 1). Near the dashed line x = pi/2 both parts shoot up and leave the top of the picture. The region under them is shaded right up to the edge. Its area is not finite.',
     });
   },
 

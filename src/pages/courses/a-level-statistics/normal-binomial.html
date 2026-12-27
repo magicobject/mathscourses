@@ -187,8 +187,10 @@
     <h2>2. When a normal approximation is reasonable</h2>
     <p><b>An example first.</b> The first chart below is {m:B(16, 0.5)}. Its mean is 8 and its variance is {m:16*0.5*0.5=4}. The bars rise to one peak at 8 and fall away the same on each side: the shape of a normal curve. So the normal distribution with the same mean and variance, {m:N(8, 4)}, is a good model for it.</p>
     <figure class="figure-lg">{fig:normal-binomial-symmetric}<figcaption>{m:B(16, 0.5)}: one peak at the mean, 8, and symmetrical about it.</figcaption></figure>
+    <figure class="figure-lg">{fig:normal-binomial-symmetric-curve}<figcaption>The curve of {m:N(8, 4)} over the same bars. It follows them closely.</figcaption></figure>
     <p>The second chart is {m:B(16, 0.1)}. Its mean is only 1.6. The count cannot go below 0, so the bars pile up near 0 and run out in a long tail to the right. A symmetrical curve cannot follow that shape.</p>
     <figure class="figure-lg">{fig:normal-binomial-skewed}<figcaption>{m:B(16, 0.1)}: the bars pile up near 0, with a long tail to the right.</figcaption></figure>
+    <figure class="figure-lg">{fig:normal-binomial-skewed-curve}<figcaption>The curve with the same mean and variance, {m:N(1.6, 1.44)}. It misses the bars, and some of its area is below 0, where there are no counts. (Bars above 8 are too short to see.)</figcaption></figure>
     <p>The further {m:p} is from 0.5, the more trials it takes for the bars to look symmetrical. A common rule checks that the expected numbers of successes and of failures are both big enough.</p>
     <div class="key">
       <p><b>Key idea:</b> if {m:X sim B(n, p)} and</p>
@@ -315,6 +317,7 @@
       </div>
       <p>{m:Y} is continuous, so {m:P(Y<=y)=P(Y<y)}: on the normal side, &ldquo;less than&rdquo; and &ldquo;less than or equal to&rdquo; give the same probability. Write the working in four lines: the approximation, the corrected probability in symbols, the calculator&rsquo;s inputs, and the value.</p>
     </div>
+    <figure class="figure-lg">{fig:normal-binomial-correction-strips}<figcaption>The table in blocks. The hatched blocks are the whole numbers you want, and each bold line is half a unit beyond the first or the last of them. In the first four rows the hatched blocks carry on past the end of the row.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: at most</h3>
       <p>{m:X sim B(60, 0.4)}. Use a normal approximation to find {m:P(X<=20)}, to 4 decimal places.</p>
@@ -325,6 +328,7 @@
       <h3>Worked example: more than</h3>
       <p>With the same {m:X}, find an approximation for {m:P(X>28)}, to 4 decimal places.</p>
       <ol class="steps"><li>More than 28 starts at 29, and the block for 29 starts at 28.5: {m:P(X>28)~=P(Y>28.5)}.</li><li>Lower value 28.5, upper value 1000, {m:sigma=3.794733}, {m:mu=24}: the calculator gives 0.117840.</li></ol>
+      <figure class="figure-lg">{fig:normal-binomial-more-than-28}<figcaption>More than 28: the block for 28 is not wanted, so start at 28.5. The hatched blocks carry on to the right.</figcaption></figure>
       <p>So {m:P(X>28)~=0.1178} to 4 decimal places. With a table, {m:z=frac(28.5-24, 3.794733)=1.186} rounds to 1.19. The table gives {m:P(Z<1.19)=0.8830}, so {m:P(Z>1.19)=1-0.8830=0.1170}.</p>
     </div>
     <div class="worked">
@@ -438,6 +442,7 @@
       <p>{m:X sim B(40, 0.05)}. Compare the exact value of {m:P(X<=1)} with the normal approximation, each to 4 decimal places.</p>
       <ol class="steps"><li>Exact: the binomial cumulative distribution function with lower value 0 (if asked), upper value 1, {m:n=40}, {m:p=0.05} gives 0.399064, which is 0.3991.</li><li>The approximation: {m:np=2} and {m:np(1-p)=1.9}, so {m:Y sim N(2, 1.9)}, {m:sigma=1.378405}, and {m:P(Y<1.5)=0.358400}, which is 0.3584.</li><li>The difference is {m:0.3584-0.3991=-0.0407}, a hundred times the difference in the last example.</li></ol>
       <p>{m:np=2} is not more than 5: the bars pile up near 0, and a symmetrical curve cannot follow them. The curve even gives a probability of 0.034863 to {m:Y<-0.5}, which stands for counts below 0. Use the exact value.</p>
+      <figure class="figure-lg">{fig:normal-binomial-poor}<figcaption>{m:B(40, 0.05)} as blocks, with the curve of {m:N(2, 1.9)}. (Blocks above 8 are too short to see.)</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -526,6 +531,7 @@
       <h3>Worked example: undoing a continuity correction</h3>
       <p>A student approximated a binomial probability by {m:P(Y>44.5)}. Which binomial probability was it?</p>
       <ol class="steps"><li>44.5 sits between 44 and 45. The area is to the right of it, so it holds the blocks for 45, 46, 47 and so on.</li><li>Those whole numbers are &ldquo;at least 45&rdquo;, which is also &ldquo;more than 44&rdquo;.</li></ol>
+      <figure class="figure-lg">{fig:normal-binomial-flip-boundary}<figcaption>The blocks to the right of 44.5 start at 45. They carry on to the right.</figcaption></figure>
       <p>So it was {m:P(X>=45)}, which is the same as {m:P(X>44)}.</p>
     </div>
     <div class="worked faded">

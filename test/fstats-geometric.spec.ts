@@ -57,11 +57,12 @@ test.describe('the geometric page marks answers as it promises', () => {
 });
 
 test.describe('the geometric page is well formed', () => {
-  test('its figures are drawn: the trial strip and two bar charts', async ({ page }) => {
+  test('its figures are drawn: two trial strips and five bar charts', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('svg.graph-svg[data-figure="trialStrip"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="trialStrip"]')).toHaveCount(2);
     await expect(page.locator('svg.graph-svg[data-figure="trialStrip"] [data-outcome="S"]')).toHaveCount(1);
-    await expect(page.locator('svg.graph-svg[data-figure="distributionBars"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="distributionBars"]')).toHaveCount(5);
+    await expect(page.locator('svg.graph-svg[data-figure="trialStrip"] [data-outcome="?"]')).toHaveCount(3);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

@@ -894,3 +894,15 @@ test('the question figures never give away an answer', () => {
     }
   }
 });
+
+test('the unit circle figure has z to z^6 at equal steps of pi/12, ending at i, after the worked example', () => {
+  const svg = FIGURES['de-moivre-unit-powers']();
+  const points = [...svg.matchAll(/class="argand-point" data-z="([^,]+),([^"]+)"/g)].map((match) => [Number(match[1]), Number(match[2])]);
+  assert.equal(points.length, 6);
+  points.forEach(([re, im], index) => {
+    assert.ok(Math.abs(Math.hypot(re, im) - 1) < 1e-3, 'on the unit circle');
+    assert.ok(Math.abs(Math.atan2(im, re) - ((index + 1) * Math.PI) / 12) < 1e-3, `z^${index + 1}`);
+  });
+  assert.ok(Math.hypot(points[5][0], points[5][1] - 1) < 1e-3, 'z^6 is i');
+  assert.ok(SOURCE.indexOf('{fig:de-moivre-unit-powers}') > SOURCE.indexOf('so the answer is {m:i}'), 'after the answer');
+});

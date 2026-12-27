@@ -166,6 +166,7 @@
         <li>{m:F(x)=1-e^(-lambda x)} is not {m:e^(-lambda x)}: one is the chance of waiting no longer than {m:x}, and the other is the chance of waiting longer.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:exponential-distribution-two-areas}<figcaption>The area on the left of {m:x} is the chance that the wait is over by then. The tail on the right is the chance of waiting longer. The two add up to 1.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: write down f and F</h3>
       <p>The wait {m:X} minutes for a bus at a quiet stop has {m:X sim "Exp"(0.25)}. Write down {m:f(x)} and {m:F(x)}, and find {m:P(X<=6)}.</p>
@@ -238,6 +239,7 @@
         <li>The median is not the mean. The mean is {m:frac(1, lambda)}, found in lesson 4, and it is larger than the median.</li>
       </ul>
     </div>
+    <figure class="figure-lg">{fig:exponential-distribution-median-mean}<figcaption>Half the area lies to the left of the median. A few very long waits, in the tail, pull the mean further to the right.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: more than a time</h3>
       <p>Calls reach a helpline at a rate of 0.4 a minute. Find the probability that the wait for the next call is more than 5 minutes.</p>
@@ -398,6 +400,7 @@
   <div class="wrap narrow">
     <h2>5. From Poisson counts to exponential waits</h2>
     <p><b>An example first.</b> Calls reach a helpline at 3 an hour. The number of calls in 20 minutes, one third of an hour, is Poisson with mean {m:3*frac(1, 3)=1}. The wait for the next call is longer than 20 minutes exactly when there are no calls in those 20 minutes. So the chance of waiting longer than 20 minutes is the Poisson chance of a count of 0, which is {m:e^(-1)}.</p>
+    <figure class="figure-lg">{fig:exponential-distribution-empty-window}<figcaption>&ldquo;The wait is longer than {m:t}&rdquo; and &ldquo;there are no events from 0 to {m:t}&rdquo; are two ways to say the same thing.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> events at a rate {m:lambda} per unit of time give a count {m:N sim "Po"(lambda t)} in a time {m:t}. The wait {m:X} is longer than {m:t} exactly when {m:N=0}:</p>
       <p>{md:P(X>t)=P(N=0)=e^(-lambda t)}</p>

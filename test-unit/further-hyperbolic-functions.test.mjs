@@ -585,7 +585,7 @@ test('the values and the solutions the lessons work out are right', () => {
 
 // ---- the figures ----
 test('the figures are drawn from sinh, cosh and tanh built from e^x: the curves, the guides and the dots', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['hyperbolic-functions-sinh-cosh-graph', 'hyperbolic-functions-tanh-graph']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['hyperbolic-functions-halfway', 'hyperbolic-functions-sinh-cosh-graph', 'hyperbolic-functions-tanh-graph']);
   for (const x of POINTS) { assert.ok(close(pageSinh(x), sinh(x)) && close(pageCosh(x), cosh(x)) && close(pageTanh(x), tanh(x)) && close(halfExponential(x), Math.exp(x) / 2)); }
   assert.ok(close(MARKED_X, Math.log(2)));
   // the picture is 720 by 440 with the margins 64, 48, 44 and 52
@@ -737,4 +737,45 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   assert.ok(SOURCE.includes('href="#s-1-sinh-cosh-and-tanh-from-exponentials"') && SOURCE.includes('<h2>1. Sinh, cosh and tanh from exponentials</h2>'), 'the skip link goes to the first lesson heading');
   // the topic leaves inverse functions and calculus to the next two topics
   assert.doesNotMatch(words, /arsinh|arcosh|artanh|inverse hyperbolic function of|differentiat|derivative|integrat/i);
+});
+
+// ---- the pictures with a 540-wide frame, read back from the drawing ----
+/** Reads a 540-wide picture back: pixels to graph values for its window, the points of each curve, and the dots. */
+function readPicture(svg, { left, right, top, bottom, height, xmin, xmax, ymin, ymax }) {
+  const graphX = (pixel) => xmin + ((pixel - left) / (540 - left - right)) * (xmax - xmin);
+  const graphY = (pixel) => ymin + ((height - bottom - pixel) / (height - top - bottom)) * (ymax - ymin);
+  assert.ok(svg.includes(`viewBox="0 0 540 ${height}"`), 'the size of the picture');
+  const curves = [...svg.matchAll(/<path class="(curve[a-z-]*)"([^>]*) d="([^"]+)"/g)].map((found) => ({
+    className: found[1], extra: found[2], points: [...found[3].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((point) => ({ x: graphX(Number(point[1])), y: graphY(Number(point[2])) })),
+  }));
+  const marks = [...svg.matchAll(/<circle class="(pt|pt-open)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => ({ isOpen: found[1] === 'pt-open', x: graphX(Number(found[2])), y: graphY(Number(found[3])) }));
+  return { curves, marks, unitY: (ymax - ymin) / (height - top - bottom), unitX: (xmax - xmin) / (540 - left - right) };
+}
+/** Every point of a drawn curve is on the function, to within a small part of a pixel (sideways as well, where the curve is steep). */
+const isDrawnFrom = ({ points }, fn, { unitX, unitY }) => points.length > 20 && points.every(({ x, y }) => [-0.02, -0.01, 0, 0.01, 0.02].some((shift) => Math.abs(fn(x + shift * unitX) - y) < 0.5 * unitY));
+const marksAre = (marks, wanted) => {
+  assert.equal(marks.length, wanted.length, 'the number of dots');
+  wanted.forEach(([x, y, isOpen = false], index) => assert.ok(Math.abs(marks[index].x - x) < 0.01 && Math.abs(marks[index].y - y) < 0.01 && marks[index].isOpen === isOpen, `dot ${index + 1} is at (${x}, ${y})`));
+};
+const descriptionOf = (svg) => /<desc[^>]*>([^<]*)<\/desc>/.exec(svg)[1];
+
+test('the figures module lists its pictures in the order of the page', () => {
+  assert.deepEqual(Object.keys(FIGURES), [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]));
+});
+
+test('near x = 1 the picture has cosh halfway between the two powers of e, and two equal gaps of sinh(1)', () => {
+  const svg = FIGURES['hyperbolic-functions-halfway']();
+  const picture = readPicture(svg, { left: 92, right: 36, top: 48, bottom: 48, height: 540, xmin: 0, xmax: 2.2, ymin: 0, ymax: 5 });
+  assert.deepEqual(picture.curves.map(({ className }) => className), ['curve-b', 'curve-c', 'curve']);
+  [Math.exp, (x) => Math.exp(-x), cosh].forEach((fn, index) => assert.ok(isDrawnFrom(picture.curves[index], fn, picture), `curve ${index + 1}`));
+  marksAre(picture.marks, [[1, Math.E], [1, (Math.E + 1 / Math.E) / 2], [1, 1 / Math.E]]);
+  const gaps = [...svg.matchAll(/data-gap="([\d.]+)"/g)].map((found) => Number(found[1]));
+  assert.equal(gaps.length, 2);
+  for (const gap of gaps) assert.ok(Math.abs(gap - (Math.E - 1 / Math.E) / 2) < 1e-5, 'each gap is sinh(1)');
+  for (const height of ['2.718', '1.543', '0.368']) assert.ok(svg.includes(`>${height}</text>`), height);
+  // a question asks for the least value of cosh: the curves stay away from x = 0, and the words do not give it
+  assert.ok(Math.min(...picture.curves.flatMap(({ points }) => points.map(({ x }) => x))) > 0.5);
+  assert.doesNotMatch(descriptionOf(svg), /least value|above 0|equals 0/);
+  const place = SOURCE.indexOf('{fig:hyperbolic-functions-halfway}');
+  assert.ok(SOURCE.indexOf('These are the <b>hyperbolic functions</b>.') < place && place < SOURCE.indexOf('Worked example: the values at 0'), 'after cosh and sinh are named');
 });

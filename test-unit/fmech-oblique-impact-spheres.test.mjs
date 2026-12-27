@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/oblique-impact-spheres.mjs';
+import { FIGURES, UNEQUAL } from '../src/book/fmech/figures/oblique-impact-spheres.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/oblique-impact-spheres.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/oblique-impact-spheres.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -352,7 +352,7 @@ test('the contact, parts and deflection figures are drawn from the numbers in th
 
 test('the figures are drawn from the components the page states, and the exam figure gives nothing away', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 9);
+  assert.equal(names.length, 10);
   for (const name of names) assert.equal(page.split(`{fig:${name}}`).length, 2, `${name} is on the page once`);
   const angles = (svg, row) => new RegExp(`data-${row}="([^"]+)"`).exec(svg)[1].split(',');
   const close = (text, value) => Math.abs(Number(text) - value) < 1e-6;
@@ -418,4 +418,12 @@ test('no ladder rung prints a number that only the solution works out', () => {
     }
   }
   assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+test('the unequal masses are drawn with the parts the worked example finds', () => {
+  const { before, after } = UNEQUAL;
+  assert.ok(Math.abs(1 * before.along - (1 * after.along + 3 * after.along_B)) < 1e-9, 'momentum along the line of centres');
+  assert.ok(Math.abs(after.along_B - after.along - 0.5 * before.along) < 1e-9, 'restitution');
+  assert.equal(after.across, before.across);
+  assert.match(FIGURES['oblique-impact-spheres-bounces-back'](), /data-along="-0\.625" data-across="8\.66"/);
 });

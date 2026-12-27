@@ -637,6 +637,31 @@ const STATED: Record<string, Stated> = {
     points: { ...Object.fromEntries([1, 2, 3, 4].map((r) => [`y${r}`, { at: [r / 2, sq(r / 2)] as Pt, label: `y${r}`, on: 0 }])), ...axisPoints([0.5, 1, 1.5, 2]) },
     segs: {}, regions: [{ area: rightTotal(sq, 0, 2, 4), label: 'the right-hand rectangles' }],
   },
+  'trapezium-rule-both': {
+    curves: [{ cls: 'curve', f: bell, from: 0, to: 2 }],
+    points: { p0: { at: [0, 1], label: '(0, 1)', on: 0, above: true }, p1: { at: [1, 0.5], label: '(1, 0.5)', on: 0 }, p2: { at: [2, 0.2], label: '(2, 0.2)', on: 0 }, a1: { at: [1, 0], label: '1', below: true }, a2: { at: [2, 0], label: '2', below: true } },
+    segs: { c1: { a: [0, 1], b: [1, 0.5], cls: 'line' }, c2: { a: [1, 0.5], b: [2, 0.2], cls: 'line' }, turn: { a: [0.577, 0], b: [0.577, 1.2], cls: 'guide', text: 'x = 0.577' } },
+    // the chord from 0 to 1 is under the curve by pi/4 - 0.75; the chord from 1 to 2 is over it by 0.35 - (arctan 2 - pi/4)
+    regions: [{ area: Math.PI / 4 - 0.75, label: 'first gap' }, { area: 0.35 - (Math.atan(2) - Math.PI / 4), label: 'second gap' }],
+  },
+  'trapezium-rule-below': {
+    curves: [{ cls: 'curve', f: (x) => x * x - 9, from: 0, to: 2 }],
+    points: { p0: { at: [0, -9], label: '(0, -9)', on: 0 }, p1: { at: [1, -8], label: '(1, -8)', on: 0 }, p2: { at: [2, -5], label: '(2, -5)', on: 0 } },
+    segs: { c1: { a: [0, -9], b: [1, -8], cls: 'line' }, c2: { a: [1, -8], b: [2, -5], cls: 'line' }, o1: { a: [1, 0], b: [1, -8], cls: 'guide' }, o2: { a: [2, 0], b: [2, -5], cls: 'guide' } },
+    regions: [{ area: 15, label: 'the two trapezia' }],
+  },
+  'trapezium-rule-falls': {
+    curves: [{ cls: 'curve', f: recip, from: 1, to: 3 }],
+    points: { ...Object.fromEntries([0, 1, 2, 3, 4].map((r) => [`y${r}`, { at: [1 + r / 2, 1 / (1 + r / 2)] as Pt, label: `y${r}`, on: 0 }])), ...Object.fromEntries([1, 1.5, 2, 2.5, 3].map((x, i) => [`x${i}`, { at: [x, 0] as Pt, label: String(x), below: true }])) },
+    segs: {}, regions: [{ area: leftTotal(recip, 1, 3, 4), label: 'the left-hand rectangles' }],
+  },
+  ...Object.fromEntries([2, 4, 8].map((n) => [`trapezium-rule-error-${n}`, {
+    curves: [{ cls: 'curve', f: sq, from: 0, to: 2 }],
+    points: { a1: { at: [1, 0] as Pt, label: '1', below: true }, a2: { at: [2, 0] as Pt, label: '2', below: true } },
+    segs: stripsSegs(n, sq, 2 / n),
+    // each gap under a chord of x^2 has area h^3 / 6, and the n of them add up to the error of the estimate
+    regions: Array.from({ length: n }, (_, i) => ({ area: (2 / n) ** 3 / 6, label: `gap ${i + 1}`, tol: 0.01 })),
+  }])),
   'trapezium-rule-q-ln': {
     curves: [{ cls: 'curve', f: lnx, from: 0.65, to: 3.3 }],
     points: { a1: { at: [1, 0], label: '1', below: true }, a3: { at: [3, 0], label: '3', below: true } },
@@ -731,6 +756,21 @@ test('every curve, point, segment and shaded area is read back from its drawn SV
   }
   expect(points).toBeGreaterThan(30);
   expect(problems).toEqual([]);
+});
+
+test('the hatched pieces are the ones outside the trapezia or under the right-hand rectangles, and each error picture states the error in the table', async () => {
+  const { FIGURES, GEOM, HATCHED } = await import('../src/book/alevel/figures/trapezium-rule.mjs');
+  const areas = (id: string) => { const svg = (FIGURES as Record<string, () => string>)[id](); const m = measure(svg, (GEOM as Record<string, Geom>)[id]); return [...svg.matchAll(/<polygon class="shade-hatch" fill="url\(#[^)]*\)" points="([^"]*)"\/>/g)].map((x) => shoelace(x[1].trim().split(/\s+/).map((p) => { const [a, b] = p.split(',').map(Number); return [m.toX(a), m.toY(b)] as Pt; }))); };
+  const below = areas('trapezium-rule-below');
+  expect(below.length).toBe(2);
+  expect(below[0] + below[1]).toBeCloseTo(15 + 1 / 3 - 15, 2); // exact area 46/3, trapezia 15
+  expect(areas('trapezium-rule-falls')[0]).toBeCloseTo(rightTotal(recip, 1, 3, 4), 2);
+  expect(Object.entries(HATCHED as Record<string, unknown[]>).filter(([, v]) => v.length > 0).map(([k]) => k).sort()).toEqual(['trapezium-rule-below', 'trapezium-rule-falls']);
+  for (const n of [2, 4, 8]) {
+    const error = (trap(sq, 0, 2, n) - 8 / 3).toFixed(4);
+    expect((FIGURES as Record<string, () => string>)[`trapezium-rule-error-${n}`]()).toContain(`the error, ${error}`);
+    expect(SOURCE).toContain(error);
+  }
 });
 
 test('the picture numbers match the page: the trapezia of lesson 1, the gap between chord and curve, and the rectangles of lesson 5', () => {

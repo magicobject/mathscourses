@@ -120,7 +120,8 @@ test.describe('the scatter diagrams carry their data', () => {
 
   test('the July figure has 60 points from the data set, and the data-set links work', async ({ page }) => {
     const figure = page.locator('svg[aria-labelledby^="bivariate-july-two-stations"]');
-    await expect(figure.locator('circle.pt')).toHaveCount(60);
+    await expect(figure.locator('circle.pt[data-x]')).toHaveCount(30); // Oxford
+    await expect(figure.locator('rect.pt-open[data-x]')).toHaveCount(30); // Lerwick
     await expect(figure.locator('circle.pt[data-x="303.7"]')).toHaveAttribute('data-y', '27.1');
     const response = await page.request.get('/courses/a-level-statistics/data-set.html');
     expect(response.ok()).toBe(true);

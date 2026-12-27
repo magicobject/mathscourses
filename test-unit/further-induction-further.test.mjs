@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES, BASIS } from '../src/book/further/figures/induction-further.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'induction-further.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -573,7 +574,7 @@ test('the page names the boards carefully, the calculator advice and the earlier
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
+  assert.deepEqual([...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]), Object.keys(FIGURES), 'each figure is on the page once');
 });
 
 test('the first Key box links the topics the page builds on, and each exists', () => {
@@ -593,4 +594,20 @@ test('the page covers the syllabus row (inequalities, derivatives, factorials, c
   assert.ok((words.match(/divisib/gi) ?? []).length <= 2, 'divisibility belongs to the earlier topic');
   assert.ok((words.match(/matrix power/gi) ?? []).length <= 2, 'matrix powers belong to the earlier topic');
   assert.doesNotMatch(SOURCE, /data-answers="[^"]*[<>]/, 'no inequality is the answer to a question');
+});
+
+test('the columns are 2^n and n^2, and the picture says where the inequality is not true', () => {
+  const svg = FIGURES['induction-further-start']();
+  const columns = [...svg.matchAll(/data-kind="(\w+)" data-value="(\d+)"[^>]* height="([\d.]+)"/g)].map((found) => ({ kind: found[1], value: Number(found[2]), height: Number(found[3]) }));
+  const wanted = [1, 2, 3, 4, 5, 6].flatMap((n) => [['power', 2 ** n], ['square', n * n]]);
+  assert.deepEqual(columns.map(({ kind, value }) => [kind, value]), wanted);
+  for (const { value, height } of columns) assert.ok(Math.abs(height / value - columns[0].height / columns[0].value) < 0.06, 'the heights are to one scale');
+  const notTrue = [1, 2, 3, 4, 5, 6].filter((n) => 2 ** n <= n * n);
+  assert.deepEqual(notTrue, [2, 3, 4]);
+  assert.ok(svg.includes(`data-not-true="${notTrue.join(',')}"`));
+  assert.equal(BASIS, 5);
+  for (let n = BASIS; n <= 40; n += 1) assert.ok(2 ** n > n * n, `true at ${n}`);
+  assert.ok(!(2 ** (BASIS - 1) > (BASIS - 1) ** 2), 'and not at the value before');
+  const place = SOURCE.indexOf('{fig:induction-further-start}');
+  assert.ok(SOURCE.indexOf('and the basis is {m:n=5}') < place && place < SOURCE.indexOf('An induction proof for an inequality has the same four parts'), 'after the values are worked out in the text');
 });

@@ -19,6 +19,7 @@ import { normalUpper, normalCdf } from '../scripts/fstats-distributions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, textDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const page = readFileSync(join(root, 'src', 'pages', 'courses', 'further-statistics', 'confidence-intervals.html'), 'utf8');
@@ -538,4 +539,16 @@ test('the Spot the mistake options are one right in each, and the multiple-choic
   const positions = multipleChoice.map((q) => [...q.block.matchAll(/<li data-(correct|why)/g)].findIndex((m) => m[1] === 'correct'));
   assert.ok(new Set(positions).size >= 3, `the right option is in ${new Set(positions).size} different positions`);
   assert.ok(sum([0, 1, 2].map((position) => positions.filter((p) => p === position).length)) === multipleChoice.length);
+});
+
+test('the added figures: centred intervals that widen with the level, and claims outside and inside', () => {
+  for (const name of ['parts', 'levels', 'claim-outside', 'claim-inside']) {
+    const svg = FIGURES[`confidence-intervals-${name}`]();
+    const [lower, upper, centre] = ['lower', 'upper', 'centre'].map((end) => numberDataOf(svg, end));
+    centre.forEach((middle, i) => assert.ok(isClose((lower[i] + upper[i]) / 2, middle), `${name}: the sample mean is in the middle`));
+  }
+  const levels = FIGURES['confidence-intervals-levels']();
+  const widths = numberDataOf(levels, 'upper').map((upper, i) => upper - numberDataOf(levels, 'lower')[i]);
+  assert.ok(widths[0] < widths[1] && widths[1] < widths[2]);
+  assert.deepEqual(['claim-outside', 'claim-inside'].map((name) => textDataOf(FIGURES[`confidence-intervals-${name}`](), 'miss')), [['true'], ['false']]);
 });

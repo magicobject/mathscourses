@@ -94,10 +94,12 @@ Each topic gets its own `src/book/beyond/figures/<topic-id>.mjs`, so batches do 
 
 ## Built
 
-Every High finding is built. BEY-52 is not High and waits for the owner.
+Every High and Medium finding is built, and BEY-52, which the owner approved on 26 Dec 2026. The Low findings are not built.
 
-- Batch B1: BEY-23, BEY-25, BEY-26, BEY-43, BEY-45, BEY-46 (PR 654). BEY-24 and BEY-44 are Medium and not built.
-- Batch B2: BEY-08, BEY-09, BEY-10 (PR 665).
-- Batch B3: BEY-21 (PR 666).
-- Batch B4: BEY-27, BEY-30, BEY-33 (PR 667).
-- Batch B6: BEY-37, BEY-38, BEY-39, BEY-41 (PR 673).
+- Batch B1: BEY-23, BEY-25, BEY-26, BEY-43, BEY-45, BEY-46 (PR 654); BEY-24, BEY-44 (PR 727).
+- Batch B2: BEY-08, BEY-09, BEY-10 (PR 665); BEY-06, BEY-07 (PR 727).
+- Batch B3: BEY-21 (PR 666); BEY-02, BEY-22 (PR 742).
+- Batch B4: BEY-27, BEY-30, BEY-33 (PR 667); BEY-19, BEY-29, BEY-31, BEY-32 (PR 730).
+- Batch B5: BEY-03, BEY-04, BEY-05, BEY-11, BEY-12, BEY-13, BEY-14, BEY-15, BEY-17 (PR 736).
+- Batch B6: BEY-37, BEY-38, BEY-39, BEY-41 (PR 673); BEY-36, BEY-42, BEY-47 (PR 742; the number lines only, not the cobweb of BEY-47).
+- Batch B7: BEY-48, BEY-49, BEY-50 (PR 746); BEY-52 (PR 747).

@@ -811,6 +811,9 @@ const STATED: Record<string, Stated> = {
   'modulus-ineq-graph': { curves: [{ cls: 'curve', f: (x) => A(x - 3) }, { cls: 'curve-b', f: (x) => x + 1 }], points: { corner: [3, 0], meet: [1, 2] }, on: { corner: [0], meet: [0, 1] } },
   'modulus-func-range': { curves: [{ cls: 'curve', f: (x) => A(x - 1) - 2 }], points: { low: [1, -2], left: [-2, 1], right: [4, 1] }, on: { low: [0], left: [0], right: [0] }, hlines: { level: 1 } },
   'modulus-func-inverse': { curves: [{ cls: 'curve', f: (x) => A(x - 1) - 2, from: 1, to: 6 }, { cls: 'curve-b', f: (x) => x + 3, from: -2, to: 6 }, { cls: 'curve-c', f: identity }], points: { onf: [1, -2], oninv: [-2, 1] }, on: { onf: [0], oninv: [1] }, equal: true, starts: { 0: [1, -2], 1: [-2, 1] } },
+  'modulus-both-meet': { curves: [{ cls: 'curve', f: (x) => A(x + 2) }, { cls: 'curve-b', f: (x) => A(2 * x - 1) }], points: { a: [-1 / 3, 5 / 3], b: [3, 5] }, on: { a: [0, 1], b: [0, 1] }, texts: { a: '(-1/3, 5/3)' } },
+  'modulus-both-below': { curves: [{ cls: 'curve', f: (x) => A(x + 2) }, { cls: 'curve-b', f: (x) => A(2 * x - 1) }], points: { a: [-1 / 3, 5 / 3], b: [3, 5] }, on: { a: [0, 1], b: [0, 1] }, texts: { a: '(-1/3, 5/3)' } },
+  'modulus-both-cancel': { curves: [{ cls: 'curve', f: (x) => A(x - 1) }, { cls: 'curve-b', f: (x) => A(x + 3) }], points: { meet: [-1, 2] }, on: { meet: [0, 1] } },
   'modulus-q-corner': { curves: [{ cls: 'curve', f: (x) => A(3 * x + 9) }], points: { corner: [-3, 0] }, on: { corner: [0] } },
   'modulus-q-meet': { curves: [{ cls: 'curve', f: (x) => A(x - 2) }, { cls: 'curve-b', f: (x) => (x + 1) / 2 }], points: { p: [1, 1], q: [5, 3] }, on: { p: [0, 1], q: [0, 1] }, texts: { p: 'P', q: 'Q' } },
 };
@@ -936,6 +939,18 @@ test('every V in a picture has the corner the page says, and an inverse is the r
     expect(near, `the mirror image of (${x.toFixed(2)}, ${y.toFixed(2)}) is not on the dashed half-line`).toBe(true);
   }
   expect(checked).toBeGreaterThan(30);
+});
+
+test('the bars on the x-axis lie exactly where |x + 2| <= |2x - 1|', async () => {
+  const { FIGURES, GEOM } = await import('../src/book/alevel/figures/modulus.mjs');
+  const svg = (FIGURES as Record<string, () => string>)['modulus-both-below']();
+  const m = measure(svg, (GEOM as Record<string, Geom>)['modulus-both-below']);
+  const bars = [...svg.matchAll(/data-role="bar" x1="([\d.-]+)" y1="[\d.-]+" x2="([\d.-]+)"/g)].map((b) => [m.toX(+b[1]), m.toX(+b[2])]);
+  expect(bars.length).toBe(2);
+  for (let x = -3.45; x < 5.5; x += 0.1) {
+    const covered = bars.some(([from, to]) => x >= from && x <= to);
+    expect(covered, `x = ${x.toFixed(2)}`).toBe(A(x + 2) <= A(2 * x - 1));
+  }
 });
 
 test('every number line is read back from its ticks, dots, shading and brackets', async () => {
@@ -1116,8 +1131,8 @@ test('every figure on the page exists, is used once, and every figure file entry
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(19);
-  expect(Object.keys(STATED).length + Object.keys(NUMLINES_STATED).length).toBe(19);
+  expect(used.length).toBe(22);
+  expect(Object.keys(STATED).length + Object.keys(NUMLINES_STATED).length).toBe(22);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {

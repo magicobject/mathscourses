@@ -289,7 +289,8 @@ test('every figure is drawn from its data (the same call twice gives the same by
     const svg = FIGURES[name]();
     assert.equal(svg, FIGURES[name](), `${name} is deterministic`);
     assert.match(svg, /<title id="[^"]+-t">[^<]+<\/title><desc id="[^"]+-d">[^<]+<\/desc>/, `${name} has a title and a desc`);
-    assert.match(svg, /data-kind="(?:velocity|displacement)-time"/);
+    if (name === 'kinematics-graphs-runner-track') assert.match(svg, /data-figure="journey"/); // the one picture of the track itself
+    else assert.match(svg, /data-kind="(?:velocity|displacement)-time"/);
   }
   for (const question of QUESTIONS.filter((entry) => entry.figure && entry.type === 'typed')) {
     const svg = FIGURES[`kinematics-graphs-${question.figure}`]();
@@ -312,4 +313,27 @@ test('the page keeps the book\'s rules for its own words: no "just", no outside 
 
 test('the page follows the book-wide accuracy convention (plan section 7a)', () => {
   assertAccuracyConvention(SOURCE);
+});
+
+/** The dashed second lines of a graph, each as its list of [t, value] points. */
+const dashedLinesOf = (svg) => [...svg.matchAll(/class="curve curve-b"[^>]*data-points="([^"]*)"/g)].map((found) => found[1].split(' ').map((pair) => pair.split(',').map(Number)));
+const gradientOf = ([[t0, s0], [t1, s1]]) => (s1 - s0) / (t1 - t0);
+const near = (actual, expected, what) => assert.ok(Math.abs(actual - expected) < 1e-6, `${what}: ${actual}, not ${expected}`);
+
+test('the track, the chord, the tangent and the turning pair agree with the numbers in the text', () => {
+  const legs = [...FIGURES['kinematics-graphs-runner-track']().matchAll(/data-from="([^"]*)" data-to="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.deepEqual(legs, [[0, 30], [30, 20]], 'out to A, then back to B');
+  const [workedChord] = dashedLinesOf(FIGURES['kinematics-graphs-curve-speeding-up']());
+  assert.deepEqual(workedChord, [[2, 2], [6, 18]]);
+  near(gradientOf(workedChord), 4, 'the average velocity the working finds');
+  const curve = (t) => (t * t) / 4 + t / 2;
+  for (const [t, s] of dashedLinesOf(FIGURES['kinematics-graphs-chord']())[0]) near(s, curve(t), 'a chord joins two points of the curve');
+  const [tangent] = dashedLinesOf(FIGURES['kinematics-graphs-tangent']());
+  near(gradientOf(tangent), (curve(3.001) - curve(2.999)) / 0.002, 'the tangent has the gradient of the curve at P');
+  near(tangent[0][1] + gradientOf(tangent) * (3 - tangent[0][0]), curve(3), 'and passes through P');
+  const [[, u], [end, v]] = /data-points="([^"]*)"/.exec(FIGURES['kinematics-graphs-turn-velocity']())[1].split(' ').map((pair) => pair.split(',').map(Number));
+  const displacementAt = (t) => u * t + (((v - u) / end) * t * t) / 2;
+  near(displacementAt(3), 9, 'the peak marked on the displacement graph');
+  near(displacementAt(6), 0, 'back at the start');
+  assert.match(FIGURES['kinematics-graphs-turn-displacement'](), /data-t="3" data-y="9"/);
 });

@@ -663,3 +663,28 @@ test('the three circles have seven regions, and each number is the number of cir
     assert.equal(Number(count), inside.length);
   }
 });
+
+test('the round tables show one seating turned, and the rows are four different orders', () => {
+  const svg = FIGURES['combinatorics-round-table']();
+  const tables = [0, 1, 2, 3].map((table) => [0, 1, 2, 3].map((seat) => new RegExp(`data-table="${table}" data-seat="${seat}"[^>]*>(\\w)<`).exec(svg)[1]));
+  const rows = [0, 1, 2, 3].map((row) => new RegExp(`data-row="${row}"[^>]*>(\\w+)<`).exec(svg)[1]);
+  assert.deepEqual(rows, ['ABCD', 'DABC', 'CDAB', 'BCDA']);
+  assert.deepEqual(tables.map((seats) => seats.join('')), rows, 'each row is its table read clockwise');
+  assert.equal(new Set(rows).size, 4, 'the four rows are different');
+  const neighbour = (seats, person) => seats[(seats.indexOf(person) + 1) % 4];
+  for (const seats of tables) for (const person of 'ABCD') assert.equal(neighbour(seats, person), neighbour(tables[0], person), 'the same person is next, going clockwise, at every table');
+  tables.slice(1).forEach((seats, at) => seats.forEach((person, seat) => assert.equal(person, tables[at][(seat + 3) % 4], 'everyone moves one seat clockwise')));
+  const place = SOURCE.indexOf('{fig:combinatorics-round-table}');
+  assert.ok(SOURCE.indexOf('there is no first seat, so fix one person') < place && place < SOURCE.indexOf('items that must be together are one block'));
+});
+
+test('the picture of the gaps has four girls and a gap on each side of every one', () => {
+  const svg = FIGURES['combinatorics-gaps']();
+  const at = (name) => [...svg.matchAll(new RegExp(`data-${name}="(\\d)" c?x="([\\d.]+)"`, 'g'))].map((found) => Number(found[2]));
+  const [gaps, girls] = [at('gap'), at('girl')];
+  assert.deepEqual([girls.length, gaps.length], [4, 5]);
+  girls.forEach((girl, index) => assert.ok(gaps[index] < girl && girl < gaps[index + 1], 'one gap before and one after'));
+  assert.ok(!/60|1440/.test(svg.replace(/="[^"]*"/g, '')), 'the later count is not in the picture');
+  const place = SOURCE.indexOf('{fig:combinatorics-gaps}');
+  assert.ok(SOURCE.indexOf('They leave 5 gaps, one at each end') < place && place < SOURCE.indexOf('Worked example: a round table'));
+});

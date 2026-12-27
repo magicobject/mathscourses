@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { TOPICS } from '../src/book/further/topics.mjs';
-import { FIGURES, halfAngleTangent, sineAgainstT } from '../src/book/further/figures/t-formulae.mjs';
+import { FIGURES, halfAngleTangent, sineAgainstT, T_DRAWN } from '../src/book/further/figures/t-formulae.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -719,7 +719,7 @@ test('the first Key box links the prerequisites, and the topic row is unchanged'
 });
 
 test('the figures are checked against an independent calculation, and the question figure does not give the answer away', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['t-formulae-sine-against-t', 't-formulae-tan-half']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['t-formulae-angle-triangle', 't-formulae-half-angle-triangle', 't-formulae-sine-against-t', 't-formulae-tan-half']);
   for (const id of Object.keys(FIGURES)) assert.ok(id.startsWith('t-formulae-'));
   for (const degrees of [10, 60, 90, 120, 170]) assert.ok(close(halfAngleTangent(degrees), Math.tan(degrees * DEGREE / 2)));
   assert.ok(halfAngleTangent(179.9) > 600 && close(halfAngleTangent(90), 1));
@@ -732,4 +732,15 @@ test('the figures are checked against an independent calculation, and the questi
   assert.ok(!/t\s*(?:=|equal to)\s*1\b|highest point (?:is )?at|peak at|maximum at/i.test(description.replace(/<path[^>]*>/g, '')), 'the title and description do not give the answer');
   assert.ok(SOURCE.includes('{fig:t-formulae-tan-half}') && SOURCE.includes('{fig:t-formulae-sine-against-t}'));
   assert.ok(/<figure class="qfig-lg">\{fig:t-formulae-sine-against-t\}/.test(SOURCE), 'the question figure uses qfig-lg');
+});
+
+test('the two triangles have the shapes of the half angle and of the angle', () => {
+  const drawn = (id) => [...FIGURES[id]().matchAll(/<line class="line" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((found) => { const [x1, y1, x2, y2] = found.slice(1).map(Number); return Math.hypot(x2 - x1, y2 - y1); });
+  const [across, up] = drawn('t-formulae-half-angle-triangle');
+  const [wide, tall, longest] = drawn('t-formulae-angle-triangle');
+  assert.ok(T_DRAWN > 0 && T_DRAWN < 1);
+  assert.ok(Math.abs(up / across - T_DRAWN) < 1e-3, 'opposite over adjacent is t');
+  assert.ok(Math.abs(Math.atan(tall / wide) - 2 * Math.atan(up / across)) < 1e-3, 'the second angle is twice the first');
+  assert.ok(Math.abs(longest / wide - (1 + T_DRAWN ** 2) / (1 - T_DRAWN ** 2)) < 1e-3);
+  for (const id of ['t-formulae-half-angle-triangle', 't-formulae-angle-triangle']) assert.equal(SOURCE.split(`{fig:${id}}`).length, 2, `the page places ${id} once`);
 });

@@ -580,7 +580,8 @@ test('the answer checker accepts the usual typings and refuses the usual slips',
 const DESC: Record<string, { fn: Fn; from: number; to: number; area: number; points: [number, number][]; labels: string[] }> = {
   'integration-substitution-inspection-area': { fn: (x) => x * pw(x * x + 1, 3), from: 0, to: 1, area: 15 / 8, points: [[1, 8]], labels: ['(1, 8)'] },
   'integration-substitution-xe-area': { fn: (x) => x * Math.exp(x * x), from: 0, to: 1, area: (E - 1) / 2, points: [[1, E]], labels: ['(1, e)'] },
-  'integration-substitution-limits-area': { fn: (x) => x / (x * x + 1), from: 0, to: 2, area: 0.5 * ln(5), points: [[1, 0.5], [2, 0.4]], labels: ['(1, 1/2)', '(2, 2/5)'] },
+  'integration-substitution-limits-area': { fn: (x) => x / (x * x + 1), from: 0, to: 2, area: 0.5 * ln(5), points: [[1, 0.5], [2, 0.4]], labels: ['(1, 1/2)', '(2, 2/5)', 'x = 0', 'x = 2'] },
+  'integration-substitution-limits-u': { fn: (x) => 1 / (2 * x), from: 1, to: 5, area: 0.5 * ln(5), points: [], labels: ['u = 1', 'u = 5', 'from x = 0', 'from x = 2'] },
   'integration-substitution-root-area': { fn: (x) => x / Math.sqrt(x + 1), from: 0, to: 3, area: 8 / 3, points: [[3, 1.5]], labels: ['(3, 3/2)'] },
   'integration-substitution-given-area': { fn: (x) => 1 / (1 + Math.sqrt(x)), from: 0, to: 4, area: 4 - 2 * ln(3), points: [[0, 1], [4, 1 / 3]], labels: ['(0, 1)', '(4, 1/3)'] },
   'integration-substitution-q-region-a': { fn: (x) => x / Math.sqrt(2 * x + 1), from: 0, to: 4, area: 10 / 3, points: [], labels: ['x = 4', 'R'] },
@@ -657,4 +658,13 @@ test('"Push it!": the integral of 1/(x(1 + x^5)) from 1/3 to 3 is ln 3', async (
   ], [
     { find: 'Noor puts u=frac(1, x)', correct: 'The substitution itself: 1/x has no value at x = 0, inside the range', wrong: [['The derivative: du/dx should be 1 over x squared, with no minus sign', /so the minus sign is right/], ['The limits: they should change from -1 and 1 to 1 and -1', /so they stay as they are/]] },
   ]);
+});
+
+test('the picture drawn in u follows the steps of the fraction worked example of lesson 4', () => {
+  const page = readFileSync(join(__dirname, '..', 'src', 'pages', 'courses', 'a-level', 'integration-substitution.html'), 'utf8');
+  const heading = page.indexOf('<h3>Worked example: a fraction</h3>');
+  const picture = page.indexOf('{fig:integration-substitution-limits-u}');
+  expect(heading).toBeGreaterThan(-1);
+  expect(picture).toBeGreaterThan(page.indexOf('</ol>', heading));
+  expect(picture).toBeLessThan(page.indexOf('<h3>', heading + 4));
 });

@@ -41,7 +41,7 @@ function sketch(id, { xmin, xmax, ymin, ymax, rows = 2, height = 520 }) {
   CURVES[id] = [];
   ITEMS[id] = [];
   PENDING[id] = { points: [], vguides: [], hguides: [], regions: [], taken: [] };
-  return plane({ grid: false, ticks: false, tickLabels: false, width: W, height, top, bottom: BOTTOM, xmin, xmax, ymin, ymax });
+  return plane({ grid: false, ticks: false, tickLabels: false, xlabel: id.endsWith('-u') ? 'u' : 'x', width: W, height, top, bottom: BOTTOM, xmin, xmax, ymin, ymax });
 }
 
 /** A key row: a sample of how something is drawn, then what it is. */
@@ -305,17 +305,39 @@ export const FIGURES = {
   // ---- 3. the area under x/(x^2 + 1) from 0 to 2 ----
   'integration-substitution-limits-area': () => {
     const id = 'integration-substitution-limits-area';
-    const p = sketch(id, { xmin: -0.4, xmax: 3.0, ymin: -0.1, ymax: 0.62, rows: 2, height: 560 });
+    const p = sketch(id, { xmin: -0.4, xmax: 3.0, ymin: -0.02, ymax: 0.62, rows: 2, height: 560 });
     keyRow(p, id, 0, 'curve', 'y = x/(x^2 + 1)');
     keyRow(p, id, 1, 'shade', 'the area from x = 0 to x = 2');
     fill(p, id, { name: 'area', upper: fraction, from: 0, to: 2 });
     draw(p, id, [{ name: 'fraction', fn: fraction, from: 0, to: 2.9 }]);
     mark(p, id, { name: 'top', x: 1, y: 0.5, text: '(1, 1/2)' });
     mark(p, id, { name: 'end', x: 2, y: 0.4, text: '(2, 2/5)' });
+    vguide(p, id, { name: 'upper', x: 2, to: 0.4, text: 'x = 2' });
+    p.note(p.X(0), p.Y(0) + 40, 'x = 0', { cls: 'alt', anchor: 'middle' });
     return finish(p, {
       id,
       title: 'The area under the curve y = x over x squared plus 1, from x = 0 to x = 2',
-      desc: 'The curve y = x/(x^2 + 1) starts at the origin, rises to a highest point marked (1, 1/2), and then falls slowly. It passes through the marked point (2, 2/5). The region under the curve, above the x-axis, between x = 0 and x = 2 is shaded.',
+      desc: 'The curve y = x/(x^2 + 1) starts at the origin, rises to a highest point marked (1, 1/2), and then falls slowly. It passes through the marked point (2, 2/5). The region under the curve, above the x-axis, between x = 0 and x = 2 is shaded. The limits are written under the axis: x = 0 and x = 2.',
+    });
+  },
+
+  // ---- 3. the same area after u = x^2 + 1: under 1/(2u) from 1 to 5 ----
+  'integration-substitution-limits-u': () => {
+    const id = 'integration-substitution-limits-u';
+    const p = sketch(id, { xmin: -0.3, xmax: 6.4, ymin: -0.28, ymax: 0.8, rows: 2, height: 600 });
+    keyRow(p, id, 0, 'curve', 'y = 1/(2u)');
+    keyRow(p, id, 1, 'shade', 'the area from u = 1 to u = 5');
+    const halfRecip = (u) => 1 / (2 * u);
+    fill(p, id, { name: 'area', upper: halfRecip, from: 1, to: 5 });
+    draw(p, id, [{ name: 'half', fn: halfRecip, from: 0.65, to: 6.2 }]);
+    vguide(p, id, { name: 'lower', x: 1, to: 0.5, text: 'u = 1' });
+    vguide(p, id, { name: 'upper', x: 5, to: 0.1, text: 'u = 5' });
+    p.note(p.X(1), p.Y(0) + 76, 'from x = 0', { cls: 'alt', anchor: 'middle' });
+    p.note(p.X(5), p.Y(0) + 76, 'from x = 2', { cls: 'alt', anchor: 'middle' });
+    return finish(p, {
+      id,
+      title: 'The same area in u: under y = 1 over 2u, from u = 1 to u = 5',
+      desc: 'The horizontal axis is u. The curve y = 1/(2u) falls to the right. The region under it, above the axis, from u = 1 to u = 5 is shaded. Under the limit u = 1 are the words from x = 0. Under the limit u = 5 are the words from x = 2. It is a different region under a different curve, with the same area as before.',
     });
   },
 

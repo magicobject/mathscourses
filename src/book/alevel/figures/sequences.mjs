@@ -122,6 +122,8 @@ function place(p, id) {
     for (const [anchor, dxs] of [['start', [16, 22, 30, 40, 52, 66, 84, 104]], ['end', [-16, -22, -30, -40, -52, -66, -84, -104]], ['middle', [0]]]) {
       for (const dx of dxs) for (const dy of dys) cands.push({ anchor, x: px(q.x) + dx, y: py(q.y) + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 });
     }
+    // a label beside the vertical axis can start a little left of its dot, when the picture asks for that
+    if (PENDING[id].startsLeftOfDot) for (const dx of [-24, -12, 0]) for (const dy of dys) cands.push({ anchor: 'start', x: px(q.x) + dx, y: py(q.y) + dy, cost: Math.abs(dx) + Math.abs(dy - 10) * 0.8 });
     cands.sort((a, b) => a.cost - b.cost);
     let best = null;
     for (const c of cands) {
@@ -260,6 +262,22 @@ export const FIGURES = {
       id,
       title: 'Eight terms of a model for the amount of a medicine, which rises towards the dashed line y = 250',
       desc: 'Eight separate dots at n = 1 to 8 that rise from left to right, steeply at first and then more slowly. A dashed horizontal line, labelled y = 250, runs across the picture, and every dot is below it. The marked dots are (1, 50), (2, 90) and (3, 122).',
+    });
+  },
+
+  // ---- 5. a model that breaks down: the terms start below 300 and fall away from it faster each year ----
+  'sequences-breakdown': () => {
+    const id = 'sequences-breakdown';
+    const p = sketch(id, { xmin: 0, xmax: 14, ymin: -45, ymax: 340, height: 700 });
+    keyRow(p, id, 0, 'u_1 = 200, u_(n+1) = 1.1u_n - 30');
+    PENDING[id].startsLeftOfDot = true;
+    // to 1 decimal place, as the lesson writes the terms (166.9)
+    dots(id, run(200, (u) => 1.1 * u - 30, 13).map((u) => Math.round(u * 10) / 10), { label: [1, 13] });
+    guide(p, id, { name: 'limit', y: 300, text: 'stays the same at 300', at: [7, 300] });
+    return finish(p, {
+      id,
+      title: 'Thirteen terms of the fish model, which fall away from the dashed line y = 300 faster each year until a term is negative',
+      desc: 'Thirteen separate dots at n = 1 to 13. A dashed horizontal line, y = 300, runs across the top of the picture and is labelled stays the same at 300. Every dot is below it. The dots fall from left to right, slowly at first and then more and more steeply, moving further from the line. The first dot, (1, 200), is marked. The last dot, (13, -13.8), is the first term below the n-axis.',
     });
   },
 

@@ -110,10 +110,11 @@ test.describe('the page marks answers as it promises', () => {
 test.describe('the graphs are drawn from their data', () => {
   test('every graph is a figure on the page, with a title, a description, named axes with units, and its points', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    const figures = page.locator('main svg.mech-fig');
+    const figures = page.locator('main svg.mech-fig[data-figure="motionGraph"]');
     const total = (BUILT.match(/data-figure="motionGraph"/g) ?? []).length;
     expect(total).toBeGreaterThanOrEqual(40);
     await expect(figures).toHaveCount(total);
+    await expect(page.locator('main svg.mech-fig[data-figure="journey"] .journey-leg')).toHaveCount(2);
     const problems = await figures.evaluateAll((nodes) => nodes.flatMap((svg) => {
       const id = svg.getAttribute('aria-labelledby') ?? '';
       const bad: string[] = [];

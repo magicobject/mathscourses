@@ -60,6 +60,7 @@ Pictures stand on the sky stage or on question paper. Every difference that carr
 | The ten squares of a ten: paper lines on accent (ink lines would be 2.54 and 1.90, so they are used only on a hollow ten) | 6.63 | 8.72 |
 | Numbers and words on tint: ink on tint | 13.74 | 14.44 |
 | A front-on bird's eye: `#1d1b2e` on `#ffffff`, both themes | 16.82 | 16.82 |
+| A side-on bird's eye: `#1d1b2e` on `#9fd3f2`, both themes | 10.47 | 10.47 |
 | Edge of a green apple (`#a9dc8c`): ink outline on the fill in light, the fill itself on dark sky. A ring round each also tells it from a red one | 10.66 | 9.71 |
 
 ## 3. Type and size

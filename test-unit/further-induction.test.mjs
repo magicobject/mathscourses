@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
+import { FIGURES } from '../src/book/further/figures/induction.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'induction.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
@@ -627,7 +628,7 @@ test('the page names the boards, the calculator advice and the later topic, link
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   // eslint-disable-next-line no-control-regex
   assert.doesNotMatch(SOURCE, /[^\x00-\x7f]/, 'only ASCII characters; use entities');
-  assert.doesNotMatch(SOURCE, /\{fig:/, 'no figure in this topic');
+  assert.deepEqual([...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]), Object.keys(FIGURES), 'each figure is on the page once, in order');
 });
 
 test('the first Key box links the topics the page builds on, and each exists', () => {
@@ -648,4 +649,20 @@ test('the page covers the syllabus row (sums, divisibility, matrix powers, and n
   const mentions = [...words.matchAll(/(inequalit|derivative|factorial)/gi)];
   assert.ok(mentions.length <= 4, `${mentions.length} mentions of the later topic's contexts`);
   assert.doesNotMatch(SOURCE, /data-answers="[^"]*[<>]/, 'no inequality is the answer to a question');
+});
+
+test('the dominoes: the first one falls only when the basis is true, and the arrows are the step', () => {
+  const states = (svg) => [...svg.matchAll(/data-domino="([^"]*)" data-state="(\w+)"/g)].map((found) => [found[1], found[2]]);
+  const steps = (svg) => [...svg.matchAll(/data-step="(\d),(\d)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  const names = ['P(1)', 'P(2)', 'P(3)', 'P(k)', 'P(k+1)'];
+  const [works, fails] = [FIGURES['induction-dominoes'](), FIGURES['induction-no-basis']()];
+  assert.deepEqual(states(works), names.map((name, at) => [name, at === 0 ? 'tipping' : 'upright']));
+  assert.deepEqual(states(fails), names.map((name) => [name, 'upright']), 'with a false basis no domino falls');
+  assert.deepEqual(steps(works), [[4, 5]], 'one arrow, from P(k) to P(k+1)');
+  assert.deepEqual(steps(fails), [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]], 'every step works');
+  assert.ok(works.includes('>P(1) is true</text>') && fails.includes('>P(1) is false</text>'));
+  const first = SOURCE.indexOf('{fig:induction-dominoes}');
+  assert.ok(SOURCE.indexOf('Every induction proof has four parts') < first && first < SOURCE.indexOf('The basis makes the first domino fall'));
+  const second = SOURCE.indexOf('{fig:induction-no-basis}');
+  assert.ok(SOURCE.indexOf('The chain needs its first domino') < second && second < SOURCE.indexOf('Worked example: a step that works and a basis that fails'));
 });

@@ -38,11 +38,12 @@ function key(p, rows) {
   });
 }
 
-/** Draw the curves of a figure from CURVES, then its marked points from POINTS. */
-function draw(p, id, curves, points = []) {
+/** Draw the curves of a figure from CURVES, then anything that must lie on top of them (`over`), then its marked points. */
+function draw(p, id, curves, points = [], over = () => {}) {
   CURVES[id] = curves;
   POINTS[id] = points.map(({ x, y, on = null }) => ({ x, y, on }));
   for (const { cls, fn, from, to } of curves) p.curve(fn, { cls, from, to });
+  over();
   for (const { x, y, label, dx, dy, anchor } of points) p.point(x, y, { label, dx, dy, anchor });
 }
 
@@ -53,6 +54,18 @@ const finish = (p, meta) => p.svg(meta).replace(/<text class="svg-t([^>]*)>([\s\
 const exp = (x) => Math.exp(x);
 const ln = Math.log;
 const K_FIT = ln(3) / 4; // the curve through (0, 30) and (4, 90)
+const HALF_LIFE = ln(2) / 0.2; // the worked example: M = M_0 e^(-0.2t)
+
+// The table of "choose the model": four data points, plotted two ways.
+const TABLE_X = [1, 2, 3, 4];
+const TABLE_Y = [6, 18, 54, 162];
+const logX = TABLE_X.map((x) => Math.log10(x));
+const logY = TABLE_Y.map((y) => Math.log10(y));
+/** The straight joins between neighbouring points of log y against log x (X = log x). */
+const joined = (X) => {
+  const i = Math.max(0, Math.min(logX.length - 2, logX.findIndex((v) => v >= X) - 1));
+  return logY[i] + ((logY[i + 1] - logY[i]) * (X - logX[i])) / (logX[i + 1] - logX[i]);
+};
 
 // The label of a point on the vertical axis: to the left of the axis, level with the point.
 const onAxis = (y, label, on = 0) => ({ x: 0, y, on, label, dx: -16, dy: 8, anchor: 'end' });
@@ -314,6 +327,96 @@ export const FIGURES = {
       id,
       title: 'Two models of a cooling drink, one falling towards 0 and one towards 20',
       desc: 'Two curves that both start at the marked point (0, 80) on the vertical axis and fall to the right. The dashed curve, T equals 80 e to the power minus 0.1t, keeps falling towards the horizontal axis. The solid curve, T equals 20 plus 60 e to the power minus 0.1t, levels off close to a dashed horizontal line at T equals 20. A marked point (10, 42) lies on the solid curve.',
+    });
+  },
+
+  // ---- 2. worked example: the half-life is the same wherever you start ----
+  'exp-modelling-half-life': () => {
+    const id = 'exp-modelling-half-life';
+    const T = HALF_LIFE;
+    const p = sketch(id, { xmin: -2.6, xmax: 12.4, ymin: -0.44, ymax: 1.14, keys: 1, height: 780, ylabel: 'M' });
+    key(p, [['curve', `M = M_0 e^(-0.2t)`]]);
+    // the mass halves at each half-life: a dashed line across to the axis and one down to the t-axis
+    [1, 2, 3].forEach((n) => {
+      p.line(0, 0.5 ** n, n * T, 0.5 ** n, { cls: 'guide' });
+      p.line(n * T, 0, n * T, 0.5 ** n, { cls: 'guide' });
+    });
+    draw(p, id, [{ cls: 'curve', fn: (t) => exp(-0.2 * t), from: 0 }]);
+    for (const [y, text] of [[1, 'M_0'], [0.5, 'M_0/2'], [0.25, 'M_0/4'], [0.125, 'M_0/8']]) p.text(0, y, text, { anchor: 'end', dx: -12, dy: 9 });
+    // three equal brackets under the axis, one for each half-life
+    [0, 1, 2].forEach((n) => {
+      const [a, b] = [n * T + 0.12, (n + 1) * T - 0.12];
+      p.line(a, -0.07, b, -0.07, { cls: 'line' });
+      p.line(a, -0.04, a, -0.1, { cls: 'line' });
+      p.line(b, -0.04, b, -0.1, { cls: 'line' });
+      p.text((a + b) / 2, -0.07, 'one', { cls: 'alt', dy: 40 });
+      p.text((a + b) / 2, -0.07, 'half-life', { cls: 'alt', dy: 84 });
+    });
+    return finish(p, {
+      id,
+      title: 'A decay curve that halves its height in each of three equal time steps, each one half-life long',
+      desc: 'A solid curve, M equals M nought times e to the power minus 0.2t, falls from M nought on the vertical axis. Dashed lines show that it is at half of M nought after one half-life, at a quarter after two and at an eighth after three. Under the horizontal axis three brackets of equal width are each labelled one half-life.',
+    });
+  },
+
+  // ---- 4. worked example "choose the model": the same four points, straight one way ----
+  'exp-modelling-data-semilog': () => {
+    const id = 'exp-modelling-data-semilog';
+    const p = sketch(id, { xmin: -0.7, xmax: 5.2, ymin: -0.2, ymax: 2.7, keys: 1, height: 620, xlabel: 'x', ylabel: 'log y' });
+    key(p, [['curve', 'log y against x']]);
+    // the straight line through the four points: log y = log 2 + x log 3
+    draw(p, id, [{ cls: 'curve', fn: (x) => Math.log10(2) + x * Math.log10(3), from: 0.6, to: 4.3 }], TABLE_X.map((x, i) => (
+      { x, y: logY[i], on: 0, label: `(${x}, ${logY[i].toFixed(2)})`, dx: 18, dy: 30 })));
+    return finish(p, {
+      id,
+      title: 'The four points of log y against x lie on one straight line',
+      desc: `A solid straight line passes through all four marked points of log y against x: (1, ${logY[0].toFixed(2)}), (2, ${logY[1].toFixed(2)}), (3, ${logY[2].toFixed(2)}) and (4, ${logY[3].toFixed(2)}). The horizontal axis shows x and the vertical axis shows log y.`,
+    });
+  },
+
+  // ---- 4. the same four points, bent the other way ----
+  'exp-modelling-data-loglog': () => {
+    const id = 'exp-modelling-data-loglog';
+    const slope = (logY[1] - logY[0]) / (logX[1] - logX[0]);
+    const p = sketch(id, { xmin: -0.3, xmax: 0.82, ymin: -0.2, ymax: 2.7, keys: 2, height: 660, right: 120, xlabel: 'log x', ylabel: 'log y' });
+    key(p, [['curve', 'log y against log x'], ['curve-b', 'line through the first two']]);
+    draw(p, id, [
+      { cls: 'curve', fn: joined, from: 0, to: logX[3] },
+      { cls: 'curve-b', fn: (X) => logY[0] + slope * X, from: 0, to: 0.68 },
+    ], TABLE_X.map((x, i) => {
+      const label = `(${logX[i].toFixed(2)}, ${logY[i].toFixed(2)})`;
+      // each label sits on the side where no line runs: left of the axis, below the second point, above and left of the last two
+      const place = [{ dx: -16, dy: 8, anchor: 'end' }, { dx: 18, dy: 34 }, { dx: -18, dy: -8, anchor: 'end' }, { dx: -18, dy: -4, anchor: 'end' }][i];
+      return { x: logX[i], y: logY[i], on: 0, label, ...place };
+    }));
+    return finish(p, {
+      id,
+      title: 'The four points of log y against log x do not lie on one straight line',
+      desc: `Four marked points of log y against log x: (0.00, ${logY[0].toFixed(2)}), (${logX[1].toFixed(2)}, ${logY[1].toFixed(2)}), (${logX[2].toFixed(2)}, ${logY[2].toFixed(2)}) and (${logX[3].toFixed(2)}, ${logY[3].toFixed(2)}). Solid lines join them in turn and bend upwards. A dashed straight line through the first two points falls below the third and fourth points.`,
+    });
+  },
+
+  // ---- 5. chords from (0, 1) turning towards the tangent ----
+  'exp-modelling-chords': () => {
+    const id = 'exp-modelling-chords';
+    const curve = (x) => exp(2 * x);
+    const chords = [['line', 0.5], ['curve-b', 0.25], ['curve-c', 0.1]];
+    const gradient = (h) => ((curve(h) - 1) / h).toFixed(2);
+    const p = sketch(id, { xmin: -0.34, xmax: 0.66, ymin: -0.3, ymax: 3.1, keys: 5, height: 840, xlabel: 'x', ylabel: 'y' });
+    key(p, [['curve', 'y = e^(2x)'], ...chords.map(([cls, h]) => [cls, `h = ${h}: gradient ${gradient(h)}`]), ['tangent', 'tangent: gradient 2']]);
+    p.line(0, 1, 0.62, 1 + 2 * 0.62, { cls: 'tangent' });
+    // the chords go on top of the curve, or the short one is hidden under it; a dot marks the far end of each
+    const ends = [[-16, 0, 'end'], [14, 48, 'start'], [14, 46, 'start']].map(([dx, dy, anchor], i) => {
+      const h = chords[i][1];
+      return { x: h, y: curve(h), on: 0, label: `(${h}, ${curve(h).toFixed(2)})`, dx, dy, anchor };
+    });
+    draw(p, id, [{ cls: 'curve', fn: curve, from: -0.3, to: 0.56 }], [{ ...onAxis(1, '(0, 1)'), dy: -10 }, ...ends], () => {
+      for (const [cls, h] of chords) p.line(0, 1, h, curve(h), { cls });
+    });
+    return finish(p, {
+      id,
+      title: 'Chords of y = e^(2x) from (0, 1) turn towards the tangent as the second point gets closer',
+      desc: `The curve y equals e to the power 2x near x = 0. Three straight chords start at the marked point (0, 1) and end at marked points on the curve: (0.5, 2.72) for h = 0.5 (solid), (0.25, 1.65) for h = 0.25 (dashed) and (0.1, 1.22) for h = 0.1 (dotted). Their gradients are ${gradient(0.5)}, ${gradient(0.25)} and ${gradient(0.1)}. A tangent of gradient 2 touches the curve at (0, 1). The shorter the chord, the closer it lies to the tangent.`,
     });
   },
 

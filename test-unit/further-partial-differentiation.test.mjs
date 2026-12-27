@@ -18,7 +18,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { mathToLinear } from '../scripts/book-math.mjs';
-import { FIGURES, bowl, pass, saddle, SADDLE_HEIGHTS, sliceOfBowl, SLICE_TANGENT_X, SLICE_TANGENT_GRADIENT, BOWL_RING_HEIGHTS, PASS_HEIGHTS, passCrossing } from '../src/book/further/figures/partial-differentiation.mjs';
+import { FIGURES, bowl, pass, saddle, SADDLE_HEIGHTS, sliceOfBowl, SLICE_TANGENT_X, SLICE_TANGENT_GRADIENT, BOWL_RING_HEIGHTS, PASS_HEIGHTS, passCrossing, smallChange, SMALL_STEP, STEP_GRADIENT, stepSlice, stepTangent } from '../src/book/further/figures/partial-differentiation.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -616,7 +616,22 @@ test('the figures carry numbers that are true, and every curve in them is drawn 
     assert.ok(/^[\x00-\x7f]*$/.test(svg.replace(/[\u0080-\uffff]/g, '')), `${id}: plain`);
     assert.ok(SOURCE.includes(`{fig:${id}}`), `${id}: the page uses it`);
   }
-  assert.equal(Object.keys(FIGURES).length, 6);
+  assert.equal(Object.keys(FIGURES).length, 7);
+});
+
+test('the small-change picture has the true tangent, and its error is the gap from the tangent up to the curve', () => {
+  const { x, y, deltaX } = SMALL_STEP;
+  assert.deepEqual([x, y], [2, 3], 'the point of the worked example');
+  assert.ok(close(partialX(smallChange)(x, y), STEP_GRADIENT) && close(slope(stepSlice, x), STEP_GRADIENT));
+  const svg = FIGURES['partial-differentiation-small-change']();
+  const [from, start, end, along, up] = /data-step="([^"]*)"/.exec(svg)[1].split(',').map(Number);
+  assert.ok(close(from, x) && close(end, x + deltaX) && close(start, smallChange(x, y)));
+  assert.ok(close(along, start + STEP_GRADIENT * deltaX) && close(along, stepTangent(end)), 'the tangent rises by the partial derivative times the step');
+  assert.ok(close(up, smallChange(end, y)) && up > along, 'the curve ends above the tangent');
+  // the picture carries letters: the gradient and the height that the next worked examples find are not on it
+  const words = [...svg.matchAll(/<text[^>]*>([\s\S]*?)<\/text>/g)].map((found) => found[1].replace(/<[^>]+>/g, '')).join(' ') + /<title[^>]*>([^<]*)/.exec(svg)[1] + /<desc[^>]*>([^<]*)/.exec(svg)[1];
+  assert.doesNotMatch(words, /12|24|gradient/);
+  assert.ok(SOURCE.indexOf('The small-change formula is the same plane.') < SOURCE.indexOf('{fig:partial-differentiation-small-change}'));
 });
 
 test('the question figure never gives its answer away in its title, description or the text round it', () => {
