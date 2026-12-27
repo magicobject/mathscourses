@@ -27,7 +27,7 @@ export const RATIO_FIGURES = {
     arrow(60, 48, 160, 48, 's-hl'), text(110, 38, '&divide; 4', 'lg c-hl'), arrow(160, 142, 260, 142, 's-teal'), text(210, 168, '&times; 6', 'lg c-teal'), text(160, 192, 'find one first', 'sm')),
 
   rate: figure('A row of four equal boxes holding a question mark each, under a bar showing sixty litres, to show an amount shared out per minute',
-    rect(30, 50, 260, 30, 'fb'), text(160, 72, '60 litres', 'lg'), ...[0, 1, 2, 3].map((k) => group(rect(30 + k * 65, 110, 65, 40, 'fy'), text(62 + k * 65, 138, '?', 'lg c-hl'), text(62 + k * 65, 170, 'minute ' + (k + 1), 'sm'))),
+    rect(30, 50, 260, 30, 'fb'), text(160, 72, '60 litres', 'lg'), ...[0, 1, 2, 3].map((k) => group(rect(30 + k * 65, 110, 65, 40, 'fy'), text(62 + k * 65, 138, '?', 'lg c-hl'), text(62 + k * 65, 170, 'min ' + (k + 1), 'sm'))),
     text(160, 24, 'in 4 minutes', 'sm'), text(160, 196, 'litres per minute', 'sm c-hl')),
 
   speed: figure('A triangle split into three parts with distance on top and speed and time along the bottom, used to remember the speed rule',

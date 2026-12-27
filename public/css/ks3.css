@@ -129,6 +129,7 @@ html.read-tint .ks3 :is(.card, .q, .worked, .bys, .g-entry) { background: var(--
 .ks3 .nl-axis, .ks3 .nl-tick { stroke: var(--ks3-ink); stroke-width: 3; }
 .ks3 .nl-zero { stroke-width: 5; }
 .ks3 .nl-label { fill: var(--ks3-ink); font-size: 22px; font-weight: 600; }
+.ks3 .nl-label-crowded { display: none; }
 .ks3 .nl-marker { fill: var(--acc); stroke: var(--ks3-ink); stroke-width: 4; }
 
 /* Algebra tiles: an x tile is a long rectangle, a one tile a small square; a negative tile is dashed and carries a minus sign. */
@@ -362,8 +363,9 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 .ks3 .qtag-challenge { background: var(--ks3-ink); color: var(--ks3-paper); border-color: var(--ks3-ink); }
 .ks3 .ican, .ks3 .say-list { list-style: none; padding-left: 0; }
 .ks3 .ican li, .ks3 .say-list li { margin: .35rem 0; }
-.ks3 .ican label, .ks3 .say-list label { display: flex; gap: .6rem; align-items: flex-start; min-height: 44px; padding-block: .55rem; box-sizing: border-box; cursor: pointer; }
-.ks3 .ican input, .ks3 .say-list input { width: 1.5rem; height: 1.5rem; flex: none; margin: .1rem 0 0; accent-color: var(--acc); }
+/* The box hangs in the left margin and the words are ordinary text, so a sentence with several sums in it can wrap. (As a flex row each sum was its own column, wider than a phone.) */
+.ks3 .ican label, .ks3 .say-list label { display: block; padding-left: 2.1rem; min-height: 44px; padding-block: .55rem; box-sizing: border-box; cursor: pointer; }
+.ks3 .ican input, .ks3 .say-list input { float: left; width: 1.5rem; height: 1.5rem; margin: .1rem 0 0 -2.1rem; accent-color: var(--acc); }
 /* "Your five areas" and "Unit complete". */
 .ks3 .ks3-areas ul { list-style: none; padding: 0; margin: .5rem 0; }
 .ks3 .ks3-areas li { margin: .5rem 0; padding: .6rem .9rem; border: 2px solid var(--line); border-left: 6px solid var(--acc); border-radius: .5rem; background: var(--ks3-paper); }
@@ -590,7 +592,9 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 .term-big .tf-t.sm { font-size: 14px; }
 .term-big .tf-t.lg { font-size: 16px; }
 .term-big .tf-t.xl { font-size: 26px; }
-.term-big .tf-t.sup { font-size: 11px; }
+.term-big .tf-t.sup, .term-big .tf-t tspan.sup { font-size: 11px; }
+.term-big .tf-t tspan.lg { font-size: 16px; }
+.term-big .tf-t tspan.c-hl { fill: var(--hl); }
 .term-big .tf-t.c-hl { fill: var(--hl); }
 .term-big .tf-t.c-teal { fill: var(--teal); }
 .term-big .tf-t.c-blue { fill: var(--blue); }
@@ -640,4 +644,14 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 @media (min-width: 700px) {
   .ks3-glossary-wide { display: block; max-width: none; margin: .5rem 0; padding: .4rem .8rem; font-size: .95rem; }
   .ks3-glossary-narrow { display: none; }
+}
+
+/* On a phone a picture in a worked example, a question or a "Flip it" box reaches the box's outer edge, so it is drawn bigger
+   and its labels have room. The caption stays in line with the box's text. ks3.mjs keeps every label at 12px or more. */
+@media (max-width: 480px) {
+  .ks3 .worked { --box-side: 23px; }
+  .ks3 .flip-side { --box-side: 22px; }
+  .ks3 .q { --box-side: 21px; }
+  .ks3 :is(.worked, .flip-side, .q) > figure { margin-left: calc(-1 * var(--box-side)); margin-right: calc(-1 * var(--box-side)); }
+  .ks3 :is(.worked, .flip-side, .q) > figure > figcaption { padding: 0 var(--box-side); }
 }
