@@ -646,7 +646,7 @@ test('the values and the solutions the lessons work out are right', () => {
 
 // ---- the figures ----
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['integrating-factor-infusion-graph', 'integrating-factor-solution-family']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['integrating-factor-infusion-graph', 'integrating-factor-solution-family', 'integrating-factor-tank']);
   // every curve drawn is a solution: y' + 2y = 4 for the family, and C' + 0.2C = 3 with C(0) = 0 for the infusion
   const family = standardForm((x, y, yp) => yp + 2 * y - 4);
   for (const constantA of FAMILY_CONSTANTS) assert.ok(solves(family, familyCurve(constantA), [-0.4, 0, 0.5, 1.4, 2.9]), `A = ${constantA}`);
@@ -839,4 +839,11 @@ test('the topic row, the search words and the figure file all name this topic', 
   assert.doesNotMatch(extras, /[^\x00-\x7f]/); // eslint-disable-line no-control-regex
   const topics = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics.mjs'), 'utf8');
   assert.match(topics, /t\('integrating-factor', 'First-order linear equations', 'diffeq', 2, \['al:differential-equations', 'al:differentiation-rules', 'al:integration-parts'\]/);
+});
+
+test('the tank picture names the flows of the worked example, with one arrow in and one out', () => {
+  const svg = FIGURES['integrating-factor-tank']();
+  assert.deepEqual([...svg.matchAll(/data-arrow="(\w+)"/g)].map((found) => found[1]), ['in', 'out']);
+  for (const words of ['in: 2 litres a minute,', '3 grams of salt a litre', '100 + t litres,', 'S grams of salt', 'out: 1 litre a minute,', 'S/(100 + t) grams a litre']) assert.ok(svg.includes(`>${words}</text>`), words);
+  assert.ok(SOURCE.indexOf('<h3>Worked example: a tank whose volume changes</h3>') < SOURCE.indexOf('{fig:integrating-factor-tank}'), 'after the example');
 });
