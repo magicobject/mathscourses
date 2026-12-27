@@ -18,6 +18,9 @@
 /* Tinted page (reading options): the same cream as book.css. Light mode only: the dark rules below are more specific.
    Ink on #fdf1d6 is 14.09:1; every year accent clears 4.5:1 on it (lowest: Y7, 5.87:1). */
 html.read-tint .ks3 { --ks3-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; }
+/* book.css's tint gives these a fixed cream, under the dark theme's pale ink (1.06:1). --white is the same cream in light and
+   the dark surface in the dark. */
+html.read-tint .ks3 :is(.card, .q, .worked, .bys, .g-entry) { background: var(--white); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .ks3 {
     /* book.css has no dark mode; on KS3 pages its own tokens flip too, so shared parts (question cards, hero, clues) follow. */

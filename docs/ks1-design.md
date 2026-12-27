@@ -51,6 +51,9 @@ Marked answers and clues take their colours from book.css, whose tints are light
 | Ink on the clue tint `#123a38` (the clue list and "Ask a friend") | 11.25 |
 | "correct" `#7be0a0` on the right tint | 7.87 |
 | "not this one" `#ffb0a0` on the wrong tint | 7.97 |
+| "Clue A" `#7fd8d0` on the clue tint | 7.49 |
+| "Tinted page" on in the dark: questions keep their dark paper `#1d1a2b` (ink on it 15.38), not the tint's cream (1.06) | 15.38 |
+| Right and wrong borders on the mission stage `#12263d` | 9.50 / 8.73 |
 | Right border `#7be0a0` on question paper `#1d1a2b` / page `#15131f` | 10.54 / 11.37 |
 | Wrong border `#ffb0a0` on question paper / page | 9.69 / 10.46 |
 
