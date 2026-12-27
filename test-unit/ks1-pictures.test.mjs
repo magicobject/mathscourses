@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { moneyWords, moneyShapes, timeWords, handWords, clockShapes, gaugeWords, gaugeShapes } from '../public/js/ks1-draw.mjs';
 import { stepped, startingReading, readingWords } from '../public/js/ks1-gauge.mjs';
 import { coinChoices, added, totalOf, purseWords, MOST_COINS } from '../public/js/ks1-coins.mjs';
@@ -273,4 +274,10 @@ test('rods to compare are cut into squares and say their length', () => {
   assert.deepEqual([...drawn('{rods:9,3,6}').matchAll(/ks1-bar-number"[^>]*>(\d+)</g)].map((found) => Number(found[1])), [9, 3, 6]);
   assert.match(descOf('{rods:9,3,6}'), /in order are 9, 3, 6 squares\.$/);
   for (const bad of ['{rods:8}', '{rods:11,2}', '{rods:0,2}', '{rods:a,b}']) assert.throws(() => drawn(bad), bad);
+});
+
+test('a bird\'s eye is dark in both themes, because the bird under it stays pale', () => {
+  const css = readFileSync(new URL('../public/css/ks1.css', import.meta.url), 'utf8');
+  const eyeRules = [...css.matchAll(/\.ks1-obj-eye \{([^}]*)\}/g)].map((found) => found[1].trim());
+  assert.deepEqual(eyeRules, ['fill: #1d1b2e;']);
 });
