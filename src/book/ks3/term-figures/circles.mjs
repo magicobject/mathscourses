@@ -32,7 +32,7 @@ export const CIRCLE_FIGURES = {
 
   arc: figure('A circle drawn faintly with one part of its edge drawn thick and curved',
     circle(...C, R, 'fb'), path(arcPath(...C, R, 15, 135), 'bold s-hl'), dot(...pt(...C, R, 15), 5.5, 'f-hl'), dot(...pt(...C, R, 135), 5.5, 'f-hl'),
-    text(...pt(...C, R + 20, 75), 'arc', 'lg c-hl'), text(160, 192, 'a part of the edge of a circle', 'sm')),
+    text(...pt(...C, R + 14, 75), 'arc', 'lg c-hl'), text(160, 192, 'a part of the edge of a circle', 'sm')),
 
   sector: figure('A circle with a slice shaped like a pizza slice picked out, bounded by two straight lines from the centre and the curved edge between them',
     circle(...C, R, 'fb'), sector(...C, R, -35, 45, 'fy s-hl bold'), dot(...C, 5, 'fi'), text(C[0] + 42, C[1] + 6, 'sector', 'lg', 'middle'),

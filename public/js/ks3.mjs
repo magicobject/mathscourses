@@ -23,14 +23,19 @@ function numberLine(box) {
   const digits = places(jump, step, min, max);
   const clamp = (v) => round(Math.min(max, Math.max(min, v)), digits);
   let value = clamp(num(box.dataset.value, min));
-  const W = 600, pad = 40, axisY = 50;
+  const W = 600, pad = 52, axisY = 50;
   const x = (v) => pad + ((v - min) / (max - min)) * (W - 2 * pad);
   const pic = svg('svg', { viewBox: `0 0 ${W} 118`, class: 'nl-svg', 'aria-hidden': 'true' });
   pic.append(svg('line', { x1: pad, y1: axisY, x2: W - pad, y2: axisY, class: 'nl-axis' }));
   const labelCount = Math.round((max - min) / step);
   // With many labels, every other one (counting from zero) is dropped on a phone so the rest can be big enough to read.
   const zeroIndex = min < 0 && max > 0 ? Math.round(-min / step) : 0;
-  const labelClass = (i) => (labelCount > 6 && (i - zeroIndex) % 2 !== 0 ? 'nl-label nl-label-minor' : 'nl-label');
+  // A long line (more than 12 steps) has too many numbers to read at any width: it shows every fifth one. The ticks stay.
+  const labelClass = (i) => {
+    const fromZero = i - zeroIndex;
+    if (labelCount > 12) return fromZero % 5 === 0 ? 'nl-label' : 'nl-label nl-label-minor nl-label-crowded';
+    return labelCount > 6 && fromZero % 2 !== 0 ? 'nl-label nl-label-minor' : 'nl-label';
+  };
   for (let i = 0; i <= labelCount; i += 1) {
     const v = round(min + i * step);
     const isZero = v === 0;
@@ -536,7 +541,7 @@ if (unitMain) {
     if (!graphPhone.matches || picture.getBoundingClientRect().width === 0) { keepNumbersOffPoints(picture); return; }
     const shown = () => [...picture.querySelectorAll('text')].filter((label) => label.getClientRects().length > 0);
     const rect = (label) => label.getBoundingClientRect();
-    for (let pass = 0; pass < 3; pass += 1) {
+    for (let pass = 0; pass < 5; pass += 1) {
       const [minX, minY, width, height] = picture.getAttribute('viewBox').split(/\s+/).map(Number);
       const unitsPerPixel = width / picture.getBoundingClientRect().width;
       picture.style.setProperty('--qfig-unit', unitsPerPixel.toFixed(4));
@@ -604,4 +609,129 @@ if (unitMain) {
     tidyQueued = true;
     window.requestAnimationFrame(() => { tidyQueued = false; tidyUnitPage(); });
   }).observe(unitMain, { childList: true, subtree: true });
+}
+
+// ---- Picture text on a phone, on every KS3 page ----
+const phoneText = window.matchMedia("(max-width: 500px)");
+// Every other picture. Fonts differ from machine to machine, so what fits on one is cut off on another: a sentence wider than its
+// picture is broken into lines, and the viewBox grows just enough to take any label that still crosses the edge. On a phone the
+// picture also shrinks with the column, so a label that would read under 12px is first given the size that reads as 12px.
+const LEAST_TEXT_PX = 12;
+const floorText = (labels) => {
+  for (const label of labels) {
+    const matrix = label.getScreenCTM();
+    if (!matrix) continue;
+    const scale = Math.hypot(matrix.a, matrix.b);
+    if (parseFloat(getComputedStyle(label).fontSize) * scale < LEAST_TEXT_PX - 0.05) {
+      label.style.fontSize = `${((LEAST_TEXT_PX + 0.4) / scale).toFixed(2)}px`;
+      label.dataset.floored = "1";
+    }
+  }
+};
+// Lines of much the same length, none longer than the room given. They run away from the middle of the picture (a heading grows
+// upwards, a caption downwards), so they do not land on the drawing.
+const wrapLabel = (label, frame) => {
+  const room = frame.width - 8;
+  const box = label.getBoundingClientRect();
+  const words = (label.textContent ?? "").trim().split(/\s+/);
+  if (box.width <= room || words.length < 2 || label.children.length > 0 || (label.hasAttribute("transform") && !label.dataset.pushed)) return 0;
+  const written = label.textContent ?? "";
+  const target = Math.min(room, (box.width / Math.ceil(box.width / room)) * 1.15);
+  const widthOf = (line) => { label.textContent = line; return label.getBoundingClientRect().width; };
+  const lines = [""];
+  for (const word of words) {
+    const last = lines[lines.length - 1];
+    if (last && widthOf(`${last} ${word}`) > target) lines.push(word);
+    else lines[lines.length - 1] = last ? `${last} ${word}` : word;
+  }
+  label.textContent = written;
+  if (lines.length < 2) return 0;
+  label.dataset.unwrapped = label.textContent ?? "";
+  const upwards = box.top + box.height / 2 < frame.top + frame.height / 2;
+  label.replaceChildren(...lines.map((line, index) => {
+    const part = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+    part.setAttribute("x", label.getAttribute("x") ?? "0");
+    part.setAttribute("dy", index > 0 ? "1.15em" : upwards ? `${(-1.15 * (lines.length - 1)).toFixed(2)}em` : "0");
+    part.textContent = index < lines.length - 1 ? `${line} ` : line;
+    return part;
+  }));
+  return upwards ? 0 : label.getBoundingClientRect().height - box.height;
+};
+const pushDownBelow = (labels, wrapped, extraPx) => {
+  const matrix = wrapped.getScreenCTM();
+  if (!matrix) return;
+  const above = wrapped.getBoundingClientRect();
+  const extra = extraPx / Math.hypot(matrix.a, matrix.b);
+  for (const label of labels) {
+    const box = label.getBoundingClientRect();
+    const under = box.top > above.top + 2 && box.left < above.right && box.right > above.left;
+    if (label === wrapped || !under || (label.hasAttribute("transform") && !label.dataset.pushed)) continue;
+    label.dataset.pushed = String(Number(label.dataset.pushed ?? 0) + extra);
+    label.setAttribute("transform", `translate(0 ${Number(label.dataset.pushed).toFixed(2)})`);
+  }
+};
+// Back to the sentence as written, on one line, where it was.
+const unwrapLabel = (label) => {
+  if (label.dataset.unwrapped !== undefined) { label.textContent = label.dataset.unwrapped; delete label.dataset.unwrapped; }
+  if (label.dataset.pushed !== undefined) { label.removeAttribute("transform"); delete label.dataset.pushed; }
+};
+const fitPictureText = (picture) => {
+  const labels = [...picture.querySelectorAll("text")];
+  // a raised figure inside a label has a size of its own, so it has a floor of its own
+  const sized = () => [...picture.querySelectorAll("text, text > tspan[class]")];
+  if (labels.length === 0) return;
+  picture.dataset.viewBox ??= picture.getAttribute("viewBox") ?? "";
+  if (!picture.dataset.viewBox) return;
+  picture.setAttribute("viewBox", picture.dataset.viewBox);
+  for (const label of sized()) {
+    if (label.dataset.floored) { label.style.removeProperty("font-size"); delete label.dataset.floored; }
+    unwrapLabel(label);
+  }
+  for (let pass = 0; pass < 6; pass += 1) {
+    const frame = picture.getBoundingClientRect();
+    if (frame.width === 0) return;
+    const [minX, minY, width, height] = picture.getAttribute("viewBox").split(/\s+/).map(Number);
+    const unitsPerPixel = Math.max(width / frame.width, height / frame.height);
+    for (const label of labels) unwrapLabel(label);
+    if (phoneText.matches) floorText(sized());
+    for (const label of labels) {
+      const extraPx = wrapLabel(label, frame);
+      if (extraPx > 0) pushDownBelow(labels, label, extraPx);
+    }
+    const overflow = { left: 0, right: 0, top: 0, bottom: 0 };
+    for (const label of labels) {
+      const box = label.getBoundingClientRect();
+      if (box.width === 0) continue;
+      overflow.left = Math.max(overflow.left, frame.left - box.left);
+      overflow.right = Math.max(overflow.right, box.right - frame.right);
+      // A label's box has empty space above and below its letters; only the letters have to be inside.
+      const spare = label.hasAttribute("transform") || label.children.length > 0 ? 0 : 0.12 * Math.min(box.height, 24);
+      overflow.top = Math.max(overflow.top, frame.top - box.top - spare);
+      overflow.bottom = Math.max(overflow.bottom, box.bottom - frame.bottom);
+    }
+    // nothing crosses the edge, so another pass would find the same
+    if (Math.max(overflow.left, overflow.right, overflow.top, overflow.bottom) <= 0.5) break;
+    picture.setAttribute("viewBox", [minX - overflow.left * unitsPerPixel, minY - overflow.top * unitsPerPixel, width + (overflow.left + overflow.right) * unitsPerPixel, height + (overflow.top + overflow.bottom) * unitsPerPixel].map((value) => Math.round(value * 100) / 100).join(" "));
+  }
+};
+const bookMain = document.querySelector("main.ks3");
+if (bookMain) {
+  let queued = false;
+  const fitAll = () => {
+    queued = false;
+    for (const picture of document.querySelectorAll("main.ks3 svg:not(.qfig-graph, .nl-svg, .gp-svg), .term-pop svg")) {
+      const key = `${phoneText.matches}:${Math.round(picture.getBoundingClientRect().width)}`;
+      if (picture.dataset.textKey === key || key.endsWith(":0")) continue;
+      fitPictureText(picture);
+      picture.dataset.textKey = key;
+    }
+  };
+  // Two frames: the topic pages tell their graphs apart (markQuestionGraphs) in the first.
+  const queueText = () => { if (queued) return; queued = true; window.requestAnimationFrame(() => window.requestAnimationFrame(fitAll)); };
+  window.addEventListener("resize", queueText);
+  phoneText.addEventListener("change", queueText);
+  document.addEventListener("toggle", queueText, true);
+  document.addEventListener("click", queueText);
+  new MutationObserver(queueText).observe(document.body, { childList: true, subtree: true });
+  queueText();
 }
