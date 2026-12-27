@@ -27,6 +27,13 @@ export const DATA = {
   arch: pairs([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [9, 15, 22, 25, 29, 29, 30, 28, 26, 21, 16, 9]),
   // Lesson 6: y = 2 times 5 to the power x.
   powersOfFive: pairs([0, 1, 2, 3], [2, 10, 50, 250]),
+  // When the test misleads: a made-up oval cloud, thickest in the middle, and a made-up pair of groups.
+  oval: pairs(
+    [10, 9.2, 10.9, 8.6, 11.5, 9.7, 10.4, 7.6, 12.3, 8.3, 11.8, 9.1, 11, 6.4, 13.6, 7.2, 12.9, 8.9, 11.2, 5.1, 14.8, 13.4, 6.8, 10.2],
+    [10.3, 9.1, 10.6, 10.2, 9.7, 11.4, 8.8, 8.1, 11.9, 10.9, 8.9, 7.7, 12.4, 7.6, 12.6, 10, 10.1, 12.1, 7.6, 6.5, 13.7, 14.2, 5.9, 13],
+  ),
+  children: pairs([2.6, 3.9, 4.4, 5.5, 6.1, 7, 3.3, 5.1, 6.6, 4.7], [5.4, 7.1, 3.5, 5.1, 6.9, 5, 3.9, 6.6, 3.7, 5.6]),
+  adults: pairs([11.4, 12.7, 13.2, 14.3, 14.9, 15.8, 12.1, 13.9, 15.4, 13.5], [14.4, 15.9, 12.6, 14.2, 16.1, 13.7, 12.8, 15.5, 12.5, 14.8]),
   // When the test misleads: the surface area of 12 ponds (square metres) and the number of dragonfly species seen.
   ponds: pairs([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 24], [14, 9, 12, 8, 13, 10, 15, 9, 12, 11, 10, 24]),
 };
@@ -156,6 +163,29 @@ export const FIGURES = {
     title: 'Twelve points that rise and then fall along an arch',
     desc: `A scatter diagram of 12 points close to an arch. The horizontal axis is x, from 0 to 14, and the vertical axis is y, from 0 to 35. The points are ${listPairs(DATA.arch)}. They rise to the middle and then fall by about as much.`,
   }),
+
+  // ---- when the test misleads: the cloud the table assumes, then two groups mixed ----
+  'hypothesis-correlation-oval': () => scatter({
+    points: DATA.oval,
+    x: [0, 20, 5],
+    y: [0, 20, 5],
+    xlabel: 'x',
+    ylabel: 'y',
+    id: 'hypothesis-correlation-oval',
+    title: 'Twenty-four points in an oval cloud that slopes upwards',
+    desc: `A scatter diagram of 24 points in one oval cloud, sloping upwards. The points are thickest in the middle and thin out towards the edge. Both axes run from 0 to 20. The points are ${listPairs(DATA.oval)}.`,
+  }),
+  'hypothesis-correlation-two-groups': () => {
+    const p = frame('scatter', { xmin: 0, xmax: 20, ymin: 0, ymax: 20, xticks: [0, 5, 10, 15, 20], yticks: [0, 5, 10, 15, 20], xlabel: 'x', ylabel: 'y' });
+    for (const [group, centre, top] of [['children', 4.9, 8.6], ['adults', 13.6, 17.6]]) {
+      p.raw(`<g data-group="${group}">${DATA[group].map(([x, y]) => `<circle class="pt" data-x="${x}" data-y="${y}" cx="${p.X(x).toFixed(2)}" cy="${p.Y(y).toFixed(2)}" r="6"/>`).join('')}${words(p.X(centre), p.Y(top), group, { alt: true })}</g>`);
+    }
+    return finish('scatter', p, {
+      id: 'hypothesis-correlation-two-groups',
+      title: 'Two separate groups of points, children at the bottom left and adults at the top right',
+      desc: `A scatter diagram of 20 points in two separate groups. Both axes run from 0 to 20. The children are at the bottom left: ${listPairs(DATA.children)}. The adults are at the top right: ${listPairs(DATA.adults)}. Neither group slopes up or down on its own, and there are no points between the groups.`,
+    });
+  },
 
   // ---- lesson 6: an exponential curve, before and after taking the logarithm of y ----
   'hypothesis-correlation-powers-curve': () => scatter({

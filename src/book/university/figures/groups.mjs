@@ -185,7 +185,32 @@ function squareSymmetries() {
   return `<figure class="figure-lg">${picture}<figcaption>Each dashed mirror line gives one flip, so there are 4. The arrow is a quarter turn. Repeat it for the 4 rotations: the fourth time, the square is back where it began.</figcaption></figure>`;
 }
 
+const REPEAT = 64;
+/** The two repeating patterns, as the corners of one motif about its own centre; each motif is repeated every REPEAT both ways. */
+const PINWHEEL_BLADE = [[0, 0], [26, 0], [14, 14]];
+export const PATTERNS = {
+  turning: { repeat: REPEAT, shapes: [0, 1, 2, 3].map((quarterTurns) => PINWHEEL_BLADE.map((point) => turnTimes(point, quarterTurns))) },
+  mirrored: { repeat: REPEAT, shapes: [[[0, -24], [20, 18], [0, 6], [-20, 18]]] },
+};
+
+function wallpaper() {
+  const [turningX, mirroredX, firstY] = [40, 252, 82];
+  const places = [0, 1, 2].map((step) => step * REPEAT);
+  const between = [0, 1].map((step) => (step + 0.5) * REPEAT);
+  const patch = (firstX, { shapes }) => places.flatMap((down) => places.flatMap((across) => shapes
+    .map((shape) => poly(shape.map(([x, y]) => [firstX + across + x, firstY + down + y]), { fill: 'var(--white)' })))).join('');
+  const turningPoint = (x, y) => rect(x - 6, y - 6, 12, 12, { rx: 0, cls: 'line', fill: SOLID });
+  const turningPoints = [places, between].flatMap((along) => along.flatMap((down) => along.map((across) => turningPoint(turningX + across, firstY + down)))).join('');
+  const mirrors = [...places, ...between].map((across) => seg(mirroredX + across, firstY - 36, mirroredX + across, firstY + 2 * REPEAT + 36, 'curve-b')).join('');
+  const body = text(turningX + REPEAT, 28, 'quarter turns') + text(mirroredX + REPEAT, 28, 'mirror lines')
+    + patch(turningX, PATTERNS.turning) + turningPoints + patch(mirroredX, PATTERNS.mirrored) + mirrors;
+  const description = 'Two patches of repeating pattern. The left one is rows of pinwheels with four blades, all leaning the same way. A small solid square marks the centre of each pinwheel and the middle of each gap between four of them. The right one is rows of arrowheads that all point up. Dashed upright lines run through the middle of each column of arrowheads and halfway between the columns.';
+  return phoneFigure('groups-wallpaper', 'Two repeating patterns with different symmetry', description, body, 256,
+    'Imagine both patterns going on for ever. On the left, a quarter turn about any small square leaves the pattern looking the same, but no flip does. On the right, a flip in any dashed line does, but no quarter turn or half turn. So they are two different kinds.');
+}
+
 export const FIGURES = {
+  'groups-wallpaper': wallpaper,
   'groups-clock-coaster': clockAndCoaster,
   'groups-card-table': cardMoveTable,
   'groups-square-symmetries': squareSymmetries,

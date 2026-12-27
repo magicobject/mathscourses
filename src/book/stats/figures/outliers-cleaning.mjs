@@ -43,6 +43,29 @@ export function boxPlotSummary(values) {
 export const CYCLING_TIMES = [18, 22, 25, 19, 47, 21, 24, 23, 20, 26, 17, 28];
 
 export const FIGURES = {
+  // ---- lesson 5: the same times with and without 47, as two box plots on one scale ----
+  'outliers-cleaning-without-47': () => {
+    const plots = [
+      { name: 'All 12 times', ...boxPlotSummary(CYCLING_TIMES), top: 76 },
+      { name: 'Without 47', ...boxPlotSummary(CYCLING_TIMES.filter((time) => time !== 47)), top: 226 },
+    ];
+    const p = frame('twoBoxPlots', { xmin: 15, xmax: 50, ymax: 1, xticks: [15, 20, 25, 30, 35, 40, 45, 50], xlabel: 'Time to cycle to work (minutes)', height: 440, leftAxis: false });
+    const at = (value) => Number(p.X(value).toFixed(2));
+    for (const { name, min, q1, median, q3, max, outliers, top } of plots) {
+      const [middle, foot] = [top + 38, top + 76];
+      const whiskers = [stroke(at(min), middle, at(q1), middle), stroke(at(q3), middle, at(max), middle), ...[min, max].map((end) => stroke(at(end), middle - 18, at(end), middle + 18))].join('');
+      const box = `<rect class="box" x="${at(q1)}" y="${top}" width="${(at(q3) - at(q1)).toFixed(2)}" height="${foot - top}"/>${stroke(at(median), top, at(median), foot, 'line median')}`;
+      const crosses = outliers.map((value) => `<path class="line outlier" data-value="${value}" d="M${at(value) - 8} ${middle - 8}l16 16m-16 0l16 -16"/>`).join('');
+      p.raw(`<g class="box-plot" data-min="${min}" data-q1="${q1}" data-median="${median}" data-q3="${q3}" data-max="${max}">${words(at(15) + 4, top - 18, name, { anchor: 'start', alt: true })}${whiskers}${box}${crosses}</g>`);
+    }
+    const [all, without] = plots;
+    return finish('twoBoxPlots', p, {
+      id: 'outliers-cleaning-without-47',
+      title: 'Box plots of the cycling times with and without 47 minutes, on one scale',
+      desc: `Two box plots, one above the other, on one scale from 15 to 50 minutes. The upper one, for all 12 times, has whiskers from ${all.min} to ${all.max}, a box from ${all.q1} to ${all.q3}, the median at ${all.median} and a cross at 47. The lower one, for the 11 times without 47, has whiskers from ${without.min} to ${without.max}, a box from ${without.q1} to ${without.q3} and the median at ${without.median}. It has no cross.`,
+    });
+  },
+
   // ---- lesson 3, worked example: the cut-offs of both rules on one scale ----
   'outliers-cleaning-two-rules': () => {
     const { q1, q3 } = boxPlotSummary(CYCLING_TIMES);

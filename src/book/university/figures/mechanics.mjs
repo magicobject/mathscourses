@@ -38,6 +38,39 @@ function cannon() {
   return `<figure class="figure-lg">${picture}<figcaption>The same mountain and the same gravity, at four different speeds. (The mountain is drawn far too tall, so that you can see the paths.)</figcaption></figure>`;
 }
 
+/** The launch speeds in the picture of the paths beyond the circle, as fractions of the speed that gives a circle. */
+export const FASTER_SPEEDS = { ellipse: 1.2, open: 1.6 };
+
+/** The place, in Earth radii from the centre of the Earth (y upwards), of a ball that has gone round by an angle. */
+export function placeOnPath(angle, speed) {
+  const distance = distanceAt(angle, speed);
+  return { x: distance * Math.sin(angle), y: distance * Math.cos(angle) };
+}
+
+/** The cannon again, with two balls fired faster than the circle needs. */
+function escape() {
+  const earth = { x: 152, y: 144, radius: 64 };
+  const onPicture = ({ x, y }) => [earth.x + earth.radius * x, earth.y - earth.radius * y];
+  const pathOf = (speed, lastDegree) => Array.from({ length: lastDegree + 1 }, (_, degrees) => onPicture(placeOnPath((degrees * Math.PI) / 180, speed)));
+  const curve = (points, cls, style = '') => '<polyline class="' + cls + '" points="' + points.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ') + '" style="fill:none' + style + '"/>';
+  const openPath = pathOf(FASTER_SPEEDS.open, 100).filter(([x]) => x < 384);
+  const [beforeEnd, end] = openPath.slice(-2);
+  const [launchX, launchY] = onPicture(placeOnPath(0, 1));
+  const base = earth.y - earth.radius + 3;
+  const mountain = '<polygon class="line" points="' + (launchX - 16) + ',' + base + ' ' + launchX + ',' + launchY + ' ' + (launchX + 16) + ',' + base + '" style="fill:' + TINT + '"/>';
+  const headLength = Math.hypot(end[0] - beforeEnd[0], end[1] - beforeEnd[1]);
+  const along = [(end[0] - beforeEnd[0]) / headLength, (end[1] - beforeEnd[1]) / headLength];
+  const body = ring(earth.x, earth.y, earth.radius, { fill: TINT }) + mountain
+    + curve(pathOf(1, 360), 'line', ';stroke-dasharray:5 5') + curve(pathOf(FASTER_SPEEDS.ellipse, 360), 'curve') + curve(openPath, 'curve', ';stroke:var(--ink)')
+    + arrow(end[0], end[1], end[0] + along[0] * 20, end[1] + along[1] * 20)
+    + dot(launchX, launchY, 5) + dot(earth.x, earth.y, 6) + text(earth.x, earth.y + 34, 'Earth')
+    + text(launchX, launchY - 22, 'fired from here') + text(334, 60, 'faster still') + text(earth.x, 374, 'a little faster');
+  const picture = frame('mechanics-escape', 'Two balls fired faster than the circle needs',
+    'The Earth with a very tall mountain, and a dashed circle round it through the peak. Two more balls are fired level from the same peak. The one marked a little faster follows a closed oval, an ellipse. It touches the circle at the peak and is farthest from the Earth on the opposite side, and the centre of the Earth is much nearer one end of it than the other. The one marked faster still follows a dark open curve that bends a little and leaves the picture.',
+    body, { width: 420, height: 392 }).replace('<svg ', '<svg style="max-width:560px" ');
+  return '<figure class="figure-lg">' + picture + '<figcaption>The same mountain again, with its circle dashed. The dot at the centre of the Earth is a focus of the ellipse. The other ball never comes back.</figcaption></figure>';
+}
+
 /** Steady motion in a circle: position, velocity along the tangent, acceleration towards the centre. */
 function circle() {
   const centre = { x: 230, y: 190 };
@@ -91,4 +124,4 @@ function moon() {
   return `<figure class="figure-lg">${picture}<figcaption>Not to scale: one second of the Moon&rsquo;s path is stretched enormously, so that the gap can be seen. The hollow dot is where the Moon would have been.</figcaption></figure>`;
 }
 
-export const FIGURES = { 'mechanics-cannon': cannon, 'mechanics-circle': circle, 'mechanics-moon': moon };
+export const FIGURES = { 'mechanics-cannon': cannon, 'mechanics-circle': circle, 'mechanics-moon': moon, 'mechanics-escape': escape };

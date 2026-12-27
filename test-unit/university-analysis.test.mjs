@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { questionsOf } from './support/ks3-lints.mjs';
-import { BUNDLES, FIGURES, halvingPieces, overhangSteps, pileOfBooks } from '../src/book/university/figures/analysis.mjs';
+import { BUNDLES, FIGURES, halvingPieces, halvingTerm, harmonicTerm, overhangSteps, pileOfBooks, runningTotals } from '../src/book/university/figures/analysis.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const page = PAGE_SOURCES['analysis.html'];
@@ -122,4 +122,13 @@ test('each piece of the bar is half of what was left, and each bundle is more th
     assert.equal(bundle.length / bundle.at(-1), 1 / 2);
     assert.ok(bundle.reduce((total, n) => total + 1 / n, 0) > 1 / 2);
   }
+});
+
+test('the two running totals in the picture agree with the page: one stays under 2 and one is about 5.19 after 100 terms', () => {
+  const halving = runningTotals(halvingTerm, 40);
+  assert.ok(halving.every((total) => total < 2));
+  assert.ok(runningTotals(halvingTerm, 100).every((total) => total <= 2), 'past 50 terms the computer rounds the total to 2');
+  const harmonic = runningTotals(harmonicTerm, 100);
+  assert.equal(harmonic.at(-1).toFixed(2), '5.19');
+  assert.equal(harmonic.findIndex((total) => total > 2) + 1, 4);
 });

@@ -568,3 +568,13 @@ test('the two-rules picture has the cut-offs the worked example gives', () => {
   assert.deepEqual([...svg.matchAll(/data-rule-from="([\d.]+)" data-rule-to="([\d.]+)"/g)].map((m) => [m[1], m[2]]), [['10.50', '34.50'], ['9.00', '39.33']]);
   assert.match(svg, /data-mean="24.17"/);
 });
+
+test('the two box plots are the twelve times and the eleven without 47, on one scale', () => {
+  const svg = FIGURES['outliers-cleaning-without-47']();
+  const plots = [...svg.matchAll(/data-min="([\d.]+)" data-q1="([\d.]+)" data-median="([\d.]+)" data-q3="([\d.]+)" data-max="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.deepEqual(plots, [[17, 19.5, 22.5, 25.5, 28], [17, 19, 22, 25, 28]]);
+  assert.deepEqual([...svg.matchAll(/data-value="(\d+)"/g)].map((m) => Number(m[1])), [47]);
+  const boxes = [...svg.matchAll(/<rect class="box" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].map((m) => m.slice(1).map(Number));
+  const perMinute = boxes[0][1] / 6;
+  assert.ok(Math.abs(boxes[1][1] - boxes[0][1]) < 0.05 && Math.abs(boxes[0][0] - boxes[1][0] - perMinute / 2) < 0.05, 'the lower box is as long, half a minute to the left');
+});

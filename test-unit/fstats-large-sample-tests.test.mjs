@@ -528,3 +528,14 @@ test('the added figures: two equal p-value areas, and a statistic inside the low
   assert.deepEqual(numberDataOf(lowerTail, 'point-x'), [-2.5]);
   assert.ok(-2.5 < hatchedStretchesOf(lowerTail)[0][1], 'the statistic is in the critical region');
 });
+
+test('the claim picture draws the worked interval, with the claimed mean outside it', () => {
+  const figure = FIGURES['large-sample-tests-claim-outside']();
+  const [lower] = numberDataOf(figure, 'lower');
+  const [upper] = numberDataOf(figure, 'upper');
+  const [claimed] = numberDataOf(figure, 'claim');
+  assert.ok(Math.abs(lower - 0.2506) < 5e-5 && Math.abs(upper - 0.2734) < 5e-5);
+  assert.equal(claimed, 0.25);
+  assert.deepEqual(numberDataOf(figure, 'centre'), [0.262]);
+  assert.ok(claimed < lower);
+});

@@ -86,6 +86,7 @@ export const FIGURES = {
     alternativeCurve: NORMAL_ALTERNATIVE,
     critical: NORMAL_CRITICAL_VALUE,
     tail: 'lower',
+    ymax: 0.38, // room for the critical value's name above the curves, and the same scale as the 10% picture
     xlabel: 'Sample mean, in grams',
     xticks: [490, 495, 500, 505],
     id: 'type-errors-power-curves',

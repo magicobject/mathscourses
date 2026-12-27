@@ -10,7 +10,8 @@
 //   cumulativeFrequency({ points: [[x, cf], ...] })               data-x/data-cf on each plotted point
 //   scatter({ points: [[x, y], ...], line: [a, b] })               data-x/data-y; a GIVEN line y = a + bx (data-a/data-b)
 //   distributionBars({ table: [[x, p], ...], highlight: [x, ...] }) thin, visibly separate bars (data-x/data-p); the
-//                                                                 highlighted ones hatched (data-highlight="true")
+//                                                                 highlighted ones hatched (data-highlight="true"); ymax sets the top of the
+//                                                                 scale, so several charts can share one
 //   normalCurve({ mu, sigma, shade: [{ from, to }], inflection }) hatched shading (data-from/data-to), inflection points
 //   tree({ first: [{ label, p }], second: [[{ label, p }], ...] })  at most two stages; data-p on each branch
 //   venn({ labels: ['A', 'B'], regions: { onlyA, both, onlyB, neither } })  data-region on each number
@@ -186,7 +187,8 @@ export function scatter({ points, line = null, x: [xmin, xmax, xstep], y: [ymin,
  * the values in `highlight` (for example the x in P(X <= 1)) are hatched and carry data-highlight="true": a pattern,
  * not a colour, marks them. */
 // xTickStep: label every value (1, the default) or every 2nd, 3rd... counting from the smallest, for a long axis.
-export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X = x)', yStep, xTickStep = 1, id, title, desc }) {
+// ymax: the top of the vertical scale. Give the same ymax and yStep to several charts to draw them on one scale.
+export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X = x)', yStep, ymax: givenTop, xTickStep = 1, id, title, desc }) {
   if (!Number.isInteger(xTickStep) || xTickStep < 1) throw new Error('distributionBars: xTickStep must be a whole number, 1 or more');
   if (!Array.isArray(table) || table.length === 0) throw new Error('distributionBars: give at least one value');
   for (const [x, prob] of table) {
@@ -201,8 +203,13 @@ export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X 
   const xs = table.map(([x]) => x).sort((a, b) => a - b);
   const gap = Math.min(...xs.slice(1).map((x, i) => x - xs[i]), 1);
   const top = Math.max(...table.map(([, prob]) => prob));
-  const step = yStep ?? niceStep(top, 5);
-  const ymax = Math.ceil((top * 1.1) / step) * step;
+  if (givenTop !== undefined) {
+    requireNumbers('distributionBars', { ymax: givenTop });
+    if (givenTop > 1) throw new Error(`distributionBars: ymax ${givenTop} is above 1, the largest probability`);
+    if (givenTop < top) throw new Error(`distributionBars: ymax ${givenTop} is below the tallest bar, ${num(top)}`);
+  }
+  const step = yStep ?? niceStep(givenTop ?? top, 5);
+  const ymax = givenTop ?? Math.ceil((top * 1.1) / step) * step;
   const xticks = xs.filter((_, i) => i % xTickStep === 0);
   const p = frame('distributionBars', { xmin: xs[0] - gap, xmax: xs[xs.length - 1] + gap, ymax, xticks, yticks: stepsOf(step, ymax, step), xlabel, ylabel });
   const halfWidth = gap * 0.2; // bars 40% of the gap wide: always visibly separate

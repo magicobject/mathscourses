@@ -152,7 +152,7 @@ The first wave builds the High findings only. Each entry gives the finding and i
 
 ### Second wave: the Medium findings
 
-All 44 Medium findings are built. The Low findings wait.
+All 44 Medium findings are built, and so are the four Low ones (at the end).
 
 Sampling, probability laws, discrete and binomial (#761):
 
@@ -212,3 +212,14 @@ Testing correlation and testing a normal mean (the pull request that adds this l
 - ALS-66: one carton and the mean of 9 on one scale
 - ALS-67: the p-value for the cartons as a tail. The second picture, for the eggs, was optional and is left out.
 - ALS-68: 496.3 marked on both pictures of the critical region, and a close-up of the three values
+
+### Low findings
+
+All four are in one pull request.
+
+- ALS-18: box plots of the cycling times with and without 47, one above the other in a single picture on one scale
+- ALS-38: the lower critical region of the cars' lights example
+- ALS-56: 50 trials with two values of p on the same scales, and the bars piled up near 45
+- ALS-65: an oval cloud, then two groups that make a correlation neither has
+
+The shared chart function `distributionBars` gained a `ymax` option for this, so that several charts can be drawn on one vertical scale.

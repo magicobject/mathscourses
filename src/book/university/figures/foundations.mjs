@@ -122,6 +122,50 @@ function hops() {
   return `<figure class="figure-lg">${picture}<figcaption>The numbers in squares are integers on a number line. Each hop has a circled number: the position in the list of the integer it lands on. The list starts at 0, in position 1.</figcaption></figure>`;
 }
 
+/** The fractions in the order of the walk along the diagonals of the table, turning round at each edge. */
+export function walkedFractions(diagonalCount) {
+  return Array.from({ length: diagonalCount }, (_, index) => index + 1).flatMap((length) => {
+    const downwards = Array.from({ length }, (_, step) => ({ numerator: length - step, denominator: step + 1 }));
+    return length % 2 === 0 ? downwards : downwards.reverse();
+  });
+}
+
+const greatestCommonDivisor = (a, b) => (b === 0 ? a : greatestCommonDivisor(b, a % b));
+/** Whether the walk has met this number already, as a fraction in its lowest terms. */
+export const isRepeat = ({ numerator, denominator }) => greatestCommonDivisor(numerator, denominator) > 1;
+
+const TABLE_SIZE = 4;
+
+function fractionTable() {
+  const [firstX, firstY, cell, discRadius] = [96, 104, 78, 26];
+  const xOf = (numerator) => firstX + (numerator - 1) * cell;
+  const yOf = (denominator) => firstY + (denominator - 1) * cell;
+  const oneToFour = Array.from({ length: TABLE_SIZE }, (_, index) => index + 1);
+  const walk = walkedFractions(TABLE_SIZE);
+  const steps = walk.slice(1).map((to, index) => {
+    const from = walk[index];
+    const [x1, y1, x2, y2] = [xOf(from.numerator), yOf(from.denominator), xOf(to.numerator), yOf(to.denominator)];
+    const length = Math.hypot(x2 - x1, y2 - y1);
+    const [inset, exset] = [(discRadius + 1) / length, (discRadius + 4) / length];
+    return arrow(x1 + (x2 - x1) * inset, y1 + (y2 - y1) * inset, x2 - (x2 - x1) * exset, y2 - (y2 - y1) * exset, { colour: 'strand' });
+  }).join('');
+  const last = walk.at(-1);
+  const [lastX, lastY] = [xOf(last.numerator), yOf(last.denominator)];
+  const goesOn = arrow(lastX, lastY + discRadius + 4, lastX, lastY + 72, { colour: 'strand', dash: '2 8' });
+  const cells = oneToFour.flatMap((denominator) => oneToFour.map((numerator) => ring(xOf(numerator), yOf(denominator), discRadius, { fill: 'var(--white)', dash: isRepeat({ numerator, denominator }) ? '5 5' : '' })
+    + text(xOf(numerator), yOf(denominator) + 9, numerator + '/' + denominator))).join('');
+  const edges = text(xOf(2.5), 26, 'numerator')
+    + oneToFour.map((number) => text(xOf(number), 62, String(number), { cls: 'alt' }) + text(46, yOf(number) + 9, String(number), { cls: 'alt' })).join('')
+    + '<text class="svg-t" text-anchor="middle" transform="translate(26 ' + yOf(2.5) + ') rotate(-90)">denominator</text>'
+    + oneToFour.map((number) => text(xOf(TABLE_SIZE) + 46, yOf(number) + 6, '\u2026') + (number === 1 ? '' : text(xOf(number), yOf(TABLE_SIZE) + 62, '\u22ee'))).join('');
+  const ringed = oneToFour.flatMap((denominator) => oneToFour.map((numerator) => ({ numerator, denominator }))).filter(isRepeat).map(({ numerator, denominator }) => numerator + '/' + denominator).join(', ');
+  const order = walk.map(({ numerator, denominator }) => numerator + '/' + denominator).join(', ');
+  const picture = frame('foundations-fractions', 'A path through the table of positive fractions',
+    'A table of fractions with numerators 1 to 4 along the top and denominators 1 to 4 down the side. Dots show that it goes on to the right and downwards. One path of arrows runs along the diagonals, turning round at each edge: ' + order + '. A dotted arrow then leads down out of the picture. These have dashed rings: ' + ringed + '.',
+    steps + goesOn + cells + edges, { width: 420, height: 426 }).replace('<svg ', '<svg style="max-width:520px" ');
+  return '<figure class="figure-lg">' + picture + '<figcaption>The table never ends in two directions, yet one path visits every place in it. A dashed ring means that the number has an earlier place on the path, as {m:frac(2,2)} is 1 again. Leave those out and the path is a list.</figcaption></figure>';
+}
+
 export const FIGURES = {
   'foundations-pairing': pairing,
   'foundations-injective': injective,
@@ -129,4 +173,5 @@ export const FIGURES = {
   'foundations-bijective': bijective,
   'foundations-square': squareGraph,
   'foundations-hops': hops,
+  'foundations-fractions': fractionTable,
 };

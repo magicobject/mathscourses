@@ -3,6 +3,7 @@
 // come from the engine (scripts/fstats-distributions.mjs), so the picture cannot disagree with the text. The worked
 // examples of the p-value and of a lower-tailed test are drawn the same way. No description answers a question.
 import { densityCurve } from '../figure-lib.mjs';
+import { intervalRows } from '../diagram-lib.mjs';
 import { normalUpper } from '../../../../scripts/fstats-distributions.mjs';
 
 /** The critical value of a two-tailed test at the 5% level: 2.5% in each tail. */
@@ -14,6 +15,10 @@ const standardNormalDensity = (x) => Math.exp(-(x * x) / 2) / Math.sqrt(2 * Math
 export const PAGES_STATISTIC = (2.6 - 2.4) / (0.9 / Math.sqrt(100));
 export const GLOW_STICK_STATISTIC = (7.75 - 8) / (0.9 / Math.sqrt(81));
 export const ONE_TAILED_FIVE_PERCENT_CRITICAL_VALUE = normalUpper(0.05);
+
+/** Lesson 5's worked example: 80 players, and a claimed mean of 0.25 seconds. */
+export const REACTION_TIMES = { mean: 0.262, s: 0.052, players: 80, claimed: 0.25 };
+const REACTION_HALF_WIDTH = (1.96 * REACTION_TIMES.s) / Math.sqrt(REACTION_TIMES.players);
 
 export const FIGURES = {
   'large-sample-tests-critical-region': () => densityCurve({
@@ -61,5 +66,18 @@ export const FIGURES = {
     id: 'large-sample-tests-lower-tail',
     title: 'The standard normal curve with only its lower tail hatched, and the test statistic inside that tail',
     desc: 'A bell-shaped curve centred at 0. A dashed line marks the critical value, minus 1.645, and the area to the left of it is hatched. A dot for the test statistic, minus 2.5, lies further left, inside the hatched tail. The upper tail is not hatched.',
+  }),
+
+  // ---- lesson 5: a claimed value outside the interval is a claim that the test rejects ----
+  'large-sample-tests-claim-outside': () => intervalRows({
+    rows: [{ lower: REACTION_TIMES.mean - REACTION_HALF_WIDTH, upper: REACTION_TIMES.mean + REACTION_HALF_WIDTH, centre: REACTION_TIMES.mean, name: '95% interval' }],
+    claim: { at: REACTION_TIMES.claimed, label: 'claimed 0.25' },
+    from: 0.245,
+    to: 0.275,
+    ticks: [0.25, 0.26, 0.27],
+    xlabel: 'Mean reaction time, seconds',
+    id: 'large-sample-tests-claim-outside',
+    title: 'The 95% interval for the mean reaction time, with the claimed mean outside it',
+    desc: 'A segment on a number line, with a dot at the sample mean in its centre. A dashed line marks the claimed mean, 0.25. It is a little to the left of the lower end of the interval, so the claim is outside.',
   }),
 };
