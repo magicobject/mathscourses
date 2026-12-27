@@ -18,3 +18,23 @@ for (const path of pages) {
     }
   });
 }
+
+// The big letters that head each part of a glossary, in every mode. Only KS2 and KS3 have a dark theme; the others are
+// checked in the dark too, so a theme added later is covered.
+const glossaries = ['courses/gcse', 'courses/a-level', 'courses/a-level-mechanics', 'courses/beyond', 'courses/further-mechanics', 'courses/further-pure',
+  'courses/further-statistics', 'courses/ks2', 'courses/ks3', 'university'];
+
+for (const course of glossaries) {
+  test(`/${course}/glossary.html: the letter headings are readable in light and dark, plain and tinted`, async ({ page }) => {
+    await page.goto(`/${course}/glossary.html`);
+    const letter = page.locator('.g-letter-h').first();
+    await expect(letter).toBeVisible();
+    for (const scheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      for (const tinted of [false, true]) {
+        await page.evaluate((on) => document.documentElement.classList.toggle('read-tint', on), tinted);
+        expect.soft(await faintText(letter), `${scheme}${tinted ? ', tinted' : ''}`).toEqual([]);
+      }
+    }
+  });
+}

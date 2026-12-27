@@ -27,10 +27,13 @@
   --c-term:#0a6a6a;        --t-term:#dff1f1;
   --c-right:#15702f;       --t-right:#e1f3e6;
   --c-oops:#a8321f;        --t-oops:#fbe6e1;
-  /* A page with no topic colour: a darker gold than --gold (#c19a49, 2.63:1 on white), because it is used for words and behind them
-     (the question number, "Why:"). #856322: on white 5.52:1, on the tinted card #fffaf0 5.30:1, on --paper #f8f5ee 5.07:1, on the
-     tinted page #fdf1d6 4.92:1; white or #fffaf0 on it, the same figures. KS1's dark themes use --gold. */
-  --strand:#856322;
+  /* Gold for words: darker than --gold (#c19a49, 2.63:1 on white), which stays for decoration and dark backgrounds. #856322: on white
+     5.52:1, on the tinted card #fffaf0 5.30:1, on --paper #f8f5ee 5.07:1, on the tinted page #fdf1d6 4.92:1; white or #fffaf0 on it,
+     the same figures. Used by the glossary's letter headings and, as the strand colour of a page with no topic colour, by the
+     question number and "Why:". KS1's dark themes use --gold for the strand. KS2 and KS3 draw the letters in their ink; only the
+     line under them is this gold (3.3:1 on their dark pages). */
+  --gold-text:#856322;
+  --strand:var(--gold-text);
   --tint:var(--paper-dim);
 }
 
@@ -483,7 +486,7 @@ footer li a{display:inline-block;padding:.45rem .25rem;}
 .q-feedback.nearly::before{content:"\2248\00a0Nearly: ";content:"\2248\00a0Nearly: " / "";}
 /* ---------- glossary ---------- */
 .glossary .g-letter{padding:0;margin-top:28px;}
-.g-letter-h{font-size:2.2rem;color:var(--gold);border-bottom:2px solid var(--gold);margin:0 0 10px;}
+.g-letter-h{font-size:2.2rem;color:var(--gold-text);border-bottom:2px solid var(--gold-text);margin:0 0 10px;}
 .g-entry{background:var(--white);border:1px solid var(--line);border-left:7px solid var(--strand);border-radius:var(--radius);padding:4px 22px 10px;margin:14px 0;}
 .g-entry:target{box-shadow:0 0 0 3px var(--navy);}
 .g-entry.strand-number{--strand:var(--c-number);}
