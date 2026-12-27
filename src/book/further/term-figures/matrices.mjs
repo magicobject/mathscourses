@@ -89,8 +89,8 @@ function leadingDiagonal() {
   let body = g.cell(0, 0, TINTED) + g.cell(1, 1, TINTED) + g.cell(2, 2, TINTED) + g.svg;
   body += arrow(g.left - 50, g.top - 26, g.left - 8, g.top + 2, { colour: 'strand', width: 3 }) + arrow(g.right + 8, g.bottom - 2, g.right + 50, g.bottom + 26, { colour: 'strand', width: 3 });
   body += text(g.left - 50, g.top - 34, 'top left', { cls: 'small', anchor: 'middle' }) + text(g.right + 30, g.bottom + 56, 'bottom right', { cls: 'small', anchor: 'middle' });
-  body += text(260, 336, 'leading diagonal: 4, 7, 9', { cls: 'alt' });
-  return frame('leading-diagonal', 'The leading diagonal', 'A 3 by 3 matrix with the entries 4, 7 and 9 shaded. They run in a line from the top left corner to the bottom right corner, marked with arrows. These three entries are the leading diagonal.', body);
+  body += text(260, 356, 'leading diagonal: 4, 7, 9', { cls: 'alt' });
+  return frame('leading-diagonal', 'The leading diagonal', 'A 3 by 3 matrix with the entries 4, 7 and 9 shaded. They run in a line from the top left corner to the bottom right corner, marked with arrows. These three entries are the leading diagonal.', body, { height: 376 });
 }
 
 function matrixMultiplication() {
@@ -242,8 +242,8 @@ function inverseFig() {
   body += `<path class="curve" style="fill:none" d="M120 160 C 180 60, 340 60, 396 156"/>` + arrow(380, 132, 400, 164, { colour: 'strand', width: 4 });
   body += `<path class="curve-b" style="fill:none" d="M400 200 C 340 300, 180 300, 124 204"/>` + arrow(140, 228, 120, 196, { colour: 'ink', width: 4 });
   body += text(260, 70, 'M', { cls: 'big alt' }) + text(260, 316, 'M^-1', { cls: 'big' });
-  body += text(260, 352, 'M^-1 M = I: back where you started', { cls: 'small' });
-  return frame('inverse-matrix', 'A matrix and its inverse', 'Two points, P and Q. A solid curved arrow labelled M goes from P to Q. A dashed curved arrow labelled M inverse comes back from Q to P. Doing M and then its inverse leaves every point where it started, so M inverse times M is the identity matrix.', body);
+  body += text(260, 362, 'M^-1 M = I: back where you started', { cls: 'small' });
+  return frame('inverse-matrix', 'A matrix and its inverse', 'Two points, P and Q. A solid curved arrow labelled M goes from P to Q. A dashed curved arrow labelled M inverse comes back from Q to P. Doing M and then its inverse leaves every point where it started, so M inverse times M is the identity matrix.', body, { height: 380 });
 }
 
 function singularFig() {

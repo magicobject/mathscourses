@@ -170,7 +170,7 @@ function vectorEquationOfALine() {
     + text(ax / 2 + 70, (ay + 300) / 2 + 14, 'a', { cls: 'big', anchor: 'start' })
     + text(496, 42, `r = a + ${LAMBDA}d`, { cls: 'big alt', anchor: 'end' });
   return frame('vector-equation-of-a-line', 'A line in three dimensions from a point and a direction',
-    'A line in three dimensions drawn in perspective with the x, y and z axes. A dashed arrow a goes from the origin to a point A on the line. A thick red arrow d, along the line, goes from A to a second point R. Every point of the line is reached by going to A and then some number lambda of steps of d.', body);
+    'A line in three dimensions drawn in perspective with the x, y and z axes. A dashed arrow a goes from the origin to a point A on the line. A thick red arrow d, along the line, goes from A to a second point R. Every point of the line is reached by going to A and then some number lambda of steps of d.', body, { height: 376 });
 }
 
 /** Two skew lines: the x-axis, and a line parallel to the y-axis at height `gap`. */
@@ -240,7 +240,7 @@ function angleBetweenTwoPlanes() {
   const far = polarPoint(q[0], q[1], 190, theta);
   const near = polarPoint(q[0], q[1], -60, theta);
   // The two normals are copied to one point on the left, where the angle between them can be seen.
-  const c = [110, 190];
+  const c = [130, 190];
   const n1 = polarPoint(c[0], c[1], 100, 90);
   const n2 = polarPoint(c[0], c[1], 100, 90 + theta);
   const body = seg(300, q[1], 490, q[1], 'line') + seg(190, q[1], 300, q[1], 'line')
@@ -462,7 +462,7 @@ function directionCosines() {
     + arc3d(project, [1, 0, 0], direction, 1.0)
     + arc3d(project, [0, 1, 0], direction, 1.3)
     + arc3d(project, [0, 0, 1], direction, 1.6)
-    + arcLabel(project, [1, 0, 0], direction, 1.0, ALPHA, 0, 22)
+    + arcLabel(project, [1, 0, 0], direction, 1.0, ALPHA, -22, 8)
     + arcLabel(project, [0, 1, 0], direction, 1.3, BETA, 8, 28)
     + arcLabel(project, [0, 0, 1], direction, 1.6, GAMMA, -22, 0)
     + text(tip[0] + 14, tip[1] - 4, '(l, m, n)', { cls: 'tangent-t', anchor: 'start' })

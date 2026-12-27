@@ -1,6 +1,8 @@
 // Marks added to a graph drawn with plane() from ../alevel/figure-lib.mjs: scale numbers outside the grid, a heavier stretch of a
 // curve, and a stretch of the x-axis with its two ends. A heavier stroke is always named in words on the picture or in its caption.
 import { label } from '../alevel/figure-lib.mjs';
+import { argand } from './figure-lib.mjs';
+import { withoutOriginLabel } from './term-figures/tick-labels.mjs';
 
 const px = (value) => value.toFixed(2);
 
@@ -48,4 +50,19 @@ export function heavyCurve(graph, fn, from, to, { strokeWidth = 10 } = {}) {
 export function axisStretch(graph, from, to, { fromEnd, toEnd, strokeWidth = 10 }) {
   graph.raw(`<line class="curve" style="stroke-width:${strokeWidth}" data-stretch="${from},${to}" x1="${px(graph.X(from))}" y1="${px(graph.Y(0))}" x2="${px(graph.X(to))}" y2="${px(graph.Y(0))}"/>`);
   for (const [x, end] of [[from, fromEnd], [to, toEnd]]) if (end !== 'goes on') graph.point(x, 0, { open: end === 'left out' });
+}
+
+/**
+ * An Argand diagram with its scale numbers along the lower and left edges of the grid instead of beside the axes, where a dot, a line
+ * or a circle of the picture would run through them. Takes the options of argand(); the ranges must be whole numbers.
+ */
+export function argandWithEdgeNumbers({ re, im, ...options }) {
+  const wholeNumbers = ([from, to]) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
+  const imaginaryName = (value) => ({ '-1': '-i', 0: '0', 1: 'i' })[value] ?? `${value}i`;
+  const diagram = argand({ re, im, ...options, hideTicks: { re: wholeNumbers(re), im: wholeNumbers(im) } });
+  for (const x of wholeNumbers(re)) diagram.text(x, im[0], String(x), { dy: 42 });
+  for (const y of wholeNumbers(im).slice(1)) diagram.text(re[0], y, imaginaryName(y), { dx: -10, dy: 9, anchor: 'end' });
+  const drawWithOriginName = diagram.svg;
+  diagram.svg = (meta) => withoutOriginLabel(drawWithOriginName(meta));
+  return diagram;
 }

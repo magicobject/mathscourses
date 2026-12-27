@@ -173,7 +173,7 @@ export const FIGURES = {
   },
   // ---- lesson 2: a shear, whose x-axis is a line of invariant points (the worked figure gives the numbers) ----
   'invariant-points-lines-shear': () => {
-    const picture = transform([[1, 2], [0, 1]], { x: [-1, 4], y: [-1, 2], basisLabels: [`i${PRIME}`, `j${PRIME}`] });
+    const picture = transform([[1, 2], [0, 1]], { x: [-1, 4], y: [-1, 2], basisLabels: [`i${PRIME}`, `j${PRIME}`], basisLabelAlong: [0.5, 0.75] });
     return picture.svg({
       id: 'invariant-points-lines-shear',
       title: 'The unit square and its image under the matrix with rows 1, 2 and 0, 1',

@@ -3,6 +3,7 @@
 // figure classes of public/css/book-alevel.css. The surfaces are wireframes in a simple oblique view: x runs down to the left,
 // y to the right and z up, and every point is worked out from the function named beside it. docs/glossary-structure.md, "Diagrams".
 import { frame, graph, equal, opts, text, seg, ring, dot, rect, poly, arrow, box, TINT, SOLID } from '../../alevel/term-figures/draw.mjs';
+import { unlabelledMinusOne } from './tick-labels.mjs';
 
 const TIMES = '\u00d7';
 const round = (n) => Math.round(n * 100) / 100;
@@ -381,13 +382,13 @@ function sectionOfASurface() {
 }
 
 function partialDerivative() {
-  const p = graph({ xmin: -3, xmax: 3.5, ymin: -1, ymax: 5, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'z', height: 370 });
+  const p = graph({ xmin: -3, xmax: 3.5, ymin: -1, ymax: 5, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'z', height: 370, xtickFormat: (x) => (Math.abs(x) === 3 ? '' : String(x)), ytickFormat: unlabelledMinusOne });
   const section = (x) => 3.5 - (x * x) / 2;
   p.curve(section, { from: -2.9, to: 3.1 });
   p.line(-0.6, 4.6, 3.2, 0.8, { cls: 'tangent' });
   p.point(1, 3, { label: '' });
   p.text(-2.9, 4.4, 'y held at 1', { anchor: 'start', cls: 'small' });
-  p.text(2.1, 2.6, 'gradient f_x', { anchor: 'start', cls: 'tangent-t' });
+  p.text(2.1, 2.6, 'gradient f_x', { anchor: 'start', cls: 'tangent-t', dx: -16 });
   return p.svg(opts('partial-derivative', 'A partial derivative as the gradient of a section', 'A graph of z against x for the surface z equals 4 minus half x squared minus half y squared, with y held at 1. The section is an upside-down U-shaped curve. A red tangent line touches it at the dot where x is 1, labelled gradient f x. The gradient of that tangent is the partial derivative with respect to x at that point.'));
 }
 
@@ -399,8 +400,8 @@ function contourLine() {
     // labels alternate above and below the x-axis, where each circle crosses it, so neighbours never touch
     p.text(r, 0, String(height), { cls: 'small', dx: 2, dy: k % 2 === 0 ? -12 : 30 });
   });
-  p.text(3.0, -2.6, 'closer together:', { cls: 'small alt', anchor: 'start', dx: -30 });
-  p.text(3.0, -3.1, 'steeper', { cls: 'small alt', anchor: 'start', dx: -30 });
+  p.note(508, p.Y(-2.9), 'closer together:', { cls: 'small alt', anchor: 'end' });
+  p.note(508, p.Y(-2.9) + 30, 'steeper', { cls: 'small alt', anchor: 'end' });
   return p.svg(opts('contour-line', 'Contour lines of a bowl', 'Four circles centred on the origin of the x y plane, labelled 2, 4, 6 and 8 from the inside out. They are the contour lines of z equals x squared plus y squared: each joins the points where z has that value. The circles get closer together going outwards, where the surface is steeper.'));
 }
 

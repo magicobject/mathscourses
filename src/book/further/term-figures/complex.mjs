@@ -15,9 +15,10 @@ const TURN = 2 * Math.PI;
 const TWO_LINE_MARGIN = 100;
 const TALL = TWO_LINE_MARGIN - 52;
 
+const imaginaryTick = (y) => (y === 1 ? 'i' : y === -1 ? '-i' : `${y}i`);
+
 /** An Argand diagram: x runs from xmin to xmax, the imaginary axis is centred on cy, and the vertical ticks read i, 2i, 3i. */
 function argand({ xmin, xmax, cy, height = 360, ...rest }) {
-  const imaginaryTick = (y) => (y === 1 ? 'i' : y === -1 ? '-i' : `${y}i`);
   return equal({ xmin, xmax, cy, height, xlabel: 'Re', ylabel: 'Im', grid: false, ytickFormat: imaginaryTick, ...rest });
 }
 
@@ -338,7 +339,8 @@ const addWithoutOrigin = (id, p, title, desc) => { add(id, p, title, desc); FIGS
 }
 
 {
-  const p = argand({ xmin: -3, xmax: 5, cy: 2, height: 440 });
+  // the locus line runs through 5i and -i crowds -1, so those two numbers are left off
+  const p = argand({ xmin: -3, xmax: 5, cy: 2, height: 440, right: 64, ytickFormat: (y) => (y === 5 || y === -1 ? '' : imaginaryTick(y)) });
   const a = [-1, 1];
   const b = [3, 3];
   const midpoint = [1, 2];

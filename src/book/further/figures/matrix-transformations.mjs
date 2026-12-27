@@ -141,7 +141,7 @@ const TURN_STEP = Object.freeze({ matrix: QUARTER_TURN, words: 'quarter turn ant
 export const FIGURES = {
   // ---- lesson 1: the columns of a matrix are the images of i and j (the worked example gives the numbers, so the description does too) ----
   'matrix-transformations-columns': () => {
-    const picture = transform([[2, 1], [1, 2]], { x: [-1, 4], y: [-1, 4], basisLabels: [`i${PRIME}`, `j${PRIME}`] });
+    const picture = transform([[2, 1], [1, 2]], { x: [-1, 4], y: [-1, 4], basisLabels: [`i${PRIME}`, `j${PRIME}`], basisLabelAlong: [0.75, 0.75] });
     return picture.svg({
       id: 'matrix-transformations-columns',
       title: 'The unit square and its image under the matrix with rows 2, 1 and 1, 2',

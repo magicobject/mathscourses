@@ -2,6 +2,7 @@
 // Each is an Argand diagram drawn from the complex numbers it shows, so a picture cannot disagree with the working.
 // The titles and descriptions of the figures that go with a question do not give the answer.
 import { argand } from '../figure-lib.mjs';
+import { argandWithEdgeNumbers } from '../graph-marks.mjs';
 
 /** The description every question figure starts with: the ranges, so a screen reader knows the size of the picture and not the answer. */
 const axesDescription = (re, im) => `Axes marked Re and Im, with the same scale on both. The real axis runs from ${re[0]} to ${re[1]} and the imaginary axis from ${im[0]} to ${im[1]}, with one unit between ticks.`;
@@ -83,7 +84,7 @@ export const FIGURES = {
   },
 
   'complex-exponential-form-choose-point': () => {
-    const diagram = argand({ re: [-2, 2], im: [-2, 2] });
+    const diagram = argandWithEdgeNumbers({ re: [-2, 2], im: [-2, 2] });
     diagram.circle([0, 0], 1);
     diagram.point(SQRT3 / 2, 0.5, { label: 'A' });
     diagram.point(-SQRT3 / 2, 0.5, { label: 'B', dx: -12, anchor: 'end' });

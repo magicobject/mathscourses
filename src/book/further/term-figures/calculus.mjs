@@ -3,7 +3,7 @@
 // pictures that are not graphs (a ring, a triangle) are drawn in pixels with frame(). Every number printed on a picture is
 // computed from the same function that draws it. Source is plain ASCII: Greek letters and signs are built with fromCharCode.
 import { graph, equal, frame, opts, text, seg, ring, poly, arrow, garrow, TINT } from '../../alevel/term-figures/draw.mjs';
-import { withoutOriginLabel } from './tick-labels.mjs';
+import { withoutOriginLabel, unlabelledMinusOne } from './tick-labels.mjs';
 
 const PI_SIGN = String.fromCharCode(0x3c0);
 const THETA = String.fromCharCode(0x3b8);
@@ -235,7 +235,7 @@ function cycloid() {
 // ---------- Calculus of inverse trig functions ----------
 
 function derivativeOfArctan() {
-  const p = graph({ xmin: -5.5, xmax: 5.5, ymin: -2.1, ymax: 2.1, xstep: 1, ystep: 1 });
+  const p = graph({ xmin: -5.5, xmax: 5.5, ymin: -2.1, ymax: 2.1, xstep: 1, ystep: 1, xtickFormat: unlabelledMinusOne, ytickFormat: unlabelledMinusOne });
   p.hline(PI / 2).hline(-PI / 2);
   p.curve(Math.atan);
   p.line(-1.3, -1.3, 1.3, 1.3, { cls: 'tangent' });
@@ -243,7 +243,7 @@ function derivativeOfArctan() {
   p.text(5.3, -PI / 2, `y = -${PI_SIGN}/2`, { cls: 'small', anchor: 'end', dy: 28 });
   p.text(5.3, 0.55, 'y = arctan x', { cls: 'alt', anchor: 'end' });
   p.text(-1.0, 0.8, 'gradient 1 at O', { cls: 'small tangent-t', anchor: 'end' });
-  return p.svg(opts('derivative-of-arctan', 'The graph of arctan x and its gradient', 'The solid curve y equals arctan x, rising from left to right between two dashed horizontal lines at y equals minus pi over 2 and y equals pi over 2, which it approaches but never reaches. A red tangent at the origin has gradient 1. Away from the origin the curve flattens, so its gradient, 1 over 1 plus x squared, gets smaller but stays positive for every x.'));
+  return withoutOriginLabel(p.svg(opts('derivative-of-arctan', 'The graph of arctan x and its gradient', 'The solid curve y equals arctan x, rising from left to right between two dashed horizontal lines at y equals minus pi over 2 and y equals pi over 2, which it approaches but never reaches. A red tangent at the origin has gradient 1. Away from the origin the curve flattens, so its gradient, 1 over 1 plus x squared, gets smaller but stays positive for every x.')));
 }
 
 function trigSubstitution() {

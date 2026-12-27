@@ -473,7 +473,7 @@ export const FIGURES = {
     drawCurve(graph, CURVES.circle, RANGES.circle, 'curve-b');
     const meetX = 1.5 * Math.cos(Math.PI / 3);
     const meetY = 1.5 * Math.sin(Math.PI / 3);
-    graph.point(meetX, meetY, { label: '(3/2, \u03c0/3)', dx: 12, dy: -14 });
+    graph.point(meetX, meetY, { label: '(3/2, \u03c0/3)', dx: 12, dy: -46 });
     graph.point(meetX, -meetY, { dx: 12, dy: 28 });
     graph.point(0, 0, { open: true });
     const picture = finish(graph, {

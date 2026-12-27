@@ -3,6 +3,7 @@
 // The lesson figures label each boundary with its inequality. The question figures never do: their legend rows say only whether the
 // boundary is dashed or solid, and their titles and descriptions say which side is shaded (a screen reader needs that) but give no numbers.
 import { argand } from '../figure-lib.mjs';
+import { argandWithEdgeNumbers } from '../graph-marks.mjs';
 
 const PI = Math.PI;
 
@@ -168,7 +169,7 @@ export const FIGURES = {
   },
 
   'complex-loci-find-radius': () => {
-    const diagram = argand({ re: [-4, 5], im: [-5, 3] });
+    const diagram = argandWithEdgeNumbers({ re: [-4, 5], im: [-5, 3] });
     diagram.circle([1, -1], 3);
     return diagram.svg({
       id: 'complex-loci-find-radius',
@@ -198,7 +199,7 @@ export const FIGURES = {
   },
 
   'complex-loci-find-line': () => {
-    const diagram = argand({ re: [-5, 4], im: [-3, 3] });
+    const diagram = argandWithEdgeNumbers({ re: [-5, 4], im: [-3, 3] });
     diagram.line({ re: -3 });
     return diagram.svg({
       id: 'complex-loci-find-line',
@@ -208,7 +209,7 @@ export const FIGURES = {
   },
 
   'complex-loci-find-lines-meet': () => {
-    const diagram = argand({ re: [-3, 5], im: [-3, 3] });
+    const diagram = argandWithEdgeNumbers({ re: [-3, 5], im: [-3, 3] });
     diagram.line({ re: 2 });
     diagram.line({ im: -1 });
     return diagram.svg({

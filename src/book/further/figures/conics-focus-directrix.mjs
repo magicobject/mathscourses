@@ -186,7 +186,7 @@ export const FIGURES = {
     graph.point(10, 0, { label: 'S', dx: 14, dy: 36 });
     graph.point(10, 32 / 3, { label: 'P', dx: 14, dy: 34 });
     graph.point(18 / 5, 32 / 3, { label: 'M', dx: -16, dy: -12, anchor: 'end' });
-    graph.text(18 / 5, -11.2, 'directrix', { anchor: 'start', dx: 14 });
+    graph.text(18 / 5, -11.7, 'directrix', { anchor: 'start', dx: 6 });
     return graph.svg({
       id: 'conics-focus-directrix-hyperbola',
       title: 'The hyperbola x squared over 36 minus y squared over 64 equals 1, with a focus S on its right-hand branch, a directrix, and a point P with the distances to both marked',

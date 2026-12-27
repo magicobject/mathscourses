@@ -3,6 +3,7 @@
 // The titles and descriptions of the figures that go with a question do not give the answer, but they do say where every
 // marked point is, so a reader who cannot see the picture has what the question needs.
 import { argand } from '../figure-lib.mjs';
+import { argandWithEdgeNumbers } from '../graph-marks.mjs';
 import { plane, label } from '../../alevel/figure-lib.mjs';
 
 /** The description every question figure starts with: the ranges, so a screen reader knows the size of the picture and not the answer. */
@@ -263,7 +264,7 @@ export const FIGURES = {
 
   // ---- questions: no answers in the title or description ----
   'complex-roots-find-vertex': () => {
-    const diagram = argand({ re: [-5, 5], im: [-5, 5] });
+    const diagram = argandWithEdgeNumbers({ re: [-5, 5], im: [-5, 5] });
     diagram.circle([0, 0], 4);
     diagram.point(0, 4, { label: 'P', dx: 12 });
     return diagram.svg({
@@ -274,7 +275,7 @@ export const FIGURES = {
   },
 
   'complex-roots-choose-vertex': () => {
-    const diagram = argand({ re: [-3, 3], im: [-3, 3] });
+    const diagram = argandWithEdgeNumbers({ re: [-3, 3], im: [-3, 3] });
     diagram.circle([0, 0], 2);
     diagram.point(1, SQRT3, { label: 'A' });
     diagram.point(SQRT3, 1, { label: 'B', dy: 26 });
