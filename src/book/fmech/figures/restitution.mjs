@@ -5,8 +5,30 @@
 // signed equation). An unknown velocity after a collision is a letter, drawn in the positive direction. A figure on a
 // question carries only the question's given values and a letter for what is asked.
 import { collisionLine } from '../figure-lib.mjs';
+import { dimension, dot, fmt, guideLine, namedArrow, sketch, surface, words } from '../figure-parts.mjs';
 
 const speed = (text, direction) => (direction ? { label: `${text} m s^-1`, direction } : { label: `${text} m s^-1` });
+
+/** The bounce on a floor is drawn for this value of e, so the rebound height is e squared times the drop. */
+export const DRAWN_E = 0.7;
+
+/** A ball dropped onto a floor at three moments: at rest at height h, at the floor, and at its rebound height. */
+function floorBounceFigure(meta) {
+  const [floorY, drop, radius] = [370, 280, 13];
+  const rebound = DRAWN_E ** 2 * drop;
+  const ballAt = (x, height) => dot([x, floorY - height - radius], radius);
+  const heightLine = (x, height, name) => [guideLine([x, floorY - height], [x + 64, floorY - height]), dimension([x + 56, floorY - height], [x + 56, floorY], 0, name, [14, 8, 'start'], { guides: false })];
+  const arrivalSpeed = 150;
+  return sketch('floorBounce', meta, 720, 430, [
+    surface([30, floorY], [690, floorY], [-12, 14]),
+    ballAt(110, drop), heightLine(110, drop, 'h'), words([110, floorY - drop - 44], 'at rest', { small: true }),
+    ballAt(350, 0),
+    namedArrow([330, floorY - 34 - arrivalSpeed], 270, arrivalSpeed, 'u', [-14, -70, 'end'], { kind: 'velocity', small: true }),
+    namedArrow([370, floorY - 34], 90, DRAWN_E * arrivalSpeed, 'e u', [14, 40, 'start'], { kind: 'velocity', small: true }),
+    ballAt(570, rebound), heightLine(570, rebound, 'e^2 h'), words([570, floorY - rebound - 44], 'at rest', { small: true }),
+    words([120, floorY + 46], 'dropped', { small: true }), words([350, floorY + 46], 'at the floor', { small: true }), words([590, floorY + 46], 'highest point', { small: true }),
+  ], `data-heights="${fmt(drop)},${fmt(rebound)}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: how bouncy? ----
@@ -127,5 +149,12 @@ export const FIGURES = {
       { label: 'A', mass: '4 kg', before: speed('2.5') },
       { label: 'B', mass: '1 kg', before: null },
     ],
+  }),
+
+  // ---- lesson 2: a floor is a wall lying down ----
+  'restitution-floor-bounce': () => floorBounceFigure({
+    id: 'restitution-floor-bounce',
+    title: 'A ball dropped onto a floor: at its starting height, at the floor, and at its rebound height',
+    desc: 'Three stages of one bounce, side by side above a floor. First the ball is at rest at a height h. Next it is at the floor, with a dashed arrow pointing down labelled u, its speed as it hits the floor, and a shorter dashed arrow pointing up labelled e u, its speed as it leaves. Last it is at rest at its highest point, at a smaller height labelled e squared h.',
   }),
 };

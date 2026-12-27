@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES } from '../src/book/fmech/figures/momentum-impulse.mjs';
+import { FIGURES, SQUASH_BALL } from '../src/book/fmech/figures/momentum-impulse.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/momentum-impulse.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/momentum-impulse.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -237,4 +237,22 @@ test('no ladder rung prints a number that only the solution works out', () => {
     }
   }
   assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+test('the two contact rectangles have the same area, the impulse of the squash ball', () => {
+  const svg = FIGURES['momentum-impulse-same-impulse']();
+  const contacts = [...svg.matchAll(/data-force="([\d.]+)" data-time="([\d.]+)"/g)].map((match) => [Number(match[1]), Number(match[2])]);
+  assert.equal(contacts.length, 2);
+  for (const [force, time] of contacts) assert.ok(Math.abs(force * time - SQUASH_BALL.impulse) < 1e-9);
+  assert.equal(contacts[0][1], SQUASH_BALL.shortContact);
+  assert.equal(contacts[1][1], 2 * contacts[0][1]);
+  assert.ok(Math.abs(SQUASH_BALL.impulse - 0.3 * (14 + 9)) < 1e-9, 'the impulse of the worked example');
+});
+
+test('the dashed rectangle has the same area as the region under the contact force', () => {
+  const svg = FIGURES['momentum-impulse-average-force']();
+  const area = /data-area="contact"[^>]*points="([^"]+)"/.exec(svg)[1].split(' ').map((pair) => pair.split(',').map(Number));
+  const underCurve = area.slice(1).reduce((sum, [x, y], index) => sum + (x - area[index][0]) * (area[0][1] - (y + area[index][1]) / 2), 0);
+  const [average, contact] = [/data-average="([\d.]+)"/, /data-contact="([\d.]+)"/].map((pattern) => Number(pattern.exec(svg)[1]));
+  assert.ok(Math.abs(underCurve / (average * contact) - 1) < 0.005);
 });
