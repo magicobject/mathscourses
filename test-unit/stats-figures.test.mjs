@@ -218,3 +218,18 @@ test('distributionBars can label every other value (xTickStep), so a long axis s
   assert.equal([...second.matchAll(/<rect class="stat-bar"/g)].length, 11);
   assert.throws(() => distributionBars({ table, xTickStep: 0, xlabel: 'x', id: 'z', title: 't', desc: 'd' }), /xTickStep/);
 });
+
+test('distributionBars takes ymax, so several charts can share one vertical scale', () => {
+  const chart = (table, extra = {}) => distributionBars({ table, xlabel: 'x', id: 'shared', title: 't', desc: 'd', ...extra });
+  const heightAt = (svg, x) => Number(new RegExp(`data-x="${x}"[^>]* height="([\\d.]+)"`).exec(svg)[1]);
+  const low = [[0, 0.2], [1, 0.2], [2, 0.2], [3, 0.2], [4, 0.2]];
+  const high = [[0, 0.1], [1, 0.1], [2, 0.6], [3, 0.1], [4, 0.1]];
+  const perUnit = (table, x, extra) => heightAt(chart(table, extra), x) / table[x][1];
+  assert.ok(Math.abs(perUnit(low, 2) - perUnit(high, 2)) > 50, 'on their own scales, equal probabilities have different heights');
+  const shared = { ymax: 0.7, yStep: 0.1 };
+  assert.ok(Math.abs(perUnit(low, 2, shared) - perUnit(high, 2, shared)) < 0.1, 'on one scale they have the same height');
+  assert.deepEqual(numbers(chart(low, shared), 'data-tick-y'), numbers(chart(high, shared), 'data-tick-y'));
+  assert.throws(() => chart(high, { ymax: 0.5 }), /ymax 0.5 is below the tallest bar, 0.6/);
+  assert.throws(() => chart(high, { ymax: Number.NaN }), /ymax/);
+  assert.throws(() => chart(high, { ymax: 2 }), /above 1/);
+});

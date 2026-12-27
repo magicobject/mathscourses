@@ -550,9 +550,9 @@ test('the multiple-choice questions have the right option, and the facts they qu
 // ---------- the figures ----------
 
 test('every figure is drawn from the n and p it names, and the page uses each one once', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-binomial-at-most-bars', 'normal-binomial-at-most-blocks', 'normal-binomial-at-most-curve', 'normal-binomial-correction-strips', 'normal-binomial-flip-boundary', 'normal-binomial-more-than-28', 'normal-binomial-poor', 'normal-binomial-skewed', 'normal-binomial-skewed-curve', 'normal-binomial-symmetric', 'normal-binomial-symmetric-curve', 'normal-binomial-which-fit']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['normal-binomial-at-most-bars', 'normal-binomial-at-most-blocks', 'normal-binomial-at-most-curve', 'normal-binomial-correction-strips', 'normal-binomial-fifty-half', 'normal-binomial-fifty-nine-tenths', 'normal-binomial-flip-boundary', 'normal-binomial-left-tail', 'normal-binomial-more-than-28', 'normal-binomial-poor', 'normal-binomial-skewed', 'normal-binomial-skewed-curve', 'normal-binomial-symmetric', 'normal-binomial-symmetric-curve', 'normal-binomial-which-fit']);
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `${id} is used once`);
-  for (const [id, n, p] of [['normal-binomial-symmetric', 16, 0.5], ['normal-binomial-skewed', 16, 0.1], ['normal-binomial-at-most-bars', 16, 0.5], ['normal-binomial-at-most-blocks', 16, 0.5], ['normal-binomial-which-fit', 24, 0.1]]) {
+  for (const [id, n, p] of [['normal-binomial-fifty-half', 50, 0.5], ['normal-binomial-fifty-nine-tenths', 50, 0.9], ['normal-binomial-left-tail', 45, 0.92], ['normal-binomial-symmetric', 16, 0.5], ['normal-binomial-skewed', 16, 0.1], ['normal-binomial-at-most-bars', 16, 0.5], ['normal-binomial-at-most-blocks', 16, 0.5], ['normal-binomial-which-fit', 24, 0.1]]) {
     const svg = FIGURES[id]();
     const bars = [...svg.matchAll(/data-x="(\d+)" data-p="([\d.e-]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
     const table = pmfTable(n, p);
@@ -754,4 +754,21 @@ test('the curves that do not fit miss their bars where the descriptions say they
   assert.ok(skewed.curve(0) < 0.8 * skewed.bars[0] && skewed.curve(3) > skewed.bars[3]);
   const poor = read('normal-binomial-poor');
   assert.ok(poor.curve(0) < poor.bars[0] && poor.curve(1) < poor.bars[1]);
+});
+
+test('the two charts of 50 trials share both scales, and each is almost zero where its description says', () => {
+  const ticks = (id, axis) => [...FIGURES[id]().matchAll(new RegExp(`data-tick-${axis}="([\\d.]+)"[^>]* ${axis}="([\\d.]+)"`, 'g'))].map((found) => [found[1], found[2]]);
+  for (const axis of ['x', 'y']) {
+    assert.ok(ticks('normal-binomial-fifty-half', axis).length >= 4);
+    assert.deepEqual(ticks('normal-binomial-fifty-half', axis), ticks('normal-binomial-fifty-nine-tenths', axis));
+  }
+  for (const [id, n, p] of [['normal-binomial-fifty-half', 50, 0.5], ['normal-binomial-fifty-nine-tenths', 50, 0.9], ['normal-binomial-left-tail', 45, 0.92]]) {
+    const desc = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(FIGURES[id]())[1];
+    const mode = Number(/tallest bar is at x = (\d+)/.exec(desc)[1]);
+    const from = Number(/almost zero below (\d+)/.exec(desc)[1]);
+    const to = Number(/ and above (\d+)/.exec(desc)?.[1] ?? n);
+    const table = pmfTable(n, p);
+    assert.equal(table.indexOf(Math.max(...table)), mode);
+    table.forEach((height, x) => assert.ok(x >= from && x <= to || height < 0.002, `B(${n}, ${p}) at ${x}`));
+  }
 });

@@ -629,6 +629,7 @@ test('every figure is the distribution it names, its hatched bars are exactly th
   const expected = {
     'hypothesis-binomial-coin-region': [20, 0.5, upper(0.05)],
     'hypothesis-binomial-dice-regions': [30, 1 / 6, two(0.1)],
+    'hypothesis-binomial-lights-region': [25, 0.3, lower(0.1)],
     'hypothesis-binomial-which-level': [12, 0.3, upper(0.01)],
   };
   assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'hypothesis-binomial-one-bar', 'hypothesis-binomial-p-value', 'hypothesis-binomial-tails', 'hypothesis-binomial-bolts', 'hypothesis-binomial-growing-region'].sort());
@@ -846,4 +847,13 @@ test('the bolts chart hatches 0 and 1, a total of 0.1900, and the bars it leaves
   assert.deepEqual(bars.map(([x]) => x), run(0, 12));
   for (const [x, height] of bars) assert.ok(Math.abs(height - b.eq(x)) < 1e-6);
   for (const x of run(13, 50)) assert.ok(b.eq(x) < 0.0001);
+});
+
+test('the lights chart is tallest and almost zero where its description says', () => {
+  const desc = /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(FIGURES['hypothesis-binomial-lights-region']())[1];
+  const b = binomial(25, 0.3);
+  const heights = run(0, 25).map((x) => b.eq(x));
+  assert.equal(heights.indexOf(Math.max(...heights)), Number(/tallest bar is at x = (\d+)/.exec(desc)[1]));
+  const from = Number(/almost zero from (\d+) upwards/.exec(desc)[1]);
+  heights.forEach((height, x) => assert.ok(x < from || height < 0.002, `${x}`));
 });
