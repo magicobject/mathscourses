@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { AT_LEAST_NINE, FIGURES, OXFORD_NOVEMBER_CLASSES, PRINTED_DICE_COUNTS } from '../src/book/stats/figures/choosing-model.mjs';
+import { AT_LEAST_NINE, FIGURES, MISSED_CALLS, OXFORD_NOVEMBER_CLASSES, PRINTED_DICE_COUNTS } from '../src/book/stats/figures/choosing-model.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -613,7 +613,7 @@ test('the multiple-choice questions have the right option, and the facts they qu
 // ---------- the figures ----------
 
 test('every figure is drawn from its data, the page uses each one once, and the question figures do not give the answer', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['choosing-model-at-least', 'choosing-model-binomial', 'choosing-model-flip-uniform', 'choosing-model-normal', 'choosing-model-oxford-november', 'choosing-model-printed-dice', 'choosing-model-uniform', 'choosing-model-which-chart']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['choosing-model-at-least', 'choosing-model-binomial', 'choosing-model-cable-tail', 'choosing-model-decision', 'choosing-model-flip-uniform', 'choosing-model-missed-calls', 'choosing-model-missed-calls-normal', 'choosing-model-normal', 'choosing-model-oxford-november', 'choosing-model-printed-dice', 'choosing-model-uniform', 'choosing-model-which-chart']);
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `${id} is used once`);
   const barsOf = (svg) => [...svg.matchAll(/data-x="(\d+)" data-p="([\d.e-]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
   const descOf = (svg) => /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1];
@@ -774,4 +774,28 @@ test('no binomial or normal distribution that an earlier distribution page sets 
   assert.ok(hereB.size >= 25 && hereN.size >= 12, `${hereB.size} binomial and ${hereN.size} normal distributions`);
   assert.deepEqual([...hereB].filter((pair) => binomialPairs(earlier).has(pair)), []);
   assert.deepEqual([...hereN].filter((pair) => normalPairs(earlier).has(pair)), []);
+});
+
+test('the missed calls are the counts in the key idea, and the curve has their mean and standard deviation', () => {
+  assert.ok(SOURCE.includes('none in 40 hours, 1 in 35, 2 in 20 and 3 in 5'));
+  assert.deepEqual(MISSED_CALLS, [[0, 40], [1, 35], [2, 20], [3, 5]]);
+  const drawn = [...FIGURES['choosing-model-missed-calls']().matchAll(/data-x="(\d+)" data-p="([\d.e-]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.deepEqual(drawn, [[0, 0.4], [1, 0.35], [2, 0.2], [3, 0.05]]);
+  const [mean, sigma] = /data-mean="([\d.]+)" data-sigma="([\d.]+)"/.exec(FIGURES['choosing-model-missed-calls-normal']()).slice(1).map(Number);
+  assert.equal(mean, 0.9);
+  assert.ok(Math.abs(sigma - Math.sqrt(0.35 + 0.8 + 0.45 - 0.81)) < 1e-4);
+  assert.equal(Math.round(100 * Phi(-mean / sigma)), 16);
+});
+
+test('the cable chart hatches the 12% above 161.4', () => {
+  const svg = FIGURES['choosing-model-cable-tail']();
+  assert.match(svg, /data-mu="152" data-sigma="8"/);
+  assert.match(svg, /data-from="161\.4"/);
+  assert.equal(Math.round(100 * (1 - Phi((161.4 - 152) / 8))), 12);
+  assert.ok(svg.includes('>12%<') && svg.includes('>88%<'));
+});
+
+test('the decision chart asks the three questions of the key idea and has a way out', () => {
+  const words = plain(FIGURES['choosing-model-decision']().replace(/<\/text>/g, ' '));
+  for (const part of ['1. Measured, or separate values?', '2. A count of successes,', '3. Do the conditions hold?', 'binomial', 'uniform', 'normal', 'none of the three:']) assert.ok(words.includes(part), part);
 });

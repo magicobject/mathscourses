@@ -631,7 +631,7 @@ test('every figure is the distribution it names, its hatched bars are exactly th
     'hypothesis-binomial-dice-regions': [30, 1 / 6, two(0.1)],
     'hypothesis-binomial-which-level': [12, 0.3, upper(0.01)],
   };
-  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'hypothesis-binomial-one-bar', 'hypothesis-binomial-p-value'].sort());
+  assert.deepEqual(Object.keys(FIGURES).sort(), [...Object.keys(expected), 'hypothesis-binomial-one-bar', 'hypothesis-binomial-p-value', 'hypothesis-binomial-tails', 'hypothesis-binomial-bolts', 'hypothesis-binomial-growing-region'].sort());
   for (const [id, [n, p, testOf]] of Object.entries(expected)) {
     const svg = FIGURES[id]();
     const b = binomial(n, p);
@@ -808,4 +808,42 @@ test('no "Now you finish it" blank has its value printed anywhere else in its ow
     }
   }
   assert.deepEqual(printed, []);
+});
+
+/** The x values of the hatched bars in one piece of svg. */
+const hatchedIn = (svg) => [...svg.matchAll(/data-highlight="true" data-x="(\d+)"/g)].map((found) => Number(found[1]));
+/** The panels of a figure with several small charts. */
+const panelsOf = (svg) => svg.split('<g data-panel="').slice(1);
+const run = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+
+test('the three small charts hatch the upper tail, the lower tail and both, and every bar is to scale', () => {
+  const panels = panelsOf(FIGURES['hypothesis-binomial-tails']());
+  assert.deepEqual(panels.map(hatchedIn), [run(15, 20), run(0, 5), [...run(0, 5), ...run(15, 20)]]);
+  const b = binomial(20, 0.5);
+  for (const panel of panels) {
+    const heights = [...panel.matchAll(/data-x="(\d+)"[^>]* height="([\d.]+)"/g)].map((found) => Number(found[2]));
+    assert.equal(heights.length, 21);
+    heights.forEach((height, x) => assert.ok(Math.abs(height / heights[10] - b.eq(x) / b.eq(10)) < 1e-3, `bar ${x}`));
+  }
+});
+
+test('the growing region has the three tail probabilities of the lesson, and only the third is over 0.05', () => {
+  const panels = panelsOf(FIGURES['hypothesis-binomial-growing-region']());
+  assert.deepEqual(panels.map(hatchedIn), [run(16, 20), run(15, 20), run(14, 20)]);
+  const b = binomial(20, 0.5);
+  const tails = [16, 15, 14].map((from) => run(from, 20).reduce((total, x) => total + b.eq(x), 0));
+  assert.deepEqual(tails.map((tail) => tail <= 0.05), [true, true, false]);
+  tails.forEach((tail, i) => assert.ok(panels[i].includes(`>${tail.toFixed(4)}<`)));
+});
+
+test('the bolts chart hatches 0 and 1, a total of 0.1900, and the bars it leaves out are too short to see', () => {
+  const svg = FIGURES['hypothesis-binomial-bolts']();
+  const b = binomial(50, 0.06);
+  assert.deepEqual(hatchedIn(svg), [0, 1]);
+  assert.equal((b.eq(0) + b.eq(1)).toFixed(4), '0.1900');
+  assert.ok(svg.includes('1 or fewer: 0.1900'));
+  const bars = [...svg.matchAll(/data-x="(\d+)" data-p="([\d.]+)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.deepEqual(bars.map(([x]) => x), run(0, 12));
+  for (const [x, height] of bars) assert.ok(Math.abs(height - b.eq(x)) < 1e-6);
+  for (const x of run(13, 50)) assert.ok(b.eq(x) < 0.0001);
 });
