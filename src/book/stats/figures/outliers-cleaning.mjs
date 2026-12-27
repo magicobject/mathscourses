@@ -57,6 +57,9 @@ export const FIGURES = {
       p.raw(`<g data-rule-from="${from.toFixed(2)}" data-rule-to="${to.toFixed(2)}">${[from, to].map((at) => stroke(p.X(at), y, p.X(at), p.Y(0), look)).join('')}${levelSpan(p.X(from), p.X(to), y)}</g>`);
       p.raw(words(p.X((from + to) / 2), y - 18, name, { size: 'small' }) + words(p.X(to) + 12, y + 8, to.toFixed(look === 'guide' ? 1 : 2), { anchor: 'start', size: 'small', alt: true }));
     }
+    const [fences, twoSigma] = rules; // the lower ends: the first inside its line, clear of the other rule's line
+    p.raw(words(p.X(fences.from) + 8, fences.y + 32, fences.from.toFixed(1), { anchor: 'start', size: 'small', alt: true }) + words(p.X(twoSigma.from) - 8, twoSigma.y + 32, twoSigma.from.toFixed(2), { anchor: 'end', size: 'small', alt: true }));
+    p.raw(words(p.X(mean), 122, `mean ${mean.toFixed(2)}`, { size: 'small', alt: true }));
     p.raw(`<g data-mean="${mean.toFixed(2)}">${stroke(p.X(mean), 81, p.X(mean), 99, 'line')}</g>`);
     for (const time of [...CYCLING_TIMES].sort((a, b) => a - b)) p.raw(`<circle class="pt" data-value="${time}" cx="${p.X(time).toFixed(2)}" cy="300" r="5"/>`);
     p.raw(words(p.X(47), 280, '47', { alt: true }));

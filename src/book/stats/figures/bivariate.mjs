@@ -139,12 +139,12 @@ export const FIGURES = {
     const p = frame('verticalDistances', { xmin: 12, xmax: 30, ymin: 15, ymax: 70, xticks: [15, 20, 25, 30], yticks: [20, 30, 40, 50, 60, 70], xlabel: 'Highest temperature, x (degrees Celsius)', ylabel: 'Cold drinks sold, y', height: 660 });
     p.line(12, a + b * 12, 30, a + b * 30, { cls: 'line given-line' });
     for (const [x, y] of DATA.cafe) p.raw(`<g data-distance="${(y - a - b * x).toFixed(2)}">${stroke(p.X(x), p.Y(y), p.X(x), p.Y(a + b * x))}</g>`);
-    for (const [x, y] of DATA.cafe) p.raw(`<circle class="pt" data-x="${x}" data-y="${y}" cx="${p.X(x).toFixed(2)}" cy="${p.Y(y).toFixed(2)}" r="6"/>`);
+    for (const [x, y] of DATA.cafe) p.raw(`<circle class="pt" data-x="${x}" data-y="${y}" cx="${p.X(x).toFixed(2)}" cy="${p.Y(y).toFixed(2)}" r="4"/>`);
     p.raw(stroke(p.X(19) + 6, p.Y(36.6), p.X(21), p.Y(31), 'tick') + words(p.X(21) + 6, p.Y(29.4), 'vertical distance', { anchor: 'start' }));
     return finish('verticalDistances', p, {
       id: 'bivariate-cafe-distances',
       title: 'The cafe data and its regression line, with the vertical distance from each point to the line',
-      desc: `The 10 points of the cafe data, as (temperature, drinks): ${listPairs(DATA.cafe)}, with the dashed regression line y = -14.2 + 2.76x, seen closer up. A short vertical line joins each point to the regression line. One of them, at 19 degrees, is labelled vertical distance. Some points are above the line and some below, and every distance is small.`,
+      desc: `The 10 points of the cafe data, as (temperature, drinks): ${listPairs(DATA.cafe)}, with the dashed regression line y = -14.2 + 2.76x, seen closer up. A short vertical line joins each point to the regression line. For four of the points, at 13, 24, 26 and 28 degrees, it is so short that the dot hides most of it. One of them, at 19 degrees, is labelled vertical distance. Some points are above the line and some below, and every distance is small.`,
     });
   },
 

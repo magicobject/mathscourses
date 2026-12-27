@@ -167,7 +167,7 @@ export const FIGURES = {
     return finish('namedBox', p, {
       id: 'single-variable-box-named',
       title: 'A box plot with its five numbers and its four parts named',
-      desc: `A box plot on a scale from 0 to 50. The smallest value is ${smallest}, the lower quartile ${lowerQuartile}, the median ${median}, the upper quartile ${upperQuartile} and the largest value ${largest}, each named on the picture. Each of the four parts, the two whiskers and the two halves of the box, is marked 25%. A bracket under the box, from quartile to quartile, is named the interquartile range. The upper whisker is much longer than the lower one.`,
+      desc: `A box plot on a scale from 0 to 50. The smallest value is ${smallest}, the lower quartile ${lowerQuartile}, the median ${median}, the upper quartile ${upperQuartile} and the largest value ${largest}, each named on the picture. Each of the four parts, the two whiskers and the two halves of the box, is marked 25%, because each holds about a quarter of the values. A bracket under the box, from quartile to quartile, is named the interquartile range. The upper whisker is much longer than the lower one.`,
     });
   },
 
