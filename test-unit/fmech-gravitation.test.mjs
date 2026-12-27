@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FIGURES, PULL_ON_ONE_KILOGRAM, EARTH_RADIUS_MILLIONS, EARTH_G } from '../src/book/fmech/figures/gravitation.mjs';
+import { FIGURES, PULL_ON_ONE_KILOGRAM, EARTH_RADIUS_MILLIONS, EARTH_G, LAUNCHES, squaredSpeedAt } from '../src/book/fmech/figures/gravitation.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/gravitation.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/gravitation.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
@@ -335,4 +335,14 @@ test('no two typed keys in one check set are the same, and each check set has 4 
     const count = (body.match(/<div class="q"/g) ?? []).length;
     assert.ok(count >= 4 && count <= 6, `${count} questions`);
   }
+});
+
+test('the escape graph: one launch stops at a finite distance, one tends to zero, one tends to u^2 - 2gR', () => {
+  const { above, escape, below } = LAUNCHES;
+  const svg = FIGURES['gravitation-escape']();
+  const greatest = Number(/data-greatest="([\d.]+)"/.exec(svg)[1]);
+  assert.ok(Math.abs(squaredSpeedAt(below, greatest)) < 0.01, 'v is zero at the greatest distance');
+  assert.ok(squaredSpeedAt(escape, 1e9) > 0 && squaredSpeedAt(escape, 1e9) < 1e-6);
+  assert.ok(Math.abs(squaredSpeedAt(above, 1e9) - (above - 1)) < 1e-6);
+  assert.equal([...svg.matchAll(/data-launch="/g)].length, 3);
 });

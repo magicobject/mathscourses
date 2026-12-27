@@ -9,7 +9,7 @@
 // arithmetic with n and p, and lesson 4's worked examples use standard deviations such as 3.7947, whose curve would be
 // marked at awkward values; the lesson 2 and 3 pictures already show the shapes it compares.
 import { distributionBars, frame, finish } from '../figure-lib.mjs';
-import { stroke, words } from '../figure-extras.mjs';
+import { HATCH, picture, stroke, words, wordsOnHatch } from '../figure-extras.mjs';
 
 /** n choose r, multiplied up one factor at a time so it stays a whole number for the small n used here. */
 function choose(n, r) {
@@ -61,7 +61,99 @@ function unitBlocks(kind, { hatched = [], outline = false, xlabel }) {
 /** A bold upright line at `at`, with its value above it. */
 const edgeLine = (p, at) => `<g data-edge="${at}">${stroke(p.X(at), p.Y(0.218), p.X(at), p.Y(0), 'line')}${words(p.X(at) + 4, p.Y(0.225), `${at}`, { anchor: 'start' })}</g>`;
 
+/**
+ * B(n, p) with the normal curve of the same mean and variance over it, on an axis from `xmin` to `xmax`. The bars are
+ * `barWidth` wide (1 makes touching blocks). The curve's area below `impossibleBelow`, if given, is hatched and named with the two lines of `belowLabel`.
+ */
+function curveOverBars(n, p, { xmin, xmax, ymax, yStep, xStep = 2, barWidth, impossibleBelow, belowLabel = ['impossible', 'counts'], id, title, descStart }) {
+  const [mu, sigma] = [n * p, Math.sqrt(n * p * (1 - p))];
+  const density = (y) => Math.exp(-(((y - mu) / sigma) ** 2) / 2) / (sigma * Math.sqrt(2 * Math.PI));
+  const shown = binomialTable(n, p).filter(([x]) => x <= xmax);
+  const xticks = Array.from({ length: Math.floor((xmax - Math.ceil(xmin / xStep) * xStep) / xStep) + 1 }, (_, i) => (Math.ceil(xmin / xStep) + i) * xStep);
+  const yticks = Array.from({ length: Math.round(ymax / yStep) }, (_, i) => Math.round((i + 1) * yStep * 1000) / 1000);
+  const plot = frame('normalCurve', { xmin, xmax, ymax, xticks, yticks, xlabel: 'Number of successes, x', ylabel: 'P(X = x)' });
+  for (const [x, height] of shown) plot.raw(`<rect class="stat-bar" data-x="${x}" data-p="${Math.round(height * 1e6) / 1e6}" x="${plot.X(x - barWidth / 2).toFixed(2)}" y="${plot.Y(height).toFixed(2)}" width="${(plot.X(barWidth) - plot.X(0)).toFixed(2)}" height="${(plot.Y(0) - plot.Y(height)).toFixed(2)}"/>`);
+  if (impossibleBelow !== undefined) plot.shade(density, () => 0, xmin, impossibleBelow, { cls: 'shade-hatch' }).raw(`<g class="shaded-region" data-from="${xmin}" data-to="${impossibleBelow}"></g>`);
+  plot.curve(density, { samples: 400 });
+  if (impossibleBelow !== undefined) {
+    plot.raw(stroke(plot.X(impossibleBelow), plot.Y(density(impossibleBelow)), plot.X(impossibleBelow), plot.Y(0), 'line'));
+    plot.raw(words(100, 150, belowLabel[0], { anchor: 'start' }) + words(100, 184, belowLabel[1], { anchor: 'start' }) + stroke(140, 196, plot.X(impossibleBelow - 0.35), plot.Y(density(impossibleBelow - 0.35) * 0.5), 'tick'));
+  }
+  return finish('normalCurve', plot, { id, title, desc: `${descStart} The heights of the bars are: ${listBars(shown)}.` }, ` data-mu="${Math.round(mu * 1e6) / 1e6}" data-sigma="${Math.round(sigma * 1e6) / 1e6}"`);
+}
+
+/**
+ * Rows of five blocks 1 unit wide, for the continuity correction. Each row: `name` (the wording), `blocks` (the five
+ * names), `wanted` (the positions, 0 to 4, of the hatched blocks) and `edges` ([{ before, name }]: a bold line just
+ * before that block, with the boundary's name over it).
+ */
+export const CORRECTION_ROWS = (() => {
+  const around = ['a \u2212 2', 'a \u2212 1', 'a', 'a + 1', 'a + 2'];
+  const [below, above] = ['a \u2212 0.5', 'a + 0.5'];
+  return [
+    { name: 'at most a', blocks: around, wanted: [0, 1, 2], edges: [{ before: 3, name: above }] },
+    { name: 'less than a', blocks: around, wanted: [0, 1], edges: [{ before: 2, name: below }] },
+    { name: 'at least a', blocks: around, wanted: [2, 3, 4], edges: [{ before: 2, name: below }] },
+    { name: 'more than a', blocks: around, wanted: [3, 4], edges: [{ before: 3, name: above }] },
+    { name: 'exactly a', blocks: around, wanted: [2], edges: [{ before: 2, name: below }, { before: 3, name: above }] },
+    { name: 'from a to b', blocks: ['a \u2212 1', 'a', '\u2026', 'b', 'b + 1'], wanted: [1, 2, 3], edges: [{ before: 1, name: below }, { before: 4, name: 'b + 0.5' }] },
+  ];
+})();
+function blockStrips(rows, { id, title, desc }) {
+  const [left, width, rowHeight, blockHeight] = [184, 102, 128, 56];
+  const markup = rows.map(({ name, blocks, wanted, edges }, row) => {
+    const top = 50 + row * rowHeight;
+    const cells = blocks.map((text, i) => {
+      const isWanted = wanted.includes(i);
+      const x = left + i * width;
+      return `<rect ${isWanted ? 'class="bar-hatch" fill="url(#hatch)" data-wanted="true"' : 'class="unit-cell"'} x="${x}" y="${top}" width="${width}" height="${blockHeight}"/>${(isWanted ? wordsOnHatch : words)(x + width / 2, top + 37, text, { size: 'small' })}`;
+    }).join('');
+    const lines = edges.map(({ before, name: value }) => stroke(left + before * width, top - 8, left + before * width, top + blockHeight + 12, 'curve') + words(left + before * width, top - 16, value, { alt: true })).join('');
+    return `<g data-row="${name}">${name ? words(8, top + 36, name, { anchor: 'start' }) : ''}${cells}${lines}</g>`;
+  }).join('');
+  return picture('blockStrips', { id, title, desc, height: rows.length * rowHeight + 10 }, markup, HATCH);
+}
+
 export const FIGURES = {
+  // ---- lesson 2: the approximating curve over each chart ----
+  'normal-binomial-symmetric-curve': () => curveOverBars(16, 0.5, {
+    xmin: -0.8, xmax: 16.8, ymax: 0.25, yStep: 0.05, barWidth: 0.5,
+    id: 'normal-binomial-symmetric-curve',
+    title: 'The bars of the binomial distribution with 16 trials and probability 0.5, with a normal curve over them',
+    descStart: 'The same seventeen bars, for 0 to 16 successes, with the normal curve with mean 8 and variance 4 drawn over them. The curve is highest at 8 and passes very close to the top of every bar.',
+  }),
+  'normal-binomial-skewed-curve': () => curveOverBars(16, 0.1, {
+    xmin: -3, xmax: 8.5, ymax: 0.35, yStep: 0.05, xStep: 1, barWidth: 0.4, impossibleBelow: 0, belowLabel: ['area', 'below 0'],
+    id: 'normal-binomial-skewed-curve',
+    title: 'The bars of the binomial distribution with 16 trials and probability 0.1, with a normal curve that misses them',
+    descStart: 'The bars for 0 to 8 successes, with the normal curve with mean 1.6 and variance 1.44 drawn over them. The bars from 9 to 16 are left out: they are too short to see. The curve is highest between the bars at 1 and 2. It passes well below the top of the bar at 0 and above the top of the bar at 3, and it carries on below 0. The area below 0 is hatched and labelled area below 0.',
+  }),
+
+  // ---- lesson 3: which blocks each wording wants, and where the boundary is ----
+  'normal-binomial-correction-strips': () => blockStrips(CORRECTION_ROWS, {
+    id: 'normal-binomial-correction-strips',
+    title: 'Six rows of blocks, one for each kind of inequality, with the wanted blocks hatched and the boundaries marked',
+    desc: 'Each row has five blocks 1 unit wide. In the first five rows they are for a minus 2, a minus 1, a, a plus 1 and a plus 2. At most a: the blocks up to a are hatched, and the boundary is at a plus 0.5. Less than a: the blocks up to a minus 1 are hatched, and the boundary is at a minus 0.5. At least a: the blocks from a are hatched, and the boundary is at a minus 0.5. More than a: the blocks from a plus 1 are hatched, and the boundary is at a plus 0.5. Exactly a: only the block for a is hatched, between a minus 0.5 and a plus 0.5. From a to b: the blocks from a to b are hatched, between a minus 0.5 and b plus 0.5.',
+  }),
+  'normal-binomial-more-than-28': () => blockStrips([{ name: 'X > 28', blocks: ['27', '28', '29', '30', '31'], wanted: [2, 3, 4], edges: [{ before: 2, name: '28.5' }] }], {
+    id: 'normal-binomial-more-than-28',
+    title: 'The blocks for 27 to 31, with those for more than 28 hatched',
+    desc: 'Five blocks 1 unit wide, for 27, 28, 29, 30 and 31. The blocks for 29, 30 and 31 are hatched. A bold line between the blocks for 28 and 29 is marked 28.5.',
+  }),
+  'normal-binomial-flip-boundary': () => blockStrips([{ name: 'Y > 44.5', blocks: ['43', '44', '45', '46', '47'], wanted: [2, 3, 4], edges: [{ before: 2, name: '44.5' }] }], {
+    id: 'normal-binomial-flip-boundary',
+    title: 'The blocks for 43 to 47, with those to the right of 44.5 hatched',
+    desc: 'Five blocks 1 unit wide, for 43, 44, 45, 46 and 47. A bold line between the blocks for 44 and 45 is marked 44.5. The blocks to the right of it, for 45, 46 and 47, are hatched.',
+  }),
+
+  // ---- lesson 4, worked example: a poor approximation ----
+  'normal-binomial-poor': () => curveOverBars(40, 0.05, {
+    xmin: -3, xmax: 8.5, ymax: 0.3, yStep: 0.05, xStep: 1, barWidth: 1, impossibleBelow: -0.5,
+    id: 'normal-binomial-poor',
+    title: 'The binomial distribution with 40 trials and probability 0.05 as blocks, with a normal curve that does not fit them',
+    descStart: 'Nine touching blocks, for 0 to 8 successes, each 1 unit wide, with the normal curve with mean 2 and variance 1.9 drawn over them. The blocks from 9 to 40 are left out: they are too short to see. The blocks are lopsided, tallest at 1 and 2 with a long tail to the right. The curve is symmetrical about 2. It cuts through the blocks for 0 and 1 below their tops, and it carries on below the first block. The area below -0.5 is hatched and labelled impossible counts.',
+  }),
+
   // ---- lesson 2: n large enough and p = 0.5, so the bars make a symmetrical hump ----
   'normal-binomial-symmetric': () => bars(16, 0.5, {
     id: 'normal-binomial-symmetric',

@@ -237,7 +237,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 
 test('the figures are drawn from the numbers the page states', () => {
   const names = Object.keys(FIGURES);
-  assert.equal(names.length, 5);
+  assert.equal(names.length, 6);
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const crane = FIGURES['power-crane']();
   assert.match(crane, /data-figure="forceDiagram"/);
@@ -429,4 +429,17 @@ test('review fixes: the hills lesson opens with its "Just enough" box, the pump 
   const flipSet = page.slice(page.indexOf('Check your knowledge: flip it'), page.indexOf('Spot the mistake'));
   assert.equal([...flipSet.matchAll(/<div class="q"/g)].length, 5);
   assert.equal([...flipSet.matchAll(/<b>On a hill\.<\/b>/g)].length, 3, 'two of the five are on a level road, so AQA AS students get two');
+});
+
+test('the forces along the slope balance, going up and going down, and gravity points down both times', () => {
+  const svg = FIGURES['power-up-and-down']();
+  const forces = [...svg.matchAll(/data-force="([^"]+)" data-size="([\d.]+)" data-direction="(up|down)"/g)].map(([, name, size, direction]) => ({ name, size: Number(size), direction }));
+  assert.equal(forces.length, 6);
+  for (const [panel, drivingForceDirection] of [[forces.slice(0, 3), 'up'], [forces.slice(3), 'down']]) {
+    assert.equal(panel.reduce((sum, { size, direction }) => sum + (direction === 'up' ? size : -size), 0), 0, 'a steady speed');
+    const directionOf = (name) => panel.find((force) => force.name === name).direction;
+    assert.equal(directionOf('F'), drivingForceDirection);
+    assert.notEqual(directionOf('D'), drivingForceDirection, 'the resistance is against the motion');
+    assert.equal(directionOf('mg sin \u03b8'), 'down');
+  }
 });

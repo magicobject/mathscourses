@@ -4,9 +4,58 @@
 // anticlockwise, so at the lowest point it moves to the right. Angles are measured from the downward vertical through
 // O. A force is a solid arrow and a velocity a dashed arrow along the tangent.
 import { verticalCircle, energyBars } from '../figure-lib.mjs';
+import { angleArc, curveThrough, dot, fmt, guideLine, namedArrow, plainAxes, pointAlong, rightAngleMark, sketch, solidLine, toRadians, words } from '../figure-parts.mjs';
 
 const weight = { label: 'mg', along: 'weight' };
 const tension = { label: 'T', along: 'centre' };
+
+// ---------- pictures put together in this file ----------
+
+/** Lesson 7's worked example: the tension in newtons at an angle in degrees from the downward vertical. */
+export const tensionAt = (degrees) => (0.4 * 5 ** 2) / 0.5 - 0.4 * 9.8 * (2 - 3 * Math.cos(toRadians(degrees)));
+
+/** The tension against the angle, from the lowest point to the highest. */
+function tensionGraphFigure(meta) {
+  const [originX, originY, perDegree, perNewton] = [80, 330, 2.9, 10.5];
+  const at = (degrees) => [originX + degrees * perDegree, originY - tensionAt(degrees) * perNewton];
+  const curve = Array.from({ length: 91 }, (_, step) => at(2 * step));
+  return sketch('tensionGraph', meta, 720, 420, [
+    plainAxes({ origin: [originX, originY], width: 580, height: 270, xName: '', yName: 'T (N)' }),
+    [90, 180].map((degrees) => [solidLine([originX + degrees * perDegree, originY - 7], [originX + degrees * perDegree, originY + 7], 'tick'), words([originX + degrees * perDegree, originY + 32], `${degrees}`, { small: true })]),
+    curveThrough(curve, 'curve'), dot(at(0), 7), dot(at(180), 7),
+    words([at(0)[0] + 36, at(0)[1] - 14], 'greatest: lowest point', { anchor: 'start', small: true }), words([at(180)[0] + 40, at(180)[1] - 104], 'least: highest point', { anchor: 'end', small: true }),
+    guideLine([at(180)[0], at(180)[1] - 96], [at(180)[0], at(180)[1] - 10]),
+    words([originX + 290, originY + 72], '\u03b8 (degrees)', { small: true, alt: true }),
+  ], `data-ends="${fmt(tensionAt(0))},${fmt(tensionAt(180))}"`);
+}
+
+/** The particle at 40 degrees on its way up: the weight split along the radius and the tangent, then the two parts of the acceleration. */
+export const TANGENT_ANGLE = 40;
+function tangentFigure(meta) {
+  const angle = TANGENT_ANGLE;
+  const [radius, weight] = [170, 150];
+  const [outward, inward, onward, back] = [270 + angle, 90 + angle, angle, 180 + angle];
+  const panel = (centre) => {
+    const particle = pointAlong(centre, radius, outward);
+    const path = Array.from({ length: 37 }, (_, step) => pointAlong(centre, radius, 252 + 2.4 * step));
+    return { particle, drawing: [curveThrough(path, 'guide'), guideLine(centre, [centre[0], centre[1] + 96]), solidLine(centre, particle, 'string'), dot(centre, 6), words([centre[0] - 14, centre[1] + 6], 'O', { anchor: 'end', small: true }), angleArc(centre, 52, 270, outward, `${angle}\u00b0`, { labelRadius: 80 })] };
+  };
+  const [left, right] = [panel([112, 50]), panel([452, 50])];
+  const radialTip = pointAlong(left.particle, weight * Math.cos(toRadians(angle)), outward);
+  const tangentTip = pointAlong(left.particle, weight * Math.sin(toRadians(angle)), back);
+  const weightTip = [left.particle[0], left.particle[1] + weight];
+  return sketch('tangentParts', meta, 720, 390, [
+    left.drawing, right.drawing,
+    guideLine(left.particle, radialTip), guideLine(left.particle, tangentTip), guideLine(radialTip, weightTip), guideLine(tangentTip, weightTip),
+    namedArrow(left.particle, 270, weight, 'mg', [0, 32, 'middle']),
+    words([radialTip[0] + 12, radialTip[1] + 10], 'mg cos \u03b8', { anchor: 'start', small: true }), words([tangentTip[0] - 10, tangentTip[1] + 20], 'mg sin \u03b8', { anchor: 'end', small: true }),
+    dot(left.particle, 12),
+    namedArrow(pointAlong(pointAlong(right.particle, 14, inward), 11, onward), inward, 74, 'v^2/r', [28, 4, 'start'], { kind: 'acceleration', small: true }),
+    namedArrow(pointAlong(right.particle, 14, back), back, 84, 'g sin \u03b8', [0, 60, 'middle'], { kind: 'acceleration', small: true }),
+    namedArrow(pointAlong(right.particle, 14, onward), onward, 70, 'v', [8, -8, 'start'], { kind: 'velocity', small: true }),
+    rightAngleMark(right.particle, inward, 24), dot(right.particle, 12),
+  ], `data-tangent-angle="${angle}"`);
+}
 
 export const FIGURES = {
   // ---- lesson 1: not constant speed ----
@@ -89,5 +138,19 @@ export const FIGURES = {
     support: 'inside',
     radiusLabel: '1.4 m',
     positions: [{ angle: 120, angleLabel: '120°', speedLabel: 'v', forces: [{ label: 'R', along: 'centre' }, weight] }],
+  }),
+
+  // ---- lesson 7: tension in terms of the angle ----
+  'vertical-circles-tension': () => tensionGraphFigure({
+    id: 'vertical-circles-tension',
+    title: 'The tension in the string against the angle from the downward vertical',
+    desc: 'A graph of the tension T in newtons against the angle theta in degrees, from 0 to 180. The curve is half of a cosine wave. It starts at its greatest value at 0 degrees, the lowest point of the circle, falls slowly, then quickly near 90 degrees, then slowly again, and reaches its least value, just above zero, at 180 degrees, the highest point.',
+  }),
+
+  // ---- lesson 8: along the tangent ----
+  'vertical-circles-tangent': () => tangentFigure({
+    id: 'vertical-circles-tangent',
+    title: 'The weight split along the radius and along the tangent, and the two parts of the acceleration',
+    desc: 'Two pictures of a particle on a string from O, at 40 degrees from the downward vertical, on its way up. On the left a solid arrow is the weight mg, straight down. Thin dashed lines split it into m g cosine theta, along the string and away from O, and m g sine theta, along the tangent and back down the circle. On the right a dashed arrow v points up along the tangent. Two dotted arrows at a right angle are the parts of the acceleration: v squared over r towards O, and g sine theta along the tangent, against the motion.',
   }),
 };

@@ -97,7 +97,7 @@ test.describe('the figures are drawn from their forces and fit the screen', () =
     's1-w1-a': 4, 's1-w1-b': 3, 's1-w2-a': 4,
     's2-w1-system': 8, 's2-w2-system': 6, 's2-q1-system': 6, 's2-q3-system': 6,
     's3-w1-a': 5, 's3-w2-a': 5, 's3-w3-a': 4,
-    's4-w1-system': 8, 's4-w1-after': 4, 's4-w2-after': 4, 's4-f2-system': 5, 's4-q2-system': 5,
+    's4-w1-system': 8, 's4-w1-after': 4, 's4-w1-stages': 1, 's4-w2-after': 4, 's4-f2-system': 5, 's4-q2-system': 5,
     'flip-q1-system': 6, 'mix-q4-after': 4, 'ex2-system': 6, 'model-rough': 8, 'model-slack': 4,
   };
   const SLOPE_PICTURES = ['s1-w1-system', 's1-q1-system', 's3-q1-system', 'flip-q3-system', 'ex1-system'];
