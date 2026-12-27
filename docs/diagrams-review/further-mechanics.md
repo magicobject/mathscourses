@@ -93,7 +93,7 @@ Order of value: A and B first (the High findings are concentrated there), then D
 
 ## Built
 
-All 13 High findings are built. A finding that is not listed is not built.
+All 13 High findings and all 33 Medium findings are built. A finding that is not listed is not built: the ones left are Low.
 
 | Findings | Page | PR |
 |---|---|---|
@@ -105,5 +105,27 @@ All 13 High findings are built. A finding that is not listed is not built.
 | FM-04 | conservation-of-energy | 696 |
 | FM-13 | hookes-law | 696 |
 | FM-32 | oscillating-springs | 696 |
+| FM-01 | momentum-impulse | 768 |
+| FM-03, FM-05 | conservation-of-energy | 768 |
+| FM-07 | power | 768 |
+| FM-09 | restitution | 768 |
+| FM-10 | circular-motion | 768 |
+| FM-17, FM-18 | momentum-vectors | 772 |
+| FM-19, FM-20, FM-21 | oblique-impact-surface | 772 |
+| FM-24 | oblique-impact-spheres | 772 |
+| FM-12 | hookes-law | 774 |
+| FM-14, FM-15, FM-16 | elastic-energy | 774 |
+| FM-31, FM-33 | oscillating-springs | 774 |
+| FM-11 | horizontal-circles | 778 |
+| FM-26, FM-27 | vertical-circles | 778 |
+| FM-29, FM-30 | simple-harmonic-motion | 778 |
+| FM-55 | gravitation | 778 |
+| FM-35, FM-37 | centre-of-mass-laminas | 785 |
+| FM-40, FM-42 | suspended-bodies | 785 |
+| FM-43 | centre-of-mass-integration | 785 |
+| FM-46, FM-47, FM-48 | toppling-sliding | 789 |
+| FM-54 | rigid-body-equilibrium | 789 |
+
+One is built differently from its row: in FM-12 the stretches are drawn four times as large as the lengths, and the caption says so, because 0.05 m beside 1 m cannot be seen on a phone.
 
 Dimension lines, angle arcs, hatched surfaces, coiled springs and the other small parts these pictures share are in `src/book/fmech/figure-parts.mjs`.
