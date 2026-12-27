@@ -247,6 +247,8 @@
       </ul>
       <p>List the values to be sure: &ldquo;more than 3&rdquo; is 4, 5, 6, &hellip;, which needs 3 failures first.</p>
     </div>
+    <figure class="figure-lg">{fig:geometric-first-three-fail}<figcaption>Needing more than 3 rolls says only that the first 3 are failures. What comes next can be anything.</figcaption></figure>
+    <figure class="figure-lg">{fig:geometric-more-than-three}<figcaption>The same event on the bars of {m:"Geo"(frac(1, 6))}. The hatched bars, from 4 on for ever, add up to {m:P(X>3)}, and the three failures give their total in one step: {m:(frac(5, 6))^3}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: more than 5 for a penalty taker</h3>
       <p>A penalty taker scores each penalty with probability 0.8, independently. {m:X} is the number of penalties up to and including her first miss. Find {m:P(X>5)}.</p>
@@ -483,6 +485,7 @@
     <p>Let {m:p} be the probability that she scores a long shot. {m:H_0}: {m:p=0.4} and {m:H_1}: {m:p<0.4}. If {m:p} is smaller, the first score tends to come later, so <em>large</em> values of {m:X} are evidence for {m:H_1}. If {m:H_0} is true, {m:X sim "Geo"(0.4)}, and the p-value is the probability of a wait at least as long as 8:</p>
     <p>{m:P(X>=8)=P(X>7)=0.6^7=0.0280} to 4 decimal places.</p>
     <p>That is less than 0.05, so at the 5% level, reject {m:H_0}. There is evidence at the 5% level to suggest that she scores less than 40% of her long shots.</p>
+    <figure class="figure-lg">{fig:geometric-p-value}<figcaption>{m:"Geo"(0.4)}, the distribution if {m:H_0} is true. The p-value is the hatched tail: the bar at 8, the observed value, and every bar beyond it. The bars fall away from the left, so only long waits are unusual.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> a test about {m:p} from the trial of the first success. If {m:H_0} is true, {m:X sim "Geo"(p)} with the value of {m:p} in {m:H_0}, and the observed value is {m:x}.</p>
       <ul class="tick">
@@ -502,6 +505,7 @@
       <p>{m:H_0}: {m:p=0.3}, {m:H_1}: {m:p<0.3}, at the 5% level. Find the critical region for {m:X}, the trial of the first success, and its actual significance level.</p>
       <ol class="steps"><li>Long waits are evidence, so the region is {m:X>=c}, with {m:P(X>=c)=0.7^(c-1)<=0.05}.</li><li>{m:(c-1) ln 0.7<=ln 0.05}, so {m:c-1>=frac(ln 0.05, ln 0.7)=8.40}. The smallest whole number is {m:c-1=9}, so {m:c=10}.</li><li>Check: {m:P(X>=10)=0.7^9=0.0404}, at most 0.05, and {m:P(X>=9)=0.7^8=0.0576}, more than 0.05.</li></ol>
       <p>The critical region is {m:X>=10}, with actual significance level 0.0404.</p>
+      <figure class="figure-lg">{fig:geometric-critical-region}<figcaption>{m:"Geo"(0.3)}, the distribution if {m:H_0} is true. The critical region is the hatched tail from 10 on. The whole tail has probability 0.0404. Starting it one value earlier, at 9, would take in more than 0.05.</figcaption></figure>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>

@@ -67,14 +67,15 @@ test.describe('the regression page marks answers as it promises', () => {
 });
 
 test.describe('the regression page is well formed', () => {
-  test('its figures are drawn: residuals to a line, a residual plot, a decoded line and both lines', async ({ page }) => {
+  test('its figures are drawn: squares on the distances to two lines, a line past its data, residuals, residual plots, a decoded line and both lines', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const guided = page.locator('svg.graph-svg[data-figure="scatterWithGuides"]');
     await expect(guided).toHaveCount(2);
-    await expect(guided.first().locator('line.residual')).toHaveCount(4);
+    await expect(page.locator('svg.graph-svg[data-figure="squaresOnDistances"]')).toHaveCount(1);
+    await expect(page.locator('svg.graph-svg[data-figure="regressionRange"]')).toHaveCount(1);
     await expect(guided.nth(1).locator('line.line-x-on-y')).toHaveCount(1);
     await expect(guided.nth(1).locator('[data-mean-point="170,168"]')).toHaveCount(1);
-    await expect(page.locator('svg.graph-svg[data-figure="scatter"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="scatter"]')).toHaveCount(3);
     await expect(page.locator('svg.graph-svg circle.pt[data-x="8"][data-y="-4.6"]')).toHaveCount(1);
   });
 

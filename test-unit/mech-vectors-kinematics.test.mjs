@@ -478,6 +478,7 @@ test('each xy figure draws the vectors, points and angles the page gives', () =>
   assert.deepEqual(pointsOf(fig('question-start')), [[4, -1]]);
   // lesson 2
   expectVectors('intro-accelerating', [['u', 'velocity', 3, 2], ['a', 'acceleration', 1, -2]]);
+  expectVectors('accelerating-path', [['u', 'velocity', 3, 2], ['v', 'velocity', 3 + 1 * 4, 2 - 2 * 4]]);
   expectVectors('worked-two-vectors', [['u', 'velocity', 6, -4], ['a', 'acceleration', -2, 3]]);
   expectVectors('worked-change', [['u', 'velocity', 2, -7], ['v', 'velocity', 14, 2]]);
   expectVectors('worked-position', [['u', 'velocity', 4, 2], ['a', 'acceleration', -1, 1]]);
@@ -582,4 +583,9 @@ test('the page keeps the book\'s plain-words rules: no "just", no personal refer
   assert.ok(!/\bjust\b/i.test(words), 'the word "just"');
   assert.ok(!/href="https?:/.test(FULL_SOURCE), 'an external link');
   assert.ok(!/\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b/i.test(FULL_SOURCE), 'an email address');
+});
+
+test('the bending path of the lesson 2 example has its dots where u and a put the particle each second', () => {
+  const dots = [...FIGURES['vectors-kinematics-accelerating-path']().matchAll(/class="pt" data-x="([^"]*)" data-y="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.deepEqual(dots, [0, 1, 2, 3, 4].map((t) => [3 * t + 0.5 * t * t, 2 * t - t * t]));
 });

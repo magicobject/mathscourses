@@ -75,14 +75,14 @@ test.describe('the product moment correlation page is well formed', () => {
     await expect(region.locator('tbody tr').filter({ has: page.locator('th', { hasText: /^10$/ }) })).toContainText('0.5494');
   });
 
-  test('its figures are drawn: the six students with their mean lines, the U shape and the far point', async ({ page }) => {
+  test('its figures are drawn: the six students with their mean lines, an oval and an arch, the U shape and the far point', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const quadrants = page.locator('svg.graph-svg[data-figure="scatterWithGuides"]');
     await expect(quadrants).toHaveCount(1);
     await expect(quadrants.locator('circle.pt')).toHaveCount(6);
     await expect(quadrants.locator('[data-mean-x="5"]')).toHaveCount(1);
     await expect(quadrants.locator('[data-mean-y="55"]')).toHaveCount(1);
-    await expect(page.locator('svg.graph-svg[data-figure="scatter"]')).toHaveCount(2);
+    await expect(page.locator('svg.graph-svg[data-figure="scatter"]')).toHaveCount(4);
     await expect(page.locator('svg.graph-svg circle.pt[data-x="15"][data-y="20"]')).toHaveCount(1);
   });
 

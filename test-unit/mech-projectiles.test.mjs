@@ -335,7 +335,7 @@ test('every figure the page uses exists, every figure is used once, ids are uniq
     assert.match(build(), /<title id="[^"]+">[^<]+<\/title><desc id="[^"]+">[^<]+<\/desc>/, `${id} has a title and a desc`);
     kinds.add(/data-figure="([A-Za-z]+)"/.exec(build())[1]);
   }
-  assert.deepEqual([...kinds].sort(), ['forceDiagram', 'motionGraph', 'projectilePath', 'timedPath']);
+  assert.deepEqual([...kinds].sort(), ['droppedParcel', 'forceDiagram', 'motionGraph', 'projectilePath', 'timedPath', 'velocitiesOnPath']);
   assert.ok(USED_FIGURES.length >= 30, 'every worked example and many questions have a figure');
 });
 
@@ -459,4 +459,14 @@ test('the page keeps the book\'s plain-words rules: no "just", no personal refer
   assert.ok(!/\bjust\b/i.test(words), 'the word "just"');
   assert.ok(!/href="https?:/.test(FULL_SOURCE), 'an external link');
   assert.ok(!/\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b/i.test(FULL_SOURCE), 'an email address');
+});
+
+test('the dropped parcel is below the plane at each time, 19.6 metres down after 2 seconds, and the velocities keep one across part', () => {
+  const parcel = FIGURES['projectiles-dropped-parcel']();
+  assert.deepEqual([...parcel.matchAll(/data-t="([^"]*)" data-fallen="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]), [[1, 4.9], [2, 19.6]]);
+  const flying = FIGURES['projectiles-velocity-along-path']();
+  const velocities = [...flying.matchAll(/data-kind="velocity" data-across="([^"]*)" data-up="([^"]*)"/g)].map((found) => [Number(found[1]), Number(found[2])]);
+  assert.deepEqual(velocities.map(([across]) => across), [9, 9, 9]);
+  const [rising, highest, falling] = velocities.map(([, upNow]) => upNow);
+  assert.ok(Math.abs(rising - (13 - 9.8 * 0.5)) < 1e-6 && Math.abs(highest) < 1e-6 && Math.abs(falling + rising) < 1e-6, 'up, level, then down by the same amount');
 });

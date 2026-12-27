@@ -13,6 +13,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/chi-squared-goodness-of-
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/chi-squared-goodness-of-fit.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, textDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'chi-squared-goodness-of-fit.html'), 'utf8');
 
@@ -367,4 +368,14 @@ test('the figures: the tail is the table\'s 5% value with 3 degrees of freedom, 
   const gaps = GOALS.observed.map((o, i) => Math.abs(o - GOALS_EXPECTED[i]));
   assert.equal(gaps.indexOf(Math.max(...gaps)), 1);
   for (const name of Object.keys(FIGURES)) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
+});
+
+test('the typing errors before and after combining: the small classes add up to one that is at least 5', () => {
+  const [before, after] = ['before', 'after'].map((name) => FIGURES[`chi-squared-goodness-of-fit-${name}`]());
+  const [heights, combined] = [before, after].map((svg) => numberDataOf(svg, 'expected'));
+  assert.deepEqual([heights, combined].map((list) => Math.round(list.reduce((sum, height) => sum + height, 0))), [100, 100]);
+  assert.deepEqual(heights.slice(0, 3), combined.slice(0, 3));
+  assert.ok(isClose(heights.slice(3).reduce((sum, height) => sum + height, 0), combined[3], 0.02));
+  assert.deepEqual(textDataOf(before, 'small'), heights.map((height) => String(height < 5)));
+  assert.ok(combined.every((height) => height >= 5));
 });
