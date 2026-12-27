@@ -580,7 +580,7 @@ test('the values and the solutions the lessons work out are right', () => {
 
 // ---- the figures ----
 test('the figures are drawn from the inverse functions: the curves, the guides and the dots, checked against inverses found by search', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['inverse-hyperbolic-arcosh-artanh-graph', 'inverse-hyperbolic-arsinh-graph', 'inverse-hyperbolic-cosh-twice', 'inverse-hyperbolic-kept-half']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['inverse-hyperbolic-arcosh-graph', 'inverse-hyperbolic-arsinh-graph', 'inverse-hyperbolic-artanh-graph', 'inverse-hyperbolic-cosh-twice', 'inverse-hyperbolic-kept-half']);
   for (const x of [-3, -1.2, 0.4, 2.5]) assert.ok(close(pageSinh(x), sinh(x)) && close(pageArsinh(x), arsinh(x)));
   for (const x of [1, 1.5, 4]) assert.ok(close(pageArcosh(x), arcosh(x), 1e-9));
   for (const x of [-0.9, -0.2, 0.6]) assert.ok(close(pageArtanh(x), artanh(x), 1e-9));
@@ -617,19 +617,40 @@ test('the figures are drawn from the inverse functions: the curves, the guides a
   for (const [dotX, dotY] of [[Math.log(2), 3 / 4], [3 / 4, Math.log(2)]]) assert.ok(firstDots.some(([pixelX, pixelY]) => Math.abs(pixelX - a.x(dotX)) < 0.01 && Math.abs(pixelY - a.y(dotY)) < 0.01), `a dot at (${dotX}, ${dotY})`);
   for (const stated of ['sinh curve is a dashed S shape', 'inverse sinh curve is a solid S shape', 'mirror image', 'dotted line y equals x', 'y equals 3 over 4']) assert.ok(descOf(first).includes(stated), stated);
 
-  const second = FIGURES['inverse-hyperbolic-arcosh-artanh-graph']();
-  assert.match(second, /role="img" aria-labelledby="inverse-hyperbolic-arcosh-artanh-graph-t inverse-hyperbolic-arcosh-artanh-graph-d"/);
-  const b = pixels(-3, 3, -3, 3);
+  // any plane: its scale is worked out from its own margins
+  const scaled = (width, height, left, right, top, bottom, xmin, xmax, ymin, ymax) => ({
+    y: (value) => top + (height - top - bottom) - ((value - ymin) / (ymax - ymin)) * (height - top - bottom),
+    x: (value) => left + ((value - xmin) / (xmax - xmin)) * (width - left - right),
+    graphX: (pixel) => xmin + ((pixel - left) / (width - left - right)) * (xmax - xmin),
+  });
+
+  const second = FIGURES['inverse-hyperbolic-arcosh-graph']();
+  assert.match(second, /role="img" aria-labelledby="inverse-hyperbolic-arcosh-graph-t inverse-hyperbolic-arcosh-graph-d"/);
+  const b = scaled(520, 460, 20, 40, 48, 24, -0.5, 4.1, -2.6, 2.6);
   // the curves start at x = 1; a pixel rounded to a tenth can sit a hair to the left of it, so that one point is read as x = 1
   checkCurve(second, 'curve', b, (x) => arcosh(Math.max(x, 1)));
   checkCurve(second, 'curve-c', b, (x) => -arcosh(Math.max(x, 1)));
-  checkCurve(second, 'curve-b', b, artanh);
-  const guideXs = [...second.matchAll(/<line class="guide" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/g)].map((found) => Number(found[1]));
-  assert.ok(guideXs.some((pixel) => Math.abs(pixel - b.x(1)) < 0.01) && guideXs.some((pixel) => Math.abs(pixel - b.x(-1)) < 0.01), 'guides at x = 1 and x = -1');
   const secondDots = dots(second);
   assert.equal(secondDots.length, 1);
-  assert.ok(Math.abs(secondDots[0][0] - b.x(1)) < 0.01 && Math.abs(secondDots[0][1] - b.y(0)) < 0.01, 'the dot at (1, 0)');
-  for (const stated of ['inverse cosh curve is solid', 'starts at the dot at 1, 0', 'not part of inverse cosh', 'inverse tanh curve is dashed', 'without reaching either line']) assert.ok(descOf(second).includes(stated), stated);
+  assert.ok(Math.abs(secondDots[0][0] - b.x(1)) < 0.01 && Math.abs(secondDots[0][1] - b.y(0)) < 0.01, 'the dot where it starts');
+  for (const stated of ['solid curve labelled y equals inverse cosh x', 'starts at a dot', 'not part of inverse cosh']) assert.ok(descOf(second).includes(stated), stated);
+  assert.doesNotMatch(second, /class="svg-t small"/, 'no scale numbers');
+
+  const third = FIGURES['inverse-hyperbolic-artanh-graph']();
+  const t = scaled(520, 548, 20, 40, 48, 40, -2.5, 2.5, -2.5, 2.5);
+  assert.ok(Math.abs((t.x(1) - t.x(0)) - (t.y(0) - t.y(1))) < 0.01, 'the same scale on both axes');
+  // near the two lines artanh is so steep that a point is checked sideways: its x is the tanh of its height
+  const artanhPoints = curvePoints(third, 'curve');
+  assert.ok(artanhPoints.length > 100);
+  for (const [pixelX, pixelY] of artanhPoints) {
+    const height = 2.5 - ((pixelY - 48) / (548 - 88)) * 5;
+    assert.ok(Math.abs(pixelX - t.x(Math.tanh(height))) < 0.2, `inverse tanh at height ${height}`);
+  }
+  checkCurve(third, 'curve-b', t, Math.tanh);
+  const guideXs = [...third.matchAll(/<line class="guide" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/g)].map((found) => Number(found[1]));
+  assert.ok(guideXs.some((pixel) => Math.abs(pixel - t.x(1)) < 0.01) && guideXs.some((pixel) => Math.abs(pixel - t.x(-1)) < 0.01), 'guides at x = 1 and x = -1');
+  for (const stated of ['solid curve labelled y equals inverse tanh x', 'without reaching either line', 'reflection in the dotted line y equals x']) assert.ok(descOf(third).includes(stated), stated);
+  assert.ok(SOURCE.indexOf('the proof for inverse cosh') < SOURCE.indexOf('{fig:inverse-hyperbolic-arcosh-graph}') && SOURCE.indexOf('the proof for inverse tanh') < SOURCE.indexOf('{fig:inverse-hyperbolic-artanh-graph}'), 'each follows its proof');
 
   for (const id of Object.keys(FIGURES)) assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `the page places ${id} once`);
 });

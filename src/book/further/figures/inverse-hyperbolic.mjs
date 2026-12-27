@@ -80,24 +80,36 @@ export const FIGURES = {
       desc: 'The right-hand half of the curve y equals cosh x is dashed and climbs more and more steeply. A dotted line y equals x slopes up below it. The mirror image in that line is a solid curve, y equals inverse cosh x, which rises more and more slowly. A dot on the dashed curve is labelled ln 3, 5 over 3. Its mirror image on the solid curve is labelled 5 over 3, ln 3.',
     });
   },
-  // ---- lesson 3: arcosh and artanh ----
-  'inverse-hyperbolic-arcosh-artanh-graph': () => {
-    const graph = plane({ xmin: -3, xmax: 3, ymin: -3, ymax: 3, xstep: 1, ystep: 1, xlabel: 'x', ylabel: 'y' });
-    graph.vline(1);
-    graph.vline(-1);
-    graph.curve((x) => -arcosh(x), { cls: 'curve-c', from: 1, to: 3 });
-    graph.curve(arcosh, { from: 1, to: 3 });
-    graph.curve(artanh, { cls: 'curve-b', from: -0.9999, to: 0.9999 });
-    graph.point(1, 0, { label: '(1, 0)', dx: 16, dy: -14 });
-    graph.text(1.7, 2.3, 'y = cosh^-1 x', { anchor: 'start' });
-    graph.text(1.7, -2.1, 'y = -cosh^-1 x', { anchor: 'start' });
-    graph.text(-2.9, 1.2, 'y = tanh^-1 x', { anchor: 'start' });
-    graph.text(1.05, 2.7, 'x = 1', { anchor: 'start' });
-    graph.text(-1.05, 2.7, 'x = -1', { anchor: 'end' });
+  // ---- lesson 3: inverse cosh, and the mirror image that is not part of it (no scale numbers, as in the two cosh pictures) ----
+  'inverse-hyperbolic-arcosh-graph': () => {
+    const graph = plane({ xmin: -0.5, xmax: 4.1, ymin: -2.6, ymax: 2.6, width: 520, height: 460, left: 20, right: 40, top: 48, bottom: 24, grid: false, ticks: false });
+    graph.curve((x) => -arcosh(x), { cls: 'curve-c', from: 1, to: 4 });
+    graph.curve(arcosh, { from: 1, to: 4 });
+    graph.point(1, 0);
+    graph.text(1.3, 2.2, 'y = cosh\u207b\u00b9 x', { anchor: 'start' });
+    graph.text(1.3, -2.3, 'y = -cosh\u207b\u00b9 x', { anchor: 'start' });
     return graph.svg({
-      id: 'inverse-hyperbolic-arcosh-artanh-graph',
-      title: 'The graphs of y equals inverse cosh x and y equals inverse tanh x, with the lines x equals 1 and x equals minus 1',
-      desc: 'A graph with both axes from minus 3 to 3 and two vertical dashed lines at x equals minus 1 and x equals 1. The inverse cosh curve is solid. It starts at the dot at 1, 0, leaves the x-axis steeply and then rises more slowly to the right. A dotted curve below it, the mirror image in the x-axis, is not part of inverse cosh. The inverse tanh curve is dashed. It lies between the two vertical lines, passes through the origin, rises steeply as it nears x equals 1 and falls steeply as it nears x equals minus 1, without reaching either line.',
+      id: 'inverse-hyperbolic-arcosh-graph',
+      title: 'The graph of y equals inverse cosh x, with its mirror image in the x-axis',
+      desc: 'Axes x and y without scale numbers. A solid curve labelled y equals inverse cosh x starts at a dot on the positive x-axis, leaves the axis steeply and then rises more slowly to the right. A dotted curve below the axis, its mirror image, is labelled y equals minus inverse cosh x. It is not part of inverse cosh.',
+    });
+  },
+  // ---- lesson 3: inverse tanh is tanh reflected in y = x, between x = -1 and x = 1 (equal scales) ----
+  'inverse-hyperbolic-artanh-graph': () => {
+    const graph = plane({ xmin: -2.5, xmax: 2.5, ymin: -2.5, ymax: 2.5, width: 520, height: 548, left: 20, right: 40, top: 48, bottom: 40, grid: false, ticks: false });
+    for (const x of [-1, 1]) graph.vline(x);
+    graph.straight(1, 0, { cls: 'guide-dot' });
+    graph.curve((x) => Math.tanh(x), { cls: 'curve-b', from: -2.4, to: 2.4 });
+    graph.curve(artanh, { from: -0.9999, to: 0.9999 });
+    graph.text(1, -1.6, 'x = 1', { anchor: 'start', dx: 12 });
+    graph.text(-1, 1.6, 'x = -1', { anchor: 'end', dx: -12 });
+    graph.text(1, -2.3, 'y = tanh\u207b\u00b9 x', { anchor: 'start', dx: 14 });
+    graph.text(1.3, 0.4, 'y = tanh x', { anchor: 'start' });
+    graph.text(2, 2, 'y = x', { anchor: 'start', dx: 14, dy: 30 });
+    return graph.svg({
+      id: 'inverse-hyperbolic-artanh-graph',
+      title: 'The graph of y equals inverse tanh x between the lines x equals minus 1 and x equals 1, with y equals tanh x and the line y equals x',
+      desc: 'Axes x and y with the same scale on both. Two dashed upright lines are labelled x equals minus 1 and x equals 1. A solid curve labelled y equals inverse tanh x lies between them, passes through the origin, and rises steeply near x equals 1 and falls steeply near x equals minus 1 without reaching either line. A dashed curve labelled y equals tanh x is its reflection in the dotted line y equals x.',
     });
   },
 };
