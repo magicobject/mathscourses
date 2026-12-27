@@ -23,8 +23,11 @@ const GCSE_PAGES = builtPages(join(PUBLIC_DIR, 'courses', 'gcse'))
   .map((file) => `/${relative(PUBLIC_DIR, file).replaceAll('\\', '/').replace(/index\.html$/, '')}`)
   .sort();
 
+// Pictures whose labels once sat on a line or a box edge: no drawn stroke may run through any of their labels.
+const CLEAR_OF_STROKES = ['ap-p2', 'cp11', 'cp12', 'ff-ratio-0', 'ff-ratio-1', 'sm-lq1'];
+
 /** Runs in the page: everything wrong with the pictures matching `selector`, one line each. */
-function pictureProblems({ selector, minPx }: { selector: string; minPx: number }): { pictures: number; problems: string[] } {
+function pictureProblems({ selector, minPx, clearOfStrokes }: { selector: string; minPx: number; clearOfStrokes: string[] }): { pictures: number; problems: string[] } {
   // A label's box is taller than its letters: this much of the height, top and bottom, is empty space.
   const LINE_SPACE = 0.22;
   const problems: string[] = [];
@@ -32,18 +35,31 @@ function pictureProblems({ selector, minPx }: { selector: string; minPx: number 
   for (const svg of Array.from(document.querySelectorAll<SVGSVGElement>(selector))) {
     const frame = svg.getBoundingClientRect();
     const viewBoxWidth = svg.viewBox.baseVal?.width;
-    if (!frame.width || !viewBoxWidth) continue; // not displayed (a picture kept for a term's pop-up)
+    // Kept out of sight for a term's pop-up, which is measured when it is open.
+    if (svg.closest('[data-term-figures]')) continue;
     const labels = Array.from(svg.querySelectorAll('text')).filter((label) => label.textContent?.trim() && getComputedStyle(label).visibility !== 'hidden');
     if (!labels.length) continue;
-    pictures += 1;
     const name = svg.getAttribute('aria-labelledby') ?? svg.getAttribute('aria-label')?.slice(0, 40) ?? '(unnamed)';
+    if (!frame.width || !viewBoxWidth) {
+      problems.push(`${name}: the picture has lettering but no width or no viewBox, so it cannot be measured`);
+      continue;
+    }
+    pictures += 1;
+    // A picture that runs out past its card must cover the card's border.
+    const card = svg.closest('.worked, .flip-side, .q');
+    const figure = svg.closest('figure');
+    if (card && figure && figure.getBoundingClientRect().width > card.getBoundingClientRect().width && /rgba\(.*, 0\)|transparent/.test(getComputedStyle(figure).backgroundColor)) {
+      problems.push(`${name}: the card's border shows through the picture`);
+    }
     if (frame.left < -0.5 || frame.right > document.documentElement.clientWidth + 0.5) problems.push(`${name}: the picture leaves the screen`);
     const boxes = labels.map((label) => {
       const words = label.textContent?.trim() ?? '';
       const box = label.getBoundingClientRect();
       const space = box.height * LINE_SPACE;
-      const px = (parseFloat(getComputedStyle(label).fontSize) * frame.width) / viewBoxWidth;
-      if (px < minPx - 0.01) problems.push(`${name}: "${words}" is ${px.toFixed(1)}px`);
+      for (const part of [label, ...Array.from(label.querySelectorAll('tspan'))]) {
+        const px = (parseFloat(getComputedStyle(part).fontSize) * frame.width) / viewBoxWidth;
+        if (px < minPx - 0.01) problems.push(`${name}: "${part.textContent?.trim()}" is ${px.toFixed(1)}px`);
+      }
       return { words, left: box.left + 1, right: box.right - 1, top: box.top + space, bottom: box.bottom - space };
     });
     // A "Flip it" picture is words in and between boxes: a label is wholly on boxes (one, or cells side by side) or clear of them all.
@@ -54,14 +70,30 @@ function pictureProblems({ selector, minPx }: { selector: string; minPx: number 
       const isOnCells = corners.every(({ x, y }) => cells.some((cell) => x >= cell.left - 1 && x <= cell.right + 1 && y >= cell.top - 1 && y <= cell.bottom + 1));
       if (touches && !isOnCells) problems.push(`${name}: "${box.words}" runs across the edge of a box`);
     }
+    if (clearOfStrokes.some((id) => name.startsWith(`${id}-t`))) {
+      for (const shape of Array.from(svg.querySelectorAll<SVGGeometryElement>('line, path, polyline, rect, circle'))) {
+        const toScreen = shape.getScreenCTM();
+        if (!toScreen || shape.classList.contains('grid') || getComputedStyle(shape).stroke === 'none' || parseFloat(getComputedStyle(shape).strokeWidth) <= 1) continue; // 1 wide is a grid line
+        const length = shape.getTotalLength();
+        for (let along = 0; along <= length; along += 1) {
+          const point = shape.getPointAtLength(along).matrixTransform(toScreen);
+          for (const box of boxes) {
+            // A graph's line has to pass the number at the point where it crosses the axis.
+            if (name.startsWith('sm-') && /^\u2212?\d+$/.test(box.words)) continue;
+            if (point.x > box.left - 1 && point.x < box.right + 1 && point.y > box.top && point.y < box.bottom) problems.push(`${name}: a line runs through "${box.words}"`);
+          }
+        }
+      }
+    }
     boxes.forEach((box, i) => {
       if (box.left < frame.left - 1 || box.right > frame.right + 1 || box.top < frame.top - 1 || box.bottom > frame.bottom + 1) problems.push(`${name}: "${box.words}" is cut off at the edge`);
       for (const other of boxes.slice(i + 1)) {
-        if (Math.min(box.right, other.right) - Math.max(box.left, other.left) > 0.5 && Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 0.5) problems.push(`${name}: "${box.words}" overlaps "${other.words}"`);
+        // Each box has lost 1px at each side, so this asks for a gap of at least 2px between words on one line.
+        if (Math.min(box.right, other.right) - Math.max(box.left, other.left) > 0 && Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 0.5) problems.push(`${name}: "${box.words}" overlaps "${other.words}"`);
       }
     });
   }
-  return { pictures, problems };
+  return { pictures, problems: [...new Set(problems)] };
 }
 
 test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px on a 320px phone`, () => {
@@ -74,7 +106,9 @@ test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px on
         document.querySelectorAll('details').forEach((details) => { details.open = true; });
         document.querySelectorAll('main [hidden]:not([data-term-figures])').forEach((element) => element.removeAttribute('hidden'));
       });
-      const onPage = await page.evaluate(pictureProblems, { selector: 'svg.geo-svg, svg.scale-svg, svg.pyth-svg', minPx: MIN_RENDERED_LABEL_PX });
+      const settings = { minPx: MIN_RENDERED_LABEL_PX, clearOfStrokes: CLEAR_OF_STROKES };
+      // Every picture on the page, whatever its class. One that could not be measured is reported as a problem.
+      const onPage = await page.evaluate(pictureProblems, { ...settings, selector: 'main svg' });
       expect.soft(onPage.problems).toEqual([]);
       const sidewaysPx = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect.soft(sidewaysPx, 'sideways scroll').toBeLessThanOrEqual(0);
@@ -83,12 +117,16 @@ test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px on
         .filter((term) => document.querySelector(`[data-term-figure="${term}"] svg`)));
       const popupProblems: string[] = [];
       for (const term of terms) {
-        // The book's script makes the pop-up on focusin, so wait until it answers.
+        // The book's script makes the pop-up on focusin and says which link it belongs to: wait for this term's own.
         await page.waitForFunction((id) => {
-          document.querySelector(`a.term[data-term="${id}"]`)?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-          return !!document.querySelector('.term-pop svg');
+          const link = document.querySelector(`a.term[data-term="${id}"]`);
+          link?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+          const popup = document.querySelector('.term-pop');
+          return !!popup?.querySelector('svg') && link?.getAttribute('aria-describedby') === popup.id;
         }, term);
-        const popup = await page.evaluate(pictureProblems, { selector: '.term-pop svg', minPx: MIN_RENDERED_LABEL_PX });
+        const popup = await page.evaluate(pictureProblems, { ...settings, selector: '.term-pop svg' });
+        const hasLettering = await page.evaluate(() => !!document.querySelector('.term-pop svg text'));
+        if (hasLettering && popup.pictures === 0) popupProblems.push(`pop-up ${term}: no picture was measured`);
         popupProblems.push(...popup.problems.map((problem) => `pop-up ${term}: ${problem}`));
         await page.keyboard.press('Escape');
       }
