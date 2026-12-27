@@ -292,7 +292,7 @@ export const FIGURES = {
   'rational-graphs-which-region': () => {
     const graph = picture({ xmin: -6, xmax: 9, ymin: -2, ymax: 2 }, { xstep: 1, ystep: 1 });
     // every other number along the x-axis, and 1 too: the curve meets the line above it
-    edgeNumbers(graph, { xstep: 1, ystep: 1, skipX: [-5, -3, -1, 3, 5, 7, 9], skipY: [-2] });
+    edgeNumbers(graph, { xstep: 1, ystep: 1, skipX: [-5, -3, -1], skipY: [-2] });
     graph.hline(1);
     graph.curve(bellCurve, { from: -6, to: 9, samples: 600 });
     graph.text(-5.9, 1.25, 'y = 1', { anchor: 'start' });

@@ -88,12 +88,13 @@ function catenary() {
     'A chain hanging freely between two upright posts, drawn as the curve y equals a cosh of x over a. It is symmetric about the y axis and its lowest point is at 0, a.'));
 }
 
-function inversePair(id, title, description, forward, inverse, window, { curveFrom, curveTo, forwardFrom, forwardTo, labels, verticals = [], mirrorFrom = window.xmin }) {
+function inversePair(id, title, description, forward, inverse, window, { curveFrom, curveTo, forwardFrom, forwardTo, labels, verticals = [], mirrorFrom = window.xmin, dots = [] }) {
   const p = equal({ ...window, ticks: true, grid: true, xstep: 1, ystep: 1 });
   p.line(mirrorFrom, mirrorFrom, window.xmax, window.xmax, { cls: 'guide-dot' });
   for (const x of verticals) p.vline(x, { cls: 'guide' });
   p.curve(forward, { cls: 'curve-b', from: forwardFrom, to: forwardTo });
   p.curve(inverse, { cls: 'curve', from: curveFrom, to: curveTo });
+  for (const [x, y] of dots) p.point(x, y);
   for (const [x, y, t, options] of labels) p.text(x, y, t, options);
   return p.svg(opts(id, title, description));
 }
@@ -111,8 +112,8 @@ function arcoshFigure() {
   return inversePair('arcosh', 'The graph of arcosh x',
     'Two curves that mirror each other in the dotted line y equals x. The dashed curve is the right half of y equals cosh x, starting at 0, 1. The solid curve is y equals arcosh x, its inverse, which starts at 1, 0 and is only defined for x at least 1.',
     cosh, arcosh, { xmin: -1, xmax: 5, cy: 2 }, {
-      curveFrom: 1, curveTo: 5, forwardFrom: 0, forwardTo: 2.3,
-      labels: [[3.6, 1.35, 'arcosh x', { cls: 'alt', anchor: 'middle', dy: 36 }], [1.0, 3.5, 'cosh x', { anchor: 'start', dx: 14 }], [1, 0, '(1, 0)', { anchor: 'start', dx: 30, dy: -12 }]],
+      curveFrom: 1, curveTo: 5, forwardFrom: 0, forwardTo: 2.3, mirrorFrom: 1, dots: [[1, 0]],
+      labels: [[3.6, 1.35, 'arcosh x', { cls: 'alt', anchor: 'middle', dy: 36 }], [1.0, 3.5, 'cosh x', { anchor: 'start', dx: 14 }], [1, 0, '(1, 0)', { anchor: 'end', dx: -10, dy: -12 }]],
     });
 }
 
