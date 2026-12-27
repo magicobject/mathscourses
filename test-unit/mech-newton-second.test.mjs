@@ -366,7 +366,7 @@ test('each figure draws the forces the page says, each labelled, with velocity a
     'trolley-double-force': [['12 N', 0, FORCE], ['6 m s^-2', 0, ACCELERATION]],
     'trolley-double-mass': [['6 N', 0, FORCE], ['1.5 m s^-2', 0, ACCELERATION]],
     'crate-pushed': [['W', 270, FORCE], ['R', 90, FORCE], ['20 N', 0, FORCE], ['a', 0, ACCELERATION]],
-    'trolley-track': [['W', 270, FORCE], ['R', 90, FORCE], ['a = 0.75 m s^-2', 0, ACCELERATION]],
+    'trolley-track': [['W', 270, FORCE], ['R', 90, FORCE], ['0.75 m s^-2', 0, ACCELERATION]],
     'car-driving': [['W', 270, FORCE], ['R', 90, FORCE], ['2700 N', 0, FORCE], ['700 N', 180, FORCE], ['a', 0, ACCELERATION]],
     'lorry-driving': [['W', 270, FORCE], ['R', 90, FORCE], ['P', 0, FORCE], ['1500 N', 180, FORCE], ['a = 0.4 m s^-2', 0, ACCELERATION]],
     'box-sliding': [['W', 270, FORCE], ['R', 90, FORCE], ['12 N', 180, FORCE], ['v', 0, VELOCITY]],

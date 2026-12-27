@@ -104,7 +104,7 @@ export const FIGURES = {
     title: 'A trolley speeding up along a track',
     desc: 'A block labelled 12 kilograms on a level track. An arrow labelled W points down and an arrow labelled R points up. A dotted arrow to the right is labelled with the acceleration, a equals 0.75 metres per second squared. No force along the track is drawn.',
     bodyLabel: '12 kg',
-    forces: [weight, reaction, acceleration('a = 0.75 m s^-2', RIGHT)],
+    forces: [weight, reaction, acceleration('0.75 m s^-2', RIGHT)],
   }),
   // ---- lesson 2: horizontal motion ----
   'newton-second-car-driving': () => onSurface('car-driving', {

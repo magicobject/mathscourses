@@ -253,7 +253,7 @@ export const FIGURES = {
   'forces-equilibrium-holding-three': () => diagram('holding-three', {
     title: 'The third force X holds the particle still',
     desc: 'The same block and the same two solid arrows, 4i minus 3j newtons and minus 7i plus 5j newtons, with the dashed resultant of the two. A third solid arrow labelled X, the force 3i minus 2j newtons, points down and to the right. X is the same length as the dashed resultant and points the opposite way. The dashed arrow is not an extra force. The arrows are drawn to scale.',
-    forces: [vectorForce('(4i - 3j) N', 4, -3, -16), vectorForce('(-7i + 5j) N', -7, 5, 16), vectorForce('resultant', -3, 2, -28, 'motion', { labelSide: 'above' }), vectorForce('X', 3, -2, 28)],
+    forces: [vectorForce('(4i - 3j) N', 4, -3, -16), vectorForce('(-7i + 5j) N', -7, 5, 16), vectorForce('resultant', -3, 2, -28, 'motion', { labelSide: 'above' }), vectorForce('X', 3, -2, 28, 'force', { labelSide: 'right' })],
   }),
   // Modelling assumptions
   'forces-equilibrium-model-smooth': () => diagram('model-smooth', {
