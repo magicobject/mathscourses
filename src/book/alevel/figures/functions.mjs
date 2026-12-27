@@ -189,6 +189,7 @@ const quadHalf = (x) => x ** 2 - 4 * x;
 const oneMore = (x) => 2 * x + 1;
 const lineF = (x) => 2 * x - 1;
 const lineInv = (x) => (x + 1) / 2;
+const selfInverse = (x) => 5 - x;
 const identity = (x) => x;
 const sqrtF = (x) => Math.sqrt(x);
 const expF = (x) => Math.exp(x);
@@ -457,6 +458,26 @@ export const FIGURES = {
       id,
       title: 'The value of a car for t from 0 to 22 years: a model that falls towards 0, and a refined model that falls towards 2000',
       desc: 'Two curves that start at the same marked point (0, 15000) on the vertical axis and fall from left to right. The solid curve falls closer and closer to the horizontal axis. The dashed curve falls more slowly at the end, closer and closer to a dashed horizontal line labelled V = 2000, and never goes below it. The horizontal axis shows the time t and the vertical axis shows the value V.',
+    });
+  },
+
+  // ---- 5. a self-inverse function: y = 5 - x is its own reflection in y = x ----
+  'functions-self-inverse': () => {
+    const id = 'functions-self-inverse';
+    const p = sketch(id, { xmin: -1, xmax: 6, ymin: -1, ymax: 6, rows: 2, equal: true });
+    keyRow(p, id, 0, 'curve', 'y = f(x) = 5 - x');
+    keyRow(p, id, 1, 'curve-c', 'y = x');
+    draw(p, id, [{ name: 'f', fn: selfInverse }, { name: 'mirror', cls: 'curve-c', fn: identity }]);
+    // the right angle where the line crosses the mirror, at (2.5, 2.5): a small square with sides along the two lines
+    const side = 0.3 / Math.SQRT2;
+    const corner = [[2.5 + side, 2.5 + side], [2.5, 2.5 + 2 * side], [2.5 - side, 2.5 + side]];
+    p.raw(`<polyline points="${corner.map(([x, y]) => `${p.X(x).toFixed(2)},${p.Y(y).toFixed(2)}`).join(' ')}" fill="none" style="stroke:var(--ink);stroke-width:3"/>`);
+    mark(p, id, { name: 'onf', x: 1, y: 4, text: '(1, 4)' });
+    mark(p, id, { name: 'oninv', x: 4, y: 1, text: '(4, 1)' });
+    return finish(p, {
+      id,
+      title: 'The graph of y = 5 - x is its own reflection in the line y = x',
+      desc: 'Two straight lines on axes with the same scale. The solid line is y = 5 - x and the dotted line is y = x. They cross at a right angle, which is marked. The points (1, 4) and (4, 1) are marked on the solid line, the same distance either side of the dotted line, so each is the reflection of the other.',
     });
   },
 

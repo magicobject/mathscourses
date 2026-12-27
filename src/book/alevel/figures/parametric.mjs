@@ -434,6 +434,22 @@ export const FIGURES = {
     });
   },
 
+  // ---- 6. the same path with the wall of the next worked example: the ball's height at the wall is left to be worked out ----
+  'parametric-wall': () => {
+    const id = 'parametric-wall';
+    const p = sketch(id, { xmin: -4, xmax: 44, ymin: -3, ymax: 16, rows: 1, equal: true });
+    keyRow(p, id, 0, 'curve', 'x = 12t, y = 16t - 5t^2');
+    draw(p, id, [{ name: 'c', ...shot, t0: 0, t1: 3.2 }]);
+    seg(p, id, { name: 'wall', x1: 36, y1: 0, x2: 36, y2: 10 });
+    p.text(36, 10, 'wall, 10 m', { dy: -18 });
+    mark(p, id, { name: 'launch', x: 0, y: 0, text: '(0, 0)' });
+    return finish(p, {
+      id,
+      title: 'The path of the ball with a wall 10 metres high, 36 metres from the launch point',
+      desc: 'The same arch as the path of the ball, starting at the marked point (0, 0), on the x-axis which is the ground. An upright line from the ground at x = 36, up to a height of 10, is labelled as a wall of 10 metres.',
+    });
+  },
+
   // ---- 8. a big wheel: x = 20 sin(12t), y = 25 - 20 cos(12t), t in minutes ----
   'parametric-wheel': () => {
     const id = 'parametric-wheel';

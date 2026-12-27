@@ -689,6 +689,7 @@ const STATED: Record<string, Stated> = {
   'functions-not-one-one': { curves: [{ cls: 'curve', f: (x) => x * x }], points: { left: [-2, 4], right: [2, 4] }, on: { left: [0], right: [0] }, hlines: { line: 4 } },
   'functions-inverse-line': { curves: [{ cls: 'curve', f: (x) => 2 * x - 1 }, { cls: 'curve-b', f: (x) => (x + 1) / 2 }, { cls: 'curve-c', f: identity }], points: { onf: [0, -1], oninv: [-1, 0], meet: [1, 1] }, on: { onf: [0], oninv: [1], meet: [0, 1, 2] }, equal: true },
   'functions-inverse-sq': { curves: [{ cls: 'curve', f: (x) => x * x, from: 0, to: 5.5 }, { cls: 'curve-b', f: Math.sqrt, from: 0, to: 5.5 }, { cls: 'curve-c', f: identity }], points: { onf: [2, 4], oninv: [4, 2] }, on: { onf: [0], oninv: [1] }, equal: true },
+  'functions-self-inverse': { curves: [{ cls: 'curve', f: (x) => 5 - x }, { cls: 'curve-c', f: identity }], points: { onf: [1, 4], oninv: [4, 1] }, on: { onf: [0], oninv: [0] }, equal: true },
   'functions-inverse-exp': { curves: [{ cls: 'curve', f: Math.exp }, { cls: 'curve-b', f: Math.log, from: 0.0001, to: 4 }, { cls: 'curve-c', f: identity }], points: { onf: [0, 1], oninv: [1, 0] }, on: { onf: [0], oninv: [1] }, equal: true },
   'functions-model-refine': { curves: [{ cls: 'curve', f: (t) => 15000 * Math.exp(-0.2 * t), from: 0, to: 22 }, { cls: 'curve-b', f: (t) => 2000 + 13000 * Math.exp(-0.2 * t), from: 0, to: 22 }], points: { start: [0, 15000] }, on: { start: [0, 1] }, hlines: { floor: 2000 }, yname: 'V', starts: { 0: [0, 15000], 1: [0, 15000] } },
   'functions-q-inverse': { curves: [{ cls: 'curve', f: (x) => x ** 3 + 4 }], points: { a: [0, 4], b: [1, 5] }, on: { a: [0], b: [0] } },
@@ -1028,7 +1029,7 @@ test('every figure on the page exists, is used once, and every figure file entry
   const used = [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((m) => m[1]);
   expect(new Set(used).size).toBe(used.length);
   expect([...used].sort()).toEqual(Object.keys(FIGURES).sort());
-  expect(used.length).toBe(15);
+  expect(used.length).toBe(16);
 });
 
 test('no figure text leaves its picture', async ({ page }) => {
