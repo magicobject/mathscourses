@@ -16,6 +16,7 @@
 // reaction's direction, 180 is down the slope. Elsewhere directions are degrees anticlockwise from the right.
 import { forceDiagram, inclinedPlane, pulleySystem } from '../figure-lib.mjs';
 import { label } from '../../alevel/figure-lib.mjs';
+import { landingStages } from '../pulley-stages.mjs';
 
 const RIGHT = 0;
 const UP = 90;
@@ -193,6 +194,13 @@ const table = (name, { a, b, rough = true, motion = 'moving' }) => tableSystem(n
   desc: tableDesc(inWords(a), inWords(b), { friction: rough, motion, surface: rough ? 'rough' : 'smooth' }),
 });
 
+/** The worked example of lesson 4: how far A slides after B lands, from the masses, the coefficient of friction and the height. */
+export const LANDING_EXAMPLE = Object.freeze((() => {
+  const [massA, massB, mu, height, g] = [3.5, 2, 0.25, 0.9, 9.8];
+  const speedSquared = 2 * (((massB - mu * massA) * g) / (massA + massB)) * height;
+  return { height, slide: speedSquared / (2 * mu * g) };
+})());
+
 export const FIGURES = {
   // ---- lesson 1: a smooth slope, a pulley at the top, a hanging particle ----
   'connected-resolved-s1-w1-system': () => slopeSystem('s1-w1-system', { angle: 24, a: 'A, 10 kg', b: 'B, 7 kg' }),
@@ -258,6 +266,14 @@ export const FIGURES = {
 
   // ---- lesson 4: the hanging particle reaches the floor and the string goes slack ----
   'connected-resolved-s4-w1-system': () => table('s4-w1-system', { a: 'A, 3.5 kg', b: 'B, 2 kg', motion: 'moving' }),
+  'connected-resolved-s4-w1-stages': () => landingStages({
+    a: 'A', b: 'B', fall: 0.9, slide: LANDING_EXAMPLE.slide,
+    moments: ['1. Released from rest', '2. B lands: both have speed v', '3. A stops'],
+    between: ['stage 1: string taut', 'stage 2: string slack', ''],
+    id: 'connected-resolved-s4-w1-stages',
+    title: 'The two stages in three pictures: released, B landing, and A stopping',
+    desc: 'Three pictures of the same table and pulley, one above another. In the first, A is at the left of the table and B hangs 0.9 metres above the floor. In the second, B has just reached the floor and A has moved 0.9 metres to the right, with a dashed arrow labelled v. In the third, A has moved a further distance s to the right and stopped short of the pulley, B is still on the floor and the string hangs loose. Between the first two is written stage 1, string taut, and between the last two stage 2, string slack.',
+  }),
   'connected-resolved-s4-w1-after': () => block('s4-w1-after', {
     title: 'The forces on A after B has reached the floor',
     desc: 'A block labelled A on a level table. A weight arrow W_A points down and a normal reaction R points up. An arrow labelled F, the friction, points to the left. A dashed arrow labelled v points to the right. There is no arrow for the tension, because the string is slack.',
