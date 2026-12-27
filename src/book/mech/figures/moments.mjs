@@ -98,9 +98,9 @@ function angleArc(cx, cy, from, to, text, radius = 62, labelRadius = radius + 30
  * A dimension line from pixel x `fromX` to `toX` on the row at `y`, with end ticks and a dashed guide from `guideTop` to each
  * end. `data` is the attributes that say which positions it joins (left out when an end is an unknown).
  */
-function dimensionLine(fromX, toX, y, text, guideTop, data = '') {
-  const guide = (px) => `<line class="guide" x1="${fmt(px)}" y1="${fmt(guideTop)}" x2="${fmt(px)}" y2="${fmt(y + 8)}"/>`;
-  return `<g class="dimension"${data} data-label="${esc(text)}">${guide(fromX)}${guide(toX)}<line class="axis" x1="${fmt(fromX)}" y1="${y}" x2="${fmt(toX)}" y2="${y}"/>`
+function dimensionLine(fromX, toX, y, text, guideTop, data = '', fromGuideTop = guideTop) {
+  const guide = (px, top = guideTop) => `<line class="guide" x1="${fmt(px)}" y1="${fmt(top)}" x2="${fmt(px)}" y2="${fmt(y + 8)}"/>`;
+  return `<g class="dimension"${data} data-label="${esc(text)}">${guide(fromX, fromGuideTop)}${guide(toX)}<line class="axis" x1="${fmt(fromX)}" y1="${y}" x2="${fmt(toX)}" y2="${y}"/>`
     + `<line class="tick" x1="${fmt(fromX)}" y1="${y - 8}" x2="${fmt(fromX)}" y2="${y + 8}"/><line class="tick" x1="${fmt(toX)}" y1="${y - 8}" x2="${fmt(toX)}" y2="${y + 8}"/>`
     + `<text class="svg-t small" x="${fmt((fromX + toX) / 2)}" y="${y - 12}" text-anchor="middle">${label(text)}</text></g>`;
 }
@@ -135,8 +135,9 @@ const centre = (at, name, extra = {}) => ({ at, label: name, ...extra });
  * A horizontal beam of `length` metres. `supports`: pivots (a triangle) and reactions (an upward arrow with its label); `loads`:
  * arrows pointing down onto the beam; `distances`: dimension lines on rows below; `centres`: a lettered point on the bar (G).
  * The ends are lettered A and B. `notToScale`: the figure draws an unknown position, so its description says so.
+ * `notes`: [{ at, text }] words on a row under the dimension lines, centred under that position.
  */
-function beamFigure(id, { title, desc, length, supports = [], loads = [], distances = [], centres = [], notToScale = false }) {
+function beamFigure(id, { title, desc, length, supports = [], loads = [], distances = [], centres = [], notes = [], notToScale = false }) {
   const x = (metres) => BEAM_LEFT + (metres / length) * (BEAM_RIGHT - BEAM_LEFT);
   const reactions = supports.filter((support) => support.kind === 'reaction');
   const arrows = [...loads, ...reactions];
@@ -183,7 +184,9 @@ function beamFigure(id, { title, desc, length, supports = [], loads = [], distan
       + `<line class="tick" x1="${fmt(fromX)}" y1="${y - 8}" x2="${fmt(fromX)}" y2="${y + 8}"/><line class="tick" x1="${fmt(toX)}" y1="${y - 8}" x2="${fmt(toX)}" y2="${y + 8}"/>`
       + `<text class="svg-t small" x="${fmt((fromX + toX) / 2)}" y="${y - 12}" text-anchor="middle">${label(distance.label)}</text></g>`);
   });
-  const height = firstRow + Math.max(distances.length, 1) * 52 + 10;
+  const noteY = firstRow + distances.length * 52 - 4;
+  for (const note of notes) parts.push(`<text class="svg-t small" x="${fmt(x(note.at))}" y="${noteY}" text-anchor="middle">${label(note.text)}</text>`);
+  const height = firstRow + Math.max(distances.length, 1) * 52 + 10 + (notes.length ? 30 : 0);
   return wrapFigure('beam', { id: `moments-${id}`, title, desc, notToScale }, 720, height, parts.join(''), ` data-length="${length}"`);
 }
 
@@ -197,7 +200,8 @@ const ROD_THICKNESS = 18;
  * hinge), and `string`: { angle } a light string from the rod's right end to a point on the wall above the hinge, at
  * `angle` degrees to the rod. `pivotName`: a pivot triangle at the left end. `arrows`: [{ at (metres from the left end),
  * angle, text, force? (newtons, for the length), unknown?, largest?, onto? (a load that points down onto the rod), dy?,
- * labelSide? }]. `marks`: [{ at, from, to, text, radius }]. `distances`: [{ from, to, text }] on rows below.
+ * labelSide? }]. `marks`: [{ at, from, to, text, radius }]. `distances`: [{ from, to, text, belowPivotName? }] on rows below
+ * (`belowPivotName`: the dashed guide at the `from` end starts under the pivot's name, so it does not run through it).
  * `verticalGuide`: { at } a dashed vertical line up from the rod there (the line an angle is measured from).
  */
 function rodFigure(meta, { length, rodPixels = 380, wall = false, string = null, pivotName = null, arrows = [], marks = [], distances = [], verticalGuide = null }) {
@@ -231,7 +235,8 @@ function rodFigure(meta, { length, rodPixels = 380, wall = false, string = null,
   for (const mark of marks) parts.push(angleArc(x(mark.at), rodY, mark.from, mark.to, mark.text, mark.radius));
   distances.forEach((distance, row) => {
     const rowY = lowest + 30 + row * 52;
-    parts.push(dimensionLine(x(distance.from), x(distance.to), rowY, distance.text, rodY + ROD_THICKNESS / 2 + 6));
+    const guideTop = rodY + ROD_THICKNESS / 2 + 6;
+    parts.push(dimensionLine(x(distance.from), x(distance.to), rowY, distance.text, guideTop, '', distance.belowPivotName ? rodY + 96 : guideTop));
   });
   const height = lowest + 30 + Math.max(distances.length, 1) * 52 + (distances.length ? 0 : -30);
   return wrapFigure('rod', meta, 720, height, parts.join(''), ` data-length="${length}"`);
@@ -299,9 +304,9 @@ const WALL_PUSH = 'R_w';
  * text, force } a load on the ladder. The unknown forces are the wall's push R_w (horizontal, away from the wall), the ground's
  * push R (up) and friction F (towards the wall); R is the biggest, and R_w and F are as long as they can be before they would
  * reach the wall. `angleText`: the angle at A between the ground and the ladder. `middleDistance`: label the horizontal
- * distance from A to below the middle.
+ * distance from A to below the middle. `linesOfAction`: dashed lines carrying on the lines of action of R_w and of W.
  */
-function ladderFigure(meta, { footToWall, height, weight, person = null, angleText = null, middleDistance = null, heightText, footText }) {
+function ladderFigure(meta, { footToWall, height, weight, person = null, angleText = null, middleDistance = null, heightText, footText, linesOfAction = false }) {
   const scale = Math.min(70, 290 / height, 400 / footToWall);
   const footX = WALL_X - footToWall * scale;
   const topY = GROUND_Y - height * scale;
@@ -313,12 +318,16 @@ function ladderFigure(meta, { footToWall, height, weight, person = null, angleTe
   const [weightLength, personLength] = arrowLengths(person ? [{ force: weight }, { force: person.force }] : [{ force: weight }], Math.min(MAX_ARROW, sideLength));
   const parts = [hatchedLine(40, GROUND_Y, WALL_X + 20, GROUND_Y, [-12, 14]), hatchedLine(WALL_X, topY - 30, WALL_X, GROUND_Y, [16, 12])];
   parts.push(`<line class="ladder-rail" x1="${fmt(footX)}" y1="${GROUND_Y}" x2="${WALL_X}" y2="${fmt(topY)}" stroke-linecap="butt" style="stroke:var(--strand,var(--navy));stroke-width:10"/>`);
+  if (linesOfAction) {
+    parts.push(`<line class="guide" data-line="line of action of R_w" x1="${fmt(footX - 40)}" y1="${fmt(topY)}" x2="${WALL_X}" y2="${fmt(topY)}"/>`);
+    parts.push(`<line class="guide" data-line="line of action of W" x1="${fmt(middleX)}" y1="${fmt(middleY)}" x2="${fmt(middleX)}" y2="${GROUND_Y + 16}"/>`);
+  }
   parts.push(forceArrow(middleX, middleY - weightLength, DOWN, weightLength, 'W', { labelSide: 'tip-right' }));
   if (person) {
     const [personX, personY] = along(person.along / ladderLength);
     parts.push(forceArrow(personX, personY - personLength, DOWN, personLength, person.text, { labelAbove: true }));
   }
-  parts.push(forceArrow(WALL_X, topY, LEFT, sideLength, WALL_PUSH, { unknown: true }));
+  parts.push(forceArrow(WALL_X, topY, LEFT, sideLength, WALL_PUSH, { unknown: true, labelMid: linesOfAction ? 'tip-above' : null }));
   parts.push(forceArrow(footX, GROUND_Y, UP, LARGEST_ARROW, 'R', { unknown: true, labelSide: person ? 'left-low' : null }));
   parts.push(forceArrow(footX + 14 / Math.tan(radians(ladderAngle)), GROUND_Y - 14, RIGHT, sideLength, 'F', { unknown: true, labelMid: 'tip-above' }));
   if (angleText) parts.push(angleArc(footX, GROUND_Y, 0, ladderAngle, angleText, 70, 120));
@@ -335,7 +344,68 @@ function ladderFigure(meta, { footToWall, height, weight, person = null, angleTe
   return wrapFigure('ladder', meta, 720, bottom, parts.join(''), ` data-foot-to-wall="${footToWall}" data-height="${Math.round(height * 1e4) / 1e4}"`);
 }
 
+/** The beam in the three tilting pictures: 4 m long, its weight at the middle, supports at A and C, and a load as heavy as the beam. */
+export const TILTING_BEAM = Object.freeze({ length: 4, weight: 100, load: 100, supportC: 2.8 });
+/** The two reactions, in newtons, while the beam is in equilibrium with the load `loadAt` metres from A: moments about C, then forces up and down. */
+export function tiltingReactions(loadAt) {
+  const { length, weight, load: loadSize, supportC } = TILTING_BEAM;
+  const atA = (weight * (supportC - length / 2) - loadSize * (loadAt - supportC)) / supportC;
+  return { atA, atC: weight + loadSize - atA };
+}
+
+const TILT_PIXELS_PER_NEWTON = 1.05;
+/**
+ * One stage of a beam tipping over a support at C: the beam on two posts, its weight, the load, and (unless it has started to turn)
+ * the reaction at each post, every arrow to one scale. `turned` is how far the beam has turned about C, in degrees clockwise.
+ */
+function tiltingFigure(id, { title, desc, loadAt, turned = 0 }) {
+  const { length, weight, load: loadSize, supportC } = TILTING_BEAM;
+  const [beamTop, postTop, groundY, halfPost] = [172, 190, 412, 22];
+  const x = (metres) => BEAM_LEFT + (metres / length) * (BEAM_RIGHT - BEAM_LEFT);
+  const pivotX = x(supportC);
+  /** Where a point of the beam's top edge, `metres` from A, is once the beam has turned. */
+  const onBeam = (metres) => {
+    const [dx, dy] = [x(metres) - pivotX, beamTop - postTop];
+    const turn = radians(turned);
+    return [pivotX + dx * Math.cos(turn) - dy * Math.sin(turn), postTop + dx * Math.sin(turn) + dy * Math.cos(turn)];
+  };
+  const post = (metres, name) => `<g class="tilt-post" data-at="${metres}" data-label="${name}"><rect class="cliff" x="${fmt(x(metres) - halfPost)}" y="${postTop}" width="${2 * halfPost}" height="${groundY - postTop}"/><text class="svg-t small" x="${fmt(x(metres))}" y="${groundY + 32}" text-anchor="middle">${name}</text></g>`;
+  const downArrow = (metres, newtons, name) => {
+    const [px, py] = onBeam(metres);
+    const size = newtons * TILT_PIXELS_PER_NEWTON;
+    return `<g class="load" data-at="${metres}" data-label="${name}" data-direction="down">${forceArrow(px, py - size, DOWN, size, name, { labelAbove: true })}</g>`;
+  };
+  const reactionArrow = (metres, newtons, name) => {
+    const size = newtons * TILT_PIXELS_PER_NEWTON;
+    const none = Math.abs(newtons) < 1e-9;
+    const arrow = none ? '' : forceArrow(x(metres), postTop + size, UP, size, '', {});
+    return `<g class="beam-support" data-at="${metres}" data-kind="reaction" data-label="${name}" data-pixels="${fmt(size)}">${arrow}<text class="svg-t" x="${fmt(x(metres) + halfPost + 12)}" y="${postTop + 62}" text-anchor="start">${label(none ? `${name} = 0` : name)}</text></g>`;
+  };
+  const { atA, atC } = tiltingReactions(loadAt);
+  const parts = [
+    `<line class="ground" x1="40" y1="${groundY}" x2="680" y2="${groundY}"/>`, post(0, 'A'), post(supportC, 'C'),
+    `<rect class="beam-bar" data-turned="${turned}" x="${BEAM_LEFT}" y="${beamTop}" width="${BEAM_RIGHT - BEAM_LEFT}" height="${BEAM_THICKNESS}"${turned ? ` transform="rotate(${turned} ${fmt(pivotX)} ${postTop})"` : ''}/>`,
+    downArrow(length / 2, weight, 'weight'), downArrow(loadAt, loadSize, 'load'),
+    ...(turned ? [] : [reactionArrow(0, atA, 'R_A'), reactionArrow(supportC, atC, 'R_C')]),
+  ];
+  return wrapFigure('tilting', { id: `moments-${id}`, title, desc }, 720, 462, parts.join(''));
+}
+
 export const FIGURES = {
+  // ---- lesson 3: a beam tipping, in three stages ----
+  'moments-tilt-both-press': () => tiltingFigure('tilt-both-press', {
+    loadAt: 2.9, title: 'A beam on two supports, with a load a little beyond C',
+    desc: 'A beam rests on a support at its left end, A, and on a support at C, to the right of its middle. Its weight acts down at the middle. An equal load acts down a little to the right of C. Both supports push up on the beam: a short arrow R_A at A and a much longer arrow R_C at C.',
+  }),
+  'moments-tilt-about-to': () => tiltingFigure('tilt-about-to', {
+    loadAt: 3.6, title: 'The same beam, about to tilt about C',
+    desc: 'The same beam, still level, with the load further to the right. The support at A is still touching the beam but no longer pushes on it: there is no arrow there, and it is labelled R_A = 0. The arrow R_C is longer than before, because the support at C now carries all of the weight and the load.',
+  }),
+  'moments-tilt-turned': () => tiltingFigure('tilt-turned', {
+    loadAt: 3.9, turned: 7, title: 'The same beam after it has started to tilt',
+    desc: 'The load is further still to the right. The beam has turned clockwise about C: its right-hand end has gone down and its left-hand end has lifted clear of the support at A. The beam is no longer in equilibrium, so no reactions are drawn.',
+  }),
+
   // Lesson 1: the moment of a force
   'moments-spanner': () => beamFigure('spanner', {
     title: 'A light rod pivoted at C, with a force 0.8 metres from the pivot',
@@ -659,5 +729,114 @@ export const FIGURES = {
   }),
   'moments-angle-perpendicular': () => forceAtAngle(rodMeta('angle-perpendicular', 'The perpendicular distance from the pivot to the line of action', 'The same rod and the same force of 10 newtons, 2 metres from the pivot and at 30 degrees to the rod. A dashed line carries on the line of action of the force in both directions. A solid line runs from the pivot to the line of action and meets it at a right angle, which is marked. It is labelled 1 metre.'), {
     metres: 2, newtons: 10, rodAngle: 30, shows: 'perpendicular',
+  }),
+
+  // Opening examples and "Now you finish it" (faded) examples: given values only, unknowns as letters
+  'moments-seesaw': () => beamFigure('seesaw', {
+    title: 'A seesaw with a child on each side of its pivot',
+    desc: 'A horizontal seesaw AB, 3 metres long, with a pivot labelled C under its middle. A force of 40 newtons, one child, points down at A, 1.5 metres to the left of the pivot. A force of 60 newtons, the other child, points down 1 metre to the right of the pivot. The longer the arrow, the bigger the force. The word anticlockwise is written under the left side and the word clockwise under the right side.',
+    length: 3,
+    supports: [pivot(1.5, 'C')],
+    loads: [load(0, '40 N', { force: 40 }), load(2.5, '60 N', { force: 60 })],
+    distances: [span(0, 1.5, '1.5 m'), span(1.5, 2.5, '1 m')],
+    notes: [{ at: 0.75, text: 'anticlockwise' }, { at: 2.25, text: 'clockwise' }],
+  }),
+  'moments-ladder-example': () => ladderFigure(rodMeta('ladder-example', 'The four forces on a ladder against a smooth wall', 'A uniform ladder AB leaning against a vertical wall on the right, with its foot A on horizontal ground, 2 metres from the wall, and its top B 5 metres up. The weight W points down at the middle of the ladder. The wall pushes on the top with a horizontal force R_w pointing away from the wall. At the foot the ground pushes up with R and friction F points towards the wall. Dimension lines show 2 metres along the ground and 5 metres up the wall.'), {
+    footToWall: 2, height: 5, weight: 1, footText: '2 m', heightText: '5 m',
+  }),
+  'moments-ladder-example-distances': () => ladderFigure(rodMeta('ladder-example-distances', 'The distances from the foot of the ladder to two lines of action', 'The same ladder and the same four forces. A dashed line carries the line of action of the wall\'s push R_w horizontally to the left, and a dimension line shows that it is 5 metres above the foot A. A dashed line carries the line of action of the weight W straight down to the ground, and a dimension line shows that it is 1 metre along the ground from the foot A.'), {
+    footToWall: 2, height: 5, weight: 1, middleDistance: '1 m', heightText: '5 m', linesOfAction: true,
+  }),
+  'moments-faded-one-force': () => beamFigure('faded-one-force', {
+    title: 'A force at right angles to a rod, 0.35 metres from its pivot',
+    desc: 'A horizontal rod AB with a pivot labelled C under it. A force of 40 newtons points down onto the rod, at right angles to it, to the right of the pivot. A dimension line shows 0.35 metres from the pivot to the force.',
+    length: 0.6,
+    supports: [pivot(0.1, 'C')],
+    loads: [load(0.45, '40 N', { force: 40 })],
+    distances: [span(0.1, 0.45, '0.35 m')],
+  }),
+  'moments-faded-two-forces': () => beamFigure('faded-two-forces', {
+    title: 'A light rod pivoted at C with a force at each end',
+    desc: 'A horizontal light rod AB, 3 metres long, with a pivot labelled C under it, 0.5 metres from A. A force of 18 newtons points down at A and a force of 7 newtons points down at B. The longer the arrow, the bigger the force. Dimension lines show 0.5 metres from A to C and 3 metres from A to B.',
+    length: 3,
+    supports: [pivot(0.5, 'C')],
+    loads: [load(0, '18 N', { force: 18 }), load(3, '7 N', { force: 7 })],
+    distances: [span(0, 0.5, '0.5 m'), span(0, 3, '3 m')],
+  }),
+  'moments-faded-light-rod': () => beamFigure('faded-light-rod', {
+    title: 'A light rod on two supports with one load',
+    desc: 'A horizontal light rod AB, 5 metres long, resting on supports at both ends. Upward reaction arrows are labelled R_A at A and R_B at B. A load of 100 newtons points down onto the rod at 2 metres from A. Dimension lines show 2 metres from A to the load and 5 metres from A to B.',
+    length: 5,
+    supports: [reaction(0, 'R_A'), reaction(5, 'R_B')],
+    loads: [load(2, '100 N', { force: 100 })],
+    distances: [span(0, 2, '2 m'), span(0, 5, '5 m')],
+  }),
+  'moments-faded-end-load': () => beamFigure('faded-end-load', {
+    title: 'A uniform beam on supports at A and C with a load at B',
+    desc: 'A horizontal uniform beam AB, 4 metres long, resting on supports at A and at C, 3 metres from A. Upward reaction arrows are labelled R_A at A and R_C at C. The weight of 150 newtons points down at the middle of the beam and a load of 30 newtons points down at B. Dimension lines show 3 metres from A to C and 4 metres from A to B.',
+    length: 4,
+    supports: [reaction(0, 'R_A'), reaction(3, 'R_C')],
+    loads: [load(2, '150 N', { force: 150 }), load(4, '30 N', { force: 30 })],
+    distances: [span(0, 3, '3 m'), span(0, 4, '4 m')],
+  }),
+  'moments-faded-diving-board': () => beamFigure('faded-diving-board', {
+    title: 'A diving board about to tilt about C',
+    desc: 'A horizontal uniform diving board AB, 3 metres long, resting on supports at A and at C, 2 metres from A. The board is about to tilt about C, so the only reaction arrow, labelled R_C, is at C. The weight of 120 newtons points down at the middle of the board and a child of weight 240 newtons stands at a distance x from A, beyond C. Dimension lines show 2 metres from A to C and x from A to the child.',
+    length: 3,
+    supports: [reaction(2, 'R_C')],
+    loads: [load(1.5, '120 N', { force: 120 }), load(2.75, '240 N', { force: 240, atUnknown: true })],
+    distances: [span(0, 2, '2 m'), span(0, 2.75, 'x', { toUnknown: true })],
+    notToScale: true,
+  }),
+  'moments-faded-centre-reaction': () => beamFigure('faded-centre-reaction', {
+    title: 'A non-uniform rod on supports at its ends, with one reaction given',
+    desc: 'A horizontal non-uniform rod AB, 5 metres long, resting on supports at both ends. Upward reaction arrows are labelled R_A at A and 48 N at B. The weight of 120 newtons points down at the centre of mass, a distance x from A. Dimension lines show x from A to the weight and 5 metres from A to B.',
+    length: 5,
+    supports: [reaction(0, 'R_A'), reaction(5, '48 N', { force: 48 })],
+    loads: [load(1.2, '120 N', { force: 120, atUnknown: true })],
+    distances: [span(0, 1.2, 'x', { toUnknown: true }), span(0, 5, '5 m')],
+    notToScale: true,
+  }),
+  'moments-faded-centre-balance': () => beamFigure('faded-centre-balance', {
+    title: 'A non-uniform rod balanced on a pivot with a load at A',
+    desc: 'A horizontal non-uniform rod AB, 2.4 metres long, balanced on a pivot labelled C, 0.9 metres from A. A load of 18 newtons points down at A. The weight of 36 newtons points down at the centre of mass, on the other side of C from A, a distance x from A. Dimension lines show 0.9 metres from A to C and x from A to the weight.',
+    length: 2.4,
+    supports: [pivot(0.9, 'C')],
+    loads: [load(0, '18 N', { force: 18 }), load(1.9, '36 N', { force: 36, atUnknown: true })],
+    distances: [span(0, 0.9, '0.9 m'), span(0, 1.9, 'x', { toUnknown: true })],
+    notToScale: true,
+  }),
+  'moments-faded-angled-force': () => rodFigure(rodMeta('faded-angled-force', 'A force at 25 degrees to a rod, 0.6 metres from its pivot', 'A horizontal rod with a pivot at its left end. A force of 12 newtons acts on the rod at 0.6 metres from the pivot, pointing down and to the right at 25 degrees to the line of the rod, which is marked with an arc. A dimension line shows 0.6 metres from the pivot to the point where the force acts.'), {
+    length: 1,
+    rodPixels: 360,
+    pivotName: 'pivot',
+    arrows: [{ at: 0.6, angle: 335, force: 12, text: '12 N' }],
+    marks: [{ at: 0.6, from: RIGHT, to: 335, text: `25${DEGREE}`, radius: 80 }],
+    distances: [{ from: 0, to: 0.6, text: '0.6 m', belowPivotName: true }],
+  }),
+  'moments-faded-light-string': () => rodFigure(rodMeta('faded-light-string', 'A light rod hinged to a wall, with a load, held by a string', 'A horizontal light rod AB, 1.5 metres long, hinged to a wall at A. A light string runs from B up to a point on the wall above A, at 55 degrees to the rod, which is marked with an arc at B. The tension T points from B along the string. A load of 45 newtons points down at B. At A the horizontal part H of the hinge force points away from the wall. A dimension line shows 1.5 metres from A to B.'), {
+    length: 1.5,
+    wall: true,
+    string: { angle: 55 },
+    rodPixels: 240,
+    arrows: [
+      { at: 1.5, angle: DOWN, onto: true, force: 45, labelSide: 'mid-right', text: '45 N' },
+      { at: 1.5, angle: 180 - 55, unknown: true, largest: true, labelSide: 'tip', text: 'T' },
+      { at: 0, angle: RIGHT, text: 'H', unknown: true, dy: 36 },
+    ],
+    marks: [{ at: 1.5, from: LEFT, to: 125, text: `55${DEGREE}`, radius: 60 }],
+    distances: [{ from: 0, to: 1.5, text: '1.5 m' }],
+  }),
+  'moments-faded-ladder': () => ladderFigure(rodMeta('faded-ladder', 'A uniform ladder against a smooth wall', 'A uniform ladder leaning against a vertical wall on the right, with its foot on horizontal ground, 4 metres from the wall, and its top 3 metres above the ground. The weight W of the ladder is 150 newtons, at its middle. The wall pushes on the top with R_w, pointing away from the wall. At the foot the ground pushes up with R and friction F points towards the wall. Dimension lines show 4 metres along the ground and 3 metres up the wall.'), {
+    footToWall: 4, height: 3, weight: 150, footText: '4 m', heightText: '3 m',
+  }),
+  'moments-faded-flip-load': () => beamFigure('faded-flip-load', {
+    title: 'A light rod with both reactions given and one unknown load',
+    desc: 'A horizontal light rod AB, 4 metres long, resting on supports at both ends. Upward reaction arrows are labelled 18 N at A and 12 N at B. One load P points down onto the rod at a distance x from A. Dimension lines show x from A to the load and 4 metres from A to B.',
+    length: 4,
+    supports: [reaction(0, '18 N', { force: 18 }), reaction(4, '12 N', { force: 12 })],
+    loads: [load(0.8, 'P', { atUnknown: true })],
+    distances: [span(0, 0.8, 'x', { toUnknown: true }), span(0, 4, '4 m')],
+    notToScale: true,
   }),
 };
