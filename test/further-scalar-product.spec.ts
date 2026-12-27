@@ -190,13 +190,13 @@ test.describe('the maths is drawn and the page is navigable', () => {
     expect(shapes.some((shape) => shape.rows === 2 && shape.cols === 1)).toBe(true);
   });
 
-  test('the five figures are drawn, each with a title and a description', async ({ page }) => {
+  test('the six figures are drawn, each with a title and a description', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const figures = await page.locator('main figure.figure-lg svg').evaluateAll((nodes) => nodes.map((node) => ({
       title: node.querySelector('title')?.textContent ?? '',
       description: node.querySelector('desc')?.textContent ?? '',
     })));
-    expect(figures.length).toBe(5);
+    expect(figures.length).toBe(6);
     for (const figure of figures) {
       expect(figure.title.length).toBeGreaterThan(0);
       expect(figure.description.length).toBeGreaterThan(0);
@@ -227,7 +227,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
 test.describe('the later figures are legible', () => {
   // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or arrow lies inside it
-  for (const figureId of ['scalar-product-two-lines']) {
+  for (const figureId of ['scalar-product-two-lines', 'scalar-product-cosine-rule']) {
     for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
       test(`${figureId}: no label touches a line, an arrow or another label at ${viewport.width}px`, async ({ page }) => {
         await page.setViewportSize(viewport);
