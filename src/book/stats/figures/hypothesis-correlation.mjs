@@ -23,11 +23,11 @@ export const DATA = {
   runners: pairs([2, 3, 4, 5, 6, 7, 8, 9, 10, 12], [29.5, 31, 27, 28, 30.5, 25, 27.5, 24.5, 29.5, 24.5]),
   // Lesson 6: the length (centimetres) and the mass (grams) of 7 fish.
   fish: pairs([12, 15, 18, 21, 24, 27, 30], [23, 39, 73, 109, 173, 226, 328]),
-  // When the test misleads: the surface area of 12 ponds (square metres) and the number of dragonfly species seen.
   // Lesson 4: made-up pairs close to an arch, with almost no linear correlation.
   arch: pairs([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], [9, 15, 22, 25, 29, 29, 30, 28, 26, 21, 16, 9]),
   // Lesson 6: y = 2 times 5 to the power x.
   powersOfFive: pairs([0, 1, 2, 3], [2, 10, 50, 250]),
+  // When the test misleads: the surface area of 12 ponds (square metres) and the number of dragonfly species seen.
   ponds: pairs([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 24], [14, 9, 12, 8, 13, 10, 15, 9, 12, 11, 10, 24]),
 };
 
@@ -134,13 +134,14 @@ export const FIGURES = {
       p.shade(curve, () => floor, critical, 1, { cls: 'shade-hatch' }).curve(curve, { samples: 400 });
       if (floor > 0) p.raw(stroke(p.X(-1), p.Y(floor), p.X(1), p.Y(floor), 'tick'));
       p.raw(stroke(p.X(critical), p.Y(floor + 0.62), p.X(critical), p.Y(floor), 'line') + words(p.X(critical) + 10, p.Y(floor + 0.56), String(critical), { anchor: 'start' }));
-      p.raw(stroke(p.X(sampleR), p.Y(floor + 0.92), p.X(sampleR), p.Y(floor), 'guide') + words(p.X(sampleR) + 8, p.Y(floor + 0.84), `r = ${sampleR}`, { anchor: 'start', alt: true }));
+      p.raw(stroke(p.X(sampleR), p.Y(floor + 0.92), p.X(sampleR), p.Y(floor), 'guide') + words(p.X(sampleR) + 8, p.Y(floor + 0.84), `r = ${sampleR}${sampleR > critical ? ': inside' : ''}`, { anchor: 'start', alt: true }));
+      if (sampleR < critical) p.raw(words(p.X(sampleR) + 8, p.Y(floor + 1.02), 'outside', { anchor: 'start', alt: true }));
       p.raw(`<circle class="pt" cx="${p.X(sampleR).toFixed(2)}" cy="${p.Y(floor).toFixed(2)}" r="4"/>${words(p.X(-0.98), p.Y(floor + 0.84), `${pairCount} pairs`, { anchor: 'start' })}</g>`);
     }
     return finish('distributionOfR', p, {
       id: 'hypothesis-correlation-sample-size',
       title: 'How r varies when rho = 0, for samples of 6 pairs and for samples of 50 pairs, on one axis',
-      desc: 'Two humps, one above the other, on the same axis for r from -1 to 1. Each has its upper 5% hatched. For 6 pairs the hump is wide: the hatching starts at 0.7293, and the sample, r = 0.71, is just outside it. For 50 pairs the hump is narrow: the hatching starts at 0.2353, and the sample, r = 0.25, is inside it.',
+      desc: 'Two humps, one above the other and drawn to the same height, on the same axis for r from -1 to 1. Each has its upper 5% hatched. For 6 pairs the hump is wide: the hatching starts at 0.7293, and the sample, r = 0.71, is just outside it. For 50 pairs the hump is narrow: the hatching starts at 0.2353, and the sample, r = 0.25, is inside it.',
     });
   },
 

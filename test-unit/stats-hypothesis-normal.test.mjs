@@ -653,3 +653,14 @@ test('the close-up is to scale, and only the one-tailed arrow reaches past 496.3
   assert.ok(starts['496.08'] < observed && observed < starts['496.71']);
   assert.ok(Math.abs((observed - starts['496.08']) / (starts['496.71'] - starts['496.08']) - 0.22 / 0.63) < 1e-3);
 });
+
+test('the two curves on one scale have standard deviations 6 and 2, and one is three times as tall', () => {
+  const svg = FIGURES['hypothesis-normal-one-scale']();
+  assert.match(svg, /data-sigmas="6 2"/);
+  const heightOf = (cls) => {
+    const drawn = new RegExp(`<(?:path|polyline) class="${cls}" (?:d|points)="([^"]+)"`).exec(svg)[1];
+    const ys = [...drawn.matchAll(/[\d.]+[ ,]([\d.]+)/g)].map((found) => Number(found[1]));
+    return Number(/<line class="axis" x1="[\d.]+" y1="([\d.]+)"/.exec(svg)[1]) - Math.min(...ys);
+  };
+  assert.ok(Math.abs(heightOf('curve-b') / heightOf('curve') - 3) < 0.02);
+});
