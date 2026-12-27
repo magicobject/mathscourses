@@ -1,0 +1,37 @@
+// Marks added to a graph drawn with plane() from ../alevel/figure-lib.mjs: scale numbers outside the grid, a heavier stretch of a
+// curve, and a stretch of the x-axis with its two ends. A heavier stroke is always named in words on the picture or in its caption.
+import { label } from '../alevel/figure-lib.mjs';
+
+const px = (value) => value.toFixed(2);
+
+/**
+ * The scale numbers along the lower and left edges of the grid, at the full label size, where no curve can run through them. The lowest
+ * number up the side is left out, because it would run into the first number along the lower edge.
+ */
+export function numbersAtEdges(graph, { xstep, ystep, skipX = [], skipY = [] }) {
+  const lower = graph.Y(graph.ymin) + 42;
+  const write = (x, y, value, anchor) => graph.raw(`<text class="svg-t" x="${px(x)}" y="${px(y)}" text-anchor="${anchor}">${label(String(value))}</text>`);
+  for (let x = Math.ceil(graph.xmin / xstep) * xstep; x <= graph.xmax + 1e-9; x += xstep) if (!skipX.includes(x)) write(graph.X(x), lower, x + 0, 'middle');
+  for (let y = Math.ceil(graph.ymin / ystep) * ystep; y <= graph.ymax + 1e-9; y += ystep) if (y > graph.ymin && !skipY.includes(y)) write(graph.X(graph.xmin) - 10, graph.Y(y) + 9, y + 0, 'end');
+}
+
+/** The part of y = fn(x) from `from` to `to`, drawn heavier than the curve under it and cut where it leaves the picture. */
+export function heavyCurve(graph, fn, from, to, { strokeWidth = 10 } = {}) {
+  const samples = 400;
+  let path = '';
+  let isDrawing = false;
+  for (let index = 0; index <= samples; index += 1) {
+    const x = from + ((to - from) * index) / samples;
+    const y = fn(x);
+    const isInside = Number.isFinite(y) && y >= graph.ymin && y <= graph.ymax;
+    if (isInside) path += `${isDrawing ? 'L' : 'M'}${px(graph.X(x))} ${px(graph.Y(y))} `;
+    isDrawing = isInside;
+  }
+  graph.raw(`<path class="curve" style="stroke-width:${strokeWidth}" data-heavy="${from},${to}" d="${path.trim()}"/>`);
+}
+
+/** A heavy stretch of the x-axis. An end is 'included' (a solid dot), 'left out' (an open circle) or 'goes on' (no mark, at the edge). */
+export function axisStretch(graph, from, to, { fromEnd, toEnd, strokeWidth = 10 }) {
+  graph.raw(`<line class="curve" style="stroke-width:${strokeWidth}" data-stretch="${from},${to}" x1="${px(graph.X(from))}" y1="${px(graph.Y(0))}" x2="${px(graph.X(to))}" y2="${px(graph.Y(0))}"/>`);
+  for (const [x, end] of [[from, fromEnd], [to, toEnd]]) if (end !== 'goes on') graph.point(x, 0, { open: end === 'left out' });
+}

@@ -87,6 +87,7 @@
   <div class="wrap narrow">
     <h2>1. Simple harmonic motion</h2>
     <p>A body moves in a straight line, and its acceleration always points towards a fixed point {m:O} and is proportional to its distance from {m:O}. Measure the displacement {m:x} from {m:O}, with the minus sign saying that the acceleration points back towards {m:O}. Then {m:frac(d^2x, dt^2)=-omega^2 x}, where {m:omega>0}. This is <b>{term:simple-harmonic-motion|simple harmonic motion}</b> (SHM). A mass on a spring, with no damping, is an example: Hooke&rsquo;s law says the spring pulls back with a force {m:k x}, and Newton&rsquo;s second law says that force is mass times acceleration, so {m:M frac(d^2x, dt^2)=-k x} and {m:omega^2=frac(k, M)}. A pendulum swinging through small angles is another.</p>
+    <figure class="figure-lg">{fig:shm-damping-towards-centre}<figcaption>The same body on each side of {m:O}. When {m:x} is positive the acceleration is negative, and when {m:x} is negative the acceleration is positive. Both times it points back to {m:O}.</figcaption></figure>
     <p>The equation has no first-derivative term. Its auxiliary equation is {m:m^2+omega^2=0}, so {m:m=plusminus omega i}, and the general solution is {m:x=A cos omega t+B sin omega t}.</p>
     <div class="worked">
       <h3>Worked example: a motion from starting values</h3>
@@ -105,6 +106,7 @@
       <li><b>The greatest acceleration.</b> The acceleration is {m:-omega^2 x}. Its greatest size is {m:R omega^2}, when {m:x=R} or {m:x=-R}, at the ends.</li>
       <li><b>The speed {m:v} at a displacement {m:x}.</b> {m:v^2=R^2 omega^2 sin^2(omega t-alpha)=omega^2(R^2-R^2 cos^2(omega t-alpha))}, and {m:R cos(omega t-alpha)} is {m:x}. So {m:v^2=omega^2(R^2-x^2)}.</li>
     </ul>
+    <figure class="figure-lg">{fig:shm-damping-ends-and-centre}<figcaption>The body goes from one end of the line to the other and back. It is fastest at {m:O}, and it stops for an instant at each end, where the acceleration is greatest.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> for {m:frac(d^2x, dt^2)=-omega^2 x}, the motion is {m:x=A cos omega t+B sin omega t=R cos(omega t-alpha)}, where {m:R=sqrt(A^2+B^2)}, {m:R cos alpha=A} and {m:R sin alpha=B}. The <b>{term:oscillation-amplitude|amplitude}</b> is {m:R}. The <b>{term:oscillation-period|period}</b> (time for one full oscillation) is {m:T=frac(2 pi, omega)}. The number {m:omega} is the angular frequency, in radians per unit of time, and on this page &ldquo;frequency&rdquo; always means the angular frequency. The starting values give {m:x(0)=A} and {m:frac(dx, dt)=omega B} at {m:t=0}. The greatest speed is {m:R omega} (at {m:x=0}), the greatest acceleration is {m:R omega^2} (at the ends), and at any displacement {m:x} the speed {m:v} satisfies {m:v^2=omega^2(R^2-x^2)}. Neither the period nor {m:omega} depends on the amplitude.</p>
     </div>
@@ -659,6 +661,7 @@
         <li>The greatest displacement is {m:6*frac(1, 2)e^(-1)=frac(3, e)=1.104}.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:shm-damping-critical-crossing}<figcaption>The two motions with critical damping from the examples above. The solid curve crosses {m:x=0} once, at {m:t=frac(1, 3)}, and then creeps back. The dashed curve starts at {m:x=0}, is furthest out at {m:t=frac(1, 2)}, and returns without crossing.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: comparing the cases</h3>
       <p>Compare critical damping {m:x=(1+2t)e^(-2t)} with heavy damping {m:x=frac(4e^(-t)-e^(-4t), 3)} at {m:t=3}. Both start at {m:x=1} from rest.</p>
@@ -748,7 +751,7 @@
       <p class="qtext">A system is released from rest away from equilibrium, and must return to equilibrium as quickly as possible without passing through it. Which damping is best?</p>
       <ul class="options">
         <li data-correct>Critical damping</li>
-        <li data-why="Heavy damping does not oscillate, but it returns more slowly than critical damping. In the graph above the heavily damped curve stays higher than the critical one for all later times.">Heavy damping</li>
+        <li data-why="Heavy damping does not oscillate, but it returns more slowly than critical damping. In the graph of the three motions above, the heavily damped curve stays higher than the critical one for all later times.">Heavy damping</li>
         <li data-why="Light damping returns quickly at first, but it passes through equilibrium and swings back and forth, which the question rules out. It crosses the axis again and again.">Light damping</li>
       </ul>
       <ol class="ladder"><li>Which cases do not cross equilibrium?</li><li>Of those, which is faster?</li></ol>
@@ -806,6 +809,7 @@
         <li>{m:x=e^(-t)cos 2t+2cos t+sin t}.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:shm-damping-transient}<figcaption>The solution {m:x=e^(-t)cos 2t+2cos t+sin t} (solid) and its steady state {m:2cos t+sin t} (dashed). They start apart. After about {m:t=4} the transient is too small to see.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a sine on the right</h3>
       <p>Find a particular integral of {m:frac(d^2x, dt^2)+4 frac(dx, dt)+5x=8 sin t}.</p>
@@ -835,6 +839,7 @@
       </ol>
       <p>With no damping and a cosine on the right, the cosine part of this trial always comes out as 0. So a question may give you the form {m:x=Q t sin Omega t}. If it does not, use both terms.</p>
     </div>
+    <figure class="figure-lg">{fig:shm-damping-resonance}<figcaption>The particular integral {m:x=2t sin 2t} (solid). Its swings reach out to the dotted lines {m:x=2t} and {m:x=-2t}, so they grow for ever.</figcaption></figure>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find a particular integral of {m:frac(d^2x, dt^2)+4 frac(dx, dt)+5x=8cos t}.</p>

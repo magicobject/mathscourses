@@ -481,7 +481,7 @@ test('every worked example states facts that are true of its curve', () => {
 });
 
 test('the figures are drawn from the curves the page names, with the dots where the page says', () => {
-  const ids = ['rational-graphs-hole', 'rational-graphs-linear', 'rational-graphs-linear-other', 'rational-graphs-oblique', 'rational-graphs-oblique-crossing', 'rational-graphs-range', 'rational-graphs-three-pieces', 'rational-graphs-which-numbers', 'rational-graphs-which-region'];
+  const ids = ['rational-graphs-above-axis', 'rational-graphs-above-one', 'rational-graphs-hole', 'rational-graphs-linear', 'rational-graphs-linear-other', 'rational-graphs-oblique', 'rational-graphs-oblique-crossing', 'rational-graphs-range', 'rational-graphs-squared-denominator', 'rational-graphs-squared-numerator', 'rational-graphs-three-pieces', 'rational-graphs-unbroken', 'rational-graphs-which-numbers', 'rational-graphs-which-region'];
   assert.deepEqual(Object.keys(FIGURES).sort(), ids);
   const frame = { left: 64, right: 720 - 48, top: 44, bottom: 440 - 52 };
   const pixelsFor = (xmin, xmax, ymin, ymax) => ({
@@ -693,4 +693,73 @@ test('every Further Pure source page has as many closing divs as opening divs', 
     const html = readFileSync(join(folder, name), 'utf8');
     assert.equal((html.match(/<div[ >]/g) ?? []).length, (html.match(/<\/div>/g) ?? []).length, `${name}: balanced div tags`);
   }
+});
+
+// ---- the pictures with a 540-wide frame, read back from the drawing ----
+/** Reads a 540-wide picture back: pixels to graph values for its window, the points of each curve, and the dots. */
+function readPicture(svg, { left, right, top, bottom, height, xmin, xmax, ymin, ymax }) {
+  const graphX = (pixel) => xmin + ((pixel - left) / (540 - left - right)) * (xmax - xmin);
+  const graphY = (pixel) => ymin + ((height - bottom - pixel) / (height - top - bottom)) * (ymax - ymin);
+  assert.ok(svg.includes(`viewBox="0 0 540 ${height}"`), 'the size of the picture');
+  const curves = [...svg.matchAll(/<path class="(curve[a-z-]*)"([^>]*) d="([^"]+)"/g)].map((found) => ({
+    className: found[1], extra: found[2], points: [...found[3].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((point) => ({ x: graphX(Number(point[1])), y: graphY(Number(point[2])) })),
+  }));
+  const marks = [...svg.matchAll(/<circle class="(pt|pt-open)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => ({ isOpen: found[1] === 'pt-open', x: graphX(Number(found[2])), y: graphY(Number(found[3])) }));
+  return { curves, marks, unitY: (ymax - ymin) / (height - top - bottom), unitX: (xmax - xmin) / (540 - left - right) };
+}
+/** Every point of a drawn curve is on the function, to within a small part of a pixel (sideways as well, where the curve is steep). */
+const isDrawnFrom = ({ points }, fn, { unitX, unitY }) => points.length > 20 && points.every(({ x, y }) => [-0.02, -0.01, 0, 0.01, 0.02].some((shift) => Math.abs(fn(x + shift * unitX) - y) < 0.5 * unitY));
+const marksAre = (marks, wanted) => {
+  assert.equal(marks.length, wanted.length, 'the number of dots');
+  wanted.forEach(([x, y, isOpen = false], index) => assert.ok(Math.abs(marks[index].x - x) < 0.01 && Math.abs(marks[index].y - y) < 0.01 && marks[index].isOpen === isOpen, `dot ${index + 1} is at (${x}, ${y})`));
+};
+
+test('the figures module lists its pictures in the order of the page', () => {
+  assert.deepEqual(Object.keys(FIGURES), [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]));
+});
+
+test('the three extra shapes of lesson 2 are drawn from their functions, with their asymptotes and marked points', () => {
+  const edge = { left: 56, right: 40, top: 48, bottom: 62 };
+  const cases = [
+    ['squared-denominator', (x) => (x + 1) / (x - 2) ** 2, { ...edge, height: 470, xmin: -6, xmax: 8, ymin: -1, ymax: 5 }, [[-1, 0], [0, 0.25]], [2], []],
+    ['squared-numerator', (x) => (x * x) / (x * x - 4), { ...edge, height: 650, xmin: -3.5, xmax: 3.5, ymin: -4, ymax: 5 }, [[0, 0]], [-2, 2], [1]],
+    ['unbroken', (x) => (2 * x * x - 8) / (x * x + 4), { ...edge, height: 470, xmin: -8, xmax: 8, ymin: -3, ymax: 3 }, [[-2, 0], [2, 0], [0, -2]], [], [2]],
+  ];
+  for (const [name, fn, frame, points, upright, level] of cases) {
+    const svg = FIGURES[`rational-graphs-${name}`]();
+    const picture = readPicture(svg, frame);
+    assert.ok(isDrawnFrom(picture.curves[0], fn, picture), name);
+    marksAre(picture.marks, points);
+    for (const [x, y] of points) assert.ok(close(fn(x), y), `${name}: (${x}, ${y}) is on the curve`);
+    const guides = [...svg.matchAll(/<line class="guide" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((found) => found.slice(1).map(Number));
+    const graphX = (pixel) => roundTo(frame.xmin + (pixel - frame.left) * picture.unitX, 1);
+    const graphY = (pixel) => roundTo(frame.ymin + (frame.height - frame.bottom - pixel) * picture.unitY, 1);
+    assert.deepEqual(guides.filter(([x1, , x2]) => x1 === x2).map(([x1]) => graphX(x1)), upright, `${name}: vertical asymptotes`);
+    assert.deepEqual(guides.filter(([, y1, , y2]) => y1 === y2).map(([, y1]) => graphY(y1)), level, `${name}: horizontal asymptotes`);
+    for (const x of upright) assert.ok(Math.abs(fn(x + 1e-7)) > 1e4 && Math.abs(fn(x - 1e-7)) > 1e4);
+    for (const y of level) assert.ok(Math.abs(fn(1e5) - y) < 1e-3);
+  }
+});
+
+test('the heavy parts of the lesson 5 pictures are exactly the solutions, on the curve and on the axis', () => {
+  const fn = (x) => ((x - 1) * (x - 5)) / ((x + 1) * (x - 3));
+  const frame = { left: 56, right: 40, top: 48, bottom: 98, height: 530, xmin: -4, xmax: 8, ymin: -6, ymax: 6 };
+  for (const [name, holds, stretches, marks] of [
+    ['above-axis', (x) => fn(x) >= 0, [[-4, -1], [1, 3], [5, 8]], [[-1, 0, true], [1, 0], [3, 0, true], [5, 0]]],
+    ['above-one', (x) => fn(x) > 1, [[-4, -1], [2, 3]], [[-1, 0, true], [2, 0, true], [3, 0, true], [2, 1, true]]],
+  ]) {
+    const svg = FIGURES[`rational-graphs-${name}`]();
+    const picture = readPicture(svg, frame);
+    const ends = (attribute) => [...svg.matchAll(new RegExp(`data-${attribute}="([^"]+)"`, 'g'))].map((found) => found[1].split(',').map(Number));
+    assert.deepEqual(ends('heavy'), stretches, `${name}: the heavy parts of the curve`);
+    assert.deepEqual(ends('stretch'), stretches, `${name}: the heavy parts of the axis`);
+    for (let x = -3.95; x < 8; x += 0.1) assert.equal(holds(x), stretches.some(([from, to]) => x > from && x < to), `${name} at x = ${x.toFixed(2)}`);
+    assert.equal(picture.curves.length, stretches.length + 1);
+    assert.equal((svg.match(/stroke-width:7"/g) ?? []).length, 2 * stretches.length, `${name}: heavy strokes thin enough to stay apart`);
+    assert.ok(isDrawnFrom(picture.curves[0], fn, picture));
+    for (const heavy of picture.curves.slice(1)) assert.ok(isDrawnFrom(heavy, fn, picture) && heavy.points.every(({ x, y }) => holds(x) || Math.abs(y - (name === 'above-one' ? 1 : 0)) < 0.05), `${name}: a heavy part`);
+    marksAre(picture.marks, marks);
+  }
+  const places = ['above-axis', 'above-one'].map((name) => SOURCE.indexOf(`{fig:rational-graphs-${name}}`));
+  assert.ok(SOURCE.indexOf('Worked example: above or on the axis') < places[0] && places[0] < SOURCE.indexOf('Worked example: above a horizontal line') && SOURCE.indexOf('Worked example: above a horizontal line') < places[1] && places[1] < SOURCE.indexOf('Worked example: below the axis'));
 });

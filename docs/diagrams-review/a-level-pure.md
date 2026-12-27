@@ -159,7 +159,7 @@ Each topic's figures live in its own module, so batches do not conflict with eac
 
 ## Built
 
-All 15 High findings. A finding that is not listed is not built.
+All 15 High findings and all 78 Medium findings. A finding that is not listed is not built.
 
 | Batch | Findings | PR |
 |---|---|---|
@@ -168,3 +168,18 @@ All 15 High findings. A finding that is not listed is not built.
 | 5. Trigonometry | ALP-50, ALP-54, ALP-60, ALP-62, ALP-66 | #628 |
 | 6. Product rule and curve sketching | ALP-75, ALP-85, ALP-88 | #623 |
 | 9. Vectors | ALP-114 | #629 |
+| Medium 1: proof, algebra, triangles and trigonometric graphs, curve sketching, strips, 3-D vectors | ALP-01, ALP-03, ALP-04, ALP-05, ALP-09, ALP-10, ALP-13, ALP-14, ALP-18, ALP-20, ALP-21, ALP-51, ALP-52, ALP-55, ALP-56, ALP-82, ALP-83, ALP-84, ALP-86, ALP-87, ALP-91, ALP-116, ALP-117, ALP-118 | #720 |
+| Medium 2: graphs, circles, parametric curves, sequences, radians, exponentials, differentiation | ALP-22, ALP-23, ALP-24, ALP-25, ALP-26, ALP-28, ALP-30, ALP-31, ALP-32, ALP-33, ALP-35, ALP-37, ALP-38, ALP-42, ALP-44, ALP-45, ALP-47, ALP-48, ALP-58, ALP-59, ALP-63, ALP-67, ALP-68, ALP-69, ALP-70, ALP-71, ALP-73, ALP-74, ALP-76, ALP-77, ALP-78, ALP-81 | #733 |
+| Medium 3: integration, numerical methods, 2-D vectors | ALP-89, ALP-90, ALP-92, ALP-93, ALP-94, ALP-96, ALP-97, ALP-98, ALP-99, ALP-101, ALP-103, ALP-104, ALP-105, ALP-106, ALP-108, ALP-109, ALP-110, ALP-111, ALP-112, ALP-113, ALP-115, ALP-119 | #744 |
+
+Built differently from the finding:
+
+- ALP-28: the third case uses |x + 3|, as the page's example does.
+- ALP-44: 13 terms, because the 13th is the first negative one.
+- ALP-52: the third case is the page's existing two-triangles figure.
+- ALP-55: the signs of the coordinates, not their values, so it gives no answer away.
+- ALP-56: marks 270 degrees instead of 210, so the labels fit on a phone.
+- ALP-67: the three values are in the key, where they do not collide on a phone.
+- ALP-90: the region is wholly below the x-axis, not partly.
+- ALP-99: y = -1 is a dashed curve, not a guide line.
+- ALP-101: the close-up has no y-axis, because x = 0 is far off the picture.

@@ -361,6 +361,15 @@ test('each figure draws the forces the page says: weights down, tensions along t
     'van-line': joined([force('3000 N', 0), force('100 N', 180)]),
     'sledges-line': [force('X', 0), force('X', 180), force('Y', 0), force('Y', 180), force('72 N', 0), acceleration(0)].sort(),
     'tractor-line': [force('X', 0), force('X', 180), force('1800 N', 0), acceleration(0)].sort(),
+    // a cable, A, a string and B below it, before each is drawn alone; the exam pictures draw given forces only
+    'lift-chain': [force('120 N', 90), force('T', 270), force('T', 90), force('W_A', 270), force('W_B', 270), acceleration(90)].sort(),
+    'lower-chain': [force('400 N', 90), force('T', 270), force('T', 90), force('W_A', 270), force('W_B', 270), acceleration(270)].sort(),
+    'ex-chain': [force('520 N', 90), acceleration(90)].sort(),
+    'ex-table-floor': [],
+    'table-landed': [force('W_A', 270), force('R', 90), 'v|0|velocity'].sort(),
+    'string-path': [force('9.8 N', 270)],
+    'string-straight': joined([force('9.8 N', 0)]),
+    'string-straight-hanging': joined([force('Mg', 0), force('mg', 180)]),
     'flip-pulley': [force('T', 90), pulleyAcceleration(90), force('T', 90), pulleyAcceleration(270)].sort(),
     'q-flip-table': [force('14 N', 0), pulleyAcceleration(0), force('14 N', 90), pulleyAcceleration(270)].sort(),
   };
@@ -447,4 +456,15 @@ test('the search words are text, and the glossary entries are well formed', () =
     assert.ok(!/\bjust\b/i.test(JSON.stringify(entry)));
   }
   for (const entry of GLOSSARY_ENTRIES) for (const see of entry.see ?? []) assert.ok(GLOSSARY.some((g) => g.id === see),`${entry.id} points to a known term, ${see}`);
+});
+
+test('the stages: B is above the floor with the string taut, then on it with the string slack, and the exam pictures hold back what they ask for', () => {
+  const [before, after] = ['pulley-table-second', 'table-landed'].map((name) => FIGURES[`connected-particles-${name}`]());
+  assert.match(before, /data-stage="above"/); assert.match(before, /data-slack="false"/); assert.match(before, /class="dimension" data-label="0\.7 m"/);
+  assert.match(after, /data-stage="landed"/); assert.match(after, /data-slack="true"/); assert.doesNotMatch(after, /data-force="T"/);
+  const blockX = (svg, name) => Number(svg.split(`data-body="${name}"`)[1].split(' x="')[1].split('"')[0]);
+  assert.ok(blockX(after, 'A, 6 kg') > blockX(before, 'A, 6 kg'), 'A has moved towards the pulley');
+  assert.equal(blockX(after, 'B, 8 kg'), blockX(before, 'B, 8 kg'), 'B has moved straight down');
+  for (const name of ['ex-table-floor', 'ex-chain']) assert.doesNotMatch(FIGURES[`connected-particles-${name}`](), /data-force="(?:T|W|R)/, name);
+  assert.match(FIGURES['connected-particles-ex-table-floor'](), /class="dimension" data-label="0\.9 m"/);
 });

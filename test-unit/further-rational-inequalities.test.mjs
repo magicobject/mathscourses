@@ -473,7 +473,7 @@ test('every worked example states a solution that is the true solution', () => {
 });
 
 test('the figures are drawn from the curves the page names, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['rational-inequalities-above-line', 'rational-inequalities-cubic', 'rational-inequalities-sign-diagram-fraction', 'rational-inequalities-sign-diagram-product', 'rational-inequalities-which-region']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['rational-inequalities-above-line', 'rational-inequalities-at-least-one', 'rational-inequalities-cubic', 'rational-inequalities-sign-diagram-fraction', 'rational-inequalities-sign-diagram-product', 'rational-inequalities-touch-and-cross', 'rational-inequalities-which-region']);
   const pixels = (xmin, xmax, ymin, ymax) => ({
     x: (value) => 64 + ((value - xmin) / (xmax - xmin)) * (720 - 64 - 48),
     y: (value) => 44 + (440 - 44 - 52) - ((value - ymin) / (ymax - ymin)) * (440 - 44 - 52),
@@ -715,4 +715,53 @@ test('the above-line figure carries its meeting points in the caption, not as la
 
 test('no question points back to "the last question", which the page cannot promise stays last', () => {
   assert.doesNotMatch(SOURCE.replace(/<[^>]+>/g, ' '), /\b(the|in the) last question\b/);
+});
+
+// ---- the pictures with a 540-wide frame, read back from the drawing ----
+/** Reads a 540-wide picture back: pixels to graph values for its window, the points of each curve, and the dots. */
+function readPicture(svg, { left, right, top, bottom, height, xmin, xmax, ymin, ymax }) {
+  const graphX = (pixel) => xmin + ((pixel - left) / (540 - left - right)) * (xmax - xmin);
+  const graphY = (pixel) => ymin + ((height - bottom - pixel) / (height - top - bottom)) * (ymax - ymin);
+  assert.ok(svg.includes(`viewBox="0 0 540 ${height}"`), 'the size of the picture');
+  const curves = [...svg.matchAll(/<path class="(curve[a-z-]*)"([^>]*) d="([^"]+)"/g)].map((found) => ({
+    className: found[1], extra: found[2], points: [...found[3].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((point) => ({ x: graphX(Number(point[1])), y: graphY(Number(point[2])) })),
+  }));
+  const marks = [...svg.matchAll(/<circle class="(pt|pt-open)" cx="([\d.]+)" cy="([\d.]+)"/g)].map((found) => ({ isOpen: found[1] === 'pt-open', x: graphX(Number(found[2])), y: graphY(Number(found[3])) }));
+  return { curves, marks, unitY: (ymax - ymin) / (height - top - bottom), unitX: (xmax - xmin) / (540 - left - right) };
+}
+/** Every point of a drawn curve is on the function, to within a small part of a pixel (sideways as well, where the curve is steep). */
+const isDrawnFrom = ({ points }, fn, { unitX, unitY }) => points.length > 20 && points.every(({ x, y }) => [-0.02, -0.01, 0, 0.01, 0.02].some((shift) => Math.abs(fn(x + shift * unitX) - y) < 0.5 * unitY));
+const marksAre = (marks, wanted) => {
+  assert.equal(marks.length, wanted.length, 'the number of dots');
+  wanted.forEach(([x, y, isOpen = false], index) => assert.ok(Math.abs(marks[index].x - x) < 0.01 && Math.abs(marks[index].y - y) < 0.01 && marks[index].isOpen === isOpen, `dot ${index + 1} is at (${x}, ${y})`));
+};
+
+test('the figures module lists its pictures in the order of the page', () => {
+  assert.deepEqual(Object.keys(FIGURES), [...SOURCE.matchAll(/\{fig:([a-z0-9-]+)\}/g)].map((found) => found[1]));
+});
+
+test('the touching curve and the curve that is at least 1 are drawn from their functions, after their worked answers', () => {
+  const cube = (x) => x ** 3;
+  const line = (x) => 3 * x + 2;
+  const touch = FIGURES['rational-inequalities-touch-and-cross']();
+  const first = readPicture(touch, { left: 20, right: 150, top: 48, bottom: 58, height: 570, xmin: -2.4, xmax: 2.8, ymin: -8, ymax: 12 });
+  assert.ok(isDrawnFrom(first.curves[0], cube, first));
+  marksAre(first.marks, [[-1, -1], [2, 8]]);
+  for (const x of [-1, 2]) assert.equal(cube(x), line(x), 'both dots are on both graphs');
+  assert.ok(cube(-1.1) < line(-1.1) && cube(-0.9) < line(-0.9), 'it touches at -1');
+  assert.ok(cube(1.9) < line(1.9) && cube(2.1) > line(2.1), 'it crosses at 2');
+  const drawnLine = /<line class="curve-b" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/.exec(touch).slice(1).map(Number);
+  assert.ok(Math.abs((drawnLine[1] - drawnLine[3]) * first.unitY / ((drawnLine[2] - drawnLine[0]) * first.unitX) - 3) < 0.01, 'the line has gradient 3');
+
+  const curve = (x) => 2 / (x - 2);
+  const least = FIGURES['rational-inequalities-at-least-one']();
+  const second = readPicture(least, { left: 56, right: 40, top: 48, bottom: 62, height: 490, xmin: -3, xmax: 8, ymin: -4, ymax: 5 });
+  assert.ok(isDrawnFrom(second.curves[0], curve, second));
+  marksAre(second.marks, [[2, 0, true], [4, 0], [4, 1]]);
+  assert.ok(least.includes('data-stretch="2,4"'));
+  for (let x = -3.05; x < 8; x += 0.1) assert.equal(curve(x) >= 1, x > 2 && x <= 4, `x = ${x.toFixed(2)}`);
+  const places = ['touch-and-cross', 'at-least-one'].map((name) => SOURCE.indexOf(`{fig:rational-inequalities-${name}}`));
+  assert.ok(SOURCE.indexOf('The solution is {m:x>2}.') < places[0] && places[0] < SOURCE.indexOf('Worked example: a curve above a line, read from a sketch'));
+  assert.ok(SOURCE.indexOf('So {m:2<x<=4}.') < places[1] && places[1] < SOURCE.indexOf('Worked example: checking an answer with test values'));
+  assert.ok(!QUESTIONS.some((question) => /touch-and-cross|at-least-one/.test(question.block)), 'both are lesson pictures');
 });

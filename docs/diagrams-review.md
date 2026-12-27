@@ -80,7 +80,6 @@ These findings wait for a decision and are left out of the first wave:
 
 | Finding | Decision needed |
 |---|---|
-| KS1-15, KS1-42 | The better fix adds spoken lines, which means new recordings. Each has a fallback that needs none. KS1-42 also notes that the bird is drawn with one eye where the hook says each bird has 2 eyes. |
 | BEY-52 | Sketches inside paper solutions: `docs/beyond-papers-authoring.md` says papers hold questions only. |
 
 ## Limits of this review

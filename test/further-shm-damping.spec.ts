@@ -8,7 +8,7 @@ import { openFresh, reloadFresh } from './support/reload-fresh';
 // The Further Pure "Simple harmonic motion and damping" page in a real browser: typed answers are marked as the page promises (any equal
 // number, any accepted way of writing a formula), the author's own message shows for a common slip, a multiple-choice option (picked by
 // its written letter, because the on-screen order is shuffled) explains itself, a "Now you finish it" blank is marked, a written part
-// shows its mark scheme, the four graphs are drawn, the page is accessible in the states a student really sees, light and dark and at
+// shows its mark scheme, the graphs are drawn, the page is accessible in the states a student really sees, light and dark and at
 // 320px, and nothing is asked of another website.
 // The answers themselves are recomputed, by solving each equation numerically, in test-unit/further-shm-damping.test.mjs.
 const PAGE_PATH = '/courses/further-pure/shm-damping.html';
@@ -123,9 +123,9 @@ test.describe('the maths and graphs are drawn and the page is navigable', () => 
     await expect(page.locator('main math msup').first()).toBeAttached();
   });
 
-  test('the four graphs are drawn, each with its title, description and marked points', async ({ page }) => {
+  test('the graphs are drawn, each with its title, description and marked points', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    const expectedDots: Record<string, number> = { 'shm-damping-shm': 3, 'shm-damping-three-cases': 1, 'shm-damping-light-envelope': 1, 'shm-damping-which-case': 1 };
+    const expectedDots: Record<string, number> = { 'shm-damping-shm': 3, 'shm-damping-three-cases': 1, 'shm-damping-light-envelope': 1, 'shm-damping-which-case': 1, 'shm-damping-critical-crossing': 3, 'shm-damping-transient': 1, 'shm-damping-resonance': 0 };
     for (const [id, dots] of Object.entries(expectedDots)) {
       const figure = page.locator(`svg[aria-labelledby="${id}-t ${id}-d"]`);
       await expect(figure, id).toHaveCount(1);
@@ -158,6 +158,44 @@ test.describe('the maths and graphs are drawn and the page is navigable', () => 
     for (const found of BUILT.matchAll(/\sid="([^"]+)"/g)) seen.set(found[1], (seen.get(found[1]) ?? 0) + 1);
     expect([...seen].filter(([, count]) => count > 1)).toEqual([]);
   });
+});
+
+test.describe('the figures are legible', () => {
+  // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or curve lies inside it
+  for (const figureId of ['shm-damping-towards-centre', 'shm-damping-ends-and-centre', 'shm-damping-critical-crossing', 'shm-damping-transient', 'shm-damping-resonance']) {
+    for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
+      test(`${figureId}: no label touches a line, a curve or another label at ${viewport.width}px`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.goto(PAGE_PATH);
+        const figure = page.locator(`svg[aria-labelledby^="${figureId}-t "]`);
+        await expect(figure).toHaveCount(1);
+        await figure.scrollIntoViewIfNeeded();
+        await figure.screenshot({ path: test.info().outputPath(`${figureId}-${viewport.width}.png`) });
+        const problems = await figure.evaluate((svg) => {
+          const boxes = [...svg.querySelectorAll('text')].map((node) => {
+            const box = (node as SVGTextElement).getBBox();
+            return { words: node.textContent ?? '', left: box.x, right: box.x + box.width, top: box.y, bottom: box.y + box.height };
+          });
+          const found: string[] = [];
+          boxes.forEach((box, index) => boxes.slice(index + 1).forEach((other) => {
+            if (box.left < other.right && other.left < box.right && box.top < other.bottom && other.top < box.bottom) found.push(`"${box.words}" overlaps "${other.words}"`);
+          }));
+          for (const geometry of svg.querySelectorAll('path, line:not(.grid)')) { // the light grid runs behind every tick number by design
+            const shape = geometry as SVGGeometryElement;
+            const length = shape.getTotalLength();
+            for (let step = 0; step <= 600; step += 1) {
+              const point = shape.getPointAtLength((length * step) / 600);
+              for (const box of boxes) {
+                if (point.x >= box.left && point.x <= box.right && point.y >= box.top && point.y <= box.bottom) found.push(`"${box.words}" is crossed by a ${shape.getAttribute("class") ?? shape.tagName} near ${Math.round(point.x / 40) * 40},${Math.round(point.y / 40) * 40}`);
+              }
+            }
+          }
+          return [...new Set(found)];
+        });
+        expect(problems).toEqual([]);
+      });
+    }
+  }
 });
 
 test.describe('the page is accessible in the states a student sees', () => {
