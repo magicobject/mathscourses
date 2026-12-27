@@ -11,6 +11,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/poisson.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/poisson.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { barsOf, numberDataOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'poisson.html'), 'utf8');
 
@@ -279,5 +280,28 @@ test('every ladder says what to do and with what, and prints no evaluated number
     assert.doesNotMatch(ladder, /\d\s*[*/^+-]\s*\d[^}]*=\s*-?\d/, `a ladder prints a sum worked out: ${ladder.slice(0, 90)}`);
     assert.doesNotMatch(ladder, /(?<!G\(1)[)!]\s*=\s*-?\d+(?:\.\d+)?(?=\s*[},]|\.(?!\d))/, `a ladder prints the value of a function or factorial: ${ladder.slice(0, 90)}`);
     assert.doesNotMatch(ladder, /\b[a-z]\s*[+*-]\s*[a-z0-9.]+\s*=\s*-?\d/, `a ladder prints an equation with its value in it: ${ladder.slice(0, 90)}`);
+  }
+});
+
+test('the added figures: patterns of nine events, two streams on one line, two separate hours against a doubled one, and two binomials', () => {
+  const poissonBar = (mean, x) => (x === 0 ? Math.exp(-mean) : (poissonBar(mean, x - 1) * mean) / x);
+  const rowsOf = (svg) => { const at = numberDataOf(svg, 'at'); return Map.groupBy(at.keys(), (i) => numberDataOf(svg, 'event-row')[i]).values().map((indexes) => indexes.map((i) => at[i])).toArray(); };
+  const patterns = rowsOf(FIGURES['poisson-patterns']());
+  assert.deepEqual(patterns.map((times) => times.length), [9, 9, 9]);
+  const varianceOfCounts = (times) => { const counts = [0, 1, 2, 3, 4, 5].map((hour) => times.filter((time) => Math.floor(time) === hour).length); return counts.reduce((sum, count) => sum + count * count, 0) / 6 - 1.5 * 1.5; };
+  const [clustered, random, even] = patterns.map(varianceOfCounts);
+  assert.ok(clustered > 2 && even < 0.5 && isClose(random, 1.5, 0.15), `variances ${clustered}, ${random}, ${even}`);
+  const [ann, ben, both] = rowsOf(FIGURES['poisson-two-streams']());
+  assert.deepEqual([ann.length, ben.length], [2, 3]);
+  assert.deepEqual(both.toSorted((a, b) => a - b), [...ann, ...ben].toSorted((a, b) => a - b));
+  const twoHours = barsOf(FIGURES['poisson-two-hours']());
+  const doubled = barsOf(FIGURES['poisson-doubled-hour']());
+  for (const [y, probability] of twoHours) assert.ok(isClose(probability, poissonBar(6, y), 0.001), `Y = ${y}`);
+  for (const [w, probability] of doubled) { assert.equal(w % 2, 0); assert.ok(isClose(probability, poissonBar(3, w / 2), 0.001), `W = ${w}`); }
+  const binomialBar = (n, p, x) => (x === 0 ? (1 - p) ** n : (binomialBar(n, p, x - 1) * (n - x + 1) * p) / (x * (1 - p)));
+  for (const [name, n, p, first] of [['close-to-binomial', 100, 0.02, 0], ['far-from-binomial', 30, 0.4, 7]]) {
+    const svg = FIGURES[`poisson-${name}`]();
+    numberDataOf(svg, 'observed').forEach((height, i) => assert.ok(isClose(height, binomialBar(n, p, first + i)), `${name}: binomial at ${first + i}`));
+    numberDataOf(svg, 'expected').forEach((height, i) => assert.ok(isClose(height, poissonBar(n * p, first + i)), `${name}: Poisson at ${first + i}`));
   }
 });
