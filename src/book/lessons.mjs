@@ -1440,7 +1440,7 @@ export const LESSONS = {
       title: 'The special quadrilaterals',
       sections: ['s-6-special-quadrilaterals', 's-check-your-knowledge-the-special-quadril'],
       questions: '55-62',
-      can: [3],
+      can: [3, 7],
       hook: `Write the names of the six special quadrilaterals on the board. Think of one without saying which. Students ask yes or no questions, and after each answer you cross out every name that is ruled out. Before the game, ask students which first question would rule out the most names, and why.`,
       notes: `Each name is a promise about sides, angles, diagonals and symmetry. Build the table together and keep it on the board. Add the sorting facts from the topic page one at a time, and remind students that this course defines a trapezium as having exactly one pair of parallel sides; a shape with two pairs is a parallelogram (some other books differ). A square is a special rectangle and a special rhombus, so it has every fact that either of them has. A frequent slip is to say that a square is not a rectangle, or that a rhombus always has right angles. For symmetry, have students use tracing paper and a mirror rather than guess.`,
     },
@@ -1448,7 +1448,7 @@ export const LESSONS = {
       title: 'Angles in the special quadrilaterals',
       sections: ['s-7-angles-in-the-special-quadrilaterals', 's-check-your-knowledge-angles-in-the-speci'],
       questions: '63-70',
-      can: [3],
+      can: [3, 8],
       hook: `Draw a parallelogram on the board with one angle of 58 degrees. Ask for the other three angles without measuring, and a reason for each. The opposite angle is also 58 degrees. The two angles next to it are 180 minus 58 = 122 degrees, because neighbouring angles between parallel sides add up to 180. Check: 58 + 122 + 58 + 122 = 360.`,
       notes: `Every question starts with the same fact: the four angles of any quadrilateral add to 360 degrees. Each special shape then adds promises of its own. Parallelogram and rhombus: opposite angles are equal and neighbouring angles add to 180. Kite: the two angles that the line of symmetry does not pass through are equal, so take the other two angles from 360 and halve what is left. For a kite with angles of 88 and 46 at the two ends of the line of symmetry, the other two angles total 360 minus 88 minus 46 = 226, so each is 113 degrees. In a rhombus the diagonals cut each corner angle in half and cross at right angles, so a small triangle made by the diagonals gives the rest. With a corner of 84 degrees, half is 42, the diagonals make a right angle, and the third angle of that small triangle is 48 degrees. Ask for a sketch with the equal angles marked before any calculation. Slips: halving the whole total rather than what is left in a kite, and using the wrong total for neighbouring angles.`,
     },
@@ -2887,6 +2887,14 @@ export const LESSONS = {
       hook: `A mast 40 m high stands on level ground. From a point A the angle of elevation of the top is 35 degrees, and from a point B it is 55 degrees. The angle at the foot of the mast between A and B is 90 degrees. Students find AB, which is 63.6 m to 1 decimal place. Then ask for the angle of elevation of the top from the midpoint of AB, which is 51.5 degrees. Ask why it lies between 35 and 55 degrees and not at 45 degrees.`,
       notes: `Keep two kinds of triangle apart. The upright triangles each hold the mast, a ground distance and the line of sight, and they have a right angle at the foot. The flat triangle on the ground joins the two viewing points and the foot. Use the upright triangles to turn angles of elevation into ground distances, by dividing the height by the tangent. Then use the ground triangle: Pythagoras if the angle at the foot is a right angle, otherwise the sine rule or the cosine rule. Going backwards, write the ground distances using the unknown height, put them into the same equation, and solve for the height. In a right-angled triangle the midpoint of the longest side is the same distance from all three corners, which gives a quick ground distance. Common slips are multiplying by tan instead of dividing, adding two ground distances instead of squaring them first, and using the angle at the viewing point in the ground triangle.`,
     },
+    {
+      title: 'Mixed practice and exam questions',
+      sections: ['s-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
+      questions: '33-44',
+      can: [1, 2, 3, 4, 5, 6],
+      hook: `Hold up a box, or draw a cuboid 8 cm by 6 cm by 24 cm, and pick one space diagonal. Ask which flat right-angled triangle holds the angle it makes with the base, then with the front face, and why the two triangles differ. (The diagonal is root 676, which is 26 cm. With the base 8 by 6 and height 24, the shadow on the base is 10 cm and the angle with the base has cos equal to 10 over 26.)`,
+      notes: `Ask for a sketch of the flat triangle, with its right angle marked, before any calculation. The slips to listen for are taking the shadow on the base when the question names another face, using Pythagoras on a triangle with no right angle, and adding two ground distances that are at right angles. Keep unrounded values in the calculator until the last line.`,
+    },
   ],
   'circle-equation': [
     {
@@ -2928,6 +2936,14 @@ export const LESSONS = {
       can: [6, 7],
       hook: `Students work with the circle x squared plus y squared = 1600 and the point P(32, 24). The tangent at P meets the x-axis at T. OT is 50 (1600 divided by 32) and the radius OP is 40, so PT squared is 2500 - 1600 = 900 and PT is 30. The area of triangle OPT is half of 40 times 30, which is 600. Then run it backwards: a tangent with gradient -4 over 3 touches the circle in the first quadrant. The radius has gradient 3 over 4, so x squared plus (3x over 4) squared = 1600, which gives x = 32, and the point is (32, 24) again. Ask why the same point comes back.`,
       notes: `Draw the picture first: the origin, the point of contact P, and the point T where the tangent meets an axis. The angle at P is a right angle because the tangent meets the radius at 90 degrees, so Pythagoras applies with OT as the longest side. There are two routes to the area, half of OP times PT or half of OT times the y-coordinate of P, and using both is a good check. Going backwards, the gradient of the tangent gives the gradient of the radius, which is a line through the origin, y = mx. Put that into the equation of the circle and the x squared terms collect into one term, so a square root gives x. The quadrant in the question decides which sign to take. Common slips are using OP as the longest side, forgetting the half in the area, and taking the wrong sign for x.`,
+    },
+    {
+      title: 'Mixed practice and exam questions',
+      sections: ['s-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
+      questions: '40-53',
+      can: [1, 2, 3, 4, 5, 6, 7],
+      hook: `Put up x squared + y squared = 250 and the point (15, 5). Ask for everything students can work out before anyone asks a question: whether the point is on the circle, the radius, the gradient of the radius, the gradient of the tangent, the equation of the tangent. (225 + 25 = 250, so it is on the circle. The radius is root 250, about 15.81. The radius has gradient 1 third, the tangent has gradient negative 3, and its equation is y = 50 minus 3x.)`,
+      notes: `Students now have to choose the method. Ask them to name it before they calculate: a test on a point, a missing coordinate, a tangent, or a triangle made by a tangent and the axes. The slips to listen for are reading the right-hand side as the radius when it is the radius squared, turning the gradient upside down without changing its sign (or the reverse), and adding the coordinates without squaring them. In a show that question, the reason has to be written: the line meets the radius at right angles at a point that is on both.`,
     },
   ],
 
@@ -2991,7 +3007,7 @@ export const LESSONS = {
     {
       title: 'Working backwards from a total, and mixed review',
       sections: ['s-flip-it-run-it-backwards', 's-check-your-knowledge-flip-it', 's-check-your-knowledge-mixed-review'],
-      questions: '37-39,44-46',
+      questions: '37-39,44-49',
       can: [2, 4, 6, 9],
       hook: `Five consecutive integers add to 85: what are they? Let students try it in their heads (85 divided by 5 is the middle one, 17), then show the algebra, 5n + 10 = 85, so n = 15.`,
       notes: `Call the numbers n, n + 1 and so on, write the total, set it equal to the given number and solve. Then give the number the question asks for (n is the smallest) and check by adding. Slips: answering with n, and using n and n + 1 for consecutive odd numbers, which go up in twos.`,
@@ -3046,6 +3062,14 @@ export const LESSONS = {
       can: [6, 7],
       hook: `Students are told that water flows from a hose at f = 25 - t squared litres per minute for 5 minutes. With 5 strips of width 1 the heights are 25, 24, 21, 16, 9 and 0, and the trapezia give 82.5 litres. Ask whether this is an underestimate or an overestimate: it is an underestimate, because the curve bends downwards, and the exact volume is 83.3 litres to 1 decimal place. Then run it backwards: a car speeds up for T seconds to 20 m/s, then holds 20 m/s for 10 seconds, and travels 260 m in all. The area gives 10T + 200 = 260, so T = 6.`,
       notes: `Split the area into thin vertical strips of equal width. Each strip has a slanted top joining two points of the curve, so it is a trapezium with area half of (left height plus right height) times the width. Use a table to keep the heights, the strip areas and the total tidy. Ask for the sign of the error every time: where the curve bends upwards the chords lie above it and the estimate is too big, and where it bends downwards the estimate is too small. More, narrower strips give a better estimate, which students can check by doubling the number of strips. The area has a meaning from the units on the axes: speed times time is distance, flow times time is volume, and power times time is energy. Going backwards, write the area using the unknown speed, make an equation and solve it. Common slips are leaving out the half, using the same width for strips that are not equal, and saying the estimate is exact.`,
+    },
+    {
+      title: 'Mixed practice and exam questions',
+      sections: ['s-spot-the-mistake', 's-check-your-knowledge-mixed-review', 's-exam-style'],
+      questions: '49-62',
+      can: [2, 3, 4, 5, 6],
+      hook: `Sketch a velocity-time graph that rises from 0 to 18 metres per second in 6 seconds and then stays level for 4 seconds. Ask students to write two questions it can answer, one from a gradient and one from an area, and swap with a partner. (The acceleration in the first part is 3 metres per second squared. The distance is 54 m while speeding up and 72 m at the steady speed, 126 m altogether.)`,
+      notes: `Before each question, ask: is it a gradient or an area, and what are the units. A gradient has the units of the vertical axis for each unit of the horizontal axis; an area has the two multiplied. The slips to listen for are using a value on the graph where a change in value is needed, leaving out the half in the area of a triangle, and saying that the gradient of a velocity-time graph is a distance. For a negative gradient, ask students to say in words what is falling.`,
     },
   ],
 };
