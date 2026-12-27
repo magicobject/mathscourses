@@ -128,10 +128,10 @@ test.describe('the maths and the figures are drawn and the page is navigable', (
     await expect(page.locator('main math mfrac').first()).toBeAttached();
   });
 
-  test('the five figures are drawn, each with a title and a description, and the question figures do not name the answer', async ({ page }) => {
+  test('the six figures are drawn, each with a title and a description, and the question figures do not name the answer', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const figures = page.locator('main figure svg[role="img"]');
-    await expect(figures).toHaveCount(5);
+    await expect(figures).toHaveCount(6);
     const words = await figures.evaluateAll((nodes) => nodes.map((node) => ({
       title: node.querySelector('title')?.textContent ?? '',
       desc: node.querySelector('desc')?.textContent ?? '',
@@ -270,4 +270,42 @@ test.describe('the page is accessible in the states a student sees', () => {
     expect(errors).toEqual([]);
     expect(outside).toEqual([]);
   });
+});
+
+test.describe('the figures are legible', () => {
+  // for every text element of each figure: no other text box overlaps it, and no sampled point of any line or arrow lies inside it
+  for (const figureId of ['vector-lines-3d-parallel']) {
+    for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 640 }]) {
+      test(`${figureId}: no label touches a line, an arrow or another label at ${viewport.width}px`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        await page.goto(PAGE_PATH);
+        const figure = page.locator(`svg[aria-labelledby^="${figureId}-t "]`);
+        await expect(figure).toHaveCount(1);
+        await figure.scrollIntoViewIfNeeded();
+        await figure.screenshot({ path: test.info().outputPath(`${figureId}-${viewport.width}.png`) });
+        const problems = await figure.evaluate((svg) => {
+          const boxes = [...svg.querySelectorAll('text')].map((node) => {
+            const box = (node as SVGTextElement).getBBox();
+            return { words: node.textContent ?? '', left: box.x, right: box.x + box.width, top: box.y, bottom: box.y + box.height };
+          });
+          const found: string[] = [];
+          boxes.forEach((box, index) => boxes.slice(index + 1).forEach((other) => {
+            if (box.left < other.right && other.left < box.right && box.top < other.bottom && other.top < box.bottom) found.push(`"${box.words}" overlaps "${other.words}"`);
+          }));
+          for (const geometry of svg.querySelectorAll('path, line:not(.grid)')) { // the light grid runs behind every tick number by design
+            const shape = geometry as SVGGeometryElement;
+            const length = shape.getTotalLength();
+            for (let step = 0; step <= 600; step += 1) {
+              const point = shape.getPointAtLength((length * step) / 600);
+              for (const box of boxes) {
+                if (point.x >= box.left && point.x <= box.right && point.y >= box.top && point.y <= box.bottom) found.push(`"${box.words}" is crossed by a ${shape.getAttribute('class') ?? shape.tagName} near ${Math.round(point.x / 40) * 40},${Math.round(point.y / 40) * 40}`);
+              }
+            }
+          }
+          return [...new Set(found)];
+        });
+        expect(problems).toEqual([]);
+      });
+    }
+  }
 });
