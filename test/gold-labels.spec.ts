@@ -65,8 +65,12 @@ test('/courses/gcse/percentages.html: a search result is readable under the poin
   expect(await faintText(link)).toEqual([]);
 });
 
-test('/courses/gcse/percentages.html: the list ticks are not pale gold', async ({ page }) => {
-  await page.goto('/courses/gcse/percentages.html');
-  const item = page.locator('ul.tick:not(.traps) li').first();
-  expect(await item.evaluate((node) => getComputedStyle(node, '::before').color)).toBe('rgb(133, 99, 34)');
-});
+// List ticks sit on pale cards, some tinted by the strand; one card inside a banner also holds a link.
+for (const path of ['gcse/percentages', 'a-level/differentiation-applications', 'beyond/step-curve-families']) {
+  test(`/courses/${path}.html: the list of ticked points is readable`, async ({ page }) => {
+    await page.goto(`/courses/${path}.html`);
+    const card = page.locator('.key:has(ul.tick), ul.tick:not(.traps)').first();
+    await expect(card).toBeVisible();
+    expect(await faintText(card)).toEqual([]);
+  });
+}

@@ -128,10 +128,12 @@
 .flip-side:last-child{border-style:dashed;}
 .flip-side h3{margin-top:.7em;color:var(--strand);}
 .tick.traps li::before{content:"!";color:var(--c-oops);}
-/* style.css draws the list ticks, and a link under the pointer, in the site gold, which is for dark backgrounds (2.2 to 2.6:1 on
-   these pages). Ticks on the dark banner keep it. */
-.book ul.tick:not(.traps) li::before{color:var(--gold-text);}
-.book .hero ul.tick:not(.traps) li::before{color:var(--gold);}
+/* style.css draws the list ticks, a link under the pointer and a link in a banner list in the site's golds, which are for dark
+   backgrounds (about 1.3 to 2.6:1 on the pale cards and pages of the books). Ticks take the .kicker gold #7a5a14: at least
+   5.1:1 on every strand's card tint (--gold-text is just under 4.5 on three of them). */
+.book ul.tick:not(.traps) li::before{color:#7a5a14;}
+.book .hero .key a{color:var(--navy);}
+.book .hero .key a:hover{color:var(--navy-dark);}
 .book a.explain-back:hover,.book a.qtag-from:hover,.book a.uni-more:hover{color:var(--navy-dark);}
 .figure{margin:22px 0;text-align:center;}
 .figure figcaption{color:var(--ink-soft);font-size:.92rem;}
