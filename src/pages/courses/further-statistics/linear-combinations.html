@@ -430,6 +430,7 @@
       <h3>Worked example: does the bolt fit?</h3>
       <p>The width of a hole is {m:X sim N(10.5, 0.0036)} mm and the width of a bolt is {m:Y sim N(10.4, 0.0016)} mm, independently. The bolt fits when the hole is wider than the bolt. Find the probability that a bolt fits a hole.</p>
       <ol class="steps"><li>The bolt fits when {m:D=X-Y} is above 0. {m:E(D)=10.5-10.4=0.1} and {m:Var(D)=0.0036+0.0016=0.0052}, so {m:D sim N(0.1, 0.0052)}.</li><li>The standard deviation is {m:sqrt(0.0052)=0.0721}, so {m:z=frac(0-0.1, 0.0721)=-1.39}, and {m:P(D>0)=0.917}, to 3 significant figures.</li></ol>
+          <figure class="figure-lg">{fig:linear-combinations-bolt}<figcaption>The curve of the difference {m:D}. The bolt fits when {m:D} is above 0, and that is the hatched area.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: who is quicker?</h3>
@@ -909,6 +910,7 @@
       <li><b>Why 3X is not three separate values.</b> {m:3X} uses one value three times, so a high value is tripled, and nothing balances it. Three separate values can partly cancel, so their total varies less.</li>
       <li><b>Why the normal is special.</b> The sum of two independent normal variables is again normal. For other distributions, such as the total of two dice, the sum has a different shape.</li>
     </ul>
+        <figure class="figure-lg">{fig:linear-combinations-triangle}<figcaption>Independent variables with standard deviations 6 and 8. The variances are the squares on the sides, and the two smaller squares add up to the largest: {m:36+64=100}. So the sum has standard deviation 10, not 14. The difference {m:X-Y} has the same triangle.</figcaption></figure>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Subtracting variances for a difference. The variances add.</li>

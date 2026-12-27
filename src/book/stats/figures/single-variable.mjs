@@ -82,7 +82,124 @@ const januaryBox = (station) => {
   });
 };
 
+// Lesson 2's worked example: the journeys, and the three pieces of bars that lie between 12 and 25 minutes.
+const JOURNEY_CLASSES = [[0, 10, 18], [10, 15, 27], [15, 20, 40], [20, 30, 45], [30, 50, 20]];
+const JOURNEY_PART = [12, 25];
+
+/** One bar of a histogram drawn on frame p, in the look of `attributes`. */
+const barOn = (p, lo, hi, height, attributes) => `<rect ${attributes} x="${p.X(lo).toFixed(2)}" y="${p.Y(height).toFixed(2)}" width="${(p.X(hi) - p.X(lo)).toFixed(2)}" height="${(p.Y(0) - p.Y(height)).toFixed(2)}"/>`;
+
+/** Five invented numbers for the labelled box plot of lesson 5. No question uses them. */
+export const NAMED_BOX = { smallest: 4, lowerQuartile: 14, median: 20, upperQuartile: 29, largest: 47 };
+
+/** Lesson 6's time series: 24 months at one station, in date order. */
+const SERIES = { station: 'Tiree', years: [2018, 2019] };
+export function monthlySeries({ station, years }) {
+  const [header, ...lines] = readFileSync(CSV, 'utf8').trim().split(/\r?\n/);
+  const at = header.split(',').indexOf('tmax_degC');
+  return lines.map((line) => line.split(',')).filter((cells) => cells[0] === station && years.includes(Number(cells[1])))
+    .sort((a, b) => a[1] - b[1] || a[2] - b[2]).map((cells) => Number(cells[at]));
+}
+
 export const FIGURES = {
+  // ---- lesson 2, worked example: the part of the bars from 12 to 25 minutes ----
+  'single-variable-journeys-part': () => {
+    const [from, to] = JOURNEY_PART;
+    const p = frame('histogramPart', { xmin: 0, xmax: 50, ymax: 10, xticks: [0, 10, 15, 20, 30, 50], yticks: [2, 4, 6, 8, 10], xlabel: 'Journey time (minutes)', ylabel: 'Frequency density' });
+    for (const [lo, hi, frequency] of JOURNEY_CLASSES) {
+      const density = frequency / (hi - lo);
+      p.raw(barOn(p, lo, hi, density, `class="stat-bar" data-lo="${lo}" data-hi="${hi}" data-f="${frequency}"`));
+      const [start, end] = [Math.max(lo, from), Math.min(hi, to)];
+      if (end > start) p.raw(barOn(p, start, end, density, `class="bar-hatch" fill="url(#hatch)" data-part-from="${start}" data-part-to="${end}" data-part-area="${Math.round(density * (end - start) * 1e6) / 1e6}"`));
+    }
+    for (const at of [from, to]) p.raw(stroke(p.X(at), p.Y(0), p.X(at), p.Y(8.4), 'guide') + words(p.X(at), p.Y(8.4) - 8, String(at), { alt: true }));
+    return finish('histogramPart', p, {
+      id: 'single-variable-journeys-part',
+      title: 'The histogram of journey times with the part from 12 to 25 minutes hatched',
+      desc: 'The same five bars, with class boundaries 0, 10, 15, 20, 30 and 50 minutes and heights 1.8, 5.4, 8, 4.5 and 1. Dashed lines stand at 12 and 25 minutes. Between them the bars are hatched, in three pieces: from 12 to 15, the last part of the 10 to 15 bar; from 15 to 20, a whole bar; and from 20 to 25, the first half of the 20 to 30 bar.',
+    });
+  },
+
+  // ---- lesson 2: two bars on squared paper, with no scale up the side ----
+  'single-variable-squared-paper': () => {
+    const cm = 70;
+    const [left, top, across, up] = [80, 20, 8, 4];
+    const foot = top + up * cm;
+    const bars = [{ from: 1, width: 2, height: 3, text: '45 cars' }, { from: 3, width: 4, height: 2.5, text: '?' }];
+    const X = (n) => left + n * cm;
+    const markup = [
+      ...bars.map(({ from, width, height }) => `<rect class="stat-bar" data-width-cm="${width}" data-height-cm="${height}" x="${X(from)}" y="${foot - height * cm}" width="${width * cm}" height="${height * cm}"/>`),
+      ...Array.from({ length: across + 1 }, (_, i) => stroke(X(i), top, X(i), foot, 'grid')),
+      ...Array.from({ length: up + 1 }, (_, i) => stroke(left, foot - i * cm, X(across), foot - i * cm, 'grid')),
+      stroke(left, foot, X(across), foot, 'axis'),
+      ...bars.map(({ from, width, height, text }) => words(X(from + width / 2), foot - (height / 2) * cm + 8, text)),
+      ...bars.map(({ from, width }) => levelSpan(X(from), X(from + width), foot + 26) + words(X(from + width / 2), foot + 64, `${width} cm`)),
+      uprightSpan(X(0.7), foot - 3 * cm, foot) + words(X(0.7) - 16, foot - 1.5 * cm + 8, '3 cm', { anchor: 'end' }),
+      uprightSpan(X(7.3), foot - 2.5 * cm, foot) + words(X(7.3) + 14, foot - 1.25 * cm + 8, '2.5 cm', { anchor: 'start' }),
+    ].join('');
+    return picture('squaredPaper', {
+      id: 'single-variable-squared-paper',
+      title: 'Two bars of a histogram on squared paper with no vertical scale',
+      desc: 'Two touching bars on a grid of 1 centimetre squares, with no numbers up the side. The first is 2 centimetres wide and 3 centimetres tall and is labelled 45 cars. The second is 4 centimetres wide and 2.5 centimetres tall and is labelled with a question mark.',
+      height: 376,
+    }, markup);
+  },
+
+  // ---- lesson 5: a box plot with its five numbers and its four parts named ----
+  'single-variable-box-named': () => {
+    const { smallest, lowerQuartile, median, upperQuartile, largest } = NAMED_BOX;
+    const p = frame('namedBox', { xmin: 0, xmax: 50, ymax: 1, xticks: [0, 10, 20, 30, 40, 50], xlabel: 'Value', height: 500, leftAxis: false });
+    const [boxTop, middle, boxFoot] = [180, 220, 260];
+    const markup = [
+      `<g data-box="${[smallest, lowerQuartile, median, upperQuartile, largest].join(' ')}">`,
+      stroke(p.X(smallest), middle, p.X(lowerQuartile), middle), stroke(p.X(upperQuartile), middle, p.X(largest), middle),
+      ...[smallest, largest].map((x) => stroke(p.X(x), middle - 24, p.X(x), middle + 24)),
+      `<rect class="box" x="${p.X(lowerQuartile).toFixed(2)}" y="${boxTop}" width="${(p.X(upperQuartile) - p.X(lowerQuartile)).toFixed(2)}" height="${boxFoot - boxTop}"/>`,
+      stroke(p.X(median), boxTop, p.X(median), boxFoot, 'line median'), '</g>',
+      stroke(p.X(median), 52, p.X(median), boxTop - 4, 'guide') + words(p.X(median), 42, 'median'),
+      stroke(p.X(lowerQuartile), 92, p.X(lowerQuartile), boxTop - 4, 'guide') + words(p.X(lowerQuartile) - 8, 104, 'lower quartile', { anchor: 'end' }),
+      stroke(p.X(upperQuartile), 92, p.X(upperQuartile), boxTop - 4, 'guide') + words(p.X(upperQuartile) + 8, 104, 'upper quartile', { anchor: 'start' }),
+      words(p.X(smallest) - 40, middle - 40, 'smallest', { anchor: 'start' }), words(p.X(largest) + 36, middle - 40, 'largest', { anchor: 'end' }),
+      ...[[smallest, lowerQuartile], [lowerQuartile, median], [median, upperQuartile], [upperQuartile, largest]].map(([from, to]) => words(p.X((from + to) / 2), boxFoot + 34, '25%', { size: 'small', alt: true })),
+      levelSpan(p.X(lowerQuartile), p.X(upperQuartile), boxFoot + 62) + words(p.X((lowerQuartile + upperQuartile) / 2), boxFoot + 98, 'interquartile range', { alt: true }),
+    ].join('');
+    p.raw(markup);
+    return finish('namedBox', p, {
+      id: 'single-variable-box-named',
+      title: 'A box plot with its five numbers and its four parts named',
+      desc: `A box plot on a scale from 0 to 50. The smallest value is ${smallest}, the lower quartile ${lowerQuartile}, the median ${median}, the upper quartile ${upperQuartile} and the largest value ${largest}, each named on the picture. Each of the four parts, the two whiskers and the two halves of the box, is marked 25%, because each holds about a quarter of the values. A bracket under the box, from quartile to quartile, is named the interquartile range. The upper whisker is much longer than the lower one.`,
+    });
+  },
+
+  // ---- lesson 6: a frequency polygon over its histogram ----
+  'single-variable-polygon': () => {
+    const p = frame('frequencyPolygon', { xmin: 100, xmax: 160, ymax: 2, xticks: [100, 120, 130, 140, 160], yticks: [0.4, 0.8, 1.2, 1.6, 2], xlabel: 'Mass of an apple (grams)', ylabel: 'Frequency density' });
+    const points = APPLE_CLASSES.map(([lo, hi, frequency]) => [(lo + hi) / 2, frequency / (hi - lo)]);
+    APPLE_CLASSES.forEach(([lo, hi], i) => p.raw(barOn(p, lo, hi, points[i][1], 'class="tick" fill="none"')));
+    for (const [x, y] of points) p.raw(stroke(p.X(x), p.Y(0), p.X(x), p.Y(y), 'guide'));
+    p.raw(`<polyline class="curve" points="${points.map(([x, y]) => `${p.X(x).toFixed(2)},${p.Y(y).toFixed(2)}`).join(' ')}"/>`);
+    for (const [x, y] of points) p.raw(`<circle class="pt" data-x="${x}" data-y="${y}" cx="${p.X(x).toFixed(2)}" cy="${p.Y(y).toFixed(2)}" r="8"/>`);
+    return finish('frequencyPolygon', p, {
+      id: 'single-variable-polygon',
+      title: 'A frequency polygon of the masses of 50 apples, drawn over their histogram',
+      desc: `The histogram of the apples has bars from 100 to 120, 120 to 130, 130 to 140 and 140 to 160 grams. A dot stands at the middle of the top of each bar, at ${points.map(([x, y]) => `${x} grams and height ${y}`).join(', ')}, with a dashed line down to the axis. Straight lines join the four dots.`,
+    });
+  },
+
+  // ---- lesson 6: a time-series graph, from the data set ----
+  'single-variable-time-series': () => {
+    const values = monthlySeries(SERIES);
+    const names = { 0: 'Jan 2018', 6: 'Jul 2018', 12: 'Jan 2019', 18: 'Jul 2019' };
+    const p = frame('timeSeries', { xmin: 0, xmax: 23, ymax: 20, xticks: Object.keys(names).map(Number), yticks: [5, 10, 15, 20], xlabel: 'Month', ylabel: 'Mean daily maximum (degrees Celsius)', xtickFormat: (month) => names[month] });
+    p.raw(`<polyline class="curve" points="${values.map((value, month) => `${p.X(month).toFixed(2)},${p.Y(value).toFixed(2)}`).join(' ')}"/>`);
+    values.forEach((value, month) => p.raw(`<circle class="pt" data-month="${month}" data-value="${value}" cx="${p.X(month).toFixed(2)}" cy="${p.Y(value).toFixed(2)}" r="6"/>`));
+    return finish('timeSeries', p, {
+      id: 'single-variable-time-series',
+      title: 'A time-series graph of the mean daily maximum temperature at Tiree, month by month, 2018 and 2019',
+      desc: `24 points joined in date order, one for each month from January 2018 to December 2019. The values are ${values.join(', ')} degrees Celsius. They rise to a peak in the summer and fall in the winter, twice.`,
+    });
+  },
+
   // ---- lesson 1: the 50 apples drawn the wrong way, then the right way, on one x scale ----
   'single-variable-apples-misleading': () => appleBars({
     kind: 'frequencyBars',

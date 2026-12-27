@@ -107,14 +107,14 @@ test.describe('the page marks answers as it promises', () => {
 });
 
 test.describe('the figures, the tables and the lessons are in place', () => {
-  test('the three bar charts are drawn with a bar for each value, the data on each bar and the mean marked', async ({ page }) => {
+  test('the five bar charts are drawn with a bar for each value, the data on each bar and the mean marked', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    for (const [id, bars, mean] of [['expectation-variance-balance', 4, '1.25'], ['expectation-variance-close', 5, '3'], ['expectation-variance-far', 5, '3']] as const) {
+    for (const [id, bars, mean] of [['expectation-variance-balance', 4, '1.25'], ['expectation-variance-close', 5, '3'], ['expectation-variance-far', 5, '3'], ['expectation-variance-miles', 13, '2'], ['expectation-variance-fares', 13, '7']] as const) {
       const figure = page.locator(`svg[aria-labelledby="${id}-t ${id}-d"]`);
       await expect(figure, id).toHaveCount(1);
       await expect(figure.locator('rect.stat-bar[data-x][data-p]'), id).toHaveCount(bars);
       await expect(figure.locator('line.mean-mark'), id).toHaveAttribute('data-mark', mean);
-      expect(await figure.locator('desc').textContent(), id).toContain('P(X = ');
+      expect(await figure.locator('desc').textContent(), id).toMatch(/P\([XY] = /);
     }
   });
 

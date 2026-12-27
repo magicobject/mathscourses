@@ -15,6 +15,7 @@ import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/exponential-distri
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { numberDataOf, hatchedStretchesOf, isClose } from '../test/support/fstats-figure-readings.mjs';
 
 const root = join(import.meta.dirname, '..');
 const page = readFileSync(join(root, 'src', 'pages', 'courses', 'further-statistics', 'exponential-distribution.html'), 'utf8');
@@ -524,4 +525,14 @@ test('the "Enough of integration by parts and improper integrals" box opens the 
   // the box's example: the integral of x e^(-x) from 0 to t is 1 - (t + 1) e^(-t), which tends to 1
   for (const t of [2, 5, 9]) assert.ok(near(simpson((x) => x * Math.exp(-x), 0, t), 1 - (t + 1) * Math.exp(-t), 1e-9));
   assert.ok(near(simpson((x) => x * Math.exp(-x), 0, 40), 1, 1e-9));
+});
+
+test('the added figures: two areas that make 1, the median left of the mean, and an empty window', () => {
+  const areas = FIGURES['exponential-distribution-two-areas']();
+  assert.equal(hatchedStretchesOf(areas)[0][1], hatchedStretchesOf(areas, 'shaded-region-other')[0][0], 'the two areas meet');
+  const [median, mean] = numberDataOf(FIGURES['exponential-distribution-median-mean'](), 'point-x');
+  assert.ok(isClose(1 - Math.exp(-0.45 * median), 0.5), 'half the area is to the left of the median');
+  assert.ok(isClose(mean, 1 / 0.45) && median < mean);
+  const empty = FIGURES['exponential-distribution-empty-window']();
+  assert.ok(numberDataOf(empty, 'at').every((time) => time > numberDataOf(empty, 'window')[0]), 'no event is in the window');
 });

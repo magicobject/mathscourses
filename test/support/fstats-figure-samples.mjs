@@ -1,6 +1,7 @@
 // One sample of each figure the Further Statistics library adds (src/book/fstats/figure-lib.mjs), shared by the unit
 // test (test-unit/fstats-figures.test.mjs) and the browser spec (test/fstats-figures.spec.ts).
 import { eventLine, barsWithMean, trialStrip, densityCurve, twoNormalCurves, comparisonBars, horizontalBars, intervalStack, pairedDots, scatterWithGuides, rankLine } from '../../src/book/fstats/figure-lib.mjs';
+import { eventRows, intervalRows, sketch } from '../../src/book/fstats/diagram-lib.mjs';
 
 // The chi-squared density with 4 degrees of freedom, written out here (the sample needs no library of its own).
 const chiSquaredFour = (x) => (x <= 0 ? 0 : (x * Math.exp(-x / 2)) / 4);
@@ -23,4 +24,13 @@ export const SAMPLES = {
   pairedDots: () => pairedDots({ pairs: [[12, 15], [9, 14], [16, 15]], labels: ['Before', 'After'], xlabel: 'Score', ...meta('pd') }),
   scatterWithGuides: () => scatterWithGuides({ points: [[1, 3], [2, 7], [4, 6], [5, 10]], line: [2, 1.5], meanLines: { x: 3, y: 6.5 }, meanPoint: true, residuals: true, lineOfXOnY: [-1, 0.6], lineLabels: [{ at: [5.5, 9], text: 'y on x' }], x: [0, 6, 1], y: [0, 12, 2], xlabel: 'x', ylabel: 'y', ...meta('sg') }),
   rankLine: () => rankLine({ values: [{ x: 3.5, group: 'second', rank: 3 }, { x: 6.2, group: 'first', rank: 1 }, { x: 9.8, group: 'first', rank: 4 }, { x: 4.4, group: 'second', rank: 2 }], centre: 5, labels: ['Above 5', 'Below 5'], xlabel: 'Value', ...meta('rl') }),
+  // the second hatching, and the pictures of diagram-lib.mjs
+  densityCurveTwoHatchings: () => densityCurve({ fn: () => 0.25, domain: [0, 4], ymax: 0.4, shade: [{ from: 0, to: 3 }], shadeOther: [{ from: 0, to: 1, isOver: true }, { from: 3, to: 4 }], xticks: [0, 1, 2, 3, 4], xlabel: 'x', ylabel: 'f(x)', ...meta('do') }),
+  intervalRows: () => intervalRows({ rows: [{ lower: 2, upper: 4, centre: 3, name: '90%' }, { lower: 1, upper: 6, centre: 3.5, name: '99%' }], claim: { at: 5, label: 'claimed 5' }, from: 0, to: 10, ticks: [0, 5, 10], xlabel: 'Value of the mean', ...meta('ir') }),
+  eventRows: () => eventRows({ rows: [{ name: 'Dots and rings', marks: [{ at: 1, shape: 'dot' }, { at: 3, shape: 'ring' }] }, { name: 'Diamonds and squares', marks: [{ at: 2, shape: 'diamond' }, { at: 4, shape: 'square' }] }], to: 6, ticks: [0, 2, 4, 6], xlabel: 'Time (hours)', ...meta('er') }),
+  sketch: () => {
+    const picture = sketch({ figure: 'sample', height: 240, ...meta('sk') });
+    picture.box(40, 40, 160, 60, 'plain').box(240, 40, 160, 60, 'strong', { look: 'strong' }).box(440, 40, 200, 60, 'hatched', { look: 'hatched' });
+    return picture.ring(30, 30, 380, 80).arrow(120, 116, 120, 160).bracket(240, 640, 130, 'a bracket').text(120, 190, 'an arrow').svg();
+  },
 };

@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expandedMechPageSource } from './support/mech-page-source.mjs';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES } from '../src/book/mech/figures/moments.mjs';
+import { FIGURES, TILTING_BEAM, tiltingReactions } from '../src/book/mech/figures/moments.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'moments.html');
@@ -457,6 +457,7 @@ test('arrows are in proportion: a known force is as long as its size says, and a
   assert.deepEqual(lengthsOf('moments-q-ladder-person'), { W: 36, '500 N': 110, R_w: 130, R: 150, F: 130 });
   assert.deepEqual(lengthsOf('moments-string-rod'), { '60 N': 110, '20 N': 37, T: 150 });
   for (const [id, build] of Object.entries(FIGURES)) {
+    if (id.startsWith('moments-tilt-')) continue; // one scale across the three pictures, checked in their own test
     const arrows = arrowsWithLength(build());
     const known = arrows.filter((arrow) => !arrow.unknown);
     const unknown = arrows.filter((arrow) => arrow.unknown);
@@ -527,4 +528,66 @@ test('every force a question figure labels is one the question gives (its distan
     const labels = [...svg.matchAll(/data-(?:label|force)="([\d.]+ N)"/g)].map((m) => m[1]);
     for (const text of new Set(labels)) assert.ok(question.text.includes(text), `question ${index + 1}: its figure shows ${text}, which the question does not give`);
   });
+});
+
+test('the seesaw figure balances as the page says: 60 N m each way about C', () => {
+  const svg = FIGURES['moments-seesaw']();
+  const pivotAt = Number(/<g class="beam-support" data-at="([^"]*)" data-kind="pin"/.exec(svg)[1]);
+  const moments = [...svg.matchAll(/<g class="load" data-at="([^"]*)" data-label="(\d+) N"/g)].map(([, at, newtons]) => Number(newtons) * (pivotAt - Number(at)));
+  assert.deepEqual(moments, [60, -60], 'anticlockwise, then clockwise');
+  assert.match(textOf(svg), /anticlockwise/);
+});
+
+test('the opening ladder is 2 m out and 5 m up, so its two distances from the foot are 5 m and 1 m', () => {
+  for (const id of ['moments-ladder-example', 'moments-ladder-example-distances']) assert.match(FIGURES[id](), /data-foot-to-wall="2" data-height="5"/, id);
+  const svg = FIGURES['moments-ladder-example-distances']();
+  assert.deepEqual([...svg.matchAll(/<g class="dimension" data-label="([^"]*)"/g)].map((m) => m[1]).sort(), ['1 m', '5 m']);
+  assert.equal((svg.match(/data-line="line of action of /g) ?? []).length, 2);
+});
+
+test('no figure on a "Now you finish it" example shows one of its answers, in its words or its data', () => {
+  // each figure with the blanks of its example and the values only its check line works out
+  const faded = {
+    'faded-one-force': { blanks: [14], worked: [] },
+    'faded-two-forces': { blanks: [9, 17.5, 8.5], worked: [2.5] },
+    'faded-light-rod': { blanks: [40, 60], worked: [] },
+    'faded-end-load': { blanks: [420, 140, 40], worked: [180] },
+    'faded-diving-board': { blanks: [60, 2.25], worked: [0.25] },
+    'faded-centre-reaction': { blanks: [240, 2], worked: [72] },
+    'faded-centre-balance': { blanks: [16.2, 1.35], worked: [0.45] },
+    'faded-angled-force': { blanks: [3.04], worked: [] },
+    'faded-light-string': { blanks: [54.9, 31.5], worked: [54.93] },
+    'faded-ladder': { blanks: [100, 100], worked: [] },
+    'faded-flip-load': { blanks: [30, 1.6], worked: [] },
+  };
+  const pageBlanks = [...SOURCE.matchAll(/<div class="worked faded">([\s\S]*?)<\/details>/g)].map(([, example]) => ({
+    figure: /\{fig:moments-(faded-[a-z-]+)\}/.exec(example)?.[1],
+    blanks: [...example.matchAll(/data-answers="([^"]*)"/g)].map((m) => Number(m[1])),
+  }));
+  assert.deepEqual(pageBlanks, Object.entries(faded).map(([figure, { blanks }]) => ({ figure, blanks })), 'the table matches the page');
+  for (const [name, { blanks, worked }] of Object.entries(faded)) {
+    const svg = FIGURES[`moments-${name}`]();
+    const held = [...svg.matchAll(/ data-(?:at|from|to|length|foot-to-wall|height)="(-?[\d.]+)"/g)].map((m) => Number(m[1]));
+    for (const answer of [...blanks, ...worked]) {
+      assert.ok(!new RegExp(`(?<![\\d.])${String(answer).replace('.', '\\.')}(?!\\.?\\d)`).test(textOf(svg)), `${name} shows ${answer}`);
+      assert.ok(!held.includes(answer), `${name} holds ${answer} in its data`);
+    }
+  }
+});
+
+test('the three tilting pictures: the reactions balance, R_A shrinks to 0 at the moment of tilting, and the arrows are to scale', () => {
+  const { length, weight, load, supportC } = TILTING_BEAM;
+  const drawn = (id) => Object.fromEntries([...FIGURES[id]().matchAll(/data-kind="reaction" data-label="([^"]*)" data-pixels="([^"]*)"/g)].map((found) => [found[1], Number(found[2])]));
+  const loadAt = (id) => Number(/class="load" data-at="([^"]*)" data-label="load"/.exec(FIGURES[id]())[1]);
+  for (const id of ['moments-tilt-both-press', 'moments-tilt-about-to']) {
+    const { atA, atC } = tiltingReactions(loadAt(id));
+    assert.ok(Math.abs(atA + atC - weight - load) < 1e-9, 'forces up and down balance');
+    assert.ok(Math.abs(atC * supportC - weight * (length / 2) - load * loadAt(id)) < 1e-9, 'moments about A balance');
+    const pixels = drawn(id);
+    assert.ok(Math.abs(pixels.R_A / pixels.R_C - atA / atC) < 0.001, 'to scale');
+  }
+  assert.ok(drawn('moments-tilt-both-press').R_A > 0);
+  assert.ok(Math.abs(drawn('moments-tilt-about-to').R_A) < 1e-9);
+  assert.deepEqual(drawn('moments-tilt-turned'), {}, 'no reactions once it is turning');
+  assert.ok(tiltingReactions(loadAt('moments-tilt-turned')).atA < 0, 'past the point of tilting');
 });

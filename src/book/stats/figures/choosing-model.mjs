@@ -9,7 +9,8 @@
 // Lesson 3 has no figure: it compares numbers from the calculator, and the bar charts of The normal approximation to
 // the binomial already show the shapes it talks about. Lesson 4's chart hatches the bars that P(X >= 9) adds up, so a
 // student sees why it is 1 minus the cumulative probability up to 8.
-import { distributionBars, histogram, normalCurve } from '../figure-lib.mjs';
+import { distributionBars, finish, frame, histogram, normalCurve } from '../figure-lib.mjs';
+import { drawOver, picture, stroke, words, wordsOnHatch } from '../figure-extras.mjs';
 
 /** n choose r, multiplied up one factor at a time so it stays a whole number for the small n used here. */
 function choose(n, r) {
@@ -36,7 +37,82 @@ export const PRINTED_DICE_COUNTS = [31, 44, 50, 53, 55, 67];
 // Lesson 4's worked example: the values that P(X >= 9) adds up, for B(17, 0.45).
 export const AT_LEAST_NINE = [9, 10, 11, 12, 13, 14, 15, 16, 17];
 
+// Lesson 2's help desk: the calls missed in each of 100 hours, as [calls, hours].
+export const MISSED_CALLS = [[0, 40], [1, 35], [2, 20], [3, 5]];
+
+/** An arrow straight down from (x, from) to (x, to). */
+const downArrow = (x, from, to) => stroke(x, from, x, to - 12) + `<polygon class="arrowhead" points="${x},${to} ${x - 8},${to - 14} ${x + 8},${to - 14}"/>`;
+
+/** A box with one or more lines of words in it. */
+const wordBox = (x, y, width, lines, look = 'unit-cell') => `<rect class="${look}" x="${x}" y="${y}" width="${width}" height="${24 + lines.length * 34}" rx="10"/>`
+  + lines.map((line, i) => words(x + width / 2, y + 38 + i * 34, line)).join('');
+
 export const FIGURES = {
+  // ---- lesson 1: the three questions as a chart to follow down ----
+  'choosing-model-decision': () => picture('decision', {
+    id: 'choosing-model-decision',
+    title: 'The three questions for choosing a model, as a chart that is read from top to bottom',
+    desc: 'Question 1, at the top: measured, or separate values? Measured leads to: check normal. Separate values leads to question 2: a count of successes, or one value from a list? A count leads to: check binomial. One value leads to: check uniform. All three lead to question 3: do the conditions hold? Yes leads to: use that model. No leads to: none of the three, say so.',
+    height: 780,
+  }, [
+    wordBox(130, 16, 460, ['1. Measured, or separate values?']),
+    downArrow(220, 74, 158), words(206, 122, 'separate', { anchor: 'end', alt: true }), downArrow(600, 74 + 76, 344),
+    stroke(560, 74, 560, 150), stroke(560, 150, 600, 150), words(580, 122, 'measured', { anchor: 'start', alt: true }),
+    wordBox(20, 158, 460, ['2. A count of successes,', 'or one value from a list?']),
+    downArrow(120, 250, 344), words(134, 304, 'count', { anchor: 'start', alt: true }), downArrow(370, 250, 344), words(384, 304, 'value', { anchor: 'start', alt: true }),
+    ...[[20, 'binomial'], [260, 'uniform'], [500, 'normal']].map(([x, model]) => wordBox(x, 344, 200, ['check', model], 'stat-bar')),
+    ...[120, 360, 600].map((x) => downArrow(x, 436, 500)),
+    wordBox(20, 500, 680, ['3. Do the conditions hold?']),
+    downArrow(180, 558, 652), words(194, 612, 'yes', { anchor: 'start', alt: true }), downArrow(520, 558, 652), words(534, 612, 'no', { anchor: 'start', alt: true }),
+    wordBox(60, 652, 240, ['use that model'], 'stat-bar'), wordBox(380, 652, 280, ['none of the three:', 'say so']),
+  ].join('')),
+
+  // ---- lesson 2: a count with a few small values, and the normal curve with the same mean and standard deviation ----
+  'choosing-model-missed-calls': () => {
+    const hours = MISSED_CALLS.reduce((total, [, count]) => total + count, 0);
+    return distributionBars({
+      table: MISSED_CALLS.map(([calls, count]) => [calls, count / hours]),
+      xlabel: 'Calls missed in an hour',
+      ylabel: 'Proportion of hours',
+      yStep: 0.1,
+      id: 'choosing-model-missed-calls',
+      title: 'A bar chart of the number of calls a help desk misses in an hour',
+      desc: `Four thin bars, with the proportion of the ${hours} hours on the vertical axis: ${MISSED_CALLS.map(([calls, count]) => `${calls} missed, ${count / hours}`).join('; ')}. The tallest bar is at 0, and there are no bars below 0.`,
+    });
+  },
+  'choosing-model-missed-calls-normal': () => {
+    const hours = MISSED_CALLS.reduce((total, [, count]) => total + count, 0);
+    const mean = MISSED_CALLS.reduce((total, [calls, count]) => total + calls * count, 0) / hours;
+    const sigma = Math.sqrt(MISSED_CALLS.reduce((total, [calls, count]) => total + (calls - mean) ** 2 * count, 0) / hours);
+    const density = (x) => Math.exp(-(((x - mean) / sigma) ** 2) / 2) / (sigma * Math.sqrt(2 * Math.PI));
+    const p = frame('normalCurve', { xmin: -3, xmax: 5, ymax: 0.5, xticks: [-2, -1, 0, 1, 2, 3, 4], xlabel: 'Calls missed in an hour', leftAxis: false, height: 400 });
+    p.shade(density, () => 0, -3, 0, { cls: 'shade-hatch' }).curve(density, { samples: 400 });
+    p.raw(`<g data-mean="${mean}" data-sigma="${sigma.toFixed(4)}">${stroke(p.X(0), p.Y(0), p.X(0), p.Y(density(0)), 'line')}</g>`);
+    p.raw(words(110, 110, 'below 0:', { anchor: 'start' }) + words(110, 142, 'impossible', { anchor: 'start' }) + stroke(180, 156, p.X(-0.6), p.Y(0.05), 'tick'));
+    return finish('normalCurve', p, {
+      id: 'choosing-model-missed-calls-normal',
+      title: 'The normal curve with mean 0.9 and standard deviation 0.89, with the area below 0 hatched',
+      desc: 'A bell-shaped curve on a scale from -3 to 5 calls, highest at 0.9. The part of the area to the left of 0 is hatched and labelled impossible: about 16% of the whole area. The curve is above the axis everywhere from about -2 to 4, not only at 0, 1, 2 and 3.',
+    });
+  },
+
+  // ---- lesson 4, worked example: the length that 12% of cables are longer than ----
+  'choosing-model-cable-tail': () => {
+    const [mu, sigma, edge] = [152, 8, 161.4];
+    const drawn = normalCurve({
+      mu,
+      sigma,
+      shade: [{ from: edge, to: mu + 4 * sigma }],
+      xlabel: 'Length of a cable, c (centimetres)',
+      id: 'choosing-model-cable-tail',
+      title: 'The normal curve with mean 152 and standard deviation 8, with an upper tail hatched',
+      desc: 'A bell-shaped curve, highest at 152 centimetres, with the axis marked from 128 to 176. The tail on the right, starting a little past 160 centimetres, is hatched and labelled 12%. All the rest of the area, on both sides of the mean, is labelled 88%.',
+    });
+    // 88% stands across the mean line: it names all of the plain area, on both sides of the mean.
+    const centre = Number(/<line class="guide" x1="([\d.]+)"/.exec(drawn)[1]);
+    return drawOver(drawn, words(560, 200, '12%') + stroke(548, 210, 510, 262, 'tick') + wordsOnHatch(centre, 230, '88%'));
+  },
+
   // ---- lesson 1: the spinner with 5 equal sectors, a discrete uniform model ----
   'choosing-model-uniform': () => distributionBars({
     table: [1, 2, 3, 4, 5].map((s) => [s, 0.2]),
