@@ -333,4 +333,62 @@ export const FIGURES = {
     ],
     links: [{ gap: 92 }, { gap: 116, tension: 'T', length: 48 }], acceleration: 'a',
   }),
+  // ---- Low findings: a lift that slows down, the load whose mass is asked, and the "Now you finish it" examples ----
+  'newton-second-lift-slowing': () => inAir('lift-slowing', {
+    title: 'A lift that is moving up and slowing down',
+    desc: 'A block labelled lift. No forces are drawn. A dashed arrow labelled v points up: the lift is moving up. A dotted arrow labelled a points down: the acceleration is the other way, so the lift is slowing down.',
+    bodyLabel: 'lift',
+    forces: [velocity('v', UP), acceleration('a', DOWN)], // the forces are left out: a question later in the lesson asks which of them is larger
+  }),
+  'newton-second-load-mass-unknown': () => inAir('load-mass-unknown', {
+    title: 'A load of unknown mass raised by a cable',
+    desc: 'A block labelled m. An arrow labelled mg points down and a longer arrow labelled 6180 N points up, along the cable. A dotted arrow beside them, labelled a equals 0.5 metres per second squared, shows the acceleration upwards.',
+    bodyLabel: 'm',
+    forces: [{ label: 'mg', angle: DOWN, unknown: true }, { label: '6180 N', angle: UP, length: 1.3 }, acceleration('a = 0.5 m s^-2', UP)],
+  }),
+  'newton-second-faded-cart': () => onSurface('faded-cart', {
+    title: 'A cart with a resultant force along the floor',
+    desc: 'A block labelled cart on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow to the right is labelled 54 N, and a dotted arrow to the right is labelled a equals 0.9 metres per second squared.',
+    bodyLabel: 'cart',
+    forces: [weight, reaction, push('54 N'), acceleration('a = 0.9 m s^-2', RIGHT)],
+  }),
+  'newton-second-faded-particle-left': () => onSurface('faded-particle-left', {
+    title: 'A particle with a resultant force to the left',
+    desc: 'A block labelled 5 kilograms on a level surface. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 15 N points to the left. No acceleration is drawn.',
+    bodyLabel: '5 kg',
+    forces: [weight, reaction, resistance('15 N')],
+  }),
+  'newton-second-faded-sledge': () => onSurface('faded-sledge', {
+    title: 'A sledge pulled along level snow',
+    desc: 'A block labelled 40 kilograms on level snow. An arrow labelled W points down and an arrow labelled R points up. A long arrow labelled 95 N points to the right and a shorter arrow labelled 35 N points to the left. A dotted arrow labelled a points to the right.',
+    bodyLabel: '40 kg',
+    forces: [weight, reaction, push('95 N', 1.4), resistance('35 N', 0.52), acceleration('a', RIGHT)],
+  }),
+  'newton-second-faded-lift-raised': () => inAir('faded-lift-raised', {
+    title: 'A lift raised by a cable, accelerating upwards',
+    desc: 'A block labelled 800 kilograms. An arrow labelled W points down and an arrow labelled T points up, along the cable. A dotted arrow beside them, labelled a equals 0.25 metres per second squared, shows the acceleration upwards.',
+    bodyLabel: '800 kg',
+    forces: [{ ...weight, length: 0.6 }, unknownForce('T', UP), acceleration('a = 0.25 m s^-2', UP)],
+  }),
+  'newton-second-faded-trolley-from-rest': () => onSurface('faded-trolley-from-rest', {
+    title: 'A trolley on a smooth floor, starting from rest',
+    desc: 'A block labelled 90 kilograms on a smooth level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 36 N points to the right.',
+    bodyLabel: '90 kg',
+    forces: [weight, reaction, push('36 N')],
+  }),
+  'newton-second-faded-cyclist-slowing': () => onSurface('faded-cyclist-slowing', {
+    title: 'A cyclist slowing down with no pedalling',
+    desc: 'A block labelled 75 kilograms on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled D, the resistance, points to the left. A dashed arrow to the right is labelled u equals 8 metres per second. No force points to the right.',
+    bodyLabel: '75 kg',
+    forces: [weight, reaction, unknownForce('D', LEFT), velocity('u = 8 m s^-1', RIGHT)],
+  }),
+  'newton-second-faded-lorry-trailer': () => inLine('faded-lorry-trailer', {
+    title: 'A lorry towing a trailer, with the forces along the road',
+    desc: 'Two blocks on a level road, joined by a tow-bar. The trailer, 1000 kilograms, is behind on the left and the lorry, 4000 kilograms, is in front on the right. An arrow labelled 6500 N starts on the lorry and points right. Resistances point left: 300 N on the trailer and D on the lorry. An arrow labelled T starts on the trailer and points right, and an equal arrow labelled T starts on the lorry and points left. A dotted arrow labelled a points right.',
+    bodies: [
+      { name: 'trailer', mass: '1000 kg', forces: [{ label: '300 N', direction: 'left', length: 40 }] },
+      { name: 'lorry', mass: '4000 kg', forces: [{ label: '6500 N', direction: 'right', length: 100 }, { label: 'D', direction: 'left', length: 50, unknown: true }] },
+    ],
+    links: [{ gap: 170, tension: 'T' }], acceleration: 'a',
+  }),
 };

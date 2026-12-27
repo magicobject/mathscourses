@@ -414,4 +414,60 @@ export const FIGURES = {
     angle: 26,
     reaction: 'unknown', others: [frictionUpSlope],
   }),
+  // ---- Low findings: the "Now you finish it" examples of lessons 1 to 4, and limiting friction in lesson 5 ----
+  'friction-faded-trunk': () => onFloor('faded-trunk', {
+    title: 'A trunk at rest on a rough floor',
+    desc: 'A block labelled 40 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. Nothing pushes the trunk along the floor, so no friction is drawn.',
+    bodyLabel: '40 kg',
+    forces: [weight, reaction],
+  }),
+  'friction-faded-sled': () => onFloor('faded-sled', {
+    title: 'A sled on level snow, pulled by a horizontal rope',
+    desc: 'A block labelled 18 kilograms on level snow. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 30 N points to the right and an arrow labelled F, the friction, points to the left. No motion is drawn.',
+    bodyLabel: '18 kg',
+    forces: [weight, reaction, push('30 N'), frictionLeft],
+  }),
+  'friction-faded-wagon': () => onFloor('faded-wagon', {
+    title: 'A wagon pushed along rough rails',
+    desc: 'A block labelled 40 kilograms on level rails. An arrow labelled W points down and an arrow labelled R points up. A long arrow labelled 150 N points to the right and an arrow labelled F, the friction, points to the left. A dotted arrow labelled a shows the acceleration to the right.',
+    bodyLabel: '40 kg',
+    forces: [weight, reaction, push('150 N', 1.3), frictionLeft, acceleration('a', RIGHT)],
+  }),
+  'friction-faded-box-rope': () => onFloor('faded-box-rope', {
+    title: 'A box dragged by a rope at 30 degrees above the horizontal',
+    desc: 'A block labelled 10 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 40 N points to the right and upwards at 30 degrees above the horizontal, with the angle marked.',
+    bodyLabel: '10 kg',
+    forces: [weight, unknownReaction, { label: '40 N', angle: 30 }],
+    marks: [{ from: 0, to: 30, label: '30\u00b0' }],
+  }),
+  'friction-faded-crate-ramp': () => onSlope('faded-crate-ramp', {
+    title: 'A crate on a rough loading ramp',
+    desc: 'A block on a ramp at 15 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the ramp at a right angle to it, and an arrow labelled F, the friction, points up the ramp.',
+    angle: 15,
+    reaction: 'unknown', others: [frictionUpSlope],
+  }),
+  'friction-faded-box-ramp': () => onSlope('faded-box-ramp', {
+    title: 'A box at rest on a rough ramp at 24 degrees',
+    desc: 'A block on a ramp at 24 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the ramp at a right angle to it, and an arrow labelled F, the friction, points up the ramp.',
+    angle: 24,
+    reaction: 'unknown', others: [frictionUpSlope],
+  }),
+  'friction-faded-crate-sliding': () => onSlope('faded-crate-sliding', {
+    title: 'A crate sliding down a rough slope',
+    desc: 'A block on a slope at 20 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled F, the friction, points up the slope. A dotted arrow labelled a, down the slope, shows the acceleration.',
+    angle: 20,
+    reaction: 'unknown', others: [frictionUpSlope, alongSlope('a', 'down', { kind: 'acceleration', length: 0.8 })],
+  }),
+  'friction-faded-steady-speed': () => onSlope('faded-steady-speed', {
+    title: 'A box sliding down a rough slope at a constant speed',
+    desc: 'A block on a slope at 33 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down, an arrow labelled R points away from the slope at a right angle to it and an arrow labelled F, the friction, points up the slope. A dashed arrow labelled v shows the box moving down the slope. There is no acceleration arrow.',
+    angle: 33,
+    reaction: 'unknown', others: [frictionUpSlope, alongSlope('v', 'down', { kind: 'velocity', length: 0.8 })],
+  }),
+  'friction-block-about-to-slide': () => onFloor('block-about-to-slide', {
+    title: 'A block on the point of sliding along a rough floor',
+    desc: 'A block labelled 4.5 kilograms on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled P, the push, points to the right and an arrow labelled F, the friction, points to the left.',
+    bodyLabel: '4.5 kg',
+    forces: [weight, reaction, unknownPush('P'), frictionLeft],
+  }),
 };

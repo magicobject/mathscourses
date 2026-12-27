@@ -335,6 +335,8 @@ test('each figure draws the forces the page says, each in the direction the page
     'from-vertical': [['15 N', 50], ['15 sin 40\u00b0', 0], ['15 cos 40\u00b0', 90]],
     'down-left': [['12 N', 215], ['12 cos 35\u00b0', 180], ['12 sin 35\u00b0', 270]],
     'q-sixty': [['45 N', 60]],
+    'first-equilibrium': [['5 N', 0], ['W', 270], ['A', 120], ['A cos 60\u00b0', 180]],
+    'angle-from-part': [['40 N', 41.41], ['30 N', 0], ['?', 90]],
     'q-angle-to-vertical': [['force', 60]],
     'q-down-right': [['35 N', 310]],
     'q-eighteen': [['18 N', 325], ['horizontal', 0], ['vertical', 270]],

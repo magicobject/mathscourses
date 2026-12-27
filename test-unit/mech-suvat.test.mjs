@@ -355,3 +355,12 @@ test('the ball passes 12 metres twice and the car catches the van where the grap
   assert.equal(36 + 9 * meeting[0], meeting[1]);
   assert.match(FIGURES['suvat-head-start'](), /data-points="0,36 14.5,166.5"/);
 });
+
+test('the rectangle-minus-triangle picture names the hatched area, the triangle and the two velocities', () => {
+  const svg = FIGURES['suvat-take-away']();
+  assert.match(svg, /class="shade-hatch"[^>]*data-from="0" data-to="4"/);
+  const [u, v, t] = [3, 11, 4];
+  assert.equal(v * t - ((v - u) * t) / 2, ((u + v) / 2) * t);
+  const words = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((found) => found[1]);
+  for (const name of ['triangle', 'velocity', 's', 'u', 'v']) assert.ok(words.includes(name), `labelled ${name}`);
+});

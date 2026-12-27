@@ -591,3 +591,17 @@ test('the three tilting pictures: the reactions balance, R_A shrinks to 0 at the
   assert.deepEqual(drawn('moments-tilt-turned'), {}, 'no reactions once it is turning');
   assert.ok(tiltingReactions(loadAt('moments-tilt-turned')).atA < 0, 'past the point of tilting');
 });
+
+test('the two spanners, the balanced ruler and the matching pieces are drawn where their numbers say', () => {
+  const spanners = [...FIGURES['moments-spanner-two-distances']().matchAll(/<g data-at="([^"]*)" data-moment="([^"]*)">[\s\S]*?data-force="20 N"[^>]*><line class="force-arrow" x1="([^"]*)"/g)].map((found) => found.slice(1).map(Number));
+  assert.equal(spanners.length, 2);
+  for (const [at, moment, x] of spanners) { assert.ok(Math.abs(20 * at - moment) < 1e-9); assert.ok(Math.abs((x - 120) / 1200 - at) < 1e-9); }
+  const ruler = FIGURES['moments-ruler-lump']();
+  assert.match(ruler, /data-at="0\.6" points="412,/);
+  assert.match(ruler, /data-force="W"[^>]*><line class="force-arrow" x1="412"/);
+  const pieces = FIGURES['moments-matching-pieces']();
+  const middle = 96 + 6 * 44;
+  const [left, right] = [...pieces.matchAll(/data-force="w"[^>]*><line class="force-arrow" x1="([^"]*)"/g)].map((found) => Number(found[1]));
+  assert.equal(middle - left, right - middle);
+  assert.equal([...pieces.matchAll(/data-piece="pair"/g)].length, 2);
+});

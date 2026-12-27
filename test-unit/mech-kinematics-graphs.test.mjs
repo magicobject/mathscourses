@@ -337,3 +337,9 @@ test('the track, the chord, the tangent and the turning pair agree with the numb
   near(displacementAt(6), 0, 'back at the start');
   assert.match(FIGURES['kinematics-graphs-turn-displacement'](), /data-t="3" data-y="9"/);
 });
+
+test('the thin rectangles stand under the sloping line, each as high as the line at its middle, and together have its area', () => {
+  const rectangles = [...FIGURES['kinematics-graphs-thin-rectangles']().matchAll(/data-start="([^"]*)" data-width="([^"]*)" data-height="([^"]*)"/g)].map((found) => found.slice(1).map(Number));
+  assert.deepEqual(rectangles, [0, 1, 2, 3, 4, 5, 6, 7].map((start) => [start, 1, 2 + start + 0.5]));
+  assert.equal(rectangles.reduce((sum, [, width, height]) => sum + width * height, 0), ((2 + 10) / 2) * 8);
+});

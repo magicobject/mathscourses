@@ -175,4 +175,11 @@ export const FIGURES = {
     id: 'suvat-q-toy-car', title: 'A toy car pushed up a slope',
     desc: 'A block on a slope that rises to the right. A dashed arrow points up the slope for the velocity, u = 9 metres per second, and a dotted double-headed arrow points down the slope for the acceleration, 2 metres per second squared. Up the slope is positive. The angle of the slope is not needed. Forces are not drawn.',
   }),
+  'suvat-take-away': () => motionGraph({
+    kind: 'velocity-time', points: [[0, 3], [4, 11]], x: [0, 5, 1], y: [0, 14, 2], shade: { from: 0, to: 4 }, tickHalo: true,
+    lineLabel: 'velocity', labelAt: { dx: 6, dy: 44 }, second: { points: [[0, 11], [4, 11]], label: 'v' },
+    marks: [{ t: 0, y: 3, label: 'u', ...START_BELOW }, { t: 1.25, y: 8.9, label: 'triangle', dx: 0, dy: 4, anchor: 'middle', style: 'cross' }, { t: 2.6, y: 3, label: 's', dx: 0, dy: 4, anchor: 'middle', style: 'cross' }],
+    id: 'suvat-take-away', title: 'The area under the graph is a large rectangle with a triangle taken away',
+    desc: 'The straight line from u, 3 metres per second at time 0, to v, 11 metres per second at 4 seconds, with the region under it hatched and labelled s. A dashed horizontal line at the final velocity v is the top of a large rectangle of area vt. The part of that rectangle above the sloping line is not hatched, and is labelled triangle: it is the part to take away.',
+  }),
 };

@@ -300,4 +300,28 @@ export const FIGURES = {
     title: 'A painter standing in a cradle and holding a rope',
     desc: 'A smooth fixed pulley hangs from a support. A light rope is fixed to the floor of a cradle, goes straight up over the pulley and comes straight down to the hands of a painter. The painter stands on the floor of the same cradle. The painter is labelled 80 kilograms and the cradle 20 kilograms. No forces are drawn.',
   }),
+  // Low findings: the "Now you finish it" examples of lessons 1, 2 and 4
+  'forces-equilibrium-trolley-three': () => diagram('trolley-three', {
+    title: 'A trolley with one force to the right and two to the left',
+    desc: 'A block labelled trolley. A long arrow labelled 73 N points to the right. Two arrows point to the left, one above the other, labelled 56 N and 29 N. The longer the arrow, the bigger the force.',
+    bodyLabel: 'trolley',
+    spreadParallel: true,
+    forces: [['73 N', RIGHT, 1.4], ['56 N', LEFT, 1.07], ['29 N', LEFT, 0.56]],
+  }),
+  'forces-equilibrium-crate-dragged': () => diagram('crate-dragged', {
+    title: 'A crate dragged along a rough floor, with its four forces',
+    desc: 'A block labelled crate on a level floor. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T, the tension, points to the right, and an arrow labelled D, the resistance, points to the left. A dashed arrow labelled v shows the crate moving to the right.',
+    bodyLabel: 'crate',
+    ...FLOOR,
+    spreadParallel: true,
+    key: true,
+    forces: [['W', DOWN], ['R', UP, 0, 'force', SQUARE], ['T', RIGHT], ['D', LEFT], ['v', RIGHT, 0.8, 'velocity']],
+  }),
+  'forces-equilibrium-p-and-q': () => diagram('p-and-q', {
+    title: 'A particle in equilibrium with three forces on each line',
+    desc: 'A block standing for a particle of mass 1.5 kilograms. An arrow labelled 7 N points to the right, and arrows labelled 3 N and P point to the left. An arrow labelled Q points up, and arrows labelled W and 6 N point down.',
+    bodyLabel: '1.5 kg',
+    spreadParallel: true,
+    forces: [['7 N', RIGHT], ['3 N', LEFT, 0.5], ['P', LEFT, 0, 'force', { unknown: true }], ['Q', UP, 0, 'force', { unknown: true }], ['W', DOWN], ['6 N', DOWN, 0.5]],
+  }),
 };

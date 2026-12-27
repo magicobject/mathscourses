@@ -480,7 +480,7 @@ test('each xy figure draws the vectors, points and angles the page gives', () =>
   expectVectors('intro-accelerating', [['u', 'velocity', 3, 2], ['a', 'acceleration', 1, -2]]);
   expectVectors('accelerating-path', [['u', 'velocity', 3, 2], ['v', 'velocity', 3 + 1 * 4, 2 - 2 * 4]]);
   expectVectors('worked-two-vectors', [['u', 'velocity', 6, -4], ['a', 'acceleration', -2, 3]]);
-  expectVectors('worked-change', [['u', 'velocity', 2, -7], ['v', 'velocity', 14, 2]]);
+  expectVectors('worked-change', [['u', 'velocity', 2, -7], ['v', 'velocity', 14, 2], ['v \u2212 u', 'velocity', 14 - 2, 2 - -7]]);
   expectVectors('worked-position', [['u', 'velocity', 4, 2], ['a', 'acceleration', -1, 1]]);
   assert.deepEqual(pointsOf(fig('worked-position')), [[18, 1]]);
   expectVectors('faded-accelerating', [['u', 'velocity', 10, -4], ['a', 'acceleration', -2, 6]]);
