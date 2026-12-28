@@ -1028,7 +1028,7 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     const acrossY = startY + (angle < 0 ? -22 : 22); // the horizontal part runs on the side away from the vertical part
     parts.push(arrowSvg(arrowStartX, acrossY, acrossX, acrossY, { kind: 'motion', data: ' data-component="across"' }));
     const isBelowOnGround = height > 0 && angle > 0 && startY + 56 > groundY - LABEL_FLOOR_CLEARANCE; // under the arrow would be on the ground, so past its tip
-    if (components.across) parts.push(`<text class="svg-t small alt halo" x="${fmt(isBelowOnGround ? acrossX + 14 : (arrowStartX + acrossX) / 2)}" y="${fmt(angle < 0 ? startY - 30 : isBelowOnGround ? acrossY + 8 : startY + 56)}" text-anchor="${isBelowOnGround ? 'start' : 'middle'}">${label(components.across)}</text>`);
+    if (components.across) parts.push(`<text class="svg-t small alt halo" x="${fmt(isBelowOnGround ? acrossX + 14 : height > 0 && !isAnotherBook ? Math.max((arrowStartX + acrossX) / 2, startX + 24) : (arrowStartX + acrossX) / 2)}" y="${fmt(angle < 0 ? startY - 30 : isBelowOnGround ? acrossY + 8 : startY + 56)}" text-anchor="${isBelowOnGround ? 'start' : 'middle'}">${label(components.across)}</text>`);
     if (angle !== 0) {
       // A steep angle's vertical part is labelled to its right, above the angle's label; a shallow one inside the triangle, where the angle's label is to the right.
       parts.push(arrowSvg(acrossX, arrowStartY, acrossX, arrowTipY, { kind: 'motion', data: ' data-component="up"' }));

@@ -246,9 +246,16 @@ export function clearLabels(svg, unresolved = []) {
       for (let i = 1; i < points.length; i += 1) segments.push({ ends: [points[i - 1], points[i]], isFaint: classes.includes('grid') });
     }
   }
-  const isClear = (label, at, others) => {
+  // A label is left alone unless something all but touches it; one that must move is given more room than that.
+  // The letters themselves, without the room above and below them: what decides whether a label is touched at all.
+  const isTouched = (label) => {
+    const [left, , right] = boxOf(label);
+    const letters = [left - 2 * scale, label.y - label.size * 0.74, right + 2 * scale, label.y + label.size * 0.14];
+    return segments.some((segment) => !(segment.isFaint && label.isHaloed) && crosses(segment.ends, letters));
+  };
+  const isClear = (label, at, others, room = 4) => {
     const box = boxOf({ ...label, ...at });
-    const spare = 4 * scale;
+    const spare = room * scale;
     const around = [box[0] - spare, box[1] - spare / 2, box[2] + spare, box[3] + spare / 2];
     return !segments.some((segment) => !(segment.isFaint && label.isHaloed) && crosses(segment.ends, around))
       && !others.some((other) => overlaps(around, boxOf(other)));
@@ -262,7 +269,7 @@ export function clearLabels(svg, unresolved = []) {
   for (const label of labels) {
     if (label.isFixed) continue;
     const others = labels.filter((other) => other !== label);
-    if (isClear(label, label, [])) continue;
+    if (!isTouched(label)) continue;
     const move = movesFor(label.tick, scale).find(([dx, dy]) => {
       const at = { x: label.x + dx, y: label.y + dy };
       const box = boxOf({ ...label, ...at });
