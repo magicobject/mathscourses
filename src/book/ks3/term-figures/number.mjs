@@ -56,7 +56,7 @@ export const NUMBER_FIGURES = {
 
   decimal: figure('A square cut into one hundred small squares, three whole columns and seven more squares coloured, with the decimal written beside it',
     gridLines(30, 30, 10, 10, 14, 'thin'), rect(30, 30, 42, 140, 'fb thin'), `<rect class="tf-ln thin fy" x="72" y="${30 + 70}" width="14" height="70"/>`, gridLines(30, 30, 10, 10, 14, 'thin'),
-    text(235, 70, '0.37', 'xl c-hl'), text(235, 106, '3 tenths', 'sm'), text(235, 126, '+ 7 hundredths', 'sm')),
+    text(235, 70, '0.37', 'xl c-hl'), text(235, 106, '3 tenths', 'sm'), text(244, 126, '+ 7 hundredths', 'sm')),
 
   percent: figure('A square cut into one hundred small squares with twenty eight of them coloured, two full rows of ten and eight more',
     ...(() => {
@@ -123,10 +123,10 @@ export const NUMBER_FIGURES = {
 
   'square-root': figure('A square with its area and the length of one side labelled with letters',
     rect(80, 40, 100, 100, 'fy'), text(130, 96, 'area A', 'lg'), text(130, 174, 'side s', 'lg c-hl'), line(80, 150, 180, 150, 's-hl bold'), text(250, 70, 's &times; s = A', 'lg', 'middle'), text(250, 106, 's = &radic;A', 'xl c-hl'),
-    text(250, 140, 'the square root', 'sm'), text(250, 160, 'is the side length', 'sm')),
+    text(250, 140, 'the square', 'sm'), text(250, 158, 'root is the', 'sm'), text(250, 176, 'side length', 'sm')),
 
   surd: figure('A square with sides of length one and a thick diagonal labelled with the square root of two, with a note that this length cannot be written exactly as a whole number or a fraction',
-    rect(50, 50, 100, 100, 'fy'), line(50, 150, 150, 50, 's-hl bold'), text(100, 172, '1', 'lg'), text(36, 106, '1', 'lg'), text(118, 116, '&radic;2', 'xl c-hl'),
+    rect(50, 50, 100, 100, 'fy'), line(50, 150, 150, 50, 's-hl bold'), text(100, 172, '1', 'lg'), text(36, 106, '1', 'lg'), text(125, 125, '&radic;2', 'xl c-hl'),
     text(172, 78, 'a surd is a root', 'sm', 'start'), text(172, 98, 'with a decimal that', 'sm', 'start'), text(172, 118, 'never ends, so we', 'sm', 'start'), text(172, 138, 'keep the root sign', 'sm', 'start')),
 
   'square-number': figure('Four squares of dots, one dot, two by two, three by three and four by four',
@@ -149,7 +149,7 @@ export const NUMBER_FIGURES = {
     text(160, 164, 'numbers that follow each other', 'sm')),
 
   power: figure('The number two with a small raised five, labelled base and power, and below it five twos multiplied together',
-    text(120, 100, '2', 'xl'), text(140, 80, '5', 'lg c-hl'), text(70, 140, 'base', 'lg c-teal'), arrow(86, 128, 112, 108, 's-teal'), text(190, 56, 'power', 'lg c-hl', 'start'), arrow(196, 62, 150, 76, 's-hl'),
+    text(120, 100, '2', 'xl'), text(140, 80, '5', 'lg c-hl'), text(70, 144, 'base', 'lg c-teal'), arrow(86, 128, 112, 108, 's-teal'), text(190, 56, 'power', 'lg c-hl', 'start'), arrow(196, 62, 150, 76, 's-hl'),
     text(160, 190, '2 &times; 2 &times; 2 &times; 2 &times; 2', 'lg')),
 
   'inverse-operation': figure('An arrow from x through an add seven box to y, and a second arrow going back from y through a take away seven box to x',

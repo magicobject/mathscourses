@@ -3,7 +3,7 @@ import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 
 // Every KS3 page, not a sample: no sideways scroll on a phone, and in every picture no label runs into another, none is cut off by the
-// picture's edge, and on a 320px phone none reads under 12px. (A label crossed by a drawn line is not looked for: that is judged by eye.) The list comes from the source folders, so a new unit is checked at once.
+// picture's edge, and on a 320px phone none reads under 12px. The list comes from the source folders, so a new unit is checked at once.
 const units = readdirSync(path.join(__dirname, '..', 'src', 'book', 'ks3', 'units'));
 const extras = ['', 'glossary.html', 'tools.html', 'parents.html', 'teachers.html', 'scheme.html', 'audio-review.html', 'key/y7.html', 'key/y8.html', 'key/y9.html'];
 const pages = [...extras, ...units.map((unit) => `${unit}.html`)].map((file) => `/courses/ks3/${file}`);
@@ -84,3 +84,162 @@ for (const url of pages) {
     expect(problems).toEqual([]);
   });
 }
+
+// Lines through labels. Each letter's own box (without the empty space above and below it, with a little room at the sides, because
+// other machines' fonts are wider) must have no drawn line, curve or shape edge running through it. Deliberately not counted:
+// grid lines (faint: a stroke under 0.3 opacity, or the glossary's "grid" lines), which graph numbers are meant to sit on; a line
+// hidden under a solid shape drawn between it and the label (a label with its own background); a label with a halo stroked
+// behind its letters. A graph number given a halo must be one a line really does run through: a halo is not a free pass.
+async function crossedLabels(page: Page, pictures: string) {
+  return page.locator(pictures).evaluateAll((found) => {
+    const crossed: string[] = [];
+    (found as unknown as SVGSVGElement[]).forEach((picture, index) => {
+      const frame = picture.getBoundingClientRect();
+      if (frame.width === 0) return;
+      const name = (picture.getAttribute('aria-labelledby') ?? `picture-${index}`).split(' ')[0];
+      const drawn = (part: Element) => !part.closest('defs, marker, clipPath') && part.getClientRects().length > 0 && getComputedStyle(part).visibility !== 'hidden';
+      const shapes = [...picture.querySelectorAll<SVGGeometryElement>('line, path, polyline, polygon, circle, ellipse, rect')].filter(drawn).map((shape) => {
+        const style = getComputedStyle(shape);
+        const opacity = parseFloat(style.opacity);
+        const hasStroke = style.stroke !== 'none' && parseFloat(style.strokeWidth) > 0;
+        const isStroked = hasStroke && parseFloat(style.strokeOpacity) * opacity >= 0.3 && !shape.matches('.grid, .gp-grid');
+        const fillStrength = style.fill === 'none' ? 0 : parseFloat(style.fillOpacity) * opacity;
+        // a filled shape with no outline still has an edge to the eye
+        const isSolid = !hasStroke && fillStrength >= 0.5;
+        return { shape, matrix: shape.getScreenCTM(), halfWidth: parseFloat(style.strokeWidth) / 2, isStroked, isSolid, isCover: fillStrength >= 0.85 };
+      });
+      for (const label of picture.querySelectorAll('text')) {
+        const matrix = label.getScreenCTM();
+        const written = label.textContent ?? '';
+        if (!matrix || !written.trim() || !drawn(label)) continue;
+        const style = getComputedStyle(label);
+        const hasHalo = style.paintOrder.startsWith('stroke') && style.stroke !== 'none' && parseFloat(style.strokeWidth) > 0;
+        const toLabel = matrix.inverse();
+        const wasGivenHalo = label.classList.contains('qfig-halo');
+        let isHaloNeeded = false;
+        const letters: DOMRect[] = [];
+        for (let at = 0; at < label.getNumberOfChars(); at += 1) {
+          if (!written[at]?.trim()) continue;
+          const box = label.getExtentOfChar(at);
+          // for a halo the question is only whether a line comes near at all, so the whole box counts, with a margin
+          letters.push(wasGivenHalo ? new DOMRect(box.x - 2, box.y - 2, box.width + 4, box.height + 4)
+            : new DOMRect(box.x - 0.5, box.y + 0.22 * box.height, box.width + 1, 0.56 * box.height));
+        }
+        for (const { shape, matrix: shapeMatrix, halfWidth, isStroked, isSolid, isCover } of shapes) {
+          if (!shapeMatrix || (!isStroked && !isSolid)) continue;
+          const isUnderLabel = Boolean(shape.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING);
+          // a halo covers only what was drawn before the label
+          if (hasHalo && isUnderLabel && !wasGivenHalo) continue;
+          // the label sits on this shape as its background
+          if (isCover && isUnderLabel && isSolid) {
+            const middle = label.getBBox();
+            if (shape.isPointInFill(new DOMPoint(middle.x + middle.width / 2, middle.y + middle.height / 2).matrixTransform(matrix).matrixTransform(shapeMatrix.inverse()))) continue;
+          }
+          const length = shape.getTotalLength();
+          const pixelsPerUnit = Math.hypot(shapeMatrix.a, shapeMatrix.b);
+          const step = 0.75 / pixelsPerUnit;
+          // half the line's width, in the label's units
+          const reach = isStroked ? (halfWidth * pixelsPerUnit) / Math.hypot(matrix.a, matrix.b) : 0;
+          let hits = 0;
+          for (let along = 0; along <= length && hits < 3; along += step) {
+            const onScreen = shape.getPointAtLength(along).matrixTransform(shapeMatrix);
+            if (onScreen.x < frame.left || onScreen.x > frame.right || onScreen.y < frame.top || onScreen.y > frame.bottom) continue;
+            const point = onScreen.matrixTransform(toLabel);
+            if (!letters.some((box) => point.x >= box.left - reach && point.x <= box.right + reach && point.y >= box.top - reach && point.y <= box.bottom + reach)) continue;
+            const isHidden = shapes.some((cover) => cover.shape !== shape && cover.isCover && cover.matrix
+              && shape.compareDocumentPosition(cover.shape) & Node.DOCUMENT_POSITION_FOLLOWING
+              && cover.shape.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING
+              && cover.shape.isPointInFill(onScreen.matrixTransform(cover.matrix.inverse())));
+            if (!isHidden) hits += 1;
+          }
+          if (wasGivenHalo && isUnderLabel) isHaloNeeded ||= hits > 0;
+          else if (hits >= 3) {
+            crossed.push(`${name} "${written.trim().slice(0, 30)}" is crossed by a ${shape.tagName}`);
+            break;
+          }
+        }
+        if (wasGivenHalo && !isHaloNeeded) crossed.push(`${name} "${written.trim().slice(0, 30)}" has a halo it does not need`);
+      }
+    });
+    return crossed;
+  });
+}
+
+// A glossary pop-up draws its picture in a smaller box than the page does, so each one is opened and looked at.
+async function crossedPopUps(page: Page) {
+  const terms = await page.locator('[data-term-figure]').evaluateAll((figures) => figures.map((figure) => figure.getAttribute('data-term-figure') ?? ''));
+  const problems: string[] = [];
+  for (const term of terms) {
+    const link = page.locator(`main a.term[data-term="${term}"]`).first();
+    if ((await link.count()) === 0) continue;
+    await link.evaluate((word) => { word.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); });
+    await page.evaluate(() => new Promise((done) => { window.requestAnimationFrame(() => window.requestAnimationFrame(() => window.requestAnimationFrame(done))); }));
+    await expect(page.locator('.term-pop svg').first(), `pop-up "${term}" opens with its picture`).toBeVisible();
+    problems.push(...(await crossedLabels(page, '.term-pop svg')).map((problem) => `pop-up "${term}": ${problem}`));
+    await page.keyboard.press('Escape');
+  }
+  return problems;
+}
+
+// The only pictures where a line through a label is meant, each with its reason. Keep this list short.
+const MEANT: Readonly<Record<string, string>> = {
+  'y7wm-sub-t': 'column subtraction: the digits that were exchanged are struck out',
+};
+
+for (const url of pages) {
+  test(`${url} has no line drawn through a picture label`, async ({ page }) => {
+    const problems: string[] = [];
+    for (const width of [320, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(url);
+      await openEverything(page);
+      problems.push(...(await crossedLabels(page, 'main svg')).map((problem) => `${width}px: ${problem}`));
+      problems.push(...(await crossedPopUps(page)).map((problem) => `${width}px: ${problem}`));
+    }
+    expect(problems.filter((problem) => !Object.keys(MEANT).some((picture) => problem.includes(` ${picture} "`)))).toEqual([]);
+  });
+}
+
+// The phone protractors: their numbers belong to the marks, so none is ever moved.
+const protractors = ['figa', 'figb', 'figc', 'figd'].map((id) => `main svg[aria-labelledby^="${id}-t"] text.qfig-tick`).join(', ');
+
+async function protractorNumbers(page: Page) {
+  return page.locator(protractors).evaluateAll((numbers) => numbers.map((number) => ({
+    name: `${number.closest('svg')?.getAttribute('aria-labelledby')?.split(' ')[0]} ${number.textContent}`,
+    isShown: number.getClientRects().length > 0,
+    isMoved: number.getAttribute('x') !== number.getAttribute('data-x') || number.getAttribute('y') !== number.getAttribute('data-y'),
+    isOffColour: number.classList.contains('qfig-halo') && (() => {
+      let behind: Element | null = number.closest('svg');
+      while (behind && getComputedStyle(behind).backgroundColor === 'rgba(0, 0, 0, 0)') behind = behind.parentElement;
+      return getComputedStyle(number).stroke !== (behind ? getComputedStyle(behind).backgroundColor : 'rgb(255, 255, 255)');
+    })(),
+    hasHalo: number.classList.contains('qfig-halo'),
+  })));
+}
+
+test('/courses/ks3/y7-angles-basic.html keeps the same protractor numbers, on their marks, after a theme change and a resize', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/courses/ks3/y7-angles-basic.html');
+  await openEverything(page);
+  const shownNames = async () => (await protractorNumbers(page)).filter((number) => number.isShown).map((number) => number.name).sort();
+  const onLoad = await protractorNumbers(page);
+  expect(onLoad.filter((number) => number.hasHalo).length).toBeGreaterThan(0);
+  expect(onLoad.filter((number) => number.isMoved)).toEqual([]);
+  const first = await shownNames();
+  const check = async () => {
+    await expect.poll(async () => (await protractorNumbers(page)).filter((number) => number.isOffColour).length).toBe(0);
+    await expect.poll(shownNames).toEqual(first);
+    expect((await protractorNumbers(page)).filter((number) => number.isMoved)).toEqual([]);
+  };
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await check();
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.setViewportSize({ width: 320, height: 900 });
+  await check();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await check();
+  // desktop width, where a few of a protractor's numbers happen to line up like an axis
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect.poll(async () => (await protractorNumbers(page)).filter((number) => number.isMoved)).toEqual([]);
+});

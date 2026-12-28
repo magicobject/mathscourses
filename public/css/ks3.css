@@ -655,3 +655,7 @@ body:has(main.ks3) .to-top { bottom: 14px; }
   .ks3 :is(.worked, .flip-side, .q) > figure { margin-left: calc(-1 * var(--box-side)); margin-right: calc(-1 * var(--box-side)); }
   .ks3 :is(.worked, .flip-side, .q) > figure > figcaption { padding: 0 var(--box-side); }
 }
+
+/* A graph number that a plotted line has to run through is drawn over it, on a halo of the page's colour (set by ks3.mjs). */
+.ks3 .qfig-graph text.qfig-halo, .ks3 .gp-label { paint-order: stroke; stroke-linejoin: round; }
+.ks3 .gp-label { stroke: var(--ks3-paper); stroke-width: 5px; }

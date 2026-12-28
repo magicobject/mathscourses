@@ -26,7 +26,7 @@ export const TRANSFORM_FIGURES = {
 
   image: figure('A triangle labelled A on the left, an arrow to the right, and a copy of the triangle labelled A dash on the right',
     poly([[30, 150], [100, 150], [30, 80]], 'fb'), poly([[220, 150], [290, 150], [220, 80]], 'fy'), arrow(112, 130, 208, 130, 's-teal'),
-    text(50, 134, 'A', 'xl'), text(240, 134, 'A&prime;', 'xl'), text(60, 62, 'object', 'lg'), text(255, 62, 'image', 'lg c-hl'), text(160, 112, 'transformation', 'sm c-teal'), text(160, 190, 'the image is what you get after the move', 'sm')),
+    text(50, 134, 'A', 'xl'), text(240, 142, 'A&prime;', 'xl'), text(60, 62, 'object', 'lg'), text(255, 62, 'image', 'lg c-hl'), text(147, 112, 'transformation', 'sm c-teal'), text(160, 190, 'the image is what you get after the move', 'sm')),
 
   'invariant-point': figure('A triangle with one corner on a dashed mirror line, its flipped copy on the other side, and the shared corner on the line marked with a large dot',
     poly([[160, 40], [75, 100], [105, 165]], 'fb'), poly(mirror([[160, 40], [75, 100], [105, 165]], 160), 'fy'), line(160, 14, 160, 176, 's-hl dash'),

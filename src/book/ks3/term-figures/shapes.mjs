@@ -66,15 +66,15 @@ export const SHAPE_FIGURES = {
 
   diagonal: figure('A rectangle with a line joining two opposite corners drawn thick, and a second line joining the other two corners drawn thin',
     rect(60, 40, 200, 110, 'fb'), line(60, 150, 260, 40, 'thin dash'), line(60, 40, 260, 150, 's-hl bold'), dot(60, 40, 5.5, 'f-hl'), dot(260, 150, 5.5, 'f-hl'),
-    textTurned(92, 90, 'diagonal', -28.8, 'lg c-hl'), text(160, 182, 'joins corners not next to each other', 'sm')),
+    textTurned(96, 82, 'diagonal', -28.8, 'sm c-hl'), text(160, 182, 'joins corners not next to each other', 'sm')),
 
   'perpendicular-height': figure('A triangle with a dashed line dropped from the top corner straight down to the bottom side, meeting it at a square corner, and the sloping side labelled as not the height',
     poly([[40, 165], [250, 165], [135, 40]], 'fb'), line(135, 40, 135, 165, 's-hl bold dash'), rightMark(135, 165, 1, -1, 14),
     text(148, 135, 'height', 'lg c-hl', 'start'), text(145, 188, 'base', 'lg'), textTurned(214, 79, 'not the height', -47.4, 'sm', 'middle')),
 
   'composite-shape': figure('An L-shaped figure split by a dashed line into two rectangles',
-    rect(70, 36, 80, 134, 'fb'), rect(150, 110, 100, 60, 'fg'), line(150, 110, 150, 170, 'dash thin s-teal'),
-    text(110, 100, 'rectangle', 'sm'), text(110, 122, '1', 'lg'), text(200, 136, 'rectangle', 'sm'), text(200, 158, '2', 'lg'), text(160, 194, 'made by joining simpler shapes', 'sm')),
+    rect(58, 36, 92, 134, 'fb'), rect(150, 110, 100, 60, 'fg'), line(150, 110, 150, 170, 'dash thin s-teal'),
+    text(104, 100, 'rectangle', 'sm'), text(104, 122, '1', 'lg'), text(200, 136, 'rectangle', 'sm'), text(200, 158, '2', 'lg'), text(160, 194, 'made by joining simpler shapes', 'sm')),
 
   area: figure('A rectangle made of 15 equal squares in 5 columns and 3 rows, with one square coloured',
     rect(60, 40, 200, 120, 'fb thin'), gridLines(60, 40, 5, 3, 40, 'thin'), rect(140, 80, 40, 40, 'fy s-hl'), text(160, 105, '1', 'lg'),
@@ -102,7 +102,7 @@ export const SHAPE_FIGURES = {
     ...triangleBase(), line(...A, ...T, 's-hl bold'), textTurned(148, 96, 'hypotenuse', 30.1, 'lg c-hl'), text(160, 192, 'the longest side, opposite the right angle', 'sm')),
 
   'opposite-side': figure('A right-angled triangle with the side facing the marked angle theta drawn thick',
-    ...triangleBase(), line(...B, ...T, 's-hl bold'), text(238, 112, 'opposite', 'lg c-hl', 'end'), text(160, 192, 'across from the angle, not touching it', 'sm')),
+    ...triangleBase(), line(...B, ...T, 's-hl bold'), text(243, 120, 'opposite', 'lg c-hl', 'end'), text(160, 192, 'across from the angle, not touching it', 'sm')),
 
   'adjacent-side': figure('A right-angled triangle with the side next to the marked angle theta, other than the longest side, drawn thick',
     ...triangleBase(), line(...A, ...B, 's-hl bold'), text(160, 188, 'adjacent', 'lg c-hl'), text(160, 26, 'next to the angle (not the longest side)', 'sm', 'middle')),
@@ -124,7 +124,7 @@ export const SHAPE_FIGURES = {
     dot(40, 130, 6, 'fi'), dot(280, 130, 6, 'fi'), dot(160, 130, 6, 'f-teal'), text(40, 158, 'A', 'lg'), text(280, 158, 'B', 'lg'), text(172, 156, 'M', 'lg c-teal', 'start'), text(176, 44, 'perpendicular', 'sm c-hl', 'start'), text(176, 62, 'bisector', 'sm c-hl', 'start')),
 
   'inverse-trig': figure('A right-angled triangle with the angle at the left marked with a question mark, the sides opposite and next to it picked out, and the rule for finding the angle from the sides written above',
-    poly([A, B, T], 'fb thin'), rightMark(...B, -1, -1, 16), arc(...A, 42, 0, 30.1, 's-hl'), text(112, 156, '?', 'xl c-hl'), line(...B, ...T, 's-teal bold'), line(...A, ...B, 's-teal bold'), text(268, 112, 'O', 'lg c-teal'), text(155, 187, 'A', 'lg c-teal'),
+    poly([A, B, T], 'fb thin'), rightMark(...B, -1, -1, 16), arc(...A, 42, 0, 30.1, 's-hl'), text(120, 160, '?', 'xl c-hl'), line(...B, ...T, 's-teal bold'), line(...A, ...B, 's-teal bold'), text(268, 112, 'O', 'lg c-teal'), text(155, 187, 'A', 'lg c-teal'),
     text(24, 30, 'angle = tan<tspan class="sup" dy="-8">&minus;1</tspan><tspan dy="8"> (O &divide; A)</tspan>', 'lg', 'start')),
 
   'pythagorean-triple': figure('A right-angled triangle with a square drawn on each of its three sides, the squares having areas written inside them',
