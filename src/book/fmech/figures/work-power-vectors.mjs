@@ -35,6 +35,8 @@ export const FIGURES = {
     before: { x: 3, y: 4, label: 'F' },
     after: { x: 8, y: 6, label: 'd' },
     angleLabel: '16.3°',
+    angleLabelRadius: 230,
+    angleLabelLeader: true,
     step: 2,
   }), 'force and displacement'),
 

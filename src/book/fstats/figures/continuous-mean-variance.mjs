@@ -36,7 +36,7 @@ export const FIGURES = {
   'continuous-mean-variance-balance': () => densityCurve({
     fn: balanceDensity,
     domain: [0, 2],
-    marks: [{ x: BALANCE_MEAN, label: 'mean' }],
+    marks: [{ x: BALANCE_MEAN, label: 'mean', height: 0.75 }], // the name above the line
     xticks: [0, 0.5, 1, 1.5, 2],
     xlabel: 'x',
     ylabel: 'f(x)',
@@ -50,7 +50,7 @@ export const FIGURES = {
     const svg = densityCurve({
       fn: skewDensity,
       domain: [0, 6],
-      marks: [{ x: SKEW_MODE, label: 'mode' }, { x: SKEW_MEDIAN, label: 'median' }, { x: SKEW_MEAN, label: 'mean' }],
+      marks: [{ x: SKEW_MODE, label: 'mode', height: 0.91 }, { x: SKEW_MEDIAN, label: 'median', height: 0.91 }, { x: SKEW_MEAN, label: 'mean', height: 0.91 }], // the names above the peak
       xticks: [0, 1, 2, 3, 4, 5, 6],
       xlabel: 'x',
       ylabel: 'f(x)',

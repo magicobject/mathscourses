@@ -49,7 +49,7 @@ function riceCurve({ edges = [], shade, areas, xticks = [RICE.mu], id, title, de
   p.curve(height, { samples: 400 });
   for (const { at, name, anchor = 'middle' } of edges) {
     p.raw(`<g data-edge="${name}" data-at="${at.toFixed(4)}">${stroke(p.X(at), p.Y(height(at)), p.X(at), p.Y(0) + 8, 'line')}</g>`);
-    if (name) p.raw(words(p.X(at) + (anchor === 'end' ? 8 : 0), p.Y(0) + 32, name, { alt: true, anchor }));
+    if (name) p.raw(words(p.X(at) + (anchor === 'end' ? 8 : 0), p.Y(0) + 40, name, { alt: true, anchor }));
   }
   for (const { z, height: up, text, hatched = false } of areas) p.raw((hatched ? wordsOnHatch : words)(p.X(mu + z * sigma), p.Y(up), text));
   return finish('normalCurve', p, { id, title, desc }, ` data-mu="${mu}" data-sigma="${sigma}"`);
@@ -65,10 +65,10 @@ function unknownCurve({ edges, hatched, areas, id, title, desc }) {
   const boundary = (share) => (share <= 0 ? p.xmin : share >= 1 ? p.xmax : zBelow(share));
   for (const [from, to] of hatched) p.shade(bell, () => 0, boundary(from), boundary(to), { cls: 'shade-hatch' }).raw(`<g class="shaded-region" data-area-from="${from}" data-area-to="${to}"></g>`);
   p.curve(bell, { samples: 400 });
-  p.raw(`${stroke(p.X(0), p.Y(1), p.X(0), p.Y(0) + 8, 'guide')}${words(p.X(0), p.Y(0) + 32, '\u03bc', { alt: true })}`);
+  p.raw(`${stroke(p.X(0), p.Y(1), p.X(0), p.Y(0) + 8, 'guide')}${words(p.X(0), p.Y(0) + 40, '\u03bc', { alt: true })}`);
   for (const { below, name } of edges) {
     const z = zBelow(below);
-    p.raw(`<g data-edge="${name}" data-below="${below}">${stroke(p.X(z), p.Y(bell(z)), p.X(z), p.Y(0) + 8, 'line')}${words(p.X(z), p.Y(0) + 32, name)}</g>`);
+    p.raw(`<g data-edge="${name}" data-below="${below}">${stroke(p.X(z), p.Y(bell(z)), p.X(z), p.Y(0) + 8, 'line')}${words(p.X(z), p.Y(0) + 40, name)}</g>`);
   }
   for (const { z, height, text, onHatch = false } of areas) p.raw((onHatch ? wordsOnHatch : words)(p.X(z), p.Y(height), text));
   return finish('normalCurve', p, { id, title, desc });
@@ -203,7 +203,7 @@ export const FIGURES = {
     p.raw(stroke(p.X(p.xmin), p.Y(0), p.X(p.xmax), p.Y(0), 'axis'));
     for (const k of [-3, -2, -1, 0, 1, 2, 3]) {
       const x = p.X(mu + k * sigma);
-      p.raw(stroke(x, p.Y(0), x, p.Y(0) + 8, 'tick') + words(x, p.Y(0) + 32, `${mu + k * sigma}`, { size: 'small' }));
+      p.raw(stroke(x, p.Y(0), x, p.Y(0) + 8, 'tick') + words(x, p.Y(0) + 40, `${mu + k * sigma}`, { size: 'small' }));
       p.raw(stroke(x, p.Y(-0.55), x, p.Y(-0.55) + 8, 'tick') + words(x, p.Y(-0.55) + 32, `${k}`, { size: 'small' }));
     }
     p.raw(words((p.X(p.xmin) + p.X(at)) / 2 - 16, p.Y(0) + 72, 'Mass of a bag, x (grams)', { alt: true }));

@@ -104,12 +104,14 @@ function ladderFigure(meta, { footToWall, height, weight, footText, halfText, he
   const sideLength = Math.min(UNKNOWN_ARROW, footToWall * scale - 24);
   const parts = [hatchedLine(40, groundY, WALL_X + 20, groundY, [-12, 14]), hatchedLine(WALL_X, topY - 40, WALL_X, groundY, [16, 12])];
   parts.push(`<line class="ladder-rail" x1="${fmt(footX)}" y1="${groundY}" x2="${WALL_X}" y2="${fmt(topY)}" stroke-linecap="butt" style="stroke:var(--strand,var(--navy));stroke-width:10"/>`);
-  parts.push(`<text class="svg-t" x="${fmt(footX - 14)}" y="${groundY - 10}" text-anchor="end">A</text><text class="svg-t" x="${WALL_X + 26}" y="${fmt(topY + 6)}" text-anchor="start">B</text>`);
-  parts.push(forceArrow(middleX, middleY, DOWN, 90, weight, { labelAt: [middleX + 12, middleY + 70, 'start'] }));
+  parts.push(`<text class="svg-t" x="${fmt(footX - 14)}" y="${groundY - 10}" text-anchor="end">A</text><text class="svg-t" x="${WALL_X + 26}" y="${fmt(roughWall ? topY + 6 : topY - 8)}" text-anchor="start">B</text>`);
+  const roomBesideWeight = WALL_X - middleX >= 100; // the label is about 90 wide
+  parts.push(forceArrow(middleX, middleY, DOWN, 90, weight, { labelAt: roomBesideWeight ? [middleX + 8, middleY + 70, 'start'] : [middleX - 34, middleY - 48, 'end'] }));
+  if (!roomBesideWeight) parts.push(`<line class="guide" data-leader="weight" x1="${fmt(middleX - 32)}" y1="${fmt(middleY - 46)}" x2="${fmt(middleX - 3)}" y2="${fmt(middleY - 3)}"/>`);
   parts.push(forceArrow(WALL_X, topY, LEFT, sideLength, 'R_w'));
   if (roughWall) parts.push(forceArrow(WALL_X + 14, topY, UP, 60, 'F_w', { labelAt: [WALL_X + 26, topY - 40, 'start'] }));
   parts.push(forceArrow(footX, groundY, UP, 140, 'R', { labelAt: [footX - 12, groundY - 120, 'end'] }));
-  parts.push(forceArrow(footX + 20, groundY - 14, RIGHT, sideLength, 'F', { labelAt: [footX + 28 + sideLength, groundY - 6, 'start'] }));
+  parts.push(forceArrow(footX + 20, groundY - 14, RIGHT, sideLength, 'F', { labelAt: [footX + 14 + sideLength, groundY - 26, 'end'] }));
   parts.push(angleArc(footX, groundY, 0, (Math.atan2(height, footToWall) * 180) / Math.PI, '\u03b8', 56, 84));
   parts.push(dimensionLine(footX, middleX, groundY + 56, halfText, groundY + 16));
   parts.push(dimensionLine(footX, WALL_X, groundY + 108, footText, groundY + 16));
@@ -148,7 +150,7 @@ function rodFigure(meta, { length, string = null, arrows = [], loads = [], dista
     lowest = Math.max(lowest, tipY + 40);
     parts.push(forceArrow(x(arrow.at), rodY, arrow.angle, arrow.length ?? 100, arrow.text, { labelAt: arrow.labelAt ? [x(arrow.at) + arrow.labelAt[0], rodY + arrow.labelAt[1], arrow.labelAt[2]] : null }));
   }
-  for (const item of loads) parts.push(forceArrow(x(item.at), rodY - ROD_THICKNESS / 2 - 90, DOWN, 90, item.text, { labelAt: [x(item.at) + 10, rodY - ROD_THICKNESS / 2 - 76, 'start'] }));
+  for (const item of loads) parts.push(forceArrow(x(item.at), rodY - ROD_THICKNESS / 2 - 90, DOWN, 90, item.text, { labelAt: string ? [x(item.at) - 10, rodY - ROD_THICKNESS / 2 - 76, 'end'] : [x(item.at) + 10, rodY - ROD_THICKNESS / 2 - 76, 'start'] }));
   if (angleMark) parts.push(angleArc(x(angleMark.at), rodY, angleMark.from, angleMark.to, angleMark.text, 56, 80));
   distances.forEach((distance, row) => {
     parts.push(dimensionLine(x(distance.from), x(distance.to), lowest + 30 + row * 52, distance.text, rodY + ROD_THICKNESS / 2 + 6));

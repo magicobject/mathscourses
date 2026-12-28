@@ -38,6 +38,13 @@ function angleWithVerticalFigure(meta) {
   ], `data-angle-with-vertical="${angleWithVertical}" data-angle-with-movement="${angleWithMovement}"`);
 }
 
+/** The floor's hatching leaves a gap under the angle's words, as it already does where an arrow crosses it. */
+const clearHatching = (svg) => {
+  const words = svg.indexOf('<text class="svg-t small"', svg.indexOf('<g class="angle-group"'));
+  const labelX = Number(svg.slice(words).match(/x="([\d.]+)"/)[1]);
+  return svg.replace(/<line class="ground-hatch" x1="([\d.]+)"[^>]*\/>/g, (tick, x) => (Math.abs(Number(x) - labelX) < 46 ? '' : tick));
+};
+
 export const FIGURES = {
   // ---- lesson 1: a force moving its point of application ----
   'work-kinetic-energy-crate-push': () => onFloor({
@@ -49,14 +56,14 @@ export const FIGURES = {
   }),
 
   // ---- lesson 2: a force at an angle ----
-  'work-kinetic-energy-mower': () => onFloor({
+  'work-kinetic-energy-mower': () => clearHatching(onFloor({
     id: 'work-kinetic-energy-mower',
     title: 'A lawnmower pushed along level ground by a force along its handle, down and forwards',
     desc: 'A block labelled mower on level ground. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 60 N points to the right and downwards, along the handle, at 40 degrees to the ground. A dashed arrow labelled 15 m points to the right along the ground: the way the mower moves.',
     bodyLabel: 'mower',
     forces: [weight, reaction, { label: '60 N', angle: 320, length: 1 }, moves('15 m')],
-    marks: [{ from: 320, to: 360, label: '40°' }],
-  }),
+    marks: [{ from: 320, to: 360, label: '40°', labelOffset: 70 }],
+  })),
   'work-kinetic-energy-q-cart': () => onFloor({
     id: 'work-kinetic-energy-q-cart',
     title: 'A cart pulled along level ground by a handle at an angle to the ground',
@@ -106,8 +113,8 @@ export const FIGURES = {
   'work-kinetic-energy-handcart': () => onFloor({
     id: 'work-kinetic-energy-handcart',
     title: 'A handcart pulled by a rope at an angle, with friction against the motion',
-    desc: 'A block labelled handcart on level ground. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 50 N points to the right and upwards, at 30 degrees to the ground. An arrow labelled 20 N points to the left: friction. A dashed arrow labelled 10 m points to the right: the way the handcart moves.',
-    bodyLabel: 'handcart',
+    desc: 'A block labelled cart, the handcart, on level ground. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 50 N points to the right and upwards, at 30 degrees to the ground. An arrow labelled 20 N points to the left: friction. A dashed arrow labelled 10 m points to the right: the way the handcart moves.',
+    bodyLabel: 'cart',
     forces: [weight, reaction, { label: '50 N', angle: 30, length: 1 }, { label: '20 N', angle: LEFT, length: 0.6 }, moves('10 m')],
     marks: [{ from: 0, to: 30, label: '30°' }],
   }),
@@ -124,7 +131,7 @@ export const FIGURES = {
     desc: 'A block labelled 5 kg on a rough level floor. An arrow labelled 30 N points to the right and upwards, at 20 degrees to the floor: the rope. An arrow labelled 14 N points to the left: friction. A dashed arrow labelled 12 m points to the right: the way the block moves.',
     bodyLabel: '5 kg',
     forces: [{ label: '30 N', angle: 20, length: 1 }, { label: '14 N', angle: LEFT, length: 0.6 }, moves('12 m')],
-    marks: [{ from: 0, to: 20, label: '20°' }],
+    marks: [{ from: 0, to: 20, label: '20°', labelOffset: 70 }],
   }),
 
   // ---- lesson 2: an angle given with the vertical ----

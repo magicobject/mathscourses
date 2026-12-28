@@ -153,6 +153,7 @@ export const FIGURES = {
     desc: 'A smooth plane falls to the right at 20 degrees to a dashed horizontal line. A ball falls straight down onto it at 7 metres per second.',
     slope: 20,
     slopeLabel: '20°',
+    slopeLabelBelow: true,
     approach: { angle: 70, label: '7 m s^-1' },
   }),
 

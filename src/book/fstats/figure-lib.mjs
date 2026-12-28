@@ -243,11 +243,12 @@ export function densityCurve({ fn, domain, shade = [], shadeSecond = [], shadeOt
     p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(p.X(xmin))}" y="${fmt(p.Y(top) - 18)}" text-anchor="start">${label(ylabel)}</text>`);
   }
   drawAdditions(p, { curves, readings, points, callouts, axisBands, spans, top });
-  for (const { x, label: text } of marks) {
+  for (const { x, label: text, height: markHeight = 0.55, anchor: chosenAnchor } of marks) {
     if (!Number.isFinite(x) || x < xmin || x > xmax) throw new Error(`densityCurve: the mark at ${x} is outside the domain`);
     if (!text) throw new Error('densityCurve: every mark needs a label');
-    const lineTop = p.Y(top * 0.55);
-    const [anchor, textX] = anchoredAt(p.X(x));
+    // `height` (a share of the picture's) lifts a name above a curve that would cross it; `anchor` puts it to one side.
+    const lineTop = p.Y(top * markHeight);
+    const [anchor, textX] = chosenAnchor === 'end' ? ['end', p.X(x) - 8] : chosenAnchor === 'start' ? ['start', p.X(x) + 8] : anchoredAt(p.X(x));
     p.raw(`<line class="guide value-mark" data-mark="${num(x)}" x1="${fmt(p.X(x))}" y1="${fmt(bottom)}" x2="${fmt(p.X(x))}" y2="${fmt(lineTop)}"/>`);
     p.raw(`<text class="svg-t small mark-label" x="${fmt(textX)}" y="${fmt(lineTop - 12)}" text-anchor="${anchor}">${label(text)}</text>`);
   }
@@ -330,9 +331,11 @@ export function comparisonBars({ categories, observed, expected, keyNames = ['Ob
   p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((left + p.X(categories.length)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
   // The key, top right: a solid box for observed and a hatched box for expected, each named.
   if (!Array.isArray(keyNames) || keyNames.length !== 2 || !keyNames.every((name) => typeof name === 'string' && name.trim())) throw new Error('comparisonBars: give a key name for each set of bars');
-  const firstKeyX = 436 - Math.max(0, keyNames[0].length - 8) * 13; // a longer first name starts further left
+  // Laid out from the right edge, at the size of the text on a phone (about 15 units a character), so no name runs into the next box.
+  const secondKeyX = 720 - 10 - 34 - keyNames[1].length * 15;
+  const firstKeyX = secondKeyX - 24 - keyNames[0].length * 15 - 34;
   p.raw(`<rect class="stat-bar" data-key="observed" x="${fmt(firstKeyX)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(firstKeyX + 34)}" y="${fmt(32)}" text-anchor="start">${label(keyNames[0])}</text>`);
-  p.raw(`<rect class="bar-hatch" fill="url(#hatch)" data-key="expected" x="${fmt(570)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(604)}" y="${fmt(32)}" text-anchor="start">${label(keyNames[1])}</text>`);
+  p.raw(`<rect class="bar-hatch" fill="url(#hatch)" data-key="expected" x="${fmt(secondKeyX)}" y="${fmt(14)}" width="${fmt(26)}" height="${fmt(22)}"/><text class="svg-t small" x="${fmt(secondKeyX + 34)}" y="${fmt(32)}" text-anchor="start">${label(keyNames[1])}</text>`);
   return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="comparisonBars" data-categories="${categories.length}"`);
 }
 
@@ -397,7 +400,8 @@ export function scatterWithGuides({ meanLines, meanPoint = false, residuals = fa
     if (!Number.isFinite(meanX) || !Number.isFinite(meanY) || meanX < xmin || meanX > xmax || meanY < ymin || meanY > ymax) throw new Error('scatterWithGuides: the means must be inside the axes');
     extra.push(`<line class="guide mean-line" data-mean-x="${num(meanX)}" x1="${fmt(X(meanX))}" y1="${fmt(Y(ymin))}" x2="${fmt(X(meanX))}" y2="${fmt(Y(ymax))}"/>`);
     extra.push(`<line class="guide mean-line" data-mean-y="${num(meanY)}" x1="${fmt(X(xmin))}" y1="${fmt(Y(meanY))}" x2="${fmt(X(xmax))}" y2="${fmt(Y(meanY))}"/>`);
-    const [anchor, textX] = anchoredAt(X(meanX));
+    // With a line of x on y, whose name is at the top right, the name of the mean goes left of its line.
+    const [anchor, textX] = lineOfXOnY ? ['end', X(meanX) - 8] : anchoredAt(X(meanX));
     extra.push(`<text class="svg-t small mean-label" x="${fmt(textX)}" y="${fmt(Y(ymax) + 22)}" text-anchor="${anchor}">${label(`mean of x = ${num(meanX)}`)}</text>`);
     extra.push(`<text class="svg-t small mean-label" x="${fmt(X(xmax) - 6)}" y="${fmt(Y(meanY) - 10)}" text-anchor="end">${label(`mean of y = ${num(meanY)}`)}</text>`);
   }

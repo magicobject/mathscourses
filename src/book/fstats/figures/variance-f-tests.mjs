@@ -37,7 +37,7 @@ export const FIGURES = {
     fn: chiSquaredDensity(INTERVAL_DEGREES_OF_FREEDOM),
     domain: [0, 30],
     shade: [{ from: 0, to: LOWER_INTERVAL_POINT }, { from: UPPER_INTERVAL_POINT, to: 30 }],
-    marks: [{ x: LOWER_INTERVAL_POINT, label: String(LOWER_INTERVAL_POINT) }, { x: UPPER_INTERVAL_POINT, label: String(UPPER_INTERVAL_POINT) }],
+    marks: [{ x: LOWER_INTERVAL_POINT, label: String(LOWER_INTERVAL_POINT), anchor: 'end' }, { x: UPPER_INTERVAL_POINT, label: String(UPPER_INTERVAL_POINT) }],
     xticks: [0, 5, 10, 15, 20, 25, 30],
     xlabel: 'Value of chi-squared, 10 degrees of freedom',
     id: 'variance-f-tests-chi-squared',

@@ -27,15 +27,15 @@ export const FIGURES = {
   'probability-generating-functions-product-grid': () => {
     const s = sketch({
       figure: 'productGrid',
-      height: 330,
+      height: 346,
       id: 'probability-generating-functions-product-grid',
       title: 'A grid that multiplies the generating functions of two coins, term by term',
       desc: 'A grid with 0.5 and 0.5t along the top and 0.5 and 0.5t down the side. The four cells are 0.25, 0.25t, 0.25t and 0.25t squared. The two cells with t to the power 1 are hatched and joined by a line across the corner where they meet. Underneath, the total is 0.25 + 0.5t + 0.25t squared.',
     });
-    const [left, top, width, height] = [180, 56, 210, 90];
-    s.text(left + width, 24, 'second coin', { tone: 'alt' }).text(76, 80, 'first', { tone: 'alt' }).text(76, 106, 'coin', { tone: 'alt' });
+    const [left, top, width, height] = [180, 72, 210, 90];
+    s.text(left + width, 28, 'second coin', { tone: 'alt' }).text(76, 92, 'first', { tone: 'alt' }).text(76, 130, 'coin', { tone: 'alt' });
     COIN_TERMS.forEach((term, i) => {
-      s.text(left + width * (i + 0.5), 48, termText(term));
+      s.text(left + width * (i + 0.5), 64, termText(term));
       s.text(left - 14, top + height * (i + 0.5) + 8, termText(term), { anchor: 'end' });
     });
     COIN_TERMS.forEach(([firstPower, firstCoefficient], row) => COIN_TERMS.forEach(([secondPower, secondCoefficient], column) => {
