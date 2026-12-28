@@ -6,7 +6,10 @@ import { strFromU8, unzipSync } from 'fflate';
 import { LESSONS } from '../src/book/lessons.mjs';
 import { checkCoverage, outlineTopicPage, rangesOf } from '../scripts/lessons-lib.mjs';
 import { forSlides, forTheBoard, tableOf } from '../scripts/lesson-deck.mjs';
-import { runsOf, writePptx } from '../scripts/pptx-lib.mjs';
+import { BODY, SLIDE, TEXT, laidOut, runsOf, writePptx } from '../scripts/pptx-lib.mjs';
+import { Resvg } from '@resvg/resvg-js';
+import { cropped, figureRenderer } from '../scripts/deck-figures.mjs';
+import { TEMPLATE_PATH, slideTemplate } from '../scripts/slide-template.mjs';
 import { parseRanges } from '../public/js/book-ranges.mjs';
 
 const root = join(import.meta.dirname, '..');
@@ -95,5 +98,114 @@ test('no slide or note shows a page code such as &pi; as letters', () => {
       if (part.endsWith('.xml') && /&amp;[a-zA-Z]+\d?;/.test(strFromU8(bytes))) problems.push(`${name} ${part}`);
     }
   }
+  assert.deepEqual(problems, []);
+});
+
+// ---------- the standards in docs/slide-standards.md ----------
+const decks = () => readdirSync(LESSONS_DIR).filter((n) => n.endsWith('.pptx'));
+const slideXmlOf = (name) => Object.entries(partsOf(name)).filter(([n]) => /^ppt\/slides\/slide\d+\.xml$/.test(n)).map(([n, b]) => [n, strFromU8(b)]);
+const boxOf = (xml) => {
+  const [x, y] = /<a:off x="(\d+)" y="(\d+)"/.exec(xml).slice(1).map(Number);
+  const [width, height] = /<a:ext cx="(\d+)" cy="(\d+)"/.exec(xml).slice(1).map(Number);
+  return { x, y, width, height };
+};
+
+test('no slide says "Now on your own"; the questions left over are under "Where to review this lesson"', () => {
+  const all = decks().flatMap((name) => slideXmlOf(name).map(([, xml]) => textOf(xml))).join('\n');
+  assert.doesNotMatch(all, /now on your own/i);
+  assert.match(all, /Where to review this lesson/);
+});
+
+test('every diagram is large, on the slide, and clear of the text and the footer', () => {
+  const problems = [];
+  for (const name of decks()) {
+    for (const [part, xml] of slideXmlOf(name)) {
+      const picture = /<p:pic>[\s\S]*?<\/p:pic>/.exec(xml)?.[0];
+      if (!picture) continue;
+      const at = boxOf(picture);
+      // Large: half the body's height, or nearly half its width (a wide drawing beside a long worked example).
+      const large = at.height >= BODY.height * 0.5 || at.width >= BODY.width * 0.45;
+      if (!large) problems.push(`${name} ${part}: the diagram is ${at.width} by ${at.height}`);
+      if (at.x < 0 || at.x + at.width > SLIDE.width || at.y + at.height > BODY.y + BODY.height) problems.push(`${name} ${part}: the diagram leaves the body`);
+      const words = /<p:sp>(?:(?!<\/p:sp>)[\s\S])*?name="Text"[\s\S]*?<\/p:sp>/.exec(xml)?.[0];
+      if (!words) continue;
+      const text = boxOf(words);
+      if (at.x < text.x + text.width && text.x < at.x + at.width && at.y < text.y + text.height && text.y < at.y + at.height) problems.push(`${name} ${part}: the diagram is over the text`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('slide text is 20 points or more, and is never left for PowerPoint to shrink', () => {
+  const problems = [];
+  for (const name of decks()) {
+    for (const [part, xml] of slideXmlOf(name)) {
+      if (xml.includes('normAutofit')) problems.push(`${name} ${part}: shrink to fit is on`);
+      const words = /name="Text"[\s\S]*?<\/p:sp>/.exec(xml)?.[0] ?? '';
+      for (const [, size] of words.matchAll(/ sz="(\d+)"/g)) if (Number(size) < TEXT.smallest * 100) problems.push(`${name} ${part}: ${size / 100} point text`);
+    }
+  }
+  assert.deepEqual([...new Set(problems)], []);
+});
+
+test('long text carries on to another slide, with the notes on the first', () => {
+  const body = Array.from({ length: 30 }, (_, i) => ({ text: `Point ${i} is long enough to take a whole line of the slide or so.`, bullet: true }));
+  const pages = laidOut({ title: 'Watch out', body, notes: ['n'] });
+  assert.ok(pages.length > 1);
+  assert.equal(pages[1].title, 'Watch out (continued)');
+  assert.deepEqual([pages[0].notes, pages[1].notes], [['n'], []]);
+  assert.ok(pages.every((p) => p.size >= TEXT.smallest));
+  assert.equal(pages.flatMap((p) => p.paragraphs).length, body.length);
+});
+
+test('a drawing is cropped to what is drawn', () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect x="150" y="100" width="100" height="100"/></svg>';
+  const { width, svg: tight } = cropped(svg, {});
+  assert.ok(width < 120, `${width}`);
+  assert.match(tight, /viewBox="144 94 112 112"/);
+});
+
+test('the template in docs/templates is the one the code makes', () => {
+  assert.deepEqual(new Uint8Array(readFileSync(TEMPLATE_PATH)), slideTemplate(), 'run node scripts/slide-template.mjs');
+});
+
+test('cropping allows for a viewBox that does not start at nought, and for shapes inside a moved group', () => {
+  const offset = cropped('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -50 400 300"><rect x="-90" y="-40" width="100" height="100"/></svg>', {});
+  assert.match(offset.svg, /viewBox="-96 -46 112 112"/);
+  const moved = cropped('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><g transform="translate(100 100)"><rect x="-90" y="0" width="20" height="20"/><rect x="0" y="0" width="20" height="20"/></g></svg>', {});
+  assert.match(moved.svg, /viewBox="4 94 122 32"/);
+});
+
+// Every diagram with a moved group or an offset viewBox (the two ways a crop has gone wrong) and every fifth of the rest:
+// drawing all of them takes many minutes.
+test('no diagram of any GCSE topic page loses a drawn pixel when its margins are cut off', () => {
+  const render = figureRenderer(root);
+  const inkOf = (svg, fonts) => {
+    const { pixels } = new Resvg(svg, { font: fonts }).render();
+    let drawn = 0;
+    for (let i = 3; i < pixels.length; i += 4) if (pixels[i] > 64) drawn += 1;
+    return drawn;
+  };
+  const problems = [];
+  let checked = 0;
+  let seen = 0;
+  for (const topicId of Object.keys(LESSONS)) {
+    for (const [figure] of forSlides(pageOf(topicId)).matchAll(/<figure[\s\S]*?<\/figure>/g)) {
+      const source = /<svg\b[\s\S]*?<\/svg>/.exec(figure)?.[0];
+      if (!source) continue;
+      seen += 1;
+      if (seen % 5 && !/transform="translate|viewBox="-/.test(source)) continue;
+      const { drawing, fonts } = render.prepare(source);
+      const [, , , width, height] = /viewBox="([\d.-]+) ([\d.-]+) ([\d.]+) ([\d.]+)"/.exec(drawing);
+      const open = /<svg\b[^>]*>/.exec(drawing)[0];
+      const sized = open.replace(/\s(?:width|height)="[^"]*"/g, '').replace(/viewBox="([\d.-]+ [\d.-]+) [^"]*"/, `viewBox="$1 ${Math.ceil(width)} ${Math.ceil(height)}"`);
+      const whole = drawing.replace(open, `${sized.slice(0, -1)} width="${Math.ceil(width)}" height="${Math.ceil(height)}">`);
+      const before = inkOf(whole, fonts);
+      const after = inkOf(cropped(drawing, { font: fonts }).svg, fonts);
+      if (after < before * 0.995) problems.push(`${topicId}: ${/<title[^>]*>([^<]*)/.exec(source)?.[1]} keeps ${after} of ${before}`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 150, `only ${checked} of ${seen} diagrams checked`);
   assert.deepEqual(problems, []);
 });

@@ -14,7 +14,48 @@ const FONTS = [
   ...['latin', 'latin-ext', 'greek'].flatMap((set) => [400, 700].map((weight) => ['source-sans-3', `source-sans-3-${set}-${weight}-normal.woff`])),
   ['noto-sans-math', 'noto-sans-math-math-400-normal.woff'],
 ];
-const SCALE = 2;
+// Pixels to a unit of the viewBox: enough for a diagram that fills a projected slide, within a size that keeps the file small.
+const PIXELS_PER_UNIT = 4;
+const MOST_PIXELS = 1800;
+const MARGIN = 6;
+// "Not drawn to scale" sits in a far corner of a page's drawing, which would hold the crop wide open. It becomes a caption.
+const SCALE_NOTE = /<text\b[^>]*>\s*((?:Sketch, )?[Nn]ot (?:drawn )?to scale)\s*<\/text>/;
+
+/**
+ * Where the drawn pixels of an SVG lie, a pixel to a unit. The renderer's own bounding boxes miss shapes inside moved
+ * groups and count a viewBox's origin twice, either of which cuts labels off a diagram, so the picture itself is read.
+ */
+export function inkBounds(svg, options) {
+  const { pixels, width, height } = new Resvg(svg, options).render();
+  let [left, top, right, bottom] = [width, height, 0, 0];
+  for (let y = 0; y < height; y += 1) {
+    for (let x = 0; x < width; x += 1) {
+      if (!pixels[(y * width + x) * 4 + 3]) continue;
+      if (x < left) left = x;
+      if (x >= right) right = x + 1;
+      if (y < top) top = y;
+      bottom = y + 1;
+    }
+  }
+  return right ? { left, top, right, bottom } : null;
+}
+
+/** The same drawing with its viewBox shrunk to what is drawn, so no slide space goes on a page's margins. */
+export function cropped(svg, options) {
+  const open = /<svg\b[^>]*>/.exec(svg)?.[0];
+  const box = /\sviewBox="([^"]*)"/.exec(open ?? '')?.[1].trim().split(/[\s,]+/).map(Number);
+  if (!box) return { svg, width: 360 };
+  const sized = (tag, viewBox) => tag.replace(/\s(?:width|height)="[^"]*"/g, '').replace(/\sviewBox="[^"]*"/, ` viewBox="${viewBox.join(' ')}" width="${viewBox[2]}" height="${viewBox[3]}"`);
+  const whole = svg.replace(open, sized(open, [box[0], box[1], Math.ceil(box[2]), Math.ceil(box[3])]));
+  const ink = inkBounds(whole, options);
+  if (!ink) return { svg: whole, width: box[2] };
+  const left = Math.max(0, ink.left - MARGIN);
+  const top = Math.max(0, ink.top - MARGIN);
+  // Whole units, so the picture is the page's drawing sample for sample.
+  const width = Math.min(Math.ceil(box[2]), ink.right + MARGIN) - left;
+  const height = Math.min(Math.ceil(box[3]), ink.bottom + MARGIN) - top;
+  return { svg: svg.replace(open, sized(open, [box[0] + left, box[1] + top, width, height])), width };
+}
 
 /** A WOFF 1 font as the plain TrueType/OpenType file the renderer reads. */
 export function woffToSfnt(woff) {
@@ -77,7 +118,7 @@ export const firstOfEachAttribute = (svg) => svg.replace(/<[a-zA-Z][^<>]*>/g, (t
   return tag.replace(/\s([\w:-]+)="[^"]*"/g, (attribute, name) => (seen.has(name) ? '' : (seen.add(name), attribute)));
 });
 
-/** A renderer: `render(svgSource)` gives { png, width, height, alt }, once per distinct figure. */
+/** A renderer: `render(svgSource)` gives { png, width, height, units, alt, caption }, once per distinct figure. */
 export function figureRenderer(root) {
   const require = createRequire(join(root, 'package.json'));
   // The renderer takes font files by path, and the packages ship only web fonts.
@@ -89,22 +130,31 @@ export function figureRenderer(root) {
   });
   const { css, resolve } = figureCss(['style.css', 'book.css'].map((name) => readFileSync(join(root, 'public/css', name), 'utf8')).join('\n'));
   const done = new Map();
-  return function render(source) {
-    if (done.has(source)) return done.get(source);
-    const alt = plainText(/<title[^>]*>([\s\S]*?)<\/title>/.exec(source)?.[1] ?? 'Diagram');
-    const svg = resolve(firstOfEachAttribute(source))
+  /** A page's SVG made ready to draw on its own: { drawing, fonts, note }. */
+  function prepare(source) {
+    const note = SCALE_NOTE.exec(source)?.[1] ?? '';
+    const drawing = resolve(firstOfEachAttribute(source.replace(SCALE_NOTE, '')))
       .replace(/<svg\b(?![^>]*\sxmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"')
       .replace(/<svg\b[^>]*>/, (open) => `${open}<style>svg{font-family:'Source Sans 3';fill:#000}\n${css}</style>`)
       // The pages' entities are HTML's; a picture is XML, which knows only five.
       .replace(/&(?!amp;|lt;|gt;|quot;|apos;|#)([a-zA-Z0-9]+);/g, (entity) => `&#${plainText(entity).codePointAt(0) ?? 32};`);
-    const width = Number(/viewBox="[\d.-]+ [\d.-]+ ([\d.]+)/.exec(source)?.[1] ?? 360);
+    return { drawing, fonts: { loadSystemFonts: false, fontFiles, defaultFontFamily: 'Source Sans 3' }, note };
+  }
+  function render(source) {
+    if (done.has(source)) return done.get(source);
+    const alt = plainText(/<title[^>]*>([\s\S]*?)<\/title>/.exec(source)?.[1] ?? 'Diagram');
+    const { drawing, fonts, note } = prepare(source);
+    const { svg, width: units } = cropped(drawing, { font: fonts });
     const rendered = new Resvg(svg, {
-      fitTo: { mode: 'width', value: Math.round(width * SCALE) },
+      fitTo: { mode: 'width', value: Math.round(Math.min(units * PIXELS_PER_UNIT, MOST_PIXELS)) },
       background: 'white',
-      font: { loadSystemFonts: false, fontFiles, defaultFontFamily: 'Source Sans 3' },
+      font: fonts,
     }).render();
-    const figure = { png: new Uint8Array(rendered.asPng()), width: rendered.width, height: rendered.height, alt };
+    const figure = { png: new Uint8Array(rendered.asPng()), width: rendered.width, height: rendered.height, units, alt, caption: note && note.charAt(0).toUpperCase() + note.slice(1) };
     done.set(source, figure);
     return figure;
-  };
+  }
+  // For a test that compares a crop with the whole drawing without making every picture.
+  render.prepare = prepare;
+  return render;
 }
