@@ -72,6 +72,9 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
    and Further Pure only), so the page does not scroll sideways. Measured by test/support/scroll-boxes.ts. */
 .book .scroll-own{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 8px;background:var(--tint,var(--paper));border-radius:8px;}
 .book div.scroll-own{padding:0;}
+/* The page header is dark with pale words, so a box there keeps the header's own background. */
+.book .hero .scroll-own{background:transparent;}
+.book .hero .scroll-own:focus-visible{outline-color:var(--white);}
 /* The screen-reader words in a wide table are placed against its box, not the page, or they widen the page. */
 .book:is([class*="strand-al-"],[class*="strand-fp-"]) .qtable-wide{position:relative;}
 @media (max-width:480px){.book[class*="strand-fp-"] .mc-option math{font-size:1.05em;}}
@@ -126,12 +129,15 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
   .graph-svg .svg-t.small{font-size:23px;}
   .graph-svg .svg-t.big{font-size:31px;}
 }
-/* A term's pop-up is added to the end of the page, outside the book, so it is matched from the body. Its picture is as small
-   on a laptop as on a phone, so these hold at every width: the pop-up takes its full width, and the picture 300px of it. */
-body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop:has(.term-pop-fig){width:min(22rem,calc(100vw - 16px));}
-body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig svg{max-width:300px;}
-body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig .svg-t.small{font-size:24px;}
-body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig svg[viewBox^="0 0 560 "] .svg-t:not(.small):not(.big){font-size:27px;}
+/* A term's pop-up is added to the end of the page, outside the book, so it is matched from the body. At 200px its picture's
+   small text is under 12px on a laptop too, so it is drawn 300px wide, and only the small text of the two widest canvases
+   needs a larger size then. The phone sizes are in the block below. */
+@media (min-width:561px){
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop:has(.term-pop-fig){width:min(22rem,calc(100vw - 16px));}
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig svg{max-width:300px;}
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig svg[viewBox^="0 0 520 "] .svg-t.small{font-size:22px;}
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig svg[viewBox^="0 0 560 "] .svg-t.small{font-size:23.5px;}
+}
 /* Figure text on a phone is never under 12px (measured by test/alevel-figure-text.spec.ts). What a reader sees is the font size in the
    picture's own units, times the drawn width, over the viewBox width. So on a phone every A-level picture runs from one edge of the
    screen to the other, wherever it sits (open page, worked example, question, "Flip it" box or glossary card): its labels grow with it
@@ -155,7 +161,13 @@ body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig
   .book[class*="strand-al-"] .worked{--box-side:23px;}
   .book[class*="strand-al-"] .flip-side{--box-side:22px;}
   .book[class*="strand-al-"] .q{--box-side:21px;}
+  /* A question answered correctly has a thicker left edge, which moves its middle. */
+  .book[class*="strand-al-"] .q.q-correct{--lean:2.5px;}
   .g-entry[class*="strand-al-"] .g-fig .term-svg{max-width:100%;}
+  /* A term's pop-up is added to the end of the page, outside the book, so it is matched from the body. */
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig svg{max-width:264px;}
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig .svg-t.small{font-size:24px;}
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig svg[viewBox^="0 0 560 "] .svg-t:not(.small):not(.big){font-size:27px;}
   .book[class*="strand-al-"] .graph-svg[viewBox^="0 0 640 "] .svg-t.small{font-size:24.1px;}
   .book[class*="strand-al-"] .graph-svg[viewBox^="0 0 720 "] .svg-t:not(.big){font-size:27.1px;}
 }

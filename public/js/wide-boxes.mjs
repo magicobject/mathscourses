@@ -9,11 +9,17 @@ const LABELS = { formula: 'Formula, scroll sideways to see all of it', table: 'T
 // A pixel or two past the text column sits in the margin beside it and is not worth a box; anything past the page is.
 const SPILL_ALLOWED_PX = 2;
 
-function isTooWide(rightPx, holder) {
-  const insideRightPx = holder.getBoundingClientRect().right - parseFloat(getComputedStyle(holder).paddingRight || '0');
-  return rightPx > insideRightPx + SPILL_ALLOWED_PX || rightPx > document.documentElement.clientWidth;
+// Judged by the content's own width, not where it happens to sit: a heading word too long for the phone can make a
+// paragraph wider than the screen, and a short formula on its far side needs no box.
+function isTooWide(contentWidthPx, holder) {
+  const style = getComputedStyle(holder);
+  const box = holder.getBoundingClientRect();
+  const insideLeftPx = box.left + parseFloat(style.paddingLeft || '0');
+  const insideWidthPx = box.right - parseFloat(style.paddingRight || '0') - insideLeftPx;
+  return contentWidthPx > insideWidthPx + SPILL_ALLOWED_PX || contentWidthPx > document.documentElement.clientWidth - insideLeftPx;
 }
 
+// Only attributes that change are written, so a box that stays a box keeps the keyboard focus.
 function setScrolling(box, scrolls, label) {
   box.classList.toggle('scroll-own', scrolls);
   if (scrolls) {
@@ -34,41 +40,70 @@ function boxFor(content, tag) {
 }
 
 function fit(content, holder) {
-  if (!holder.getClientRects().length) return; // not shown: it is measured when it is
+  if (!content.isConnected || !holder.getClientRects().length) return; // not shown: it is measured when it is
   const isTable = content.matches('table');
   const wrapper = content.parentElement.dataset.wideBox !== undefined ? content.parentElement : null;
-  if (wrapper) setScrolling(wrapper, false, ''); // measure it as it would sit without the box
+  const scrolledToPx = wrapper?.scrollLeft ?? 0;
+  wrapper?.classList.remove('scroll-own'); // measure it as it would sit without the box
   const math = isTable ? null : content.matches('math') ? content : content.querySelector('math');
-  const box = content.getBoundingClientRect();
   // A <math> element can be narrower than what it draws, so its own scroll width counts too.
-  const right = Math.max(box.right, math ? math.getBoundingClientRect().left + math.scrollWidth : box.right);
-  if (isTooWide(right, holder)) setScrolling(boxFor(content, isTable ? 'div' : 'span'), true, isTable ? LABELS.table : LABELS.formula);
+  const widthPx = Math.max(content.getBoundingClientRect().width, math?.scrollWidth ?? (isTable ? content.scrollWidth : 0));
+  const label = isTable ? LABELS.table : LABELS.formula;
+  if (isTooWide(widthPx, holder)) {
+    const box = boxFor(content, isTable ? 'div' : 'span');
+    setScrolling(box, true, label);
+    box.scrollLeft = scrolledToPx;
+  } else if (wrapper) setScrolling(wrapper, false, label);
+}
+
+// A display equation (.eq) and a wide table of working (.qtable-wide) already scroll by themselves. They still have to
+// be reachable by keyboard, including the ones inside a solution that is closed when the page loads.
+function reachScroller(scroller) {
+  if (!scroller.getClientRects().length) return;
+  const overflows = scroller.scrollWidth > scroller.clientWidth + 1;
+  const madeReachableHere = scroller.dataset.reachable !== undefined;
+  if (overflows && !scroller.hasAttribute('tabindex')) {
+    scroller.dataset.reachable = '';
+    scroller.setAttribute('tabindex', '0');
+    scroller.setAttribute('role', 'group');
+    scroller.setAttribute('aria-label', scroller.matches('.eq') ? LABELS.formula : LABELS.table);
+  } else if (!overflows && madeReachableHere) {
+    delete scroller.dataset.reachable;
+    ['tabindex', 'role', 'aria-label'].forEach((name) => scroller.removeAttribute(name));
+  }
 }
 
 export function boxWideContent(main) {
-  if (!('ResizeObserver' in window)) return;
-  const byHolder = new Map();
-  const add = (holder, job) => byHolder.set(holder, [...(byHolder.get(holder) ?? []), job]);
-  main.querySelectorAll('math').forEach((math) => {
-    // A table and a display equation scroll as a whole; a control cannot hold a second Tab stop.
-    if (math.closest('table.data, .qtable-wide, .eq, button, a, label, svg')) return;
-    const content = math.closest('.mw') ?? math;
-    const holder = content.parentElement.closest(HOLDERS);
-    if (holder) add(holder, () => fit(content, holder));
-  });
-  main.querySelectorAll('table.data').forEach((table) => {
-    const holder = table.parentElement;
-    add(holder, () => fit(table, holder));
-  });
-  // A display equation (.eq) and a wide table of working (.qtable-wide) already scroll by themselves. They still have to
-  // be reachable by keyboard, including the ones inside a solution that is closed when the page loads.
-  main.querySelectorAll('.eq, .qtable-wide').forEach((scroller) => add(scroller, () => {
-    if (!scroller.hasAttribute('tabindex') && scroller.scrollWidth > scroller.clientWidth + 1) {
-      scroller.setAttribute('tabindex', '0');
-      scroller.setAttribute('role', 'group');
-      scroller.setAttribute('aria-label', scroller.matches('.eq') ? LABELS.formula : LABELS.table);
-    }
-  }));
-  const observer = new ResizeObserver((entries) => entries.forEach((entry) => byHolder.get(entry.target)?.forEach((job) => job())));
-  byHolder.forEach((jobs, holder) => observer.observe(holder));
+  if (!('ResizeObserver' in window) || !('MutationObserver' in window)) return;
+  const jobsByHolder = new Map();
+  const watched = new WeakSet();
+  const sizes = new ResizeObserver((entries) => entries.forEach((entry) => jobsByHolder.get(entry.target)?.forEach((job) => job())));
+  const watch = (content, holder, job) => {
+    if (!holder || watched.has(content)) return;
+    watched.add(content);
+    jobsByHolder.set(holder, [...(jobsByHolder.get(holder) ?? []), job]);
+    sizes.observe(holder);
+  };
+  const scan = (root) => {
+    const within = (selector) => [...(root.matches(selector) ? [root] : []), ...root.querySelectorAll(selector)];
+    within('math').forEach((math) => {
+      // A table and a display equation scroll as a whole; a control cannot hold a second Tab stop.
+      if (math.closest('table.data, .qtable-wide, .eq, button, a, label, svg')) return;
+      const content = math.closest('.mw') ?? math;
+      const holder = content.parentElement.closest(HOLDERS);
+      watch(content, holder, () => fit(content, holder));
+    });
+    within('table.data').forEach((table) => {
+      const holder = table.parentElement.closest(HOLDERS);
+      // A table already in its box belongs to the text around the box.
+      const around = holder?.dataset.wideBox !== undefined ? holder.parentElement : holder;
+      watch(table, around, () => fit(table, around));
+    });
+    within('.eq, .qtable-wide').forEach((scroller) => watch(scroller, scroller, () => reachScroller(scroller)));
+  };
+  scan(main);
+  // Clues and wrong-answer notes are written into the page only when the student asks for them.
+  new MutationObserver((changes) => changes.forEach((change) => change.addedNodes.forEach((node) => {
+    if (node instanceof Element) scan(node);
+  }))).observe(main, { childList: true, subtree: true });
 }

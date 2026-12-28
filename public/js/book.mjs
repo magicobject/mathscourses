@@ -1014,8 +1014,9 @@ function enhanceTerms() {
     const rect = link.getBoundingClientRect();
     const width = Math.min(pop.offsetWidth, window.innerWidth - 16);
     const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-    pop.style.left = `${left + window.scrollX}px`;
-    pop.style.top = `${rect.bottom + window.scrollY + 6}px`;
+    const place = BOOK_ID === 'a-level' ? placeInView(rect, width, pop.offsetHeight, left) : { left, top: rect.bottom + 6 };
+    pop.style.left = `${place.left + window.scrollX}px`;
+    pop.style.top = `${place.top + window.scrollY}px`;
     link.setAttribute('aria-describedby', id);
     if (moveFocus) more.focus({ preventScroll: true });
     open = { link, pop, scrollY: window.scrollY, width: window.innerWidth };
@@ -1387,6 +1388,19 @@ function addTopButton() {
 // How far down the page the Top button first shows: a screenful or two, or three screens on a phone, where it is least wanted.
 function topShowsAfterPx() {
   return window.matchMedia('(max-width: 480px)').matches ? Math.max(1200, window.innerHeight * 3) : 1200;
+}
+
+// Where a tall pop-up can be seen whole: under its word, else above it, else beside it. If none of these has room it
+// stays under the word, where scrolling reaches it. Positions are within the window.
+function placeInView(word, widthPx, heightPx, leftUnderPx) {
+  const pageWidthPx = document.documentElement.clientWidth; // without the scrollbar
+  const left = Math.max(8, Math.min(leftUnderPx, pageWidthPx - widthPx - 8));
+  const under = { left, top: word.bottom + 6 };
+  if (under.top + heightPx <= window.innerHeight) return under;
+  if (word.top - 6 - heightPx >= 0) return { left, top: word.top - 6 - heightPx };
+  const beside = [word.right + 8, word.left - 8 - widthPx].find((x) => x >= 8 && x + widthPx <= pageWidthPx - 8);
+  if (beside === undefined || heightPx > window.innerHeight - 16) return under;
+  return { left: beside, top: Math.max(8, Math.min(word.top - heightPx / 2, window.innerHeight - heightPx - 8)) };
 }
 
 // A table that scrolls sideways in its own box (.data-region, the Statistics book) says so in a line above it, but only

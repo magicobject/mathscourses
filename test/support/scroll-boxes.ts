@@ -15,7 +15,15 @@ export function testNoSidewaysScroll(pages: BookPage[]): void {
         document.querySelectorAll('details').forEach((details) => { details.open = true; });
         document.querySelectorAll('main [hidden]').forEach((element) => { if (!element.closest('.calc-floating')) element.removeAttribute('hidden'); });
       });
-      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      // Clues are written into the page only when asked for, so they are asked for as a student does; and a question
+      // answered correctly gets a thicker edge.
+      await page.evaluate(async () => {
+        for (let press = 0; press < 8; press += 1) {
+          document.querySelectorAll<HTMLButtonElement>('.q button').forEach((button) => { if (/clue/i.test(button.textContent ?? '') && !button.disabled) button.click(); });
+        }
+        document.querySelectorAll('.q').forEach((question) => question.classList.add('q-correct'));
+        await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+      });
       const result = await page.evaluate(() => {
         const unreachable = Array.from(document.querySelectorAll<HTMLElement>('main *'))
           .filter((element) => /(auto|scroll)/.test(getComputedStyle(element).overflowX) && element.scrollWidth > element.clientWidth + 1)

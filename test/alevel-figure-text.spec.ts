@@ -95,3 +95,26 @@ test('/courses/a-level/differentiation-rules.html: on a phone a picture caption 
   expect(offsetsPx.length).toBeGreaterThan(0);
   expect(offsetsPx.filter((offset) => Math.abs(offset) > 2)).toEqual([]);
 });
+
+test('/courses/a-level/differentiation-basics.html: in a short laptop window a term pop-up in the middle of the screen is seen whole', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/courses/a-level/differentiation-basics.html');
+  await page.waitForLoadState('networkidle');
+  const cutOff = await page.evaluate(async () => {
+    const out: string[] = [];
+    let seen = 0;
+    for (const link of Array.from(document.querySelectorAll<HTMLAnchorElement>('main a.term[data-term]'))) {
+      if (!link.getClientRects().length) continue;
+      link.scrollIntoView({ block: 'center', behavior: 'instant' });
+      link.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      const pop = document.querySelector('.term-pop')?.getBoundingClientRect();
+      if (pop) {
+        seen += 1;
+        if (pop.top < -1 || pop.bottom > window.innerHeight + 1 || pop.right > document.documentElement.clientWidth + 1) out.push(`${link.dataset.term} ${Math.round(pop.top)}..${Math.round(pop.bottom)}`);
+      }
+    }
+    return { seen, out };
+  });
+  expect(cutOff.seen).toBeGreaterThan(0);
+  expect(cutOff.out).toEqual([]);
+});
