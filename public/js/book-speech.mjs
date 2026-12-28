@@ -2,6 +2,46 @@
 // browser dependencies, so they are unit-tested here and can also be used by the
 // build step that makes recorded audio (one "say it this way" table for both).
 
+// "p" typed straight after a number is pence unless the text does algebra with p, and "km" is kilometres unless the
+// text uses both k and m as letters. ("m" and "g" joined to a number are letters too: see isMeasurement.)
+const UNIT_AFTER_NUMBER = String.raw`(?:mm|cm|km|kg|ml|m|g|p)\b`;
+// The other side of a sum or an equation, with no unit of its own: "6", "18n", "a", "(".
+const TERM_WITHOUT_UNIT = String.raw`(?:[-\u2212]?\d+(?:\.\d+)?(?!\.?\d|\s?${UNIT_AFTER_NUMBER})|[a-z](?![A-Za-z'\u2019-])|\()`;
+// A letter on its own beside a sign or a power: "1-p", "m = 2k". Not a unit after a number ("5 m =").
+const LONE_LETTER = String.raw`(?<![A-Za-z'\u2019]|\d\s?|\b(?:N|kg)\s)([kmp])(?![A-Za-z'\u2019/-])`;
+const ALGEBRA_SIGNS = [
+  new RegExp(String.raw`${LONE_LETTER}(?=(?:\^| squared| cubed| to the power)|\s*[=+\u2212])`, 'g'),
+  new RegExp(String.raw`(?<=[=+\u2212]\s?|\d-)${LONE_LETTER}`, 'g'),
+  /\d(p)(?:\^| squared| cubed| to the power| sub\b)/g,
+  new RegExp(String.raw`\d(p)\s?[-+\u2212=]\s?(?=${TERM_WITHOUT_UNIT})`, 'g'), // "2p + q"
+  /(?:squared|cubed)\s?[+\u2212]\s?\d+(p|km)\b/g, // "s squared - 2p"
+  /to the power of \(\d+(p)\)/g,
+  /\d[a-oq-z]\s?[+\u2212]\s?\d+(p)\b/g, // "6x + 2p"
+  /\)\s?[+\u2212]\s?\d+(p)\b/g, // ") + 2p"
+  /\d(p)\)(?=\s*=|\s+over\b)/g, // "+ 4p) = 4.5", "6p) over 6"
+  /\d\((km)\)/g, // "2km = 2(km)"
+  /\bd(p) over d[a-z]\b/g,
+];
+// Weaker signs that p is a letter, which a text that talks about money overrules.
+const P_SIGNS_WITHOUT_MONEY = [
+  /(?<![A-Za-z'\u2019]|\d\s?)(p)(?![A-Za-z'\u2019/-])/g, // p on its own
+  /\d\.\d+(p)\b/g, // "0.45p"
+  /(?<!\dp\s*)\u2212\s?\d+(p)\b/g, // "-2p", not "20p - 17p"
+  /\bmean(?: is|,)?\s+\d+(p)\b/g,
+  /\d(p)\s*,\s*not\s+\d+p\b/g,
+  /\d(p)\b(?=[\s\S]*\b(?:roots?|derivative)\b)/g,
+  /\b(?:angle|marked|bracket)\b[^.]*?\d(p)\b/g,
+];
+const TALKS_ABOUT_MONEY = /\u00a3|\b(?:pence|penny|costs?)\b/i;
+
+/** The letters ("p", and "km" for k times m) that stay letters after a number in this text. */
+function lettersUsedInAlgebra(text) {
+  const signs = TALKS_ABOUT_MONEY.test(text) ? ALGEBRA_SIGNS : [...ALGEBRA_SIGNS, ...P_SIGNS_WITHOUT_MONEY];
+  const letters = new Set(signs.flatMap((sign) => [...text.matchAll(sign)].map((found) => found[1])));
+  if (letters.has('k') && letters.has('m')) letters.add('km');
+  return letters;
+}
+
 // A function's argument: a plain value or letter is said as it is; anything longer keeps its brackets.
 const bracketed = (arg) => (/^\s*[\w−-]+\s*$/.test(arg) ? arg.trim() : `(${arg.trim()})`);
 
@@ -35,9 +75,59 @@ const PRONOUNCE = [
 const WORKS_MODULO = /\b(?:mod|modulo)\b/i;
 const congruencesToWords = (text) => (WORKS_MODULO.test(text) ? text.replace(/\u2261/g, ' is congruent to ') : text);
 
+// A letter or a function a minus sign can stand before: "x" but not the "ed" of "-ed", "sqrt" and "du".
+const VARIABLE_OR_FUNCTION = String.raw`(?:[a-z]|pi|sqrt|root|ln|log|sin|cos|tan|sec|cosec|cot|sinh|cosh|tanh|d[uxt])(?![A-Za-z'\u2019]|-[A-Za-z]{2})`;
+
+// A subtraction typed with no spaces, "3-x" or "ln(x)-x"; not a hyphenated name such as "the x-y plane".
+const TYPED_SUBTRACTION = new RegExp(String.raw`(?<=[\d)!\u00b2\u00b3\u2032']|(?<![A-Za-z])[A-Za-z])-(?![a-z]\s+(?:plane|graph|diagram|axes|plot|table))(?=\(|${VARIABLE_OR_FUNCTION})`, 'g');
+
+// A subtraction of one number from another, typed with no spaces: "3-2i", "6-5/x". A range such as "11-16" is left
+// alone, and so is one with a unit ("2-3m", "4-5p") unless a sum surrounds it: "=2-4m", "7-2p=15", "{8-8s}".
+const UNIT_LETTER = '[mgslpdh]';
+const NUMBERS_SUBTRACTED = new RegExp([
+  String.raw`(?<=(?<![\w.,-])\d+)-(?=\d+(?:(?!${UNIT_LETTER})[a-z](?![A-Za-z'-])|\/[a-z(]|\s?(?:ln|sqrt)(?![A-Za-z])))`,
+  String.raw`(?<=(?:[({]|\b(?:equals|like|set)\s)\s*\d+)-(?=\d+${UNIT_LETTER}(?![A-Za-z'-]))`,
+  String.raw`(?<=(?<![\w.,-])\d+)-(?=\d+${UNIT_LETTER}(?:\s*[-+^\u00b2\u00b3)(\/]|\s+equals\b))`,
+  String.raw`(?<=(?:[\/\u00b2\u00b3]|\^)\d+)-(?=\d)`,
+  String.raw`(?<=(?:ln|log)\d+)-(?=[\d(a-z])`, // "5ln2-3"
+  String.raw`(?<=!)-(?=[\d(a-z])`, // "9!-8!"
+  String.raw`(?<=\b[n\d]C[n\d])-(?=[a-z\d](?![a-z]))`, // "nCn-r"
+].join('|'), 'g');
+
+// A minus before a short product, after a bracket or a prime: "(-pt)", "(x\u2032-ax)".
+const MINUS_PRODUCT = /(?<=[(\u2032])-(?=[abckmpqtx]{2}(?![A-Za-z'\u2019-]))/g;
+
+// A hyphen typed as a minus sign: at the start, or after a space, bracket, comma, sign or quotation mark, and before
+// a number, a bracket, a root, money, pi, a fraction or a letter on its own ("-x", not the ending "-ed").
+const HYPHEN_AS_MINUS = new RegExp(String.raw`(^|[\s([{,<>=\u2264\u2265\u2260\u2248\u00b1\u00d7\u00f7+*\/:;|"'\u2018\u201c\u2032\u2033])-(?=\d|[(\u00a3\u221a\u03b1-\u03c9]|${VARIABLE_OR_FUNCTION}|[A-Z](?![A-Za-z'\u2019-])|\s*(?:pi|the fraction)\b)`, 'g');
+
+// A word said in place of a sign must not run into the letter or number after it: a squared r then h is "r squared h".
+const sayWord = (word) => (match, offset, whole) => (/[\p{L}\d]/u.test(whole[offset + match.length] ?? '') ? ` ${word} ` : ` ${word}`);
+
+// Raised and lowered characters typed as text, which a voice skips or misreads: powers, inverses and subscripts.
+const RAISED = { '\u2070': '0', '\u00b9': '1', '\u00b2': '2', '\u00b3': '3', '\u2074': '4', '\u2075': '5', '\u2076': '6', '\u2077': '7', '\u2078': '8', '\u2079': '9', '\u207a': ' plus ', '\u207b': ' minus ', '\u207f': 'n', '\u2071': 'i', '\u1d4f': 'k', '\u02b3': 'r', '\u02e3': 'x' };
+const LOWERED = { '\u2080': 'nought', '\u2081': '1', '\u2082': '2', '\u2083': '3', '\u2084': '4', '\u2085': '5', '\u2086': '6', '\u2087': '7', '\u2088': '8', '\u2089': '9', '\u208a': 'plus', '\u208b': 'minus', '\u2099': 'n', '\u2096': 'k', '\u1d63': 'r', '\u1d62': 'i' };
+const PER_SECOND = { m: 'metres', km: 'kilometres', cm: 'centimetres', rad: 'radians' };
+const RAISED_RUN = new RegExp(`[${Object.keys(RAISED).join('')}]+`, 'g');
+const LOWERED_RUN = new RegExp(`[${Object.keys(LOWERED).join('')}]+`, 'g');
+const RAISED_AND_LOWERED = [
+  [/\u2212\u00b9/g, '\u207b\u00b9'],
+  [/\b(km|cm|rad|m) ?s\u207b\u00b9/g, (match, unit) => `${PER_SECOND[unit]} per second`],
+  [/(?<=\b(?:sin|cos|tan|sec|cosec|cot|sinh|cosh|tanh)|[A-Z)]|\b[fgh])\u207b\u00b9/g, ' inverse '],
+  [/(?<=^|\s)\u207b\u00b9/g, 'power minus 1'],
+  [/\u1d40/g, ' transpose '],
+  // A lone squared or cubed sign keeps its own words below.
+  [RAISED_RUN, (run) => (run === '\u00b2' || run === '\u00b3' ? run : ` to the power of ${[...run].map((c) => RAISED[c]).join('')} `)],
+  // A subscript that is a sum keeps its brackets, "S sub (n minus one)", as a drawn formula does.
+  [LOWERED_RUN, (run) => {
+    const words = [...run].map((c) => LOWERED[c]).join(' ');
+    return /[\u208a\u208b]/.test(run) ? ` sub (${words}) ` : ` ${words} `;
+  }],
+];
+
 const SYMBOLS = [
   [/−|–/g, ' minus '],
-  [/(^|[\s(=])-(?=\d)/g, '$1 minus '],
+  [HYPHEN_AS_MINUS, (match, before) => `${before}${before === '[' ? '' : ' '}minus `],
   [/×/g, ' times '],
   [/÷/g, ' divided by '],
   [/≈/g, ' is about '],
@@ -49,10 +139,16 @@ const SYMBOLS = [
   [/>/g, ' is greater than '],
   [/=/g, ' equals '],
   [/(?<=\s)-(?=\s)/g, ' minus '],
-  [/²/g, ' squared'],
-  [/³/g, ' cubed'],
-  [/\^2/g, ' squared'],
-  [/\^3/g, ' cubed'],
+  [TYPED_SUBTRACTION, ' minus '],
+  [NUMBERS_SUBTRACTED, ' minus '],
+  [MINUS_PRODUCT, ' minus '],
+  [/\(-\)/g, '(minus)'], // the calculator's negative key
+  [/(?<![A-Za-z])W-(?![A-Za-z])/g, 'W minus'], // the Wilcoxon sum of the negative ranks
+  [/(\btends to [a-z\d])-(?![A-Za-z\d])/g, '$1 minus'], // a limit from below
+  [/\u00b2/g, sayWord('squared')],
+  [/\u00b3/g, sayWord('cubed')],
+  [/\^2(?!\d|\.\d)/g, sayWord('squared')], // x^25 is a power of twenty-five
+  [/\^3(?!\d|\.\d)/g, sayWord('cubed')],
   [/∛/g, ' cube root of '],
   [/√/g, ' square root of '],
   [/\bm\/s\b/g, ' metres per second'],
@@ -72,8 +168,8 @@ const SYMBOLS = [
   // Any other ^ (a bracket after it, or the key itself: "type a power with ^") is put into words, or the voice drops it.
   [/\^\(/g, ' to the power of ('],
   [/\^/g, ' the hat symbol '],
-  [/°C/g, ' degrees Celsius'],
-  [/°/g, ' degrees'],
+  [/\u00b0C/g, sayWord('degrees Celsius')],
+  [/\u00b0/g, sayWord('degrees')],
   [/£\s?(\d+(?:[.,]\d+)*)/g, (match, amount) => {
     // Not a full stop after the number: "£15." is 15 pounds. Two decimal places read as pounds and pence.
     const money = /^(\d+)\.(\d\d)$/.exec(amount.replace(/,/g, ''));
@@ -82,7 +178,7 @@ const SYMBOLS = [
     if (money[1] === '0') return `${pence} pence`;
     return pence === 0 ? `${money[1]} pounds` : `${money[1]} pounds ${pence}`;
   }],
-  [/%/g, ' percent'],
+  [/%/g, sayWord('percent')],
   [/\+/g, ' plus '],
   [/(\d)\s?\/\s?(\d)/g, '$1 over $2'],
 ];
@@ -98,9 +194,20 @@ const DESCRIBES_A_THING = new Set([
   'length', 'pole', 'ladder', 'reel', 'pipe', 'weight', 'door', 'side', 'rod', 'beam', 'plank', 'cable', 'rope',
   'fence', 'wall', 'bar', 'tube', 'board', 'square', 'cube', 'ramp', 'wire', 'strip', 'sheet', 'tile', 'run',
 ]);
-const UNITS = [
+// "m" or "g" joined to a number is nearly always algebra or mechanics here ("2m + 1", "a mass of 2m", "2g newtons"),
+// and a measurement is written with a space ("2 m"). Joined, it is still a unit in a range ("2-3m"), before a word
+// that measures ("3m long", "a 5m ladder") or beside another joined unit ("1m = 100cm").
+const MEASURING_WORDS = new Set([...DESCRIBES_A_THING, 'long', 'wide', 'tall', 'high', 'deep', 'away']);
+const OTHER_JOINED_UNIT = /\d(?:mm|cm|km|kg|ml)\b/;
+const isMeasurement = (textBefore, wordAfter, typedText) => /\d-$/.test(textBefore) || MEASURING_WORDS.has(wordAfter) || OTHER_JOINED_UNIT.test(typedText);
+
+const unitsRule = (algebraLetters, typedText) => [
   [/(\d[\d.,]*)\s?(mm|cm|km|kg|ml|m|g)\b/g, (match, number, unit, offset, whole) => {
     const next = /^\s+([a-z]+)/i.exec(whole.slice(offset + match.length))?.[1]?.toLowerCase();
+    if (match === `${number}${unit}`) {
+      if (unit === 'km' && algebraLetters.has('km')) return `${number} k m`;
+      if ((unit === 'm' || unit === 'g') && !isMeasurement(whole.slice(0, offset), next, typedText)) return match;
+    }
     const [one, many] = UNIT_NAMES[unit];
     return `${number} ${number === '1' || DESCRIBES_A_THING.has(next) ? one : many}`;
   }],
@@ -294,6 +401,7 @@ export function formulaAsPrinted(alt) {
 }
 
 export function toSpoken(text) {
+  const algebraLetters = lettersUsedInAlgebra(String(text));
   // A "?" standing for a missing number beside a sign ("? + 238 = 500", "400 − ? = 175") is said "what".
   // A "?" ending a question is left alone.
   let out = joinThousands(text)
@@ -301,7 +409,10 @@ export function toSpoken(text) {
     .replace(/(?<![\w)?])\?(?=\s*[+\-−×÷=])/g, 'what')
     .replace(/(?<=\d)\/\?(?![\w])/g, ' over what') // "4/8 = 1/?"
     // Money: "85p + 45p" is pence; algebra "3p + 4" is not (an operator follows that is not followed by more money).
-    .replace(/(?<=\d)p\b(?!\s*(?:cubed|squared|to the power))(?!\s*[+\-−×÷=^²³(](?!\s*£?\d+(?:\.\d+)?p\b))/g, (match, offset, all) => (/(?<![\d.])1$/.test(all.slice(0, offset)) ? ' penny' : ' pence')) // 45p, 1p
+    .replace(/(?<=\d)p\b(?!\s*(?:cubed|squared|to the power))(?!\s*[+\-−×÷=^²³(](?!\s*£?\d+(?:\.\d+)?p\b))/g, (match, offset, all) => {
+      if (algebraLetters.has('p')) return match;
+      return /(?<![\d.])1$/.test(all.slice(0, offset)) ? ' penny' : ' pence'; // 45p, 1p
+    })
     .replace(/(?<=[+\-−×÷=]\s*)\?(?=\s*(?:[+\-−×÷=.,]|$))/g, 'what');
   // Clock times: 9:00 is "nine o'clock", 2:20 is "two twenty", 9:05 is "nine oh five"; a 24-hour time with a leading
   // zero or an hour over 12 keeps its digits in pairs, "fifteen hundred", "zero zero thirty". A ratio has spaces round its colon.
@@ -317,13 +428,14 @@ export function toSpoken(text) {
   });
   out = congruencesToWords(ratiosToWords(coordinatesToWords(out)));
   // The pronunciation table runs twice so a function inside a function, f(g(x)), is reached from the inside out.
-  for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...SYMBOLS, ...UNITS, ...BARE_UNITS]) out = out.replace(pattern, say);
+  for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...RAISED_AND_LOWERED, ...SYMBOLS, ...unitsRule(algebraLetters, String(text)), ...BARE_UNITS]) out = out.replace(pattern, say);
   out = sayLetterNames(out);
-  out = out.replace(/(?<=[A-Za-z)])-(?=\d)/g, ' minus '); // "3k-7", "x^2-4" and "(x+1)^2-5" are subtractions, not hyphens
+  out = out.replace(/(?<=(?<![A-Za-z])(?:[A-Za-z]|xy|ab|d[xut]|squared|cubed|(?:metre|gram|litre)s?)|\d[A-Za-z]+|\))-(?=\d)/g, ' minus '); // "3k-7", "x^2-4" and "(x+1)^2-5" are subtractions, not hyphens
   out = out
     .replace(/\bx0\b/g, 'x nought') // iteration: x0, x1, xn, x(n+1)
     .replace(/\bx([1-9])\b/g, 'x $1')
     .replace(/(\b|(?<=\d))xn\b/g, ' x n')
+    .replace(/\bpi r([lh])\b/g, 'pi r $1') // the letters after pi are said one at a time, or "rl" is read as a word
     .replace(/\bab\b/g, 'eigh bee') // letters side by side multiply: say each letter
     .replace(/\bxy\b/g, 'x y')
     .replace(/\)\(/g, ') times (') // (x + 2)(x + 3): brackets side by side multiply
@@ -361,3 +473,20 @@ export function splitSentences(text) {
     .filter(Boolean)
     .map((s) => ({ text: s, question: /\?$/.test(s) }));
 }
+
+// Where the voice needs a pause the page does not write. A title, a list item or a glossary line on its own often has no
+// full stop, and would run into what follows it.
+const ENDS_WITH_PUNCTUATION = /[.:?!,;\u2026]["'\u2019\u201d)\]]*$/;
+const LEADS_IN = /\b(?:and|are|as|by|for|give|gives|has|if|is|of|or|so|stores|that|the|then|upwards|use|when|where|with)$/i;
+const CARRIES_ON = /^(?:(?:and|all|because|but|or|so)\b|=)/;
+
+/** A heading or an only-bold paragraph: words is the title, lineWords everything on its line. */
+export const titleNeedsStop = ({ words, lineWords }) => words !== '' && words === lineWords && !ENDS_WITH_PUNCTUATION.test(words);
+
+/** A "Key idea:" line followed by a new sentence or formula, not one that leads into it ("... then"). */
+export const keyIdeaNeedsStop = (words, nextWords) => /^Key idea\b/.test(words) && /^[A-Z]/.test(nextWords)
+  && !ENDS_WITH_PUNCTUATION.test(words) && !LEADS_IN.test(words);
+
+/** A list item or glossary line followed by another, unless one sentence wraps across the two. */
+export const lineNeedsStop = (words, nextWords) => words !== '' && !ENDS_WITH_PUNCTUATION.test(words)
+  && !LEADS_IN.test(words) && !CARRIES_ON.test(nextWords);

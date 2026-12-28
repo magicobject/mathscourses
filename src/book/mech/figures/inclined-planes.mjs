@@ -41,7 +41,7 @@ const unknown = { unknown: true };
 /** Slopes drawn longer, or with the block elsewhere on them, so the labels around the block are clear of the lines. */
 const SLOPE_ROOM = Object.freeze({
   'faded-parts-38': { blockAlong: 0.72 }, 'q-horizontal-40': { blockAlong: 0.64 }, 'ratio-37': { blockAlong: 0.68 },
-  'faded-perp-40': { slopeLength: 540, blockAlong: 0.55 }, 'gentle-25': { slopeLength: 600, blockAlong: 0.55 }, 'steep-55': { slopeLength: 480, blockAlong: 0.62 }, 'weight-parts': { slopeLength: 680, blockAlong: 0.5 },
+  'faded-perp-40': { slopeLength: 540, blockAlong: 0.55 }, 'gentle-25': { slopeLength: 600, blockAlong: 0.55 }, 'steep-55': { slopeLength: 600, headroom: 60, blockAlong: 0.45 }, 'weight-parts': { slopeLength: 680, blockAlong: 0.5 },
 });
 const slope = (name, angle, forces, title, desc, extra = {}) => inclinedPlane({ id: `inclined-planes-${name}`, angle, forces, title, desc, ...SLOPE_ROOM[name], ...extra });
 
@@ -85,7 +85,7 @@ export const FIGURES = {
   'inclined-planes-gentle-25': () => slope('gentle-25', 25, [weight(1.4, '30 N', { labelSide: 'below' }), reaction(drawn(1.4 * cosOf(25))), ...partsOfWeight(25, 1.4, '30')],
     'A weight of 30 newtons on a slope at 25 degrees',
     'A slope at 25 degrees with a block on it. A solid arrow labelled 30 N points straight down, and R points away from the slope. Dashed arrows show the two parts of the weight: a short one down the slope and a long one into the slope.'),
-  'inclined-planes-steep-55': () => slope('steep-55', 55, [weight(1.4, '30 N'), reaction(drawn(1.4 * cosOf(55))), ...partsOfWeight(55, 1.4, '30', { sinSide: 'above' })],
+  'inclined-planes-steep-55': () => slope('steep-55', 55, [weight(1.4, '30 N'), reaction(drawn(1.4 * cosOf(55))), ...partsOfWeight(55, 1.4, '30', { sinSide: 'above' }).map((part) => (part.angle === INTO_SLOPE ? { ...part, labelSide: 'below', labelNudge: 20 } : part))],
     'A weight of 30 newtons on a slope at 55 degrees',
     'A slope at 55 degrees with a block on it. A solid arrow labelled 30 N points straight down, and R points away from the slope. Dashed arrows show the two parts of the weight: a long one down the slope and a short one into the slope.'),
   'inclined-planes-faded-parts-38': () => slope('faded-parts-38', 38, [weight(1.4), reaction(drawn(1.4 * cosOf(38))), ...partsOfWeight(38, 1.4, 'W', { sinSide: 'below' })],

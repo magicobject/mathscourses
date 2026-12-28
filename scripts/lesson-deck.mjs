@@ -106,6 +106,7 @@ export function lessonDeck(plan, { outline, questionsOf, render }) {
   ], { ...picture(q.svg), table: q.table, notes: [...answerLines(q), ...notes] });
 
   add(`${plan.topicTitle}: ${plan.title}`, paragraphs([`GCSE Maths, ${plan.strandName}. Lesson ${plan.number} of ${plan.count}.`, `${SITE_HOST}/courses/gcse/${plan.topicId}.html`]), {
+    layout: 'title',
     notes: [`Timings: starter ${LESSON_MINUTES.starter} minutes, main lesson ${LESSON_MINUTES.main}, plenary ${LESSON_MINUTES.plenary}.`, `Plan: ${SITE_HOST}/courses/gcse/lessons/${plan.slug}.html`, main.notes],
   });
   // The hook is written to the teacher and often ends with its own answer, so it is never on a slide.
@@ -166,7 +167,8 @@ export function lessonDeck(plan, { outline, questionsOf, render }) {
     const rest = set.filter((n) => !(hinge && n === main.hinge.n));
     const shown = rest.slice(0, MOST_CHECK_SLIDES_PER_SECTION);
     for (const n of shown) questionSlide(planned.title.replace(/^Check your knowledge:\s*/i, 'Check: '), questions.get(n));
-    if (rest.length > shown.length) add('Now on your own', paragraphs([`Questions ${rest.slice(shown.length).join(', ')} on the topic page.`, `${SITE_HOST}/courses/gcse/${plan.topicId}.html`]), { notes: rest.slice(shown.length).map((n) => `Question ${n}: ${questions.get(n).answer}`) });
+    const left = rest.slice(shown.length);
+    if (left.length) add('Where to review this lesson', paragraphs([`${left.length === 1 ? 'Question' : 'Questions'} ${left.join(', ')} on the topic page.`, `${SITE_HOST}/courses/gcse/${plan.topicId}.html`]), { notes: left.map((n) => `Question ${n}: ${questions.get(n).answer}`) });
   }
   hingeSlide();
   if (main.misconceptions.length) add('Watch out', bullets(outline.traps.length ? outline.traps : main.misconceptions.map((m) => m.text)), { notes: main.misconceptions.map((m) => `Question ${m.n}: ${m.text}`) });

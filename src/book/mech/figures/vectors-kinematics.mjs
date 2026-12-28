@@ -62,7 +62,7 @@ function arcSvg(cx, cy, { from, to, label: text, radius = 56 }) {
  * in the plane's own units. `guides`: [[x1, y1, x2, y2]] dashed lines (components, a path's extension). `angle`: { at,
  * from, to, label }. `words`: [{ x, y, text }] a name beside a guide. `key: true` adds a key of the arrow styles drawn.
  */
-export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vectors = [], guides = [], words = [], angle = null, key = false, id, title, desc }) {
+export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vectors = [], guides = [], words = [], angle = null, key = false, unnumberedX = null, id, title, desc }) {
   const [xmin, xmax, xstep] = x;
   const [ymin, ymax, ystep] = y;
   const shape = (ymax - ymin) / (xmax - xmin);
@@ -71,6 +71,8 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
   const [bottom, plotWidth] = [key ? 104 : 56, WIDTH - LEFT - RIGHT];
   const height = TOP + bottom + plotWidth * shape;
   const p = plane({ xmin, xmax, ymin, ymax, xstep, ystep, width: WIDTH, height, left: LEFT, right: RIGHT, top: TOP, bottom, xlabel: axisUnit ? `x (${axisUnit})` : 'x', ylabel: '' });
+  // `unnumberedX` leaves one number off the x-axis, where lines run both above and below its tick. The tick stays.
+  const withoutNumber = (svg) => (unnumberedX === null ? svg : svg.replace(new RegExp(`<text class="svg-t small"[^<]*text-anchor="middle">${unnumberedX}</text>`), ''));
   // The x axis's name stands a little further out than plane() puts it, clear of the last number at the size it is on a phone.
   const nameClearOfNumbers = (svg) => (xmin > 0 ? svg.replace(/<text[^<]*>O<\/text>/, '') : svg).replace(`x="${fmt(p.X(xmax) + 18)}" y="`, `x="${fmt(p.X(xmax) + 28)}" y="`);
   p.raw(`<text class="svg-t alt" data-axis="y" x="${fmt(p.X(Math.min(Math.max(0, xmin), xmax)) + 14)}" y="${fmt(p.Y(ymax) + 4)}" text-anchor="start">${axisUnit ? `y (${axisUnit})` : 'y'}</text>`);
@@ -107,7 +109,7 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
       return `<g class="key-item" data-key="${kind}">${arrowSvg(keyX, height - 16 - 8, keyX + sample, height - 16 - 8, kind)}<text class="svg-t small" x="${keyX + sample + gap}" y="${height - 16}" text-anchor="start">${KIND_WORDS[kind]}</text></g>`;
     }).join('')}</g>`);
   }
-  return withHalos(nameClearOfNumbers(p.svg({ id, title, desc }))).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
+  return withHalos(withoutNumber(nameClearOfNumbers(p.svg({ id, title, desc })))).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
 }
 
 /** The rules the page's figures draw, as functions of t in seconds. */
@@ -210,7 +212,7 @@ export const FIGURES = {
     desc: 'A graph of y against x with equal scales. From the origin, a dashed arrow labelled u points down and to the right. A dotted arrow with a double head, labelled a, points up and to the left.',
   }),
   'vectors-kinematics-worked-change': xy({
-    id: 'vectors-kinematics-worked-change', axisUnit: '', x: [0, 16, 2], y: [-8, 4, 2],
+    id: 'vectors-kinematics-worked-change', unnumberedX: 10, axisUnit: '', x: [0, 16, 2], y: [-8, 4, 2],
     vectors: [{ at: [0, 0], by: [2, -7], kind: 'velocity', label: 'u', labelAt: { dx: 10, dy: 4 } }, { at: [0, 0], by: [14, 2], kind: 'velocity', label: 'v', labelAt: { dy: -6 } }, { at: [2, -7], by: [12, 9], kind: 'velocity', label: 'v \u2212 u', labelAt: { dx: -206, dy: 196, anchor: 'start' } }], key: true,
     title: 'Two velocity arrows from the origin, at the start and 3 seconds later, and the arrow from the tip of the first to the tip of the second',
     desc: 'A graph of y against x with equal scales. From the origin a short dashed arrow labelled u points down and slightly right, and a long dashed arrow labelled v points almost along the x-axis to the right and a little up. A third dashed arrow, labelled v minus u, goes from the tip of u to the tip of v and closes the triangle.',
