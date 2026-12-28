@@ -431,9 +431,37 @@ test('a minus is heard in typed answers with logs, pi, factorials and short prod
 });
 
 test('a range with units stays a range, unless the letters are clearly maths', () => {
-  assert.equal(toSpoken('like 4m-6'), 'like four metres minus six');
   assert.equal(toSpoken('wait 2-3m, then 5-10m or 4-5p'), 'wait two-three metres, then five-ten metres or four-five pence');
   assert.equal(toSpoken('x = 2-4p+4 and {8-8s}'), 'x equals two minus four p plus four and the set eight minus eight s');
+});
+
+test('a letter typed after a number is said as a letter when the text does algebra with it', () => {
+  assert.equal(toSpoken('(Type it like 4m-6.)'), '(Type it like four m minus six.)');
+  assert.equal(toSpoken('(Type it like 3m-5.)'), '(Type it like three m minus five.)');
+  assert.equal(toSpoken('(Type it like 5m^2.)'), '(Type it like five m squared.)');
+  assert.equal(toSpoken('Write the square as 2m+1.'), 'Write the square as two m plus one.');
+  assert.equal(toSpoken('30m+20 and 6m+10'), 'thirty m plus twenty and six m plus ten');
+  assert.equal(toSpoken('Solve m squared \u2212 5m \u2212 14 = 0'), 'Solve m squared minus five m minus fourteen equals zero');
+  assert.equal(toSpoken('(4g^2) \u2212 g^2, and v = 2g x'), '(four g squared) minus g squared, and v equals two g x');
+  assert.equal(toSpoken('2g = -6'), 'two g equals minus six');
+  assert.equal(toSpoken('h = v squared, all over (2g)'), 'h equals v squared, all over (two g)');
+  assert.equal(toSpoken('10g = 20g sin theta'), 'ten g equals twenty g sin theta');
+  assert.equal(toSpoken('10 = 3m + c'), 'ten equals three m plus c');
+  assert.equal(toSpoken('dp over dt = 0.15p'), 'dp over dt equals zero point one five p');
+  assert.equal(toSpoken('Why is N(30p, 30p(1-p)) poor?'), 'Why is N(thirty p, thirty p(one minus p)) poor?');
+  assert.equal(toSpoken('With \u03b1\u03b2 = m, show it is k^3 \u2212 3km.'), 'With \u03b1\u03b2 equals m, show it is k cubed minus three k m.');
+});
+
+test('a unit after a number is still a unit, even in a sum or beside a variable', () => {
+  assert.equal(toSpoken('25p + 90p'), 'twenty-five pence plus ninety pence');
+  assert.equal(toSpoken('It is 30 m below.'), 'It is thirty metres below.');
+  assert.equal(toSpoken('2.8 kg + 900 g'), 'two point eight kilograms plus nine hundred grams');
+  assert.match(toSpoken('At 28p per kWh, that is 12 \u00d7 28 = 336p = \u00a33.36.'), /^At twenty-eight pence per kWh/);
+  assert.equal(toSpoken('1m = 100cm'), 'one metre equals one hundred centimetres');
+  assert.equal(toSpoken('5m + 10cm'), 'five metres plus ten centimetres');
+  assert.equal(toSpoken('A ball of mass m = 2 kg is 5 m up.'), 'A ball of mass m equals two kilograms is five metres up.');
+  assert.equal(toSpoken('g = 9.8, so a 40 g egg'), 'g equals nine point eight, so a forty grams egg');
+  assert.equal(toSpoken('Walk 3km, then 2m more.'), 'Walk three kilometres, then two metres more.');
 });
 
 test('the letters after pi are said one at a time', () => {
@@ -446,7 +474,8 @@ test('superscript and subscript characters are put into words', () => {
   assert.equal(toSpoken('15 m s\u207b\u00b9 and rad s\u207b\u00b9'), 'fifteen metres per second and radians per second');
   assert.equal(toSpoken('x\u2074, r\u207f, z\u207b\u1d4f and \u03c9\u207f\u207b\u00b9'), 'x to the power of four, r to the power of n, z to the power of minus k and \u03c9 to the power of n minus one');
   assert.equal(toSpoken('U\u1d40U equals I'), 'U transpose U equals I');
-  assert.equal(toSpoken('t\u2081t\u2082, z\u2080 and S\u2099\u208b\u2081'), 't one t two, z nought and S n minus one');
+  assert.equal(toSpoken('t\u2081t\u2082 and z\u2080'), 't one t two and z nought');
+  assert.equal(toSpoken('S\u2099 \u2212 S\u2099\u208b\u2081 and u\u2099\u208a\u2081'), 'S n minus S sub (n minus one) and u sub (n plus one)');
 });
 
 test('a bold title on its own line needs a full stop, bold words in a sentence do not', () => {
@@ -464,10 +493,18 @@ test('a key idea with no stop gets one before a new sentence, not when it leads 
   assert.equal(keyIdeaNeedsStop('Some other line', 'Stage 1'), false);
 });
 
+test('a line ending in give, gives, use, stores or upwards leads into what follows', () => {
+  for (const lead of ['give', 'gives', 'use', 'stores', 'upwards']) {
+    assert.equal(keyIdeaNeedsStop(`Key idea: the rule ${lead}`, 'M = 1'), false, lead);
+    assert.equal(lineNeedsStop(`this ${lead}`, 'the probability'), false, lead);
+  }
+});
+
 test('a list item or glossary line gets a pause, a wrapped sentence does not', () => {
   assert.equal(lineNeedsStop('1 km = 1000 m', '1 kg = 1000 g'), true);
   assert.equal(lineNeedsStop('v = u + at', 's = ut'), true);
   assert.equal(lineNeedsStop('each is between 0 and 1, and', 'the sum is 1'), false);
   assert.equal(lineNeedsStop('the angles are equal', 'or the sides match'), false);
   assert.equal(lineNeedsStop('Done.', 'Next'), false);
+  assert.equal(lineNeedsStop('det A = 2 \u00d7 3', '= 6'), false);
 });

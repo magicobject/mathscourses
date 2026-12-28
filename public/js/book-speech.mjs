@@ -2,6 +2,33 @@
 // browser dependencies, so they are unit-tested here and can also be used by the
 // build step that makes recorded audio (one "say it this way" table for both).
 
+// A letter typed straight after a number is a unit ("4m", "25p") unless the text does algebra with it ("4m-6", "5m^2",
+// "g = 9.8 ... 2g"). The letters found here are then said as letters where they follow a number.
+const POWER_WORDS = String.raw`(?:\^| squared| cubed| to the power)`;
+const UNIT_AFTER_NUMBER = String.raw`(?:mm|cm|km|kg|ml|m|g|p)\b`;
+// The other side of a sum or an equation, with no unit of its own: "6", "18n", "a", "(".
+const TERM_WITHOUT_UNIT = String.raw`(?:[-\u2212]?\d+(?:\.\d+)?(?!\.?\d|\s?${UNIT_AFTER_NUMBER})|[a-z](?![A-Za-z'\u2019-])|\()`;
+const NUMBER_WITH_LETTER = [
+  new RegExp(String.raw`\d(m|g|p)${POWER_WORDS}`, 'g'), // "5m^2"
+  new RegExp(String.raw`\d(m|g|p)\s?[-+\u2212=]\s?(?=${TERM_WITHOUT_UNIT})`, 'g'), // "4m-6", "2g = -6"
+  /\bd([mgp]) over d[a-z]\b/g, // "dp over dt"
+  /\bover \(\d+(m|g|p)\)/g, // "all over (2g)"
+  /\d(g)(?=\s?(?:sin|cos|tan)\b)/g, // "20g sin": a weight along a slope
+];
+// A letter on its own beside a sign or a power: "m = 2k", "1-p", "g squared - 1". Not a unit after a number ("5 m =").
+const LONE_LETTER = String.raw`(?<![A-Za-z'\u2019]|\d\s?|\b(?:N|kg)\s)([kmgp])(?![A-Za-z'\u2019/-])`;
+const LETTER_AS_VARIABLE = [
+  new RegExp(String.raw`${LONE_LETTER}(?=${POWER_WORDS}|\s*[=+\u2212])`, 'g'),
+  new RegExp(String.raw`(?<=[=+\u2212]\s?|\d-)${LONE_LETTER}`, 'g'),
+];
+
+/** The letters ("m", "g", "p", and "km" for k times m) that stay letters after a number in this text. */
+function lettersUsedInAlgebra(text) {
+  const letters = new Set([...NUMBER_WITH_LETTER, ...LETTER_AS_VARIABLE].flatMap((pattern) => [...text.matchAll(pattern)].map((found) => found[1])));
+  if (letters.has('k') && letters.has('m')) letters.add('km');
+  return letters;
+}
+
 // A function's argument: a plain value or letter is said as it is; anything longer keeps its brackets.
 const bracketed = (arg) => (/^\s*[\w−-]+\s*$/.test(arg) ? arg.trim() : `(${arg.trim()})`);
 
@@ -78,7 +105,11 @@ const RAISED_AND_LOWERED = [
   [/\u1d40/g, ' transpose '],
   // A lone squared or cubed sign keeps its own words below.
   [RAISED_RUN, (run) => (run === '\u00b2' || run === '\u00b3' ? run : ` to the power of ${[...run].map((c) => RAISED[c]).join('')} `)],
-  [LOWERED_RUN, (run) => ` ${[...run].map((c) => LOWERED[c]).join(' ')} `],
+  // A subscript that is a sum keeps its brackets, "S sub (n minus one)", as a drawn formula does.
+  [LOWERED_RUN, (run) => {
+    const words = [...run].map((c) => LOWERED[c]).join(' ');
+    return /[\u208a\u208b]/.test(run) ? ` sub (${words}) ` : ` ${words} `;
+  }],
 ];
 
 const SYMBOLS = [
@@ -150,8 +181,9 @@ const DESCRIBES_A_THING = new Set([
   'length', 'pole', 'ladder', 'reel', 'pipe', 'weight', 'door', 'side', 'rod', 'beam', 'plank', 'cable', 'rope',
   'fence', 'wall', 'bar', 'tube', 'board', 'square', 'cube', 'ramp', 'wire', 'strip', 'sheet', 'tile', 'run',
 ]);
-const UNITS = [
+const unitsRule = (algebraLetters) => [
   [/(\d[\d.,]*)\s?(mm|cm|km|kg|ml|m|g)\b/g, (match, number, unit, offset, whole) => {
+    if (algebraLetters.has(unit) && match === `${number}${unit}`) return unit === 'km' ? `${number} k m` : match;
     const next = /^\s+([a-z]+)/i.exec(whole.slice(offset + match.length))?.[1]?.toLowerCase();
     const [one, many] = UNIT_NAMES[unit];
     return `${number} ${number === '1' || DESCRIBES_A_THING.has(next) ? one : many}`;
@@ -346,6 +378,7 @@ export function formulaAsPrinted(alt) {
 }
 
 export function toSpoken(text) {
+  const algebraLetters = lettersUsedInAlgebra(String(text));
   // A "?" standing for a missing number beside a sign ("? + 238 = 500", "400 − ? = 175") is said "what".
   // A "?" ending a question is left alone.
   let out = joinThousands(text)
@@ -353,7 +386,10 @@ export function toSpoken(text) {
     .replace(/(?<![\w)?])\?(?=\s*[+\-−×÷=])/g, 'what')
     .replace(/(?<=\d)\/\?(?![\w])/g, ' over what') // "4/8 = 1/?"
     // Money: "85p + 45p" is pence; algebra "3p + 4" is not (an operator follows that is not followed by more money).
-    .replace(/(?<=\d)p\b(?!\s*(?:cubed|squared|to the power))(?!\s*[+\-−×÷=^²³(](?!\s*£?\d+(?:\.\d+)?p\b))/g, (match, offset, all) => (/(?<![\d.])1$/.test(all.slice(0, offset)) ? ' penny' : ' pence')) // 45p, 1p
+    .replace(/(?<=\d)p\b(?!\s*(?:cubed|squared|to the power))(?!\s*[+\-−×÷=^²³(](?!\s*£?\d+(?:\.\d+)?p\b))/g, (match, offset, all) => {
+      if (algebraLetters.has('p')) return match;
+      return /(?<![\d.])1$/.test(all.slice(0, offset)) ? ' penny' : ' pence'; // 45p, 1p
+    })
     .replace(/(?<=[+\-−×÷=]\s*)\?(?=\s*(?:[+\-−×÷=.,]|$))/g, 'what');
   // Clock times: 9:00 is "nine o'clock", 2:20 is "two twenty", 9:05 is "nine oh five"; a 24-hour time with a leading
   // zero or an hour over 12 keeps its digits in pairs, "fifteen hundred", "zero zero thirty". A ratio has spaces round its colon.
@@ -369,7 +405,7 @@ export function toSpoken(text) {
   });
   out = congruencesToWords(ratiosToWords(coordinatesToWords(out)));
   // The pronunciation table runs twice so a function inside a function, f(g(x)), is reached from the inside out.
-  for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...RAISED_AND_LOWERED, ...SYMBOLS, ...UNITS, ...BARE_UNITS]) out = out.replace(pattern, say);
+  for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...RAISED_AND_LOWERED, ...SYMBOLS, ...unitsRule(algebraLetters), ...BARE_UNITS]) out = out.replace(pattern, say);
   out = sayLetterNames(out);
   out = out.replace(/(?<=(?<![A-Za-z])(?:[A-Za-z]|xy|ab|d[xut]|squared|cubed|(?:metre|gram|litre)s?)|\d[A-Za-z]+|\))-(?=\d)/g, ' minus '); // "3k-7", "x^2-4" and "(x+1)^2-5" are subtractions, not hyphens
   out = out
@@ -418,8 +454,8 @@ export function splitSentences(text) {
 // Where the voice needs a pause the page does not write. A title, a list item or a glossary line on its own often has no
 // full stop, and would run into what follows it.
 const ENDS_WITH_PUNCTUATION = /[.:?!,;\u2026]["'\u2019\u201d)\]]*$/;
-const LEADS_IN = /\b(?:and|are|as|by|for|has|if|is|of|or|so|that|the|then|when|where|with)$/i;
-const CARRIES_ON = /^(?:and|all|because|but|or|so)\b/;
+const LEADS_IN = /\b(?:and|are|as|by|for|give|gives|has|if|is|of|or|so|stores|that|the|then|upwards|use|when|where|with)$/i;
+const CARRIES_ON = /^(?:(?:and|all|because|but|or|so)\b|=)/;
 
 /** A heading or an only-bold paragraph: words is the title, lineWords everything on its line. */
 export const titleNeedsStop = ({ words, lineWords }) => words !== '' && words === lineWords && !ENDS_WITH_PUNCTUATION.test(words);

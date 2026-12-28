@@ -543,7 +543,10 @@ test.describe('reading options and listen', () => {
         node.innerHTML = html;
         return node;
       };
+      const wrappedSum = make('<p class="g-example"><span class="g-line">det A = 2 \u00d7 3</span><span class="g-line">= 6</span></p>');
+      wrappedSum.className = 'g-entry';
       return {
+        wrapped: unitText(wrappedSum),
         page: (speechUnits(document) as { text: string }[]).map((unit) => unit.text),
         sentence: unitText(make('<p><b>The sine rule</b> says this.</p><p>Find <b>AB</b></p>')),
         list: unitText(make('<h2>Your path</h2><ul><li>Warm-up</li></ul>')),
@@ -561,6 +564,7 @@ test.describe('reading options and listen', () => {
     expect(spoken.sentence).toBe('The sine rule says this. Find eigh B');
     expect(spoken.list).toBe('Your path. Warm-up');
     expect(spoken.titled).toBe('Ready? Go.');
+    expect(spoken.wrapped).not.toContain('. equals');
     expect(spoken.keyIdea).toBe('Key idea: two stages. Lift one kilometre equals one thousand metres. one kilogram equals one thousand grams');
     expect(spoken.entry).toBe('Term. Examples: eigh times eigh is eigh squared. two plus two. Flip it: done.');
   });

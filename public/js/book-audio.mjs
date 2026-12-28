@@ -78,7 +78,7 @@ export function unitText(node) {
     clone.querySelector('h3')?.append('. ');
     // Each part of an entry (every example, "Watch out", "Flip it") is said on its own.
     // The lines first, then the paragraphs that hold them, so a line that ends a paragraph gets one stop, not two.
-    for (const part of [...clone.querySelectorAll('.g-line'), ...clone.querySelectorAll('p')]) if (lineNeedsStop(trimmed(part), '')) part.append('.');
+    for (const part of [...clone.querySelectorAll('.g-line'), ...clone.querySelectorAll('p')]) if (lineNeedsStop(trimmed(part), trimmed(part.nextElementSibling))) part.append('.');
     clone.querySelectorAll('p, .g-line, p > b').forEach((n) => n.append(' '));
   }
   clone.querySelectorAll('.frac').forEach((f) => {
