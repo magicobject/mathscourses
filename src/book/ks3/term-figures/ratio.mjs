@@ -45,7 +45,7 @@ export const RATIO_FIGURES = {
     text(200, 156, 'change', 'lg c-hl'), text(160, 190, 'change &divide; original &times; 100', 'lg')),
 
   vat: figure('A bar for the price before tax with a fifth-sized piece added on the end for tax, and the total bar underneath',
-    rect(30, 50, 200, 40, 'fb'), rect(230, 50, 40, 40, 'fy s-hl'), text(130, 76, 'price: 100%', 'lg'), text(250, 76, '20%', 'sm c-hl'), text(250, 108, 'VAT', 'lg c-hl'),
+    rect(30, 50, 200, 40, 'fb'), rect(230, 50, 40, 40, 'fy s-hl'), text(130, 76, 'price: 100%', 'lg'), text(250, 40, '20%', 'sm c-hl'), text(250, 108, 'VAT', 'lg c-hl'),
     path('M30 120 H270', 's-teal'), text(150, 146, 'you pay: 120%', 'lg c-teal'), text(160, 190, 'VAT is a tax added to the price', 'sm')),
 
   'profit-and-loss': figure('Two pairs of bars: a cost bar with a longer selling bar below it, the extra piece marked profit, and a cost bar with a shorter selling bar below it, the missing piece marked loss',

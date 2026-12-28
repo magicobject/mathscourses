@@ -190,21 +190,24 @@ function graphPlotter(box) {
   clip.append(svg('rect', { x: edge, y: edge, width: span, height: span }));
   pic.append(clip);
   const labelEvery = range > 6 ? 2 : 1;
+  // drawn after the line, so that a number the line runs through sits over it on its halo
+  const axisNumbers = [];
   for (let v = -range; v <= range; v += 1) {
     pic.append(svg('line', { x1: px(v), y1: edge, x2: px(v), y2: edge + span, class: 'gp-grid' }), svg('line', { x1: edge, y1: py(v), x2: edge + span, y2: py(v), class: 'gp-grid' }));
     if (v !== 0 && v % labelEvery === 0) {
-      const lx = svg('text', { x: px(v), y: py(0) + 18, class: 'gp-label', 'text-anchor': 'middle' });
+      // hung below the x axis, so no size of lettering reaches up into it; beside the y axis, clear of a point on it
+      const lx = svg('text', { x: px(v), y: py(0) + 7, class: 'gp-label', 'text-anchor': 'middle', 'dominant-baseline': 'hanging' });
       lx.textContent = written(v);
-      const ly = svg('text', { x: px(0) - 6, y: py(v) + 5, class: 'gp-label', 'text-anchor': 'end' });
+      const ly = svg('text', { x: px(0) - 11, y: py(v), class: 'gp-label', 'text-anchor': 'end', 'dominant-baseline': 'central' });
       ly.textContent = written(v);
       if (v % 2 !== 0) { lx.setAttribute('class', 'gp-label gp-label-minor'); ly.setAttribute('class', 'gp-label gp-label-minor'); }
-      pic.append(lx, ly);
+      axisNumbers.push(lx, ly);
     }
   }
   pic.append(svg('line', { x1: edge, y1: py(0), x2: edge + span, y2: py(0), class: 'gp-axis' }), svg('line', { x1: px(0), y1: edge, x2: px(0), y2: edge + span, class: 'gp-axis' }));
   const line = svg('line', { class: 'gp-line', 'clip-path': `url(#${clipId})` });
   const dot = svg('circle', { r: 7, class: 'gp-dot' });
-  pic.append(line, dot);
+  pic.append(line, dot, ...axisNumbers);
 
   const mInput = make('input', { type: 'number', id: `gp-m-${plotterCount}`, class: 'gp-input', step: '0.5', min: String(-range), max: String(range), value: String(m), inputmode: 'decimal' });
   const cInput = make('input', { type: 'number', id: `gp-c-${plotterCount}`, class: 'gp-input', step: '0.5', min: String(-range), max: String(range), value: String(c), inputmode: 'decimal' });
@@ -490,45 +493,137 @@ if (unitMain) {
   const NEAR_PX = 2;
   const overlaps = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
   const rotatedPivot = /rotate\((-?[\d.]+)[ ,]+(-?[\d.]+)[ ,]+(-?[\d.]+)\)/;
+  // Numbers drawn last for their halo, with where each came from: the order labels are written in decides which of two that
+  // overlap is hidden, so it is put back before every fit.
+  const drawnLast = new WeakMap();
   const restoreGraph = (picture) => {
+    for (const { label, parent, next } of (drawnLast.get(picture) ?? []).reverse()) parent.insertBefore(label, next);
+    drawnLast.delete(picture);
     if (picture.dataset.viewBox) picture.setAttribute('viewBox', picture.dataset.viewBox);
     picture.style.removeProperty('--qfig-unit');
     for (const label of picture.querySelectorAll('text')) {
       if (label.dataset.x !== undefined) { label.setAttribute('x', label.dataset.x); label.setAttribute('y', label.dataset.y); }
       if (label.dataset.transform) label.setAttribute('transform', label.dataset.transform);
-      label.classList.remove('qfig-label-hidden');
+      label.classList.remove('qfig-label-hidden', 'qfig-halo');
+      label.style.removeProperty('stroke');
+      label.style.removeProperty('stroke-width');
     }
   };
-  // C9: a plotted point can sit right under or beside an axis number (the points at x = -1 and x = 1 sit under their numbers). Each
-  // axis number that covers a point steps to the other side of its axis: an x number moves above the axis, a y number to the right
-  // of it. The step is made only when the new place is clear of every point and every other label and inside the picture.
-  const POINT_MAX_PX = 24;
-  const keepNumbersOffPoints = (picture) => {
+  // No line runs through an axis number (C9 and after): the axis itself can strike it at phone sizes, and a plotted line or point can
+  // sit on it. First a row of x numbers moves down (or a column of y numbers left) by a few pixels, so they stay level and stay
+  // by their marks. A number still struck steps to the other side of its axis. Where neither can be clear (a plotted line that
+  // runs along the number), the number is drawn last with a halo of the page's colour behind it, as a label with its own
+  // background. Numbers that are not on a straight axis (a protractor's scale) are never moved: a struck one only takes a halo.
+  const drawnPoints = (picture) => {
+    const points = [];
+    for (const shape of picture.querySelectorAll('line, path, polyline, polygon, circle, ellipse, rect')) {
+      const matrix = shape.getScreenCTM();
+      if (!matrix || shape.closest('defs, marker, clipPath') || shape.getClientRects().length === 0) continue;
+      const style = getComputedStyle(shape);
+      const isStroked = style.stroke !== 'none' && parseFloat(style.strokeOpacity) >= 0.3;
+      // a faint grid line is meant to run under the numbers; its black default fill is not a shape
+      if (style.stroke !== 'none' && !isStroked) continue;
+      if (!isStroked && (style.fill === 'none' || parseFloat(style.fillOpacity) < 0.5)) continue;
+      const scale = Math.hypot(matrix.a, matrix.b);
+      const reach = (isStroked ? (parseFloat(style.strokeWidth) * scale) / 2 : 0) + 0.5;
+      const length = shape.getTotalLength();
+      for (let along = 0; along <= length; along += 1 / scale) {
+        const point = shape.getPointAtLength(along).matrixTransform(matrix);
+        points.push({ x: point.x, y: point.y, reach });
+      }
+    }
+    return points;
+  };
+  // The digits are the middle of the label's box: above and below them is empty line space.
+  const isStruck = (label, points) => {
+    const box = label.getBoundingClientRect();
+    const top = box.top + box.height * 0.2;
+    const bottom = box.bottom - box.height * 0.2;
+    return points.some((point) => point.x >= box.left - point.reach && point.x <= box.right + point.reach && point.y >= top - point.reach && point.y <= bottom + point.reach);
+  };
+  const moveBy = (label, dx, dy) => {
+    label.setAttribute('x', String(Number(label.getAttribute('x')) + dx));
+    label.setAttribute('y', String(Number(label.getAttribute('y')) + dy));
+  };
+  const pageColour = (element) => {
+    for (let at = element; at; at = at.parentElement) {
+      const colour = getComputedStyle(at).backgroundColor;
+      if (colour !== 'rgba(0, 0, 0, 0)' && colour !== 'transparent') return colour;
+    }
+    return '#fff';
+  };
+  const keepNumbersClear = (picture) => {
+    if (picture.getBoundingClientRect().width === 0) return;
+    const [, , viewWidth] = picture.getAttribute('viewBox').split(/\s+/).map(Number);
+    const unitsPerPixel = viewWidth / picture.getBoundingClientRect().width;
+    const points = drawnPoints(picture);
+    const numbers = [...picture.querySelectorAll('text.qfig-tick')].filter((label) => label.getClientRects().length > 0);
+    const others = () => [...picture.querySelectorAll('text')].filter((label) => label.getClientRects().length > 0);
+    const isClear = (label) => !isStruck(label, points)
+      && !others().some((other) => other !== label && overlaps(label.getBoundingClientRect(), other.getBoundingClientRect()));
+    // x numbers on one axis share a height, y numbers share their right-hand end
+    const axisRows = [];
+    for (const [alignment, shared, direction] of [['middle', 'y', { x: 0, y: 1 }], ['end', 'x', { x: -1, y: 0 }]]) {
+      const lines = new Map();
+      for (const label of numbers.filter((number) => number.getAttribute('text-anchor') === alignment && !number.hasAttribute('transform'))) {
+        const at = Math.round(Number(label.getAttribute(shared)));
+        lines.set(at, [...(lines.get(at) ?? []), label]);
+      }
+      for (const row of lines.values()) if (row.length >= 3) axisRows.push({ row, direction });
+    }
+    // on a graph nearly every number is on an axis; a protractor's scale has only a few that happen to line up
+    if (axisRows.reduce((total, { row }) => total + row.length, 0) * 2 < numbers.length) axisRows.length = 0;
+    for (const { row, direction } of axisRows) {
+      const homes = row.map((label) => ({ x: Number(label.getAttribute('x')), y: Number(label.getAttribute('y')) }));
+      const shiftRow = (pixels) => row.forEach((label, index) => {
+        label.setAttribute('x', String(homes[index].x + direction.x * pixels * unitsPerPixel));
+        label.setAttribute('y', String(homes[index].y + direction.y * pixels * unitsPerPixel));
+      });
+      // the smallest shift that leaves fewest numbers struck, never so far that a number leaves its mark
+      let best = { pixels: 0, count: Infinity };
+      for (let pixels = 0; pixels <= 6 && best.count > 0; pixels += 2) {
+        shiftRow(pixels);
+        const count = row.filter((label) => isStruck(label, points)).length;
+        if (count < best.count) best = { pixels, count };
+      }
+      shiftRow(best.pixels);
+    }
+    const onAxis = new Set(axisRows.flatMap(({ row }) => row));
+    for (const number of numbers) {
+      if (!isStruck(number, points)) continue;
+      const home = { x: number.getAttribute('x'), y: number.getAttribute('y') };
+      const size = number.getBoundingClientRect();
+      if (onAxis.has(number) && number.getAttribute('text-anchor') === 'middle') moveBy(number, 0, -(size.height + 8) * unitsPerPixel);
+      else if (onAxis.has(number)) moveBy(number, (size.width + 12) * unitsPerPixel, 0);
+      const box = number.getBoundingClientRect();
+      const frame = picture.getBoundingClientRect();
+      if (onAxis.has(number) && isClear(number) && box.left >= frame.left && box.right <= frame.right && box.top >= frame.top && box.bottom <= frame.bottom) continue;
+      number.setAttribute('x', home.x);
+      number.setAttribute('y', home.y);
+      number.classList.add('qfig-halo');
+      number.style.stroke = pageColour(picture);
+      number.style.strokeWidth = `${(4 * unitsPerPixel).toFixed(2)}px`;
+      drawnLast.set(picture, [...(drawnLast.get(picture) ?? []), { label: number, parent: number.parentNode, next: number.nextSibling }]);
+      picture.append(number);
+    }
+  };
+  // The viewBox grows just enough that no label is cut off.
+  const growToLabels = (picture) => {
     const frame = picture.getBoundingClientRect();
     if (frame.width === 0) return;
-    const [, , viewWidth] = picture.getAttribute('viewBox').split(/\s+/).map(Number);
-    const unitsPerPixel = viewWidth / frame.width;
-    const points = [...picture.querySelectorAll('circle')].filter((dot) => dot.getClientRects().length > 0 && dot.getBoundingClientRect().width < POINT_MAX_PX);
-    if (points.length === 0) return;
-    // A label's box has about 2px of empty line space above and below its digits, so that much touching a point is not a collision.
-    const LINE_SPACE_PX = 2;
-    const hit = (a, b) => a.left < b.right && b.left < a.right && a.top + LINE_SPACE_PX < b.bottom && b.top < a.bottom - LINE_SPACE_PX;
-    const labels = [...picture.querySelectorAll('text')].filter((label) => label.getClientRects().length > 0);
-    for (const number of labels.filter((label) => label.classList.contains('qfig-tick'))) {
-      if (!points.some((dot) => hit(number.getBoundingClientRect(), dot.getBoundingClientRect()))) continue;
-      const home = { x: Number(number.getAttribute('x')), y: Number(number.getAttribute('y')) };
-      const size = number.getBoundingClientRect();
-      const step = number.getAttribute('text-anchor') === 'middle'
-        ? { x: 0, y: -(size.height + 6) * unitsPerPixel }
-        : { x: (size.width + 10) * unitsPerPixel, y: 0 };
-      number.setAttribute('x', String(home.x + step.x));
-      number.setAttribute('y', String(home.y + step.y));
-      const moved = number.getBoundingClientRect();
-      const isClear = moved.left >= frame.left && moved.right <= frame.right && moved.top >= frame.top && moved.bottom <= frame.bottom
-        && !points.some((dot) => hit(moved, dot.getBoundingClientRect()))
-        && !labels.some((other) => other !== number && hit(moved, other.getBoundingClientRect()));
-      if (!isClear) { number.setAttribute('x', String(home.x)); number.setAttribute('y', String(home.y)); }
+    const [minX, minY, width, height] = picture.getAttribute('viewBox').split(/\s+/).map(Number);
+    const unitsPerPixel = width / frame.width;
+    const overflow = { left: 0, right: 0, top: 0, bottom: 0 };
+    for (const label of picture.querySelectorAll('text')) {
+      if (label.getClientRects().length === 0) continue;
+      const box = label.getBoundingClientRect();
+      overflow.left = Math.max(overflow.left, frame.left - box.left + NEAR_PX);
+      overflow.right = Math.max(overflow.right, box.right - frame.right + NEAR_PX);
+      overflow.top = Math.max(overflow.top, frame.top - box.top + NEAR_PX);
+      overflow.bottom = Math.max(overflow.bottom, box.bottom - frame.bottom + NEAR_PX);
     }
+    if (Math.max(overflow.left, overflow.right, overflow.top, overflow.bottom) <= NEAR_PX) return;
+    picture.setAttribute('viewBox', [minX - overflow.left * unitsPerPixel, minY - overflow.top * unitsPerPixel, width + (overflow.left + overflow.right) * unitsPerPixel, height + (overflow.top + overflow.bottom) * unitsPerPixel].map((value) => Math.round(value * 100) / 100).join(' '));
   };
   const fitGraph = (picture) => {
     picture.dataset.viewBox ??= picture.getAttribute('viewBox');
@@ -538,7 +633,7 @@ if (unitMain) {
       if (label.hasAttribute('transform')) label.dataset.transform ??= label.getAttribute('transform');
     }
     restoreGraph(picture);
-    if (!graphPhone.matches || picture.getBoundingClientRect().width === 0) { keepNumbersOffPoints(picture); return; }
+    if (!graphPhone.matches || picture.getBoundingClientRect().width === 0) { keepNumbersClear(picture); growToLabels(picture); return; }
     const shown = () => [...picture.querySelectorAll('text')].filter((label) => label.getClientRects().length > 0);
     const rect = (label) => label.getBoundingClientRect();
     for (let pass = 0; pass < 5; pass += 1) {
@@ -580,11 +675,13 @@ if (unitMain) {
       }
       picture.setAttribute('viewBox', [minX - overflow.left * unitsPerPixel, minY - overflow.top * unitsPerPixel, width + (overflow.left + overflow.right) * unitsPerPixel, height + (overflow.top + overflow.bottom) * unitsPerPixel].map((value) => Math.round(value * 100) / 100).join(' '));
     }
-    keepNumbersOffPoints(picture);
+    keepNumbersClear(picture);
+    growToLabels(picture);
   };
   const fitQuestionGraphs = () => {
     for (const picture of unitMain.querySelectorAll('svg.qfig-graph')) {
-      const key = `${graphPhone.matches}:${Math.round(picture.getBoundingClientRect().width)}`;
+      // the page's colour is part of the key: a halo is drawn in it, so a change of theme or tint fits the graph again
+      const key = `${graphPhone.matches}:${pageColour(picture)}:${Math.round(picture.getBoundingClientRect().width)}`;
       if (picture.dataset.fitKey === key) continue;
       fitGraph(picture);
       if (key.endsWith(':0') === false) picture.dataset.fitKey = key;
@@ -598,6 +695,8 @@ if (unitMain) {
   };
   window.addEventListener('resize', queueFit);
   graphPhone.addEventListener('change', queueFit);
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', queueFit);
+  new MutationObserver(queueFit).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
   unitMain.addEventListener('toggle', queueFit, true); // a graph inside a closed <details> has no size until it opens
 
   const tidyUnitPage = () => { labelAnswerBoxes(); tidyControls(); markQuestionGraphs(); queueFit(); };
