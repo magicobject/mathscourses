@@ -99,11 +99,11 @@ function angleArc(cx, cy, from, to, text, radius = 62, labelRadius = radius + 30
  * A dimension line from pixel x `fromX` to `toX` on the row at `y`, with end ticks and a dashed guide from `guideTop` to each
  * end. `data` is the attributes that say which positions it joins (left out when an end is an unknown).
  */
-function dimensionLine(fromX, toX, y, text, guideTop, data = '', fromGuideTop = guideTop) {
+function dimensionLine(fromX, toX, y, text, guideTop, data = '', fromGuideTop = guideTop, textAfter = false) {
   const guide = (px, top = guideTop) => `<line class="guide" x1="${fmt(px)}" y1="${fmt(top)}" x2="${fmt(px)}" y2="${fmt(y + 8)}"/>`;
   return `<g class="dimension"${data} data-label="${esc(text)}">${guide(fromX, fromGuideTop)}${guide(toX)}<line class="axis" x1="${fmt(fromX)}" y1="${y}" x2="${fmt(toX)}" y2="${y}"/>`
     + `<line class="tick" x1="${fmt(fromX)}" y1="${y - 8}" x2="${fmt(fromX)}" y2="${y + 8}"/><line class="tick" x1="${fmt(toX)}" y1="${y - 8}" x2="${fmt(toX)}" y2="${y + 8}"/>`
-    + `<text class="svg-t small" x="${fmt((fromX + toX) / 2)}" y="${y - 12}" text-anchor="middle">${label(text)}</text></g>`;
+    + `<text class="svg-t small" x="${fmt(textAfter ? toX + 12 : (fromX + toX) / 2)}" y="${textAfter ? y + 10 : y - 12}" text-anchor="${textAfter ? 'start' : 'middle'}">${label(text)}</text></g>`;
 }
 
 const hatchedLine = (x1, y1, x2, y2, side) => {
@@ -237,7 +237,7 @@ function rodFigure(meta, { length, rodPixels = 380, wall = false, string = null,
   distances.forEach((distance, row) => {
     const rowY = lowest + 30 + row * 52;
     const guideTop = rodY + ROD_THICKNESS / 2 + 6;
-    parts.push(dimensionLine(x(distance.from), x(distance.to), rowY, distance.text, guideTop, '', distance.belowPivotName ? rodY + 96 : guideTop));
+    parts.push(dimensionLine(x(distance.from), x(distance.to), rowY, distance.text, guideTop, '', distance.belowPivotName ? rodY + 96 : guideTop, distance.textAfter === true));
   });
   const height = lowest + 30 + Math.max(distances.length, 1) * 52 + (distances.length ? 0 : -30);
   return wrapFigure('rod', meta, 720, height, parts.join(''), ` data-length="${length}"`);
@@ -487,7 +487,7 @@ export const FIGURES = {
     length: 3,
     supports: [pivot(1, 'C')],
     loads: [load(0, '24 N', { force: 24 }), load(1.5, '6 N', { force: 6 }), load(3, '10 N', { force: 10 })],
-    distances: [span(0, 1, '1 m'), span(1, 1.5, '0.5 m'), span(1, 3, '2 m')],
+    distances: [span(0, 1, '1 m'), span(1, 1.5, '0.5 m', { textAfter: true }), span(1, 3, '2 m')],
   }),
   'moments-q-two-forces': () => beamFigure('q-two-forces', {
     title: 'Two forces on a light rod pivoted at C',

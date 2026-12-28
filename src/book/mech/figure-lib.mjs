@@ -141,7 +141,7 @@ function angleLabelBox(cx, cy, { from, to, label: text = '', radius = 64, labelO
 
 /** In this book a narrow angle gets a bigger arc, so its label has room between the two arms. */
 function roomFor(mark, usual) {
-  if (isAnotherBook || mark.right) return mark;
+  if (isAnotherBook || mark.right || mark.keepArc) return mark; // keepArc: the usual arc reads better here
   const half = Math.abs(((((mark.to - mark.from) % 360) + 540) % 360) - 180) / 2;
   return { ...mark, radius: Math.max(mark.radius ?? usual, Math.min(140, Math.ceil(26 / Math.sin(radians(half))) - 10)) };
 }
@@ -1036,7 +1036,7 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     const [speedX, speedY] = polar(arrowTipX, arrowTipY, SPEED_LABEL_GAP, angle + 90);
     const sideways = Math.cos(radians(angle + 90));
     const speedAnchor = sideways > 0.3 ? 'start' : sideways < -0.3 ? 'end' : 'middle';
-    parts.push(`<text class="svg-t alt halo" x="${fmt(speedX)}" y="${fmt(speedY)}" text-anchor="${speedAnchor}">${label(labels.speed)}</text>`);
+    parts.push(`<text class="svg-t alt halo" x="${fmt(speedX - (components?.speedClear ?? 0))}" y="${fmt(speedY)}" text-anchor="${speedAnchor}">${label(labels.speed)}</text>`);
     speedLabelTop = Math.min(speedLabelTop, speedY - 24);
   }
   if (angle !== 0) {
@@ -1060,7 +1060,7 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     if (angle !== 0) {
       // A steep angle's vertical part is labelled to its right, above the angle's label; a shallow one inside the triangle, where the angle's label is to the right.
       parts.push(arrowSvg(acrossX, arrowStartY, acrossX, arrowTipY, { kind: 'motion', data: ' data-component="up"' }));
-      if (components.up) parts.push(`<text class="svg-t small alt halo" x="${fmt(acrossX + 14)}" y="${fmt(angle < 0 ? arrowTipY + 8 : angle >= SHALLOW_ANGLE ? startY - (components.upLow ? 10 : 46) : arrowTipY + 8)}" text-anchor="${'start'}">${label(components.up)}</text>`);
+      if (components.up) parts.push(`<text class="svg-t small alt halo" x="${fmt(acrossX + 14)}" y="${fmt(angle < 0 ? arrowTipY + 8 : angle >= SHALLOW_ANGLE ? startY - (46) : arrowTipY + 8)}" text-anchor="${'start'}">${label(components.up)}</text>`);
     }
   }
   parts.push(`<circle class="pt" cx="${fmt(startX)}" cy="${fmt(startY)}" r="7"/><circle class="pt" data-landing="true" cx="${fmt(landX)}" cy="${groundY}" r="7"/>`);

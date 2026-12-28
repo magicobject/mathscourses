@@ -211,7 +211,8 @@ export const FIGURES = {
   // ---- lesson 3: rough slopes, at rest ----
   'friction-slope-parts': () => inclinedPlane({
     id: 'friction-slope-parts',
-    blockAlong: 0.72,
+    blockAlong: 0.6,
+    slopeLength: 620,
     title: 'The weight of a block on a slope, split into two parts',
     desc: 'A block labelled 2 kilograms on a slope at 30 degrees, marked theta at the foot. Solid arrows: W straight down, R away from the slope at a right angle to it, and F, the friction, up the slope. Two dashed arrows are the parts of W, not extra forces: W sine theta down the slope, as long as F, and W cosine theta into the slope, as long as R. The angle between W and the dashed arrow into the slope is also marked theta.',
     angle: 30,
@@ -295,7 +296,7 @@ export const FIGURES = {
     title: 'A sledge hauled up a snowy hill',
     desc: 'A block on a slope at 25 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down and an arrow labelled R points away from the slope at a right angle to it. An arrow labelled 150 N points up the slope and an arrow labelled F, the friction, points down the slope. A dotted arrow labelled a, up the slope, shows the acceleration.',
     angle: 25,
-    others: [alongSlope('150 N', 'up', { length: 0.7, labelSide: 'above' }), frictionDownSlope, alongSlope('a', 'up', { kind: 'acceleration', length: 0.8 })],
+    others: [alongSlope('150 N', 'up', { length: 0.7 }), frictionDownSlope, alongSlope('a', 'up', { kind: 'acceleration', length: 0.8 })],
   }),
   'friction-q-down-35': () => onSlope('q-down-35', {
     title: 'A block sliding down a slope with a known acceleration',
