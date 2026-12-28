@@ -30,7 +30,7 @@ const GCSE_PAGES = builtPages(join(PUBLIC_DIR, 'courses', 'gcse'))
   .sort();
 
 // Pictures whose labels once sat on a line or a box edge: no drawn stroke may run through any of their labels.
-const CLEAR_OF_STROKES = ['ap-p2', 'cp11', 'cp12', 'ff-ratio-0', 'ff-ratio-1', 'sm-lq1', 'ff-bearings-1'];
+const CLEAR_OF_STROKES = ['ap-p2', 'cp11', 'cp12', 'ff-ratio-0', 'ff-ratio-1', 'sm-lq1', 'ff-bearings-1', 'so12'];
 
 /** Runs in the page: everything wrong with the pictures matching `selector`, one line each. */
 function pictureProblems({ selector, minPx, clearOfStrokes }: { selector: string; minPx: number; clearOfStrokes: string[] }): { pictures: number; problems: string[] } {
