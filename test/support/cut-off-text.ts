@@ -83,8 +83,10 @@ const unreachablePopUpText = (): string[] => {
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       if (!node.textContent?.trim() || node.parentElement?.closest('title,desc')) continue;
       range.selectNodeContents(node);
+      // A picture clips its own words, so they are judged against its edges, not only the pop-up's.
+      const bounds = node.parentElement?.closest('svg')?.getBoundingClientRect() ?? box;
       for (const rect of Array.from(range.getClientRects())) {
-        if (rect.right > Math.min(box.right, screenWidth) + 2 || rect.left < Math.max(box.left, 0) - 2) problems.add(`pop-up ${term.slice(0, 30)}: "${node.textContent.trim().slice(0, 40)}" is cut off`);
+        if (rect.right > Math.min(box.right, bounds.right, screenWidth) + 2 || rect.left < Math.max(box.left, bounds.left, 0) - 2) problems.add(`pop-up ${term.slice(0, 30)}: "${node.textContent.trim().slice(0, 40)}" is cut off`);
       }
     }
   }
@@ -98,7 +100,9 @@ export function testNoTextIsCutOff(bookName: string, bookPages: BookPage[]) {
     for (const bookPage of bookPages) {
       test(`${bookPage.path}: no words are cut off or past the screen`, async ({ page }: { page: Page }) => {
         await page.goto(bookPage.path, { waitUntil: 'load' });
-        await page.evaluate(() => document.fonts.ready);
+        // Every face, not only those the page has used so far: a pop-up opened later would otherwise be measured in the
+        // stand-in font, which on some systems is much wider than the one the reader sees.
+        await page.evaluate(() => Promise.all(Array.from(document.fonts, (face) => face.load())));
         await page.evaluate(openEverything);
         expect(await page.evaluate(unreachableText)).toEqual([]);
         expect(await page.evaluate(unreachablePopUpText)).toEqual([]);
