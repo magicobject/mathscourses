@@ -50,7 +50,8 @@ export function unitText(node) {
   // A glossary entry reads as: the term, its meaning, examples, watch-out and flip-it, then what its picture shows.
   // The strand chips, "See also" and "Taught in" lines are for the eye and are left out.
   if (entry) clone.querySelectorAll('.chip, .g-see, .g-used, .g-fig').forEach((n) => n.remove());
-  clone.querySelectorAll('.listen, .qnum, .term-pop').forEach((n) => n.remove());
+  // On a phone a reference note folds under a copy of its own bold heading (foldOnPhone in book.mjs): read the heading once.
+  clone.querySelectorAll('.listen, .qnum, .term-pop, .phone-fold > summary').forEach((n) => n.remove());
   if (!entry) dropLeadingLabels(clone);
   // A drawn formula is read by its spoken version (the alttext the build wrote): its text content would run "2 to the power of 5" together as "25".
   clone.querySelectorAll('math[alttext]').forEach((m) => m.replaceWith(` ${formulaAsPrinted(m.getAttribute('alttext'))} `));

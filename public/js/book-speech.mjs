@@ -69,6 +69,9 @@ const SYMBOLS = [
   [/′/g, ' prime '],
   [/ξ/g, ' xi '],
   [/x10\^(-?)/g, (m, neg) => ` times ten to the power of ${neg ? 'minus ' : ''}`], // typed standard form, "3.2x10^5"
+  // Any other ^ (a bracket after it, or the key itself: "type a power with ^") is put into words, or the voice drops it.
+  [/\^\(/g, ' to the power of ('],
+  [/\^/g, ' the hat symbol'],
   [/°C/g, ' degrees Celsius'],
   [/°/g, ' degrees'],
   [/£\s?(\d+(?:[.,]\d+)*)/g, (match, amount) => {
