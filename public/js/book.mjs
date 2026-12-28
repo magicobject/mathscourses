@@ -5,6 +5,7 @@
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
 import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, hasSquaredBracket, squaredBracketMessage, questionOptions, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs';
+import { boxWideContent } from './wide-boxes.mjs';
 import { createMatrixGrid } from './book-matrix-grid.mjs';
 import { mathOptionName, mixedOptionName } from './book-option-name.mjs';
 import { review, isDue, sanitize } from './book-queue.mjs';
@@ -2140,6 +2141,7 @@ function start() {
   startExplain(BOOK_ID);
   enhanceTerms();
   enhanceEquations();
+  if (BOOK_ID === 'a-level' || BOOK_ID === 'further') boxWideContent(document.querySelector('main.book'));
   enhanceGlossary();
   updateProgress();
   document.querySelector('[data-reset-progress]')?.addEventListener('click', () => {

@@ -5,8 +5,9 @@ import { ALEVEL_PAGES, ALEVEL_TOPICS } from './support/alevel-pages';
 // drawn width over the viewBox width, so a new figure on a wide canvas, or a box that narrows the column, can shrink it
 // without anyone noticing on a laptop. The sizes that hold this are in public/css/book-alevel.css.
 const MIN_RENDERED_LABEL_PX = 12;
-// A small phone, and both ends of the widths just above the 480px phone rules in book.css.
-const SCREEN_WIDTHS_PX = [320, 481, 560] as const;
+// A small phone, both ends of the widths just above the 480px phone rules in book.css, then the first width past the phone pictures,
+// a tablet and a laptop.
+const SCREEN_WIDTHS_PX = [320, 481, 560, 561, 768, 1280] as const;
 
 for (const screenWidthPx of SCREEN_WIDTHS_PX) {
   test.describe(`A-level Pure figure text is at least ${MIN_RENDERED_LABEL_PX}px on a ${screenWidthPx}px screen`, () => {
@@ -83,3 +84,14 @@ for (const screenWidthPx of [320, 500, 560]) {
     await browser.close();
   });
 }
+
+test('/courses/a-level/differentiation-rules.html: on a phone a picture caption in a list lines up with the text of its item', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/courses/a-level/differentiation-rules.html');
+  const offsetsPx = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('ul.tick li figure > figcaption')).map((caption) => {
+    const textLeft = (element: HTMLElement) => element.getBoundingClientRect().left + parseFloat(getComputedStyle(element).paddingLeft);
+    return Math.round(textLeft(caption) - textLeft(caption.closest('li') as HTMLElement));
+  }));
+  expect(offsetsPx.length).toBeGreaterThan(0);
+  expect(offsetsPx.filter((offset) => Math.abs(offset) > 2)).toEqual([]);
+});
