@@ -285,7 +285,7 @@ export const ENERGY_KINDS = Object.freeze({
 
 const BAR_AREA_TOP = 24;
 const BAR_AREA_HEIGHT = 260;
-const BAR_WIDTH = 56;
+const BAR_WIDTH = 44; // narrow, so a value beside a bar stops short of the next bar
 const MIN_SEGMENT_HEIGHT = 30; // a segment thinner than this could not hold its label
 const KEY_ROW = 34;
 
@@ -335,7 +335,7 @@ export function energyBars({ states, hideValues = false, unit = 'J', id, title, 
 
   const parts = [`<line class="axis" x1="20" y1="${baseY}" x2="${WIDTH - 20}" y2="${baseY}"/>`];
   states.forEach((state, index) => {
-    const barX = 20 + index * columnWidth + 12;
+    const barX = 20 + index * columnWidth + 2; // the last bar's label needs the room on the right
     let y = baseY;
     const segments = [];
     for (const part of [...state.parts].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))) {
@@ -346,7 +346,7 @@ export function energyBars({ states, hideValues = false, unit = 'J', id, title, 
       const text = hideValues ? ENERGY_KINDS[part.kind].short : `${ENERGY_KINDS[part.kind].short} = ${num(part.value)} ${unit}`;
       segments.push(`<g class="energy-part" data-kind="${part.kind}"${hideValues ? '' : ` data-value="${num(part.value)}"`}>`
         + `<rect${segmentFill(id, part.kind)} x="${fmt(barX)}" y="${fmt(y)}" width="${BAR_WIDTH}" height="${fmt(height)}"/>`
-        + `<text class="svg-t small" x="${fmt(barX + BAR_WIDTH + 10)}" y="${fmt(y + height / 2 + 8)}" text-anchor="start">${label(text)}</text></g>`);
+        + `<text class="svg-t small" x="${fmt(barX + BAR_WIDTH + 8)}" y="${fmt(y + height / 2 + 8)}" text-anchor="start">${label(text)}</text></g>`);
     }
     parts.push(`<g class="energy-state" data-state="${esc(state.label)}"${hideValues ? '' : ` data-total="${num(totals[index])}"`}>${segments.join('')}`
       + `<text class="svg-t small state-name" x="${fmt(index === 0 ? 20 : barX + BAR_WIDTH / 2)}" y="${baseY + 32}" text-anchor="${index === 0 ? 'start' : 'middle'}">${label(state.label)}</text></g>`);
