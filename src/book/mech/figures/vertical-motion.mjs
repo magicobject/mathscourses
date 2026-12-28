@@ -172,7 +172,7 @@ export const FIGURES = {
     desc: 'A tower 50 metres high, with a vertical line marking the 50 metres. One stone is at the top, at height 50 metres, marked dropped, u = 0. The other is at the ground, at height 0, with a dashed arrow pointing up labelled 25 metres per second. An arrow marked plus points up, the positive direction.',
   }),
   'vertical-motion-meeting': () => motionGraph({
-    kind: 'displacement-time', curve: (t) => 50 - 0.5 * GRAVITY * t * t, domain: [0, Math.sqrt(100 / GRAVITY)], lineLabel: 'dropped', labelAt: { dx: 8, dy: -50 },
+    kind: 'displacement-time', curve: (t) => 50 - 0.5 * GRAVITY * t * t, domain: [0, Math.sqrt(100 / GRAVITY)], lineLabel: 'dropped', labelAt: { dx: -130, dy: -268, anchor: 'start' },
     second: { curve: (t) => 25 * t - 0.5 * GRAVITY * t * t, domain: [0, 25 / 4.9], label: 'thrown up', labelAt: { dx: 6, dy: -44, anchor: 'start' } },
     x: [0, 6, 1], y: [0, 55, 10], yName: 'height',
     marks: [{ t: 2, y: 30.4, label: 'meet', dx: 14, dy: -12 }], tickHalo: true, rightMargin: 190,

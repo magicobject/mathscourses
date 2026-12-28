@@ -294,7 +294,7 @@ export const FIGURES = {
     title: 'A sledge hauled up a snowy hill',
     desc: 'A block on a slope at 25 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down and an arrow labelled R points away from the slope at a right angle to it. An arrow labelled 150 N points up the slope and an arrow labelled F, the friction, points down the slope. A dotted arrow labelled a, up the slope, shows the acceleration.',
     angle: 25,
-    others: [alongSlope('150 N', 'up', { length: 0.7 }), frictionDownSlope, alongSlope('a', 'up', { kind: 'acceleration', length: 0.8 })],
+    others: [alongSlope('150 N', 'up', { length: 0.7, labelSide: 'above' }), frictionDownSlope, alongSlope('a', 'up', { kind: 'acceleration', length: 0.8 })],
   }),
   'friction-q-down-35': () => onSlope('q-down-35', {
     title: 'A block sliding down a slope with a known acceleration',

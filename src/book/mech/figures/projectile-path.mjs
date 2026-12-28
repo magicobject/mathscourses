@@ -136,7 +136,7 @@ export const FIGURES = {
     desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both pass through the target point 48 metres across and 10 metres up. The solid curve is flat and long, and the dashed curve is steep and shorter. Both come back to the ground.',
   }),
   'projectile-path-worked-level': () => pathGraph({
-    id: 'projectile-path-worked-level', speed: 20, tangents: tangentsThrough(20, 35, 0), names: ['flat', 'steep'],
+    id: 'projectile-path-worked-level', speed: 20, tangents: tangentsThrough(20, 35, 0), names: ['flat', 'steep'], labelAt: { dx: -300, dy: -104 }, secondLabelAt: { dx: -90, dy: -150, anchor: 'start' },
     x: [0, 40, 10], y: [0, 20, 5], marks: [{ t: 35, y: 0, label: 'target', dx: 0, dy: -48, anchor: 'middle' }],
     title: 'Two paths at 20 metres per second to a target on the ground 35 metres away',
     desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both come down at the target on the ground 35 metres away. The solid curve is low and flat, and the dashed curve rises higher and is steep.',
@@ -227,7 +227,7 @@ export const FIGURES = {
     desc: 'Height y in metres against distance across x in metres, not drawn at equal scales. Two curves leave the launch point at the origin and both pass through the marked point, the top of a wall that stands 30 metres across with its top 2.5 metres up. The solid curve is flat and the dashed curve is steep. The wall is an upright line from the ground to the marked point.',
   }),
   'projectile-path-worked-wall-between': () => wallGraph({
-    id: 'projectile-path-worked-wall-between', speed: 21, tangents: [0.5, 2.5], names: ['flat', 'steep'],
+    id: 'projectile-path-worked-wall-between', speed: 21, tangents: [0.5, 2.5], names: ['flat', 'steep'], labelAt: { dx: -200, dy: -16 },
     secondLabelAt: STEEP_NAME_AT, wall: { x: 30, height: 2.5 }, between: { tangent: 1, name: 'between: clears', nameAt: { x: 38, y: 12 } },
     x: [0, 50, 10], y: [0, 20, 5], marks: [{ t: 30, y: 2.5, label: 'wall', dx: 16, dy: -10 }],
     title: 'A path between the two grazing paths, passing well above the wall',

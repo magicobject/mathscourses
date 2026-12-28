@@ -128,7 +128,7 @@ export const FIGURES = {
   'kinematics-graphs-three-sections': displacement(
     'kinematics-graphs-three-sections', 'Displacement against time for a particle that moves away from O, rests, then moves back past O',
     'A graph with time in seconds across and displacement in metres up. The line rises, then runs level, then falls below the time axis.',
-    [[0, 0], [4, 12], [7, 12], [12, -8]], [0, 13, 1], [-8, 16, 4], { xLabelShift: { 11: 4 } },
+    [[0, 0], [4, 12], [7, 12], [12, -8]], [0, 13, 1], [-8, 16, 4], { xLabelShift: { 11: 7 } },
   ),
   'kinematics-graphs-curve-speeding-up': () => motionGraph({
     tickHalo: true,
@@ -380,6 +380,6 @@ export const FIGURES = {
   'kinematics-graphs-exam-cyclist': displacement(
     'kinematics-graphs-exam-cyclist', 'Displacement against time for a cyclist on a straight road',
     'A graph with time in seconds across and displacement in metres up. The line rises from the origin, runs level, then falls below the time axis.',
-    [[0, 0], [6, 30], [14, 30], [20, -6]], [0, 22, 2], [-12, 30, 6], { xLabelShift: { 20: 14 } },
+    [[0, 0], [6, 30], [14, 30], [20, -6]], [0, 22, 2], [-12, 30, 6], { xLabelShift: { 20: 12, 22: 8 } },
   ),
 };

@@ -139,6 +139,13 @@ function angleLabelBox(cx, cy, { from, to, label: text = '', radius = 64, labelO
   return labelBox([tx, ty + 7, 'middle'], text);
 }
 
+/** In this book a narrow angle gets a bigger arc, so its label has room between the two arms. */
+function roomFor(mark, usual) {
+  if (isAnotherBook || mark.right) return mark;
+  const half = Math.abs(((((mark.to - mark.from) % 360) + 540) % 360) - 180) / 2;
+  return { ...mark, radius: Math.max(mark.radius ?? usual, Math.min(140, Math.ceil(26 / Math.sin(radians(half))) - 10)) };
+}
+
 /** An arc about (cx, cy) from direction `from` to direction `to`, with its label beyond the middle of the arc. A right
  * angle is a small square instead. */
 function angleMarkSvg(cx, cy, { from, to, label: text = '', radius = 64, labelOffset = 28, right = false, labelAt = null }) {
@@ -337,13 +344,26 @@ const fittedTo = (shape, name) => (isAnotherBook || !name || shape.radius !== un
 
 const KEY_WORDS = Object.freeze({ force: 'force', motion: 'motion', velocity: 'velocity', acceleration: 'acceleration' });
 
+/** Where each entry of a key starts, how long its sample arrow is and how far its word is from it. In this book each entry
+ * leaves room for its own word, so no sample arrow runs into the word before it. */
+export function keyPlaces(words) {
+  if (isAnotherBook) return words.map((word, index) => ({ x: 40 + index * 190, sample: 56, gap: 14 }));
+  let next = 16;
+  return words.map((word) => {
+    const place = { x: next, sample: 56, gap: 12 };
+    next += place.sample + place.gap + nameWidth(word) + 22;
+    return place;
+  });
+}
+
 /** A key along the bottom of a figure (at height `y`): a short sample of each kind of arrow drawn, with its name, so the
  * line style says what the arrow is. Only the kinds present in `kinds` are listed. */
 function keySvg(kinds, y) {
   const present = ARROW_KINDS.filter((kind) => kinds.includes(kind));
+  const places = keyPlaces(present.map((kind) => KEY_WORDS[kind]));
   const items = present.map((kind, index) => {
-    const x = 40 + index * 190;
-    return `<g class="key-item" data-key="${kind}">${arrowSvg(x, y - 8, x + 56, y - 8, { kind })}<text class="svg-t small" x="${x + 70}" y="${y}" text-anchor="start">${KEY_WORDS[kind]}</text></g>`;
+    const { x, sample, gap } = places[index];
+    return `<g class="key-item" data-key="${kind}">${arrowSvg(x, y - 8, x + sample, y - 8, { kind })}<text class="svg-t small" x="${x + sample + gap}" y="${y}" text-anchor="start">${KEY_WORDS[kind]}</text></g>`;
   });
   return `<g class="key">${items.join('')}</g>`;
 }
@@ -401,7 +421,7 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
     body === 'particle' && bodyLabel ? `<text class="svg-t small" x="${cx + 18}" y="${particleLabelY}" text-anchor="start">${label(bodyLabel)}</text>` : '',
     arrowsSvg(laidOut, [], isAnotherBook ? null : surface === 'below' ? surfaceY : Infinity),
     key ? keySvg(laidOut.map((arrow) => arrow.kind), height - 16) : '',
-    ...marks.map((mark) => { requireNumbers('forceDiagram', { 'a mark’s from': mark.from, 'a mark’s to': mark.to }); return angleMarkSvg(cx, cy, mark); }),
+    ...marks.map((mark) => { requireNumbers('forceDiagram', { 'a mark’s from': mark.from, 'a mark’s to': mark.to }); return angleMarkSvg(cx, cy, roomFor(mark, 64)); }),
   ];
   return wrap('forceDiagram', { id, title, desc }, WIDTH, height, pieces.join(''), ` data-body="${body}"${surface === null ? '' : ` data-surface="${surface}"`}`);
 }
@@ -441,11 +461,19 @@ export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabe
     const [x, y] = polar(footX, groundY, along, angle);
     return [x - BLOCK.halfHeight * Math.sin(radians(angle)), y - BLOCK.halfHeight * Math.cos(radians(angle))];
   };
-  const [cx, cy] = centreAt(slopeLength * (blockAlong ?? usualAlong));
+  // In this book the block also sits far enough up that the weight's arrow passes to the right of the angle's label.
+  let along = blockAlong ?? usualAlong;
+  if (!isAnotherBook && forces.some((force) => force.angle === 270)) {
+    const radius = angle < 30 ? 150 : angle < 44 ? 100 : 66;
+    const labelRight = footX + (radius + 28) * Math.cos(radians(angle / 2)) + 9.5 * [...String(angleLabel ?? `${num(angle)}°`)].length + 6;
+    const clearAlong = (labelRight + 14 - footX + BLOCK.halfHeight * Math.sin(radians(angle))) / Math.cos(radians(angle)) / slopeLength;
+    along = Math.max(along, Math.min(clearAlong, 0.76));
+  }
+  const [cx, cy] = centreAt(slopeLength * along);
   const shape = fittedTo({ ...BLOCK, tilt: angle }, bodyLabel);
   // A picture that moves its block, or draws a longer slope, keeps every arrow the length it has on the usual one.
   let shrinkAs = null;
-  if (blockAlong !== null || givenLength !== null) {
+  if (along !== usualAlong || givenLength !== null) {
     const [first] = layoutForces('inclinedPlane', ...centreAt(usualLength * usualAlong), shape, forces, { frameAngle: angle, floorY: groundY - 14, spread: spreadParallel, surfaceAngle: angle });
     const fullLength = BASE_ARROW_LENGTH * (forces[0].length ?? (forces[0].unknown ? UNKNOWN_LENGTH : 1));
     shrinkAs = Math.hypot(first.tipX - first.startX, first.tipY - first.startY) / fullLength;
@@ -467,7 +495,7 @@ export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabe
     ...marks.map((mark) => {
       requireNumbers('inclinedPlane', { 'a mark’s from': mark.from, 'a mark’s to': mark.to });
       const turn = (mark.frame ?? 'slope') === 'slope' ? angle : 0; // an angle in the slope's frame is measured from up the slope
-      return angleMarkSvg(cx, cy, { ...mark, from: mark.from + turn, to: mark.to + turn, radius: mark.radius ?? 78 });
+      return angleMarkSvg(cx, cy, roomFor({ ...mark, from: mark.from + turn, to: mark.to + turn, radius: mark.radius ?? 78 }, 78));
     }),
   ];
   return wrap('inclinedPlane', { id, title, desc }, WIDTH, height, body.join(''), ` data-angle="${num(angle)}"`);
@@ -1015,8 +1043,8 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     // A shallow angle's label would sit between the arc and the path; it goes just past the end of the arc, above the launch level, instead.
     const arcRadius = components ? 40 : 54;
     // With the launch velocity's parts drawn (and the angle above the horizontal), the label goes beside the vertical part instead.
-    let labelAt = Math.abs(angle) < SHALLOW_ANGLE ? [startX + arcRadius + 14, angle < 0 ? startY + 64 : Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start'] : null;
-    if (components && angle > 0 && angle < SHALLOW_ANGLE) labelAt = [Math.max(arrowTipX + 14, startX + arcRadius + 14), Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start']; // past the upward arrow, not on it
+    let labelAt = Math.abs(angle) < SHALLOW_ANGLE ? [startX + arcRadius + (isAnotherBook ? 14 : 62), angle < 0 ? startY + 64 : Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start'] : null;
+    if (components && angle > 0 && angle < SHALLOW_ANGLE) labelAt = [Math.max(arrowTipX + (isAnotherBook ? 14 : 40), startX + arcRadius + (isAnotherBook ? 14 : 62)), Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start']; // past the upward arrow, not on it
     if (components && angle >= SHALLOW_ANGLE) labelAt = [Math.max(arrowTipX, startX + arcRadius) + 10, Math.min(startY - 8, groundY - LABEL_FLOOR_CLEARANCE), 'start'];
     parts.push(angleMarkSvg(startX, startY, { from: 0, to: angle, label: labels.angle ?? '', radius: arcRadius, labelOffset: components ? 22 : 28, labelAt }));
   }
@@ -1032,7 +1060,7 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     if (angle !== 0) {
       // A steep angle's vertical part is labelled to its right, above the angle's label; a shallow one inside the triangle, where the angle's label is to the right.
       parts.push(arrowSvg(acrossX, arrowStartY, acrossX, arrowTipY, { kind: 'motion', data: ' data-component="up"' }));
-      if (components.up) parts.push(`<text class="svg-t small alt halo" x="${fmt(acrossX + 14)}" y="${fmt(angle < 0 ? arrowTipY + 8 : angle >= SHALLOW_ANGLE ? startY - 46 : arrowTipY + 8)}" text-anchor="${'start'}">${label(components.up)}</text>`);
+      if (components.up) parts.push(`<text class="svg-t small alt halo" x="${fmt(acrossX + 14)}" y="${fmt(angle < 0 ? arrowTipY + 8 : angle >= SHALLOW_ANGLE ? startY - (!isAnotherBook && String(components.up).length > 3 ? 10 : 46) : arrowTipY + 8)}" text-anchor="${'start'}">${label(components.up)}</text>`);
     }
   }
   parts.push(`<circle class="pt" cx="${fmt(startX)}" cy="${fmt(startY)}" r="7"/><circle class="pt" data-landing="true" cx="${fmt(landX)}" cy="${groundY}" r="7"/>`);

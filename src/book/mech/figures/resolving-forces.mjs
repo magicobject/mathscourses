@@ -252,7 +252,7 @@ export const FIGURES = {
     bodyLabel: '8 kg',
     ...FLOOR,
     forces: [['40 N', 40, 0.51], ['W', DOWN, 1], ['R', UP, 0.67, 'force', SQUARE], ['friction', LEFT, 0.5]],
-    marks: [arc(RIGHT, 40, '40')],
+    marks: [{ ...arc(RIGHT, 40, '40'), radius: 100 }],
   }),
   'resolving-forces-q-three-forces': () => diagram('q-three-forces', {
     title: 'Three forces holding a particle at rest',

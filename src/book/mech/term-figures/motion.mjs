@@ -163,7 +163,7 @@ export const MOTION_FIGURES = {
         line(g.X(0), g.Y(speed(0)), g.X(6.4), g.Y(speed(6.4)), 'curve'),
         line(g.X(t0), g.Y(speed(t0)), g.X(t1), g.Y(speed(t0)), 'guide'), line(g.X(t1), g.Y(speed(t0)), g.X(t1), g.Y(speed(t1)), 'guide'),
         marker(g.X(t0), g.Y(speed(t0))), marker(g.X(t1), g.Y(speed(t1))),
-        text((g.X(t0) + g.X(t1)) / 2, g.Y(speed(t0)) + 22, 'time taken'), text(g.X(t1) - 8, (g.Y(speed(t0)) + g.Y(speed(t1))) / 2 + 5, 'change in v', { anchor: 'end' }),
+        text((g.X(t0) + g.X(t1)) / 2, g.Y(speed(t0)) + 22, 'time taken'), text(g.X(t1) + 8, (g.Y(speed(t0)) + g.Y(speed(t1))) / 2 + 12, 'change in v', { anchor: 'start' }),
         text(g.X(0.4), g.Y(11), 'a = gradient', { anchor: 'start' }),
       ],
     });

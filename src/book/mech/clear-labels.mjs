@@ -155,16 +155,38 @@ const ARROW_REACH = 60; // a label this close to an arrowhead (in 32-unit letter
 const ARROW_DRIFT = 24; // and may end up this much further from it, never nearer to another arrow's head
 
 /** Whether a moved label still reads against what it names: its own arrowhead, or its own angle. */
-function stillNamesTheSameThing(label, box, heads, scale) {
+function stillNamesTheSameThing(label, box, heads, scale, segments) {
   if (label.angle) {
     const { cx, cy, from, turn } = label.angle;
     const [x, y] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
     const past = ((((Math.atan2(cy - y, x - cx) * 180) / Math.PI - from) * Math.sign(turn)) % 360 + 360) % 360;
-    return past <= Math.abs(turn);
+    if (past > Math.abs(turn)) return false;
+    const was = boxOf(label);
+    const reach = Math.hypot((was[0] + was[2]) / 2 - cx, (was[1] + was[3]) / 2 - cy);
+    if (Math.hypot(x - cx, y - cy) > reach + 40 * scale) return false;
+    // no line or arrow may come between the angle's corner and its label
+    const sight = [cx + (x - cx) * 0.15, cy + (y - cy) * 0.15, x, y];
+    return !segments.some((segment) => !segment.isFaint && !segment.isMark && meet(sight, segment.ends.flat()));
   }
   if (!label.head) return true;
   const own = distanceToBox(label.head, box);
   return own <= Math.max(label.headDistance, 14 * scale) + (label.width > 120 * scale ? 3 : 1) * ARROW_DRIFT * scale && heads.every((head) => head === label.head || distanceToBox(head, box) >= own);
+}
+
+/** Whether the two straight pieces [x1, y1, x2, y2] cross. */
+function meet([ax, ay, bx, by], [cx, cy, dx, dy]) {
+  const side = (px, py, qx, qy, rx, ry) => Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
+  return side(ax, ay, bx, by, cx, cy) !== side(ax, ay, bx, by, dx, dy) && side(cx, cy, dx, dy, ax, ay) !== side(cx, cy, dx, dy, bx, by);
+}
+
+/** Whether the point lies inside the closed outline. */
+function isInside([x, y], points) {
+  let inside = false;
+  for (let i = 0, j = points.length - 1; i < points.length; j = i, i += 1) {
+    const [[xi, yi], [xj, yj]] = [points[i], points[j]];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
 }
 
 const overlaps = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -174,7 +196,7 @@ function movesFor(tick, scale) {
   const moves = [];
   for (let dx = -112; dx <= 112; dx += 4) {
     for (let dy = -84; dy <= 84; dy += 4) {
-      if (tick === 'x' && (dy < 0 || dy > 32 || Math.abs(dx) > 36)) continue;
+      if (tick === 'x' && (dy < 0 || dy > 32 || Math.abs(dx) > 12)) continue;
       if (tick === 'y' && (dy !== 0 || dx > 0 || dx < -32)) continue;
       moves.push([dx * scale, dy * scale, Math.hypot(dx, dy * 1.15)]);
     }
@@ -200,19 +222,22 @@ export function clearLabels(svg, unresolved = []) {
   const groupsWithBlock = [false];
   const groupAngles = [null]; // for an angle mark's group: the data-from and data-to it says
   const heads = []; // the middle of each arrowhead
+  const shapes = []; // closed outlines: a label never moves into one, or out of the one it is in
+  const groupKinds = [new Set()]; // the classes of the groups around the element
   let inDefs = 0;
   for (const match of svg.matchAll(TAG)) {
     const [whole, closing, name, body, selfClosing] = match;
     if (name === 'defs') { inDefs += closing ? -1 : 1; continue; }
     if (inDefs || name === 'svg') continue;
     if (name === 'g') {
-      if (closing) { groups.pop(); groupsWithBlock.pop(); groupAngles.pop(); continue; }
+      if (closing) { groups.pop(); groupsWithBlock.pop(); groupAngles.pop(); groupKinds.pop(); continue; }
       if (selfClosing) continue;
       const turn = rotation(attributes(body).transform);
       const outer = groups.at(-1);
       groups.push((point) => outer(turn(point)));
       groupsWithBlock.push(false);
       const about = attributes(body);
+      groupKinds.push(new Set([...groupKinds.at(-1), ...(about.class ?? '').split(/\s+/)]));
       groupAngles.push(about.class === 'angle-group' && 'data-from' in about ? { from: Number(about['data-from']), turn: ((((Number(about['data-to']) - Number(about['data-from'])) % 360) + 540) % 360) - 180 } : null);
       continue;
     }
@@ -224,7 +249,7 @@ export function clearLabels(svg, unresolved = []) {
       const words = svg.slice(match.index + whole.length, end).replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/g, 'x').replace(/\u200b/g, '');
       const ems = [...words].reduce((total, character) => total + characterEms(character), 0);
       const tick = 'data-tick-x' in a ? 'x' : 'data-tick-y' in a ? 'y' : null;
-      const label = { tag: whole, index: match.index, x: Number(a.x), y: Number(a.y), anchor: a['text-anchor'] ?? 'start', width: ems * size, size, tick, isHaloed: classes.includes('halo'), isFixed: groupsWithBlock.at(-1) || 'transform' in a, angle: groupAngles.at(-1)?.centre ? { ...groupAngles.at(-1).centre, from: groupAngles.at(-1).from, turn: groupAngles.at(-1).turn } : null };
+      const label = { tag: whole, index: match.index, x: Number(a.x), y: Number(a.y), anchor: a['text-anchor'] ?? 'start', width: ems * size, size, tick, isHaloed: classes.includes('halo'), isFixed: groupsWithBlock.at(-1) || groupKinds.at(-1).has('key') || 'transform' in a, isDimension: groupKinds.at(-1).has('dimension'), angle: groupAngles.at(-1)?.centre ? { ...groupAngles.at(-1).centre, from: groupAngles.at(-1).from, turn: groupAngles.at(-1).turn } : null };
       if (words.trim()) labels.push(label);
       continue;
     }
@@ -243,7 +268,8 @@ export function clearLabels(svg, unresolved = []) {
     }
     for (const run of outline(name, a)) {
       const points = run.map((point) => place(turn(point)));
-      for (let i = 1; i < points.length; i += 1) segments.push({ ends: [points[i - 1], points[i]], isFaint: classes.includes('grid') });
+      for (let i = 1; i < points.length; i += 1) segments.push({ ends: [points[i - 1], points[i]], isFaint: classes.includes('grid'), isMark: Boolean(angle) });
+      if ((name === 'polygon' || name === 'rect') && !classes.includes('arrowhead')) shapes.push(points);
     }
   }
   // A label is left alone unless something all but touches it; one that must move is given more room than that.
@@ -273,7 +299,13 @@ export function clearLabels(svg, unresolved = []) {
     const move = movesFor(label.tick, scale).find(([dx, dy]) => {
       const at = { x: label.x + dx, y: label.y + dy };
       const box = boxOf({ ...label, ...at });
-      return box[0] >= minX + 2 && box[2] <= minX + width - 2 && box[1] >= minY + 2 && box[3] <= minY + height - 2 && stillNamesTheSameThing(label, box, heads, scale) && isClear(label, at, others);
+      const was = boxOf(label);
+      const middle = (b) => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+      if (label.isDimension && dy > 0) return false; // below its own line it reads as naming the next one
+      // A label never moves into a shape; only one already sitting across its outline may move out of it.
+      const straddles = (shape) => shape.some((point, i) => crosses([point, shape[(i + 1) % shape.length]], was));
+      if (shapes.some((shape) => (isInside(middle(box), shape) && !isInside(middle(was), shape)) || (!isInside(middle(box), shape) && isInside(middle(was), shape) && !straddles(shape)))) return false;
+      return box[0] >= minX + 2 && box[2] <= minX + width - 2 && box[1] >= minY + 2 && box[3] <= minY + height - 2 && stillNamesTheSameThing(label, box, heads, scale, segments) && isClear(label, at, others);
     });
     if (!move) { unresolved.push(label.tag.replace(/<[^>]*>/g, '') || label.tag); continue; }
     label.x += move[0];
