@@ -52,7 +52,7 @@ function unitBlocks(kind, { hatched = [], outline = false, xlabel }) {
     const look = outline ? 'class="tick" fill="none"' : hatched.includes(x) ? 'class="bar-hatch" fill="url(#hatch)" data-highlight="true"' : 'class="stat-bar"';
     return `<rect ${look} data-x="${x}" data-p="${Math.round(height * 1e6) / 1e6}" x="${p.X(x - 0.5).toFixed(2)}" y="${p.Y(height).toFixed(2)}" width="${(p.X(x + 0.5) - p.X(x - 0.5)).toFixed(2)}" height="${(p.Y(0) - p.Y(height)).toFixed(2)}"/>`;
   }).join('');
-  const numbers = table.map(([x]) => stroke(p.X(x + 0.5), p.Y(0), p.X(x + 0.5), p.Y(0) + 8, 'tick') + words(p.X(x), p.Y(0) + 32, `${x}`, { size: 'small' })).join('');
+  const numbers = table.map(([x]) => stroke(p.X(x + 0.5), p.Y(0), p.X(x + 0.5), p.Y(0) + 8, 'tick') + words(p.X(x), p.Y(0) + 40, `${x}`, { size: 'small' })).join('');
   return { p, blocks: blocks + numbers };
 }
 

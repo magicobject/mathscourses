@@ -59,6 +59,8 @@ details .fstats-table{margin-top:12px;}
    worked example's lines, so a worked example and its steps keep clear of them on the right. */
 @media (max-width:320px){
   .book[class*="strand-fs-"] .worked{padding-right:56px;}
+  /* The full-width pictures of book-stats.css are centred on the box, which the padding above moves 17px left of the screen's centre. */
+  .book[class*="strand-fs-"] .worked{--lean:-17px;}
 }
 
 /* Large glossary diagrams (src/book/fstats/term-figures/, drawn with draw.mjs): 320 units wide, text 14 to 16 units, so
@@ -110,3 +112,9 @@ details .fstats-table{margin-top:12px;}
 .glossary-callout .callout-text{flex:1 1 320px;}
 .glossary-callout h2{margin:0 0 8px;font-size:1.35rem;color:var(--navy);}
 .glossary-callout p{margin:0;color:var(--ink);}
+
+/* In a term's pop-up (at most 264px wide at 320px) the large glossary diagrams' small text would be under 12px. */
+@media (max-width:480px){
+  .term-pop-fig .graph-svg.term-big .svg-t,.term-pop-fig .graph-svg.term-big .svg-t.small{font-size:15px;}
+  .term-pop-fig .graph-svg.term-big .svg-t.big{font-size:16px;}
+}

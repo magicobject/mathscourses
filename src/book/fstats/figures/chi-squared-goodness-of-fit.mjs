@@ -41,7 +41,7 @@ function expectedBars({ classes, ...meta }) {
     const isSmall = expected < SMALLEST_EXPECTED;
     const look = isSmall ? 'class="bar-hatch" fill="url(#hatch)"' : 'class="stat-bar"';
     p.raw(`<rect ${look} data-expected="${roundTo2(expected)}" data-small="${isSmall}" x="${roundTo2(p.X(i + 0.5 - halfWidth))}" y="${roundTo2(p.Y(expected))}" width="${roundTo2(p.X(halfWidth) - p.X(-halfWidth))}" height="${roundTo2(p.Y(0) - p.Y(expected))}"/>`);
-    p.text(i + 0.5, expected, expected.toFixed(2), { cls: 'small', dy: -9 });
+    p.text(i + 0.5, expected, expected.toFixed(2), { cls: 'small bar-value', dy: -9 });
     p.text(i + 0.5, 0, name, { cls: 'small', dy: 32 });
   });
   p.line(0, SMALLEST_EXPECTED, classes.length, SMALLEST_EXPECTED, { cls: 'guide' });

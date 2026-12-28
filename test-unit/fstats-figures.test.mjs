@@ -317,22 +317,22 @@ test('a rank line puts each value on the line with its rank above it, a dot or a
 
 const PINNED = {
   eventLine: '1cfd7bf430aae96e',
-  barsWithMean: '72c4fa369f441ab1',
+  barsWithMean: '57a7b788a7045fbf',
   trialStrip: '5e0337bdfc97164d',
   densityCurve: 'd20be44d6f10617b',
   densityCurveReading: 'cac2e3b3de0df665',
   twoNormalDistances: 'e6e7664e54a50b50',
-  comparisonBars: '3d7d114908fdbbd3',
+  comparisonBars: 'ef2596489cfbb84c',
   horizontalBars: 'fab027d0c8a8bf54',
   intervalStack: 'fa05b3bc3bab1aa9',
   pairedDots: '713316736b89ca12',
-  scatterWithGuides: '4fbc50f4d130a8c8',
+  scatterWithGuides: '738441425943568a',
   twoNormalCurves: '6eab2d77da2847a1',
   rankLine: '28c5f1b4784de5b7',
   densityCurveTwoHatchings: 'd357e152d71e2957',
   intervalRows: '758abea703582128',
   eventRows: 'f0b05949855fc51f',
-  sketch: 'f4b149fb3cdc0ee6',
+  sketch: '766a54397fe16cb1',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {

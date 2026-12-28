@@ -13,8 +13,8 @@ const num = (n) => String(Math.round(n * 1e6) / 1e6);
 const esc = (t) => String(t).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 const WIDTH = 720;
-/** The font size of each text look on a phone, where book-alevel.css makes figure text larger. */
-const PHONE_FONT_SIZE = Object.freeze({ small: 23, normal: 27, big: 31 });
+/** The font size of each text look on a phone, where book-stats.css makes figure text larger. */
+const PHONE_FONT_SIZE = Object.freeze({ small: 27.2, normal: 27.2, big: 31 });
 /** The space the words keep clear inside the picture's edge. */
 const EDGE = 2;
 

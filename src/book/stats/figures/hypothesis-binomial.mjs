@@ -50,14 +50,13 @@ function regionChart(n, p, { regions, labelled, xlabel = 'Number of successes, x
     table,
     highlight: table.map(([x]) => x).filter(inRegion),
     xlabel,
+    numberedValues: labelled,
     id,
     title,
     desc: `${descStart} The hatched bars, at ${hatched}, are the critical region. The heights are: ${listBars(table)}.`,
   });
   const boxes = barBoxes(drawn);
   if (boxes.size !== n + 1) throw new Error(`${id}: expected ${n + 1} bars`);
-  // Keep the tick labels asked for, and drop the rest.
-  const svg = drawn.replace(/<text class="svg-t small" data-tick-x="(\d+)"[^>]*>[^<]*<\/text>/g, (whole, x) => (labelled.includes(Number(x)) ? whole : ''));
   // A "critical region" label above each part of the region, clear of every bar under it, with a line down to the
   // region when the label has to sit well above the region's own bars.
   // The horizontal axis runs along the bottom of the plot, from its left edge to its right edge.
@@ -73,7 +72,7 @@ function regionChart(n, p, { regions, labelled, xlabel = 'Number of successes, x
     labels.push(`<text class="svg-t small" data-region-label="${from}-${to}" x="${fmt(centre)}" y="${fmt(baseline)}" text-anchor="middle">critical region</text>`);
     if (regionTop - baseline > 60) labels.push(`<line class="tick" x1="${fmt(regionCentre)}" y1="${fmt(baseline + 8)}" x2="${fmt(regionCentre)}" y2="${fmt(regionTop - 6)}"/>`);
   }
-  return svg.replace('</svg>', `${labels.join('')}</svg>`);
+  return drawn.replace('</svg>', `${labels.join('')}</svg>`);
 }
 
 /** A bracket over the hatched bars, a little above the tallest of them: they are too short to pick out at phone width. */
