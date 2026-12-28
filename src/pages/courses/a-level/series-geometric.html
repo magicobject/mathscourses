@@ -1281,6 +1281,19 @@
         <p>It works for every term, not only the first, because the series starting at any term has the same ratio. If 3 is changed to a positive number k, the same steps give {m:r=frac(1, k+1)}.</p>
       </div>
     </div>
+    <div class="q" data-answers="1" data-mode="value" data-context="chess">
+      <p class="qtext">In an old story, rice is put on the 64 squares of a chessboard. The first square gets 1 grain, the second gets 2, the third gets 4, and the number keeps doubling. How many more grains are on the 64th square than on the other 63 squares put together? Type only the number.</p>
+      <ol class="ladder"><li>The numbers of grains form a geometric sequence. Write down a and r, then write the 64th term as a power of 2.</li><li>The other 63 squares are the first 63 terms. Use the formula for {m:S_n} with {m:n=63}, and leave the power of 2 as it is.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The two amounts are very close, but they are not equal. Look again at the numerator in the formula for {m:S_63}.</li>
+        <li data-if="2^63">That is the number of grains on the 64th square alone. Subtract the total on the other 63 squares.</li>
+      </ul>
+      <div class="solution">
+        <p>Here {m:a=1} and {m:r=2}. The 64th term is {m:u_64=1*2^63=2^63}.</p>
+        <p>The other 63 squares hold {m:S_63=frac(1*(2^63-1), 2-1)=2^63-1} grains.</p>
+        <p>The difference is {m:2^63-(2^63-1)=1}. The last square holds only one grain more than all the others together. The same thing happens at every square: the third has 4 grains, and {m:1+2=3}.</p>
+      </div>
+    </div>
   </div>
 </section>
 
