@@ -803,6 +803,12 @@ test('"Push it!": 4^x + 6^x = 9^x at x = 1.19, and x^(log2 x) = 64x at x = 1/4 o
   expect(logs).toHaveLength(2);
   for (const L of logs) expect((2 ** L) ** L).toBeCloseTo(64 * 2 ** L, 9);
   const roots = logs.map((L) => 2 ** L);
+
+  const expectedScore = (d: number) => 1 / (1 + 10 ** (-d / 400));
+  let lowGap = 0; let highGap = 1000;
+  for (let i = 0; i < 80; i += 1) { const middle = (lowGap + highGap) / 2; if (expectedScore(middle) < 0.75) lowGap = middle; else highGap = middle; }
+  const ratingGap = (lowGap + highGap) / 2;
+  expect(ratingGap).toBeCloseTo(400 * Math.log10(3), 9);
   await push.expectPushIt('exponentials-logs.html', [
     { find: 'Solve 4^x+6^x=9^x', key: push.number(push.toSignificantFigures(x, 3)), accept: ['1.19'], reject: ['1.2', '1.18', '1.62'], slips: [
       { typed: '1.62', is: push.roundingOf(u, 2), says: /That is the value of u/ },
@@ -811,5 +817,12 @@ test('"Push it!": 4^x + 6^x = 9^x at x = 1.19, and x^(log2 x) = 64x at x = 1/4 o
     { find: 'the unknown is in the base and in the power. Find both solutions', key: push.numbersInAnyOrder(roots), accept: ['1/4 or 8', '0.25 or 8', '8 or 1/4'], reject: ['8', '1/4', '-2 or 3', '4 or 8'], slips: [
       { typed: '-2 or 3', is: push.numbersInAnyOrder(logs), says: /values of log_2 x/ },
       { typed: '8', is: push.number(Math.max(...roots)), says: /There is a second solution/ }] },
+    // the rating model turned round: the rating gap whose expected score is 0.75, found by bisection, not by logarithms
+    { find: 'A model for rating chess players', key: push.number(Math.round(ratingGap)), accept: ['191'], reject: ['190', '190.8', '192', '-191', '50'], slips: [
+      { typed: '-191', is: push.number(-Math.round(ratingGap)), says: /Check the sign/ },
+      { typed: '50', is: push.number(Math.round(-400 * Math.log10(0.75))), says: /logarithm of 0\.75 straight away/ },
+      { typed: '241', is: push.number(Math.round(-400 * Math.log10(0.25))), says: /You used 10\^\(-d\/400\)=0\.25/ },
+      { typed: '-50', is: push.number(Math.round(-400 * Math.log10(4 / 3))), says: /subtract 1 before you take logarithms/ },
+      { typed: '439', is: push.number(Math.round(-400 * Math.log(1 / 3))), says: /You used ln/ }] },
   ]);
 });

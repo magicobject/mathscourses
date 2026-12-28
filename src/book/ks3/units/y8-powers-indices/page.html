@@ -372,6 +372,12 @@
 <ul class="wrong"><li data-if="7">That is the last digit of the first power. The last digit changes each time you multiply by 7.</li><li data-if="9">That is the last digit of the second power in the cycle. Count how far the cycle has gone after 100 steps.</li><li data-if="3">You are one step short in the cycle. Check where the 100th power lands.</li></ul>
 <div class="solution"><p>The last digits of {nb:7<sup>1</sup>}, {nb:7<sup>2</sup>}, {nb:7<sup>3</sup>}, {nb:7<sup>4</sup>} are 7, 9, 3, 1. Then they repeat, because only the last digit affects the next last digit. There are 25 full cycles of four in 100, so {nb:7<sup>100</sup>} ends where a cycle ends. Its last digit is 1.</p></div>
 </div>
+<div class="q" data-answers="11;square 11;11th square;the 11th square;the 11th;square number 11" data-mode="value" data-context="chess">
+<p class="qtext">In an old story, grains of rice are put on the squares of a chessboard. The first square gets 1 grain, the second gets 2 and the third gets 4. The number keeps doubling. Which square is the first to hold more than 1000 grains?</p>
+<ol class="ladder"><li>Write the number of grains on each square as a power of 2. The first square has {nb:2<sup>0</sup>} and the second has {nb:2<sup>1</sup>}. How does the index compare with the number of the square?</li><li>Find the first power of 2 that is more than 1000. Then turn its index into the number of the square.</li></ol>
+<ul class="wrong"><li data-if="10">{nb:2<sup>10</sup> = 1024} is the right number of grains. But the first square has {nb:2<sup>0</sup> = 1} grain, so the index is one less than the number of the square.</li><li data-if="9">Check which way the index goes. The index is one less than the number of the square, so the square is one more than the index.</li><li data-if="1024">That is the number of grains on the square. The question asks which square it is.</li></ul>
+<div class="solution"><p>The first square has {nb:2<sup>0</sup>} grains, the second has {nb:2<sup>1</sup>} and the third has {nb:2<sup>2</sup>}. The index is always one less than the number of the square. Square 10 has {nb:2<sup>9</sup> = 512} grains, which is not enough. Square 11 has {nb:2<sup>10</sup> = 1024} grains, so it is the first to hold more than 1000.</p></div>
+</div>
 </div>
 </section>
 

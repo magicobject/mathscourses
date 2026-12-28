@@ -243,7 +243,7 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
   // the two "Push it!" questions are recomputed in their own test at the end of this file
   for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(59);
-  expect(qs.length).toBe(71); // 69 and the two "Push it!" questions
+  expect(qs.length).toBe(72); // 69 and the three "Push it!" questions
   expect(qs.filter((q) => q.type === 'mc').length).toBe(10);
   expect(problems).toEqual([]);
 });
@@ -1332,6 +1332,11 @@ test('"Push it!": 1/3 + 2/9 + 3/27 + ... adds up to 3/4, and each term is 3 time
   const restIsThreeTimesTerm = ratioFor((r) => 3 - (1 - firstMinusMultipleOfRest(r, 1))); // the later terms add up to 3 times the term
   // the sum of the whole series used in place of the later terms: 1 = 3/(1 - r)
   const fromWholeSum = 1 - 3;
+  // 1 + 2 + 4 + ... : each square added up one at a time, not from the formula
+  let grainsOnEarlierSquares = 0n;
+  for (let square = 1n; square <= 63n; square += 1n) grainsOnEarlierSquares += 2n ** (square - 1n);
+  const grainsOnLastSquare = 2n ** 63n;
+  expect(grainsOnEarlierSquares).toBe(grainsOnLastSquare - 1n);
   await push.expectPushIt('series-geometric.html', [
     { find: 'Find its sum to infinity', key: push.number(total, 1e-9), accept: ['3/4', '0.75'], reject: ['1/2', '3/2', '1'], slips: [
       { typed: '1/2', is: push.number(geometric, 1e-9), says: /sum of the geometric series left after you subtract/ },
@@ -1340,5 +1345,9 @@ test('"Push it!": 1/3 + 2/9 + 3/27 + ... adds up to 3/4, and each term is 3 time
       { typed: '1/3', is: push.number(1 / 3), says: /3 times the next term only/ },
       { typed: '3/4', is: push.number(restIsThreeTimesTerm, 1e-9), says: /the other way round/ },
       { typed: '-2', is: push.number(fromWholeSum), says: /sum of the whole series, first term included/ }] },
+    // the rice story: square 64 against the other 63 together, in whole numbers too big for ordinary arithmetic
+    { find: 'How many more grains are on the 64th square than on the other 63 squares put together', key: push.number(Number(grainsOnLastSquare - grainsOnEarlierSquares)), accept: ['1'], reject: ['0', '2', '2^63'], slips: [
+      { typed: '0', is: push.number(0), says: /very close, but they are not equal/ },
+      { typed: '2^63', is: push.number(Number(grainsOnLastSquare)), says: /grains on the 64th square alone/ }] },
   ]);
 });

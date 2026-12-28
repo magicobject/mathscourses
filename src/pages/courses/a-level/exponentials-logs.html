@@ -1344,6 +1344,22 @@
         <p>Check {m:x=8}: {m:8^3=512} and {m:64*8=512}. Check {m:x=frac(1, 4)}: {m:(frac(1, 4))^(-2)=16} and {m:64*frac(1, 4)=16}.</p>
       </div>
     </div>
+    <div class="q" data-answers="191" data-mode="value" data-context="chess">
+      <p class="qtext">A model for rating chess players says that a player rated d points above an opponent has an expected score per game of {m:S=frac(1, 1+10^(-d/400))}. Turn the model round: find the value of d for which {m:S=0.75}. Give d to the nearest whole number. Type only the number.</p>
+      <ol class="ladder"><li>Get the power of 10 on its own before you take logarithms. Start by finding the value of {m:1+10^(-d/400)}.</li><li>Take {m:log_10} of both sides. That leaves {m:-d/400} on the left side.</li></ol>
+      <ul class="wrong">
+        <li data-if="-191">Check the sign. The logarithm of a number between 0 and 1 is negative, and so is {m:-d/400}. The stronger player has a positive d.</li>
+        <li data-if="50">You took the logarithm of 0.75 straight away, as if {m:10^(-d/400)=0.75}. Get the power on its own first.</li>
+        <li data-if="241">You used {m:10^(-d/400)=0.25}. The expected score is one over the whole of {m:1+10^(-d/400)}, so find that first and then subtract 1.</li>
+        <li data-if="-50">You used {m:10^(-d/400)=frac(4, 3)}. That is the value of {m:1+10^(-d/400)}, so subtract 1 before you take logarithms.</li>
+        <li data-if="439">You used ln, but {m:ln(10^(-d/400))} is not {m:-d/400}. Use {m:log_10}, or divide by {m:ln 10} as well.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 1+10^(-d/400))=frac(3, 4)}, so {m:1+10^(-d/400)=frac(4, 3)} and {m:10^(-d/400)=frac(1, 3)}.</p>
+        <p>Take {m:log_10} of both sides: {m:-d/400=log_10 (frac(1, 3))=-log_10 3}. So {m:d=400 log_10 3=190.8}, which is 191 to the nearest whole number.</p>
+        <p>Check: with {m:d=191}, {m:10^(-191/400)=0.333}, and {m:frac(1, 1.333)=0.750}.</p>
+      </div>
+    </div>
   </div>
 </section>
 
