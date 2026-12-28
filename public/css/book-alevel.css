@@ -122,8 +122,9 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
    picture's own units, times the drawn width, over the viewBox width. So on a phone every A-level picture runs from one edge of the
    screen to the other, wherever it sits (open page, worked example, question, "Flip it" box or glossary card): its labels grow with it
    and keep their places. Only the small text of the two widest canvases is still under 12px then, and gets a larger size. The other
-   books that load this file are not strand-al-*, so they keep their own rules. */
-@media (max-width:480px){
+   books that load this file are not strand-al-*, so they keep their own rules. It reaches 560px: just above the 480px of book.css
+   the column is wider but the labels are smaller, and would still be under 12px up to about 540px. */
+@media (max-width:560px){
   /* In a box, the picture covers the box's border where it runs out past it, so no line crosses a label. */
   .book[class*="strand-al-"] :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg){position:relative;background:inherit;}
   .book[class*="strand-al-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg),.g-entry[class*="strand-al-"] .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
@@ -138,6 +139,7 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
   /* A term's pop-up is added to the end of the page, outside the book, so it is matched from the body. */
   body:has(.book[class*="strand-al-"]) .term-pop-fig svg{max-width:264px;}
   body:has(.book[class*="strand-al-"]) .term-pop-fig .svg-t.small{font-size:24px;}
+  body:has(.book[class*="strand-al-"]) .term-pop-fig svg[viewBox^="0 0 560 "] .svg-t:not(.small):not(.big){font-size:27px;}
   .book[class*="strand-al-"] .graph-svg[viewBox^="0 0 640 "] .svg-t.small{font-size:24.1px;}
   .book[class*="strand-al-"] .graph-svg[viewBox^="0 0 720 "] .svg-t:not(.big){font-size:27.1px;}
 }
