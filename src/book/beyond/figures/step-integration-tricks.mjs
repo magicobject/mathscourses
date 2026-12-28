@@ -2,7 +2,7 @@
 import { graph } from '../../alevel/term-figures/draw.mjs';
 
 const pair = (first, second) => `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px"><div style="flex:1 1 280px;max-width:380px">${first}</div><div style="flex:1 1 280px;max-width:380px">${second}</div></div>`;
-const frameOptions = { width: 380, height: 340, xmin: -2.4, xmax: 2.4, grid: false, ticks: false, left: 30, right: 36 };
+const frameOptions = { width: 380, height: 340, xmin: -2.4, xmax: 2.4, grid: false, ticks: false, left: 30, right: 46 };
 const limits = (p, { leftDy = 28 } = {}) => p.text(-2, 0, '−2', { cls: 'small', dy: leftDy }).text(2, 0, '2', { cls: 'small', dy: 28 });
 
 function oddFunction() {

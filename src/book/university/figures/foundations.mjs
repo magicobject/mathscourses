@@ -17,7 +17,7 @@ function pairing() {
 
 const SET_A_X = 70;
 const SET_B_X = 240;
-const MARK_LABEL_X = 362;
+const MARK_LABEL_X = 357;
 
 /** How many arrows end at each dot of B. */
 const arrowsInto = ({ outputOf, outputCount }) => Array.from({ length: outputCount }, (_, row) => outputOf.filter((output) => output === row).length);
@@ -66,7 +66,7 @@ export const inputsGiving = (output) => (output < 0 ? [] : [-Math.sqrt(output), 
 const withMinus = (value) => String(value).replace('-', '\u2212');
 
 function squareGraph() {
-  const picture = graph({ width: 370, height: 400, left: 20, right: 34, top: 60, bottom: 16, xmin: -4.5, xmax: 4.5, ymin: -3, ymax: 13, grid: false, ticks: false });
+  const picture = graph({ width: 370, height: 400, left: 20, right: 46, top: 60, bottom: 16, xmin: -4.5, xmax: 4.5, ymin: -3, ymax: 13, grid: false, ticks: false });
   picture.curve(squareOf, { from: -3.6, to: 3.6 }).hline(SHARED_OUTPUT, { cls: 'line' }).hline(MISSED_OUTPUT, { cls: 'curve-c' });
   for (const x of inputsGiving(SHARED_OUTPUT)) {
     picture.line(x, 0, x, SHARED_OUTPUT, { cls: 'guide' }).point(x, SHARED_OUTPUT);
@@ -155,8 +155,8 @@ function fractionTable() {
   const cells = oneToFour.flatMap((denominator) => oneToFour.map((numerator) => ring(xOf(numerator), yOf(denominator), discRadius, { fill: 'var(--white)', dash: isRepeat({ numerator, denominator }) ? '5 5' : '' })
     + text(xOf(numerator), yOf(denominator) + 9, numerator + '/' + denominator))).join('');
   const edges = text(xOf(2.5), 26, 'numerator')
-    + oneToFour.map((number) => text(xOf(number), 62, String(number), { cls: 'alt' }) + text(46, yOf(number) + 9, String(number), { cls: 'alt' })).join('')
-    + '<text class="svg-t" text-anchor="middle" transform="translate(26 ' + yOf(2.5) + ') rotate(-90)">denominator</text>'
+    + oneToFour.map((number) => text(xOf(number), 62, String(number), { cls: 'alt' }) + text(55, yOf(number) + 9, String(number), { cls: 'alt' })).join('')
+    + '<text class="svg-t" text-anchor="middle" transform="translate(35 ' + yOf(2.5) + ') rotate(-90)">denominator</text>'
     + oneToFour.map((number) => text(xOf(TABLE_SIZE) + 46, yOf(number) + 6, '\u2026') + (number === 1 ? '' : text(xOf(number), yOf(TABLE_SIZE) + 62, '\u22ee'))).join('');
   const ringed = oneToFour.flatMap((denominator) => oneToFour.map((numerator) => ({ numerator, denominator }))).filter(isRepeat).map(({ numerator, denominator }) => numerator + '/' + denominator).join(', ');
   const order = walk.map(({ numerator, denominator }) => numerator + '/' + denominator).join(', ');

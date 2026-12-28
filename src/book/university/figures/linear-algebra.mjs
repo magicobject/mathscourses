@@ -50,7 +50,7 @@ const basisSquares = () => figure(
 const atMost = (svg, maxWidth) => svg.replace('<svg ', `<svg style="max-width:${maxWidth}px" `);
 
 /** A figure inside a numbered step: it starts at the edge of the list, not after the number, so that it is wide enough on a phone. */
-const inStep = (svg, caption) => figure(svg, caption).replace('<figure class="figure-lg">', '<figure class="figure-lg" style="margin:14px 0 14px -38px">');
+const inStep = (svg, caption) => figure(svg, caption).replace('<figure class="figure-lg">', '<figure class="figure-lg uni-in-step">');
 
 /** The four lines through the middle cell, as steps from the middle, each in its own line style. */
 const LINES_THROUGH_MIDDLE = [

@@ -113,6 +113,23 @@ html.has-paper-bar{scroll-padding-top:calc(var(--paper-bar-height,52px) + 12px);
   .paper-choice.is-right{border:3px solid Highlight;}
   .paper-choice.is-wrong{border:3px dashed CanvasText;}
 }
+/* Figure text on a phone is never under 12px (measured by test/beyond-figure-text.spec.ts). What a reader sees is the font size in the
+   picture's own units, times the drawn width, over the viewBox width. So on a phone every picture runs from one edge of the screen to the
+   other, wherever it sits (open page, worked example, question, "Flip it" box or glossary card): its labels grow with it and keep their
+   places. */
+@media (max-width:480px){
+  /* In a box, the picture covers the box's border where it runs out past it, so no line crosses a label. */
+  .book[data-book-id="beyond"] :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig-lg):has(> svg){position:relative;background:inherit;}
+  .book[data-book-id="beyond"] :is(.figure,.figure-lg,.qfig-lg):has(> svg),.book[data-book-id="beyond"] .g-entry .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
+  .book[data-book-id="beyond"] :is(.figure,.figure-lg,.qfig-lg):has(> svg) > figcaption{padding:0 calc(24px + var(--box-side,0px));}
+  /* A picture is centred on its container. These containers are not centred on the screen, by --lean; a box's caption stays in line with its text. */
+  .book[data-book-id="beyond"] ul.tick li{--lean:14px;}
+  .book[data-book-id="beyond"] .g-entry{--lean:3px;}
+  .book[data-book-id="beyond"] .worked{--box-side:23px;}
+  .book[data-book-id="beyond"] .flip-side{--box-side:22px;}
+  .book[data-book-id="beyond"] .q{--box-side:21px;}
+  .book[data-book-id="beyond"] .g-entry .g-fig .term-svg{max-width:100%;}
+}
 /* Printed, a paper is its questions: no timer, bar, strip, reading options, or button to press. */
 @media print{
   .paper-page .paper-timer,.paper-page .paper-timer-bar,.paper-page .paper-strip,.paper-page .paper-check:not(:has(.paper-summary > *)),.paper-page .read-tools,.paper-page .btn-check,.paper-page .btn-stuck,.paper-page .paper-written{display:none !important;}
