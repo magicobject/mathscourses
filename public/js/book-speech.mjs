@@ -35,16 +35,25 @@ const PRONOUNCE = [
 const WORKS_MODULO = /\b(?:mod|modulo)\b/i;
 const congruencesToWords = (text) => (WORKS_MODULO.test(text) ? text.replace(/\u2261/g, ' is congruent to ') : text);
 
+// A letter or a function a minus sign can stand before: "x" but not the "ed" of "-ed", "sqrt" and "du".
+const VARIABLE_OR_FUNCTION = String.raw`(?:[a-z]|sqrt|root|ln|log|sin|cos|tan|sec|cosec|cot|sinh|cosh|tanh|d[uxt])(?![A-Za-z'\u2019-])`;
+
+// A subtraction typed with no spaces, "3-x" or "ln(x)-x"; not a hyphenated name such as "the x-y plane".
+const TYPED_SUBTRACTION = new RegExp(String.raw`(?<=[\d)\u00b2\u00b3\u2032']|(?<![A-Za-z])[A-Za-z])-(?![a-z]\s+(?:plane|graph|diagram|axes|plot|table))(?=\(|${VARIABLE_OR_FUNCTION})`, 'g');
+
+// A subtraction of one number from another, typed with no spaces: "3-2i", "6-5/x". A range such as "11-16" is left alone.
+const NUMBERS_SUBTRACTED = /(?<=(?<![\w.,-])\d+)-(?=\d+(?:[a-z](?![A-Za-z'-])|\/[a-z(]|\s?(?:ln|sqrt)\b))|(?<=(?:[\/\u00b2\u00b3]|\^)\d+)-(?=\d)/g;
+
 // A hyphen typed as a minus sign: at the start, or after a space, bracket, comma, sign or quotation mark, and before
 // a number, a bracket, a root, money, pi, a fraction or a letter on its own ("-x", not the ending "-ed").
-const HYPHEN_AS_MINUS = /(^|[\s([{,<>=\u2264\u2265\u2260\u2248\u00b1\u00d7\u00f7+*\/:;|"'\u2018\u201c])-(?=\d|[(\u00a3\u221a]|[A-Za-z](?![A-Za-z'\u2019-])|\s*(?:pi|the fraction)\b)/g;
+const HYPHEN_AS_MINUS = new RegExp(String.raw`(^|[\s([{,<>=\u2264\u2265\u2260\u2248\u00b1\u00d7\u00f7+*\/:;|"'\u2018\u201c])-(?=\d|[(\u00a3\u221a\u03b1-\u03c9]|${VARIABLE_OR_FUNCTION}|[A-Z](?![A-Za-z'\u2019-])|\s*(?:pi|the fraction)\b)`, 'g');
 
 // A word said in place of a sign must not run into the letter or number after it: a squared r then h is "r squared h".
 const sayWord = (word) => (match, offset, whole) => (/[\p{L}\d]/u.test(whole[offset + match.length] ?? '') ? ` ${word} ` : ` ${word}`);
 
 const SYMBOLS = [
   [/−|–/g, ' minus '],
-  [HYPHEN_AS_MINUS, '$1 minus '],
+  [HYPHEN_AS_MINUS, (match, before) => `${before}${before === '[' ? '' : ' '}minus `],
   [/×/g, ' times '],
   [/÷/g, ' divided by '],
   [/≈/g, ' is about '],
@@ -56,6 +65,11 @@ const SYMBOLS = [
   [/>/g, ' is greater than '],
   [/=/g, ' equals '],
   [/(?<=\s)-(?=\s)/g, ' minus '],
+  [TYPED_SUBTRACTION, ' minus '],
+  [NUMBERS_SUBTRACTED, ' minus '],
+  [/\(-\)/g, '(minus)'], // the calculator's negative key
+  [/(?<![A-Za-z])W-(?![A-Za-z])/g, 'W minus'], // the Wilcoxon sum of the negative ranks
+  [/(\btends to [a-z\d])-(?![A-Za-z\d])/g, '$1 minus'], // a limit from below
   [/\u00b2/g, sayWord('squared')],
   [/\u00b3/g, sayWord('cubed')],
   [/\^2(?!\d|\.\d)/g, sayWord('squared')], // x^25 is a power of twenty-five
@@ -349,7 +363,7 @@ export function toSpoken(text) {
   return out
     .replace(/[“”]/g, '') // quotation marks are not spoken
     .replace(/[‘’]/g, "'")
-    .replace(/([(\[])\s+/g, '$1')
+    .replace(/\(\s+/g, '(')
     .replace(/\s+\)/g, ')')
     .replace(/…|\.{3}/g, ', ')
     .replace(/\s+([,.;:?!])/g, '$1')

@@ -369,7 +369,21 @@ test('a hyphen used as a minus sign is heard after a comparison, a comma, a brac
   assert.equal(toSpoken('(-\u03c0, \u03c0)'), '(minus pi, pi)');
 });
 
+test('a subtraction typed without spaces is heard', () => {
+  assert.equal(toSpoken('(3-x)/4'), '(three minus x)/four');
+  assert.equal(toSpoken('2x\u00b3-x and ln(x)-x'), 'two x cubed minus x and ln(x) minus x');
+  assert.equal(toSpoken('\u03c0/4-sqrt(2)/5 or 7-(x + 5)'), 'pi /four minus sqrt(two)/five or seven minus (x plus five)');
+  assert.equal(toSpoken('-ln5, -sqrt(5)/3 and dx = -du'), 'minus ln5, minus sqrt(five)/three and dx equals minus du');
+  assert.equal(toSpoken('1-i and e to the power of -\u03bbx'), 'one minus i and e to the power of minus \u03bbx');
+  assert.equal(toSpoken('3-2i, 1-3x^2, 6-5/(x + 1), pi^2/3-5 and x^4-1'), 'three minus two i, one minus three x squared, six minus five/(x plus one), pi squared/three minus five and x to the power of four minus one');
+  assert.equal(toSpoken('pages 11-16, a 5-a-side pitch'), 'pages eleven-sixteen, a five-a-side pitch');
+  assert.equal(toSpoken('marked (-), W- equals two as s tends to b- of it'), 'marked (minus), W minus equals two as s tends to b minus of it');
+});
+
 test('a hyphen inside a word, or naming an ending, is not a minus sign', () => {
+  assert.equal(toSpoken('the x-y plane, a v-t graph, the x-axis and 3-D'), 'the x-y plane, a v-t graph, the x-axis and three-D');
+  assert.equal(toSpoken('the x-, y- and z-axes'), 'the x-, y- and z-axes');
+
   assert.equal(toSpoken('a two-digit number'), 'a two-digit number');
   assert.equal(toSpoken('pre- and post-test, the -ed ending'), 'pre- and post-test, the -ed ending');
 });
