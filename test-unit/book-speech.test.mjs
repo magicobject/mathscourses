@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { toSpoken, splitSentences, formulaAsPrinted } from '../public/js/book-speech.mjs';
 import { toMathML } from '../scripts/book-math.mjs';
 
@@ -337,4 +338,19 @@ test('a drawn formula keeps its minus signs, primes, roots and inverses when rea
   assert.match(heard('root(n, x)'), /root of/);
   assert.match(heard('f^(-1)(x)'), /f inverse/);
   assert.match(heard('z^("*")'), /star/);
+});
+
+test('a bare ^ and a ^ before a bracket are said, never dropped', () => {
+  assert.equal(toSpoken('Type a power with ^, like x^2.'), 'Type a power with the hat symbol, like x squared.');
+  assert.equal(toSpoken('Type it like x^(1/5).'), 'Type it like x to the power of (one over five).');
+  assert.equal(toSpoken('E(t^X)'), 'E(t to the power of X)');
+  assert.equal(toSpoken('x^−2'), 'x to the power of minus two');
+});
+
+test('no recorded sentence still has a ^ in it, or a heading said twice', () => {
+  const rows = JSON.parse(readFileSync(new URL('../public/audio/book/review.json', import.meta.url), 'utf8'));
+  assert.ok(rows.length > 10000);
+  assert.deepEqual(rows.filter((r) => r.t.includes('^')).map((r) => r.t.slice(0, 80)), []);
+  // "Units and typingUnits and typing": a phone fold's title, then the same bold heading inside it.
+  assert.deepEqual(rows.filter((r) => /^([A-Z].{6,80}?)\1/.test(r.t)).map((r) => r.t.slice(0, 80)), []);
 });

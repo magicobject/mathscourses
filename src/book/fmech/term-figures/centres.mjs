@@ -66,7 +66,7 @@ export const FIGS = {
     draw: (canvas) => {
       canvas.path('M80,150 A80,80 0 0 1 240,150 Z', 'tf-plate');
       canvas.centreOfMass(160, 150 - (4 * 80) / (3 * Math.PI), 'G', { dx: -12, dy: 6, anchor: 'end' });
-      canvas.dimension(262, 150, 262, 150 - (4 * 80) / (3 * Math.PI), 'y-bar', { labelAt: [270, 138 - 4], tick: 5 });
+      canvas.dimension(262, 150, 262, 150 - (4 * 80) / (3 * Math.PI), 'y-bar', { labelAt: [290, 138 - 4], tick: 5 });
       canvas.line(240, 150, 268, 150, 'tf-guide');
       canvas.line(160, 116, 268, 116, 'tf-guide');
       canvas.dimension(80, 172, 240, 172, '2r', { labelAt: [160, 192] });
@@ -217,7 +217,7 @@ export const FIGS = {
       canvas.ellipse(240, 105, 14, 60, 'tf-plate');
       canvas.ellipse(60, 105, 6, 20, 'tf-plate');
       canvas.line(20, 105, 300, 105, 'tf-curve-dash');
-      canvas.text(298, 98, 'axis', { anchor: 'end', cls: 'small' });
+      canvas.text(30, 98, 'axis', { anchor: 'start', cls: 'small' });
       canvas.turn(240, 105, 44, 100, 10);
       canvas.text(160, 188, 'the region under the curve', { cls: 'small' });
       canvas.text(160, 206, 'turned through a full turn', { cls: 'small' });

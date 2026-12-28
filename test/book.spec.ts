@@ -516,6 +516,21 @@ test.describe('feedback that helps instead of scolds', () => {
 });
 
 test.describe('reading options and listen', () => {
+  for (const width of [320, 1200]) {
+    test(`Listen says a folded note's heading once at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/courses/gcse/differentiation.html');
+      await expect(page.locator('.key .phone-fold > summary').first()).toBeAttached();
+      const spoken = await page.evaluate(async () => {
+        const module = '/js/book-audio.mjs';
+        const { speechUnits } = await import(module);
+        return (speechUnits(document) as { text: string }[]).map((unit) => unit.text);
+      });
+      const box = spoken.find((text) => text.startsWith('Which parts do you need?'));
+      expect(box).toBeDefined();
+      expect(box!.split('Which parts do you need?')).toHaveLength(2);
+    });
+  }
   test('text size, easy-read font, tint and ruler can be switched on, and are remembered', async ({ page }) => {
     await page.goto('/courses/gcse/fractions.html');
     await page.locator('.read-tools summary').click();

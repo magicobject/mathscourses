@@ -173,9 +173,8 @@ export const FIGURES = {
   'conservation-of-energy-q-slope': () => inclinedPlane({
     id: 'conservation-of-energy-q-slope',
     title: 'A trolley sliding down a smooth slope inclined at 40 degrees to the horizontal',
-    desc: 'A block labelled trolley on a slope that rises to the right at 40 degrees. An arrow labelled mg points straight down: the weight. An arrow labelled R points away from the slope at a right angle: the normal reaction. A dashed arrow labelled 6 m points down the slope: the way the trolley moves.',
+    desc: 'A block, the trolley, on a slope that rises to the right at 40 degrees. An arrow labelled mg points straight down: the weight. An arrow labelled R points away from the slope at a right angle: the normal reaction. A dashed arrow labelled 6 m points down the slope: the way the trolley moves.',
     angle: 40,
-    bodyLabel: 'trolley',
     spreadParallel: true,
     forces: [weight, { label: 'R', angle: 90, frame: 'slope', rightAngle: true }, moves('6 m', 180, 'slope')],
   }),

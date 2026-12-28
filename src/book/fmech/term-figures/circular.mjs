@@ -307,7 +307,7 @@ export const FIGS = {
       const centre = [160, 140];
       canvas.circle(centre[0], centre[1], 88, 'tf-guide');
       canvas.circle(centre[0], centre[1], 34, 'tf-body');
-      canvas.text(centre[0], centre[1] + 5, 'planet', { cls: 'small' });
+      canvas.text(centre[0], centre[1] - 10, 'planet', { cls: 'small' });
       const satellite = polar(centre[0], centre[1], 88, 50);
       const pullTip = polar(satellite[0], satellite[1], 50, 230);
       canvas.arrow(satellite[0], satellite[1], pullTip[0], pullTip[1], { kind: 'force', at: [(satellite[0] + pullTip[0]) / 2 + 12, (satellite[1] + pullTip[1]) / 2 + 12, 'start'], text: 'pull' });
@@ -330,15 +330,15 @@ export const FIGS = {
       const centre = [90, 165];
       const radius = 58;
       canvas.circle(centre[0], centre[1], radius, 'tf-body');
-      canvas.text(centre[0], centre[1] + 6, 'planet', { cls: 'alt' });
+      canvas.text(centre[0], centre[1] + 24, 'planet', { cls: 'alt' });
       const surface = polar(centre[0], centre[1], radius, 45);
       const far = polar(centre[0], centre[1], 215, 45);
       canvas.line(centre[0], centre[1], surface[0], surface[1], 'tf-thin');
       canvas.text(centre[0] + 24, centre[1] - 34, 'R', { anchor: 'end' });
       canvas.arrow(surface[0], surface[1], far[0], far[1], { kind: 'velocity' });
       canvas.particle(surface[0], surface[1], 6);
-      canvas.text(far[0] - 12, far[1] + 20, 'never', { anchor: 'end', cls: 'small' });
-      canvas.text(far[0] - 12, far[1] + 39, 'comes back', { anchor: 'end', cls: 'small' });
+      canvas.text(far[0] - 44, far[1] + 20, 'never', { anchor: 'end', cls: 'small' });
+      canvas.text(far[0] - 44, far[1] + 39, 'comes back', { anchor: 'end', cls: 'small' });
       canvas.text(surface[0] + 14, surface[1] + 26, 'at least escape speed', { anchor: 'start', cls: 'small' });
     },
   }),
