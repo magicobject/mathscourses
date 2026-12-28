@@ -531,6 +531,30 @@ test.describe('reading options and listen', () => {
       expect(box!.split('Which parts do you need?')).toHaveLength(2);
     });
   }
+  test('Listen gives a title on its own line a full stop, but not bold words inside a sentence', async ({ page }) => {
+    await page.goto('/courses/gcse/bearings.html');
+    const spoken = await page.evaluate(async () => {
+      const module = '/js/book-audio.mjs';
+      const { speechUnits, unitText } = await import(module);
+      const make = (html: string) => {
+        const node = document.createElement('div');
+        node.className = 'key';
+        node.innerHTML = html;
+        return node;
+      };
+      return {
+        page: (speechUnits(document) as { text: string }[]).map((unit) => unit.text),
+        sentence: unitText(make('<p><b>The sine rule</b> says this.</p><p>Find <b>AB</b></p>')),
+        list: unitText(make('<h2>Your path</h2><ul><li>Warm-up</li></ul>')),
+        titled: unitText(make('<p><b>Ready?</b></p><p>Go.</p>')),
+      };
+    });
+    const box = spoken.page.find((text) => text.startsWith('Units and typing'));
+    expect(box).toContain('Units and typing. A bearing');
+    expect(spoken.sentence).toBe('The sine rule says this. Find eigh B');
+    expect(spoken.list).toBe('Your path. Warm-up');
+    expect(spoken.titled).toBe('Ready? Go.');
+  });
   test('text size, easy-read font, tint and ruler can be switched on, and are remembered', async ({ page }) => {
     await page.goto('/courses/gcse/fractions.html');
     await page.locator('.read-tools summary').click();

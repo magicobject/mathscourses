@@ -43,6 +43,21 @@ function dropLeadingLabels(el) {
   }
 }
 
+// A title on a line of its own ("Units and typing", then a new paragraph) has no full stop, so the voice would run it
+// into the next sentence (and read "A bearing" as the letter A). Headings, fold titles and paragraphs that are only
+// bold get one. Bold words inside a sentence, and titles that already end with punctuation, are left alone.
+const TITLES = 'h2, h3, h4, h5, h6, summary, p > b:only-child, p > strong:only-child';
+const ENDS_WITH_PUNCTUATION = /[.:?!,;]["'\u2019\u201d)\]]*$/;
+
+function endTitlesWithFullStops(root) {
+  for (const title of root.querySelectorAll(TITLES)) {
+    const words = title.textContent.trim();
+    const isWholeLine = !title.matches('b, strong') || title.parentElement.textContent.trim() === words;
+    // A title with nothing after it runs into nothing.
+    if (isWholeLine && words && !ENDS_WITH_PUNCTUATION.test(words) && !root.textContent.trim().endsWith(words)) title.append('.');
+  }
+}
+
 /** The exact words for one Listen button: the question or key idea, plus what its picture shows. */
 export function unitText(node) {
   const clone = node.cloneNode(true);
@@ -75,6 +90,7 @@ export function unitText(node) {
     const inverse = /^[−-]1$/.test(p) && /(^|[^A-Za-z0-9])[fgh]$/.test(s.previousSibling?.textContent ?? '') && /^\(/.test(s.nextSibling?.textContent ?? '');
     s.replaceWith(inverse ? ' inverse' : p === '2' ? ' squared ' : p === '3' ? ' cubed ' : ` to the power of ${p} `);
   });
+  endTitlesWithFullStops(clone);
   // Paragraphs and list items join with no space in textContent ("hundred.The zero"), which a voice reads as "hundred dot The".
   clone.querySelectorAll('p, li, br, div, td, th, h1, h2, h3, h4, dt, dd').forEach((n) => n.after(' '));
   const picture = entry

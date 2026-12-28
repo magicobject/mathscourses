@@ -354,3 +354,41 @@ test('no recorded sentence still has a ^ in it, or a heading said twice', () => 
   // "Units and typingUnits and typing": a phone fold's title, then the same bold heading inside it.
   assert.deepEqual(rows.filter((r) => /^([A-Z].{6,80}?)\1/.test(r.t)).map((r) => r.t.slice(0, 80)), []);
 });
+
+test('a hyphen used as a minus sign is heard after a comparison, a comma, a bracket or a quote, and before a letter', () => {
+  assert.equal(toSpoken('x<-6 or x>8'), 'x is less than minus six or x is greater than eight');
+  assert.equal(toSpoken('x >-6'), 'x is greater than minus six');
+  assert.equal(toSpoken('x\u2264-6 and y\u2265-2'), 'x is less than or equal to minus six and y is greater than or equal to minus two');
+  assert.equal(toSpoken('like 3,-3'), 'like three, minus three');
+  assert.equal(toSpoken('[-2, 5]'), '[minus two, five]');
+  assert.equal(toSpoken('2\u00d7-3 and 6\u00f7-2 and 1+-4'), 'two times minus three and six divided by minus two and one plus minus four');
+  assert.equal(toSpoken('\u201c-9 is greater than -2\u201d'), 'minus nine is greater than minus two');
+  assert.equal(toSpoken('a balance of -\u00a320'), 'a balance of minus twenty pounds');
+  assert.equal(toSpoken('the x terms are 5x and -x.'), 'the x terms are five x and minus x.');
+  assert.equal(toSpoken('like -a - 4b'), 'like minus eigh minus four b');
+  assert.equal(toSpoken('(-\u03c0, \u03c0)'), '(minus pi, pi)');
+});
+
+test('a hyphen inside a word, or naming an ending, is not a minus sign', () => {
+  assert.equal(toSpoken('a two-digit number'), 'a two-digit number');
+  assert.equal(toSpoken('pre- and post-test, the -ed ending'), 'pre- and post-test, the -ed ending');
+});
+
+test('a power, a degree or a percent sign never runs into the letter or number after it', () => {
+  assert.equal(toSpoken('\u03c0r\u00b2h'), 'pi r squared h');
+  assert.equal(toSpoken('x\u00b3y'), 'x cubed y');
+  assert.equal(toSpoken('x^2y and x^3y'), 'x squared y and x cubed y');
+  assert.equal(toSpoken('x^25 and x^30'), 'x to the power of twenty-five and x to the power of thirty');
+  assert.equal(toSpoken('x^4y'), 'x to the power of four y');
+  assert.equal(toSpoken('4\u00b0C'), 'four degrees Celsius');
+  assert.equal(toSpoken('20\u00b0x'), 'twenty degrees x');
+  assert.equal(toSpoken('r\u00b2 2'), 'r squared two');
+  assert.equal(toSpoken('(x\u00b2) and x\u00b2-4.'), '(x squared) and x squared minus four.');
+});
+
+test('no recorded sentence loses a minus sign or runs a power into a letter', () => {
+  const rows = JSON.parse(readFileSync(new URL('../public/audio/book/review.json', import.meta.url), 'utf8'));
+  const lostMinus = /(?:^|[\s([{,<>])-(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|[a-z](?![a-z]))\b/i;
+  const runTogether = /\b(?:squared|cubed|degrees|percent|Celsius)(?!s\b)[A-Za-z0-9]/;
+  assert.deepEqual(rows.filter((r) => lostMinus.test(r.t) || runTogether.test(r.t)).map((r) => r.t.slice(0, 100)), []);
+});

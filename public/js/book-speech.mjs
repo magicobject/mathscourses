@@ -35,9 +35,16 @@ const PRONOUNCE = [
 const WORKS_MODULO = /\b(?:mod|modulo)\b/i;
 const congruencesToWords = (text) => (WORKS_MODULO.test(text) ? text.replace(/\u2261/g, ' is congruent to ') : text);
 
+// A hyphen typed as a minus sign: at the start, or after a space, bracket, comma, sign or quotation mark, and before
+// a number, a bracket, a root, money, pi, a fraction or a letter on its own ("-x", not the ending "-ed").
+const HYPHEN_AS_MINUS = /(^|[\s([{,<>=\u2264\u2265\u2260\u2248\u00b1\u00d7\u00f7+*\/:;|"'\u2018\u201c])-(?=\d|[(\u00a3\u221a]|[A-Za-z](?![A-Za-z'\u2019-])|\s*(?:pi|the fraction)\b)/g;
+
+// A word said in place of a sign must not run into the letter or number after it: a squared r then h is "r squared h".
+const sayWord = (word) => (match, offset, whole) => (/[\p{L}\d]/u.test(whole[offset + match.length] ?? '') ? ` ${word} ` : ` ${word}`);
+
 const SYMBOLS = [
   [/−|–/g, ' minus '],
-  [/(^|[\s(=])-(?=\d)/g, '$1 minus '],
+  [HYPHEN_AS_MINUS, '$1 minus '],
   [/×/g, ' times '],
   [/÷/g, ' divided by '],
   [/≈/g, ' is about '],
@@ -49,10 +56,10 @@ const SYMBOLS = [
   [/>/g, ' is greater than '],
   [/=/g, ' equals '],
   [/(?<=\s)-(?=\s)/g, ' minus '],
-  [/²/g, ' squared'],
-  [/³/g, ' cubed'],
-  [/\^2/g, ' squared'],
-  [/\^3/g, ' cubed'],
+  [/\u00b2/g, sayWord('squared')],
+  [/\u00b3/g, sayWord('cubed')],
+  [/\^2(?!\d|\.\d)/g, sayWord('squared')], // x^25 is a power of twenty-five
+  [/\^3(?!\d|\.\d)/g, sayWord('cubed')],
   [/∛/g, ' cube root of '],
   [/√/g, ' square root of '],
   [/\bm\/s\b/g, ' metres per second'],
@@ -72,8 +79,8 @@ const SYMBOLS = [
   // Any other ^ (a bracket after it, or the key itself: "type a power with ^") is put into words, or the voice drops it.
   [/\^\(/g, ' to the power of ('],
   [/\^/g, ' the hat symbol '],
-  [/°C/g, ' degrees Celsius'],
-  [/°/g, ' degrees'],
+  [/\u00b0C/g, sayWord('degrees Celsius')],
+  [/\u00b0/g, sayWord('degrees')],
   [/£\s?(\d+(?:[.,]\d+)*)/g, (match, amount) => {
     // Not a full stop after the number: "£15." is 15 pounds. Two decimal places read as pounds and pence.
     const money = /^(\d+)\.(\d\d)$/.exec(amount.replace(/,/g, ''));
@@ -82,7 +89,7 @@ const SYMBOLS = [
     if (money[1] === '0') return `${pence} pence`;
     return pence === 0 ? `${money[1]} pounds` : `${money[1]} pounds ${pence}`;
   }],
-  [/%/g, ' percent'],
+  [/%/g, sayWord('percent')],
   [/\+/g, ' plus '],
   [/(\d)\s?\/\s?(\d)/g, '$1 over $2'],
 ];
@@ -342,7 +349,7 @@ export function toSpoken(text) {
   return out
     .replace(/[“”]/g, '') // quotation marks are not spoken
     .replace(/[‘’]/g, "'")
-    .replace(/\(\s+/g, '(')
+    .replace(/([(\[])\s+/g, '$1')
     .replace(/\s+\)/g, ')')
     .replace(/…|\.{3}/g, ', ')
     .replace(/\s+([,.;:?!])/g, '$1')
