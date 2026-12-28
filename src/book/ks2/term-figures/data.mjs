@@ -35,7 +35,7 @@ function meanPicture(label, values, captionLines) {
   let out = '';
   values.forEach((v, i) => {
     out += rect(24 + i * 46, baseY - v * unit, 40, v * unit, { fill: T_BLUE })
-      + text(44 + i * 46, baseY + 22, String(v), { size: 16 });
+      + text(44 + i * 46, baseY + 18, String(v), { size: 16 });
   });
   out += line(10, baseY, 310, baseY, { width: 3 });
   out += line(10, meanY, 310, meanY, { stroke: ORANGE, dash: '7 6', width: 3.5 });
@@ -43,9 +43,9 @@ function meanPicture(label, values, captionLines) {
   out += arrow(172, 110, 212, 110, { stroke: INK, width: 3.5 }) + text(192, 98, 'share', { size: 14 }) + text(192, 134, 'equally', { size: 14 });
   values.forEach((v, i) => {
     out += rect(228 + i * 30, meanY, 26, mean * unit, { fill: T_ORANGE })
-      + text(241 + i * 30, baseY + 22, String(mean), { size: 16 });
+      + text(241 + i * 30, baseY + 18, String(mean), { size: 16 });
   });
-  captionLines.forEach((words) => { out += text(160, 194, words, { size: 15 }); });
+  captionLines.forEach((words, i) => { out += text(160, captionLines.length > 1 ? 181 + i * 16 : 194, words, { size: 15 }); });
   return fig(label, out);
 }
 
@@ -59,7 +59,7 @@ export const DATA_FIGURES = {
     [['Cats', 12, T_ORANGE], ['Dogs', 8, T_BLUE], ['Fish', 4, T_GREEN]].map(([name, value, fill], i) => rect(80 + i * 76, AXIS_BOTTOM - value * 10, 52, value * 10, { fill })
       + text(106 + i * 76, 172, name, { size: 16 })).join(''),
     line(AXIS_X, 24, AXIS_X, AXIS_BOTTOM, { width: 4 }), line(AXIS_X, AXIS_BOTTOM, 300, AXIS_BOTTOM, { width: 4 }),
-    text(160, 194, 'The longer the bar, the bigger the number.', { size: 14 }),
+    text(160, 193, 'Longer bar, bigger number.', { size: 15 }),
   ),
 
   pictogram: fig(
@@ -125,6 +125,6 @@ export const DATA_FIGURES = {
 
   average: meanPicture(
     'Three bars of different heights, and then the same amount shared out equally into three bars of the same height, with a dashed line at that height.',
-    [3, 5, 7], ['One number that stands for the whole set.'],
+    [3, 5, 7], ['One number for the whole set.'],
   ),
 };

@@ -350,7 +350,7 @@ export const SHAPE_FIGURES = {
     poly([[160, 24], [220, 92], [160, 172], [100, 92]], { fill: T_ORANGE }),
     line(160, 14, 160, 182, { stroke: BLUE, dash: '8 6', width: 4 }),
     text(262, 98, 'line of', { size: 16, fill: BLUE }), text(262, 118, 'symmetry', { size: 16, fill: BLUE }),
-    text(46, 98, 'both halves', { size: 14 }), text(46, 118, 'match', { size: 14 }),
+    text(51, 98, 'both halves', { size: 14 }), text(51, 118, 'match', { size: 14 }),
   ),
 
   'mirror-line': fig(
@@ -371,17 +371,17 @@ export const SHAPE_FIGURES = {
 
   translation: (() => {
     const px = (gx) => 25 + gx * 30;
-    const py = (gy) => 20 + gy * 30;
+    const py = (gy) => 8 + gy * 30;
     return fig(
       'A grid with a triangle and a copy of it slid across and upwards without turning, with arrows showing the moves.',
-      grid(25, 20, 9, 5, 30),
+      grid(25, 8, 9, 5, 30),
       poly([[px(1), py(4)], [px(3), py(4)], [px(1), py(2)]], { fill: T_ORANGE }),
       poly([[px(4), py(2)], [px(6), py(2)], [px(4), py(0)]], { fill: T_GREEN }),
       line(px(2), py(3), px(5), py(3), { stroke: BLUE, width: 4 }),
       arrow(px(5), py(3), px(5), py(1), { stroke: BLUE, width: 4 }),
       text(px(4.3), py(3) + 22, '3 right', { size: 15, fill: BLUE }),
       text(px(5) + 10, py(2) + 24, '2 up', { size: 15, fill: BLUE, anchor: 'start' }),
-      text(160, 192, 'Slid to a new place, not turned or flipped.', { size: 14 }),
+      text(160, 177, 'Slid to a new place,', { size: 14 }), text(160, 195, 'not turned or flipped.', { size: 14 }),
     );
   })(),
 
@@ -420,7 +420,7 @@ export const SHAPE_FIGURES = {
     ['flour 200 g', 'eggs 2'].map((s, i) => rect(30 + i * 140, 40, 120, 36, { fill: T_BLUE }) + text(90 + i * 140, 64, s, { size: 16 })).join(''),
     arrow(160, 80, 160, 104, { stroke: ORANGE, width: 4 }), text(180, 98, '&#215; 2', { size: 18, anchor: 'start', fill: ORANGE }),
     ['flour 400 g', 'eggs 4'].map((s, i) => rect(30 + i * 140, 130, 120, 36, { fill: T_GREEN }) + text(90 + i * 140, 154, s, { size: 16 })).join(''),
-    text(160, 190, 'Multiply every amount by the same number.', { size: 14 }),
+    text(160, 190, 'Multiply each amount by 2.', { size: 15 }),
   ),
 
   area: fig(
@@ -433,10 +433,10 @@ export const SHAPE_FIGURES = {
 
   perimeter: fig(
     'A square with its edge drawn thick all the way round and each side labelled with the same length, with the total beside it.',
-    rect(46, 38, 96, 96, { fill: T_BLUE, width: 8, stroke: ORANGE }),
-    text(94, 28, '3 cm', { size: 16 }), text(94, 156, '3 cm', { size: 16 }),
-    text(20, 91, '3 cm', { size: 16 }), text(162, 91, '3 cm', { size: 16, anchor: 'start' }),
-    text(262, 80, '3 + 3 + 3 + 3', { size: 15 }), text(262, 112, '= 12 cm', { size: 24, fill: ORANGE }),
+    rect(54, 38, 96, 96, { fill: T_BLUE, width: 8, stroke: ORANGE }),
+    text(102, 28, '3 cm', { size: 16 }), text(102, 156, '3 cm', { size: 16 }),
+    text(24, 91, '3 cm', { size: 16 }), text(170, 91, '3 cm', { size: 16, anchor: 'start' }),
+    text(264, 80, '3 + 3 + 3 + 3', { size: 15 }), text(264, 112, '= 12 cm', { size: 24, fill: ORANGE }),
     text(160, 188, 'The distance all the way round.', { size: 15 }),
   ),
 

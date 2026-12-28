@@ -480,3 +480,13 @@ body:has(main.ks2) .to-top { bottom: 14px; }
   .ks2[data-book-page="glossary"] .g-entry { padding-inline: 10px; }
   .ks2[data-book-page="glossary"] .g-fig { padding: 2px; }
 }
+
+/* Picture text on a phone is never under 12px (measured by test/ks2-figure-text.spec.ts).
+   What a child sees is the font size in the picture's own units, times the drawn width, over the viewBox width. So a
+   picture uses the width it can: in a question or worked example it reaches the box's edge, and on the open page it
+   takes some of the page's margin. The font-size attributes in the mission pages are chosen for these widths. */
+@media (max-width:480px){
+  .ks2 :is(.wrap, .ckw) > figure:has(> svg){margin-left:-16px;margin-right:-16px;}
+  .ks2 :is(.worked, .q, .flip-side) > figure:has(> svg){margin-left:-18px;margin-right:-18px;}
+  .ks2 .ks2-qline text{font-size:31px;}
+}

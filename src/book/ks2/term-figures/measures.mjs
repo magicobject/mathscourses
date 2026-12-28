@@ -17,8 +17,10 @@ function jug(label, millilitres, sideLines) {
     out += line(leftX(yAt(ml)), yAt(ml), leftX(yAt(ml)) + 16, yAt(ml), { width: 3 })
       + text(leftX(yAt(ml)) - 8, yAt(ml) + 5, `${ml} ml`, { size: 14, anchor: 'end' });
   });
-  sideLines.forEach(([words, y, options]) => { out += text(277, y, words, options); });
-  return fig(label, out);
+  // The jug sits left of centre, to leave the words beside it clear of the handle and the edge.
+  let words = '';
+  sideLines.forEach(([line_, y, options]) => { words += text(268, y, line_, options); });
+  return fig(label, `<g transform="translate(-18,0)">${out}</g>`, words);
 }
 
 /** A ruler from x to x + width at y, with the numbers 0 and up along it. */
@@ -43,7 +45,7 @@ export const MEASURE_FIGURES = {
     'A close-up of a ruler showing one centimetre split into ten tiny equal steps, with the first step picked out.',
     rect(20, 80, 280, 40, { fill: T_ORANGE, width: 3.5 }),
     Array.from({ length: 11 }, (_, i) => line(20 + i * 28, 80, 20 + i * 28, 80 + (i === 0 || i === 10 ? 30 : i === 5 ? 24 : 16), { width: 3 })).join(''),
-    text(20, 142, '0', { size: 16 }), text(300, 142, '1 cm', { size: 16 }),
+    text(20, 142, '0', { size: 16 }), text(295, 142, '1 cm', { size: 16 }),
     rect(20, 80, 28, 40, { fill: 'none', stroke: BLUE, width: 5 }),
     arrow(34, 58, 34, 76, { stroke: BLUE, width: 3.5 }), text(60, 52, '1 millimetre', { size: 17, anchor: 'start', fill: BLUE }),
     text(160, 176, '10 mm make 1 cm', { size: 18 }),
@@ -163,7 +165,7 @@ export const MEASURE_FIGURES = {
       [0, 10, 20, 30, 40].map((d) => line(124, yAt(d), 138, yAt(d), { width: 3 }) + text(146, yAt(d) + 5, String(d), { size: 15, anchor: 'start' })).join(''),
       text(255, yAt(0) + 5, 'water freezes', { size: 15 }), text(255, yAt(20) + 5, 'a warm day', { size: 15 }),
       line(166, yAt(0), 196, yAt(0), { stroke: GREY, width: 2 }), line(166, yAt(20), 196, yAt(20), { stroke: GREY, width: 2 }),
-      text(240, 190, 'measured in degrees', { size: 14 }),
+      text(233, 190, 'measured in degrees', { size: 14 }),
     );
   })(),
 };

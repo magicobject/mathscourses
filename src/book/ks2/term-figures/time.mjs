@@ -19,7 +19,7 @@ export const TIME_FIGURES = {
     'A round clock face with the numbers 1 to 12 round the edge, a short hand and a long hand, each named.',
     clockFace(105, 100, 76, 305, 60, { hourColour: ORANGE, minuteColour: BLUE }),
     text(255, 70, 'short hand', { size: 16, fill: ORANGE }), text(255, 92, 'hour hand', { size: 14 }),
-    text(255, 130, 'long hand', { size: 16, fill: BLUE }), text(255, 152, 'minute hand', { size: 14 }),
+    text(250, 130, 'long hand', { size: 16, fill: BLUE }), text(250, 152, 'minute hand', { size: 14 }),
   ),
 
   'hour-hand': fig(
@@ -31,7 +31,7 @@ export const TIME_FIGURES = {
   'minute-hand': fig(
     'A clock face with the long hand coloured and named, and the short hand between two numbers.',
     clockFace(105, 100, 76, 105, 180, { hourColour: GREY, minuteColour: BLUE }),
-    text(255, 80, 'minute hand', { size: 20, fill: BLUE }), text(255, 106, 'the long hand', { size: 15 }), text(255, 128, 'counts minutes', { size: 15 }),
+    text(250, 80, 'minute hand', { size: 20, fill: BLUE }), text(250, 106, 'the long hand', { size: 15 }), text(250, 128, 'counts minutes', { size: 15 }),
   ),
 
   'digital-clock': fig(
@@ -76,7 +76,7 @@ export const TIME_FIGURES = {
     [[40, '4:00'], [88, '4:15'], [136, '4:30'], [184, '4:45'], [232, '5:00'], [280, '5:15']].map(([x, label]) => line(x, 102, x, 122, { width: 3.5 }) + text(x, 144, label, { size: 16 })).join(''),
     path('M40 88 L40 70 L280 70 L280 88', { stroke: ORANGE, width: 5 }),
     text(160, 54, 'duration', { size: 22, fill: ORANGE }),
-    text(160, 180, 'How long something takes,', { size: 15 }), text(160, 198, 'from start to end.', { size: 15 }),
+    text(160, 176, 'How long something takes,', { size: 15 }), text(160, 194, 'from start to end.', { size: 15 }),
   ),
 
   calendar: (() => {
