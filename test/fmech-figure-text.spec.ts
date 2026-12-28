@@ -2,7 +2,7 @@ import { test, expect } from './support/fixtures';
 import { FMECH_PAGES } from './support/fmech-pages';
 
 // On a phone, the words in a Further Mechanics picture are never under 12px, and none of them is clipped, on top of another
-// word, or crossed by a floor, hatching or an arrow. All of it is measured on the built pages at 320px, because none of it
+// word, or crossed by a floor, hatching or a force or motion arrow (strings, guides and curves are not checked). All of it is measured on the built pages at 320px, because none of it
 // can be seen on a laptop. The sizes are held by public/css/book-fmech.css.
 const MIN_RENDERED_LABEL_PX = 12;
 

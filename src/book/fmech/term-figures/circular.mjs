@@ -330,15 +330,15 @@ export const FIGS = {
       const centre = [90, 165];
       const radius = 58;
       canvas.circle(centre[0], centre[1], radius, 'tf-body');
-      canvas.text(centre[0], centre[1] + 6, 'planet', { cls: 'alt' });
+      canvas.text(centre[0], centre[1] + 24, 'planet', { cls: 'alt' });
       const surface = polar(centre[0], centre[1], radius, 45);
       const far = polar(centre[0], centre[1], 215, 45);
       canvas.line(centre[0], centre[1], surface[0], surface[1], 'tf-thin');
       canvas.text(centre[0] + 24, centre[1] - 34, 'R', { anchor: 'end' });
       canvas.arrow(surface[0], surface[1], far[0], far[1], { kind: 'velocity' });
       canvas.particle(surface[0], surface[1], 6);
-      canvas.text(far[0] - 12, far[1] + 20, 'never', { anchor: 'end', cls: 'small' });
-      canvas.text(far[0] - 12, far[1] + 39, 'comes back', { anchor: 'end', cls: 'small' });
+      canvas.text(far[0] - 44, far[1] + 20, 'never', { anchor: 'end', cls: 'small' });
+      canvas.text(far[0] - 44, far[1] + 39, 'comes back', { anchor: 'end', cls: 'small' });
       canvas.text(surface[0] + 14, surface[1] + 26, 'at least escape speed', { anchor: 'start', cls: 'small' });
     },
   }),
