@@ -7,7 +7,7 @@
 import { plane } from '../figure-lib.mjs';
 
 const W = 360;
-const H = 330;
+const H = 346;
 const o = (id, title, desc) => ({ id: `tf-${id}`, title, desc, cls: 'graph-svg term-svg' });
 const f = (n) => (Math.round(n * 100) / 100).toString();
 const COLOUR = { ink: 'var(--ink)', strand: 'var(--strand,var(--navy))', red: 'var(--c-oops)' };
@@ -18,7 +18,7 @@ function cap(p, ...lines) {
 }
 
 /** A plane with the same scale on both axes: x runs from xmin to xmax and y is centred on cy. */
-function eq({ xmin, xmax, cy, left = 40, right = 36, top = 24, bottom = 72, ...rest }) {
+function eq({ xmin, xmax, cy, left = 40, right = 36, top = 40, bottom = 72, ...rest }) {
   const half = (((xmax - xmin) * (H - top - bottom)) / (W - left - right)) / 2;
   return plane({ xmin, xmax, ymin: cy - half, ymax: cy + half, width: W, height: H, left, right, top, bottom, ...rest });
 }
@@ -69,7 +69,7 @@ function axes3d(O, lens = [2.4, 3.0, 3.6]) {
   let s = '';
   const ends = [at3(O, lens[0], 0, 0), at3(O, 0, lens[1], 0), at3(O, 0, 0, lens[2])];
   ends.forEach((e) => { s += arrowPx(O[0], O[1], e[0], e[1], { colour: 'ink', width: 3 }); });
-  s += t3(ends[0], 'x', -14, 10) + t3(ends[1], 'y', 18, 8) + t3(ends[2], 'z', 0, -12);
+  s += t3(ends[0], 'x', -14, 10) + t3(ends[1], 'y', 18, 8) + t3(ends[2], 'z', -18, 14);
   return { s, ends };
 }
 

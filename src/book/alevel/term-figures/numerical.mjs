@@ -28,7 +28,7 @@ function discontinuityGraph() {
   p.vline(1);
   p.curve(f);
   p.point(0, f(0), { label: 'f(0) = \u22121', dx: -40, dy: 34, anchor: 'end' });
-  p.point(2, f(2), { label: 'f(2) = 1', dx: 12, dy: -10 });
+  p.point(2, f(2), { label: 'f(2) = 1', dx: 4, dy: -14 });
   p.text(1, -3.4, 'asymptote x = 1', { cls: 'small', anchor: 'start', dx: 10 });
   notes(p, 'f changes sign between 0 and 2,', 'but there is no root:', 'the graph is broken at x = 1');
   return p.svg({ id: 'tf-discontinuity', title: 'A sign change at a discontinuity', desc: 'The curve y equals 1 over (x minus 1), in two separate pieces either side of the vertical dashed asymptote x equals 1. The point (0, minus 1) is on the left piece and the point (2, 1) is on the right piece. The function changes sign between them, but the graph never crosses the x-axis.', cls: TERM });
@@ -67,7 +67,7 @@ function iterationDiagram({ id, title, desc, g, max, x0, steps, gLabel, labelled
   p.curve((x) => x, { cls: 'curve-b' });
   const xs = drawPath(p, g, x0, steps);
   labelled.forEach((i) => p.text(xs[i], 0, `x_${i}`, { cls: 'small', dy: 32 }));
-  p.point(fixed, fixed, { label: fixedLabel, dx: 10, dy: 32, cls: 'small' });
+  p.point(fixed, fixed, { label: fixedLabel, dx: -4, dy: 32, cls: 'small' });
   p.note(200, p.Y(0) + 62, gLabel, { cls: 'small', anchor: 'middle' });
   return p.svg({ id, title, desc, cls: TERM });
 }
@@ -86,7 +86,7 @@ const cobwebDiagram = () => iterationDiagram({
 
 const divergentDiagram = () => iterationDiagram({
   id: 'tf-divergent-iteration', g: (x) => (x * x) / 2, max: 4.5, x0: 2.2, steps: 2, labelled: [0], fixed: 2, fixedLabel: 'fixed point',
-  gLabel: 'the steps move away from the fixed point',
+  gLabel: 'steps move away from the fixed point',
   title: 'A divergent iteration', desc: 'The curve y equals x squared over 2, solid, and the dashed line y equals x. They meet at the fixed point (2, 2). A path starts at x0 equals 2.2, slightly to the right of it, and each step takes it further away, up the staircase, instead of closer.',
 });
 

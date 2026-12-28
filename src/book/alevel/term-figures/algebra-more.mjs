@@ -74,7 +74,7 @@ function multiplicity() {
   const f = (x) => (x + 3) * (x - 1) * (x - 1);
   const p = graph({ xmin: -3.5, xmax: 2.4, ymin: -12, ymax: 12, xstep: 1, ystep: 4 });
   p.curve(f);
-  p.point(-3, 0, { label: 'crosses', dx: -14, dy: -18, anchor: 'end' }).point(1, 0, { label: 'touches', dx: 8, dy: 58, anchor: 'middle' });
+  p.point(-3, 0, { label: 'crosses', dx: -6, dy: -18, anchor: 'end' }).point(1, 0, { label: 'touches', dx: 8, dy: 58, anchor: 'middle' });
   p.text(-3.05, -8.4, 'x = -3: multiplicity 1', { cls: 'alt small', anchor: 'start' });
   p.text(-3.05, -10.6, 'x = 1: multiplicity 2', { cls: 'alt small', anchor: 'start' });
   return p.svg(opts('multiplicity', 'A root that crosses and a root that touches', 'The curve y equals x plus 3, times x minus 1 all squared. At x equals minus 3 the curve goes straight through the x-axis and the point is labelled crosses, with multiplicity 1. At x equals 1 the curve comes down to the axis, touches it and turns back, labelled touches, with multiplicity 2.'));
@@ -272,7 +272,7 @@ function mappingNotFunction() {
     + text(120, 100, '4') + text(120, 230, '9')
     + arrow(140, 94, 370, 66, { width: 3 }) + arrow(140, 100, 370, 134, { width: 3 }) + arrow(140, 224, 370, 196, { width: 3 }) + arrow(140, 232, 370, 264, { width: 3 })
     + text(400, 74, '2') + text(400, 142, '\u22122') + text(400, 204, '3') + text(400, 272, '\u22123')
-    + text(260, 322, 'one input with two outputs: a mapping, not a function', { cls: 'small' });
+    + text(260, 307, 'one input with two outputs:', { cls: 'small' }) + text(260, 333, 'a mapping, not a function', { cls: 'small' });
   return frame('mapping', 'A mapping that is not a function', 'Inputs 4 and 9 on the left and outputs on the right. From 4 two arrows leave, to 2 and to minus 2. From 9 two arrows leave, to 3 and to minus 3. This is the mapping x goes to plus or minus the square root of x. It is a mapping, but not a function, because an input has two outputs.', body, { height: 340 });
 }
 

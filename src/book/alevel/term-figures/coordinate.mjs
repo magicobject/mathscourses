@@ -8,7 +8,7 @@
 import { plane } from '../figure-lib.mjs';
 
 const W = 360;
-const H = 330;
+const H = 346;
 const o = (id, title, desc) => ({ id: `tf-${id}`, title, desc, cls: 'graph-svg term-svg' });
 const f = (n) => (Math.round(n * 100) / 100).toString();
 const DEG = '\u00b0';
@@ -20,7 +20,7 @@ function cap(p, ...lines) {
 }
 
 /** A plane with equal scales on both axes: x runs from xmin to xmax and y is centred on cy. */
-function eq({ xmin, xmax, cy, left = 40, right = 36, top = 24, bottom = 72, ...rest }) {
+function eq({ xmin, xmax, cy, left = 40, right = 36, top = 40, bottom = 72, ...rest }) {
   const half = (((xmax - xmin) * (H - top - bottom)) / (W - left - right)) / 2;
   return plane({ xmin, xmax, ymin: cy - half, ymax: cy + half, width: W, height: H, left, right, top, bottom, ...rest });
 }
@@ -81,7 +81,7 @@ function tangentAt(p, deg, half, cls = 'tangent') {
 
 // ---------- parametric curves ----------
 function parabolaFig(id, title, desc, ...lines) {
-  const p = plane({ width: W, height: H, left: 20, right: 36, top: 24, bottom: 96, xmin: -4.5, xmax: 7.5, ymin: -2, ymax: 10, axes: true, grid: false, ticks: false });
+  const p = plane({ width: W, height: H, left: 20, right: 36, top: 40, bottom: 96, xmin: -4.5, xmax: 7.5, ymin: -2, ymax: 10, axes: true, grid: false, ticks: false });
   p.parametric((t) => 2 * t, (t) => t * t, -1.6, 3.1);
   const where = { '-1': [-12, 28, 'end'], 0: [-12, 34, 'end'], 1: [10, 46, 'start'], 2: [14, 30, 'start'], 3: [-14, 8, 'end'] };
   for (const t of [-1, 0, 1, 2, 3]) p.point(2 * t, t * t, { label: `t = ${t}`, dx: where[t][0], dy: where[t][1], anchor: where[t][2], cls: 'small' });
@@ -219,7 +219,7 @@ export const FIGS = {
   })(),
 
   'linear-model': (() => {
-    const p = plane({ width: W, height: H, left: 44, right: 52, top: 24, bottom: 110, xmin: 0, xmax: 6, ymin: 0, ymax: 16, xstep: 2, ystep: 4, xlabel: 'km', ylabel: '\u00a3' });
+    const p = plane({ width: W, height: H, left: 44, right: 64, top: 40, bottom: 110, xmin: 0, xmax: 6, ymin: 0, ymax: 16, xstep: 2, ystep: 4, xlabel: 'km', ylabel: '\u00a3' });
     p.curve((x) => 3 + 2 * x, { from: 0, to: 6 });
     p.point(0, 3, { label: '3', dx: 14, dy: -14 });
     cap(p, 'fare = 3 + 2 \u00d7 distance', 'start fee 3, then 2 per km');

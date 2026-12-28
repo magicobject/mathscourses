@@ -122,7 +122,7 @@ function exponentialEquationGraph() {
 }
 
 function straightLineLogGraph({ id, title, desc, xlabel, f, g, gradX, gradLabel, interceptLabel, xmin, xmax, ymin, ymax }) {
-  const p = graph({ xmin, xmax, ymin, ymax, xstep: 1, ystep: 1, xlabel, ylabel: 'log y', right: 72 });
+  const p = graph({ xmin, xmax, ymin, ymax, xstep: 1, ystep: 1, xlabel, ylabel: 'log y', right: 84 });
   p.curve(f);
   p.point(0, g.c, {});
   const x1 = gradX;

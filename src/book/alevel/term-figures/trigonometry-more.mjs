@@ -42,7 +42,7 @@ function bearingFigure() {
     + seg(cx, cy, cx, cy - r - 8, 'line') + seg(cx, cy, cx + r + 8, cy, 'guide') + seg(cx, cy, cx, cy + r + 8, 'guide') + seg(cx, cy, cx - r - 8, cy, 'guide')
     + seg(cx, cy, bx, by, 'curve')
     + `<path class="line" d="M${cx} ${cy - 66} A66 66 0 0 1 ${arcEnd[0].toFixed(1)} ${arcEnd[1].toFixed(1)}" style="fill:none"/>`
-    + text(cx, cy - r - 20, 'N  000\u00b0') + text(cx + r + 14, cy + 8, '090\u00b0', { anchor: 'start' }) + text(cx, cy + r + 34, '180\u00b0') + text(cx - r - 14, cy + 8, '270\u00b0', { anchor: 'end' })
+    + text(cx, cy - r - 20, 'N  000\u00b0') + text(cx + r + 14, cy + 8, '090\u00b0', { anchor: 'start' }) + text(cx, cy + r + 34, '180\u00b0') + text(cx - r - 7, cy + 8, '270\u00b0', { anchor: 'end' })
     + text(cx + 100, cy - 74, '072\u00b0', { cls: 'alt', anchor: 'start' })
     + `<circle class="pt" cx="${cx}" cy="${cy}" r="8"/><circle class="pt" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="8"/>`
     + text(cx - 16, cy + 32, 'A', { cls: 'big' }) + text(bx + 10, by - 12, 'B', { cls: 'big', anchor: 'start' })
@@ -172,7 +172,7 @@ function provingIdentity() {
   const p = graph({ xmin: -135, xmax: 315, ymin: -4, ymax: 4, xstep: 90, ystep: 1, xtickFormat: degTicks, top: 70 });
   p.curve((x) => Math.tan(x * RAD), { samples: 720 });
   p.curve((x) => Math.sin(2 * x * RAD) / (1 + Math.cos(2 * x * RAD)), { cls: 'curve-c', samples: 720 });
-  p.note(24, 32, 'the two sides of the identity draw the same curve', { cls: 'alt small' });
+  p.note(24, 32, 'the two sides draw the same curve', { cls: 'alt small' });
   return p.svg(opts('proving-an-identity', 'Two sides of an identity give the same curve', 'Two curves drawn on top of each other: y equals tan(x) (solid) and y equals sin(2x) over 1 plus cos(2x) (dotted). They follow exactly the same path, with the same breaks where tan(x) has no value, because the two expressions are identical.'));
 }
 

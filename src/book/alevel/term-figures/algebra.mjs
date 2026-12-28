@@ -40,7 +40,7 @@ export const FIGS = {
   ),
   'repeated-root': done(
     pop({ xmin: -4.4, xmax: 3, ymin: -3, ymax: 6, xstep: 1, ystep: 1 }).curve((x) => (x - 1) * (x - 1) * (x + 2))
-      .point(1, 0, { label: 'double root', dx: 4, dy: 34 }).point(-2, 0, { label: 'single root', dx: -10, dy: -16, anchor: 'end' }),
+      .point(1, 0, { label: 'double root', dx: -6, dy: 34 }).point(-2, 0, { label: 'single root', dx: -10, dy: -16, anchor: 'end' }),
     'repeated-root', 'A repeated root', 'The curve y equals (x minus 1) squared times (x plus 2). At x equals minus 2, a single root, it crosses the x-axis. At x equals 1, a repeated root, it only touches the x-axis and turns.',
   ),
   parabola: done(
@@ -67,7 +67,7 @@ export const FIGS = {
   'simultaneous-equations': done(
     pop({ xmin: -3.2, xmax: 4.8, ymin: -6.5, ymax: 9, xstep: 1, ystep: 2 }).curve((x) => x * x - 2).curve((x) => 2 * x + 1, { cls: 'curve-b' })
       .point(-1, -1).point(3, 7)
-      .text(-1.3, 8, 'parabola', { cls: 'alt' }).text(3.8, 5.2, 'line', { cls: 'alt' }).text(0.4, -5.4, 'meet at (-1, -1) and (3, 7)', { cls: 'small', anchor: 'start' }),
+      .text(-1.3, 8, 'parabola', { cls: 'alt' }).text(3.8, 5.2, 'line', { cls: 'alt' }).text(0.1, -5.4, 'meet at (-1, -1) and (3, 7)', { cls: 'small', anchor: 'start' }),
     'simultaneous-equations', 'Where two graphs meet', 'The parabola y equals x squared minus 2 (solid) and the straight line y equals 2x plus 1 (dashed) meet at two marked points, (minus 1, minus 1) and (3, 7). These two points are the solutions of the pair of equations.',
   ),
   inequality: done(
