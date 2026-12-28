@@ -107,7 +107,7 @@ test('an untracked file that cannot be read makes the fingerprint throw; one del
 
 test('a run with nothing to do never joins the queue, and a run that waited plans again from the tree as it is', () => {
   const script = readFileSync(join(import.meta.dirname, '..', 'scripts', 'test-changed.mjs'), 'utf8');
-  const lockTaken = script.indexOf('tryTakeLock(lockDir)');
+  const lockTaken = script.indexOf('takeLockOrQueue(lockDir,'); // the first lock a run queues for
   assert.ok(lockTaken > 0);
   assert.ok(script.indexOf('exitIfNothingToDo(planRun());') > 0 && script.indexOf('exitIfNothingToDo(planRun());') < lockTaken, 'nothing to do is decided before the queue');
   const planAfterWaiting = script.indexOf('const run = planRun();');

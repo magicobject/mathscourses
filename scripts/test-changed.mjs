@@ -19,16 +19,18 @@
 // once overload the laptop). Each worktree has its own port (scripts/test-server.mjs), and global-setup.ts checks
 // that the server on it serves this worktree, so the lock is about load, not about sharing a server. The lock records its owner's process id,
 // so a lock left by a killed run is taken over at once (scripts/test-lock.mjs).
+// Within one worktree a second lock serialises builds: a run holds it from just before it builds until it ends, the
+// hook's unit-tests-only run too, so two runs never write public/ at once.
 // It also waits while a Playwright run started by hand is going in this same worktree (test/support/global-setup.ts
 // holds a lock for the length of a run), and it runs once per branch tip: when this exact commit and uncommitted state
 // has already passed (a marker under node_modules/.cache, scripts/test-run-state.mjs), it says so and stops, so the
 // Stop hook does not repeat the same run after every reply.
 import { spawnSync, execSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { SMOKE_SPEC, testScopeFor, topicScopeFor } from './test-scope.mjs';
 import { isLockAbandoned, releaseLock, takeOverAbandonedLock, tryTakeLock } from './test-lock.mjs';
-import { filtersKey, fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, playwrightRunLockDirFor, recordPassed } from './test-run-state.mjs';
+import { ensureCacheFolder, filtersKey, fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, playwrightRunLockDirFor, recordPassed, testChangedLockDirFor } from './test-run-state.mjs';
 
 // Which files changed and what they need is worked out first: a run with nothing to do (docs only, or this exact state
 // already passed) must not wait in the queue behind other runs, where the Stop hook's time limit would cut it off.
@@ -86,11 +88,12 @@ const lockDir = resolve(worktreeRoot, gitCommonDir, 'wm-test-lock');
 const playwrightRunLockDir = playwrightRunLockDirFor(worktreeRoot);
 /** A Playwright run started by hand in this worktree has its own lock. */
 const playwrightRunningHere = () => existsSync(playwrightRunLockDir) && !isLockAbandoned(playwrightRunLockDir);
-const takeLock = () => {
-  if (tryTakeLock(lockDir)) return true;
-  if (!takeOverAbandonedLock(lockDir)) return false;
+const worktreeLockDir = testChangedLockDirFor(worktreeRoot);
+const takeLock = (dir) => {
+  if (tryTakeLock(dir)) return true;
+  if (!takeOverAbandonedLock(dir)) return false;
   console.log('test:changed: the last run stopped without releasing its lock; taking it over.');
-  return tryTakeLock(lockDir);
+  return tryTakeLock(dir);
 };
 const sh = (cmd) => {
   console.log(`> ${cmd}`);
@@ -103,38 +106,38 @@ const sh = (cmd) => {
 // time limit, so while another run is going it runs the unit tests only, and leaves the browser tests to the CI gate,
 // which runs them on every PR. Nothing is recorded as passed. A run by hand waits its turn and runs everything.
 const fromHook = (process.env.MW_CHANGED_FILES ?? '').trim() !== '';
-// The holder writes which worktree it is testing, so a run that does not queue never rebuilds public/ under it.
-const holderWorktreeFile = join(lockDir, 'worktree');
-function holderIsThisWorktree() {
-  try {
-    return readFileSync(holderWorktreeFile, 'utf8') === worktreeRoot;
-  } catch {
-    return false;
-  }
-}
 function runUnitTestsOnlyAndExit() {
   console.log('test:changed: another test run is going, so running the unit tests only; the CI gate runs the browser tests on the PR.');
-  // A run in this worktree (a queued-up test:changed, or Playwright by hand) is using public/: do not rebuild under it.
-  if (!playwrightRunningHere() && !holderIsThisWorktree()) sh('node scripts/build.mjs');
+  // Build only under this worktree's lock (a run by hand then waits for this one to end), and never under a
+  // Playwright run by hand: either is using public/.
+  if (!playwrightRunningHere() && takeLock(worktreeLockDir)) {
+    process.on('exit', () => releaseLock(worktreeLockDir));
+    sh('node scripts/build.mjs');
+  }
   sh('node --test test-unit/*.test.mjs');
   // Read by the Stop hook: success with this line is not a pass, so it runs again next time and says what was skipped.
   console.log('MW_PARTIAL_RUN: the browser tests did not run here, because another test run was going.');
   process.exit(0);
 }
-if (fromHook && playwrightRunningHere()) runUnitTestsOnlyAndExit();
-
 const waitStartMs = Date.now();
-let hasReportedWaiting = false;
-while (!takeLock()) {
-  if (fromHook) runUnitTestsOnlyAndExit();
-  if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: another test run held the lock for 30 minutes.'); process.exit(1); }
-  if (!hasReportedWaiting) console.log('test:changed: another test run is going; waiting for it to finish.');
-  hasReportedWaiting = true;
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
+/** Takes a lock, waiting for it in a run by hand. The hook never waits. The lock is released when the run exits. */
+function takeLockOrQueue(dir, holder) {
+  let hasReportedWaiting = false;
+  while (!takeLock(dir)) {
+    if (fromHook) runUnitTestsOnlyAndExit();
+    if (Date.now() - waitStartMs > 30 * 60_000) { console.error(`test:changed: ${holder} for 30 minutes (lock: ${dir}).`); process.exit(1); }
+    if (!hasReportedWaiting) console.log(`test:changed: ${holder}; waiting for it to finish.`);
+    hasReportedWaiting = true;
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
+  }
+  process.on('exit', () => releaseLock(dir));
 }
-process.on('exit', () => releaseLock(lockDir));
-writeFileSync(holderWorktreeFile, worktreeRoot);
-for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130));
+ensureCacheFolder(worktreeRoot);
+if (fromHook && playwrightRunningHere()) runUnitTestsOnlyAndExit();
+// The shared lock first, then this worktree's: a run queued behind another worktree holds nothing here, so the hook
+// can still build, and the queued run then waits for that build. The hook never waits, so this cannot deadlock.
+takeLockOrQueue(lockDir, 'another test run is going');
+takeLockOrQueue(worktreeLockDir, 'a run in this worktree is building');
 
 // A Playwright run started by hand in this worktree: wait for it too.
 while (playwrightRunningHere()) {
@@ -143,6 +146,10 @@ while (playwrightRunningHere()) {
   console.log('test:changed: a Playwright run is going in this worktree; waiting for it to finish.');
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
 }
+
+// Only now that nothing is left to wait for: a signal listener cannot run during a synchronous wait, and having one
+// stops Ctrl+C from ending a queued run. A run killed while queued leaves a lock that the next run takes over.
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130));
 
 /** Runs the browser tests with these arguments. No shell: a filter may hold characters a shell would act on (| and \). */
 const playwright = (args) => {

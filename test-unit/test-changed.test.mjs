@@ -14,9 +14,14 @@ import { fingerprintWorkTree, passedMarkerPathFor, recordPassed } from '../scrip
 const RUNNER_SCRIPTS = ['test-changed.mjs', 'test-scope.mjs', 'test-lock.mjs', 'test-run-state.mjs'];
 /** The stub build leaves a file (git ignores it) and fails with this code, so a run that reaches it goes no further. */
 const STUB_BUILD_EXIT = 3;
-const STUB_BUILD = `import { mkdirSync, writeFileSync } from 'node:fs';
+/** While node_modules/hold-build exists, the first build to see it takes it and waits for node_modules/release-build. */
+const STUB_BUILD = `import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
 mkdirSync('node_modules', { recursive: true });
 writeFileSync('node_modules/built', '');
+let holds = false;
+try { renameSync('node_modules/hold-build', 'node_modules/build-held'); holds = true; } catch {}
+const startMs = Date.now(); // it gives up in the end: a build left behind by a failed test would hang the whole run
+while (holds && !existsSync('node_modules/release-build') && Date.now() - startMs < 30_000) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
 process.exit(${STUB_BUILD_EXIT});
 `;
 const SHARED_FILE = 'templates/page.html';
@@ -41,6 +46,8 @@ async function withScratchCheckout(check) {
     for (const name of RUNNER_SCRIPTS) copyFileSync(join(import.meta.dirname, '..', 'scripts', name), join(root, 'scripts', name));
     writeFileSync(join(root, 'scripts', 'build.mjs'), STUB_BUILD);
     writeFileSync(join(root, '.gitignore'), 'node_modules/\n');
+    mkdirSync(join(root, 'test-unit'));
+    writeFileSync(join(root, 'test-unit', 'stub.test.mjs'), '');
     const git = (...args) => execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', ...args], { cwd: root, env: cleanEnv(''), stdio: 'pipe' });
     git('init', '-q');
     git('add', '-A');
@@ -52,18 +59,25 @@ async function withScratchCheckout(check) {
       const child = spawn(process.execPath, [join(root, 'scripts', 'test-changed.mjs')], { cwd: root, env: cleanEnv(changedFiles), timeout: RUNNER_TIMEOUT_MS });
       children.push(child);
       let output = '';
-      let reportWaiting;
-      const waiting = new Promise((resolve) => { reportWaiting = resolve; });
+      const watchers = new Set();
       const collect = (chunk) => {
         output += chunk;
-        if (output.includes('waiting for it to finish')) reportWaiting();
+        for (const watcher of watchers) watcher();
       };
       child.stdout.on('data', collect);
       child.stderr.on('data', collect);
       const done = new Promise((resolve) => { child.on('close', (status) => resolve({ status, output })); });
       // Made only when asked for: a run that is not expected to queue must not fail for ending without queuing.
-      const queued = () => Promise.race([waiting, done.then((result) => assert.fail(`the run ended without queuing:\n${result.output}`))]);
-      return { queued, done };
+      const printed = (text) => Promise.race([
+        new Promise((resolve) => {
+          const watcher = () => { if (output.includes(text)) { watchers.delete(watcher); resolve(); } };
+          watchers.add(watcher);
+          watcher();
+        }),
+        done.then((result) => assert.fail(`the run ended without printing "${text}":\n${result.output}`)),
+      ]);
+      const queued = () => printed('waiting for it to finish');
+      return { printed, queued, done };
     };
     await check({ root, lockDir, start, hasBuilt: () => existsSync(join(root, 'node_modules', 'built')) });
   } finally {
@@ -131,4 +145,57 @@ test('a tree that changes while the run is queued is tested, not taken as the st
   const { status, output } = await run.done;
   assert.equal(status, STUB_BUILD_EXIT, output);
   assert.equal(hasBuilt(), true);
+}));
+
+/** Resolves once condition() is true. */
+async function until(condition) {
+  const startMs = Date.now();
+  while (!condition()) {
+    assert.ok(Date.now() - startMs < RUNNER_TIMEOUT_MS, 'gave up waiting');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
+/** What a run says when it is waiting for another run of the same worktree. */
+const WAITING_FOR_THIS_WORKTREE = 'a run in this worktree is building; waiting for it to finish';
+
+/** Makes the next build stop half way; `held` resolves when it has, and `release` lets it finish. */
+function holdNextBuild(root) {
+  mkdirSync(join(root, 'node_modules'), { recursive: true });
+  writeFileSync(join(root, 'node_modules', 'hold-build'), '');
+  return {
+    held: () => until(() => existsSync(join(root, 'node_modules', 'build-held'))),
+    release: () => writeFileSync(join(root, 'node_modules', 'release-build'), ''),
+  };
+}
+
+test('a run queued before the Stop hook started does not build beside the hook', { timeout: TIMEOUT_MS }, () => withScratchCheckout(async ({ root, lockDir, start }) => {
+  assert.equal(tryTakeLock(lockDir), true);
+  const byHand = start(BY_HAND);
+  await byHand.queued();
+  const build = holdNextBuild(root);
+  const hook = start(SHARED_FILE);
+  await build.held();
+  releaseLock(lockDir);
+  await byHand.printed(WAITING_FOR_THIS_WORKTREE);
+  build.release();
+  const hookResult = await hook.done;
+  assert.equal(hookResult.status, STUB_BUILD_EXIT, hookResult.output);
+  const handResult = await byHand.done;
+  assert.equal(handResult.status, STUB_BUILD_EXIT, handResult.output);
+}));
+
+test('a run by hand started while the Stop hook is building waits for it', { timeout: TIMEOUT_MS }, () => withScratchCheckout(async ({ root, lockDir, start }) => {
+  const build = holdNextBuild(root);
+  assert.equal(tryTakeLock(lockDir), true);
+  const hook = start(SHARED_FILE);
+  await build.held();
+  releaseLock(lockDir);
+  const byHand = start(BY_HAND);
+  await byHand.printed(WAITING_FOR_THIS_WORKTREE);
+  build.release();
+  const hookResult = await hook.done;
+  assert.equal(hookResult.status, STUB_BUILD_EXIT, hookResult.output);
+  const handResult = await byHand.done;
+  assert.equal(handResult.status, STUB_BUILD_EXIT, handResult.output);
 }));
