@@ -263,7 +263,7 @@ export const STARTERS = [
       "A bigger ratio means you go further with each turn, but it is harder to push. That is the choice a rider makes on every hill.",
     ],
     task: {
-      prompt: "A bike's back wheel is about 2.1 m round (its circumference). With a 53-tooth chainring and an 11-tooth sprocket, how far does the bike travel in one turn of the pedals? If the rider pedals 90 times a minute, what is the speed in km/h?",
+      prompt: "A bike's back wheel is about 2.1 m round (the length of its circumference). With a 53-tooth chainring and an 11-tooth sprocket, how far does the bike travel in one turn of the pedals? If the rider pedals 90 times a minute, what is the speed in km/h?",
       parts: [
         "On a steep hill the rider changes to a 39-tooth chainring and a 25-tooth sprocket. Work out the speed at the same 90 turns a minute.",
       ],

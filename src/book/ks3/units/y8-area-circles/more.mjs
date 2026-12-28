@@ -11,7 +11,7 @@ export const MORE = {
     { id: 'circles', why: `the length of an arc and the area of a sector.` },
   ],
   subjects: [
-    { subject: `Cycling`, note: `One turn of a wheel moves a bike forward by the circumference of the wheel, if the tyre does not slip.` },
+    { subject: `Cycling`, note: `One turn of a wheel moves a bike forward by the length of the circumference of the wheel, if the tyre does not slip.` },
     { subject: `Geography`, note: `The distance round the Earth at the equator is about 40 000 km.` },
     { subject: `Food`, note: `A pizza with twice the diameter has four times the area, not twice the area.` },
   ],
