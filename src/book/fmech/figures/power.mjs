@@ -92,7 +92,7 @@ export const FIGURES = {
     second: { points: [[0, 1500], [60, 1500]], label: 'D' },
     x: [0, 60, 10],
     y: [0, 6000, 1000],
-    marks: [{ t: 30, y: 1500, label: 'greatest speed', dx: 4, dy: -16, anchor: 'middle' }],
+    marks: [{ t: 30, y: 1500, label: 'greatest speed', dx: 8, dy: -16, anchor: 'start' }],
     id: 'power-force-speed',
     title: 'The driving force against the speed for an engine of constant power, and a constant resistance',
     desc: 'A graph of force in newtons against speed in metres per second. A curve labelled F, the driving force, starts high on the left and falls as the speed rises. A dashed horizontal line labelled D, the resistance, is at 1500 newtons. The curve meets the dashed line at a marked point at a speed of 30 metres per second, the greatest speed. To the left of that point the curve is above the line, so the driving force is greater than the resistance and the vehicle speeds up.',

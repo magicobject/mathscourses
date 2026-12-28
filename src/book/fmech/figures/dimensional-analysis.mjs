@@ -71,8 +71,8 @@ export function dimensionBalance({ left, right, id, title, desc }) {
       + `<line class="axis" x1="${x}" y1="${beamY}" x2="${x - 90}" y2="${panY}"/><line class="axis" x1="${x}" y1="${beamY}" x2="${x + 90}" y2="${panY}"/>`
       + `<line class="ground" x1="${x - 120}" y1="${panY}" x2="${x + 120}" y2="${panY}"/>`
       + `<rect class="wedge" x="${x - 110}" y="${panY - 96}" width="220" height="90" rx="8"/>`
-      + `<text class="svg-t" x="${x}" y="${panY - 58}" text-anchor="middle">${label(formula)}</text>`
-      + `<text class="svg-t small" x="${x}" y="${panY - 22}" text-anchor="middle">${label(dims)}</text></g>`;
+      + `<text class="svg-t" x="${x}" y="${panY - 62}" text-anchor="middle">${label(formula)}</text>`
+      + `<text class="svg-t small" x="${x}" y="${panY - 16}" text-anchor="middle">${label(dims)}</text></g>`;
   };
   const body = [
     `<line class="ground" x1="${panX.left}" y1="${beamY}" x2="${panX.right}" y2="${beamY}"/>`,
