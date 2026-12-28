@@ -169,7 +169,7 @@ function mentionsAsWholeText(message, option) {
 // contain it. Each entry is "page: the message", with the reason.
 const ALLOWED_MENTIONS = {
   'factors-multiples.html: 2 \u00d7 2 \u00d7 2 \u00d7 7 = 56, not 28. multiply the primes to check.': 'the wrong option is 2 x 2 x 2 x 7, and the message checks that product; the key is 2 x 2 x 7, which is only part of it',
-  'surds.html: multiplying by 7 does not remove the root from the denominator: \u221a7 \u00d7 7 = 7\u221a7.': 'the key is root 7; the message works out root 7 times 7 for the wrong option and does not say which option is right',
+  'surds.html: multiplying by 7 does not remove the square root from the denominator: \u221a7 \u00d7 7 = 7\u221a7.': 'the key is root 7; the message works out root 7 times 7 for the wrong option and does not say which option is right',
 };
 
 test('wrong multiple-choice messages do not say which option is right', () => {
