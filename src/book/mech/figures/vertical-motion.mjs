@@ -173,7 +173,7 @@ export const FIGURES = {
   }),
   'vertical-motion-meeting': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 50 - 0.5 * GRAVITY * t * t, domain: [0, Math.sqrt(100 / GRAVITY)], lineLabel: 'dropped', labelAt: { dx: 8, dy: -50 },
-    second: { curve: (t) => 25 * t - 0.5 * GRAVITY * t * t, domain: [0, 25 / 4.9], label: 'thrown up', labelAt: { dx: 6, dy: -20, anchor: 'start' } },
+    second: { curve: (t) => 25 * t - 0.5 * GRAVITY * t * t, domain: [0, 25 / 4.9], label: 'thrown up', labelAt: { dx: 6, dy: -44, anchor: 'start' } },
     x: [0, 6, 1], y: [0, 55, 10], yName: 'height',
     marks: [{ t: 2, y: 30.4, label: 'meet', dx: 14, dy: -12 }], tickHalo: true, rightMargin: 190,
     id: 'vertical-motion-meeting', title: 'A graph of the heights of a dropped stone and a stone thrown up from the ground',

@@ -117,7 +117,7 @@ export const FIGURES = {
     title: 'A lorry with an unknown driving force',
     desc: 'A block labelled 6000 kilograms on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled P points to the right and an arrow labelled 1500 N points to the left. A dotted arrow to the right is labelled a equals 0.4 metres per second squared.',
     bodyLabel: '6000 kg',
-    forces: [weight, reaction, unknownForce('P', RIGHT), resistance('1500 N', 0.6), acceleration('a = 0.4 m s^-2', RIGHT)],
+    forces: [weight, reaction, unknownForce('P', RIGHT), resistance('1500 N', 0.6), { ...acceleration('a = 0.4 m s^-2', RIGHT), labelSide: 'above' }],
   }),
   'newton-second-box-sliding': () => onSurface('box-sliding', {
     title: 'A box sliding along a rough floor',
