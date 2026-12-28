@@ -114,6 +114,24 @@ export const TRAILS = [
     },
   },
   {
+    id: 'chess',
+    context: 'chess',
+    interest: 'Chess',
+    about: 'chess',
+    heading: 'Chess: follow it through the maths',
+    description: 'From the squares a knight can reach to a model for rating players: questions where the maths is about the board and the game, from age 11 to A level.',
+    tastes: {
+      'lower-secondary': { page: 'ks3/y7-coordinates', text: 'Number the columns of a chessboard 1 to 8 and the rows 1 to 8. Then a pair of numbers names each square: (4, 8) means column 4, row 8. A knight moves 2 squares along a row or a column, then 1 square at right angles to that. A knight is on (7, 6). How many different squares can it move to?', where: 'It is the last question on the page, under &ldquo;Push it!&rdquo;.' },
+      gcse: { page: 'gcse/probability-basics', text: 'In chess, a rook attacks every other square in its own row and its own column. A rook stands on one square of an empty 8 by 8 board. A second piece is put at random on one of the other 63 squares. What is the probability that the rook attacks it? Give your answer as a fraction, like 3/10.', where: 'It is the last question on the page, under &ldquo;Push it!&rdquo;.' },
+      'a-level': { page: 'a-level/series-geometric', text: 'In an old story, rice is put on the 64 squares of a chessboard. The first square gets 1 grain, the second gets 2, the third gets 4, and the number keeps doubling. How many more grains are on the 64th square than on the other 63 squares put together? Type only the number.', where: 'It is the last question on the page, under &ldquo;Push it!&rdquo;.' },
+    },
+    idea: {
+      title: 'Can dominoes cover the board?',
+      text: 'Cut two opposite corners off a chessboard. 62 squares are left, and a domino covers 2, so it looks as if 31 dominoes should fit. Do they? One small idea settles it.',
+      page: 'dominoes-board',
+    },
+  },
+  {
     id: 'medicine',
     context: 'medicine',
     interest: 'Medicine and health',
