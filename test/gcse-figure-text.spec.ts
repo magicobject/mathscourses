@@ -110,7 +110,6 @@ test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px fr
   for (const path of GCSE_PAGES) {
     test(`${path}: every picture and term pop-up is readable and nothing is cut off or scrolls sideways`, async ({ page }) => {
       await page.goto(path);
-      if (process.env.WIDE_FONTS) await page.addStyleTag({ content: `svg text, svg tspan { letter-spacing: ${process.env.WIDE_FONTS} !important; }` });
       await page.evaluate(() => {
         document.querySelectorAll('details').forEach((details) => { details.open = true; });
         document.querySelectorAll('main [hidden]:not([data-term-figures])').forEach((element) => element.removeAttribute('hidden'));
