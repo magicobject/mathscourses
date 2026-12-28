@@ -30,7 +30,7 @@ const GCSE_PAGES = builtPages(join(PUBLIC_DIR, 'courses', 'gcse'))
   .sort();
 
 // Pictures whose labels once sat on a line or a box edge: no drawn stroke may run through any of their labels.
-const CLEAR_OF_STROKES = ['ap-p2', 'cp11', 'cp12', 'ff-ratio-0', 'ff-ratio-1', 'sm-lq1'];
+const CLEAR_OF_STROKES = ['ap-p2', 'cp11', 'cp12', 'ff-ratio-0', 'ff-ratio-1', 'sm-lq1', 'ff-bearings-1'];
 
 /** Runs in the page: everything wrong with the pictures matching `selector`, one line each. */
 function pictureProblems({ selector, minPx, clearOfStrokes }: { selector: string; minPx: number; clearOfStrokes: string[] }): { pictures: number; problems: string[] } {
@@ -80,13 +80,15 @@ function pictureProblems({ selector, minPx, clearOfStrokes }: { selector: string
       for (const shape of Array.from(svg.querySelectorAll<SVGGeometryElement>('line, path, polyline, rect, circle'))) {
         const toScreen = shape.getScreenCTM();
         if (!toScreen || shape.classList.contains('grid') || getComputedStyle(shape).stroke === 'none' || parseFloat(getComputedStyle(shape).strokeWidth) <= 1) continue; // 1 wide is a grid line
+        // A line has thickness: its edge reaches a label half a stroke before its centre does.
+        const halfStrokePx = (parseFloat(getComputedStyle(shape).strokeWidth) * Math.hypot(toScreen.a, toScreen.b)) / 2;
         const length = shape.getTotalLength();
         for (let along = 0; along <= length; along += 1) {
           const point = shape.getPointAtLength(along).matrixTransform(toScreen);
           for (const box of boxes) {
             // A graph's line has to pass the number at the point where it crosses the axis.
             if (name.startsWith('sm-') && /^\u2212?\d+$/.test(box.words)) continue;
-            if (point.x > box.left - 1 && point.x < box.right + 1 && point.y > box.top && point.y < box.bottom) problems.push(`${name}: a line runs through "${box.words}"`);
+            if (point.x > box.left - 1 - halfStrokePx && point.x < box.right + 1 + halfStrokePx && point.y > box.top - halfStrokePx && point.y < box.bottom + halfStrokePx) problems.push(`${name}: a line runs through "${box.words}"`);
           }
         }
       }
@@ -108,6 +110,7 @@ test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px fr
   for (const path of GCSE_PAGES) {
     test(`${path}: every picture and term pop-up is readable and nothing is cut off or scrolls sideways`, async ({ page }) => {
       await page.goto(path);
+      if (process.env.WIDE_FONTS) await page.addStyleTag({ content: `svg text, svg tspan { letter-spacing: ${process.env.WIDE_FONTS} !important; }` });
       await page.evaluate(() => {
         document.querySelectorAll('details').forEach((details) => { details.open = true; });
         document.querySelectorAll('main [hidden]:not([data-term-figures])').forEach((element) => element.removeAttribute('hidden'));
