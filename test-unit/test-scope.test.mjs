@@ -28,7 +28,7 @@ test('the Playwright config and the package scripts are shared, so they run ever
 test('a GCSE topic page alone runs the GCSE book specs', () => {
   const scope = testScopeFor(['src/pages/courses/gcse/fractions.html']);
   assert.equal(scope.course, 'gcse');
-  assert.deepEqual(scope.playwrightFilters, ['test/book.spec.ts', 'test/book-search.spec.ts', SMOKE_SPEC]);
+  assert.deepEqual(scope.playwrightFilters, ['test/book.spec.ts', 'test/book-search.spec.ts', 'test/gcse-figure-text.spec.ts', SMOKE_SPEC]);
 });
 
 test('A-level topic pages run their own spec and the shared A-level specs', () => {
