@@ -292,7 +292,7 @@ export const FIGURES = {
 
   // ---- lesson 4: force and acceleration ----
   'vectors-kinematics-intro-force': forceFigure({
-    id: 'vectors-kinematics-intro-force', bodyLabel: '2 kg', forces: [{ label: 'F', angle: angleOf(12, -6) }, { label: 'a', angle: angleOf(12, -6), kind: 'acceleration' }], marks: [{ from: -angleOf(12, 6), to: 0, label: 'θ', radius: 162, labelOffset: 24, keepArc: true }], key: true,
+    id: 'vectors-kinematics-intro-force', bodyLabel: '2 kg', forces: [{ label: 'F', angle: angleOf(12, -6) }, { label: 'a', angle: angleOf(12, -6), kind: 'acceleration' }], marks: [{ from: -angleOf(12, 6), to: 0, label: 'θ', radius: 162, labelAt: [540, 252, 'start'], keepArc: true }], key: true,
     title: 'A 2 kilogram puck with the resultant force on it and its acceleration, drawn side by side along the same direction',
     desc: 'A block labelled 2 kg. A solid arrow labelled F and a dotted arrow with a double head labelled a both point down and to the right, in the same direction, side by side. An arc marks the angle between them and the direction of i, and small arrows in the corner show the directions of i and j.',
   }),
