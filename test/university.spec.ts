@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
 import { UNIVERSITY_GLOSSARY_PATH, UNIVERSITY_PAGES, UNIVERSITY_PATH, UNIVERSITY_SUBJECT_PAGES } from './support/university-pages';
@@ -69,7 +70,7 @@ test.describe('the section as a whole', () => {
   test('the home page reaches every other page of the section', async ({ page }) => {
     await page.goto(UNIVERSITY_PATH);
     for (const { path } of UNIVERSITY_PAGES.filter((candidate) => candidate.path !== UNIVERSITY_PATH)) {
-      expect(await page.locator(`main a[href="${path.replace(UNIVERSITY_PATH, '')}"]`).count(), path).toBeGreaterThan(0);
+      expect(await page.locator(`main a[href="${servedHref(`${path.replace(UNIVERSITY_PATH, '')}`, () => true)}"]`).count(), path).toBeGreaterThan(0);
     }
   });
 

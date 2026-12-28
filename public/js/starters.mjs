@@ -87,13 +87,13 @@ function setUp() {
   const levelCodes = main.dataset.levels ?? '';
   let chosenClass = readClass();
   const onIndex = !current;
-  const go = (number) => { location.href = `${number}.html`; };
+  const go = (number) => { location.href = `${number}`; };
 
   // ?n=42 on the front page (the number box, or a typed address) goes straight to that starter.
   if (onIndex) {
     const asked = new URLSearchParams(location.search).get('n');
     const number = parseStarterNumber(asked, count);
-    if (number) { location.replace(`${number}.html`); return; }
+    if (number) { location.replace(`${number}`); return; }
   }
 
   const random = document.querySelector('.st-random');
@@ -109,10 +109,10 @@ function setUp() {
   // Today's starter, Previous and Next keep to starters that suit the chosen class.
   const pointLinks = () => {
     const todayNumber = todaysNumberFor(new Date(), levelCodes, chosenClass);
-    for (const link of document.querySelectorAll('a.st-today')) link.setAttribute('href', `${todayNumber}.html`);
+    for (const link of document.querySelectorAll('a.st-today')) link.setAttribute('href', `${todayNumber}`);
     if (current) {
-      document.querySelector('a[rel="prev"]')?.setAttribute('href', `${nearestSuiting(levelCodes, current, -1, chosenClass)}.html`);
-      document.querySelector('a[rel="next"]')?.setAttribute('href', `${nearestSuiting(levelCodes, current, 1, chosenClass)}.html`);
+      document.querySelector('a[rel="prev"]')?.setAttribute('href', `${nearestSuiting(levelCodes, current, -1, chosenClass)}`);
+      document.querySelector('a[rel="next"]')?.setAttribute('href', `${nearestSuiting(levelCodes, current, 1, chosenClass)}`);
     }
     const box = document.querySelector('.st-today-box');
     const card = document.querySelectorAll('.st-card a')[todayNumber - 1];

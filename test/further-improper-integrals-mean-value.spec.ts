@@ -134,8 +134,8 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
   test('the topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../a-level/integration-parts.html"]').first()).toBeVisible();
-    await expect(page.locator('a[href="../a-level/integration-standard.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../a-level/integration-parts"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../a-level/integration-standard"]').first()).toBeVisible();
     expect((await page.request.get('/courses/a-level/integration-parts.html')).ok()).toBe(true);
     expect((await page.request.get('/courses/a-level/integration-standard.html')).ok()).toBe(true);
   });

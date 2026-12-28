@@ -1,6 +1,7 @@
 import { test, expect } from './support/fixtures';
 import type { Page } from '@playwright/test';
 import { PAGES } from './support/pages';
+import { servedPath } from '../scripts/served-path.mjs';
 
 async function activeNavLabel(page: Page): Promise<string> {
   const active = page.locator('nav.mainnav a[aria-current="page"]');
@@ -23,7 +24,7 @@ test('landing on the site shows the homepage with Home highlighted in the nav', 
   for (const sitePage of PAGES) {
     await expect(
       page.locator('nav.mainnav').getByRole('link', { name: sitePage.navLabel, exact: true }),
-    ).toHaveAttribute('href', sitePage.path.slice(1));
+    ).toHaveAttribute('href', servedPath(sitePage.path.slice(1)) || './');
   }
 });
 
@@ -35,7 +36,7 @@ for (const target of PAGES) {
 
     await page.locator('nav.mainnav').getByRole('link', { name: target.navLabel, exact: true }).click();
 
-    await expect(page).toHaveURL(new RegExp(`${target.path}$`));
+    await expect(page).toHaveURL(new RegExp(`${servedPath(target.path)}$`));
     await expect(page).toHaveTitle(new RegExp(target.titleContains));
     await expect(page.locator('h1')).toHaveText(target.heading);
     expect(await activeNavLabel(page)).toBe(target.navLabel);
@@ -54,14 +55,14 @@ test('the nav highlight moves correctly when navigating between several pages in
 
   await page.locator('nav.mainnav').getByRole('link', { name: 'Home', exact: true }).click();
   expect(await activeNavLabel(page)).toBe('Home');
-  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page).toHaveURL(/\/(index\.html)?$/);
 });
 
 test('the brand logo links back to the homepage from every page', async ({ page }) => {
   for (const sitePage of PAGES.filter((p) => p.path !== '/index.html')) {
     await page.goto(sitePage.path);
     await page.locator('a.brand').click();
-    await expect(page).toHaveURL(/\/index\.html$/);
+    await expect(page).toHaveURL(/\/(index\.html)?$/);
     expect(await activeNavLabel(page)).toBe('Home');
   }
 });

@@ -163,7 +163,7 @@ test.describe('the figures and the notation are drawn', () => {
     await page.goto(PAGE_PATH);
     const needs = page.locator('ul.needs');
     for (const name of ['Hypothesis tests with the binomial', 'The normal distribution']) await expect(needs).toContainText(name);
-    for (const href of await needs.locator('a[href$=".html"]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href') ?? ''))) {
+    for (const href of await needs.locator('a[href]:not([href^="#"]):not([href*=":"])').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href') ?? ''))) {
       const response = await page.request.get(`/courses/a-level-statistics/${href}`);
       expect(response.ok(), href).toBe(true);
     }

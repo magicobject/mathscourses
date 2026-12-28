@@ -47,12 +47,16 @@ function resolveWithinRoot(urlPath: string): string | null {
   return filePath === ROOT || filePath.startsWith(ROOT + sep) ? filePath : null;
 }
 
+const isFile = (path: string) => stat(path).then((found) => found.isFile(), () => false);
+
 // Like the Cloudflare Workers assets handler (html_handling: auto-trailing-slash):
 // a folder is served from its index.html, and a folder asked for without the
 // trailing slash is redirected to the slashed form (so relative links resolve).
 async function resolveFile(urlPath: string): Promise<{ file: string } | { redirect: string } | null> {
   const filePath = resolveWithinRoot(urlPath);
   if (!filePath) return null;
+  // x.html is served at /x, as on the host (it wins over a folder of the same name).
+  if (!urlPath.split('?')[0].endsWith('/') && (await isFile(`${filePath}.html`))) return { file: `${filePath}.html` };
   try {
     if ((await stat(filePath)).isDirectory()) {
       const pathOnly = urlPath.split('?')[0].split('#')[0];

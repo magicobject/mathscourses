@@ -23,7 +23,7 @@ test.describe('the book search box', () => {
     await expect(first).toContainText('Word meaning');
     await expect(first).toContainText('Geometry');
     await first.click();
-    await expect(page).toHaveURL(/glossary\.html#hypotenuse$/);
+    await expect(page).toHaveURL(/glossary(\.html)?#hypotenuse$/);
   });
 
   test('a section heading is found and links to its anchor, and other pages are findable by plain words', async ({ page }) => {
@@ -70,7 +70,7 @@ test.describe('the book search box', () => {
     await expect(input).toBeFocused();
     await input.fill('circle theorems');
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/circle-theorems\.html$/);
+    await expect(page).toHaveURL(/circle-theorems(\.html)?$/);
   });
 
   test('a search with no matches says so, politely', async ({ page }) => {

@@ -88,7 +88,7 @@ test.describe('the Beyond A-level book: structure and privacy', () => {
     await page.setViewportSize({ width: 320, height: 800 });
     expect(await violations(page)).toEqual([]);
     await page.goto(BEYOND_BOOK_PATH);
-    await expect(page.locator('#start-here a[href="how-to-use.html"]').first()).toBeVisible();
+    await expect(page.locator('#start-here a[href="how-to-use"]').first()).toBeVisible();
     await expect(page.locator('#start-here .route-path li')).toHaveCount(4);
     expect(await violations(page)).toEqual([]);
   });

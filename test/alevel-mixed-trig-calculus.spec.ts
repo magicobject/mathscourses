@@ -298,7 +298,7 @@ test('the page is built, linked from the hub, and its questions are numbered for
   const ids = await page.locator('.q').evaluateAll((nodes) => nodes.map((n) => (n as HTMLElement).dataset.qid));
   expect(ids).toEqual(Array.from({ length: 10 }, (_, i) => `mixed-trig-calculus-${i + 1}`));
   await page.goto('/courses/a-level/');
-  await expect(page.getByRole('link', { name: 'Mixed problems: trigonometry and calculus' })).toHaveAttribute('href', 'mixed-trig-calculus.html');
+  await expect(page.getByRole('link', { name: 'Mixed problems: trigonometry and calculus' })).toHaveAttribute('href', 'mixed-trig-calculus');
 });
 
 test('typing a key marks a typed question right, and a slip shows its message', async ({ page }) => {

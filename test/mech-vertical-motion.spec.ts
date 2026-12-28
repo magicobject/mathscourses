@@ -148,7 +148,7 @@ test.describe('the figures and the links are drawn', () => {
 
   test('the topic it builds on, Constant acceleration, is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href$="suvat.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href$="suvat"]').first()).toBeVisible();
     const response = await page.request.get('/courses/a-level-mechanics/suvat.html');
     expect(response.ok()).toBe(true);
   });

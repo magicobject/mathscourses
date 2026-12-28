@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -146,7 +147,7 @@ test.describe('the figures and the notation are drawn', () => {
       ['../gcse/histograms-cumulative-frequency.html', '/courses/gcse/histograms-cumulative-frequency.html'],
       ['data-set.html', '/courses/a-level-statistics/data-set.html'],
     ] as const) {
-      await expect(page.locator(`a[href="${href}"]`).first(), href).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`${href}`, () => true)}"]`).first(), href).toBeVisible();
       expect((await page.request.get(path)).ok(), path).toBe(true);
     }
   });

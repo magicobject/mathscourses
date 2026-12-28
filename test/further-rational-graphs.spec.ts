@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -131,7 +132,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('the topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const target of ['graph-transformations.html', 'algebraic-fractions.html']) {
-      await expect(page.locator(`a[href="../a-level/${target}"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`../a-level/${target}`, () => true)}"]`).first()).toBeVisible();
       expect((await page.request.get(`/courses/a-level/${target}`)).ok(), target).toBe(true);
     }
   });

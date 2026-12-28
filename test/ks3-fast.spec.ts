@@ -79,7 +79,7 @@ test.describe('structure lints over every built live unit page (no browser)', ()
 test('the hub is up and lists a card for every live unit', async ({ page }) => {
   await page.goto(KS3_HUB_PATH);
   await expect(page.locator('h1')).toHaveCount(1);
-  for (const unitId of KS3_LIVE_UNIT_IDS) await expect(page.locator(`a[href$="${unitId}.html"]`).first()).toBeAttached();
+  for (const unitId of KS3_LIVE_UNIT_IDS) await expect(page.locator(`a[href$="${unitId}"]`).first()).toBeAttached();
 });
 
 for (const year of KS3_YEARS) {

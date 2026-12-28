@@ -86,9 +86,9 @@ test('the built pages: no diagnostic question, a labelled teacher row, search re
   const searchIndex = JSON.parse(built('search-index.json'));
   for (const id of internationalIds) {
     assert.doesNotMatch(built('diagnostic.html'), new RegExp(id));
-    assert.doesNotMatch(built('route.html'), new RegExp(`${id}\\.html`));
-    for (const plan of readdirSync(new URL('../public/courses/gcse/lessons/', import.meta.url))) assert.doesNotMatch(built(`lessons/${plan}`), new RegExp(`/${id}\\.html`), plan);
-    const row = built('teachers.html').match(new RegExp(`<tr><th scope="row"><a href="${id}\\.html">[^]*?</tr>`))[0];
+    assert.doesNotMatch(built('route.html'), new RegExp(`href="${id}["#]`));
+    for (const plan of readdirSync(new URL('../public/courses/gcse/lessons/', import.meta.url))) assert.doesNotMatch(built(`lessons/${plan}`), new RegExp(`/${id}["#]`), plan);
+    const row = built('teachers.html').match(new RegExp(`<tr><th scope="row"><a href="${id}">[^]*?</tr>`))[0];
     assert.match(row, new RegExp(`<td>${LABEL}</td>`));
     assert.match(searchIndex.find((entry) => entry.u === `${id}.html`).s, new RegExp(LABEL));
     const page = built(`${id}.html`);
@@ -110,8 +110,8 @@ test('the words only an international topic uses are labelled in the glossary', 
 test('every glossary link to an international topic is labelled, also under a word the English course uses', () => {
   const glossary = built('glossary.html');
   for (const id of internationalIds) {
-    const links = glossary.match(new RegExp(`<a href="${id}\\.html">[^<]*</a>`, 'g')) ?? [];
-    const labelled = glossary.match(new RegExp(`<a href="${id}\\.html">[^<]*</a> \\(${LABEL}\\)`, 'g')) ?? [];
+    const links = glossary.match(new RegExp(`<a href="${id}">[^<]*</a>`, 'g')) ?? [];
+    const labelled = glossary.match(new RegExp(`<a href="${id}">[^<]*</a> \\(${LABEL}\\)`, 'g')) ?? [];
     assert.ok(links.length > 0, id);
     assert.equal(labelled.length, links.length, id);
   }

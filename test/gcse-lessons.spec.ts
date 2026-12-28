@@ -39,7 +39,7 @@ test.describe('teacher lesson plans', () => {
   test('a question link shows only those questions on the topic page', async ({ page }) => {
     await page.goto('/courses/gcse/lessons/pythagoras-1.html');
     await page.locator('a', { hasText: /^Questions 6-10 only/ }).click();
-    await expect(page).toHaveURL(/pythagoras\.html\?q=6-10/);
+    await expect(page).toHaveURL(/pythagoras(\.html)?\?q=6-10/);
     await expect(page.locator('.q:visible')).toHaveCount(5);
   });
 
@@ -84,8 +84,8 @@ test.describe('teacher lesson plans', () => {
   test('previous and next lesson links sit at the top of a plan', async ({ page }) => {
     await page.goto('/courses/gcse/lessons/pythagoras-2.html');
     const pager = page.getByRole('navigation', { name: 'Other lessons on this topic' });
-    await expect(pager.getByRole('link', { name: /^Previous lesson:/ })).toHaveAttribute('href', 'pythagoras-1.html');
-    await expect(pager.getByRole('link', { name: /^Next lesson:/ })).toHaveAttribute('href', 'pythagoras-3.html');
+    await expect(pager.getByRole('link', { name: /^Previous lesson:/ })).toHaveAttribute('href', 'pythagoras-1');
+    await expect(pager.getByRole('link', { name: /^Next lesson:/ })).toHaveAttribute('href', 'pythagoras-3');
     await page.goto('/courses/gcse/lessons/pythagoras-1.html');
     await expect(page.getByRole('link', { name: /^Previous lesson:/ })).toHaveCount(0);
   });
@@ -94,7 +94,7 @@ test.describe('teacher lesson plans', () => {
     await page.goto('/courses/gcse/teachers.html');
     const row = page.locator('.key-table tbody tr', { has: page.getByRole('link', { name: "Pythagoras' theorem", exact: true }) });
     await row.getByRole('link', { name: '5 lesson plans' }).click();
-    await expect(page).toHaveURL(/lessons\/index\.html#pythagoras/);
+    await expect(page).toHaveURL(/lessons\/(index\.html)?#pythagoras/);
     await expect(page.locator('.lesson-list li a')).toHaveCount(LESSON_PAGES.length - 1);
   });
 });

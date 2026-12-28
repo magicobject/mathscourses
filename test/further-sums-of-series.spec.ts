@@ -99,7 +99,7 @@ test.describe('the sums are drawn and the page is navigable', () => {
 
   test('the A-level topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    const link = page.locator('a[href="../a-level/series-arithmetic.html"]').first();
+    const link = page.locator('a[href="../a-level/series-arithmetic"]').first();
     await expect(link).toBeVisible();
     const response = await page.request.get('/courses/a-level/series-arithmetic.html');
     expect(response.ok()).toBe(true);

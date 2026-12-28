@@ -28,6 +28,8 @@ export function buildChapters(graph, papers, { tier = null, higherParts = new Se
 
 /** "fractions.html#top" -> "fractions". Anything that is not a plain page in the book gives null. */
 export function hrefToId(href) {
-  const m = /^([a-z0-9-]+)\.html(?:#.*)?$/.exec(href ?? '');
+  // Built pages link to the served address ("fractions", "./"); sources link to the file.
+  const address = (href ?? '').replace(/^\.\/(?=$|#)/, 'index');
+  const m = /^([a-z0-9-]+)(?:\.html)?(?:#.*)?$/.exec(address);
   return m ? m[1] : null;
 }

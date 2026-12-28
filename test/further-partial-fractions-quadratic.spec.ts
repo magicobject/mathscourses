@@ -125,8 +125,8 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
   test('the topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../a-level/integration-fractions.html"]').first()).toBeVisible();
-    await expect(page.locator('a[href="../a-level/algebraic-fractions.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../a-level/integration-fractions"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../a-level/algebraic-fractions"]').first()).toBeVisible();
     expect((await page.request.get('/courses/a-level/integration-fractions.html')).ok()).toBe(true);
     expect((await page.request.get('/courses/a-level/algebraic-fractions.html')).ok()).toBe(true);
   });

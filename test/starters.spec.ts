@@ -25,34 +25,34 @@ test('the front page shows today’s starter and every starter', async ({ page }
   await page.goto('/starters/');
   const today = page.locator('.st-today-box');
   await expect(today).toBeVisible();
-  await expect(today.getByRole('link')).toHaveAttribute('href', '34.html');
+  await expect(today.getByRole('link')).toHaveAttribute('href', '34');
   await expect(page.locator('.st-card')).toHaveCount(COUNT);
-  await expect(page.locator('.st-today').first()).toHaveAttribute('href', '34.html');
+  await expect(page.locator('.st-today').first()).toHaveAttribute('href', '34');
 });
 
 test('a number in the address or the number box goes to that starter; a bad one stays on the front page', async ({ page }) => {
   await page.goto('/starters/?n=42');
-  await expect(page).toHaveURL(/\/starters\/42\.html$/);
+  await expect(page).toHaveURL(/\/starters\/42(\.html)?$/);
   await expect(page.locator('.eyebrow')).toHaveText(`Starter 42 of ${COUNT}`);
   await page.getByLabel('Starter number').fill('100');
   await page.getByRole('button', { name: 'Go' }).click();
-  await expect(page).toHaveURL(/\/starters\/100\.html$/);
+  await expect(page).toHaveURL(/\/starters\/100(\.html)?$/);
   await page.goto('/starters/?n=9999');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maths lesson starters');
 });
 
 test('previous and next wrap round, and the arrow keys follow them', async ({ page }) => {
   await page.goto('/starters/1.html');
-  await expect(page.getByRole('link', { name: /Previous/ })).toHaveAttribute('href', `${COUNT}.html`);
+  await expect(page.getByRole('link', { name: /Previous/ })).toHaveAttribute('href', `${COUNT}`);
   await page.keyboard.press('ArrowRight');
-  await expect(page).toHaveURL(/\/starters\/2\.html$/);
+  await expect(page).toHaveURL(/\/starters\/2(\.html)?$/);
   await page.keyboard.press('ArrowLeft');
-  await expect(page).toHaveURL(/\/starters\/1\.html$/);
+  await expect(page).toHaveURL(/\/starters\/1(\.html)?$/);
   await page.goto(`/starters/${COUNT}.html`);
-  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', '1.html');
+  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', '1');
   // Typing in the number box does not move the page.
   await page.getByLabel('Starter number').press('ArrowLeft');
-  await expect(page).toHaveURL(new RegExp(`/starters/${COUNT}\\.html$`));
+  await expect(page).toHaveURL(new RegExp(`/starters/${COUNT}\(\.html)?$`));
 });
 
 test('the search box finds starters by any word in the title, hook or story, with other filters', async ({ page }) => {
@@ -75,7 +75,7 @@ test('the search box finds starters by any word in the title, hook or story, wit
 test('the random button goes to a different starter', async ({ page }) => {
   await page.goto('/starters/5.html');
   await page.getByRole('button', { name: 'Random starter' }).click();
-  await expect(page).toHaveURL(/\/starters\/\d+\.html$/);
+  await expect(page).toHaveURL(/\/starters\/\d+(\.html)?$/);
   expect(page.url()).not.toMatch(/\/5\.html$/);
 });
 
@@ -119,9 +119,9 @@ test('the chosen class is remembered on this device and Next, Previous and the l
   while (levels[expectedNext - 1] !== 'k') expectedNext = (expectedNext % levels.length) + 1;
   await page.goto(`/starters/${before}.html`);
   await expect(page.getByLabel('My class')).toHaveValue('ks3');
-  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', `${expectedNext}.html`);
+  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', `${expectedNext}`);
   await page.getByLabel('My class').selectOption('');
-  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', `${gcseNumber}.html`);
+  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', `${gcseNumber}`);
 });
 
 test('presenting hides the site’s header and footer and the teacher notes, and can be stopped', async ({ page }) => {
@@ -146,7 +146,7 @@ test('the arrow keys do nothing inside the feedback form, so a half-written note
   await page.keyboard.press('ArrowRight');
   await page.locator('.pf-face').first().focus();
   await page.keyboard.press('ArrowLeft');
-  await expect(page).toHaveURL(/\/starters\/5\.html$/);
+  await expect(page).toHaveURL(/\/starters\/5(\.html)?$/);
   await expect(liked).toHaveValue('A good story');
 });
 

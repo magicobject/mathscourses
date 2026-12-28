@@ -76,7 +76,7 @@ test.describe('the work and kinetic energy page is well formed', () => {
 
   test('the resolving-forces box links to the A-level Mechanics page', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('.key', { hasText: 'Just enough of resolving forces' }).getByRole('link', { name: 'Resolving forces' })).toHaveAttribute('href', '../a-level-mechanics/resolving-forces.html');
+    await expect(page.locator('.key', { hasText: 'Just enough of resolving forces' }).getByRole('link', { name: 'Resolving forces' })).toHaveAttribute('href', '../a-level-mechanics/resolving-forces');
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

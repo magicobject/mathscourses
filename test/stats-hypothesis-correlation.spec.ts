@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -132,7 +133,7 @@ test.describe('the table, the figures and the notation are drawn', () => {
   test('the topics it builds on and the data set are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const target of ['hypothesis-binomial.html', 'bivariate.html', 'data-set.html', '../a-level/exponentials-logs.html', '../a-level/exp-modelling.html']) {
-      await expect(page.locator(`main a[href="${target}"]`).first()).toBeVisible();
+      await expect(page.locator(`main a[href="${servedHref(`${target}`, () => true)}"]`).first()).toBeVisible();
       const response = await page.request.get(new URL(target, `http://localhost${PAGE_PATH}`).pathname);
       expect(response.ok(), target).toBe(true);
     }

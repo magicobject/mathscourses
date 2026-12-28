@@ -122,7 +122,7 @@ test('S9: the key row is axe-clean at 320px, light and dark', async ({ page }) =
 test('S7: with no saved progress the hub says where to start, and no card claims to be started or done', async ({ page }) => {
   await page.goto(HUB);
   await expect(page.locator('.ks3-start-here')).toContainText('Not sure where to start?');
-  await expect(page.locator('.ks3-start-here a')).toHaveAttribute('href', 'y7-ready.html');
+  await expect(page.locator('.ks3-start-here a')).toHaveAttribute('href', 'y7-ready');
   await expect(page.locator('[data-unit="y7-ready"] .ks3-progress')).toHaveText('Start here');
   await expect(page.locator('.ks3-progress[data-state="started"], .ks3-progress[data-state="done"]')).toHaveCount(0);
 });
@@ -141,7 +141,7 @@ test('S7: saved answers mark a card Started, and answering every core question m
   await expect(page.locator('[data-unit="y7-ready"] .ks3-progress')).toHaveCount(0);
   // Where to start now picks up the unit that is started.
   await expect(page.locator('.ks3-start-here')).toContainText('Pick up where you left off');
-  await expect(page.locator('.ks3-start-here a')).toHaveAttribute('href', 'y7-negatives-calc.html');
+  await expect(page.locator('.ks3-start-here a')).toHaveAttribute('href', 'y7-negatives-calc');
   await expect(page.locator('.ks3-progress-summary')).toContainText('1 unit done');
 });
 
