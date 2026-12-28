@@ -70,8 +70,15 @@ and first column bold and shaded.
 - **On the slide:** what the class should see. No answers, no hook (it is written to the teacher), no instructions for
   typing into the website.
 - **In the speaker notes:** answers, working, the reply to each wrong answer, timings.
-- **No internet needed to teach the lesson.** Nothing on a slide may depend on a link working. Questions that are not on
-  the slides go under the title **"Where to review this lesson"**, with the topic page's address to use afterwards.
+- **No internet needed to teach the lesson.** Nothing on a slide may depend on a link working. **Every question of the
+  lesson is on the slides**, with its facts, table and diagram, and its answer in the notes. Up to four of each set are
+  for everyone ("Check: ..."), one to a slide; the rest are independent practice ("Practice: ..."), numbered as on the
+  topic page, up to four short ones to a slide.
+  Facts shared by the parts of an exam question are on each part's slide, and a question that says "the last
+  question" carries that question, with its diagram, too.
+- One slide near the end, **"Where to review this lesson"**, gives the question numbers and the topic page's address to
+  use afterwards.
+- Sentences that say how to type an answer into the page are left off; "Type the value of x" reads "Write the value of x".
 
 ## Checking a change
 1. `npm run build`, then `node --test test-unit/lesson-slides.test.mjs`.
