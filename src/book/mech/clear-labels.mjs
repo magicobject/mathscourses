@@ -196,9 +196,12 @@ function movesFor(tick, scale) {
   const moves = [];
   for (let dx = -112; dx <= 112; dx += 4) {
     for (let dy = -84; dy <= 84; dy += 4) {
-      if (tick === 'x' && (dy < 0 || dy > 32 || Math.abs(dx) > 12)) continue;
-      if (tick === 'y' && (dy !== 0 || dx > 0 || dx < -32)) continue;
-      moves.push([dx * scale, dy * scale, Math.hypot(dx, dy * 1.15)]);
+      // A number on the x-axis stays under its tick, or moves straight up to sit over it.
+      if (tick === 'x' && dy < 0 && Math.abs(dx) > 4) continue;
+      if (tick === 'x' && (Math.abs(dx) > 12 || !((dy >= 0 && dy <= 32) || (dy <= -40 && dy >= -64)))) continue;
+      // A number on the y-axis stays level with its tick unless a dashed line runs along that level.
+      if (tick === 'y' && (Math.abs(dy) > 24 || dx > 0 || dx < -32)) continue;
+      moves.push([dx * scale, dy * scale, Math.hypot(dx * (tick === 'x' ? 6 : 1), dy * (tick === 'y' ? 6 : 1.15))]); // moving along its axis is an axis number's last resort
     }
   }
   return moves.sort((a, b) => a[2] - b[2]);
@@ -216,6 +219,7 @@ export function clearLabels(svg, unresolved = []) {
   const [minX, minY, width, height] = viewBox;
   const size = width >= 600 ? PICTURE_FONT_SIZE : TERM_FONT_SIZE;
   const scale = size / PICTURE_FONT_SIZE;
+  const isPlane = svg.includes('data-figure="xyPlane"');
   const segments = []; // { ends, isFaint }
   const labels = [];
   const groups = [(point) => point];
@@ -248,7 +252,9 @@ export function clearLabels(svg, unresolved = []) {
       const end = svg.indexOf('</text>', match.index);
       const words = svg.slice(match.index + whole.length, end).replace(/<[^>]*>/g, '').replace(/&[a-z#0-9]+;/g, 'x').replace(/\u200b/g, '');
       const ems = [...words].reduce((total, character) => total + characterEms(character), 0);
-      const tick = 'data-tick-x' in a ? 'x' : 'data-tick-y' in a ? 'y' : null;
+      // The graphs of y against x do not mark their axis numbers, so a whole number in small lettering there is one.
+      const isAxisNumber = isPlane && classes.includes('small') && /^−?\d+$/.test(words.trim());
+      const tick = 'data-tick-x' in a || (isAxisNumber && a['text-anchor'] === 'middle') ? 'x' : 'data-tick-y' in a || (isAxisNumber && a['text-anchor'] === 'end') ? 'y' : null;
       const label = { tag: whole, index: match.index, x: Number(a.x), y: Number(a.y), anchor: a['text-anchor'] ?? 'start', width: ems * size, size, tick, isHaloed: classes.includes('halo'), isFixed: groupsWithBlock.at(-1) || groupKinds.at(-1).has('key') || 'transform' in a, isDimension: groupKinds.at(-1).has('dimension'), angle: groupAngles.at(-1)?.centre ? { ...groupAngles.at(-1).centre, from: groupAngles.at(-1).from, turn: groupAngles.at(-1).turn } : null };
       if (words.trim()) labels.push(label);
       continue;

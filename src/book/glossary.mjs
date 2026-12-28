@@ -191,8 +191,8 @@ export const GLOSSARY = [
   },
   {
     id: 'surd', term: 'Surd', strand: 'n', level: 'H',
-    def: 'A root that cannot be written as a whole number or a fraction. A surd is an exact answer, so keep it as a root.',
-    example: '&radic;2 and 3&radic;5 are surds. &radic;16 is not (it is 4). &radic;18 = 3&radic;2.',
+    def: 'A square root that cannot be written as a whole number or a fraction. A surd is an exact answer, so keep it as a square root.',
+    example: '&radic;2, &radic;3 and 3&radic;5 are surds. &radic;4 is not (it is 2). &radic;18 = 3&radic;2.',
     watch: 'A calculator shows a rounded decimal. If a question says "exact", leave the surd in.',
     see: ['rationalising', 'square-root'],
   },

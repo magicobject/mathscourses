@@ -314,7 +314,8 @@ function arrowsSvg(laidOut, avoidBoxes = [], groundLineY = null) {
     });
     const finalSide = chosen === undefined ? side : chosen;
     placedBoxes.push(labelBox(clearOfFloor(labelPlacement(tipX, tipY, angle, finalSide), tipY, floorY), force.label));
-    return arrowSvg(startX, startY, tipX, tipY, { kind, data }) + labelBeyond(tipX, tipY, angle, force.label, { cls: kind === 'force' ? '' : 'alt', side: finalSide, floorY });
+    // `labelNudge` slides one label sideways from where its side puts it, to stand clear of a neighbouring arrow.
+    return arrowSvg(startX, startY, tipX, tipY, { kind, data }) + labelBeyond(tipX + (force.labelNudge ?? 0), tipY, angle, force.label, { cls: kind === 'force' ? '' : 'alt', side: finalSide, floorY });
   });
   return arrows.join('') + laidOut.map(({ rightAngle }) => rightAngle).join('');
 }
@@ -446,14 +447,14 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
  * with this text (a letter such as h, never a value a question asks for); `zeroLevelLabel` (default none) names the ground
  * line as the zero level of potential energy, in words at its right-hand end.
  */
-export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabel = null, bodyLabel = '', marks = [], heightLabel = null, zeroLevelLabel = null, blockAlong = null, slopeLength: givenLength = null, id, title, desc }) {
+export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabel = null, bodyLabel = '', marks = [], heightLabel = null, zeroLevelLabel = null, blockAlong = null, slopeLength: givenLength = null, headroom = 0, id, title, desc }) {
   notingTheBook(id);
   requireNumbers('inclinedPlane', { angle });
   if (angleLabel !== null) requireLabel('inclinedPlane', 'the angle', angleLabel);
   if (heightLabel !== null) requireLabel('inclinedPlane', 'the height', heightLabel);
   if (zeroLevelLabel !== null) requireLabel('inclinedPlane', 'the zero level', zeroLevelLabel);
   if (!(angle >= 10 && angle <= 75)) throw new Error('inclinedPlane: the angle must be between 10 and 75 degrees');
-  const [height, groundY] = [480, 440];
+  const [height, groundY] = [480 + headroom, 440 + headroom]; // a picture with a longer slope than usual needs a taller frame
   const footX = angle >= 50 ? 150 : 60; // a steep slope sits further right, so a long reaction and its label stay inside the picture
   const slopeLength = givenLength ?? Math.min(520, 270 / Math.sin(radians(angle)));
   const [topX, topY] = polar(footX, groundY, slopeLength, angle);
@@ -1050,7 +1051,7 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     let labelAt = Math.abs(angle) < SHALLOW_ANGLE ? [startX + arcRadius + (isAnotherBook ? 14 : 62), angle < 0 ? startY + 64 : Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start'] : null;
     if (components && angle > 0 && angle < SHALLOW_ANGLE) labelAt = [Math.max(arrowTipX + (isAnotherBook ? 14 : 40), startX + arcRadius + (isAnotherBook ? 14 : 62)), Math.min(startY - 2, groundY - LABEL_FLOOR_CLEARANCE), 'start']; // past the upward arrow, not on it
     if (components && angle >= SHALLOW_ANGLE) labelAt = [Math.max(arrowTipX, startX + arcRadius) + 10, Math.min(startY - 8, groundY - LABEL_FLOOR_CLEARANCE), 'start'];
-    parts.push(angleMarkSvg(startX, startY, { from: 0, to: angle, label: labels.angle ?? '', radius: arcRadius, labelOffset: components ? 22 : 28, labelAt }));
+    parts.push(angleMarkSvg(startX, startY, { from: 0, to: angle, label: labels.angle ?? '', radius: arcRadius, labelOffset: components ? 22 : 28, labelAt: labels.angleAt ? [startX + labels.angleAt[0], startY + labels.angleAt[1], 'start'] : labelAt }));
   }
   if (components) {
     // The launch velocity is the long side of a right-angled triangle: its horizontal part runs just below the start,
