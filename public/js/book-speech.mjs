@@ -42,11 +42,11 @@ const VARIABLE_OR_FUNCTION = String.raw`(?:[a-z]|sqrt|root|ln|log|sin|cos|tan|se
 const TYPED_SUBTRACTION = new RegExp(String.raw`(?<=[\d)\u00b2\u00b3\u2032']|(?<![A-Za-z])[A-Za-z])-(?![a-z]\s+(?:plane|graph|diagram|axes|plot|table))(?=\(|${VARIABLE_OR_FUNCTION})`, 'g');
 
 // A subtraction of one number from another, typed with no spaces: "3-2i", "6-5/x". A range such as "11-16" is left alone.
-const NUMBERS_SUBTRACTED = /(?<=(?<![\w.,-])\d+)-(?=\d+(?:[a-z](?![A-Za-z'-])|\/[a-z(]|\s?(?:ln|sqrt)\b))|(?<=(?:[\/\u00b2\u00b3]|\^)\d+)-(?=\d)/g;
+const NUMBERS_SUBTRACTED = /(?<=(?<![\w.,-])\d+)-(?=\d+(?:[a-z](?![A-Za-z'-])|\/[a-z(]|\s?(?:ln|sqrt)(?![A-Za-z])))|(?<=(?:[\/\u00b2\u00b3]|\^)\d+)-(?=\d)/g;
 
 // A hyphen typed as a minus sign: at the start, or after a space, bracket, comma, sign or quotation mark, and before
 // a number, a bracket, a root, money, pi, a fraction or a letter on its own ("-x", not the ending "-ed").
-const HYPHEN_AS_MINUS = new RegExp(String.raw`(^|[\s([{,<>=\u2264\u2265\u2260\u2248\u00b1\u00d7\u00f7+*\/:;|"'\u2018\u201c])-(?=\d|[(\u00a3\u221a\u03b1-\u03c9]|${VARIABLE_OR_FUNCTION}|[A-Z](?![A-Za-z'\u2019-])|\s*(?:pi|the fraction)\b)`, 'g');
+const HYPHEN_AS_MINUS = new RegExp(String.raw`(^|[\s([{,<>=\u2264\u2265\u2260\u2248\u00b1\u00d7\u00f7+*\/:;|"'\u2018\u201c\u2032\u2033])-(?=\d|[(\u00a3\u221a\u03b1-\u03c9]|${VARIABLE_OR_FUNCTION}|[A-Z](?![A-Za-z'\u2019-])|\s*(?:pi|the fraction)\b)`, 'g');
 
 // A word said in place of a sign must not run into the letter or number after it: a squared r then h is "r squared h".
 const sayWord = (word) => (match, offset, whole) => (/[\p{L}\d]/u.test(whole[offset + match.length] ?? '') ? ` ${word} ` : ` ${word}`);
