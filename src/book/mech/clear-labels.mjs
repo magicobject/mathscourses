@@ -197,7 +197,8 @@ function movesFor(tick, scale) {
   for (let dx = -112; dx <= 112; dx += 4) {
     for (let dy = -84; dy <= 84; dy += 4) {
       // A number on the x-axis stays under its tick, or moves straight up to sit over it.
-      if (tick === 'x' && (Math.abs(dx) > 24 || !((dy >= 0 && dy <= 32) || (dy <= -40 && dy >= -64)))) continue;
+      if (tick === 'x' && dy < 0 && Math.abs(dx) > 4) continue;
+      if (tick === 'x' && (Math.abs(dx) > 12 || !((dy >= 0 && dy <= 32) || (dy <= -40 && dy >= -64)))) continue;
       // A number on the y-axis stays level with its tick unless a dashed line runs along that level.
       if (tick === 'y' && (Math.abs(dy) > 24 || dx > 0 || dx < -32)) continue;
       moves.push([dx * scale, dy * scale, Math.hypot(dx * (tick === 'x' ? 6 : 1), dy * (tick === 'y' ? 6 : 1.15))]); // moving along its axis is an axis number's last resort

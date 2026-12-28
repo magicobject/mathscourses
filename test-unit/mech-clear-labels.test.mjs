@@ -23,10 +23,26 @@ test('a label that is already clear stays exactly where it was', () => {
   assert.equal(clearLabels(clear), clear);
 });
 
-test('a number on the time axis never rises and never strays far from its mark', () => {
-  const crossed = picture(`<line class="curve" x1="260" y1="100" x2="340" y2="300"/>${words(300, 232, '10', ' data-tick-x="10"')}`);
+const tickNumber = (extra, anchor = 'middle') => `<text class="svg-t small" x="300" y="232" text-anchor="${anchor}"${extra}>10</text>`;
+
+test('a crossed number on the time axis stays at its mark: under it, or straight above it', () => {
+  const lines = [
+    '<line class="curve" x1="260" y1="100" x2="340" y2="300"/>',
+    '<line class="curve" x1="200" y1="225" x2="400" y2="225"/>',
+  ];
+  for (const line of lines) {
+    const [x, y] = positionOf(clearLabels(picture(`${line}${tickNumber(' data-tick-x="10"')}`)));
+    assert.ok(Math.abs(x - 300) <= (y < 232 ? 4 : 12), `the tick number went sideways to ${x}, ${y}`);
+    assert.ok((y >= 232 && y <= 264) || (y <= 192 && y >= 168), `the tick number went to ${x}, ${y}`);
+  }
+});
+
+test('on a graph of y against x, an unmarked whole number is an axis number and stays at its mark', () => {
+  const crossed = picture(`<line class="curve" x1="260" y1="100" x2="340" y2="300"/>${tickNumber('')}`)
+    .replace('mech-fig"', 'mech-fig" data-figure="xyPlane"');
   const [x, y] = positionOf(clearLabels(crossed));
-  assert.ok(Math.abs(x - 300) <= 36 && y >= 232 && y <= 264, `the tick number went to ${x}, ${y}`);
+  assert.ok(Math.abs(x - 300) <= 24, `the axis number went to ${x}, ${y}`);
+  assert.ok((y >= 232 && y <= 264) || (y <= 192 && y >= 168), `the axis number went to ${x}, ${y}`);
 });
 
 test('an angle keeps its label inside the angle', () => {

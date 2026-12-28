@@ -380,6 +380,6 @@ export const FIGURES = {
   'kinematics-graphs-exam-cyclist': displacement(
     'kinematics-graphs-exam-cyclist', 'Displacement against time for a cyclist on a straight road',
     'A graph with time in seconds across and displacement in metres up. The line rises from the origin, runs level, then falls below the time axis.',
-    [[0, 0], [6, 30], [14, 30], [20, -6]], [0, 22, 2], [-12, 30, 6], { xLabelShift: { 20: 12, 22: 3 } },
+    [[0, 0], [6, 30], [14, 30], [20, -6]], [0, 22, 2], [-12, 30, 6], { xLabelShift: { 22: 3 } },
   ),
 };

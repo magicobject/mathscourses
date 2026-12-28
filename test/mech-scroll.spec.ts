@@ -6,6 +6,10 @@ import { MECH_PAGES } from './support/mech-pages';
 
 const PHONE_WIDTH_PX = 320;
 
+// The teacher answer keys too: every topic page has one.
+const hubAndGlossary = /\/(glossary\.html)?$/;
+const PATHS = MECH_PAGES.flatMap(({ path }) => (hubAndGlossary.test(path) ? [path] : [path, path.replace(/([^/]+)$/, 'key/$1')]));
+
 /** Opens every section, clue, message and solution a reader can open. */
 const openEverything = () => {
   document.querySelectorAll('details').forEach((details) => { details.open = true; });
@@ -43,9 +47,9 @@ const unreachableScrollers = (): string[] => Array.from(document.querySelectorAl
 
 test.describe(`A-level Mechanics: the page never scrolls sideways on a ${PHONE_WIDTH_PX}px phone`, () => {
   test.use({ viewport: { width: PHONE_WIDTH_PX, height: 800 } });
-  for (const bookPage of MECH_PAGES) {
-    test(`${bookPage.path}: with every solution open, only a wide formula or table scrolls, inside its own box`, async ({ page }: { page: Page }) => {
-      await page.goto(bookPage.path, { waitUntil: 'load' });
+  for (const path of PATHS) {
+    test(`${path}: with every solution open, only a wide formula or table scrolls, inside its own box`, async ({ page }: { page: Page }) => {
+      await page.goto(path, { waitUntil: 'load' });
       await page.evaluate(() => Promise.all(Array.from(document.fonts, (face) => face.load())));
       await page.evaluate(openEverything);
       expect(await page.evaluate(pageWideners)).toEqual([]);

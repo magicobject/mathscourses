@@ -314,7 +314,8 @@ function arrowsSvg(laidOut, avoidBoxes = [], groundLineY = null) {
     });
     const finalSide = chosen === undefined ? side : chosen;
     placedBoxes.push(labelBox(clearOfFloor(labelPlacement(tipX, tipY, angle, finalSide), tipY, floorY), force.label));
-    return arrowSvg(startX, startY, tipX, tipY, { kind, data }) + labelBeyond(tipX, tipY, angle, force.label, { cls: kind === 'force' ? '' : 'alt', side: finalSide, floorY });
+    // `labelNudge` slides one label sideways from where its side puts it, to stand clear of a neighbouring arrow.
+    return arrowSvg(startX, startY, tipX, tipY, { kind, data }) + labelBeyond(tipX + (force.labelNudge ?? 0), tipY, angle, force.label, { cls: kind === 'force' ? '' : 'alt', side: finalSide, floorY });
   });
   return arrows.join('') + laidOut.map(({ rightAngle }) => rightAngle).join('');
 }

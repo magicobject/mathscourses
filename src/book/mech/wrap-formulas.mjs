@@ -31,7 +31,7 @@ const mathTag = (alt, body) => `<math alttext="${alt}">${body}</math>`;
 
 /** The page with each formula that is too wide for a phone in a box that can scroll. */
 export function boxLongFormulas(html) {
-  return html.replace(/<math alttext="([^"]*)">(?:(?!<\/math>)[^])*<\/math>/g, (whole, alt) => (!TOO_WIDE_FOR_A_PHONE.has(alt) ? whole : `<span class="wide-formula" tabindex="0">${whole}</span>`));
+  return html.replace(/<math alttext="([^"]*)">(?:(?!<\/math>)[^])*<\/math>/g, (whole, alt) => (!TOO_WIDE_FOR_A_PHONE.has(alt) ? whole : `<span class="wide-formula" role="group" aria-label="Long formula, scrolls sideways" tabindex="0">${whole}</span>`));
 }
 
 /** The page with each long inline formula that holds "≈" written as two or more, so a line can end before the sign. */

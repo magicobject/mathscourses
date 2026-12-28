@@ -19,6 +19,6 @@ test('a short formula, and a "≈" inside a fraction, are left whole', () => {
 
 test('only a formula listed as too wide gets a scrolling box the keyboard can reach', () => {
   const wide = '<math alttext="= -9.8 × (0.3420 + 0.4 × 0.9397)"><mo>=</mo></math>';
-  assert.equal(boxLongFormulas(wide), `<span class="wide-formula" tabindex="0">${wide}</span>`);
+  assert.equal(boxLongFormulas(wide), `<span class="wide-formula" role="group" aria-label="Long formula, scrolls sideways" tabindex="0">${wide}</span>`);
   assert.equal(boxLongFormulas(chain), chain);
 });
