@@ -548,7 +548,7 @@ test.describe('reading options and listen', () => {
         sentence: unitText(make('<p><b>The sine rule</b> says this.</p><p>Find <b>AB</b></p>')),
         list: unitText(make('<h2>Your path</h2><ul><li>Warm-up</li></ul>')),
         titled: unitText(make('<p><b>Ready?</b></p><p>Go.</p>')),
-        keyIdea: unitText(make('<p><b>Key idea:</b> two stages</p><ul><li>1 km = 1000 m</li><li>1 kg = 1000 g</li></ul>')),
+        keyIdea: unitText(make('<p><b>Key idea:</b> two stages</p><ul><li>Lift 1 km = 1000 m</li><li>1 kg = 1000 g</li></ul>')),
         entry: (() => {
           const entry = make('<h3>Term</h3><p class="g-example"><b>Examples:</b><span class="g-line">a times a is a squared</span><span class="g-line">two plus two</span></p><p>Flip it: done</p>');
           entry.className = 'g-entry';
@@ -561,8 +561,8 @@ test.describe('reading options and listen', () => {
     expect(spoken.sentence).toBe('The sine rule says this. Find eigh B');
     expect(spoken.list).toBe('Your path. Warm-up');
     expect(spoken.titled).toBe('Ready? Go.');
-    expect(spoken.keyIdea).toBe('Key idea: two stages. one kilometre equals one thousand metres. one kilogram equals one thousand grams');
-    expect(spoken.entry).toBe('Term. Examples: eigh times a is eigh squared. two plus two. Flip it: done.');
+    expect(spoken.keyIdea).toBe('Key idea: two stages. Lift one kilometre equals one thousand metres. one kilogram equals one thousand grams');
+    expect(spoken.entry).toBe('Term. Examples: eigh times eigh is eigh squared. two plus two. Flip it: done.');
   });
   test('text size, easy-read font, tint and ruler can be switched on, and are remembered', async ({ page }) => {
     await page.goto('/courses/gcse/fractions.html');
