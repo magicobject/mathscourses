@@ -74,7 +74,7 @@ export const ANGLE_FIGURES = {
   parallel: figure('Two straight lines that stay the same distance apart, each marked with the same arrow heads',
     line(30, 60, 290, 60), line(30, 140, 290, 140), parallelMark(30, 60, 290, 60), parallelMark(30, 140, 290, 140),
     arrow(80, 66, 80, 134, 's-teal', true), arrow(240, 66, 240, 134, 's-teal', true),
-    text(160, 105, 'same distance apart', 'c-teal'), text(160, 182, 'they never meet', 'sm')),
+    text(160, 98, 'same distance', 'c-teal'), text(160, 118, 'apart', 'c-teal'), text(160, 182, 'they never meet', 'sm')),
 
   perpendicular: figure('Two straight lines that cross at a square corner',
     line(30, 120, 290, 120), line(150, 20, 150, 180), rightMark(150, 120, 1, -1, 22), text(215, 98, '90&deg;', 'lg c-blue'),
@@ -97,7 +97,7 @@ export const ANGLE_FIGURES = {
   'angle-of-elevation': figure('A person on the ground looking up along a line of sight to the top of a tower, with the angle between level ground and the line of sight marked',
     line(15, 170, 305, 170), poly([[236, 170], [236, 55], [266, 55], [266, 170]], 'fb'),
     line(70, 145, 70, 170), circle(70, 135, 8, 'fw'), line(70, 148, 251, 148, 'dash thin'), line(70, 148, 251, 55, 's-teal'),
-    arc(70, 148, 66, 0, 27.2, 's-hl'), text(120, 165, 'level', 'sm'), text(122, 98, 'line of sight', 'sm c-teal', 'middle'),
+    arc(70, 148, 66, 0, 27.2, 's-hl'), text(120, 165, 'level', 'sm'), text(119, 90, 'line of sight', 'sm c-teal', 'middle'),
     text(160, 194, 'angle of elevation: measured up from level', 'sm c-hl')),
 
   bearing: figure('A point A with a line pointing north and a second line to point B, and a curved arrow measuring the turn clockwise from north to the second line',
@@ -110,7 +110,7 @@ export const ANGLE_FIGURES = {
       const parts = [path(`M30 165 A130 130 0 0 1 290 165 Z`, 'fb thin')];
       for (let d = 0; d <= 180; d += 10) parts.push(line(...pt(160, 165, 130, d), ...pt(160, 165, d % 30 === 0 ? 108 : 118, d), 'thin'));
       parts.push(line(20, 165, 300, 165), line(160, 165, ...pt(160, 165, 150, 52), 's-hl'), dot(160, 165, 5.5, 'f-hl'));
-      parts.push(text(256, 154, '0', 'sm'), text(160, 62, '90', 'sm'), text(64, 154, '180', 'sm'), text(160, 190, 'centre on the corner', 'sm c-hl'));
+      parts.push(text(256, 154, '0', 'sm'), text(160, 72, '90', 'sm'), text(64, 154, '180', 'sm'), text(160, 190, 'centre on the corner', 'sm c-hl'));
       return parts;
     })()),
 

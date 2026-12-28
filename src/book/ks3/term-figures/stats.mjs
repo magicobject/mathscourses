@@ -33,7 +33,7 @@ export const STATS_FIGURES = {
     circle(110, 170, 12, 'fy thin'), text(130, 176, '= 4 pets', 'lg', 'start'), text(250, 176, 'half = 2', 'sm')),
 
   'pie-chart': figure('A circle cut into three slices from its centre, one taking half the circle and two each taking a quarter, each labelled',
-    sector(160, 100, 78, 0, 180, 'fb'), sector(160, 100, 78, 180, 270, 'fg'), sector(160, 100, 78, 270, 360, 'fy'), text(160, 72, 'dogs', 'lg'), text(116, 148, 'cats', 'lg'), text(204, 148, 'fish', 'lg'), text(160, 194, 'the whole circle is 360&deg;', 'sm')),
+    sector(160, 100, 78, 0, 180, 'fb'), sector(160, 100, 78, 180, 270, 'fg'), sector(160, 100, 78, 270, 360, 'fy'), text(160, 72, 'dogs', 'lg'), text(120, 145, 'cats', 'lg'), text(201, 146, 'fish', 'lg'), text(160, 194, 'the whole circle is 360&deg;', 'sm')),
 
   'tally-chart': figure('A table with two rows, red and blue, and a column of tally marks in groups of five with a fifth stroke crossing four, and a column with the total for each row',
     rect(20, 26, 280, 36, 'fb'), text(65, 50, 'colour', 'sm'), text(190, 50, 'tally', 'sm'), text(272, 50, 'total', 'sm'),

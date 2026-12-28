@@ -8,13 +8,13 @@ const radiusTo = (degrees) => line(...C, ...pt(...C, R, degrees), 's-teal');
 export const CIRCLE_FIGURES = {
   circle: figure('A round shape with a dot at its centre and four lines of the same length running from the centre to the edge, each marked with a small stroke',
     circle(...C, R, 'fb'), ...[20, 110, 200, 300].map((d) => [radiusTo(d), tick(...C, ...pt(...C, R, d))]),
-    dot(...C, 6, 'fi'), text(154, 146, 'centre', 'sm'), text(160, 192, 'the edge is always the same distance away', 'sm')),
+    dot(...C, 6, 'fi'), text(148, 149, 'centre', 'sm'), text(160, 192, 'the edge is always the same distance away', 'sm')),
 
   circumference: figure('A circle with its whole edge drawn thick, going all the way round',
     circle(...C, R, 'fb'), circle(...C, R, 'bold s-hl'), text(...C, 'circumference', 'lg c-hl'), text(160, 192, 'the edge all the way round', 'sm')),
 
   radius: figure('A circle with a line from its centre to its edge',
-    circle(...C, R, 'fb'), line(...C, ...pt(...C, R, 25), 's-hl bold'), dot(...C, 6, 'fi'), text(190, 112, 'radius', 'lg c-hl'),
+    circle(...C, R, 'fb'), line(...C, ...pt(...C, R, 25), 's-hl bold'), dot(...C, 6, 'fi'), text(190, 117, 'radius', 'lg c-hl'),
     text(160, 192, 'centre to edge: half the diameter', 'sm')),
 
   diameter: figure('A circle with a straight line across it, passing through the centre from one side of the edge to the other',
@@ -35,12 +35,12 @@ export const CIRCLE_FIGURES = {
     text(...pt(...C, R + 14, 75), 'arc', 'lg c-hl'), text(160, 192, 'a part of the edge of a circle', 'sm')),
 
   sector: figure('A circle with a slice shaped like a pizza slice picked out, bounded by two straight lines from the centre and the curved edge between them',
-    circle(...C, R, 'fb'), sector(...C, R, -35, 45, 'fy s-hl bold'), dot(...C, 5, 'fi'), text(C[0] + 42, C[1] + 6, 'sector', 'lg', 'middle'),
+    circle(...C, R, 'fb'), sector(...C, R, -35, 45, 'fy s-hl bold'), dot(...C, 5, 'fi'), text(C[0] + R + 8, C[1] + 6, 'sector', 'lg', 'start'),
     text(160, 192, 'two radii and the arc between them', 'sm')),
 
   segment: figure('A circle cut by a straight line, with the smaller cap between the line and the curved edge picked out',
     circle(160, 88, 70, 'fb'), `<path class="tf-ln fy s-hl" style="stroke-width:5" d="${arcPath(160, 88, 70, 210, 330)} Z"/>`,
-    text(160, 143, 'segment', 'lg'), text(160, 192, 'a chord and the arc it cuts off', 'sm')),
+    text(160, 139, 'segment', 'lg'), text(160, 192, 'a chord and the arc it cuts off', 'sm')),
 
   semicircle: figure('Half of a circle, cut off by a straight line through the centre, with a curved edge on top',
     `<path class="tf-ln fb" d="${arcPath(160, 130, 90, 0, 180)} Z"/>`, dot(160, 130, 5, 'fi'),

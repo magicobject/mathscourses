@@ -38,7 +38,7 @@ export const ALGEBRA_FIGURES = {
     text(64, 142, 'term', 'lg c-hl'), text(170, 142, 'term', 'lg c-hl'), text(266, 142, 'term', 'lg c-hl'), text(160, 192, 'each term keeps the sign in front of it', 'sm')),
 
   coefficient: figure('The term five x with an arrow from the five labelled coefficient and an arrow from the x labelled letter, and five blocks marked x underneath',
-    text(150, 90, '5', 'xl c-hl'), text(172, 90, 'x', 'xl'), text(70, 48, 'coefficient', 'lg c-hl'), arrow(94, 54, 142, 76, 's-hl'), text(250, 48, 'letter', 'lg'), arrow(236, 54, 180, 76),
+    text(150, 99, '5', 'xl c-hl'), text(172, 99, 'x', 'xl'), text(70, 48, 'coefficient', 'lg c-hl'), arrow(94, 54, 142, 76, 's-hl'), text(250, 48, 'letter', 'lg'), arrow(236, 54, 180, 76),
     ...[0, 1, 2, 3, 4].map((k) => group(rect(40 + k * 50, 120, 44, 28, 'fb'), text(62 + k * 50, 141, 'x', 'lg'))), text(160, 180, 'how many x there are', 'sm')),
 
   variable: figure('Two boxes holding the letter n, one with the number two next to it and one with the number ten, with the same rule times three applied to each',

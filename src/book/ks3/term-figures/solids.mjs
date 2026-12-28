@@ -109,7 +109,7 @@ export const SOLID_FIGURES = {
     ...(() => {
       const dots = [];
       for (let i = -6; i <= 6; i += 1) for (let j = -6; j <= 6; j += 1) {
-        if ((i + j) % 2 === 0) { const [px, py] = isoDot(160, 104, i, j); if (py > 8 && py < 192 && px > 8 && px < 312) dots.push(`<circle class="f-gr" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.4"/>`); }
+        if ((i + j) % 2 === 0) { const [px, py] = isoDot(160, 104, i, j); if (py > 8 && py < 176 && px > 8 && px < 312) dots.push(`<circle class="f-gr" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.4"/>`); }
       }
       const c = [160, 104];
       const v = (i, j) => isoDot(c[0], c[1], i, j);
