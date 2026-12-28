@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -156,7 +157,7 @@ test.describe('the figures and tables are drawn', () => {
   test('the GCSE topic it builds on and the data set page are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const href of ['../gcse/probability-basics.html', 'data-set.html']) {
-      await expect(page.locator(`main a[href="${href}"]`).first()).toBeVisible();
+      await expect(page.locator(`main a[href="${servedHref(`${href}`, () => true)}"]`).first()).toBeVisible();
     }
     for (const path of ['/courses/gcse/probability-basics.html', '/courses/a-level-statistics/data-set.html']) {
       expect((await page.request.get(path)).ok(), path).toBe(true);

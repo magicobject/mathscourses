@@ -44,7 +44,7 @@ test('a topic that a Mixed page names in a "Uses" line links to such a page', as
     const source = readFileSync(path, 'utf8');
     const line = /<p class="practise-it">([\s\S]*?)<\/p>/.exec(source)?.[1];
     if (!line) continue; // Year 1 topics have no such line yet
-    if (![...pages].some((page) => line.includes(`href="${page}"`))) problems.push(`${topicId}: links none of ${[...pages]}`);
+    if (![...pages].some((page) => line.includes(`href="${page}.html"`))) problems.push(`${topicId}: links none of ${[...pages]}`);
   }
   expect(problems).toEqual([]);
 });

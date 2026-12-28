@@ -1189,9 +1189,9 @@ test('the warm-up recaps the direct prerequisite with a link, the first Key box 
   for (const need of t.needs) expect(warm).toContain(`href="${need}.html`);
   // each of the first three warm-up questions links the page it recaps
   const warmQs = warm.split(/(?=<div class="q")/).filter((b) => b.startsWith('<div class="q"')).slice(0, 3);
-  for (const q of warmQs) expect(q).toContain('href="sequences"');
+  for (const q of warmQs) expect(q).toContain('href="sequences.html"');
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  expect(key).toContain('href="sequences"');
+  expect(key).toContain('href="sequences.html"');
   expect(key).toContain('builds on');
   expect(SOURCE).toContain('<h2>Where this goes next</h2>');
   expect(SOURCE.indexOf('<h2>Where this goes next</h2>')).toBeGreaterThan(SOURCE.indexOf('<h2>I can'));

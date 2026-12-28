@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
@@ -153,7 +154,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('the three topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const prerequisite of ['matrix-inverses', 'invariant-points-lines', 'three-planes']) {
-      await expect(page.locator(`a[href="${prerequisite}"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`${prerequisite}`, () => true)}"]`).first()).toBeVisible();
       expect((await page.request.get(`/courses/further-pure/${prerequisite}.html`)).ok(), prerequisite).toBe(true);
     }
   });

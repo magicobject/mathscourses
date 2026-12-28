@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -128,7 +129,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('the topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const prerequisite of ['taylor-series-limits', 'second-order-particular']) {
-      await expect(page.locator(`a[href="${prerequisite}"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`${prerequisite}`, () => true)}"]`).first()).toBeVisible();
       expect((await page.request.get(`/courses/further-pure/${prerequisite}.html`)).ok()).toBe(true);
     }
   });

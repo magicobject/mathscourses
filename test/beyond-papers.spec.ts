@@ -97,7 +97,7 @@ test(`${GUIDED}: lettered options in the written order, a reason for a wrong one
   const back = q.locator('.rungs a.see-course').first();
   await expect(back).toBeVisible();
   const href = await back.getAttribute('href');
-  expect(href).toMatch(/^\.\.\/[a-z-]+\.html#s-/);
+  expect(href).toMatch(/^\.\.\/[a-z-]+#s-/);
   expect(await violations(page), 'with a wrong answer and a clue open').toEqual([]);
 
   await options.nth('ABCDEFGH'.indexOf(right)).click();

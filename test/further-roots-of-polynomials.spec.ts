@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -122,7 +123,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
       ['../a-level/polynomials.html', '/courses/a-level/polynomials.html'],
       ['complex-equations.html', '/courses/further-pure/complex-equations.html'],
     ]) {
-      await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`${href}`, () => true)}"]`).first()).toBeVisible();
       expect((await page.request.get(path)).ok(), path).toBe(true);
     }
   });

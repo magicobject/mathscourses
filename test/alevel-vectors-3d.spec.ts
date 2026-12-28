@@ -1030,7 +1030,7 @@ test('the warm-up recaps the direct prerequisite with a link, the first Key box 
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
   for (const need of t.needs) expect(warm).toContain(`href="${need}.html`);
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  expect(key).toContain('href="vectors-2d"');
+  expect(key).toContain('href="vectors-2d.html"');
   expect(key).toContain('builds on');
   expect(SOURCE).toContain('<h2>Where this goes next</h2>');
   expect(SOURCE.indexOf('<h2>Where this goes next</h2>')).toBeGreaterThan(SOURCE.indexOf('<h2>I can'));

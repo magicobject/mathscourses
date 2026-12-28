@@ -1,6 +1,7 @@
 // The KS2 book (public from the start, the owner 30 Nov 2026). Run on its own with `npx playwright test ks2`.
 // The page list is derived from the mission folders, so a mission PR never edits this file (docs/ks2-plan.md section 7).
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
@@ -57,7 +58,7 @@ test('the parents and teachers pages are public: in the sitemap, indexable, link
   for (const path of ADULT_PAGES) {
     expect(sitemap, path).toContain(`<loc>https://mathscourses.uk${servedPath(path)}</loc>`);
     await page.goto('/courses/ks2/');
-    await expect(page.locator(`a[href="${path.split('/').pop()}"]`).first()).toBeVisible();
+    await expect(page.locator(`a[href="${servedHref(`${path.split('/').pop()}`, () => true)}"]`).first()).toBeVisible();
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('h1')).toBeVisible();

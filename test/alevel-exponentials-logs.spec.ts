@@ -552,7 +552,7 @@ test('the page teaches the substitution u = 2^x and u = e^x, with a Key idea, wo
   expect((LESSON7.match(/<div class="q"/g) ?? []).length).toBeGreaterThanOrEqual(4);
   // the warm-up recaps quadratics, and links the page that teaches them
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)?.[0] ?? '';
-  expect(warm).toContain('href="quadratics"');
+  expect(warm).toContain('href="quadratics.html"');
 });
 
 test('every worked, faded and question step "u^2 + bu + c = 0, then (u + p)(u + q) = 0" on lesson 7 is a true factorisation, read from the page', () => {

@@ -925,7 +925,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(row.needs).toEqual(['differentiation-rules']);
   const first = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
-  for (const n of row.needs) { expect(first, n).toContain(`href="${n}"`); expect(warm, n).toContain(`href="${n}"`); }
+  for (const n of row.needs) { expect(first, n).toContain(`href="${n}.html"`); expect(warm, n).toContain(`href="${n}.html"`); }
   const { GLOSSARY } = await import('../src/book/alevel/glossary.mjs');
   const ids = new Set((GLOSSARY as { id: string }[]).map((g) => g.id));
   for (const w of row.words) expect(ids.has(w), w).toBe(true);

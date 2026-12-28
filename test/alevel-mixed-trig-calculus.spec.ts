@@ -287,7 +287,7 @@ test('the multiple-choice question gives no option away in its clues, and each w
 test('the page links to the topics it uses in its opening box', () => {
   const opening = SOURCE.slice(0, SOURCE.indexOf('<h2>Exam style</h2>'));
   for (const topic of ['trig-graphs', 'trig-identities', 'trig-compound', 'trig-reciprocal-inverse', 'differentiation-standard', 'differentiation-rules', 'differentiation-applications', 'differentiation-implicit-param', 'integration-standard', 'integration-substitution', 'integration-parts']) {
-    expect(opening, topic).toContain(`href="${topic}"`);
+    expect(opening, topic).toContain(`href="${topic}.html"`);
   }
 });
 

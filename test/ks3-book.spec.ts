@@ -2,6 +2,7 @@
 // The page list is derived from the unit folders, so a unit PR never edits this file (docs/ks3-plan.md section 8).
 // The tools are tested on the private /courses/ks3/tools.html page, and in use on the live unit pages below.
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
@@ -119,7 +120,7 @@ test('the parents, teachers and scheme pages are public: in the sitemap, indexab
   for (const path of ADULT_PAGES) {
     expect(sitemap(), path).toContain(`<loc>https://mathscourses.uk${servedPath(path)}</loc>`);
     await page.goto('/courses/ks3/');
-    await expect(page.locator(`a[href="${path.split('/').pop()}"]`).first()).toBeVisible();
+    await expect(page.locator(`a[href="${servedHref(`${path.split('/').pop()}`, () => true)}"]`).first()).toBeVisible();
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('h1')).toBeVisible();
@@ -220,7 +221,7 @@ test('the course points onward and back: KS2 to KS3, KS3 to GCSE, and Ready for 
   await page.goto('/courses/ks3/y9-ready-gcse.html');
   await expect(page.locator('a[href="../gcse/"]')).not.toHaveCount(0);
   for (const id of ['y9-simultaneous', 'y9-trig-angles', 'y9-statistics-compare']) {
-    expect(await page.locator(`a[href="${id}"]`).count(), `${id} is linked from its area`).toBeGreaterThanOrEqual(2);
+    expect(await page.locator(`a[href="${servedHref(`${id}`, () => true)}"]`).count(), `${id} is linked from its area`).toBeGreaterThanOrEqual(2);
     expect((await request.get(`/courses/ks3/${id}.html`)).ok(), id).toBe(true);
   }
   for (const href of ['/courses/gcse/index.html', '/courses/ks2/index.html']) expect((await request.get(href)).ok(), href).toBe(true);

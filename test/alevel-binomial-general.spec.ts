@@ -1141,7 +1141,7 @@ test('the warm-up links every direct prerequisite, and the first Key box names t
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
   for (const need of row.needs) expect(warm, need).toContain(`href="${need}.html`);
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  for (const need of row.needs) expect(key, need).toContain(`href="${need}"`);
+  for (const need of row.needs) expect(key, need).toContain(`href="${need}.html"`);
   // every word in the strip is a real glossary entry, and every {term:} on the page is
   const { GLOSSARY } = await import('../src/book/alevel/glossary.mjs');
   const ids = new Set(GLOSSARY.map((g: { id: string }) => g.id));

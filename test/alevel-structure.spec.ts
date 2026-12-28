@@ -142,7 +142,7 @@ test('wording fixes from the whole-course review hold', () => {
   const text = (id: string) => source(id);
   expect(text('definite-integrals')).toContain('Its limit as h tends to 0 is {m:f(x)}. A full proof needs f to be continuous, and more care with the limit.');
   expect(text('definite-integrals')).not.toContain('A full proof needs limits.');
-  expect(text('differentiation-basics')).toContain('(see <a href="binomial-positive">Binomial expansion</a>)');
+  expect(text('differentiation-basics')).toContain('(see <a href="binomial-positive.html">Binomial expansion</a>)');
   const hub = readFileSync(join(PAGES, 'index.html'), 'utf8');
   expect(hub).not.toContain('marked "coming soon"');
   expect(hub).toContain('Work through them in the order of the map');

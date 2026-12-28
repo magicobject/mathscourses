@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
@@ -127,14 +128,14 @@ test.describe('the Further Statistics hub', () => {
   test('the hero buttons jump to the route, the three parts, the boards page, the pyramid, the glossary and the tables', async ({ page }) => {
     await page.goto(FSTATS_BOOK_PATH);
     const hrefs = await page.locator('.hero-actions a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-    expect(hrefs).toEqual(['#route', '#part-1', 'boards.html', '#part-2', '#part-3', '#pyramid', 'glossary.html', 'tables.html']);
+    expect(hrefs).toEqual(['#route', '#part-1', 'boards', '#part-2', '#part-3', '#pyramid', 'glossary', 'tables']);
     for (const id of ['route', 'part-1', 'part-2', 'part-3', 'pyramid']) await expect(page.locator(`section#${id}`)).toHaveCount(1);
   });
 
   test('the route lists nine stages and links every live topic once', async ({ page }) => {
     await page.goto(FSTATS_BOOK_PATH);
     await expect(page.locator('#route .route-stage')).toHaveCount(9);
-    for (const topic of FSTATS_TOPIC_DATA) await expect(page.locator(`#route a[href="${topic.id}"]`), topic.id).toHaveCount(FSTATS_TOPICS.some((live) => live.path.endsWith(`/${topic.id}.html`)) ? 1 : 0);
+    for (const topic of FSTATS_TOPIC_DATA) await expect(page.locator(`#route a[href="${servedHref(`${topic.id}`, () => true)}"]`), topic.id).toHaveCount(FSTATS_TOPICS.some((live) => live.path.endsWith(`/${topic.id}.html`)) ? 1 : 0);
   });
 
   test('the tables page shows every table in a labelled region a keyboard can reach', async ({ page }) => {

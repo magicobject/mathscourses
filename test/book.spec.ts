@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { basename, join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
@@ -18,7 +19,7 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
         // the owner's decision (4 Dec 2026): the Teachers page is a second way in, for teachers only. Outside the menu and
         // footer it links to exactly the lesson plans and each course's teacher page: no topic, answer key or A-level page.
         const teacherLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-        expect(teacherLinks).toEqual(['courses/gcse/lessons/index.html', 'courses/gcse/teachers.html', 'courses/ks3/teachers.html', 'courses/ks2/teachers.html']);
+        expect(teacherLinks).toEqual(['courses/gcse/lessons/', 'courses/gcse/teachers', 'courses/ks3/teachers', 'courses/ks2/teachers']);
         continue;
       }
       if (['/parents.html', '/parents-hate-maths.html', '/parents-homework.html', '/parents-how-children-learn.html'].includes(sitePage.path)) {
@@ -26,10 +27,10 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
         // only to the Courses page, the three parents' guides (KS2, KS3, GCSE) and the "ready" checks they name: no topic,
         // answer key or A-level page.
         const familyLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-        const allowedFamilyLinks = new Set(['courses/', 'courses/ks2/parents.html', 'courses/ks3/parents.html', 'courses/gcse/parents.html', 'courses/ks3/y7-ready.html', 'courses/ks3/y9-ready-gcse.html', 'courses/gcse/diagnostic.html']);
+        const allowedFamilyLinks = new Set(['courses/', 'courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic']);
         for (const href of familyLinks) expect(allowedFamilyLinks.has(href), `${sitePage.path} links to ${href}`).toBe(true);
         if (sitePage.path === '/parents.html') {
-          expect(familyLinks).toEqual(['courses/ks2/parents.html', 'courses/ks3/parents.html', 'courses/gcse/parents.html', 'courses/ks3/y7-ready.html', 'courses/ks3/y9-ready-gcse.html', 'courses/gcse/diagnostic.html', 'courses/']);
+          expect(familyLinks).toEqual(['courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic', 'courses/']);
         }
         continue;
       }
@@ -1608,7 +1609,7 @@ test.describe('what the voice reads', () => {
         letters: unitText(make('Find a. OA = a and OB = b. The side a along the bottom. On a plan, d = ab.')),
         iteration: unitText(make('x0 = 4 and xn + 1 = 2xn &minus; 1. Find x3.')),
         stdForm: unitText(make('Type it like 3.2x10^-5.')),
-        part: unitText(make('<b>(a)</b> [1 mark] Find z. <a class="qtag qtag-from" href="fractions">Uses: Fractions</a>')),
+        part: unitText(make('<b>(a)</b> [1 mark] Find z. <a class="qtag qtag-from" href="fractions.html">Uses: Fractions</a>')),
       };
     });
     // Labels at the start of a question are for the eye; Listen reads just the question.
@@ -2064,7 +2065,7 @@ test.describe('"I want to know more" panels (pilot: pythagoras, fractions, seque
     await page.goto('/courses/gcse/fractions.html');
     const leads = page.locator('.know-more-leads');
     for (const id of ['percentages', 'ratio', 'rearranging-formulae', 'probability-basics', 'algebraic-fractions']) {
-      await expect(leads.locator(`a[href="${id}"]`), id).toHaveCount(1);
+      await expect(leads.locator(`a[href="${servedHref(`${id}`, () => true)}"]`), id).toHaveCount(1);
     }
     await expect(page.locator('.know-more a[href*="a-level"]')).toHaveCount(0);
     await expect(page.locator('.know-more-alevel li')).toHaveCount(2);
