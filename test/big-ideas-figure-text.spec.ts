@@ -48,6 +48,8 @@ test.describe(`Big Ideas picture text is at least ${MIN_RENDERED_LABEL_PX}px on 
       await page.goto(path);
       await page.evaluate(() => document.querySelectorAll('details').forEach((details) => { details.open = true; }));
       expect(await unreadableLabels(page), 'as the page loads').toEqual([]);
+      const interactivePieces = await page.locator('[data-bi]:not([data-bi="finder"])').count();
+      if (interactivePieces) await expect(page.locator('.bi-box input, .bi-box button').first(), 'the interactive pieces loaded').toBeVisible();
       await useInteractivePieces(page);
       expect(await unreadableLabels(page), 'after the interactive pieces are used').toEqual([]);
     });
