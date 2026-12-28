@@ -1060,7 +1060,7 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
     if (angle !== 0) {
       // A steep angle's vertical part is labelled to its right, above the angle's label; a shallow one inside the triangle, where the angle's label is to the right.
       parts.push(arrowSvg(acrossX, arrowStartY, acrossX, arrowTipY, { kind: 'motion', data: ' data-component="up"' }));
-      if (components.up) parts.push(`<text class="svg-t small alt halo" x="${fmt(acrossX + 14)}" y="${fmt(angle < 0 ? arrowTipY + 8 : angle >= SHALLOW_ANGLE ? startY - (!isAnotherBook && String(components.up).length > 3 ? 10 : 46) : arrowTipY + 8)}" text-anchor="${'start'}">${label(components.up)}</text>`);
+      if (components.up) parts.push(`<text class="svg-t small alt halo" x="${fmt(acrossX + 14)}" y="${fmt(angle < 0 ? arrowTipY + 8 : angle >= SHALLOW_ANGLE ? startY - (components.upLow ? 10 : 46) : arrowTipY + 8)}" text-anchor="${'start'}">${label(components.up)}</text>`);
     }
   }
   parts.push(`<circle class="pt" cx="${fmt(startX)}" cy="${fmt(startY)}" r="7"/><circle class="pt" data-landing="true" cx="${fmt(landX)}" cy="${groundY}" r="7"/>`);

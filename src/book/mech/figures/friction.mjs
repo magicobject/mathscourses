@@ -211,13 +211,14 @@ export const FIGURES = {
   // ---- lesson 3: rough slopes, at rest ----
   'friction-slope-parts': () => inclinedPlane({
     id: 'friction-slope-parts',
+    blockAlong: 0.72,
     title: 'The weight of a block on a slope, split into two parts',
     desc: 'A block labelled 2 kilograms on a slope at 30 degrees, marked theta at the foot. Solid arrows: W straight down, R away from the slope at a right angle to it, and F, the friction, up the slope. Two dashed arrows are the parts of W, not extra forces: W sine theta down the slope, as long as F, and W cosine theta into the slope, as long as R. The angle between W and the dashed arrow into the slope is also marked theta.',
     angle: 30,
     angleLabel: '\u03b8',
     bodyLabel: '2 kg',
     forces: [
-      slopeWeight(30), { ...slopeReaction(30), rightAngle: false }, { label: 'F', angle: 0, frame: 'slope', length: 0.5 },
+      { ...slopeWeight(30), labelSide: 'left' }, { ...slopeReaction(30), rightAngle: false }, { label: 'F', angle: 0, frame: 'slope', length: 0.5 },
       { label: 'W sin \u03b8', angle: 180, frame: 'slope', length: 0.5, kind: 'motion' },
       { label: 'W cos \u03b8', angle: 270, frame: 'slope', length: slopeReaction(30).length, kind: 'motion' },
     ],
