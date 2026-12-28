@@ -404,6 +404,6 @@ test('a power, a degree or a percent sign never runs into the letter or number a
 test('no recorded sentence loses a minus sign or runs a power into a letter', () => {
   const rows = JSON.parse(readFileSync(new URL('../public/audio/book/review.json', import.meta.url), 'utf8'));
   const lostMinus = /(?:^|[\s([{,<>])-(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|[a-z](?![a-z]))\b/i;
-  const runTogether = /\b(?:squared|cubed|degrees|percent|Celsius)(?!s\b)[A-Za-z0-9]/;
+  const runTogether = /\b(?:squared|cubed|degrees|percent|Celsius)(?!(?:s|age|ages|ile|iles)\b)[A-Za-z0-9]/;
   assert.deepEqual(rows.filter((r) => lostMinus.test(r.t) || runTogether.test(r.t)).map((r) => r.t.slice(0, 100)), []);
 });
