@@ -464,6 +464,39 @@ test('a unit after a number is still a unit, even in a sum or beside a variable'
   assert.equal(toSpoken('Walk 3km, then 2m more.'), 'Walk three kilometres, then two metres more.');
 });
 
+test('m or g joined to a number is a letter: a weight, a mass or a term, with no other clue needed', () => {
+  assert.equal(toSpoken('32g \u00d7 1 = 80gd'), 'thirty-two g times one equals eighty gd');
+  assert.equal(toSpoken('2g \u00d7 1 + 3g \u00d7 5'), 'two g times one plus three g times five');
+  assert.equal(toSpoken('6180 = 9.8m + 0.5m = 10.3m.'), 'six thousand, one hundred and eighty equals nine point eight m plus zero point five m equals ten point three m.');
+  assert.equal(toSpoken('(2 + 2m) \u2212 (2 \u2212 2m) = 4m'), '(two plus two m) minus (two minus two m) equals four m');
+  assert.equal(toSpoken('The weight of the beam is 40g, at the middle.'), 'The weight of the beam is forty g, at the middle.');
+  assert.equal(toSpoken('Particle A, of mass 2m, moves.'), 'Particle eigh, of mass two m, moves.');
+});
+
+test('m or g joined to a number is still a unit in a measurement', () => {
+  assert.equal(toSpoken('a 5m ladder, 3m long'), 'a five metre ladder, three metres long');
+  assert.equal(toSpoken('2m and 30cm'), 'two metres and thirty centimetres');
+});
+
+test('p joined to a number is a letter when the text is algebra, and pence when it is money', () => {
+  assert.equal(toSpoken('That is s squared \u2212 2p.'), 'That is s squared minus two p.');
+  assert.equal(toSpoken('The \u22122p is missing.'), 'The minus two p is missing.');
+  assert.equal(toSpoken('p sub 1 + 2p sub 2'), 'p sub one plus two p sub two');
+  assert.equal(toSpoken('The mean of B(20, p) is 20p.'), 'The mean of B twenty comma p is twenty p.');
+  assert.equal(toSpoken('P(A) = 0.45p.'), 'the probability of eigh equals zero point four five p.');
+  for (const algebra of [
+    'y = 6x + 2p', '2(1 + 7) + 2p) = 32', '0 \u2212 5p + 6(px + q)', 'A and B make 3p, not 2p.', 'The mean is  6p .',
+    'That is 2p. Both roots are doubled.', 'You left out the 2p from the derivative.', 'The volume is (5 \u00d7 6p) over 6.',
+    'The angle at C is marked 2p.', 'On the bracket, so the working has 2p .', '(3 + 5 + 4p)  = 4.5', 'make 3p , not 2p .',
+  ]) assert.doesNotMatch(toSpoken(algebra), /pence/, algebra);
+  assert.equal(toSpoken('to reach k cubed \u2212 3km.'), 'to reach k cubed minus three k m.');
+  assert.equal(toSpoken('the product is 2km = 2(km)'), 'the product is two k m equals two times (km)');
+  assert.equal(toSpoken('You can make 19p and 20p.'), 'You can make nineteen pence and twenty pence.');
+  assert.equal(toSpoken('Pence (p): 100p is \u00a31.'), 'Pence (p): one hundred pence is one pound.');
+  assert.equal(toSpoken('Pens cost 60p each.'), 'Pens cost sixty pence each.');
+  assert.equal(toSpoken('We write 20p \u2212 17p = 3p.'), 'We write twenty pence minus seventeen pence equals three pence.');
+});
+
 test('the letters after pi are said one at a time', () => {
   assert.equal(toSpoken('\u03c0rl and 2\u03c0rh'), 'pi r l and two pi r h');
 });

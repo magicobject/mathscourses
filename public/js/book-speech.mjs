@@ -2,29 +2,42 @@
 // browser dependencies, so they are unit-tested here and can also be used by the
 // build step that makes recorded audio (one "say it this way" table for both).
 
-// A letter typed straight after a number is a unit ("4m", "25p") unless the text does algebra with it ("4m-6", "5m^2",
-// "g = 9.8 ... 2g"). The letters found here are then said as letters where they follow a number.
-const POWER_WORDS = String.raw`(?:\^| squared| cubed| to the power)`;
+// "p" typed straight after a number is pence unless the text does algebra with p, and "km" is kilometres unless the
+// text uses both k and m as letters. ("m" and "g" joined to a number are letters too: see isMeasurement.)
 const UNIT_AFTER_NUMBER = String.raw`(?:mm|cm|km|kg|ml|m|g|p)\b`;
 // The other side of a sum or an equation, with no unit of its own: "6", "18n", "a", "(".
 const TERM_WITHOUT_UNIT = String.raw`(?:[-\u2212]?\d+(?:\.\d+)?(?!\.?\d|\s?${UNIT_AFTER_NUMBER})|[a-z](?![A-Za-z'\u2019-])|\()`;
-const NUMBER_WITH_LETTER = [
-  new RegExp(String.raw`\d(m|g|p)${POWER_WORDS}`, 'g'), // "5m^2"
-  new RegExp(String.raw`\d(m|g|p)\s?[-+\u2212=]\s?(?=${TERM_WITHOUT_UNIT})`, 'g'), // "4m-6", "2g = -6"
-  /\bd([mgp]) over d[a-z]\b/g, // "dp over dt"
-  /\bover \(\d+(m|g|p)\)/g, // "all over (2g)"
-  /\d(g)(?=\s?(?:sin|cos|tan)\b)/g, // "20g sin": a weight along a slope
-];
-// A letter on its own beside a sign or a power: "m = 2k", "1-p", "g squared - 1". Not a unit after a number ("5 m =").
-const LONE_LETTER = String.raw`(?<![A-Za-z'\u2019]|\d\s?|\b(?:N|kg)\s)([kmgp])(?![A-Za-z'\u2019/-])`;
-const LETTER_AS_VARIABLE = [
-  new RegExp(String.raw`${LONE_LETTER}(?=${POWER_WORDS}|\s*[=+\u2212])`, 'g'),
+// A letter on its own beside a sign or a power: "1-p", "m = 2k". Not a unit after a number ("5 m =").
+const LONE_LETTER = String.raw`(?<![A-Za-z'\u2019]|\d\s?|\b(?:N|kg)\s)([kmp])(?![A-Za-z'\u2019/-])`;
+const ALGEBRA_SIGNS = [
+  new RegExp(String.raw`${LONE_LETTER}(?=(?:\^| squared| cubed| to the power)|\s*[=+\u2212])`, 'g'),
   new RegExp(String.raw`(?<=[=+\u2212]\s?|\d-)${LONE_LETTER}`, 'g'),
+  /\d(p)(?:\^| squared| cubed| to the power| sub\b)/g,
+  new RegExp(String.raw`\d(p)\s?[-+\u2212=]\s?(?=${TERM_WITHOUT_UNIT})`, 'g'), // "2p + q"
+  /(?:squared|cubed)\s?[+\u2212]\s?\d+(p|km)\b/g, // "s squared - 2p"
+  /to the power of \(\d+(p)\)/g,
+  /\d[a-oq-z]\s?[+\u2212]\s?\d+(p)\b/g, // "6x + 2p"
+  /\)\s?[+\u2212]\s?\d+(p)\b/g, // ") + 2p"
+  /\d(p)\)(?=\s*=|\s+over\b)/g, // "+ 4p) = 4.5", "6p) over 6"
+  /\d\((km)\)/g, // "2km = 2(km)"
+  /\bd(p) over d[a-z]\b/g,
 ];
+// Weaker signs that p is a letter, which a text that talks about money overrules.
+const P_SIGNS_WITHOUT_MONEY = [
+  /(?<![A-Za-z'\u2019]|\d\s?)(p)(?![A-Za-z'\u2019/-])/g, // p on its own
+  /\d\.\d+(p)\b/g, // "0.45p"
+  /(?<!\dp\s*)\u2212\s?\d+(p)\b/g, // "-2p", not "20p - 17p"
+  /\bmean(?: is|,)?\s+\d+(p)\b/g,
+  /\d(p)\s*,\s*not\s+\d+p\b/g,
+  /\d(p)\b(?=[\s\S]*\b(?:roots?|derivative)\b)/g,
+  /\b(?:angle|marked|bracket)\b[^.]*?\d(p)\b/g,
+];
+const TALKS_ABOUT_MONEY = /\u00a3|\b(?:pence|penny|costs?)\b/i;
 
-/** The letters ("m", "g", "p", and "km" for k times m) that stay letters after a number in this text. */
+/** The letters ("p", and "km" for k times m) that stay letters after a number in this text. */
 function lettersUsedInAlgebra(text) {
-  const letters = new Set([...NUMBER_WITH_LETTER, ...LETTER_AS_VARIABLE].flatMap((pattern) => [...text.matchAll(pattern)].map((found) => found[1])));
+  const signs = TALKS_ABOUT_MONEY.test(text) ? ALGEBRA_SIGNS : [...ALGEBRA_SIGNS, ...P_SIGNS_WITHOUT_MONEY];
+  const letters = new Set(signs.flatMap((sign) => [...text.matchAll(sign)].map((found) => found[1])));
   if (letters.has('k') && letters.has('m')) letters.add('km');
   return letters;
 }
@@ -181,10 +194,20 @@ const DESCRIBES_A_THING = new Set([
   'length', 'pole', 'ladder', 'reel', 'pipe', 'weight', 'door', 'side', 'rod', 'beam', 'plank', 'cable', 'rope',
   'fence', 'wall', 'bar', 'tube', 'board', 'square', 'cube', 'ramp', 'wire', 'strip', 'sheet', 'tile', 'run',
 ]);
-const unitsRule = (algebraLetters) => [
+// "m" or "g" joined to a number is nearly always algebra or mechanics here ("2m + 1", "a mass of 2m", "2g newtons"),
+// and a measurement is written with a space ("2 m"). Joined, it is still a unit in a range ("2-3m"), before a word
+// that measures ("3m long", "a 5m ladder") or beside another joined unit ("1m = 100cm").
+const MEASURING_WORDS = new Set([...DESCRIBES_A_THING, 'long', 'wide', 'tall', 'high', 'deep', 'away']);
+const OTHER_JOINED_UNIT = /\d(?:mm|cm|km|kg|ml)\b/;
+const isMeasurement = (textBefore, wordAfter, typedText) => /\d-$/.test(textBefore) || MEASURING_WORDS.has(wordAfter) || OTHER_JOINED_UNIT.test(typedText);
+
+const unitsRule = (algebraLetters, typedText) => [
   [/(\d[\d.,]*)\s?(mm|cm|km|kg|ml|m|g)\b/g, (match, number, unit, offset, whole) => {
-    if (algebraLetters.has(unit) && match === `${number}${unit}`) return unit === 'km' ? `${number} k m` : match;
     const next = /^\s+([a-z]+)/i.exec(whole.slice(offset + match.length))?.[1]?.toLowerCase();
+    if (match === `${number}${unit}`) {
+      if (unit === 'km' && algebraLetters.has('km')) return `${number} k m`;
+      if ((unit === 'm' || unit === 'g') && !isMeasurement(whole.slice(0, offset), next, typedText)) return match;
+    }
     const [one, many] = UNIT_NAMES[unit];
     return `${number} ${number === '1' || DESCRIBES_A_THING.has(next) ? one : many}`;
   }],
@@ -405,7 +428,7 @@ export function toSpoken(text) {
   });
   out = congruencesToWords(ratiosToWords(coordinatesToWords(out)));
   // The pronunciation table runs twice so a function inside a function, f(g(x)), is reached from the inside out.
-  for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...RAISED_AND_LOWERED, ...SYMBOLS, ...unitsRule(algebraLetters), ...BARE_UNITS]) out = out.replace(pattern, say);
+  for (const [pattern, say] of [...PRONOUNCE, ...PRONOUNCE, ...RAISED_AND_LOWERED, ...SYMBOLS, ...unitsRule(algebraLetters, String(text)), ...BARE_UNITS]) out = out.replace(pattern, say);
   out = sayLetterNames(out);
   out = out.replace(/(?<=(?<![A-Za-z])(?:[A-Za-z]|xy|ab|d[xut]|squared|cubed|(?:metre|gram|litre)s?)|\d[A-Za-z]+|\))-(?=\d)/g, ' minus '); // "3k-7", "x^2-4" and "(x+1)^2-5" are subtractions, not hyphens
   out = out
