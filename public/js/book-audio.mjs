@@ -3,7 +3,7 @@
 // old recording stop matching (the browser voice reads it instead) and the build
 // tooling lists it as needing a new one. Clips are plain files on this site:
 // nothing is fetched from anywhere else.
-import { formulaAsPrinted, toSpoken } from './book-speech.mjs';
+import { formulaAsPrinted, keyIdeaNeedsStop, lineNeedsStop, titleNeedsStop, toSpoken } from './book-speech.mjs';
 
 export const AUDIO_DIR = '/audio/book/';
 export const AUDIO_TYPES = ['mp3', 'm4a', 'ogg', 'wav'];
@@ -44,17 +44,21 @@ function dropLeadingLabels(el) {
 }
 
 // A title on a line of its own ("Units and typing", then a new paragraph) has no full stop, so the voice would run it
-// into the next sentence (and read "A bearing" as the letter A). Headings, fold titles and paragraphs that are only
-// bold get one. Bold words inside a sentence, and titles that already end with punctuation, are left alone.
+// into the next sentence (and read "A bearing" as the letter A). Headings, fold titles, paragraphs that are only bold,
+// "Key idea" lines and list items get one. Bold words inside a sentence are left alone (book-speech.mjs has the rules).
 const TITLES = 'h2, h3, h4, h5, h6, summary, p > b:only-child, p > strong:only-child';
-const ENDS_WITH_PUNCTUATION = /[.:?!,;]["'\u2019\u201d)\]]*$/;
+const trimmed = (el) => el?.textContent.trim() ?? '';
 
-function endTitlesWithFullStops(root) {
+function addPauses(root) {
   for (const title of root.querySelectorAll(TITLES)) {
-    const words = title.textContent.trim();
-    const isWholeLine = !title.matches('b, strong') || title.parentElement.textContent.trim() === words;
+    const words = trimmed(title);
+    const lineWords = title.matches('b, strong') ? trimmed(title.parentElement) : words;
     // A title with nothing after it runs into nothing.
-    if (isWholeLine && words && !ENDS_WITH_PUNCTUATION.test(words) && !root.textContent.trim().endsWith(words)) title.append('.');
+    if (titleNeedsStop({ words, lineWords }) && !trimmed(root).endsWith(words)) title.append('.');
+  }
+  for (const p of root.querySelectorAll('p')) if (keyIdeaNeedsStop(trimmed(p), trimmed(p.nextElementSibling))) p.append('.');
+  for (const item of root.querySelectorAll('li')) {
+    if (item.nextElementSibling && lineNeedsStop(trimmed(item), trimmed(item.nextElementSibling))) item.append('.');
   }
 }
 
@@ -72,6 +76,9 @@ export function unitText(node) {
   clone.querySelectorAll('math[alttext]').forEach((m) => m.replaceWith(` ${formulaAsPrinted(m.getAttribute('alttext'))} `));
   if (entry) {
     clone.querySelector('h3')?.append('. ');
+    // Each part of an entry (every example, "Watch out", "Flip it") is said on its own.
+    // The lines first, then the paragraphs that hold them, so a line that ends a paragraph gets one stop, not two.
+    for (const part of [...clone.querySelectorAll('.g-line'), ...clone.querySelectorAll('p')]) if (lineNeedsStop(trimmed(part), '')) part.append('.');
     clone.querySelectorAll('p, .g-line, p > b').forEach((n) => n.append(' '));
   }
   clone.querySelectorAll('.frac').forEach((f) => {
@@ -90,7 +97,7 @@ export function unitText(node) {
     const inverse = /^[−-]1$/.test(p) && /(^|[^A-Za-z0-9])[fgh]$/.test(s.previousSibling?.textContent ?? '') && /^\(/.test(s.nextSibling?.textContent ?? '');
     s.replaceWith(inverse ? ' inverse' : p === '2' ? ' squared ' : p === '3' ? ' cubed ' : ` to the power of ${p} `);
   });
-  endTitlesWithFullStops(clone);
+  addPauses(clone);
   // Paragraphs and list items join with no space in textContent ("hundred.The zero"), which a voice reads as "hundred dot The".
   clone.querySelectorAll('p, li, br, div, td, th, h1, h2, h3, h4, dt, dd').forEach((n) => n.after(' '));
   const picture = entry

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { toSpoken, splitSentences, formulaAsPrinted } from '../public/js/book-speech.mjs';
+import { toSpoken, splitSentences, formulaAsPrinted, titleNeedsStop, keyIdeaNeedsStop, lineNeedsStop } from '../public/js/book-speech.mjs';
 import { toMathML } from '../scripts/book-math.mjs';
 
 test('a question mark is kept, never spoken as words', () => {
@@ -404,6 +404,70 @@ test('a power, a degree or a percent sign never runs into the letter or number a
 test('no recorded sentence loses a minus sign or runs a power into a letter', () => {
   const rows = JSON.parse(readFileSync(new URL('../public/audio/book/review.json', import.meta.url), 'utf8'));
   const lostMinus = /(?:^|[\s([{,<>])-(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|[a-z](?![a-z]))\b/i;
+  // A hyphen left after a power, a bracket or a lone letter; the names below are words, not subtractions.
+  const leftHyphen = /(?:\b(?:squared|cubed)|\)|\b[a-z])-(?!(?:axis|axes|coordinates?|values?|intercepts?|components?|directions?|sided?|shaped?|plane|graph|diagram|shirts?|units?|ray)\b)[a-z0-9]/i;
   const runTogether = /\b(?:squared|cubed|degrees|percent|Celsius)(?!(?:s|age|ages|ile|iles)\b)[A-Za-z0-9]/;
-  assert.deepEqual(rows.filter((r) => lostMinus.test(r.t) || runTogether.test(r.t)).map((r) => r.t.slice(0, 100)), []);
+  assert.deepEqual(rows.filter((r) => lostMinus.test(r.t) || leftHyphen.test(r.t) || runTogether.test(r.t)).map((r) => r.t.slice(0, 100)), []);
+});
+
+test('a minus is heard before another minus', () => {
+  assert.equal(toSpoken('x^2-x-6 and 6-x-x^2'), 'x squared minus x minus six and six minus x minus x squared');
+});
+
+test('a hyphenated word is not turned into a minus', () => {
+  assert.equal(toSpoken('the under-30s, half-root-3'), 'the under-thirty s, half-root-three');
+  assert.equal(toSpoken('3k-7, 2xy-1, xy-3, (x+1)-2, e^2x-3 and ln(x)-1'), 'three k minus seven, two xy minus one, x y minus three, (x plus one) minus two, e squared x minus three and ln(x) minus one');
+});
+
+test('a minus is heard in typed answers with logs, pi, factorials and short products', () => {
+  assert.equal(toSpoken('5ln2-3'), 'five ln2 minus three');
+  assert.equal(toSpoken('5ln3-4ln2+7'), 'five ln3 minus four ln2 plus seven');
+  assert.equal(toSpoken('6ln2-1 and 5ln2-7/4'), 'six ln2 minus one and five ln2 minus seven over four');
+  assert.equal(toSpoken('3-pi, 1/3-pi/8, 2-pi/3'), 'three minus pi, one over three minus pi/eight, two minus pi/three');
+  assert.equal(toSpoken('(x\u2032-ax)'), '(x prime minus ax)');
+  assert.equal(toSpoken('(n + 1)!-1 and 9!-8!'), '(n plus one)! minus one and nine! minus eight!');
+  assert.equal(toSpoken('(-pt)'), '(minus pt)');
+  assert.equal(toSpoken('nCn-r'), 'nCn minus r');
+});
+
+test('a range with units stays a range, unless the letters are clearly maths', () => {
+  assert.equal(toSpoken('like 4m-6'), 'like four metres minus six');
+  assert.equal(toSpoken('wait 2-3m, then 5-10m or 4-5p'), 'wait two-three metres, then five-ten metres or four-five pence');
+  assert.equal(toSpoken('x = 2-4p+4 and {8-8s}'), 'x equals two minus four p plus four and the set eight minus eight s');
+});
+
+test('the letters after pi are said one at a time', () => {
+  assert.equal(toSpoken('\u03c0rl and 2\u03c0rh'), 'pi r l and two pi r h');
+});
+
+test('superscript and subscript characters are put into words', () => {
+  assert.equal(toSpoken('cos\u2212\u00b9, sinh\u207b\u00b9 x and M\u207b\u00b9'), 'cos inverse, sinh inverse x and M inverse');
+  assert.equal(toSpoken('The \u207b\u00b9 is not a reciprocal'), 'The power minus one is not a reciprocal');
+  assert.equal(toSpoken('15 m s\u207b\u00b9 and rad s\u207b\u00b9'), 'fifteen metres per second and radians per second');
+  assert.equal(toSpoken('x\u2074, r\u207f, z\u207b\u1d4f and \u03c9\u207f\u207b\u00b9'), 'x to the power of four, r to the power of n, z to the power of minus k and \u03c9 to the power of n minus one');
+  assert.equal(toSpoken('U\u1d40U equals I'), 'U transpose U equals I');
+  assert.equal(toSpoken('t\u2081t\u2082, z\u2080 and S\u2099\u208b\u2081'), 't one t two, z nought and S n minus one');
+});
+
+test('a bold title on its own line needs a full stop, bold words in a sentence do not', () => {
+  assert.equal(titleNeedsStop({ words: 'Units and typing', lineWords: 'Units and typing' }), true);
+  assert.equal(titleNeedsStop({ words: 'The sine rule', lineWords: 'The sine rule says this.' }), false);
+  assert.equal(titleNeedsStop({ words: 'Ready?', lineWords: 'Ready?' }), false);
+});
+
+test('a key idea with no stop gets one before a new sentence, not when it leads into it', () => {
+  assert.equal(keyIdeaNeedsStop('Key idea: two stages', 'Stage 1, the string is taut'), true);
+  assert.equal(keyIdeaNeedsStop('Key idea: the model of friction', 'F \u2264 \u03bcR'), true);
+  for (const lead of ['then', 'when', 'has', 'and', 'where']) assert.equal(keyIdeaNeedsStop(`Key idea: n trials ${lead}`, 'Every trial'), false, lead);
+  assert.equal(keyIdeaNeedsStop('Key idea: a value x has z-value', 'z = 2'), false);
+  assert.equal(keyIdeaNeedsStop('Key idea: two stages.', 'Stage 1'), false);
+  assert.equal(keyIdeaNeedsStop('Some other line', 'Stage 1'), false);
+});
+
+test('a list item or glossary line gets a pause, a wrapped sentence does not', () => {
+  assert.equal(lineNeedsStop('1 km = 1000 m', '1 kg = 1000 g'), true);
+  assert.equal(lineNeedsStop('v = u + at', 's = ut'), true);
+  assert.equal(lineNeedsStop('each is between 0 and 1, and', 'the sum is 1'), false);
+  assert.equal(lineNeedsStop('the angles are equal', 'or the sides match'), false);
+  assert.equal(lineNeedsStop('Done.', 'Next'), false);
 });
