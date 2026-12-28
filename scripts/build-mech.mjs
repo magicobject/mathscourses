@@ -15,11 +15,12 @@ import { GLOSSARY } from '../src/book/mech/glossary.mjs';
 import { MECH_PAGES, mechTopicTitle, mechTopicDescription } from '../src/book/mech/pages.mjs';
 import { MECH_EXTERNAL_BOOKS } from '../src/book/mech/external-books.mjs';
 import { clearLabels } from '../src/book/mech/clear-labels.mjs';
+import { boxLongFormulas, breakBeforeApprox } from '../src/book/mech/wrap-formulas.mjs';
 import { goingFurtherNote } from '../src/book/mech/going-further.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 import { renderRoute } from './book-route.mjs';
 import { STAGES, ROUTE_GROUPS } from '../src/book/mech/stages.mjs';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -52,3 +53,10 @@ await buildTopicBook({
   finishFigure: clearLabels, // a label a line would run through steps clear of it
   requireRoadmap: true, // the build refuses a topic page with no roadmap (owner's rollout, 14 Dec 2026)
 });
+
+// Long "working ≈ answer" formulas get a place to wrap, on every page of the book and its answer keys.
+const builtFolder = join(root, 'public/courses/a-level-mechanics');
+for (const name of readdirSync(builtFolder, { recursive: true }).filter((file) => file.endsWith('.html'))) {
+  const file = join(builtFolder, name);
+  writeFileSync(file, boxLongFormulas(breakBeforeApprox(readFileSync(file, 'utf8'))));
+}
