@@ -130,7 +130,7 @@ export const FIGS = {
 
   'geometric-sequence': geometric('geometric-sequence', 'A geometric sequence', 'A graph of the sequence 1, 2, 4, 8, 16. The dots curve upwards. Each term is 2 times the one before.', ['multiply by 2 each time', 'u_n = 1 \u00d7 2^(n - 1)']),
 
-  'common-ratio': geometric('common-ratio', 'The common ratio', 'A graph of the sequence 1, 2, 4, 8, 16. Each term is the same multiple of the one before. The common ratio r is 2, found by dividing a term by the one before.', ['r = 2 \u00f7 1 = 2', 'the same multiplier every time']),
+  'common-ratio': geometric('common-ratio', 'The common ratio', 'A graph of the sequence 1, 2, 4, 8, 16. Each term is the same multiple of the one before. The common ratio r is 2, found by dividing a term by the one before.', ['r = 2 \u00f7 1 = 2', 'same multiplier every time']),
 
   'recurrence-relation': chain('recurrence-relation', 'A recurrence relation', 'Four boxes in a row holding 3, 7, 15 and 31, labelled u sub 1 to u sub 4. An arrow between each pair is labelled times 2, then plus 1. The same rule gives every next term.', ['u_(n+1) = 2u_n + 1', 'u_1 = 3']),
 
@@ -176,7 +176,7 @@ export const FIGS = {
       if (i < 3) s += text(x + w / 2, 72, ['1', '1/2', '1/4'][i], { cls: 'small' });
       x += w;
     });
-    s += text(x + 8, 116, '\u2026', { anchor: 'start' });
+    s += text(318, 72, '\u2026', { cls: 'small' });
     s += `<line class="axis" x1="20" y1="148" x2="340" y2="148"/><line class="tick" x1="20" y1="140" x2="20" y2="156"/><line class="tick" x1="340" y1="140" x2="340" y2="156"/>`;
     s += text(20, 182, '0', { cls: 'small' }) + text(340, 182, '2', { cls: 'small' });
     p.raw(s);

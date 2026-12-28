@@ -219,7 +219,7 @@ export const FIGS = {
   })(),
 
   'linear-model': (() => {
-    const p = plane({ width: W, height: H, left: 44, right: 52, top: 24, bottom: 110, xmin: 0, xmax: 6, ymin: 0, ymax: 16, xstep: 2, ystep: 4, xlabel: 'km', ylabel: '\u00a3' });
+    const p = plane({ width: W, height: H, left: 44, right: 64, top: 24, bottom: 110, xmin: 0, xmax: 6, ymin: 0, ymax: 16, xstep: 2, ystep: 4, xlabel: 'km', ylabel: '\u00a3' });
     p.curve((x) => 3 + 2 * x, { from: 0, to: 6 });
     p.point(0, 3, { label: '3', dx: 14, dy: -14 });
     cap(p, 'fare = 3 + 2 \u00d7 distance', 'start fee 3, then 2 per km');

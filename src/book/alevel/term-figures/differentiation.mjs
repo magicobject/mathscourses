@@ -58,7 +58,7 @@ export const FIGS = {
     p.line(0.4, f(1) + (0.4 - 1) * 4, 3.4, f(1) + (3.4 - 1) * 4, { cls: 'curve-b' });
     p.point(1, f(1), { label: '(1, 1)', dx: 12, dy: 22 });
     p.point(3, f(3), { label: '(3, 9)', dx: -12, dy: -12, anchor: 'end' });
-    p.text(2.1, 2.4, 'chord, gradient 4', { cls: 'alt', anchor: 'start' });
+    p.text(2.1, 2.4, 'chord, gradient 4', { cls: 'alt', anchor: 'start', dx: -10 });
     return p.svg({ id: 'tf-chord-of-curve', title: 'A chord of a curve', desc: 'The curve y equals x squared. A straight line, the chord, joins the points (1, 1) and (3, 9) on the curve. Its gradient is 4.', cls: CLS });
   })(),
 

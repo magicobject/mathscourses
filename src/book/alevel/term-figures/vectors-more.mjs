@@ -55,7 +55,7 @@ function directionAngle() {
   p.text(2.0, 0.55, '\u03b1', { cls: 'big alt', dx: 10, dy: 4 });
   p.text(v[0] / 2, v[1] / 2, 'a', { cls: 'big alt', dx: -18, dy: -4 });
   p.line(v[0], 0, v[0], v[1], { cls: 'guide' });
-  p.text(5.6, 3.9, 'the angle with the', { cls: 'small', anchor: 'start', dx: -40 }).text(5.6, 3.3, 'positive x-axis', { cls: 'small', anchor: 'start', dx: -40 });
+  p.text(5.6, 3.9, 'the angle with the', { cls: 'small', anchor: 'start', dx: -52 }).text(5.6, 3.3, 'positive x-axis', { cls: 'small', anchor: 'start', dx: -52 });
   return p.svg(opts('direction-angle', 'A direction angle', 'A vector a drawn from the origin, pointing up and to the right. A small arc between the vector and the positive x-axis is labelled alpha. This angle, from the axis to the vector, is the direction angle of the vector with that axis. In three dimensions there is one such angle for each axis.'));
 }
 
