@@ -172,7 +172,7 @@ function provingIdentity() {
   const p = graph({ xmin: -135, xmax: 315, ymin: -4, ymax: 4, xstep: 90, ystep: 1, xtickFormat: degTicks, top: 70 });
   p.curve((x) => Math.tan(x * RAD), { samples: 720 });
   p.curve((x) => Math.sin(2 * x * RAD) / (1 + Math.cos(2 * x * RAD)), { cls: 'curve-c', samples: 720 });
-  p.note(24, 32, 'the two sides of the identity draw the same curve', { cls: 'alt small' });
+  p.note(24, 32, 'the two sides draw the same curve', { cls: 'alt small' });
   return p.svg(opts('proving-an-identity', 'Two sides of an identity give the same curve', 'Two curves drawn on top of each other: y equals tan(x) (solid) and y equals sin(2x) over 1 plus cos(2x) (dotted). They follow exactly the same path, with the same breaks where tan(x) has no value, because the two expressions are identical.'));
 }
 

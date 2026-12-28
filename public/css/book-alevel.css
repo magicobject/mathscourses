@@ -125,10 +125,14 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
    books that load this file are not strand-al-*, so they keep their own rules. It reaches 560px: just above the 480px of book.css
    the column is wider but the labels are smaller, and would still be under 12px up to about 540px. */
 @media (max-width:560px){
+  /* "The screen" is measured as the width of the section the picture is in (100cqw; every picture is in one), which leaves out a scrollbar: 100vw includes it, and a narrow
+     desktop window would scroll sideways. Not on <main> itself: the floating calculator button is inside it, and some browsers would
+     then place the button against the page instead of the screen. */
+  .book:is([class*="strand-al-"],[data-book-id="a-level"]) > section{container-type:inline-size;}
   /* In a box, the picture covers the box's border where it runs out past it, so no line crosses a label. */
   .book[class*="strand-al-"] :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg){position:relative;background:inherit;}
-  .book[class*="strand-al-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg),.g-entry[class*="strand-al-"] .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
-  .book[class*="strand-al-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg) > figcaption{padding:0 calc(24px + var(--box-side,0px));}
+  .book[class*="strand-al-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg),.g-entry[class*="strand-al-"] .g-fig{width:100cqw;max-width:none;margin-left:calc(50% - 50cqw - var(--lean,0px));margin-right:calc(50% - 50cqw + var(--lean,0px));padding-left:0;padding-right:0;}
+  .book[class*="strand-al-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg) > figcaption{max-width:none;padding:0 calc(24px + var(--box-side,0px));}
   /* A picture is centred on its container. These containers are not centred on the screen, by --lean; a box's caption stays in line with its text. */
   .book[class*="strand-al-"] ul.tick li{--lean:14px;}
   .g-entry[class*="strand-al-"]{--lean:3px;}
@@ -137,9 +141,9 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
   .book[class*="strand-al-"] .q{--box-side:21px;}
   .g-entry[class*="strand-al-"] .g-fig .term-svg{max-width:100%;}
   /* A term's pop-up is added to the end of the page, outside the book, so it is matched from the body. */
-  body:has(.book[class*="strand-al-"]) .term-pop-fig svg{max-width:264px;}
-  body:has(.book[class*="strand-al-"]) .term-pop-fig .svg-t.small{font-size:24px;}
-  body:has(.book[class*="strand-al-"]) .term-pop-fig svg[viewBox^="0 0 560 "] .svg-t:not(.small):not(.big){font-size:27px;}
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig svg{max-width:264px;}
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig .svg-t.small{font-size:24px;}
+  body:has(.book:is([class*="strand-al-"],[data-book-id="a-level"])) .term-pop-fig svg[viewBox^="0 0 560 "] .svg-t:not(.small):not(.big){font-size:27px;}
   .book[class*="strand-al-"] .graph-svg[viewBox^="0 0 640 "] .svg-t.small{font-size:24.1px;}
   .book[class*="strand-al-"] .graph-svg[viewBox^="0 0 720 "] .svg-t:not(.big){font-size:27.1px;}
 }

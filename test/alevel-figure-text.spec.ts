@@ -32,7 +32,8 @@ for (const screenWidthPx of SCREEN_WIDTHS_PX) {
       });
     }
 
-    for (const bookPage of ALEVEL_TOPICS) {
+    // The hub's term links have pop-up pictures too.
+    for (const bookPage of [...ALEVEL_TOPICS, ...ALEVEL_PAGES.filter((other) => other.path.endsWith('/a-level/'))]) {
       test(`${bookPage.path}: no text in a term's pop-up picture renders under ${MIN_RENDERED_LABEL_PX}px`, async ({ page }) => {
         await page.goto(bookPage.path);
         // The book's script makes the pop-ups, so wait until it answers. A page with no term picture has nothing to wait for.
@@ -64,5 +65,21 @@ for (const screenWidthPx of SCREEN_WIDTHS_PX) {
         expect(result.tooSmall).toEqual([]);
       });
     }
+  });
+}
+
+// A desktop window keeps its scrollbar, which takes width from the page: a picture sized by the window would then poke out of
+// both sides. Headless Chromium hides scrollbars, so this page is given one.
+for (const screenWidthPx of [320, 500, 560]) {
+  test(`A-level Pure pictures do not make a ${screenWidthPx}px window with a scrollbar scroll sideways`, async ({ playwright, baseURL }) => {
+    const browser = await playwright.chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+    const page = await browser.newPage({ viewport: { width: screenWidthPx, height: 700 }, baseURL });
+    for (const path of ['/courses/a-level/quadratics.html', '/courses/a-level/trig-graphs.html', '/courses/a-level/glossary.html', '/courses/a-level/binomial-positive.html']) {
+      await page.goto(path);
+      const widths = await page.evaluate(() => ({ scrollbar: window.innerWidth - document.documentElement.clientWidth, past: document.documentElement.scrollWidth - document.documentElement.clientWidth }));
+      expect(widths.scrollbar, `${path} has a scrollbar to allow for`).toBeGreaterThan(0);
+      expect(widths.past, `${path} scrolls sideways`).toBe(0);
+    }
+    await browser.close();
   });
 }
