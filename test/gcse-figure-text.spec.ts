@@ -1,12 +1,18 @@
 import { readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { unreachableText, unreachablePopUpText } from './support/cut-off-text';
 
-// Pictures a student can read on a small phone. What is seen is the font size in the picture's own units times the drawn
-// width over the viewBox width, so a picture in a narrow box can shrink its labels without anyone noticing on a laptop.
+// Pictures a student can read on any screen, from a small phone to a desktop. What is seen is the font size in the picture's own units times the drawn
+// width over the viewBox width, so a picture in a narrow box can shrink its labels without anyone noticing on a laptop. Just above
+// the 480px phone rules the column is still narrow, so that is where labels were once smallest.
 // Every GCSE page is walked (topics, hubs, lesson plans, answer keys), and every picture a term's pop-up shows.
 // The sizes that hold this are in public/css/book.css, under ".book.gcse".
 const MIN_RENDERED_LABEL_PX = 12;
+// A small phone, a tablet, a desktop, and the narrow side of each width at which a rule for these pictures changes: just
+// above the 480px phone rules, and where "Flip it" cards and histogram lettering change (601, 641 and 761px).
+const SCREEN_WIDTHS_PX = [320, 481, 560, 601, 641, 761, 768, 1280] as const;
+const PHONE_RULES_MAX_PX = 480;
 
 const PUBLIC_DIR = join(__dirname, '..', 'public');
 
@@ -96,41 +102,50 @@ function pictureProblems({ selector, minPx, clearOfStrokes }: { selector: string
   return { pictures, problems: [...new Set(problems)] };
 }
 
-test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px on a 320px phone`, () => {
-  test.use({ viewport: { width: 320, height: 800 } });
+test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px from ${SCREEN_WIDTHS_PX[0]}px wide up to a desktop`, () => {
+  test.use({ viewport: { width: SCREEN_WIDTHS_PX[0], height: 800 } });
 
   for (const path of GCSE_PAGES) {
-    test(`${path}: every picture and term pop-up is readable and the page does not scroll sideways`, async ({ page }) => {
+    test(`${path}: every picture and term pop-up is readable and nothing is cut off or scrolls sideways`, async ({ page }) => {
       await page.goto(path);
       await page.evaluate(() => {
         document.querySelectorAll('details').forEach((details) => { details.open = true; });
         document.querySelectorAll('main [hidden]:not([data-term-figures])').forEach((element) => element.removeAttribute('hidden'));
       });
-      const settings = { minPx: MIN_RENDERED_LABEL_PX, clearOfStrokes: CLEAR_OF_STROKES };
-      // Every picture on the page, whatever its class. One that could not be measured is reported as a problem.
-      const onPage = await page.evaluate(pictureProblems, { ...settings, selector: 'main svg' });
-      expect.soft(onPage.problems).toEqual([]);
-      const sidewaysPx = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect.soft(sidewaysPx, 'sideways scroll').toBeLessThanOrEqual(0);
-
       const terms = await page.evaluate(() => [...new Set(Array.from(document.querySelectorAll<HTMLElement>('a.term[data-term]'), (link) => link.dataset.term ?? ''))]
         .filter((term) => document.querySelector(`[data-term-figure="${term}"] svg`)));
-      const popupProblems: string[] = [];
-      for (const term of terms) {
-        // The book's script makes the pop-up on focusin and says which link it belongs to: wait for this term's own.
-        await page.waitForFunction((id) => {
-          const link = document.querySelector(`a.term[data-term="${id}"]`);
-          link?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
-          const popup = document.querySelector('.term-pop');
-          return !!popup?.querySelector('svg') && link?.getAttribute('aria-describedby') === popup.id;
-        }, term);
-        const popup = await page.evaluate(pictureProblems, { ...settings, selector: '.term-pop svg' });
-        const hasLettering = await page.evaluate(() => !!document.querySelector('.term-pop svg text'));
-        if (hasLettering && popup.pictures === 0) popupProblems.push(`pop-up ${term}: no picture was measured`);
-        popupProblems.push(...popup.problems.map((problem) => `pop-up ${term}: ${problem}`));
+      const settings = { minPx: MIN_RENDERED_LABEL_PX, clearOfStrokes: CLEAR_OF_STROKES };
+      for (const screenWidthPx of SCREEN_WIDTHS_PX) {
+        await page.setViewportSize({ width: screenWidthPx, height: 800 });
+        const at = `at ${screenWidthPx}px`;
+        // Every picture on the page, whatever its class. One that could not be measured is reported as a problem.
+        const onPage = await page.evaluate(pictureProblems, { ...settings, selector: 'main svg' });
+        expect.soft(onPage.problems, at).toEqual([]);
+        const sidewaysPx = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect.soft(sidewaysPx, `sideways scroll ${at}`).toBeLessThanOrEqual(0);
+        // Words cut off by a box, above the phone widths. At 320px the Transformations answer key already has a table too
+        // wide for the screen, which is a fault of its own and not one of the pictures.
+        if (screenWidthPx > PHONE_RULES_MAX_PX) expect.soft(await page.evaluate(unreachableText), `words out of reach ${at}`).toEqual([]);
+
+        const popupProblems: string[] = [];
+        for (const term of terms) {
+          // The book's script makes the pop-up on focusin and says which link it belongs to: wait for this term's own.
+          await page.waitForFunction((id) => {
+            const link = document.querySelector(`a.term[data-term="${id}"]`);
+            link?.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+            const popup = document.querySelector('.term-pop');
+            return !!popup?.querySelector('svg') && link?.getAttribute('aria-describedby') === popup.id;
+          }, term);
+          const popup = await page.evaluate(pictureProblems, { ...settings, selector: '.term-pop svg' });
+          const hasLettering = await page.evaluate(() => !!document.querySelector('.term-pop svg text'));
+          if (hasLettering && popup.pictures === 0) popupProblems.push(`pop-up ${term}: no picture was measured`);
+          popupProblems.push(...popup.problems.map((problem) => `pop-up ${term}: ${problem}`));
+          await page.keyboard.press('Escape');
+        }
+        expect.soft(popupProblems, at).toEqual([]);
+        expect.soft(await page.evaluate(unreachablePopUpText), `pop-up words out of reach ${at}`).toEqual([]);
         await page.keyboard.press('Escape');
       }
-      expect(popupProblems).toEqual([]);
     });
   }
 });
