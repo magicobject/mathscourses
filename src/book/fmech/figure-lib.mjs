@@ -1259,7 +1259,7 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
     const unmarked = positions.length > 1 ? positions.find((position) => position.angleLabel === undefined) : undefined;
     const along = pageAngle((unmarked ?? positions[0]).angle);
     const [mx, my] = pointAt(cx, cy, r * (leaves === null ? 0.3 : 0.65), along);
-    const [lx, ly] = pointAt(mx, my, leaves === null ? 34 : 46, along + (unmarked === undefined || leaves !== null ? 90 : -90));
+    const [lx, ly] = pointAt(mx, my, radiusLabel.length > 3 ? 46 : 34, along + (unmarked === undefined || leaves !== null ? 90 : -90));
     parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><text class="svg-t small" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(radiusLabel)}</text></g>`);
   } else if (radiusLabel !== null) {
     const [sx, sy] = pointAt(cx, cy, r, 215);

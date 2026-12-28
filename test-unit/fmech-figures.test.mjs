@@ -687,7 +687,7 @@ const PINNED = {
   momentumTriangleComponents: '7a8d0f4313ed340d',
   momentumTriangleTurn: '547498073c15df52',
   verticalCircle: 'd4d15bfcc06228e7',
-  verticalCircleTop: 'bb4a264db731cd76',
+  verticalCircleTop: '8c63f6e609ebee70',
   verticalCircleHoop: 'f1f372b41b51ce2d',
   verticalCircleLeaves: '5662b81297bd7322',
   obliqueImpact: '325b17982840db44',
