@@ -38,7 +38,12 @@ const partsOfWeight = (angle, weightLength, weightText = 'W', { sinSide } = {}) 
 };
 const unknown = { unknown: true };
 
-const slope = (name, angle, forces, title, desc, extra = {}) => inclinedPlane({ id: `inclined-planes-${name}`, angle, forces, title, desc, ...extra });
+/** Slopes drawn longer, or with the block elsewhere on them, so the labels around the block are clear of the lines. */
+const SLOPE_ROOM = Object.freeze({
+  'faded-parts-38': { blockAlong: 0.72 }, 'q-horizontal-40': { blockAlong: 0.64 }, 'ratio-37': { blockAlong: 0.68 },
+  'faded-perp-40': { slopeLength: 540, blockAlong: 0.55 }, 'gentle-25': { slopeLength: 600, blockAlong: 0.55 }, 'steep-55': { slopeLength: 480, blockAlong: 0.62 }, 'weight-parts': { slopeLength: 680, blockAlong: 0.5 },
+});
+const slope = (name, angle, forces, title, desc, extra = {}) => inclinedPlane({ id: `inclined-planes-${name}`, angle, forces, title, desc, ...SLOPE_ROOM[name], ...extra });
 
 /** The right-angled triangle for an angle given by its sine, `opposite` over `longest`. The third side is written as a question mark. */
 function sineTriangle({ id, title, desc, opposite, longest }) {
@@ -86,7 +91,7 @@ export const FIGURES = {
   'inclined-planes-faded-parts-38': () => slope('faded-parts-38', 38, [weight(1.4), reaction(drawn(1.4 * cosOf(38))), ...partsOfWeight(38, 1.4, 'W', { sinSide: 'below' })],
     'A block on a smooth slope at 38 degrees, with the two parts of its weight',
     'A slope at 38 degrees with a block on it. Solid arrows: W straight down and R away from the slope. Dashed arrows: W sin 38 degrees down the slope and W cos 38 degrees into the slope.'),
-  'inclined-planes-faded-perp-40': () => slope('faded-perp-40', 40, [weight(0.8), reaction(drawn(0.8 * cosOf(40))), ...partsOfWeight(40, 0.8, 'W', { sinSide: 'below' })],
+  'inclined-planes-faded-perp-40': () => slope('faded-perp-40', 40, [weight(0.8), reaction(drawn(0.8 * cosOf(40))), ...partsOfWeight(40, 0.8, 'W')],
     'A crate on a smooth slope at 40 degrees, with the two parts of its weight',
     'A slope at 40 degrees with a crate on it. Solid arrows: W straight down and R away from the slope. Dashed arrows: W sin 40 degrees down the slope and W cos 40 degrees into the slope.'),
   'inclined-planes-q-parts-20': () => slope('q-parts-20', 20, [weight(1.4), reaction(drawn(1.4 * cosOf(20)))],
@@ -173,7 +178,7 @@ export const FIGURES = {
   'inclined-planes-rope-angle': () => slope('rope-angle', 20, [weight(1.4), reaction(drawn(1.4 * 47.28 / 63.7)), alongSlope('T', 30, drawn(1.4 * 25.157 / 63.7))],
     'A box held at rest on a smooth slope at 20 degrees by a rope at 30 degrees above the slope',
     'A slope at 20 degrees with a box on it. Solid arrows: W straight down, R away from the slope at a right angle, and T pointing up and away from the slope along a rope. An arc marks the 30 degrees between the rope and the slope.', { marks: [{ from: UP_SLOPE, to: 30, label: '30\u00b0' }] }),
-  'inclined-planes-horizontal-push': () => slope('horizontal-push', 30, [weight(0.9), reaction(drawn(63.19 / 49)), horizontalPush('50 N', drawn(50 / 49)), acceleration(UP_SLOPE)],
+  'inclined-planes-horizontal-push': () => slope('horizontal-push', 30, [weight(0.9), reaction(drawn(63.19 / 49)), horizontalPush('50 N', drawn(50 / 49), { labelSide: 'above' }), acceleration(UP_SLOPE)],
     'A block on a smooth slope at 30 degrees, pushed by a horizontal force of 50 newtons',
     'A slope at 30 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and a horizontal arrow labelled 50 N pointing to the right, towards the slope. A dotted arrow with two heads, labelled a, points up the slope.'),
   'inclined-planes-about-to-leave': () => slope('about-to-leave', 30, [weight(0.8), alongSlope('T', 40, drawn(0.8 * 39.61 / 29.4))],
@@ -193,7 +198,7 @@ export const FIGURES = {
     'A slope at 40 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and a horizontal arrow labelled X pointing to the right, towards the slope.'),
   'inclined-planes-q-rope-24': () => slope('q-rope-24', 24, [weight(1.2), reaction(0.87), alongSlope('T', 25, undefined, unknown)],
     'A block held at rest on a smooth slope at 24 degrees by a rope at 25 degrees above the slope',
-    'A slope at 24 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and T pointing up and away from the slope along a rope, at 25 degrees to the slope. An arc marks the 25 degrees between the rope and the slope.', { marks: [{ from: UP_SLOPE, to: 25, label: '25\u00b0' }] }),
+    'A slope at 24 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and T pointing up and away from the slope along a rope, at 25 degrees to the slope. An arc marks the 25 degrees between the rope and the slope.', { marks: [{ from: UP_SLOPE, to: 25, label: '25\u00b0', radius: 130 }] }),
   'inclined-planes-q-push-20': () => slope('q-push-20', 20, [weight(0.8), reaction(drawn(0.8 * 32.4 / 23.52)), horizontalPush('30 N', drawn(0.8 * 30 / 23.52)), acceleration(UP_SLOPE)],
     'A block on a smooth slope at 20 degrees, pushed by a horizontal force of 30 newtons',
     'A slope at 20 degrees with a block on it. Solid arrows: W straight down, R away from the slope at a right angle, and a horizontal arrow labelled 30 N pointing to the right, towards the slope. A dotted arrow with two heads, labelled a, points up the slope.'),

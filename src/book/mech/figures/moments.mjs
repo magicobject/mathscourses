@@ -77,7 +77,7 @@ function forceArrow(x, y, angle, length, text, { unknown = false, labelAbove = f
   else if (labelSide === 'tail-right') [textX, textY, anchor] = [x + 10, y - 4, 'start']; // a load pointing down onto a rod: beside its tail
   else if (labelSide === 'tail-left') [textX, textY, anchor] = [x - 6, y - 12, 'end'];
   else if (labelSide === 'tip') [textX, textY, anchor] = [tipX - 8, tipY + 14, 'end']; // a string pulling up and to the left: below and to the left of its tip, inside the angle and off the string
-  else if (labelSide === 'left-low') [textX, textY, anchor] = [tipX - 12, tipY + 20, 'end'];
+  else if (labelSide === 'left-low') [textX, textY, anchor] = [tipX - 17, tipY + 20, 'end']; // clear of the arrowhead in wider lettering too
   else if (labelSide) [textX, textY, anchor] = [tipX + (labelSide === 'left' ? -12 : 12), tipY - 24, labelSide === 'left' ? 'end' : 'start'];
   return `<g class="force-arrow-group" data-force="${esc(text)}" data-angle="${fmt(((angle % 360) + 360) % 360)}" data-kind="force"${unknown ? ' data-unknown="true"' : ''}>`
     + `<line class="force-arrow" x1="${fmt(x)}" y1="${fmt(y)}" x2="${fmt(baseX)}" y2="${fmt(baseY)}"/>`
@@ -99,11 +99,11 @@ function angleArc(cx, cy, from, to, text, radius = 62, labelRadius = radius + 30
  * A dimension line from pixel x `fromX` to `toX` on the row at `y`, with end ticks and a dashed guide from `guideTop` to each
  * end. `data` is the attributes that say which positions it joins (left out when an end is an unknown).
  */
-function dimensionLine(fromX, toX, y, text, guideTop, data = '', fromGuideTop = guideTop) {
+function dimensionLine(fromX, toX, y, text, guideTop, data = '', fromGuideTop = guideTop, textAfter = false) {
   const guide = (px, top = guideTop) => `<line class="guide" x1="${fmt(px)}" y1="${fmt(top)}" x2="${fmt(px)}" y2="${fmt(y + 8)}"/>`;
   return `<g class="dimension"${data} data-label="${esc(text)}">${guide(fromX, fromGuideTop)}${guide(toX)}<line class="axis" x1="${fmt(fromX)}" y1="${y}" x2="${fmt(toX)}" y2="${y}"/>`
     + `<line class="tick" x1="${fmt(fromX)}" y1="${y - 8}" x2="${fmt(fromX)}" y2="${y + 8}"/><line class="tick" x1="${fmt(toX)}" y1="${y - 8}" x2="${fmt(toX)}" y2="${y + 8}"/>`
-    + `<text class="svg-t small" x="${fmt((fromX + toX) / 2)}" y="${y - 12}" text-anchor="middle">${label(text)}</text></g>`;
+    + `<text class="svg-t small" x="${fmt(textAfter ? toX + 12 : (fromX + toX) / 2)}" y="${textAfter ? y + 10 : y - 12}" text-anchor="${textAfter ? 'start' : 'middle'}">${label(text)}</text></g>`;
 }
 
 const hatchedLine = (x1, y1, x2, y2, side) => {
@@ -183,7 +183,7 @@ function beamFigure(id, { title, desc, length, supports = [], loads = [], distan
     parts.push(`<g class="dimension"${data} data-label="${esc(distance.label)}">${guide(distance.from, fromX)}${guide(distance.to, toX)}`
       + `<line class="axis" x1="${fmt(fromX)}" y1="${y}" x2="${fmt(toX)}" y2="${y}"/>`
       + `<line class="tick" x1="${fmt(fromX)}" y1="${y - 8}" x2="${fmt(fromX)}" y2="${y + 8}"/><line class="tick" x1="${fmt(toX)}" y1="${y - 8}" x2="${fmt(toX)}" y2="${y + 8}"/>`
-      + `<text class="svg-t small" x="${fmt((fromX + toX) / 2)}" y="${y - 12}" text-anchor="middle">${label(distance.label)}</text></g>`);
+      + `<text class="svg-t small" x="${fmt(distance.textAfter === true ? toX + 12 : (fromX + toX) / 2)}" y="${distance.textAfter === true ? y + 2 : y - 12}" text-anchor="${distance.textAfter === true ? 'start' : 'middle'}">${label(distance.label)}</text></g>`);
   });
   const noteY = firstRow + distances.length * 52 - 4;
   for (const note of notes) parts.push(`<text class="svg-t small" x="${fmt(x(note.at))}" y="${noteY}" text-anchor="middle">${label(note.text)}</text>`);
@@ -233,11 +233,11 @@ function rodFigure(meta, { length, rodPixels = 380, wall = false, string = null,
       lowest = Math.max(lowest, tipY + 34);
     }
   });
-  for (const mark of marks) parts.push(angleArc(x(mark.at), rodY, mark.from, mark.to, mark.text, mark.radius));
+  for (const mark of marks) parts.push(angleArc(x(mark.at), rodY, mark.from, mark.to, mark.text, mark.radius, mark.labelRadius));
   distances.forEach((distance, row) => {
     const rowY = lowest + 30 + row * 52;
     const guideTop = rodY + ROD_THICKNESS / 2 + 6;
-    parts.push(dimensionLine(x(distance.from), x(distance.to), rowY, distance.text, guideTop, '', distance.belowPivotName ? rodY + 96 : guideTop));
+    parts.push(dimensionLine(x(distance.from), x(distance.to), rowY, distance.text, guideTop, '', distance.belowPivotName ? rodY + 96 : guideTop, distance.textAfter === true));
   });
   const height = lowest + 30 + Math.max(distances.length, 1) * 52 + (distances.length ? 0 : -30);
   return wrapFigure('rod', meta, 720, height, parts.join(''), ` data-length="${length}"`);
@@ -487,7 +487,7 @@ export const FIGURES = {
     length: 3,
     supports: [pivot(1, 'C')],
     loads: [load(0, '24 N', { force: 24 }), load(1.5, '6 N', { force: 6 }), load(3, '10 N', { force: 10 })],
-    distances: [span(0, 1, '1 m'), span(1, 1.5, '0.5 m'), span(1, 3, '2 m')],
+    distances: [span(0, 1, '1 m'), span(1, 1.5, '0.5 m', { textAfter: true }), span(1, 3, '2 m')],
   }),
   'moments-q-two-forces': () => beamFigure('q-two-forces', {
     title: 'Two forces on a light rod pivoted at C',
@@ -724,12 +724,12 @@ export const FIGURES = {
     length: 3,
     wall: true,
     string: { angle: 20 },
-    rodPixels: 330,
+    rodPixels: 470,
     arrows: [
       { at: 1.5, angle: DOWN, onto: true, force: 90, text: '90 N' },
       { at: 3, angle: 180 - 20, unknown: true, largest: true, labelSide: 'tip', text: 'T' },
     ],
-    marks: [{ at: 3, from: LEFT, to: 160, text: `20${DEGREE}`, radius: 90 }],
+    marks: [{ at: 3, from: LEFT, to: 160, text: `20${DEGREE}`, radius: 120, labelRadius: 165 }],
     distances: [{ from: 0, to: 1.5, text: '1.5 m' }, { from: 0, to: 3, text: '3 m' }],
   }),
   'moments-q-vertical-angle': () => rodFigure(rodMeta('q-vertical-angle', 'A force at an angle to the vertical on a rod pivoted at O', `A horizontal light rod with a pivot labelled O at its left end. A force Q acts on the rod at a distance d from O, pointing up and to the right at an angle ${ALPHA} to the upward vertical. The vertical is drawn as a dashed line above the point where the force acts, and the angle is marked with an arc between the dashed line and the force. A dimension line shows d from O to the point where the force acts.`), {

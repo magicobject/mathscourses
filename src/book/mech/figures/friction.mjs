@@ -83,7 +83,7 @@ const pushedBox = (id, { title, desc, pushNewtons, frictionNewtons, state, slide
  * factor cos(theta), or unknown), and `others`. `angleLabel` writes a letter or a question mark at the foot instead of the angle.
  */
 const onSlope = (id, { title, desc, angle, others, reaction = 'known', angleLabel = null }) => inclinedPlane({
-  id: `friction-${id}`, title, desc, angle, spreadParallel: true, ...(angleLabel ? { angleLabel } : {}),
+  id: `friction-${id}`, title, desc, angle, spreadParallel: true, ...(id === 'q-down-35' ? { blockAlong: 0.72 } : {}), ...(angleLabel ? { angleLabel } : {}),
   forces: [slopeWeight(angle), reaction === 'known' ? slopeReaction(angle) : unknownNormalReaction, ...others],
 });
 
@@ -211,13 +211,15 @@ export const FIGURES = {
   // ---- lesson 3: rough slopes, at rest ----
   'friction-slope-parts': () => inclinedPlane({
     id: 'friction-slope-parts',
+    blockAlong: 0.6,
+    slopeLength: 620,
     title: 'The weight of a block on a slope, split into two parts',
     desc: 'A block labelled 2 kilograms on a slope at 30 degrees, marked theta at the foot. Solid arrows: W straight down, R away from the slope at a right angle to it, and F, the friction, up the slope. Two dashed arrows are the parts of W, not extra forces: W sine theta down the slope, as long as F, and W cosine theta into the slope, as long as R. The angle between W and the dashed arrow into the slope is also marked theta.',
     angle: 30,
     angleLabel: '\u03b8',
     bodyLabel: '2 kg',
     forces: [
-      slopeWeight(30), { ...slopeReaction(30), rightAngle: false }, { label: 'F', angle: 0, frame: 'slope', length: 0.5 },
+      { ...slopeWeight(30), labelSide: 'left' }, { ...slopeReaction(30), rightAngle: false }, { label: 'F', angle: 0, frame: 'slope', length: 0.5 },
       { label: 'W sin \u03b8', angle: 180, frame: 'slope', length: 0.5, kind: 'motion' },
       { label: 'W cos \u03b8', angle: 270, frame: 'slope', length: slopeReaction(30).length, kind: 'motion' },
     ],
@@ -294,7 +296,7 @@ export const FIGURES = {
     title: 'A sledge hauled up a snowy hill',
     desc: 'A block on a slope at 25 degrees to the horizontal, the angle marked at the foot. An arrow labelled W points straight down and an arrow labelled R points away from the slope at a right angle to it. An arrow labelled 150 N points up the slope and an arrow labelled F, the friction, points down the slope. A dotted arrow labelled a, up the slope, shows the acceleration.',
     angle: 25,
-    others: [alongSlope('150 N', 'up', { length: 0.7 }), frictionDownSlope, alongSlope('a', 'up', { kind: 'acceleration', length: 0.8 })],
+    others: [alongSlope('150 N', 'up', { length: 0.7, labelSide: 'right' }), frictionDownSlope, alongSlope('a', 'up', { kind: 'acceleration', length: 0.8 })],
   }),
   'friction-q-down-35': () => onSlope('q-down-35', {
     title: 'A block sliding down a slope with a known acceleration',

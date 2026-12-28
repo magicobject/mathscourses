@@ -69,7 +69,7 @@ export const FIGURES = {
   'suvat-two-parts': () => motionGraph({
     kind: 'velocity-time', points: [[0, 3], [4, 11]], x: [0, 5, 1], y: [0, 12, 2], shade: { from: 0, to: 4 }, tickHalo: true,
     lineLabel: 'v', second: { points: [[0, 3], [4, 3]], label: 'u' },
-    marks: [{ t: 2, y: 1.5, label: 'rectangle: ut', dx: 0, dy: 4, anchor: 'middle', style: 'cross' }, { t: 3.3, y: 5, label: 'triangle', dx: 0, dy: 4, anchor: 'middle', style: 'cross' }, { t: 4, y: 11, label: 'u + at', ...END }],
+    marks: [{ t: 2, y: 1.5, label: 'rectangle: ut', dx: 0, dy: 4, anchor: 'middle', style: 'none' }, { t: 3.3, y: 5, label: 'triangle', dx: 0, dy: 4, anchor: 'middle', style: 'none' }, { t: 4, y: 11, label: 'u + at', ...END }],
     id: 'suvat-two-parts', title: 'The area under the graph is a rectangle plus a triangle',
     desc: 'The straight line from 3 metres per second at time 0 to 11 metres per second at 4 seconds, with the region under it hatched. A dashed horizontal line at the starting velocity u cuts the region in two: the part below it is a rectangle of area ut, and the part above it is a triangle, each labelled. The velocity at the end is u + at.',
   }),
@@ -113,8 +113,8 @@ export const FIGURES = {
   }),
   'suvat-slope-ball-graph': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 8 * t - t * t, domain: [0, 8], x: [0, 10, 2], y: [0, 20, 4], tickHalo: true,
-    lineLabel: 'ball', labelAt: { dx: -20, dy: -110, anchor: 'start' }, second: { points: [[0, 12], [8.6, 12]], label: '12 m', labelAt: { dx: 8, dy: -24, anchor: 'start' } },
-    marks: [{ t: 2, y: 12, label: 't = 2, going up', dx: 14, dy: 30 }, { t: 6, y: 12, label: 't = 6, coming back', dx: 16, dy: 34 }],
+    lineLabel: 'ball', labelAt: { dx: -20, dy: -110, anchor: 'start' }, second: { points: [[0, 12], [8.6, 12]], label: '12 m', labelAt: { dx: -440, dy: -16, anchor: 'start' } },
+    marks: [{ t: 2, y: 12, label: 't = 2, going up', dx: 14, dy: 30 }, { t: 6, y: 12, label: 't = 6, coming back', dx: 14, dy: -16 }],
     id: 'suvat-slope-ball-graph', title: 'A displacement-time graph of the ball on the slope, with the 12 metre mark',
     desc: 'A curve that starts at the origin, rises to a peak of 16 metres at 4 seconds and falls back to the time axis at 8 seconds. A dashed level line is drawn at 12 metres. The curve crosses it twice: at 2 seconds, marked going up, and at 6 seconds, marked coming back.',
   }),
@@ -179,7 +179,7 @@ export const FIGURES = {
   'suvat-take-away': () => motionGraph({
     kind: 'velocity-time', points: [[0, 3], [4, 11]], x: [0, 5, 1], y: [0, 14, 2], shade: { from: 0, to: 4 }, tickHalo: true,
     lineLabel: 'velocity', labelAt: { dx: 6, dy: 44 }, second: { points: [[0, 11], [4, 11]], label: 'v' },
-    marks: [{ t: 0, y: 3, label: 'u', ...START_BELOW }, { t: 1.25, y: 8.9, label: 'triangle', dx: 0, dy: 4, anchor: 'middle', style: 'cross' }, { t: 2.6, y: 3, label: 's', dx: 0, dy: 4, anchor: 'middle', style: 'cross' }],
+    marks: [{ t: 0, y: 3, label: 'u', ...START_BELOW }, { t: 1.25, y: 8.9, label: 'triangle', dx: 0, dy: 4, anchor: 'middle', style: 'none' }, { t: 2.6, y: 3, label: 's', dx: 0, dy: 4, anchor: 'middle', style: 'none' }],
     id: 'suvat-take-away', title: 'The area under the graph is a large rectangle with a triangle taken away',
     desc: 'The straight line from u, 3 metres per second at time 0, to v, 11 metres per second at 4 seconds, with the region under it hatched and labelled s. A dashed horizontal line at the final velocity v is the top of a large rectangle of area vt. The part of that rectangle above the sloping line is not hatched, and is labelled triangle: it is the part to take away.',
   }),

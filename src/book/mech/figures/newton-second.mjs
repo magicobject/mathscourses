@@ -117,7 +117,7 @@ export const FIGURES = {
     title: 'A lorry with an unknown driving force',
     desc: 'A block labelled 6000 kilograms on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled P points to the right and an arrow labelled 1500 N points to the left. A dotted arrow to the right is labelled a equals 0.4 metres per second squared.',
     bodyLabel: '6000 kg',
-    forces: [weight, reaction, unknownForce('P', RIGHT), resistance('1500 N', 0.6), acceleration('a = 0.4 m s^-2', RIGHT)],
+    forces: [weight, reaction, unknownForce('P', RIGHT), resistance('1500 N', 0.6), { ...acceleration('a = 0.4 m s^-2', RIGHT), labelSide: 'above' }],
   }),
   'newton-second-box-sliding': () => onSurface('box-sliding', {
     title: 'A box sliding along a rough floor',
@@ -215,7 +215,7 @@ export const FIGURES = {
     title: 'A truck braking',
     desc: 'A block labelled 3000 kilograms on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 4500 N points to the left. A dashed arrow to the right is labelled u equals 12 metres per second.',
     bodyLabel: '3000 kg',
-    forces: [weight, reaction, resistance('4500 N'), velocity('u = 12 m s^-1', RIGHT)],
+    forces: [weight, reaction, resistance('4500 N'), { ...velocity('u = 12 m s^-1', RIGHT), labelSide: 'above' }],
   }),
   'newton-second-q-car-speeding': () => onSurface('q-car-speeding', {
     title: 'A car speeding up',
@@ -291,7 +291,7 @@ export const FIGURES = {
     title: 'A caravan on a tow-bar',
     desc: 'A block labelled caravan, mass 600 kilograms, on a level road. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled T points to the right, along the tow-bar, and an arrow labelled 250 N points to the left. A dotted arrow to the right is labelled a equals 0.8 metres per second squared.',
     bodyLabel: '600 kg',
-    forces: [weight, reaction, unknownForce('T', RIGHT), resistance('250 N', 0.6), acceleration('a = 0.8 m s^-2', RIGHT)],
+    forces: [weight, reaction, unknownForce('T', RIGHT), resistance('250 N', 0.6), { ...acceleration('a = 0.8 m s^-2', RIGHT), labelSide: 'above' }],
   }),
   // ---- modelling assumptions ----
   'newton-second-model-smooth': () => onSurface('model-smooth', {

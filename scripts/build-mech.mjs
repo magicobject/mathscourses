@@ -14,6 +14,7 @@ import { STRANDS, PARTS, TOPICS } from '../src/book/mech/topics.mjs';
 import { GLOSSARY } from '../src/book/mech/glossary.mjs';
 import { MECH_PAGES, mechTopicTitle, mechTopicDescription } from '../src/book/mech/pages.mjs';
 import { MECH_EXTERNAL_BOOKS } from '../src/book/mech/external-books.mjs';
+import { clearLabels } from '../src/book/mech/clear-labels.mjs';
 import { goingFurtherNote } from '../src/book/mech/going-further.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 import { renderRoute } from './book-route.mjs';
@@ -48,5 +49,6 @@ await buildTopicBook({
   partListLabel: (part) => `Year ${part} topics`, // Part 1 is Year 1 (AS) and Part 2 is Year 2, as the hub says
   extraTokens: { route: () => renderRoute(routeTopics, routeGlossaryById, STAGES, { groups: ROUTE_GROUPS, groupField: 'part' }) },
   topicEndNote: goingFurtherNote, // one "Going further" line to Further Mechanics on five pages (src/book/mech/going-further.mjs)
+  finishFigure: clearLabels, // a label a line would run through steps clear of it
   requireRoadmap: true, // the build refuses a topic page with no roadmap (owner's rollout, 14 Dec 2026)
 });

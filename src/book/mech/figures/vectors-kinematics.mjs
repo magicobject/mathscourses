@@ -8,7 +8,7 @@
 //  - forceDiagram() for the forces on a body and the acceleration they give.
 // A figure on a worked example or a question carries the GIVEN data only: its title and description never say an answer.
 import { plane, label } from '../../alevel/figure-lib.mjs';
-import { forceDiagram, motionGraph } from '../figure-lib.mjs';
+import { forceDiagram, keyPlaces, motionGraph, withHalos } from '../figure-lib.mjs';
 
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 const num = (n) => String(Math.round(n * 1e6) / 1e6);
@@ -103,11 +103,11 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
   if (key && kinds.length > 0) {
     const present = KINDS.filter((kind) => kinds.includes(kind));
     p.raw(`<g class="key">${present.map((kind, index) => {
-      const keyX = 40 + index * 190;
-      return `<g class="key-item" data-key="${kind}">${arrowSvg(keyX, height - 16 - 8, keyX + 56, height - 16 - 8, kind)}<text class="svg-t small" x="${keyX + 70}" y="${height - 16}" text-anchor="start">${KIND_WORDS[kind]}</text></g>`;
+      const { x: keyX, sample, gap } = keyPlaces(present.map((name) => KIND_WORDS[name]))[index];
+      return `<g class="key-item" data-key="${kind}">${arrowSvg(keyX, height - 16 - 8, keyX + sample, height - 16 - 8, kind)}<text class="svg-t small" x="${keyX + sample + gap}" y="${height - 16}" text-anchor="start">${KIND_WORDS[kind]}</text></g>`;
     }).join('')}</g>`);
   }
-  return nameClearOfNumbers(p.svg({ id, title, desc })).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
+  return withHalos(nameClearOfNumbers(p.svg({ id, title, desc }))).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
 }
 
 /** The rules the page's figures draw, as functions of t in seconds. */
@@ -136,7 +136,7 @@ const forceFigure = ({ id, body = 'block', bodyLabel = '', forces, marks = [], k
 /** Two small reference arrows, i to the right and j upwards, in the bottom left corner of a picture, so the directions the page's vectors are measured in are on it. */
 function withDirections(svg) {
   const height = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(svg)[1]);
-  const [x, y] = [34, height - 34];
+  const [x, y] = [34, height - 62]; // above the key's row
   const marks = `<g class="direction-marks" data-directions="i j">`
     + `<line class="axis" x1="${x}" y1="${y}" x2="${x + 46}" y2="${y}"/><polygon class="arrowhead" points="${x + 46},${y} ${x + 36},${y - 5} ${x + 36},${y + 5}"/>`
     + `<text class="svg-t alt" x="${x + 62}" y="${y + 8}" text-anchor="middle" font-weight="700">i</text>`
@@ -292,7 +292,7 @@ export const FIGURES = {
 
   // ---- lesson 4: force and acceleration ----
   'vectors-kinematics-intro-force': forceFigure({
-    id: 'vectors-kinematics-intro-force', bodyLabel: '2 kg', forces: [{ label: 'F', angle: angleOf(12, -6) }, { label: 'a', angle: angleOf(12, -6), kind: 'acceleration' }], marks: [{ from: -angleOf(12, 6), to: 0, label: 'θ' }], key: true,
+    id: 'vectors-kinematics-intro-force', bodyLabel: '2 kg', forces: [{ label: 'F', angle: angleOf(12, -6) }, { label: 'a', angle: angleOf(12, -6), kind: 'acceleration' }], marks: [{ from: -angleOf(12, 6), to: 0, label: 'θ', at: [406, 226.17], radius: 50, labelOffset: 20 }], key: true,
     title: 'A 2 kilogram puck with the resultant force on it and its acceleration, drawn side by side along the same direction',
     desc: 'A block labelled 2 kg. A solid arrow labelled F and a dotted arrow with a double head labelled a both point down and to the right, in the same direction, side by side. An arc marks the angle between them and the direction of i, and small arrows in the corner show the directions of i and j.',
   }),

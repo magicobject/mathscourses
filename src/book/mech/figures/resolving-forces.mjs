@@ -252,12 +252,12 @@ export const FIGURES = {
     bodyLabel: '8 kg',
     ...FLOOR,
     forces: [['40 N', 40, 0.51], ['W', DOWN, 1], ['R', UP, 0.67, 'force', SQUARE], ['friction', LEFT, 0.5]],
-    marks: [arc(RIGHT, 40, '40')],
+    marks: [{ ...arc(RIGHT, 40, '40'), radius: 100 }],
   }),
   'resolving-forces-q-three-forces': () => diagram('q-three-forces', {
     title: 'Three forces holding a particle at rest',
     desc: 'A particle drawn as a dot. A force of 12 newtons points to the right. A force labelled P points up and to the left, at 30 degrees to the upward vertical, which is marked with an arc. A force labelled Q points straight down.',
-    forces: [['12 N', RIGHT, 0.5], unknown('P', 120), unknown('Q', DOWN)],
+    forces: [['12 N', RIGHT, 0.5], ['P', 120, 0, 'force', { unknown: true, labelSide: 'left' }], unknown('Q', DOWN)],
     marks: [{ ...arc(UP, 120, '30'), radius: 44, labelOffset: 24 }],
   }),
   'resolving-forces-q-traffic-light': () => diagram('q-traffic-light', {
@@ -271,7 +271,7 @@ export const FIGURES = {
     title: 'A roller pushed at an angle and held at rest',
     desc: 'A particle drawn as a dot, with no ground drawn. A force of 80 newtons points down and to the right, at 30 degrees below the horizontal, which is marked with an arc. The weight labelled W points straight down, the normal reaction labelled R points straight up and the friction, labelled friction, points to the left.',
     forces: [['80 N', 330, 0.5], ['W', DOWN, 0.7], unknown('R', UP), unknown('friction', LEFT)],
-    marks: [arc(RIGHT, 330, '30')],
+    marks: [{ ...arc(RIGHT, 330, '30'), keepArc: true }],
   }),
   'resolving-forces-q-which-equation': () => diagram('q-which-equation', {
     title: 'Four forces holding a particle at rest',
@@ -284,7 +284,7 @@ export const FIGURES = {
     desc: 'A particle of mass 5 kilograms drawn as a dot. A force labelled T points up and to the left along one string, at 20 degrees above the horizontal. A force labelled S points up and to the right along the other string, at 45 degrees above the horizontal. Both angles are marked with arcs. The weight labelled W points straight down.',
     bodyLabel: '5 kg',
     forces: [unknown('T', 160), unknown('S', 45), ['W', DOWN, 0.7]],
-    marks: [{ ...arc(LEFT, 160, '20'), labelAt: [268, 268, 'middle'] }, arc(RIGHT, 45, '45')],
+    marks: [{ ...arc(LEFT, 160, '20'), labelAt: [268, 268, 'middle'], keepArc: true }, arc(RIGHT, 45, '45')],
   }),
 
   // Questions in the mixed review and the exam

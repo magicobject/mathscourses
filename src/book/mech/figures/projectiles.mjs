@@ -190,7 +190,7 @@ export const FIGURES = {
   }),
   'projectiles-question-range': () => flight({
     id: 'projectiles-question-range', across: 20, up: 12.25, asked: true,
-    labels: { speed: 'u', angle: THETA, range: 'x' }, components: { across: '20', up: '12.25' },
+    labels: { speed: 'u', angle: THETA, range: 'x' }, components: { across: '20', up: '12.25', speedClear: 44 }, // the speed's letter stands well clear of the number beside it
     title: 'A golf ball launched with parts 20 across and 12.25 up',
     desc: 'The path of a golf ball launched from level ground with a velocity whose parts are 20 metres per second across and 12.25 metres per second up, drawn to scale. The launch velocity u and its angle theta are marked. The horizontal distance from the launch point to the landing point is a dimension line labelled x, the unknown.',
   }),

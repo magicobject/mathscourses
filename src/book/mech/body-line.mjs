@@ -8,7 +8,7 @@
 //
 // Arrow styles, labels and the empty title or desc rule are figure-lib's (DRAWING_HELPERS). Output is deterministic.
 import { label } from '../alevel/figure-lib.mjs';
-import { DRAWING_HELPERS } from './figure-lib.mjs';
+import { DRAWING_HELPERS, halfWidthForName } from './figure-lib.mjs';
 
 const { fmt, num, esc, wrap, arrowSvg, requireNumbers, requireLabel } = DRAWING_HELPERS;
 
@@ -81,10 +81,11 @@ function tensionPair(link, fromX, toX, y, behind, inFront) {
  */
 export function bodyLine({ bodies, links, acceleration = null, system = null, ground = true, id, title, desc }) {
   checkBodies(bodies, links);
+  const widths = bodies.map((body) => Math.max(BLOCK_WIDTH, 2 * halfWidthForName(body.name) - 16)); // every name sits inside its block
   const labelInset = system ? 20 : 0; // a label starts outside the dashed outline, not on it
   const reach = (body, direction) => Math.max(0, ...(body.forces ?? []).filter((force) => force.direction === direction).map((force) => Math.max(force.length ?? NEUTRAL_LENGTH, labelWidth(force.label) + 8 + labelInset)));
   const [leftReach, rightReach] = [reach(bodies[0], 'left'), reach(bodies.at(-1), 'right')];
-  const lineWidth = bodies.length * BLOCK_WIDTH + links.reduce((total, link) => total + link.gap, 0);
+  const lineWidth = widths.reduce((total, each) => total + each, 0) + links.reduce((total, link) => total + link.gap, 0);
   const drawnWidth = leftReach + lineWidth + rightReach;
   if (drawnWidth > WIDTH - 2 * EDGE) throw new Error(`${NAME} "${id}": the bodies, gaps and arrows are ${Math.ceil(drawnWidth)} wide, more than ${WIDTH - 2 * EDGE}`);
   const outlinePad = system ? 16 : 0;
@@ -98,7 +99,7 @@ export function bodyLine({ bodies, links, acceleration = null, system = null, gr
   const linkY = centreY - LINK_ABOVE_CENTRE;
   const resistanceY = centreY + RESISTANCE_BELOW_CENTRE;
   const firstLeft = (WIDTH - drawnWidth) / 2 + leftReach;
-  const lefts = bodies.map((_, index) => firstLeft + index * BLOCK_WIDTH + links.slice(0, index).reduce((total, link) => total + link.gap, 0));
+  const lefts = bodies.map((_, index) => firstLeft + widths.slice(0, index).reduce((total, each) => total + each, 0) + links.slice(0, index).reduce((total, link) => total + link.gap, 0));
 
   const parts = [];
   if (ground) parts.push(`<line class="ground" x1="${EDGE}" y1="${fmt(groundY)}" x2="${WIDTH - EDGE}" y2="${fmt(groundY)}"/>`);
@@ -107,12 +108,12 @@ export function bodyLine({ bodies, links, acceleration = null, system = null, gr
     if (!(Number.isInteger(system.from) && Number.isInteger(system.to) && system.from >= 0 && system.to > system.from && system.to < bodies.length)) throw new Error(`${NAME}: the system runs from one body to a later one`);
     requireLabel(NAME, 'the system', system.label);
     for (const body of bodies.slice(system.from + 1, system.to + 1)) if (body.forces?.some((force) => force.direction === 'left')) throw new Error(`${NAME}: a force to the left on ${body.name} would lie inside the system outline and look internal`);
-    const [x, right] = [lefts[system.from] - outlinePad, lefts[system.to] + BLOCK_WIDTH + outlinePad];
+    const [x, right] = [lefts[system.from] - outlinePad, lefts[system.to] + widths[system.to] + outlinePad];
     parts.push(`<g class="system-outline" data-from="${system.from}" data-to="${system.to}" data-label="${esc(system.label)}"><rect class="guide" x="${fmt(x)}" y="${fmt(outlineTop)}" width="${fmt(right - x)}" height="${fmt(groundY - outlineTop - 5)}" rx="10"/>${textSvg((x + right) / 2, systemLabelY, system.label, { cls: 'small' })}</g>`);
   }
   links.forEach((link, index) => {
     requireNumbers(NAME, { 'a gap': link.gap });
-    const [fromX, toX] = [lefts[index] + BLOCK_WIDTH, lefts[index + 1]];
+    const [fromX, toX] = [lefts[index] + widths[index], lefts[index + 1]];
     parts.push(`<line class="string" data-link="${index}" x1="${fmt(fromX)}" y1="${fmt(linkY)}" x2="${fmt(toX)}" y2="${fmt(linkY)}"/>`);
     const roomForLabel = bodies[index + 1].forces?.some((force) => force.direction === 'left');
     if (link.bracket && roomForLabel) throw new Error(`${NAME}: there is no room for a bracket and a force to the left in one gap`);
@@ -120,13 +121,13 @@ export function bodyLine({ bodies, links, acceleration = null, system = null, gr
   });
   bodies.forEach((body, index) => {
     const left = lefts[index];
-    parts.push(`<g data-body="${esc(body.name)}"${body.mass ? ` data-mass="${esc(body.mass)}"` : ''}><rect class="body-block" x="${fmt(left)}" y="${fmt(blockTop)}" width="${BLOCK_WIDTH}" height="${BLOCK_HEIGHT}"/>${textSvg(left + BLOCK_WIDTH / 2, centreY + 8, body.name, { cls: 'small' })}${body.mass ? textSvg(left + BLOCK_WIDTH / 2, blockTop - 12, body.mass, { cls: 'small' }) : ''}</g>`);
+    parts.push(`<g data-body="${esc(body.name)}"${body.mass ? ` data-mass="${esc(body.mass)}"` : ''}><rect class="body-block" x="${fmt(left)}" y="${fmt(blockTop)}" width="${widths[index]}" height="${BLOCK_HEIGHT}"/>${textSvg(left + widths[index] / 2, centreY + 8, body.name, { cls: 'small' })}${body.mass ? textSvg(left + widths[index] / 2, blockTop - 12, body.mass, { cls: 'small' }) : ''}</g>`);
     for (const force of body.forces ?? []) {
       const toRight = force.direction === 'right';
       const room = toRight ? (index === bodies.length - 1 ? Infinity : 0) : (index === 0 ? Infinity : links[index - 1].gap);
       const length = force.length ?? NEUTRAL_LENGTH;
       if (Math.max(length, labelWidth(force.label)) > room) throw new Error(`${NAME}: there is no room for ${force.label} on ${body.name}`);
-      const startX = toRight ? left + BLOCK_WIDTH : left;
+      const startX = toRight ? left + widths[index] : left;
       const y = toRight ? linkY : resistanceY;
       const data = ` data-force="${esc(force.label)}" data-angle="${toRight ? 0 : 180}" data-kind="force" data-on="${esc(body.name)}"${force.unknown ? ' data-unknown="true"' : ''}`;
       parts.push(arrowSvg(startX, y, startX + (toRight ? length : -length), y, { data }));
