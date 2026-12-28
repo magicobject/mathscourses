@@ -197,7 +197,7 @@ export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {
     return { course: 'alevel', unitTests: 'test-unit/*.test.mjs', playwrightFilters: [...specs.map((spec) => `test/${spec}.spec.ts`), SMOKE_SPEC] };
   }
   if (code.length && code.every(isGcsePage)) {
-    return { course: 'gcse', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/book.spec.ts', 'test/book-search.spec.ts', SMOKE_SPEC] };
+    return { course: 'gcse', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/book.spec.ts', 'test/book-search.spec.ts', 'test/gcse-figure-text.spec.ts', SMOKE_SPEC] };
   }
   const hasPage = code.some((f) => topLevelPageOf(f));
   if (hasPage && code.every((f) => isSiteTestFile(f) || (topLevelPageOf(f) && isSimplePage(topLevelPageOf(f), otherSpecs)))) {

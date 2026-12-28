@@ -290,6 +290,8 @@ for (const page of ordered) {
     : merged.keyTopic
     ? renderAnswerKey(graph.get(merged.keyTopic) ?? PAPERS.find((p) => p.id === merged.keyTopic), read(`src/pages/courses/gcse/${merged.keyTopic}.html`))
     : read(`src/pages/${merged.slug}.html`).trimEnd();
+  // The GCSE book's own hook for its rules in public/css/book.css, which every other book loads too.
+  if (isBook) content = content.replace(/<main class="book(?=[ "])/, '<main class="book gcse');
   // The privacy page's route to the contact page depends on the contact page's own go-live gate.
   if (merged.slug === 'privacy') content = fillContactRoute(content);
   if (merged.slug === 'contact') content = fillContactPage(content);
