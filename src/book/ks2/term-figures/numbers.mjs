@@ -25,15 +25,17 @@ function placeValueChart(label, digits, highlight, firstLine, secondLine) {
     body += rect(x, 58, columnWidth, 58, { fill: picked ? T_ORANGE : WHITE, width: picked ? 5 : 3 });
     body += text(x + columnWidth / 2, 100, digits[i], { size: 36 });
   }
-  body += text(160, 148, firstLine, { size: 17 });
-  body += text(160, 176, secondLine, { size: 17, fill: ORANGE });
+  // a long first line comes as two
+  const words = [firstLine].flat();
+  words.forEach((line_, i) => { body += text(160, words.length > 1 ? 139 + i * 21 : 148, line_, { size: 17 }); });
+  body += text(160, words.length > 1 ? 186 : 176, secondLine, { size: 17, fill: ORANGE });
   return fig(label, body);
 }
 
 export const NUMBER_FIGURES = {
   ones: placeValueChart('A place value chart with the ones column picked out.', '352', 2, 'The ones are on the right.', '2 ones = 2'),
   tens: placeValueChart('A place value chart with the tens column picked out.', '352', 1, 'The tens are next to the ones.', '5 tens = 50'),
-  hundreds: placeValueChart('A place value chart with the hundreds column picked out.', '352', 0, 'The hundreds are three from the right.', '3 hundreds = 300'),
+  hundreds: placeValueChart('A place value chart with the hundreds column picked out.', '352', 0, ['The hundreds are', 'three from the right.'], '3 hundreds = 300'),
   thousands: placeValueChart('A place value chart with the thousands column picked out.', '4305', 0, 'Th = thousands', '4 thousands = 4000'),
   'ten-thousands': placeValueChart('A place value chart with the ten thousands column picked out.', '52000', 0, 'TTh = ten thousands', '5 ten thousands = 50,000'),
   'hundred-thousands': placeValueChart('A place value chart with the hundred thousands column picked out.', '830000', 0, 'HTh = hundred thousands', '8 hundred thousands = 800,000'),
@@ -47,7 +49,7 @@ export const NUMBER_FIGURES = {
       + rect(30 + i * 90, 58, 90, 58, { fill: WHITE })
       + text(75 + i * 90, 102, ['3', '5', '2'][i], { size: 38 })
       + text(75 + i * 90, 142, ['= 300', '= 50', '= 2'][i], { size: 20, fill: [ORANGE, GREEN, BLUE][i] })).join(''),
-    text(160, 182, 'The place a digit sits in tells you its worth.', { size: 15 }),
+    text(160, 174, 'The place a digit sits in', { size: 15 }), text(160, 192, 'tells you its worth.', { size: 15 }),
   ),
 
   digit: fig(
@@ -73,9 +75,9 @@ export const NUMBER_FIGURES = {
     rect(50, 40, 90, 60, { fill: WHITE }), rect(140, 40, 40, 60, { fill: T_ORANGE, width: 5 }), rect(180, 40, 90, 60, { fill: WHITE }),
     text(95, 33, 'ones', { size: 15 }), text(225, 33, 'tenths', { size: 15 }),
     text(95, 88, '4', { size: 44 }), text(225, 88, '7', { size: 44 }), dot(160, 86, 6, INK),
-    arrow(160, 148, 160, 108, { stroke: ORANGE }),
-    text(160, 170, 'decimal point', { size: 18, fill: ORANGE }),
-    text(160, 192, 'whole ones on the left, parts on the right', { size: 14 }),
+    arrow(160, 144, 160, 108, { stroke: ORANGE }),
+    text(160, 162, 'decimal point', { size: 18, fill: ORANGE }),
+    text(160, 179, 'whole ones on the left,', { size: 14 }), text(160, 196, 'parts on the right', { size: 14 }),
   ),
 
   'decimal-place': fig(
@@ -148,8 +150,8 @@ export const NUMBER_FIGURES = {
     Array.from({ length: 11 }, (_, i) => line(28 + i * 27.2, 92, 28 + i * 27.2, 108, { width: 3 })
       + text(28 + i * 27.2, 130, i < 5 ? `&#8722;${5 - i}` : String(i - 5), { size: 15 })).join(''),
     dot(28 + 2 * 27.2, 100, 9, ORANGE),
-    text(160, 168, 'A minus sign shows a number below zero.', { size: 15 }),
-    text(160, 190, 'Zero is in the middle.', { size: 15 }),
+    text(160, 156, 'A minus sign shows', { size: 15 }), text(160, 174, 'a number below zero.', { size: 15 }),
+    text(160, 194, 'Zero is in the middle.', { size: 15 }),
   ),
 
   round: fig(
@@ -202,7 +204,7 @@ export const NUMBER_FIGURES = {
     rect(100, 28, 120, 60, { fill: T_BLUE }), text(160, 72, '537', { size: 40 }),
     arrow(160, 94, 160, 122, { stroke: ORANGE, width: 3.5 }),
     text(160, 148, 'five hundred and thirty-seven', { size: 18 }),
-    text(160, 184, 'A numeral is a number written with digits.', { size: 14 }),
+    text(160, 177, 'A numeral is a number', { size: 14 }), text(160, 195, 'written with digits.', { size: 14 }),
   ),
 
   order: fig(
@@ -344,7 +346,7 @@ export const NUMBER_FIGURES = {
     rect(24, 28, 130, 130, { width: 4 }),
     text(235, 78, '5 &#215; 5 = 25', { size: 20 }),
     text(235, 114, '5&#178; = 25', { size: 22, fill: ORANGE }),
-    text(160, 188, 'Square numbers make a square of squares.', { size: 14 }),
+    text(160, 177, 'Square numbers make', { size: 14 }), text(160, 195, 'a square of squares.', { size: 14 }),
   ),
 
   'cube-number': fig(
@@ -508,7 +510,7 @@ export const NUMBER_FIGURES = {
     'A row of number boxes with a curved arrow from each box to the next, all labelled with the same step.',
     [5, 9, 13, 17].map((n, i) => rect(20 + i * 76, 96, 56, 50, { fill: T_BLUE }) + text(48 + i * 76, 130, String(n), { size: 26 })).join(''),
     [0, 1, 2].map((i) => path(`M${48 + i * 76} 92 Q${86 + i * 76} 40 ${124 + i * 76} 92`, { stroke: ORANGE, width: 3.5 }) + text(86 + i * 76, 52, '+4', { size: 18, fill: ORANGE })).join(''),
-    text(160, 180, 'The rule gets you from one term to the next.', { size: 14 }),
+    text(160, 174, 'The rule gets you from', { size: 14 }), text(160, 193, 'one term to the next.', { size: 14 }),
   ),
 
   'position-to-term-rule': fig(
@@ -559,7 +561,7 @@ export const NUMBER_FIGURES = {
     'The Roman numeral letters with their values in a row, and two examples of a small letter written before a bigger one.',
     [['I', 1], ['V', 5], ['X', 10], ['L', 50], ['C', 100], ['D', 500], ['M', 1000]].map(([letter, value], i) => rect(10 + i * 44, 24, 40, 62, { fill: T_PURPLE })
       + text(30 + i * 44, 56, letter, { size: 26 }) + text(30 + i * 44, 78, String(value), { size: 14 })).join(''),
-    text(160, 120, 'A small letter before a big one takes away.', { size: 15 }),
+    text(160, 108, 'A small letter before', { size: 15 }), text(160, 126, 'a big one takes away.', { size: 15 }),
     text(160, 152, 'IV = 5 &#8722; 1 = 4', { size: 20 }), text(160, 182, 'IX = 10 &#8722; 1 = 9', { size: 20 }),
   ),
 

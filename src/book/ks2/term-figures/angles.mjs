@@ -71,7 +71,7 @@ export const ANGLE_FIGURES = {
     squareMark(80, 150, 1, 0, 0, -1, 28, ORANGE),
     text(176, 112, 'right angle', { size: 20, fill: ORANGE }),
     text(176, 134, 'a quarter turn', { size: 15 }),
-    text(160, 190, 'A square corner, like the corner of a book.', { size: 14 }),
+    text(160, 177, 'A square corner,', { size: 14 }), text(160, 195, 'like the corner of a book.', { size: 14 }),
   ),
 
   'acute-angle': fig(

@@ -87,7 +87,7 @@ export const FRACTION_FIGURES = {
     text(36, 58, '6/8', { size: 20 }), fractionBar(70, 32, 220, 36, 8, 6, { fill: T_ORANGE }),
     arrow(180, 76, 180, 106, { stroke: ORANGE, width: 4 }), text(196, 98, '&#247; 2', { size: 18, anchor: 'start', fill: ORANGE }),
     text(36, 138, '3/4', { size: 20 }), fractionBar(70, 112, 220, 36, 4, 3, { fill: T_ORANGE }),
-    text(160, 184, 'Divide numerator and denominator by 2.', { size: 15 }),
+    text(160, 173, 'Divide numerator and', { size: 15 }), text(160, 192, 'denominator by 2.', { size: 15 }),
   ),
 
   'improper-fraction': fig(
