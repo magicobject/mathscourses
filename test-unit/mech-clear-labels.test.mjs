@@ -41,7 +41,7 @@ test('on a graph of y against x, an unmarked whole number is an axis number and 
   const crossed = picture(`<line class="curve" x1="260" y1="100" x2="340" y2="300"/>${tickNumber('')}`)
     .replace('mech-fig"', 'mech-fig" data-figure="xyPlane"');
   const [x, y] = positionOf(clearLabels(crossed));
-  assert.ok(Math.abs(x - 300) <= 24, `the axis number went to ${x}, ${y}`);
+  assert.ok(Math.abs(x - 300) <= (y < 232 ? 4 : 12), `the axis number went to ${x}, ${y}`);
   assert.ok((y >= 232 && y <= 264) || (y <= 192 && y >= 168), `the axis number went to ${x}, ${y}`);
 });
 
