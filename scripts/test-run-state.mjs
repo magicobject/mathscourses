@@ -2,6 +2,7 @@
 //   - A fingerprint of this worktree: the commit plus every uncommitted change (tracked edits and untracked files).
 //   - A marker file recording the fingerprint of the last run that passed. Same fingerprint, same or wider scope:
 //     nothing has changed since, so the tests need not run again. Any edit, commit or checkout changes the fingerprint.
+//   - A per-worktree lock held by each test:changed run, so two of them never build public/ at once.
 //   - A per-worktree lock held by a running Playwright run (test/support/global-setup.ts takes it), so a second run in
 //     the same worktree waits or stops instead of fighting over the port and the machine. It reuses scripts/test-lock.mjs.
 // The marker and the lock live under node_modules/.cache, which git ignores and which belongs to this worktree alone.
@@ -16,6 +17,8 @@ const CACHE_FOLDER_PARTS = ['node_modules', '.cache'];
 export const cacheFolderFor = (worktreeRoot) => join(worktreeRoot, ...CACHE_FOLDER_PARTS);
 export const passedMarkerPathFor = (worktreeRoot) => join(cacheFolderFor(worktreeRoot), 'test-changed-passed.json');
 export const playwrightRunLockDirFor = (worktreeRoot) => join(cacheFolderFor(worktreeRoot), 'playwright-run');
+/** Held by a test:changed run while it builds and tests, so two runs in one worktree never write public/ at once. */
+export const testChangedLockDirFor = (worktreeRoot) => join(cacheFolderFor(worktreeRoot), 'test-changed-run');
 
 /** Makes the cache folder (and so a place to create a lock folder in). */
 export function ensureCacheFolder(worktreeRoot) {

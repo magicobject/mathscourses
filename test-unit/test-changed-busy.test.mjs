@@ -3,11 +3,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { tryTakeLock } from '../scripts/test-lock.mjs';
-import { passedMarkerPathFor, playwrightRunLockDirFor } from '../scripts/test-run-state.mjs';
+import { passedMarkerPathFor, playwrightRunLockDirFor, testChangedLockDirFor } from '../scripts/test-run-state.mjs';
 
 const SCRIPTS = ['test-changed.mjs', 'test-scope.mjs', 'test-lock.mjs', 'test-run-state.mjs'];
 
@@ -58,9 +58,9 @@ test('a failing unit test still fails the hook while another run is going', () =
 test('with a test:changed run of the same worktree holding the lock, the hook does not rebuild under it', () => {
   const root = throwawayRepo('');
   try {
-    const lockDir = join(root, '.git', 'wm-test-lock');
-    assert.ok(tryTakeLock(lockDir, process.pid));
-    writeFileSync(join(lockDir, 'worktree'), realpathSync(root));
+    assert.ok(tryTakeLock(join(root, '.git', 'wm-test-lock'), process.pid));
+    mkdirSync(join(testChangedLockDirFor(root), '..'), { recursive: true });
+    assert.ok(tryTakeLock(testChangedLockDirFor(root), process.pid));
     const run = runAsHook(root);
     assert.equal(run.status, 0, run.stdout + run.stderr);
     assert.match(run.stdout, /running the unit tests only/);
