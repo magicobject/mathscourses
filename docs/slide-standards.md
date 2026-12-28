@@ -1,0 +1,80 @@
+# Slide standards (the .pptx lesson slides)
+
+What every PowerPoint deck from Maths Courses looks like, and why. It covers the generated lesson slides
+(`/courses/gcse/lessons/<topic>-<n>.pptx`) and any deck made by hand.
+
+The slides are read from the back of a classroom, projected, often with no internet connection. Everything below follows
+from that.
+
+## Start here
+- **Making a deck by hand:** open `docs/templates/mathscourses-lesson.potx`. It opens as a new, untitled presentation with
+  the three layouts below.
+- **The lesson slides:** never edit the files. `npm run build` makes them from the lesson plans and topic pages:
+  `scripts/lesson-deck.mjs` (what goes on each slide), `scripts/pptx-lib.mjs` (the look), `scripts/deck-figures.mjs`
+  (the diagrams).
+- **Changing the look:** change `scripts/pptx-lib.mjs`, then run `node scripts/slide-template.mjs` to remake the
+  template, and change this page. A unit test fails if the template was not remade.
+
+## Page and colours
+16:9 (13.33 by 7.5 inches). The colours are the website's (`public/css/style.css`).
+
+| Use | Colour | Contrast |
+|---|---|---|
+| Slide background (paper) | `#F8F5EE` | |
+| Text (navy) | `#0F2440` | 14.3:1 on paper |
+| Title band and title slide (navy), title in white | `#0F2440` | 15.6:1 |
+| Title slide course line (light gold) on navy | `#E4C886` | 9.6:1 |
+| Rules, bullets and the mark (gold) | `#C19A49` | decoration only: **never gold text on paper** |
+| Footer and captions (soft ink) on paper or white | `#4A5568` | 6.9:1 or better |
+| Diagram card | white, edge `#DFD8C4` | |
+
+## Fonts
+- Titles: **Georgia**, bold (the website's own fallback for its heading font).
+- Everything else: **Calibri**.
+
+Both come with PowerPoint, so no font is embedded and nothing changes on a school computer.
+
+## Layouts
+1. **Title slide:** navy all over, the mark and "Maths Courses", the lesson title, a gold rule, then the course line and
+   the topic page's address.
+2. **Title and content:** navy band with the title, a gold rule under it, the mark top right, and the footer
+   "Maths Courses · mathscourses.uk".
+3. **Title, text and large diagram:** the same, with text on the left and the diagram on the right.
+
+## Text
+- Aim for 24 to 36 points. **Never below 20 points.** The exceptions are the footer (12) and the "Not drawn to
+  scale" caption (14), which nobody has to read from the back.
+- If it will not fit at 20, carry on to a second slide with "(continued)" after the title. Never shrink it to fit.
+- One idea to a slide. One question to a slide, unless the questions are one line each with no diagram.
+- Slide titles are short and say what the class is doing.
+- Shrink-to-fit is off, in the template too: PowerPoint cuts the text further than it needs. In a deck made by hand,
+  check that the text fits.
+
+## Diagrams
+- **Nothing cut off.** Every label and line of the page's drawing is on the slide.
+- **As large as the slide allows.** The diagram is the point of the slide.
+- Crop the margins of the drawing away, so no slide space goes on empty paper.
+- Put it on a white card, beside the text, or under it when the drawing is wide: whichever makes it bigger.
+- Its labels grow with it. Aim for labels of 16 points or more on the slide. Some dense graphs (histograms,
+  cumulative frequency) have axis labels of 10 to 14 points, because the drawing on the page has small ones; fix those
+  in the drawing, not the slide.
+- "Not drawn to scale" is a caption under the drawing, not part of it.
+- Every picture has alt text (the drawing's `<title>`), and the title must not give the answer away.
+- Never stretch a picture out of shape, and never put anything on top of it.
+
+## Tables
+Real PowerPoint tables, never pictures. The full width of the text, 24 points where they fit and at least 16. First row
+and first column bold and shaded.
+
+## What goes where
+- **On the slide:** what the class should see. No answers, no hook (it is written to the teacher), no instructions for
+  typing into the website.
+- **In the speaker notes:** answers, working, the reply to each wrong answer, timings.
+- **No internet needed to teach the lesson.** Nothing on a slide may depend on a link working. Questions that are not on
+  the slides go under the title **"Where to review this lesson"**, with the topic page's address to use afterwards.
+
+## Checking a change
+1. `npm run build`, then `node --test test-unit/lesson-slides.test.mjs`.
+2. Open some decks in PowerPoint and page through them: one with diagrams (`circle-theorems-3`), one with tables
+   (`averages-2`), one with a wide graph. Look at them at thumbnail size: if a label cannot be read, it is too small.
+3. No text may run out of its box or off the slide.
