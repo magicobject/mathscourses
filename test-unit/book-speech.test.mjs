@@ -343,6 +343,8 @@ test('a drawn formula keeps its minus signs, primes, roots and inverses when rea
 test('a bare ^ and a ^ before a bracket are said, never dropped', () => {
   assert.equal(toSpoken('Type a power with ^, like x^2.'), 'Type a power with the hat symbol, like x squared.');
   assert.equal(toSpoken('Type it like x^(1/5).'), 'Type it like x to the power of (one over five).');
+  assert.equal(toSpoken('E(t^X)'), 'E(t to the power of X)');
+  assert.equal(toSpoken('x^−2'), 'x to the power of minus two');
 });
 
 test('no recorded sentence still has a ^ in it, or a heading said twice', () => {

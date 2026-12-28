@@ -59,7 +59,7 @@ const SYMBOLS = [
   [/\bkm\/h\b/g, ' kilometres per hour'],
   [/\bm\/min\b/g, ' metres per minute'],
   // A typed power, "5p^4" or "7^-3" (typed standard form "x10^5" has its own rule below)
-  [/(?<!x10)\^(-?)(\d+|[a-z]\b)/g, (match, neg, power) => ` to the power of ${neg ? 'minus ' : ''}${power}`],
+  [/(?<!x10)\^(-| minus )?(\d+|[A-Za-z]\b)/g, (match, neg, power) => ` to the power of ${neg ? 'minus ' : ''}${power}`],
   [/(?<=\b(?:g|kg|N|m|km|cm|mm))\/(?=(?:cm|m|s|h|mm)\b)/g, ' per '], // g/cm³, kg/m³, N/m²
   [/(\d)\s*\|\s*(\d)/g, '$1 stem, $2 leaf'], // a stem-and-leaf key, "6 | 4"
   [/∪/g, ' union '],
@@ -71,7 +71,7 @@ const SYMBOLS = [
   [/x10\^(-?)/g, (m, neg) => ` times ten to the power of ${neg ? 'minus ' : ''}`], // typed standard form, "3.2x10^5"
   // Any other ^ (a bracket after it, or the key itself: "type a power with ^") is put into words, or the voice drops it.
   [/\^\(/g, ' to the power of ('],
-  [/\^/g, ' the hat symbol'],
+  [/\^/g, ' the hat symbol '],
   [/°C/g, ' degrees Celsius'],
   [/°/g, ' degrees'],
   [/£\s?(\d+(?:[.,]\d+)*)/g, (match, amount) => {
