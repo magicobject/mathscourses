@@ -604,7 +604,7 @@ export const BIG_IDEAS_PAGES = [
     ages: '8 to 12',
     band: 'middle',
     question: 'Pick numbers from 1 to 9 in turn. Who can make 15 first? You already know this game.',
-    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5" fill="#d8e8ff"><rect x="6" y="6" width="48" height="48"/></g><g stroke="#1d1b2e" stroke-width="1.5"><path d="M22 6 V54 M38 6 V54 M6 22 H54 M6 38 H54"/></g><g font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#1d1b2e"><text x="14" y="18">2</text><text x="30" y="34">5</text><text x="46" y="50">8</text></g></svg>',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5" fill="#d8e8ff"><rect x="6" y="6" width="48" height="48"/></g><g stroke="#1d1b2e" stroke-width="1.5"><path d="M22 6 V54 M38 6 V54 M6 22 H54 M6 38 H54"/></g><g font-family="sans-serif" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1d1b2e"><text x="14" y="18">2</text><text x="30" y="34">5</text><text x="46" y="50">8</text></g></svg>',
     title: 'The Game of Fifteen | Maths Courses',
     description: 'Take turns picking numbers from 1 to 9 to make 15, then discover that the game is noughts and crosses on a magic square.',
     navLabel: 'Game of fifteen',

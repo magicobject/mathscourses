@@ -83,3 +83,16 @@
 .bi-trails{margin:36px 0 0;scroll-margin-top:90px;}
 .bi-trail-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0;}
 .bi-trail-list a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid #0f2440;border-radius:8px;background:#fff;color:#0f2440;font-weight:700;}
+
+/* Picture text on a phone is never under 12px (measured by test/big-ideas-figure-text.spec.ts). What a reader sees is the
+   font size in the picture's own units, times the drawn width over the viewBox width. So on a phone the page and its boxes
+   take narrower sides, and a picture inside a box reaches the box's edges: 294px wide at 320px, where it was 218px.
+   The captions stay in line with the box's text. !important beats the margin written on each figure. */
+@media (max-width:480px){
+  section .wrap{padding-left:12px;padding-right:12px;}
+  section .card{padding-left:14px;padding-right:14px;}
+  .bi-box{padding-left:14px;padding-right:14px;}
+  section .card .figure,section .card .bi-square-svg,.bi-box .figure,.bi-box .bi-square-svg{margin-left:-14px !important;margin-right:-14px !important;}
+  section .card .bi-square-svg,.bi-box .bi-square-svg{max-width:calc(100% + 28px);}
+  section .card .figure > figcaption,.bi-box .figure > figcaption{padding-left:14px;padding-right:14px;}
+}
