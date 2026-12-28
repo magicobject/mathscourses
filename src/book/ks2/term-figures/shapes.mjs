@@ -95,7 +95,7 @@ export const SHAPE_FIGURES = {
     circle(110, 100, 72, { fill: T_BLUE, stroke: ORANGE, width: 8 }),
     dot(110, 100, 5, INK),
     text(250, 84, 'circumference', { size: 15, fill: ORANGE }),
-    text(250, 110, 'the distance', { size: 15 }), text(250, 130, 'all the way', { size: 15 }), text(250, 150, 'round', { size: 15 }),
+    text(250, 110, 'the line', { size: 15 }), text(250, 130, 'all the way', { size: 15 }), text(250, 150, 'round', { size: 15 }),
   ),
 
   sector: fig(

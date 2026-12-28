@@ -29,8 +29,8 @@ export const FIGS = {
       `${outline()}${line([T[0], 14], [T[0], 186], { stroke: COL.pink, w: 4.5 })}${line(C, T, { dash: '7 6', w: 2.5 })}${rightMark(T, [T[0], T[1] - 30], [T[0] - 30, T[1]], 14)}${centre()}${dot(T, COL.pink, 6)}${txt(T[0] + 10, T[1] - 52, 'tangent', { anchor: 'start', color: COL.pink, size: 18 })}${txt(T[0] + 10, T[1] + 36, 'touches at', { anchor: 'start', size: 13, color: COL.grey, halo: false })}${txt(T[0] + 10, T[1] + 52, 'one point', { anchor: 'start', size: 13, color: COL.grey, halo: false })}`);
   })(),
 
-  'circumference': fig('A circle with its edge drawn thick and pink, and small arrows showing the distance all the way round',
-    `${outline({ stroke: COL.pink, w: 7 })}${[45, 150, 255, 345].map((d) => arrow(ON(d - 14, R - 10), ON(d + 14, R - 10), { stroke: COL.navy, w: 3 })).join('')}${txt(C[0], C[1] - 4, 'distance', { size: 17, halo: false })}${txt(C[0], C[1] + 18, 'round', { size: 17, halo: false })}`),
+  'circumference': fig('A circle with its edge drawn thick and pink, and small arrows showing that the line goes all the way round',
+    `${outline({ stroke: COL.pink, w: 7 })}${[45, 150, 255, 345].map((d) => arrow(ON(d - 14, R - 10), ON(d + 14, R - 10), { stroke: COL.navy, w: 3 })).join('')}${txt(C[0], C[1] - 4, 'line', { size: 17, halo: false })}${txt(C[0], C[1] + 18, 'round', { size: 17, halo: false })}`),
 
   'arc': (() => {
     const [a0, a1] = [20, 110];

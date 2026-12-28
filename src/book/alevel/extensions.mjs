@@ -827,7 +827,7 @@ export const EXTENSIONS = {
     puzzle: {
       q: `A point on the rim of a wheel of radius 1 has position {m:x = t - sin t}, {m:y = 1 - cos t} for {m:t >= 0}. Find the values of {m:t} between 0 and {m:4pi} (including the ends) at which the point touches the {m:x}-axis, and find the {m:x}-coordinate each time. What does the answer tell you about the wheel?`,
       hint: `The point is on the {m:x}-axis when {m:y = 0}. Solve {m:cos t = 1}.`,
-      a: `{m:y = 0} means {m:cos t = 1}, so {m:t = 0}, {m:2pi} or {m:4pi}. At those values {m:sin t = 0}, so {m:x = t}, which gives {m:x = 0}, {m:2pi} and {m:4pi}.</p><p>The touching points are {m:2pi} apart. That is the circumference of a wheel of radius 1: each time the wheel turns once, it moves forward by one circumference, and the rim point touches the ground again. The highest point is at {m:t = pi}, where {m:y = 2}, the diameter of the wheel.`,
+      a: `{m:y = 0} means {m:cos t = 1}, so {m:t = 0}, {m:2pi} or {m:4pi}. At those values {m:sin t = 0}, so {m:x = t}, which gives {m:x = 0}, {m:2pi} and {m:4pi}.</p><p>The touching points are {m:2pi} apart. That is the length of the circumference of a wheel of radius 1: each time the wheel turns once, it moves forward by that length, and the rim point touches the ground again. The highest point is at {m:t = pi}, where {m:y = 2}, the diameter of the wheel.`,
     },
   },
 
