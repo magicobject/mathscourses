@@ -56,8 +56,8 @@ function factorial() {
     if (i < 4) body += text(85 + i * 82, 150, TIMES, { cls: 'big' });
   });
   body += text(412, 150, '=', { cls: 'big' }) + text(474, 150, '120', { cls: 'big alt' })
-    + text(260, 250, 'multiply every whole number from 5 down to 1', {})
-    + text(260, 300, '5 different things can be lined up in 120 ways', { cls: 'small' });
+    + text(260, 242, 'multiply every whole number', {}) + text(260, 270, 'from 5 down to 1', {})
+    + text(260, 318, '5 different things can be lined up in 120 ways', { cls: 'small' });
   return frame('factorial', 'A factorial', 'Five boxes holding 5, 4, 3, 2 and 1 in a row, with a times sign between each pair, followed by an equals sign and 120. This shows that 5 factorial, written 5!, is 5 times 4 times 3 times 2 times 1, which is 120.', body, { height: 330 });
 }
 

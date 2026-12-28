@@ -27,7 +27,7 @@ export const GRAPH_FIGURES = {
     text(182, 52, 'P', 'lg c-hl', 'start'), text(110, 52, 'across', 'sm c-hl'), text(232, 108, 'then up', 'sm c-hl'), text(160, 196, 'P = (across, up)', 'sm')),
 
   origin: figure('A grid with two axes crossing, and the crossing point marked with a large dot',
-    axes({ ox: 160, oy: 100, unit: 26, minX: -5, maxX: 5, minY: -3, maxY: 3, labels: false }), dot(160, 100, 8, 'f-hl'), text(176, 124, 'origin (0, 0)', 'lg c-hl', 'start'), text(160, 196, 'where the axes cross', 'sm')),
+    axes({ ox: 160, oy: 94, unit: 25, minX: -5, maxX: 5, minY: -3, maxY: 3, labels: false }), dot(160, 94, 8, 'f-hl'), text(176, 118, 'origin (0, 0)', 'lg c-hl', 'start'), text(160, 196, 'where the axes cross', 'sm')),
 
   quadrant: figure('A grid split by its two axes into four regions, each labelled with the signs of the x and y numbers inside it',
     `<rect class="fb" x="160" y="14" width="130" height="86"/><rect class="fg" x="30" y="14" width="130" height="86"/><rect class="fy" x="30" y="100" width="130" height="86"/><rect class="fp" x="160" y="100" width="130" height="86"/>`,
@@ -97,8 +97,8 @@ export const GRAPH_FIGURES = {
   'rate-of-change': figure('Two straight lines rising from the corner of two axes, a steep one and a gentle one, each with a step of the same width drawn under it',
     bareAxes(40, 165, 260, 145, 'time', 'amount'), line(40, 165, 190, 35, 's-blue bold'), line(40, 165, 290, 100, 's-plum bold'),
     line(110, 104.3, 150, 104.3, 's-teal bold'), line(150, 104.3, 150, 69.7, 's-hl bold'), line(110, 146.8, 150, 146.8, 's-teal bold'), line(150, 146.8, 150, 136.4, 's-plum bold'),
-    text(160, 96, 'big change', 'sm c-hl', 'start'), text(244, 138, 'small change', 'sm c-plum'), text(104, 120, 'same step', 'sm c-teal', 'start'),
-    text(160, 194, 'change in amount for each step of time', 'sm')),
+    text(160, 96, 'big change', 'sm c-hl', 'start'), text(220, 144, 'small', 'sm c-plum'), text(220, 159, 'change', 'sm c-plum'), text(130, 180, 'same step', 'sm c-teal'),
+    text(160, 196, 'change in amount for each step of time', 'sm')),
 
   'piece-wise-graph': figure('A graph made of two straight pieces: a flat piece first, then a rising piece that starts where the flat one ends',
     bareAxes(40, 165, 260, 145, 'x', 'y'), line(40, 125, 130, 125, 's-hl bold'), line(130, 125, 280, 45, 's-blue bold'), dot(130, 125, 6, 'fi'),
@@ -133,7 +133,7 @@ export const GRAPH_FIGURES = {
 
   'simultaneous-equations': figure('Two straight lines on a grid that cross at one point, which is marked with a large dot',
     axes({ ox: 40, oy: 170, unit: 30, maxX: 8, maxY: 5, labels: false }), line(40, 140, 250, 20, 's-blue bold'), line(70, 30, 250, 150, 's-plum bold'), dot(160, 77, 8, 'f-hl'),
-    text(258, 24, 'line 1', 'sm c-blue', 'start'), text(258, 154, 'line 2', 'sm c-plum', 'start'), text(176, 76, 'solution', 'lg c-hl', 'start'), text(160, 196, 'true for both: where the lines cross', 'sm')),
+    text(258, 24, 'line 1', 'sm c-blue', 'start'), text(258, 154, 'line 2', 'sm c-plum', 'start'), text(178, 81, 'solution', 'lg c-hl', 'start'), text(160, 196, 'true for both: where the lines cross', 'sm')),
 
   inequality: figure('Two number lines from zero to six: the top one has an empty circle at three with an arrow pointing right, and the bottom one has a filled circle at three with an arrow pointing left',
     lineWith(30, 296, 62, [0, 1, 2, 3, 4, 5, 6].map((v) => [40 + 40 * v, String(v)])), line(160, 62, 290, 62, 's-hl bold'), head(292, 62, 0, 'k-hl', 14), `<circle class="tf-ln fw s-hl" cx="160" cy="62" r="8"/>`, text(160, 30, 'x &gt; 3', 'lg c-hl'),

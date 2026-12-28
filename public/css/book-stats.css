@@ -94,7 +94,6 @@
    picture in both statistics books runs from one edge of the screen to the other, wherever it sits, as in the other advanced
    books (book-alevel.css). The text of the canvases, which is then still under 12px, gets a size in proportion to the width. */
 @media (max-width:480px){
-  .book:is([data-book-id="stats"],[data-book-id="fstats"]){overflow-x:clip;}
   /* In a box, the picture covers the box's border where it runs out past it, so no line crosses a label. */
   .book:is([data-book-id="stats"],[data-book-id="fstats"]) :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig,.qfig-lg):has(> .graph-svg){position:relative;background:inherit;}
   .book:is([data-book-id="stats"],[data-book-id="fstats"]) :is(.figure,.figure-lg,.qfig,.qfig-lg):has(> .graph-svg),.book:is([data-book-id="stats"],[data-book-id="fstats"]) .g-entry .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}

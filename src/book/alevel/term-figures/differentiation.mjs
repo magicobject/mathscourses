@@ -58,7 +58,7 @@ export const FIGS = {
     p.line(0.4, f(1) + (0.4 - 1) * 4, 3.4, f(1) + (3.4 - 1) * 4, { cls: 'curve-b' });
     p.point(1, f(1), { label: '(1, 1)', dx: 12, dy: 22 });
     p.point(3, f(3), { label: '(3, 9)', dx: -12, dy: -12, anchor: 'end' });
-    p.text(2.1, 2.4, 'chord, gradient 4', { cls: 'alt', anchor: 'start' });
+    p.text(2.1, 2.4, 'chord, gradient 4', { cls: 'alt', anchor: 'start', dx: -10 });
     return p.svg({ id: 'tf-chord-of-curve', title: 'A chord of a curve', desc: 'The curve y equals x squared. A straight line, the chord, joins the points (1, 1) and (3, 9) on the curve. Its gradient is 4.', cls: CLS });
   })(),
 
@@ -230,7 +230,7 @@ export const FIGS = {
 
   'implicit-differentiation': (() => {
     // Equal scale on both axes: 300 x 250 pixels of graph for 13 x 10.83 units.
-    const p = plane({ width: 560, height: 460, left: 40, right: 40, top: 30, bottom: 40, xmin: -6.5, xmax: 6.5, ymin: -5.28, ymax: 5.28, xstep: 1, ystep: 1, tickLabels: false });
+    const p = plane({ width: 560, height: 476, left: 40, right: 40, top: 46, bottom: 40, xmin: -6.5, xmax: 6.5, ymin: -5.28, ymax: 5.28, xstep: 1, ystep: 1, tickLabels: false });
     p.parametric((t) => 5 * Math.cos(t), (t) => 5 * Math.sin(t), 0, 2 * Math.PI);
     p.line(1.4, 4 + 0.75 * 1.6, 5.2, 4 - 0.75 * 2.2, { cls: 'tangent' });
     p.point(3, 4, { label: '(3, 4)', dx: 12, dy: -12 });
