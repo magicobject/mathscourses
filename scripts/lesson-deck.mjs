@@ -21,11 +21,12 @@ const sentence = (line) => line.charAt(0).toUpperCase() + line.slice(1).replace(
 /** A question as it reads on a board: without the sentences that tell a student how to type the answer into the page. */
 export const forTheBoard = (question) => question
   // "Type them like (2, 5)." only says how to fill the box in; "Type the value of x." asks for something, so it is written.
-  .replace(/(^|[.?!]\s+)Type (?:them|your answers?) like [\s\S]*?(?:\.(?=\s|$)|$)/g, '$1')
+  .replace(/(^|[.?!]\s+)Type (?:them like|your answers? like|only) [\s\S]*?(?:\.(?=\s|$)|$)/g, '$1')
+  .replace(/In the answer boxes below[\s\S]*$/, '')
   .replace(/\s*\((?:type|write) it like[^()]*(?:\([^()]*\)[^()]*)*\)/gi, '')
   .replace(/\s*Type it like .*?(?:\.(?=\s|$)|$)/g, '')
   .replace(/:\s*type it like .*?(?=\.(?:\s|$)|$)/g, '')
-  .replace(/(^|[.?!]\)?\s+)Type(?=\s)/g, '$1Write')
+  .replace(/(^|[.?!]\)?\s+)Type(?=\s(?!\d))/g, '$1Write')
   .replace(/^Non-calculator(?=\s)/, 'Non-calculator:')
   .trim();
 
@@ -51,6 +52,12 @@ const text = (html) => plainText(String(html).replace(/<span class="blank"[^>]*>
 const paragraphs = (lines, extra = {}) => lines.filter(Boolean).map((line) => ({ text: line, ...extra }));
 const bullets = (lines) => paragraphs(lines, { bullet: true });
 
+// The facts shared by the parts of an exam question sit between its heading and part (a), outside every question.
+const SHARED_STEM = /<h3[^>]*>(?:(?!<\/h3>)[\s\S])*<\/h3>\s*<p class="muted">((?:(?!<\/p>)[\s\S])*)<\/p>\s*$/;
+const HEADING = /<h[23]\b/;
+// "The same shape as in the last question" cannot be answered from its own slide.
+const FOLLOWS_ON = /\bthe last question\b/i;
+
 // "Use the table above" and "Use the same table" mean the last table the page showed before the question.
 const POINTS_AT_A_TABLE = /\btable\b[^.?!]*\babove\b|\bsame table\b/i;
 
@@ -62,16 +69,31 @@ export function deckQuestions(source) {
   const parts = chunks.filter((p) => p.startsWith('<div class="q"'));
   const ahead = chunks.length - parts.length;
   const earlierTable = (i) => tableOf(chunks.slice(0, ahead + i).join('').match(new RegExp(TABLE, 'g'))?.at(-1) ?? '');
-  return new Map(parts.map((part, i) => {
+  let stem = '';
+  const questions = parts.map((part, i) => {
+    const lead = chunks[ahead + i - 1] ?? '';
+    const shared = SHARED_STEM.exec(lead)?.[1];
+    if (shared) stem = text(shared);
+    else if (HEADING.test(lead)) stem = '';
     const front = part.split('<div class="solution">')[0];
     const options = /<ul class="options">([\s\S]*?)<\/ul>/.exec(front)?.[1] ?? '';
-    return [i + 1, {
+    return {
       ...key[i],
+      context: stem ? { ...key[i].context, before: [{ kind: 'text', text: stem }, ...key[i].context.before] } : key[i].context,
       table: tableOf(front) ?? (POINTS_AT_A_TABLE.test(key[i].text) ? earlierTable(i) : null),
       options: [...options.matchAll(/<li([^>]*)>([\s\S]*?)<\/li>/g)].map((m) => ({ text: text(m[2]), correct: /data-correct/.test(m[1]), why: plainText(/data-why="([^"]*)"/.exec(m[1])?.[1] ?? '') })),
       svg: SVG.exec(/<figure[\s\S]*?<\/figure>/.exec(front)?.[0] ?? '')?.[0] ?? null,
-    }];
-  }));
+    };
+  });
+  // A question that follows on brings the last one with it: its words, and its drawing or table if it has neither.
+  questions.forEach((q, i) => {
+    const last = questions[i - 1];
+    if (!last || q.svg || q.table || !FOLLOWS_ON.test(q.text)) return;
+    const facts = last.context.before.filter((block) => !q.context.before.some((own) => own.text === block.text));
+    q.context = { ...q.context, before: [...q.context.before, ...facts, { kind: 'text', text: `The last question: ${forTheBoard(last.text)}` }] };
+    Object.assign(q, { svg: last.svg, table: last.table });
+  });
+  return new Map(questions.map((q, i) => [i + 1, q]));
 }
 
 /** The worked and faded examples of a section, in order. */
@@ -84,8 +106,8 @@ export function examplesOf(sectionHtml) {
     const [beforeSteps, steps = ''] = block.split(/<ol class="steps">/);
     return {
       faded,
-      question: [...beforeSteps.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => text(m[1])),
-      steps: [...steps.split('</ol>')[0].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => text(m[1])),
+      question: [...beforeSteps.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map((m) => forTheBoard(text(m[1]))),
+      steps: [...steps.split('</ol>')[0].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => forTheBoard(text(m[1]))),
       answer: faded ? text(/<\/summary>([\s\S]*)$/.exec(block)?.[1] ?? '') : '',
       table: tableOf(block),
       // An example that talks about a graph or diagram it does not hold means the one drawn just before it.
@@ -196,7 +218,7 @@ export function lessonDeck(plan, { outline, questionsOf, render }) {
     if (!set.length) {
       const figure = SVG.exec(/<figure[\s\S]*?<\/figure>/.exec(section.html)?.[0] ?? '')?.[0];
       const intro = text(/<p(?![^>]*class="(?:muted|intro)")[^>]*>([\s\S]*?)<\/p>/.exec(section.html)?.[1] ?? '');
-      add(planned.title, paragraphs([sentence(planned.keyIdea || intro)]), { ...picture(figure), notes: [`About ${planned.minutes} minutes for this part, with its check questions.`, ...planned.steps.map((s) => `Includes: ${s}`)] });
+      add(planned.title, paragraphs([forTheBoard(sentence(planned.keyIdea || intro))]), { ...picture(figure), notes: [`About ${planned.minutes} minutes for this part, with its check questions.`, ...planned.steps.map((s) => `Includes: ${s}`)] });
       for (const example of examplesOf(section.html)) {
         add(example.faded ? 'Your turn: finish it' : 'Worked example', [
           ...paragraphs(example.question),

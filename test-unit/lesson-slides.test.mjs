@@ -259,3 +259,16 @@ test('typing instructions read as board instructions', () => {
   assert.equal(forTheBoard('Solve x² = 4. Type your answer like 2 or 5.'), 'Solve x² = 4.');
   assert.equal(forTheBoard('Zara types in a whole number.'), 'Zara types in a whole number.');
 });
+
+test('the facts shared by the parts of a question, and the question it follows on from, come with it', () => {
+  const q = (words) => `<div class="q" data-answers="1"><p class="qtext">${words}</p></div>`;
+  const page = `<h3>Question 1</h3>\n<p class="muted">The perimeter is 29 cm.</p>\n${q('(a) Form it.')}\n${q('(b) Solve it.')}\n<h3>Question 2</h3>\n${q('The side of the square is 2 cm. What is its area?')}\n${q('What is the perimeter of the square in the last question?')}`;
+  const lines = [...deckQuestions(page).values()].map((question) => question.context.before.map((block) => block.text));
+  assert.deepEqual(lines, [['The perimeter is 29 cm.'], ['The perimeter is 29 cm.'], [], ['The last question: The side of the square is 2 cm. What is its area?']]);
+});
+
+test('no slide tells the class to use the answer boxes of the web page', () => {
+  const all = decks().flatMap((name) => slideXmlOf(name).map(([, xml]) => textOf(xml))).join('\n');
+  assert.doesNotMatch(all, /answer box|type only the rule|Type it as|Type a fraction/i);
+  assert.equal(forTheBoard('Type 1, press =.'), 'Type 1, press =.');
+});

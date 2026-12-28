@@ -74,6 +74,8 @@ and first column bold and shaded.
   lesson is on the slides**, with its facts, table and diagram, and its answer in the notes. Up to four of each set are
   for everyone ("Check: ..."), one to a slide; the rest are independent practice ("Practice: ..."), numbered as on the
   topic page, up to four short ones to a slide.
+  Facts shared by the parts of an exam question are on each part's slide, and a question that says "the last
+  question" carries that question, with its diagram, too.
 - One slide near the end, **"Where to review this lesson"**, gives the question numbers and the topic page's address to
   use afterwards.
 - Sentences that say how to type an answer into the page are left off; "Type the value of x" reads "Write the value of x".
