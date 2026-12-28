@@ -241,7 +241,7 @@ export const FIGURES = {
   }),
   'projectile-path-worked-cliff': () => flight({
     id: 'projectile-path-worked-cliff', speed: 12, angle: 30, height: 20,
-    labels: { speed: `12 ${SPEED_UNIT}`, angle: `30${DEGREE}`, height: '20 m', range: 'X' },
+    labels: { speed: `12 ${SPEED_UNIT}`, angle: `30${DEGREE}`, height: '20 m', range: 'X', angleAt: [62, 22] }, // the angle's name sits under the path, beside its arc
     title: 'A stone thrown at 12 metres per second and 30 degrees from the top of a cliff 20 metres high',
     desc: 'The path of a stone thrown from the top of a cliff 20 metres above the sea, drawn to scale. It leaves at 12 metres per second at 30 degrees above the horizontal, rises a little, then curves down to the sea. The height of the cliff is a dimension line labelled 20 m, and the horizontal distance from the cliff to the landing point is a dimension line labelled X.',
   }),
