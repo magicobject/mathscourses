@@ -55,11 +55,13 @@ const stepsOf = (from, to, step) => {
  * `xticks` and `yticks` are the values to label. When the x scale starts above 0 the axis shows a zigzag break.
  * Exported, with finish(), for a topic's own figure file whose picture no helper below draws.
  */
-export function frame(name, { xmin, xmax, ymin = 0, ymax, xticks, yticks = [], xlabel, ylabel = '', height = 460, xtickFormat = num, ytickFormat = num, leftAxis = true }) {
+export function frame(name, { xmin, xmax, ymin = 0, ymax, xticks, yticks = [], xlabel, ylabel = '', height = 460, xtickFormat = num, ytickFormat = num, leftAxis = true, staggerX = false, isNumbered = () => true }) {
   requireNumbers(name, { xmin, xmax, ymin, ymax });
   if (!(xmax > xmin) || !(ymax > ymin)) throw new Error(`${name}: each range must run upwards`);
   if (!xlabel) throw new Error(`${name}: the x-axis needs a name`);
-  const p = plane({ xmin, xmax, ymin, ymax, width: WIDTH, height, ...MARGIN, grid: false, axes: false, ticks: false });
+  // Two rows of numbers need more room under the axis.
+  const extraBelow = staggerX ? 32 : 0;
+  const p = plane({ xmin, xmax, ymin, ymax, width: WIDTH, height: height + extraBelow, ...MARGIN, bottom: MARGIN.bottom + extraBelow, grid: false, axes: false, ticks: false });
   const bottom = p.Y(ymin);
   const left = p.X(xmin);
   p.raw(`<line class="axis" x1="${fmt(left)}" y1="${fmt(bottom)}" x2="${fmt(p.X(xmax))}" y2="${fmt(bottom)}"/>`);
@@ -68,11 +70,17 @@ export function frame(name, { xmin, xmax, ymin = 0, ymax, xticks, yticks = [], x
     const at = left + 14;
     p.raw(`<polyline class="axis axis-break" data-break="x" points="${fmt(at - 8)},${fmt(bottom)} ${fmt(at - 4)},${fmt(bottom - 8)} ${fmt(at + 4)},${fmt(bottom + 8)} ${fmt(at + 8)},${fmt(bottom)}"/>`);
   }
-  for (const x of xticks) {
-    p.raw(`<line class="tick" x1="${fmt(p.X(x))}" y1="${fmt(bottom)}" x2="${fmt(p.X(x))}" y2="${fmt(bottom + 8)}"/>`);
-    p.raw(`<text class="svg-t small" data-tick-x="${num(x)}" x="${fmt(p.X(x))}" y="${fmt(bottom + 32)}" text-anchor="middle">${label(xtickFormat(x))}</text>`);
-  }
-  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((left + p.X(xmax)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
+  // Numbers too close to fit side by side on a phone go on two rows, every other one lower.
+  // Only a tick with a number under it takes a place in the staggering; the others stay short.
+  let numberedSoFar = 0;
+  xticks.forEach((x) => {
+    const hasNumber = isNumbered(x);
+    const down = hasNumber && staggerX && numberedSoFar % 2 === 1 ? 36 : 0;
+    if (hasNumber) numberedSoFar += 1;
+    p.raw(`<line class="tick" x1="${fmt(p.X(x))}" y1="${fmt(bottom)}" x2="${fmt(p.X(x))}" y2="${fmt(bottom + 8 + down)}"/>`);
+    if (hasNumber) p.raw(`<text class="svg-t small" data-tick-x="${num(x)}" x="${fmt(p.X(x))}" y="${fmt(bottom + 40 + down)}" text-anchor="middle">${label(xtickFormat(x))}</text>`);
+  });
+  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((left + p.X(xmax)) / 2)}" y="${fmt(bottom + (staggerX ? 112 : 80))}" text-anchor="middle">${label(xlabel)}</text>`);
   if (leftAxis) {
     p.raw(`<line class="axis" x1="${fmt(left)}" y1="${fmt(bottom)}" x2="${fmt(left)}" y2="${fmt(p.Y(ymax))}"/>`);
     for (const y of yticks) {
@@ -96,6 +104,12 @@ const niceStep = (span, target = 6) => {
   return [1, 2, 2.5, 5, 10].map((m) => m * power).find((s) => s >= raw);
 };
 
+/** Would two neighbouring numbers on a 720 wide axis from `from` to `to` run together at the size a phone shows them? */
+const isCrowded = (ticks, from, to) => ticks.slice(1).some((tick, i) => {
+  const room = ((tick - ticks[i]) * (720 - 128)) / (to - from);
+  return room < ((num(tick).length + num(ticks[i]).length) / 2) * UNITS_PER_CHARACTER + 8;
+});
+
 /** A histogram with frequency density on the vertical axis, so the AREA of each bar is its frequency. */
 export function histogram({ classes, xlabel, ylabel = 'Frequency density', yStep, id, title, desc }) {
   if (!Array.isArray(classes) || classes.length === 0) throw new Error('histogram: give at least one class');
@@ -110,7 +124,8 @@ export function histogram({ classes, xlabel, ylabel = 'Frequency density', yStep
   const step = yStep ?? niceStep(top);
   const ymax = Math.ceil((top * 1.1) / step) * step;
   const bounds = [...new Set(bars.flatMap((b) => [b.lo, b.hi]))].sort((a, b) => a - b);
-  const p = frame('histogram', { xmin: bounds[0], xmax: bounds[bounds.length - 1], ymax, xticks: bounds, yticks: stepsOf(step, ymax, step), xlabel, ylabel });
+  const staggerX = isCrowded(bounds, bounds[0], bounds[bounds.length - 1]);
+  const p = frame('histogram', { xmin: bounds[0], xmax: bounds[bounds.length - 1], ymax, xticks: bounds, yticks: stepsOf(step, ymax, step), xlabel, ylabel, staggerX });
   for (const b of bars) {
     p.raw(`<rect class="stat-bar" data-lo="${num(b.lo)}" data-hi="${num(b.hi)}" data-f="${num(b.f)}" data-fd="${num(b.fd)}" x="${fmt(p.X(b.lo))}" y="${fmt(p.Y(b.fd))}" width="${fmt(p.X(b.hi) - p.X(b.lo))}" height="${fmt(p.Y(0) - p.Y(b.fd))}"/>`);
   }
@@ -188,7 +203,7 @@ export function scatter({ points, line = null, x: [xmin, xmax, xstep], y: [ymin,
  * not a colour, marks them. */
 // xTickStep: label every value (1, the default) or every 2nd, 3rd... counting from the smallest, for a long axis.
 // ymax: the top of the vertical scale. Give the same ymax and yStep to several charts to draw them on one scale.
-export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X = x)', yStep, ymax: givenTop, xTickStep = 1, id, title, desc }) {
+export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X = x)', yStep, ymax: givenTop, xTickStep = 1, numberedValues, id, title, desc }) {
   if (!Number.isInteger(xTickStep) || xTickStep < 1) throw new Error('distributionBars: xTickStep must be a whole number, 1 or more');
   if (!Array.isArray(table) || table.length === 0) throw new Error('distributionBars: give at least one value');
   for (const [x, prob] of table) {
@@ -211,7 +226,8 @@ export function distributionBars({ table, highlight = [], xlabel, ylabel = 'P(X 
   const step = yStep ?? niceStep(givenTop ?? top, 5);
   const ymax = givenTop ?? Math.ceil((top * 1.1) / step) * step;
   const xticks = xs.filter((_, i) => i % xTickStep === 0);
-  const p = frame('distributionBars', { xmin: xs[0] - gap, xmax: xs[xs.length - 1] + gap, ymax, xticks, yticks: stepsOf(step, ymax, step), xlabel, ylabel });
+  const isNumbered = (x) => numberedValues === undefined || numberedValues.includes(x);
+  const p = frame('distributionBars', { xmin: xs[0] - gap, xmax: xs[xs.length - 1] + gap, ymax, xticks, yticks: stepsOf(step, ymax, step), xlabel, ylabel, isNumbered, staggerX: isCrowded(xticks.filter(isNumbered), xs[0] - gap, xs[xs.length - 1] + gap) });
   const halfWidth = gap * 0.2; // bars 40% of the gap wide: always visibly separate
   for (const [x, prob] of table) {
     // A hatched bar's fill is an attribute (the pattern's id is per picture, so a stylesheet cannot name it).
@@ -246,11 +262,18 @@ export function normalCurve({ mu, sigma, shade = [], inflection = false, xlabel 
 }
 
 const sumsToOne = (branches) => Math.abs(branches.reduce((total, b) => total + b.p, 0) - 1) < 1e-9;
-// A rough width for a branch label, in the picture's units, so the tree can make room for it. The label font is at most
-// 27 units (book-alevel.css, below 480px) and a bold Source Sans character is about 0.55em wide on average: 15 units a
-// character leaves a margin. test/stats-book.spec.ts checks every label lies inside its picture in a real browser.
-const LABEL_UNITS_PER_CHARACTER = 15;
-const widestLabel = (branches) => Math.max(...branches.map((b) => String(b.label).length * LABEL_UNITS_PER_CHARACTER));
+// On a phone the text of a 720 wide picture is 27.2 units (book-stats.css), and a bold Source Sans character is about 0.55em
+// wide: 15 units a character. A tree stays 720 wide, so a long label is written on two lines, not given a wider picture.
+const UNITS_PER_CHARACTER = 15;
+// Labels are written on one line when the tree has room, and on two (split at the most even space) when it has not.
+const linesOf = (text, wrap) => {
+  const whole = String(text);
+  const words = whole.split(' ');
+  if (!wrap || words.length < 2) return [whole];
+  const splits = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]);
+  return splits.reduce((best, split) => (Math.max(...split.map((l) => l.length)) < Math.max(...best.map((l) => l.length)) ? split : best));
+};
+const widestLabel = (branches, wrap) => Math.max(...branches.flatMap((b) => linesOf(b.label, wrap).map((line) => line.length * UNITS_PER_CHARACTER)));
 const probabilityText = (b) => b.text ?? num(b.p);
 
 /** A probability tree of one or two stages. `second[i]` holds the branches after `first[i]`. `text` may replace a
@@ -267,13 +290,22 @@ export function tree({ first, second = [], id, title, desc }) {
   }
   const twoStages = second.length > 0;
   const rows = twoStages ? second.reduce((n, s) => n + s.length, 0) : first.length;
-  const height = Math.max(260, rows * 64 + 40);
-  // The second stage starts clear of the widest first-stage label, and the picture is wide enough for the widest end label.
-  const firstLabels = widestLabel(first);
-  const secondStart = 300 + Math.max(70, 10 + firstLabels + 8);
-  const xs = twoStages ? [40, 300, secondStart + 230] : [40, 360];
-  const endLabels = twoStages ? widestLabel(second.flat()) : firstLabels;
-  const width = Math.max(twoStages ? 720 : 520, xs[xs.length - 1] + 10 + endLabels + 10);
+  let height = 0; // set once the labels are laid out: two-line labels need taller rows
+  const width = twoStages ? 720 : 520;
+  // Each end label ends inside the picture; the second stage starts clear of the widest first-stage label and is at least
+  // 100 units long, room for its probability.
+  const geometry = (wrap) => {
+    const firstLabels = widestLabel(first, wrap);
+    const endLabels = twoStages ? widestLabel(second.flat(), wrap) : firstLabels;
+    const lastX = width - endLabels - 28;
+    const firstX = twoStages ? Math.min(250, lastX - 100 - firstLabels - 24) : Math.min(360, lastX);
+    return { wrap, lastX, firstX, secondStart: firstX + firstLabels + 24, fits: firstX >= 130 };
+  };
+  const oneLine = geometry(false);
+  const { wrap, lastX, firstX, secondStart, fits } = oneLine.fits ? oneLine : geometry(true);
+  if (!fits) throw new Error('tree: the labels are too long for the picture');
+  height = Math.max(260, rows * (wrap ? 92 : 74) + 40);
+  const xs = twoStages ? [30, firstX, lastX] : [40, firstX];
   const parts = [];
   const rowY = (i) => 30 + ((i + 0.5) * (height - 60)) / rows;
   let row = 0;
@@ -281,9 +313,9 @@ export function tree({ first, second = [], id, title, desc }) {
     const children = twoStages ? second[i] : [];
     const y1 = twoStages ? children.reduce((s, _, j) => s + rowY(row + j), 0) / children.length : rowY(i);
     const y0 = height / 2;
-    parts.push(branchSvg(xs[0], y0, xs[1], y1, b1, `${i + 1}`));
+    parts.push(branchSvg(xs[0], y0, xs[1], y1, b1, `${i + 1}`, wrap));
     children.forEach((b2, j) => {
-      parts.push(branchSvg(secondStart, y1, xs[2], rowY(row), b2, `${i + 1}.${j + 1}`));
+      parts.push(branchSvg(secondStart, y1, xs[2], rowY(row), b2, `${i + 1}.${j + 1}`, wrap));
       row += 1;
     });
   });
@@ -291,14 +323,23 @@ export function tree({ first, second = [], id, title, desc }) {
   return `<svg class="graph-svg stats-fig" data-figure="tree" viewBox="0 0 ${width} ${fmt(height)}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${parts.join('')}</svg>`;
 }
 
-function branchSvg(x0, y0, x1, y1, branch, path) {
+function branchLabel(x, y, text, wrap) {
+  const lines = linesOf(text, wrap);
+  if (lines.length === 1) return `<text class="svg-t alt" x="${fmt(x)}" y="${fmt(y)}" text-anchor="start">${label(text)}</text>`;
+  // The space stays on the first line, so the text of the label reads as it is written.
+  return `<text class="svg-t alt" x="${fmt(x)}" y="${fmt(y - 15)}" text-anchor="start"><tspan x="${fmt(x)}">${label(`${lines[0]} `)}</tspan><tspan x="${fmt(x)}" dy="30">${label(lines[1])}</tspan></text>`;
+}
+
+function branchSvg(x0, y0, x1, y1, branch, path, wrap) {
   const midX = (x0 + x1) / 2;
   const midY = (y0 + y1) / 2;
   const above = y1 <= y0;
+  // A steep branch rises or falls across the width of its probability, so the probability stands further off it.
+  const slant = (Math.abs(y1 - y0) / (x1 - x0)) * probabilityText(branch).length * 7;
   return `<g class="branch" data-path="${path}" data-p="${num(branch.p)}">`
     + `<line class="line" x1="${fmt(x0)}" y1="${fmt(y0)}" x2="${fmt(x1)}" y2="${fmt(y1)}"/>`
-    + `<text class="svg-t small" x="${fmt(midX)}" y="${fmt(midY + (above ? -12 : 28))}" text-anchor="middle">${label(probabilityText(branch))}</text>`
-    + `<text class="svg-t alt" x="${fmt(x1 + 10)}" y="${fmt(y1 + 8)}" text-anchor="start">${label(branch.label)}</text></g>`;
+    + `<text class="svg-t small" x="${fmt(midX)}" y="${fmt(midY + (above ? -12 - slant : 28 + slant))}" text-anchor="middle">${label(probabilityText(branch))}</text>`
+    + branchLabel(x1 + 10, y1 + 8, branch.label, wrap) + '</g>';
 }
 
 /** A two-set Venn diagram in a box (the whole sample space). Each region shows a number (a frequency or a probability),

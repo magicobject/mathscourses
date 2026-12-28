@@ -47,7 +47,7 @@ export const FIGURES = {
     fn: (x) => tDensity(x, TAIL_DEGREES),
     domain: [-4, 4],
     shade: [{ from: TAIL_CRITICAL_VALUE, to: 4 }],
-    marks: [{ x: TAIL_CRITICAL_VALUE, label: 'critical value' }],
+    marks: [{ x: TAIL_CRITICAL_VALUE, label: 'critical value', height: 0.7 }],
     xticks: [-4, -2, 0, 2, 4],
     xlabel: 'Value of t',
     id: 't-tests-upper-tail',
@@ -93,7 +93,7 @@ export const FIGURES = {
       title: 'A decision tree for choosing z, t or neither',
       desc: 'Start at the question: is the population normal? If yes, ask: is sigma known? If yes, use z. If no, use t. If the population is not known to be normal, ask: is the sample large? If yes, use z, which is approximate. If no, use neither.',
     });
-    s.box(10, 16, 236, 64, 'Normal population?', { size: 'small' });
+    s.box(10, 4, 236, 88, ['Normal', 'population?'], { size: 'small' });
     s.box(322, 16, 176, 64, 'Is \u03c3 known?', { size: 'small' });
     s.box(574, 16, 136, 64, 'use z', { look: 'strong' });
     s.box(342, 156, 136, 64, 'use t', { look: 'strong' });
@@ -102,7 +102,7 @@ export const FIGURES = {
     s.box(48, 400, 160, 64, 'neither', { look: 'strong' });
     const branches = [
       [246, 48, 322, 48, 'yes'], [498, 48, 574, 48, 'yes'], [246, 292, 322, 292, 'yes'],
-      [410, 80, 410, 156, 'no'], [128, 80, 128, 260, 'no'], [128, 324, 128, 400, 'no'],
+      [410, 80, 410, 156, 'no'], [128, 92, 128, 260, 'no'], [128, 324, 128, 400, 'no'],
     ];
     for (const [x1, y1, x2, y2, answer] of branches) {
       s.arrow(x1, y1, x2, y2, { data: { answer } });

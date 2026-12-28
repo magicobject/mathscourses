@@ -186,15 +186,15 @@ test('every figure refuses an empty title or desc, has its title and desc linked
 
 // Pinned output: a change here is a deliberate change to how a figure is drawn. Re-pin with the value the test prints.
 const PINNED = {
-  histogram: 'cf693e142540e713',
-  boxPlot: 'fa47f2c104930df0',
-  cumulativeFrequency: '68d8bf0a361df75a',
-  scatter: 'd99bc3db37ad16e7',
-  distributionBars: 'c7df1da9b3475476',
-  normalCurve: '9d1a5e9f3e03a60d',
-  tree: '6df7a02843cb59d5',
+  histogram: '69a1ffebb1db2fba',
+  boxPlot: '63b1ba32af850f53',
+  cumulativeFrequency: 'e64f7c707b9f4fdf',
+  scatter: 'ac177b2a717f1001',
+  distributionBars: '0a964156d4ee92bf',
+  normalCurve: '0d4e1a31c8a308c9',
+  tree: '9d1573356b51bdb5',
   venn: '75b3e11945c2b9d3',
-  distributionBarsHighlight: 'd27cfdeadd7f9d68',
+  distributionBarsHighlight: '57ec6efaf208d769',
   populationGrid: 'd47e6a984e3e729e',
   populationGridStrata: 'fa032326e5ce5803',
   populationGridClusters: '62eb6decf1773f92',
@@ -232,4 +232,20 @@ test('distributionBars takes ymax, so several charts can share one vertical scal
   assert.throws(() => chart(high, { ymax: 0.5 }), /ymax 0.5 is below the tallest bar, 0.6/);
   assert.throws(() => chart(high, { ymax: Number.NaN }), /ymax/);
   assert.throws(() => chart(high, { ymax: 2 }), /above 1/);
+});
+
+test('where the numbers under an axis are staggered, every long tick has its number', async () => {
+  const { readdirSync } = await import('node:fs');
+  const folder = new URL('../src/book/stats/figures/', import.meta.url);
+  const orphans = [];
+  for (const file of readdirSync(folder).filter((name) => name.endsWith('.mjs'))) {
+    const { FIGURES: drawings = {} } = await import(new URL(file, folder));
+    for (const [id, draw] of Object.entries(drawings)) {
+      const svg = draw();
+      const numbered = new Set([...svg.matchAll(/data-tick-x="[^"]*" x="([\d.]+)"/g)].map((found) => found[1]));
+      const long = [...svg.matchAll(/<line class="tick" x1="([\d.]+)" y1="([\d.]+)" x2="\1" y2="([\d.]+)"\/>/g)].filter((found) => Math.abs(found[3] - found[2] - 44) < 0.1);
+      for (const [, x] of long) if (!numbered.has(x)) orphans.push(`${id} at ${x}`);
+    }
+  }
+  assert.deepEqual(orphans, []);
 });

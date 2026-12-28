@@ -66,7 +66,8 @@ export const FIGURES = {
     fn: triangleDensity,
     domain: [0, 4],
     shade: [{ from: 1, to: 3 }],
-    marks: [{ x: 2, label: 'the join, x = 2' }],
+    marks: [{ x: 2, label: 'the join, x = 2', height: 0.95 }], // the name above the peak
+    ymax: 0.62,
     xticks: [0, 1, 2, 3, 4],
     xlabel: 'x',
     ylabel: 'f(x)',
