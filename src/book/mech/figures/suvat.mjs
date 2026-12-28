@@ -113,8 +113,8 @@ export const FIGURES = {
   }),
   'suvat-slope-ball-graph': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 8 * t - t * t, domain: [0, 8], x: [0, 10, 2], y: [0, 20, 4], tickHalo: true,
-    lineLabel: 'ball', labelAt: { dx: -20, dy: -110, anchor: 'start' }, second: { points: [[0, 12], [8.6, 12]], label: '12 m', labelAt: { dx: 8, dy: -24, anchor: 'start' } },
-    marks: [{ t: 2, y: 12, label: 't = 2, going up', dx: 14, dy: 30 }, { t: 6, y: 12, label: 't = 6, coming back', dx: 16, dy: 34 }],
+    lineLabel: 'ball', labelAt: { dx: -20, dy: -110, anchor: 'start' }, second: { points: [[0, 12], [8.6, 12]], label: '12 m', labelAt: { dx: -440, dy: -16, anchor: 'start' } },
+    marks: [{ t: 2, y: 12, label: 't = 2, going up', dx: 14, dy: 30 }, { t: 6, y: 12, label: 't = 6, coming back', dx: 14, dy: -16 }],
     id: 'suvat-slope-ball-graph', title: 'A displacement-time graph of the ball on the slope, with the 12 metre mark',
     desc: 'A curve that starts at the origin, rises to a peak of 16 metres at 4 seconds and falls back to the time axis at 8 seconds. A dashed level line is drawn at 12 metres. The curve crosses it twice: at 2 seconds, marked going up, and at 6 seconds, marked coming back.',
   }),

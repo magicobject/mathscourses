@@ -124,7 +124,7 @@ export const FIGURES = {
   }),
   'vertical-motion-up-and-back-velocity': () => velocityGraph({
     id: 'vertical-motion-up-and-back-velocity', points: [[0, 21], [42 / GRAVITY, -21]], x: [0, 5, 1], y: [-25, 25, 10],
-    marks: [{ t: 0, y: 21, label: 'u = 21', dx: 14, dy: -8 }, { t: 21 / GRAVITY, y: 0, label: 'top', dx: 12, dy: -14 }, { t: 42 / GRAVITY, y: -21, label: 'v = -21', dx: 12, dy: 20 }],
+    marks: [{ t: 0, y: 21, label: 'u = 21', dx: 14, dy: -8 }, { t: 21 / GRAVITY, y: 0, label: 'top', dx: 12, dy: -14 }, { t: 42 / GRAVITY, y: -21, label: 'v = -21', dx: 18, dy: 24 }],
     title: 'A velocity-time graph: a ball thrown up at 21 metres per second, with up as positive',
     desc: 'A straight line sloping downwards from 21 metres per second at time 0, crossing the time axis at the highest point, and ending at minus 21 metres per second when the ball is back where it started. The gradient is minus 9.8 metres per second squared all the way.',
   }),
@@ -173,9 +173,9 @@ export const FIGURES = {
   }),
   'vertical-motion-meeting': () => motionGraph({
     kind: 'displacement-time', curve: (t) => 50 - 0.5 * GRAVITY * t * t, domain: [0, Math.sqrt(100 / GRAVITY)], lineLabel: 'dropped', labelAt: { dx: 8, dy: -50 },
-    second: { curve: (t) => 25 * t - 0.5 * GRAVITY * t * t, domain: [0, 25 / 4.9], label: 'thrown up', labelAt: { dx: -6, dy: -16, anchor: 'end' } },
+    second: { curve: (t) => 25 * t - 0.5 * GRAVITY * t * t, domain: [0, 25 / 4.9], label: 'thrown up', labelAt: { dx: 6, dy: -20, anchor: 'start' } },
     x: [0, 6, 1], y: [0, 55, 10], yName: 'height',
-    marks: [{ t: 2, y: 30.4, label: 'meet', dx: 14, dy: -12 }], tickHalo: true,
+    marks: [{ t: 2, y: 30.4, label: 'meet', dx: 14, dy: -12 }], tickHalo: true, rightMargin: 190,
     id: 'vertical-motion-meeting', title: 'A graph of the heights of a dropped stone and a stone thrown up from the ground',
     desc: 'Two curves of height above the ground against time. The dropped stone starts at 50 metres and falls, curving downwards. The stone thrown up from the ground at 25 metres per second rises to a peak and falls. The two curves cross at the point marked meet, where the heights are equal.',
   }),

@@ -55,7 +55,7 @@ function thinRectangles({ from, to, count, named, name, ...graph }) {
 export const FIGURES = {
   'kinematics-graphs-thin-rectangles': () => thinRectangles({
     id: 'kinematics-graphs-thin-rectangles', points: [[0, 2], [8, 10]], x: [0, 9, 1], y: [0, 12, 2],
-    from: 0, to: 8, count: 8, named: 4, name: { at: [3, 10.2], text: 'area = velocity \u00d7 short time' },
+    from: 0, to: 8, count: 8, named: 4, name: { at: [3.6, 10.6], text: 'area = velocity \u00d7 short time' },
     title: 'The area under a sloping velocity line, made of eight thin rectangles',
     desc: 'A graph with time in seconds across and velocity in metres per second up. A straight line slopes upwards from 2 at time 0 to 10 at 8 seconds. Under it stand eight thin upright rectangles side by side, each 1 second wide and as high as the line is at the middle of that second, so they climb like a staircase. One of them is labelled: area equals velocity times short time.',
   }),
@@ -128,7 +128,7 @@ export const FIGURES = {
   'kinematics-graphs-three-sections': displacement(
     'kinematics-graphs-three-sections', 'Displacement against time for a particle that moves away from O, rests, then moves back past O',
     'A graph with time in seconds across and displacement in metres up. The line rises, then runs level, then falls below the time axis.',
-    [[0, 0], [4, 12], [7, 12], [12, -8]], [0, 13, 1], [-8, 16, 4],
+    [[0, 0], [4, 12], [7, 12], [12, -8]], [0, 13, 1], [-8, 16, 4], { xLabelShift: { 11: 7 } },
   ),
   'kinematics-graphs-curve-speeding-up': () => motionGraph({
     tickHalo: true,
@@ -380,6 +380,6 @@ export const FIGURES = {
   'kinematics-graphs-exam-cyclist': displacement(
     'kinematics-graphs-exam-cyclist', 'Displacement against time for a cyclist on a straight road',
     'A graph with time in seconds across and displacement in metres up. The line rises from the origin, runs level, then falls below the time axis.',
-    [[0, 0], [6, 30], [14, 30], [20, -6]], [0, 22, 2], [-12, 30, 6],
+    [[0, 0], [6, 30], [14, 30], [20, -6]], [0, 22, 2], [-12, 30, 6], { xLabelShift: { 20: 14 } },
   ),
 };

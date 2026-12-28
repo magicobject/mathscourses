@@ -55,6 +55,9 @@ function requireLabel(name, what, text) {
 }
 
 /** The wrapper every figure shares: a titled, described <svg> with its figure name in data-figure. */
+/** On a squared background a label wipes the rules from around its own letters. */
+export const withHalos = (body) => body.replace(/<text class="svg-t([^"]*)"/g, (tag, others) => (others.split(' ').includes('halo') ? tag : `<text class="svg-t${others} halo"`));
+
 function wrap(name, { id, title, desc }, width, height, body, extra = '', defs = '', top = 0) {
   requireMeta(name, { id, title, desc });
   return `<svg class="graph-svg mech-fig" data-figure="${name}"${extra} viewBox="0 ${fmt(top)} ${width} ${fmt(height - top)}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>`;
@@ -241,7 +244,7 @@ function rightAngleSvg([contactX, contactY], surface, normal, forceLabel) {
  * direction along the surface the body rests on (null when no surface is drawn); a force with `rightAngle` is
  * checked to be perpendicular to it and gets a square where it meets it.
  */
-function layoutForces(name, cx, cy, shape, forces, { frameAngle = 0, floorY = Infinity, spread = false, surfaceAngle = null } = {}) {
+function layoutForces(name, cx, cy, shape, forces, { frameAngle = 0, floorY = Infinity, spread = false, surfaceAngle = null, shrinkAs = null } = {}) {
   if (!Array.isArray(forces) || forces.length === 0) throw new Error(`${name}: give at least one force`);
   const seen = new Set();
   for (const force of forces) {
@@ -265,7 +268,7 @@ function layoutForces(name, cx, cy, shape, forces, { frameAngle = 0, floorY = In
   // An arrow that would end below the ground is shortened, and EVERY arrow is shortened by the same fraction, so the
   // drawn lengths stay in proportion (a reaction never longer than the weight it balances part of, a part never longer
   // than the whole).
-  const shrink = Math.min(1, ...plans.map(({ factor, angle, startY }) => {
+  const shrink = shrinkAs ?? Math.min(1, ...plans.map(({ factor, angle, startY }) => {
     const tipY = startY - Math.sin(radians(angle)) * BASE_ARROW_LENGTH * factor;
     return tipY > floorY ? (floorY - startY) / -Math.sin(radians(angle)) / (BASE_ARROW_LENGTH * factor) : 1;
   }));
@@ -321,6 +324,17 @@ const bodySvg = (cx, cy, shape, name) => {
 const PARTICLE = Object.freeze({ radius: 11 });
 const BLOCK = Object.freeze({ halfWidth: 46, halfHeight: 28, tilt: 0 });
 
+const NAME_PADDING = 10; // between a block's name and its outline, each side
+
+/** An estimate of a block name's width in drawing units, at its largest (on a phone) and in a slightly wider font. */
+const nameWidth = (name) => [...String(name).replace(/[\^_{}]/g, '')].reduce((total, character) => total + (' ,.:;ilI1'.includes(character) ? 10 : 'mwMW'.includes(character) ? 27 : 18), 0);
+
+/** Half the width a block needs for its name to sit inside its outline. */
+export const halfWidthForName = (name) => Math.ceil(nameWidth(name) / 2) + NAME_PADDING;
+
+/** The block, widened where this book's name for it needs the room: its forces keep their lines and lengths. */
+const fittedTo = (shape, name) => (isAnotherBook || !name || shape.radius !== undefined ? shape : { ...shape, halfWidth: Math.max(shape.halfWidth, halfWidthForName(name)) });
+
 const KEY_WORDS = Object.freeze({ force: 'force', motion: 'motion', velocity: 'velocity', acceleration: 'acceleration' });
 
 /** A key along the bottom of a figure (at height `y`): a short sample of each kind of arrow drawn, with its name, so the
@@ -375,7 +389,7 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
   if (surface !== null && surface !== 'below' && surface !== 'above') throw new Error(`forceDiagram: surface must be "below" or "above", not "${surface}"`);
   const height = 460;
   const [cx, cy] = [WIDTH / 2, height / 2];
-  const shape = body === 'particle' ? PARTICLE : BLOCK;
+  const shape = body === 'particle' ? PARTICLE : fittedTo(BLOCK, bodyLabel);
   const halfHeight = shape.radius ?? shape.halfHeight;
   const surfaceY = surface === 'above' ? cy - halfHeight : cy + halfHeight;
   const laidOut = layoutForces('forceDiagram', cx, cy, shape, forces, { spread: spreadParallel, surfaceAngle: surface === null ? null : 0 });
@@ -408,7 +422,7 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
  * with this text (a letter such as h, never a value a question asks for); `zeroLevelLabel` (default none) names the ground
  * line as the zero level of potential energy, in words at its right-hand end.
  */
-export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabel = null, bodyLabel = '', marks = [], heightLabel = null, zeroLevelLabel = null, id, title, desc }) {
+export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabel = null, bodyLabel = '', marks = [], heightLabel = null, zeroLevelLabel = null, blockAlong = null, slopeLength: givenLength = null, id, title, desc }) {
   notingTheBook(id);
   requireNumbers('inclinedPlane', { angle });
   if (angleLabel !== null) requireLabel('inclinedPlane', 'the angle', angleLabel);
@@ -417,13 +431,25 @@ export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabe
   if (!(angle >= 10 && angle <= 75)) throw new Error('inclinedPlane: the angle must be between 10 and 75 degrees');
   const [height, groundY] = [480, 440];
   const footX = angle >= 50 ? 150 : 60; // a steep slope sits further right, so a long reaction and its label stay inside the picture
-  const slopeLength = Math.min(520, 270 / Math.sin(radians(angle)));
+  const slopeLength = givenLength ?? Math.min(520, 270 / Math.sin(radians(angle)));
   const [topX, topY] = polar(footX, groundY, slopeLength, angle);
   const cornerX = topX;
-  const blockCentre = polar(footX, groundY, slopeLength * (angle < 25 ? 0.8 : angle >= 50 ? 0.7 : 0.55), angle); // higher up a shallow or a steep slope, so the weight and its parts have room
+  const usualLength = Math.min(520, 270 / Math.sin(radians(angle)));
+  const usualAlong = angle < 25 ? 0.8 : angle >= 50 ? 0.7 : 0.55; // higher up a shallow or a steep slope, so the weight and its parts have room
   // The block's centre lies half its height out from the slope, along the slope's normal (up and to the left).
-  const [cx, cy] = [blockCentre[0] - BLOCK.halfHeight * Math.sin(radians(angle)), blockCentre[1] - BLOCK.halfHeight * Math.cos(radians(angle))];
-  const shape = { ...BLOCK, tilt: angle };
+  const centreAt = (along) => {
+    const [x, y] = polar(footX, groundY, along, angle);
+    return [x - BLOCK.halfHeight * Math.sin(radians(angle)), y - BLOCK.halfHeight * Math.cos(radians(angle))];
+  };
+  const [cx, cy] = centreAt(slopeLength * (blockAlong ?? usualAlong));
+  const shape = fittedTo({ ...BLOCK, tilt: angle }, bodyLabel);
+  // A picture that moves its block, or draws a longer slope, keeps every arrow the length it has on the usual one.
+  let shrinkAs = null;
+  if (blockAlong !== null || givenLength !== null) {
+    const [first] = layoutForces('inclinedPlane', ...centreAt(usualLength * usualAlong), shape, forces, { frameAngle: angle, floorY: groundY - 14, spread: spreadParallel, surfaceAngle: angle });
+    const fullLength = BASE_ARROW_LENGTH * (forces[0].length ?? (forces[0].unknown ? UNKNOWN_LENGTH : 1));
+    shrinkAs = Math.hypot(first.tipX - first.startX, first.tipY - first.startY) / fullLength;
+  }
   const hatch = Array.from({ length: Math.floor((cornerX - footX + 80) / 26) }, (_, i) => {
     const x = footX - 30 + i * 26;
     return `<line class="ground-hatch" x1="${fmt(x)}" y1="${groundY + 4}" x2="${fmt(x - 14)}" y2="${groundY + 20}"/>`;
@@ -437,7 +463,7 @@ export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabe
     heightLabel === null ? '' : `<g class="dimension" data-label="${esc(heightLabel)}"><line class="guide" x1="${fmt(cornerX)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 44)}" y2="${fmt(topY)}"/><line class="axis" x1="${fmt(cornerX + 30)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 30)}" y2="${groundY}"/><line class="tick" x1="${fmt(cornerX + 22)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 38)}" y2="${fmt(topY)}"/><line class="tick" x1="${fmt(cornerX + 22)}" y1="${groundY}" x2="${fmt(cornerX + 38)}" y2="${groundY}"/><text class="svg-t small" x="${fmt(cornerX + 44)}" y="${fmt((topY + groundY) / 2 + 7)}" text-anchor="start">${label(heightLabel)}</text></g>`,
     zeroLevelLabel === null ? '' : `<g class="zero-level" data-label="${esc(zeroLevelLabel)}"><text class="svg-t small" x="${fmt(cornerX + 52)}" y="${groundY + 7}" text-anchor="start">${label(zeroLevelLabel)}</text></g>`,
     bodySvg(cx, cy, shape, bodyLabel),
-    forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle, avoid: [angleLabelBox(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : angle < 44 || isAnotherBook ? 100 : 66 })] }), // an arrow stops short of the ground line
+    forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle, shrinkAs, avoid: [angleLabelBox(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : angle < 44 || isAnotherBook ? 100 : 66 })] }), // an arrow stops short of the ground line
     ...marks.map((mark) => {
       requireNumbers('inclinedPlane', { 'a mark’s from': mark.from, 'a mark’s to': mark.to });
       const turn = (mark.frame ?? 'slope') === 'slope' ? angle : 0; // an angle in the slope's frame is measured from up the slope
@@ -549,7 +575,8 @@ export function pulleySystem({ variant = 'hanging', left, right, onTable, hangin
   notingTheBook(id);
   if (variant !== 'hanging' && variant !== 'table') throw new Error(`pulleySystem: variant must be "hanging" or "table", not "${variant}"`);
   const lengthOf = forceLength([left, right, onTable, hanging], proportional);
-  const shape = SMALL_BLOCK;
+  const fitted = (particle) => fittedTo(SMALL_BLOCK, particle.label);
+  const shape = SMALL_BLOCK; // the height every block has
   const parts = [];
   let lowestBlockBottom = 0; // the lowest point of a block that has a downward arrow, to make room for that arrow
   if (variant === 'hanging') {
@@ -558,7 +585,8 @@ export function pulleySystem({ variant = 'hanging', left, right, onTable, hangin
       requireLabel('pulleySystem', `the ${side} particle`, particle.label);
     }
     for (const drop of [leftDrop, rightDrop]) if (!(drop >= 0 && drop <= 1)) throw new Error('pulleySystem: a drop must be between 0 and 1');
-    const [pulleyX, pulleyY, pulleyRadius] = [WIDTH / 2, 100, 54];
+    // The pulley is wide enough that the two blocks never touch.
+    const [pulleyX, pulleyY, pulleyRadius] = [WIDTH / 2, 100, Math.max(54, Math.ceil((fitted(left).halfWidth + fitted(right).halfWidth) / 2) + 6)];
     parts.push(`<line class="ground" x1="${pulleyX - 120}" y1="34" x2="${pulleyX + 120}" y2="34"/>`);
     parts.push(`<line class="support" x1="${pulleyX}" y1="34" x2="${pulleyX}" y2="${pulleyY}"/>`);
     parts.push(`<circle class="pulley" cx="${pulleyX}" cy="${pulleyY}" r="${pulleyRadius}"/><circle class="pulley-axle" cx="${pulleyX}" cy="${pulleyY}" r="5"/>`);
@@ -566,7 +594,7 @@ export function pulleySystem({ variant = 'hanging', left, right, onTable, hangin
       const centreY = pulleyY + 90 + drop * 130 + shape.halfHeight;
       lowestBlockBottom = Math.max(lowestBlockBottom, centreY + shape.halfHeight);
       parts.push(`<line class="string" x1="${x}" y1="${pulleyY}" x2="${x}" y2="${fmt(centreY - shape.halfHeight)}"/>`);
-      parts.push(`<g data-particle="${side}">${bodySvg(x, centreY, shape, particle.label)}${particleArrows('pulleySystem', x, centreY, shape, particle, side, lengthOf)}</g>`);
+      parts.push(`<g data-particle="${side}">${bodySvg(x, centreY, fitted(particle), particle.label)}${particleArrows('pulleySystem', x, centreY, fitted(particle), particle, side, lengthOf)}</g>`);
     }
   } else {
     for (const [side, particle] of [['onTable', onTable], ['hanging', hanging]]) {
@@ -583,9 +611,9 @@ export function pulleySystem({ variant = 'hanging', left, right, onTable, hangin
     parts.push(`<rect class="wedge" x="40" y="${tableY}" width="${edgeX - 40}" height="70"/>`);
     parts.push(`<line class="support" x1="${edgeX}" y1="${tableY}" x2="${pulleyX}" y2="${pulleyY}"/>`);
     parts.push(`<circle class="pulley" cx="${pulleyX}" cy="${pulleyY}" r="${pulleyRadius}"/><circle class="pulley-axle" cx="${pulleyX}" cy="${pulleyY}" r="5"/>`);
-    parts.push(`<path class="string" d="M${blockX + shape.halfWidth} ${blockCentreY} L${pulleyX} ${blockCentreY} A${pulleyRadius} ${pulleyRadius} 0 0 1 ${hangingX} ${pulleyY} L${hangingX} ${hangingY - shape.halfHeight}"/>`);
-    parts.push(`<g data-particle="onTable">${bodySvg(blockX, blockCentreY, shape, onTable.label)}${particleArrows('pulleySystem', blockX, blockCentreY, shape, onTable, 'left', lengthOf)}</g>`);
-    parts.push(`<g data-particle="hanging">${bodySvg(hangingX, hangingY, shape, hanging.label)}${particleArrows('pulleySystem', hangingX, hangingY, shape, hanging, 'right', lengthOf)}</g>`);
+    parts.push(`<path class="string" d="M${blockX + fitted(onTable).halfWidth} ${blockCentreY} L${pulleyX} ${blockCentreY} A${pulleyRadius} ${pulleyRadius} 0 0 1 ${hangingX} ${pulleyY} L${hangingX} ${hangingY - shape.halfHeight}"/>`);
+    parts.push(`<g data-particle="onTable">${bodySvg(blockX, blockCentreY, fitted(onTable), onTable.label)}${particleArrows('pulleySystem', blockX, blockCentreY, fitted(onTable), onTable, 'left', lengthOf)}</g>`);
+    parts.push(`<g data-particle="hanging">${bodySvg(hangingX, hangingY, fitted(hanging), hanging.label)}${particleArrows('pulleySystem', hangingX, hangingY, fitted(hanging), hanging, 'right', lengthOf)}</g>`);
   }
   // The picture is 500 tall, and grows when the longest downward arrow (and its label, beside the tip) would not fit.
   const downwardLengths = [left, right, onTable, hanging].filter(Boolean).flatMap((particle) => (particle.forces ?? []).filter((force) => force.direction === 'down').map((force) => (force.unknown ? UNKNOWN_LENGTH : lengthOf(force))));
@@ -834,7 +862,7 @@ export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yN
   }
   p.raw(laterText.join(''));
   requireMeta('motionGraph', { id, title, desc });
-  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="motionGraph" data-kind="${kind}"`);
+  return (isAnotherBook ? p.svg({ id, title, desc }) : withHalos(p.svg({ id, title, desc }))).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="motionGraph" data-kind="${kind}"`);
 }
 
 const TRACK_LEFT = 40;

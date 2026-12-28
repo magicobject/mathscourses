@@ -8,7 +8,7 @@
 //  - forceDiagram() for the forces on a body and the acceleration they give.
 // A figure on a worked example or a question carries the GIVEN data only: its title and description never say an answer.
 import { plane, label } from '../../alevel/figure-lib.mjs';
-import { forceDiagram, motionGraph } from '../figure-lib.mjs';
+import { forceDiagram, motionGraph, withHalos } from '../figure-lib.mjs';
 
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 const num = (n) => String(Math.round(n * 1e6) / 1e6);
@@ -107,7 +107,7 @@ export function xyFigure({ x, y, axisUnit = 'm', path = null, points = [], vecto
       return `<g class="key-item" data-key="${kind}">${arrowSvg(keyX, height - 16 - 8, keyX + 56, height - 16 - 8, kind)}<text class="svg-t small" x="${keyX + 70}" y="${height - 16}" text-anchor="start">${KIND_WORDS[kind]}</text></g>`;
     }).join('')}</g>`);
   }
-  return nameClearOfNumbers(p.svg({ id, title, desc })).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
+  return withHalos(nameClearOfNumbers(p.svg({ id, title, desc }))).replace('<svg class="graph-svg"', `<svg class="graph-svg mech-fig" data-figure="xyPlane" data-shape="${num(shape)}"`);
 }
 
 /** The rules the page's figures draw, as functions of t in seconds. */

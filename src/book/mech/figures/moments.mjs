@@ -729,7 +729,7 @@ export const FIGURES = {
       { at: 1.5, angle: DOWN, onto: true, force: 90, text: '90 N' },
       { at: 3, angle: 180 - 20, unknown: true, largest: true, labelSide: 'tip', text: 'T' },
     ],
-    marks: [{ at: 3, from: LEFT, to: 160, text: `20${DEGREE}`, radius: 90 }],
+    marks: [{ at: 3, from: LEFT, to: 160, text: `20${DEGREE}`, radius: 112 }],
     distances: [{ from: 0, to: 1.5, text: '1.5 m' }, { from: 0, to: 3, text: '3 m' }],
   }),
   'moments-q-vertical-angle': () => rodFigure(rodMeta('q-vertical-angle', 'A force at an angle to the vertical on a rod pivoted at O', `A horizontal light rod with a pivot labelled O at its left end. A force Q acts on the rod at a distance d from O, pointing up and to the right at an angle ${ALPHA} to the upward vertical. The vertical is drawn as a dashed line above the point where the force acts, and the angle is marked with an arc between the dashed line and the force. A dimension line shows d from O to the point where the force acts.`), {

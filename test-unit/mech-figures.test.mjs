@@ -534,8 +534,8 @@ const PINNED = {
   projectileBelow: 'aea10c565e3e97d1',
   projectileHidden: 'f1d036b75a6e74d5',
   projectileCliff: '54166a1c6c050836',
-  bodyLineTension: '59df752f235e7493',
-  bodyLineSystem: 'b04e189d73aa097a',
+  bodyLineTension: '9d7fad459eace3cf',
+  bodyLineSystem: 'afcccf0c3f36ab0a',
   bodyLineTrain: '03fb343d60617b8e',
 };
 

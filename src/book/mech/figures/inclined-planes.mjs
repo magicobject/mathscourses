@@ -38,7 +38,12 @@ const partsOfWeight = (angle, weightLength, weightText = 'W', { sinSide } = {}) 
 };
 const unknown = { unknown: true };
 
-const slope = (name, angle, forces, title, desc, extra = {}) => inclinedPlane({ id: `inclined-planes-${name}`, angle, forces, title, desc, ...extra });
+/** Slopes drawn longer, or with the block elsewhere on them, so the labels around the block are clear of the lines. */
+const SLOPE_ROOM = Object.freeze({
+  'faded-parts-38': { blockAlong: 0.72 }, 'q-horizontal-40': { blockAlong: 0.64 }, 'ratio-37': { blockAlong: 0.68 },
+  'faded-perp-40': { slopeLength: 440, blockAlong: 0.7 }, 'gentle-25': { slopeLength: 600, blockAlong: 0.55 }, 'steep-55': { slopeLength: 420, blockAlong: 0.66 }, 'weight-parts': { slopeLength: 680, blockAlong: 0.5 },
+});
+const slope = (name, angle, forces, title, desc, extra = {}) => inclinedPlane({ id: `inclined-planes-${name}`, angle, forces, title, desc, ...SLOPE_ROOM[name], ...extra });
 
 /** The right-angled triangle for an angle given by its sine, `opposite` over `longest`. The third side is written as a question mark. */
 function sineTriangle({ id, title, desc, opposite, longest }) {
@@ -86,7 +91,7 @@ export const FIGURES = {
   'inclined-planes-faded-parts-38': () => slope('faded-parts-38', 38, [weight(1.4), reaction(drawn(1.4 * cosOf(38))), ...partsOfWeight(38, 1.4, 'W', { sinSide: 'below' })],
     'A block on a smooth slope at 38 degrees, with the two parts of its weight',
     'A slope at 38 degrees with a block on it. Solid arrows: W straight down and R away from the slope. Dashed arrows: W sin 38 degrees down the slope and W cos 38 degrees into the slope.'),
-  'inclined-planes-faded-perp-40': () => slope('faded-perp-40', 40, [weight(0.8), reaction(drawn(0.8 * cosOf(40))), ...partsOfWeight(40, 0.8, 'W', { sinSide: 'below' })],
+  'inclined-planes-faded-perp-40': () => slope('faded-perp-40', 40, [weight(0.8), reaction(drawn(0.8 * cosOf(40))), ...partsOfWeight(40, 0.8, 'W')],
     'A crate on a smooth slope at 40 degrees, with the two parts of its weight',
     'A slope at 40 degrees with a crate on it. Solid arrows: W straight down and R away from the slope. Dashed arrows: W sin 40 degrees down the slope and W cos 40 degrees into the slope.'),
   'inclined-planes-q-parts-20': () => slope('q-parts-20', 20, [weight(1.4), reaction(drawn(1.4 * cosOf(20)))],

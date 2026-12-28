@@ -83,7 +83,7 @@ const pushedBox = (id, { title, desc, pushNewtons, frictionNewtons, state, slide
  * factor cos(theta), or unknown), and `others`. `angleLabel` writes a letter or a question mark at the foot instead of the angle.
  */
 const onSlope = (id, { title, desc, angle, others, reaction = 'known', angleLabel = null }) => inclinedPlane({
-  id: `friction-${id}`, title, desc, angle, spreadParallel: true, ...(angleLabel ? { angleLabel } : {}),
+  id: `friction-${id}`, title, desc, angle, spreadParallel: true, ...(id === 'q-down-35' ? { blockAlong: 0.72 } : {}), ...(angleLabel ? { angleLabel } : {}),
   forces: [slopeWeight(angle), reaction === 'known' ? slopeReaction(angle) : unknownNormalReaction, ...others],
 });
 

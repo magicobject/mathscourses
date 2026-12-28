@@ -62,6 +62,7 @@ export async function buildTopicBook(config) {
     root, book: BOOK, bookId: BOOK_ID, dataDir, topics: TOPICS, strands: STRANDS, parts: PARTS, boards: BOARDS = {}, boardParts = [],
     glossary: GLOSSARY, hubPages, topicTitle, topicDescription, courseName, extraCss, externalBooks, extraTokens = {},
     folder: FOLDER = `courses/${BOOK}`, hasAnswerKeys = true, searchGlossaryHref = 'index.html', neverAutoLink,
+    finishFigure = (svg) => svg, // a book's last step for every picture it draws (scripts/build-mech.mjs)
   } = config;
   const baseToSiteRoot = '../'.repeat(FOLDER.split('/').length);
   const label = BOOK_ID;
@@ -87,7 +88,7 @@ export async function buildTopicBook(config) {
   }
   const expandFigures = (html, where) => html.replace(/\{fig:([a-z0-9-]+)\}/g, (_, id) => {
     if (!FIGURES[id]) throw new Error(`${where}: unknown figure "${id}"`);
-    return FIGURES[id]();
+    return finishFigure(FIGURES[id]());
   });
 
   // Per-topic glossary words and search words: <dataDir>/topics/<id>.mjs exports TOPIC_EXTRAS = { words?, aka? }.
@@ -119,7 +120,7 @@ export async function buildTopicBook(config) {
   // A term with no glossary page would be lost: the build refuses one.
   checkGlossaryHasAPage(GLOSSARY, pageIds.includes('glossary'), bookNames);
   const glossaryById = new Map(GLOSSARY.map((g) => [g.id, g]));
-  const termFigures = await loadTermFigures(root, dataDir, glossaryById, label);
+  const termFigures = Object.fromEntries(Object.entries(await loadTermFigures(root, dataDir, glossaryById, label)).map(([id, svg]) => [id, finishFigure(svg)]));
   if (glossaryById.size !== GLOSSARY.length) throw new Error(`${label} glossary: duplicate term id`);
   for (const g of GLOSSARY) {
     if (!STRANDS[g.strand]) throw new Error(`${label} glossary: "${g.id}" has unknown strand "${g.strand}"`);

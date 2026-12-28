@@ -14,7 +14,7 @@
 //  - a figure on a question carries the question's given values only: the masses, the angle and the coefficient, never an answer.
 // On a slope an angle is measured from the direction UP the slope (frame 'slope'): 0 is up the slope, 90 is the normal
 // reaction's direction, 180 is down the slope. Elsewhere directions are degrees anticlockwise from the right.
-import { forceDiagram, inclinedPlane, pulleySystem } from '../figure-lib.mjs';
+import { forceDiagram, inclinedPlane, pulleySystem, halfWidthForName } from '../figure-lib.mjs';
 import { label } from '../../alevel/figure-lib.mjs';
 import { landingStages } from '../pulley-stages.mjs';
 
@@ -53,6 +53,7 @@ function slopePulley({ angle, angleText, aLabel, bLabel, surfaceText, id, title,
     if (typeof text !== 'string' || !text.trim()) throw new Error(`slopePulley "${id}": ${what} must not be empty`);
   }
   if (!id || !/^[a-z0-9-]+$/.test(id)) throw new Error('slopePulley: id must be lower-case letters, digits and hyphens');
+  const blockHalfWidth = Math.max(SLOPE_BLOCK.halfWidth, halfWidthForName(aLabel)); // the name sits inside, and the string starts at the face
   const [sin, cos] = [Math.sin(radians(angle)), Math.cos(radians(angle))];
   const rise = Math.min(SLOPE_HEIGHT, SLOPE_RUN * Math.tan(radians(angle)));
   const slopeLength = rise / sin;
@@ -61,7 +62,7 @@ function slopePulley({ angle, angleText, aLabel, bLabel, surfaceText, id, title,
   // Block A rests on the slope; the string leaves its up-slope face, level with the top of the pulley.
   const along = slopeLength * 0.4;
   const [centreX, centreY] = [SLOPE_FOOT_X + along * cos - SLOPE_BLOCK.halfHeight * sin, SLOPE_GROUND_Y - along * sin - SLOPE_BLOCK.halfHeight * cos];
-  const stringStart = [centreX + SLOPE_BLOCK.halfWidth * cos, centreY - SLOPE_BLOCK.halfWidth * sin];
+  const stringStart = [centreX + blockHalfWidth * cos, centreY - blockHalfWidth * sin];
   const tangent = [topX - PULLEY_RADIUS * sin, topY - PULLEY_RADIUS * cos];
   const hangingX = topX + PULLEY_RADIUS;
   const hangingY = topY + PULLEY_RADIUS + HANGING_STRING + HANGING_HALF;
@@ -80,7 +81,7 @@ function slopePulley({ angle, angleText, aLabel, bLabel, surfaceText, id, title,
     `<g class="angle-group" data-from="0" data-to="${fmt(angle)}" data-label="${esc(angleText)}"><path class="angle-mark" d="M${fmt(SLOPE_FOOT_X + arcRadius)} ${SLOPE_GROUND_Y} A${arcRadius} ${arcRadius} 0 0 0 ${fmt(arcEnd[0])} ${fmt(arcEnd[1])}"/><text class="svg-t small" x="${fmt(labelAt[0])}" y="${fmt(labelAt[1])}" text-anchor="middle">${label(angleText)}</text></g>`,
     `<circle class="pulley" cx="${fmt(topX)}" cy="${fmt(topY)}" r="${PULLEY_RADIUS}"/><circle class="pulley-axle" cx="${fmt(topX)}" cy="${fmt(topY)}" r="5"/>`,
     `<path class="string" d="M${fmt(stringStart[0])} ${fmt(stringStart[1])} L${fmt(tangent[0])} ${fmt(tangent[1])} A${PULLEY_RADIUS} ${PULLEY_RADIUS} 0 0 1 ${fmt(hangingX)} ${fmt(topY)} L${fmt(hangingX)} ${fmt(hangingY - HANGING_HALF)}"/>`,
-    `<g data-particle="onSlope"><g transform="rotate(${fmt(-angle)} ${fmt(centreX)} ${fmt(centreY)})"><rect class="body-block" x="${fmt(centreX - SLOPE_BLOCK.halfWidth)}" y="${fmt(centreY - SLOPE_BLOCK.halfHeight)}" width="${SLOPE_BLOCK.halfWidth * 2}" height="${SLOPE_BLOCK.halfHeight * 2}"/><text class="svg-t small" x="${fmt(centreX)}" y="${fmt(centreY + 7)}" text-anchor="middle">${label(aLabel)}</text></g></g>`,
+    `<g data-particle="onSlope"><g transform="rotate(${fmt(-angle)} ${fmt(centreX)} ${fmt(centreY)})"><rect class="body-block" x="${fmt(centreX - blockHalfWidth)}" y="${fmt(centreY - SLOPE_BLOCK.halfHeight)}" width="${blockHalfWidth * 2}" height="${SLOPE_BLOCK.halfHeight * 2}"/><text class="svg-t small" x="${fmt(centreX)}" y="${fmt(centreY + 7)}" text-anchor="middle">${label(aLabel)}</text></g></g>`,
     `<g data-particle="hanging"><rect class="body-block" x="${fmt(hangingX - HANGING_HALF)}" y="${fmt(hangingY - HANGING_HALF)}" width="${HANGING_HALF * 2}" height="${HANGING_HALF * 2}"/><text class="svg-t small" x="${fmt(hangingX + HANGING_HALF + 12)}" y="${fmt(hangingY + 7)}" text-anchor="start">${label(bLabel)}</text></g>`,
     `<text class="svg-t small" x="${SLOPE_FOOT_X}" y="${SLOPE_GROUND_Y + 56}" text-anchor="start">${label(surfaceText)}</text>`,
   ];
