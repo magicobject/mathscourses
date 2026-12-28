@@ -77,7 +77,7 @@ function forceArrow(x, y, angle, length, text, { unknown = false, labelAbove = f
   else if (labelSide === 'tail-right') [textX, textY, anchor] = [x + 10, y - 4, 'start']; // a load pointing down onto a rod: beside its tail
   else if (labelSide === 'tail-left') [textX, textY, anchor] = [x - 6, y - 12, 'end'];
   else if (labelSide === 'tip') [textX, textY, anchor] = [tipX - 8, tipY + 14, 'end']; // a string pulling up and to the left: below and to the left of its tip, inside the angle and off the string
-  else if (labelSide === 'left-low') [textX, textY, anchor] = [tipX - 12, tipY + 20, 'end'];
+  else if (labelSide === 'left-low') [textX, textY, anchor] = [tipX - 17, tipY + 20, 'end']; // clear of the arrowhead in wider lettering too
   else if (labelSide) [textX, textY, anchor] = [tipX + (labelSide === 'left' ? -12 : 12), tipY - 24, labelSide === 'left' ? 'end' : 'start'];
   return `<g class="force-arrow-group" data-force="${esc(text)}" data-angle="${fmt(((angle % 360) + 360) % 360)}" data-kind="force"${unknown ? ' data-unknown="true"' : ''}>`
     + `<line class="force-arrow" x1="${fmt(x)}" y1="${fmt(y)}" x2="${fmt(baseX)}" y2="${fmt(baseY)}"/>`
