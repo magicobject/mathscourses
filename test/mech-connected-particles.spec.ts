@@ -170,7 +170,7 @@ test.describe('the page navigation and notation work', () => {
 
   test('the GCSE topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../gcse/simultaneous-equations.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../gcse/simultaneous-equations"]').first()).toBeVisible();
     expect((await page.request.get('/courses/gcse/simultaneous-equations.html')).ok()).toBe(true);
   });
 

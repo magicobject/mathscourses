@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
@@ -176,7 +177,7 @@ test.describe('the practice data set page', () => {
     const links = page.locator('.data-downloads a[download]');
     await expect(links).toHaveCount(2);
     for (const [name, which] of [['met-office-stations-v1.csv', 'clean'], ['met-office-stations-raw-v1.csv', 'raw']]) {
-      const link = page.locator(`.data-downloads a[href="${name}"]`);
+      const link = page.locator(`.data-downloads a[href="${servedHref(`${name}`, () => true)}"]`);
       await expect(link).toHaveCount(1);
       const committed = readFileSync(join(__dirname, '..', 'src', 'book', 'stats', 'data-set', name));
       // a short link (what it is, its type and size), with the file name written after it

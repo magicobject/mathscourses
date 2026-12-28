@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -158,7 +159,7 @@ test.describe('the figures and the notation are drawn', () => {
   test('the A-level topic it builds on and the practice data set are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const href of ['../a-level/curve-sketching.html', 'data-set.html']) {
-      await expect(page.locator(`a[href="${href}"]`).first(), href).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`${href}`, () => true)}"]`).first(), href).toBeVisible();
     }
     for (const path of ['/courses/a-level/curve-sketching.html', '/courses/a-level-statistics/data-set.html']) {
       expect((await page.request.get(path)).ok(), path).toBe(true);

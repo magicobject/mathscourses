@@ -85,7 +85,7 @@ test.describe('the power page is well formed', () => {
   test('the lesson on hills is marked for AQA AS students and links to Inclined planes', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await expect(page.getByText('AQA AS students can leave out this lesson')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Inclined planes' }).first()).toHaveAttribute('href', '../a-level-mechanics/inclined-planes.html');
+    await expect(page.getByRole('link', { name: 'Inclined planes' }).first()).toHaveAttribute('href', '../a-level-mechanics/inclined-planes');
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

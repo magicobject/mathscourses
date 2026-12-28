@@ -75,8 +75,8 @@ test('the index does not write out a proof: no numbered steps on the page', () =
 
 test('the hub links to the Proofs index and the Mixed problems page', async ({ page }) => {
   await page.goto('/courses/a-level/');
-  await expect(page.locator('#joining-up').getByRole('link', { name: 'Proofs index' })).toHaveAttribute('href', 'proofs.html');
-  await expect(page.locator('#joining-up').getByRole('link', { name: /Mixed problems: trigonometry and calculus/ })).toHaveAttribute('href', 'mixed-trig-calculus.html');
+  await expect(page.locator('#joining-up').getByRole('link', { name: 'Proofs index' })).toHaveAttribute('href', 'proofs');
+  await expect(page.locator('#joining-up').getByRole('link', { name: /Mixed problems: trigonometry and calculus/ })).toHaveAttribute('href', 'mixed-trig-calculus');
 });
 
 test('every entry link lands on its proof in the built page', async ({ page }) => {

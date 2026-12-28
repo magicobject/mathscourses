@@ -132,7 +132,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
   test('the topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    const link = page.locator('a[href$="polar-coordinates.html"]').first();
+    const link = page.locator('a[href$="polar-coordinates"]').first();
     await expect(link).toBeAttached();
     const href = await link.getAttribute('href');
     expect((await page.request.get(new URL(href!, page.url()).toString())).ok()).toBe(true);

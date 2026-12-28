@@ -94,7 +94,7 @@ test('the retention list names contact messages', () => {
 
 test('the wording that points to the contact page matches the gate: a link only while it is open, otherwise "not open yet"', () => {
   const route = sectionText('How to contact us');
-  const hasLink = /<a href="contact\.html">/.test(privacyHtml);
+  const hasLink = /<a href="contact">/.test(privacyHtml);
   if (CONTACT_SENDING_APPROVED) {
     assert.ok(hasLink, 'approved: the page links to /contact.html');
     assert.doesNotMatch(route, /not open yet/);
@@ -130,7 +130,7 @@ test('no other page links to the contact page while its gate is closed', () => {
     return statSync(full).isDirectory() ? walk(full) : full.endsWith('.html') ? [full] : [];
   });
   for (const file of walk(join(root, 'public'))) {
-    assert.ok(!/href="(?:\.\.\/)*contact\.html"/.test(readFileSync(file, 'utf8')), `${file} links to the contact page`);
+    assert.ok(!/href="(?:\.\.\/)*contact(?:\.html)?"/.test(readFileSync(file, 'utf8')), `${file} links to the contact page`);
   }
 });
 

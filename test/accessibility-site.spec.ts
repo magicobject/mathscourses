@@ -37,7 +37,7 @@ for (const sitePage of [SELF_PACED_PAGE, { path: '/introduction.html' }]) {
 test('the Introduction page links to the self-paced learning page, which shows its photo and credit from this site', async ({ page }) => {
   await page.goto('/introduction.html');
   await page.getByRole('link', { name: 'Self-paced learning' }).click();
-  await expect(page).toHaveURL(/\/self-paced-learning\.html$/);
+  await expect(page).toHaveURL(/\/self-paced-learning(\.html)?$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Why self-paced learning is important');
   const photo = page.getByRole('img', { name: 'Philip Duffy' });
   await expect(photo).toHaveAttribute('src', 'images/philip-duffy.png');

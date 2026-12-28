@@ -119,7 +119,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
   test('the topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../a-level/differentiation-rules.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../a-level/differentiation-rules"]').first()).toBeVisible();
     expect((await page.request.get('/courses/a-level/differentiation-rules.html')).ok()).toBe(true);
   });
 

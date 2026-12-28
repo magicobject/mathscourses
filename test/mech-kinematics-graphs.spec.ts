@@ -189,7 +189,7 @@ test.describe('the page reads as the lesson says', () => {
 
   test('the A-level Pure topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../a-level/straight-lines.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../a-level/straight-lines"]').first()).toBeVisible();
     const response = await page.request.get('/courses/a-level/straight-lines.html');
     expect(response.ok()).toBe(true);
   });

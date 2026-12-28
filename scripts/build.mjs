@@ -54,6 +54,7 @@ import { fillContactRoute } from './privacy-contact.mjs';
 import { fillContactPage } from './contact-page.mjs';
 import { TEACHING_RESEARCH_PAGES, fillTeachingResearchPage } from './teaching-research-page.mjs';
 import { bindThousandsInBuiltSite } from './thousands-spacing.mjs';
+import { cleanLinksInBuiltSite } from './clean-links.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -354,4 +355,5 @@ console.log(`filled ${await addDoors(root)} doors on "What do you like?"`); // a
 console.log(`filled ${await addLegends(root)} cards on "True or legend?"`);
 console.log(`filled ${addTrails(root)} interest trails, and listed them on "What do you like?"`); // after every course builder: it names each course page from its heading
 console.log(`added the Big Ideas line to ${addBigIdeaLines(root)} course topic pages`); // after every course builder: it edits their built pages
+console.log(`pointed links at served addresses in ${cleanLinksInBuiltSite(root)} pages`); // after every step that adds a link
 console.log(`built public/sitemap-pages.xml (${writePagesSitemap(root)} pages)`); // last: it reads every built page

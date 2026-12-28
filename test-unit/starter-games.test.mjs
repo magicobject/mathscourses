@@ -179,7 +179,7 @@ test('selecting letters: only a straight line counts, and a word reads either wa
 test('the game pages are built under Teachers, linked from the Teachers page and not from the starters, and send nothing anywhere', () => {
   for (const name of ['index', 'target-number', 'word-search']) {
     const html = readFileSync(new URL(`../public/games/${name}.html`, import.meta.url), 'utf8');
-    assert.match(html, /href="\.\.\/teachers\.html"/, `${name} links back to the Teachers page`);
+    assert.match(html, /href="\.\.\/teachers"/, `${name} links back to the Teachers page`);
     assert.doesNotMatch(html, /<(?:script|img|iframe|audio|source|link rel="stylesheet")\b[^>]*\b(?:src|href)="(?:https?:)?\/\//, `${name} loads nothing from another host`);
   }
   const teachers = readFileSync(new URL('../public/teachers.html', import.meta.url), 'utf8');

@@ -437,13 +437,13 @@ test('the glossary page lists every term, links back to the units that teach it,
   assert.ok(readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8').includes('<loc>https://mathscourses.uk/courses/ks3/glossary</loc>'));
   // a term link in a unit points at an entry that exists
   const unit = readFileSync(new URL('../public/courses/ks3/y7-ready.html', import.meta.url), 'utf8');
-  for (const [, id] of unit.matchAll(/href="glossary\.html#([a-z0-9-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `glossary entry ${id}`);
+  for (const [, id] of unit.matchAll(/href="glossary#([a-z0-9-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `glossary entry ${id}`);
 });
 
 test('a unit page shows its place in the year ("Unit N of 32") and ends with the hub link and a next-unit link', () => {
   const html = readFileSync(new URL('../public/courses/ks3/y7-ready.html', import.meta.url), 'utf8');
   assert.match(html, /Year 7 &middot; Number &middot; Unit 1 of 32/);
-  assert.match(html, /<a href="index.html">Back to the KS3 hub<\/a>/);
+  assert.match(html, /<a href=".\/">Back to the KS3 hub<\/a>/);
   // The next unit is a live unit's title (derived from the folders, so it changes as units go live).
   const next = html.match(/Next unit: ([^<]+)/);
   assert.ok(next, 'a next-unit link');
@@ -502,8 +502,8 @@ test('the parents and teachers pages fill in every count and link the keys; the 
     assert.match(html, new RegExp(`There are ${liveCount} units`));
   }
   const teachers = built('teachers.html');
-  for (const year of YEARS) assert.ok(teachers.includes(`href="key/y${year}.html"`), `key link for Year ${year}`);
+  for (const year of YEARS) assert.ok(teachers.includes(`href="key/y${year}"`), `key link for Year ${year}`);
   const hub = built('index.html');
-  for (const name of ['parents', 'teachers', 'scheme']) assert.ok(hub.includes(`href="${name}.html"`), `hub links ${name}`);
-  assert.ok(hub.includes('href="../gcse/index.html"'), 'the hub points on to the GCSE book');
+  for (const name of ['parents', 'teachers', 'scheme']) assert.ok(hub.includes(`href="${name}"`), `hub links ${name}`);
+  assert.ok(hub.includes('href="../gcse/"'), 'the hub points on to the GCSE book');
 });

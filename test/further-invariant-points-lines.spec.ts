@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
@@ -177,7 +178,7 @@ test.describe('the maths and figures are drawn and the page is navigable', () =>
       ['matrix-transformations.html', '/courses/further-pure/matrix-transformations.html'],
       ['../a-level/straight-lines.html', '/courses/a-level/straight-lines.html'],
     ]) {
-      await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`${href}`, () => true)}"]`).first()).toBeVisible();
       expect((await page.request.get(path)).ok(), path).toBe(true);
     }
   });

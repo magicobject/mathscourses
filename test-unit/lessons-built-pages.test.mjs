@@ -18,6 +18,7 @@ const mainOf = (html) => /<main[\s\S]*<\/main>/.exec(html)?.[0] ?? '';
 // The file the site would serve for a URL path: a folder is served from its index.html.
 function fileForPath(pathname) {
   const file = join(PUBLIC, decodeURIComponent(pathname));
+  if (existsSync(`${file}.html`)) return `${file}.html`;
   return existsSync(file) && statSync(file).isDirectory() ? join(file, 'index.html') : file;
 }
 

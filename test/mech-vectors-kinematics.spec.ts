@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -185,7 +186,7 @@ test.describe('the page reads as the lesson says', () => {
   test('the topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const href of ['suvat.html', 'kinematics-calculus.html', '../a-level/vectors-2d.html']) {
-      await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`${href}`, () => true)}"]`).first()).toBeVisible();
       const response = await page.request.get(new URL(href, `http://localhost${PAGE_PATH}`).pathname);
       expect(response.ok()).toBe(true);
     }

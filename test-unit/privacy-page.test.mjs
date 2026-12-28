@@ -86,7 +86,7 @@ test('every course page links its form to the privacy page, and every page foote
     const page = relative(join(root, 'public'), file).split(sep).join('/');
     const html = readFileSync(file, 'utf8');
     const depth = page.split('/').length - 1;
-    const expectedLink = `href="${'../'.repeat(depth)}privacy.html"`;
+    const expectedLink = `href="${'../'.repeat(depth)}privacy"`;
     if (page !== '404.html') assert.ok(/<footer[\s\S]*<\/footer>/.exec(html)?.[0].includes(expectedLink), `${page}: footer links to the privacy page`);
     if (feedbackCourseFor(page.replace(/\.html$/, ''))) {
       const form = /<section class="page-feedback"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
@@ -104,7 +104,7 @@ test('the parents pages no longer say a note goes "nowhere else", and point to t
     assert.doesNotMatch(text, /nowhere else/i, course);
     assert.ok(text.includes('mailbox provider'), `${course}: names who stores the emailed notes`);
     assert.ok(text.includes('designed not to collect personal data'), `${course}: says what the form is designed to do`);
-    assert.ok(html.includes('href="../../privacy.html"'), `${course}: links to the privacy page`);
+    assert.ok(html.includes('href="../../privacy"'), `${course}: links to the privacy page`);
   }
 });
 
@@ -117,7 +117,7 @@ test('every page footer links to the contact page while its gate is open, and no
     const page = relative(join(root, 'public'), file).split(sep).join('/');
     const footer = /<footer[\s\S]*<\/footer>/.exec(readFileSync(file, 'utf8'))?.[0];
     if (!footer || page === '404.html') continue;
-    const link = `<a href="${'../'.repeat(page.split('/').length - 1)}contact.html">Contact us</a>`;
+    const link = `<a href="${'../'.repeat(page.split('/').length - 1)}contact">Contact us</a>`;
     assert.equal(footer.includes(link), CONTACT_SENDING_APPROVED, page);
   }
 });

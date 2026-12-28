@@ -154,7 +154,7 @@ test.describe('the Further Mechanics hub', () => {
   test('the hero buttons jump to the route, the four parts, the pyramid, the boards page and the glossary', async ({ page }) => {
     await page.goto(FMECH_BOOK_PATH);
     const hrefs = await page.locator('.hero-actions a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-    expect(hrefs).toEqual(['#route', '#part-1', 'boards.html', '#part-2', '#part-3', '#part-4', '#pyramid', 'glossary.html']);
+    expect(hrefs).toEqual(['#route', '#part-1', 'boards', '#part-2', '#part-3', '#part-4', '#pyramid', 'glossary']);
     for (const id of ['route', 'part-1', 'part-2', 'part-3', 'part-4', 'pyramid']) await expect(page.locator(`section#${id}`)).toHaveCount(1);
     // Parts 2 to 4 are named on their buttons, not a bare number
     const labels = await page.locator('.hero-actions a[href^="#part-"]').allTextContents();

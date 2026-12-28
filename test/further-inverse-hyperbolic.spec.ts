@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -147,7 +148,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('the topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const [href, path] of [['hyperbolic-functions.html', '/courses/further-pure/hyperbolic-functions.html'], ['../a-level/quadratics.html', '/courses/a-level/quadratics.html']]) {
-      await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`${href}`, () => true)}"]`).first()).toBeVisible();
       expect((await page.request.get(path)).ok(), path).toBe(true);
     }
   });
