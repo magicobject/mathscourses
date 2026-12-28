@@ -420,7 +420,7 @@ export const SHAPE_FIGURES = {
     ['flour 200 g', 'eggs 2'].map((s, i) => rect(30 + i * 140, 40, 120, 36, { fill: T_BLUE }) + text(90 + i * 140, 64, s, { size: 16 })).join(''),
     arrow(160, 80, 160, 104, { stroke: ORANGE, width: 4 }), text(180, 98, '&#215; 2', { size: 18, anchor: 'start', fill: ORANGE }),
     ['flour 400 g', 'eggs 4'].map((s, i) => rect(30 + i * 140, 130, 120, 36, { fill: T_GREEN }) + text(90 + i * 140, 154, s, { size: 16 })).join(''),
-    text(160, 180, 'Multiply every amount', { size: 14 }), text(160, 196, 'by the same number.', { size: 14 }),
+    text(160, 190, 'Multiply each amount by 2.', { size: 15 }),
   ),
 
   area: fig(
@@ -433,10 +433,10 @@ export const SHAPE_FIGURES = {
 
   perimeter: fig(
     'A square with its edge drawn thick all the way round and each side labelled with the same length, with the total beside it.',
-    rect(46, 38, 96, 96, { fill: T_BLUE, width: 8, stroke: ORANGE }),
-    text(94, 28, '3 cm', { size: 16 }), text(94, 156, '3 cm', { size: 16 }),
-    text(24, 91, '3 cm', { size: 16 }), text(162, 91, '3 cm', { size: 16, anchor: 'start' }),
-    text(262, 80, '3 + 3 + 3 + 3', { size: 15 }), text(262, 112, '= 12 cm', { size: 24, fill: ORANGE }),
+    rect(54, 38, 96, 96, { fill: T_BLUE, width: 8, stroke: ORANGE }),
+    text(102, 28, '3 cm', { size: 16 }), text(102, 156, '3 cm', { size: 16 }),
+    text(24, 91, '3 cm', { size: 16 }), text(170, 91, '3 cm', { size: 16, anchor: 'start' }),
+    text(264, 80, '3 + 3 + 3 + 3', { size: 15 }), text(264, 112, '= 12 cm', { size: 24, fill: ORANGE }),
     text(160, 188, 'The distance all the way round.', { size: 15 }),
   ),
 

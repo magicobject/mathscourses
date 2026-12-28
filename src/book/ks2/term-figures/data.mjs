@@ -57,9 +57,9 @@ export const DATA_FIGURES = {
     'A bar chart with three bars of different lengths standing on a line, a number scale up the side and a name under each bar.',
     [0, 4, 8, 12].map((v) => line(AXIS_X, AXIS_BOTTOM - v * 10, 300, AXIS_BOTTOM - v * 10, { stroke: GREY, width: 1.5 }) + text(AXIS_X - 10, AXIS_BOTTOM - v * 10 + 5, String(v), { size: 14, anchor: 'end' })).join(''),
     [['Cats', 12, T_ORANGE], ['Dogs', 8, T_BLUE], ['Fish', 4, T_GREEN]].map(([name, value, fill], i) => rect(80 + i * 76, AXIS_BOTTOM - value * 10, 52, value * 10, { fill })
-      + text(106 + i * 76, 168, name, { size: 16 })).join(''),
+      + text(106 + i * 76, 172, name, { size: 16 })).join(''),
     line(AXIS_X, 24, AXIS_X, AXIS_BOTTOM, { width: 4 }), line(AXIS_X, AXIS_BOTTOM, 300, AXIS_BOTTOM, { width: 4 }),
-    text(160, 182, 'The longer the bar,', { size: 14 }), text(160, 197, 'the bigger the number.', { size: 14 }),
+    text(160, 193, 'Longer bar, bigger number.', { size: 15 }),
   ),
 
   pictogram: fig(
@@ -125,6 +125,6 @@ export const DATA_FIGURES = {
 
   average: meanPicture(
     'Three bars of different heights, and then the same amount shared out equally into three bars of the same height, with a dashed line at that height.',
-    [3, 5, 7], ['One number that stands', 'for the whole set.'],
+    [3, 5, 7], ['One number for the whole set.'],
   ),
 };
