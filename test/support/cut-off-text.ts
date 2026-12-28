@@ -48,6 +48,19 @@ const unreachableText = (): string[] => {
     range.selectNodeContents(node);
     for (const rect of Array.from(range.getClientRects())) judge(element, rect, words);
   }
+  // A picture's words lost off its top or bottom. A text box has spare room above the capitals and below the line, so what
+  // is judged is from the top of a capital letter (about a quarter of the font size down the box) to the baseline.
+  for (const label of Array.from(document.querySelectorAll<SVGTextElement>('main svg text'))) {
+    const picture = label.closest('svg');
+    const words = label.textContent?.trim().slice(0, 60);
+    if (!picture || !words || getComputedStyle(picture).overflow === 'visible') continue;
+    const pictureBox = picture.getBoundingClientRect();
+    const box = label.getBoundingClientRect();
+    if (pictureBox.height <= 1 || !box.height) continue;
+    const capitalTop = box.top + box.height * 0.22;
+    const baseline = box.top + box.height * 0.78;
+    if (capitalTop < pictureBox.top - 1 || baseline > pictureBox.bottom + 1) problems.push(`"${words}" is cut off at the top or bottom of ${picture.getAttribute('aria-labelledby')}`);
+  }
   for (const math of Array.from(document.querySelectorAll('math'))) judge(math, math.getBoundingClientRect(), `formula ${math.getAttribute('alttext')?.slice(0, 60)}`);
   return [...new Set(problems)];
 };

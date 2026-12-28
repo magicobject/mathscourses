@@ -210,7 +210,7 @@ export const FIGS = {
       });
       s += text(14, 40 + r * 38, String(r), { cls: 'small', anchor: 'start' });
     });
-    s += text(14, 14, 'row', { cls: 'small', anchor: 'start' });
+    s += text(14, 22, 'row', { cls: 'small', anchor: 'start' });
     p.raw(s);
     cap(p, h, '10 = 4 + 6: add the two above');
     return p.svg(o('pascals-triangle', 'Pascal\u2019s triangle', 'Pascal\u2019s triangle with rows 0 to 5: 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1; 1 5 10 10 5 1. The row numbers are on the left. In row 5 the number 10 is circled: it is 4 plus 6 from the row above.'));
