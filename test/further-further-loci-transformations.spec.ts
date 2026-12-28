@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -122,7 +123,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('the topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const target of ['complex-loci.html', 'complex-exponential-form.html']) {
-      await expect(page.locator(`a[href="${target}"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`${target}`, () => true)}"]`).first()).toBeVisible();
       expect((await page.request.get(new URL(target, `http://localhost${PAGE_PATH}`).pathname)).ok(), target).toBe(true);
     }
   });

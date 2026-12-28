@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
@@ -126,7 +127,7 @@ test.describe('the strand as a whole', () => {
   test(`the hub (${BIG_IDEAS_HUB_PATH}) links to every page of the strand (in the map of ideas and in the list by age), and each page links back`, async ({ page }) => {
     await page.goto(BIG_IDEAS_HUB_PATH);
     for (const bigIdeasPage of BIG_IDEAS_IDEA_DATA) {
-      await expect(page.locator(`section a[href="${bigIdeasPage.id}.html"]`), bigIdeasPage.path).toHaveCount(2);
+      await expect(page.locator(`section a[href="${servedHref(`${bigIdeasPage.id}`, () => true)}"]`), bigIdeasPage.path).toHaveCount(2);
       await page.goto(bigIdeasPage.path);
       await expect(page.getByRole('link', { name: /All the big ideas/ })).toHaveAttribute('href', './');
       await page.goto(BIG_IDEAS_HUB_PATH);
@@ -156,8 +157,8 @@ test.describe('Keep exploring (Stage 4)', () => {
       const hrefs = await page.locator('h3:has-text("Keep exploring") + ul a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
       expect(hrefs).toHaveLength(2);
       for (const href of hrefs) {
-        expect(href).toMatch(/^[a-z-]+\.html$/);
-        expect(href).not.toBe(`${bigIdeasPage.id}.html`);
+        expect(href).toMatch(/^[a-z-]+$/);
+        expect(href).not.toBe(bigIdeasPage.id);
       }
     });
   }
@@ -212,7 +213,7 @@ test.describe('the Big idea line on course topics', () => {
       const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
       expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`), 'the line adds no accessibility violation').toEqual([]);
       for (const pathname of hrefs) {
-        expect(pathname).toMatch(/^\/big-ideas\/[a-z-]+\.html$/);
+        expect(pathname).toMatch(/^\/big-ideas\/[a-z-]+$/);
         expect((await request.get(pathname)).status()).toBe(200);
       }
     });

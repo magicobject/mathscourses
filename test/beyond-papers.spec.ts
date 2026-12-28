@@ -37,7 +37,7 @@ test(`${BEYOND_BOOK_PATH}: the hub lists every practice paper in its "Practice p
   await page.goto(BEYOND_BOOK_PATH);
   const section = page.locator('#practice-papers');
   await expect(section.getByRole('heading', { level: 2, name: 'Practice papers' })).toBeVisible();
-  for (const paper of BEYOND_PAPER_DATA) await expect(section.getByRole('link', { name: paper.title, exact: true })).toHaveAttribute('href', `papers/${paper.id}.html`);
+  for (const paper of BEYOND_PAPER_DATA) await expect(section.getByRole('link', { name: paper.title, exact: true })).toHaveAttribute('href', `papers/${paper.id}`);
   // The topics to finish first are folded away, one to a line, and open by keyboard.
   const fold = section.getByRole('listitem').filter({ has: page.getByRole('link', { name: openFull.title, exact: true }) }).locator('details');
   await expect(fold.getByRole('link').first()).toBeHidden();
@@ -97,7 +97,7 @@ test(`${GUIDED}: lettered options in the written order, a reason for a wrong one
   const back = q.locator('.rungs a.see-course').first();
   await expect(back).toBeVisible();
   const href = await back.getAttribute('href');
-  expect(href).toMatch(/^\.\.\/[a-z-]+\.html#s-/);
+  expect(href).toMatch(/^\.\.\/[a-z-]+#s-/);
   expect(await violations(page), 'with a wrong answer and a clue open').toEqual([]);
 
   await options.nth('ABCDEFGH'.indexOf(right)).click();
@@ -622,7 +622,7 @@ test(`${BEYOND_BOOK_PATH}key/papers/: every paper has a noindex answer key that 
     await page.goto(`${BEYOND_BOOK_PATH}key/papers/${paper.id}.html`);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     await expect(page.locator('.key-table > tbody > tr')).toHaveCount(paper.questions);
-    await expect(page.getByRole('link', { name: 'Open the questions' })).toHaveAttribute('href', `../../papers/${paper.id}.html`);
+    await expect(page.getByRole('link', { name: 'Open the questions' })).toHaveAttribute('href', `../../papers/${paper.id}`);
     expect(sitemap).toContain(`<loc>https://mathscourses.uk${BEYOND_BOOK_PATH}papers/${paper.id}</loc>`);
   }
 });

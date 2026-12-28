@@ -134,7 +134,7 @@ test.describe('the figures, tables and notation are drawn', () => {
 
   test('the GCSE topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../gcse/probability-basics.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../gcse/probability-basics"]').first()).toBeVisible();
     const response = await page.request.get('/courses/gcse/probability-basics.html');
     expect(response.ok()).toBe(true);
   });

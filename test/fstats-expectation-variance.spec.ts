@@ -147,7 +147,7 @@ test.describe('the figures, the tables and the lessons are in place', () => {
     }
     await regions.first().focus();
     await expect(regions.first()).toBeFocused();
-    await expect(page.locator('a[href="poisson.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="poisson"]').first()).toBeVisible();
   });
 
   test('E(X) is drawn as maths and read out as words', async ({ page }) => {

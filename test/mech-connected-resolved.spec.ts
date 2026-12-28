@@ -165,8 +165,8 @@ test.describe('the page navigation and notation work', () => {
 
   test('the earlier topics it builds on are linked', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href$="connected-particles.html"]').first()).toBeVisible();
-    await expect(page.locator('a[href$="friction.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href$="connected-particles"]').first()).toBeVisible();
+    await expect(page.locator('a[href$="friction"]').first()).toBeVisible();
   });
 
   test('the equations are drawn as maths and read out in words', async ({ page }) => {

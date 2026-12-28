@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -241,7 +242,7 @@ test.describe('the page reads as the lesson says', () => {
   test('the A-level Pure topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const topic of ['differentiation-basics', 'definite-integrals']) {
-      await expect(page.locator(`a[href="../a-level/${topic}.html"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${servedHref(`../a-level/${topic}`, () => true)}"]`).first()).toBeVisible();
       const response = await page.request.get(`/courses/a-level/${topic}.html`);
       expect(response.ok()).toBe(true);
     }

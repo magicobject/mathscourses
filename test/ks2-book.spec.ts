@@ -1,6 +1,7 @@
 // The KS2 book (public from the start, the owner 30 Nov 2026). Run on its own with `npx playwright test ks2`.
 // The page list is derived from the mission folders, so a mission PR never edits this file (docs/ks2-plan.md section 7).
 import AxeBuilder from '@axe-core/playwright';
+import { servedHref } from '../scripts/clean-links.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
@@ -57,7 +58,7 @@ test('the parents and teachers pages are public: in the sitemap, indexable, link
   for (const path of ADULT_PAGES) {
     expect(sitemap, path).toContain(`<loc>https://mathscourses.uk${servedPath(path)}</loc>`);
     await page.goto('/courses/ks2/');
-    await expect(page.locator(`a[href="${path.split('/').pop()}"]`).first()).toBeVisible();
+    await expect(page.locator(`a[href="${servedHref(`${path.split('/').pop()}`, () => true)}"]`).first()).toBeVisible();
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator('h1')).toBeVisible();
@@ -83,7 +84,7 @@ test('the parents page names the real storage keys, and the teachers page links 
   const text = await page.locator('main').innerText();
   for (const name of ['mc-ks2-v1', 'mc-ks2-read', 'online']) expect(text).toContain(name);
   await page.goto('/courses/ks2/teachers.html');
-  for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}.html"]`)).toHaveCount(1);
+  for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}"]`)).toHaveCount(1);
   expect(await page.locator('[data-mission]').count()).toBe(ALL.length);
   expect(await page.locator('main').innerText()).not.toMatch(/audio-review|recordings/i);
 });
@@ -324,7 +325,7 @@ test('hub: every live card is one whole-card link with a child-friendly line; th
   // A click anywhere on the card, not just on the title, opens the mission.
   const id = await first.getAttribute('data-mission');
   await first.click({ position: { x: 8, y: 8 } });
-  await expect(page).toHaveURL(new RegExp(`${id}\\.html$`));
+  await expect(page).toHaveURL(new RegExp(`${id}\(\.html)?$`));
 });
 
 test('every hands-on tool has a one-line instruction above it', async ({ page }) => {

@@ -103,7 +103,7 @@ for (const { course, path } of COURSE_PAGES) {
       for (const name of ['Happy', 'Not sure', 'Unhappy']) await expect(faceButton(page, name)).toBeVisible();
       await openForm(page);
       for (const line of FORM_LINES) await expect(sectionOf(page).getByText(line)).toBeVisible();
-      await expect(sectionOf(page).getByRole('link', { name: 'What we keep' })).toHaveAttribute('href', /privacy\.html$/);
+      await expect(sectionOf(page).getByRole('link', { name: 'What we keep' })).toHaveAttribute('href', /privacy$/);
       for (const textarea of await sectionOf(page).locator('textarea').all()) await expect(textarea).toHaveAttribute('autocomplete', 'off');
       const fields = await sectionOf(page).locator('textarea, select, input').evaluateAll((elements) => elements.map((element) => `${element.tagName.toLowerCase()}#${element.id}`));
       expect(fields).toEqual(['textarea#pf-liked', 'textarea#pf-problem', 'textarea#pf-improve', 'select#pf-role', 'input#pf-reference']);
@@ -149,7 +149,7 @@ test('every course page has the three form lines and the link to the privacy pag
     const form = /<section class="page-feedback"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
     const formText = plain(form);
     for (const line of FORM_LINES) expect(formText, `${entry.path}: ${line}`).toContain(line);
-    expect(form, `${entry.path}: link`).toMatch(/<a href="(?:\.\.\/)*privacy\.html">What we keep<\/a>/);
+    expect(form, `${entry.path}: link`).toMatch(/<a href="(?:\.\.\/)*privacy">What we keep<\/a>/);
     expect(form.match(/<textarea [^>]*autocomplete="off"/g), `${entry.path}: autocomplete`).toHaveLength(3);
     expect(form, `${entry.path}: no external link`).not.toMatch(/href="(?:https?:)?\/\//);
   }

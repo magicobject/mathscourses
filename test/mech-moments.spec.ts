@@ -152,7 +152,7 @@ test.describe('the page navigation and notation work', () => {
 
   test('the topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('main a[href="resolving-forces.html"]').first()).toBeVisible();
+    await expect(page.locator('main a[href="resolving-forces"]').first()).toBeVisible();
     expect((await page.request.get('/courses/a-level-mechanics/resolving-forces.html')).ok()).toBe(true);
   });
 

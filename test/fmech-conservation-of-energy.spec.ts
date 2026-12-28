@@ -80,8 +80,8 @@ test.describe('the potential energy and conservation of energy page is well form
   test('the weight-down-a-slope box links to the A-level Mechanics pages', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const box = page.locator('.key', { hasText: 'Just enough of weight down a slope and friction' });
-    await expect(box.getByRole('link', { name: 'Inclined planes' })).toHaveAttribute('href', '../a-level-mechanics/inclined-planes.html');
-    await expect(box.getByRole('link', { name: 'Friction' })).toHaveAttribute('href', '../a-level-mechanics/friction.html');
+    await expect(box.getByRole('link', { name: 'Inclined planes' })).toHaveAttribute('href', '../a-level-mechanics/inclined-planes');
+    await expect(box.getByRole('link', { name: 'Friction' })).toHaveAttribute('href', '../a-level-mechanics/friction');
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

@@ -67,6 +67,10 @@ test('hrefToId only accepts a plain page of the book', () => {
   assert.equal(hrefToId('fractions.html'), 'fractions');
   assert.equal(hrefToId('fractions.html#s-adding'), 'fractions');
   assert.equal(hrefToId('https://example.com/a.html'), null);
+  assert.equal(hrefToId('fractions'), 'fractions');
+  assert.equal(hrefToId('fractions#s-adding'), 'fractions');
+  assert.equal(hrefToId('./'), 'index');
+  assert.equal(hrefToId('../gcse/fractions'), null);
   assert.equal(hrefToId('#top'), null);
   assert.equal(hrefToId(''), null);
 });

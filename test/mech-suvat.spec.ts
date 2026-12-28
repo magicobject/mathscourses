@@ -134,7 +134,7 @@ test.describe('the figures and the links are drawn', () => {
 
   test('the A-level Pure topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../a-level/quadratics.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../a-level/quadratics"]').first()).toBeVisible();
     const response = await page.request.get('/courses/a-level/quadratics.html');
     expect(response.ok()).toBe(true);
   });
