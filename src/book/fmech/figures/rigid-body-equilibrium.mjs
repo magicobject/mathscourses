@@ -104,7 +104,7 @@ function ladderFigure(meta, { footToWall, height, weight, footText, halfText, he
   const sideLength = Math.min(UNKNOWN_ARROW, footToWall * scale - 24);
   const parts = [hatchedLine(40, groundY, WALL_X + 20, groundY, [-12, 14]), hatchedLine(WALL_X, topY - 40, WALL_X, groundY, [16, 12])];
   parts.push(`<line class="ladder-rail" x1="${fmt(footX)}" y1="${groundY}" x2="${WALL_X}" y2="${fmt(topY)}" stroke-linecap="butt" style="stroke:var(--strand,var(--navy));stroke-width:10"/>`);
-  parts.push(`<text class="svg-t" x="${fmt(footX - 14)}" y="${groundY - 10}" text-anchor="end">A</text><text class="svg-t" x="${WALL_X + 26}" y="${fmt(topY - 8)}" text-anchor="start">B</text>`);
+  parts.push(`<text class="svg-t" x="${fmt(footX - 14)}" y="${groundY - 10}" text-anchor="end">A</text><text class="svg-t" x="${WALL_X + 26}" y="${fmt(roughWall ? topY + 6 : topY - 8)}" text-anchor="start">B</text>`);
   const roomBesideWeight = WALL_X - middleX >= 100; // the label is about 90 wide
   parts.push(forceArrow(middleX, middleY, DOWN, 90, weight, { labelAt: roomBesideWeight ? [middleX + 8, middleY + 70, 'start'] : [middleX - 34, middleY - 48, 'end'] }));
   if (!roomBesideWeight) parts.push(`<line class="guide" data-leader="weight" x1="${fmt(middleX - 32)}" y1="${fmt(middleY - 46)}" x2="${fmt(middleX - 3)}" y2="${fmt(middleY - 3)}"/>`);
