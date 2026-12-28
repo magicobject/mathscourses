@@ -166,7 +166,7 @@ async function crossedLabels(page: Page, pictures: string) {
 }
 
 // A glossary pop-up draws its picture in a smaller box than the page does, so each one is opened and looked at.
-async function crossedPopUps(page: Page) {
+async function popUpProblems(page: Page, judge: (pictures: string) => Promise<string[]>) {
   const terms = await page.locator('[data-term-figure]').evaluateAll((figures) => figures.map((figure) => figure.getAttribute('data-term-figure') ?? ''));
   const problems: string[] = [];
   for (const term of terms) {
@@ -175,11 +175,13 @@ async function crossedPopUps(page: Page) {
     await link.evaluate((word) => { word.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); });
     await page.evaluate(() => new Promise((done) => { window.requestAnimationFrame(() => window.requestAnimationFrame(() => window.requestAnimationFrame(done))); }));
     await expect(page.locator('.term-pop svg').first(), `pop-up "${term}" opens with its picture`).toBeVisible();
-    problems.push(...(await crossedLabels(page, '.term-pop svg')).map((problem) => `pop-up "${term}": ${problem}`));
+    problems.push(...(await judge('.term-pop svg')).map((problem) => `pop-up "${term}": ${problem}`));
     await page.keyboard.press('Escape');
   }
   return problems;
 }
+
+const crossedPopUps = (page: Page) => popUpProblems(page, (selector) => crossedLabels(page, selector));
 
 // The only pictures where a line through a label is meant, each with its reason. Keep this list short.
 const MEANT: Readonly<Record<string, string>> = {
@@ -243,3 +245,51 @@ test('/courses/ks3/y7-angles-basic.html keeps the same protractor numbers, on th
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect.poll(async () => (await protractorNumbers(page)).filter((number) => number.isMoved)).toEqual([]);
 });
+
+// Above phone width. The column is wider than the 320px box a question picture is drawn in, so a label written small in the
+// picture's own units read at 8 to 11.9px on a tablet or a laptop. Superscripts and subscripts are smaller by design and are
+// not counted. 501, 560 and 620px are the narrow side of the
+// phone rules, where the column has not yet reached its full width.
+const WIDE_SCREEN_WIDTHS_PX = [481, 501, 560, 620, 621, 768, 1280] as const;
+const LAYOUT_CHECKED_AT_PX: readonly number[] = [501, 621, 768];
+const LEAST_MAIN_LABEL_PX = 12;
+
+async function smallMainLabels(page: Page, pictures: string) {
+  return page.locator(pictures).evaluateAll((found, least) => (found as unknown as SVGSVGElement[]).flatMap((picture, index) => {
+    if (picture.getBoundingClientRect().width === 0) return [];
+    const name = (picture.getAttribute('aria-labelledby') ?? `picture-${index}`).split(' ')[0];
+    return [...picture.querySelectorAll<SVGTextElement>('text, tspan:not(.sup, .sub, [baseline-shift])')].flatMap((label) => {
+      const words = [...label.childNodes].filter((node) => node.nodeType === 3).map((node) => node.textContent).join('').trim();
+      const matrix = label.getScreenCTM();
+      const style = getComputedStyle(label);
+      if (!words || !matrix || style.visibility === 'hidden' || style.display === 'none') return [];
+      const px = parseFloat(style.fontSize) * Math.hypot(matrix.a, matrix.b);
+      return px < least - 0.05 ? [`${name} "${words.slice(0, 30)}" is ${px.toFixed(1)}px`] : [];
+    });
+  }), LEAST_MAIN_LABEL_PX);
+}
+
+for (const url of pages) {
+  test(`${url} has picture labels of at least ${LEAST_MAIN_LABEL_PX}px above phone width`, async ({ page }) => {
+    const problems: string[] = [];
+    await page.setViewportSize({ width: WIDE_SCREEN_WIDTHS_PX[0], height: 900 });
+    await page.goto(url);
+    await openEverything(page);
+    // one page, resized, as a turned tablet does: the sizing has to follow
+    for (const width of WIDE_SCREEN_WIDTHS_PX) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => new Promise((done) => { window.setTimeout(done, 400); }));
+      const at = `${width}px`;
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (scrollWidth > width) problems.push(`${at}: the page is ${scrollWidth}px wide`);
+      problems.push(...(await smallMainLabels(page, 'main svg')).map((problem) => `${at}: ${problem}`));
+      // lettering that has grown can run into a line or another label: looked for where the column is narrowest and where it is full
+      if (LAYOUT_CHECKED_AT_PX.includes(width)) {
+        problems.push(...(await labelProblems(page, 0)).map((problem) => `${at}: ${problem}`));
+        problems.push(...(await crossedLabels(page, 'main svg')).map((problem) => `${at}: ${problem}`));
+      }
+      problems.push(...(await popUpProblems(page, (selector) => smallMainLabels(page, selector))).map((problem) => `${at}: ${problem}`));
+    }
+    expect(problems.filter((problem) => !Object.keys(MEANT).some((picture) => problem.includes(` ${picture} "`)))).toEqual([]);
+  });
+}
