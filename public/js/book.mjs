@@ -1011,12 +1011,16 @@ function enhanceTerms() {
     pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
     pop.addEventListener('mouseleave', scheduleHide);
     document.body.append(pop);
-    const rect = link.getBoundingClientRect();
-    const width = Math.min(pop.offsetWidth, window.innerWidth - 16);
-    const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-    const place = BOOK_ID === 'a-level' ? placeInView(rect, width, pop.offsetHeight, left) : { left, top: rect.bottom + 6 };
-    pop.style.left = `${place.left + window.scrollX}px`;
-    pop.style.top = `${place.top + window.scrollY}px`;
+    const position = () => {
+      const rect = link.getBoundingClientRect();
+      const width = Math.min(pop.offsetWidth, window.innerWidth - 16);
+      const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
+      const place = BOOK_ID === 'a-level' ? placeInView(rect, width, pop.offsetHeight, left) : { left, top: rect.bottom + 6 };
+      pop.style.left = `${place.left + window.scrollX}px`;
+      pop.style.top = `${place.top + window.scrollY}px`;
+    };
+    position();
+    if (BOOK_ID === 'a-level') whenAtRest(link, () => pop.isConnected, position);
     link.setAttribute('aria-describedby', id);
     if (moveFocus) more.focus({ preventScroll: true });
     open = { link, pop, scrollY: window.scrollY, width: window.innerWidth };
@@ -1388,6 +1392,23 @@ function addTopButton() {
 // How far down the page the Top button first shows: a screenful or two, or three screens on a phone, where it is least wanted.
 function topShowsAfterPx() {
   return window.matchMedia('(max-width: 480px)').matches ? Math.max(1200, window.innerHeight * 3) : 1200;
+}
+
+// Tabbing to a word scrolls it into view, gliding unless the reader has asked for less movement, and the glide goes on
+// after the pop-up has opened. Calls back once the word has stayed in the same place for a few frames.
+function whenAtRest(word, stillWanted, callBack) {
+  const framesToBeSure = 10; // a glide can take a frame or two to start
+  let lastTopPx = word.getBoundingClientRect().top;
+  let stillFrames = 0;
+  const check = () => {
+    if (!stillWanted()) return;
+    const topPx = word.getBoundingClientRect().top;
+    stillFrames = topPx === lastTopPx ? stillFrames + 1 : 0;
+    lastTopPx = topPx;
+    if (stillFrames < framesToBeSure) requestAnimationFrame(check);
+    else callBack();
+  };
+  requestAnimationFrame(check);
 }
 
 // Where a tall pop-up can be seen whole: under its word, else above it, else beside it. If none of these has room it
