@@ -286,7 +286,7 @@ test.describe('words in teal', () => {
     const pop = page.locator('.term-pop');
     await expect(pop).toBeVisible();
     await expect(pop).toContainText('equal parts');
-    await expect(pop.locator('a')).toHaveAttribute('href', 'glossary.html#denominator');
+    await expect(pop.locator('a')).toHaveAttribute('href', 'glossary#denominator');
     await page.keyboard.press('Escape');
     await expect(pop).toHaveCount(0);
   });
@@ -989,7 +989,7 @@ test.describe('the Courses page', () => {
     // "Parents & Carers" kept its space where the menu links are flex items (phone width), where a space at the start of an inline child is dropped.
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('/courses/');
-    const parentsLink = page.locator('nav.mainnav a[href$="parents.html"]');
+    const parentsLink = page.locator('nav.mainnav a[href$="parents"]');
     expect(await parentsLink.evaluate((element) => element.textContent)).toBe('Parents\u00a0& Carers');
   });
 
@@ -1580,7 +1580,7 @@ test.describe('round 5 fixes', () => {
     await page.goto('/courses/gcse/route.html');
     await expect(page.locator('section.route')).toHaveCount(4);
     await page.goto('/courses/gcse/place-value.html');
-    await expect(page.locator('.next-up a.btn')).toHaveAttribute('href', 'four-operations.html');
+    await expect(page.locator('.next-up a.btn')).toHaveAttribute('href', 'four-operations');
   });
 });
 
@@ -1608,7 +1608,7 @@ test.describe('what the voice reads', () => {
         letters: unitText(make('Find a. OA = a and OB = b. The side a along the bottom. On a plan, d = ab.')),
         iteration: unitText(make('x0 = 4 and xn + 1 = 2xn &minus; 1. Find x3.')),
         stdForm: unitText(make('Type it like 3.2x10^-5.')),
-        part: unitText(make('<b>(a)</b> [1 mark] Find z. <a class="qtag qtag-from" href="fractions.html">Uses: Fractions</a>')),
+        part: unitText(make('<b>(a)</b> [1 mark] Find z. <a class="qtag qtag-from" href="fractions">Uses: Fractions</a>')),
       };
     });
     // Labels at the start of a question are for the eye; Listen reads just the question.
@@ -2064,7 +2064,7 @@ test.describe('"I want to know more" panels (pilot: pythagoras, fractions, seque
     await page.goto('/courses/gcse/fractions.html');
     const leads = page.locator('.know-more-leads');
     for (const id of ['percentages', 'ratio', 'rearranging-formulae', 'probability-basics', 'algebraic-fractions']) {
-      await expect(leads.locator(`a[href="${id}.html"]`), id).toHaveCount(1);
+      await expect(leads.locator(`a[href="${id}"]`), id).toHaveCount(1);
     }
     await expect(page.locator('.know-more a[href*="a-level"]')).toHaveCount(0);
     await expect(page.locator('.know-more-alevel li')).toHaveCount(2);

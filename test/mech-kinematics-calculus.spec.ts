@@ -241,7 +241,7 @@ test.describe('the page reads as the lesson says', () => {
   test('the A-level Pure topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const topic of ['differentiation-basics', 'definite-integrals']) {
-      await expect(page.locator(`a[href="../a-level/${topic}.html"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="../a-level/${topic}"]`).first()).toBeVisible();
       const response = await page.request.get(`/courses/a-level/${topic}.html`);
       expect(response.ok()).toBe(true);
     }

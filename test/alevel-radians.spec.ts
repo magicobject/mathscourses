@@ -1195,7 +1195,7 @@ test('the page builds on Trigonometric graphs and exact values, links it in the 
   expect(topic.title).toBe('Radians, arcs and sectors');
   expect(SOURCE).toContain('<h1>Radians, arcs and sectors</h1>');
   const firstKey = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  expect(firstKey).toContain('href="trig-graphs.html"');
+  expect(firstKey).toContain('href="trig-graphs"');
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
   expect((warm.match(/href="trig-graphs\.html/g) ?? []).length).toBeGreaterThanOrEqual(2);
   // the Year 1 pages say "radians come in Radians, arcs and sectors": the title they name is this page's title

@@ -181,7 +181,7 @@ test('C5: the page carries the owner\'s wording: under 13, no name school or add
     'If something is worrying you or you feel unsafe, please tell a grown-up you trust, like a teacher or someone at home. You can also contact Childline.',
     'Your email address, only if you want a reply. We use it only to reply to you.',
   ]) assert.ok(contactText.includes(line), line);
-  assert.match(contactHtml, /<a href="privacy\.html">What we keep<\/a>/);
+  assert.match(contactHtml, /<a href="privacy">What we keep<\/a>/);
 });
 
 test('C5: a <noscript> says what else to do when JavaScript is off', () => {

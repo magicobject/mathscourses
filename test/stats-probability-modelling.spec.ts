@@ -135,7 +135,7 @@ test.describe('the figures and the notation are drawn', () => {
 
   test('the GCSE topic it builds on and the data set page are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../gcse/probability-basics.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../gcse/probability-basics"]').first()).toBeVisible();
     for (const path of ['/courses/gcse/probability-basics.html', '/courses/a-level-statistics/data-set.html']) {
       const response = await page.request.get(path);
       expect(response.ok(), path).toBe(true);

@@ -881,13 +881,13 @@ test('the page has the structure the plan asks for', async () => {
   expect(SOURCE).toContain(`href="#s-${plain(first).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)}"`);
   // builds on: the first Key box links the prerequisite, and the warm-up has a question that links it
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  expect(key).toContain('href="proof-methods.html"');
+  expect(key).toContain('href="proof-methods"');
   const topic = (TOPICS as { id: string; needs: string[]; status: string; year: number; words: string[] }[]).find((t) => t.id === 'proof-contradiction')!;
   expect(topic.needs).toEqual(['proof-methods']);
   expect(topic.status).toBe('live');
   expect(topic.year).toBe(2);
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
-  expect(warm).toContain('href="proof-methods.html"');
+  expect(warm).toContain('href="proof-methods"');
   expect((warm.match(/<div class="q"/g) ?? []).length).toBe(7);
   expect(warm).toContain('class="recap"');
   // exactly one flip section with two flip grids, a spot-the-mistake section, exam style, why it works, common traps, I can, where this goes next

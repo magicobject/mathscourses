@@ -1228,7 +1228,7 @@ test('the warm-up recaps each direct prerequisite with a link, the first Key box
   expect(warm).toContain('href="exponentials-logs.html');
   expect(warm).toContain('href="quadratics.html');
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  for (const need of t.needs) expect(key).toContain(`href="${need}.html"`);
+  for (const need of t.needs) expect(key).toContain(`href="${need}"`);
   expect(key).toContain('builds on');
   expect(SOURCE).toContain('<h2>Where this goes next</h2>');
   expect(SOURCE.indexOf('<h2>Where this goes next</h2>')).toBeGreaterThan(SOURCE.indexOf('<h2>I can'));

@@ -1867,7 +1867,7 @@ function showMarksSummary() {
   const rows = [...byTopic.entries()].sort((a, b) => a[1].earned / a[1].total - b[1].earned / b[1].total);
   list.replaceChildren();
   for (const [topic, r] of rows) {
-    const title = document.querySelector(`.pyr-node a[href="${topic}.html"]`)?.textContent?.trim() || (topic === 'stretch' ? 'Stretch papers' : topic);
+    const title = document.querySelector(`.pyr-node a[href="${topic}"]`)?.textContent?.trim() || (topic === 'stretch' ? 'Stretch papers' : topic);
     const li = el('li');
     li.append(el('a', { href: topic === 'stretch' ? 'stretch.html' : `${topic}.html`, text: title }), ` ${r.earned} of ${r.total} marks (${Math.round((r.earned / r.total) * 100)}%)`);
     list.append(li);

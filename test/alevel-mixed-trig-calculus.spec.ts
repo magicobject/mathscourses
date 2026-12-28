@@ -287,7 +287,7 @@ test('the multiple-choice question gives no option away in its clues, and each w
 test('the page links to the topics it uses in its opening box', () => {
   const opening = SOURCE.slice(0, SOURCE.indexOf('<h2>Exam style</h2>'));
   for (const topic of ['trig-graphs', 'trig-identities', 'trig-compound', 'trig-reciprocal-inverse', 'differentiation-standard', 'differentiation-rules', 'differentiation-applications', 'differentiation-implicit-param', 'integration-standard', 'integration-substitution', 'integration-parts']) {
-    expect(opening, topic).toContain(`href="${topic}.html"`);
+    expect(opening, topic).toContain(`href="${topic}"`);
   }
 });
 
@@ -298,7 +298,7 @@ test('the page is built, linked from the hub, and its questions are numbered for
   const ids = await page.locator('.q').evaluateAll((nodes) => nodes.map((n) => (n as HTMLElement).dataset.qid));
   expect(ids).toEqual(Array.from({ length: 10 }, (_, i) => `mixed-trig-calculus-${i + 1}`));
   await page.goto('/courses/a-level/');
-  await expect(page.getByRole('link', { name: 'Mixed problems: trigonometry and calculus' })).toHaveAttribute('href', 'mixed-trig-calculus.html');
+  await expect(page.getByRole('link', { name: 'Mixed problems: trigonometry and calculus' })).toHaveAttribute('href', 'mixed-trig-calculus');
 });
 
 test('typing a key marks a typed question right, and a slip shows its message', async ({ page }) => {

@@ -15,7 +15,7 @@ test('the 404 page\'s recovery links lead back into the real site', async ({ pag
   await page.goto('/this-page-does-not-exist.html');
 
   await page.getByRole('link', { name: 'Back to home' }).click();
-  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page).toHaveURL(/\/(index\.html)?$/);
   await expect(page).toHaveTitle(/Free Online Maths Courses/);
 });
 
@@ -35,5 +35,5 @@ test('a deep unknown URL still gets styles, scripts and working links', async ({
   expect(font).toMatch(/Fraunces|serif/);
   expect(failed.filter((u) => !/favicon/.test(u))).toEqual([]);
   await page.getByRole('link', { name: 'Back to home' }).click();
-  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page).toHaveURL(/\/(index\.html)?$/);
 });

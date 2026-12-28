@@ -135,16 +135,16 @@ test('the parents page names the real storage keys and links no removed page; th
   const text = (await page.locator('main').textContent()) ?? '';
   for (const name of ['mc-ks3-v1', 'mc-ks3-read', 'online']) expect(text).toContain(name);
   for (const removedPage of ['safeguarding', 'about', 'contact']) {
-    await expect(page.locator(`main a[href$="${removedPage}.html"]`), removedPage).toHaveCount(0);
+    await expect(page.locator(`main a[href$="${removedPage}"]`), removedPage).toHaveCount(0);
   }
   // the storage names it states are the ones the book really writes
   const code = readFileSync(join(ROOT, 'public/js/book.mjs'), 'utf8');
   expect(code).toContain('`mc-${BOOK_ID}-v1`');
   expect(code).toContain('`mc-${BOOK_ID}-read`');
   await page.goto('/courses/ks3/teachers.html');
-  for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}.html"]`)).toHaveCount(1);
-  await expect(page.locator('a[href="scheme.html"]').first()).toBeVisible();
-  await expect(page.locator('a[href="y7-ready.html"]')).not.toHaveCount(0);
+  for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}"]`)).toHaveCount(1);
+  await expect(page.locator('a[href="scheme"]').first()).toBeVisible();
+  await expect(page.locator('a[href="y7-ready"]')).not.toHaveCount(0);
   expect(await page.locator('main').innerText()).not.toMatch(/audio-review|recordings/i);
 });
 
@@ -205,22 +205,22 @@ test('the scheme of work lists every unit once, in syllabus order, in three term
   await expect(page.locator('main')).toContainText('Block 1 (autumn)');
   await expect(page.locator('main')).toContainText('Block 3 (summer)');
   await expect(page.locator('.ks3-tag')).toHaveCount(2);
-  const hrefs = await page.locator('main a[href$=".html"]').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
+  const hrefs = await page.locator('main a[href]:not([href^="#"]):not([href*=":"])').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
   expect(hrefs.length).toBeGreaterThan(ALL.length);
   for (const href of new Set(hrefs)) expect((await request.get(`/courses/ks3/${href}`)).ok(), href).toBe(true);
 });
 
 test('the course points onward and back: KS2 to KS3, KS3 to GCSE, and Ready for GCSE? back to the new Year 9 units', async ({ page, request }) => {
   await page.goto('/courses/ks2/y6-ready-secondary.html');
-  await expect(page.locator('a[href="../ks3/index.html"]')).toHaveCount(1);
-  await expect(page.locator('a[href="../ks3/y7-ready.html"]')).toHaveCount(1);
+  await expect(page.locator('a[href="../ks3/"]')).toHaveCount(1);
+  await expect(page.locator('a[href="../ks3/y7-ready"]')).toHaveCount(1);
   await page.goto('/courses/ks3/');
-  await expect(page.locator('a[href="../gcse/index.html"]')).toHaveCount(1);
-  await expect(page.locator('a[href="../ks2/index.html"]')).toHaveCount(1);
+  await expect(page.locator('a[href="../gcse/"]')).toHaveCount(1);
+  await expect(page.locator('a[href="../ks2/"]')).toHaveCount(1);
   await page.goto('/courses/ks3/y9-ready-gcse.html');
-  await expect(page.locator('a[href="../gcse/index.html"]')).not.toHaveCount(0);
+  await expect(page.locator('a[href="../gcse/"]')).not.toHaveCount(0);
   for (const id of ['y9-simultaneous', 'y9-trig-angles', 'y9-statistics-compare']) {
-    expect(await page.locator(`a[href="${id}.html"]`).count(), `${id} is linked from its area`).toBeGreaterThanOrEqual(2);
+    expect(await page.locator(`a[href="${id}"]`).count(), `${id} is linked from its area`).toBeGreaterThanOrEqual(2);
     expect((await request.get(`/courses/ks3/${id}.html`)).ok(), id).toBe(true);
   }
   for (const href of ['/courses/gcse/index.html', '/courses/ks2/index.html']) expect((await request.get(href)).ok(), href).toBe(true);

@@ -1352,7 +1352,7 @@ test('the wording the reviews asked for is on the page', () => {
   expect(SOURCE).toContain('The integral is a signed area.');
   expect(SOURCE).toContain('The case {m:k=0} is left out, because dividing by 0 is not possible.');
   expect(SOURCE).toContain('The power rule does not work on a power of cos(x).');
-  expect(SOURCE).toContain('That rule works for a power of x. For a power of a linear bracket such as {m:(2x+1)^2} you also divide by the number in front of x (see section 8 of <a href="integration-basics.html">Integration as reverse differentiation</a>). The bracket {m:e^x+3} is not linear, so neither rule applies: expand it.');
+  expect(SOURCE).toContain('That rule works for a power of x. For a power of a linear bracket such as {m:(2x+1)^2} you also divide by the number in front of x (see section 8 of <a href="integration-basics">Integration as reverse differentiation</a>). The bracket {m:e^x+3} is not linear, so neither rule applies: expand it.');
   expect(SOURCE).not.toMatch(/rule works for a power of x, or of a linear bracket/);
   // the linear-bracket rule needs the division by a: (2x+1)^2 from 0 to 1 is 13/3, and (2x+1)^3/3 would give 26/3
   expect(I((x) => (2 * x + 1) ** 2, 0, 1)).toBeCloseTo(13 / 3, 8);
@@ -1363,7 +1363,7 @@ test('the wording the reviews asked for is on the page', () => {
   expect(SOURCE).toContain('Moving the graph of {m:ln x} sideways by {m:frac(b, a)} moves its gradients with it');
   expect(SOURCE).toContain('<h3>Worked example: tan squared</h3>');
   expect(SOURCE).toContain('<b>Reminders.</b>');
-  expect(SOURCE).toContain('If you have done <a href="trapezium-rule.html">The trapezium rule</a>: it estimated');
+  expect(SOURCE).toContain('If you have done <a href="trapezium-rule">The trapezium rule</a>: it estimated');
   expect(SOURCE).toContain('is negative for {m:x<root(3, 4)}');
   // tan^2 x = sec^2 x - 1, so its integral is tan x - x
   for (const x of [0.3, 0.9, 1.3]) expect(D((t) => Math.tan(t) - t, x)).toBeCloseTo(Math.tan(x) ** 2, 5);

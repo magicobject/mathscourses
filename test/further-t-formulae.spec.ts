@@ -171,7 +171,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('the A-level topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const target of ['trig-compound', 'integration-substitution']) {
-      await expect(page.locator(`a[href="../a-level/${target}.html"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="../a-level/${target}"]`).first()).toBeVisible();
       expect((await page.request.get(`/courses/a-level/${target}.html`)).ok()).toBe(true);
     }
   });

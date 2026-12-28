@@ -1311,7 +1311,7 @@ test('the page builds on Functions and Trigonometric identities and equations, l
   expect(t.title).toBe('Reciprocal and inverse trigonometric functions');
   expect(SOURCE).toContain('<h1>Reciprocal and inverse trigonometric functions</h1>');
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  for (const need of t.needs) expect(key, `the first Key box links ${need}`).toContain(`href="${need}.html"`);
+  for (const need of t.needs) expect(key, `the first Key box links ${need}`).toContain(`href="${need}"`);
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
   for (const need of t.needs) expect(warm, `the warm-up links ${need}`).toContain(`href="${need}.html`);
   // every direct need has a warm-up question that sends the student to its page (a question whose hint links it)

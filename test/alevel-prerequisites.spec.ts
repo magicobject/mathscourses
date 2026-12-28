@@ -63,7 +63,7 @@ test.describe('the "Also uses" exception covers that span only', () => {
     ['year-one', { id: 'year-one', year: 1, status: 'live', needs: [] }],
     ['year-two', { id: 'year-two', year: 2, status: 'live', needs: [] }],
   ]);
-  const alsoUses = (href: string) => `<p class="qtext">Q <span class="uses"><b>Also uses:</b> <a href="${href}.html">T</a>.</span></p>`;
+  const alsoUses = (href: string) => `<p class="qtext">Q <span class="uses"><b>Also uses:</b> <a href="${href}">T</a>.</span></p>`;
   const page = topicsById.get('page')!;
 
   test('a Year 1 topic inside an "Also uses" span is allowed', () => {
@@ -71,8 +71,8 @@ test.describe('the "Also uses" exception covers that span only', () => {
   });
 
   test('the same link outside the span is still refused', () => {
-    expect(findOutsideLinks(page, '<p>See <a href="year-one.html">T</a>.</p>', topicsById)).toEqual(['page->year-one']);
-    expect(findOutsideLinks(page, '<p class="uses"><b>Uses:</b> <a href="year-one.html">T</a></p>', topicsById)).toEqual(['page->year-one']);
+    expect(findOutsideLinks(page, '<p>See <a href="year-one">T</a>.</p>', topicsById)).toEqual(['page->year-one']);
+    expect(findOutsideLinks(page, '<p class="uses"><b>Uses:</b> <a href="year-one">T</a></p>', topicsById)).toEqual(['page->year-one']);
   });
 
   test('a Year 2 topic that is not a prerequisite is refused even inside the span', () => {

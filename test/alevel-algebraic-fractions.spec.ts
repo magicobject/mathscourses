@@ -808,9 +808,9 @@ test('multiple-choice options are plain text: no maths markup and no spoken frac
 
 test('the first Key box links the prerequisite, and the warm-up links it too', () => {
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  expect(key).toContain('href="polynomials.html"');
+  expect(key).toContain('href="polynomials"');
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
-  expect(warm).toContain('href="polynomials.html"');
+  expect(warm).toContain('href="polynomials"');
 });
 
 // ---------- the pictures ----------

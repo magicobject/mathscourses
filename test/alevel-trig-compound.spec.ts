@@ -1460,7 +1460,7 @@ test('the page builds on Reciprocal and inverse trigonometric functions, links i
   expect(t.title).toBe('Addition formulae, double angles and the R-form');
   expect(SOURCE).toContain('<h1>Addition formulae, double angles and the R-form</h1>');
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  for (const need of t.needs) expect(key, `the first Key box links ${need}`).toContain(`href="${need}.html"`);
+  for (const need of t.needs) expect(key, `the first Key box links ${need}`).toContain(`href="${need}"`);
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
   for (const need of t.needs) expect(warm, `the warm-up links ${need}`).toContain(`href="${need}.html`);
   // every direct need has a warm-up question that sends the student to its page (a question whose hint links it)

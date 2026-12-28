@@ -128,7 +128,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('the topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const prerequisite of ['taylor-series-limits', 'second-order-particular']) {
-      await expect(page.locator(`a[href="${prerequisite}.html"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="${prerequisite}"]`).first()).toBeVisible();
       expect((await page.request.get(`/courses/further-pure/${prerequisite}.html`)).ok()).toBe(true);
     }
   });

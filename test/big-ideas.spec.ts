@@ -126,7 +126,7 @@ test.describe('the strand as a whole', () => {
   test(`the hub (${BIG_IDEAS_HUB_PATH}) links to every page of the strand (in the map of ideas and in the list by age), and each page links back`, async ({ page }) => {
     await page.goto(BIG_IDEAS_HUB_PATH);
     for (const bigIdeasPage of BIG_IDEAS_IDEA_DATA) {
-      await expect(page.locator(`section a[href="${bigIdeasPage.id}.html"]`), bigIdeasPage.path).toHaveCount(2);
+      await expect(page.locator(`section a[href="${bigIdeasPage.id}"]`), bigIdeasPage.path).toHaveCount(2);
       await page.goto(bigIdeasPage.path);
       await expect(page.getByRole('link', { name: /All the big ideas/ })).toHaveAttribute('href', './');
       await page.goto(BIG_IDEAS_HUB_PATH);

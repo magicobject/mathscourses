@@ -134,7 +134,7 @@ test.describe('the Further Statistics hub', () => {
   test('the route lists nine stages and links every live topic once', async ({ page }) => {
     await page.goto(FSTATS_BOOK_PATH);
     await expect(page.locator('#route .route-stage')).toHaveCount(9);
-    for (const topic of FSTATS_TOPIC_DATA) await expect(page.locator(`#route a[href="${topic.id}.html"]`), topic.id).toHaveCount(FSTATS_TOPICS.some((live) => live.path.endsWith(`/${topic.id}.html`)) ? 1 : 0);
+    for (const topic of FSTATS_TOPIC_DATA) await expect(page.locator(`#route a[href="${topic.id}"]`), topic.id).toHaveCount(FSTATS_TOPICS.some((live) => live.path.endsWith(`/${topic.id}.html`)) ? 1 : 0);
   });
 
   test('the tables page shows every table in a labelled region a keyboard can reach', async ({ page }) => {

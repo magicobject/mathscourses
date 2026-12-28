@@ -115,7 +115,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
   test('the topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="divisibility-euclid.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="divisibility-euclid"]').first()).toBeVisible();
     expect((await page.request.get('/courses/further-pure/divisibility-euclid.html')).ok()).toBe(true);
   });
 

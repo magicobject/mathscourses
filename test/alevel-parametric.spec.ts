@@ -1410,7 +1410,7 @@ test('the page keeps to its scope: calculus only in lesson 7 and the recap that 
     // lesson 7 and its check set are the one place for calculus, and the recap question and the links that prepare for it
     .replace(/<section>\s*<div class="wrap narrow">\s*<h2>7\.[\s\S]*?<\/section>\s*<section class="ckw">[\s\S]*?<\/section>/, ' ')
     .replace(/<div class="q"[^>]*>\s*<p class="qtext">Work out[\s\S]*?<div class="solution">[\s\S]*?<\/div>\s*<\/div>/, ' ')
-    .replace(/<a href="definite-integrals\.html">[^<]*<\/a>/g, ' '));
+    .replace(/<a href="definite-integrals\">[^<]*<\/a>/g, ' '));
   expect(text.match(/differentiat|derivative|integrat|integral|rate of change|maclaurin|dy\/dx/i)?.[0]).toBeUndefined();
   // only the topics this one needs: no reciprocal functions, no addition or double-angle formulae
   expect(text.match(/\bsec\b|cosec|\bcot\b|double-angle|addition formula|R-form/i)?.[0]).toBeUndefined();
@@ -1471,7 +1471,7 @@ test('the page builds on Functions, Trigonometric identities, Circles and Defini
   expect(t.title).toBe('Parametric equations');
   expect(SOURCE).toContain('<h1>Parametric equations</h1>');
   const key = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  for (const need of t.needs) expect(key, `the first Key box links ${need}`).toContain(`href="${need}.html"`);
+  for (const need of t.needs) expect(key, `the first Key box links ${need}`).toContain(`href="${need}"`);
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
   for (const need of t.needs) expect(warm, `the warm-up links ${need}`).toContain(`href="${need}.html`);
   // every direct need has a warm-up question that sends the student to its page (a question whose hint links it)

@@ -83,7 +83,7 @@ test('the parents page names the real storage keys, and the teachers page links 
   const text = await page.locator('main').innerText();
   for (const name of ['mc-ks2-v1', 'mc-ks2-read', 'online']) expect(text).toContain(name);
   await page.goto('/courses/ks2/teachers.html');
-  for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}.html"]`)).toHaveCount(1);
+  for (const year of YEARS) await expect(page.locator(`a[href="key/y${year}"]`)).toHaveCount(1);
   expect(await page.locator('[data-mission]').count()).toBe(ALL.length);
   expect(await page.locator('main').innerText()).not.toMatch(/audio-review|recordings/i);
 });
@@ -324,7 +324,7 @@ test('hub: every live card is one whole-card link with a child-friendly line; th
   // A click anywhere on the card, not just on the title, opens the mission.
   const id = await first.getAttribute('data-mission');
   await first.click({ position: { x: 8, y: 8 } });
-  await expect(page).toHaveURL(new RegExp(`${id}\\.html$`));
+  await expect(page).toHaveURL(new RegExp(`${id}\(\.html)?$`));
 });
 
 test('every hands-on tool has a one-line instruction above it', async ({ page }) => {

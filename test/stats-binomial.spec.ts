@@ -145,7 +145,7 @@ test.describe('the figures and the notation are drawn', () => {
 
   test('the A-level topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../a-level/binomial-positive.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../a-level/binomial-positive"]').first()).toBeVisible();
     const response = await page.request.get('/courses/a-level/binomial-positive.html');
     expect(response.ok()).toBe(true);
   });

@@ -146,7 +146,7 @@ test.describe('the figures carry their data', () => {
     }
     const response = await page.request.get('/courses/a-level-statistics/data-set.html');
     expect(response.ok()).toBe(true);
-    expect(await page.locator('main a[href="data-set.html"]').count()).toBeGreaterThanOrEqual(3);
+    expect(await page.locator('main a[href="data-set"]').count()).toBeGreaterThanOrEqual(3);
   });
 
   test('"Skip to the lesson" goes to the first lesson heading, and no id is used twice', async ({ page }) => {

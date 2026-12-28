@@ -101,7 +101,7 @@ test.describe('the page', () => {
     await expect(page.getByText('If you are under 13, please ask a parent, carer or teacher to send this for you.')).toBeVisible();
     await expect(page.getByText("Please don't put your name, school or address in the message.")).toBeVisible();
     await expect(page.getByText('If something is worrying you or you feel unsafe, please tell a grown-up you trust, like a teacher or someone at home. You can also contact Childline.')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'What we keep', exact: true })).toHaveAttribute('href', 'privacy.html');
+    await expect(page.getByRole('link', { name: 'What we keep', exact: true })).toHaveAttribute('href', 'privacy');
     await expect(sectionOf(page).getByText('Your email address, only if you want a reply. We use it only to reply to you.')).toBeVisible();
 
     await expect(topicSelect(page).locator('option')).toHaveText(['Choose one', ...Object.values(CONTACT_TOPIC_LABELS)]);

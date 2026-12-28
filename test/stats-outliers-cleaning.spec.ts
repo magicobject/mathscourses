@@ -123,7 +123,7 @@ test.describe('the figures and the data-set tables carry their data', () => {
     await expect(page.locator('#lerwick-december tbody tr')).toHaveCount(30);
     const response = await page.request.get('/courses/a-level-statistics/data-set.html');
     expect(response.ok()).toBe(true);
-    expect(await page.locator('main a[href="data-set.html"]').count()).toBeGreaterThanOrEqual(4);
+    expect(await page.locator('main a[href="data-set"]').count()).toBeGreaterThanOrEqual(4);
   });
 
   test('"Skip to the lesson" goes to the first lesson heading, and no id is used twice', async ({ page }) => {

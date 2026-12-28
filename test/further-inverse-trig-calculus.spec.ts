@@ -119,7 +119,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
   test('the topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
     for (const topic of ['trig-reciprocal-inverse', 'differentiation-rules', 'integration-substitution']) {
-      await expect(page.locator(`a[href="../a-level/${topic}.html"]`).first()).toBeVisible();
+      await expect(page.locator(`a[href="../a-level/${topic}"]`).first()).toBeVisible();
       expect((await page.request.get(`/courses/a-level/${topic}.html`)).ok(), topic).toBe(true);
     }
   });

@@ -141,8 +141,8 @@ test.describe('the figures and the notation are drawn', () => {
 
   test('the topics it builds on and the data set page are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../gcse/conditional-probability.html"]').first()).toBeVisible();
-    await expect(page.locator('a[href="probability-laws.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../gcse/conditional-probability"]').first()).toBeVisible();
+    await expect(page.locator('a[href="probability-laws"]').first()).toBeVisible();
     for (const path of ['/courses/gcse/conditional-probability.html', '/courses/a-level-statistics/data-set.html', '/courses/a-level-statistics/probability-laws.html']) {
       const response = await page.request.get(path);
       expect(response.ok(), path).toBe(true);

@@ -565,7 +565,7 @@ test('the first Key box links the two direct prerequisites, only those, and the 
   const linked = [...key.matchAll(/href="([a-z0-9-]+)\.html"/g)].map((m) => m[1]);
   expect(linked.sort()).toEqual(['differentiation-rules', 'integration-standard']);
   const warm = /<section class="ckw">[\s\S]*?<\/section>/.exec(SOURCE)![0];
-  for (const id of topic.needs) expect(warm).toContain(`href="${id}.html"`);
+  for (const id of topic.needs) expect(warm).toContain(`href="${id}"`);
   // every word on the page's strip, and every {term:} on the page, is in the glossary
   const ids = new Set(TERMS.map((t: { id: string }) => t.id));
   for (const w of topic.words) expect(ids.has(w), `glossary term ${w}`).toBe(true);

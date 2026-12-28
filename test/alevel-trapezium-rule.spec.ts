@@ -999,7 +999,7 @@ test('the page builds on Definite integrals and area, links it in the first Key 
   expect(topic.status).toBe('live'); expect(topic.year).toBe(2); expect(topic.needs).toEqual(['definite-integrals', 'differentiation-applications']); expect(topic.title).toBe('The trapezium rule');
   expect(SOURCE).toContain('<h1>The trapezium rule</h1>');
   const firstKey = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)![1];
-  expect(firstKey).toContain('href="definite-integrals.html"');
+  expect(firstKey).toContain('href="definite-integrals"');
   const warm = /<h2>Warm-up[\s\S]*?<\/section>/.exec(SOURCE)![0];
   expect((warm.match(/href="definite-integrals\.html/g) ?? []).length).toBeGreaterThanOrEqual(2);
   const ids = new Set((GLOSSARY as { id: string }[]).map((g) => g.id));
@@ -1020,7 +1020,7 @@ test('the page builds on Definite integrals and area, links it in the first Key 
   const text = plain(SOURCE);
   expect(text).not.toMatch(/AQA and Edexcel|\[AQA, Edexcel\]/);
   expect(text).toContain('Three reminders.');
-  expect(firstKey).toContain('href="differentiation-applications.html"');
+  expect(firstKey).toContain('href="differentiation-applications"');
   expect((warm.match(/href="differentiation-applications\.html/g) ?? []).length).toBeGreaterThanOrEqual(1);
   // the trapezium rule is marked Given and the page says to check the board's sheet
   expect(text).toContain('The trapezium rule itself is [Given]: check your own board\'s formula sheet to be sure.');

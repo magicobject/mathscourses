@@ -161,7 +161,7 @@ test.describe('the page navigation and notation work', () => {
 
   test('the A-level Pure topic it builds on is linked and opens', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('a[href="../a-level/vectors-2d.html"]').first()).toBeVisible();
+    await expect(page.locator('a[href="../a-level/vectors-2d"]').first()).toBeVisible();
     expect((await page.request.get('/courses/a-level/vectors-2d.html')).ok()).toBe(true);
   });
 
