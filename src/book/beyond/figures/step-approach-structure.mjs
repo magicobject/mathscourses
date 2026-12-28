@@ -33,7 +33,7 @@ function circleAndOrigin() {
   const radius = 2;
   const nearest = centre + radius;
   const furthest = centre - radius;
-  const p = equal({ xmin: -4, xmax: 2.4, height: 440, grid: false, ticks: false, xlabel: 'Re', ylabel: 'Im' });
+  const p = equal({ xmin: -4, xmax: 2.4, height: 440, right: 68, grid: false, ticks: false, xlabel: 'Re', ylabel: 'Im' });
   p.parametric((t) => centre + radius * Math.cos(t), (t) => radius * Math.sin(t), 0, 2 * Math.PI);
   p.line(furthest, 0, nearest, 0, { cls: 'curve' });
   p.line(centre, 0, centre, -radius, { cls: 'guide' });
@@ -73,7 +73,7 @@ function gameTree() {
   body += `<g transform="rotate(-90 24 196)">${text(24, 196, 'the same game: w', { cls: 'small' })}</g>`;
   return wrap(frame('fig-structure-game', 'A tree diagram of the die game, with a branch that leads back to the start',
     'From Ann to throw, a branch labelled 1/6 goes to Ann wins and a branch labelled 5/6 goes to Ben to throw. From there, a branch labelled 1/6 goes to Ben wins and a branch labelled 5/6 goes to Ann to throw again. A curved arrow leads from that box back to the start, labelled the same game: w.',
-    body, { height: 380 }),
+    `<g transform="translate(10,0)">${body}</g>`, { height: 380, width: 530 }),
   'w is the chance that Ann wins, counted from the start. If both miss, the chance from there on is w again.');
 }
 

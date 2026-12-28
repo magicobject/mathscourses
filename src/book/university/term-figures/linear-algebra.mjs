@@ -14,7 +14,7 @@ function basisDiagram() {
   arrowFrom(picture, ORIGIN, [5, 1], { colour: 'ink' });
   arrowFrom(picture, ORIGIN, [1, 1], { colour: 'strand', width: 6 });
   arrowFrom(picture, ORIGIN, [1, -1], { colour: 'strand', width: 6 });
-  picture.text(1.6, 2.6, '3 of (1, 1)', { cls: 'small', anchor: 'end' }).text(4.2, 2.4, '2 of (1, -1)', { cls: 'small', anchor: 'start' });
+  picture.text(1.8, 2.6, '3 of (1, 1)', { cls: 'small', anchor: 'end' }).text(4.2, 2.4, '2 of (1, -1)', { cls: 'small', anchor: 'start' });
   return picture.svg(opts('basis', 'One arrow made from two basis arrows', 'Two short thick arrows from the origin, to (1, 1) and (1, minus 1), are the basis. A dashed path goes along three lots of the first and then two lots of the second. A solid arrow goes straight from the origin to the end of the path, at (5, 1).'));
 }
 

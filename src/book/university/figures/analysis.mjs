@@ -80,7 +80,7 @@ const twoBooks = () => {
 export const halvingPieces = (termCount) => Array.from({ length: termCount }, (_, index) => ({ from: 1 - 1 / 2 ** index, to: 1 - 1 / 2 ** (index + 1), size: 1 / 2 ** (index + 1) }));
 
 /** Keeps a picture inside a numbered step wide enough on a phone: it starts at the edge of the list, not after the number. */
-const inStep = (svg, caption) => `<figure class="figure-lg" style="margin:14px 0 14px -38px">${svg.replace('<svg ', '<svg style="max-width:480px" ')}<figcaption>${caption}</figcaption></figure>`;
+const inStep = (svg, caption) => `<figure class="figure-lg uni-in-step">${svg.replace('<svg ', '<svg style="max-width:480px" ')}<figcaption>${caption}</figcaption></figure>`;
 
 const STEP_WIDTH = 370;
 
@@ -108,6 +108,7 @@ const halving = () => {
 /** The bundles of the harmonic series drawn on the page, each as the numbers under its fractions 1/n. */
 export const BUNDLES = [[3, 4], [5, 6, 7, 8], [9, 10, 11, 12, 13, 14, 15, 16]];
 
+const BUNDLES_WIDTH = 410;
 const bundles = () => {
   const [baseline, unit, columnWidth] = [236, 300, 46];
   const column = (x, heights, fill) => {
@@ -118,7 +119,7 @@ const bundles = () => {
     }).join('');
   };
   const groups = BUNDLES.map((denominators, index) => {
-    const centre = [60, 182, 308][index];
+    const centre = [66, 196, 326][index];
     const equalPart = 1 / denominators.at(-1);
     const [first, last] = [denominators[0], denominators.at(-1)];
     return column(centre - columnWidth - 3, denominators.map((n) => 1 / n), TINT)
@@ -131,7 +132,7 @@ const bundles = () => {
     + seg(16, 380, 52, 380, 'curve-b') + text(60, 389, 'height 1/2', { anchor: 'start' });
   const picture = frame('analysis-bundles', 'Each bundle of terms stacked beside equal parts that make a half',
     'Three pairs of upright stacks on one scale, with a dashed level line at height one half. In each pair, the left stack is the terms of a bundle piled up: 1/3 and 1/4, then 1/5 to 1/8, then 1/9 to 1/16. The right stack is equal parts: two quarters, four eighths, eight sixteenths. Each right stack reaches exactly the dashed line, and each left stack rises above it.',
-    groups + seg(8, halfY, STEP_WIDTH - 8, halfY, 'curve-b') + key, { width: STEP_WIDTH, height: 404 });
+    groups + seg(8, halfY, BUNDLES_WIDTH - 8, halfY, 'curve-b') + key, { width: BUNDLES_WIDTH, height: 404 });
   return inStep(picture, 'The equal parts are two quarters, four eighths and eight sixteenths: exactly a half each time. Every bundle is taller, so every bundle adds more than a half.');
 };
 

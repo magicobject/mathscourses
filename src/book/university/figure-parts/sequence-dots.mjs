@@ -3,7 +3,7 @@
 // The picture is 420 wide, so that its labels stay readable on a phone.
 import { dot, frame, rect, seg, text } from '../../alevel/term-figures/draw.mjs';
 
-const WIDTH = 420;
+const WIDTH = 434;
 const HEIGHT = 440;
 const PLOT_LEFT = 58;
 const PLOT_RIGHT = 336;
