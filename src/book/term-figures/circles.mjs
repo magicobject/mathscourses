@@ -26,7 +26,7 @@ export const FIGS = {
   'tangent': (() => {
     const T = ON(0);
     return fig('A circle with a straight line that just touches the edge at one point, labelled as a tangent; a dashed radius to that point meets the tangent at a right angle',
-      `${outline()}${line([T[0], 14], [T[0], 186], { stroke: COL.pink, w: 4.5 })}${line(C, T, { dash: '7 6', w: 2.5 })}${rightMark(T, [T[0], T[1] - 30], [T[0] - 30, T[1]], 14)}${centre()}${dot(T, COL.pink, 6)}${txt(T[0] + 10, T[1] - 52, 'tangent', { anchor: 'start', color: COL.pink, size: 18 })}${txt(T[0] + 10, T[1] + 36, 'touches at', { anchor: 'start', size: 13, color: COL.grey, halo: false })}${txt(T[0] + 10, T[1] + 52, 'one point', { anchor: 'start', size: 13, color: COL.grey, halo: false })}`);
+      `${outline()}${line([T[0], 14], [T[0], 186], { stroke: COL.pink, w: 4.5 })}${line(C, T, { dash: '7 6', w: 2.5 })}${rightMark(T, [T[0], T[1] - 30], [T[0] - 30, T[1]], 14)}${centre()}${dot(T, COL.pink, 6)}${txt(T[0] + 5, T[1] - 52, 'tangent', { anchor: 'start', color: COL.pink, size: 18 })}${txt(T[0] + 5, T[1] + 36, 'touches at', { anchor: 'start', size: 13, color: COL.grey, halo: false })}${txt(T[0] + 10, T[1] + 52, 'one point', { anchor: 'start', size: 13, color: COL.grey, halo: false })}`);
   })(),
 
   'circumference': fig('A circle with its edge drawn thick and pink, and small arrows showing that the line goes all the way round',
