@@ -272,7 +272,7 @@ function mappingNotFunction() {
     + text(120, 100, '4') + text(120, 230, '9')
     + arrow(140, 94, 370, 66, { width: 3 }) + arrow(140, 100, 370, 134, { width: 3 }) + arrow(140, 224, 370, 196, { width: 3 }) + arrow(140, 232, 370, 264, { width: 3 })
     + text(400, 74, '2') + text(400, 142, '\u22122') + text(400, 204, '3') + text(400, 272, '\u22123')
-    + text(260, 316, 'one input with two outputs:', { cls: 'small' }) + text(260, 344, 'a mapping, not a function', { cls: 'small' });
+    + text(260, 307, 'one input with two outputs:', { cls: 'small' }) + text(260, 333, 'a mapping, not a function', { cls: 'small' });
   return frame('mapping', 'A mapping that is not a function', 'Inputs 4 and 9 on the left and outputs on the right. From 4 two arrows leave, to 2 and to minus 2. From 9 two arrows leave, to 3 and to minus 3. This is the mapping x goes to plus or minus the square root of x. It is a mapping, but not a function, because an input has two outputs.', body, { height: 340 });
 }
 
