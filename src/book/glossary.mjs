@@ -1716,7 +1716,7 @@ export const GLOSSARY = [
     "term": "Circumference",
     "strand": "g",
     "level": "F",
-    "def": "The distance all the way round the edge of a circle. It is the perimeter of a circle.",
+    "def": "The line all the way round the edge of a circle. The length of this line is the perimeter of the circle.",
     "example": [
       "C = &pi; &times; d, or C = 2 &times; &pi; &times; r, where d is the diameter and r is the radius.",
       "A circle with diameter 10 cm has circumference &pi; &times; 10 = 31.4 cm (to 1 d.p.)."

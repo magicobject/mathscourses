@@ -583,7 +583,7 @@ export const EXTENSIONS = {
 <p>You can find the area of any triangle from its three sides alone. Let s be half the perimeter. Then the area is &radic;(s(s &minus; a)(s &minus; b)(s &minus; c)). This is called Heron's formula. For the 3, 4, 5 triangle, s = 6 and the area is &radic;(6 &times; 3 &times; 2 &times; 1) = 6.</p>`,
     next: {
       'rates-of-change': 'the area under a graph is estimated by splitting it into rectangles, triangles and trapezia.',
-      circles: 'the circumference and area of a circle are the perimeter and area of a curved shape.',
+      circles: 'the length of the circumference and the area of a circle are the perimeter and area of a curved shape.',
       'sine-cosine-rules': 'the area of any triangle is &frac12;ab sin C.',
       solids: 'surface area is the total area of the faces, and the volume of a prism is the cross-section area times the length.',
     },
@@ -1067,7 +1067,7 @@ export const EXTENSIONS = {
     ],
     subjects: [
       { subject: 'Geography', note: 'The Earth\'s circumference round the equator is about 40 000 km, so its radius is about 40 000 &divide; (2&pi;), roughly 6400 km.' },
-      { subject: 'Engineering', note: 'A wheel with a diameter of 0.7 m moves forward by its circumference, &pi; &times; 0.7 = 2.2 m (to 1 dp), for each full turn.' },
+      { subject: 'Engineering', note: 'A wheel with a diameter of 0.7 m moves forward by the length of its circumference, &pi; &times; 0.7 = 2.2 m (to 1 dp), for each full turn.' },
       { subject: 'Physics', note: 'A satellite on a circular orbit travels the circumference of the circle in one orbit, so speed = 2&pi;r &divide; time for one orbit.' },
     ],
     puzzle: {
