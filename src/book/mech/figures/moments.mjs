@@ -183,7 +183,7 @@ function beamFigure(id, { title, desc, length, supports = [], loads = [], distan
     parts.push(`<g class="dimension"${data} data-label="${esc(distance.label)}">${guide(distance.from, fromX)}${guide(distance.to, toX)}`
       + `<line class="axis" x1="${fmt(fromX)}" y1="${y}" x2="${fmt(toX)}" y2="${y}"/>`
       + `<line class="tick" x1="${fmt(fromX)}" y1="${y - 8}" x2="${fmt(fromX)}" y2="${y + 8}"/><line class="tick" x1="${fmt(toX)}" y1="${y - 8}" x2="${fmt(toX)}" y2="${y + 8}"/>`
-      + `<text class="svg-t small" x="${fmt((fromX + toX) / 2)}" y="${y - 12}" text-anchor="middle">${label(distance.label)}</text></g>`);
+      + `<text class="svg-t small" x="${fmt(distance.textAfter === true ? toX + 12 : (fromX + toX) / 2)}" y="${distance.textAfter === true ? y + 10 : y - 12}" text-anchor="${distance.textAfter === true ? 'start' : 'middle'}">${label(distance.label)}</text></g>`);
   });
   const noteY = firstRow + distances.length * 52 - 4;
   for (const note of notes) parts.push(`<text class="svg-t small" x="${fmt(x(note.at))}" y="${noteY}" text-anchor="middle">${label(note.text)}</text>`);

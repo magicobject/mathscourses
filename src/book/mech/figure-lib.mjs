@@ -421,7 +421,11 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
     body === 'particle' && bodyLabel ? `<text class="svg-t small" x="${cx + 18}" y="${particleLabelY}" text-anchor="start">${label(bodyLabel)}</text>` : '',
     arrowsSvg(laidOut, [], isAnotherBook ? null : surface === 'below' ? surfaceY : Infinity),
     key ? keySvg(laidOut.map((arrow) => arrow.kind), height - 16) : '',
-    ...marks.map((mark) => { requireNumbers('forceDiagram', { 'a mark’s from': mark.from, 'a mark’s to': mark.to }); return angleMarkSvg(cx, cy, roomFor(mark, 64)); }),
+    ...marks.map((mark) => { requireNumbers('forceDiagram', { 'a mark’s from': mark.from, 'a mark’s to': mark.to }); if (!mark.at) return angleMarkSvg(cx, cy, roomFor(mark, 64));
+      // A mark away from the particle: at the foot of an arrow, against a faint dashed line for the direction it is measured from.
+      const [x, y] = mark.at;
+      const [endX, endY] = polar(x, y, mark.radius + 40, mark.to);
+      return `<line class="guide" x1="${fmt(x)}" y1="${fmt(y)}" x2="${fmt(endX)}" y2="${fmt(endY)}"/>${angleMarkSvg(x, y, mark)}`; }),
   ];
   return wrap('forceDiagram', { id, title, desc }, WIDTH, height, pieces.join(''), ` data-body="${body}"${surface === null ? '' : ` data-surface="${surface}"`}`);
 }
