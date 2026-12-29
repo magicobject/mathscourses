@@ -79,7 +79,7 @@ Status: to do. This changes the owner's decision of 22 Dec 2026 on the three cho
 
 **R23. Sound on iPad and iPhone.** Not yet checked on a real device: the first tap must unlock sound, and the mute switch on the side of an iPhone silences WebAudio chimes but not the voice. Status: to check on a device.
 
-**R24. A grown-up's first visit.** The page a parent lands on gives no 20-second "how this works" (sound on, one mission a day, sit beside the child for the first one). What to do: three lines on the hub above the missions, for the grown-up, folded after the first visit. Status: to do when the course is opened up.
+**R24. A grown-up's first visit.** The page a parent lands on gives no 20-second "how this works" (sound on, one mission a day, sit beside the child for the first one). What to do: three lines on the hub above the missions, for the grown-up, folded after the first visit. Status: **done 29 Dec 2026** (owner: "put it live"): indexed, in the sitemap, linked from the Courses page, the home page and the Parents page; "Work in progress" removed.
 
 ## Order of work
 1. R1, R2, R3, R8 (part), R10, R12, R21: built in the PR that adds this file.

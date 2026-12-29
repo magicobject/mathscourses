@@ -12,7 +12,8 @@ for (const id of live) {
   test(`${path}: steps through to the sticker, marks a typed answer and a choice, and keeps its place`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
-    await expect(page.getByText('Work in progress').first()).toBeVisible();
+    await expect(page.getByText('Work in progress')).toHaveCount(0);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0); // open and indexed (owner decision, 29 Dec 2026)
     // The stage shows one question at a time: answer the typed or choose-one question on show, then press Next, to the end.
     const nextButton = page.getByRole('button', { name: 'Next', exact: true });
     const screens = await page.locator('section.ks1-step').count() + await page.locator('.q, .ks1-q').count();

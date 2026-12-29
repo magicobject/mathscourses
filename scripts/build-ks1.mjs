@@ -2,8 +2,8 @@
 // Builds the KS1 course (public/courses/ks1/) from src/book/ks1/. scripts/build.mjs runs this after the KS2 build.
 // Plan: docs/ks1-plan.md. Every mission is a folder (src/book/ks1/missions/<id>/); one with page.html is live and gets
 // its own page, the rest are shown on the hub as "coming soon". Nothing here is a hand-kept list.
-// Work in progress (owner decision, 20 Dec 2026): the hub and the missions written so far are built and linked from the
-// Courses page, marked as a work in progress, and stay noindex until the owner has reviewed the course.
+// Open (owner decision, 29 Dec 2026): the hub and every mission are indexed and linked like the other courses. The
+// preview pages below stay noindex and unlinked.
 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,16 +55,11 @@ function renderYear(year) {
 }
 
 function renderHub() {
-  // The note follows the missions themselves, so it cannot say "still writing" once every mission is live.
-  const note = missions.every((mission) => mission.status === 'live')
-    ? 'All the missions are written. We are still checking them, so some may change.'
-    : 'We are still writing this course. The missions marked &ldquo;Coming soon&rdquo; are not ready yet, and the ones that are ready may change.';
   return `<main class="book ks1" data-book-page="hub">
   <section class="ks1-hero">
     <h1>Maths missions for Years 1 and 2</h1>
     <p class="ks1-lead">Short, friendly maths missions for ages 5 to 7. Count, play and wonder with Pip, Dot, Duck and Captain Count.</p>
     <p>Your progress stays on this device. Nothing is sent anywhere.</p>
-    <p class="ks1-note ks1-wip"><strong>Work in progress.</strong> ${note}</p>
     <div class="ks1-controls" data-ks1-controls></div>
   </section>
   <nav class="ks1-years" aria-label="Jump to a year">
@@ -160,7 +155,6 @@ function renderMission(mission) {
   <div class="ks1-controls" data-ks1-controls></div>
 </header>
 <h1 class="ks1-stage-title">${esc(mission.title)}</h1>
-<p class="ks1-wip-line">Work in progress</p>
 <p class="progress-line" data-topic-progress aria-live="polite" hidden></p>
 ${renderContents(mission, steps)}
 ${steps}
@@ -170,7 +164,6 @@ ${steps}
 const missionPages = missions.filter((mission) => mission.status === 'live').map((mission) => ({
   slug: `courses/${BOOK}/${mission.id}`,
   canonicalPath: `courses/${BOOK}/${mission.id}.html`,
-  robots: 'noindex, nofollow',
   unit: mission,
   title: `${mission.title} | KS1 Maths Missions | Maths Courses`,
   description: `${mission.kid}. Year ${mission.year}, ${mission.strandName}.`,
@@ -181,9 +174,8 @@ const pages = [
   {
     slug: `courses/${BOOK}/index`,
     canonicalPath: `courses/${BOOK}/`,
-    robots: 'noindex, nofollow', // until the pilot has passed (plan section 13)
     title: 'KS1 Maths Missions | Maths Courses',
-    description: 'Maths missions for Key Stage 1 (Years 1 and 2), a work in progress.',
+    description: 'Free maths missions for Key Stage 1 (Years 1 and 2, ages 5 to 7), read aloud, with counters, ten frames and number lines.',
     content: renderHub(),
   },
   {
