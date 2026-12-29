@@ -326,7 +326,7 @@ export const FIGS = {
     ];
     edges.forEach(([a, b]) => { r += seg(a, b, 'line'); });
     r += seg(v(sx, 0, 0), v(0, sy, sz), 'tangent');
-    r += t3(v(sx, sy / 2, 0), 'b', 0, 28, 'big') + t3(v(sx, 0, sz / 2), 'c', -16, 8, 'big') + t3(v(sx / 2, sy, 0), 'a', 16, 20, 'big') + t3(v(sx / 2, sy / 2, sz / 2), 'd', 30, 26, 'big');
+    r += t3(v(sx, sy / 2, 0), 'b', 0, 28, 'big') + t3(v(sx, 0, sz / 2), 'c', -16, 8, 'big') + t3(v(sx / 2, sy, 0), 'a', 16, 20, 'big') + t3(v(sx / 2, sy / 2, sz / 2), 'd', -17, -5, 'big');
     return box3('distance-in-3d', 'Distance in three dimensions', 'A box with edges a, b and c. A red line, labelled d, runs from one corner to the opposite corner through the inside of the box. Its length is the square root of a squared plus b squared plus c squared.', ['d = \u221a(a\u00b2 + b\u00b2 + c\u00b2)'], () => r);
   })(),
 };

@@ -1,7 +1,7 @@
 // More pictures for algebra glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/algebra.mjs. Graphs are drawn from their functions with graph() (a 520 by 360 plane);
 // diagrams (Venn pictures, flow boxes, mapping diagrams) are drawn with the pixel helpers of draw.mjs.
-import { frame, clearGraph as graph, opts, text, ring, rect, seg, dot, arrow, garrow, numline, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, graph as plainGraph, opts, text, ring, rect, seg, dot, arrow, garrow, numline, box, TINT } from './draw.mjs';
 
 const SQRT3 = Math.sqrt(3);
 const DEG = Math.PI / 180;
@@ -32,14 +32,15 @@ function pointOfIntersection() {
   return p.svg(opts('point-of-intersection', 'A point of intersection', 'Two straight lines, y equals 2x minus 1 (solid) and 3x plus 2y equals 12 (dashed), drawn on one grid. They cross at one point, marked and labelled (2, 3). Its coordinates fit both equations.'));
 }
 
+// Drawn without outlined labels: no clear position exists, and a line touching a label is the smaller fault.
 function criticalValues() {
   const f = (x) => x * x - x - 6;
-  const p = graph({ xmin: -4, xmax: 5, ymin: -8, ymax: 8, xstep: 1, ystep: 2, ytickFormat: (v) => (v === -4 ? '' : String(v).replace('-', '\u2212')) });
+  const p = plainGraph({ xmin: -4, xmax: 5, ymin: -8, ymax: 8, xstep: 1, ystep: 2 });
   p.shade(() => 0, f, -2, 3);
   p.curve(f);
   p.point(-2, 0, { label: 'x = -2', dx: -8, dy: 60, anchor: 'end' }).point(3, 0, { label: 'x = 3', dx: 8, dy: 60, anchor: 'start' });
-  p.text(0.5, -4.1, 'x^2 - x - 6 < 0', { cls: 'alt small', anchor: 'middle' });
-  p.text(0.4, 6.6, 'y = x^2 - x - 6', { cls: 'alt', anchor: 'start' });
+  p.text(0.5, -2.2, 'x^2 - x - 6 < 0', { cls: 'alt' });
+  p.text(0.5, 6.6, 'y = x^2 - x - 6', { cls: 'alt' });
   return p.svg(opts('critical-values', 'Critical values on a graph', 'The parabola y equals x squared minus x minus 6 crosses the x-axis at x equals minus 2 and x equals 3. These two points, marked as the critical values, are where the curve changes from above the axis to below it. The part of the curve below the axis, between them, is shaded with its region.'));
 }
 
@@ -82,7 +83,8 @@ function multiplicity() {
 }
 
 function branch() {
-  const p = graph({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 2, xtickFormat: (v) => (v < 0 && v > -4 ? '' : String(v).replace('-', '\u2212')) });
+  const p = graph({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 2, xtickFormat: (v) => (v < 0 && v > -4 ? '' : String(v).replace('-', '\u2212')), ytickFormat: (v) => (v < 0 ? '' : String(v)) });
+  for (const y of [-2, -4]) p.text(0, y, `\u2212${-y}`, { cls: 'small', anchor: 'start', dx: 12, dy: 8 });
   p.curve((x) => 1 / x);
   p.text(2.1, 3.0, 'one branch', { cls: 'alt', anchor: 'start' });
   p.text(-3.9, -2.7, 'the other', { cls: 'alt', anchor: 'start' }).text(-3.9, -3.5, 'branch', { cls: 'alt', anchor: 'start' });

@@ -189,9 +189,9 @@ export const FIGS = {
     p.curve(cubic, { from: -1.5, to: 3 });
     p.point(-1.5, cubic(-1.5), { label: '' });
     p.point(3, cubic(3), { label: 'global max (3, 6)', dx: 14, dy: 6, anchor: 'start' });
-    p.point(1, cubic(1), { label: 'global min', dx: 12, dy: 30 });
+    p.point(1, cubic(1), { label: 'global min', dx: 12, dy: 46 });
     p.point(-1, cubic(-1), { label: '' });
-    p.text(-0.7, 1.6, 'local max', { cls: 'alt', anchor: 'end' });
+    p.text(-1, 1.6, 'local max', { cls: 'alt', anchor: 'end' });
     return p.svg({ id: 'tf-global-extremum', title: 'Global maximum and minimum on an interval', desc: 'The curve y equals one third of x cubed, minus x, drawn solid only for x from minus 1.5 to 3. The greatest value, 6, is at the right-hand end where x is 3. The least value is at the dip where x is 1. The small hill at x equals minus 1 is only a local maximum.', cls: CLS });
   })(),
 
