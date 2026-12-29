@@ -19,6 +19,7 @@ import { nextMission, teaser, renderEnding, addEnding } from '../src/book/ks1/en
 import { slipSentences, helpSentences, choiceLines } from '../src/book/ks1/slip-messages.mjs';
 import { WORDS as ANSWER_WORDS, VERDICT_WORDS } from '../public/js/ks1-answers.mjs';
 import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from '../public/js/book-praise.mjs';
+import { toolSayingGroups } from '../public/js/ks1-tool-says.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOOK = 'ks1';
@@ -135,6 +136,7 @@ ${lines.map(sentences).join('\n')}
 ${[...lines.map((line) => `    <p class="say">${esc(line)}</p>`), ...choices.map((choice) => `    <p class="say">${choice}</p>`)].join('\n')}
   </section>`;
   }).filter(Boolean).join('\n');
+  // What a tool says after the child moves it (public/js/ks1-tool-says.mjs): every number and short phrase, a line each.
   return `<main class="book ks1 ks1-y1" data-book-page="topic" data-topic="ks1-feedback-preview">
 <header class="ks1-stage-bar">
   <a class="ks1-stage-back" href="index.html">All missions</a>
@@ -151,6 +153,10 @@ ${part('Not right yet', [...KS1_NUDGES, KS1_STILL_STUCK])}
 ${[ANSWER_WORDS.claimQuestion, ANSWER_WORDS.exampleQuestion, ...Object.values(VERDICT_WORDS)].map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
   </section>
 ${slips}
+${toolSayingGroups().map((group) => `  <section class="ks1-step" data-step-label="${esc(group.heading)}">
+    <h2>${esc(group.heading)}</h2>
+${group.lines.map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
+  </section>`).join('\n')}
 </main>`;
 }
 

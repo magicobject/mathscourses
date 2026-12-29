@@ -2,6 +2,7 @@
 // buttons, so a child can watch the level move against the marks. A "play first" tool: no marks, no right answer, nothing
 // kept and nothing sent anywhere.
 
+import { readingSaying, sayFromTool } from './ks1-tool-says.mjs';
 import { GAUGES, gaugeShapes, gaugeWords } from './ks1-draw.mjs';
 
 /** The reading after one press: a mark more or less, never off either end. */
@@ -45,6 +46,7 @@ export function initGauges(doc) {
       const { body, width, height } = gaugeShapes(kind, value);
       picture.innerHTML = `<svg class="ks1-figure ks1-gauge ks1-gauge-${kind}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${gaugeWords(kind, value)}">${body}</svg>`;
       live.textContent = announce ? readingWords(kind, value) : '';
+      if (announce) sayFromTool(tool, readingSaying(kind, value));
       tool.dataset.reading = String(value);
     };
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');

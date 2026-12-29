@@ -11,6 +11,8 @@
 // The tool writes data-step, data-position and data-landed (the numbers jumped on to, such as "5,10,15") back on the element
 // so a mission can read the state.
 
+import { numberSaying, sayFromTool } from './ks1-tool-says.mjs';
+
 export const MIN_MAX = 10;
 export const DEFAULT_MAX = 100;
 export const COLUMNS = 10;
@@ -186,6 +188,7 @@ export function initNumberTrack(doc) {
       live.textContent = '';
       clearTimeout(announceTimer);
       if (announce) announceTimer = setTimeout(() => { live.textContent = trackWords(state, action, moved); }, 50);
+      if (announce) sayFromTool(tool, numberSaying(state.position));
     };
     group.style.setProperty('--ks1-nt-columns', String(COLUMNS));
     for (const action of ACTIONS) {

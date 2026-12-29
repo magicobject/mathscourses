@@ -1,6 +1,7 @@
 // The KS1 coin purse (docs/ks1-plan.md section 7). A child presses a button to put a coin in the purse and sees the total
 // in words. A "play first" tool: no marks, no right answer, nothing kept and nothing sent anywhere.
 
+import { moneySaying, sayFromTool } from './ks1-tool-says.mjs';
 import { COINS, isMoney, penceOf, moneyShapes, moneyWords } from './ks1-draw.mjs';
 
 export const MOST_COINS = 12;
@@ -52,6 +53,7 @@ export function initCoins(doc) {
       const { body, width, height } = moneyShapes(purse);
       picture.innerHTML = purse.length ? `<svg class="ks1-figure ks1-money" viewBox="0 0 ${width} ${height}" aria-hidden="true">${body}</svg>` : '';
       live.textContent = announce ? purseWords(purse) : '';
+      if (announce) sayFromTool(tool, moneySaying(totalOf(purse)));
       tool.dataset.total = String(totalOf(purse));
     };
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');

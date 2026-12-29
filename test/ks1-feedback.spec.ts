@@ -180,6 +180,9 @@ test('/courses/ks1/y1-bonds-10.html: the voice reads the clue the page opens, an
   const manifest = JSON.parse(readFileSync('public/audio/book/manifest.json', 'utf8')) as Record<string, string>;
   const clips: string[] = [];
   page.on('request', (request) => { if (request.url().includes('/audio/book/') && request.url().endsWith('.ogg')) clips.push(request.url().split('/').pop()!); });
+  // A route turns the browser's cache off for the clips, so a clip an earlier step has already played is asked for again
+  // (the first clue here is also a line of the "Look" step) and the count below sees it.
+  await page.route('**/audio/book/*.ogg', (route) => route.continue());
   // A clip "plays" at once here, so the test hears the whole reading in order without waiting for the sound.
   await page.addInitScript(() => { HTMLMediaElement.prototype.play = function play() { setTimeout(() => this.dispatchEvent(new Event('ended')), 20); return Promise.resolve(); }; });
   await goToStep(page, 'Try it');
