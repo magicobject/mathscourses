@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unreachableText, unreachablePopUpText } from './support/cut-off-text';
+import { strokesThroughLabels, type AllowedCrossing } from './support/picture-strokes';
 
 // Pictures a student can read on any screen, from a small phone to a desktop. What is seen is the font size in the picture's own units times the drawn
 // width over the viewBox width, so a picture in a narrow box can shrink its labels without anyone noticing on a laptop. Just above
@@ -12,7 +13,75 @@ const MIN_RENDERED_LABEL_PX = 12;
 // A small phone, a tablet, a desktop, and the narrow side of each width at which a rule for these pictures changes: just
 // above the 480px phone rules, and where "Flip it" cards and histogram lettering change (601, 641 and 761px).
 const SCREEN_WIDTHS_PX = [320, 481, 560, 601, 641, 761, 768, 1280] as const;
-const PHONE_RULES_MAX_PX = 480;
+// Every picture and pop-up: no drawn stroke may touch the ink of a letter (the general exceptions are in
+// support/picture-strokes.ts). A crossing that has to stay is listed here, by picture and label, with its reason.
+// Reasons shared by many entries below. Each label is where it names its thing; the line through it is the smaller fault.
+const AXIS_NUMBER_ON_A_GRAPH_LINE = "the graph's own line runs through this axis number where it belongs on the axis; a halo would hide the line and no nearby place is unmistakable";
+const AXIS_NUMBER_UNDER_A_PLOTTED_POINT = 'a plotted point of the graph sits on this axis number; moving it would take it off its gridline';
+const AXIS_NUMBER_ON_A_CONSTRUCTION_LINE = 'a construction line of the drawing runs through this axis number; moving it would take it off its gridline';
+const REGION_NUMBER_ON_THE_LOCUS = "the locus circle crosses this region number; every place clear of it leaves the number's region unclear";
+const LABEL_WOULD_NAME_SOMETHING_ELSE = 'a line touches this label; moved clear of it, the label sits nearer something it does not name';
+const KNOWN_FAULT_WIDER_LETTERING = "known fault: crosses with GitHub's wider lettering, same as before this change";
+const allowed = (pictureId: string, reason: string, ...labels: string[]): AllowedCrossing[] =>
+  labels.map((label) => ({ picture: `${pictureId}-t ${pictureId}-d`, label, reason }));
+const ALLOWED_CROSSINGS: readonly AllowedCrossing[] = [
+  ...allowed('cg2', AXIS_NUMBER_ON_A_GRAPH_LINE, '2'),
+  ...allowed('cg3', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22122'),
+  ...allowed('cg4', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22121'),
+  ...allowed('cg5', AXIS_NUMBER_ON_A_GRAPH_LINE, '5'),
+  ...allowed('cg6', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22121', '\u22124'),
+  ...allowed('cg15', AXIS_NUMBER_ON_A_GRAPH_LINE, '2', '\u22122'),
+  ...allowed('cg16', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22124'),
+  ...allowed('cg17', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22122'),
+  ...allowed('fg1', AXIS_NUMBER_ON_A_GRAPH_LINE, '2'),
+  ...allowed('fg2', AXIS_NUMBER_ON_A_GRAPH_LINE, '9', '\u22123'),
+  ...allowed('fg3', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22121', '\u22123'),
+  ...allowed('fg6', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22122', '\u22123'),
+  ...allowed('fg7', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22122', '\u22123'),
+  ...allowed('fg10', AXIS_NUMBER_ON_A_GRAPH_LINE, '3'),
+  ...allowed('fg12', AXIS_NUMBER_ON_A_GRAPH_LINE, '4', '5', '6'),
+  ...allowed('fg13', AXIS_NUMBER_ON_A_GRAPH_LINE, '2', '3'),
+  ...allowed('fg14', AXIS_NUMBER_ON_A_GRAPH_LINE, '1', '\u22124'),
+  ...allowed('fg15', AXIS_NUMBER_ON_A_GRAPH_LINE, '2'),
+  ...allowed('fg16', AXIS_NUMBER_ON_A_GRAPH_LINE, '1', '5'),
+  ...allowed('fg17', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22123'),
+  ...allowed('fg18', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22123'),
+  ...allowed('fg19', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22125', '\u22127'),
+  ...allowed('fg20', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22125', '\u22127'),
+  ...allowed('fg21', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22125', '\u22127'),
+  ...allowed('fg22', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22125', '\u22127'),
+  ...allowed('fg23', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22125', '\u22127'),
+  ...allowed('fg4', AXIS_NUMBER_UNDER_A_PLOTTED_POINT, '\u22121'),
+  ...allowed('fg5', AXIS_NUMBER_UNDER_A_PLOTTED_POINT, '\u22121'),
+  ...allowed('it-g1', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22122'),
+  ...allowed('qe10', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22122'),
+  ...allowed('sm-lq1', AXIS_NUMBER_ON_A_GRAPH_LINE, '1'),
+  ...allowed('sm-lq2', AXIS_NUMBER_ON_A_GRAPH_LINE, '\u22121', '\u22123'),
+  ...allowed('sm-lq3', AXIS_NUMBER_ON_A_GRAPH_LINE, '5', '\u22121', '\u22125'),
+  ...allowed('sm-lq4', AXIS_NUMBER_ON_A_GRAPH_LINE, '1', '5', '\u22122', '\u22125'),
+  ...allowed('tf3', AXIS_NUMBER_ON_A_CONSTRUCTION_LINE, '4', '5'),
+  ...allowed('tf10', AXIS_NUMBER_ON_A_CONSTRUCTION_LINE, '3'),
+  ...allowed('tf17', AXIS_NUMBER_ON_A_CONSTRUCTION_LINE, '0', '\u22121', '\u22122'),
+  ...allowed('tf26', AXIS_NUMBER_ON_A_CONSTRUCTION_LINE, '5'),
+  ...allowed('ve4', AXIS_NUMBER_ON_A_GRAPH_LINE, '0', '\u22121'),
+  ...allowed('cl14', REGION_NUMBER_ON_THE_LOCUS, '3'),
+  ...allowed('cl15', REGION_NUMBER_ON_THE_LOCUS, 'W'),
+  ...allowed('tg-11b', LABEL_WOULD_NAME_SOMETHING_ELSE, '30\u00b0'),
+  ...['td19', 'td20', 'td21'].flatMap((id) => allowed(id, LABEL_WOULD_NAME_SOMETHING_ELSE, 'D')),
+  ...allowed('fg1', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg10', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg11', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg13', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg15', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg15', KNOWN_FAULT_WIDER_LETTERING, '\u22121'),
+  ...allowed('sm-lq3', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('sm-lq4', KNOWN_FAULT_WIDER_LETTERING, '\u22121'),
+  ...allowed('tgg-7', KNOWN_FAULT_WIDER_LETTERING, 'Q'),
+  ...allowed('ve3', KNOWN_FAULT_WIDER_LETTERING, 'b'),
+  { picture: 'Three rows of numbers: a sequence, the differences between neighbourin', label: 'first differences', reason: KNOWN_FAULT_WIDER_LETTERING },
+  { picture: 'Three rows of numbers: a sequence, the differences between neighbourin', label: 'second differences (the same)', reason: KNOWN_FAULT_WIDER_LETTERING },
+  { picture: 'A circle with a tangent touching it at P and a chord from P to Q; the ', label: 'Q', reason: KNOWN_FAULT_WIDER_LETTERING },
+];
 
 const PUBLIC_DIR = join(__dirname, '..', 'public');
 
@@ -104,11 +173,39 @@ function pictureProblems({ selector, minPx, clearOfStrokes }: { selector: string
   return { pictures, problems: [...new Set(problems)] };
 }
 
+// The check itself: a halo or a background patch may hide a grid line or an axis behind a label, never a plotted point or a
+// line that carries the maths.
+test.describe('the check for strokes through lettering', () => {
+  const HALO = 'style="paint-order:stroke;stroke:#fff;stroke-width:6px"';
+  const RULED = '<path d="M0 25H200M0 50H200M0 75H200M50 0V100M100 0V100M150 0V100" stroke="#d3d9e3" stroke-width="1"/>';
+  const ONE_GUIDE = '<line x1="0" y1="20" x2="200" y2="20" stroke="#b7c6dc" stroke-width="0.8"/>';
+  const picture = (name: string, inside: string, behind: string) => `<svg viewBox="0 0 200 100" width="400" aria-label="${name}" font-family="Arial" font-size="14">${behind}${inside}</svg>`;
+  const AXIS = '<line x1="0" y1="55" x2="200" y2="55" stroke="#0f2440" stroke-width="2"/>';
+  const CURVE = '<path d="M20 90L180 10" fill="none" stroke="#ad1f5c" stroke-width="3"/>';
+  const cases = [
+    ['a halo over an axis', `${AXIS}<text ${HALO} x="90" y="60">-1</text>`, false],
+    ['a halo over a data line', `${CURVE}<text ${HALO} x="90" y="55">-1</text>`, true],
+    ['a halo over a plotted point', `<circle cx="96" cy="48" r="4" fill="#0f2440"/><text ${HALO} x="90" y="55">-1</text>`, true],
+    ['a patch over a data line beside the words', `${CURVE}<rect x="84" y="38" width="40" height="30" fill="#fff"/><text x="90" y="52">-1</text>`, true],
+    ['a halo over a line on a picture with one faint guide', `${CURVE}<text ${HALO} x="90" y="55">-1</text>`, false, 'no grid'],
+    ['a patch over a grid line', `<rect x="84" y="38" width="40" height="22" fill="#fff"/><text x="90" y="53">-1</text>`, false],
+  ] as const;
+  for (const [name, inside, isReported, grid] of cases) {
+    test(`${isReported ? 'reports' : 'allows'} ${name}`, async ({ page }) => {
+      await page.setContent(picture(name, inside, grid ? ONE_GUIDE : RULED));
+      const problems = await page.evaluate(strokesThroughLabels, { selector: 'svg', clearancePx: 0, allowed: [] });
+      expect(problems.length > 0, problems.join('; ')).toBe(isReported);
+    });
+  }
+});
+
 test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px from ${SCREEN_WIDTHS_PX[0]}px wide up to a desktop`, () => {
   test.use({ viewport: { width: SCREEN_WIDTHS_PX[0], height: 800 } });
 
   for (const path of GCSE_PAGES) {
     test(`${path}: every picture and term pop-up is readable and nothing is cut off or scrolls sideways`, async ({ page }) => {
+      // Every letter of every picture is checked against every stroke at eight widths; the glossary alone has 200 pictures.
+      test.slow();
       await page.goto(path);
       await page.evaluate(() => {
         document.querySelectorAll('details').forEach((details) => { details.open = true; });
@@ -117,17 +214,17 @@ test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px fr
       const terms = await page.evaluate(() => [...new Set(Array.from(document.querySelectorAll<HTMLElement>('a.term[data-term]'), (link) => link.dataset.term ?? ''))]
         .filter((term) => document.querySelector(`[data-term-figure="${term}"] svg`)));
       const settings = { minPx: MIN_RENDERED_LABEL_PX, clearOfStrokes: CLEAR_OF_STROKES };
+      const strokes = { clearancePx: 0, allowed: ALLOWED_CROSSINGS };
       for (const screenWidthPx of SCREEN_WIDTHS_PX) {
         await page.setViewportSize({ width: screenWidthPx, height: 800 });
         const at = `at ${screenWidthPx}px`;
         // Every picture on the page, whatever its class. One that could not be measured is reported as a problem.
         const onPage = await page.evaluate(pictureProblems, { ...settings, selector: 'main svg' });
         expect.soft(onPage.problems, at).toEqual([]);
+        expect.soft(await page.evaluate(strokesThroughLabels, { ...strokes, selector: 'main svg' }), `strokes through lettering ${at}`).toEqual([]);
         const sidewaysPx = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect.soft(sidewaysPx, `sideways scroll ${at}`).toBeLessThanOrEqual(0);
-        // Words cut off by a box, above the phone widths. At 320px the Transformations answer key already has a table too
-        // wide for the screen, which is a fault of its own and not one of the pictures.
-        if (screenWidthPx > PHONE_RULES_MAX_PX) expect.soft(await page.evaluate(unreachableText), `words out of reach ${at}`).toEqual([]);
+        expect.soft(await page.evaluate(unreachableText), `words out of reach ${at}`).toEqual([]);
 
         const popupProblems: string[] = [];
         for (const term of terms) {
@@ -142,6 +239,7 @@ test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px fr
           const hasLettering = await page.evaluate(() => !!document.querySelector('.term-pop svg text'));
           if (hasLettering && popup.pictures === 0) popupProblems.push(`pop-up ${term}: no picture was measured`);
           popupProblems.push(...popup.problems.map((problem) => `pop-up ${term}: ${problem}`));
+          popupProblems.push(...(await page.evaluate(strokesThroughLabels, { ...strokes, selector: '.term-pop svg' })).map((problem) => `pop-up ${term}: ${problem}`));
           await page.keyboard.press('Escape');
         }
         expect.soft(popupProblems, at).toEqual([]);

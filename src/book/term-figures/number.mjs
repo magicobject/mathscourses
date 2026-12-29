@@ -77,7 +77,7 @@ export const FIGS = {
 
   'hcf': fig('Two overlapping circles: the left holds the factors of 16 only, the right holds the factors of 24 only, and the overlap holds the factors of both, with the biggest shared factor ringed',
     `${circle([118, 92], 70, { fill: FILL.blue, w: 3 })}${circle([202, 92], 70, { fill: FILL.green, w: 3 })}${note(88, 62, 'factors', COL.ink, 13)}${note(88, 78, 'of 16', COL.ink, 13)}${note(232, 62, 'factors', COL.ink, 13)}${note(232, 78, 'of 24', COL.ink, 13)}`
-    + `${note(80, 112, '16', COL.ink, 19)}${note(234, 100, '3  6', COL.ink, 19)}${note(234, 124, '12', COL.ink, 19)}${note(234, 148, '24', COL.ink, 19)}${note(160, 66, '1  2', COL.ink, 19)}${note(160, 92, '4', COL.ink, 19)}${circle([160, 124], 17, { fill: FILL.pink, stroke: COL.pink, w: 3 })}${note(160, 131, '8', COL.ink, 19)}${note(160, 176, 'the biggest shared factor is the', COL.grey, 14)}${note(160, 194, 'highest common factor', COL.pink, 15)}`),
+    + `${note(80, 112, '16', COL.ink, 19)}${note(234, 100, '3  6', COL.ink, 19)}${note(234, 124, '12', COL.ink, 19)}${note(230, 144, '24', COL.ink, 19)}${note(160, 66, '1  2', COL.ink, 19)}${note(160, 92, '4', COL.ink, 19)}${circle([160, 124], 17, { fill: FILL.pink, stroke: COL.pink, w: 3 })}${note(160, 131, '8', COL.ink, 19)}${note(160, 176, 'the biggest shared factor is the', COL.grey, 14)}${note(160, 194, 'highest common factor', COL.pink, 15)}`),
 
   'lcm': (() => {
     const X = (v) => 30 + v * 11.2;

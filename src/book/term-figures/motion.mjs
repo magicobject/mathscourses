@@ -19,7 +19,7 @@ export const FIGS = {
     const g = travelAxes(8, 6, 'speed');
     const area = [[0, 0], [2, 4], [5.5, 4], [7.5, 0]].map(([x, y]) => [g.X(x), g.Y(y)]);
     return fig('A graph with time across and speed up: a line rising, then going level, then falling to zero, with the area underneath it shaded',
-      `${g.svg}${poly(area, { fill: FILL.orange, stroke: 'none', w: 0 })}${through(g, [[0, 0], [2, 4], [5.5, 4], [7.5, 0]])}${note(g.X(1.1), g.Y(0.7), 'speeding up', COL.pink, 15, 'start')}${note(g.X(3.8), g.Y(4.7), 'steady', COL.pink, 15)}${note(g.X(7.95), g.Y(3.4), 'slowing', COL.pink, 15, 'end')}${note(g.X(7.95), g.Y(2.6), 'down', COL.pink, 15, 'end')}${note(g.X(3.8), g.Y(2.2), 'area underneath', COL.ink, 16)}`);
+      `${g.svg}${poly(area, { fill: FILL.orange, stroke: 'none', w: 0 })}${through(g, [[0, 0], [2, 4], [5.5, 4], [7.5, 0]])}${note(g.X(1.1), g.Y(0.7), 'speeding up', COL.pink, 15, 'start')}${note(g.X(3.8), g.Y(4.7), 'steady', COL.pink, 15)}${note(g.X(7.95), g.Y(3.4), 'slowing', COL.pink, 15, 'end')}${note(g.X(7.95), g.Y(2.6), 'down', COL.pink, 15, 'end')}${note(g.X(3.8), g.Y(1.5), 'area underneath', COL.ink, 15)}`);
   })(),
 
   'acceleration': (() => {
