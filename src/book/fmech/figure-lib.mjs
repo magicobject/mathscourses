@@ -809,10 +809,18 @@ export function lamina({ axes, shapes = [], lines = [], particles = [], marks = 
   for (let x = Math.ceil(xmin / step) * step; x <= xmax + 1e-9; x += step) xTicks.push(Math.round(x * 1e9) / 1e9);
   const yTicks = [];
   for (let y = Math.ceil(ymin / step) * step; y <= ymax + 1e-9; y += step) yTicks.push(Math.round(y * 1e9) / 1e9);
+  // A number under a point or a cross that sits on the x axis is written a little lower, so the cross or dot does not cover it.
+  const onXAxis = [...particles, ...marks].map((thing) => thing.at).filter((at) => Array.isArray(at) && Math.abs(toY(at[1]) - axisY) < 1).map((at) => toX(at[0]));
+  // Right beside the y axis there is a y number just below, so there the number goes a little left and not so far down.
+  const xNumberAt = (x) => {
+    const px = toX(x);
+    if (!onXAxis.some((other) => Math.abs(other - px) < 18)) return [px, axisY + 28];
+    return Math.abs(px - axisX) < 60 ? [px - 10, axisY + 32] : [px, axisY + 36];
+  };
   if (!hidden) parts.push(`<g class="lamina-axes" data-xmin="${num(xmin)}" data-xmax="${num(xmax)}" data-ymin="${num(ymin)}" data-ymax="${num(ymax)}">`
     + `<line class="axis" x1="${fmt(toX(xmin))}" y1="${fmt(axisY)}" x2="${fmt(toX(xmax))}" y2="${fmt(axisY)}"/>`
     + `<line class="axis" x1="${fmt(axisX)}" y1="${fmt(toY(ymin))}" x2="${fmt(axisX)}" y2="${fmt(toY(ymax))}"/>`
-    + xTicks.map((x) => `<line class="tick" x1="${fmt(toX(x))}" y1="${fmt(axisY - 6)}" x2="${fmt(toX(x))}" y2="${fmt(axisY + 6)}"/>${x === 0 ? '' : `<text class="svg-t small" x="${fmt(toX(x))}" y="${fmt(axisY + 28)}" text-anchor="middle">${label(num(x))}</text>`}`).join('')
+    + xTicks.map((x) => `<line class="tick" x1="${fmt(toX(x))}" y1="${fmt(axisY - 6)}" x2="${fmt(toX(x))}" y2="${fmt(axisY + 6)}"/>${x === 0 ? '' : `<text class="svg-t small" x="${fmt(xNumberAt(x)[0])}" y="${fmt(xNumberAt(x)[1])}" text-anchor="middle">${label(num(x))}</text>`}`).join('')
     + yTicks.map((y) => `<line class="tick" x1="${fmt(axisX - 6)}" y1="${fmt(toY(y))}" x2="${fmt(axisX + 6)}" y2="${fmt(toY(y))}"/>${y === 0 ? '' : `<text class="svg-t small" x="${fmt(axisX - 12)}" y="${fmt(toY(y) + 6)}" text-anchor="end">${label(num(y))}</text>`}`).join('')
     + `<text class="svg-t small" x="${fmt(toX(xmax) + 14)}" y="${fmt(axisY + 6)}" text-anchor="start">${label(xLabel)}</text>`
     + `<text class="svg-t small" x="${fmt(axisX + 14)}" y="${fmt(toY(ymax) - 10)}" text-anchor="start">${label(yLabel)}</text>`
@@ -821,7 +829,7 @@ export function lamina({ axes, shapes = [], lines = [], particles = [], marks = 
 
   const place = (side, x, y, gap) => {
     if (!LAMINA_SIDES.includes(side)) throw new Error(`lamina: a label side is above, below, left or right, not "${side}"`);
-    return { above: [x, y - gap, 'middle'], below: [x, y + gap + (Math.abs(y - axisY) < 1 ? 46 : 14), 'middle'], 'below-right': [x + 8, y + gap + 14, 'start'], left: [x - gap, y + 6, 'end'], right: [x + gap, y + 6, 'start'] }[side];
+    return { above: [x, y - gap, 'middle'], below: [x, y + gap + (Math.abs(y - axisY) < 1 ? 56 : 14), 'middle'], 'below-right': [x + 8, y + gap + 14, 'start'], left: [x - gap, y + 6, 'end'], right: [x + gap, y + 6, 'start'] }[side];
   };
   const seen = new Set();
   for (const particle of particles) {
@@ -1263,7 +1271,10 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
     parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><text class="svg-t small" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(radiusLabel)}</text></g>`);
   } else if (radiusLabel !== null) {
     const [sx, sy] = pointAt(cx, cy, r, 215);
-    parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(sx)}" y2="${fmt(sy)}"/><text class="svg-t small" x="${fmt((cx + sx) / 2 + 6)}" y="${fmt((cy + sy) / 2 + 26)}" text-anchor="start">${label(radiusLabel)}</text></g>`);
+    // below and right of the radius, or above and left of it where a dashed downward vertical is drawn from O
+    const hasVertical = angleFrom !== 'up' && positions.some((position) => position.angleLabel !== undefined);
+    const [dx, dy, anchor] = hasVertical ? [-6, -12, 'end'] : [6, 26, 'start'];
+    parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(sx)}" y2="${fmt(sy)}"/><text class="svg-t small" x="${fmt((cx + sx) / 2 + dx)}" y="${fmt((cy + sy) / 2 + dy)}" text-anchor="${anchor}">${label(radiusLabel)}</text></g>`);
   }
   if (levels !== null) {
     const [, fromY] = at(levels.from);
@@ -1315,8 +1326,11 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
       // the label sits beside the arrow, two thirds of the way along it (beyond the tip it could land on O)
       const [ax, ay] = pointAt(ox, oy, 13 + VERTICAL_FORCE * 0.65, force.direction);
       const [lx, ly] = pointAt(ax, ay, 30, force.direction + (side < 0 ? -90 : 90));
+      // inside a hoop or bowl, upper right, the words beside the weight would sit on the rim: they go below its tip
+      const onRim = support === 'inside' && force.along === 'weight' && Math.cos((radial * Math.PI) / 180) > 0.7 && Math.sin((radial * Math.PI) / 180) > 0;
+      const [wordsX, wordsY] = onRim ? [x1, y1 + 28] : [lx, ly + 8];
       group.push(arrowSvg(x0, y0, x1, y1, { kind: 'force', data: ` data-kind="force" data-force="${esc(force.label)}" data-along="${force.along}"` })
-        + `<text class="svg-t alt" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(force.label)}</text>`);
+        + `<text class="svg-t alt" x="${fmt(wordsX)}" y="${fmt(wordsY)}" text-anchor="middle">${label(force.label)}</text>`);
       kinds.add('force');
     });
     const speedData = position.speedLabel === undefined ? '' : ` data-speed="${esc(position.speedLabel)}"`;
@@ -1490,7 +1504,10 @@ export function referenceCircle({ points, amplitudeLabel = 'a', endLabels = ['-a
   const [fx, fy] = at(first.angle);
   const [mx, my] = pointAt(cx, cy, r * 0.8, first.angle);
   const [lx, ly] = pointAt(mx, my, 26, first.angle + (first.angle >= 0 ? 90 : -90));
-  parts.push(`<g class="radius" data-radius="${esc(amplitudeLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(fx)}" y2="${fmt(fy)}"/><text class="svg-t small" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(amplitudeLabel)}</text></g>`);
+  // Where that place is on the upright dashed line to the shadow, the radius has no words: the ends of the diameter already
+  // give it, and on the other side of the radius, between the two radii, it would read as the angle turned.
+  const radiusWords = Math.abs(lx - fx) < 30 ? '' : `<text class="svg-t small" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(amplitudeLabel)}</text>`;
+  parts.push(`<g class="radius" data-radius="${esc(amplitudeLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(fx)}" y2="${fmt(fy)}"/>${radiusWords}</g>`);
   if (points.length === 2) {
     const [sx, sy] = at(points[1].angle);
     parts.push(`<line class="axis" data-line="second-radius" x1="${cx}" y1="${cy}" x2="${fmt(sx)}" y2="${fmt(sy)}"/>`);

@@ -40,6 +40,7 @@ const rising = (id, title) => forceDiagram({
   bodyLabel: 'ball',
   spreadParallel: true,
   key: true,
+  keyDrop: 24, // the weight's words stand just above the key, and must not read as part of it
   forces: [weight, { label: 'D', angle: DOWN, length: 0.8 }, moves('v', UP)],
 });
 
