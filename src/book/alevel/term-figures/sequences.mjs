@@ -13,7 +13,7 @@ const f = (n) => (Math.round(n * 100) / 100).toString();
 
 /** Caption lines in the strip at the foot of a picture of height `h` (pixel coordinates). */
 function cap(p, h, ...lines) {
-  lines.forEach((t, i) => p.note(W / 2, h - 12 - (lines.length - 1 - i) * 28, t, { anchor: 'middle' }));
+  lines.forEach((t, i) => p.note(W / 2, h - 12 - (lines.length - 1 - i) * 28, t, { anchor: 'middle', cls: t.length > 27 ? 'small' : '' }));
   return p;
 }
 

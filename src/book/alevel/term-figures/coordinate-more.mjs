@@ -70,10 +70,12 @@ function selfIntersection() {
 }
 
 function ellipseFigure() {
-  const p = equal({ xmin: -6.5, xmax: 6.5, cy: 0, xstep: 1, ystep: 1 });
+  const p = equal({ xmin: -6.5, xmax: 6.5, cy: 0, xstep: 1, ystep: 1, xtickFormat: (v) => (Math.abs(v) === 4 || Math.abs(v) === 5 ? '' : String(v).replace('-', '\u2212')), ytickFormat: (v) => (Math.abs(v) === 3 || Math.abs(v) === 4 ? '' : String(v).replace('-', '\u2212')) });
   p.parametric((t) => 4 * Math.cos(t), (t) => 3 * Math.sin(t), 0, TWO_PI);
   p.text(0.5, 4.1, 'x^2/16 + y^2/9 = 1', { cls: 'alt small', anchor: 'start' });
   p.point(4, 0, {}).point(0, 3, {});
+  p.text(4, 0, '4', { cls: 'small', anchor: 'start', dx: 9, dy: 28 }).text(-4, 0, '\u22124', { cls: 'small', anchor: 'end', dx: -9, dy: 28 });
+  p.text(0, 3, '3', { cls: 'small', anchor: 'end', dx: -12, dy: -8 }).text(0, -3, '\u22123', { cls: 'small', anchor: 'end', dx: -12, dy: 24 });
   return p.svg(opts('ellipse', 'An ellipse', 'An oval curve centred at the origin, 8 units wide and 6 units tall. It meets the x-axis at x equals 4 and minus 4 and the y-axis at y equals 3 and minus 3. Its equation, x squared over 16 plus y squared over 9 equals 1, is written beside it, outside the curve.'));
 }
 

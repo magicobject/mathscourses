@@ -15,7 +15,7 @@ const DEG = '\u00b0';
 
 /** Caption lines in the strip at the foot of the picture (pixel coordinates). */
 function cap(p, ...lines) {
-  lines.forEach((t, i) => p.note(W / 2, H - 12 - (lines.length - 1 - i) * 28, t, { anchor: 'middle' }));
+  lines.forEach((t, i) => p.note(W / 2, H - 12 - (lines.length - 1 - i) * 28, t, { anchor: 'middle', cls: t.length > 27 ? 'small' : '' }));
   return p;
 }
 

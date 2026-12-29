@@ -72,9 +72,10 @@ function endBehaviour() {
 
 function multiplicity() {
   const f = (x) => (x + 3) * (x - 1) * (x - 1);
-  const p = graph({ xmin: -3.5, xmax: 2.4, ymin: -12, ymax: 12, xstep: 1, ystep: 4, height: 430, bottom: 122 });
+  const p = graph({ xmin: -3.5, xmax: 2.4, ymin: -12, ymax: 12, xstep: 1, ystep: 4, height: 430, bottom: 122, xtickFormat: (v) => (v === -3 ? '' : String(v).replace('-', '\u2212')) });
   p.curve(f);
-  p.point(-3, 0, { label: 'crosses', dx: -6, dy: -18, anchor: 'end' }).point(1, 0, { label: 'touches', dx: 8, dy: 58, anchor: 'middle' });
+  p.point(-3, 0, { label: 'crosses', dx: 0, dy: -18, anchor: 'end' }).point(1, 0, { label: 'touches', dx: 8, dy: 58, anchor: 'middle' });
+  p.text(-3, 0, '\u22123', { cls: 'small', anchor: 'start', dx: 9, dy: 30 });
   p.note(260, 384, 'x = -3: multiplicity 1', { cls: 'alt small', anchor: 'middle' });
   p.note(260, 414, 'x = 1: multiplicity 2', { cls: 'alt small', anchor: 'middle' });
   return p.svg(opts('multiplicity', 'A root that crosses and a root that touches', 'The curve y equals x plus 3, times x minus 1 all squared. At x equals minus 3 the curve goes straight through the x-axis and the point is labelled crosses, with multiplicity 1. At x equals 1 the curve comes down to the axis, touches it and turns back, labelled touches, with multiplicity 2.'));

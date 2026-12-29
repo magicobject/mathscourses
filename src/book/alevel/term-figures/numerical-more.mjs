@@ -25,7 +25,7 @@ function jumpFigure() {
   const p = graph({ xmin: -1, xmax: 5, ymin: -4, ymax: 4, xstep: 1, ystep: 1 });
   p.curve((x) => x - 3, { from: 0, to: 2 });
   p.curve((x) => x - 1, { from: 2, to: 4 });
-  p.point(2, -1, { open: true, label: '(2, \u22121) not included', dx: 14, dy: 36, anchor: 'start' }).point(2, 1);
+  p.point(2, -1, { open: true, label: '(2, \u22121) not included', dx: 0, dy: 36, anchor: 'start' }).point(2, 1);
   p.text(0.1, 2.5, '(2, 1) is included', { anchor: 'start' });
   p.line(2, -1, 2, 1, { cls: 'guide' });
   p.text(2.1, 0, 'jump', { cls: 'alt', anchor: 'start', dx: 8, dy: -8 });

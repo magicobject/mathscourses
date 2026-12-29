@@ -13,7 +13,7 @@ const f = (n) => (Math.round(n * 100) / 100).toString();
 const COLOUR = { ink: 'var(--ink)', strand: 'var(--strand,var(--navy))', red: 'var(--c-oops)' };
 
 function cap(p, ...lines) {
-  lines.forEach((t, i) => p.note(W / 2, H - 12 - (lines.length - 1 - i) * 28, t, { anchor: 'middle' }));
+  lines.forEach((t, i) => p.note(W / 2, H - 12 - (lines.length - 1 - i) * 28, t, { anchor: 'middle', cls: t.length > 27 ? 'small' : '' }));
   return p;
 }
 

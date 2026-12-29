@@ -16,7 +16,7 @@ test('a curve asked for after a label is still drawn before it, so it passes beh
   const curveAt = svg.indexOf('class="curve"');
   assert.ok(curveAt < svg.indexOf('>label</text>'), 'the curve is drawn over the label');
   assert.ok(curveAt < svg.indexOf('>\u22121</text>'), 'the curve is drawn over the axis numbers');
-  assert.match(textsIn(svg).find((text) => text.words === 'label').classes, /\bon-top\b/);
+  assert.match(svg, /<g class="on-top">.*>label<\/text>.*<\/g>/, 'the label is in the outlined group');
 });
 
 test('where the units are too small for every axis number, no two are printed over each other', () => {

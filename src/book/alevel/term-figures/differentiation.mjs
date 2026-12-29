@@ -58,7 +58,7 @@ export const FIGS = {
     p.line(0.4, f(1) + (0.4 - 1) * 4, 3.4, f(1) + (3.4 - 1) * 4, { cls: 'curve-b' });
     p.point(1, f(1), { label: '(1, 1)', dx: 12, dy: 22 });
     p.point(3, f(3), { label: '(3, 9)', dx: -12, dy: -12, anchor: 'end' });
-    p.text(2.1, 2.4, 'chord, gradient 4', { cls: 'alt', anchor: 'start', dx: -10 });
+    p.text(2.1, 2.4, 'chord, gradient 4', { cls: 'alt', anchor: 'start', dx: -22 });
     return p.svg({ id: 'tf-chord-of-curve', title: 'A chord of a curve', desc: 'The curve y equals x squared. A straight line, the chord, joins the points (1, 1) and (3, 9) on the curve. Its gradient is 4.', cls: CLS });
   })(),
 
@@ -136,7 +136,7 @@ export const FIGS = {
 
   'turning-point': (() => {
     const f = (x) => x * x - 4 * x;
-    const p = small({ xmin: -1, xmax: 5, ymin: -5, ymax: 3, xstep: 1, ystep: 1 });
+    const p = small({ xmin: -1, xmax: 5, ymin: -5, ymax: 3, xstep: 1, ystep: 1, ytickFormat: (v) => (v === 1 || v === 2 ? '' : String(v).replace('-', '\u2212')) });
     p.curve(f);
     p.point(2, f(2), { label: 'turning point (2, -4)', dx: 0, dy: 30, anchor: 'middle' });
     p.text(1.0, 1.4, 'falling', { cls: 'alt' });
@@ -184,7 +184,7 @@ export const FIGS = {
   })(),
 
   'global-extremum': (() => {
-    const p = small({ xmin: -3, xmax: 7, ymin: -2, ymax: 7, xstep: 1, ystep: 1 });
+    const p = small({ xmin: -3, xmax: 8, ymin: -2, ymax: 7, xstep: 1, ystep: 1 });
     p.curve(cubic, { cls: 'curve-c' });
     p.curve(cubic, { from: -1.5, to: 3 });
     p.point(-1.5, cubic(-1.5), { label: '' });

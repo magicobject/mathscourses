@@ -69,7 +69,7 @@ function placeTickNumbers(numbers, dots, words, wordsBelow) {
   const goesOver = (number) => isClearOfDots(number.box) && !wordsBelow.some((word) => boxesMeet(number.box, word));
   return {
     under: written(placed.filter((number) => !goesOver(number)), 'svg-t small'),
-    over: written(placed.filter(goesOver), 'svg-t small on-top'),
+    over: written(placed.filter(goesOver), 'svg-t small'),
   };
 }
 
@@ -87,11 +87,10 @@ export function plane({
   const defs = [];
   // With `clearLabels`, the labels are drawn after everything else, whenever they were asked for, so no line or curve is
   // printed over them: the numbers on the axes first, then the points and the words. Each has an outline in the paper
-  // colour (.on-top in public/css/book-alevel.css), which keeps a line that passes behind it clear of the letters.
+  // colour (.on-top in public/css/book-alevel.css; they are wrapped in one group, so each keeps its own markup), which keeps a line that passes behind it clear of the letters.
   // Without it, everything is drawn in the order asked for.
   const tickNumbers = [];
   const onTop = clearLabels ? [] : parts;
-  const over = clearLabels ? ' on-top' : '';
   let underneath = 0; // how many of `parts` are the grid, axes and ticks
   const clipId = `clip-${Math.random().toString(36).slice(2, 8)}`; // replaced by the caller's id in svg()
   const push = (s) => parts.push(s);
@@ -109,8 +108,8 @@ export function plane({
     // arrowheads
     push(`<polygon class="arrowhead" points="${f(X(xmax) + 10)},${f(Y(ax0))} ${f(X(xmax) - 4)},${f(Y(ax0) - 7)} ${f(X(xmax) - 4)},${f(Y(ax0) + 7)}"/>`);
     push(`<polygon class="arrowhead" points="${f(X(ay0))},${f(Y(ymax) - 10)} ${f(X(ay0) - 7)},${f(Y(ymax) + 4)} ${f(X(ay0) + 7)},${f(Y(ymax) + 4)}"/>`);
-    onTop.push(`<text class="svg-t alt${over}" x="${f(X(xmax) + 18)}" y="${f(Y(ax0) + 8)}" text-anchor="start">${label(xlabel)}</text>`);
-    onTop.push(`<text class="svg-t alt${over}" x="${f(X(ay0))}" y="${f(Y(ymax) - 18)}" text-anchor="middle">${label(ylabel)}</text>`);
+    onTop.push(`<text class="svg-t alt" x="${f(X(xmax) + 18)}" y="${f(Y(ax0) + 8)}" text-anchor="start">${label(xlabel)}</text>`);
+    onTop.push(`<text class="svg-t alt" x="${f(X(ay0))}" y="${f(Y(ymax) - 18)}" text-anchor="middle">${label(ylabel)}</text>`);
   }
   const tickNumber = (number) => {
     if (clearLabels) tickNumbers.push(number);
@@ -196,13 +195,13 @@ export function plane({
     /** A filled dot (open: a hollow ring, for a point that is not included). */
     point(x, y, { label: text = '', dx = 12, dy = -12, open = false, anchor = 'start', cls = '' } = {}) {
       onTop.push(`<circle class="${open ? 'pt-open' : 'pt'}" cx="${f(X(x))}" cy="${f(Y(y))}" r="7"/>`);
-      if (text) onTop.push(`<text class="svg-t${over} ${cls}" x="${f(X(x) + dx)}" y="${f(Y(y) + dy)}" text-anchor="${anchor}">${label(text)}</text>`);
+      if (text) onTop.push(`<text class="svg-t ${cls}" x="${f(X(x) + dx)}" y="${f(Y(y) + dy)}" text-anchor="${anchor}">${label(text)}</text>`);
       return api;
     },
     /** Text placed at graph coordinates (x, y). */
-    text(x, y, t, { cls = '', anchor = 'middle', dx = 0, dy = 0 } = {}) { onTop.push(`<text class="svg-t${over} ${cls}" x="${f(X(x) + dx)}" y="${f(Y(y) + dy)}" text-anchor="${anchor}">${label(t)}</text>`); return api; },
+    text(x, y, t, { cls = '', anchor = 'middle', dx = 0, dy = 0 } = {}) { onTop.push(`<text class="svg-t ${cls}" x="${f(X(x) + dx)}" y="${f(Y(y) + dy)}" text-anchor="${anchor}">${label(t)}</text>`); return api; },
     /** Text placed at pixel coordinates inside the picture (for notes that are not about a point). */
-    note(px, py, t, { cls = '', anchor = 'start' } = {}) { onTop.push(`<text class="svg-t${over} ${cls}" x="${f(px)}" y="${f(py)}" text-anchor="${anchor}">${label(t)}</text>`); return api; },
+    note(px, py, t, { cls = '', anchor = 'start' } = {}) { onTop.push(`<text class="svg-t ${cls}" x="${f(px)}" y="${f(py)}" text-anchor="${anchor}">${label(t)}</text>`); return api; },
     /** The tangent to y = fn(x) at x = a, drawn from a - span to a + span. */
     tangent(fn, a, { span = 1.5, cls = 'tangent', h: step = 1e-5 } = {}) {
       const m = (fn(a + step) - fn(a - step)) / (2 * step);
@@ -221,7 +220,7 @@ export function plane({
       const wordsIn = (markup) => [...markup.join('').matchAll(/<text [^>]*? x="([^"]+)" y="([^"]+)" text-anchor="([a-z]+)"[^>]*>(.*?)<[/]text>/g)]
         .map(([, x, y, anchor, shown]) => tickBox({ x: Number(x), y: Number(y), anchor, text: shown.replace(/<[^>]*>/g, '').replaceAll('\u200b', '') }));
       const numbers = placeTickNumbers(tickNumbers, dots, wordsIn([...parts, ...onTop]), wordsIn(parts));
-      const drawn = clearLabels ? [...parts.slice(0, underneath), ...numbers.under, ...parts.slice(underneath), ...numbers.over, ...onTop] : parts;
+      const drawn = clearLabels ? [...parts.slice(0, underneath), ...numbers.under, ...parts.slice(underneath), '<g class="on-top">', ...numbers.over, ...onTop, '</g>'] : parts;
       const body = drawn.join('').replaceAll('url(#hatch)', `url(#${id}-hatch)`);
       return `<svg class="${cls}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc><defs>${hatchDef}${defs.join('')}</defs>${body}</svg>`;
     },
