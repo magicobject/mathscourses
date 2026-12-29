@@ -61,7 +61,7 @@ export const FIGS = {
   'parabola': (() => {
     const g = axes({ x0: -4, x1: 4, y0: -5, y1: 5, left: 36, right: 290, top: 24, bottom: 182, labels: false, xName: 'x', yName: 'y' });
     return fig('Two parabolas on axes sharing one point at the origin: a pink U-shaped curve opening upwards and a teal upside-down curve opening downwards',
-      `${g.svg}${curve((x) => (x * x) / 3, -3.9, 3.9, g.X, g.Y, PINK)}${curve((x) => -(x * x) / 3, -3.9, 3.9, g.X, g.Y, { stroke: COL.teal, w: 4 })}${note(g.X(0) + 12, g.Y(3.7), 'opens up', COL.pink, 16, 'start')}${note(g.X(0) + 12, g.Y(-3.9), 'opens down', COL.teal, 16, 'start')}`);
+      `${g.svg}${curve((x) => (x * x) / 3, -3.9, 3.9, g.X, g.Y, PINK)}${curve((x) => -(x * x) / 3, -3.9, 3.9, g.X, g.Y, { stroke: COL.teal, w: 4 })}${note(g.X(0) + 12, g.Y(3.7), 'opens up', COL.pink, 16, 'start')}${note(g.X(0) + 8, g.Y(-4.3), 'opens down', COL.teal, 16, 'start')}`);
   })(),
 
   'turning-point': (() => {
