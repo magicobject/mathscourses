@@ -134,3 +134,8 @@ html.has-paper-bar{scroll-padding-top:calc(var(--paper-bar-height,52px) + 12px);
 @media print{
   .paper-page .paper-timer,.paper-page .paper-timer-bar,.paper-page .paper-strip,.paper-page .paper-check:not(:has(.paper-summary > *)),.paper-page .read-tools,.paper-page .btn-check,.paper-page .btn-stuck,.paper-page .paper-written{display:none !important;}
 }
+
+/* Powers and indices in a picture are drawn at 72% of their label, under 12px at some widths, so they are a little larger here. */
+.book[data-book-id="beyond"] .graph-svg tspan[font-size]{font-size:86%;stroke-width:2px;}
+/* The longest formulas are wider than a very small phone at the usual maths size. */
+@media (max-width:360px){.book[data-book-id="beyond"] math{font-size:1.02em;}}

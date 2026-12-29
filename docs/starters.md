@@ -61,6 +61,11 @@ must never give the answer away: label unknowns `?` or with a letter, and use on
   `public domain`, `CC BY` or `CC BY-SA`. Confirm the licence on the source's own page before adding a photo, and
   put the licence name and version in the credit for CC BY and CC BY-SA. The page shows the credit under the photo.
 
+- **Portraits** (`portraits`, one or two): a picture of a person in the story, shown beside it, so a starter can have
+  a diagram and a portrait. The fields are a photo's, and `caption` (required) is the person's name. The same licence
+  and credit rules apply. Use a real picture from a source that states its licence; never draw a likeness of a real
+  person or make one up. A person with no free picture has none.
+
 `src/starters/load.mjs` checks all of this at build time.
 
 ## Writing rules

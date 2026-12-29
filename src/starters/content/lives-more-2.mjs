@@ -19,12 +19,16 @@ export const STARTERS = [
       parts: ['Did (b) and (c) give the same answer? What does that tell you about brackets for these numbers, even though order matters?'],
       answer: '(a) ji = &minus;k, straight from the rules. (b) (ij)k = k &times; k = k² = &minus;1. (c) i(jk) = i &times; i = i² = &minus;1. (d) (ij)(ji) = k &times; (&minus;k) = &minus;k² = &minus;(&minus;1) = 1. Parts (b) and (c) agree, matching the carving ijk = &minus;1: with quaternions you may regroup brackets (multiplication is <em>associative</em>) but you may not swap the order (it is not <em>commutative</em>).',
     },
+    push: {
+      prompt: 'In ordinary algebra (a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>. What is (i + j)<sup>2</sup>?',
+      answer: '(i + j)(i + j) = i<sup>2</sup> + ij + ji + j<sup>2</sup> = &minus;1 + k &minus; k &minus; 1 = <strong>&minus;2</strong>. The two middle terms cancel instead of adding, so the school rule fails.',
+    },
     figure: {
       kind: 'svg',
       viewBox: '0 0 560 260',
       title: 'The cycle i, j, k',
       desc: 'Three points labelled i, j and k arranged in a triangle, with arrows going round clockwise from i to j to k and back to i. A note says: multiplying the way the arrows go gives the next letter; going against the arrows gives minus the next letter.',
-      body: '<defs><marker id="ham-arrow" markerwidth="10" markerheight="10" refx="8" refy="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="150" cy="60" r="28" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="150" y="68" text-anchor="middle" font-size="26">i</text><circle cx="250" cy="210" r="28" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="250" y="218" text-anchor="middle" font-size="26">j</text><circle cx="50" cy="210" r="28" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="50" y="218" text-anchor="middle" font-size="26">k</text><line x1="168" y1="85" x2="230" y2="182" class="st-accent" stroke="currentColor" stroke-width="3" marker-end="url(#ham-arrow)"/><line x1="220" y1="210" x2="82" y2="210" class="st-accent" stroke="currentColor" stroke-width="3" marker-end="url(#ham-arrow)"/><line x1="68" y1="182" x2="130" y2="85" class="st-accent" stroke="currentColor" stroke-width="3" marker-end="url(#ham-arrow)"/><text x="310" y="90" font-size="20">With the arrows:</text><text x="310" y="118" font-size="20">ij = k, jk = i, ki = j</text><text x="310" y="170" font-size="20">Against the arrows:</text><text x="310" y="198" font-size="20">put a minus sign</text>',
+      body: '<defs><marker id="ham-arrow" markerwidth="10" markerheight="10" refx="8" refy="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="150" cy="60" r="28" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="150" y="68" text-anchor="middle" font-size="26">i</text><circle cx="250" cy="210" r="28" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="250" y="218" text-anchor="middle" font-size="26">j</text><circle cx="50" cy="210" r="28" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="50" y="218" text-anchor="middle" font-size="26">k</text><line x1="168" y1="85" x2="230" y2="182" class="st-accent" stroke="currentColor" stroke-width="3" marker-end="url(#ham-arrow)"/><line x1="220" y1="210" x2="82" y2="210" class="st-accent" stroke="currentColor" stroke-width="3" marker-end="url(#ham-arrow)"/><line x1="68" y1="182" x2="130" y2="85" class="st-accent" stroke="currentColor" stroke-width="3" marker-end="url(#ham-arrow)"/><text x="310" y="90" font-size="22">With the arrows:</text><text x="310" y="118" font-size="22">ij = k, jk = i, ki = j</text><text x="310" y="170" font-size="22">Against the arrows:</text><text x="310" y="198" font-size="22">put a minus sign</text>',
       caption: 'Follow the arrows to multiply two of i, j and k.',
     },
     discuss: 'Ordinary numbers let you multiply in any order. Can you think of things in everyday life where the order you do two actions in changes the result?',
@@ -54,6 +58,28 @@ export const STARTERS = [
       parts: ['On Hardy&rsquo;s scale, how many times as able as himself did he rate Ramanujan?'],
       answer: '(a) Total runs = 40 + 12 + 87 + 0 + 61 = 200. They were out 4 times (the 87 was not out), so the average is 200 &divide; 4 = 50. (b) A not-out innings did not end in a dismissal, so it is not counted as a time out; dividing by 5 would give 40 and punish the batter for not getting out. (c) 225 runs &divide; 5 times out = 45. Extra part: 100 &divide; 25 = 4 times.',
     },
+    portraits: [
+      {
+        src: 'srinivasa-ramanujan.jpg',
+        width: 900,
+        height: 1233,
+        alt: 'A black and white photograph of Srinivasa Ramanujan as a young man, sitting in a chair in a dark jacket and tie, looking at the camera.',
+        caption: 'Srinivasa Ramanujan',
+        credit: 'Unknown photographer, Oberwolfach Photo Collection, via Wikimedia Commons (File:Srinivasa Ramanujan - OPC - 1.jpg), public domain',
+        licence: 'public domain',
+      },
+    ],
+    push: {
+      prompt: 'Go back to the five innings (average 50). What must they score in the next innings, and be out, to keep the average exactly 50?',
+      answer: 'There would be 5 dismissals, so the total must be 5 &times; 50 = 250. They have 200, so they need <strong>50</strong>.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 200',
+      title: 'Five innings',
+      desc: 'Five boxes for five innings: 40, 12, 87 not out, 0 and 61. A sixth box shows the next innings, 25.',
+      body: '<rect x="20" y="50" width="76" height="70" fill="none" stroke="currentColor" stroke-width="2"/><text x="58" y="96" font-size="30" text-anchor="middle">40</text><rect x="104" y="50" width="76" height="70" fill="none" stroke="currentColor" stroke-width="2"/><text x="142" y="96" font-size="30" text-anchor="middle">12</text><rect x="188" y="50" width="76" height="70" fill="none" stroke="currentColor" stroke-width="2"/><text x="226" y="96" font-size="30" text-anchor="middle">87*</text><rect x="272" y="50" width="76" height="70" fill="none" stroke="currentColor" stroke-width="2"/><text x="310" y="96" font-size="30" text-anchor="middle">0</text><rect x="356" y="50" width="76" height="70" fill="none" stroke="currentColor" stroke-width="2"/><text x="394" y="96" font-size="30" text-anchor="middle">61</text><rect x="460" y="50" width="76" height="70" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><text x="498" y="96" font-size="30" text-anchor="middle">25</text><text x="20" y="34" font-size="22" text-anchor="start">runs</text><text x="498" y="34" font-size="22" text-anchor="middle">next</text><text x="20" y="160" font-size="22" text-anchor="start">* means not out</text>',
+    },
     discuss: 'Hardy thought the beauty of an idea mattered. Is a beautiful proof better than an ugly one that proves the same thing?',
     notes: 'The 25/30/80/100 scale is an anecdote passed on by others (it is told in Robert Kanigel&rsquo;s biography of Ramanujan), not something Hardy published, so treat the numbers as a story. Another story, from Hardy&rsquo;s friends, is that he sent a postcard before a rough sea crossing claiming to have proved the Riemann hypothesis, reasoning, it is said, that God would not let him drown and leave him with the credit. Tellers disagree on the details, so treat it as a story too.',
     sources: [
@@ -79,12 +105,16 @@ export const STARTERS = [
       parts: ['Is the equilibrium the best result for the two caf&eacute;s together? Why don&rsquo;t they move to a better one?'],
       answer: 'Both &pound;3 (30, 30): A could switch to &pound;2 and earn 40, so not an equilibrium. A &pound;2, B &pound;3 (40, 10): B could switch to &pound;2 and earn 20 instead of 10, so no. A &pound;3, B &pound;2 (10, 40): A could switch and earn 20, so no. Both &pound;2 (20, 20): if A switches to &pound;3 it earns 10, worse; the same for B. So both charging &pound;2 is the only Nash equilibrium. Together they would earn more (30 each) at &pound;3, but each one is tempted to undercut the other, so &pound;3 each does not last without trust or an agreement.',
     },
+    push: {
+      prompt: 'Change one rule: a caf&eacute; that undercuts now earns only &pound;25, not &pound;40. Which pairs are equilibria now?',
+      answer: 'At &pound;3 each, switching would earn 25 instead of 30, so neither switches: <strong>&pound;3 each is now an equilibrium</strong>. At &pound;2 each, switching would still earn 10 instead of 20, so <strong>&pound;2 each is one too</strong>. A game can have more than one.',
+    },
     figure: {
       kind: 'svg',
       viewBox: '0 0 560 250',
       title: 'Profit table for the two caf&eacute;s',
       desc: 'A table. Rows are Caf&eacute; A&rsquo;s price, columns are Caf&eacute; B&rsquo;s price. A &pound;2, B &pound;2: A earns 20, B earns 20. A &pound;2, B &pound;3: A 40, B 10. A &pound;3, B &pound;2: A 10, B 40. A &pound;3, B &pound;3: A 30, B 30.',
-      body: '<rect x="170" y="70" width="180" height="80" fill="none" stroke="currentColor" stroke-width="2"/><rect x="350" y="70" width="180" height="80" fill="none" stroke="currentColor" stroke-width="2"/><rect x="170" y="150" width="180" height="80" fill="none" stroke="currentColor" stroke-width="2"/><rect x="350" y="150" width="180" height="80" fill="none" stroke="currentColor" stroke-width="2"/><text x="350" y="25" text-anchor="middle" font-size="20" font-weight="bold">Caf&#233; B&#8217;s price</text><text x="260" y="58" text-anchor="middle" font-size="22">&#163;2</text><text x="440" y="58" text-anchor="middle" font-size="22">&#163;3</text><text x="10" y="35" font-size="20" font-weight="bold">Caf&#233; A&#8217;s</text><text x="10" y="58" font-size="20" font-weight="bold">price</text><text x="110" y="118" text-anchor="middle" font-size="22">&#163;2</text><text x="110" y="198" text-anchor="middle" font-size="22">&#163;3</text><text x="260" y="118" text-anchor="middle" font-size="24">20, 20</text><text x="440" y="118" text-anchor="middle" font-size="24">40, 10</text><text x="260" y="198" text-anchor="middle" font-size="24">10, 40</text><text x="440" y="198" text-anchor="middle" font-size="24">30, 30</text>',
+      body: '<rect x="170" y="70" width="180" height="80" fill="none" stroke="currentColor" stroke-width="2"/><rect x="350" y="70" width="180" height="80" fill="none" stroke="currentColor" stroke-width="2"/><rect x="170" y="150" width="180" height="80" fill="none" stroke="currentColor" stroke-width="2"/><rect x="350" y="150" width="180" height="80" fill="none" stroke="currentColor" stroke-width="2"/><text x="350" y="25" text-anchor="middle" font-size="22" font-weight="bold">Caf&#233; B&#8217;s price</text><text x="260" y="58" text-anchor="middle" font-size="22">&#163;2</text><text x="440" y="58" text-anchor="middle" font-size="22">&#163;3</text><text x="10" y="35" font-size="22" font-weight="bold">Caf&#233; A&#8217;s</text><text x="10" y="58" font-size="22" font-weight="bold">price</text><text x="110" y="118" text-anchor="middle" font-size="22">&#163;2</text><text x="110" y="198" text-anchor="middle" font-size="22">&#163;3</text><text x="260" y="118" text-anchor="middle" font-size="24">20, 20</text><text x="440" y="118" text-anchor="middle" font-size="24">40, 10</text><text x="260" y="198" text-anchor="middle" font-size="24">10, 40</text><text x="440" y="198" text-anchor="middle" font-size="24">30, 30</text>',
       caption: 'Each box shows (Caf&eacute; A&rsquo;s profit, Caf&eacute; B&rsquo;s profit) in pounds per hour.',
     },
     discuss: 'In the task, both caf&eacute;s end up worse off by each doing what is best for themselves. Where else in life might that happen?',
@@ -113,6 +143,29 @@ export const STARTERS = [
       parts: ['Check the law for Earth itself. Why does it have to work?'],
       answer: '(a) <em>a</em>³ = 5.2³ = 140.608, so <em>T</em> = &radic;140.608 &asymp; 11.86 years. (b) <em>T</em>² = 1.88² = 3.5344, so <em>a</em> = &#8731;3.5344 &asymp; 1.52 Earth distances. For Earth, <em>a</em> = 1 and <em>T</em> = 1, and 1² = 1³; it must work because the units were chosen to be Earth&rsquo;s own.',
     },
+    portraits: [
+      {
+        src: 'kepler.jpg',
+        width: 513,
+        height: 625,
+        alt: 'A black and white engraving of Johannes Kepler: a man with swept-back hair and a pointed beard, wearing a wide lace ruff collar.',
+        caption: 'Johannes Kepler',
+        credit: 'Unknown artist, via Wikimedia Commons (File:Johannes Kepler1.jpg), public domain',
+        licence: 'public domain',
+      },
+    ],
+    push: {
+      prompt: 'A newly found object takes exactly 8 years to go round the Sun. Without a calculator, how far away is it?',
+      answer: '<em>T</em><sup>2</sup> = 64, so <em>a</em><sup>3</sup> = 64 and <em>a</em> = <strong>4</strong> Earth distances.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 330',
+      title: 'Orbits round the Sun',
+      desc: 'The Sun at the centre with the orbits of Earth, at distance 1 and taking 1 year; Mars, at an unknown distance, taking 1.88 years; and Jupiter, at distance 5.2, taking an unknown time.',
+      body: '<circle cx="170" cy="165" r="12" class="st-soft" stroke="currentColor" stroke-width="2"/><circle cx="170" cy="165" r="30" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="170" cy="165" r="75" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><circle cx="170" cy="165" r="156" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="170" cy="135" r="7" class="st-accent-fill"/><circle cx="245" cy="165" r="7" class="st-accent-fill"/><circle cx="280.3" cy="54.7" r="9" class="st-accent-fill"/><line x1="174" y1="133" x2="340" y2="95" stroke="currentColor" stroke-width="1"/><text x="346" y="90" font-size="22" text-anchor="start">Earth: a = 1, T = 1</text><line x1="249" y1="167" x2="340" y2="182" stroke="currentColor" stroke-width="1"/><text x="346" y="188" font-size="22" text-anchor="start">Mars: T = 1.88</text><text x="380" y="216" font-size="22" text-anchor="start">a = ?</text><line x1="285" y1="56" x2="340" y2="40" stroke="currentColor" stroke-width="1"/><text x="346" y="30" font-size="22" text-anchor="start">Jupiter: a = 5.2</text><text x="380" y="58" font-size="22" text-anchor="start">T = ?</text><text x="170" y="222" font-size="22" text-anchor="middle">Sun</text>',
+      caption: 'Not to scale.',
+    },
     discuss: 'Kepler kept doing his science through a frightening family crisis. What do you think helped him carry on?',
     notes: 'Katharina Kepler was threatened with torture but would not confess, and the Duke of W&uuml;rttemberg ordered her release; she died in April 1622. Ulinka Rublack&rsquo;s book tells the story. Kepler&rsquo;s third law appeared in <em>Harmonices Mundi</em> (1619). Real values: Jupiter 5.20 and 11.86 years; Mars 1.524 and 1.881 years.',
     sources: [
@@ -139,10 +192,11 @@ export const STARTERS = [
     },
     figure: {
       kind: 'svg',
-      viewBox: '0 0 560 160',
-      title: 'Jupiter and four moons in a line, as Galileo drew them',
-      desc: 'A large circle for Jupiter in the middle, with four small dots in a straight line: two on the left and two on the right, at different distances, like Galileo&rsquo;s sketches of the moons on one night.',
-      body: '<circle cx="280" cy="80" r="34" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="280" y="140" text-anchor="middle" font-size="20">Jupiter</text><circle cx="60" cy="80" r="7" class="st-accent-fill"/><circle cx="200" cy="80" r="7" class="st-accent-fill"/><circle cx="345" cy="80" r="7" class="st-accent-fill"/><circle cx="450" cy="80" r="7" class="st-accent-fill"/><text x="280" y="30" text-anchor="middle" font-size="20">One night&#8217;s view: the dots move from night to night</text>',
+      viewBox: '0 0 560 210',
+      title: 'Jupiter and the four moons Galileo saw',
+      desc: 'Jupiter on the left, then four moons in a row going outwards: Io, 1.77 days to go round; Europa, 3.55 days; Ganymede, 7.15 days; Callisto, 16.69 days.',
+      body: '<circle cx="60" cy="100" r="44" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="60" y="175" font-size="22" text-anchor="middle">Jupiter</text><line x1="104" y1="100" x2="530" y2="100" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/><circle cx="165" cy="100" r="9" class="st-accent-fill"/><text x="165" y="62" font-size="22" text-anchor="middle">Io</text><text x="165" y="142" font-size="22" text-anchor="middle">1.77</text><circle cx="255" cy="100" r="9" class="st-accent-fill"/><text x="255" y="62" font-size="22" text-anchor="middle">Europa</text><text x="255" y="142" font-size="22" text-anchor="middle">3.55</text><circle cx="360" cy="100" r="9" class="st-accent-fill"/><text x="360" y="62" font-size="22" text-anchor="middle">Ganymede</text><text x="360" y="142" font-size="22" text-anchor="middle">7.15</text><circle cx="485" cy="100" r="9" class="st-accent-fill"/><text x="485" y="62" font-size="22" text-anchor="middle">Callisto</text><text x="485" y="142" font-size="22" text-anchor="middle">16.69</text><text x="545" y="190" font-size="22" text-anchor="end">days to go round</text>',
+      caption: 'Not to scale.',
     },
     discuss: 'Galileo said what his observations showed, though it was dangerous. When is it worth standing up for what the evidence says?',
     notes: 'The famous words &ldquo;And yet it moves&rdquo; (<em>Eppur si muove</em>), said to have been muttered after the trial, are a legend: they first appear in print over a century later, in 1757. The moons are now called the Galilean moons. The 1 : 2 : 4 pattern of Io, Europa and Ganymede is called a resonance; it was explained by Laplace.',
@@ -169,6 +223,28 @@ export const STARTERS = [
       parts: ['Write a rule for 1 + 2 + &hellip; + <em>n</em> when <em>n</em> is even.'],
       answer: '(a) Each pair adds to 101, and there are 100 &divide; 2 = 50 pairs. (b) 50 &times; 101 = 5050. (c) Pairs add to 51 and there are 25 of them: 25 &times; 51 = 1275. Rule: there are <em>n</em>/2 pairs each adding to <em>n</em> + 1, so the sum is <em>n</em>(<em>n</em> + 1)/2.',
     },
+    portraits: [
+      {
+        src: 'carl-friedrich-gauss.jpg',
+        width: 900,
+        height: 1147,
+        alt: 'An oil portrait of Carl Friedrich Gauss as an older man with white hair, in a black cap, a dark coat and a white shirt with a high collar.',
+        caption: 'Carl Friedrich Gauss',
+        credit: 'Christian Albrecht Jensen, 1840, via Wikimedia Commons (File:Carl Friedrich Gauss 1840 by Jensen.jpg), public domain',
+        licence: 'public domain',
+      },
+    ],
+    push: {
+      prompt: 'Run it backwards: 1 + 2 + &hellip; + <em>n</em> = 210. What is <em>n</em>?',
+      answer: '<em>n</em>(<em>n</em> + 1)/2 = 210 gives <em>n</em>(<em>n</em> + 1) = 420 = 20 &times; 21, so <em>n</em> = <strong>20</strong>.',
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 230',
+      title: 'Pairing numbers from opposite ends',
+      desc: 'The numbers 1, 2, 3, then dots, then 98, 99, 100 in a row. Curved lines join 1 with 100, 2 with 99 and 3 with 98, each pair adding to a question mark.',
+      body: '<text x="40" y="170" font-size="28" text-anchor="middle">1</text><text x="110" y="170" font-size="28" text-anchor="middle">2</text><text x="180" y="170" font-size="28" text-anchor="middle">3</text><text x="280" y="170" font-size="28" text-anchor="middle">&#8230;</text><text x="380" y="170" font-size="28" text-anchor="middle">98</text><text x="450" y="170" font-size="28" text-anchor="middle">99</text><text x="520" y="170" font-size="28" text-anchor="middle">100</text><path d="M40,140 C40,0 520,0 520,140" fill="none" class="st-accent" stroke-width="3"/><path d="M110,140 C110,40 450,40 450,140" fill="none" class="st-accent" stroke-width="3"/><path d="M180,140 C180,80 380,80 380,140" fill="none" class="st-accent" stroke-width="3"/><text x="280" y="215" font-size="22" text-anchor="middle">each pair adds to ?</text>',
+    },
     discuss: 'Why do you think stories like this one get bigger and neater each time they are told?',
     notes: 'Brian Hayes collected over 100 versions of the story for his 2006 article in <em>American Scientist</em>, &ldquo;Gauss&rsquo;s Day of Reckoning&rdquo;, and found the numbers vary wildly. Some versions use harder series such as 81297 + 81495 + &hellip;, with a step of 198. A good follow-up: does the pairing trick work for 1 to 99? (It does, with a middle number left over, and the rule still holds.)',
     sources: [
@@ -193,12 +269,27 @@ export const STARTERS = [
       prompt: 'Imagine an ant on a globe. It starts at the North Pole and walks straight down to the equator. It turns to walk a quarter of the way round the equator, then turns again and walks straight back up to the North Pole. (a) What is the angle at each corner where it meets the equator? (b) What is the angle at the North Pole? (c) What do the three angles add up to? How does that compare with a flat triangle?',
       answer: '(a) Lines of longitude meet the equator at right angles, so each is 90&deg;. (b) A quarter of the way round is 360&deg; &divide; 4 = 90&deg;, so the two paths leave the Pole 90&deg; apart. (c) 90 + 90 + 90 = 270&deg;, which is 90&deg; more than the 180&deg; of any flat triangle. On a curved surface like a sphere, the angles of a triangle add up to more than 180&deg;.',
     },
+    portraits: [
+      {
+        src: 'bernhard-riemann.jpg',
+        width: 900,
+        height: 983,
+        alt: 'A black and white portrait of Bernhard Riemann, a man with a full beard and small round glasses, in a dark jacket and bow tie.',
+        caption: 'Bernhard Riemann',
+        credit: 'Unknown photographer, 1863, via Wikimedia Commons (File:Georg Friedrich Bernhard Riemann.jpeg), public domain',
+        licence: 'public domain',
+      },
+    ],
+    push: {
+      prompt: 'How far round the equator must the ant walk for the three angles to add to 240&deg;?',
+      answer: 'The two angles at the equator use 180&deg;, leaving 60&deg; at the Pole. 60/360 = <strong>a sixth</strong> of the way round.',
+    },
     figure: {
       kind: 'svg',
       viewBox: '0 0 560 300',
       title: 'An ant&rsquo;s triangle on a globe',
       desc: 'A circle for the globe with a dashed ellipse for the equator. From the North Pole at the top, two curved paths run down to two points on the equator, and part of the equator joins them, making a triangle shaded on the sphere. The three corner angles are marked with question marks.',
-      body: '<circle cx="280" cy="160" r="130" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="280" cy="160" rx="130" ry="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M280,30 Q200,90 190,186 Q240,198 300,196 Q300,110 280,30 z" class="st-soft"/><path d="M280,30 Q200,90 190,186" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><path d="M280,30 Q300,110 300,196" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><path d="M190,186 Q240,198 300,196" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="30" r="5" class="st-accent-fill"/><text x="290" y="22" font-size="20">North Pole ?</text><text x="168" y="212" font-size="20">?</text><text x="306" y="222" font-size="20">?</text><text x="420" y="170" font-size="20">equator</text>',
+      body: '<circle cx="280" cy="160" r="130" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="280" cy="160" rx="130" ry="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/><path d="M280,30 Q200,90 190,186 Q240,198 300,196 Q300,110 280,30 z" class="st-soft"/><path d="M280,30 Q200,90 190,186" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><path d="M280,30 Q300,110 300,196" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><path d="M190,186 Q240,198 300,196" fill="none" class="st-accent" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="30" r="5" class="st-accent-fill"/><text x="290" y="22" font-size="22">North Pole ?</text><text x="168" y="212" font-size="22">?</text><text x="306" y="222" font-size="22">?</text><text x="420" y="170" font-size="22">equator</text>',
       caption: 'Not to scale. Each ? marks an angle to find.',
     },
     discuss: 'Gauss chose the topic Riemann was least ready for, and it led to his greatest work. Is being pushed out of your comfort zone good for you?',
@@ -227,6 +318,14 @@ export const STARTERS = [
       prompt: 'Every atom of an element has a fixed number of protons: uranium 92, barium 56. In a nucleus, the <em>mass number</em> counts protons and neutrons together. In one fission, uranium-235 takes in 1 neutron, then splits into barium-141, another element, and 3 spare neutrons. (a) Protons are not created or destroyed. How many protons does the other element have? (b) The mass number is also kept the same in total. What is the other element&rsquo;s mass number? (c) How many neutrons are in that other nucleus?',
       answer: '(a) 92 &minus; 56 = 36 protons, which is krypton. (b) Before: 235 + 1 = 236. After: 141 + 3 + <em>m</em> = 236, so <em>m</em> = 236 &minus; 144 = 92. It is krypton-92. (c) 92 &minus; 36 = 56 neutrons.',
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 260',
+      title: 'One uranium nucleus splitting',
+      desc: 'A neutron hits a uranium-235 nucleus with 92 protons. It splits into barium-141 with 56 protons, an unknown nucleus marked with a question mark, and 3 spare neutrons.',
+      body: '<circle cx="30" cy="120" r="9" class="st-accent-fill"/><line x1="45" y1="120" x2="75" y2="120" class="st-accent" stroke-width="3"/><polygon points="85,120 71.0,113.0 71.0,127.0" class="st-accent-fill"/><circle cx="150" cy="120" r="60" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="150" y="112" font-size="22" text-anchor="middle">U-235</text><text x="150" y="142" font-size="22" text-anchor="middle">92 p</text><text x="30" y="160" font-size="22" text-anchor="middle">n</text><line x1="220" y1="120" x2="280" y2="120" class="st-accent" stroke-width="3"/><polygon points="290,120 276.0,113.0 276.0,127.0" class="st-accent-fill"/><circle cx="385" cy="58" r="50" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="385" y="52" font-size="22" text-anchor="middle">Ba-141</text><text x="385" y="80" font-size="22" text-anchor="middle">56 p</text><circle cx="385" cy="190" r="45" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="385" y="201" font-size="32" text-anchor="middle">?</text><circle cx="490" cy="95" r="9" class="st-accent-fill"/><circle cx="510" cy="125" r="9" class="st-accent-fill"/><circle cx="490" cy="155" r="9" class="st-accent-fill"/><text x="505" y="195" font-size="22" text-anchor="middle">3 n</text>',
+      caption: 'p = protons, n = neutron. Not to scale.',
+    },
     discuss: 'Meitner was left out of the Nobel Prize for work she helped to explain. Why do you think some people&rsquo;s contributions get overlooked, and how can that be put right?',
     notes: 'Meitner worked out, using Einstein&rsquo;s <em>E</em> = <em>mc</em>², that the two new nuclei weigh about a fifth of a proton&rsquo;s mass less than the uranium, giving about 200 million electronvolts per split. Their paper went to <em>Nature</em> in January 1939. She refused to work on the atomic bomb. She died in Cambridge in 1968; her gravestone says she &ldquo;never lost her humanity&rdquo;. Barium-141 plus krypton-92 is one common pair; others occur.',
     sources: [
@@ -251,6 +350,13 @@ export const STARTERS = [
       prompt: '(a) Write Caroline&rsquo;s salary to William&rsquo;s as a ratio in its simplest form. (b) What fraction of the two salaries together did Caroline get? (c) She found 8 comets in the 12 years from 1786 to 1797, counting both. What was her average rate, in comets per year, as a fraction?',
       answer: '(a) 50 : 200 = 1 : 4. (b) 50 &divide; (50 + 200) = 50/250 = 1/5. (c) 8 &divide; 12 = 2/3 of a comet a year, or about two comets every three years.',
     },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 260',
+      title: 'Two salaries and twelve years of comets',
+      desc: 'William Herschel is paid 200 pounds a year and Caroline Herschel 50 pounds a year. Below, twelve boxes for the years 1786 to 1797, in which Caroline found 8 comets.',
+      body: '<rect x="40" y="20" width="220" height="90" fill="none" stroke="currentColor" stroke-width="2"/><text x="150" y="55" font-size="22" text-anchor="middle">William</text><text x="150" y="92" font-size="22" text-anchor="middle">&#163;200 a year</text><rect x="300" y="20" width="220" height="90" fill="none" class="st-accent" stroke-width="3"/><text x="410" y="55" font-size="22" text-anchor="middle">Caroline</text><text x="410" y="92" font-size="22" text-anchor="middle">&#163;50 a year</text><rect x="28" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="70" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="112" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="154" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="196" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="238" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="280" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="322" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="364" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="406" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="448" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="490" y="150" width="42" height="46" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="28" y="228" font-size="22" text-anchor="start">1786</text><text x="532" y="228" font-size="22" text-anchor="end">1797</text><text x="280" y="250" font-size="22" text-anchor="middle">8 comets in these 12 years</text>',
+    },
     discuss: 'Caroline Herschel did much of the careful work behind her brother&rsquo;s fame. How should we share credit when people work as a team?',
     notes: 'Her eight comets were found between 1786 and 1797; she also found several nebulae. Her Gold Medal was for a catalogue of about 2500 nebulae arranged to help her nephew John Herschel. An illness in childhood left her very short, which her family took as a reason she would not marry.',
     sources: [
@@ -274,6 +380,10 @@ export const STARTERS = [
     task: {
       prompt: 'A sphere of radius 3 cm fits exactly inside a cylinder: the cylinder also has radius 3 cm and its height equals the sphere&rsquo;s diameter. Leave &pi; in your answers. (a) Find the volume of each. (Sphere: (4/3)&pi;<em>r</em>³.) (b) Find the total surface area of each, including the cylinder&rsquo;s two ends. (Sphere: 4&pi;<em>r</em>².) (c) Write each pair as a ratio, sphere : cylinder. What do you notice?',
       answer: '(a) Sphere: (4/3) &times; &pi; &times; 27 = 36&pi; cm³. Cylinder: &pi; &times; 9 &times; 6 = 54&pi; cm³. (b) Sphere: 4 &times; &pi; &times; 9 = 36&pi; cm². Cylinder: curved part 2&pi; &times; 3 &times; 6 = 36&pi;, plus two ends 2 &times; 9&pi; = 18&pi;, total 54&pi; cm². (c) Volume 36&pi; : 54&pi; = 2 : 3, and surface area 36&pi; : 54&pi; = 2 : 3. Both ratios are 2 : 3, and this works for any size of sphere: this was the result Archimedes was proudest of.',
+    },
+    push: {
+      prompt: 'Now add a cone with the same base and height as the cylinder. (Cone: (1/3)&pi;<em>r</em><sup>2</sup><em>h</em>.) Compare the three volumes.',
+      answer: 'Cone: (1/3) &times; &pi; &times; 9 &times; 6 = 18&pi; cm<sup>3</sup>. Cone : sphere : cylinder = 18&pi; : 36&pi; : 54&pi; = <strong>1 : 2 : 3</strong>.',
     },
     figure: {
       kind: 'svg',

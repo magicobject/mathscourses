@@ -86,6 +86,14 @@
 /* The endless list of decimals: fixed-width digits so that they line up, and a box round each digit on the diagonal. */
 .uni-decimals{width:fit-content;margin:18px auto;padding:0;list-style:none;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1.4rem;line-height:2;color:var(--ink);}
 .uni-decimals b{font-weight:900;color:var(--strand);outline:2px solid var(--strand);outline-offset:1px;}
+/* A term's pop-up is added to the end of the page, outside the book, so it is matched from the body. book.css draws its picture
+   200px wide, which puts the text under 12px above phone width, so it is 264px here (no wider than needed, so the pop-up
+   stays short), with larger small text. */
+@media (min-width:481px){
+  body:has(.book[data-book-id="university"]) .term-pop:has(.term-pop-fig){width:min(22rem,calc(100vw - 16px));}
+  body:has(.book[data-book-id="university"]) .term-pop-fig svg{max-width:264px;}
+  body:has(.book[data-book-id="university"]) .term-pop-fig .svg-t.small{font-size:24px;}
+}
 /* Figure text on a phone is never under 12px (measured by test/university-figure-text.spec.ts). What a reader sees is the font size in the
    picture's own units, times the drawn width, over the viewBox width. So on a phone every picture runs from one edge of the screen to the
    other, wherever it sits (open page, worked example, question, "Flip it" box or glossary card): its labels grow with it and keep their
@@ -98,6 +106,8 @@
   .book[data-book-id="university"] .worked figure.uni-in-step{position:relative;background:var(--white);}
   /* In a box, the picture covers the box's border where it runs out past it, so no line crosses a label. */
   .book[data-book-id="university"] :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig-lg):has(> svg){position:relative;background:inherit;}
+  /* A picture inside a solution is not a direct child of the card, and the solution has no colour of its own to inherit. */
+  .book[data-book-id="university"] .q .solution > :is(.figure,.figure-lg,.qfig-lg):has(> svg){position:relative;background:var(--white);}
   .book[data-book-id="university"] :is(.figure,.figure-lg,.qfig-lg):has(> svg),.book[data-book-id="university"] .g-entry .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
   .book[data-book-id="university"] :is(.figure,.figure-lg,.qfig-lg):has(> svg) > figcaption{padding:0 calc(24px + var(--box-side,0px));}
   /* A picture is centred on its container. These containers are not centred on the screen, by --lean; a box's caption stays in line with its text. */

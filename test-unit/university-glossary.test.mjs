@@ -55,3 +55,10 @@ test('the home page links to the glossary once, from the callout and not from th
   assert.equal(PAGE_SOURCES['index.html'].split('href="glossary.html"').length - 1, 1);
   assert.match(PAGE_SOURCES['index.html'], /<p class="glossary-callout"><a href="glossary\.html">/);
 });
+
+test('the eigenvector picture has no letter O, and the kernel picture has one, to the right of the axis', async () => {
+  const { FIGS } = await import('../src/book/university/term-figures/linear-algebra.mjs');
+  assert.equal(FIGS.eigenvector.match(/>O<\/text>/g), null);
+  const letters = [...FIGS.kernel.matchAll(/<text[^>]*text-anchor="(\w+)"[^>]*>O<\/text>/g)].map(([, anchor]) => anchor);
+  assert.deepEqual(letters, ['start'], 'one O, to the right of the axis');
+});

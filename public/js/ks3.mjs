@@ -621,7 +621,7 @@ if (unitMain) {
       const home = { x: number.getAttribute('x'), y: number.getAttribute('y') };
       const size = number.getBoundingClientRect();
       if (onAxis.has(number) && number.getAttribute('text-anchor') === 'middle') moveBy(number, 0, -(size.height + 8) * unitsPerPixel);
-      else if (onAxis.has(number)) moveBy(number, (size.width + 12) * unitsPerPixel, 0);
+      else if (onAxis.has(number)) moveBy(number, (size.width + 15) * unitsPerPixel, 0);
       const box = number.getBoundingClientRect();
       const frame = picture.getBoundingClientRect();
       if (onAxis.has(number) && isClear(number) && box.left >= frame.left && box.right <= frame.right && box.top >= frame.top && box.bottom <= frame.bottom) continue;
@@ -751,8 +751,8 @@ const floorText = (labels) => {
     if (!matrix) continue;
     const scale = Math.hypot(matrix.a, matrix.b);
     if (parseFloat(getComputedStyle(label).fontSize) * scale < LEAST_TEXT_PX - 0.05) {
+      label.dataset.floored ??= label.style.fontSize; // the size the page wrote, put back before the next fit
       label.style.fontSize = `${((LEAST_TEXT_PX + 0.4) / scale).toFixed(2)}px`;
-      label.dataset.floored = "1";
     }
   }
 };
@@ -812,7 +812,7 @@ const fitPictureText = (picture) => {
   if (!picture.dataset.viewBox) return;
   picture.setAttribute("viewBox", picture.dataset.viewBox);
   for (const label of sized()) {
-    if (label.dataset.floored) { label.style.removeProperty("font-size"); delete label.dataset.floored; }
+    if (label.dataset.floored !== undefined) { label.style.fontSize = label.dataset.floored; delete label.dataset.floored; }
     unwrapLabel(label);
   }
   widenForText(picture);
