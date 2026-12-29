@@ -20,6 +20,7 @@ const AXIS_NUMBER_ON_A_GRAPH_LINE = "the graph's own line runs through this axis
 const AXIS_NUMBER_UNDER_A_PLOTTED_POINT = 'a plotted point of the graph sits on this axis number; moving it would take it off its gridline';
 const AXIS_NUMBER_ON_A_CONSTRUCTION_LINE = 'a construction line of the drawing runs through this axis number; moving it would take it off its gridline';
 const REGION_NUMBER_ON_THE_LOCUS = "the locus circle crosses this region number; every place clear of it leaves the number's region unclear";
+const LABEL_WOULD_NAME_SOMETHING_ELSE = 'a line touches this label; moved clear of it, the label sits nearer something it does not name';
 const allowed = (pictureId: string, reason: string, ...labels: string[]): AllowedCrossing[] =>
   labels.map((label) => ({ picture: `${pictureId}-t ${pictureId}-d`, label, reason }));
 const ALLOWED_CROSSINGS: readonly AllowedCrossing[] = [
@@ -64,6 +65,8 @@ const ALLOWED_CROSSINGS: readonly AllowedCrossing[] = [
   ...allowed('ve4', AXIS_NUMBER_ON_A_GRAPH_LINE, '0', '\u22121'),
   ...allowed('cl14', REGION_NUMBER_ON_THE_LOCUS, '3'),
   ...allowed('cl15', REGION_NUMBER_ON_THE_LOCUS, 'W'),
+  ...allowed('tg-11b', LABEL_WOULD_NAME_SOMETHING_ELSE, '30\u00b0'),
+  ...['td19', 'td20', 'td21'].flatMap((id) => allowed(id, LABEL_WOULD_NAME_SOMETHING_ELSE, 'D')),
 ];
 
 const PUBLIC_DIR = join(__dirname, '..', 'public');
