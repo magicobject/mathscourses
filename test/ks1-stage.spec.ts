@@ -186,6 +186,25 @@ test('/courses/ks1/stage-preview.html: the number line moves its marker by tap, 
   await tool.getByRole('button', { name: 'Number 0' }).click();
   await back.click();
   await expect(status).toHaveText('That is the start of the line. Now on 0.');
+  // The numbers are one tab stop (the marker's number); the arrow keys move along the line and Enter puts the marker there.
+  expect(await tool.locator('.ks1-nl-tick[tabindex="0"]').count(), 'the numbers are one tab stop').toBe(1);
+  await expect(tool.getByRole('button', { name: 'Number 0' })).toHaveAttribute('tabindex', '0');
+  await tool.getByRole('button', { name: 'Number 0' }).focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(tool.getByRole('button', { name: 'Number 0' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(tool.getByRole('button', { name: 'Number 2', exact: true })).toBeFocused();
+  await expect(tool, 'moving along the line does not move the marker').toHaveAttribute('data-position', '0');
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Now on 2.');
+  await page.keyboard.press('End');
+  await expect(tool.getByRole('button', { name: 'Number 20' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(tool.getByRole('button', { name: 'Number 20' }), 'Tab comes back to the number the keyboard left').toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(back, 'one Tab leaves the line').toBeFocused();
   for (const tick of await tool.locator('.ks1-nl-tick').all()) {
     const box = await tick.boundingBox();
     expect(box!.width).toBeGreaterThanOrEqual(56);
