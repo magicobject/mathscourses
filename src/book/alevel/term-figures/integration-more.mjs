@@ -39,8 +39,8 @@ function antiderivativeFigure() {
   p.point(1, 1).point(1, 3);
   p.text(1.0, 1, 'gradient 3', { cls: 'small tangent-t', anchor: 'start', dx: 14, dy: 38 });
   p.text(1, 3, 'height 3', { cls: 'small', anchor: 'end', dx: -12, dy: -8 });
-  p.text(-1.55, 9.5, 'F(x) = x^3', { cls: 'alt', anchor: 'start' });
-  p.text(0.15, -3.6, 'f(x) = 3x^2 (dashed)', { cls: 'small', anchor: 'start' });
+  p.text(-0.45, -4.1, 'F(x) = x^3', { cls: 'alt', anchor: 'end' });
+  p.text(-1.55, 10.2, 'f(x) = 3x^2', { cls: 'small', anchor: 'start' }).text(-1.55, 8.8, '(dashed)', { cls: 'small', anchor: 'start' });
   return p.svg(opts('antiderivative', 'An antiderivative and the function it comes from', 'The solid curve y equals x cubed and the dashed curve y equals 3 x squared. At x equals 1 a tangent is drawn to the cubic, with gradient 3, and a point is marked on the dashed curve at height 3. The gradient of the cubic at each point equals the height of the dashed curve there, so x cubed is an antiderivative of 3 x squared.'));
 }
 

@@ -1,7 +1,7 @@
 // Figures for the topic "Integration as reverse differentiation" (src/pages/courses/a-level/integration-basics.html).
 // Every graph is drawn from its function with plane() (../figure-lib.mjs). The picture-only diagrams (arrows and
 // boxes) are drawn on a blank plane() with the small helpers below. One idea per figure; labels are on the picture.
-import { clearPlane as plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane, label } from '../figure-lib.mjs';
 
 const r = (n) => Math.round(n * 100) / 100;
 
@@ -261,12 +261,13 @@ const DRAWN = {
   },
 
   // C2: two curves with the same dy/dx; the upper one is unknown and crosses the y-axis at 5.
+  // Drawn without outlined labels: no clear position exists, and a line touching a label is the smaller fault.
   'integration-basics-q-two-curves': () => {
-    const p = plane({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 12, xstep: 1, ystep: 2, height: 460 });
+    const p = plainPlane({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 12, xstep: 1, ystep: 2, height: 460 });
     p.curve(square);
     p.curve((x) => square(x) + 5, { cls: 'curve-b' });
     p.text(1.6, 1.6, 'y = x^2', { cls: 'alt', anchor: 'start', dx: 6 });
-    p.point(0, 5, { label: '(0, 5)', dx: -36, dy: -26, anchor: 'end' });
+    p.point(0, 5, { label: '(0, 5)', dx: -14, dy: -26, anchor: 'end' });
     p.text(-1.9, 10.2, 'y = ?', { cls: 'alt', anchor: 'start' });
     return p.svg({
       id: 'integration-basics-q-two-curves',
