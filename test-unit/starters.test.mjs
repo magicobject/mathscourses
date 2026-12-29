@@ -121,7 +121,7 @@ const pushed = starters.filter((starter) => starter.push);
 const pageOf = (starter) => readFileSync(new URL(`../public/starters/${starter.number}.html`, import.meta.url), 'utf8');
 
 test('the starters named in the stretch list have a "Push it!"', () => {
-  assert.equal(pushed.length, 19);
+  assert.equal(pushed.length, 220);
 });
 
 for (const starter of pushed) {
