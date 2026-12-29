@@ -148,7 +148,7 @@ export const FIGURES = {
     const diagram = argand({ re: [-1, 7], im: [-1, 7] });
     diagram.circle([3, 4], 2, { label: '|z - 3 - 4i| = 2' });
     diagram.vector(3, 4, { label: 'a', side: -1 });
-    diagram.point(1.8, 2.4, { label: 'P', dx: 12, dy: 28 });
+    diagram.point(1.8, 2.4, { label: 'P', dx: 4, dy: 44 });
     diagram.point(4.2, 5.6, { label: 'Q', dx: 14, dy: -12 });
     return diagram.svg({
       id: 'complex-loci-nearest',

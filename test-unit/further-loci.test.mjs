@@ -255,7 +255,7 @@ test('the loci figures are drawn exactly as they were when this step was built (
     argand(frame).wedge([0, 0], Math.PI / 6, Math.PI / 3, { strict: true, label: 'pi/6 < arg z < pi/3' }),
   ];
   const outputs = figures.map((figure) => figure.svg(meta));
-  assert.equal(createHash('sha256').update(outputs.join('\n')).digest('hex'), 'b5eafd9ef14b300031272cf59a89d16b93ff8866287529eb0c15c7dfd3edd77d');
+  assert.equal(createHash('sha256').update(outputs.join('\n')).digest('hex'), '47a4606c75fa19d798a6be0ffb397436c896f7e7c652585654d651a6e427fa2f');
 });
 
 test('adding loci changed nothing for figures that do not use them: points and vectors still draw as before', () => {

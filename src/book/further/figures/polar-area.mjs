@@ -111,7 +111,7 @@ export const FIGURES = {
     const to = 1.55;
     graph.line(0, 0, CURVES.spiral(from) * Math.cos(from), CURVES.spiral(from) * Math.sin(from), { cls: 'curve-b' });
     graph.line(0, 0, CURVES.spiral(to) * Math.cos(to), CURVES.spiral(to) * Math.sin(to), { cls: 'curve-b' });
-    graph.text(0.18, 0.62, 'r', { cls: 'alt' });
+    graph.text(-0.1, 0.42, 'r', { cls: 'alt', anchor: 'end' }); // left of the two radii: to the right the curve runs through it
     graph.text(0.55, 1.12, '\u03b4\u03b8', { cls: 'alt' });
     graph.point(-CURVES.spiral(Math.PI), 0, { label: '(\u03c0/2, \u03c0)', dx: -2, dy: -16, anchor: 'end' });
     graph.point(0, 0, { open: true });

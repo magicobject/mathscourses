@@ -127,7 +127,7 @@ const addWithoutOrigin = (id, p, title, desc) => { add(id, p, title, desc); FIGS
   garrow(p, 0, 0, -1, -1, { colour: 'ink', width: 5 });
   arc(p, 0, 0, 0.5, 0, -0.75 * Math.PI, 'curve');
   arc(p, 0, 0, 0.8, 0, 1.25 * Math.PI, 'curve-b');
-  p.point(-1, -1, { label: 'z = -1 - i', dx: 16, dy: 28 });
+  p.point(-1, -1, { label: 'z = -1 - i', dx: -14, dy: 30, anchor: 'end' }); // left of the point: the axis would run through a minus sign
   footnote(p, [[`solid: -3${PI}/4 (principal)`, 'alt'], [`dashed: 5${PI}/4 (not principal)`, '']]);
   add('principal-argument', p, 'The principal argument', 'The number minus 1 minus i drawn as an arrow in the lower left of the Argand diagram. A solid arc runs clockwise from the positive real axis to the arrow, three quarters of a half turn, and is marked as the principal argument. A dashed arc runs anticlockwise the long way round to the same arrow and is marked as an argument that is not the principal one.');
 }
@@ -274,7 +274,7 @@ const addWithoutOrigin = (id, p, title, desc) => { add(id, p, title, desc); FIGS
   p.point(1, 1, { label: 'z', dx: 12, dy: -8 });
   p.point(0, 2, { label: 'z^2', dx: 12, dy: -10 });
   p.point(-2, 2, { label: 'z^3', dx: 0, dy: -18, anchor: 'middle' });
-  p.point(-4, 0, { label: 'z^4', dx: 0, dy: -18, anchor: 'middle' });
+  p.point(-4, 0, { label: 'z^4', dx: -2, dy: -18, anchor: 'end' });
   footnote(p, [[`each step: length \u00d7 \u221a2, turn ${PI}/4`, '']]);
   add('power-of-complex-number', p, 'Powers of a complex number', 'The powers z, z squared, z cubed and z to the fourth of the number 1 plus i, drawn as points on the Argand diagram and joined in order. They spiral out from the origin and anticlockwise: each power is farther from the origin than the one before, by a factor of the square root of two, and is turned on by one eighth of a full turn.');
 }
@@ -323,7 +323,7 @@ const addWithoutOrigin = (id, p, title, desc) => { add(id, p, title, desc); FIGS
   p.point(1 + z[0], 1 + z[1], { label: 'z', dx: 12, dy: -10 });
   p.text(1 + z[0] / 2, 1 + z[1] / 2, 'r', { cls: 'big alt', dx: -14, anchor: 'end' });
   footnote(p, [[`${MODULUS_BARS}z - a${MODULUS_BARS} = r`, 'big alt']]);
-  add('circle-locus', p, 'A circle locus', 'A circle on the Argand diagram with its centre marked a. A point z on the circle is joined to the centre by a straight segment labelled r. Every point z that is the same distance r from a lies on this circle.');
+  addWithoutOrigin('circle-locus', p, 'A circle locus', 'A circle on the Argand diagram with its centre marked a. A point z on the circle is joined to the centre by a straight segment labelled r. Every point z that is the same distance r from a lies on this circle.');
 }
 
 {
@@ -332,7 +332,7 @@ const addWithoutOrigin = (id, p, title, desc) => { add(id, p, title, desc); FIGS
   p.line(1, 1, 7, 7, { cls: 'curve' });
   arc(p, 1, 1, 1, 0, Math.PI / 4);
   p.point(1, 1, { label: 'a', open: true, dx: -14, dy: 28, anchor: 'end' });
-  p.point(3, 3, { label: 'z', dx: 12, dy: 8 });
+  p.point(3, 3, { label: 'z', dx: 12, dy: 18 });
   p.text(2.4, 1.55, THETA, { cls: 'big alt' });
   footnote(p, [[`arg(z - a) = ${THETA}`, 'big alt']]);
   add('half-line-locus', p, 'A half-line locus', 'A half-line that starts at the point a, drawn as an open dot because a is not included, and goes up and to the right. A dashed line from a runs parallel to the real axis, and an arc between it and the half-line shows the angle theta. Every point z on the half-line has this direction from a.');
@@ -472,7 +472,7 @@ const addWithoutOrigin = (id, p, title, desc) => { add(id, p, title, desc); FIGS
   arc(p, z[0], z[1], 0.3, Math.atan2(0 - z[1], 1 - z[0]), Math.atan2(0 - z[1], -1 - z[0]));
   p.point(-1, 0, { label: 'p', open: true, dx: 0, dy: -16, anchor: 'middle' });
   p.point(1, 0, { label: 'q', open: true, dx: 0, dy: -16, anchor: 'middle' });
-  p.point(z[0], z[1], { label: 'z', dx: 12, dy: 24 });
+  p.point(z[0], z[1], { label: 'z', dx: -6, dy: 34, anchor: 'end' });
   p.text(z[0], z[1] + 0.58, THETA, { cls: 'small' });
   footnote(p, [[`arg((z - p)/(z - q)) = ${THETA}`, 'big alt']]);
   add('arc-locus', p, 'An arc locus', 'Two points p and q on the real axis, drawn as open dots. A solid arc runs below the real axis from p to q, and a dotted arc above is not part of the locus. A point z on the solid arc is joined to p and to q, and the angle theta between those two segments at z is marked. This angle is the same at every point of the solid arc.');

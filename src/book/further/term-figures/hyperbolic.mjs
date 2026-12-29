@@ -12,7 +12,7 @@ const arcosh = Math.acosh;
 const artanh = Math.atanh;
 
 function hyperbolicFunctions() {
-  const p = graph({ xmin: -3, xmax: 3, ymin: -3, ymax: 4, xstep: 1, ystep: 1, height: 380 });
+  const p = graph({ xmin: -3, xmax: 3, ymin: -3, ymax: 4, xstep: 1, ystep: 1, height: 380, });
   p.curve(cosh, { cls: 'curve' });
   p.curve(sinh, { cls: 'curve-b' });
   p.curve(tanh, { cls: 'curve-c' });
@@ -33,7 +33,7 @@ function hyperbolicSine() {
 }
 
 function hyperbolicCosine() {
-  const p = graph({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 7, xstep: 1, ystep: 1, ytickFormat: unlabelledMinusOne });
+  const p = graph({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 7, xstep: 1, ystep: 1, ytickFormat: (y) => (Math.abs(y) === 1 ? '' : String(y)) }); // the point (0, 1) names the 1
   p.curve(cosh);
   p.hline(1, { cls: 'guide' });
   p.point(0, 1, { label: '(0, 1)', dx: 14, dy: -40 });
@@ -55,10 +55,10 @@ function hyperbolicTangent() {
 }
 
 function reciprocalHyperbolicFunctions() {
-  const p = graph({ xmin: -3, xmax: 3, ymin: -0.5, ymax: 4, xstep: 1, ystep: 1 });
+  const p = graph({ xmin: -3, xmax: 3, ymin: -0.5, ymax: 4, xstep: 1, ystep: 1, ytickFormat: (y) => (y === 1 ? '' : String(y)) }); // both curves run through the 1
   p.curve(cosh, { cls: 'curve-b' });
   p.curve((x) => 1 / cosh(x), { cls: 'curve' });
-  p.point(0, 1);
+  p.point(0, 1, { label: '(0, 1)', dx: -4, dy: -40, anchor: 'end' });
   p.text(1.7, 0.35, 'sech x', { cls: 'alt', anchor: 'start', dy: -16 });
   p.text(1.4, 3.4, 'cosh x', { anchor: 'start' });
   return p.svg(opts('reciprocal-hyperbolic-functions', 'The graph of sech x beside cosh x',
@@ -70,7 +70,7 @@ function hyperbolicIdentity() {
   p.parametric((t) => cosh(t), (t) => sinh(t), -1.4, 1.4, { cls: 'curve' });
   const t0 = 0.9;
   p.drop(cosh(t0), sinh(t0));
-  p.point(cosh(t0), sinh(t0), { label: '(cosh t, sinh t)', dx: 14, dy: -10 });
+  p.point(cosh(t0), sinh(t0), { label: '(cosh t, sinh t)', dx: -12, dy: -10, anchor: 'end' });
   p.note(24, 44, 'x^2 - y^2 = 1', { cls: 'big alt' });
   return p.svg(opts('hyperbolic-identity', 'The hyperbola behind cosh squared minus sinh squared equals one',
     'The right-hand branch of the hyperbola x squared minus y squared equals 1. A point on it has coordinates cosh t and sinh t, with dashed lines down to the axes. Because the point is on the hyperbola, cosh squared t minus sinh squared t equals 1.'));

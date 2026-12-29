@@ -379,7 +379,7 @@ function eigenvectorFig() {
   p.text(1, 1, 'v', { cls: 'big tangent-t', dx: 18, dy: 8, anchor: 'start' }).text(4, 4, 'Av = 4v', { cls: 'alt', dx: -14, dy: -12, anchor: 'end' });
   p.text(1, 0, 'u', { cls: 'big', dy: 34 }).text(3, 2, 'Au', { cls: '', dx: 12, dy: 10, anchor: 'start' });
   p.text(6, 0.6, 'u is turned', { cls: 'small', anchor: 'end' });
-  return p.svg(opts('eigenvector', 'An eigenvector stays on its line', 'A matrix A acts on two vectors. The vector v points along a dashed line through the origin, and its image Av, four times as long, lies on the same line: v is an eigenvector. The vector u along the x-axis has an image Au that points in a different direction, so u is not an eigenvector.'));
+  return withoutOriginLabel(p.svg(opts('eigenvector', 'An eigenvector stays on its line', 'A matrix A acts on two vectors. The vector v points along a dashed line through the origin, and its image Av, four times as long, lies on the same line: v is an eigenvector. The vector u along the x-axis has an image Au that points in a different direction, so u is not an eigenvector.')));
 }
 
 function eigenvalueFig() {
@@ -393,7 +393,7 @@ function eigenvalueFig() {
   p.text(2.75, 3.65, `${LAMBDA} = 3:`, { cls: 'alt', anchor: 'end' }).text(2.75, 3.0, 'stretched', { cls: 'alt', anchor: 'end' });
   p.text(-1.15, 1.95, `${LAMBDA} = ${MINUS}1:`, { cls: 'alt', anchor: 'end' }).text(-1.15, 1.25, 'reversed', { cls: 'alt', anchor: 'end' });
   p.text(1, 1, 'v_1', { cls: 'tangent-t', dx: 14, dy: 14, anchor: 'start' }).text(1, -1, 'v_2', { cls: 'tangent-t', dx: -14, dy: 18, anchor: 'end' });
-  return p.svg(opts('eigenvalue', 'Eigenvalues as stretch factors', `Two eigenvector directions of one matrix, drawn as dashed lines through the origin. Along the first, the eigenvector v1 is sent to a vector three times as long in the same direction: its eigenvalue is 3. Along the second, the eigenvector v2 is sent to the same length in the opposite direction: its eigenvalue is minus 1.`));
+  return withoutOriginLabel(p.svg(opts('eigenvalue', 'Eigenvalues as stretch factors', `Two eigenvector directions of one matrix, drawn as dashed lines through the origin. Along the first, the eigenvector v1 is sent to a vector three times as long in the same direction: its eigenvalue is 3. Along the second, the eigenvector v2 is sent to the same length in the opposite direction: its eigenvalue is minus 1.`)));
 }
 
 export const FIGS = {

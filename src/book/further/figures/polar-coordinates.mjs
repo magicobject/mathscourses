@@ -6,6 +6,7 @@
 // The figures that sit beside a question have titles and descriptions that do not give the answer; the others may give the numbers.
 import { plane } from '../../alevel/figure-lib.mjs';
 import { moveOriginName, ticksWithout, withoutEmptyText, yNameBesideAxis } from '../graph-marks.mjs';
+import { originNameClearOfCurves, scaleNumbersOnTop } from '../scale-numbers.mjs';
 
 const WIDTH = 720;
 const MARGIN = Object.freeze({ left: 64, right: 48, top: 44, bottom: 52 });
@@ -43,7 +44,7 @@ export const RANGES = Object.freeze({
 export const BOXES = Object.freeze({
   point: { x: [-1, 5], y: [-1, 5], radii: [1, 2, 3, 4, 5], rayLength: 7 },
   cardioid: { x: [-1, 2.5], y: [-1.5, 1.5], radii: [1, 2], rayLength: 3, hideY: [-1] },
-  limacon: { x: [-3, 5.5], y: [-4, 4], radii: [1, 2, 3, 4, 5], rayLength: 6 },
+  limacon: { x: [-3, 5.6], y: [-4, 4], radii: [1, 2, 3, 4, 5], rayLength: 6 },
   loop: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
   rose: { x: [-2.5, 2.5], y: [-2.5, 2.5], radii: [1, 2], rayLength: 3, hideX: [2] },
   spiral: { x: [-4.5, 4.5], y: [-4.5, 4.5], radii: [1, 2, 3, 4], rayLength: 6 },
@@ -104,7 +105,7 @@ export function drawCurve(graph, equation, ranges, cls = 'curve') {
   }
 }
 
-export const finish = (graph, meta) => withoutEmptyText(graph.svg({ cls: 'graph-svg polar', ...meta }));
+export const finish = (graph, meta) => scaleNumbersOnTop(originNameClearOfCurves(withoutEmptyText(graph.svg({ cls: 'graph-svg polar', ...meta }))));
 
 // ---- the four-quarter picture: four small polar grids, each placed where its quarter lies in the plane ----
 
@@ -399,7 +400,7 @@ export const FIGURES = {
     const graph = polarPlane(box);
     drawCurve(graph, CURVES.cardioid, RANGES.cardioid);
     graph.point(2, 0, { label: '(2, 0)', dx: -12, dy: -14, anchor: 'end' });
-    graph.point(0, 1, { label: '(1, \u03c0/2)', dx: 14, dy: -10 });
+    graph.point(0, 1, { label: '(1, \u03c0/2)', dx: -12, dy: -14, anchor: 'end' });
     graph.point(0, 0, { open: true });
     return finish(graph, {
       id: 'polar-coordinates-cardioid',

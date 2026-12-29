@@ -114,7 +114,7 @@ export const FIGURES = {
   // ---- lesson 3: a sheaf, three planes through a line ----
   'three-planes-sheaf': () => {
     const { line } = PLANES.sheaf;
-    const st = scene('three-planes-sheaf', { axes: { x: 3, y: 2, z: 2 }, maxUnit: 100 });
+    const st = scene('three-planes-sheaf', { axes: { x: 3, y: 3.6, z: 2 }, maxUnit: 100 });
     patch(st, 'first', PLANES.sheaf.first);
     patch(st, 'second', PLANES.sheaf.second);
     patch(st, 'third', PLANES.sheaf.third);

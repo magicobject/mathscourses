@@ -22,7 +22,7 @@ export const FIGURES = {
   'complex-exponential-form-unit-circle': () => {
     const diagram = argand({ re: [-2, 2], im: [-2, 2] });
     diagram.circle([0, 0], 1);
-    diagram.vector(0.5, SQRT3 / 2, { label: 'z', side: 1 });
+    diagram.vector(0.5, SQRT3 / 2, { label: 'z', side: -1 });
     diagram.vector(0.5, 0, { side: -1 });
     diagram.vector(0, SQRT3 / 2, { from: [0.5, 0] });
     return diagram.svg({

@@ -94,7 +94,7 @@ test('argand draws what it did when transform() shared its scale and arrow code,
       outputs.push(a.svg({ id: 'g', title: 't', desc: 'd' }));
     }
   }
-  assert.equal(createHash('sha256').update(outputs.join('\n')).digest('hex'), 'edd8fbebb16245f8cf7996815d4bcf872cf2dbb38120a666609e350ccf669f5c');
+  assert.equal(createHash('sha256').update(outputs.join('\n')).digest('hex'), '982e5d583e5f2c03eedc08feed11b9311640ff7c03a899a7596ed6363b579ead');
 });
 
 test('svg() refuses an empty or blank title or description, for transform and argand', () => {

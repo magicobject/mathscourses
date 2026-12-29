@@ -3,7 +3,7 @@
 // The titles and descriptions of the figures that go with a question do not give the answer, but they do say where every
 // marked point is, so a reader who cannot see the picture has what the question needs.
 import { argand } from '../figure-lib.mjs';
-import { argandWithEdgeNumbers } from '../graph-marks.mjs';
+import { argandWithEdgeNumbers, moveOriginName } from '../graph-marks.mjs';
 import { plane, label } from '../../alevel/figure-lib.mjs';
 
 /** The description every question figure starts with: the ranges, so a screen reader knows the size of the picture and not the answer. */
@@ -211,11 +211,12 @@ export const FIGURES = {
     diagram.vector(-2, 0, { label: 'D', side: 1 });
     diagram.vector(-1, -SQRT3, { label: 'E', side: 1 });
     diagram.vector(1, -SQRT3, { label: 'F', side: 1 });
-    return diagram.svg({
+    // the arrows to -1 - i root 3 and -2 run through the usual place of the origin's name
+    return moveOriginName(diagram.svg({
       id: 'complex-roots-hexagon',
       title: 'The six sixth roots of 64 drawn as arrows from the origin to the corners of a regular hexagon',
       desc: 'Axes marked Re and Im with the same scale on both, and a circle of radius 2 centred on the origin. Six arrows start at the origin and end on the circle, each a sixth of a turn anticlockwise from the one before. A is the point 2 on the positive real axis. B is the point 1 plus root 3 i. C is the point minus 1 plus root 3 i. D is the point minus 2. E is the point minus 1 minus root 3 i. F is the point 1 minus root 3 i. The six points are the corners of a regular hexagon.',
-    });
+    }), { dx: -18, dy: -6 });
   },
 
   // ---- lesson 5: a quarter turn about the point 3, in three steps (the worked example gives the numbers) ----
@@ -278,7 +279,7 @@ export const FIGURES = {
     const diagram = argandWithEdgeNumbers({ re: [-3, 3], im: [-3, 3] });
     diagram.circle([0, 0], 2);
     diagram.point(1, SQRT3, { label: 'A' });
-    diagram.point(SQRT3, 1, { label: 'B', dy: 26 });
+    diagram.point(SQRT3, 1, { label: 'B', dx: 24, dy: 8 });
     diagram.point(0, 2, { label: 'C', dx: -12, anchor: 'end' });
     diagram.point(-SQRT3, 1, { label: 'D', dx: -12, anchor: 'end' });
     return diagram.svg({
