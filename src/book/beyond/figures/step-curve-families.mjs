@@ -40,7 +40,7 @@ function slideCubic() {
   p.curve(fn, { from: -2.3, to: 2.45 });
   level(p, 2, 'touches', { cls: 'guide' });
   level(p, -2, 'touches', { cls: 'guide', dy: 26 });
-  level(p, 1, '3 meetings', { dy: -8, end: true });
+  p.hline(1, { cls: 'line' }).text(1, 1, '3 meetings', { cls: 'small', anchor: 'middle', dy: -8 });
   level(p, 4, '1 meeting');
   for (const [lo, hi] of [[-2, -1], [-1, 0], [1, 2.45]]) p.point(meets(fn, 1, lo, hi), 1);
   p.point(meets(fn, 4, 1, 2.45), 4).point(-1, 2).point(1, -2);
