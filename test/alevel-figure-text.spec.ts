@@ -5,8 +5,9 @@ import { ALEVEL_PAGES, ALEVEL_TOPICS } from './support/alevel-pages';
 // drawn width over the viewBox width, so a new figure on a wide canvas, or a box that narrows the column, can shrink it
 // without anyone noticing on a laptop. The sizes that hold this are in public/css/book-alevel.css.
 const MIN_RENDERED_LABEL_PX = 12;
-// A small phone, and both ends of the widths just above the 480px phone rules in book.css.
-const SCREEN_WIDTHS_PX = [320, 481, 560] as const;
+// A small phone, both ends of the widths just above the 480px phone rules in book.css, then the first width past the phone pictures,
+// a tablet and a laptop.
+const SCREEN_WIDTHS_PX = [320, 481, 560, 561, 768, 1280] as const;
 
 for (const screenWidthPx of SCREEN_WIDTHS_PX) {
   test.describe(`A-level Pure figure text is at least ${MIN_RENDERED_LABEL_PX}px on a ${screenWidthPx}px screen`, () => {
@@ -81,5 +82,87 @@ for (const screenWidthPx of [320, 500, 560]) {
       expect(widths.past, `${path} scrolls sideways`).toBe(0);
     }
     await browser.close();
+  });
+}
+
+test('/courses/a-level/differentiation-rules.html: on a phone a picture caption in a list lines up with the text of its item', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/courses/a-level/differentiation-rules.html');
+  const offsetsPx = await page.evaluate(() => Array.from(document.querySelectorAll<HTMLElement>('ul.tick li figure > figcaption')).map((caption) => {
+    const textLeft = (element: HTMLElement) => element.getBoundingClientRect().left + parseFloat(getComputedStyle(element).paddingLeft);
+    return Math.round(textLeft(caption) - textLeft(caption.closest('li') as HTMLElement));
+  }));
+  expect(offsetsPx.length).toBeGreaterThan(0);
+  expect(offsetsPx.filter((offset) => Math.abs(offset) > 2)).toEqual([]);
+});
+
+test('/courses/a-level/differentiation-basics.html: in a short laptop window a term pop-up in the middle of the screen is seen whole', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/courses/a-level/differentiation-basics.html');
+  await page.waitForLoadState('networkidle');
+  const cutOff = await page.evaluate(async () => {
+    const out: string[] = [];
+    let seen = 0;
+    for (const link of Array.from(document.querySelectorAll<HTMLAnchorElement>('main a.term[data-term]'))) {
+      if (!link.getClientRects().length) continue;
+      link.scrollIntoView({ block: 'center', behavior: 'instant' });
+      link.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      const pop = document.querySelector('.term-pop')?.getBoundingClientRect();
+      if (pop) {
+        seen += 1;
+        if (pop.top < -1 || pop.bottom > window.innerHeight + 1 || pop.right > document.documentElement.clientWidth + 1) out.push(`${link.dataset.term} ${Math.round(pop.top)}..${Math.round(pop.bottom)}`);
+      }
+    }
+    return { seen, out };
+  });
+  expect(cutOff.seen).toBeGreaterThan(0);
+  expect(cutOff.out).toEqual([]);
+});
+
+// A real Tab press scrolls the word into view, gliding unless the reader has asked for less movement, and the pop-up
+// opens while the page is still moving.
+for (const { width, height, reducedMotion } of [
+  { width: 1280, height: 720, reducedMotion: 'no-preference' },
+  { width: 1280, height: 720, reducedMotion: 'reduce' },
+  { width: 320, height: 700, reducedMotion: 'no-preference' },
+] as const) {
+  test(`/courses/a-level/differentiation-basics.html: a term pop-up reached with Tab is not cut off at the top at ${width}px wide, motion ${reducedMotion}`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/courses/a-level/differentiation-basics.html');
+    const termCount = await page.locator('main a.term[data-term]:visible').count();
+    const cutOff: string[] = [];
+    let seen = 0;
+    for (let termIndex = 0; termIndex < termCount; termIndex += 1) {
+      // from the control before the word, with the word below the bottom of the window, so Tab has to scroll to it
+      await page.evaluate((index) => {
+        const shown = (selector: string) => Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((element) => element.checkVisibility({ visibilityProperty: true }));
+        const link = shown('main a.term[data-term]')[index];
+        const controls = shown('a[href], button, input, select, textarea, summary, [tabindex]').filter((element) => element.tabIndex >= 0 && !element.matches(':disabled'));
+        window.scrollTo({ top: link.getBoundingClientRect().top + window.scrollY - window.innerHeight - 200, behavior: 'instant' });
+        controls[controls.indexOf(link) - 1].focus({ preventScroll: true });
+      }, termIndex);
+      await page.keyboard.press('Tab');
+      const found = await page.evaluate(async () => {
+        const link = document.activeElement;
+        if (!(link instanceof HTMLAnchorElement) || !link.matches('main a.term[data-term]')) return null;
+        // wait for the glide to end: the word in the same place for twenty frames
+        let lastTopPx = Number.NaN;
+        for (let stillFrames = 0; stillFrames < 20;) {
+          await new Promise(requestAnimationFrame);
+          const topPx = link.getBoundingClientRect().top;
+          stillFrames = topPx === lastTopPx ? stillFrames + 1 : 0;
+          lastTopPx = topPx;
+        }
+        const pop = document.querySelector('.term-pop')?.getBoundingClientRect();
+        return { term: link.dataset.term, top: Math.round(pop?.top ?? Number.NaN), bottom: Math.round(pop?.bottom ?? Number.NaN) };
+      });
+      if (!found) continue;
+      seen += 1;
+      if (!(found.top >= -1)) cutOff.push(`${found.term} ${found.top}..${found.bottom}`);
+    }
+    expect(seen).toBeGreaterThan(termCount / 2);
+    expect(cutOff).toEqual([]);
   });
 }

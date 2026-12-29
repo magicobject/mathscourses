@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { expectWideFigureText } from './support/wide-figure-text';
 import { MECH_PAGES } from './support/mech-pages';
 
 // On a phone, the words in a Mechanics figure are never under 12px, and no floor line or hatching runs through them.
@@ -56,7 +57,7 @@ const BEHIND_A_HALO = [
   '.shade-hatch', // the shading of an area under a graph, which the area's own value is written on
 ];
 
-for (const width of [320, 1280]) {
+for (const width of [320, 481, 768, 1280]) {
   test.describe(`Mechanics figure labels at ${width}px`, () => {
     test.use({ viewport: { width, height: 800 } });
 
@@ -66,6 +67,7 @@ for (const width of [320, 1280]) {
         await page.evaluate(() => {
           document.querySelectorAll('details').forEach((details) => { details.open = true; });
           document.querySelectorAll('main [hidden]:not([data-term-figures])').forEach((element) => element.removeAttribute('hidden'));
+          document.querySelectorAll('.solution').forEach((solution) => solution.classList.add('open'));
         });
         const faults = await page.evaluate((behindAHalo) => Array.from(document.querySelectorAll<SVGSVGElement>('svg.graph-svg')).flatMap((svg) => {
           if (!svg.getBoundingClientRect().width) return [];
@@ -126,3 +128,11 @@ for (const width of [320, 1280]) {
     }
   });
 }
+
+test.describe('Mechanics picture text above phone width', () => {
+  for (const bookPage of MECH_PAGES) {
+    test(`${bookPage.path}: picture text is at least 12px from 481px to 1280px`, async ({ page }) => {
+      await expectWideFigureText(page, bookPage.path);
+    });
+  }
+});

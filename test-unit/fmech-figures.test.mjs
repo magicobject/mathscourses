@@ -654,8 +654,8 @@ test('obliqueImpact refuses bad data', () => {
 
 const PINNED = {
   verticalOutcomes: '7a2ab2f69f634f2f',
-  lamina: '652fc6aa43aa7bf0',
-  laminaLine: '1b7c2b481cb6cd14',
+  lamina: '1aedfa6e8c1bd444',
+  laminaLine: 'eb88f9340be0e059',
   laminaTilted: '312c4e8b01dbf5a1',
   laminaTriangle: 'b791fd5dc9e6ce87',
   springLine: '647caf9e3ad6b912',
@@ -688,14 +688,14 @@ const PINNED = {
   momentumTriangleTurn: '547498073c15df52',
   verticalCircle: 'd4d15bfcc06228e7',
   verticalCircleTop: '8c63f6e609ebee70',
-  verticalCircleHoop: 'f1f372b41b51ce2d',
+  verticalCircleHoop: '050c9428ac5818ee',
   verticalCircleLeaves: '5662b81297bd7322',
   obliqueImpact: '325b17982840db44',
   obliqueImpactSlope: 'b189a5cf6c2328fb',
   obliqueImpactCorner: 'e7394315323e10bb',
   obliqueImpactSpheres: 'cf31958915dba63b',
   referenceCircle: '2c9b488b8617fdeb',
-  referenceCircleSweep: 'ac50410ff6c6bc0c',
+  referenceCircleSweep: 'f57b196e00252d40',
   planetLine: '562d24565d16ce39',
   planetLineRising: '9ea23b384cac0975',
 };

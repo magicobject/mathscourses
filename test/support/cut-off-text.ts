@@ -18,7 +18,7 @@ const openEverything = () => {
   }
 };
 
-const unreachableText = (): string[] => {
+export const unreachableText = (): string[] => {
   const scrollableRight = document.documentElement.scrollWidth;
   const problems: string[] = [];
   const judge = (element: Element, rect: DOMRect, words: string) => {
@@ -66,7 +66,7 @@ const unreachableText = (): string[] => {
 };
 
 /** The text of each term's pop-up that runs past the pop-up or the screen. */
-const unreachablePopUpText = (): string[] => {
+export const unreachablePopUpText = (): string[] => {
   const screenWidth = document.documentElement.clientWidth;
   const problems = new Set<string>();
   const shown = new Set<string>();
