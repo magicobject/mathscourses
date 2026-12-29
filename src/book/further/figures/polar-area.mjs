@@ -245,7 +245,7 @@ export const FIGURES = {
     drawCurve(graph, CURVES.loop, RANGES.outerLoop);
     drawCurve(graph, CURVES.loop, RANGES.innerLoop, 'curve-b');
     graph.point(3, 0, { label: '(3, 0)', dx: 12, dy: -14 });
-    graph.point(1, 0, { label: '(\u22121, \u03c0)', dx: 4, dy: 58 });
+    graph.point(1, 0, { label: '(\u22121, \u03c0)', dx: 4, dy: 70 });
     graph.point(0, 0, { open: true });
     return finish(graph, {
       id: 'polar-area-inner-loop',

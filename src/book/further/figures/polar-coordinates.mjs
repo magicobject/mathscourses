@@ -105,7 +105,8 @@ export function drawCurve(graph, equation, ranges, cls = 'curve') {
   }
 }
 
-export const finish = (graph, meta) => scaleNumbersOnTop(originNameClearOfCurves(withoutEmptyText(graph.svg({ cls: 'graph-svg polar', ...meta }))));
+/** `originName` moves the O from where plane() writes it, before it is kept clear of the curves. */
+export const finish = (graph, meta, originName = {}) => scaleNumbersOnTop(originNameClearOfCurves(moveOriginName(withoutEmptyText(graph.svg({ cls: 'graph-svg polar', ...meta })), originName)));
 
 // ---- the four-quarter picture: four small polar grids, each placed where its quarter lies in the plane ----
 
@@ -434,8 +435,8 @@ export const FIGURES = {
       id: 'polar-coordinates-loop',
       title: 'The curve r equals 1 plus 2 cos theta, drawn only where r is not negative, for theta from minus 2 pi over 3 to 2 pi over 3',
       desc: 'A single rounded loop on a polar grid, symmetrical about the initial line. It starts at the origin, leaving along the ray at minus 120 degrees, sweeps round to the point at distance 3 on the positive x axis, where theta is 0, and comes back to the origin along the ray at 120 degrees (2 pi over 3). The origin is drawn as an open dot, because the curve passes through it at both ends.',
-    });
-    return yNameBesideAxis(moveOriginName(picture, { dx: -24 }));
+    }, { dx: -24 });
+    return yNameBesideAxis(picture);
   },
 
   // ---- lesson 4: the rose r = 2 cos(3 theta), three petals when r >= 0 ----
@@ -540,7 +541,7 @@ export const FIGURES = {
       id: 'polar-coordinates-read-rose',
       title: 'A curve of equal petals meeting at the origin, on a polar grid with rings at distances 1 to 4',
       desc: 'A curve made of equal petals that all meet at the origin, drawn on a polar grid with dashed rings at distances 1 to 4. The petals are evenly spaced round the origin and all the same size. The curve is drawn only where r is not negative.',
-    });
-    return moveOriginName(picture, { dx: -8, dy: 10 });
+    }, { dx: -8, dy: 10 });
+    return picture;
   },
 };

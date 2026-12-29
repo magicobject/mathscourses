@@ -207,10 +207,12 @@ export const FIGURES = {
     diagram.circle([0, 0], 2);
     diagram.vector(2, 0, { label: 'A', side: -1 });
     diagram.vector(1, SQRT3, { label: 'B', side: 1 });
-    diagram.vector(-1, SQRT3, { label: 'C', side: 1 });
+    diagram.vector(-1, SQRT3);
+    diagram.text(-1, SQRT3, 'C', { dx: -14, dy: -6, anchor: 'end' });
     diagram.vector(-2, 0, { label: 'D', side: 1 });
     diagram.vector(-1, -SQRT3, { label: 'E', side: 1 });
-    diagram.vector(1, -SQRT3, { label: 'F', side: 1 });
+    diagram.vector(1, -SQRT3);
+    diagram.text(1, -SQRT3, 'F', { dx: 16, dy: 26, anchor: 'start' });
     // the arrows to -1 - i root 3 and -2 run through the usual place of the origin's name
     return moveOriginName(diagram.svg({
       id: 'complex-roots-hexagon',

@@ -55,15 +55,16 @@ export function axisStretch(graph, from, to, { fromEnd, toEnd, strokeWidth = 10 
 
 /**
  * An Argand diagram with its scale numbers along the lower and left edges of the grid instead of beside the axes, where a dot, a line
- * or a circle of the picture would run through them. Takes the options of argand(); the ranges must be whole numbers.
+ * or a circle of the picture would run through them. Takes the options of argand(); the ranges must be whole numbers. `keepOriginName`
+ * leaves the O at the origin, and `keepLowestName` writes the lowest number up the side as well.
  */
-export function argandWithEdgeNumbers({ re, im, ...options }) {
+export function argandWithEdgeNumbers({ re, im, keepOriginName = false, keepLowestName = false, ...options }) {
   const wholeNumbers = ([from, to]) => Array.from({ length: to - from + 1 }, (_, index) => from + index);
   const imaginaryName = (value) => ({ '-1': '-i', 0: '0', 1: 'i' })[value] ?? `${value}i`;
   const diagram = argand({ re, im, ...options, hideTicks: { re: wholeNumbers(re), im: wholeNumbers(im) } });
-  for (const y of wholeNumbers(im).slice(1)) diagram.text(re[0], y, imaginaryName(y), { dx: -10, dy: 9, anchor: 'end' });
+  for (const y of wholeNumbers(im).slice(keepLowestName ? 0 : 1)) diagram.text(re[0], y, imaginaryName(y), { dx: -10, dy: 9, anchor: 'end' });
   for (const x of wholeNumbers(re)) diagram.text(x, im[0], String(x), { dy: 42 });
   const drawWithOriginName = diagram.svg;
-  diagram.svg = (meta) => withoutOriginLabel(drawWithOriginName(meta));
+  if (!keepOriginName) diagram.svg = (meta) => withoutOriginLabel(drawWithOriginName(meta));
   return diagram;
 }

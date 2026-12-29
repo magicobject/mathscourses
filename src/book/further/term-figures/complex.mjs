@@ -323,7 +323,7 @@ const addWithoutOrigin = (id, p, title, desc) => { add(id, p, title, desc); FIGS
   p.point(1 + z[0], 1 + z[1], { label: 'z', dx: 12, dy: -10 });
   p.text(1 + z[0] / 2, 1 + z[1] / 2, 'r', { cls: 'big alt', dx: -14, anchor: 'end' });
   footnote(p, [[`${MODULUS_BARS}z - a${MODULUS_BARS} = r`, 'big alt']]);
-  addWithoutOrigin('circle-locus', p, 'A circle locus', 'A circle on the Argand diagram with its centre marked a. A point z on the circle is joined to the centre by a straight segment labelled r. Every point z that is the same distance r from a lies on this circle.');
+  add('circle-locus', p, 'A circle locus', 'A circle on the Argand diagram with its centre marked a. A point z on the circle is joined to the centre by a straight segment labelled r. Every point z that is the same distance r from a lies on this circle.');
 }
 
 {

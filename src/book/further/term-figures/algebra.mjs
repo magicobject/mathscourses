@@ -286,7 +286,7 @@ function focalChord() {
   p.line(2.25, 3, 4 / 9, -4 / 3, { cls: 'line' });
   p.point(1, 0, { label: 'S', dx: 12, dy: 28, anchor: 'start' });
   p.point(2.25, 3, { label: 'P', dx: 20, dy: 10, anchor: 'start' });
-  p.point(4 / 9, -4 / 3, { label: 'Q', dx: -14, dy: 28, anchor: 'end' });
+  p.point(4 / 9, -4 / 3, { label: 'Q', dx: 18, dy: 8, anchor: 'start' });
   p.text(3.3, 0.8, 'focal chord PQ', { cls: 'small', anchor: 'start' });
   return p.svg(opts('focal-chord', 'A focal chord', 'A parabola opening to the right with its focus S on the axis. A straight line joins two points P and Q of the parabola, one above the axis and one below, and passes exactly through the focus S. This chord through the focus is a focal chord.'));
 }
