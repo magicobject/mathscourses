@@ -63,7 +63,7 @@ function cubicAndLines() {
   for (const [lo, hi] of [[-2, -1], [-1, 0], [1, 2.55]]) p.point(meets(fn, 1, lo, hi), 1);
   p.point(meets(fn, 5, 1, 2.55), 5);
   p.text(-2.8, 1, 'y = 1', { anchor: 'start', dx: 4, dy: -10 }).text(-2.8, 5, 'y = 5', { anchor: 'start', dx: 4, dy: -10 });
-  p.text(1.2, 1, '3 meetings', { cls: 'alt small', dx: -20, dy: -10 }).text(0.5, 5, '1 meeting', { cls: 'alt small', dy: -10 });
+  p.text(1.2, 1, '3 meetings', { cls: 'alt small', dx: -20, dy: -10 }).text(1.2, 5, '1 meeting', { cls: 'alt small', dx: -20, dy: -10 });
   return wrap(p.svg({
     id: 'fig-sketch-cubic-lines',
     title: 'The curve y = x cubed − 3x with two level lines',

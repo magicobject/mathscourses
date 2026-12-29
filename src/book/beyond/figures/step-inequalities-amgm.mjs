@@ -1,5 +1,5 @@
 // Figures for step-inequalities-amgm: the half-circle picture of the two means, and a lowest point that is not allowed.
-import { dot, frame, graph, poly, seg, text } from '../../alevel/term-figures/draw.mjs';
+import { dot, frame, graph, seg, text } from '../../alevel/term-figures/draw.mjs';
 
 const fn = (x) => x + 16 / x;
 
@@ -32,7 +32,7 @@ function halfCircle() {
   const [meanTop, rootTop] = [base - radius * unit, base - upright * unit];
   let body = `<path class="line" d="M${left} ${base} A${radius * unit} ${radius * unit} 0 0 1 ${left + (a + b) * unit} ${base} Z"/>`;
   body += seg(centreX, base, centreX, meanTop, 'curve-b') + seg(splitX, base, splitX, rootTop, 'curve');
-  body += poly([[splitX, base - 16], [splitX + 16, base - 16], [splitX + 16, base]]);
+  body += seg(splitX, base - 16, splitX + 16, base - 16) + seg(splitX + 16, base - 16, splitX + 16, base);
   body += dot(centreX, base, 6) + dot(splitX, rootTop, 6);
   body += seg(left, base - 9, left, base + 9, 'tick') + seg(splitX, base - 9, splitX, base + 9, 'tick') + seg(left + (a + b) * unit, base - 9, left + (a + b) * unit, base + 9, 'tick');
   body += text((left + splitX) / 2, base + 34, `a = ${a}`, { cls: 'small' }) + text((splitX + left + (a + b) * unit) / 2, base + 34, `b = ${b}`, { cls: 'small' });
