@@ -800,7 +800,7 @@ export const STARTERS = [
     },
     push: {
       prompt: 'What is the smallest number of people that makes a shared birthday certain, not merely likely? (Ignore 29 February.) Compare it with the number that makes it more likely than not.',
-      answer: '366: with 365 people they could all have different birthdays, but the 366th must match one of them. Yet just 23 people make a match more likely than not.',
+      answer: '366: with 365 people they could all have different birthdays, but the 366th must match one of them. Yet only 23 people make a match more likely than not.',
     },
     discuss: "Why do our guesses about probability go wrong so often? Where else might you meet this effect?",
     notes: "Run it for real: write down the birthdays of the class, and try other groups such as football teams. About 7 in 10 classes of 30 will have a match, so some won't. Real birthdays are not exactly equally spread, which makes matches slightly more likely.",
