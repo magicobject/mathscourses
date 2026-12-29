@@ -109,7 +109,7 @@ export const FIGS = {
     draw: (canvas) => {
       ring(canvas, 160, 105, 66);
       canvas.mark(160, 39, 5);
-      canvas.text(160, 24, 'start', { cls: 'small' });
+      canvas.text(160, 62, 'start', { cls: 'small' });
       canvas.turn(160, 105, 84, 100, 430);
       canvas.text(160, 100, 'one turn');
       canvas.text(160, 120, 'takes time T', { cls: 'alt' });

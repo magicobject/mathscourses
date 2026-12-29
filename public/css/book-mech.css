@@ -154,5 +154,25 @@
 /* Its large glossary pictures: 18px is 12.4px in the narrowest card. */
 :is(.book[class*="strand-me-"],.g-entry[class*="strand-me-"]) .graph-svg.term-big .svg-t.small{font-size:18px;}
 
+/* ---------- Picture text above phone width (measured by test/support/wide-figure-text.ts, both mechanics books) ----------
+   A 720-wide picture drawn narrower than 432px makes its 20-unit labels less than 12px: just past 480px, where the phone rules
+   stop, and in the two-up "Flip it" boxes. So the size follows the width the picture is DRAWN at, not the screen's. No size is
+   above 32 units: A-level Mechanics labels are placed to be clear at that (src/book/mech/clear-labels.mjs); Further Mechanics,
+   which is placed for 29 to 34 units, is checked at these widths by test/fmech-figure-text.spec.ts. */
+@media (min-width:481px){
+  .book figure:has(> svg.mech-fig){container-type:inline-size;}
+  /* A question's picture is held to 320px by book.css, which is too small for these. */
+  .book .qfig svg.mech-fig{max-width:560px;}
+  /* Beside each other, the "Flip it" boxes are too narrow even for the largest size, so their pictures use the box's padding too. */
+  .book .flip-side > figure:has(> svg.mech-fig){margin-left:-18px;margin-right:-18px;}
+  .book .flip-side > figure:has(> svg.mech-fig) > figcaption{padding:0 18px;}
+  @container (max-width:440px){
+    .book .graph-svg.mech-fig .svg-t,.book .graph-svg.mech-fig .svg-t.small{font-size:26px;}
+  }
+  @container (max-width:340px){
+    .book .graph-svg.mech-fig .svg-t,.book .graph-svg.mech-fig .svg-t.small{font-size:32px;}
+  }
+}
+
 /* A formula too long to break (src/book/mech/wrap-formulas.mjs) scrolls in its own box, never the page. */
 .wide-formula{display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:bottom;padding:2px 0;}

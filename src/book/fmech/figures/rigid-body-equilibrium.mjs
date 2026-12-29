@@ -61,9 +61,11 @@ function angleArc(cx, cy, from, to, text, radius = 62, labelRadius = radius + 28
 /** A horizontal dimension line from pixel x `fromX` to `toX` on the row at `y`, with dashed guides up to `guideTop`. */
 function dimensionLine(fromX, toX, y, text, guideTop) {
   const guide = (px) => `<line class="guide" x1="${fmt(px)}" y1="${fmt(guideTop)}" x2="${fmt(px)}" y2="${fmt(y + 8)}"/>`;
+  // a span too short to hold its words has them written before it, clear of its two dashed guides
+  const [textX, anchor] = toX - fromX < 100 ? [fromX - 12, 'end'] : [(fromX + toX) / 2, 'middle'];
   return `<g class="dimension" data-label="${esc(text)}">${guide(fromX)}${guide(toX)}<line class="axis" x1="${fmt(fromX)}" y1="${y}" x2="${fmt(toX)}" y2="${y}"/>`
     + `<line class="tick" x1="${fmt(fromX)}" y1="${y - 8}" x2="${fmt(fromX)}" y2="${y + 8}"/><line class="tick" x1="${fmt(toX)}" y1="${y - 8}" x2="${fmt(toX)}" y2="${y + 8}"/>`
-    + `<text class="svg-t small" x="${fmt((fromX + toX) / 2)}" y="${y - 12}" text-anchor="middle">${label(text)}</text></g>`;
+    + `<text class="svg-t small" x="${fmt(textX)}" y="${y - 12}" text-anchor="${anchor}">${label(text)}</text></g>`;
 }
 
 /** A vertical dimension line at pixel x `x` from `topY` to `bottomY`, with dashed guides from `guideFrom`, labelled to its right. */
@@ -104,7 +106,7 @@ function ladderFigure(meta, { footToWall, height, weight, footText, halfText, he
   const sideLength = Math.min(UNKNOWN_ARROW, footToWall * scale - 24);
   const parts = [hatchedLine(40, groundY, WALL_X + 20, groundY, [-12, 14]), hatchedLine(WALL_X, topY - 40, WALL_X, groundY, [16, 12])];
   parts.push(`<line class="ladder-rail" x1="${fmt(footX)}" y1="${groundY}" x2="${WALL_X}" y2="${fmt(topY)}" stroke-linecap="butt" style="stroke:var(--strand,var(--navy));stroke-width:10"/>`);
-  parts.push(`<text class="svg-t" x="${fmt(footX - 14)}" y="${groundY - 10}" text-anchor="end">A</text><text class="svg-t" x="${WALL_X + 26}" y="${fmt(roughWall ? topY + 6 : topY - 8)}" text-anchor="start">B</text>`);
+  parts.push(`<text class="svg-t" x="${fmt(footX - 14)}" y="${groundY - 10}" text-anchor="end">A</text><text class="svg-t" x="${WALL_X + 26}" y="${fmt(roughWall ? topY + 32 : topY - 8)}" text-anchor="start">B</text>`);
   const roomBesideWeight = WALL_X - middleX >= 100; // the label is about 90 wide
   parts.push(forceArrow(middleX, middleY, DOWN, 90, weight, { labelAt: roomBesideWeight ? [middleX + 8, middleY + 70, 'start'] : [middleX - 34, middleY - 48, 'end'] }));
   if (!roomBesideWeight) parts.push(`<line class="guide" data-leader="weight" x1="${fmt(middleX - 32)}" y1="${fmt(middleY - 46)}" x2="${fmt(middleX - 3)}" y2="${fmt(middleY - 3)}"/>`);

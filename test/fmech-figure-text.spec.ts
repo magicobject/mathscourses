@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { expectWideFigureText } from './support/wide-figure-text';
 import { FMECH_PAGES } from './support/fmech-pages';
 
 // On a phone, the words in a Further Mechanics picture are never under 12px, and none of them is clipped, on top of another
@@ -62,6 +63,34 @@ test.describe('Further Mechanics picture text on a 320px phone', () => {
       }
       expect(faults).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scroll').toBeLessThanOrEqual(320);
+    });
+  }
+});
+
+test.describe('Further Mechanics picture text above phone width', () => {
+  for (const bookPage of FMECH_PAGES) {
+    test(`${bookPage.path}: picture text is at least 12px from 481px to 1280px`, async ({ page }) => {
+      await expectWideFigureText(page, bookPage.path);
+    });
+  }
+});
+
+// The same checks (size, clipped, label on label, floor and arrow lines) just past phone width, around the widths where a
+// graph's axis names and the two-up "Flip it" boxes change.
+test.describe('Further Mechanics pictures stay clear above phone width', () => {
+  for (const bookPage of FMECH_PAGES) {
+    test(`${bookPage.path}: nothing clipped, overlapping or crossed at 481, 530, 641 and 768px`, async ({ page }) => {
+      await page.goto(bookPage.path);
+      const faults: string[] = [];
+      for (const width of [481, 530, 641, 768]) {
+        await page.setViewportSize({ width, height: 800 });
+        await page.evaluate(() => {
+          document.querySelectorAll('details').forEach((details) => { details.open = true; });
+          document.querySelectorAll('.solution').forEach((solution) => solution.classList.add('open'));
+        });
+        faults.push(...(await page.evaluate(faultsOf, ['svg.mech-fig', MIN_RENDERED_LABEL_PX] as [string, number])).map((fault) => `${width}px: ${fault}`));
+      }
+      expect(faults).toEqual([]);
     });
   }
 });
