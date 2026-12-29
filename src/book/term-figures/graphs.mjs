@@ -55,13 +55,13 @@ export const FIGS = {
   'quadratic': (() => {
     const { g, svg } = parabolaGraph();
     return fig('A smooth U-shaped curve drawn on axes, the graph of a quadratic',
-      `${svg}${note(g.X(1), g.Y(3.4), 'y = ax&sup2; + bx + c', COL.ink, 17)}`);
+      `${svg}${note(312, 170, 'y = ax&sup2; + bx + c', COL.ink, 16, 'end')}`);
   })(),
 
   'parabola': (() => {
     const g = axes({ x0: -4, x1: 4, y0: -5, y1: 5, left: 36, right: 290, top: 24, bottom: 182, labels: false, xName: 'x', yName: 'y' });
     return fig('Two parabolas on axes sharing one point at the origin: a pink U-shaped curve opening upwards and a teal upside-down curve opening downwards',
-      `${g.svg}${curve((x) => (x * x) / 3, -3.9, 3.9, g.X, g.Y, PINK)}${curve((x) => -(x * x) / 3, -3.9, 3.9, g.X, g.Y, { stroke: COL.teal, w: 4 })}${note(g.X(0), g.Y(3.7), 'opens up', COL.pink, 16)}${note(g.X(0), g.Y(-3.9), 'opens down', COL.teal, 16)}`);
+      `${g.svg}${curve((x) => (x * x) / 3, -3.9, 3.9, g.X, g.Y, PINK)}${curve((x) => -(x * x) / 3, -3.9, 3.9, g.X, g.Y, { stroke: COL.teal, w: 4 })}${note(g.X(0) + 12, g.Y(3.7), 'opens up', COL.pink, 16, 'start')}${note(g.X(0) + 7, g.Y(-4.7), 'opens down', COL.teal, 15, 'start')}`);
   })(),
 
   'turning-point': (() => {
@@ -73,13 +73,13 @@ export const FIGS = {
   'axis-of-symmetry': (() => {
     const { g, svg } = parabolaGraph();
     return fig('A U-shaped curve with a dashed vertical line down its middle, the axis of symmetry, and two matching points on either side of it marked at the same height',
-      `${svg}${line([g.X(1), g.Y(5)], [g.X(1), g.Y(-5)], { stroke: COL.teal, w: 3, dash: '8 6' })}${line([g.X(-1.5), g.Y(PARABOLA(-1.5))], [g.X(3.5), g.Y(PARABOLA(3.5))], { stroke: COL.grey, w: 2, dash: '3 4' })}${dot([g.X(-1.5), g.Y(PARABOLA(-1.5))], COL.navy, 5.5)}${dot([g.X(3.5), g.Y(PARABOLA(3.5))], COL.navy, 5.5)}${txt(g.X(1) + 8, g.Y(5) + 8, 'axis of symmetry', { size: 14, color: COL.teal, anchor: 'start' })}`);
+      `${svg}${line([g.X(1), g.Y(5)], [g.X(1), g.Y(-5)], { stroke: COL.teal, w: 3, dash: '8 6' })}${line([g.X(-1.5), g.Y(PARABOLA(-1.5))], [g.X(3.5), g.Y(PARABOLA(3.5))], { stroke: COL.grey, w: 2, dash: '3 4' })}${dot([g.X(-1.5), g.Y(PARABOLA(-1.5))], COL.navy, 5.5)}${dot([g.X(3.5), g.Y(PARABOLA(3.5))], COL.navy, 5.5)}${txt(g.X(1) + 8, g.Y(5) + 7, 'axis of symmetry', { size: 14, color: COL.teal, anchor: 'start' })}`);
   })(),
 
   'root-of-equation': (() => {
     const { g, svg } = parabolaGraph();
     return fig('A U-shaped curve crossing the horizontal x axis at two points, marked with large dots and labelled as roots',
-      `${svg}${dot([g.X(-1), g.Y(0)], COL.navy, 7.5)}${dot([g.X(3), g.Y(0)], COL.navy, 7.5)}${txt(g.X(-1) - 8, g.Y(0) - 14, 'root', { size: 16, color: COL.ink, anchor: 'end' })}${txt(g.X(3) + 8, g.Y(0) - 14, 'root', { size: 16, color: COL.ink, anchor: 'start' })}${note(160, 190, 'where the curve crosses the x axis', COL.grey, 13)}`);
+      `${svg}${dot([g.X(-1), g.Y(0)], COL.navy, 7.5)}${dot([g.X(3), g.Y(0)], COL.navy, 7.5)}${txt(g.X(-1) - 10, g.Y(0) + 18, 'root', { size: 16, color: COL.ink, anchor: 'end' })}${txt(g.X(3) + 10, g.Y(0) + 18, 'root', { size: 16, color: COL.ink, anchor: 'start' })}${note(160, 196, 'where the curve crosses the x axis', COL.grey, 13)}`);
   })(),
 
   'discriminant': (() => {
@@ -110,7 +110,7 @@ export const FIGS = {
   'exponential': (() => {
     const g = axes({ x0: -3, x1: 4, y0: -1, y1: 9, left: 36, right: 290, top: 24, bottom: 182, labels: false, xName: 'x', yName: 'y' });
     return fig('A curve that rises slowly on the left, crosses the vertical axis at a marked point, and then climbs faster and faster to the right; on the left it flattens towards the x axis',
-      `${g.svg}${curve((x) => 2 ** x, -3, 3.1, g.X, g.Y, PINK)}${dot([g.X(0), g.Y(1)], COL.navy, 6)}${txt(g.X(0) - 12, g.Y(1) - 14, 'crosses the y axis', { size: 14, color: COL.ink, anchor: 'end' })}${note(g.X(-2.9), g.Y(7.5), 'grows faster and faster', COL.ink, 15, 'start')}`);
+      `${g.svg}${curve((x) => 2 ** x, -3, 3.1, g.X, g.Y, PINK)}${dot([g.X(0), g.Y(1)], COL.navy, 6)}${txt(g.X(0) - 12, g.Y(1) - 14, 'crosses the y axis', { size: 14, color: COL.ink, anchor: 'end' })}${note(g.X(-2.9), g.Y(7.5), 'grows faster', COL.ink, 15, 'start')}${note(g.X(-2.9), g.Y(7.5) + 18, 'and faster', COL.ink, 15, 'start')}`);
   })(),
 
   'simultaneous-equations': (() => {

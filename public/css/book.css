@@ -958,6 +958,12 @@ section[hidden]{display:none !important;}
   .book.gcse .geo-svg[viewBox^="-50 0 630 "] text{font-size:24px !important;}
 }
 
+/* A long one-word title ("Transformations: answers") is wider than a 320px phone at the hero's size, and the hero clips it. */
+@media (max-width:360px){
+  .book.gcse .hero .wrap > div{min-width:0;}
+  .book.gcse .hero h1{font-size:1.75rem;overflow-wrap:break-word;}
+}
+
 /* The same 12px floor above 480px, where the column is still narrow or two "Flip it" cards share it. GCSE only, and inside
    @media blocks for the same reason as above. */
 @media (min-width:481px){

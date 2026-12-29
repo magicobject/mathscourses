@@ -166,9 +166,10 @@ function leadingTerm() {
   return p.svg(opts('leading-term', 'The leading term sets the overall shape', 'Two curves on one grid: y equals x cubed minus 3x (solid) and y equals its leading term x cubed alone (dashed). Near the middle the solid curve wiggles and the dashed one does not, but far to the left and right they almost coincide, because the leading term is far bigger than the others when x is large.'));
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function remainderTheorem() {
   const f = (x) => x ** 3 + 2 * x * x - 5 * x - 6;
-  const p = graph({ xmin: -3.5, xmax: 2.5, ymin: -12, ymax: 12, xstep: 1, ystep: 4 });
+  const p = plainGraph({ xmin: -3.5, xmax: 2.5, ymin: -12, ymax: 12, xstep: 1, ystep: 4 });
   p.curve(f);
   p.line(1, 0, 1, f(1), { cls: 'guide' });
   p.point(1, f(1), { label: 'f(1) = \u22128', dx: 14, dy: -10, anchor: 'start' });
@@ -176,9 +177,10 @@ function remainderTheorem() {
   return p.svg(opts('remainder-theorem', 'The remainder is the value of f at a', 'The graph of f of x equals x cubed plus 2x squared minus 5x minus 6. A dashed vertical line at x equals 1 runs from the x-axis down to the curve, ending at a marked point labelled f(1) equals minus 8. The height of the curve at x equals 1 is the remainder when f is divided by x minus 1.'));
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function sketchFigure() {
   const f = (x) => (x + 2) * (x - 1) * (x - 3);
-  const p = graph({ xmin: -2.6, xmax: 3.6, ymin: -13, ymax: 12, grid: false, ticks: false, tickLabels: false });
+  const p = plainGraph({ xmin: -2.6, xmax: 3.6, ymin: -13, ymax: 12, grid: false, ticks: false, tickLabels: false });
   p.curve(f);
   p.point(-2, 0, { label: '(-2, 0)', dx: -10, dy: 34, anchor: 'end' });
   p.point(1, 0, { label: '(1, 0)', dx: 4, dy: -16, anchor: 'start' });

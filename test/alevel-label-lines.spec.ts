@@ -3,6 +3,7 @@
 import { test, expect } from './support/fixtures';
 import { ALEVEL_PAGES } from './support/alevel-pages';
 import { crossedLabelsIn, cutLabelsIn, hiddenDotsIn, overlappingLabelsIn, type LabelFault } from './support/crossed-labels';
+import { RESTORED_LABEL_FAULTS } from './support/restored-label-faults';
 
 const WIDTHS_PX = [390, 1280];
 
@@ -22,6 +23,7 @@ const ALLOWED: ReadonlyArray<{ picture: string; label: string; by?: readonly str
   { picture: 'tf-log-exp-inverse', label: '(1, e)', by: ['line.guide'], why: 'restored: no clear place for "(0, 1)", so the old positions and their lines through labels stay' },
   { picture: 'tf-log-exp-inverse', label: 'O', by: ['line.guide'], why: 'restored: no clear place for "(0, 1)", so the old positions and their lines through labels stay' },
   { picture: 'tf-log-exp-inverse', label: '−1', by: ['label "O"', 'label "−1"', 'line.guide'], why: 'restored: no clear place for "(0, 1)", so the old positions and their lines through labels stay' },
+  ...RESTORED_LABEL_FAULTS,
 ];
 
 const isAllowed = (fault: LabelFault) => ALLOWED.some((allowed) => fault.picture === allowed.picture && fault.label === allowed.label && (allowed.by?.includes(fault.by) ?? true));
