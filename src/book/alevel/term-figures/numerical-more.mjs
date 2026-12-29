@@ -14,7 +14,7 @@ function strip(p, x1, x2, height, style = '') {
 }
 
 function continuousFigure() {
-  const p = graph({ xmin: -3, xmax: 3, ymin: -4, ymax: 7, xstep: 1, ystep: 1, height: 430, bottom: 122 });
+  const p = graph({ xmin: -3, xmax: 3, ymin: -4, ymax: 7, xstep: 1, ystep: 2, height: 430, bottom: 122 });
   p.curve((x) => x * x - 3);
   p.note(260, 384, 'no gaps, no jumps:', { cls: 'alt', anchor: 'middle' });
   p.note(260, 414, 'drawn without lifting the pen', { cls: 'alt small', anchor: 'middle' });

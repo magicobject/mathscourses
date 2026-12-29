@@ -304,7 +304,7 @@ export const FIGURES = {
     const p = eq({ xmin: -3, xmax: 7, ymid: -0.5 });
     p.straight(0.5, -2, { cls: 'curve' });
     p.point(0, -2, { label: '(0, -2)', dx: 16, dy: 34 });
-    p.point(4, 0, { label: '(4, 0)', dx: 14, dy: -14 });
+    p.point(4, 0, { label: '(4, 0)', dx: -12, dy: -14, anchor: 'end' });
     return finish(p, {
       id: 'straight-lines-from-graph',
       title: 'A line through (0, -2) and (4, 0)',

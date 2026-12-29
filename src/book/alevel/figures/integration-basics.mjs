@@ -280,7 +280,7 @@ const DRAWN = {
     const p = plane({ xmin: -1, xmax: 5, ymin: -6, ymax: 6, xstep: 1, ystep: 2, height: 440, ylabel: 'dy/dx' });
     p.straight(2, -4);
     p.point(0, -4, { label: '(0, -4)', dx: 14, dy: 6 });
-    p.point(2, 0, { label: '(2, 0)', dx: 14, dy: -14 });
+    p.point(2, 0, { label: '(2, 0)', dx: -12, dy: -14, anchor: 'end' });
     return p.svg({
       id: 'integration-basics-q-gradient-line',
       title: 'The graph of dy by dx for a curve',

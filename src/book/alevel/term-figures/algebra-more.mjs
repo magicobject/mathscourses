@@ -27,18 +27,18 @@ function pointOfIntersection() {
   p.curve((x) => 2 * x - 1);
   p.curve((x) => (12 - 3 * x) / 2, { cls: 'curve-b' });
   p.point(2, 3, { label: '(2, 3)', dx: 14, dy: -14 });
-  p.text(3.55, 6.9, 'y = 2x - 1', { cls: 'alt', anchor: 'start' });
+  p.text(3.2, 6.1, 'y = 2x - 1', { cls: 'alt', anchor: 'end' });
   p.text(0.3, 7.4, '3x + 2y = 12', { anchor: 'start' });
   return p.svg(opts('point-of-intersection', 'A point of intersection', 'Two straight lines, y equals 2x minus 1 (solid) and 3x plus 2y equals 12 (dashed), drawn on one grid. They cross at one point, marked and labelled (2, 3). Its coordinates fit both equations.'));
 }
 
 function criticalValues() {
   const f = (x) => x * x - x - 6;
-  const p = graph({ xmin: -4, xmax: 5, ymin: -8, ymax: 8, xstep: 1, ystep: 2 });
+  const p = graph({ xmin: -4, xmax: 5, ymin: -8, ymax: 8, xstep: 1, ystep: 2, ytickFormat: (v) => (v === -4 ? '' : String(v).replace('-', '\u2212')) });
   p.shade(() => 0, f, -2, 3);
   p.curve(f);
   p.point(-2, 0, { label: 'x = -2', dx: -8, dy: 60, anchor: 'end' }).point(3, 0, { label: 'x = 3', dx: 8, dy: 60, anchor: 'start' });
-  p.text(0.4, -7.8, 'x^2 - x - 6 < 0', { cls: 'alt', anchor: 'start' });
+  p.text(0.5, -4.1, 'x^2 - x - 6 < 0', { cls: 'alt small', anchor: 'middle' });
   p.text(0.4, 6.6, 'y = x^2 - x - 6', { cls: 'alt', anchor: 'start' });
   return p.svg(opts('critical-values', 'Critical values on a graph', 'The parabola y equals x squared minus x minus 6 crosses the x-axis at x equals minus 2 and x equals 3. These two points, marked as the critical values, are where the curve changes from above the axis to below it. The part of the curve below the axis, between them, is shaded with its region.'));
 }
@@ -81,7 +81,7 @@ function multiplicity() {
 }
 
 function branch() {
-  const p = graph({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 1 });
+  const p = graph({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 2, xtickFormat: (v) => (v < 0 && v > -4 ? '' : String(v).replace('-', '\u2212')) });
   p.curve((x) => 1 / x);
   p.text(2.1, 3.0, 'one branch', { cls: 'alt', anchor: 'start' });
   p.text(-3.9, -2.7, 'the other', { cls: 'alt', anchor: 'start' }).text(-3.9, -3.5, 'branch', { cls: 'alt', anchor: 'start' });

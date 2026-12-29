@@ -62,7 +62,7 @@ function negationFigure() {
     + ring(260, 160, 100, { cls: 'curve', fill: TINT })
     + text(260, 152, 'n is even', { cls: 'alt' }) + text(260, 188, 'the statement', { cls: 'small' })
     + text(96, 90, 'n is not even', { anchor: 'middle' }) + text(86, 124, 'the negation', { cls: 'small' })
-    + text(260, 322, 'every integer n is in one place or the other');
+    + text(260, 322, 'every integer n is in one place or the other', { cls: 'small' });
   return frame('negation', 'A statement and its negation', 'A large rectangle holding every integer. A circle inside it holds the integers for which the statement n is even is true. Everything outside the circle, labelled n is not even, is the negation. Each integer is in exactly one of the two places.', body);
 }
 

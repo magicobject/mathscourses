@@ -62,13 +62,13 @@ export const FIGS = {
 
   'area-between-curves': (() => {
     const line = (x) => x + 2;
-    const p = small({ xmin: -2, xmax: 3, ymin: -1, ymax: 6, xstep: 1, ystep: 1 });
+    const p = small({ xmin: -2, xmax: 3, ymin: -1, ymax: 6, xstep: 1, ystep: 1, ytickFormat: (v) => (v === 1 ? '' : String(v).replace('-', '\u2212')) });
     p.shade(line, square, -1, 2);
     p.curve(square);
     p.curve(line, { cls: 'curve-b' });
     p.point(-1, 1, { label: '(-1, 1)', dx: -12, dy: -14, anchor: 'end' });
     p.point(2, 4, { label: '(2, 4)', dx: 12, dy: 6 });
-    p.text(0.7, 1.7, 'area = 9/2', { cls: 'alt' });
+    p.text(0.25, 1.1, 'area = 9/2', { cls: 'alt small', anchor: 'middle' });
     return p.svg({ id: 'tf-area-between-curves', title: 'The area between two curves', desc: 'The parabola y equals x squared (solid) and the line y equals x plus 2 (dashed) meet at (minus 1, 1) and (2, 4). The region between them is shaded. The line is the upper curve there, and the area is 9 over 2.', cls: CLS });
   })(),
 
