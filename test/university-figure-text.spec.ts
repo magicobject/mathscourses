@@ -15,6 +15,7 @@ test.describe(`University Maths figure text is at least ${MIN_RENDERED_LABEL_PX}
     test(`${bookPage.path}: figure text is readable and no label is cut off`, async ({ page }) => {
       await page.goto(bookPage.path);
       await page.evaluate(() => document.querySelectorAll('details').forEach((details) => { details.open = true; }));
+      await page.evaluate(() => document.querySelectorAll('.q .solution').forEach((solution) => solution.classList.add('open')));
       const problems = await page.evaluate(({ minPx, MIN_EDGE_GAP_PX }) => Array.from(document.querySelectorAll<SVGSVGElement>('main svg')).flatMap((svg) => {
         const box = svg.getBoundingClientRect();
         const viewBoxWidth = svg.viewBox.baseVal?.width;
@@ -77,3 +78,49 @@ test.describe(`University Maths figure text is at least ${MIN_RENDERED_LABEL_PX}
     });
   }
 });
+
+// Above phone width a term's pop-up is its own size, and pictures inside clues and solutions stay hidden until asked for:
+// open them all and measure again at the widths either side of each layout change.
+const WIDER_SCREENS_PX = [390, 481, 560, 768, 1280];
+
+for (const width of WIDER_SCREENS_PX) {
+  test.describe(`University Maths picture text is at least ${MIN_RENDERED_LABEL_PX}px at ${width}px wide`, () => {
+    test.use({ viewport: { width, height: 900 } });
+
+    for (const bookPage of UNIVERSITY_PAGES) {
+      test(`${bookPage.path}: figures, solutions and pop-ups at ${width}px`, async ({ page }) => {
+        await page.goto(bookPage.path);
+        const problems = await page.evaluate((minPx) => {
+          document.querySelectorAll('details').forEach((details) => { details.open = true; });
+          // A solution is hidden by the stylesheet, not by an attribute, until it carries the class "open".
+          document.querySelectorAll('.q .solution').forEach((solution) => solution.classList.add('open'));
+          let measured = 0;
+          const measure = (selector: string, from: string) => Array.from(document.querySelectorAll<SVGSVGElement>(selector)).flatMap((svg) => {
+            const box = svg.getBoundingClientRect();
+            const viewBoxWidth = svg.viewBox.baseVal?.width;
+            if (svg.closest('[data-term-figure]') || !viewBoxWidth) return [];
+            // The map picture is replaced by a list on a phone; any other picture with no width has not been measured.
+            if (!box.width) return svg.getAttribute('aria-labelledby')?.startsWith('tf-university-map') ? [] : [`not shown, so not measured: ${svg.getAttribute('aria-labelledby')}`];
+            measured += 1;
+            return Array.from(svg.querySelectorAll('text')).filter((label) => label.textContent?.trim()).flatMap((label) => {
+              const px = (parseFloat(getComputedStyle(label).fontSize) * box.width) / viewBoxWidth;
+              return px < minPx - 0.01 ? [`${from}${svg.getAttribute('aria-labelledby')}: "${label.textContent?.trim()}" ${px.toFixed(1)}px`] : [];
+            });
+          });
+          const found = measure('main svg', '');
+          for (const link of document.querySelectorAll<HTMLAnchorElement>('main a.term[data-term]')) {
+            link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+            const hasPicture = document.querySelector(`[data-term-figure="${link.dataset.term}"] svg`);
+            if (hasPicture && !document.querySelector('.term-pop svg')) found.push(`no pop-up opened for ${link.dataset.term}`);
+            found.push(...measure('.term-pop svg', `pop-up ${link.dataset.term} `));
+          }
+          if (document.documentElement.scrollWidth > window.innerWidth + 1) found.push(`the page scrolls sideways: ${document.documentElement.scrollWidth}px`);
+          const shouldMeasure = Array.from(document.querySelectorAll('main svg')).some((svg) => !svg.closest('[data-term-figure]') && svg.querySelector('text') && !svg.getAttribute('aria-labelledby')?.startsWith('tf-university-map'));
+          if (shouldMeasure && !measured) found.push('no picture was measured');
+          return [...new Set(found)];
+        }, MIN_RENDERED_LABEL_PX);
+        expect(problems).toEqual([]);
+      });
+    }
+  });
+}
