@@ -96,7 +96,8 @@ export function canvas({ id, width = 320, height = 200, x, y, pad = {} }) {
     /** A hatched polygon given as pixel points [[x, y], ...]: a pale fill and the stripes. kind 'a' or 'b'. */
     region(polygon, kind = 'a') {
       add(`<polygon class="tf-fill-${kind}" points="${polygon.map(([px, py]) => `${r2(px)},${r2(py)}`).join(' ')}"/>`);
-      return add(`<path class="tf-hatch-${kind}" d="${hatchPath(polygon, kind)}"/>`);
+      const stripes = hatchPath(polygon, kind);
+      return stripes ? add(`<path class="tf-hatch-${kind}" d="${stripes}"/>`) : c; // a shape too small for a stripe
     },
     /** A hatched rectangle at pixel x, y, width, height; `outline` draws the navy edge as well. */
     rectRegion(px, py, rectWidth, rectHeight, kind = 'a', { outline = true } = {}) {
