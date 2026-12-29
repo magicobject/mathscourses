@@ -392,15 +392,17 @@ if (hub) {
 // ---------- picture lettering: never under 12px ----------
 // Below this width the column is narrower than a question picture may need, so lettering is sized to the screen instead.
 // ks3.css has the same width for graphs.
-const NARROW_SCREEN = '(max-width: 620px)';
+const NARROW_SCREEN = '(max-width: 500px)';
 const LEAST_TEXT_PX = 12;
 // The width book.css draws a question picture at, inside a column of up to 480px (ks3.css).
 const QUESTION_PICTURE_PX = 320;
-// On a wider screen, a question picture whose smallest lettering would read under 12px at that width is drawn wider, so
-// everything in it grows together. Superscripts and subscripts are smaller by design and do not count.
+// On a wider screen, a question picture whose smallest lettering would read under 12px at the width it is given is drawn
+// wider, so everything in it grows together. It is only ever made wider: a width the page wrote on the picture is the
+// least it gets. Superscripts and subscripts are smaller by design and do not count.
 const widenForText = (picture) => {
   if (!picture.matches('figure.qfig svg:not(.wide-svg)')) return;
-  picture.style.removeProperty('max-width');
+  const writtenMaxWidth = (picture.dataset.writtenMaxWidth ??= picture.style.maxWidth);
+  picture.style.maxWidth = writtenMaxWidth;
   if (window.matchMedia(NARROW_SCREEN).matches) return;
   const lettering = [...picture.querySelectorAll('text, tspan:not(.sup, .sub, [baseline-shift])')]
     .filter((label) => [...label.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()));
@@ -409,7 +411,9 @@ const widenForText = (picture) => {
   const canvasUnits = Number(picture.getAttribute('viewBox').split(/\s+/)[2]);
   // a tenth of a pixel over, so that rounding the width does not leave a label just short
   const neededPx = Math.ceil((canvasUnits * (LEAST_TEXT_PX + 0.1)) / smallestUnits);
-  if (neededPx > QUESTION_PICTURE_PX) picture.style.maxWidth = `${neededPx}px`;
+  // a width in percent already fills the column
+  const givenPx = writtenMaxWidth === '' ? QUESTION_PICTURE_PX : writtenMaxWidth.endsWith('px') ? parseFloat(writtenMaxWidth) : Infinity;
+  if (neededPx > givenPx) picture.style.maxWidth = `${neededPx}px`;
 };
 
 // ---------- unit pages: "Your five areas" and "Unit complete" ----------
@@ -508,7 +512,7 @@ if (unitMain) {
     }
   };
 
-  // On a phone (620px or less, see NARROW_SCREEN) a graph's labels are sized in pixels, not picture units: ks3.css multiplies a pixel size by
+  // On a phone (500px or less, see NARROW_SCREEN) a graph's labels are sized in pixels, not picture units: ks3.css multiplies a pixel size by
   // --qfig-unit (picture units per screen pixel). Then, for each graph: a tick label that would overlap an earlier one is hidden
   // (the two origin labels), the rotated y title and the x title are moved clear of the tick labels, and the picture's
   // viewBox grows just enough that no label is cut off at an edge. Wider screens put everything back as written.
