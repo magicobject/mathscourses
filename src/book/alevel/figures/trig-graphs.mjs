@@ -6,7 +6,7 @@
 // compare it with the maths. Every graph root carries data-plane and data-box (the scale used), and GEOMETRY(id)
 // returns the facts a picture states. Angles are in degrees: radians belong to a later topic.
 // Every picture is 480 or 520 wide, so the labels stay readable when it shrinks to a phone screen.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const DEG = String.fromCharCode(0xb0); // kept out of the source so the file stays plain ASCII
 const MINUS = String.fromCharCode(0x2212);

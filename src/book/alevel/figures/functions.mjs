@@ -8,7 +8,7 @@
 //
 // test/alevel-functions.spec.ts reads GEOM, CURVES, ITEMS, MAPS and CHAIN to check each arrow, curve, marked point and asymptote
 // against the page's own numbers, and checks that every label is nearest its own item.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 /** The size and range of each graph, kept so a test can turn a pixel back into graph coordinates. */
 export const GEOM = {};

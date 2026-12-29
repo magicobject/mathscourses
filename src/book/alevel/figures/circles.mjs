@@ -2,7 +2,7 @@
 // Every circle is drawn from its centre and radius, and every line from its equation or its points.
 // Both axes use the SAME scale (see eq() below), so a circle looks round and a right angle looks like one.
 // Axes have no scale numbers: the points that matter are labelled on the picture itself.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const W = 640;
 const H = 640;

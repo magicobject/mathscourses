@@ -1,7 +1,7 @@
 // More pictures for algebra glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/algebra.mjs. Graphs are drawn from their functions with graph() (a 520 by 360 plane);
 // diagrams (Venn pictures, flow boxes, mapping diagrams) are drawn with the pixel helpers of draw.mjs.
-import { frame, graph, opts, text, ring, rect, seg, dot, arrow, garrow, numline, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, opts, text, ring, rect, seg, dot, arrow, garrow, numline, box, TINT } from './draw.mjs';
 
 const SQRT3 = Math.sqrt(3);
 const DEG = Math.PI / 180;
@@ -27,19 +27,19 @@ function pointOfIntersection() {
   p.curve((x) => 2 * x - 1);
   p.curve((x) => (12 - 3 * x) / 2, { cls: 'curve-b' });
   p.point(2, 3, { label: '(2, 3)', dx: 14, dy: -14 });
-  p.text(3.55, 6.9, 'y = 2x - 1', { cls: 'alt', anchor: 'start' });
+  p.text(3.2, 6.1, 'y = 2x - 1', { cls: 'alt', anchor: 'end' });
   p.text(0.3, 7.4, '3x + 2y = 12', { anchor: 'start' });
   return p.svg(opts('point-of-intersection', 'A point of intersection', 'Two straight lines, y equals 2x minus 1 (solid) and 3x plus 2y equals 12 (dashed), drawn on one grid. They cross at one point, marked and labelled (2, 3). Its coordinates fit both equations.'));
 }
 
 function criticalValues() {
   const f = (x) => x * x - x - 6;
-  const p = graph({ xmin: -4, xmax: 5, ymin: -8, ymax: 8, xstep: 1, ystep: 2 });
+  const p = graph({ xmin: -4, xmax: 5, ymin: -8, ymax: 8, xstep: 1, ystep: 2, ytickFormat: (v) => (v === -4 ? '' : String(v).replace('-', '\u2212')) });
   p.shade(() => 0, f, -2, 3);
   p.curve(f);
   p.point(-2, 0, { label: 'x = -2', dx: -8, dy: 60, anchor: 'end' }).point(3, 0, { label: 'x = 3', dx: 8, dy: 60, anchor: 'start' });
-  p.text(0.5, -2.2, 'x^2 - x - 6 < 0', { cls: 'alt' });
-  p.text(0.5, 6.6, 'y = x^2 - x - 6', { cls: 'alt' });
+  p.text(0.5, -4.1, 'x^2 - x - 6 < 0', { cls: 'alt small', anchor: 'middle' });
+  p.text(0.4, 6.6, 'y = x^2 - x - 6', { cls: 'alt', anchor: 'start' });
   return p.svg(opts('critical-values', 'Critical values on a graph', 'The parabola y equals x squared minus x minus 6 crosses the x-axis at x equals minus 2 and x equals 3. These two points, marked as the critical values, are where the curve changes from above the axis to below it. The part of the curve below the axis, between them, is shaded with its region.'));
 }
 
@@ -72,16 +72,17 @@ function endBehaviour() {
 
 function multiplicity() {
   const f = (x) => (x + 3) * (x - 1) * (x - 1);
-  const p = graph({ xmin: -3.5, xmax: 2.4, ymin: -12, ymax: 12, xstep: 1, ystep: 4 });
+  const p = graph({ xmin: -3.5, xmax: 2.4, ymin: -12, ymax: 12, xstep: 1, ystep: 4, height: 430, bottom: 122, xtickFormat: (v) => (v === -3 ? '' : String(v).replace('-', '\u2212')) });
   p.curve(f);
-  p.point(-3, 0, { label: 'crosses', dx: -6, dy: -18, anchor: 'end' }).point(1, 0, { label: 'touches', dx: 8, dy: 58, anchor: 'middle' });
-  p.text(-3.05, -8.4, 'x = -3: multiplicity 1', { cls: 'alt small', anchor: 'start' });
-  p.text(-3.05, -10.6, 'x = 1: multiplicity 2', { cls: 'alt small', anchor: 'start' });
+  p.point(-3, 0, { label: 'crosses', dx: 0, dy: -18, anchor: 'end' }).point(1, 0, { label: 'touches', dx: 8, dy: 58, anchor: 'middle' });
+  p.text(-3, 0, '\u22123', { cls: 'small', anchor: 'start', dx: 9, dy: 30 });
+  p.note(260, 384, 'x = -3: multiplicity 1', { cls: 'alt small', anchor: 'middle' });
+  p.note(260, 414, 'x = 1: multiplicity 2', { cls: 'alt small', anchor: 'middle' });
   return p.svg(opts('multiplicity', 'A root that crosses and a root that touches', 'The curve y equals x plus 3, times x minus 1 all squared. At x equals minus 3 the curve goes straight through the x-axis and the point is labelled crosses, with multiplicity 1. At x equals 1 the curve comes down to the axis, touches it and turns back, labelled touches, with multiplicity 2.'));
 }
 
 function branch() {
-  const p = graph({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 1 });
+  const p = graph({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 2, xtickFormat: (v) => (v < 0 && v > -4 ? '' : String(v).replace('-', '\u2212')) });
   p.curve((x) => 1 / x);
   p.text(2.1, 3.0, 'one branch', { cls: 'alt', anchor: 'start' });
   p.text(-3.9, -2.7, 'the other', { cls: 'alt', anchor: 'start' }).text(-3.9, -3.5, 'branch', { cls: 'alt', anchor: 'start' });
@@ -239,7 +240,7 @@ function elementOf() {
 
 function indexFigure() {
   const body = text(260, 190, '2^5', { size: 150, cls: 'alt' })
-    + seg(215, 70, 215, 118, 'guide') + text(215, 56, 'base') + seg(327, 70, 327, 90, 'guide') + text(327, 56, 'index')
+    + seg(215, 70, 215, 80, 'guide') + text(215, 56, 'base') + seg(350, 72, 380, 72, 'guide') + text(422, 80, 'index')
     + text(260, 275, '2 \u00d7 2 \u00d7 2 \u00d7 2 \u00d7 2 = 32')
     + text(260, 330, 'five copies of the base, multiplied', { cls: 'small' });
   return frame('index', 'Base and index', 'The power 2 to the 5. The big 2 is marked as the base and the small raised 5 is marked as the index. Underneath, the working shows five copies of 2 multiplied together, which equal 32.', body);

@@ -19,10 +19,14 @@ export const opts = (id, title, desc) => ({ id: `tf-${id}`, title, desc, cls: CL
 /** A graph picture, 520 wide. */
 export function graph(o = {}) {
   const p = plane({ width: WIDTH, height: 360, ...o });
+  if (o.clearLabels) return p;
   // Labels on a graph get an outline in the paper colour, so a gridline or axis behind a label never makes it hard to read.
   p.text = (x, y, t, { cls = '', anchor = 'middle', dx = 0, dy = 0 } = {}) => p.raw(`<text class="svg-t ${cls}" x="${f(p.X(x) + dx)}" y="${f(p.Y(y) + dy)}" text-anchor="${anchor}" style="paint-order:stroke;stroke:var(--paper,#f8f5ee);stroke-width:7px;stroke-linejoin:round">${label(t)}</text>`);
   return p;
 }
+
+/** A graph whose labels nothing is printed over: see `clearLabels` in ../figure-lib.mjs. The A-level Pure pictures use it. */
+export const clearGraph = (o = {}) => graph({ ...o, clearLabels: true });
 
 /** A pixel picture: `body` is a string of the shapes below. */
 export function frame(id, title, desc, body, { width = WIDTH, height = 360 } = {}) {
@@ -99,3 +103,6 @@ export function equal({ xmin, xmax, cy = 0, width = WIDTH, height = 360, left = 
   const half = (((xmax - xmin) * (height - top - bottom)) / (width - left - right)) / 2;
   return graph({ xmin, xmax, ymin: cy - half, ymax: cy + half, width, height, left, right, top, bottom, ...rest });
 }
+
+/** equal(), with labels nothing is printed over. */
+export const clearEqual = (o) => equal({ ...o, clearLabels: true });

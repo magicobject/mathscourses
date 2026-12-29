@@ -3,7 +3,7 @@
 // its equation. test/alevel-definite-integrals.spec.ts reads GEOM, CURVES, POINTS and SHADES to check each curve,
 // each marked point and the area of each shaded region against the maths written independently of this file.
 // A key at the top names each curve, so no label sits on a curve. Labels are short: the text is 24px in a 640px picture.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const W = 640;
 const H = 460;

@@ -1,7 +1,7 @@
 // More pictures for integration glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/integration.mjs. Every graph is drawn from its function with graph(); strips and rectangles
 // are computed from the function too (heights are f at the left or right edge), so the sums printed in the notes are exact.
-import { graph, opts } from './draw.mjs';
+import { clearGraph as graph, opts } from './draw.mjs';
 
 const PI = Math.PI;
 const square = (x) => x * x;
@@ -40,7 +40,7 @@ function antiderivativeFigure() {
   p.text(1.0, 1, 'gradient 3', { cls: 'small tangent-t', anchor: 'start', dx: 14, dy: 38 });
   p.text(1, 3, 'height 3', { cls: 'small', anchor: 'end', dx: -12, dy: -8 });
   p.text(-1.55, 9.5, 'F(x) = x^3', { cls: 'alt', anchor: 'start' });
-  p.text(-1.55, 7.6, 'f(x) = 3x^2 (dashed)', { cls: 'small', anchor: 'start' });
+  p.text(0.15, -3.6, 'f(x) = 3x^2 (dashed)', { cls: 'small', anchor: 'start' });
   return p.svg(opts('antiderivative', 'An antiderivative and the function it comes from', 'The solid curve y equals x cubed and the dashed curve y equals 3 x squared. At x equals 1 a tangent is drawn to the cubic, with gradient 3, and a point is marked on the dashed curve at height 3. The gradient of the cubic at each point equals the height of the dashed curve there, so x cubed is an antiderivative of 3 x squared.'));
 }
 
@@ -119,7 +119,7 @@ function slopeField() {
   p.raw(field);
   p.curve((x) => x - 1 + 2 * Math.exp(-x));
   p.point(0, 1);
-  p.text(-2.9, 3.6, 'dy/dx = x - y', { cls: 'alt', anchor: 'start' });
+  p.text(2.85, 3.6, 'dy/dx = x - y', { cls: 'alt', anchor: 'end' });
   return p.svg(opts('differential-equation', 'A differential equation as a field of slopes', 'A grid of short line segments, each showing the gradient that the differential equation dy by dx equals x minus y demands at that point. A solid curve through the marked point (0, 1) follows these gradients everywhere: at each point it runs along the little segment there. Solving the equation means finding the curves that do this.'));
 }
 
@@ -186,7 +186,7 @@ export const FIGS = {
   }),
   'initial-condition': family('initial-condition', 'An initial condition picks one curve from the family', 'The family of parabolas y equals x squared plus c, with the curves for c equal to 0 and 2 dotted. The solid curve, c equals 4, is the only one that passes through the marked point (1, 5). Knowing that y is 5 when x is 1 picks out this one curve.', {
     cs: [0, 2, 4], solid: 4,
-    notes: (p) => { p.point(1, 5, { label: '(1, 5)', dx: 14, dy: 30, anchor: 'start' }); p.text(-2.35, 10, 'y = x^2 + 4', { cls: 'alt', anchor: 'start' }); p.text(0.25, 8.2, 'the curve', { cls: 'small', anchor: 'start' }).text(0.25, 7.4, 'through (1, 5)', { cls: 'small', anchor: 'start' }); },
+    notes: (p) => { p.point(1, 5, { label: '(1, 5)', dx: 14, dy: 30, anchor: 'start' }); p.text(-2.35, 10, 'y = x^2 + 4', { cls: 'alt', anchor: 'start' }); p.text(0.25, 8.2, 'the curve', { cls: 'small', anchor: 'start' }).text(0.25, 7.2, 'through (1, 5)', { cls: 'small', anchor: 'start' }); },
   }),
   strip: stripFigure(),
   'lower-sum': sums('lower-sum', 'A lower sum', 'The curve y equals x squared from 0 to 2 with four strips. Each strip has the height of the curve at its left edge, so every strip sits under the curve. Their total area, the lower sum, is 1.75, which is less than the exact area, 8 over 3.', { upper: false }),

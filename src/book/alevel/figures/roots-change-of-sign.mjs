@@ -6,7 +6,7 @@
 //
 // test/alevel-roots-change-of-sign.spec.ts reads GEOM, CURVES and ITEMS to check each curve, ring, dot and guide line against
 // the page's own numbers, and checks that every label is nearest its own point.
-import { plane, label, numberLine } from '../figure-lib.mjs';
+import { clearPlane as plane, label, numberLine } from '../figure-lib.mjs';
 
 /** The size and range of each graph, kept so a test can turn a pixel back into graph coordinates. */
 export const GEOM = {};
