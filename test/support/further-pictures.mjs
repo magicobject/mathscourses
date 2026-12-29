@@ -12,6 +12,7 @@ export function openEveryPicture() {
 /**
  * Runs in the page: for each picture, the scale numbers and origin names a reader can see (not under a shape that covers them, nor
  * wiped out, even in part, by the halo of words drawn later), and how many labels the picture has.
+ * @returns {Record<string, { numbers: string[], labels: number }>} by picture id
  */
 export function shownNumbers() {
   // The share of a number's ink that another label's halo may cover before the number counts as lost. A covered "1" measured
