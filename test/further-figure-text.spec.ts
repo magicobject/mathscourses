@@ -14,6 +14,11 @@ async function openFolds(page: Page): Promise<void> {
   }));
 }
 
+/** How many of these pictures are on screen, so that a test cannot pass by measuring nothing. */
+function shownPictures(page: Page, pictures: string): Promise<number> {
+  return page.evaluate((selector) => Array.from(document.querySelectorAll(selector)).filter((svg) => svg.getBoundingClientRect().width > 0).length, pictures);
+}
+
 /** Labels, as "words" 9.9px, drawn under the minimum: the font size in the picture's units times drawn width over viewBox width. */
 function tooSmallLabels(page: Page, pictures: string): Promise<string[]> {
   return page.evaluate(([selector, minPx]) => Array.from(document.querySelectorAll<SVGSVGElement>(selector as string)).flatMap((svg) => {
@@ -50,6 +55,8 @@ for (const width of [481, 560, 768, 1280]) {
       test(`${bookPage.path}: no figure text renders under ${MIN_RENDERED_LABEL_PX}px`, async ({ page }) => {
         await page.goto(bookPage.path);
         await openFolds(page);
+        const inPage = await page.locator('main svg.graph-svg').count();
+        expect(await shownPictures(page, 'main svg.graph-svg') > 0, 'pictures on the page are measured').toBe(inPage > 0);
         expect(await tooSmallLabels(page, 'svg.graph-svg')).toEqual([]);
       });
     }
@@ -70,3 +77,26 @@ for (const width of [481, 560, 768, 1280]) {
     });
   });
 }
+
+test('Further Pure: in a short laptop window a term pop-up in the middle of the screen is seen whole', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('/courses/further-pure/further-numerical-methods.html');
+  await page.waitForLoadState('networkidle');
+  const cutOff = await page.evaluate(() => {
+    const out: string[] = [];
+    let seen = 0;
+    for (const link of Array.from(document.querySelectorAll<HTMLAnchorElement>('main a.term[data-term]'))) {
+      if (!link.getClientRects().length) continue;
+      link.scrollIntoView({ block: 'center', behavior: 'instant' });
+      link.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      const pop = document.querySelector('.term-pop')?.getBoundingClientRect();
+      if (pop) {
+        seen += 1;
+        if (pop.top < -1 || pop.bottom > window.innerHeight + 1 || pop.right > document.documentElement.clientWidth + 1) out.push(`${link.dataset.term} ${Math.round(pop.top)}..${Math.round(pop.bottom)}`);
+      }
+    }
+    return { seen, out };
+  });
+  expect(cutOff.seen).toBeGreaterThan(0);
+  expect(cutOff.out).toEqual([]);
+});

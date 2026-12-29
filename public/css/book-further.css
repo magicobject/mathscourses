@@ -129,6 +129,8 @@
    (test/further-figure-text.spec.ts measures 481, 560, 768 and 1280px). */
 @media (min-width:481px){
   .book[data-book-id="further"] .qfig svg.graph-svg{max-width:560px;}
+  /* three tall pictures would be higher than a laptop window at that width; 400px keeps their labels over 12px */
+  .book[data-book-id="further"] .qfig svg.graph-svg:is([aria-labelledby^="further-loci-transformations-which-parabola-t"],[aria-labelledby^="matrix-transformations-describe-b-t"],[aria-labelledby^="determinants-which-area-t"]){max-width:400px;}
   .g-entry[class*="strand-fp-"] .g-fig{max-width:360px;}
   .g-entry[class*="strand-fp-"] .g-fig .term-svg{max-width:100%;}
   body:has(.book[data-book-id="further"]) .term-pop:has(.term-pop-fig){width:min(22rem,calc(100vw - 16px));}
