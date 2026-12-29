@@ -38,6 +38,35 @@ export function label(s) {
   return out;
 }
 
+// Room taken by an axis number, for keeping them apart: a little more than the desktop size, as phones print them bigger.
+const TICK_SIZE = 26;
+function tickBox({ x, y, text, anchor }) {
+  const width = text.length * TICK_SIZE * 0.55;
+  const left = anchor === 'middle' ? x - width / 2 : anchor === 'end' ? x - width : x;
+  return { left, right: left + width, top: y - TICK_SIZE * 0.72, bottom: y };
+}
+const boxesMeet = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+
+/**
+ * The axis numbers that can be printed, in the order given: one that would land on an earlier one is left out (its tick
+ * stays), and one that a dot would cover moves to the first of its other places that is clear (the other side of its axis,
+ * or a step along it).
+ */
+function placeTickNumbers(numbers, dots) {
+  const placed = [];
+  const isFree = (box) => !placed.some((other) => boxesMeet(box, other.box));
+  const isClearOfDots = (box) => !dots.some(([x, y]) => boxesMeet(box, { left: x - 8, right: x + 8, top: y - 8, bottom: y + 8 }));
+  for (const number of numbers) {
+    let at = number;
+    if (!isClearOfDots(tickBox(at))) {
+      at = (number.elsewhere ?? []).map((place) => ({ ...number, ...place })).find((moved) => isClearOfDots(tickBox(moved)) && isFree(tickBox(moved))) ?? number;
+    }
+    const box = tickBox(at);
+    if (isFree(box)) placed.push({ ...at, box });
+  }
+  return placed.map(({ x, y, text: shown, anchor }) => `<text class="svg-t small on-top" x="${f(x)}" y="${f(y)}" text-anchor="${anchor}">${label(shown)}</text>`);
+}
+
 export function plane({
   xmin = -5, xmax = 5, ymin = -5, ymax = 5, xstep = 1, ystep = 1,
   width = 720, height = 440, left = 64, right = 48, top = 44, bottom = 52,
@@ -49,6 +78,12 @@ export function plane({
   const Y = (y) => top + h - ((y - ymin) / (ymax - ymin)) * h;
   const parts = [];
   const defs = [];
+  // Drawn after everything else, whenever they were asked for, so no line or curve is printed over them: the numbers on
+  // the axes first, then the points and the words. Each label has an outline in the paper colour (.on-top in
+  // public/css/book-alevel.css), which keeps a line that passes behind it clear of the letters.
+  const tickNumbers = [];
+  const onTop = [];
+  const dots = [];
   const clipId = `clip-${Math.random().toString(36).slice(2, 8)}`; // replaced by the caller's id in svg()
   const push = (s) => parts.push(s);
 
@@ -65,21 +100,21 @@ export function plane({
     // arrowheads
     push(`<polygon class="arrowhead" points="${f(X(xmax) + 10)},${f(Y(ax0))} ${f(X(xmax) - 4)},${f(Y(ax0) - 7)} ${f(X(xmax) - 4)},${f(Y(ax0) + 7)}"/>`);
     push(`<polygon class="arrowhead" points="${f(X(ay0))},${f(Y(ymax) - 10)} ${f(X(ay0) - 7)},${f(Y(ymax) + 4)} ${f(X(ay0) + 7)},${f(Y(ymax) + 4)}"/>`);
-    push(`<text class="svg-t alt" x="${f(X(xmax) + 18)}" y="${f(Y(ax0) + 8)}" text-anchor="start">${label(xlabel)}</text>`);
-    push(`<text class="svg-t alt" x="${f(X(ay0))}" y="${f(Y(ymax) - 18)}" text-anchor="middle">${label(ylabel)}</text>`);
+    onTop.push(`<text class="svg-t alt on-top" x="${f(X(xmax) + 18)}" y="${f(Y(ax0) + 8)}" text-anchor="start">${label(xlabel)}</text>`);
+    onTop.push(`<text class="svg-t alt on-top" x="${f(X(ay0))}" y="${f(Y(ymax) - 18)}" text-anchor="middle">${label(ylabel)}</text>`);
   }
   if (ticks) {
     for (let x = Math.ceil(xmin / xstep) * xstep; x <= xmax + 1e-9; x += xstep) {
       if (Math.abs(x) < 1e-9) continue;
       push(`<line class="tick" x1="${f(X(x))}" y1="${f(Y(ax0) - 6)}" x2="${f(X(x))}" y2="${f(Y(ax0) + 6)}"/>`);
-      if (tickLabels) push(`<text class="svg-t small" x="${f(X(x))}" y="${f(Y(ax0) + 32)}" text-anchor="middle">${label(xtickFormat ? xtickFormat(x) : String(Math.round(x * 1000) / 1000))}</text>`);
+      if (tickLabels) tickNumbers.push({ x: X(x), y: Y(ax0) + 32, anchor: 'middle', text: xtickFormat ? xtickFormat(x) : String(Math.round(x * 1000) / 1000), elsewhere: [{ y: Y(ax0) - 16 }, { x: X(x) - 10, anchor: 'end' }, { x: X(x) + 10, anchor: 'start' }] });
     }
     for (let y = Math.ceil(ymin / ystep) * ystep; y <= ymax + 1e-9; y += ystep) {
       if (Math.abs(y) < 1e-9) continue;
       push(`<line class="tick" x1="${f(X(ay0) - 6)}" y1="${f(Y(y))}" x2="${f(X(ay0) + 6)}" y2="${f(Y(y))}"/>`);
-      if (tickLabels) push(`<text class="svg-t small" x="${f(X(ay0) - 12)}" y="${f(Y(y) + 6)}" text-anchor="end">${label(ytickFormat ? ytickFormat(y) : String(Math.round(y * 1000) / 1000))}</text>`);
+      if (tickLabels) tickNumbers.push({ x: X(ay0) - 12, y: Y(y) + 6, anchor: 'end', text: ytickFormat ? ytickFormat(y) : String(Math.round(y * 1000) / 1000), elsewhere: [{ x: X(ay0) + 12, anchor: 'start' }] });
     }
-    if (tickLabels && axes) push(`<text class="svg-t small" x="${f(X(ay0) - 12)}" y="${f(Y(ax0) + 32)}" text-anchor="end">O</text>`);
+    if (tickLabels && axes) tickNumbers.push({ x: X(ay0) - 12, y: Y(ax0) + 32, anchor: 'end', text: 'O' });
   }
 
   const inside = (y) => Number.isFinite(y) && y >= ymin - (ymax - ymin) * 0.02 && y <= ymax + (ymax - ymin) * 0.02;
@@ -145,14 +180,15 @@ export function plane({
     },
     /** A filled dot (open: a hollow ring, for a point that is not included). */
     point(x, y, { label: text = '', dx = 12, dy = -12, open = false, anchor = 'start', cls = '' } = {}) {
-      push(`<circle class="${open ? 'pt-open' : 'pt'}" cx="${f(X(x))}" cy="${f(Y(y))}" r="7"/>`);
-      if (text) push(`<text class="svg-t ${cls}" x="${f(X(x) + dx)}" y="${f(Y(y) + dy)}" text-anchor="${anchor}">${label(text)}</text>`);
+      dots.push([X(x), Y(y)]);
+      onTop.push(`<circle class="${open ? 'pt-open' : 'pt'}" cx="${f(X(x))}" cy="${f(Y(y))}" r="7"/>`);
+      if (text) onTop.push(`<text class="svg-t on-top ${cls}" x="${f(X(x) + dx)}" y="${f(Y(y) + dy)}" text-anchor="${anchor}">${label(text)}</text>`);
       return api;
     },
     /** Text placed at graph coordinates (x, y). */
-    text(x, y, t, { cls = '', anchor = 'middle', dx = 0, dy = 0 } = {}) { push(`<text class="svg-t ${cls}" x="${f(X(x) + dx)}" y="${f(Y(y) + dy)}" text-anchor="${anchor}">${label(t)}</text>`); return api; },
+    text(x, y, t, { cls = '', anchor = 'middle', dx = 0, dy = 0 } = {}) { onTop.push(`<text class="svg-t on-top ${cls}" x="${f(X(x) + dx)}" y="${f(Y(y) + dy)}" text-anchor="${anchor}">${label(t)}</text>`); return api; },
     /** Text placed at pixel coordinates inside the picture (for notes that are not about a point). */
-    note(px, py, t, { cls = '', anchor = 'start' } = {}) { push(`<text class="svg-t ${cls}" x="${f(px)}" y="${f(py)}" text-anchor="${anchor}">${label(t)}</text>`); return api; },
+    note(px, py, t, { cls = '', anchor = 'start' } = {}) { onTop.push(`<text class="svg-t on-top ${cls}" x="${f(px)}" y="${f(py)}" text-anchor="${anchor}">${label(t)}</text>`); return api; },
     /** The tangent to y = fn(x) at x = a, drawn from a - span to a + span. */
     tangent(fn, a, { span = 1.5, cls = 'tangent', h: step = 1e-5 } = {}) {
       const m = (fn(a + step) - fn(a - step)) / (2 * step);
@@ -163,9 +199,9 @@ export function plane({
     defs(s) { defs.push(s); return api; },
     /** The finished <svg>. `id` makes the title/description ids unique on the page. */
     svg({ id, title, desc, cls = 'graph-svg', hatch = false }) {
-      const wantsHatch = hatch || parts.join('').includes('url(#hatch)');
+      const wantsHatch = hatch || [...parts, ...onTop].join('').includes('url(#hatch)');
       const hatchDef = wantsHatch ? `<pattern id="${id}-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="${HATCH_FILL}"/><line x1="0" y1="0" x2="0" y2="12" stroke="${HATCH_STROKE}" stroke-width="3"/></pattern>` : '';
-      const body = parts.join('').replaceAll('url(#hatch)', `url(#${id}-hatch)`);
+      const body = [...parts, ...placeTickNumbers(tickNumbers, dots), ...onTop].join('').replaceAll('url(#hatch)', `url(#${id}-hatch)`);
       return `<svg class="${cls}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc><defs>${hatchDef}${defs.join('')}</defs>${body}</svg>`;
     },
   };

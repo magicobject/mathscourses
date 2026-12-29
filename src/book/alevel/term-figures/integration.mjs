@@ -54,7 +54,7 @@ export const FIGS = {
     const stripes = Array.from({ length: 31 }, (_, k) => 2 + k / 30).map((x) => [x, f(x)]).concat([[3, 0], [2, 0]]);
     p.raw(`<polygon fill="url(#tf-area-below-the-axis-hatch)" stroke="none" points="${stripes.map(([x, y]) => `${p.X(x).toFixed(1)},${p.Y(y).toFixed(1)}`).join(' ')}"/>`);
     p.curve(f);
-    p.text(1, -1.4, 'negative', { cls: 'alt' });
+    p.text(0.7, -2.4, 'negative', { cls: 'alt' });
     p.line(3.05, 1.5, 2.7, 1.5, { cls: 'guide' });
     p.text(3.1, 1.2, 'positive', { cls: 'alt', anchor: 'start' });
     return p.svg({ id: 'tf-area-below-the-axis', title: 'Area below the axis counts as negative', desc: 'The curve y equals x squared minus 4 crosses the x-axis at x equals 2. From x equals 0 to 2 the region between the curve and the axis lies below the axis, and its integral is negative. From x equals 2 to 3 the region lies above the axis, shaded with stripes, and its integral is positive.', cls: CLS, hatch: true });
@@ -68,7 +68,7 @@ export const FIGS = {
     p.curve(line, { cls: 'curve-b' });
     p.point(-1, 1, { label: '(-1, 1)', dx: -12, dy: -14, anchor: 'end' });
     p.point(2, 4, { label: '(2, 4)', dx: 12, dy: 6 });
-    p.text(0.2, 1.2, 'area = 9/2', { cls: 'alt' });
+    p.text(0.7, 1.7, 'area = 9/2', { cls: 'alt' });
     return p.svg({ id: 'tf-area-between-curves', title: 'The area between two curves', desc: 'The parabola y equals x squared (solid) and the line y equals x plus 2 (dashed) meet at (minus 1, 1) and (2, 4). The region between them is shaded. The line is the upper curve there, and the area is 9 over 2.', cls: CLS });
   })(),
 

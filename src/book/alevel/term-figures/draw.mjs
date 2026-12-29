@@ -18,10 +18,7 @@ export const opts = (id, title, desc) => ({ id: `tf-${id}`, title, desc, cls: CL
 
 /** A graph picture, 520 wide. */
 export function graph(o = {}) {
-  const p = plane({ width: WIDTH, height: 360, ...o });
-  // Labels on a graph get an outline in the paper colour, so a gridline or axis behind a label never makes it hard to read.
-  p.text = (x, y, t, { cls = '', anchor = 'middle', dx = 0, dy = 0 } = {}) => p.raw(`<text class="svg-t ${cls}" x="${f(p.X(x) + dx)}" y="${f(p.Y(y) + dy)}" text-anchor="${anchor}" style="paint-order:stroke;stroke:var(--paper,#f8f5ee);stroke-width:7px;stroke-linejoin:round">${label(t)}</text>`);
-  return p;
+  return plane({ width: WIDTH, height: 360, ...o });
 }
 
 /** A pixel picture: `body` is a string of the shapes below. */

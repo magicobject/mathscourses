@@ -95,7 +95,7 @@ function linearising() {
   const p = graph({ xmin: -1.0, xmax: 2.4, ymin: -1, ymax: 5.5, xstep: 0.5, ystep: 1, xlabel: 'log x', ylabel: 'log y', right: 84 });
   const f = (x) => 2 * x + Math.log10(3);
   p.curve(f);
-  p.point(0, Math.log10(3)).text(-0.12, 0.62, 'log a', { cls: 'small', anchor: 'end' });
+  p.point(0, Math.log10(3)).text(0.2, 0.1, 'log a', { cls: 'small', anchor: 'start' });
   p.line(0.8, f(0.8), 1.8, f(0.8), { cls: 'guide' }).line(1.8, f(0.8), 1.8, f(1.8), { cls: 'guide' });
   p.text(1.3, f(0.8), 'across 1', { cls: 'small', dy: 30 }).text(1.8, (f(0.8) + f(1.8)) / 2, 'up n', { cls: 'small', anchor: 'start', dx: 12 });
   p.text(0.15, 4.9, 'y = a x^n', { cls: 'alt', anchor: 'start' });

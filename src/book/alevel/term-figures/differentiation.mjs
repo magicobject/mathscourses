@@ -139,8 +139,8 @@ export const FIGS = {
     const p = small({ xmin: -1, xmax: 5, ymin: -5, ymax: 3, xstep: 1, ystep: 1 });
     p.curve(f);
     p.point(2, f(2), { label: 'turning point (2, -4)', dx: 0, dy: 30, anchor: 'middle' });
-    p.text(1.0, -0.9, 'falling', { cls: 'alt' });
-    p.text(3.1, -0.9, 'rising', { cls: 'alt' });
+    p.text(1.0, 1.4, 'falling', { cls: 'alt' });
+    p.text(3.1, 1.4, 'rising', { cls: 'alt' });
     return p.svg({ id: 'tf-turning-point', title: 'A turning point', desc: 'The curve y equals x squared minus 4x. It falls on the left and rises on the right. At the point (2, minus 4) it turns from falling to rising.', cls: CLS });
   })(),
 

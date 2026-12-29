@@ -266,7 +266,7 @@ const DRAWN = {
     p.curve(square);
     p.curve((x) => square(x) + 5, { cls: 'curve-b' });
     p.text(1.6, 1.6, 'y = x^2', { cls: 'alt', anchor: 'start', dx: 6 });
-    p.point(0, 5, { label: '(0, 5)', dx: -14, dy: -26, anchor: 'end' });
+    p.point(0, 5, { label: '(0, 5)', dx: -36, dy: -26, anchor: 'end' });
     p.text(-1.9, 10.2, 'y = ?', { cls: 'alt', anchor: 'start' });
     return p.svg({
       id: 'integration-basics-q-two-curves',

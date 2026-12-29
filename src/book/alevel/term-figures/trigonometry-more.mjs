@@ -39,7 +39,7 @@ function bearingFigure() {
   const by = cy - 170 * Math.cos(a);
   const arcEnd = [cx + 66 * Math.sin(a), cy - 66 * Math.cos(a)];
   const body = ring(cx, cy, r, { cls: 'guide' })
-    + seg(cx, cy, cx, cy - r - 8, 'line') + seg(cx, cy, cx + r + 8, cy, 'guide') + seg(cx, cy, cx, cy + r + 8, 'guide') + seg(cx, cy, cx - r - 8, cy, 'guide')
+    + seg(cx, cy, cx, cy - r - 8, 'line') + seg(cx, cy, cx + r + 8, cy, 'guide') + seg(cx, cy, cx, cy + r + 8, 'guide') + seg(cx, cy, cx - r, cy, 'guide')
     + seg(cx, cy, bx, by, 'curve')
     + `<path class="line" d="M${cx} ${cy - 66} A66 66 0 0 1 ${arcEnd[0].toFixed(1)} ${arcEnd[1].toFixed(1)}" style="fill:none"/>`
     + text(cx, cy - r - 20, 'N  000\u00b0') + text(cx + r + 14, cy + 8, '090\u00b0', { anchor: 'start' }) + text(cx, cy + r + 34, '180\u00b0') + text(cx - r - 7, cy + 8, '270\u00b0', { anchor: 'end' })

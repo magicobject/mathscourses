@@ -9,7 +9,7 @@ const line = (id, title, desc, o) => numberLine({ width: 520, height: 150, id: `
 function nested(id, title, desc, { inner, outer, note, noteSize = '' }) {
   const body = rect(10, 10, 500, 340, { rx: 10 })
     + ring(260, 160, 128, { fill: 'none' })
-    + ring(260, 200, 72, { cls: 'curve', fill: TINT })
+    + ring(260, 186, 92, { cls: 'curve', fill: TINT })
     + text(260, 62, outer, { cls: 'alt' })
     + text(260, 208, inner)
     + text(260, 334, note, { cls: noteSize });
@@ -61,7 +61,7 @@ function negationFigure() {
   const body = rect(10, 10, 500, 340, { rx: 10 })
     + ring(260, 160, 100, { cls: 'curve', fill: TINT })
     + text(260, 152, 'n is even', { cls: 'alt' }) + text(260, 188, 'the statement', { cls: 'small' })
-    + text(100, 90, 'n is not even', { anchor: 'middle' }) + text(100, 124, 'the negation', { cls: 'small' })
+    + text(96, 90, 'n is not even', { anchor: 'middle' }) + text(86, 124, 'the negation', { cls: 'small' })
     + text(260, 322, 'every integer n is in one place or the other');
   return frame('negation', 'A statement and its negation', 'A large rectangle holding every integer. A circle inside it holds the integers for which the statement n is even is true. Everything outside the circle, labelled n is not even, is the negation. Each integer is in exactly one of the two places.', body);
 }

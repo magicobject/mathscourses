@@ -295,7 +295,7 @@ export const FIGS = {
     const u = [at3(O, 1, 0, 0), at3(O, 0, 1, 0), at3(O, 0, 0, 1)];
     let r = s;
     u.forEach((e) => { r += arrowPx(O[0], O[1], e[0], e[1], { colour: 'red', width: 6 }); });
-    r += t3(u[0], 'i', -12, 18, 'big') + t3(u[1], 'j', 0, 30, 'big') + t3(u[2], 'k', -16, 6, 'big');
+    r += t3(u[0], 'i', 14, 26, 'big') + t3(u[1], 'j', 0, 30, 'big') + t3(u[2], 'k', -16, 6, 'big');
     return box3('ijk-notation', 'The vectors i, j and k', 'Three axes x, y and z at right angles, drawn in perspective. A short red arrow along each axis is a unit vector: i along x, j along y and k along z.', ['i, j, k are the unit vectors', 'along the x, y, z axes'], () => r);
   })(),
 
@@ -326,7 +326,7 @@ export const FIGS = {
     ];
     edges.forEach(([a, b]) => { r += seg(a, b, 'line'); });
     r += seg(v(sx, 0, 0), v(0, sy, sz), 'tangent');
-    r += t3(v(sx, sy / 2, 0), 'b', 0, 28, 'big') + t3(v(sx, 0, sz / 2), 'c', -16, 8, 'big') + t3(v(sx / 2, sy, 0), 'a', 16, 20, 'big') + t3(v(sx / 2, sy / 2, sz / 2), 'd', 18, 16, 'big');
+    r += t3(v(sx, sy / 2, 0), 'b', 0, 28, 'big') + t3(v(sx, 0, sz / 2), 'c', -16, 8, 'big') + t3(v(sx / 2, sy, 0), 'a', 16, 20, 'big') + t3(v(sx / 2, sy / 2, sz / 2), 'd', 30, 26, 'big');
     return box3('distance-in-3d', 'Distance in three dimensions', 'A box with edges a, b and c. A red line, labelled d, runs from one corner to the opposite corner through the inside of the box. Its length is the square root of a squared plus b squared plus c squared.', ['d = \u221a(a\u00b2 + b\u00b2 + c\u00b2)'], () => r);
   })(),
 };

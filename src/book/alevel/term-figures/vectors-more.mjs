@@ -39,7 +39,7 @@ function spaceDiagonal() {
     + edge(FTL, BTL) + edge(FTR, BTR) + edge(BTL, BTR) + edge(FBR, BBR) + edge(BBR, BTR)
     + edge(FBL, BBL, 'guide') + edge(BBL, BBR, 'guide') + edge(BBL, BTL, 'guide')
     + seg(FBL[0], FBL[1], BTR[0], BTR[1], 'curve').replace('class="curve"', 'class="curve" style="stroke:var(--c-oops);stroke-width:6"')
-    + text((FBL[0] + FBR[0]) / 2, y0 + 34, '4') + text(FBR[0] + 26, (FBR[1] + BBR[1]) / 2 + 22, '3', {}) + text(FBR[0] + d[0] + 28, (FBR[1] + BTR[1]) / 2 + 40, '12')
+    + text((FBL[0] + FBR[0]) / 2, y0 + 34, '4') + text(FBR[0] + 34, (FBR[1] + BBR[1]) / 2 + 30, '3', {}) + text(FBR[0] + d[0] + 28, (FBR[1] + BTR[1]) / 2 + 40, '12')
     + text(FBL[0] - 22, FBL[1] + 6, 'O', { cls: 'alt' }) + text(BTR[0] + 18, BTR[1] - 8, 'F', { cls: 'alt', anchor: 'start' })
     + text(14, 110, 'space', { cls: 'tangent-t', anchor: 'start' }) + text(14, 142, 'diagonal', { cls: 'tangent-t', anchor: 'start' })
     + text(330, 120, '\u221a(4^2 + 3^2 + 12^2)', { cls: 'small', anchor: 'start' }) + text(330, 150, '= \u221a169 = 13', { cls: 'small', anchor: 'start' });

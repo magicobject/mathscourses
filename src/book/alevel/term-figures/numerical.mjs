@@ -14,7 +14,7 @@ const f1 = (x) => x ** 3 - x - 1; // x^3 - x - 1, root 1.3247
 
 function changeOfSignGraph() {
   const p = graph({ xmin: 0.3, xmax: 2.3, ymin: -3, ymax: 6, xstep: 1, ystep: 3, tickLabels: false });
-  p.text(1, 0, '1', { cls: 'small', dy: 32 }).text(2, 0, '2', { cls: 'small', dy: 32 });
+  p.text(1, 0, '1', { cls: 'small', dy: -14 }).text(2, 0, '2', { cls: 'small', dy: 32 });
   p.curve(f1);
   p.point(1, f1(1), { label: 'f(1) < 0', dx: 12, dy: 34 });
   p.point(2, f1(2), { label: 'f(2) > 0', dx: -12, dy: -2, anchor: 'end' });

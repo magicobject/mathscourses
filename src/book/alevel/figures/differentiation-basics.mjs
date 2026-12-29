@@ -52,7 +52,7 @@ function chordsApproach() {
   p.point(2, 4, { label: '' });
   p.point(1.5, 2.25, { label: '' });
   say(p, 1.05, 1, 'A', { dx: 8, dy: 28 });
-  say(p, 2.95, 9, 'P', { anchor: 'end', dy: 4 });
+  say(p, 2.95, 9, 'P', { anchor: 'end', dy: 4, dx: -8 });
   say(p, 2.1, 4, 'Q', { dx: 8, dy: 36 });
   say(p, 1.5, 2.25, 'R', { dx: 10, dy: 42 });
   // key: line style and the gradient of each line

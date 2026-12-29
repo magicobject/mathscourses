@@ -9,8 +9,8 @@ function generalForm() {
   p.curve((x) => (2 / 3) * x + 1); // 2x - 3y + 3 = 0
   p.line(0, 1, 3, 1, { cls: 'guide' }).line(3, 1, 3, 3, { cls: 'guide' });
   p.text(1.5, 1, 'across 3', { cls: 'small', dy: 28 }).text(3, 2, 'up 2', { cls: 'small', anchor: 'start', dx: 12 });
-  p.text(-3.9, 4.4, '2x - 3y + 3 = 0', { cls: 'alt', anchor: 'start' });
-  p.point(-1.5, 0, { label: '(-1.5, 0)', dx: -8, dy: -16, anchor: 'end' }).point(0, 1, { label: '(0, 1)', dx: -12, dy: -16, anchor: 'end' });
+  p.text(0.3, 4.5, '2x - 3y + 3 = 0', { cls: 'alt', anchor: 'start' });
+  p.point(-1.5, 0, { label: '(-1.5, 0)', dx: -8, dy: -16, anchor: 'end' }).point(0, 1, { label: '(0, 1)', dx: -34, dy: -10, anchor: 'end' });
   return p.svg(opts('general-form-of-a-line', 'A line in the form ax + by + c = 0', 'The straight line 2x minus 3y plus 3 equals 0, which is the line y equals two thirds x plus 1. It crosses the x-axis at (-1.5, 0) and the y-axis at (0, 1), both marked. A dashed step of 3 across and 2 up shows its gradient of two thirds.'));
 }
 
@@ -72,7 +72,7 @@ function selfIntersection() {
 function ellipseFigure() {
   const p = equal({ xmin: -6.5, xmax: 6.5, cy: 0, xstep: 1, ystep: 1 });
   p.parametric((t) => 4 * Math.cos(t), (t) => 3 * Math.sin(t), 0, TWO_PI);
-  p.text(-6.3, 3.7, 'x^2/16 + y^2/9 = 1', { cls: 'alt', anchor: 'start' });
+  p.text(0.5, 4.1, 'x^2/16 + y^2/9 = 1', { cls: 'alt small', anchor: 'start' });
   p.point(4, 0, {}).point(0, 3, {});
   return p.svg(opts('ellipse', 'An ellipse', 'An oval curve centred at the origin, 8 units wide and 6 units tall. It meets the x-axis at x equals 4 and minus 4 and the y-axis at y equals 3 and minus 3. Its equation, x squared over 16 plus y squared over 9 equals 1, is written beside it, outside the curve.'));
 }
