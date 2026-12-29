@@ -3,7 +3,7 @@
 // test/alevel-exponentials-logs.spec.ts reads GEOM, CURVES and POINTS to check each path and each marked point.
 // Axes have no scale numbers: the points that matter are labelled on the picture. A key at the top names each
 // curve with a short sample of how it is drawn, so no label sits on a curve.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const W = 640;
 const LEFT = 64;

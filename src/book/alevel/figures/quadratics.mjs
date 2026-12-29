@@ -1,7 +1,7 @@
 // Figures for the Quadratics topic page (src/pages/courses/a-level/quadratics.html).
 // Every graph is drawn from the function that defines it. Axes have no scale numbers: the points that matter
 // are labelled with their coordinates on the picture itself, and the equation sits in a band above the graph.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const SQRT = String.fromCharCode(0x221a); // the root sign, kept out of the source so the file stays plain ASCII
 const R3 = `${SQRT}3`;

@@ -6,7 +6,7 @@
 // Bearing diagrams are drawn from the distances and bearings in the question.
 // GEOMETRY(id) returns the drawn corners and the measurements the figure states, so test/alevel-trig-triangles.spec.ts can
 // measure the drawing and compare it with the question.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const RAD = Math.PI / 180;
 const sin = (d) => Math.sin(d * RAD);

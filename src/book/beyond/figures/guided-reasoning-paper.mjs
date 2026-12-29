@@ -19,7 +19,7 @@ function wShapeAndLevels() {
   const p = graph({ xmin: -reach, xmax: reach, ymin: -6, ymax: 5.5, grid: false, ticks: false, axes: false, left: 100, right: 62, bottom: 16, height: 440 });
   p.line(0, -6, 0, 5.5, { cls: 'axis' }).line(-reach, 0, reach, 0, { cls: 'axis' });
   p.text(0, 5.5, 'y', { cls: 'alt', dy: -14 });
-  p.text(reach, 5.5, 'meets', { dx: 24, dy: -14 });
+  p.text(reach, 5.5, 'meets', { dx: 12, dy: -14 });
   for (const k of [-5, -4, -2, 0, 3]) {
     if (k !== 0) p.line(-reach, k, reach, k, { cls: 'guide' });
     p.text(-reach, k, `k = ${k}`, { anchor: 'end', dx: -12, dy: 8 });

@@ -12,7 +12,7 @@
 //
 // test/alevel-algebraic-fractions.spec.ts reads GEOM, CURVES and ITEMS to check each curve, each marked point and each guide
 // line against the page's own numbers, and checks that every label is nearest its own item.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 /** The size and range of each picture, kept so a test can turn a pixel back into graph coordinates. */
 export const GEOM = {};

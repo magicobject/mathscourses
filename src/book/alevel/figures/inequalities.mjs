@@ -4,7 +4,7 @@
 // Shading is HATCHED (diagonal lines on a light tint), so it shows without colour as well as with it. A boundary
 // that is NOT included is dashed (curve-b); a boundary that IS included is solid (curve).
 // Graphs have no scale numbers: the points that matter are labelled on the picture itself.
-import { plane, numberLine, label } from '../figure-lib.mjs';
+import { clearPlane as plane, numberLine, label } from '../figure-lib.mjs';
 
 const LE = String.fromCharCode(0x2264); // the signs for "less than or equal to" and "greater than or equal to",
 const GE = String.fromCharCode(0x2265); // kept out of the source so the file stays plain ASCII

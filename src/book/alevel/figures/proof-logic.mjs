@@ -6,7 +6,7 @@
 // numbers written in each region are chosen FROM the rule for that region (REGIONS below), and
 // test-unit/proof-logic.test.mjs checks each one, so the picture cannot put a number in the wrong place.
 // The lessons on "for all" and "there exists" are about sentences and have no natural picture.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const isEven = (n) => n % 2 === 0;
 const isMultipleOfSix = (n) => n % 6 === 0;

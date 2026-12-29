@@ -27,7 +27,7 @@ export const FIGS = {
     const corner = [g.X(2), g.Y(-2)];
     const end = [g.X(2), g.Y(2)];
     return fig('A grid with a thick arrow going up and to the right, drawn as a horizontal dashed step along and a vertical dashed step up, with two numbers stacked in brackets labelling the steps along and up',
-      `${g.svg}${arrow(start, corner, { stroke: COL.teal, w: 3, dash: '6 5' })}${arrow(corner, end, { stroke: COL.orange, w: 3, dash: '6 5' })}${arrow(start, end, { stroke: COL.pink, w: 4.5 })}${note((start[0] + corner[0]) / 2, start[1] + 18, 'across', COL.teal, 15)}${note(corner[0] + 10, (corner[1] + end[1]) / 2 + 5, 'up', COL.orange, 15, 'start')}${note(46, 100, '(', COL.navy, 52)}${note(70, 92, 'x', COL.teal, 20)}${note(70, 118, 'y', COL.orange, 20)}${note(94, 100, ')', COL.navy, 52)}${dot(start, COL.navy, 5)}${dot(end, COL.navy, 5)}`);
+      `${g.svg}${arrow(start, corner, { stroke: COL.teal, w: 3, dash: '6 5' })}${arrow(corner, end, { stroke: COL.orange, w: 3, dash: '6 5' })}${arrow(start, end, { stroke: COL.pink, w: 4.5 })}${note(130, start[1] + 18, 'across', COL.teal, 15)}${note(corner[0] + 10, (corner[1] + end[1]) / 2 - 11, 'up', COL.orange, 15, 'start')}${note(46, 70, '(', COL.navy, 52)}${note(70, 62, 'x', COL.teal, 20)}${note(70, 88, 'y', COL.orange, 20)}${note(94, 70, ')', COL.navy, 52)}${dot(start, COL.navy, 5)}${dot(end, COL.navy, 5)}`);
   })(),
 
   'vector': (() => {

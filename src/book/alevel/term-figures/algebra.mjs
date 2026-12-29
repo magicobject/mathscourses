@@ -2,10 +2,12 @@
 // Draw with plane() or numberLine() from ../figure-lib.mjs at a small size, for example plane({ width: 360, height: 250, ... }).svg({ cls: 'graph-svg term-svg', ... }).
 // Keys must be ids of terms in ../glossary/algebra.mjs. The title and desc describe the picture.
 // Every graph is drawn from its function. Figure ids are 'tf-' plus the term id.
-import { plane, numberLine } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane, numberLine } from '../figure-lib.mjs';
 
 /** A pop-up sized plane. Tick labels are off by default: the key points are labelled on the picture instead. */
-const pop = (o) => plane({ width: 460, height: 320, left: 44, right: 40, top: 40, bottom: 34, tickLabels: false, ...o });
+const pop = (o, factory = plane) => factory({ width: 460, height: 320, left: 44, right: 40, top: 40, bottom: 34, tickLabels: false, ...o });
+/** pop() as before #861, without outlined labels, for the pictures whose lines the outlines cut. */
+const plainPop = (o) => pop(o, plainPlane);
 const done = (p, id, title, desc) => p.svg({ id: `tf-${id}`, title, desc, cls: 'graph-svg term-svg' });
 const line = (id, title, desc, o) => numberLine({ width: 460, height: 140, id: `tf-${id}`, title, desc, ...o }).replace('class="graph-svg"', 'class="graph-svg term-svg"');
 /** A thick bar along an axis, in pixel coordinates, to show a domain or a range. */
@@ -44,7 +46,7 @@ export const FIGS = {
     'repeated-root', 'A repeated root', 'The curve y equals (x minus 1) squared times (x plus 2). At x equals minus 2, a single root, it crosses the x-axis. At x equals 1, a repeated root, it only touches the x-axis and turns.',
   ),
   parabola: done(
-    pop({ xmin: -3, xmax: 3, ymin: -1.5, ymax: 4, xstep: 1, ystep: 1 }).curve((x) => x * x)
+    plainPop({ xmin: -3, xmax: 3, ymin: -1.5, ymax: 4, xstep: 1, ystep: 1 }).curve((x) => x * x)
       .curve((x) => 3 - x * x * 0.8, { cls: 'curve-b' })
       .text(0, -1.0, 'opens up', { cls: 'small', dx: 52 }).text(0, 3.6, 'opens down', { cls: 'small', dx: 62 }),
     'parabola', 'Two parabolas', 'Two U-shaped curves, one opening upwards (solid) and one opening downwards (dashed). Both arms of each curve go on for ever.',
@@ -65,7 +67,7 @@ export const FIGS = {
     'quadratic-in-disguise', 'A quartic with four roots', 'The curve y equals x to the power 4 minus 5x squared plus 4. It meets the x-axis at four marked points: x equals minus 2, minus 1, 1 and 2. Treating x squared as a new letter turns it into a quadratic.',
   ),
   'simultaneous-equations': done(
-    pop({ xmin: -3.2, xmax: 4.8, ymin: -6.5, ymax: 9, xstep: 1, ystep: 2 }).curve((x) => x * x - 2).curve((x) => 2 * x + 1, { cls: 'curve-b' })
+    plainPop({ xmin: -3.2, xmax: 4.8, ymin: -6.5, ymax: 9, xstep: 1, ystep: 2 }).curve((x) => x * x - 2).curve((x) => 2 * x + 1, { cls: 'curve-b' })
       .point(-1, -1).point(3, 7)
       .text(-1.3, 8, 'parabola', { cls: 'alt' }).text(3.8, 5.2, 'line', { cls: 'alt' }).text(0.1, -5.4, 'meet at (-1, -1) and (3, 7)', { cls: 'small', anchor: 'start' }),
     'simultaneous-equations', 'Where two graphs meet', 'The parabola y equals x squared minus 2 (solid) and the straight line y equals 2x plus 1 (dashed) meet at two marked points, (minus 1, minus 1) and (3, 7). These two points are the solutions of the pair of equations.',
@@ -142,17 +144,17 @@ export const FIGS = {
     'stretch-of-graph', 'A horizontal stretch', 'The curve y equals x squared minus 4 (solid) crosses the x-axis at minus 2 and 2. The dashed curve, y equals f of 2x, has the same lowest point on the y-axis but is squashed towards it: it crosses the x-axis at minus 1 and 1.',
   ),
   'reflection-of-graph': done(
-    pop({ xmin: -5, xmax: 5, ymin: -1, ymax: 7, xstep: 1, ystep: 1 }).curve((x) => (x - 2) * (x - 2) + 1).curve((x) => (-x - 2) * (-x - 2) + 1, { cls: 'curve-b' })
+    plainPop({ xmin: -5, xmax: 5, ymin: -1, ymax: 7, xstep: 1, ystep: 1 }).curve((x) => (x - 2) * (x - 2) + 1).curve((x) => (-x - 2) * (-x - 2) + 1, { cls: 'curve-b' })
       .point(2, 1, { label: 'f(x)', dx: 14, dy: 30 }).point(-2, 1, { label: 'f(-x)', dx: -14, dy: 30, anchor: 'end' }),
     'reflection-of-graph', 'A reflection in the y-axis', 'The curve y equals f of x (solid), a U-shape with its lowest point at (2, 1). Its mirror image in the y-axis (dashed) is y equals f of minus x, with its lowest point at (minus 2, 1).',
   ),
   'many-to-one': done(
-    pop({ xmin: -3, xmax: 3, ymin: -1, ymax: 5, xstep: 1, ystep: 1 }).curve((x) => x * x).hline(4)
+    plainPop({ xmin: -3, xmax: 3, ymin: -1, ymax: 5, xstep: 1, ystep: 1 }).curve((x) => x * x).hline(4)
       .point(-2, 4, { label: 'x = -2', dx: -12, dy: -14, anchor: 'end' }).point(2, 4, { label: 'x = 2', dx: 12, dy: -14 }).text(0.0, 2.6, 'y = x^2', { cls: 'alt' }),
     'many-to-one', 'A many-to-one function', 'The curve y equals x squared with a dashed horizontal line at y equals 4. The line meets the curve at two marked points, x equals minus 2 and x equals 2, so two inputs give the same output.',
   ),
   'one-to-one': done(
-    pop({ xmin: -3, xmax: 3, ymin: -5, ymax: 5, xstep: 1, ystep: 1 }).curve((x) => 2 * x + 1).hline(3)
+    plainPop({ xmin: -3, xmax: 3, ymin: -5, ymax: 5, xstep: 1, ystep: 1 }).curve((x) => 2 * x + 1).hline(3)
       .point(1, 3, { label: 'one input', dx: -12, dy: -16, anchor: 'end' }).text(-1.2, -3.6, 'y = 2x + 1', { cls: 'alt' }),
     'one-to-one', 'A one-to-one function', 'The straight line y equals 2x plus 1 with a dashed horizontal line at y equals 3. The horizontal line meets the line at exactly one point, so each output comes from only one input.',
   ),
@@ -171,7 +173,7 @@ export const FIGS = {
     );
   })(),
   'inverse-function': done(
-    pop({ xmin: -1, xmax: 5, ymin: -1, ymax: 5, xstep: 1, ystep: 1 }).curve((x) => x * x, { from: 0, to: 2.4 }).curve(Math.sqrt, { cls: 'curve-b', from: 0, to: 5 })
+    plainPop({ xmin: -1, xmax: 5, ymin: -1, ymax: 5, xstep: 1, ystep: 1 }).curve((x) => x * x, { from: 0, to: 2.4 }).curve(Math.sqrt, { cls: 'curve-b', from: 0, to: 5 })
       .straight(1, 0, { cls: 'guide' }).text(3.9, 4.4, 'y = x', { cls: 'small', anchor: 'start', dx: 2 })
       .text(1.5, 3.9, 'f', { cls: 'alt' }).text(4.0, 1.4, 'f^(-1)', { cls: 'alt' }),
     'inverse-function', 'A function and its inverse', 'The curve y equals x squared for x of at least 0, labelled f, and the curve y equals the square root of x, labelled f inverse. A dashed line y equals x runs between them. Each curve is the mirror image of the other in that line.',
@@ -182,7 +184,7 @@ export const FIGS = {
     'self-inverse', 'A self-inverse function', 'The curve y equals 1 over x with the dashed line y equals x. The curve is its own mirror image in the line, so reflecting it in y equals x gives the same curve.',
   ),
   'modulus-function': done(
-    pop({ xmin: -3, xmax: 3, ymin: -2.4, ymax: 5, xstep: 1, ystep: 1 }).curve((x) => x * x - 1, { cls: 'curve-c' }).curve((x) => Math.abs(x * x - 1))
+    plainPop({ xmin: -3, xmax: 3, ymin: -2.4, ymax: 5, xstep: 1, ystep: 1 }).curve((x) => x * x - 1, { cls: 'curve-c' }).curve((x) => Math.abs(x * x - 1))
       .text(0, 3.4, 'y = |x^2 - 1|', { cls: 'alt' }).text(0, -2.0, 'dotted: y = x^2 - 1', { cls: 'small' }),
     'modulus-function', 'A modulus graph', 'The solid curve is y equals the modulus of (x squared minus 1). It is the dotted curve y equals x squared minus 1, with the part below the x-axis, between minus 1 and 1, reflected upwards. The solid curve never goes below the x-axis.',
   ),

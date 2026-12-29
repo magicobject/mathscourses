@@ -1,7 +1,7 @@
 // More pictures for differentiation glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/differentiation.mjs. Curves and tangents are drawn from their functions with graph() and
 // equal(); a tangent is computed from the derivative, never placed by eye.
-import { frame, graph, equal, opts, text, rect, seg, ring, arrow, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, clearEqual as equal, opts, text, rect, seg, ring, arrow, box, TINT } from './draw.mjs';
 
 const E = Math.E;
 const PI = Math.PI;
@@ -39,11 +39,12 @@ function derivativeFigure() {
 }
 
 function differentiableFigure() {
-  const p = graph({ xmin: -3, xmax: 3, ymin: -1, ymax: 4.4, xstep: 1, ystep: 1 });
+  const p = graph({ xmin: -3, xmax: 3, ymin: -1, ymax: 4.4, xstep: 1, ystep: 1, height: 430, bottom: 122 });
   p.curve(Math.abs);
   p.line(-2.8, 2.8, -1.2, 1.2, { cls: 'tangent' }).line(1.2, 1.2, 2.8, 2.8, { cls: 'tangent' });
   p.point(0, 0, { open: true });
-  p.text(0, 3.0, 'a corner: two different', { cls: 'alt small' }).text(0, 2.5, 'gradients, so no derivative', { cls: 'alt small' });
+  p.note(260, 384, 'a corner: two different', { cls: 'alt small', anchor: 'middle' });
+  p.note(260, 414, 'gradients, so no derivative', { cls: 'alt small', anchor: 'middle' });
   p.text(-2.95, 3.75, 'gradient \u22121', { cls: 'small', anchor: 'start' }).text(2.95, 3.75, 'gradient 1', { cls: 'small', anchor: 'end' });
   return p.svg(opts('differentiable', 'Where a function is not differentiable', 'The V-shaped graph of y equals the modulus of x. Away from the origin it is smooth with a single tangent: the left arm has gradient minus 1 and the right arm gradient 1, both shown as short tangents. At the corner, the origin, marked with an open circle, the two sides disagree, so there is no single gradient and the function is not differentiable there.'));
 }
@@ -59,12 +60,14 @@ function secondDerivativeFigure() {
 
 function inflectionTest() {
   const f = (x) => x ** 4 - 6 * x * x;
-  const p = graph({ xmin: -2.6, xmax: 2.6, ymin: -10, ymax: 10, xstep: 1, ystep: 2 });
+  // no numbers up the y-axis: only where the sign changes matters, and the labels need the room
+  const p = graph({ xmin: -2.6, xmax: 2.6, ymin: -10, ymax: 10, xstep: 1, ystep: 2, ytickFormat: () => '', height: 430, bottom: 122 });
   p.vline(-1).vline(1);
   p.curve(f);
   p.point(-1, f(-1)).point(1, f(1));
   p.text(-2.0, 7.5, "f'' > 0", { cls: 'alt small' }).text(0.5, 7.5, "f'' < 0", { cls: 'alt small' }).text(2.0, 7.5, "f'' > 0", { cls: 'alt small' });
-  p.text(0, -7.2, 'the sign changes', { cls: 'small' }).text(0, -8.4, 'at x = \u22121 and x = 1', { cls: 'small' });
+  p.note(260, 384, 'the sign changes', { cls: 'small', anchor: 'middle' });
+  p.note(260, 414, 'at x = \u22121 and x = 1', { cls: 'small', anchor: 'middle' });
   return p.svg(opts('inflection-test', 'Testing for a point of inflection', 'The curve y equals x to the 4 minus 6 x squared with two dashed vertical lines at x equals minus 1 and x equals 1, where the second derivative is 0. The regions are labelled: to the left of minus 1 the second derivative is positive, between the lines it is negative, and to the right of 1 it is positive again. The sign changes at each line, so both marked points are points of inflection.'));
 }
 
@@ -80,7 +83,7 @@ function stationaryInflection() {
 
 function chainRuleFlow() {
   const body = box(50, 100, 70, 62, 'x') + arrow(88, 100, 188, 100) + box(260, 100, 150, 62, '3x + 1', { fill: TINT }) + arrow(338, 100, 400, 100) + box(460, 100, 90, 62, 'y', { fill: TINT })
-    + text(138, 82, 'u = 3x + 1', { cls: 'small alt' }) + text(369, 82, 'y = u^5', { cls: 'small alt' })
+    + text(138, 58, 'u = 3x + 1', { cls: 'small alt' }) + text(369, 58, 'y = u^5', { cls: 'small alt' })
     + text(138, 168, 'du/dx = 3', { cls: 'alt' }) + text(380, 168, 'dy/du = 5u^4', { cls: 'alt' })
     + seg(40, 200, 480, 200, 'line')
     + text(260, 252, 'dy/dx = dy/du \u00d7 du/dx', { cls: 'big' })
@@ -129,7 +132,7 @@ function connectedRates() {
   const cx = 150;
   const cy = 180;
   const body = ring(cx, cy, 130, { cls: 'curve', fill: TINT }) + ring(cx, cy, 85, { cls: 'guide' }) + ring(cx, cy, 40, { cls: 'guide' })
-    + arrow(cx, cy, cx + 130 * Math.cos(0.7), cy - 130 * Math.sin(0.7), { colour: 'red', width: 4 }) + text(cx + 14, cy - 62, 'r', { cls: 'big' })
+    + arrow(cx, cy, cx + 130 * Math.cos(0.7), cy - 130 * Math.sin(0.7), { colour: 'red', width: 4 }) + text(cx + 24, cy - 44, 'r', { cls: 'big' })
     + `<circle class="pt" cx="${cx}" cy="${cy}" r="7"/>`
     + text(320, 90, 'the radius grows:', { cls: 'small', anchor: 'start' }) + text(320, 124, 'dr/dt = 2', { cls: 'alt', anchor: 'start' })
     + text(320, 180, 'the area A = \u03c0 r^2', { cls: 'small', anchor: 'start' }) + text(320, 214, 'grows too:', { cls: 'small', anchor: 'start' })
@@ -145,18 +148,19 @@ function derivativeOfInverse() {
   p.line(1.3, 4 + 4 * (1.3 - 2), 2.7, 4 + 4 * (2.7 - 2), { cls: 'tangent' }).line(2.4, 2 + 0.25 * (2.4 - 4), 7, 2 + 0.25 * 3, { cls: 'tangent' });
   p.point(2, 4).point(4, 2);
   p.text(9.4, 1.3, 'gradient 4 at (2, 4)', { cls: 'small', anchor: 'end' }).text(9.4, 0.6, 'gradient 1/4 at (4, 2)', { cls: 'small', anchor: 'end' });
-  p.text(-1.4, 6.2, 'y = x^2', { cls: 'alt', anchor: 'start' }).text(9.4, 3.4, 'y = \u221ax', { anchor: 'end' });
+  p.text(0.3, 6.4, 'y = x^2', { cls: 'alt', anchor: 'start' }).text(9.4, 3.4, 'y = \u221ax', { anchor: 'end' });
   return p.svg(opts('derivative-of-inverse', 'Gradients of a function and its inverse', 'The curves y equals x squared (solid) and its inverse y equals the square root of x (dashed), mirror images in the dotted line y equals x. At the point (2, 4) on the first curve the tangent has gradient 4. At the matching point (4, 2) on the second curve the tangent has gradient one quarter, which is 1 divided by 4.'));
 }
 
 function derivativeOfExponential() {
-  const p = graph({ xmin: -2, xmax: 2.3, ymin: -1, ymax: 8, xstep: 1, ystep: 1 });
+  const p = graph({ xmin: -2, xmax: 2.3, ymin: -1, ymax: 8, xstep: 1, ystep: 1, height: 430, bottom: 122 });
   p.curve(Math.exp);
   p.line(-1, 1 + 1 * -1, 1.2, 1 + 1 * 1.2, { cls: 'tangent' });
   p.line(0.2, E + E * (0.2 - 1), 1.9, E + E * 0.9, { cls: 'tangent' });
   p.point(0, 1).point(1, E);
   p.text(-1.9, 7.4, 'y = e^x', { cls: 'alt', anchor: 'start' });
-  p.text(-1.9, 6.4, '(0, 1): gradient 1', { cls: 'small', anchor: 'start' }).text(-1.9, 5.6, '(1, e): gradient e', { cls: 'small', anchor: 'start' });
+  p.note(260, 384, '(0, 1): gradient 1', { cls: 'small', anchor: 'middle' });
+  p.note(260, 414, '(1, e): gradient e', { cls: 'small', anchor: 'middle' });
   return p.svg(opts('derivative-of-exponential', 'e to the x has gradient equal to its height', 'The curve y equals e to the x with tangents drawn at two points. At (0, 1) the height is 1 and the tangent has gradient 1. At (1, e), a height of about 2.72, the tangent has gradient e, the same number. For this curve the gradient is always equal to the height, so its derivative is itself.'));
 }
 
@@ -167,7 +171,7 @@ function derivativeOfAToTheX() {
   p.curve((x) => 2 ** x);
   const slope = Math.LN2;
   p.line(-1.2, 1 - 1.2 * slope, 1.6, 1 + 1.6 * slope, { cls: 'tangent' });
-  p.point(0, 1).text(-0.12, 1.5, '(0, 1)', { cls: 'small', anchor: 'end' });
+  p.point(0, 1).text(0.14, 0.35, '(0, 1)', { cls: 'small', anchor: 'start' });
   p.line(1.2, 1.4, 1.5, 1.4, { cls: 'curve-c' }).text(1.6, 1.4, '3^x', { cls: 'small', anchor: 'start', dy: 7 });
   p.line(1.2, 0.8, 1.5, 0.8, { cls: 'curve-b' }).text(1.6, 0.8, 'e^x', { cls: 'small', anchor: 'start', dy: 7 });
   p.line(1.2, 0.2, 1.5, 0.2, { cls: 'curve' }).text(1.6, 0.2, '2^x', { cls: 'alt small', anchor: 'start', dy: 7 });

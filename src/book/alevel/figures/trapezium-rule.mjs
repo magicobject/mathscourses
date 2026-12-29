@@ -11,7 +11,7 @@
 //   - a label for a point marked on the x-axis (a number such as 0.5) is below the x-axis;
 //   - a label for a segment can be told to sit on one side of it (left, right or below), and then it does;
 //   - no label touches a curve, a segment, a key line, an axis or another label.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 /** The size and range of each picture, kept so a test can turn a pixel back into graph coordinates. */
 export const GEOM = {};

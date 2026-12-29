@@ -10,7 +10,7 @@
 //
 // test/alevel-series-arithmetic.spec.ts reads GEOM, TERMS, ITEMS and COLUMNS, and the SVG itself, to check every dot and
 // column against the numbers the page states, every label against its own dot or bar, and every guide line.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 /** The size and range of each dot picture, kept so a test can turn a pixel back into graph coordinates. */
 export const GEOM = {};

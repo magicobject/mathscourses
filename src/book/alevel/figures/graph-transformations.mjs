@@ -8,7 +8,7 @@
 //
 // test/alevel-graph-transformations.spec.ts reads GEOM, CURVES and ITEMS to check each curve, each marked point and
 // each asymptote against the page's own numbers, and checks that every label is nearest its own item.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const DEG = String.fromCharCode(0xb0); // kept out of the source so the file stays plain ASCII
 
@@ -267,6 +267,21 @@ export const FIGURES = {
       id,
       title: 'The graph of y = x squared and the graph of y = x squared + 3, which is the first moved up 3',
       desc: 'Two U-shaped curves with the y-axis as their line of symmetry. The solid curve, y equals x squared, has its lowest point at the marked point (0, 0). The dashed curve, y equals x squared plus 3, is the same shape moved up, with its lowest point at the marked point (0, 3). Every point of the dashed curve is 3 above the point of the solid curve with the same x-coordinate.',
+    });
+  },
+
+  // ---- 1. the curve stays still and the y-axis moves 3 to the right ----
+  'graph-transformations-axes': () => {
+    const id = 'graph-transformations-axes';
+    const p = sketch(id, { xmin: -3.5, xmax: 4.5, ymin: -2, ymax: 13, rows: 1 });
+    keyRow(p, id, 0, 'curve', 'y = x^2, measured from the old axes');
+    draw(p, id, [{ name: 'f', fn: sq }]);
+    asymptote(p, id, { name: 'newaxis', x: 3, text: 'x = 3', at: [3, 2] });
+    mark(p, id, { name: 'v0', x: 0, y: 0, text: '(0, 0)' });
+    return finish(p, {
+      id,
+      title: 'The curve y = x squared stays still while the y-axis moves 3 to the right',
+      desc: 'A U-shaped curve, y equals x squared, with its lowest point at the marked point (0, 0). A dashed upright line, x = 3, shows where the new y-axis is. The lowest point of the curve is 3 to the left of the new axis.',
     });
   },
 

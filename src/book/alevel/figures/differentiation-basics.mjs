@@ -1,7 +1,7 @@
 // Figures for the topic page differentiation-basics (Year 1, Differentiation).
 // Every graph is drawn from the function that defines it (plane() in ../figure-lib.mjs), so a picture cannot
 // disagree with its equation. Ids must start with "differentiation-basics-".
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const P = 'differentiation-basics-';
 const FP = "f\u2032(x)"; // f prime of x
@@ -52,7 +52,7 @@ function chordsApproach() {
   p.point(2, 4, { label: '' });
   p.point(1.5, 2.25, { label: '' });
   say(p, 1.05, 1, 'A', { dx: 8, dy: 28 });
-  say(p, 2.95, 9, 'P', { anchor: 'end', dy: 4 });
+  say(p, 2.95, 9, 'P', { anchor: 'end', dy: 4, dx: -8 });
   say(p, 2.1, 4, 'Q', { dx: 8, dy: 36 });
   say(p, 1.5, 2.25, 'R', { dx: 10, dy: 42 });
   // key: line style and the gradient of each line

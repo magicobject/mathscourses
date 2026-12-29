@@ -1,14 +1,14 @@
 // Pictures for differentiation glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Every graph is drawn from its function with plane() (../figure-lib.mjs); nothing is placed by hand.
 // Keys are ids of terms in ../glossary/differentiation.mjs. Figure ids start 'tf-' plus the term id.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
 
 const CLS = 'graph-svg term-svg';
 const slope = (fn, a, h = 1e-5) => (fn(a + h) - fn(a - h)) / (2 * h);
 
 // 360 x 250 with the default margins gives 248 x 154 pixels of graph; ranges in the ratio 1.61 : 1 give the same scale on both axes,
 // so a normal really looks perpendicular to its tangent.
-const small = (opts) => plane({ width: 520, height: 360, ...opts });
+const small = (opts, factory = plane) => factory({ width: 520, height: 360, ...opts });
 
 const parabola = (x) => (x * x) / 2;
 const bowl = (x) => (x * x) / 2 - 2 * x; // lowest point at x = 2
@@ -51,8 +51,9 @@ export const FIGS = {
     return p.svg({ id: 'tf-gradient-of-curve', title: 'The gradient of a curve at a point', desc: 'The curve y equals half of x squared. A straight tangent touches it at the point where x is 3. The tangent has gradient 3, and that is the gradient of the curve at that point.', cls: CLS });
   })(),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'chord-of-curve': (() => {
-    const p = small({ xmin: -1, xmax: 4, ymin: -1, ymax: 10, xstep: 1, ystep: 2 });
+    const p = small({ xmin: -1, xmax: 4, ymin: -1, ymax: 10, xstep: 1, ystep: 2 }, plainPlane);
     const f = (x) => x * x;
     p.curve(f);
     p.line(0.4, f(1) + (0.4 - 1) * 4, 3.4, f(1) + (3.4 - 1) * 4, { cls: 'curve-b' });
@@ -136,11 +137,11 @@ export const FIGS = {
 
   'turning-point': (() => {
     const f = (x) => x * x - 4 * x;
-    const p = small({ xmin: -1, xmax: 5, ymin: -5, ymax: 3, xstep: 1, ystep: 1 });
+    const p = small({ xmin: -1, xmax: 5, ymin: -5, ymax: 3, xstep: 1, ystep: 1, ytickFormat: (v) => (v === 1 || v === 2 ? '' : String(v).replace('-', '\u2212')) });
     p.curve(f);
     p.point(2, f(2), { label: 'turning point (2, -4)', dx: 0, dy: 30, anchor: 'middle' });
-    p.text(1.0, -0.9, 'falling', { cls: 'alt' });
-    p.text(3.1, -0.9, 'rising', { cls: 'alt' });
+    p.text(1.0, 1.4, 'falling', { cls: 'alt' });
+    p.text(3.1, 1.4, 'rising', { cls: 'alt' });
     return p.svg({ id: 'tf-turning-point', title: 'A turning point', desc: 'The curve y equals x squared minus 4x. It falls on the left and rises on the right. At the point (2, minus 4) it turns from falling to rising.', cls: CLS });
   })(),
 
@@ -184,14 +185,14 @@ export const FIGS = {
   })(),
 
   'global-extremum': (() => {
-    const p = small({ xmin: -3, xmax: 7, ymin: -2, ymax: 7, xstep: 1, ystep: 1 });
+    const p = small({ xmin: -3, xmax: 8, ymin: -2, ymax: 7, xstep: 1, ystep: 1 });
     p.curve(cubic, { cls: 'curve-c' });
     p.curve(cubic, { from: -1.5, to: 3 });
     p.point(-1.5, cubic(-1.5), { label: '' });
     p.point(3, cubic(3), { label: 'global max (3, 6)', dx: 14, dy: 6, anchor: 'start' });
-    p.point(1, cubic(1), { label: 'global min', dx: 12, dy: 30 });
+    p.point(1, cubic(1), { label: 'global min', dx: 12, dy: 46 });
     p.point(-1, cubic(-1), { label: '' });
-    p.text(-0.7, 1.6, 'local max', { cls: 'alt', anchor: 'end' });
+    p.text(-1, 1.6, 'local max', { cls: 'alt', anchor: 'end' });
     return p.svg({ id: 'tf-global-extremum', title: 'Global maximum and minimum on an interval', desc: 'The curve y equals one third of x cubed, minus x, drawn solid only for x from minus 1.5 to 3. The greatest value, 6, is at the right-hand end where x is 3. The least value is at the dip where x is 1. The small hill at x equals minus 1 is only a local maximum.', cls: CLS });
   })(),
 
@@ -228,9 +229,10 @@ export const FIGS = {
     return p.svg({ id: 'tf-point-of-inflection', title: 'A point of inflection', desc: 'The curve y equals x cubed minus 3 x squared. At the point (1, minus 2) the curve changes from bending downwards (concave, on the left) to bending upwards (convex, on the right). The tangent there crosses the curve.', cls: CLS });
   })(),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'implicit-differentiation': (() => {
     // Equal scale on both axes: 300 x 250 pixels of graph for 13 x 10.83 units.
-    const p = plane({ width: 560, height: 476, left: 40, right: 40, top: 46, bottom: 40, xmin: -6.5, xmax: 6.5, ymin: -5.28, ymax: 5.28, xstep: 1, ystep: 1, tickLabels: false });
+    const p = plainPlane({ width: 560, height: 476, left: 40, right: 40, top: 46, bottom: 40, xmin: -6.5, xmax: 6.5, ymin: -5.28, ymax: 5.28, xstep: 1, ystep: 1, tickLabels: false });
     p.parametric((t) => 5 * Math.cos(t), (t) => 5 * Math.sin(t), 0, 2 * Math.PI);
     p.line(1.4, 4 + 0.75 * 1.6, 5.2, 4 - 0.75 * 2.2, { cls: 'tangent' });
     p.point(3, 4, { label: '(3, 4)', dx: 12, dy: -12 });

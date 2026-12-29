@@ -488,5 +488,9 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 @media (max-width:480px){
   .ks2 :is(.wrap, .ckw) > figure:has(> svg){margin-left:-16px;margin-right:-16px;}
   .ks2 :is(.worked, .q, .flip-side) > figure:has(> svg){margin-left:-18px;margin-right:-18px;}
-  .ks2 .ks2-qline text{font-size:31px;}
+}
+/* A number line's text is still under 12px just above phone width, so its large size carries on a little further. */
+@media (max-width:520px){
+  /* the larger digits sit a little lower, clear of the ticks */
+  .ks2 .ks2-qline text{font-size:31px;transform:translateY(4px);}
 }

@@ -46,7 +46,7 @@ export const FIGS = {
   'factorise': (() => {
     const [x0, y0, cw, rh] = [96, 38, [100, 60], [70, 52]];
     return fig('One large rectangle whose sides are marked x plus 3 across the top and x plus 4 down the side, with the total area written in the middle as a sum, showing an expression written as a product of brackets',
-      `${rect(x0, y0, cw[0] + cw[1], rh[0] + rh[1], { fill: FILL.green, w: 4 })}${note(x0 + (cw[0] + cw[1]) / 2, y0 + (rh[0] + rh[1]) / 2 + 6, 'x&sup2; + 7x + 12', COL.ink, 22)}${line([x0 + cw[0], y0], [x0 + cw[0], y0 + rh[0] + rh[1]], { w: 1.5, dash: '4 5', stroke: '#8793a3' })}${line([x0, y0 + rh[0]], [x0 + cw[0] + cw[1], y0 + rh[0]], { w: 1.5, dash: '4 5', stroke: '#8793a3' })}`
+      `${rect(x0, y0, cw[0] + cw[1], rh[0] + rh[1], { fill: FILL.green, w: 4 })}${line([x0 + cw[0], y0], [x0 + cw[0], y0 + rh[0] + rh[1]], { w: 1.5, dash: '4 5', stroke: '#8793a3' })}${line([x0, y0 + rh[0]], [x0 + cw[0] + cw[1], y0 + rh[0]], { w: 1.5, dash: '4 5', stroke: '#8793a3' })}${txt(x0 + (cw[0] + cw[1]) / 2, y0 + (rh[0] + rh[1]) / 2 + 6, 'x&sup2; + 7x + 12', { size: 22 })}`
       + `${note(x0 + (cw[0] + cw[1]) / 2, y0 - 12, '(x + 3)', COL.pink, 20)}${note(x0 - 8, y0 + (rh[0] + rh[1]) / 2 + 6, '(x + 4)', COL.pink, 20, 'end')}${note(160, 190, 'area = length &times; width', COL.grey, 14)}`);
   })(),
 
@@ -122,6 +122,6 @@ export const FIGS = {
     const f = (x) => (x - 0.5) * (x - 0.5) - 4;
     const g = axes({ x0: -3, x1: 4, y0: -5, y1: 5, left: 36, right: 280, top: 24, bottom: 182, labels: false, xName: 'x', yName: 'y' });
     return fig('A U-shaped curve crossing the horizontal x axis at two points; the part of the curve below the axis, and the stretch of the axis directly above it between the two crossing points, are drawn thick and pink',
-      `${g.svg}${curve(f, -1.5, 2.5, g.X, g.Y, { stroke: COL.pink, w: 6 }, 40)}${curve(f, -2.4, -1.5, g.X, g.Y, { stroke: COL.navy, w: 3 })}${curve(f, 2.5, 3.4, g.X, g.Y, { stroke: COL.navy, w: 3 })}${line([g.X(-1.5), g.Y(0)], [g.X(2.5), g.Y(0)], { stroke: COL.pink, w: 7 })}${dot([g.X(-1.5), g.Y(0)], COL.navy, 6)}${dot([g.X(2.5), g.Y(0)], COL.navy, 6)}${note(g.X(0.5), g.Y(0) - 16, 'curve below the axis', COL.pink, 15)}`);
+      `${g.svg}${curve(f, -1.5, 2.5, g.X, g.Y, { stroke: COL.pink, w: 6 }, 40)}${curve(f, -2.4, -1.5, g.X, g.Y, { stroke: COL.navy, w: 3 })}${curve(f, 2.5, 3.4, g.X, g.Y, { stroke: COL.navy, w: 3 })}${line([g.X(-1.5), g.Y(0)], [g.X(2.5), g.Y(0)], { stroke: COL.pink, w: 7 })}${dot([g.X(-1.5), g.Y(0)], COL.navy, 6)}${dot([g.X(2.5), g.Y(0)], COL.navy, 6)}${note(160, 196, 'curve below the axis', COL.pink, 15)}`);
   })(),
 };

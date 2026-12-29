@@ -31,12 +31,16 @@ import { CALENDAR } from './calendar.mjs';
  * @property {StarterPush} [push] The optional "Push it!" question, shown apart from the task so the task still fits.
  * @property {string} discuss    One question to talk about, with no single right answer.
  * @property {StarterFigure} [figure] A diagram (inline SVG) or a photo, shown with the task. See docs/starters.md.
+ * @property {StarterPortrait[]} [portraits] One or two pictures of people in the story, shown beside it, each named in
+ *                          its caption. Kept apart from `figure`, so a starter can have a diagram and a portrait.
  * @property {string} [interactive] A box from INTERACTIVES in taxonomy.mjs, shown after the task.
  * @property {string} [notes]    For the teacher: background, myths, how to run it.
  * @property {string[]} sources  Where the facts were checked (titles, not links: the site has no outside links).
  *
  * @typedef {{ kind: 'svg', viewBox: string, body: string, title: string, desc: string, caption?: string }
  *   | { kind: 'photo', src: string, width: number, height: number, alt: string, caption?: string, credit: string, licence: 'CC0' | 'public domain' | 'CC BY' | 'CC BY-SA' }} StarterFigure
+ *
+ * @typedef {{ src: string, width: number, height: number, alt: string, caption: string, credit: string, licence: 'CC0' | 'public domain' | 'CC BY' | 'CC BY-SA' }} StarterPortrait
  *
  * @typedef {Starter & { number: number }} NumberedStarter
  */
@@ -110,6 +114,13 @@ export function checkStarter(raw, file) {
   for (const key of ['title', 'hook', 'discuss']) checkText(`${where}.${key}`, /** @type {any} */ (s)[key]);
   if (s.notes !== undefined) checkText(`${where}.notes`, s.notes);
   if (s.figure !== undefined) checkFigure(`${where}.figure`, s.figure);
+  if (s.portraits !== undefined) {
+    if (!Array.isArray(s.portraits) || s.portraits.length < 1 || s.portraits.length > 2) throw new Error(`${where}: give one or two portraits`);
+    s.portraits.forEach((portrait, i) => {
+      checkText(`${where}.portraits[${i}].caption`, portrait.caption); // the person's name
+      checkFigure(`${where}.portraits[${i}]`, { ...portrait, kind: 'photo' });
+    });
+  }
   if (s.interactive !== undefined && !(s.interactive in INTERACTIVES)) throw new Error(`${where}: unknown interactive "${s.interactive}"`);
   if (!(s.theme in THEMES)) throw new Error(`${where}: unknown theme "${s.theme}"`);
   if (!(s.level in LEVELS)) throw new Error(`${where}: unknown level "${s.level}"`);

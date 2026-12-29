@@ -188,7 +188,8 @@ export function gaugeShapes(kind, value) {
     const [tx, ty] = at(amount, 62);
     return tick(x1, y1, x2, y2) + (isNumbered(amount) ? label(tx.toFixed(1), ty.toFixed(1), amount) : '');
   }).join('');
-  const [px, py] = at(value, 70);
+  // The pointer stops short of a number it points at; between two numbers it reaches nearly to the marks.
+  const [px, py] = at(value, isNumbered(value) ? 48 : 70);
   return { body: `<circle class="ks1-gauge-body" cx="100" cy="100" r="94"/>${marks}<line class="ks1-gauge-pointer" x1="100" y1="100" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}"/><circle class="ks1-clock-pin" cx="100" cy="100" r="6"/>`, width: 200, height: 200 };
 }
 

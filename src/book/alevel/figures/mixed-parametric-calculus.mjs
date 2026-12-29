@@ -3,7 +3,7 @@
 // The one picture is a question figure: the curve x = 3t, y = 2/t (t > 0), the tangent at a point P and the triangle the
 // tangent makes with the axes. It is drawn from the curve's own equations, and the tangent from its gradient at P. It carries no
 // coordinate, length or area: those are what the question asks for.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 /** The curve, and the value of t at the marked point P. The test reads these. */
 export const CURVE = { fx: (t) => 3 * t, fy: (t) => 2 / t, t0: 0.33, t1: 2.8 };

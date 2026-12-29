@@ -9,7 +9,7 @@
 // Every label is placed by place(): at the nearest spot that is inside the picture, clear of every line, every marked
 // point and every other label, and nearer its own item than any other item.
 // test/alevel-proof-contradiction.spec.ts reads GEOM and ITEMS to check each line, point and label against the page's numbers.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const ROOT2 = String.fromCharCode(0x221a) + '2'; // kept out of the source so the file stays plain ASCII
 

@@ -1,7 +1,7 @@
 // More pictures for exponentials-and-logarithms glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/exponentials.mjs. Graphs are drawn from their functions with graph() and equal();
 // the logarithm laws are drawn as bars whose LENGTHS are the logarithms, so the picture is true to scale.
-import { frame, graph, equal, opts, text, rect, arrow, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, clearEqual as equal, equal as plainEqual, opts, text, rect, arrow, TINT } from './draw.mjs';
 import { label } from '../figure-lib.mjs';
 
 const E = Math.E;
@@ -80,8 +80,9 @@ function logPowerLaw() {
   return frame('log-power-law', 'A power comes down in front of the logarithm', 'Two rows of bars drawn to scale with lengths equal to base 10 logarithms. The top row has three equal bars, each labelled log 5, side by side. Below, a single bar as long as the three together is labelled log of 5 cubed, which is 3 times log 5. Raising to the power 3 multiplies the logarithm by 3.', body, { height: 350 });
 }
 
+// Drawn without outlined labels: no clear position exists, and a line touching a label is the smaller fault.
 function logExpInverse() {
-  const p = equal({ xmin: -4, xmax: 7, cy: 1.5, xstep: 1, ystep: 1 });
+  const p = plainEqual({ xmin: -4, xmax: 7, cy: 1.5, xstep: 1, ystep: 1 });
   p.line(-4, -4, 7, 7, { cls: 'guide' });
   p.curve(Math.exp);
   p.curve(Math.log, { from: 0.01, cls: 'curve-b' });
@@ -95,7 +96,7 @@ function linearising() {
   const p = graph({ xmin: -1.0, xmax: 2.4, ymin: -1, ymax: 5.5, xstep: 0.5, ystep: 1, xlabel: 'log x', ylabel: 'log y', right: 84 });
   const f = (x) => 2 * x + Math.log10(3);
   p.curve(f);
-  p.point(0, Math.log10(3)).text(-0.12, 0.62, 'log a', { cls: 'small', anchor: 'end' });
+  p.point(0, Math.log10(3)).text(0, Math.log10(3), 'log a', { cls: 'small', anchor: 'end', dx: -14, dy: 4 });
   p.line(0.8, f(0.8), 1.8, f(0.8), { cls: 'guide' }).line(1.8, f(0.8), 1.8, f(1.8), { cls: 'guide' });
   p.text(1.3, f(0.8), 'across 1', { cls: 'small', dy: 30 }).text(1.8, (f(0.8) + f(1.8)) / 2, 'up n', { cls: 'small', anchor: 'start', dx: 12 });
   p.text(0.15, 4.9, 'y = a x^n', { cls: 'alt', anchor: 'start' });
