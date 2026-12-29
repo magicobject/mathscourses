@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { strFromU8, unzipSync } from 'fflate';
 import { LESSONS } from '../src/book/lessons.mjs';
 import { checkCoverage, outlineTopicPage, rangesOf } from '../scripts/lessons-lib.mjs';
-import { forSlides, forTheBoard, tableOf } from '../scripts/lesson-deck.mjs';
+import { deckQuestions, forSlides, forTheBoard, tableOf } from '../scripts/lesson-deck.mjs';
 import { BODY, SLIDE, TEXT, laidOut, runsOf, writePptx } from '../scripts/pptx-lib.mjs';
 import { Resvg } from '@resvg/resvg-js';
 import { cropped, figureRenderer } from '../scripts/deck-figures.mjs';
@@ -110,7 +110,7 @@ const boxOf = (xml) => {
   return { x, y, width, height };
 };
 
-test('no slide says "Now on your own"; the questions left over are under "Where to review this lesson"', () => {
+test('no slide says "Now on your own"; it is "Where to review this lesson"', () => {
   const all = decks().flatMap((name) => slideXmlOf(name).map(([, xml]) => textOf(xml))).join('\n');
   assert.doesNotMatch(all, /now on your own/i);
   assert.match(all, /Where to review this lesson/);
@@ -208,4 +208,67 @@ test('no diagram of any GCSE topic page loses a drawn pixel when its margins are
   }
   assert.ok(checked > 150, `only ${checked} of ${seen} diagrams checked`);
   assert.deepEqual(problems, []);
+});
+
+// ---------- no internet in the room: everything the lesson asks is on the slides ----------
+const squashed = (text) => runsOf(text).map((r) => r.text).join('').replace(/\s+/g, '');
+const inOrder = (name) => slideXmlOf(name).sort(([a], [b]) => Number(/\d+(?=\.xml)/.exec(a)[0]) - Number(/\d+(?=\.xml)/.exec(b)[0])).map(([, xml]) => textOf(xml));
+const titleOf = (xml) => textOf(/name="Title"[\s\S]*?<\/p:sp>/.exec(xml)?.[0] ?? '');
+
+test('every question of every lesson is on its slides, with its facts', () => {
+  const problems = [];
+  for (const [topicId, lessons] of Object.entries(LESSONS)) {
+    const source = pageOf(topicId);
+    const questions = deckQuestions(source);
+    const outline = outlineTopicPage(source);
+    lessons.forEach((lesson, i) => {
+      const shown = squashed(inOrder(`${topicId}-${i + 1}.pptx`).join(' ')).replace(/[\^_{}]/g, '');
+      const has = (text) => shown.includes(squashed(text).replace(/[\^_{}]/g, ''));
+      const taught = lesson.sections.flatMap((id) => outline.sections.find((s) => s.id === id).questions.map((q) => q.n));
+      for (const n of parseRanges(lesson.questions).filter((wanted) => taught.includes(wanted))) {
+        const q = questions.get(n);
+        if (!has(forTheBoard(q.text))) problems.push(`${topicId} lesson ${i + 1}: question ${n} is not on a slide`);
+        for (const block of [...q.context.before, ...q.context.after]) {
+          for (const line of block.items ?? (block.text ? [block.text] : [])) if (!has(line)) problems.push(`${topicId} lesson ${i + 1}: question ${n} has lost "${line}"`);
+        }
+      }
+    });
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('each deck has one "Where to review this lesson" slide, just before the last one', () => {
+  const problems = [];
+  for (const name of decks()) {
+    const titles = slideXmlOf(name).sort(([a], [b]) => Number(/\d+(?=\.xml)/.exec(a)[0]) - Number(/\d+(?=\.xml)/.exec(b)[0])).map(([, xml]) => titleOf(xml));
+    const at = titles.flatMap((title, i) => (title.startsWith('Where to review') ? [i] : []));
+    if (at.length !== 1 || titles[at[0] + 1] !== 'Next') problems.push(`${name}: slides ${at.join(', ')} of ${titles.length}`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('a question that points at a table on the page takes the table with it', () => {
+  const page = '<table><tr><th>Die</th><td>1</td></tr></table><div class="q" data-answers="1"><p class="qtext">Use the table above. What is it?</p></div>'
+    + '<div class="q" data-answers="1"><p class="qtext">Use the same table. And this?</p></div><div class="q" data-answers="1"><p class="qtext">And with no table?</p></div>';
+  assert.deepEqual([...deckQuestions(page).values()].map((q) => q.table?.rows ?? null), [[['Die', '1']], [['Die', '1']], null]);
+});
+
+test('typing instructions read as board instructions', () => {
+  assert.equal(forTheBoard('Solve it. Type x first, then y, like 9,3.'), 'Solve it. Write x first, then y, like 9,3.');
+  assert.equal(forTheBoard('Find the midpoint. Type them like (2, 5).'), 'Find the midpoint.');
+  assert.equal(forTheBoard('Solve x² = 4. Type your answer like 2 or 5.'), 'Solve x² = 4.');
+  assert.equal(forTheBoard('Zara types in a whole number.'), 'Zara types in a whole number.');
+});
+
+test('the facts shared by the parts of a question, and the question it follows on from, come with it', () => {
+  const q = (words) => `<div class="q" data-answers="1"><p class="qtext">${words}</p></div>`;
+  const page = `<h3>Question 1</h3>\n<p class="muted">The perimeter is 29 cm.</p>\n${q('(a) Form it.')}\n${q('(b) Solve it.')}\n<h3>Question 2</h3>\n${q('The side of the square is 2 cm. What is its area?')}\n${q('What is the perimeter of the square in the last question?')}`;
+  const lines = [...deckQuestions(page).values()].map((question) => question.context.before.map((block) => block.text));
+  assert.deepEqual(lines, [['The perimeter is 29 cm.'], ['The perimeter is 29 cm.'], [], ['The last question: The side of the square is 2 cm. What is its area?']]);
+});
+
+test('no slide tells the class to use the answer boxes of the web page', () => {
+  const all = decks().flatMap((name) => slideXmlOf(name).map(([, xml]) => textOf(xml))).join('\n');
+  assert.doesNotMatch(all, /answer box|type only the rule|Type it as|Type a fraction/i);
+  assert.equal(forTheBoard('Type 1, press =.'), 'Type 1, press =.');
 });

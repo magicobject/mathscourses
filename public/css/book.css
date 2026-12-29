@@ -957,3 +957,23 @@ section[hidden]{display:none !important;}
   .book.gcse .geo-svg[viewBox^="-20 0 600 "] text{font-size:23px !important;}
   .book.gcse .geo-svg[viewBox^="-50 0 630 "] text{font-size:24px !important;}
 }
+
+/* The same 12px floor above 480px, where the column is still narrow or two "Flip it" cards share it. GCSE only, and inside
+   @media blocks for the same reason as above. */
+@media (min-width:481px){
+  /* A question picture about as wide as its 320px box, with 11px or 12px lettering, is drawn larger, so everything in it
+     grows together. Narrower drawings are already scaled up enough, and exam pictures have more room. */
+  .book.gcse .qfig svg.geo-svg:is([viewBox^="0 0 298 "],[viewBox^="0 0 300 "],[viewBox^="0 0 318 "],[viewBox^="0 0 320 "],[viewBox^="0 0 326 "],[viewBox^="0 0 328 "],[viewBox^="0 0 334 "],[viewBox^="-14 0 334 "]):not(.wide-svg,.exam-section svg):has([style*="font-size:11px"],[style*="font-size:12px"]){max-width:370px;}
+  /* A wide diagram is drawn at most a tenth over its own size, so 11px lettering needs a step up too. */
+  .book.gcse .geo-svg.wide-svg :is(text,tspan)[style*="font-size:11px"]{font-size:12px !important;}
+  /* Two "Flip it" cards sit side by side only when each has room, and their smallest lettering is then large enough. */
+  .book.gcse .flip-grid:has(.flipfig){grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));}
+  .book.gcse .flipfig .geo-svg :is(text,tspan):is([style*="font-size:11px"],[style*="font-size:12px"]){font-size:13px !important;}
+}
+/* The histograms' 600 and 630 wide charts are drawn well under their own size until the column is about 670px. */
+@media (min-width:481px) and (max-width:760px){
+  .book.gcse .geo-svg:is([viewBox^="-20 0 600 "],[viewBox^="-50 0 630 "]) text{font-size:17px !important;}
+}
+@media (min-width:481px) and (max-width:600px){
+  .book.gcse .geo-svg:is([viewBox^="-20 0 600 "],[viewBox^="-50 0 630 "]) text{font-size:21px !important;}
+}
