@@ -247,7 +247,8 @@ test('/courses/ks3/y7-angles-basic.html shows both protractor scales in full at 
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/courses/ks3/y7-angles-basic.html');
   await openEverything(page);
-  await page.addStyleTag({ content: '.solution { display: block !important; }' });
+  // the letters are also spread, because the fonts on the machines that run the checks are wider than some
+  await page.addStyleTag({ content: '.solution { display: block !important; } main svg.geo-svg text { letter-spacing: 0.08em; }' });
   const problems: string[] = [];
   for (const [width, scheme] of [[320, 'light'], [390, 'light'], [481, 'dark'], [501, 'light'], [1280, 'light'], [390, 'dark']] as const) {
     await page.setViewportSize({ width, height: 900 });
