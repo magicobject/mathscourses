@@ -166,7 +166,7 @@ async function crossedLabels(page: Page, pictures: string) {
 }
 
 // A glossary pop-up draws its picture in a smaller box than the page does, so each one is opened and looked at.
-async function crossedPopUps(page: Page) {
+async function popUpProblems(page: Page, judge: (pictures: string) => Promise<string[]>) {
   const terms = await page.locator('[data-term-figure]').evaluateAll((figures) => figures.map((figure) => figure.getAttribute('data-term-figure') ?? ''));
   const problems: string[] = [];
   for (const term of terms) {
@@ -175,11 +175,13 @@ async function crossedPopUps(page: Page) {
     await link.evaluate((word) => { word.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); });
     await page.evaluate(() => new Promise((done) => { window.requestAnimationFrame(() => window.requestAnimationFrame(() => window.requestAnimationFrame(done))); }));
     await expect(page.locator('.term-pop svg').first(), `pop-up "${term}" opens with its picture`).toBeVisible();
-    problems.push(...(await crossedLabels(page, '.term-pop svg')).map((problem) => `pop-up "${term}": ${problem}`));
+    problems.push(...(await judge('.term-pop svg')).map((problem) => `pop-up "${term}": ${problem}`));
     await page.keyboard.press('Escape');
   }
   return problems;
 }
+
+const crossedPopUps = (page: Page) => popUpProblems(page, (selector) => crossedLabels(page, selector));
 
 // The only pictures where a line through a label is meant, each with its reason. Keep this list short.
 const MEANT: Readonly<Record<string, string>> = {
@@ -243,3 +245,106 @@ test('/courses/ks3/y7-angles-basic.html keeps the same protractor numbers, on th
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect.poll(async () => (await protractorNumbers(page)).filter((number) => number.isMoved)).toEqual([]);
 });
+
+// Above phone width. The column is wider than the 320px box a question picture is drawn in, so a label written small in the
+// picture's own units read at 8 to 11.9px on a tablet or a laptop. Superscripts and subscripts are smaller by design and are
+// not counted. Until the column is wide enough (about 555px) a few pictures (protractors, tree diagrams, two graphs) cannot
+// yet reach 12px, so at 501px only hidden numbers and sideways scroll are checked.
+const WIDE_SCREEN_WIDTHS_PX = [481, 501, 560, 768, 1280] as const;
+const SIZE_CHECKED_AT_PX: readonly number[] = [481, 560, 768, 1280];
+const LAYOUT_CHECKED_AT_PX: readonly number[] = [560, 768];
+const PHONE_WIDEST_PX = 500;
+const LEAST_MAIN_LABEL_PX = 12;
+
+// A worked solution stays out of sight (display: none) until a question is answered; its picture is measured all the same.
+// Set on each element: an added style sheet waits for a load event that never fires with the page's script switched off.
+const showSolutions = (page: Page) => page.evaluate(() => {
+  document.querySelectorAll<HTMLElement>('.solution').forEach((solution) => { solution.style.display = 'block'; });
+});
+
+// Above phone width every number on a graph is shown: a question or its solution may name any of them.
+const hiddenTickLabels = (page: Page) => page.locator('main svg.qfig-graph').evaluateAll((graphs) => graphs.flatMap((graph) => {
+  if (graph.getBoundingClientRect().width === 0) return [];
+  const hidden = [...graph.querySelectorAll('.qfig-label-minor, .qfig-label-hidden')].filter((label) => label.getClientRects().length === 0);
+  return hidden.length ? [`${graph.getAttribute('aria-labelledby')?.split(' ')[0]} hides ${hidden.length} numbers`] : [];
+}));
+
+async function smallMainLabels(page: Page, pictures: string) {
+  return page.locator(pictures).evaluateAll((found, least) => (found as unknown as SVGSVGElement[]).flatMap((picture, index) => {
+    if (picture.getBoundingClientRect().width === 0) return [];
+    const name = (picture.getAttribute('aria-labelledby') ?? `picture-${index}`).split(' ')[0];
+    return [...picture.querySelectorAll<SVGTextElement>('text, tspan:not(.sup, .sub, [baseline-shift])')].flatMap((label) => {
+      const words = [...label.childNodes].filter((node) => node.nodeType === 3).map((node) => node.textContent).join('').trim();
+      const matrix = label.getScreenCTM();
+      const style = getComputedStyle(label);
+      if (!words || !matrix || style.visibility === 'hidden' || style.display === 'none') return [];
+      const px = parseFloat(style.fontSize) * Math.hypot(matrix.a, matrix.b);
+      return px < least - 0.05 ? [`${name} "${words.slice(0, 30)}" is ${px.toFixed(1)}px`] : [];
+    });
+  }), LEAST_MAIN_LABEL_PX);
+}
+
+for (const url of pages) {
+  test(`${url} has picture labels of at least ${LEAST_MAIN_LABEL_PX}px above phone width`, async ({ page }) => {
+    test.slow(); // every picture and pop-up of a page, at five widths
+    const problems: string[] = [];
+    await page.setViewportSize({ width: WIDE_SCREEN_WIDTHS_PX[0], height: 900 });
+    await page.goto(url);
+    await openEverything(page);
+    await showSolutions(page);
+    // one page, resized, as a turned tablet does: the sizing has to follow
+    for (const width of WIDE_SCREEN_WIDTHS_PX) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => new Promise((done) => { window.setTimeout(done, 400); }));
+      const at = `${width}px`;
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (scrollWidth > width) problems.push(`${at}: the page is ${scrollWidth}px wide`);
+      const isSizeChecked = SIZE_CHECKED_AT_PX.includes(width);
+      if (isSizeChecked) problems.push(...(await smallMainLabels(page, 'main svg')).map((problem) => `${at}: ${problem}`));
+      if (width > PHONE_WIDEST_PX) problems.push(...(await hiddenTickLabels(page)).map((problem) => `${at}: ${problem}`));
+      // lettering that has grown can run into a line or another label: looked for where the column is narrowest and where it is full
+      if (LAYOUT_CHECKED_AT_PX.includes(width)) {
+        problems.push(...(await labelProblems(page, 0)).map((problem) => `${at}: ${problem}`));
+        problems.push(...(await crossedLabels(page, 'main svg')).map((problem) => `${at}: ${problem}`));
+      }
+      if (isSizeChecked) problems.push(...(await popUpProblems(page, (selector) => smallMainLabels(page, selector))).map((problem) => `${at}: ${problem}`));
+    }
+    expect(problems.filter((problem) => !Object.keys(MEANT).some((picture) => problem.includes(` ${picture} "`)))).toEqual([]);
+  });
+}
+
+// Making lettering bigger must never make a picture smaller: with the script running, each is at least as wide as without it,
+// so a width a page gives its own picture is kept.
+const pictureWidths = async (page: Page) => {
+  // not openEverything: its wait is a timer inside the page, which never fires with the page's script switched off
+  await page.evaluate(() => {
+    document.querySelectorAll('details').forEach((fold) => { fold.open = true; });
+    document.querySelectorAll<HTMLElement>('.solution, [hidden]').forEach((part) => { if (part.querySelector('svg')) part.hidden = false; });
+  });
+  await showSolutions(page);
+  await page.waitForTimeout(400);
+  return page.locator('main figure.qfig svg').evaluateAll((pictures) => pictures.map((picture, index) =>
+    ({ name: picture.getAttribute('aria-labelledby')?.split(' ')[0] ?? `picture-${index}`, width: picture.getBoundingClientRect().width })));
+};
+
+for (const url of pages) {
+  test(`${url} draws no picture narrower than the page wrote it`, async ({ page, browser, baseURL }) => {
+    const unscripted = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const asWritten = await unscripted.newPage();
+    const problems: string[] = [];
+    for (const width of [390, 560, 1280]) {
+      for (const opened of [page, asWritten]) {
+        await opened.setViewportSize({ width, height: 900 });
+        await opened.goto(url);
+      }
+      const written = new Map((await pictureWidths(asWritten)).map((picture) => [picture.name, picture.width]));
+      for (const { name, width: shown } of await pictureWidths(page)) {
+        const before = written.get(name);
+        if (before === undefined) problems.push(`${width}px: ${name} was not found without the script`);
+        else if (shown < before - 1) problems.push(`${width}px: ${name} is ${Math.round(shown)}px wide, written ${Math.round(before)}px`);
+      }
+    }
+    await unscripted.close();
+    expect(problems).toEqual([]);
+  });
+}
