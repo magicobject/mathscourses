@@ -1,5 +1,5 @@
 // The KS1 number line tool (docs/ks1-plan.md section 7): a line of numbers from a start to an end, a marker and hops.
-// A child taps a number to put the marker on it, or hops the marker on or back by the jump size. Every change is said in
+// A child taps a number to put the marker on it (the line is one tab stop: the arrow keys move along it), or hops the marker on or back by the jump size. Every change is said in
 // words in a live region. A "play first" tool: no marks, no right answer, nothing kept and nothing sent anywhere. Calm:
 // the marker only changes outline and a dot, so nothing animates (design section 5). The line scrolls sideways inside its
 // own box when the screen is narrow, so the page never does.
@@ -46,6 +46,13 @@ export function lineWords(position, previous, range) {
   return `${position > previous ? 'Hop on' : 'Hop back'} ${Math.abs(position - previous)}. Now on ${position}.`;
 }
 
+/** The number an arrow key, Home or End moves the keyboard's place to from `value`; null for any other key, or when the
+ *  line has no more numbers that way. The line is one tab stop, and the arrow keys walk along it (as on the number track). */
+export function keySpot(value, key, range) {
+  const next = { ArrowLeft: value - 1, ArrowDown: value - 1, ArrowRight: value + 1, ArrowUp: value + 1, Home: range.min, End: range.max }[key];
+  return next === undefined || next < range.min || next > range.max ? null : next;
+}
+
 /** The label of one number on the line. Whether the marker is there is said once, by aria-current. */
 export function numberLabel(value) {
   return `Number ${value}`;
@@ -70,8 +77,18 @@ export function initNumberLines(doc) {
       button.innerHTML = '<span class="ks1-nl-marker" aria-hidden="true"></span><span class="ks1-nl-number" aria-hidden="true"></span>';
       button.querySelector('.ks1-nl-number').textContent = String(value);
       button.addEventListener('click', () => move(value, button));
+      button.addEventListener('keydown', (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        const next = keySpot(value, event.key, range);
+        if (next === null) return;
+        event.preventDefault();
+        tabStop(next);
+        buttons[next - range.min].focus();
+      });
       return button;
     });
+    // One tab stop for the whole line: Tab lands on one number and the arrow keys move along the rest.
+    const tabStop = (value) => buttons.forEach((button, index) => { button.tabIndex = range.min + index === value ? 0 : -1; });
     track.append(...buttons);
     // A plain arrow with a fade at the right edge says "there are more numbers this way". It shows only while the line runs on
     // past the box, and it never moves. It is drawn, not spoken: the number buttons already say every number.
@@ -104,6 +121,7 @@ export function initNumberLines(doc) {
         if (here) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current');
         button.dataset.marker = String(here);
       });
+      tabStop(position);
       const current = buttons[position - range.min];
       // Keep the marker in view inside the line's own box only; scrollIntoView would also move the page.
       const left = current.offsetLeft - (track.clientWidth - current.offsetWidth) / 2;

@@ -46,23 +46,20 @@
   <p class="say">30 add 10 add 2 makes 42.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 5 add ones and tens questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 add ones and tens questions.">
   <h2>Try it</h2>
   <p class="say">Answer each question.</p>
-  <p class="say">Type the number, or tap the answer.</p>
-  <p class="say">Then press Check.</p>
-  <p class="say">Need help? Press Give me a clue.</p>
   <div class="q" data-answers="39" data-mode="value">
     <p class="qtext">What is 34 + 5?</p>
     <ol class="ladder"><li>Add the ones. Not the tens.</li><li>4 add 5 makes how many?</li></ol>
     <ul class="wrong"><li data-if="84">Add 5 ones, not 5 tens.</li><li data-if="35">Count 5 on from 34.</li></ul>
-    <div class="solution"><p>4 add 5 makes 9. So 34 + 5 = 39.</p></div>
+    <div class="solution"><p>4 ones add 5 ones makes 9 ones.</p><p>The 3 tens are the same.</p><p>So 34 + 5 = 39.</p></div>
   </div>
   <div class="q" data-answers="56" data-mode="value">
     <p class="qtext">What is 26 + 30?</p>
     <ol class="ladder"><li>Add the tens. Not the ones.</li><li>2 tens add 3 tens makes how many?</li></ol>
     <ul class="wrong"><li data-if="29">Add 3 tens, not 3 ones.</li></ul>
-    <div class="solution"><p>2 tens add 3 tens makes 5 tens. So 26 + 30 = 56.</p></div>
+    <div class="solution"><p>2 tens add 3 tens makes 5 tens.</p><p>The 6 ones are the same.</p><p>So 26 + 30 = 56.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">What is 47 + 20?</p>
@@ -72,13 +69,14 @@
       <li data-why="That is less. Add 2 tens to 47.">45</li>
     </ul>
     <ol class="ladder"><li>Add the tens.</li><li>4 tens add 2 tens makes how many?</li></ol>
-    <div class="solution"><p>4 tens add 2 tens makes 6 tens. So 47 + 20 = 67.</p></div>
+    <div class="solution"><p>Add 2 tens to the 4 tens.</p><p>That makes 6 tens, and 7 ones.</p><p>So 47 + 20 = 67.</p></div>
   </div>
   <div class="q" data-answers="62" data-mode="value">
+    {tens-ones:5:8:add:0:4}
     <p class="qtext">What is 58 + 4?</p>
     <ol class="ladder"><li>Add the ones first.</li><li>8 add 4 makes 12. That is 1 ten and 2 ones.</li><li>Add that ten to the 50.</li></ol>
-    <ul class="wrong"><li data-if="52">8 add 4 makes 12. Add the 1 ten too.</li><li data-if="512">Swap 10 ones for 1 ten.</li></ul>
-    <div class="solution"><p>8 add 4 makes 12. 50 add 12 makes 62.</p></div>
+    <ul class="wrong"><li data-if="52">8 add 4 makes 12. Add the 1 ten too.</li><li data-if="512">12 ones is 1 ten and 2 ones.</li></ul>
+    <div class="solution"><p>8 add 4 makes 12.</p><p>12 is 1 ten and 2 ones.</p><p>50 add 10 add 2 makes 62.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">What is 15 + 40?</p>
@@ -88,7 +86,13 @@
       <li data-why="Add 4 tens. The ones are the same.">59</li>
     </ul>
     <ol class="ladder"><li>Add the tens.</li><li>1 ten add 4 tens makes how many?</li></ol>
-    <div class="solution"><p>1 ten add 4 tens makes 5 tens. So 15 + 40 = 55.</p></div>
+    <div class="solution"><p>1 ten add 4 tens makes 5 tens.</p><p>There are 5 ones as well.</p><p>So 15 + 40 = 55.</p></div>
+  </div>
+  <div class="q" data-answers="5" data-mode="value">
+    <p class="qtext" data-say="81 add what makes 86?">81 + ? = 86</p>
+    <ol class="ladder"><li>The tens are the same.</li><li>Count on from 81 to 86.</li></ol>
+    <ul class="wrong"><li data-if="167">Do not add them. Count on from 81.</li><li data-if="6">That is the ones in 86. Count on from 81.</li></ul>
+    <div class="solution"><p>81 and 86 both have 8 tens.</p><p>1 one add 5 ones makes 6 ones.</p><p>So 81 + 5 = 86.</p></div>
   </div>
 </section>
 
@@ -100,12 +104,15 @@
     <p class="qtext">Is it true? Add 10 and the ones are the same.</p>
     <ul class="ks1-examples"><li data-fits="true">8 + 10 = 18</li><li data-fits="true">45 + 10 = 55</li><li data-fits="true">61 + 10 = 71</li></ul>
     <ol class="ladder"><li>Try it with 45.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>Add 10 and only the tens change.</p></div>
+    <div class="solution"><p>Yes, every time.</p><p>Add 10 and only the tens change.</p><p>45 and 55 both have 5 ones.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can add ones or tens.">
   <h2>You did it!</h2>
+  {tens-ones:2:3:add:0:4}
   <p class="say">Well done!</p>
   <p class="say">You can add ones or tens.</p>
+  <p class="say">Pip had 23 apples and got 4 more.</p>
+  <p class="say">23 + 4 makes 27 apples.</p>
 </section>

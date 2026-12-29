@@ -93,6 +93,7 @@ test('/courses/ks1/answers-preview.html: a claim needs the verdict, then an exam
   await expect(question.getByRole('radio', { name: 'Yes, every time' })).toBeDisabled();
   // the second claim: one tab stop for a group, arrow keys move inside it, and the author's message for a wrong verdict shows
   const second = page.locator('.ks1-q[data-ks1-answer="claim"]').nth(1);
+  for (let presses = 0; presses < 6 && !(await second.isVisible()); presses += 1) await next(page); // one question on show at a time
   const first = second.getByRole('radio', { name: 'Yes, every time' });
   await first.focus();
   await first.check();
@@ -123,8 +124,8 @@ test('/courses/ks1/answers-preview.html: targets are 56px, nothing scrolls sidew
     await page.emulateMedia({ colorScheme: scheme });
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(PAGE);
-    for (let step = 0; step < 4; step += 1) {
-      const question = page.locator('section.ks1-step:not([hidden]) .ks1-q').first();
+    for (let step = 0; step < 6; step += 1) { // a step's questions come one at a time, so there are more screens than steps
+      const question = page.locator('section.ks1-step:not([hidden]) .ks1-q:not([hidden])').first();
       if (await question.count()) {
         await question.getByRole('button', { name: 'Check', exact: true }).click();
         for (const control of await question.locator('button:not(.listen), .ks1-q-choice').all()) {

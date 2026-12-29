@@ -26,6 +26,25 @@ export function starStates(index, finished) {
   return finished.map((isFinished, step) => (isFinished ? 'done' : step === index ? 'now' : 'todo'));
 }
 
+/**
+ * Where Next or Back goes (owner, 29 Dec 2026: one question on the screen at a time). A step with several questions shows
+ * them one by one, and the same two buttons walk through them before they change the step.
+ * @param {number} step the current step @param {number} question the question on show in it
+ * @param {number[]} questionCounts how many questions each step has @param {1 | -1} direction
+ * @returns {{ step: number, question: number | null }} question is null when the step changes (it keeps its own place)
+ */
+export function nextPlace(step, question, questionCounts, direction) {
+  const count = questionCounts[step] ?? 0;
+  if (direction > 0 && question < count - 1) return { step, question: question + 1 };
+  if (direction < 0 && question > 0 && count > 0) return { step, question: question - 1 };
+  return { step: clampStep(step + direction, questionCounts.length), question: null };
+}
+
+/** "Question 2 of 4" */
+export function questionWords(index, count) {
+  return `Question ${index + 1} of ${count}`;
+}
+
 /** The words for the star path's screen-reader text and the live message. */
 export function stepWords(index, count, label) {
   return `Step ${index + 1} of ${count}: ${label}`;
@@ -89,8 +108,40 @@ export function initStage(doc, storage) {
 
   const contentsLinks = [...main.querySelectorAll('.ks1-contents a')];
   const finishedSteps = new Set();
+  // One question at a time: a step's questions, the one on show in each step, and a row of dots that says how many there are.
+  const questionsOf = steps.map((step) => [...step.querySelectorAll(':scope > .q, :scope > .ks1-q')]);
+  const questionAt = steps.map(() => 0);
+  let printing = false;
+  const dotsOf = questionsOf.map((questions) => {
+    if (questions.length < 2) return null;
+    const row = doc.createElement('ol');
+    row.className = 'ks1-q-dots';
+    row.setAttribute('aria-label', 'Questions in this step');
+    row.append(...questions.map(() => { const dot = doc.createElement('li'); dot.innerHTML = '<span class="ks1-visually-hidden"></span>'; return dot; }));
+    questions[0].before(row);
+    return row;
+  });
+  const isRight = (question) => question.classList.contains('q-correct');
+  const renderQuestions = () => {
+    questionsOf.forEach((questions, stepIndex) => {
+      const row = dotsOf[stepIndex];
+      if (!row) return;
+      const isOneAtATime = !plain && !printing;
+      row.hidden = !isOneAtATime;
+      questions.forEach((question, index) => {
+        question.hidden = isOneAtATime && index !== questionAt[stepIndex];
+        const dot = row.children[index];
+        const state = isRight(question) ? 'done' : index === questionAt[stepIndex] ? 'now' : 'todo';
+        dot.dataset.state = state;
+        dot.querySelector('span').textContent = `${questionWords(index, questions.length)}: ${STATE_WORDS[state]}${state === 'done' && index === questionAt[stepIndex] ? ', you are here' : ''}`;
+        if (index === questionAt[stepIndex]) dot.setAttribute('aria-current', 'step'); else dot.removeAttribute('aria-current');
+      });
+    });
+  };
   const render = (moveFocus) => {
     main.classList.toggle('ks1-stage-on', !plain);
+    // "On this page" comes before the work on the first step only (CSS): on a phone it pushed every later step two screens down.
+    main.classList.toggle('ks1-step-first', current === 0);
     steps.forEach((step, index) => { step.hidden = !plain && index !== current; });
     const finished = steps.map((step, index) => {
       const questions = step.querySelectorAll('.q, .ks1-q');
@@ -104,37 +155,86 @@ export function initStage(doc, storage) {
       if (index === current) star.setAttribute('aria-current', 'step'); else star.removeAttribute('aria-current');
     });
     contentsLinks.forEach((link, index) => { if (index === current && !plain) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current'); });
-    back.disabled = current === 0;
-    next.disabled = current === steps.length - 1;
+    renderQuestions();
+    const shownQuestions = plain ? 0 : questionsOf[current].length;
+    const isLastQuestion = shownQuestions < 2 || questionAt[current] >= shownQuestions - 1;
+    back.disabled = current === 0 && (shownQuestions < 2 || questionAt[current] === 0);
+    next.disabled = current === steps.length - 1 && isLastQuestion;
+    // Next stands out once the question on show is right: that is the moment to press it.
+    next.classList.toggle('ks1-nav-go', shownQuestions > 0 && isRight(questionsOf[current][questionAt[current]]));
     nav.hidden = plain;
     path.hidden = plain;
     plainSwitch.textContent = plain ? 'Show one step at a time' : 'Show the whole page';
     plainSwitch.setAttribute('aria-pressed', String(plain));
-    const statusWords = plain ? '' : stepWords(current, steps.length, steps[current].dataset.stepLabel);
+    const whichQuestion = shownQuestions > 1 ? `. ${questionWords(questionAt[current], shownQuestions)}` : '';
+    const statusWords = plain ? '' : `${stepWords(current, steps.length, steps[current].dataset.stepLabel)}${whichQuestion}`;
     if (status.textContent !== statusWords) status.textContent = statusWords; // not said again when only a star changed
     if (moveFocus && !plain) {
       const heading = steps[current].querySelector('h2');
-      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: false }); }
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        // The new step starts at the top of the screen (on the first step, the top of the page, where "On this page" is).
+        if (current === 0) main.scrollIntoView({ block: 'start' }); else heading.scrollIntoView({ block: 'start' });
+      }
     }
   };
-  const go = (index) => { current = clampStep(index, steps.length); saveStep(storage, pageId, current); render(true); };
+  // Tells the voice what the child's press has just brought on (public/js/ks1-voice.mjs reads it aloud with Play on).
+  const announce = () => { if (!plain) steps[current].dispatchEvent(new CustomEvent('ks1-on-show')); };
+  const go = (index) => { current = clampStep(index, steps.length); saveStep(storage, pageId, current); render(true); announce(); };
+  // Back and Next walk through a step's questions first, then change the step.
+  const move = (direction) => {
+    if (plain) { go(current + direction); return; }
+    const place = nextPlace(current, questionAt[current], questionsOf.map((questions) => (questions.length > 1 ? questions.length : 0)), direction);
+    if (place.question === null) { go(place.step); return; }
+    questionAt[current] = place.question;
+    render(false);
+    const question = questionsOf[current][place.question];
+    const words = question.querySelector('.qtext') ?? question;
+    words.tabIndex = -1;
+    words.focus({ preventScroll: true });
+    (dotsOf[current] ?? question).scrollIntoView({ block: 'start' });
+    announce();
+  };
   // "On this page": a tap on a part goes to that step (the other steps are hidden, so the link's own jump would find nothing).
   contentsLinks.forEach((link, index) => link.addEventListener('click', (event) => {
     if (plain) return; // the whole page is on show: the link scrolls as usual
     event.preventDefault();
     go(index);
   }));
-  back.addEventListener('click', () => go(current - 1));
-  next.addEventListener('click', () => go(current + 1));
+  back.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  // A printed worksheet has every step and every question, whatever is on the screen.
+  if (typeof window !== 'undefined') {
+    const hidden = new Set();
+    window.addEventListener('beforeprint', () => {
+      printing = true;
+      renderQuestions();
+      for (const step of steps) if (step.hidden) { hidden.add(step); step.hidden = false; }
+    });
+    window.addEventListener('afterprint', () => {
+      printing = false;
+      for (const step of hidden) step.hidden = true;
+      hidden.clear();
+      renderQuestions();
+    });
+  }
   plainSwitch.addEventListener('click', () => {
     plain = !plain;
     try { storage.setItem(PLAIN_KEY, plain ? 'on' : 'off'); } catch { /* ignore */ }
     render(false);
   });
+  // The side buttons (Top, the two print icons) are fixed to the corner where Next is: while Back and Next are on the
+  // screen they stand aside (CSS), so they never sit on top of Next.
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver((entries) => {
+      for (const entry of entries) doc.body.classList.toggle('ks1-nav-in-view', entry.isIntersecting);
+    }).observe(nav);
+  }
   // Answering the last question of a step finishes it: its star lights now, not when the child moves on.
   main.addEventListener('mc-solved', () => render(false));
   render(false);
-  return { go, get current() { return current; } };
+  return { go, move, get current() { return current; }, get question() { return questionAt[current]; } };
 }
 
 if (typeof document !== 'undefined' && typeof window !== 'undefined') initStage(document, window.localStorage);

@@ -42,9 +42,6 @@
   <div class="q" data-type="mc">
     {clock:8:00}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">What time is it?</p>
     <ul class="options">
       <li data-correct>8 o&rsquo;clock</li>
@@ -52,7 +49,7 @@
       <li data-why="The long hand is at 12. That means o&rsquo;clock.">Half past 8</li>
     </ul>
     <ol class="ladder"><li>Look at the short hand.</li><li>The long hand at 12 means o&rsquo;clock.</li></ol>
-    <div class="solution"><p>The short hand is at 8. It is 8 o&rsquo;clock.</p></div>
+    <div class="solution"><p>Long hand at 12 means o&rsquo;clock.</p><p>The short hand is at 8.</p><p>So it is 8 o&rsquo;clock.</p></div>
   </div>
   <div class="q" data-type="mc">
     {clock:4:30}
@@ -63,25 +60,28 @@
       <li data-why="The long hand is at 6, not 12.">4 o&rsquo;clock</li>
     </ul>
     <ol class="ladder"><li>Look at the long hand first.</li><li>Which number has the short hand gone past?</li></ol>
-    <div class="solution"><p>The short hand is past 4. It is half past 4.</p></div>
+    <div class="solution"><p>Long hand at 6 means half past.</p><p>The short hand is past 4.</p><p>So it is half past 4.</p></div>
   </div>
   <div class="q" data-answers="6" data-mode="value">
+    {clock:1:00}
     <p class="qtext">Which number does the long hand point to at half past?</p>
-    <ol class="ladder"><li>Half past is half way round.</li><li>Look at the bottom of the clock.</li></ol>
+    <ol class="ladder"><li>The long hand is at 12 now.</li><li>Half past is half way round.</li><li>Look at the bottom of the clock.</li></ol>
     <ul class="wrong"><li data-if="12">That is o&rsquo;clock.</li><li data-if="30">Look for a number on the clock.</li></ul>
-    <div class="solution"><p>At half past, it points to 6.</p></div>
+    <div class="solution"><p>Half past is half way round.</p><p>Half way round is the bottom.</p><p>The number at the bottom is 6.</p></div>
   </div>
   <div class="q" data-answers="10" data-mode="value">
-    <p class="qtext">It is 9 o&rsquo;clock. What hour comes 1 hour later?</p>
+    {clock:9:00}
+    <p class="qtext">It is 9 o&rsquo;clock. What time is it 1 hour later?</p>
     <ol class="ladder"><li>Later means after.</li><li>Count on 1 from 9.</li></ol>
     <ul class="wrong"><li data-if="8">That is 1 hour before.</li><li data-if="9">That is now. Count on 1.</li></ul>
-    <div class="solution"><p>1 hour after 9 is 10.</p></div>
+    <div class="solution"><p>Later means after, so count on 1.</p><p>After 9 comes 10.</p><p>It will be 10 o&rsquo;clock.</p></div>
   </div>
   <div class="q" data-answers="2" data-mode="value">
-    <p class="qtext">It is 3 o&rsquo;clock. What hour was 1 hour earlier?</p>
+    {clock:3:00}
+    <p class="qtext">It is 3 o&rsquo;clock. What time was it 1 hour earlier?</p>
     <ol class="ladder"><li>Earlier means before.</li><li>Count back 1 from 3.</li></ol>
     <ul class="wrong"><li data-if="4">That is 1 hour later.</li></ul>
-    <div class="solution"><p>1 hour before 3 is 2.</p></div>
+    <div class="solution"><p>Earlier means before, so count back 1.</p><p>Before 3 comes 2.</p><p>It was 2 o&rsquo;clock.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Pip takes 1 minute. Dot takes 1 hour. Who is quicker?</p>
@@ -90,7 +90,7 @@
       <li data-why="An hour is longer than a minute.">Dot</li>
     </ul>
     <ol class="ladder"><li>Quicker means it takes less time.</li><li>Which is shorter, a minute or an hour?</li></ol>
-    <div class="solution"><p>A minute is shorter. Dot is slower.</p></div>
+    <div class="solution"><p>A minute is shorter than an hour.</p><p>Pip takes less time.</p><p>So Pip is quicker.</p></div>
   </div>
 </section>
 
@@ -103,8 +103,8 @@
     <p class="say">Press the buttons to move the time.</p>
     <p class="say">Then press Check.</p>
     <p class="qtext">Make the clock show half past 6.</p>
-    <ol class="ladder"><li>Find the hour first.</li><li>Then move the long hand.</li></ol>
-    <div class="solution"><p>Short hand past 6. Long hand at 6.</p></div>
+    <ol class="ladder"><li>Make it 6 o&rsquo;clock first.</li><li>Then press half an hour on.</li></ol>
+    <div class="solution"><p>First make it 6 o&rsquo;clock.</p><p>Then move on half an hour.</p><p>The long hand points at 6.</p></div>
   </div>
 </section>
 
@@ -113,16 +113,19 @@
   <p class="say">Pick one answer. Then pick one that shows it.</p>
   <p class="say">Then press Check.</p>
   <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
-    <p class="qtext">Is it true? The short hand points right at a number.</p>
+    <p class="qtext">Is it true? The short hand always points at a number.</p>
     <ul class="ks1-examples"><li data-fits="true">At 3 o&rsquo;clock</li><li data-fits="true">At 7 o&rsquo;clock</li><li data-fits="false">At half past 3</li></ul>
     <ul class="wrong"><li data-if="yes">Think about half past 3.</li><li data-if="no">Think about 3 o&rsquo;clock.</li></ul>
     <ol class="ladder"><li>Picture the clock at each time.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>At half past, it is between 2 numbers.</p></div>
+    <div class="solution"><p>Some of the time.</p><p>At 3 o&rsquo;clock it points at 3.</p><p>At half past 3 it is past 3.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can tell the time.">
   <h2>You did it!</h2>
+  {clock:11:00}
   <p class="say">Well done!</p>
   <p class="say">You can tell o&rsquo;clock and half past.</p>
+  <p class="say">The short hand is at 11.</p>
+  <p class="say">The clock shows 11 o&rsquo;clock.</p>
 </section>
