@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { clampStep, starStates, isStepFinished, stepWords, readStep, saveStep, STAGE_KEY } from '../public/js/ks1-stage.mjs';
+import { clampStep, starStates, isStepFinished, stepWords, readStep, saveStep, STAGE_KEY, nextPlace, questionWords } from '../public/js/ks1-stage.mjs';
 import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 import { lintLine, allowedWordsFrom } from '../src/book/ks1/lint-lib.mjs';
 
@@ -81,4 +81,16 @@ test('the preview page is steps with labels, and every heading is in order', () 
   assert.equal((page.match(/<h1/g) ?? []).length, 1);
   assert.equal((page.match(/<h2/g) ?? []).length, steps.length);
   assert.doesNotMatch(page, /<h3/);
+});
+
+test('Back and Next walk through a step\'s questions before they change the step', () => {
+  const counts = [0, 0, 4, 0]; // step 2 has four questions; a step with one question or none counts 0
+  assert.deepEqual(nextPlace(2, 0, counts, 1), { step: 2, question: 1 });
+  assert.deepEqual(nextPlace(2, 3, counts, 1), { step: 3, question: null }, 'after the last question, the next step');
+  assert.deepEqual(nextPlace(2, 2, counts, -1), { step: 2, question: 1 });
+  assert.deepEqual(nextPlace(2, 0, counts, -1), { step: 1, question: null }, 'before the first question, the step before');
+  assert.deepEqual(nextPlace(1, 0, counts, 1), { step: 2, question: null }, 'a step with no questions moves on at once');
+  assert.deepEqual(nextPlace(3, 0, counts, 1), { step: 3, question: null }, 'the last step stays');
+  assert.deepEqual(nextPlace(0, 0, counts, -1), { step: 0, question: null });
+  assert.equal(questionWords(1, 4), 'Question 2 of 4');
 });

@@ -205,3 +205,55 @@ test('/courses/ks1/y1-add-20.html: on a phone the side buttons never sit on Back
   await expect(page.locator('section.ks1-step:not([hidden]) h2')).toBeVisible();
   await expect(printTools, 'not over the work of a later step').toBeHidden();
 });
+
+test('/courses/ks1/y1-bonds-10.html: a step shows one question at a time; Next and Back walk through them; the whole page and a printed sheet have them all', async ({ page }) => {
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  const back = page.getByRole('button', { name: 'Back', exact: true });
+  const step = page.locator('section.ks1-step[data-step-label="Try it"]');
+  for (let presses = 0; presses < 12 && !(await step.isVisible()); presses += 1) await next.click();
+  const questions = step.locator(':scope > .q, :scope > .ks1-q');
+  const count = await questions.count();
+  expect(count).toBeGreaterThan(1);
+  const onShow = step.locator(':scope > :is(.q, .ks1-q):not([hidden])');
+  const dots = step.locator('.ks1-q-dots li');
+  await expect(dots).toHaveCount(count);
+  await expect(onShow).toHaveCount(1);
+  await expect(questions.first()).toBeVisible();
+  await expect(dots.first()).toHaveAttribute('data-state', 'now');
+  await expect(dots.first()).toHaveText(`Question 1 of ${count}: you are here`);
+
+  // Right: the dot is done and Next stands out. Next brings the second question, in the same step.
+  await questions.first().getByLabel('Your answer').fill((await questions.first().getAttribute('data-answers'))!.split(';')[0]);
+  await questions.first().getByRole('button', { name: 'Check' }).click();
+  await expect(dots.first()).toHaveAttribute('data-state', 'done');
+  await expect(next).toHaveClass(/ks1-nav-go/);
+  await next.click();
+  await expect(step).toBeVisible();
+  await expect(onShow).toHaveCount(1);
+  await expect(questions.nth(1)).toBeVisible();
+  await expect(questions.nth(1).locator('.qtext')).toBeFocused();
+  await expect(next).not.toHaveClass(/ks1-nav-go/);
+  await expect(page.getByRole('status').filter({ hasText: `Question 2 of ${count}` })).toHaveCount(1);
+  // Next is never locked: a child may leave a question. Back returns to the first, still marked right.
+  await back.click();
+  await expect(questions.first()).toBeVisible();
+  await expect(questions.first()).toHaveClass(/q-correct/);
+  // After the last question, Next changes the step.
+  for (let at = 0; at < count - 1; at += 1) await next.click();
+  await expect(questions.last()).toBeVisible();
+  await next.click();
+  await expect(step).toBeHidden();
+  await back.click();
+  await expect(questions.last(), 'Back from the next step returns to the question that was on show').toBeVisible();
+
+  // A printed sheet has every question.
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(onShow).toHaveCount(count);
+  await expect(step.locator('.ks1-q-dots')).toBeHidden();
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(onShow).toHaveCount(1);
+  // So does "Show the whole page".
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await expect(onShow).toHaveCount(count);
+});

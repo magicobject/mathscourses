@@ -92,7 +92,10 @@ export function addStepListenButtons(root = document) {
       button.setAttribute('aria-pressed', 'true');
       button.textContent = 'Stop';
       button.setAttribute('aria-label', 'Stop listening to this step');
-      for (const line of lines) {
+      // One question is on show at a time: read the lines on show, or else the words of the question on show.
+      const onShow = lines.filter((line) => !line.closest('[hidden]'));
+      const toRead = onShow.length > 0 ? onShow : [...step.querySelectorAll(':scope > :is(.q, .ks1-q):not([hidden]) > .qtext')];
+      for (const line of toRead) {
         if (run !== mine) return;
         const text = unitText(line);
         if (text) await playLine(text);
@@ -154,8 +157,17 @@ export function addStepListenButtons(root = document) {
   const changed = new Set();
   const clues = new Set();
   let gathering = 0;
+  let waits = 0;
   const sayWhatChanged = () => {
     gathering = 0;
+    // A message being changed is emptied first and filled a moment later (longer on a slow tablet): wait for its words,
+    // or a clue would be said before the "Here is a clue." that brings it.
+    if (waits < 10 && [...changed].some((feedback) => feedback.isConnected && feedback.textContent.trim() === '')) {
+      waits += 1;
+      gathering = window.setTimeout(sayWhatChanged, 60);
+      return;
+    }
+    waits = 0;
     const texts = [];
     for (const feedback of changed) {
       const words = feedbackWords(feedback.className, feedback.textContent);

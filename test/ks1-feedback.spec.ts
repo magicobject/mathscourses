@@ -10,6 +10,12 @@ const PREVIEW = '/courses/ks1/feedback-preview.html';
 const FIRST_GO = ['Yes! You did it first go.', 'That is right. Good thinking.', 'Yes! You got it.', 'Right first go. Well done!'];
 const AFTER_A_SLIP = ['You did it! You did not stop.', 'Yes! You had another go. Well done.', 'That is right now. Good work.'];
 
+/** The stage shows one question of a step at a time: Next brings the later ones on. */
+async function bringOn(page: import('@playwright/test').Page, question: import('@playwright/test').Locator) {
+  for (let presses = 0; presses < 12 && !(await question.isVisible()); presses += 1) await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(question).toBeVisible();
+}
+
 async function goToStep(page: import('@playwright/test').Page, heading: string) {
   await page.goto(MISSION);
   await page.evaluate(() => localStorage.clear());
@@ -56,6 +62,7 @@ test('/courses/ks1/y1-bonds-10.html: right first go says so, and two right answe
   const said: string[] = [];
   for (const at of [0, 1]) {
     const question = questions.nth(at);
+    await bringOn(page, question);
     await question.getByLabel('Your answer').fill((await question.getAttribute('data-answers'))!.split(';')[0]);
     await question.getByRole('button', { name: 'Check' }).click();
     await expect(question).toHaveClass(/q-correct/);
@@ -82,6 +89,7 @@ test('/courses/ks1/y1-bonds-10.html: feedback is said aloud from the start, and 
   const questions = page.locator('section.ks1-step:not([hidden]) .q:not([data-type="mc"])');
   const answerRight = async (at: number) => {
     const question = questions.nth(at);
+    await bringOn(page, question);
     await question.getByLabel('Your answer').fill((await question.getAttribute('data-answers'))!.split(';')[0]);
     await question.getByRole('button', { name: 'Check' }).click();
     await expect(question).toHaveClass(/q-correct/);
@@ -100,7 +108,7 @@ test('/courses/ks1/y1-bonds-10.html: feedback is said aloud from the start, and 
   expect(clips.length, 'a quiet page stays quiet').toBe(whenTurnedOff);
 
   await page.locator('section.ks1-step:not([hidden]) .ks1-listen').click(); // Listen still reads when it is pressed
-  await expect.poll(() => clips.length).toBeGreaterThan(whenTurnedOff);
+  await expect.poll(() => clips.length, 'with a later question on show, Listen reads that question').toBeGreaterThan(whenTurnedOff);
 
   await page.reload(); // the choice is kept on this device
   await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();

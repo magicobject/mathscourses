@@ -518,3 +518,17 @@ main.ks1 .q .solution, main.ks1 .ks1-q .solution { font-size: 1.5rem; line-heigh
 main.ks1 .q .solution p, main.ks1 .ks1-q .solution p { font-size: inherit; margin: .35rem 0; }
 main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.5rem; line-height: 1.4; }
 @media (max-width: 400px) { main.ks1 .q .solution, main.ks1 .ks1-q .solution, main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.25rem; } }
+
+/* One question at a time (docs/ks1-recommendations.md R9). A row of dots says how many questions the step has: a done one is
+   filled with a tick, the one on show has a thick ring, one still to do is a dotted ring, so none is told by colour alone.
+   Ink on paper or on the sky stage: 16.82 and 14.55 light, 16.59 and 13.86 dark (docs/ks1-design.md section 2). */
+.ks1-q-dots { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1rem; padding: 0; }
+.ks1-q-dots[hidden] { display: none; }
+.ks1-q-dots li { box-sizing: border-box; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 3px dotted var(--ks1-ink); display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; line-height: 1; color: var(--ks1-paper); }
+.ks1-q-dots li[data-state="now"] { border: 6px solid var(--ks1-ink); }
+.ks1-q-dots li[data-state="done"] { border-style: solid; background: var(--ks1-ink); }
+.ks1-q-dots li[data-state="done"]::before { content: "\2713"; content: "\2713" / ""; }
+.ks1-q-dots li[data-state="done"][aria-current="step"] { outline: 3px solid var(--ks1-ink); outline-offset: 3px; }
+.ks1-nav-next.ks1-nav-go { border-width: 6px; padding: calc(.75rem - 3px) calc(1.5rem - 3px); }
+@media (forced-colors: active) { .ks1-q-dots li { border-color: CanvasText; color: Canvas; } .ks1-q-dots li[data-state="done"] { background: CanvasText; } }
+@media print { .ks1-q-dots { display: none !important; } }

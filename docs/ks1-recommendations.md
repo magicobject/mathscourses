@@ -42,7 +42,7 @@ Where the question has a picture, the reason should point at it ("Look at the em
 - When Next is pressed, bring the step's heading to the top of the screen.
 Status: first and third points **built 29 Dec 2026**; the Options button is to do (it changes the owner's "tools in one row" decision of 21 Dec, so confirm first).
 
-**R9. One question on the screen at a time.** Evidence: "Try it" shows four questions in one long scroll (about 2,500px on a phone), and the four lines of instructions sit above the first one only. The design (section 4) says one question per screen. What to do: show one question, then "Next question" when it is right; a row of dots shows how many are left. Status: to do (engine change in `ks1-stage.mjs`; all missions benefit at once).
+**R9. One question on the screen at a time.** Evidence: "Try it" shows four questions in one long scroll (about 2,500px on a phone), and the four lines of instructions sit above the first one only. The design (section 4) says one question per screen. What to do: show one question, then "Next question" when it is right; a row of dots shows how many are left. Status: **built 29 Dec 2026** (owner: "one question at a time"). A step with several questions shows one; the same Next and Back buttons walk through them before they change the step, so there is no new button to learn. A row of dots above the question says how many there are (done: filled with a tick; the one on show: a thick ring; to do: a dotted ring). Next gets a thicker edge once the question on show is right. Next is not locked: a child may move on from a question they cannot do, as before. Listen reads the question on show. "Show the whole page" and a printed sheet still have every question. Not built: R19 (the star filling a quarter at a time).
 
 **R10. The side buttons cover the work on a phone.** Evidence: the two print icons float over the third choice of a question and over the hook picture of the ending; the Top button sits on the Next button. What to do: on a narrow screen, keep the print icons out of the step (show them beside "On this page" on the first step) and move Top clear of Back and Next. Status: **built 29 Dec 2026**.
 
@@ -85,7 +85,7 @@ Status: to do. This changes the owner's decision of 22 Dec 2026 on the three cho
 1. R1, R2, R3, R8 (part), R10, R12, R21: built in the PR that adds this file.
 2. Recordings for R1 to R3 (the reasons and clues, in the course voice): made in the same PR. A reason or clue edited later needs its clip made again, as for any spoken line.
 3. R3: done with step 1. R4, R16 and R20 (pictures in the reason, a backwards question, the hook answered) go with the page fixes listed in "Found while rewriting the reasons" below, mission by mission.
-4. R9 and R19 (one question at a time), then R5 and R6 (the voice reads everything unasked).
+4. R9 is built. R19 (the star fills as questions are answered), then R5 and R6 (the voice reads everything unasked).
 5. R13 and R14 after the owner confirms them; then R15, R17, R18.
 
 ## Questions for the owner
