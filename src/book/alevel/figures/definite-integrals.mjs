@@ -3,7 +3,7 @@
 // its equation. test/alevel-definite-integrals.spec.ts reads GEOM, CURVES, POINTS and SHADES to check each curve,
 // each marked point and the area of each shaded region against the maths written independently of this file.
 // A key at the top names each curve, so no label sits on a curve. Labels are short: the text is 24px in a 640px picture.
-import { clearPlane as plane } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
 
 const W = 640;
 const H = 460;
@@ -45,12 +45,12 @@ function arrow(p, x1, x2, y) {
 
 /** Build one figure. `draw` gets small helpers that also record what is drawn. */
 function make(id, range, title, desc, draw) {
-  const { xmin, xmax, ymin, ymax, xstep = 1, ystep = 1, xs = [], ticks = true } = range;
+  const { xmin, xmax, ymin, ymax, xstep = 1, ystep = 1, xs = [], ticks = true, factory = plane } = range;
   GEOM[id] = { width: W, height: H, left: LEFT, right: RIGHT, top: TOP, bottom: BOTTOM, xmin, xmax, ymin, ymax };
   CURVES[id] = [];
   POINTS[id] = [];
   SHADES[id] = [];
-  const p = plane({ width: W, height: H, top: TOP, grid: false, xmin, xmax, ymin, ymax, xstep, ystep, ticks, tickLabels: false });
+  const p = factory({ width: W, height: H, top: TOP, grid: false, xmin, xmax, ymin, ymax, xstep, ystep, ticks, tickLabels: false });
   const tools = {
     p,
     curve(fn, cls = 'curve', from = xmin, to = xmax) { CURVES[id].push({ cls, fn, from, to }); p.curve(fn, { cls, from, to }); },
@@ -202,8 +202,9 @@ export const FIGURES = {
       key(p, [['curve', 'y = x^2 - 4']]);
     }),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'definite-integrals-odd': () => make('definite-integrals-odd',
-    { xs: [-2, [2, -34]], xmin: -3, xmax: 3, ymin: -5, ymax: 5, xstep: 2 },
+    { xs: [-2, [2, -34]], xmin: -3, xmax: 3, ymin: -5, ymax: 5, xstep: 2, factory: plainPlane },
     'The curve y = x cubed minus 4x from x = -2 to x = 2',
     'A graph of the curve y equals x cubed minus 4x, drawn from x = -2 to x = 2. It crosses the x-axis at (-2, 0), (0, 0) and (2, 0). Between x = -2 and x = 0 the curve is above the axis, and the region is shaded and labelled above. Between x = 0 and x = 2 the curve is below the axis, and the region is shaded and labelled below. The two regions have the same size and the same shape, turned half a turn about the origin.',
     ({ p, curve, shade, point }) => {

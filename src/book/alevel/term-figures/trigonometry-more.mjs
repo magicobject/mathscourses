@@ -1,7 +1,7 @@
 // More pictures for trigonometry glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/trigonometry.mjs. Graphs are drawn from their functions with graph() (angles in degrees on the
 // x-axis); triangles and the compass are drawn in pixel coordinates (y measured down) with the helpers of draw.mjs.
-import { frame, clearGraph as graph, opts, text, seg, ring, poly, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, graph as plainGraph, opts, text, seg, ring, poly, TINT } from './draw.mjs';
 
 const RAD = Math.PI / 180;
 const THETA = '\u03b8';
@@ -10,7 +10,7 @@ const sinDeg = (x) => Math.sin(x * RAD);
 const degTicks = (v) => `${v}${DEG}`;
 
 /** A graph of angles in degrees from -30 to 390 (one full turn with room at each end). */
-const turn = (o = {}) => graph({ xmin: -30, xmax: 390, ymin: -1.5, ymax: 1.5, xstep: 90, ystep: 0.5, xtickFormat: degTicks, ...o });
+const turn = (o = {}, factory = graph) => factory({ xmin: -30, xmax: 390, ymin: -1.5, ymax: 1.5, xstep: 90, ystep: 0.5, xtickFormat: degTicks, ...o });
 
 /** A square corner mark at (x, y) for a right angle between directions (ux, uy) and (vx, vy). */
 const corner = (x, y, ux, uy, vx, vy, s = 18) => poly([[x + ux * s, y + uy * s], [x + ux * s + vx * s, y + uy * s + vy * s], [x + vx * s, y + vy * s]], { cls: 'line', fill: 'none' }).replace('<polygon', '<polyline').replace(/ style="[^"]*"/, ' style="fill:none"');
@@ -82,8 +82,9 @@ function identityGraph() {
   return p.svg(opts('trigonometric-identity', 'An identity is true for every angle', 'Three curves for angles from 0 to 360 degrees. The dashed curve is sin squared x, which rises and falls between 0 and 1. The dotted curve is cos squared x, which does the opposite. Their total, the thick line, is always exactly 1 whatever the angle: a flat line at height 1. This is the identity sin squared plus cos squared equals 1.'));
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function equationGraph() {
-  const p = turn({ ymin: -1.5, ymax: 1.5 });
+  const p = turn({ ymin: -1.5, ymax: 1.5 }, plainGraph);
   p.curve((x) => sinDeg(2 * x), { from: 0, to: 360 });
   p.hline(0.5, { cls: 'curve-b' });
   for (const x of [15, 75, 195, 255]) p.point(x, 0.5, { label: `${x}${DEG}`, dx: 0, dy: -16, anchor: 'middle', cls: 'small' });
@@ -92,8 +93,9 @@ function equationGraph() {
   return p.svg(opts('trigonometric-equation', 'Solving a trigonometric equation on a graph', 'The graph of y equals sin(2x) for angles from 0 to 360 degrees, which has two complete waves. A dashed horizontal line at y equals 0.5 cuts the curve at four marked points, at 15, 75, 195 and 255 degrees. These four angles are the solutions of sin(2x) equals 0.5 in this range.'));
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function quadraticTrig() {
-  const p = turn({ ymin: -1.5, ymax: 1.5 });
+  const p = turn({ ymin: -1.5, ymax: 1.5 }, plainGraph);
   p.curve(sinDeg, { from: 0, to: 360 });
   p.hline(0.5, { cls: 'curve-b' }).hline(-1, { cls: 'curve-c' });
   for (const x of [30, 150]) p.point(x, 0.5, { label: `${x}${DEG}`, dx: 0, dy: -16, anchor: 'middle', cls: 'small' });
@@ -150,8 +152,9 @@ function inTermsOfPi() {
   return frame('in-terms-of-pi', 'Angles in terms of pi', 'A half circle with nine rays from its centre, spaced round from the right-hand end to the left-hand end. They are labelled in radians as exact multiples of pi: 0, pi over 6, pi over 4, pi over 3, pi over 2, 2 pi over 3, 3 pi over 4, 5 pi over 6 and pi. The note says pi radians is 180 degrees.', body, { height: 372 });
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function inverseComposite() {
-  const p = graph({ xmin: -180, xmax: 360, ymin: -110, ymax: 110, xstep: 90, ystep: 45, xtickFormat: degTicks, ytickFormat: degTicks });
+  const p = plainGraph({ xmin: -180, xmax: 360, ymin: -110, ymax: 110, xstep: 90, ystep: 45, xtickFormat: degTicks, ytickFormat: degTicks });
   p.curve((x) => x, { from: -90, to: 90, cls: 'curve-b' });
   p.curve((x) => Math.asin(sinDeg(x)) / RAD, { samples: 720 });
   p.point(150, 30, { label: `(150${DEG}, 30${DEG})`, dx: 14, dy: -14, anchor: 'start' });

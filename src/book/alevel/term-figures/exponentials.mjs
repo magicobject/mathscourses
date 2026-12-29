@@ -1,12 +1,12 @@
 // Pictures for exponentials and logarithms glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Every graph is drawn from its function with plane(). Keys must be ids of terms in ../glossary/exponentials.mjs.
-import { clearPlane as plane } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
 
 const TERM = 'graph-svg term-svg';
 const TIMES = '\u00d7';
 
 /** A standard pop-up sized graph. */
-const graph = (opts, lines = 1) => plane({ width: 440, height: 306 + 26 * (lines - 1), left: 56, right: 44, top: 40, bottom: 58 + 26 * (lines - 1), ...opts });
+const graph = (opts, lines = 1, factory = plane) => factory({ width: 440, height: 306 + 26 * (lines - 1), left: 56, right: 44, top: 40, bottom: 58 + 26 * (lines - 1), ...opts });
 /** One or more small lines of writing under the graph (use with graph(opts, lines)). */
 const notes = (p, ...lines) => lines.forEach((t, i) => p.note(220, 294 + 26 * i, t, { cls: 'small', anchor: 'middle' }));
 const note = (p, text) => notes(p, text);
@@ -68,8 +68,9 @@ function eulerNumberGraph() {
   return p.svg({ id: 'tf-euler-number', title: 'The curve y = e to the x', desc: 'The curve y equals e to the power x, rising from near zero on the left. A straight tangent is drawn at the point (0, 1). Its gradient is exactly 1, the same as the height of the curve there.', cls: TERM });
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function naturalExponentialGraph() {
-  const p = graph({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 9, xstep: 1, ystep: 4 }, 2);
+  const p = graph({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 9, xstep: 1, ystep: 4 }, 2, plainPlane);
   p.curve((x) => 3 ** x, { cls: 'curve-c' });
   p.curve((x) => 2 ** x, { cls: 'curve-b' });
   p.curve(Math.exp);

@@ -1,13 +1,13 @@
 // Pictures for numerical-methods glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Every graph is drawn from its function with plane(). Keys must be ids of terms in ../glossary/numerical.mjs.
-import { clearPlane as plane } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
 
 const TERM = 'graph-svg term-svg';
 
 /** A standard pop-up sized graph. `lines` is how many small lines of writing go under it. */
-const graph = (opts, lines = 1) => plane({ width: 440, height: 306 + 26 * (lines - 1), left: 56, right: 44, top: 40, bottom: 58 + 26 * (lines - 1), ...opts });
+const graph = (opts, lines = 1, factory = plane) => factory({ width: 440, height: 306 + 26 * (lines - 1), left: 56, right: 44, top: 40, bottom: 58 + 26 * (lines - 1), ...opts });
 /** A square graph (equal scales on both axes) for iteration diagrams. */
-const square = (opts, lines = 1) => plane({ width: 400, height: 400 + 26 * lines, left: 50, right: 40, top: 40, bottom: 50 + 26 * lines, tickLabels: false, ...opts });
+const square = (opts, lines = 1, factory = plane) => factory({ width: 400, height: 400 + 26 * lines, left: 50, right: 40, top: 40, bottom: 50 + 26 * lines, tickLabels: false, ...opts });
 const notes = (p, ...lines) => lines.forEach((t, i) => p.note(220, p.Y(p.ymin) + 46 + 26 * i, t, { cls: 'small', anchor: 'middle' }));
 
 const f1 = (x) => x ** 3 - x - 1; // x^3 - x - 1, root 1.3247
@@ -22,9 +22,10 @@ function changeOfSignGraph() {
   return p.svg({ id: 'tf-change-of-sign', title: 'A change of sign', desc: 'The curve y equals x cubed minus x minus 1. At x equals 1 the curve is below the x-axis, marked f(1) less than 0. At x equals 2 it is above the axis, marked f(2) greater than 0. The curve is unbroken, so it must cross the axis between them, at the root marked with an open circle.', cls: TERM });
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function discontinuityGraph() {
   const f = (x) => 1 / (x - 1);
-  const p = graph({ xmin: -1.6, xmax: 2.6, ymin: -4, ymax: 4, xstep: 1, ystep: 2 }, 3);
+  const p = graph({ xmin: -1.6, xmax: 2.6, ymin: -4, ymax: 4, xstep: 1, ystep: 2 }, 3, plainPlane);
   p.vline(1);
   p.curve(f);
   p.point(0, f(0), { label: 'f(0) = \u22121', dx: -40, dy: 34, anchor: 'end' });
@@ -61,8 +62,8 @@ function drawPath(p, g, x0, steps) {
   return xs;
 }
 
-function iterationDiagram({ id, title, desc, g, max, x0, steps, gLabel, labelled = [0, 1, 2], fixed, fixedLabel }) {
-  const p = square({ xmin: 0, xmax: max, ymin: 0, ymax: max, xstep: 1, ystep: 1 }, 1);
+function iterationDiagram({ id, title, desc, g, max, x0, steps, gLabel, labelled = [0, 1, 2], fixed, fixedLabel, factory }) {
+  const p = square({ xmin: 0, xmax: max, ymin: 0, ymax: max, xstep: 1, ystep: 1 }, 1, factory);
   p.curve(g);
   p.curve((x) => x, { cls: 'curve-b' });
   const xs = drawPath(p, g, x0, steps);
@@ -78,20 +79,25 @@ const staircaseDiagram = () => iterationDiagram({
   title: 'A staircase diagram', desc: 'The curve y equals g(x), solid, and the dashed line y equals x. A path starts at x0 on the x-axis, goes up to the curve, across to the line, up to the curve again and so on. Each step is closer to the point where the curve meets the line, the fixed point, and the steps rise like a staircase on one side of it.',
 });
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 const cobwebDiagram = () => iterationDiagram({
+  factory: plainPlane,
   id: 'tf-cobweb-diagram', g: Math.cos, max: 1.2, x0: 0.2, steps: 5, fixed: 0.7391, fixedLabel: 'fixed point',
   gLabel: 'solid: y = g(x)    dashed: y = x',
   title: 'A cobweb diagram', desc: 'The falling curve y equals cos(x), solid, and the dashed line y equals x. A path starts at x0 on the x-axis, goes up to the curve, across to the line, down to the curve, across to the line and so on. The path spirals in towards the point where the curve meets the line, the fixed point, going alternately either side of it.',
 });
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 const divergentDiagram = () => iterationDiagram({
+  factory: plainPlane,
   id: 'tf-divergent-iteration', g: (x) => (x * x) / 2, max: 4.5, x0: 2.2, steps: 2, labelled: [0], fixed: 2, fixedLabel: 'fixed point',
   gLabel: 'steps move away from the fixed point',
   title: 'A divergent iteration', desc: 'The curve y equals x squared over 2, solid, and the dashed line y equals x. They meet at the fixed point (2, 2). A path starts at x0 equals 2.2, slightly to the right of it, and each step takes it further away, up the staircase, instead of closer.',
 });
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function fixedPointGraph() {
-  const p = square({ xmin: 0, xmax: 1.2, ymin: 0, ymax: 1.2, xstep: 1, ystep: 1 }, 1);
+  const p = square({ xmin: 0, xmax: 1.2, ymin: 0, ymax: 1.2, xstep: 1, ystep: 1 }, 1, plainPlane);
   p.curve(Math.cos);
   p.curve((x) => x, { cls: 'curve-b' });
   const L = 0.7391;
