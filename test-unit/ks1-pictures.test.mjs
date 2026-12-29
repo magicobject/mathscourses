@@ -309,3 +309,14 @@ test('a tally row holds up to 20 and is told in bundles, never as a total', () =
   assert.ok(Math.max(...lineEnds) < 346, 'the last bundle stays inside its row');
   for (const bad of ['{chart:tally:ducks=21}', '{chart:blocks:ducks=11}']) assert.throws(() => drawn(bad), bad);
 });
+
+// The needle of the weighing dial must not be drawn through the number it points at (the "0" was covered).
+test('the dial pointer stops short of a number it points at, and reaches further between numbers', () => {
+  const tip = (grams) => {
+    const [, x, y] = gaugeShapes('dial', grams).body.match(/class="ks1-gauge-pointer" x1="100" y1="100" x2="([\d.]+)" y2="([\d.]+)"/);
+    return Math.hypot(Number(x) - 100, Number(y) - 100);
+  };
+  // Numbers are centred 62 from the middle and are about 14 tall; the pointer is drawn about 6 wide.
+  for (const grams of [0, 20, 40, 60, 80, 100]) assert.ok(tip(grams) <= 49, `${grams}: reaches ${tip(grams).toFixed(1)}`);
+  for (const grams of [10, 30, 50, 70, 90]) assert.ok(tip(grams) >= 69, `${grams}: reaches ${tip(grams).toFixed(1)}`);
+});

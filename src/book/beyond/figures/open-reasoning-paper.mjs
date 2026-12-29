@@ -15,7 +15,7 @@ function parabolaAndLine() {
   p.curve(line, { from: -0.8, to: 4.6, cls: 'curve-b' });
   p.point(0, 0).point(meet, line(meet));
   p.text(meet, line(meet), '(3, 3)', { anchor: 'start', dx: 24, dy: 9 });
-  p.text(meet, 0, '3', { dy: 30 }).text(4, 0, '4', { dx: 18, dy: 30 });
+  p.text(meet, 0, '3', { dy: 30 }).text(4, 0, '4', { dx: 26, dy: 30 });
   p.text(2, 4, 'y = x(4 − x)', { cls: 'alt', dy: -22 });
   p.text(4.1, 4.35, 'y = x', { anchor: 'end' });
   return wrap(p.svg({

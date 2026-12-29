@@ -357,3 +357,35 @@ test('barsWithMean places several marks on the scale of the bars, each named ove
   });
   assert.ok(Math.abs(read(names[0], 'y') - read(names[1], 'y') - 28) < 0.05);
 });
+
+test('no glossary picture holds an empty path (a hatched shape too small for a stripe is left unstriped)', async () => {
+  const { readdirSync } = await import('node:fs');
+  const folder = new URL('../src/book/fstats/term-figures/', import.meta.url);
+  const empty = [];
+  let checked = 0;
+  for (const file of readdirSync(folder).filter((name) => name.endsWith('.mjs') && name !== 'draw.mjs')) {
+    const exported = Object.values(await import(new URL(file, folder)));
+    for (const [term, picture] of exported.flatMap((table) => Object.entries(table ?? {}))) {
+      checked += 1;
+      if (JSON.stringify(picture).includes('d=\\"\\"')) empty.push(term);
+    }
+  }
+  assert.ok(checked > 50, `only ${checked} pictures were looked at`);
+  assert.deepEqual(empty, []);
+});
+
+test('the name of the mean of x stands beside its line, and a bar number the dashed line would strike is lifted above it', async () => {
+  const { FIGURES: correlation } = await import('../src/book/fstats/figures/product-moment-correlation.mjs');
+  const quadrants = correlation['product-moment-correlation-quadrants']();
+  const lineX = Number(/data-mean-x="[^"]*" x1="([\d.]+)"/.exec(quadrants)[1]);
+  const [, textX, anchor] = /class="svg-t small mean-label" x="([\d.]+)" y="[\d.]+" text-anchor="(\w+)">mean of x/.exec(quadrants);
+  assert.ok(anchor === 'end' ? Number(textX) < lineX : Number(textX) > lineX, `${anchor} at ${textX}, line at ${lineX}`);
+  const { FIGURES: goodness } = await import('../src/book/fstats/figures/chi-squared-goodness-of-fit.mjs');
+  const bars = goodness['chi-squared-goodness-of-fit-before']();
+  const guideY = Number(/<line class="guide"[^>]* y1="([\d.]+)"/.exec(bars)[1]);
+  const numbers = [...bars.matchAll(/class="svg-t small bar-value" x="[\d.]+" y="([\d.]+)"[^>]*>([\d.]+)</g)];
+  assert.equal(numbers.length, 6, 'one number for each bar');
+  for (const [, y, number] of numbers) {
+    assert.ok(guideY - Number(y) <= -26 || guideY - Number(y) >= 6, `the line runs through ${number}: line ${guideY}, foot ${y}`);
+  }
+});

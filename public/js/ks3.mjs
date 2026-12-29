@@ -389,6 +389,33 @@ if (hub) {
   }
 }
 
+// ---------- picture lettering: never under 12px ----------
+// Below this width the column is narrower than a question picture may need, so lettering is sized to the screen instead.
+// ks3.css has the same width for graphs.
+const NARROW_SCREEN = '(max-width: 500px)';
+const LEAST_TEXT_PX = 12;
+// The width book.css draws a question picture at, inside a column of up to 480px (ks3.css).
+const QUESTION_PICTURE_PX = 320;
+// On a wider screen, a question picture whose smallest lettering would read under 12px at the width it is given is drawn
+// wider, so everything in it grows together. It is only ever made wider: a width the page wrote on the picture is the
+// least it gets. Superscripts and subscripts are smaller by design and do not count.
+const widenForText = (picture) => {
+  if (!picture.matches('figure.qfig svg:not(.wide-svg)')) return;
+  const writtenMaxWidth = (picture.dataset.writtenMaxWidth ??= picture.style.maxWidth);
+  picture.style.maxWidth = writtenMaxWidth;
+  if (window.matchMedia(NARROW_SCREEN).matches) return;
+  const lettering = [...picture.querySelectorAll('text, tspan:not(.sup, .sub, [baseline-shift])')]
+    .filter((label) => [...label.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()));
+  if (lettering.length === 0) return;
+  const smallestUnits = Math.min(...lettering.map((label) => parseFloat(getComputedStyle(label).fontSize)));
+  const canvasUnits = Number(picture.getAttribute('viewBox').split(/\s+/)[2]);
+  // a tenth of a pixel over, so that rounding the width does not leave a label just short
+  const neededPx = Math.ceil((canvasUnits * (LEAST_TEXT_PX + 0.1)) / smallestUnits);
+  // a width in percent already fills the column
+  const givenPx = writtenMaxWidth === '' ? QUESTION_PICTURE_PX : writtenMaxWidth.endsWith('px') ? parseFloat(writtenMaxWidth) : Infinity;
+  if (neededPx > givenPx) picture.style.maxWidth = `${neededPx}px`;
+};
+
 // ---------- unit pages: "Your five areas" and "Unit complete" ----------
 // Both read only this device's saved answers (mc-ks3-v1, written by book.mjs) and re-read them after each right answer.
 // Nothing is stored here and nothing is sent anywhere.
@@ -485,11 +512,11 @@ if (unitMain) {
     }
   };
 
-  // On a phone (500px or less) a graph's labels are sized in pixels, not picture units: ks3.css multiplies a pixel size by
+  // On a phone (500px or less, see NARROW_SCREEN) a graph's labels are sized in pixels, not picture units: ks3.css multiplies a pixel size by
   // --qfig-unit (picture units per screen pixel). Then, for each graph: a tick label that would overlap an earlier one is hidden
   // (the two origin labels), the rotated y title and the x title are moved clear of the tick labels, and the picture's
   // viewBox grows just enough that no label is cut off at an edge. Wider screens put everything back as written.
-  const graphPhone = window.matchMedia('(max-width: 500px)');
+  const graphPhone = window.matchMedia(NARROW_SCREEN);
   const NEAR_PX = 2;
   const overlaps = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
   const rotatedPivot = /rotate\((-?[\d.]+)[ ,]+(-?[\d.]+)[ ,]+(-?[\d.]+)\)/;
@@ -594,7 +621,7 @@ if (unitMain) {
       const home = { x: number.getAttribute('x'), y: number.getAttribute('y') };
       const size = number.getBoundingClientRect();
       if (onAxis.has(number) && number.getAttribute('text-anchor') === 'middle') moveBy(number, 0, -(size.height + 8) * unitsPerPixel);
-      else if (onAxis.has(number)) moveBy(number, (size.width + 12) * unitsPerPixel, 0);
+      else if (onAxis.has(number)) moveBy(number, (size.width + 15) * unitsPerPixel, 0);
       const box = number.getBoundingClientRect();
       const frame = picture.getBoundingClientRect();
       if (onAxis.has(number) && isClear(number) && box.left >= frame.left && box.right <= frame.right && box.top >= frame.top && box.bottom <= frame.bottom) continue;
@@ -633,12 +660,15 @@ if (unitMain) {
       if (label.hasAttribute('transform')) label.dataset.transform ??= label.getAttribute('transform');
     }
     restoreGraph(picture);
-    if (!graphPhone.matches || picture.getBoundingClientRect().width === 0) { keepNumbersClear(picture); growToLabels(picture); return; }
+    widenForText(picture);
+    if (!graphPhone.matches || picture.getBoundingClientRect().width === 0) { keepNumbersClear(picture); growToLabels(picture); widenForText(picture); return; }
     const shown = () => [...picture.querySelectorAll('text')].filter((label) => label.getClientRects().length > 0);
     const rect = (label) => label.getBoundingClientRect();
     for (let pass = 0; pass < 5; pass += 1) {
       const [minX, minY, width, height] = picture.getAttribute('viewBox').split(/\s+/).map(Number);
-      const unitsPerPixel = width / picture.getBoundingClientRect().width;
+      // a tall graph is held to 420px high (ks3.css), so it is the height that sets its scale
+      const shownSize = picture.getBoundingClientRect();
+      const unitsPerPixel = Math.max(width / shownSize.width, height / shownSize.height);
       picture.style.setProperty('--qfig-unit', unitsPerPixel.toFixed(4));
       for (const label of picture.querySelectorAll('.qfig-label-hidden')) label.classList.remove('qfig-label-hidden');
       const kept = [];
@@ -711,19 +741,18 @@ if (unitMain) {
 }
 
 // ---- Picture text on a phone, on every KS3 page ----
-const phoneText = window.matchMedia("(max-width: 500px)");
+const phoneText = window.matchMedia(NARROW_SCREEN);
 // Every other picture. Fonts differ from machine to machine, so what fits on one is cut off on another: a sentence wider than its
 // picture is broken into lines, and the viewBox grows just enough to take any label that still crosses the edge. On a phone the
 // picture also shrinks with the column, so a label that would read under 12px is first given the size that reads as 12px.
-const LEAST_TEXT_PX = 12;
 const floorText = (labels) => {
   for (const label of labels) {
     const matrix = label.getScreenCTM();
     if (!matrix) continue;
     const scale = Math.hypot(matrix.a, matrix.b);
     if (parseFloat(getComputedStyle(label).fontSize) * scale < LEAST_TEXT_PX - 0.05) {
+      label.dataset.floored ??= label.style.fontSize; // the size the page wrote, put back before the next fit
       label.style.fontSize = `${((LEAST_TEXT_PX + 0.4) / scale).toFixed(2)}px`;
-      label.dataset.floored = "1";
     }
   }
 };
@@ -783,16 +812,18 @@ const fitPictureText = (picture) => {
   if (!picture.dataset.viewBox) return;
   picture.setAttribute("viewBox", picture.dataset.viewBox);
   for (const label of sized()) {
-    if (label.dataset.floored) { label.style.removeProperty("font-size"); delete label.dataset.floored; }
+    if (label.dataset.floored !== undefined) { label.style.fontSize = label.dataset.floored; delete label.dataset.floored; }
     unwrapLabel(label);
   }
+  widenForText(picture);
   for (let pass = 0; pass < 6; pass += 1) {
     const frame = picture.getBoundingClientRect();
     if (frame.width === 0) return;
     const [minX, minY, width, height] = picture.getAttribute("viewBox").split(/\s+/).map(Number);
     const unitsPerPixel = Math.max(width / frame.width, height / frame.height);
     for (const label of labels) unwrapLabel(label);
-    if (phoneText.matches) floorText(sized());
+    // A pop-up is drawn small at every width, so it keeps the floor even where the page's own pictures do not need it.
+    if (phoneText.matches || picture.closest(".term-pop")) floorText(sized());
     for (const label of labels) {
       const extraPx = wrapLabel(label, frame);
       if (extraPx > 0) pushDownBelow(labels, label, extraPx);
@@ -811,6 +842,8 @@ const fitPictureText = (picture) => {
     // nothing crosses the edge, so another pass would find the same
     if (Math.max(overflow.left, overflow.right, overflow.top, overflow.bottom) <= 0.5) break;
     picture.setAttribute("viewBox", [minX - overflow.left * unitsPerPixel, minY - overflow.top * unitsPerPixel, width + (overflow.left + overflow.right) * unitsPerPixel, height + (overflow.top + overflow.bottom) * unitsPerPixel].map((value) => Math.round(value * 100) / 100).join(" "));
+    // a wider font needs a wider canvas, which shrinks every letter: a question picture is then drawn wider to match
+    widenForText(picture);
   }
 };
 const bookMain = document.querySelector("main.ks3");

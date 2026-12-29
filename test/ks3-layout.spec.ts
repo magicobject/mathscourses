@@ -166,7 +166,7 @@ async function crossedLabels(page: Page, pictures: string) {
 }
 
 // A glossary pop-up draws its picture in a smaller box than the page does, so each one is opened and looked at.
-async function crossedPopUps(page: Page) {
+async function popUpProblems(page: Page, judge: (pictures: string) => Promise<string[]>) {
   const terms = await page.locator('[data-term-figure]').evaluateAll((figures) => figures.map((figure) => figure.getAttribute('data-term-figure') ?? ''));
   const problems: string[] = [];
   for (const term of terms) {
@@ -175,11 +175,13 @@ async function crossedPopUps(page: Page) {
     await link.evaluate((word) => { word.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); });
     await page.evaluate(() => new Promise((done) => { window.requestAnimationFrame(() => window.requestAnimationFrame(() => window.requestAnimationFrame(done))); }));
     await expect(page.locator('.term-pop svg').first(), `pop-up "${term}" opens with its picture`).toBeVisible();
-    problems.push(...(await crossedLabels(page, '.term-pop svg')).map((problem) => `pop-up "${term}": ${problem}`));
+    problems.push(...(await judge('.term-pop svg')).map((problem) => `pop-up "${term}": ${problem}`));
     await page.keyboard.press('Escape');
   }
   return problems;
 }
+
+const crossedPopUps = (page: Page) => popUpProblems(page, (selector) => crossedLabels(page, selector));
 
 // The only pictures where a line through a label is meant, each with its reason. Keep this list short.
 const MEANT: Readonly<Record<string, string>> = {
@@ -200,46 +202,189 @@ for (const url of pages) {
   });
 }
 
-// The phone protractors: their numbers belong to the marks, so none is ever moved.
-const protractors = ['figa', 'figb', 'figc', 'figd'].map((id) => `main svg[aria-labelledby^="${id}-t"] text.qfig-tick`).join(', ');
+// The measuring protractors: a question, hint or solution may name any number on either scale, so both are complete on every
+// screen, each number at its own angle. The outer scale starts at 0 on the right, the inner one at 0 on the left.
+const protractorIds = ['figa', 'figb', 'figc', 'figd'];
+const everyTenDegrees = Array.from({ length: 19 }, (_, step) => step * 10);
 
-async function protractorNumbers(page: Page) {
-  return page.locator(protractors).evaluateAll((numbers) => numbers.map((number) => ({
-    name: `${number.closest('svg')?.getAttribute('aria-labelledby')?.split(' ')[0]} ${number.textContent}`,
-    isShown: number.getClientRects().length > 0,
-    isMoved: number.getAttribute('x') !== number.getAttribute('data-x') || number.getAttribute('y') !== number.getAttribute('data-y'),
-    isOffColour: number.classList.contains('qfig-halo') && (() => {
-      let behind: Element | null = number.closest('svg');
-      while (behind && getComputedStyle(behind).backgroundColor === 'rgba(0, 0, 0, 0)') behind = behind.parentElement;
-      return getComputedStyle(number).stroke !== (behind ? getComputedStyle(behind).backgroundColor : 'rgb(255, 255, 255)');
-    })(),
-    hasHalo: number.classList.contains('qfig-halo'),
-  })));
+async function protractorFaults(page: Page) {
+  return page.evaluate(([ids, values]) => ids.flatMap((id) => {
+    const picture = document.querySelector(`main svg[aria-labelledby^="${id}-t"]`);
+    const centre = picture?.querySelector('circle')?.getBoundingClientRect();
+    if (!picture || !centre) return [`${id} is missing`];
+    const origin = { x: centre.x + centre.width / 2, y: centre.y + centre.height / 2 };
+    const numbers = [...picture.querySelectorAll<SVGTextElement>('text')].filter((label) => label.getClientRects().length > 0).map((label) => {
+      const box = label.getBoundingClientRect();
+      const x = box.x + box.width / 2 - origin.x;
+      const y = origin.y - (box.y + box.height / 2);
+      const matrix = label.getScreenCTM();
+      const px = matrix ? parseFloat(getComputedStyle(label).fontSize) * Math.hypot(matrix.a, matrix.b) : 0;
+      return { value: Number(label.textContent), degrees: (Math.atan2(y, x) * 180) / Math.PI, radius: Math.hypot(x, y), px, length: matrix ? label.getBBox().width * Math.hypot(matrix.a, matrix.b) : 0 };
+    });
+    const middle = (Math.max(...numbers.map((n) => n.radius)) + Math.min(...numbers.map((n) => n.radius))) / 2;
+    const faults = numbers.filter((n) => n.px < 11.95).map((n) => `${id} ${n.value} is ${n.px.toFixed(1)}px`);
+    // two numbers side by side on the same radius must not read as one ("13050")
+    for (const outer of numbers.filter((n) => n.radius > middle)) {
+      for (const inner of numbers.filter((n) => n.radius <= middle && Math.abs(n.degrees - outer.degrees) < 3)) {
+        const gap = outer.radius - inner.radius - (outer.length + inner.length) / 2;
+        if (gap < 3) faults.push(`${id} ${outer.value} and ${inner.value} are ${gap.toFixed(1)}px apart`);
+      }
+    }
+    for (const [scale, isOnScale] of [['outer', (radius: number) => radius > middle], ['inner', (radius: number) => radius <= middle]] as const) {
+      for (const value of values) {
+        const wanted = scale === 'outer' ? value : 180 - value;
+        // the two numbers at each end of the half turn are nudged up off the zero line
+        const found = numbers.some((n) => n.value === value && isOnScale(n.radius) && Math.abs(n.degrees - wanted) <= (wanted <= 30 || wanted >= 150 ? 5.5 : 1.5));
+        if (!found) faults.push(`${id} has no ${value} at ${wanted} degrees on the ${scale} scale`);
+      }
+    }
+    return faults;
+  }), [protractorIds, everyTenDegrees] as const);
 }
 
-test('/courses/ks3/y7-angles-basic.html keeps the same protractor numbers, on their marks, after a theme change and a resize', async ({ page }) => {
+test('/courses/ks3/y7-angles-basic.html shows both protractor scales in full at every width, after a theme change too', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/courses/ks3/y7-angles-basic.html');
   await openEverything(page);
-  const shownNames = async () => (await protractorNumbers(page)).filter((number) => number.isShown).map((number) => number.name).sort();
-  const onLoad = await protractorNumbers(page);
-  expect(onLoad.filter((number) => number.hasHalo).length).toBeGreaterThan(0);
-  expect(onLoad.filter((number) => number.isMoved)).toEqual([]);
-  const first = await shownNames();
-  const check = async () => {
-    await expect.poll(async () => (await protractorNumbers(page)).filter((number) => number.isOffColour).length).toBe(0);
-    await expect.poll(shownNames).toEqual(first);
-    expect((await protractorNumbers(page)).filter((number) => number.isMoved)).toEqual([]);
-  };
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await check();
-  await page.setViewportSize({ width: 360, height: 900 });
-  await page.setViewportSize({ width: 320, height: 900 });
-  await check();
-  await page.emulateMedia({ colorScheme: 'light' });
-  await check();
-  // desktop width, where a few of a protractor's numbers happen to line up like an axis
-  await page.setViewportSize({ width: 1280, height: 900 });
-  await expect.poll(async () => (await protractorNumbers(page)).filter((number) => number.isMoved)).toEqual([]);
+  await page.addStyleTag({ content: '.solution { display: block !important; }' });
+  const problems: string[] = [];
+  for (const [width, scheme] of [[320, 'light'], [390, 'light'], [481, 'dark'], [501, 'light'], [1280, 'light'], [390, 'dark']] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.evaluate(() => new Promise((done) => { window.setTimeout(done, 400); }));
+    problems.push(...(await protractorFaults(page)).map((fault) => `${width}px: ${fault}`));
+  }
+  expect(problems).toEqual([]);
 });
+
+// A number with a halo (a background of the page's colour behind it) takes the new colour when the theme changes.
+test('/courses/ks3/y8-straight-line-graphs.html redraws number halos in the page colour after a theme change', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/courses/ks3/y8-straight-line-graphs.html');
+  await openEverything(page);
+  const halos = () => page.locator('main svg.qfig-graph text.qfig-halo').evaluateAll((numbers) => numbers.map((number) => {
+    let behind: Element | null = number.closest('svg');
+    while (behind && getComputedStyle(behind).backgroundColor === 'rgba(0, 0, 0, 0)') behind = behind.parentElement;
+    return getComputedStyle(number).stroke === (behind ? getComputedStyle(behind).backgroundColor : 'rgb(255, 255, 255)');
+  }));
+  await expect.poll(async () => (await halos()).length).toBeGreaterThan(0);
+  for (const colorScheme of ['dark', 'light'] as const) {
+    await page.emulateMedia({ colorScheme });
+    await expect.poll(async () => (await halos()).filter((isPageColour) => !isPageColour).length).toBe(0);
+  }
+});
+
+// Lettering made large enough in the picture itself must not leave the picture smaller on a wide screen than it was.
+test('has combined-events, statistics and transformation pictures no narrower on a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  for (const [unit, id, leastPx] of [['y9-combined-events', 'y9ce-w', 395], ['y9-combined-events', 'y9ce-c', 395], ['y9-statistics-compare', 'y9sc-p', 410], ['y8-transformations', 'y8tr-6', 395]] as const) {
+    await page.goto(`/courses/ks3/${unit}.html`);
+    await openEverything(page);
+    await page.addStyleTag({ content: '.solution { display: block !important; }' });
+    await expect.poll(async () => (await page.locator(`main svg[aria-labelledby^="${id}-t"]`).boundingBox())?.width ?? 0, id).toBeGreaterThanOrEqual(leastPx);
+  }
+});
+
+// Above phone width. The column is wider than the 320px box a question picture is drawn in, so a label written small in the
+// picture's own units read at 8 to 11.9px on a tablet or a laptop. Superscripts and subscripts are smaller by design and are
+// not counted.
+const WIDE_SCREEN_WIDTHS_PX = [481, 501, 560, 768, 1280] as const;
+const SIZE_CHECKED_AT_PX: readonly number[] = [481, 501, 560, 768, 1280];
+const LAYOUT_CHECKED_AT_PX: readonly number[] = [501, 560, 768];
+const PHONE_WIDEST_PX = 500;
+const LEAST_MAIN_LABEL_PX = 12;
+
+// A worked solution stays out of sight (display: none) until a question is answered; its picture is measured all the same.
+// Set on each element: an added style sheet waits for a load event that never fires with the page's script switched off.
+const showSolutions = (page: Page) => page.evaluate(() => {
+  document.querySelectorAll<HTMLElement>('.solution').forEach((solution) => { solution.style.display = 'block'; });
+});
+
+// Above phone width every number on a graph is shown: a question or its solution may name any of them.
+const hiddenTickLabels = (page: Page) => page.locator('main svg.qfig-graph').evaluateAll((graphs) => graphs.flatMap((graph) => {
+  if (graph.getBoundingClientRect().width === 0) return [];
+  const hidden = [...graph.querySelectorAll('.qfig-label-minor, .qfig-label-hidden')].filter((label) => label.getClientRects().length === 0);
+  return hidden.length ? [`${graph.getAttribute('aria-labelledby')?.split(' ')[0]} hides ${hidden.length} numbers`] : [];
+}));
+
+async function smallMainLabels(page: Page, pictures: string) {
+  return page.locator(pictures).evaluateAll((found, least) => (found as unknown as SVGSVGElement[]).flatMap((picture, index) => {
+    if (picture.getBoundingClientRect().width === 0) return [];
+    const name = (picture.getAttribute('aria-labelledby') ?? `picture-${index}`).split(' ')[0];
+    return [...picture.querySelectorAll<SVGTextElement>('text, tspan:not(.sup, .sub, [baseline-shift])')].flatMap((label) => {
+      const words = [...label.childNodes].filter((node) => node.nodeType === 3).map((node) => node.textContent).join('').trim();
+      const matrix = label.getScreenCTM();
+      const style = getComputedStyle(label);
+      if (!words || !matrix || style.visibility === 'hidden' || style.display === 'none') return [];
+      const px = parseFloat(style.fontSize) * Math.hypot(matrix.a, matrix.b);
+      return px < least - 0.05 ? [`${name} "${words.slice(0, 30)}" is ${px.toFixed(1)}px`] : [];
+    });
+  }), LEAST_MAIN_LABEL_PX);
+}
+
+for (const url of pages) {
+  test(`${url} has picture labels of at least ${LEAST_MAIN_LABEL_PX}px above phone width`, async ({ page }) => {
+    test.slow(); // every picture and pop-up of a page, at five widths
+    const problems: string[] = [];
+    await page.setViewportSize({ width: WIDE_SCREEN_WIDTHS_PX[0], height: 900 });
+    await page.goto(url);
+    await openEverything(page);
+    await showSolutions(page);
+    // one page, resized, as a turned tablet does: the sizing has to follow
+    for (const width of WIDE_SCREEN_WIDTHS_PX) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.evaluate(() => new Promise((done) => { window.setTimeout(done, 400); }));
+      const at = `${width}px`;
+      const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (scrollWidth > width) problems.push(`${at}: the page is ${scrollWidth}px wide`);
+      const isSizeChecked = SIZE_CHECKED_AT_PX.includes(width);
+      if (isSizeChecked) problems.push(...(await smallMainLabels(page, 'main svg')).map((problem) => `${at}: ${problem}`));
+      if (width > PHONE_WIDEST_PX) problems.push(...(await hiddenTickLabels(page)).map((problem) => `${at}: ${problem}`));
+      // lettering that has grown can run into a line or another label: looked for where the column is narrowest and where it is full
+      if (LAYOUT_CHECKED_AT_PX.includes(width)) {
+        problems.push(...(await labelProblems(page, 0)).map((problem) => `${at}: ${problem}`));
+        problems.push(...(await crossedLabels(page, 'main svg')).map((problem) => `${at}: ${problem}`));
+      }
+      if (isSizeChecked) problems.push(...(await popUpProblems(page, (selector) => smallMainLabels(page, selector))).map((problem) => `${at}: ${problem}`));
+    }
+    expect(problems.filter((problem) => !Object.keys(MEANT).some((picture) => problem.includes(` ${picture} "`)))).toEqual([]);
+  });
+}
+
+// Making lettering bigger must never make a picture smaller: with the script running, each is at least as wide as without it,
+// so a width a page gives its own picture is kept.
+const pictureWidths = async (page: Page) => {
+  // not openEverything: its wait is a timer inside the page, which never fires with the page's script switched off
+  await page.evaluate(() => {
+    document.querySelectorAll('details').forEach((fold) => { fold.open = true; });
+    document.querySelectorAll<HTMLElement>('.solution, [hidden]').forEach((part) => { if (part.querySelector('svg')) part.hidden = false; });
+  });
+  await showSolutions(page);
+  await page.waitForTimeout(400);
+  return page.locator('main figure.qfig svg').evaluateAll((pictures) => pictures.map((picture, index) =>
+    ({ name: picture.getAttribute('aria-labelledby')?.split(' ')[0] ?? `picture-${index}`, width: picture.getBoundingClientRect().width })));
+};
+
+for (const url of pages) {
+  test(`${url} draws no picture narrower than the page wrote it`, async ({ page, browser, baseURL }) => {
+    const unscripted = await browser.newContext({ javaScriptEnabled: false, baseURL });
+    const asWritten = await unscripted.newPage();
+    const problems: string[] = [];
+    for (const width of [390, 560, 1280]) {
+      for (const opened of [page, asWritten]) {
+        await opened.setViewportSize({ width, height: 900 });
+        await opened.goto(url);
+      }
+      const written = new Map((await pictureWidths(asWritten)).map((picture) => [picture.name, picture.width]));
+      for (const { name, width: shown } of await pictureWidths(page)) {
+        const before = written.get(name);
+        if (before === undefined) problems.push(`${width}px: ${name} was not found without the script`);
+        else if (shown < before - 1) problems.push(`${width}px: ${name} is ${Math.round(shown)}px wide, written ${Math.round(before)}px`);
+      }
+    }
+    await unscripted.close();
+    expect(problems).toEqual([]);
+  });
+}

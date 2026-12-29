@@ -76,6 +76,7 @@ function renderStarterPage(starter) {
     <article class="st-panels">
       <section class="st-panel st-story" aria-labelledby="st-story-h">
         <h2 id="st-story-h">The story</h2>
+        ${(starter.portraits ?? []).map(renderPortrait).join('')}
         ${starter.story.map((paragraph) => `<p>${paragraph}</p>`).join('\n        ')}
       </section>
       <section class="st-panel st-task" aria-labelledby="st-task-h">
@@ -168,6 +169,14 @@ function renderFigure(starter) {
     default:
       throw new Error(`build-starters: unknown figure kind on starter ${starter.number}`);
   }
+}
+
+/** A person in the story, beside it: their name, and the picture's source and licence. @param {import('../src/starters/load.mjs').StarterPortrait} portrait */
+function renderPortrait(portrait) {
+  return `<figure class="figure st-figure st-photo st-portrait">
+          <img src="../images/starters/${portrait.src}" width="${portrait.width}" height="${portrait.height}" alt="${portrait.alt}" loading="lazy" decoding="async">
+          <figcaption>${portrait.caption} <small>Picture: ${portrait.credit}.</small></figcaption>
+        </figure>`;
 }
 
 /** The optional extra for anyone who finishes the task. @param {import('../src/starters/load.mjs').StarterPush} push */
