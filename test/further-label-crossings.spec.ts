@@ -18,6 +18,8 @@ const STRIKE_THROUGH_PICTURES = ['tf-minor-t', 'tf-telescoping-series-t'];
 // Faults that were there before any label was moved, each with the widths it shows at: a number with no clean place beside its own
 // tick (left where it was, which is better than losing it or moving it to another tick), and words that sit on their own line in a
 // picture drawn with a halo of its own. A new fault is never added here: move the label.
+// The cardioid and the rose to be read on the polar coordinates page are drawn exactly as they were (decision, 29 Dec 2026):
+// moved away from the line, "(1, π/2)" covered the axis number 1 and "O" read as belonging to -1. Their crossings are listed here.
 const LEFT_AS_THEY_WERE: Record<string, number[]> = JSON.parse(readFileSync(join(__dirname, 'support/further-crossings-left.json'), 'utf8'));
 
 type Shown = Record<string, Record<string, Record<string, string>>>;

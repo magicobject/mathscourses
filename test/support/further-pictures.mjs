@@ -11,9 +11,13 @@ export function openEveryPicture() {
 
 /**
  * Runs in the page: for each picture, the scale numbers and origin names a reader can see (not under a shape that covers them, nor
- * wiped out by the halo of words drawn later), and how many labels the picture has.
+ * wiped out, even in part, by the halo of words drawn later), and how many labels the picture has.
  */
 export function shownNumbers() {
+  // The share of a number's ink that another label's halo may cover before the number counts as lost. A covered "1" measured
+  // 0.38 and more; the closest neighbours that leave a number readable measured 0.19.
+  const COVERED_SHARE = 0.25;
+  const pen = document.createElement('canvas').getContext('2d');
   const pictures = {};
   for (const svg of document.querySelectorAll('main svg.graph-svg, main svg.term-svg')) {
     const picture = (svg.getAttribute('aria-labelledby') ?? '').split(' ')[0] || svg.getAttribute('aria-label');
@@ -25,13 +29,30 @@ export function shownNumbers() {
       return new DOMPoint(box.x + box.width / 2, box.y + box.height / 2).matrixTransform(label.getScreenCTM());
     };
     const isLater = (label, other) => Boolean(label.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING);
+    // The box of a label's own ink on the screen (not its line box, which holds room for ascenders and descenders), grown by
+    // "grow" of the picture's units for a halo.
+    const inkOf = (label, grow) => {
+      const style = getComputedStyle(label);
+      pen.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const ink = pen.measureText(label.textContent.trim());
+      const box = label.getBBox();
+      const baseline = label.getStartPositionOfChar(0).y;
+      const matrix = label.getScreenCTM();
+      const from = new DOMPoint(box.x - grow, baseline - ink.actualBoundingBoxAscent - grow).matrixTransform(matrix);
+      const to = new DOMPoint(box.x + box.width + grow, baseline + ink.actualBoundingBoxDescent + grow).matrixTransform(matrix);
+      return { left: from.x, right: to.x, top: from.y, bottom: to.y };
+    };
     const isHidden = (label) => {
       const middle = middleOf(label);
       if (covers.some((shape) => isLater(label, shape) && shape.isPointInFill(middle.matrixTransform(shape.getScreenCTM().inverse())))) return true;
       return labels.some((other) => {
         if (other === label || !isLater(label, other) || !getComputedStyle(other).paintOrder.startsWith('stroke') || getComputedStyle(other).stroke === 'none') return false;
-        const box = other.getBoundingClientRect();
-        return middle.x > box.left && middle.x < box.right && middle.y > box.top + 0.2 * box.height && middle.y < box.bottom - 0.2 * box.height;
+        // any large part counts, not only the middle: a halo over the top of "1" leaves only its foot
+        const own = inkOf(label, 0);
+        const halo = inkOf(other, parseFloat(getComputedStyle(other).strokeWidth) / 2);
+        const width = Math.min(own.right, halo.right) - Math.max(own.left, halo.left);
+        const height = Math.min(own.bottom, halo.bottom) - Math.max(own.top, halo.top);
+        return width > 0 && height > 0 && width * height > COVERED_SHARE * (own.right - own.left) * (own.bottom - own.top);
       });
     };
     const numbers = labels.filter((label) => /^([\u2212-]?(\d+(\.\d+)?i?|i)|O)$/.test(label.textContent.trim()) && !isHidden(label));

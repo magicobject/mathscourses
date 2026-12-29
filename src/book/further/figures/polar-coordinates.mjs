@@ -108,6 +108,13 @@ export function drawCurve(graph, equation, ranges, cls = 'curve') {
 /** `originName` moves the O from where plane() writes it, before it is kept clear of the curves. */
 export const finish = (graph, meta, originName = {}) => scaleNumbersOnTop(originNameClearOfCurves(moveOriginName(withoutEmptyText(graph.svg({ cls: 'graph-svg polar', ...meta })), originName)));
 
+/**
+ * A picture left as plane() writes it, with no label moved and no paper halo (class as-written, public/css/book-further.css):
+ * tried elsewhere, its labels read as belonging to something else or covered an axis number. A line through a label that plainly
+ * names the right thing is the smaller fault.
+ */
+const finishAsWritten = (graph, meta) => withoutEmptyText(graph.svg({ cls: 'graph-svg polar as-written', ...meta }));
+
 // ---- the four-quarter picture: four small polar grids, each placed where its quarter lies in the plane ----
 
 // ---- lesson 1 and 2 pictures with a triangle in them ----
@@ -401,9 +408,9 @@ export const FIGURES = {
     const graph = polarPlane(box);
     drawCurve(graph, CURVES.cardioid, RANGES.cardioid);
     graph.point(2, 0, { label: '(2, 0)', dx: -12, dy: -14, anchor: 'end' });
-    graph.point(0, 1, { label: '(1, \u03c0/2)', dx: -12, dy: -14, anchor: 'end' });
+    graph.point(0, 1, { label: '(1, \u03c0/2)', dx: 14, dy: -10 });
     graph.point(0, 0, { open: true });
-    return finish(graph, {
+    return finishAsWritten(graph, {
       id: 'polar-coordinates-cardioid',
       title: 'The cardioid r equals 1 plus cos theta, drawn on a polar grid',
       desc: 'A heart-shaped closed curve on a polar grid with dashed rings at distances 1 and 2. It is symmetrical about the initial line. It is furthest from the origin, at distance 2, on the positive x axis, where theta is 0. It passes through the point at distance 1 straight above the origin, where theta is pi over 2, and returns to the origin where theta is pi, with a point (a cusp) there. The curve is above and below the initial line in equal measure.',
@@ -537,11 +544,11 @@ export const FIGURES = {
     const box = BOXES.readRose;
     const graph = polarPlane(box);
     drawCurve(graph, CURVES.readRose, RANGES.readRose);
-    const picture = finish(graph, {
+    const picture = finishAsWritten(graph, {
       id: 'polar-coordinates-read-rose',
       title: 'A curve of equal petals meeting at the origin, on a polar grid with rings at distances 1 to 4',
       desc: 'A curve made of equal petals that all meet at the origin, drawn on a polar grid with dashed rings at distances 1 to 4. The petals are evenly spaced round the origin and all the same size. The curve is drawn only where r is not negative.',
-    }, { dx: -8, dy: 10 });
-    return picture;
+    });
+    return moveOriginName(picture, { dx: -8, dy: 10 });
   },
 };
