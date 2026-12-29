@@ -335,7 +335,8 @@ export const FIGS = {
   })(),
 
   'circle-general-form': (() => {
-    const p = eq({ xmin: -3, xmax: 7, cy: 1, xstep: 2, ystep: 1, bottom: 100 });
+    // The circle crosses the y-axis near 3 and -1, the x-axis beside 4 and runs through where "O" would go: those are left off.
+    const p = eq({ xmin: -2.5, xmax: 6.5, cy: 1, xstep: 2, ystep: 1, bottom: 100, origin: false, xtickFormat: (v) => (v === 4 ? '' : String(v).replace('-', '\u2212')), ytickFormat: (v) => ([-2, 1, 4].includes(v) ? String(v).replace('-', '\u2212') : '') });
     p.parametric((t) => 2 + 3 * Math.cos(t), (t) => 1 + 3 * Math.sin(t), 0, 2 * Math.PI);
     p.line(2, 1, 2 + 3 * Math.cos(0.9), 1 + 3 * Math.sin(0.9), { cls: 'tangent' });
     p.point(2, 1);

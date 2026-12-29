@@ -101,11 +101,12 @@ function naturalLogGraph(id, title, desc) {
 }
 
 function logGraph() {
-  const p = graph({ xmin: -1.5, xmax: 9.5, ymin: -3.3, ymax: 4, xstep: 2, ystep: 1 });
+  // Tall enough for each point's name to sit between the point and the x-axis.
+  const p = graph({ xmin: -1.5, xmax: 9.5, ymin: -3.3, ymax: 4, xstep: 2, ystep: 1, height: 440 });
   p.curve((x) => Math.log2(x), { from: 0.1 });
-  for (const [x, y] of [[1, 0], [2, 1], [4, 2], [8, 3]]) p.point(x, y, x === 1 ? {} : { label: `(${x}, ${y})`, dx: 10, dy: 24 });
+  for (const [x, y] of [[1, 0], [2, 1], [4, 2], [8, 3]]) p.point(x, y, x === 1 ? {} : { label: `(${x}, ${y})`, dx: 12, dy: 22 });
   p.text(1.2, -2.5, 'the y-axis is an asymptote', { cls: 'small', anchor: 'start' });
-  note(p, 'y = log_2 x passes through (1, 0)');
+  p.note(220, 428, 'y = log_2 x passes through (1, 0)', { cls: 'small', anchor: 'middle' });
   return p.svg({ id: 'tf-log-graph', title: 'Graph of y = log to the base 2 of x', desc: 'A curve that rises slowly to the right, passing through (1, 0), (2, 1), (4, 2) and (8, 3). It exists only to the right of the y-axis. As x gets close to 0 the curve drops down without ever touching the y-axis, which is an asymptote.', cls: TERM });
 }
 

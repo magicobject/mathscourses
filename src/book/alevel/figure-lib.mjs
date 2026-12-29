@@ -77,7 +77,7 @@ export function plane({
   xmin = -5, xmax = 5, ymin = -5, ymax = 5, xstep = 1, ystep = 1,
   width = 720, height = 440, left = 64, right = 48, top = 44, bottom = 52,
   grid = true, xlabel = 'x', ylabel = 'y', ticks = true, tickLabels = true, xtickFormat = null, ytickFormat = null, axes = true,
-  clearLabels = false,
+  clearLabels = false, origin = true,
 } = {}) {
   const w = width - left - right;
   const h = height - top - bottom;
@@ -126,7 +126,7 @@ export function plane({
       push(`<line class="tick" x1="${f(X(ay0) - 6)}" y1="${f(Y(y))}" x2="${f(X(ay0) + 6)}" y2="${f(Y(y))}"/>`);
       if (tickLabels) tickNumber({ x: X(ay0) - 12, y: Y(y) + 6, anchor: 'end', text: ytickFormat ? ytickFormat(y) : String(Math.round(y * 1000) / 1000), elsewhere: [{ x: X(ay0) + 12, anchor: 'start' }] });
     }
-    if (tickLabels && axes) tickNumber({ x: X(ay0) - 12, y: Y(ax0) + 32, anchor: 'end', text: 'O' });
+    if (tickLabels && axes && origin) tickNumber({ x: X(ay0) - 12, y: Y(ax0) + 32, anchor: 'end', text: 'O' });
   }
 
   underneath = parts.length;

@@ -30,12 +30,13 @@ function bowlFigure({ id, title, desc, xs, note, side }) {
 
 // A short tangent at each of three x-values with the sign of the gradient written beside it.
 function gradientSigns({ id, title, desc, f, xmin, xmax, ymin, ymax, marks, note, noteAt }) {
-  const p = small({ xmin, xmax, ymin, ymax, xstep: 1, ystep: 1 });
+  // The y-axis is at the left edge, so no curve runs under its numbers. "O" and "4" are left off: the curve uses that room.
+  const p = small({ xmin, xmax, ymin, ymax, xstep: 1, ystep: 1, origin: false, xtickFormat: (v) => (v === 4 ? '' : String(v)) });
   p.curve(f);
-  for (const [x, text, dy] of marks) {
+  for (const [x, text, dy, at = x] of marks) {
     p.tangent(f, x, { span: 0.45 });
     p.point(x, f(x), { label: '' });
-    p.text(x, f(x) + dy, text, { cls: 'alt' });
+    p.text(at, f(x) + dy, text, { cls: 'alt' });
   }
   p.text(noteAt[0], noteAt[1], note, { cls: 'alt' });
   return p.svg({ id, title, desc, cls: CLS });
@@ -150,7 +151,7 @@ export const FIGS = {
     title: 'A maximum point',
     desc: 'A hill-shaped curve with its top at (2, 3). Short tangents show the gradient: positive on the left of the top, zero at the top, and negative on the right.',
     f: (x) => 3 - (x - 2) * (x - 2),
-    xmin: -0.5, xmax: 4.5, ymin: -3, ymax: 5,
+    xmin: 0, xmax: 4.5, ymin: -3, ymax: 5,
     marks: [[1, 'positive', 1.4], [2, 'zero', 0.8], [3, 'negative', 1.4]],
     note: '', noteAt: [2, -2.4],
   }),
@@ -160,8 +161,8 @@ export const FIGS = {
     title: 'A minimum point',
     desc: 'A bowl-shaped curve with its lowest point at (2, minus 3). Short tangents show the gradient: negative on the left of the lowest point, zero at the lowest point, and positive on the right.',
     f: (x) => (x - 2) * (x - 2) - 3,
-    xmin: -0.5, xmax: 4.5, ymin: -5, ymax: 3,
-    marks: [[1, 'negative', -1.2], [2, 'zero', -0.9], [3, 'positive', -1.2]],
+    xmin: 0, xmax: 4.5, ymin: -5, ymax: 3,
+    marks: [[1, 'negative', -2, 0.75], [2, 'zero', -0.9], [3, 'positive', -2, 3.25]],
     note: '', noteAt: [2, 2.3],
   }),
 
