@@ -270,6 +270,21 @@ export const FIGURES = {
     });
   },
 
+  // ---- 1. the curve stays still and the y-axis moves 3 to the right ----
+  'graph-transformations-axes': () => {
+    const id = 'graph-transformations-axes';
+    const p = sketch(id, { xmin: -3.5, xmax: 4.5, ymin: -2, ymax: 13, rows: 1 });
+    keyRow(p, id, 0, 'curve', 'y = x^2, measured from the old axes');
+    draw(p, id, [{ name: 'f', fn: sq }]);
+    asymptote(p, id, { name: 'newaxis', x: 3, text: 'x = 3', at: [3, 2] });
+    mark(p, id, { name: 'v0', x: 0, y: 0, text: '(0, 0)' });
+    return finish(p, {
+      id,
+      title: 'The curve y = x squared stays still while the y-axis moves 3 to the right',
+      desc: 'A U-shaped curve, y equals x squared, with its lowest point at the marked point (0, 0). A dashed upright line, x = 3, shows where the new y-axis is. The lowest point of the curve is 3 to the left of the new axis.',
+    });
+  },
+
   // ---- 1. left: y = f(x) and y = f(x + 1) ----
   'graph-transformations-left': () => {
     const id = 'graph-transformations-left';
