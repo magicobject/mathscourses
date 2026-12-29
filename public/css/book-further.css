@@ -123,3 +123,23 @@
   .g-entry[class*="strand-fp-"] .g-fig{margin-left:-18px;margin-right:-18px;max-width:none;padding-left:0;padding-right:0;}
   .book[class*="strand-fp-"] .term-pop-fig svg{max-width:264px;}
 }
+
+/* Above phone width (481px and up) pictures were held narrower than their labels are drawn for: question pictures to
+   320px, pop-up pictures to 200px. Show them at a size where the same labels are 12px or more; nothing is redrawn
+   (test/further-figure-text.spec.ts measures 481, 560, 768 and 1280px). */
+@media (min-width:481px){
+  .book[data-book-id="further"] .qfig svg.graph-svg{max-width:560px;}
+  /* three tall pictures would be higher than a laptop window at that width; 400px keeps their labels over 12px */
+  .book[data-book-id="further"] .qfig svg.graph-svg:is([aria-labelledby^="further-loci-transformations-which-parabola-t"],[aria-labelledby^="matrix-transformations-describe-b-t"],[aria-labelledby^="determinants-which-area-t"]){max-width:400px;}
+  .g-entry[class*="strand-fp-"] .g-fig{max-width:360px;}
+  .g-entry[class*="strand-fp-"] .g-fig .term-svg{max-width:100%;}
+  body:has(.book[data-book-id="further"]) .term-pop:has(.term-pop-fig){width:min(22rem,calc(100vw - 16px));}
+  body:has(.book[data-book-id="further"]) .term-pop-fig svg{max-width:300px;}
+  body:has(.book[data-book-id="further"]) .term-pop-fig .svg-t.small{font-size:22px;}
+}
+/* Just past phone width a question box is still narrow: its picture uses the box's padding too, as on a phone. */
+@media (min-width:481px) and (max-width:600px){
+  .book[data-book-id="further"] .q{--box-side:21px;}
+  .book[data-book-id="further"] .q > :is(.qfig,.qfig-lg){margin-left:calc(-1 * var(--box-side));margin-right:calc(-1 * var(--box-side));}
+  .book[data-book-id="further"] .q > :is(.qfig,.qfig-lg) > figcaption{padding:0 var(--box-side);}
+}

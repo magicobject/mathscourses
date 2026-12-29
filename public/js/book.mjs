@@ -1015,12 +1015,12 @@ function enhanceTerms() {
       const rect = link.getBoundingClientRect();
       const width = Math.min(pop.offsetWidth, window.innerWidth - 16);
       const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-      const place = BOOK_ID === 'a-level' ? placeInView(rect, width, pop.offsetHeight, left) : { left, top: rect.bottom + 6 };
+      const place = BOOK_ID === 'a-level' || BOOK_ID === 'further' ? placeInView(rect, width, pop.offsetHeight, left) : { left, top: rect.bottom + 6 };
       pop.style.left = `${place.left + window.scrollX}px`;
       pop.style.top = `${place.top + window.scrollY}px`;
     };
     position();
-    if (BOOK_ID === 'a-level') whenAtRest(link, () => pop.isConnected, position);
+    if (BOOK_ID === 'a-level' || BOOK_ID === 'further') whenAtRest(link, () => pop.isConnected, position);
     link.setAttribute('aria-describedby', id);
     if (moveFocus) more.focus({ preventScroll: true });
     open = { link, pop, scrollY: window.scrollY, width: window.innerWidth };
