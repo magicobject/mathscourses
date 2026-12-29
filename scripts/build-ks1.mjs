@@ -58,15 +58,26 @@ function renderHub() {
   return `<main class="book ks1" data-book-page="hub">
   <section class="ks1-hero">
     <h1>Maths missions for Years 1 and 2</h1>
-    <p class="ks1-lead">Short, friendly maths missions for ages 5 to 7. Count, play and wonder with Pip, Dot, Duck and Captain Count.</p>
+    <p class="ks1-lead">Short, friendly maths missions for ages 5 to 7. Count, play and wonder with Pip, Dot and Duck.</p>
     <p>Your progress stays on this device. Nothing is sent anywhere.</p>
     <div class="ks1-controls" data-ks1-controls></div>
   </section>
+  <nav class="ks1-years ks1-adults" aria-label="For grown-ups">
+    <ul><li><a href="parents.html">For parents and carers</a></li></ul>
+  </nav>
   <nav class="ks1-years" aria-label="Jump to a year">
     <ul>${YEARS.map((year) => `<li><a href="#year-${year}">Year ${year}</a></li>`).join('')}</ul>
   </nav>
   ${YEARS.map(renderYear).join('\n  ')}
 </main>`;
+}
+
+// The guide for parents and carers (src/pages/courses/ks1/parents.html, as KS2 has): the counts come from the mission
+// folders, so the page never has a typed number of missions to go stale.
+function renderGrownUpPage(file) {
+  return readFileSync(join(root, `src/pages/courses/${BOOK}/${file}.html`), 'utf8').trimEnd()
+    .replaceAll('{mission-count}', () => String(missions.length))
+    .replace(/\{y(\d)-count\}/g, (_, year) => String(missions.filter((mission) => mission.year === Number(year)).length));
 }
 
 // The stage preview (plan phase 0 prototype): one hand-written page in src/book/ks1/preview/ that shows how a mission will
@@ -177,6 +188,12 @@ const pages = [
     title: 'KS1 Maths Missions | Maths Courses',
     description: 'Free maths missions for Key Stage 1 (Years 1 and 2, ages 5 to 7), read aloud, with counters, ten frames and number lines.',
     content: renderHub(),
+  },
+  {
+    slug: `courses/${BOOK}/parents`,
+    title: 'For parents and carers | KS1 Maths Missions | Maths Courses',
+    description: 'How the KS1 maths missions work, what the voice does, how to sit alongside your child, and what is kept on your device.',
+    content: renderGrownUpPage('parents'),
   },
   {
     slug: `courses/${BOOK}/answers-preview`,

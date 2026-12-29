@@ -24,14 +24,13 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
       }
       if (['/parents.html', '/parents-hate-maths.html', '/parents-homework.html', '/parents-how-children-learn.html'].includes(sitePage.path)) {
         // the owner's decision (15 Dec 2026): the Parents page is a way in for families. Outside the menu and footer it links
-        // only to the Courses page, the KS1 missions (which have no guide yet; owner decision, 29 Dec 2026), the three parents'
-        // guides (KS2, KS3, GCSE) and the "ready" checks they name: no topic,
+        // only to the Courses page, the four parents' guides (KS1, KS2, KS3, GCSE) and the "ready" checks they name: no topic,
         // answer key or A-level page.
         const familyLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-        const allowedFamilyLinks = new Set(['courses/', 'courses/ks1/', 'courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic']);
+        const allowedFamilyLinks = new Set(['courses/', 'courses/ks1/parents', 'courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic']);
         for (const href of familyLinks) expect(allowedFamilyLinks.has(href), `${sitePage.path} links to ${href}`).toBe(true);
         if (sitePage.path === '/parents.html') {
-          expect(familyLinks).toEqual(['courses/ks1/', 'courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic', 'courses/']);
+          expect(familyLinks).toEqual(['courses/ks1/parents', 'courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic', 'courses/']);
         }
         continue;
       }
