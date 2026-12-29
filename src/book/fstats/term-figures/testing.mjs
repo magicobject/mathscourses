@@ -29,7 +29,7 @@ const criticalRegion = poissonRegion({
     c.arrow(FIRST_IN_REGION - 0.4, 0.075, LAST_BAR + 0.4, 0.075, { both: true, cls: 'line-red' });
     c.text((FIRST_IN_REGION + LAST_BAR) / 2, 0.075, 'critical region', { cls: 'hi', dy: -12 });
     c.pixelText(160, 16, 'results that lead to rejecting H_0', { cls: 'nv' });
-    c.pixelText(160, 37, 'are very unlikely if H_0 is true', { cls: 'nv' });
+    c.pixelText(160, 42, 'are very unlikely if H_0 is true', { cls: 'nv' });
   },
 });
 
@@ -68,7 +68,7 @@ const pValue = (() => {
   c.text(3.3, 0.32, 'p-value:', { cls: 'hi', anchor: 'end' });
   c.text(3.3, 0.245, 'this area', { cls: 'hi', anchor: 'end' });
   c.pixelText(160, 16, 'if H_0 is true, how likely is a result', { cls: 'nv' });
-  c.pixelText(160, 37, 'at least this extreme?', { cls: 'nv' });
+  c.pixelText(160, 42, 'at least this extreme?', { cls: 'nv' });
   return c.done('A bell-shaped curve for the test statistic when the null hypothesis is true, with a dashed line at the observed value and the area under the curve beyond it hatched. An arrow labels that hatched tail area as the p-value.');
 })();
 
@@ -82,8 +82,8 @@ function twoCurves({ id, ariaLabel, decorate }) {
   c.path((x) => normalPdf(x, ALTERNATIVE_MEAN, 1), { cls: 'curve-b' });
   c.axisX({ ticks: [[CRITICAL_Z, 'critical value']], nameGap: 44 });
   c.seg(CRITICAL_Z, 0, CRITICAL_Z, 0.44, 'guide');
-  c.text(0, 0.42, 'H_0 true', { cls: 'nv' });
-  c.text(ALTERNATIVE_MEAN, 0.42, 'H_1 true', { cls: 'nv' });
+  c.text(0, 0.42, 'H_0 true', { cls: 'nv', dy: -5 });
+  c.text(ALTERNATIVE_MEAN, 0.42, 'H_1 true', { cls: 'nv', dy: -5 });
   decorate.after(c);
   return c.done(ariaLabel);
 }
@@ -96,7 +96,7 @@ const typeIError = twoCurves({
       c.arrow(2.9, 0.105, 2.0, 0.015, { cls: 'line-red' });
       c.text(2.9, 0.13, alpha, { cls: 'hi big halo' });
       c.pixelText(160, 16, 'Type I error: reject H_0', { cls: 'hi' });
-      c.pixelText(160, 37, 'although H_0 is true', { cls: 'hi' });
+      c.pixelText(160, 42, 'although H_0 is true', { cls: 'hi' });
     },
   },
 });
@@ -108,7 +108,7 @@ const typeIIError = twoCurves({
     after: (c) => {
       c.text(1.05, 0.03, beta, { cls: 'hi big halo' });
       c.pixelText(160, 16, 'Type II error: do not reject H_0', { cls: 'hi' });
-      c.pixelText(160, 37, 'although H_0 is false', { cls: 'hi' });
+      c.pixelText(160, 42, 'although H_0 is false', { cls: 'hi' });
     },
   },
 });
@@ -120,7 +120,7 @@ const powerOfATest = twoCurves({
     after: (c) => {
       c.text(3.0, 0.09, 'power', { cls: 'hi big halo' });
       c.pixelText(160, 16, 'power: reject H_0', { cls: 'hi' });
-      c.pixelText(160, 37, 'when H_0 is false', { cls: 'hi' });
+      c.pixelText(160, 42, 'when H_0 is false', { cls: 'hi' });
     },
   },
 });
@@ -160,7 +160,7 @@ const sizeOfATest = powerCurve({
     c.dot(0, powerAt(0));
     c.arrow(1.4, 0.17, 0.2, 0.07, { cls: 'line-red' });
     c.text(1.55, 0.40, 'size = P(reject H_0)', { cls: 'hi', anchor: 'start' });
-    c.text(1.55, 0.40, 'when H_0 is true', { cls: 'hi', anchor: 'start', dy: 21 });
+    c.text(1.55, 0.40, 'when H_0 is true', { cls: 'hi', anchor: 'start', dy: 26 });
     c.pixelText(160, 16, 'size: the curve at the', { cls: 'nv' });
     c.pixelText(160, 37, 'value in the null hypothesis', { cls: 'nv' });
   },
@@ -179,8 +179,8 @@ const chiSquaredStatistic = (() => {
   c.text(11.8, 0.125, 'reject H_0', { cls: 'hi', anchor: 'middle' });
   c.arrow(13.4, 0.065, 12.3, 0.008, { cls: 'line-red' });
   c.text(13.4, 0.065, '5%', { cls: 'hi', dy: -6 });
-  c.pixelText(160, 16, 'X^2 measures how far the data are', { cls: 'nv' });
-  c.pixelText(160, 37, 'from what H_0 predicts', { cls: 'nv' });
+  c.pixelText(160, 21, 'X^2 measures how far the data are', { cls: 'nv' });
+  c.pixelText(160, 42, 'from what H_0 predicts', { cls: 'nv' });
   return c.done('A curve for the chi-squared statistic that starts at zero, rises to a peak close to the left and then tails off to the right; it is skewed and never goes below zero. Its right-hand tail beyond a marked critical value is hatched as the rejection region.');
 })();
 

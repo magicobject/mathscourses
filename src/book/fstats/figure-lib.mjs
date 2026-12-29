@@ -400,8 +400,8 @@ export function scatterWithGuides({ meanLines, meanPoint = false, residuals = fa
     if (!Number.isFinite(meanX) || !Number.isFinite(meanY) || meanX < xmin || meanX > xmax || meanY < ymin || meanY > ymax) throw new Error('scatterWithGuides: the means must be inside the axes');
     extra.push(`<line class="guide mean-line" data-mean-x="${num(meanX)}" x1="${fmt(X(meanX))}" y1="${fmt(Y(ymin))}" x2="${fmt(X(meanX))}" y2="${fmt(Y(ymax))}"/>`);
     extra.push(`<line class="guide mean-line" data-mean-y="${num(meanY)}" x1="${fmt(X(xmin))}" y1="${fmt(Y(meanY))}" x2="${fmt(X(xmax))}" y2="${fmt(Y(meanY))}"/>`);
-    // With a line of x on y, whose name is at the top right, the name of the mean goes left of its line.
-    const [anchor, textX] = lineOfXOnY ? ['end', X(meanX) - 8] : anchoredAt(X(meanX));
+    // The name of the mean stands beside its line, never on it: to the left, unless there is no room there.
+    const [anchor, textX] = X(meanX) > 300 ? ['end', X(meanX) - 8] : ['start', X(meanX) + 8];
     extra.push(`<text class="svg-t small mean-label" x="${fmt(textX)}" y="${fmt(Y(ymax) + 22)}" text-anchor="${anchor}">${label(`mean of x = ${num(meanX)}`)}</text>`);
     extra.push(`<text class="svg-t small mean-label" x="${fmt(X(xmax) - 6)}" y="${fmt(Y(meanY) - 10)}" text-anchor="end">${label(`mean of y = ${num(meanY)}`)}</text>`);
   }
