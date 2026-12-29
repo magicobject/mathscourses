@@ -176,6 +176,11 @@ const CHECKS: Check[] = [
   { find: 'has the asymptotes x=-3 and y=2', answer: String(solveA((a) => a / (0 + 3) + 2, 4)), slips: [{ value: String(4 * 3), says: /left out the \+2/ }, { value: String(4 - 2), says: /last step/ }] },
   { find: 'first highest point of the new graph', answer: pt(img([90, 1], { a: 2, c: -30 })), slips: [{ value: pt([90 - 30, 2]), says: /moved the point to the left/ }, { value: pt([120, 1]), says: /left out the stretch/ }] },
   { find: 'y=f(2x+1)-2', answer: pt(img([-3, 6], { b: 2, c: 1, d: -2 })), slips: [{ value: pt([(-3 + 1) / 2, 4]), says: /added 1 instead of taking it away/ }, { value: pt([-3 - 1, 4]), says: /last step/ }] },
+  // one rule for x and y
+  { find: 'matching point on y+2=f(x)', answer: String(11 - 2), slips: [{ value: String(11 + 2), says: /moved the point up/ }] },
+  { find: 'graph of y+b=x^2+1 has its lowest point', answer: String(((x: number) => x * x + 1)(0) - -5), slips: [{ value: '-6', says: /above the x-axis/ }] },
+  { find: 'matching point on frac(y, 4)=f(x)', answer: String(4 * 8), slips: [{ value: String(8 / 4), says: /divided by 4/ }] },
+  { find: 'the y-axis is moved 5 to the right', answer: String(-(1 - 5)), slips: [{ value: '-4', says: /bracket must be 0/ }] },
 ];
 
 test('every typed key is recomputed, and every wrong-answer value is tied to the slip its message names', async () => {
@@ -210,7 +215,7 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
   }
   // the two "Push it!" questions are recomputed in their own test at the end of this file
   for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
-  expect(CHECKS.length).toBe(48);
+  expect(CHECKS.length).toBe(52);
   expect(qs.length).toBeGreaterThanOrEqual(55);
   expect(problems).toEqual([]);
 });
@@ -365,6 +370,7 @@ const full = { from: 0, to: 360 };
 const STATED: Record<string, Stated> = {
   'graph-transformations-base': { curves: [{ cls: 'curve', f: cub }], points: { r1: [-1, 0], r2: [1, 0], r3: [3, 0], yint: [0, 3] }, on: { r1: [0], r2: [0], r3: [0], yint: [0] }, roots: [{ x: -1 }, { x: 1 }, { x: 3 }] },
   'graph-transformations-up': { curves: [{ cls: 'curve', f: (x) => x * x }, { cls: 'curve-b', f: (x) => x * x + 3 }], points: { v0: [0, 0], v1: [0, 3] }, on: { v0: [0], v1: [1] } },
+  'graph-transformations-axes': { curves: [{ cls: 'curve', f: (x) => x * x }], points: { v0: [0, 0] }, on: { v0: [0] }, vlines: { newaxis: 3 } },
   'graph-transformations-left': { curves: [{ cls: 'curve', f: cub }, { cls: 'curve-b', f: (x) => cub(x + 1) }], points: { r1: [-2, 0], r2: [0, 0], r3: [2, 0] }, on: { r1: [1], r2: [1], r3: [1] } },
   'graph-transformations-vstretch': { curves: [{ cls: 'curve', f: cub }, { cls: 'curve-b', f: (x) => 2 * cub(x) }], points: { yint: [0, 6] }, on: { yint: [1] } },
   'graph-transformations-hstretch': { curves: [{ cls: 'curve', f: cub }, { cls: 'curve-b', f: (x) => cub(2 * x) }], points: { r1: [-0.5, 0], r2: [0.5, 0], r3: [1.5, 0] }, on: { r1: [1], r2: [1], r3: [1] } },
