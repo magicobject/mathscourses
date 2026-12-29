@@ -248,8 +248,8 @@ test('/courses/ks3/y7-angles-basic.html keeps the same protractor numbers, on th
 
 // Above phone width. The column is wider than the 320px box a question picture is drawn in, so a label written small in the
 // picture's own units read at 8 to 11.9px on a tablet or a laptop. Superscripts and subscripts are smaller by design and are
-// not counted. At 501px the column is at its narrowest and a protractor cannot yet reach 12px, so there only the layout is
-// checked for hidden numbers and sideways scroll.
+// not counted. Until the column is wide enough (about 555px) a few pictures (protractors, tree diagrams, two graphs) cannot
+// yet reach 12px, so at 501px only hidden numbers and sideways scroll are checked.
 const WIDE_SCREEN_WIDTHS_PX = [481, 501, 560, 768, 1280] as const;
 const SIZE_CHECKED_AT_PX: readonly number[] = [481, 560, 768, 1280];
 const LAYOUT_CHECKED_AT_PX: readonly number[] = [560, 768];
@@ -339,8 +339,9 @@ for (const url of pages) {
       }
       const written = new Map((await pictureWidths(asWritten)).map((picture) => [picture.name, picture.width]));
       for (const { name, width: shown } of await pictureWidths(page)) {
-        const before = written.get(name) ?? 0;
-        if (shown < before - 1) problems.push(`${width}px: ${name} is ${Math.round(shown)}px wide, written ${Math.round(before)}px`);
+        const before = written.get(name);
+        if (before === undefined) problems.push(`${width}px: ${name} was not found without the script`);
+        else if (shown < before - 1) problems.push(`${width}px: ${name} is ${Math.round(shown)}px wide, written ${Math.round(before)}px`);
       }
     }
     await unscripted.close();
