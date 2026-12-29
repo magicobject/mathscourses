@@ -82,16 +82,17 @@
     <div class="solution"><p>Look to the right side of the shoe.</p><p>You see the flower.</p><p>So the flower is right of the shoe.</p></div>
   </div>
   <div class="q" data-answers="3" data-mode="value">
-    <p class="qtext">Pip goes forwards 5 steps, back 2. How far now?</p>
-    <ol class="ladder"><li>Back takes steps away.</li><li>Take 2 from 5.</li></ol>
-    <ul class="wrong"><li data-if="7">That adds them. Back takes away.</li><li data-if="2">That is the way back.</li></ul>
-    <div class="solution"><p>Pip goes forwards 5 steps.</p><p>Back 2 steps takes 2 away.</p><p>5 take away 2 is 3 steps.</p></div>
+    {line:0-5:start=0:jumps=+1,+1,+1,+1,+1}
+    <p class="qtext">Pip starts at 0. Pip goes forwards 5 steps, then back 2. Which number is Pip on now?</p>
+    <ol class="ladder"><li>Pip goes forwards from 0 to 5.</li><li>Now go back 2 steps from 5.</li></ol>
+    <ul class="wrong"><li data-if="7">That goes forwards 2 more. Go back 2.</li><li data-if="2">That is how many steps back. Start at 5.</li><li data-if="5">Pip is there first. Now go back 2.</li></ul>
+    <div class="solution"><p>Pip goes forwards from 0 to 5.</p><p>Then Pip goes back 2 steps.</p><p>5 take away 2 is 3.</p><p>So Pip is on 3.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Dot looks at you. Is Dot&rsquo;s left on your left?</p>
     <ul class="options">
       <li data-correct>No</li>
-      <li data-why="Facing you, it swaps over.">Yes</li>
+      <li data-why="Dot looks at you. The sides swap over.">Yes</li>
     </ul>
     <ol class="ladder"><li>Stand face to face.</li><li>Lift your hands and look.</li></ol>
     <div class="solution"><p>No. Dot looks the other way.</p><p>So the sides swap over.</p><p>Dot&rsquo;s left is on your right.</p></div>
@@ -113,6 +114,9 @@
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can say where things are.">
   <h2>You did it!</h2>
+  {scene:toy=1.2,box=2.2}
   <p class="say">Well done!</p>
   <p class="say">You know left, right, above and below.</p>
+  <p class="say">Pip looks left of the box.</p>
+  <p class="say">The toy is there!</p>
 </section>

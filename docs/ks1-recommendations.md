@@ -85,7 +85,7 @@ Status: to do. This changes the owner's decision of 22 Dec 2026 on the three cho
 1. R1, R2, R3, R8 (part), R10, R12, R21: built in the PR that adds this file.
 2. Recordings for R1 to R3 (the reasons and clues, in the course voice): made in the same PR. A reason or clue edited later needs its clip made again, as for any spoken line.
 3. R3: done with step 1. R4, R16 and R20 (pictures in the reason, a backwards question, the hook answered) go with the page fixes listed in "Found while rewriting the reasons" below, mission by mission.
-4. R5, R6 (reading), R9 and R14 are built. Next: R19 (the star fills as questions are answered), R7 and R11.
+4. R5, R6 (reading), R9 and R14 are built. R11 is built (the full instructions stay in the welcome mission only). R19 is largely met by the question dots of R9. Next: R7, then R4, R16 and R20.
 5. R13 and R14 after the owner confirms them; then R15, R17, R18.
 
 ## Questions for the owner
@@ -94,99 +94,32 @@ Status: to do. This changes the owner's decision of 22 Dec 2026 on the three cho
 3. R14: number buttons instead of the typing box for answers up to 20?
 4. R17: remember finished missions on the device, as KS2 does?
 
-## Found while rewriting the reasons (29 Dec 2026)
-Things the six rewriters and three checkers saw on the pages and did not change, because they were asked to touch the reasons only. None is a wrong answer: the checkers confirmed every marked answer, verdict and example. Each line is a small page fix; most belong to four kinds, which are worth fixing as kinds:
-- **No picture on the question** although the mission taught the idea with one (number line, clock, coins, shapes). The child has nothing to look at or count.
-- **The question does not say what is asked** ("How many?", "Now?", "Which one is right?"): fine on paper beside a teacher, not by ear.
-- **"Is it true?" statements that are not general**, or whose examples are not cases of the statement (see R13).
-- **Words by ear**: a bare "?" or "__" in a question, a clue that points at a picture on an earlier step, a word the mission has not used.
+## Page fixes (29 Dec 2026)
+The six rewriters and three checkers of the reasons listed 89 things they saw on the pages and did not change. Those were then fixed, by three authors working on separate missions, and every changed line was checked against its question, answer, picture and tool by a reviewer who had not written it (five more corrections came from that check). 54 mission pages changed. The original list is in this file's history (PR 872).
 
-- y1-add-sub-problems claim "When Dot gives, you take away.": hard by ear; turns on whose sweets are counted.
-- y1-add-sub-problems "Pip has 7 apples. Some are red. Some are green.": the question text asks nothing; the tool says "part 1" and "part 2", not red and green.
-- y1-clocks claim "The short hand points right at a number.": "right" means "exactly" here but is taught as a direction. Suggest "always points at a number".
-- y1-clocks "Which number does the long hand point to at half past?" and the "1 hour later / earlier" questions: no clock picture; "What hour comes" is odd.
-- y1-clocks "Make the clock show half past 6.": clues say "move the long hand" but the tool has only "1 hour" and "half an hour" buttons.
-- y1-compare, y1-count-100, y1-count-20, y1-count-steps claims "Every group has more than 6" and the like: every group of what? In y1-count-20 the case against is 20 itself, a subtle point.
-- y1-compare "Pip has 6 stars. Dot has the same. How many?": whose?
-- y1-compare "Make both sides the same": the clue and reason describe only adding 3 on the left; taking 3 from the right is as good.
-- y1-bonds-10 and y1-bonds-20 clue "Count on from the first number": means counting on 9 from 11.
-- y1-bonds-20 "Find a new pair.": check in the browser that the starting pair is not accepted without a move.
-- y1-add-20 "Make 18 with 2 parts.": starts at 9 and 6 with nothing saying why.
-- y1-add-20 "9 + 6 = how many?": the picture shows only the 9 apples; a child who counts the picture gets 9.
-- y1-add-sub-language "What is 3 + 5?": the clue swaps the order before the mission has taught that order does not matter. "Find ? in 7 = 5 + ?" is awkward read aloud.
-- y1-count-20 "Which is a teen number?": 11 and 12 are left unclear; a slip line says "Teen numbers are more than 10".
-- y1-days-months sticker step: "Monday to Saturday is 5 days." A child counting the names gets 6. Suggest "Pip must wait 5 days."
-- y1-days-months claim "Tomorrow will be a school day.": relies on knowing Saturday is not a school day; the mission never says so.
-- y1-fact-families "What is ? in 7 = ? − 9?": the hardest item (answer 16, equals sign first, missing whole); hard to follow by ear. Probably too hard to end a Year 1 mission.
-- y1-fact-families "Make 6 with 2 parts. Find every pair.": the page never says how many pairs there are, or that 2 and 4 is counted apart from 4 and 2.
-- y1-fact-families claim "Add in any order": the example "6 + 6 = 12" shows no change of order.
-- y1-mass-capacity "A cake is as heavy as 7 blocks...": long question, "blocks" where the mission says "brick", and no picture.
-- y1-mass-capacity "The sides are level. What does that mean?": the right choice "One is as heavy as the other" is awkward; "Both are empty" is an odd wrong choice.
-- y1-mass-capacity "Which jug has more water in it?": choices are "The first jug / The second jug" but the pictures have no labels.
-- y1-mass-capacity, y1-position, y1-doubles-halves, y1-equal-groups hooks: each asks a question the page never answers (see R20).
-- y1-money "Which one is a note?" and "Which is worth the most?": no picture on the question; a clue says "Look back at the pictures", which are on an earlier step.
-- y1-position "Pip goes forwards 5 steps, back 2. How far now?": does not say from where; no number line picture though the mission taught it with one.
-- y1-position "Dot looks at you. Is Dot's left on your left?": very abstract with no picture; a slip message uses "Facing".
-- y1-length-height "A pencil is 3 longer.": drops the unit.
-- y1-length-height claim "A tall thing is long when you lay it down": the example that does not fit ("A short sock") is not a tall thing.
-- y1-one-more-less claim "1 less than a number is always more than 5": arbitrary; the 5 has no link to the mission. "Pip shows you" says "6 add 1 is 7" (house style: makes).
-- y1-halves and y1-quarters "Is the pink part a half / a quarter?": check in the drawn picture which part is pink.
-- y1-quarters claim "On one cake, a quarter is less than half": the claim is about a cake, the examples about numbers.
-- y2-as-problems "Try it": "On this page" says 7 questions; the step has 8.
-- y1-sub-20 "Put 5 counters in 2 parts. Find every pair.": never says how many to find or that 2 and 3 differs from 3 and 2; it is an adding task in a take-away mission with no line linking the two.
-- y1-sub-20 "What is 15 − 15?", "What is 20 − 7?", "Which is 12 − 5?": no picture or number line on the question, though the mission teaches hopping back on a line.
-- y1-turns "The arrow points right. Quarter turn right. Now?" (and three like it): "right" is both a direction and a way of turning; "Now?" is not a full question by ear; the clue "Go back like a backwards clock." is hard to picture; the picture is a still arrow, not the turn tool.
-- y1-turns claim "2 half turns get you back.": the example "Start up, turn half only" is not a case of 2 half turns.
-- y1-shapes-2d "Make a square" play step: 4 counters on a ten frame mark corners, not a square.
-- y1-shapes-2d claim "A shape with 4 sides is a square.": examples are objects (door, window) with no picture.
-- y1-shapes-3d and y1-shapes-2d: choices are bare letters A, B, C; check the pictures are labelled on the built page.
-- y1-shapes-3d "Which box shape has all square faces?": a pyramid is offered but is not a box shape.
-- y1-shapes-3d "A cube sits on a table. How many faces touch the table?": the slip message for 4 talks of corners; a child saying 4 is more likely counting side faces.
-- y1-shapes-3d "Count blocks" play step: the tool is a ten frame, unrelated to solid shapes.
-- y1-tens-ones "Which number is 5 tens and 2 ones?": only two choices.
-- y1-welcome and y1-compare "Tap the group that has more / fewer": the choices print the counts ("7 birds"), so the child need not count.
-- y2-arrays-groups "Which one says share?": the clue points at the hook, where no ÷ sign is shown.
-- y2-arrays-groups bare "4 × 3 = ?", "10 ÷ 2 = ?", "5 × 2 = ?": no picture or array tool in a mission about arrays. Hook says "rows" but the picture is groups.
-- y2-as-problems "Which one is right?": vague by ear. "Which one checks it?": the inverse check is shown once only.
-- y2-add-ones-tens "What is 58 + 4?": the slip says "Swap 10 ones for 1 ten" with no place-value tool on the question.
-- y2-data-questions "How many more apples than pears?": the pictogram draws plain circles, not apples and pears; only the row labels say which is which.
-- y2-data-questions "How many fewer red than blue?": red and blue what? No noun. The clue "Count up from red. Stop at blue." is vague by ear.
-- y2-data-questions "How many children did Pip ask?": nothing says what hot and cold mean, or that each tally line is a child, until the clue.
-- y2-data-questions "Which question can this chart answer?": abstract for this age; the wrong choice "Who likes plums?" is plausible and its message is subtle.
-- y2-data-questions claim "A chart tells us why children like cats." and y2-compare-measures claim "2 is more than 1, so 2 centimetres beats 1 metre.": verdict is no, yet one example is marked as fitting. Check the marking. "Beats" is an odd word for "is longer than".
-- y2-compare-measures "A door is 90 centimetres wide. A gate is half as wide.": half of 90 is not taught in the mission.
-- y2-compare-measures sign questions and y2-compare-order "26 __ 62": choices are bare symbols; the second has no data-say, so "?" or "__" may be read oddly.
-- y2-capacity-temperature claim "A tall cup holds more than a short one.": example uses "flask" and "thimble".
-- y2-length "A red bar is 30 centimetres. It is twice the blue bar.": backwards "twice" with no picture; a rods picture would help.
-- y2-length first question (ruler at 9): clue and slips say "Count on from 5" though every centimetre is numbered.
-- y2-mass "A plum is 60 grams. An apple is 40 grams more. How heavy?": does not say which fruit.
-- y2-mass clue "Both means add": a keyword rule that misleads elsewhere.
-- y2-fractions-2-4-3-4 "3 quarters of a number is 6. What is the number?": very hard by ear with no picture.
-- y2-fractions-2-4-3-4 claim "On one cake, 2 quarters make half.": examples are about numbers, not a cake; "half 4" is clipped.
-- y2-md-facts "7 × 5 = 35. What is 35 ÷ 5?": second clue "Count in 5s to 35" works against the inverse idea.
-- y2-md-facts and y2-facts-20 "no" claims: examples only assert ("2 ÷ 10 is not 5"); one slip is beyond the mission.
-- y2-count-steps claim "Count in 5s. Any number you say is more than 20.": no start given; awkward by ear.
-- y2-pictograms-blocks "2 more boats come. How many boat pictures now?" (boat 4, car 6): the answer 6 is also the car row's count, so reading the wrong row is marked right.
-- y2-movement "Arrow down. 1 right angle clockwise. Now?": the clue "Think of 6 on a clock. What comes after it?" leads to 7, not to "left".
-- y2-movement "Now?" questions: clipped; say "Which way does it point now?". The claim "Clockwise and anticlockwise end the same." is vague by ear.
-- y2-shapes-2d "How many corners does this shape have?": the first clue says "Put a finger on one side". The hexagon question has no picture. A claim's example calls a circle's edge a "side".
-- y2-shapes-3d "How many faces does a cube have?", "What shape is at the bottom of a cone?", "Which shape has no edges?": no picture; the cone is not shown in the mission.
-- y2-shapes-2d and y2-shapes-3d Play first: the ten frame is a weak fit; the 3D one relies on "a cube from home".
-- y2-md-problems "There are 6 groups of 10. Which one is right?": right for what? Build it "Make 3 trays of 10": the lines do not say how many times to press.
-- y2-money "What is the fewest coins that make 70p?": the child types a count (2) but may type 70; no slip message for 70.
-- y2-sub-two-digit claim "You need to swap a ten to take away.": the mission never shows swapping a ten for taking away; it teaches number-line jumps.
-- y2-sort-shapes "Which rule puts these together?": messages say "ball" and "tin" where the choices say sphere and cylinder.
-- y2-sort-shapes "A shoe box goes with which shape?" and "5 shapes. 2 have corners. How many have none?": no picture.
-- y2-tally-tables "2 bundles and 3 single lines. How many?": does not say what is counted. "Pip sees 12 ducks. Which tally is right?": choices are words, not tally pictures.
-- y2-tally-tables claim "A tally bundle always shows 5.": the example that does not fit is not a bundle at all.
-- y2-time-facts "Which takes the longest?" (2 hours / 90 minutes / 1 hour): the slip for 90 minutes never says it is less than 2 hours; a big step from "60 minutes is 1 hour".
-- y2-time-facts "Pip starts at quarter past 3 and stops at 25 to 4.": 15 words, and "25 to 4" is not taught here.
-- y2-time-facts claim "100 minutes is the same as 1 hour.": a true money fact ("100 pence is £1") is offered as a case.
-- y2-time-five-minutes "At 40 minutes past, where does the long hand point?" and "5 minutes to 4": no clock picture; does not say "which number". A clue refers to a clock that is not shown.
-- y2-tens-ones claim "A number with more tens is more.": both slip messages and the first clue are the same sentence.
-- y2-thirds-quarters claim "On one cake, a third is more than a quarter.": examples are numbers, not a cake; a slip points at pictures several steps back.
-- y2-times-10, y2-times-2, y2-times-5 "Which number is in the N times table?": "times table" is not used before this question.
-- y2-sub-ones-tens claim "Take away 10 and the ones are the same.": no slip messages for the wrong choices.
-- y2-compare-measures "1 metre ? 100 centimetres. Which sign?" and y2-compare-order "Which goes in 26 __ 62?": no spoken form, so the voice reads the bare "?" and "__".
-- y2-fractions-2-4-3-4 and y2-arrays-groups: a slip message points at circles or counters that are not on that step.
-- y2-sub-ones-tens: reasons and clues say "minus" where the house word is "take away" (changing it makes the sentences 9 words).
+What was done, by kind:
+- **A picture on the question.** Questions that asked about a clock, coins, shapes, a number line or counters with nothing to look at now carry the picture or tool in their own block (one question is on the screen at a time, so a clue can no longer point at "the picture above"). In y1-turns the still arrow is now the turn tool, so the child can make the turn.
+- **The question says what is asked.** "How many?" says of what; "Now?" became "Which way does it point now?"; "Which one is right?" became "Which one finds the total?"; whose, and from where, are said.
+- **"Is it true?" examples are cases of the statement**, and a vague statement is made exact (y1-count-20, y1-compare, y1-quarters, y2-fractions-2-4-3-4, y2-thirds-quarters, y2-md-facts, y2-facts-20, y2-tally-tables, y2-time-facts, y2-sub-two-digit, y1-turns, y1-length-height, y1-fact-families).
+- **By ear.** A written "?" or "__" has its own spoken words (`data-say`); "minus" in words became "take away"; a ball and a tin are a sphere and a cylinder where the question shows those; "Type" became "Tap".
+- **Counts and numbers.** y2-as-problems says 8 questions; half of 90 became half of 80; a chart no longer has the answer as another row's count.
+- **The opening question is answered** on the sticker step of y1-mass-capacity, y1-position, y1-doubles-halves and y1-equal-groups (R20, for those four).
+
+Left as they are, each needing a tool, a new kind of picture or a decision:
+- y1-shapes-3d, y2-shapes-2d, y2-shapes-3d "Play first": the tool is a ten frame; a shapes tool does not exist yet.
+- y1-mass-capacity cake and bun: no picture of bricks on a balance. y1-position "Dot looks at you": no picture of a figure facing the child. y2-shapes-3d "bottom of a cone": the cone picture's description names the base. y2-tally-tables "Which tally is right?": choices cannot be pictures.
+- y2-length red and blue bars: the strips picture's description gives lengths in steps (20 and 10) beside a 30 centimetre question; it needs a way to hide them.
+- y1-bonds-20 "Find a new pair": a move and a move back leaves 10 and 10, which is accepted.
+- A written "?" with no spoken form remains in y1-bonds-10, y1-bonds-20, y1-add-sub-language and y1-fact-families (the voice reads "what"), and "Find every pair" in y1-bonds-10 and y1-add-sub-language does not say how many pairs there are.
+
+For the owner to decide:
+1. y1-turns: with the tool in each question the child can press the turn and read where the arrow points. That is doing, not working out. Keep, or take the tool out of the last questions?
+2. y1-fact-families ends on "7 = ? − 9" (answer 16): too hard to end a Year 1 mission?
+3. y1-one-more-less claim "1 less than a number is always more than 5": the 5 is arbitrary; replace the claim?
+4. y1-sub-20 and y1-fact-families now say how many pairs there are before the child finds them. It helps, and it gives the count away.
+5. y1-add-20 "9 + 6": the picture now shows all 15 apples, so the answer can be counted.
+6. y1-compare "Tap the most": the child taps the number on the number buttons, not one of the three numbers shown; a choose-one question would fit the words better.
+7. y2-data-questions "Which question can this chart answer?" and y2-time-facts "Which takes the longest?" (90 minutes against 2 hours): too big a step?
+8. y2-shapes-2d: is a circle's edge "1 curved side"? The claim's only case against depends on it.
+9. y2-sub-two-digit claim, reworded by the checker to "Take away the ones. You always go past a ten.": confirm the wording.
+10. y2-count-steps "Count in 5s from 0. Each number is more than 20." is marked "some of the time"; strictly it is "no".
