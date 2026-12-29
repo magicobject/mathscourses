@@ -28,9 +28,9 @@ function degPlane({ xmin = -40, xmax = 400, ymin = -1.5, ymax = 1.5, ystep = 1, 
 }
 
 /** A graph in radians (x axis marked every pi/2). */
-function radPlane({ xmin = -0.5, xmax: xhi = 2 * PI + 0.5, ymin = -1.5, ymax = 1.5, ystep = 1, xtickFormat = piLabel, factory = plane } = {}) {
+function radPlane({ xmin = -0.5, xmax: xhi = 2 * PI + 0.5, ymin = -1.5, ymax = 1.5, ystep = 1, xtickFormat = piLabel, factory = plane, ...more } = {}) {
   return factory({
-    width: 440, height: 300, left: 52, right: 44, top: 40, bottom: 52, xmin, xmax: xhi, ymin, ymax, xstep: PI / 2, ystep, xtickFormat,
+    width: 440, height: 300, left: 52, right: 44, top: 40, bottom: 52, xmin, xmax: xhi, ymin, ymax, xstep: PI / 2, ystep, xtickFormat, ...more,
   });
 }
 
@@ -270,12 +270,17 @@ function secantGraph() {
 }
 
 function cosecantGraph() {
-  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2, xtickFormat: (v) => (Math.abs(v - 1.5 * PI) < 1e-6 ? '' : piLabel(v)) });
+  // Placed by hand: pi and 2 pi beside their dashed lines, 3 pi/2 above the axis, and -2 and -4 right of the y-axis,
+  // clear of the branch left of it. No "O": the sine curve runs through its place.
+  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2, origin: false, xtickFormat: (v) => (Math.abs(v - PI / 2) < 1e-6 ? piLabel(v) : ''), ytickFormat: (v) => (v > 0 ? String(v) : '') });
   p.vline(PI).vline(2 * PI);
   p.curve(Math.sin, { cls: 'curve-b' });
   p.curve((x) => 1 / Math.sin(x));
+  p.text(PI, 0, piLabel(PI), { cls: 'small', anchor: 'end', dx: -8, dy: 32 });
+  p.text(2 * PI, 0, piLabel(2 * PI), { cls: 'small', anchor: 'start', dx: 8, dy: 32 });
   p.text(1.5 * PI, 0, piLabel(1.5 * PI), { cls: 'small', dy: -12 });
-  p.text(4.7, 2.6, 'y = cosec(x)', { cls: 'alt' });
+  for (const y of [-2, -4]) p.text(0, y, String(y).replace('-', '\u2212'), { cls: 'small', anchor: 'start', dx: 12, dy: 6 });
+  p.text(1.5 * PI, 2.6, 'y = cosec(x)', { cls: 'alt small' });
   p.note(220, 292, 'dashed: y = sin(x)', { cls: 'small', anchor: 'middle' });
   return p.svg({ id: 'tf-cosecant-function', title: 'Graph of y = cosec(x)', desc: 'The curve y equals cosec(x), drawn from a little below 0 to a little above 2 pi, with the dashed curve y equals sin(x) for comparison. Cosec(x) is at least 1 or at most minus 1. It has vertical asymptotes at 0, pi and 2 pi. It touches 1 at pi over 2 and minus 1 at 3 pi over 2.', cls: TERM });
 }

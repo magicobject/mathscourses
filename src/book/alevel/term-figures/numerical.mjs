@@ -16,9 +16,9 @@ function changeOfSignGraph() {
   const p = graph({ xmin: 0.3, xmax: 2.3, ymin: -3, ymax: 6, xstep: 1, ystep: 3, tickLabels: false });
   p.text(1, 0, '1', { cls: 'small', dy: -14 }).text(2, 0, '2', { cls: 'small', dy: 32 });
   p.curve(f1);
-  p.point(1, f1(1), { label: 'f(1) < 0', dx: 12, dy: 34 });
+  p.point(1, f1(1), { label: 'f(1) < 0', dx: -8, dy: 40, anchor: 'end' });
   p.point(2, f1(2), { label: 'f(2) > 0', dx: -12, dy: -2, anchor: 'end' });
-  p.point(1.3247, 0, { open: true, label: 'root', dx: 8, dy: -16 });
+  p.point(1.3247, 0, { open: true, label: 'root', dx: 12, dy: 30 });
   return p.svg({ id: 'tf-change-of-sign', title: 'A change of sign', desc: 'The curve y equals x cubed minus x minus 1. At x equals 1 the curve is below the x-axis, marked f(1) less than 0. At x equals 2 it is above the axis, marked f(2) greater than 0. The curve is unbroken, so it must cross the axis between them, at the root marked with an open circle.', cls: TERM });
 }
 

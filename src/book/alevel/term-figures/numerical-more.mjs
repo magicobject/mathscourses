@@ -89,7 +89,7 @@ function startingValue() {
   const p = graph({ xmin: 0.2, xmax: 2.4, ymin: -3, ymax: 6, xstep: 0.5, ystep: 1, xtickFormat: (v) => (v === 1 ? '' : String(v)) });
   p.curve(f);
   p.point(1, f(1), { label: 'f(1) = \u22121', dx: -12, dy: 36, anchor: 'end' }).point(2, f(2), { label: 'f(2) = 5', dx: -14, dy: -4, anchor: 'end' });
-  p.point(root, 0, { label: 'root', dx: 10, dy: -16, anchor: 'start' });
+  p.point(root, 0, { label: 'root', dx: -2, dy: -16, anchor: 'end' });
   p.point(1.5, 0, { open: true, label: 'x\u2080 = 1.5', dx: 6, dy: 62, anchor: 'middle' });
   return p.svg(opts('starting-value', 'Choosing a starting value', 'The curve y equals x cubed minus x minus 1 crosses the x-axis once, at the marked root, about 1.32. The curve is below the axis at x equals 1, where f is minus 1, and above it at x equals 2, where f is 5, so the root lies between 1 and 2. A starting value x0 equals 1.5 is marked on the axis inside that interval, close to the root.'));
 }
