@@ -45,6 +45,8 @@ export const RESTORED_LABEL_FAULTS: ReadonlyArray<{ picture: string; label: stri
   { picture: 'tf-one-to-one', label: 'one input', by: ['line.axis'], why },
   { picture: 'tf-one-to-one', label: 'y = 2x + 1', by: ['path.curve'], why },
   { picture: 'tf-parabola', label: 'opens down', by: ['line.axis', 'polygon.arrowhead'], why },
+  // Seen in the pop-up with GitHub's lettering, which is a little wider than a laptop's.
+  { picture: 'tf-parabola', label: 'opens up', by: ['line.tick'], why },
   { picture: 'tf-reflection-of-graph', label: 'f(x)', by: ['line.axis'], why },
   { picture: 'tf-reflection-of-graph', label: 'f(−x)', by: ['line.axis'], why },
   { picture: 'tf-remainder-theorem', label: '1', by: ['line.guide'], why },
