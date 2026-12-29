@@ -184,7 +184,7 @@ export const FIGURES = {
   // ---- lessons 3 and 6: a stretch parallel to the x-axis ----
   'invariant-points-lines-stretch': () => {
     const picture = transform([[3, 0], [0, 1]], { x: [-1, 4], y: [-1, 3], square: false, basis: false });
-    picture.shape([[0, 1], [1, 1], [1, 2]], { label: 'T', imageLabel: `T${PRIME}` });
+    picture.shape([[0, 1], [1, 1], [1, 2]], { label: 'T', imageLabel: `T${PRIME}`, labelAt: [0.76, 1.48] }); // the middle of T is on an edge of T prime
     return picture.svg({
       id: 'invariant-points-lines-stretch',
       title: 'A triangle T and its image T prime under the stretch parallel to the x-axis with scale factor 3',

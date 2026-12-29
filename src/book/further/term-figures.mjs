@@ -6,6 +6,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { join, dirname } from 'node:path';
+import { scaleNumbersOnTop } from './scale-numbers.mjs';
 
 const folder = join(dirname(fileURLToPath(import.meta.url)), 'term-figures');
 const files = existsSync(folder) ? readdirSync(folder).filter((file) => file.endsWith('.mjs')).sort() : [];
@@ -15,4 +16,7 @@ const joined = Object.assign({}, ...(await Promise.all(files.map(async (file) =>
 /** The build needs an aria-label on every term picture; the A-level helpers name a picture with aria-labelledby, so add the label from its <title>. */
 const withAriaLabel = (svg) => (/aria-label="/.test(svg) ? svg : svg.replace(/^<svg /, (open) => `${open}aria-label="${(svg.match(/<title[^>]*>([^<]*)<\/title>/)?.[1] ?? '').replaceAll('"', '&quot;')}" `));
 
-export const TERM_FIGURES = Object.fromEntries(Object.entries(joined).map(([id, svg]) => [id, withAriaLabel(svg)]));
+// Only a graph (it has axes) has scale numbers to bring to the top.
+const isGraph = (svg) => svg.includes('class="axis"');
+
+export const TERM_FIGURES = Object.fromEntries(Object.entries(joined).map(([id, svg]) => [id, withAriaLabel(isGraph(svg) ? scaleNumbersOnTop(svg) : svg)]));

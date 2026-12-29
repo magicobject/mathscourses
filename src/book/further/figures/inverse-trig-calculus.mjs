@@ -40,7 +40,7 @@ export const FIGURES = {
       title: 'The graph of y equals arcsin x for x from minus 1 to 1, with its tangent at the origin',
       desc: 'A graph with x along the bottom, from minus 1.5 to 1.5, and y up the side, from minus 2 to 2, marked in halves of pi. The curve rises from the point minus 1, minus pi over 2, through the origin, to the point 1, pi over 2. It is steep near both ends and flatter in the middle. A tangent line through the origin has gradient 1. Near each end point the curve is almost vertical.',
     });
-    return moveOriginName(withoutEmptyText(picture), { dx: 36, dy: 8 });
+    return moveOriginName(withoutEmptyText(picture), { dx: 40, dy: 8 });
   },
 
   // ---- lesson 1: the two triangles the text describes ----

@@ -315,8 +315,8 @@ function areaByTheVectorProduct() {
     + seg(bt[0], bt[1], bt[0], o[1], 'tangent') + rightMark(bt[0], o[1], [-1, 0], [0, -1], 16)
     + arrow(o[0], o[1], at[0], at[1], { colour: 'strand', width: 5 })
     + arrow(o[0], o[1], bt[0], bt[1], { colour: 'ink', width: 5 })
-    + arc(o[0], o[1], 56, 0, 60)
-    + text(o[0] + 82, o[1] - 24, THETA, { cls: 'big' })
+    + arc(o[0], o[1], 76, 0, 60)
+    + text(o[0] + 44, o[1] - 14, THETA, { cls: 'big' })
     + text((o[0] + at[0]) / 2, o[1] + 40, 'a', { cls: 'big alt' })
     + text(o[0] + 12, (o[1] + bt[1]) / 2 - 26, 'b', { cls: 'big', anchor: 'end' })
     + text(bt[0] - 10, (o[1] + bt[1]) / 2 + 8, 'h', { cls: 'tangent-t', anchor: 'end' })
@@ -446,7 +446,7 @@ function tetrahedron() {
     + arrow(k.o[0], k.o[1], k.B[0], k.B[1], { colour: 'ink', width: 5 })
     + arrow(k.o[0], k.o[1], k.C[0], k.C[1], { colour: 'red', width: 5 })
     + text((k.o[0] + k.A[0]) / 2, k.o[1] + 36, 'a', { cls: 'big alt' })
-    + text(k.B[0] + 10, k.B[1] + 26, 'b', { cls: 'big', anchor: 'start' })
+    + text(k.B[0] + 4, k.B[1] + 38, 'b', { cls: 'big' })
     + text(k.o[0] - 8, (k.o[1] + k.C[1]) / 2, 'c', { cls: 'big tangent-t', anchor: 'end' })
     + text(320, 52, `volume = 1/6 |a ${DOT} (b ${TIMES} c)|`, { cls: 'alt', anchor: 'middle' });
   return frame('tetrahedron', 'A tetrahedron',
@@ -463,7 +463,7 @@ function directionCosines() {
     + arc3d(project, [0, 1, 0], direction, 1.3)
     + arc3d(project, [0, 0, 1], direction, 1.6)
     + arcLabel(project, [1, 0, 0], direction, 1.0, ALPHA, -22, 8)
-    + arcLabel(project, [0, 1, 0], direction, 1.3, BETA, 8, 28)
+    + arcLabel(project, [0, 1, 0], direction, 1.3, BETA, 18, 8)
     + arcLabel(project, [0, 0, 1], direction, 1.6, GAMMA, -22, 0)
     + text(tip[0] + 14, tip[1] - 4, '(l, m, n)', { cls: 'tangent-t', anchor: 'start' })
     + text(496, 40, `l = cos ${ALPHA}, m = cos ${BETA}, n = cos ${GAMMA}`, { cls: 'alt', anchor: 'end' });
