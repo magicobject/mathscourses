@@ -309,3 +309,20 @@ test('/courses/ks1/y2-add-two-digit.html: a bigger answer is tapped a digit at a
   await question.getByRole('button', { name: 'Check' }).click();
   await expect(question).toHaveClass(/q-correct/);
 });
+
+test('/courses/ks1/y1-bonds-10.html: a mission has one Listen button on the screen, 56px, with a picture beside the word', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  const question = page.locator('section.ks1-step[data-step-label="Try it"] > .q').first();
+  for (let presses = 0; presses < 12 && !(await question.isVisible()); presses += 1) await next.click();
+  const shown = page.locator('main .listen:visible');
+  await expect(shown, 'the step\'s Listen reads the question too, so the question has no second one').toHaveCount(1);
+  const box = (await shown.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(56);
+  expect(await shown.evaluate((button) => { const picture = getComputedStyle(button, '::before'); return picture.maskImage.includes('ks1-speaker.svg') && Number.parseFloat(picture.width) >= 24; }), 'a speaker picture').toBe(true);
+  expect((await page.request.get('/img/ks1-speaker.svg')).ok()).toBe(true);
+  // With the whole page on show, each question has its own again.
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await expect(question.locator('.listen')).toBeVisible();
+});

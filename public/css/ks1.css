@@ -547,3 +547,15 @@ main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.5rem; line
 
 /* The line or choice the voice is saying now (docs/ks1-recommendations.md R5): a thick ink ring, not a colour change. */
 .ks1 .ks1-said-now { outline: 4px solid var(--ks1-ink); outline-offset: 3px; border-radius: 8px; }
+
+/* Every Listen button in a mission is a 56px target with a speaker picture beside the word (docs/ks1-recommendations.md
+   R6): many of these children cannot read "Listen". Ink on paper (16.82 light, 16.59 dark); paper on ink while it plays. */
+.ks1 .listen { display: inline-flex; align-items: center; gap: .5rem; min-height: 56px; min-width: 56px; padding: .4rem 1.2rem; font-size: 1.25rem; border: 3px solid var(--ks1-ink); background: var(--ks1-paper); color: var(--ks1-ink); }
+.ks1 .ks1-step > .ks1-listen { display: flex; width: max-content; font-size: 1.25rem; padding: .4rem 1.2rem; }
+.ks1 .listen::before { content: ""; flex: none; width: 1.5em; height: 1.5em; background: currentColor; -webkit-mask: url("../img/ks1-speaker.svg") center / contain no-repeat; mask: url("../img/ks1-speaker.svg") center / contain no-repeat; }
+.ks1 .listen:hover { background: var(--ks1-paper); }
+.ks1 .listen.is-playing { background: var(--ks1-ink); color: var(--ks1-paper); }
+@media (forced-colors: active) { .ks1 .listen::before { background: ButtonText; } }
+/* On the stage one Listen button reads the step and the question on show, so a question's own is put away (one button to
+   find, not two). With "Show the whole page" each question keeps its own. */
+main.ks1.ks1-stage-on .listen:not(.ks1-listen) { display: none; }
