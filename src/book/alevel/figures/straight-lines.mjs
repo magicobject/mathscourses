@@ -2,7 +2,7 @@
 // Every line is drawn from its equation or from its points. Both axes use the SAME scale (see eq() below),
 // so a right angle looks like one and a gradient looks like its number. Axes have no scale numbers: the points
 // that matter are labelled with their coordinates on the picture itself, and the equation sits in a band above.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const W = 640;
 const H = 600;
@@ -304,7 +304,7 @@ export const FIGURES = {
     const p = eq({ xmin: -3, xmax: 7, ymid: -0.5 });
     p.straight(0.5, -2, { cls: 'curve' });
     p.point(0, -2, { label: '(0, -2)', dx: 16, dy: 34 });
-    p.point(4, 0, { label: '(4, 0)', dx: 14, dy: -14 });
+    p.point(4, 0, { label: '(4, 0)', dx: -12, dy: -14, anchor: 'end' });
     return finish(p, {
       id: 'straight-lines-from-graph',
       title: 'A line through (0, -2) and (4, 0)',

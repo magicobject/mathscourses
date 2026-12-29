@@ -1,7 +1,7 @@
 // Figures for the Proof topic page (src/pages/courses/a-level/proof-methods.html).
 // The completed-square form (x - 3)^2 + 1 as a curve above the x-axis, the two sets of the union and intersection
 // example, and the integers sorted by their remainder on division by 3. Every number drawn is worked out in code.
-import { plane, numberLine } from '../figure-lib.mjs';
+import { clearPlane as plane, numberLine } from '../figure-lib.mjs';
 
 /** The expression the page proves is always positive: x^2 - 6x + 10 = (x - 3)^2 + 1. A test checks the page text against it. */
 export const ALWAYS_POSITIVE = { a: 1, b: -6, c: 10, p: -3, q: 1 };

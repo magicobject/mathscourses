@@ -1,7 +1,7 @@
 // Pictures for trigonometry glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Graphs are drawn from their functions with plane(); circles and triangles are drawn on a pixel canvas (see canvas()).
 // Keys must be ids of terms in ../glossary/trigonometry.mjs. The title and desc describe the picture.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const PI = Math.PI;
 const RAD = PI / 180;
@@ -28,9 +28,9 @@ function degPlane({ xmin = -40, xmax = 400, ymin = -1.5, ymax = 1.5, ystep = 1 }
 }
 
 /** A graph in radians (x axis marked every pi/2). */
-function radPlane({ xmin = -0.5, xmax: xhi = 2 * PI + 0.5, ymin = -1.5, ymax = 1.5, ystep = 1 } = {}) {
+function radPlane({ xmin = -0.5, xmax: xhi = 2 * PI + 0.5, ymin = -1.5, ymax = 1.5, ystep = 1, xtickFormat = piLabel } = {}) {
   return plane({
-    width: 440, height: 300, left: 52, right: 44, top: 40, bottom: 52, xmin, xmax: xhi, ymin, ymax, xstep: PI / 2, ystep, xtickFormat: piLabel,
+    width: 440, height: 300, left: 52, right: 44, top: 40, bottom: 52, xmin, xmax: xhi, ymin, ymax, xstep: PI / 2, ystep, xtickFormat,
   });
 }
 
@@ -268,10 +268,11 @@ function secantGraph() {
 }
 
 function cosecantGraph() {
-  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2 });
+  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2, xtickFormat: (v) => (Math.abs(v - 1.5 * PI) < 1e-6 ? '' : piLabel(v)) });
   p.vline(PI).vline(2 * PI);
   p.curve(Math.sin, { cls: 'curve-b' });
   p.curve((x) => 1 / Math.sin(x));
+  p.text(1.5 * PI, 0, piLabel(1.5 * PI), { cls: 'small', dy: -12 });
   p.text(4.7, 2.6, 'y = cosec(x)', { cls: 'alt' });
   p.note(220, 292, 'dashed: y = sin(x)', { cls: 'small', anchor: 'middle' });
   return p.svg({ id: 'tf-cosecant-function', title: 'Graph of y = cosec(x)', desc: 'The curve y equals cosec(x), drawn from a little below 0 to a little above 2 pi, with the dashed curve y equals sin(x) for comparison. Cosec(x) is at least 1 or at most minus 1. It has vertical asymptotes at 0, pi and 2 pi. It touches 1 at pi over 2 and minus 1 at 3 pi over 2.', cls: TERM });

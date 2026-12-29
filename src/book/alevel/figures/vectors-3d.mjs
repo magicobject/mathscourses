@@ -12,7 +12,7 @@
 //
 // Labels are placed by place(): each is a box that stays inside the picture, keeps clear of every line, marker and other
 // label, and sits nearer its own item than any other. Candidates are tried from the closest to the item outwards.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const MINUS = String.fromCharCode(0x2212);
 const ROOT = String.fromCharCode(0x221a);

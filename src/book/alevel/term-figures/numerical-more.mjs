@@ -1,7 +1,7 @@
 // More pictures for numerical-methods glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/numerical.mjs. Curves are drawn from their functions with graph() and equal(); the numbers in
 // the iteration boxes are computed here from the formula, not typed.
-import { frame, graph, equal, opts, text, seg, arrow, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, clearEqual as equal, opts, text, seg, arrow, box, TINT } from './draw.mjs';
 
 const GOLDEN = (1 + Math.sqrt(5)) / 2;
 const square = (x) => x * x;
@@ -14,9 +14,10 @@ function strip(p, x1, x2, height, style = '') {
 }
 
 function continuousFigure() {
-  const p = graph({ xmin: -3, xmax: 3, ymin: -4, ymax: 7, xstep: 1, ystep: 1 });
+  const p = graph({ xmin: -3, xmax: 3, ymin: -4, ymax: 7, xstep: 1, ystep: 2, height: 430, bottom: 122 });
   p.curve((x) => x * x - 3);
-  p.text(0, 5.5, 'no gaps, no jumps:', { cls: 'alt' }).text(0, 4.6, 'drawn without lifting the pen', { cls: 'alt small' });
+  p.note(260, 384, 'no gaps, no jumps:', { cls: 'alt', anchor: 'middle' });
+  p.note(260, 414, 'drawn without lifting the pen', { cls: 'alt small', anchor: 'middle' });
   return p.svg(opts('continuous-function', 'A continuous function', 'The curve y equals x squared minus 3, one smooth unbroken curve with no gaps or jumps. It can be drawn from one end to the other without lifting the pen, which is what makes a function continuous.'));
 }
 
@@ -24,7 +25,7 @@ function jumpFigure() {
   const p = graph({ xmin: -1, xmax: 5, ymin: -4, ymax: 4, xstep: 1, ystep: 1 });
   p.curve((x) => x - 3, { from: 0, to: 2 });
   p.curve((x) => x - 1, { from: 2, to: 4 });
-  p.point(2, -1, { open: true, label: '(2, \u22121) not included', dx: 14, dy: 36, anchor: 'start' }).point(2, 1);
+  p.point(2, -1, { open: true, label: '(2, \u22121) not included', dx: 0, dy: 36, anchor: 'start' }).point(2, 1);
   p.text(0.1, 2.5, '(2, 1) is included', { anchor: 'start' });
   p.line(2, -1, 2, 1, { cls: 'guide' });
   p.text(2.1, 0, 'jump', { cls: 'alt', anchor: 'start', dx: 8, dy: -8 });
@@ -33,13 +34,13 @@ function jumpFigure() {
 
 function tableOfValues() {
   const f = (x) => x ** 3 - 4 * x + 1;
-  const p = graph({ xmin: -3.4, xmax: 3.2, ymin: -16, ymax: 18, xstep: 1, ystep: 4 });
+  const p = graph({ xmin: -3.4, xmax: 3.2, ymin: -16, ymax: 18, xstep: 1, ystep: 4, height: 410, bottom: 102 });
   for (const [a, b] of [[-3, -2], [0, 1], [1, 2]]) {
     p.raw(`<rect class="shade" style="fill-opacity:${Math.abs(a) % 2 ? 0.75 : 0.25}" x="${p.X(a).toFixed(1)}" y="${p.Y(18).toFixed(1)}" width="${(p.X(b) - p.X(a)).toFixed(1)}" height="${(p.Y(-16) - p.Y(18)).toFixed(1)}"/>`);
   }
   p.curve(f);
   for (let x = -3; x <= 3; x += 1) p.point(x, f(x));
-  p.text(1.1, -9, 'a root in each shaded band', { cls: 'alt small' });
+  p.note(260, 390, 'a root in each shaded band', { cls: 'alt small', anchor: 'middle' });
   return p.svg(opts('table-of-values', 'A table of values and sign changes', 'The curve y equals x cubed minus 4x plus 1 with a dot at each whole number of x from minus 3 to 3. Three vertical bands are shaded, between minus 3 and minus 2, between 0 and 1, and between 1 and 2. In each one the dots go from one side of the x-axis to the other, so the sign changes and there is a root in each band.'));
 }
 

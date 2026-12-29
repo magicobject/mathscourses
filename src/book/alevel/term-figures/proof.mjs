@@ -1,7 +1,7 @@
 // Pictures for proof glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Draw with plane() or numberLine() from ../figure-lib.mjs at a small size, for example plane({ width: 360, height: 250, ... }).svg({ cls: 'graph-svg term-svg', ... }).
 // Keys must be ids of terms in ../glossary/proof.mjs. The title and desc describe the picture.
-import { plane, numberLine } from '../figure-lib.mjs';
+import { clearPlane as plane, numberLine } from '../figure-lib.mjs';
 
 const line = (id, title, desc, o) => numberLine({ width: 460, height: 140, id: `tf-${id}`, title, desc, ...o }).replace('class="graph-svg"', 'class="graph-svg term-svg"');
 

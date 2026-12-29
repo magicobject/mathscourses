@@ -10,7 +10,7 @@
 // Labels are placed by place(): a label never touches a curve, an axis, a tangent, a dot or another label, it stays within
 // 30px of the thing it names, and it is nearer that thing than any other. test/alevel-differentiation-standard.spec.ts reads
 // GEOM, CURVES and ITEMS and the SVG itself to check every curve, every point and every label.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const PI = Math.PI;
 const MINUS = String.fromCharCode(0x2212);

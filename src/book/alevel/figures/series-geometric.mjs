@@ -10,7 +10,7 @@
 //
 // test/alevel-series-geometric.spec.ts reads GEOM, TERMS and ITEMS, and the SVG itself, to check every dot against the rule
 // the page states, every label against its own dot, and every guide line against the value the page names.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 /** The size and range of each picture, kept so a test can turn a pixel back into graph coordinates. */
 export const GEOM = {};

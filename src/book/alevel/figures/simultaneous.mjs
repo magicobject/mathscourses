@@ -2,7 +2,7 @@
 // Every line and curve is drawn from its equation, so a picture cannot disagree with the working.
 // Both axes use the SAME scale (see eq() below). Axes have no scale numbers: the points that matter are labelled.
 // A key at the top names each line or curve with a short sample of how it is drawn, so no label sits on a line.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const W = 640;
 const LEFT = 64;

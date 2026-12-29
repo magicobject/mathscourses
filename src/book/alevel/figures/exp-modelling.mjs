@@ -4,7 +4,7 @@
 // Axes have no scale numbers: the points that matter are labelled on the picture. A key at the top names each
 // curve with a short sample of how it is drawn. A model only makes sense from t = 0, so curves start there, and
 // the label of a point on the vertical axis sits to the LEFT of the axis, where no curve runs.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const W = 600; // at 320px wide the page shows a figure about 273px wide: 27px text then comes out at 12.3px
 const LEFT = 64;

@@ -1,7 +1,7 @@
 // More pictures for sequences-and-series glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/sequences.mjs. Graphs are drawn from their functions with graph(); tables, boxes, bars and
 // dot patterns are drawn in pixel coordinates with the helpers of draw.mjs.
-import { frame, graph, opts, text, rect, seg, dot, arrow, numline, box, ring, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, opts, text, rect, seg, dot, arrow, numline, box, ring, TINT } from './draw.mjs';
 
 const TIMES = '\u00d7';
 const POUND = '\u00a3';

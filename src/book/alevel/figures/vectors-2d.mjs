@@ -5,7 +5,7 @@
 // test/alevel-vectors-2d.spec.ts measures (tail and tip are read back from the drawn line and head).
 // Every picture uses the SAME scale on both axes (vplane), so a direction looks like the direction it is.
 // Vector letters are plain a, b, c: the page prints them bold; here a label is short and sits beside its own arrow.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const DEG = String.fromCharCode(0xb0); // kept out of the source so the file stays plain ASCII
 const MINUS = String.fromCharCode(0x2212);

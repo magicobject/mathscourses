@@ -1,7 +1,7 @@
 // More pictures for vector glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/vectors.mjs. Vectors are arrows (draw.mjs) on a plane with the same scale on both axes; the
 // cuboid uses a simple oblique projection with the hidden edges dashed.
-import { frame, equal, opts, text, seg, garrow, poly, TINT } from './draw.mjs';
+import { frame, clearEqual as equal, opts, text, seg, garrow, poly, TINT } from './draw.mjs';
 
 function parallelogramLaw() {
   const p = equal({ xmin: -1.5, xmax: 7.5, cy: 2, ticks: false, grid: false, axes: false });
@@ -39,7 +39,7 @@ function spaceDiagonal() {
     + edge(FTL, BTL) + edge(FTR, BTR) + edge(BTL, BTR) + edge(FBR, BBR) + edge(BBR, BTR)
     + edge(FBL, BBL, 'guide') + edge(BBL, BBR, 'guide') + edge(BBL, BTL, 'guide')
     + seg(FBL[0], FBL[1], BTR[0], BTR[1], 'curve').replace('class="curve"', 'class="curve" style="stroke:var(--c-oops);stroke-width:6"')
-    + text((FBL[0] + FBR[0]) / 2, y0 + 34, '4') + text(FBR[0] + 26, (FBR[1] + BBR[1]) / 2 + 22, '3', {}) + text(FBR[0] + d[0] + 28, (FBR[1] + BTR[1]) / 2 + 40, '12')
+    + text((FBL[0] + FBR[0]) / 2, y0 + 34, '4') + text(FBR[0] + 34, (FBR[1] + BBR[1]) / 2 + 30, '3', {}) + text(FBR[0] + d[0] + 28, (FBR[1] + BTR[1]) / 2 + 40, '12')
     + text(FBL[0] - 22, FBL[1] + 6, 'O', { cls: 'alt' }) + text(BTR[0] + 18, BTR[1] - 8, 'F', { cls: 'alt', anchor: 'start' })
     + text(14, 110, 'space', { cls: 'tangent-t', anchor: 'start' }) + text(14, 142, 'diagonal', { cls: 'tangent-t', anchor: 'start' })
     + text(330, 120, '\u221a(4^2 + 3^2 + 12^2)', { cls: 'small', anchor: 'start' }) + text(330, 150, '= \u221a169 = 13', { cls: 'small', anchor: 'start' });
@@ -55,7 +55,7 @@ function directionAngle() {
   p.text(2.0, 0.55, '\u03b1', { cls: 'big alt', dx: 10, dy: 4 });
   p.text(v[0] / 2, v[1] / 2, 'a', { cls: 'big alt', dx: -18, dy: -4 });
   p.line(v[0], 0, v[0], v[1], { cls: 'guide' });
-  p.text(5.6, 3.9, 'the angle with the', { cls: 'small', anchor: 'start', dx: -52 }).text(5.6, 3.3, 'positive x-axis', { cls: 'small', anchor: 'start', dx: -52 });
+  p.text(5.6, 3.9, 'the angle with the', { cls: 'small', anchor: 'start', dx: -64 }).text(5.6, 3.3, 'positive x-axis', { cls: 'small', anchor: 'start', dx: -52 });
   return p.svg(opts('direction-angle', 'A direction angle', 'A vector a drawn from the origin, pointing up and to the right. A small arc between the vector and the positive x-axis is labelled alpha. This angle, from the axis to the vector, is the direction angle of the vector with that axis. In three dimensions there is one such angle for each axis.'));
 }
 
