@@ -53,6 +53,9 @@ function playLine(text, isStillWanted = () => true) {
   });
 }
 
+// What the step's Listen button reads: the step's lines, a question's words, and the things to choose in it.
+const READ_ALOUD = '.say, :scope > :is(.q, .ks1-q) > .qtext, .mc-option, .ks1-q-choices > legend, .ks1-q-choice > span';
+
 /** Adds the Listen button to every step that has spoken lines. */
 export function addStepListenButtons(root = document) {
   if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
@@ -92,12 +95,26 @@ export function addStepListenButtons(root = document) {
       button.setAttribute('aria-pressed', 'true');
       button.textContent = 'Stop';
       button.setAttribute('aria-label', 'Stop listening to this step');
-      for (const line of lines) {
-        if (run !== mine) return;
-        const text = unitText(line);
-        if (text) await playLine(text);
+      // What is on show, in the order on the screen: the step's lines, then the question (one is on show at a time) and
+      // each thing to choose (docs/ks1-recommendations.md R5). Each is lit while it is said.
+      const toRead = [...step.querySelectorAll(READ_ALOUD)].filter((part) => !part.closest('[hidden], .solution, .ladder, .q-help, .q-feedback'));
+      for (const part of toRead) {
+        if (run !== mine) break;
+        const text = part.matches('.say') ? unitText(part) : spokenWords(part);
+        if (!text) continue;
+        const lit = part.closest('.ks1-q-choice') ?? part;
+        lit.classList.add('ks1-said-now');
+        await playLine(text, () => run === mine);
+        lit.classList.remove('ks1-said-now');
       }
       if (run === mine) { playing = null; idle(button); }
+    });
+    // A new step, or the next question of a step, is read without being asked (R6), like the page's words to an answer:
+    // only with Play on, and only when the child's own press brought it (a browser plays no sound before one).
+    step.addEventListener('ks1-on-show', () => {
+      if (isPlayOff(root, deviceStorage)) return;
+      if (playing === button) stopAll();
+      button.click();
     });
     // Moving on to another step ends the reading.
     new MutationObserver(() => { if (step.hidden && playing === button) stopAll(); }).observe(step, { attributes: true, attributeFilter: ['hidden'] });
@@ -110,17 +127,35 @@ export function addStepListenButtons(root = document) {
   // pressed. Each sentence is looked up on its own, so the page's own praise (public/js/book-praise.mjs, recorded a
   // sentence at a time) plays in the recorded voice, and so does a mission's own message for a slip (the build lists those
   // for recording: src/book/ks1/slip-messages.mjs). A sentence with no recording is read by the on-device voice.
+  // The reason after "Here is why." and each clue as it opens are said too (owner, 29 Dec 2026: a child who cannot read
+  // the praise cannot read the reason or the clue either). They follow the feedback in one reading: the words about the
+  // answer, then a clue that has just opened, then the reason. A reason is said once for each question.
   let feedbackRun = -1; // the run that is saying feedback; any other speech moves `run` on
-  const sayFeedback = async (feedback) => {
-    const text = feedbackWords(feedback.className, feedback.textContent);
-    if (!text || isPlayOff(root, deviceStorage)) return;
+  let waiting = []; // the sentences still to say in that run
+  const saidReasons = new WeakSet();
+  const sayAll = async (texts, isAddedOn) => {
+    const sentences = texts.flatMap((text) => splitSentences(toSpoken(text)).map((sentence) => sentence.text));
+    if (sentences.length === 0 || isPlayOff(root, deviceStorage)) return;
+    if (isAddedOn && feedbackRun === run && waiting.length > 0) { waiting.push(...sentences); return; } // said after what is being said now
     stopAll();
     const mine = run;
     feedbackRun = mine;
-    for (const sentence of splitSentences(toSpoken(text))) {
+    waiting = sentences;
+    while (waiting.length > 0) {
       if (run !== mine) return;
-      await playLine(sentence.text, () => run === mine);
+      const [sentence] = waiting; // left in the list while it is said, so a clue that opens meanwhile queues behind it
+      await playLine(sentence, () => run === mine);
+      if (run !== mine) return;
+      waiting.shift();
     }
+  };
+  /** The reason for a question whose answer has just been marked right, if it is on show and not yet said. */
+  const reasonToSay = (feedback) => {
+    if (!/(^|\s)ok(\s|$)/.test(feedback.className)) return '';
+    const solution = feedback.closest('.q, .ks1-q')?.querySelector(':scope > .solution');
+    if (!solution || saidReasons.has(solution) || !isReasonShown(solution)) return '';
+    saidReasons.add(solution);
+    return spokenWords(solution);
   };
   // Turning Play off stops the page's own talk at once (a step being read by its Listen button carries on).
   root.addEventListener('click', (event) => {
@@ -129,17 +164,67 @@ export function addStepListenButtons(root = document) {
   });
   const main = root.querySelector('main.ks1');
   if (!main) return;
-  // Moving to another step ends whatever is being said.
-  main.addEventListener('click', (event) => { if (event.target instanceof Element && event.target.closest('.ks1-nav, .ks1-contents a')) stopAll(); });
+  // Moving to another step ends whatever is being said. Heard on the way down, before the stage moves: the new step is
+  // then read (above), and that reading must not be the one stopped.
+  main.addEventListener('click', (event) => { if (event.target instanceof Element && event.target.closest('.ks1-nav, .ks1-contents a')) stopAll(); }, true);
+  // What changed is gathered for a moment before it is said: a clue the page opens and the words about the answer
+  // arrive as separate changes, in either order, and the reason is put on show just after its "Here is why."
+  const changed = new Set();
+  const clues = new Set();
+  let gathering = 0;
+  let waits = 0;
+  const sayWhatChanged = () => {
+    gathering = 0;
+    // A message being changed is emptied first and filled a moment later (longer on a slow tablet): wait for its words,
+    // or a clue would be said before the "Here is a clue." that brings it.
+    if (waits < 10 && [...changed].some((feedback) => feedback.isConnected && feedback.textContent.trim() === '')) {
+      waits += 1;
+      gathering = window.setTimeout(sayWhatChanged, 60);
+      return;
+    }
+    waits = 0;
+    const texts = [];
+    for (const feedback of changed) {
+      const words = feedbackWords(feedback.className, feedback.textContent);
+      if (words) texts.push(words);
+    }
+    const hasFeedback = texts.length > 0;
+    for (const clue of clues) if (clue.isConnected) texts.push(spokenWords(clue));
+    for (const feedback of changed) texts.push(reasonToSay(feedback));
+    changed.clear();
+    clues.clear();
+    sayAll(texts.filter(Boolean), !hasFeedback);
+  };
   new MutationObserver((records) => {
-    const changed = new Set();
     for (const record of records) {
+      if (record.type === 'attributes') { // a KS1 question's own clue (ks1-answers.mjs) is un-hidden
+        if (record.target.matches('.ks1-q > .ladder > li') && !record.target.hidden) clues.add(record.target);
+        continue;
+      }
+      // A clue of a typed or choose-one question is added to its list (book.mjs).
+      for (const node of record.addedNodes) if (node instanceof Element && node.matches('.q-help .rungs > li')) clues.add(node);
       const element = record.target instanceof Element ? record.target : record.target.parentElement;
       const feedback = element?.closest('.q-feedback');
       if (feedback) changed.add(feedback);
     }
-    changed.forEach(sayFeedback);
-  }).observe(main, { subtree: true, childList: true, characterData: true });
+    if ((changed.size > 0 || clues.size > 0) && !gathering) gathering = window.setTimeout(sayWhatChanged, 120);
+  }).observe(main, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+}
+
+/** Whether a question's worked answer is on show: book.mjs opens it with a class, ks1-answers.mjs un-hides it. */
+export function isReasonShown(solution) {
+  return solution.closest('.ks1-q') ? !solution.hidden : solution.classList.contains('open');
+}
+
+/**
+ * The words of a clue or a worked answer for the voice: its sentences, without its pictures (a drawing's title is not
+ * part of the sentence) and without labels that are only for a screen reader ("Clue A:").
+ */
+export function spokenWords(element) {
+  const copy = element.cloneNode(true);
+  copy.querySelectorAll('svg, figure, .sr-only, button').forEach((node) => node.remove());
+  // The site's one reading of a piece of page (book-audio.mjs): powers, fractions and drawn formulas are said by its rules.
+  return unitText(copy);
 }
 
 /**

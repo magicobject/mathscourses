@@ -186,6 +186,25 @@ test('/courses/ks1/stage-preview.html: the number line moves its marker by tap, 
   await tool.getByRole('button', { name: 'Number 0' }).click();
   await back.click();
   await expect(status).toHaveText('That is the start of the line. Now on 0.');
+  // The numbers are one tab stop (the marker's number); the arrow keys move along the line and Enter puts the marker there.
+  expect(await tool.locator('.ks1-nl-tick[tabindex="0"]').count(), 'the numbers are one tab stop').toBe(1);
+  await expect(tool.getByRole('button', { name: 'Number 0' })).toHaveAttribute('tabindex', '0');
+  await tool.getByRole('button', { name: 'Number 0' }).focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(tool.getByRole('button', { name: 'Number 0' })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(tool.getByRole('button', { name: 'Number 2', exact: true })).toBeFocused();
+  await expect(tool, 'moving along the line does not move the marker').toHaveAttribute('data-position', '0');
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Now on 2.');
+  await page.keyboard.press('End');
+  await expect(tool.getByRole('button', { name: 'Number 20' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(tool.getByRole('button', { name: 'Number 20' }), 'Tab comes back to the number the keyboard left').toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(back, 'one Tab leaves the line').toBeFocused();
   for (const tick of await tool.locator('.ks1-nl-tick').all()) {
     const box = await tick.boundingBox();
     expect(box!.width).toBeGreaterThanOrEqual(56);
@@ -625,7 +644,9 @@ test('/courses/ks1/stage-preview.html: no sound file or other request is made, e
   page.on('request', (r) => requests.push(r.url()));
   await page.goto(PAGE);
   await answerRight(page);
-  expect(requests.filter((url) => /\.(mp3|ogg|wav|m4a|webm)(\?|$)/.test(url))).toEqual([]);
+  // The chime and the other sounds are made on the device. The only sound files are the voice's own recordings of the
+  // step's lines, from this site (a new step is read without being asked: docs/ks1-recommendations.md R6).
+  expect(requests.filter((url) => /\.(mp3|ogg|wav|m4a|webm)(\?|$)/.test(url) && !/\/audio\/book\/[0-9a-f]{16}\.ogg$/.test(new URL(url).pathname))).toEqual([]);
   expect(requests.filter((url) => /^https?:/.test(url) && !/localhost|127\.0\.0\.1/.test(url))).toEqual([]);
   await page.evaluate(() => localStorage.clear());
 });

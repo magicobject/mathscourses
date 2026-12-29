@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { plainText, slipMessages, slipSentences } from '../src/book/ks1/slip-messages.mjs';
+import { plainText, slipMessages, slipSentences, helpMessages, helpSentences } from '../src/book/ks1/slip-messages.mjs';
 import { loadMissions } from '../src/book/ks1/load.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
 import { readFileSync } from 'node:fs';
@@ -57,4 +57,27 @@ test('no live mission writes a message in a form the reader misses', async () =>
     assert.equal([...page.matchAll(/<ul class="wrong"[^>]*>/g)].length, lists, `${mission.id}: a list of messages the reader does not see`);
     assert.equal(slipMessages(expandFigures(page, mission.id)).length, listItems + whys, `${mission.id}: a message the reader does not see`);
   }
+});
+
+test('clues and worked answers are found, without the words of their pictures', () => {
+  const page = `<div class="q"><ol class="ladder"><li>Look at the frame.</li><li>Count the empty squares.</li></ol>
+  <div class="solution"><svg><title>A frame of 8</title></svg><p>There are 8 counters. 2 squares are empty.</p><p>So 8 add 2 makes 10.</p></div></div>`;
+  assert.deepEqual(helpMessages(page), ['Look at the frame.', 'Count the empty squares.', 'There are 8 counters. 2 squares are empty.', 'So 8 add 2 makes 10.']);
+  assert.equal(helpSentences(page).length, 5);
+});
+
+test('every live mission\'s clues and worked answers can be read, and none is missed', async () => {
+  for (const mission of (await loadMissions()).filter((each) => each.pageFile)) {
+    const source = readFileSync(mission.pageFile, 'utf8');
+    const messages = helpMessages(expandFigures(source, mission.id));
+    const clues = [...source.matchAll(/<ol class="ladder"[^>]*>([\s\S]*?)<\/ol>/g)].flatMap((list) => [...list[1].matchAll(/<li[\s>]/g)]).length;
+    const answers = source.split('class="solution"').length - 1;
+    assert.equal(source.split('class="ladder"').length - 1, [...source.matchAll(/<ol class="ladder"[^>]*>/g)].length, `${mission.id}: a list of clues the reader does not see`);
+    assert.ok(messages.length >= clues + answers, `${mission.id}: ${messages.length} found for ${clues} clues and ${answers} worked answers`);
+  }
+});
+
+test('a clue or a reason with a power or a fraction stops the build: the voice says those by a rule', () => {
+  assert.throws(() => helpMessages('<div class="solution"><p>2<sup>5</sup> is 32.</p></div>'), /write it in words/);
+  assert.throws(() => helpMessages('<ol class="ladder"><li>Find <span class="frac"><span class="fn">1</span><span class="fd">2</span></span>.</li></ol>'), /write it in words/);
 });
