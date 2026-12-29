@@ -87,9 +87,9 @@ Each question is one short sentence, about 12 words at most. The picture carries
 | Mission | Spot it | Build it | Puzzle it |
 |---|---|---|---|
 | `y3-tables-3-4-8` | Which picture shows 5 groups of 4? | Make 32 with 8 in each group. (4 groups) | A cloth hides part of 5 rows of 8 crates. You can see 28. How many are hidden? (12) |
-| `y4-fractions-add-sub` | Which picture shows 7/5? | 4/9 is shaded. Shade more to fill the bar. How many ninths did you add? (5) | 9 sixths were shaded. Some are crossed out and 5/6 is left. How many sixths were crossed out? (4) |
+| `y4-fractions-add-sub` | Which picture shows 7/5? | 5/12 is shaded. Shade more to fill the bar. How many twelfths did you add? (7) | 9 sixths were shaded. Some are crossed out and 5/6 is left. How many sixths were crossed out? (4) |
 | `y5-factors-primes` | 9, 11 and 15 tiles: which can only make a one-row rectangle? (11) | Put 32 tiles in 4 equal rows. How many in each row? (8) | A torn rectangle is 5 tiles wide. It had more than 30 tiles and fewer than 40. How many rows? (7) |
-| `y6-ratio` | Which strip has red to blue in the ratio 3 : 4? | Colour 20 tiles so red to blue is 1 : 4. How many are red? (4) | A bar has 3 red parts and 7 blue parts, all equal. The red parts make 12. How much is blue? (28) |
+| `y6-ratio` | Which strip has red to blue in the ratio 4 : 5? | Colour 20 tiles so red to blue is 1 : 4. How many are red? (4) | A bar has 2 red parts and 7 blue parts, all equal. The red parts make 12. How much is blue? (42) |
 
 These are drafts. Each one is checked against its page first, so that it repeats no worked example or existing question.
 
