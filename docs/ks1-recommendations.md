@@ -46,7 +46,7 @@ Status: first and third points **built 29 Dec 2026**; the Options button is to d
 
 **R10. The side buttons cover the work on a phone.** Evidence: the two print icons float over the third choice of a question and over the hook picture of the ending; the Top button sits on the Next button. What to do: on a narrow screen, keep the print icons out of the step (show them beside "On this page" on the first step) and move Top clear of Back and Next. Status: **built 29 Dec 2026**.
 
-**R11. Instructions that repeat can go quiet.** Evidence: "Answer each question. Type the number, or tap the answer. Then press Check. Need help? Press Give me a clue." opens "Try it" in all 66 missions, and "Then press Check." appears 145 times. By the third mission it is noise before the work. What to do: say them in full in the first three missions; after that keep one line ("Answer each question."). Status: to do.
+**R11. Instructions that repeat can go quiet.** Evidence: "Answer each question. Type the number, or tap the answer. Then press Check. Need help? Press Give me a clue." opens "Try it" in all 66 missions, and "Then press Check." appears 145 times. By the third mission it is noise before the work. What to do: say them in full in the first three missions; after that keep one line ("Answer each question."). Status: **built 29 Dec 2026**: the four lines stay in the welcome mission only; elsewhere "Answer each question." alone.
 
 **R12. The reason is small.** Evidence: body text is 24px and the question 28px, but the reason after "Why:" is about 18px. What to do: the reason is the same size as the lesson's lines. Status: **built 29 Dec 2026**.
 
@@ -61,16 +61,16 @@ Status: to do. This changes the owner's decision of 22 Dec 2026 on the three cho
 
 **R15. Let the tool be the answer.** Evidence: only 18 of 481 questions are answered by doing something (build it, find every one). Yet 114 tools are on the pages, mostly in "Play first" where nothing responds to what the child does. What to do: in each mission turn at least two typed questions into build questions ("Make 7 on the frame."), which need no reading of digits and no keyboard. Give "Play first" one small goal with a spoken reply ("Fill the frame. Yes, that is 10!"). Status: to do.
 
-**R16. Run it backwards.** The owner's rule of 23 Dec 2026 (course-lessons section 2) asks for some questions that turn the idea on its head. KS1 has "3 + ? = 10" in places; each mission should have at least one ("I took some away and 4 are left. How many did I take?"). Status: to do, with R3.
+**R16. Run it backwards.** The owner's rule of 23 Dec 2026 (course-lessons section 2) asks for some questions that turn the idea on its head. KS1 has "3 + ? = 10" in places; each mission should have at least one ("I took some away and 4 are left. How many did I take?"). Status: **built 29 Dec 2026**. 38 missions gained one backwards question at the end of "Try it" (result given, start asked: "Dot adds 3 and gets 14. What number did Dot start with?"); the other 28 already had one. Each new question has clues, messages for the likely slips and a reason, was worked again by a reviewer who did not write it, and is recorded.
 
 ## Priority 4: wanting to come back
 **R17. The map does not know what the child has done.** Evidence: stars and answers start again on every visit (`book.mjs` keeps nothing for KS1), and the ending "does not know what the child has finished". A child who did four missions yesterday sees nothing for it today. What to do: keep finished missions on this device (`localStorage`, as KS2 does with `mc-ks2-v1`; nothing sent), show a medal on each finished mission on the hub, and open the hub at "Carry on" with the next one. Status: to do. Children's data rule: device only, no account; no security review is needed for `localStorage`, but say so on the Parents page.
 
 **R18. The characters are named but rarely seen.** Evidence: Pip is in almost every line of text; the pictures are counters, frames and stars. The design (section 1) has Pip, Dot, Duck and Captain Count with poses. What to do: Pip beside the spoken line on each step, pointing in "Pip shows you" and cheering on the last step; Dot beside a slip message ("Dot did that too."). Still pictures first; no new motion. Status: to do (needs the drawings).
 
-**R19. The praise is said, but nothing is shown.** Evidence: a right answer gets a tick, a chime and a sparkle. What to do: the star for the step fills as its questions are answered (a quarter each), so the child sees how near the star is. Status: to do, with R9.
+**R19. The praise is said, but nothing is shown.** Evidence: a right answer gets a tick, a chime and a sparkle. What to do: the star for the step fills as its questions are answered (a quarter each), so the child sees how near the star is. Status: largely met by R9: the row of dots fills with a tick for each question done. The star itself still fills only when the step is finished.
 
-**R20. The hook asks a question and never answers it.** Evidence: "How many are left on the frame? Press Next to go on." The story is not picked up again. What to do: the last step answers the hook in one line with its picture ("Pip put 4 on the mat. 6 are left."). Status: to do, with R3.
+**R20. The hook asks a question and never answers it.** Evidence: "How many are left on the frame? Press Next to go on." The story is not picked up again. What to do: the last step answers the hook in one line with its picture ("Pip put 4 on the mat. 6 are left."). Status: **built 29 Dec 2026**. The last step of every mission answers the opening story in one or two lines, with its picture where the mission has one. Where the opening gave no numbers the ending is worded as one case ("Pip can put 6 on the mat. Then 4 are left.").
 
 ## Priority 5: access for every child
 **R21. Number line: one tab stop.** Each number was its own tab stop (21 presses to pass the line). Status: **built 29 Dec 2026** (arrow keys, Home and End, as on the number track).
@@ -85,7 +85,7 @@ Status: to do. This changes the owner's decision of 22 Dec 2026 on the three cho
 1. R1, R2, R3, R8 (part), R10, R12, R21: built in the PR that adds this file.
 2. Recordings for R1 to R3 (the reasons and clues, in the course voice): made in the same PR. A reason or clue edited later needs its clip made again, as for any spoken line.
 3. R3: done with step 1. R4, R16 and R20 (pictures in the reason, a backwards question, the hook answered) go with the page fixes listed in "Found while rewriting the reasons" below, mission by mission.
-4. R5, R6 (reading), R9 and R14 are built. R11 is built (the full instructions stay in the welcome mission only). R19 is largely met by the question dots of R9. Next: R7, then R4, R16 and R20.
+4. R5, R6 (reading), R9 and R14 are built. R11 is built (the full instructions stay in the welcome mission only). R19 is largely met by the question dots of R9. R16 and R20 are built. Next: R7 and R4.
 5. R13 and R14 after the owner confirms them; then R15, R17, R18.
 
 ## Questions for the owner
@@ -123,3 +123,7 @@ For the owner to decide:
 8. y2-shapes-2d: is a circle's edge "1 curved side"? The claim's only case against depends on it.
 9. y2-sub-two-digit claim, reworded by the checker to "Take away the ones. You always go past a ten.": confirm the wording.
 10. y2-count-steps "Count in 5s from 0. Each number is more than 20." is marked "some of the time"; strictly it is "no".
+11. y2-tens-ones new question "A number has 4 ones. It has 2 more tens than ones.": right, but hard to follow by ear.
+12. y2-md-facts has no missing-number question of its own; its backwards question is "7 × 5 = 35. What is 35 ÷ 5?".
+13. y1-doubles-halves "Double a number is 18" goes past the biggest double the page asks elsewhere (double 7).
+14. y2-capacity-temperature ending gives 40 millilitres and 5 degrees, which the opening never said; the pictures above the lines show them.
