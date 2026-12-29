@@ -35,24 +35,22 @@
   <p class="say">So it is a line of symmetry.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 questions.">
   <h2>Try it</h2>
   <div class="q" data-answers="5" data-mode="value">
     {shapes:pentagon}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">How many corners does this shape have?</p>
-    <ol class="ladder"><li>Put a finger on one side.</li><li>Count all the way round.</li></ol>
+    <ol class="ladder"><li>Put a finger on one corner.</li><li>Count all the way round.</li></ol>
     <ul class="wrong"><li data-if="4">Count again. Go all the way round.</li><li data-if="6">You counted one corner twice.</li></ul>
-    <div class="solution"><p>It has 5 corners.</p></div>
+    <div class="solution"><p>Put a finger on one corner.</p><p>Count all the way round.</p><p>The shape has 5 corners.</p></div>
   </div>
   <div class="q" data-answers="6" data-mode="value">
+    {shapes:hexagon}
     <p class="qtext">How many corners does a hexagon have?</p>
     <ol class="ladder"><li>A hexagon has 6 sides.</li><li>Corners and sides match.</li></ol>
     <ul class="wrong"><li data-if="5">That is a pentagon.</li><li data-if="8">Too many. Count the sides again.</li></ul>
-    <div class="solution"><p>A hexagon has 6 corners.</p></div>
+    <div class="solution"><p>A hexagon has 6 sides.</p><p>Two sides meet at each corner.</p><p>So it has 6 corners too.</p></div>
   </div>
   <div class="q" data-type="mc">
     {mirror:rectangle:down}
@@ -62,7 +60,7 @@
       <li data-why="Fold it. The 2 halves match.">No</li>
     </ul>
     <ol class="ladder"><li>Fold along the line.</li><li>Do the halves match?</li></ol>
-    <div class="solution"><p>Yes. Both halves are the same.</p></div>
+    <div class="solution"><p>Fold along the dashed line.</p><p>The 2 halves match.</p><p>So yes, it is a line of symmetry.</p></div>
   </div>
   <div class="q" data-type="mc">
     {mirror:rectangle:slant}
@@ -72,7 +70,7 @@
       <li data-why="Fold it. The corners do not meet.">Yes</li>
     </ul>
     <ol class="ladder"><li>Fold along the line.</li><li>Would the corners meet?</li></ol>
-    <div class="solution">{fold:rectangle:slant}<p>No. The halves do not sit on each other.</p></div>
+    <div class="solution">{fold:rectangle:slant}<p>Fold it in your head.</p><p>The corners do not meet.</p><p>So no, the halves do not match.</p></div>
   </div>
   <div class="q" data-type="mc">
     {mirror:triangle:across}
@@ -82,14 +80,24 @@
       <li data-why="The top is thin. The bottom is wide.">Yes</li>
     </ul>
     <ol class="ladder"><li>Look at the top half.</li><li>Look at the bottom half.</li></ol>
-    <div class="solution"><p>No. Top and bottom are not the same.</p></div>
+    <div class="solution"><p>Look at the top and bottom halves.</p><p>The top is thin, the bottom is wide.</p><p>So no, they do not match.</p></div>
   </div>
   <div class="q" data-answers="7" data-mode="value">
     {shapes:triangle,square}
     <p class="qtext">A triangle and a square. How many sides all together?</p>
     <ol class="ladder"><li>Count the sides of each.</li><li>Add 3 and 4.</li></ol>
     <ul class="wrong"><li data-if="6">A square has 4 sides, not 3.</li><li data-if="8">A triangle has 3 sides, not 4.</li></ul>
-    <div class="solution"><p>3 add 4 makes 7.</p></div>
+    <div class="solution"><p>A triangle has 3 sides.</p><p>A square has 4 sides.</p><p>3 add 4 makes 7.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">A shape has 5 straight sides. Which shape is it?</p>
+    <ul class="options">
+      <li data-correct>A pentagon</li>
+      <li data-why="A hexagon has 6 sides.">A hexagon</li>
+      <li data-why="A square has 4 sides.">A square</li>
+    </ul>
+    <ol class="ladder"><li>A hexagon has 6 sides.</li><li>Which shape has 1 side less?</li></ol>
+    <div class="solution"><p>The shape has 5 sides.</p><p>A hexagon has 6. A square has 4.</p><p>A pentagon has 5 sides. So it is a pentagon.</p></div>
   </div>
 </section>
 
@@ -102,12 +110,15 @@
     <ul class="ks1-examples"><li data-fits="true">A triangle: 3 sides, 3 corners</li><li data-fits="true">A hexagon: 6 sides, 6 corners</li><li data-fits="false">A circle: 1 curved side, no corners</li></ul>
     <ul class="wrong"><li data-if="no">Count a square: sides and corners.</li><li data-if="yes">Think of a circle.</li></ul>
     <ol class="ladder"><li>Count a square both ways.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>It depends. A circle has no corners.</p></div>
+    <div class="solution"><p>Some of the time.</p><p>A triangle has 3 sides and 3 corners.</p><p>A circle has a curved side, no corners.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You know sides and symmetry.">
   <h2>You did it!</h2>
+  {fold:square:down}
   <p class="say">Well done!</p>
   <p class="say">You can count sides and find symmetry.</p>
+  <p class="say">Pip folds the square along the line.</p>
+  <p class="say">Yes, the 2 halves match.</p>
 </section>

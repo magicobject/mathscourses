@@ -12,7 +12,7 @@ const INK = '#1d1b2e';
  * Courses, home and Beyond A-level pages may link to it (test/university.spec.ts).
  */
 export const PLACEMENTS = {
-  'ks1/': { level: 0, column: null, lines: ['KS1, Years 1–2', 'Work in progress'], fill: '#d6f5df' },
+  'ks1/': { years: 'Years 1 and 2', level: 0, column: null, lines: ['KS1, Years 1–2'], fill: '#d6f5df' },
   'ks2/': { years: 'Years 3 to 6', level: 1, column: null, lines: ['KS2, Years 3–6'], fill: '#d6f5df' },
   'ks3/': { years: 'Years 7 to 9', level: 2, column: null, lines: ['KS3, Years 7–9'], fill: '#d8e8ff' },
   'gcse/': { years: 'Years 10 and 11', level: 3, column: null, lines: ['GCSE, Years 10–11'], fill: '#d8e8ff', note: 'every topic, with Grade 7 to 9 stretch papers' },

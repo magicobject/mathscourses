@@ -13,13 +13,13 @@ test('every card of the Courses page is read, with its name and address', () => 
   assert.equal(courses.find((course) => course.folder === 'ks2/').name, 'KS2 Maths Missions, Years 3 to 6');
 });
 
-test('the list links every open course once, names KS1 as work in progress without a link, and leaves out University', () => {
+test('the list links every open course once, KS1 among them, and leaves out University', () => {
   const list = renderCourseList(courses);
   for (const course of courses.filter((candidate) => candidate.isOpen && !candidate.offList)) {
     assert.equal(list.split(`href="courses/${course.folder}"`).length - 1, 1, course.name);
   }
-  assert.match(list, /<li>KS1 Maths Missions, Years 1 and 2: work in progress, coming January 2027\.<\/li>/);
-  assert.doesNotMatch(list, /ks1\/|university/i);
+  assert.match(list, /<li><a href="courses\/ks1\/">KS1 Maths Missions<\/a>, Years 1 and 2\.<\/li>/);
+  assert.doesNotMatch(list, /work in progress|university/i);
   assert.doesNotMatch(renderCourseMap(courses), /university|<a /i);
 });
 

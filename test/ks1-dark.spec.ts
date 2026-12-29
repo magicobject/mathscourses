@@ -15,6 +15,8 @@ async function openDark(page: Page, id: string, way: (typeof WAYS)[number]) {
   if (way === 'tinted') await page.evaluate(() => document.documentElement.classList.add('read-tint'));
   // Every step shown at once, so each question can be answered where it is.
   await page.addStyleTag({ content: '.ks1-step[hidden]{display:block !important}' });
+  // "Show the whole page" also puts every question of a step on show (the stage shows one at a time).
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
 }
 
 async function check(page: Page, question: Locator, state: string) {

@@ -1,7 +1,7 @@
 // The KS1 number line tool's logic: the range, where the marker is, hops, and the words said after every change.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { safeRange, safeJump, safeStart, hopSpot, numbersOn, lineWords, numberLabel, DEFAULT_MIN, DEFAULT_MAX } from '../public/js/ks1-number-line.mjs';
+import { safeRange, safeJump, safeStart, hopSpot, numbersOn, keySpot, lineWords, numberLabel, DEFAULT_MIN, DEFAULT_MAX } from '../public/js/ks1-number-line.mjs';
 
 const range = { min: 0, max: 20 };
 
@@ -50,4 +50,16 @@ test('the words say where the marker is, how far it hopped, and why a hop stoppe
 test('a number label says the number (where the marker is is said by aria-current)', () => {
   assert.equal(numberLabel(0), 'Number 0');
   assert.equal(numberLabel(20), 'Number 20');
+});
+
+test('the arrow keys, Home and End move along the line and stop at its ends', () => {
+  assert.equal(keySpot(7, 'ArrowRight', range), 8);
+  assert.equal(keySpot(7, 'ArrowUp', range), 8);
+  assert.equal(keySpot(7, 'ArrowLeft', range), 6);
+  assert.equal(keySpot(7, 'ArrowDown', range), 6);
+  assert.equal(keySpot(7, 'Home', range), 0);
+  assert.equal(keySpot(7, 'End', range), 20);
+  assert.equal(keySpot(0, 'ArrowLeft', range), null);
+  assert.equal(keySpot(20, 'ArrowRight', range), null);
+  for (const other of ['Enter', ' ', 'Tab', 'a']) assert.equal(keySpot(7, other, range), null);
 });
