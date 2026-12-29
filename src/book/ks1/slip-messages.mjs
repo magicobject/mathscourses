@@ -39,3 +39,26 @@ export function slipSentences(pageHtml) {
   const sentences = slipMessages(pageHtml).flatMap((message) => splitSentences(toSpoken(message)).map((sentence) => sentence.text));
   return [...new Set(sentences)];
 }
+
+/** A piece of page HTML without its drawings: a picture's title and description are not words the voice says here. */
+const withoutPictures = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<figcaption[\s\S]*?<\/figcaption>/g, ' ');
+
+/**
+ * Every clue and every worked answer ("Here is why.") on a mission page, in page order, as plain text. The voice says
+ * each clue as it opens and the reason after a right answer (public/js/ks1-voice.mjs), so each needs a recording too.
+ */
+export function helpMessages(pageHtml) {
+  const found = [];
+  const pattern = /<ol class="ladder"[^>]*>([\s\S]*?)<\/ol>|<div class="solution"[^>]*>([\s\S]*?)<\/div>/g;
+  for (const match of pageHtml.matchAll(pattern)) {
+    if (match[1] !== undefined) for (const item of match[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)) found.push(plainText(withoutPictures(item[1])));
+    else for (const part of withoutPictures(match[2]).split(/<\/p>/)) found.push(plainText(part));
+  }
+  return found.filter(Boolean);
+}
+
+/** The sentences the clues and worked answers are said in, each once. */
+export function helpSentences(pageHtml) {
+  const sentences = helpMessages(pageHtml).flatMap((message) => splitSentences(toSpoken(message)).map((sentence) => sentence.text));
+  return [...new Set(sentences)];
+}

@@ -91,6 +91,8 @@ export function initStage(doc, storage) {
   const finishedSteps = new Set();
   const render = (moveFocus) => {
     main.classList.toggle('ks1-stage-on', !plain);
+    // "On this page" comes before the work on the first step only (CSS): on a phone it pushed every later step two screens down.
+    main.classList.toggle('ks1-step-first', current === 0);
     steps.forEach((step, index) => { step.hidden = !plain && index !== current; });
     const finished = steps.map((step, index) => {
       const questions = step.querySelectorAll('.q, .ks1-q');
@@ -114,7 +116,12 @@ export function initStage(doc, storage) {
     if (status.textContent !== statusWords) status.textContent = statusWords; // not said again when only a star changed
     if (moveFocus && !plain) {
       const heading = steps[current].querySelector('h2');
-      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: false }); }
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        // The new step starts at the top of the screen (on the first step, the top of the page, where "On this page" is).
+        if (current === 0) main.scrollIntoView({ block: 'start' }); else heading.scrollIntoView({ block: 'start' });
+      }
     }
   };
   const go = (index) => { current = clampStep(index, steps.length); saveStep(storage, pageId, current); render(true); };
@@ -131,6 +138,13 @@ export function initStage(doc, storage) {
     try { storage.setItem(PLAIN_KEY, plain ? 'on' : 'off'); } catch { /* ignore */ }
     render(false);
   });
+  // The side buttons (Top, the two print icons) are fixed to the corner where Next is: while Back and Next are on the
+  // screen they stand aside (CSS), so they never sit on top of Next.
+  if (typeof IntersectionObserver === 'function') {
+    new IntersectionObserver((entries) => {
+      for (const entry of entries) doc.body.classList.toggle('ks1-nav-in-view', entry.isIntersecting);
+    }).observe(nav);
+  }
   // Answering the last question of a step finishes it: its star lights now, not when the child moves on.
   main.addEventListener('mc-solved', () => render(false));
   render(false);

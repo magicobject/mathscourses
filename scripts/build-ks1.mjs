@@ -16,7 +16,7 @@ import { readFileSync } from 'node:fs';
 import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
 import { nextMission, teaser, renderEnding, addEnding } from '../src/book/ks1/ending.mjs';
-import { slipSentences } from '../src/book/ks1/slip-messages.mjs';
+import { slipSentences, helpSentences } from '../src/book/ks1/slip-messages.mjs';
 import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from '../public/js/book-praise.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -116,7 +116,9 @@ ${lines.map(sentences).join('\n')}
   </section>`;
   // A mission's own messages for the slips it expects, a sentence to a line, so each has its recording too.
   const slips = inCourseOrder.filter((mission) => mission.pageFile).map((mission) => {
-    const lines = slipSentences(expandFigures(readFileSync(mission.pageFile, 'utf8'), mission.id));
+    // Its clues and its worked answers are said aloud too (29 Dec 2026), so they are listed with the slip messages.
+    const page = expandFigures(readFileSync(mission.pageFile, 'utf8'), mission.id);
+    const lines = [...new Set([...slipSentences(page), ...helpSentences(page)])];
     return lines.length === 0 ? '' : `  <section class="ks1-step" data-step-label="${esc(mission.title)}">
     <h2>${esc(mission.title)}</h2>
 ${lines.map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}

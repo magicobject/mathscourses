@@ -505,3 +505,16 @@ html.ks1-calm .ks1-sparkle { display: none; }
 .ks1-step:not([hidden]) .ks1-medal { animation: ks1-medal-pop .4s ease-out 1; }
 .ks1-calm .ks1-medal { animation: none; }
 @media (prefers-reduced-motion: reduce) { .ks1-medal { animation: none !important; } }
+
+/* Keep the work on the screen (docs/ks1-recommendations.md R8, R10, R12; 29 Dec 2026).
+   "On this page" comes before the work on the first step; later steps start with the step itself. */
+main.ks1.ks1-stage-on:not(.ks1-step-first) .ks1-contents { display: none; }
+/* The side buttons stand aside while Back and Next are on the screen, and on a phone the print icons show on the first step only:
+   fixed to the corner, they covered a question's last choice. */
+body.ks1-nav-in-view .to-top, body.ks1-nav-in-view .ks1-print-tools { display: none; }
+@media (max-width: 640px) { body:has(main.ks1.ks1-stage-on:not(.ks1-step-first)) .ks1-print-tools { display: none; } }
+/* The reason after "Here is why." is read at the size of the lesson's own lines, not as small print. */
+main.ks1 .q .solution, main.ks1 .ks1-q .solution { font-size: 1.5rem; line-height: 1.4; }
+main.ks1 .q .solution p, main.ks1 .ks1-q .solution p { font-size: inherit; margin: .35rem 0; }
+main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.5rem; line-height: 1.4; }
+@media (max-width: 400px) { main.ks1 .q .solution, main.ks1 .ks1-q .solution, main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.25rem; } }
