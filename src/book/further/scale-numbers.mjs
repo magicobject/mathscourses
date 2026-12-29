@@ -3,7 +3,7 @@
 // so a number that a curve runs through goes to the other side of its axis, or is left out: a curve is never broken.
 
 /** A tick mark and, straight after it, the number that plane() writes for it. */
-const TICK_AND_NUMBER = /(<line class="tick"[^>]*\/>)(<text [^>]*text-anchor="(?:middle|end)"[^>]*>(?:(?!<\/text>).)+<\/text>)/g;
+const TICK_AND_NUMBER = /(<line class="tick"[^>]*\/>)(<text [^>]*text-anchor="(?:middle|end)"[^>]*>(?!O<)(?:(?!<\/text>).)+<\/text>)/g;
 const ORIGIN_NAME = /<text class="svg-t small"[^>]*text-anchor="end">O<\/text>/;
 
 // Sizes in the picture's own units, at the largest (phone) type size.
@@ -73,9 +73,18 @@ function clearOf(points, tag, words, reach, places, elsewhere = []) {
 /** How far a number may step off its tick: little enough that it still plainly belongs to that tick. */
 const SIDE_STEP_LIMIT = 28;
 
+/** The distance between neighbouring ticks along the x-axis. */
+function xTickSpacing(svg) {
+  const places = [...svg.matchAll(/<line class="tick"[^>]*>/g)]
+    .filter(([tag]) => attribute(tag, 'x1') === attribute(tag, 'x2'))
+    .map(([tag]) => attribute(tag, 'x1'))
+    .sort((a, b) => a - b);
+  return Math.min(Infinity, ...places.slice(1).map((x, index) => x - places[index]).filter((gap) => gap > 0));
+}
+
 /** A number under the x-axis steps a little to one side, away from 0 first, or goes above the axis. (A phone centres it on its y, so it reaches both ways.) */
-const X_NUMBER = { reach: { up: 23, down: 14 }, places: (words) => {
-  const aside = Math.min((words.length * CHARACTER_WIDTH) / 2 + CLEARANCE + 1, SIDE_STEP_LIMIT) * (words.startsWith('\u2212') ? -1 : 1);
+const X_NUMBER = { reach: { up: 23, down: 14 }, places: (words, spacing) => {
+  const aside = Math.min((words.length * CHARACTER_WIDTH) / 2 + CLEARANCE + 1, SIDE_STEP_LIMIT, spacing / 3) * (words.startsWith('\u2212') ? -1 : 1);
   return [[0, 0], [aside, 0], [-aside, 0], [0, -44], [aside, -44], [-aside, -44]];
 } };
 
@@ -101,12 +110,13 @@ function labelPoints(svg) {
 export function scaleNumbersOnTop(svg) {
   const points = curvePoints(svg);
   const labels = labelPoints(svg.replace(TICK_AND_NUMBER, '$1'));
+  const spacing = xTickSpacing(svg);
   const numbers = [];
   const withoutNumbers = svg.replace(TICK_AND_NUMBER, (_, tick, number) => {
     const isBesideXAxis = number.includes('text-anchor="middle"');
     const { reach, places } = isBesideXAxis ? X_NUMBER : Y_NUMBER;
     const words = number.replace(/<[^>]*>|\u200b/g, '');
-    const placed = clearOf(points, number, words, reach, places(words), labels);
+    const placed = clearOf(points, number, words, reach, places(words, spacing), labels);
     if (placed) numbers.push(placed.replace(/class="([^"]*)"/, `class="$1 ${isBesideXAxis ? 'scale-x' : 'scale-y'}"`));
     return tick;
   });
