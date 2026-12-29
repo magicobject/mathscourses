@@ -124,7 +124,7 @@ const percentile = (() => {
 
 const expectationContinuous = (() => {
   const mean = integrate((x) => x * lopsided(x), 0, 1);
-  const c = canvas({ id: 'tf-expectation-of-a-continuous-random-variable', height: 232, x: [-0.12, 1.15], y: [0, 2.2], pad: { left: 20, bottom: 66, top: 40 } });
+  const c = canvas({ id: 'tf-expectation-of-a-continuous-random-variable', height: 244, x: [-0.12, 1.15], y: [0, 2.2], pad: { left: 20, bottom: 66, top: 62 } });
   c.fill(lopsided, 0, 1);
   c.path(lopsided, { from: 0, to: 1 });
   c.axisX({ ticks: [[0, '0'], [1, '1']], name: 'x', nameGap: 54, labelGap: 32 });
@@ -132,8 +132,8 @@ const expectationContinuous = (() => {
   const [px, py] = [c.X(mean), c.Y(0)];
   c.raw(`<polygon class="tf-fulcrum" points="${px.toFixed(1)},${py + 1} ${(px - 10).toFixed(1)},${py + 17} ${(px + 10).toFixed(1)},${py + 17}"/>`);
   c.seg(mean, 0, mean, 2.0, 'guide');
-  c.text(mean - 0.04, 2.02, 'E(X): the mean,', { cls: 'hi', anchor: 'end' });
-  c.text(mean - 0.04, 2.02, 'where it balances', { cls: 'hi', anchor: 'end', dy: 20 });
+  c.pixelText(160, 16, 'E(X): the mean,', { cls: 'hi' });
+  c.pixelText(160, 37, 'where it balances', { cls: 'hi' });
   return c.done('A lopsided density curve with its area hatched, resting on a small triangle placed at the mean on the horizontal axis, as if the shape would balance there, with a dashed line from the triangle up through the shape.');
 })();
 
@@ -158,8 +158,8 @@ const standardDeviation = (() => {
   c.dot(1, normalPdf(1));
   c.arrow(0, 0.2, 1, 0.2, { cls: 'line-red' });
   c.arrow(0, 0.2, -1, 0.2, { cls: 'line-red' });
-  c.text(0.5, 0.2, sigma, { cls: 'hi big', dy: -9 });
-  c.text(-0.5, 0.2, sigma, { cls: 'hi big', dy: -9 });
+  c.text(0.5, 0.2, sigma, { cls: 'hi big halo', dy: 22 });
+  c.text(-0.5, 0.2, sigma, { cls: 'hi big halo', dy: 22 });
   c.pixelText(160, 16, 'one standard deviation either side', { cls: 'nv' });
   return c.done('A bell-shaped curve with a dashed line at the mean and two more at equal distances either side. Red arrows from the mean to each side line are labelled with the Greek letter sigma, the standard deviation, and dots mark the points on the curve above them.');
 })();

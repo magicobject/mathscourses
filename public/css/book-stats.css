@@ -106,7 +106,21 @@
   .book:is([data-book-id="stats"],[data-book-id="fstats"]) .q{--box-side:21px;}
   .book:is([data-book-id="stats"],[data-book-id="fstats"]) .g-entry .g-fig .term-svg{max-width:100%;}
   .book:is([data-book-id="stats"],[data-book-id="fstats"]) .graph-svg.stats-fig[viewBox^="0 0 720 "] .svg-t{font-size:27.2px;}
-  /* A curve or a dashed line passes behind the name of a mark: an outline in the page's colour keeps the letters whole. */
-  .book:is([data-book-id="stats"],[data-book-id="fstats"]) .graph-svg.stats-fig :is(.mark-label,.mean-label,.bar-value){paint-order:stroke;stroke:var(--paper);stroke-width:8px;stroke-linejoin:round;}
-  .book:is([data-book-id="stats"],[data-book-id="fstats"]) :is(.worked,.flip-side,.q) .graph-svg.stats-fig :is(.mark-label,.mean-label,.bar-value){stroke:var(--white);}
 }
+
+/* A curve or a dashed line passes behind the name of a mark: an outline in the page's colour keeps the letters whole. */
+.book:is([data-book-id="stats"],[data-book-id="fstats"]) .graph-svg.stats-fig :is(.mark-label,.mean-label,.bar-value){paint-order:stroke;stroke:var(--paper);stroke-width:8px;stroke-linejoin:round;}
+.book:is([data-book-id="stats"],[data-book-id="fstats"]) :is(.worked,.flip-side,.q) .graph-svg.stats-fig :is(.mark-label,.mean-label,.bar-value){stroke:var(--white);}
+/* In a forced palette the outline is the page's own background, as in book-mech.css. */
+@media (forced-colors:active){
+  .book:is([data-book-id="stats"],[data-book-id="fstats"]) .graph-svg.stats-fig :is(.mark-label,.mean-label,.bar-value){stroke:Canvas;}
+  .book:is([data-book-id="stats"],[data-book-id="fstats"]) :is(.worked,.flip-side,.q) .graph-svg.stats-fig :is(.mark-label,.mean-label,.bar-value){stroke:Canvas;}
+}
+/* Just above the phone widths the page goes back to its desktop layout, which draws a 720 wide picture narrower than 440px:
+   its small lettering (20 units) would be under 12px. The same size as book-alevel.css gives it on a phone holds it. */
+@media (min-width:481px) and (max-width:599px){
+  .book:is([data-book-id="stats"],[data-book-id="fstats"]) .graph-svg.stats-fig .svg-t.small{font-size:23px;}
+}
+/* Subscripts and superscripts in a picture (label() writes them at 72%, which is about 9px on a small screen). Only the two
+   statistics books load this file. */
+.graph-svg tspan[font-size]{font-size:85%;}
