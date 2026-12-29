@@ -7,10 +7,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { checkInternationalOnlyFlags } from '../scripts/international-only.mjs';
 import { buildGraph, renderPracticeTopics, renderPyramid, renderUnlocks } from '../scripts/book-lib.mjs';
 import { renderKnowMore } from '../scripts/know-more-lib.mjs';
-import { planLessons } from '../scripts/lessons-lib.mjs';
+import { planLessons, renderLessonIndex } from '../scripts/lessons-lib.mjs';
 import { chapterOrder } from '../scripts/print/chapters.mjs';
 import { glossaryForBook } from '../scripts/print/tier.mjs';
-import { LESSONS } from '../src/book/lessons.mjs';
 import { ROUTES, nextInRoute } from '../src/book/route.mjs';
 import { SKILLS } from '../src/book/skills.mjs';
 import { SPEC_REFS } from '../src/book/spec-refs.mjs';
@@ -57,11 +56,13 @@ test('"I want to know more" and the mixed-practice list label it, and practice d
   assert.match(practice, /value="english" checked> Title english</);
 });
 
-test('no lesson plan is written for it, and no English plan looks ahead to it', () => {
+test('its own lesson plans say what they are, and no English plan looks ahead to it', () => {
   const page = { sections: [{ id: 's', title: '1. One', firstQuestion: 1, lastQuestion: 1, steps: [], keyIdea: '', questions: [] }], questionCount: 1, checklist: ['can'] };
   const context = { graph, glossaryById: new Map(), extensions: {}, outlineOf: () => page };
   const lesson = { title: 't', hook: 'h', notes: 'n', sections: ['s'], questions: '1' };
-  assert.throws(() => planLessons({ abroad: [lesson] }, context), /"abroad" is International GCSE only/);
+  const [own] = planLessons({ abroad: [lesson] }, context);
+  assert.match(own.tierName, new RegExp(LABEL));
+  assert.match(renderLessonIndex([own]), new RegExp(`Title abroad \\(${LABEL}\\)</h2>`));
   const [plan] = planLessons({ base: [lesson] }, context);
   assert.deepEqual(plan.plenary.links.map((link) => link.topicId).filter((id) => id !== 'base'), ['english']);
 });
@@ -73,12 +74,12 @@ test('the printed GCSE books leave out its chapter and the words only it uses', 
   assert.ok(glossaryForBook(words, 'higher', new Set(['y'])).some((word) => word.id === 'y'), 'a word a chapter links stays');
 });
 
-test('the real international topics are in no route, skill, lesson plan or DfE statement list', () => {
+test('the real international topics are in no route, skill or DfE statement list', () => {
   assert.deepEqual(internationalIds, ['differentiation']);
   for (const id of internationalIds) {
     for (const route of ROUTES) assert.ok(!route.weeks.flat().includes(id), `${id} is in route ${route.id}`);
     assert.equal(nextInRoute(id), null);
-    for (const [name, list] of Object.entries({ SKILLS, LESSONS, SPEC_REFS })) assert.ok(!(id in list), `${id} is in ${name}`);
+    for (const [name, list] of Object.entries({ SKILLS, SPEC_REFS })) assert.ok(!(id in list), `${id} is in ${name}`);
   }
 });
 
@@ -87,7 +88,10 @@ test('the built pages: no diagnostic question, a labelled teacher row, search re
   for (const id of internationalIds) {
     assert.doesNotMatch(built('diagnostic.html'), new RegExp(id));
     assert.doesNotMatch(built('route.html'), new RegExp(`href="${id}["#]`));
-    for (const plan of readdirSync(new URL('../public/courses/gcse/lessons/', import.meta.url))) assert.doesNotMatch(built(`lessons/${plan}`), new RegExp(`/${id}["#]`), plan);
+    const lessonFiles = readdirSync(new URL('../public/courses/gcse/lessons/', import.meta.url)).filter((file) => file.endsWith('.html'));
+    for (const plan of lessonFiles.filter((file) => file !== 'index.html' && !file.startsWith(`${id}-`))) assert.doesNotMatch(built(`lessons/${plan}`), new RegExp(`/${id}["#]`), plan);
+    assert.match(built(`lessons/${id}-1.html`), new RegExp(`class="eyebrow">Teacher lesson plan[^<]*${LABEL}<`));
+    assert.match(built('lessons/index.html'), new RegExp(`\\(${LABEL}\\)</h2>`));
     const row = built('teachers.html').match(new RegExp(`<tr><th scope="row"><a href="${id}">[^]*?</tr>`))[0];
     assert.match(row, new RegExp(`<td>${LABEL}</td>`));
     assert.match(searchIndex.find((entry) => entry.u === `${id}.html`).s, new RegExp(LABEL));

@@ -329,6 +329,12 @@ export function pickMisconceptions(sections, questionNumbers) {
   return Array.from({ length: MOST_MISCONCEPTIONS }, (_, i) => all[Math.floor(i * stride)]);
 }
 
+/** Every live topic of the course has lesson plans: a new topic cannot go live without them. */
+export function checkEveryTopicHasLessons(lessons, graph) {
+  const missing = [...graph.values()].filter((topic) => topic.status === 'live' && !lessons[topic.id]?.length).map((topic) => topic.id);
+  if (missing.length) throw new Error(`lessons: no lesson plans for ${missing.join(', ')}; add them to src/book/lessons.mjs`);
+}
+
 /**
  * Plans for every lesson of every topic in `lessons`, checked against the pages and the graph.
  * @param {Record<string, object[]>} lessons
@@ -339,7 +345,6 @@ export function planLessons(lessons, { graph, glossaryById, extensions, outlineO
   for (const [topicId, entries] of Object.entries(lessons)) {
     const topic = graph.get(topicId);
     if (!topic || topic.status !== 'live') throw new Error(`lessons: "${topicId}" is not a live topic`);
-    if (topic.internationalOnly) throw new Error(`lessons: "${topicId}" is ${INTERNATIONAL_ONLY_LABEL}, and the lesson plans are for the English GCSE course`);
     if (!Array.isArray(entries) || entries.length === 0) throw new Error(`lessons: "${topicId}" has no lessons`);
     const outline = outlineOf(topicId);
     const extension = extensions[topicId];
@@ -437,7 +442,8 @@ function planOneLesson({ later, topic, topicId, lesson, number, count, entries, 
     topicTitle: topic.title,
     strandClass: strandClass(topic.strand),
     strandName: topic.strandName,
-    tierName: topic.tier === 'H' ? 'Higher' : 'Foundation and Higher',
+    tierName: topic.internationalOnly ? `Higher &middot; ${INTERNATIONAL_ONLY_LABEL}` : topic.tier === 'H' ? 'Higher' : 'Foundation and Higher',
+    internationalOnly: Boolean(topic.internationalOnly),
     summary: {
       objectives: canIndexes.map((i) => outline.checklist[i - 1]),
       prior,
@@ -618,7 +624,7 @@ export function renderLessonPage(plan) {
 export function renderLessonIndex(plans) {
   const byTopic = new Map();
   for (const plan of plans) byTopic.set(plan.topicId, [...(byTopic.get(plan.topicId) ?? []), plan]);
-  const groups = [...byTopic.entries()].map(([topicId, topicPlans]) => `<h2 id="${topicId}">${esc(topicPlans[0].topicTitle)}</h2>
+  const groups = [...byTopic.entries()].map(([topicId, topicPlans]) => `<h2 id="${topicId}">${esc(topicPlans[0].topicTitle)}${topicPlans[0].internationalOnly ? ` (${INTERNATIONAL_ONLY_LABEL})` : ''}</h2>
     <p><a href="../${topicId}.html">The topic page</a> &middot; <a href="../key/${topicId}.html">Answer key</a></p>
     <ol class="lesson-list">${topicPlans.map((p) => `<li><a href="${p.slug}.html">${esc(p.title)}</a> <span class="muted">(questions ${esc(p.summary.questions)})</span></li>`).join('')}</ol>`);
   return `<main class="book lesson-plan" data-book-page="lesson" data-book-id="gcse" data-audio="off">

@@ -4,6 +4,7 @@
 
 import { extractKey, plainText } from './book-lib.mjs';
 import { LESSON_MINUTES, spellVectors } from './lessons-lib.mjs';
+import { INTERNATIONAL_ONLY_LABEL } from './international-only.mjs';
 import { SITE_HOST } from '../site.config.mjs';
 import { parseRanges } from '../public/js/book-ranges.mjs';
 
@@ -150,7 +151,7 @@ export function lessonDeck(plan, { outline, questionsOf, render }) {
     ...q.options.map((o, i) => ({ text: o.text, label: LETTERS[i] })),
   ], { ...picture(q.svg), table: q.table, notes: [...answerLines(q), ...notes] });
 
-  add(`${plan.topicTitle}: ${plan.title}`, paragraphs([`GCSE Maths, ${plan.strandName}. Lesson ${plan.number} of ${plan.count}.`, `${SITE_HOST}/courses/gcse/${plan.topicId}.html`]), {
+  add(`${plan.topicTitle}: ${plan.title}`, paragraphs([`GCSE Maths, ${plan.strandName}. Lesson ${plan.number} of ${plan.count}.`, plan.internationalOnly ? `${INTERNATIONAL_ONLY_LABEL}: not part of English GCSE Maths.` : '', `${SITE_HOST}/courses/gcse/${plan.topicId}.html`]), {
     layout: 'title',
     notes: [`Timings: starter ${LESSON_MINUTES.starter} minutes, main lesson ${LESSON_MINUTES.main}, plenary ${LESSON_MINUTES.plenary}.`, `Plan: ${SITE_HOST}/courses/gcse/lessons/${plan.slug}.html`, main.notes],
   });
