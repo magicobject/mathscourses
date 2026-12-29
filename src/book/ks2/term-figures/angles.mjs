@@ -19,14 +19,15 @@ function head(x, y, ux, uy, fill) {
 function clockFace(cx, cy, r, hourAngle, minuteAngle, { hourColour = INK, minuteColour = INK, numbers = true } = {}) {
   let out = circle(cx, cy, r, { fill: T_BLUE, width: 4 });
   for (let h = 1; h <= 12; h += 1) {
-    const [x, y] = clockPoint(cx, cy, r * 0.8, h * 30);
+    const [x, y] = clockPoint(cx, cy, r * 0.76, h * 30);
     out += numbers ? text(x, y + 5, String(h), { size: 15 }) : '';
-    const [ax, ay] = clockPoint(cx, cy, r * 0.93, h * 30);
+    const [ax, ay] = clockPoint(cx, cy, r * 0.94, h * 30);
     const [bx, by] = clockPoint(cx, cy, r, h * 30);
     out += line(ax, ay, bx, by, { width: 3 });
   }
-  const [hx, hy] = clockPoint(cx, cy, r * 0.5, hourAngle);
-  const [mx, my] = clockPoint(cx, cy, r * 0.74, minuteAngle);
+  // The long hand stops short of a number it points at.
+  const [hx, hy] = clockPoint(cx, cy, r * 0.42, hourAngle);
+  const [mx, my] = clockPoint(cx, cy, r * (minuteAngle % 30 === 0 ? 0.62 : 0.72), minuteAngle);
   return out + line(cx, cy, hx, hy, { stroke: hourColour, width: 8 }) + line(cx, cy, mx, my, { stroke: minuteColour, width: 5 }) + dot(cx, cy, 6, INK);
 }
 
