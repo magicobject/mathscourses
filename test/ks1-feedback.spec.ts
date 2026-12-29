@@ -198,9 +198,9 @@ test('/courses/ks1/y1-bonds-10.html: the voice reads the clue the page opens, an
   const clueClips = (await clipsFor(clue)).map((hash) => manifest[hash]);
   expect(clueClips.every(Boolean), 'the clue has its recording').toBe(true);
   await expect.poll(() => clips.includes(clueClips[0])).toBe(true);
-  const hereIsAClue = clips.indexOf(manifest[await page.evaluate(async () => (await import('/js/book-audio.mjs')).hashText('Here is a clue.') as string)]);
+  const hereIsAClue = clips.lastIndexOf(manifest[await page.evaluate(async () => (await import('/js/book-audio.mjs')).hashText('Here is a clue.') as string)]);
   expect(hereIsAClue, '"Here is a clue." is said').toBeGreaterThanOrEqual(0);
-  expect(clips.indexOf(clueClips[0]), 'the clue comes after "Here is a clue."').toBeGreaterThan(hereIsAClue);
+  expect(clips.lastIndexOf(clueClips[0]), 'the clue comes after "Here is a clue."').toBeGreaterThan(hereIsAClue);
 
   clips.length = 0;
   await answer.fill((await question.getAttribute('data-answers'))!.split(';')[0]);
@@ -223,6 +223,8 @@ test('/courses/ks1/y1-bonds-10.html: with Play off the page does not read the cl
   await goToStep(page, 'Try it');
   await page.locator('.ks1-sound-switch').click();
   await expect(page.locator('.ks1-sound-switch')).toHaveAttribute('aria-pressed', 'false');
+  await page.waitForTimeout(300); // the step was being read when Play went off: anything asked for has been asked for by now
+  clips.length = 0;
   const question = page.locator('section.ks1-step:not([hidden]) .q').first();
   await question.getByRole('button', { name: /clue/i }).click();
   await expect(question.locator('.rungs li').first()).toBeVisible();
@@ -260,4 +262,72 @@ test('/courses/ks1/feedback-preview.html: is noindex, is not in the sitemap and 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   }
   for (const sitemap of ['/sitemap.xml', '/sitemap-pages.xml']) expect(await (await request.get(sitemap)).text()).not.toContain('feedback-preview');
+});
+
+test('/courses/ks1/y1-bonds-10.html: a new step is read without being asked, and a question is read with each thing to choose, in the recorded voice', async ({ page }) => {
+  const manifest = JSON.parse(readFileSync('public/audio/book/manifest.json', 'utf8')) as Record<string, string>;
+  const clips: string[] = [];
+  page.on('request', (request) => { if (request.url().includes('/audio/book/') && request.url().endsWith('.ogg')) clips.push(request.url().split('/').pop()!); });
+  await page.addInitScript(() => { HTMLMediaElement.prototype.play = function play() { setTimeout(() => this.dispatchEvent(new Event('ended')), 20); return Promise.resolve(); }; });
+  await page.goto(MISSION);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.waitForTimeout(400);
+  expect(clips, 'nothing is said before the child presses anything').toEqual([]);
+  const clipOf = (locator: import('@playwright/test').Locator) => locator.evaluate(async (part) => {
+    const { spokenWords } = await import('/js/ks1-voice.mjs');
+    const { unitText, hashText } = await import('/js/book-audio.mjs');
+    return hashText(part.matches('.say') ? unitText(part) : spokenWords(part)) as string;
+  });
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  await next.click();
+  const firstLine = page.locator('section.ks1-step:not([hidden]) .say').first();
+  const firstClip = manifest[await clipOf(firstLine)];
+  expect(firstClip, 'the line has its recording').toBeTruthy();
+  await expect.poll(() => clips.includes(firstClip), 'the new step is read unasked').toBe(true);
+
+  // A choose-one question: its words, then each choice, in the order on the screen.
+  const choice = page.locator('section.ks1-step[data-step-label="Try it"] > .q[data-type="mc"]').first();
+  await bringOn(page, choice);
+  // Each part is lit while it is said: that is how the order is seen here (a clip asked for twice comes from the cache).
+  await page.evaluate(() => {
+    const lit: string[] = [];
+    (window as unknown as { lit: string[] }).lit = lit;
+    new MutationObserver((records) => {
+      for (const record of records) {
+        const part = record.target as HTMLElement;
+        if (part.classList.contains('ks1-said-now') && !(record.oldValue ?? '').includes('ks1-said-now')) lit.push(part.innerText.trim());
+      }
+    }).observe(document.querySelector('main')!, { subtree: true, attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  });
+  const parts = [choice.locator('.qtext'), ...(await choice.locator('.mc-option').all())];
+  const wanted: string[] = [];
+  const words: string[] = [];
+  for (const part of parts) { wanted.push(manifest[await clipOf(part)]); words.push((await part.innerText()).trim()); }
+  expect(wanted.every(Boolean), 'the question and every choice have a recording').toBe(true);
+  await page.locator('section.ks1-step:not([hidden]) .ks1-listen').click(); // stop the unasked reading
+  await expect(page.locator('section.ks1-step:not([hidden]) .ks1-listen')).toHaveText('Listen');
+  await page.evaluate(() => { (window as unknown as { lit: string[] }).lit.length = 0; });
+  await page.locator('section.ks1-step:not([hidden]) .ks1-listen').click(); // and read from the start
+  await expect.poll(() => page.evaluate(() => (window as unknown as { lit: string[] }).lit), 'the question, then each choice, in the order on the screen').toEqual(words);
+  await expect(page.locator('section.ks1-step:not([hidden]) .ks1-listen')).toHaveText('Listen');
+  await expect(page.locator('.ks1-said-now'), 'nothing stays lit after the reading').toHaveCount(0);
+
+  // An "Is it true?" question: the three choices and every example are read too.
+  const claim = page.locator('section.ks1-step > .ks1-q[data-ks1-answer="claim"]').first();
+  await bringOn(page, claim);
+  const claimParts = await claim.locator('.ks1-q-choices > legend, .ks1-q-choice > span').all();
+  expect(claimParts.length).toBeGreaterThan(4);
+  const claimClips: string[] = [];
+  for (const part of claimParts) claimClips.push(manifest[await clipOf(part)]);
+  expect(claimClips.every(Boolean), 'each choice and example has a recording').toBe(true);
+  await expect.poll(() => claimClips.every((clip) => clips.includes(clip)), 'read unasked when the question comes on').toBe(true);
+
+  // With Play off a new screen is not read.
+  await page.getByRole('button', { name: 'Play: on' }).click();
+  await page.waitForTimeout(300);
+  clips.length = 0;
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await page.waitForTimeout(500);
+  expect(clips, 'a quiet page stays quiet').toEqual([]);
 });

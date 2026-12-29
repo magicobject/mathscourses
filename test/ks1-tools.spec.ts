@@ -257,3 +257,55 @@ test('/courses/ks1/y1-bonds-10.html: a step shows one question at a time; Next a
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(onShow).toHaveCount(count);
 });
+
+test('/courses/ks1/y1-bonds-10.html: a small answer is tapped on number buttons, with no phone keyboard, and the box still takes typing', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  const question = page.locator('section.ks1-step[data-step-label="Try it"] > .q[data-mode="value"]').first();
+  for (let presses = 0; presses < 12 && !(await question.isVisible()); presses += 1) await next.click();
+  const keys = question.getByRole('group', { name: 'Number buttons' }).getByRole('button');
+  await expect(keys).toHaveText(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+  for (const key of await keys.all()) {
+    const box = (await key.boundingBox())!;
+    expect(Math.min(box.width, box.height), 'a 56px target').toBeGreaterThanOrEqual(56);
+  }
+  const answer = question.getByLabel('Your answer');
+  await expect(answer, 'the phone keyboard stays away').toHaveAttribute('inputmode', 'none');
+  const right = (await question.getAttribute('data-answers'))!.split(';')[0];
+  const wrong = right === '5' ? '6' : '5';
+  await keys.filter({ hasText: new RegExp(`^${wrong}$`) }).click();
+  await expect(answer).toHaveValue(wrong);
+  await expect(question.getByRole('button', { name: wrong, exact: true, pressed: true })).toHaveCount(1);
+  await question.getByRole('button', { name: 'Check' }).click();
+  await expect(question).not.toHaveClass(/q-correct/);
+  await answer.fill(right); // a keyboard can still type, and the buttons follow
+  await expect(question.getByRole('button', { name: right, exact: true, pressed: true })).toHaveCount(1);
+  await expect(question.getByRole('button', { pressed: true })).toHaveCount(1);
+  await question.getByRole('button', { name: 'Check' }).click();
+  await expect(question).toHaveClass(/q-correct/);
+  await expect(keys.first(), 'a right answer is kept').toBeDisabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('/courses/ks1/y2-add-two-digit.html: a bigger answer is tapped a digit at a time, and Rub out takes one back', async ({ page }) => {
+  await page.goto('/courses/ks1/y2-add-two-digit.html');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  const question = page.locator('.q[data-mode="value"]').first();
+  for (let presses = 0; presses < 12 && !(await question.isVisible()); presses += 1) await next.click();
+  const pad = question.getByRole('group', { name: 'Number buttons' });
+  await expect(pad.getByRole('button')).toHaveText(['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'Rub out']);
+  const answer = question.getByLabel('Your answer');
+  const right = (await question.getAttribute('data-answers'))!.split(';')[0];
+  await pad.getByRole('button', { name: '9', exact: true }).click();
+  await pad.getByRole('button', { name: '9', exact: true }).click();
+  await pad.getByRole('button', { name: '9', exact: true }).click();
+  await pad.getByRole('button', { name: '9', exact: true }).click();
+  await expect(answer, 'three digits at most').toHaveValue('999');
+  for (let i = 0; i < 3; i += 1) await pad.getByRole('button', { name: 'Rub out' }).click();
+  await expect(answer).toHaveValue('');
+  for (const digit of right) await pad.getByRole('button', { name: digit, exact: true }).click();
+  await expect(answer).toHaveValue(right);
+  await question.getByRole('button', { name: 'Check' }).click();
+  await expect(question).toHaveClass(/q-correct/);
+});

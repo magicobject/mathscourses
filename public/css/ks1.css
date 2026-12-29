@@ -532,3 +532,18 @@ main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.5rem; line
 .ks1-nav-next.ks1-nav-go { border-width: 6px; padding: calc(.75rem - 3px) calc(1.5rem - 3px); }
 @media (forced-colors: active) { .ks1-q-dots li { border-color: CanvasText; color: Canvas; } .ks1-q-dots li[data-state="done"] { background: CanvasText; } }
 @media print { .ks1-q-dots { display: none !important; } }
+
+/* Number buttons (docs/ks1-recommendations.md R14): tap the answer, no phone keyboard. 56px targets; ink on paper 16.82
+   light and 16.59 dark, and the chosen one is paper on ink, with a thick ring so it is not told by colour alone. */
+.ks1-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; max-width: 26rem; margin: .75rem 0; }
+.ks1-key { min-height: 56px; min-width: 56px; padding: 0; border: 3px solid var(--ks1-ink); border-radius: 12px; background: var(--ks1-paper); color: var(--ks1-ink); font: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer; }
+.ks1-key[aria-pressed="true"] { background: var(--ks1-ink); color: var(--ks1-paper); outline: 3px solid var(--ks1-ink); outline-offset: 2px; }
+.ks1-key-rub { grid-column: span 2; font-size: 1.25rem; }
+.ks1-key:disabled { opacity: .45; cursor: default; }
+.ks1 .ks1-key:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+.ks1 .q > .q-form .q-input { flex: 0 1 7rem; font-size: 1.5rem; font-weight: 700; text-align: center; }
+@media (forced-colors: active) { .ks1-key { border-color: ButtonText; } .ks1-key[aria-pressed="true"] { background: Highlight; color: HighlightText; } }
+@media print { .ks1-keys { display: none !important; } }
+
+/* The line or choice the voice is saying now (docs/ks1-recommendations.md R5): a thick ink ring, not a colour change. */
+.ks1 .ks1-said-now { outline: 4px solid var(--ks1-ink); outline-offset: 3px; border-radius: 8px; }

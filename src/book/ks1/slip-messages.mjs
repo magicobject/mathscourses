@@ -66,3 +66,16 @@ export function helpSentences(pageHtml) {
   const sentences = helpMessages(pageHtml).flatMap((message) => splitSentences(toSpoken(message)).map((sentence) => sentence.text));
   return [...new Set(sentences)];
 }
+
+/**
+ * Every thing to choose on a mission page, as the HTML between its tags, each once: the choices of a choose-one question
+ * and the examples of an "Is it true?" question. The voice reads them after the question (docs/ks1-recommendations.md R5),
+ * so each needs a recording. A fraction stays as its token or markup: the voice says it by the site's rule.
+ */
+export function choiceLines(pageHtml) {
+  const found = [];
+  for (const list of pageHtml.matchAll(/<ul class="(?:options|ks1-examples)"[^>]*>([\s\S]*?)<\/ul>/g)) {
+    for (const item of list[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)) found.push(withoutPictures(item[1]).trim());
+  }
+  return [...new Set(found.filter(Boolean))];
+}

@@ -53,6 +53,9 @@ function playLine(text, isStillWanted = () => true) {
   });
 }
 
+// What the step's Listen button reads: the step's lines, a question's words, and the things to choose in it.
+const READ_ALOUD = '.say, :scope > :is(.q, .ks1-q) > .qtext, .mc-option, .ks1-q-choices > legend, .ks1-q-choice > span';
+
 /** Adds the Listen button to every step that has spoken lines. */
 export function addStepListenButtons(root = document) {
   if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
@@ -92,15 +95,26 @@ export function addStepListenButtons(root = document) {
       button.setAttribute('aria-pressed', 'true');
       button.textContent = 'Stop';
       button.setAttribute('aria-label', 'Stop listening to this step');
-      // One question is on show at a time: read the lines on show, or else the words of the question on show.
-      const onShow = lines.filter((line) => !line.closest('[hidden]'));
-      const toRead = onShow.length > 0 ? onShow : [...step.querySelectorAll(':scope > :is(.q, .ks1-q):not([hidden]) > .qtext')];
-      for (const line of toRead) {
-        if (run !== mine) return;
-        const text = unitText(line);
-        if (text) await playLine(text);
+      // What is on show, in the order on the screen: the step's lines, then the question (one is on show at a time) and
+      // each thing to choose (docs/ks1-recommendations.md R5). Each is lit while it is said.
+      const toRead = [...step.querySelectorAll(READ_ALOUD)].filter((part) => !part.closest('[hidden], .solution, .ladder, .q-help, .q-feedback'));
+      for (const part of toRead) {
+        if (run !== mine) break;
+        const text = part.matches('.say') ? unitText(part) : spokenWords(part);
+        if (!text) continue;
+        const lit = part.closest('.ks1-q-choice') ?? part;
+        lit.classList.add('ks1-said-now');
+        await playLine(text, () => run === mine);
+        lit.classList.remove('ks1-said-now');
       }
       if (run === mine) { playing = null; idle(button); }
+    });
+    // A new step, or the next question of a step, is read without being asked (R6), like the page's words to an answer:
+    // only with Play on, and only when the child's own press brought it (a browser plays no sound before one).
+    step.addEventListener('ks1-on-show', () => {
+      if (isPlayOff(root, deviceStorage)) return;
+      if (playing === button) stopAll();
+      button.click();
     });
     // Moving on to another step ends the reading.
     new MutationObserver(() => { if (step.hidden && playing === button) stopAll(); }).observe(step, { attributes: true, attributeFilter: ['hidden'] });
@@ -150,8 +164,9 @@ export function addStepListenButtons(root = document) {
   });
   const main = root.querySelector('main.ks1');
   if (!main) return;
-  // Moving to another step ends whatever is being said.
-  main.addEventListener('click', (event) => { if (event.target instanceof Element && event.target.closest('.ks1-nav, .ks1-contents a')) stopAll(); });
+  // Moving to another step ends whatever is being said. Heard on the way down, before the stage moves: the new step is
+  // then read (above), and that reading must not be the one stopped.
+  main.addEventListener('click', (event) => { if (event.target instanceof Element && event.target.closest('.ks1-nav, .ks1-contents a')) stopAll(); }, true);
   // What changed is gathered for a moment before it is said: a clue the page opens and the words about the answer
   // arrive as separate changes, in either order, and the reason is put on show just after its "Here is why."
   const changed = new Set();

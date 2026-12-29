@@ -16,7 +16,8 @@ import { readFileSync } from 'node:fs';
 import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
 import { nextMission, teaser, renderEnding, addEnding } from '../src/book/ks1/ending.mjs';
-import { slipSentences, helpSentences } from '../src/book/ks1/slip-messages.mjs';
+import { slipSentences, helpSentences, choiceLines } from '../src/book/ks1/slip-messages.mjs';
+import { WORDS as ANSWER_WORDS, VERDICT_WORDS } from '../public/js/ks1-answers.mjs';
 import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from '../public/js/book-praise.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -119,9 +120,13 @@ ${lines.map(sentences).join('\n')}
     // Its clues and its worked answers are said aloud too (29 Dec 2026), so they are listed with the slip messages.
     const page = expandFigures(readFileSync(mission.pageFile, 'utf8'), mission.id);
     const lines = [...new Set([...slipSentences(page), ...helpSentences(page)])];
-    return lines.length === 0 ? '' : `  <section class="ks1-step" data-step-label="${esc(mission.title)}">
+    // The things to choose are read after the question (29 Dec 2026): each is a line too, with a fraction left as markup
+    // so that the voice is given what it is given on the mission page.
+    const said = new Set(lines);
+    const choices = choiceLines(page).filter((choice) => !said.has(choice)).map((choice) => choice.replace(/\{frac:([^}]+)\}/g, (_, body) => renderFraction(body)));
+    return lines.length + choices.length === 0 ? '' : `  <section class="ks1-step" data-step-label="${esc(mission.title)}">
     <h2>${esc(mission.title)}</h2>
-${lines.map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
+${[...lines.map((line) => `    <p class="say">${esc(line)}</p>`), ...choices.map((choice) => `    <p class="say">${choice}</p>`)].join('\n')}
   </section>`;
   }).filter(Boolean).join('\n');
   return `<main class="book ks1 ks1-y1" data-book-page="topic" data-topic="ks1-feedback-preview">
@@ -135,6 +140,10 @@ ${part('Right with a clue', KS1_PRAISE['after-clues'])}
 ${part('Right after another go', KS1_PRAISE['after-a-slip'])}
 ${part('Right after the answer was shown', [...KS1_PRAISE['after-the-answer'], KS1_HERE_IS_WHY])}
 ${part('Not right yet', [...KS1_NUDGES, KS1_STILL_STUCK])}
+  <section class="ks1-step" data-step-label="Is it true?">
+    <h2>Is it true?</h2>
+${[ANSWER_WORDS.claimQuestion, ANSWER_WORDS.exampleQuestion, ...Object.values(VERDICT_WORDS)].map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
+  </section>
 ${slips}
 </main>`;
 }
@@ -215,7 +224,7 @@ const searchPages = writeBookPages({
     active: null,
     extraCss: ['css/book.css', 'css/ks1.css'],
     extraBootScripts: ['js/book-boot.js'],
-    extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs', 'js/ks1-number-line.mjs', 'js/ks1-part-whole.mjs', 'js/ks1-balance.mjs', 'js/ks1-array.mjs', 'js/ks1-place-value.mjs', 'js/ks1-number-track.mjs', 'js/ks1-coins.mjs', 'js/ks1-clock.mjs', 'js/ks1-gauge.mjs', 'js/ks1-turn.mjs', 'js/ks1-answers.mjs', 'js/ks1-sounds.mjs', 'js/ks1-rewards.mjs', 'js/ks1-help.mjs', 'js/ks1-voice.mjs'],
+    extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs', 'js/ks1-number-line.mjs', 'js/ks1-part-whole.mjs', 'js/ks1-balance.mjs', 'js/ks1-array.mjs', 'js/ks1-place-value.mjs', 'js/ks1-number-track.mjs', 'js/ks1-coins.mjs', 'js/ks1-clock.mjs', 'js/ks1-gauge.mjs', 'js/ks1-turn.mjs', 'js/ks1-answers.mjs', 'js/ks1-number-keys.mjs', 'js/ks1-sounds.mjs', 'js/ks1-rewards.mjs', 'js/ks1-help.mjs', 'js/ks1-voice.mjs'],
   },
   unitKind: 'Mission',
   unitSub: (mission) => `Year ${mission.year}`,

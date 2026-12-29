@@ -644,7 +644,9 @@ test('/courses/ks1/stage-preview.html: no sound file or other request is made, e
   page.on('request', (r) => requests.push(r.url()));
   await page.goto(PAGE);
   await answerRight(page);
-  expect(requests.filter((url) => /\.(mp3|ogg|wav|m4a|webm)(\?|$)/.test(url))).toEqual([]);
+  // The chime and the other sounds are made on the device. The only sound files are the voice's own recordings of the
+  // step's lines, from this site (a new step is read without being asked: docs/ks1-recommendations.md R6).
+  expect(requests.filter((url) => /\.(mp3|ogg|wav|m4a|webm)(\?|$)/.test(url) && !/\/audio\/book\/[0-9a-f]{16}\.ogg$/.test(new URL(url).pathname))).toEqual([]);
   expect(requests.filter((url) => /^https?:/.test(url) && !/localhost|127\.0\.0\.1/.test(url))).toEqual([]);
   await page.evaluate(() => localStorage.clear());
 });

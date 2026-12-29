@@ -179,7 +179,9 @@ export function initStage(doc, storage) {
       }
     }
   };
-  const go = (index) => { current = clampStep(index, steps.length); saveStep(storage, pageId, current); render(true); };
+  // Tells the voice what the child's press has just brought on (public/js/ks1-voice.mjs reads it aloud with Play on).
+  const announce = () => { if (!plain) steps[current].dispatchEvent(new CustomEvent('ks1-on-show')); };
+  const go = (index) => { current = clampStep(index, steps.length); saveStep(storage, pageId, current); render(true); announce(); };
   // Back and Next walk through a step's questions first, then change the step.
   const move = (direction) => {
     if (plain) { go(current + direction); return; }
@@ -192,6 +194,7 @@ export function initStage(doc, storage) {
     words.tabIndex = -1;
     words.focus({ preventScroll: true });
     (dotsOf[current] ?? question).scrollIntoView({ block: 'start' });
+    announce();
   };
   // "On this page": a tap on a part goes to that step (the other steps are hidden, so the link's own jump would find nothing).
   contentsLinks.forEach((link, index) => link.addEventListener('click', (event) => {
