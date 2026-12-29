@@ -86,8 +86,7 @@ test('/courses/ks1/y1-add-20.html: "On this page" comes first, says what each pa
   await expect(links.first()).not.toHaveAttribute('aria-current', 'step');
   // After the first step the list stands aside, so the step itself is at the top of the screen; Back to the start shows it again.
   await expect(contents).toBeHidden();
-  const heading = page.locator('section.ks1-step:not([hidden]) h2');
-  expect((await heading.boundingBox())!.y, 'the step starts at the top of the screen').toBeLessThan(120);
+  await expect(page.locator('section.ks1-step:not([hidden]) h2')).toBeInViewport();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(contents).toBeVisible();
@@ -200,6 +199,8 @@ test('/courses/ks1/y1-add-20.html: on a phone the side buttons never sit on Back
   await expect(printTools, 'aside while Next is on the screen').toBeHidden();
   await expect(page.locator('.to-top')).toBeHidden();
   await next.click();
+  // The new step starts at the top of the screen: the child does not scroll down to find it.
+  await expect.poll(async () => (await page.locator('section.ks1-step:not([hidden]) h2').boundingBox())!.y).toBeLessThan(120);
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.locator('section.ks1-step:not([hidden]) h2')).toBeVisible();
   await expect(printTools, 'not over the work of a later step').toBeHidden();
