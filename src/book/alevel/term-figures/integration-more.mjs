@@ -1,7 +1,7 @@
 // More pictures for integration glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/integration.mjs. Every graph is drawn from its function with graph(); strips and rectangles
 // are computed from the function too (heights are f at the left or right edge), so the sums printed in the notes are exact.
-import { clearGraph as graph, opts } from './draw.mjs';
+import { clearGraph as graph, graph as plainGraph, opts } from './draw.mjs';
 
 const PI = Math.PI;
 const square = (x) => x * x;
@@ -45,8 +45,8 @@ function antiderivativeFigure() {
 }
 
 /** The curves y = x^2 + c; `solid` is the one drawn in full, the rest dotted. */
-function family(id, title, desc, { cs, solid, notes }) {
-  const p = graph({ xmin: -2.4, xmax: 2.6, ymin: -1, ymax: 11, xstep: 1, ystep: 2 });
+function family(id, title, desc, { cs, solid, notes, factory = graph }) {
+  const p = factory({ xmin: -2.4, xmax: 2.6, ymin: -1, ymax: 11, xstep: 1, ystep: 2 });
   for (const c of cs) p.curve((x) => x * x + c, { cls: c === solid ? 'curve' : 'curve-c' });
   notes(p);
   return p.svg(opts(id, title, desc));
@@ -176,17 +176,19 @@ function integrandFigure() {
 export const FIGS = {
   integral: integralFigure(),
   antiderivative: antiderivativeFigure(),
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'constant-of-integration': family('constant-of-integration', 'The constant of integration moves the curve up or down', 'Three copies of the parabola y equals x squared plus c, for c equal to 0, 2 and 4. They are the same shape but each sits higher than the one before by the difference in c. The dotted curves are labelled c equals 0 and 2, and the solid curve, c equals 4, passes through the marked point (1, 5).', {
-    cs: [0, 2, 4], solid: 4,
+    cs: [0, 2, 4], solid: 4, factory: plainGraph,
     notes: (p) => { p.text(1.2, 0.5, 'c = 0', { cls: 'small', anchor: 'start' }).text(0.15, 1.25, 'c = 2', { cls: 'small', anchor: 'start' }).text(0.15, 3.25, 'c = 4', { cls: 'alt small', anchor: 'start' }); p.point(1, 5, { label: '(1, 5)', dx: 14, dy: 30, anchor: 'start' }); p.text(-2.35, 9.8, 'y = x^2 + c', { cls: 'alt', anchor: 'start' }); },
   }),
   'general-solution': family('general-solution', 'A general solution is a whole family of curves', 'A family of parabolas y equals x squared plus c for c equal to minus 2, 0, 2 and 4, all with the same shape, one above the other. The solid curve is c equals 0 and the dotted ones are other values of c. The general solution, with its constant c, stands for all of them at once.', {
     cs: [-2, 0, 2, 4], solid: 0,
     notes: (p) => { p.text(-2.35, 10, 'y = x^2 + c', { cls: 'alt', anchor: 'start' }); p.text(0.25, 8.2, 'one curve', { cls: 'small', anchor: 'start' }).text(0.25, 7.4, 'for every c', { cls: 'small', anchor: 'start' }); },
   }),
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'initial-condition': family('initial-condition', 'An initial condition picks one curve from the family', 'The family of parabolas y equals x squared plus c, with the curves for c equal to 0 and 2 dotted. The solid curve, c equals 4, is the only one that passes through the marked point (1, 5). Knowing that y is 5 when x is 1 picks out this one curve.', {
-    cs: [0, 2, 4], solid: 4,
-    notes: (p) => { p.point(1, 5, { label: '(1, 5)', dx: 14, dy: 30, anchor: 'start' }); p.text(-2.35, 10, 'y = x^2 + 4', { cls: 'alt', anchor: 'start' }); p.text(0.25, 8.2, 'the curve', { cls: 'small', anchor: 'start' }).text(0.25, 7.2, 'through (1, 5)', { cls: 'small', anchor: 'start' }); },
+    cs: [0, 2, 4], solid: 4, factory: plainGraph,
+    notes: (p) => { p.point(1, 5, { label: '(1, 5)', dx: 14, dy: 30, anchor: 'start' }); p.text(-2.35, 10, 'y = x^2 + 4', { cls: 'alt', anchor: 'start' }); p.text(0.25, 8.2, 'the curve', { cls: 'small', anchor: 'start' }).text(0.25, 7.4, 'through (1, 5)', { cls: 'small', anchor: 'start' }); },
   }),
   strip: stripFigure(),
   'lower-sum': sums('lower-sum', 'A lower sum', 'The curve y equals x squared from 0 to 2 with four strips. Each strip has the height of the curve at its left edge, so every strip sits under the curve. Their total area, the lower sum, is 1.75, which is less than the exact area, 8 over 3.', { upper: false }),

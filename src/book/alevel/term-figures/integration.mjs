@@ -1,10 +1,10 @@
 // Pictures for integration glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Every graph is drawn from its function with plane() (../figure-lib.mjs); nothing is placed by hand.
 // Keys are ids of terms in ../glossary/integration.mjs. Figure ids start 'tf-' plus the term id.
-import { clearPlane as plane } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
 
 const CLS = 'graph-svg term-svg';
-const small = (opts) => plane({ width: 520, height: 360, ...opts });
+const small = (opts, factory = plane) => factory({ width: 520, height: 360, ...opts });
 
 const square = (x) => x * x;
 
@@ -37,8 +37,9 @@ export const FIGS = {
     return p.svg({ id: 'tf-definite-integral', title: 'A definite integral between two limits', desc: 'The curve y equals half of x squared, plus 1. The region under the curve and above the x-axis, from the lower limit x equals 1 to the upper limit x equals 3, is shaded. The value of the definite integral is 19 over 3.', cls: CLS });
   })(),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'area-under-curve': (() => {
-    const p = small({ xmin: -1, xmax: 4, ymin: -2, ymax: 10, xstep: 1, ystep: 2 });
+    const p = small({ xmin: -1, xmax: 4, ymin: -2, ymax: 10, xstep: 1, ystep: 2 }, plainPlane);
     p.shade(square, () => 0, 0, 3);
     p.curve(square);
     p.text(2, 2.2, 'area = 9', { cls: 'alt' });
@@ -60,15 +61,16 @@ export const FIGS = {
     return p.svg({ id: 'tf-area-below-the-axis', title: 'Area below the axis counts as negative', desc: 'The curve y equals x squared minus 4 crosses the x-axis at x equals 2. From x equals 0 to 2 the region between the curve and the axis lies below the axis, and its integral is negative. From x equals 2 to 3 the region lies above the axis, shaded with stripes, and its integral is positive.', cls: CLS, hatch: true });
   })(),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'area-between-curves': (() => {
     const line = (x) => x + 2;
-    const p = small({ xmin: -2, xmax: 3, ymin: -1, ymax: 6, xstep: 1, ystep: 1, ytickFormat: (v) => (v === 1 ? '' : String(v).replace('-', '\u2212')) });
+    const p = small({ xmin: -2, xmax: 3, ymin: -1, ymax: 6, xstep: 1, ystep: 1 }, plainPlane);
     p.shade(line, square, -1, 2);
     p.curve(square);
     p.curve(line, { cls: 'curve-b' });
     p.point(-1, 1, { label: '(-1, 1)', dx: -12, dy: -14, anchor: 'end' });
     p.point(2, 4, { label: '(2, 4)', dx: 12, dy: 6 });
-    p.text(0.25, 1.1, 'area = 9/2', { cls: 'alt small', anchor: 'middle' });
+    p.text(0.2, 1.2, 'area = 9/2', { cls: 'alt' });
     return p.svg({ id: 'tf-area-between-curves', title: 'The area between two curves', desc: 'The parabola y equals x squared (solid) and the line y equals x plus 2 (dashed) meet at (minus 1, 1) and (2, 4). The region between them is shaded. The line is the upper curve there, and the area is 9 over 2.', cls: CLS });
   })(),
 
