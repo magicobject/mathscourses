@@ -3,6 +3,8 @@
 import { equal, garrow, opts } from '../../alevel/term-figures/draw.mjs';
 
 const ORIGIN = [0, 0];
+/** The shared plane writes "O" below and left of the origin, where a line along a diagonal runs through it. */
+const withoutOriginLetter = (svg) => svg.replace(/<text class="svg-t small"[^>]*>O<\/text>/, '');
 const arrowFrom = (picture, [x1, y1], [x2, y2], options) => garrow(picture, x1, y1, x2, y2, options);
 
 /** (5, 1) made from three lots of (1, 1) and two lots of (1, -1). */
@@ -27,7 +29,7 @@ function eigenvectorDiagram() {
   arrowFrom(picture, ORIGIN, [-1.5, 1.5], { colour: 'strand', dash: '8 7' });
   arrowFrom(picture, ORIGIN, [2, 0.5], { colour: 'ink' });
   arrowFrom(picture, ORIGIN, [0.5, 2], { colour: 'ink', dash: '8 7' });
-  return picture.svg(opts('eigenvector', 'Which arrows keep to their own line?', 'The map swaps the two coordinates. Solid arrows are before and dashed arrows are after. A thick arrow along the line y = x does not move. A thick arrow along the line y = minus x is turned right round and stays on that line. A thin arrow on neither line is moved to a different line.'));
+  return withoutOriginLetter(picture.svg(opts('eigenvector', 'Which arrows keep to their own line?', 'The map swaps the two coordinates. Solid arrows are before and dashed arrows are after. A thick arrow along the line y = x does not move. A thick arrow along the line y = minus x is turned right round and stays on that line. A thin arrow on neither line is moved to a different line.')));
 }
 
 /** The kernel of (x, y) -> x - y: every arrow along the line y = x goes to zero. */
@@ -36,7 +38,10 @@ function kernelDiagram() {
   picture.straight(1, 0, { cls: 'curve' });
   for (const [x, y] of [[2, 2], [1, 1], [0, 0], [-1, -1], [-2, -2]]) picture.point(x, y);
   picture.text(1.1, 0.4, 'all sent to 0', { anchor: 'start' });
-  return picture.svg(opts('kernel', 'The kernel of the map that sends (x, y) to x minus y', 'Axes with the line y = x drawn thickly through the origin, and dots on it at (minus 2, minus 2), (minus 1, minus 1), the origin, (1, 1) and (2, 2). Every point of the line is sent to 0.'));
+  // Below and right of the origin, the one corner that the line y = x does not cross.
+  picture.text(0, 0, 'O', { cls: 'small', anchor: 'start', dx: 12, dy: 32 });
+  const svg = picture.svg(opts('kernel', 'The kernel of the map that sends (x, y) to x minus y', 'Axes with the line y = x drawn thickly through the origin, and dots on it at (minus 2, minus 2), (minus 1, minus 1), the origin, (1, 1) and (2, 2). Every point of the line is sent to 0.'));
+  return svg.replace(/<text class="svg-t small"[^>]*text-anchor="end"[^>]*>O<\/text>/, '');
 }
 
 export const FIGS = { basis: basisDiagram(), eigenvector: eigenvectorDiagram(), kernel: kernelDiagram() };
