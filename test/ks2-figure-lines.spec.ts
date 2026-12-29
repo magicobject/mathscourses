@@ -93,7 +93,10 @@ for (const [id, figures] of Object.entries(FIGURES)) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`/courses/ks2/${id}.html`);
       await page.evaluate(() => document.querySelectorAll('details').forEach((fold) => { fold.open = true; }));
-      expect(await page.locator(pictures).count()).toBeGreaterThanOrEqual(figures.length);
+      // a picture with no size would be skipped by the check, so none may be hidden
+      const shownWidths = await page.locator(pictures).evaluateAll((found) => found.map((picture) => picture.getBoundingClientRect().width));
+      expect(shownWidths.length).toBeGreaterThanOrEqual(figures.length);
+      expect(shownWidths.every((shownPx) => shownPx > 0), `hidden picture at ${width}px`).toBe(true);
       expect(await crossedLabels(page, pictures), `${width}px`).toEqual([]);
     }
   });
@@ -122,6 +125,69 @@ for (const id of NUMBER_LINE_PAGES) {
           .map((label) => `"${label.words}" ${label.px.toFixed(2)}px`);
       }), LEAST_LABEL_PX);
       expect(tooSmall, `${width}px`).toEqual([]);
+    }
+  });
+}
+
+// Labels that only touched a side or an axis: a wider font would have put the line through them.
+const CLEARANCE_UNITS = 2.5;
+const CLEAR_OF_SIDES: Readonly<Record<string, readonly string[]>> = {
+  'y3-perimeter': ['ks2pm-1a-t', 'ks2pm-3b-t', 'ks2pm-w3-t'],
+  'y5-perimeter-area': ['ks2pa-f4-t'],
+  'y6-area-shapes': ['ks2y6ar-c4-t'],
+  'y6-coordinates': ['ks2y6co-w3-t'],
+};
+
+for (const [id, figures] of Object.entries(CLEAR_OF_SIDES)) {
+  test(`${id}: picture labels stand clear of the sides and axes`, async ({ page }) => {
+    await page.goto(`/courses/ks2/${id}.html`);
+    await page.evaluate(() => document.querySelectorAll('details').forEach((fold) => { fold.open = true; }));
+    for (const figure of figures) {
+      const touching = await page.locator(`main svg[aria-labelledby^="${figure}"]`).first().evaluate((picture, clearance) => {
+        const sides = [...picture.querySelectorAll<SVGGeometryElement>('polygon, line')].filter((side) => side.getAttribute('stroke-opacity') !== '0.3');
+        return [...picture.querySelectorAll('text')].filter((label) => {
+          const box = label.getBBox();
+          // the digits' own band, not the space a font box leaves above and below them
+          const top = box.y + 0.22 * box.height;
+          const bottom = box.y + 0.78 * box.height;
+          return sides.some((side) => {
+            const length = side.getTotalLength();
+            for (let along = 0; along <= length; along += 0.5) {
+              const point = side.getPointAtLength(along);
+              if (point.x > box.x - clearance && point.x < box.x + box.width + clearance && point.y > top && point.y < bottom) return true;
+            }
+            return false;
+          });
+        }).map((label) => label.textContent);
+      }, CLEARANCE_UNITS);
+      expect(touching, figure).toEqual([]);
+    }
+  });
+}
+
+for (const figure of ['ks2am-c3c-t', 'ks2am-c3d-t']) {
+  test(`y5-angles-measure ${figure}: the angle arm breaks where it meets the protractor's numbers`, async ({ page }) => {
+    await page.goto('/courses/ks2/y5-angles-measure.html');
+    // the sloping arm is the last of the thick lines; drawn in three pieces it leaves both number rings readable
+    await expect(page.locator(`main svg[aria-labelledby^="${figure}"] line[stroke-width="2.5"]:not([y2="155"])`)).toHaveCount(3);
+  });
+}
+
+for (const id of NUMBER_LINE_PAGES) {
+  test(`${id}: number line ticks stop above the numbers`, async ({ page }) => {
+    for (const width of [390, 500]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/courses/ks2/${id}.html`);
+      const touching = await page.locator('svg.ks2-qline').evaluateAll((pictures) => pictures.flatMap((picture) => {
+        const lowestTick = Math.max(...[...picture.querySelectorAll('line')].map((line) => line.y2.baseVal.value));
+        return [...picture.querySelectorAll('text')].filter((label) => {
+          const style = getComputedStyle(label);
+          const shiftedBy = style.transform === 'none' ? 0 : new DOMMatrix(style.transform).m42;
+          // a digit stands about three quarters of the font size above its baseline
+          return label.y.baseVal[0].value + shiftedBy - 0.74 * parseFloat(style.fontSize) < lowestTick + 1;
+        }).map((label) => label.textContent);
+      }));
+      expect(touching, `${width}px`).toEqual([]);
     }
   });
 }
