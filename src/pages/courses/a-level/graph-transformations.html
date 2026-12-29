@@ -87,6 +87,12 @@
         <li>The point {m:(p, q)} on {m:y=f(x)} goes to {m:(p, q+a)} on {m:y=f(x)+a}. It goes to {m:(p-a, q)} on {m:y=f(x+a)}.</li>
       </ul>
     </div>
+    <h3>One rule for x and y</h3>
+    <p>The two moves seem to behave differently, but they follow one rule. Write {m:y=f(x)+3} as {m:y-3=f(x)}. Now y has been replaced by {m:y-3}, and the graph has moved up 3. So <b>replacing x by x + a moves the graph a to the left</b>, and <b>replacing y by y + b moves it b down</b>. Both work the opposite way.</p>
+    <p>So the point {m:(p, q)} on {m:y=f(x)} moves to {m:(p-a, q-b)} on {m:y+b=f(x+a)}, because {m:x+a=p} and {m:y+b=q}.</p>
+    <h3>Or move the axes</h3>
+    <p>Only the position of the curve compared with the axes matters. So you can leave the curve where it is and move the axes instead. For {m:y+b=f(x+a)}, move the y-axis a units to the <b>right</b> and the x-axis b units <b>up</b>. Now nothing works the opposite way: a positive number moves an axis in the positive direction. A negative number moves it the other way.</p>
+    <figure class="figure-lg">{fig:graph-transformations-axes}<figcaption>Look at the lowest point. The curve has not moved. The dashed line is the new y-axis, 3 to the right of the old one. Measured from the new axis, the lowest point has x-coordinate {m:-3}. So against the new axes this curve is {m:y=(x+3)^2}.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: where a point goes</h3>
       <p>The point {m:(2, 5)} is on the graph of {m:y=f(x)}. Find the matching point on {m:y=f(x+4)-2}.</p>
@@ -213,6 +219,9 @@
         <li>If a is between 0 and 1, {m:af(x)} squashes the graph towards the x-axis, and {m:f(ax)} stretches it wider.</li>
       </ul>
     </div>
+    <h3>One rule for stretches too</h3>
+    <p>Write {m:y=3f(x)} as {m:frac(y, 3)=f(x)}. Replacing y by {m:frac(y, 3)} stretches the graph with scale factor 3 in the y-direction. Replacing x by {m:2x} stretches it with scale factor {m:frac(1, 2)} in the x-direction. In both directions the graph does the opposite of what is done to the letter. Replacing x by {m:2x} divides the x-coordinates by 2. Replacing y by {m:frac(y, 3)} multiplies the y-coordinates by 3.</p>
+    <p>You can also leave the curve where it is and renumber an axis. For {m:y=f(2x)}, halve every number on the x-axis. For {m:y=3f(x)}, multiply every number on the y-axis by 3. The shape on the paper stays the same, but the coordinates you read from it change.</p>
     <div class="worked">
       <h3>Worked example: where a point goes</h3>
       <p>The point {m:(4, 6)} is on the graph of {m:y=f(x)}. Find the matching point on {m:y=3f(x)}, and the matching point on {m:y=f(2x)}.</p>
@@ -1235,6 +1244,37 @@
       <ol class="ladder"><li>Take a point of {m:y=f(x)} with x-coordinate p. Which x makes {m:8-x} equal to p?</li><li>The mirror line is halfway between a point and its image.</li></ol>
       <ul class="wrong"><li data-if="8">The point where {m:x=0} does go to {m:x=8}. The mirror line is halfway between a point and its image.</li><li data-if="0">Reflection in {m:x=0} gives {m:f(-x)}. The 8 moves the mirror line.</li><li data-if="-4">You read {m:8-x} as {m:-(x+8)}. It is {m:-(x-8)}.</li></ul>
       <div class="solution"><p>A point with x-coordinate p goes to the x with {m:8-x=p}, so {m:x=8-p}. Its height does not change. The point halfway between p and {m:8-p} is {m:frac(p+8-p, 2)=4}, whatever p is. So the change is a reflection in {m:x=4}, and {m:c=4}.</p><p>This proves symmetry without a sketch. Take {m:f(x)=x^2-8x+20}. Then {m:f(8-x)=(8-x)^2-8(8-x)+20=64-16x+x^2-64+8x+20=x^2-8x+20}, the same function. So the graph is its own reflection in {m:x=4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: one rule for x and y</h2>
+    <p class="intro">These questions go with sections 1 and 2.</p>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The point {m:(3, 11)} is on the graph of {m:y=f(x)}. Find the y-coordinate of the matching point on {m:y+2=f(x)}.</p>
+      <ol class="ladder"><li>Here y has been replaced by {m:y+2}. Which way does the graph move?</li><li>You can also make y the subject first.</li></ol>
+      <ul class="wrong"><li data-if="13">You moved the point up. Replacing y by {m:y+2} moves the graph down, because {m:y=f(x)-2}.</li></ul>
+      <div class="solution"><p>{m:y=f(x)-2}, so the graph moves down 2. The y-coordinate is {m:11-2=9}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The graph of {m:y+b=x^2+1} has its lowest point at {m:(0, -5)}. Find b.</p>
+      <ol class="ladder"><li>Replacing y by {m:y+b} moves the graph b in which direction?</li><li>Put {m:x=0} and {m:y=-5} into the equation.</li></ol>
+      <ul class="wrong"><li data-if="-6">With {m:b=-6} the equation is {m:y=x^2+7}, whose lowest point is above the x-axis.</li></ul>
+      <div class="solution"><p>Make y the subject: {m:y=x^2+1-b}. At {m:x=0} this gives {m:1-b=-5}, so {m:b=6}.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">The point {m:(5, 8)} is on the graph of {m:y=f(x)}. Find the y-coordinate of the matching point on {m:frac(y, 4)=f(x)}.</p>
+      <ol class="ladder"><li>Make y the subject.</li><li>What is every output multiplied by?</li></ol>
+      <ul class="wrong"><li data-if="2">You divided by 4. Replacing y by {m:frac(y, 4)} stretches the graph, because {m:y=4f(x)}.</li></ul>
+      <div class="solution"><p>{m:y=4f(x)}, so the y-coordinate is {m:4*8=32}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The curve {m:y=(x-1)^2} is drawn on paper. The curve stays still and the y-axis is moved 5 to the right. Against the new axes the curve is {m:y=(x+a)^2}. Find a.</p>
+      <ol class="ladder"><li>Seen from the new y-axis, where is the lowest point?</li><li>The bracket must be 0 at that x-coordinate.</li></ol>
+      <ul class="wrong"><li data-if="-4">The lowest point is at {m:x=-4} on the new axes, so the bracket must be 0 there.</li></ul>
+      <div class="solution"><p>The lowest point was at {m:x=1}. Measured from the new y-axis it is at {m:1-5=-4}. The equation is {m:y=(x+4)^2}, so {m:a=4}.</p></div>
     </div>
   </div>
 </section>
