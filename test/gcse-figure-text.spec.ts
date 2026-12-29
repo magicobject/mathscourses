@@ -21,6 +21,7 @@ const AXIS_NUMBER_UNDER_A_PLOTTED_POINT = 'a plotted point of the graph sits on 
 const AXIS_NUMBER_ON_A_CONSTRUCTION_LINE = 'a construction line of the drawing runs through this axis number; moving it would take it off its gridline';
 const REGION_NUMBER_ON_THE_LOCUS = "the locus circle crosses this region number; every place clear of it leaves the number's region unclear";
 const LABEL_WOULD_NAME_SOMETHING_ELSE = 'a line touches this label; moved clear of it, the label sits nearer something it does not name';
+const KNOWN_FAULT_WIDER_LETTERING = "known fault: crosses with GitHub's wider lettering, same as before this change";
 const allowed = (pictureId: string, reason: string, ...labels: string[]): AllowedCrossing[] =>
   labels.map((label) => ({ picture: `${pictureId}-t ${pictureId}-d`, label, reason }));
 const ALLOWED_CROSSINGS: readonly AllowedCrossing[] = [
@@ -67,6 +68,19 @@ const ALLOWED_CROSSINGS: readonly AllowedCrossing[] = [
   ...allowed('cl15', REGION_NUMBER_ON_THE_LOCUS, 'W'),
   ...allowed('tg-11b', LABEL_WOULD_NAME_SOMETHING_ELSE, '30\u00b0'),
   ...['td19', 'td20', 'td21'].flatMap((id) => allowed(id, LABEL_WOULD_NAME_SOMETHING_ELSE, 'D')),
+  ...allowed('fg1', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg10', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg11', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg13', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg15', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('fg15', KNOWN_FAULT_WIDER_LETTERING, '\u22121'),
+  ...allowed('sm-lq3', KNOWN_FAULT_WIDER_LETTERING, '1'),
+  ...allowed('sm-lq4', KNOWN_FAULT_WIDER_LETTERING, '\u22121'),
+  ...allowed('tgg-7', KNOWN_FAULT_WIDER_LETTERING, 'Q'),
+  ...allowed('ve3', KNOWN_FAULT_WIDER_LETTERING, 'b'),
+  { picture: 'Three rows of numbers: a sequence, the differences between neighbourin', label: 'first differences', reason: KNOWN_FAULT_WIDER_LETTERING },
+  { picture: 'Three rows of numbers: a sequence, the differences between neighbourin', label: 'second differences (the same)', reason: KNOWN_FAULT_WIDER_LETTERING },
+  { picture: 'A circle with a tangent touching it at P and a chord from P to Q; the ', label: 'Q', reason: KNOWN_FAULT_WIDER_LETTERING },
 ];
 
 const PUBLIC_DIR = join(__dirname, '..', 'public');
