@@ -98,6 +98,20 @@ export function strokesThroughLabels({ selector, clearancePx, allowed }: StrokeC
       const isSolid = width === 0 && fillStrength >= 0.5 && !isGrid(shape, svg);
       return [{ shape, matrix, halfWidthPx: (width * Math.hypot(matrix.a, matrix.b)) / 2, isStroked, isSolid, fillStrength, box: shape.getBoundingClientRect() }];
     });
+    // Points along each shape, on screen: worked out once, the first time a label is near it (getPointAtLength is slow).
+    const sampled = new Map<SVGGeometryElement, readonly DOMPoint[]>();
+    const pointsAlong = (shape: SVGGeometryElement, shapeMatrix: DOMMatrix): readonly DOMPoint[] => {
+      let points = sampled.get(shape);
+      if (!points) {
+        const step = SAMPLE_PX / Math.hypot(shapeMatrix.a, shapeMatrix.b);
+        const length = shape.getTotalLength();
+        const along: DOMPoint[] = [];
+        for (let at = 0; at <= length && step > 0; at += step) along.push(shape.getPointAtLength(at).matrixTransform(shapeMatrix));
+        points = along;
+        sampled.set(shape, points);
+      }
+      return points;
+    };
     for (const label of labels) {
       const words = label.textContent?.trim() ?? '';
       if (allowed.some((entry) => entry.picture === name && entry.label === words)) continue;
@@ -121,10 +135,9 @@ export function strokesThroughLabels({ selector, clearancePx, allowed }: StrokeC
         }
         if ((!isStroked && !isSolid) || (hasHalo && isUnderLabel)) continue;
         const reach = margin * unitsPerPx;
-        const step = SAMPLE_PX / Math.hypot(shapeMatrix.a, shapeMatrix.b);
-        const length = shape.getTotalLength();
-        for (let along = 0; along <= length && step > 0; along += step) {
-          const onScreen = shape.getPointAtLength(along).matrixTransform(shapeMatrix);
+        for (const onScreen of pointsAlong(shape, shapeMatrix)) {
+          // A letter's ink can reach a little past the label's box, never by more than a few pixels.
+          if (onScreen.x < labelBox.left - margin - 4 || onScreen.x > labelBox.right + margin + 4 || onScreen.y < labelBox.top - margin - 4 || onScreen.y > labelBox.bottom + margin + 4) continue;
           const point = onScreen.matrixTransform(toLabel);
           if (!ink.some((letter) => point.x > letter.left - reach && point.x < letter.right + reach && point.y > letter.top - reach && point.y < letter.bottom + reach)) continue;
           const isHidden = isUnderLabel && shapes.some((cover) => cover.shape !== shape && cover.fillStrength >= 0.85

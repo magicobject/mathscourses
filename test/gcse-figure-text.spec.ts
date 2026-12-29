@@ -112,6 +112,8 @@ test.describe(`GCSE pictures have text of at least ${MIN_RENDERED_LABEL_PX}px fr
 
   for (const path of GCSE_PAGES) {
     test(`${path}: every picture and term pop-up is readable and nothing is cut off or scrolls sideways`, async ({ page }) => {
+      // Every letter of every picture is checked against every stroke at eight widths; the glossary alone has 200 pictures.
+      test.slow();
       await page.goto(path);
       await page.evaluate(() => {
         document.querySelectorAll('details').forEach((details) => { details.open = true; });
