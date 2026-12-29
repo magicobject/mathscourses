@@ -149,7 +149,7 @@ const linearMap = () => {
     arrowLabels: [{ of: [1, 0], dx: 8, dy: 26, anchor: 'start' }, { of: [0, 1], dx: -8, dy: -10, anchor: 'middle' }] });
   const after = planeAfter(EXAMPLE_MAP, { id: 'linear-algebra-map-after', heading: 'after', title: 'The plane after the map',
     description: 'The grid is now made of slanting parallelograms, all the same size. The arrow (1, 0) has moved to (2, 1), and the arrow (0, 1) has moved to (minus 1, 1). The shaded square has become the parallelogram between them. The origin has not moved.',
-    arrowLabels: [{ of: [1, 0], dx: 0, dy: 34, anchor: 'middle' }, { of: [0, 1], dx: -26, dy: 6, anchor: 'end' }] });
+    arrowLabels: [{ of: [1, 0], dx: 10, dy: 38, anchor: 'middle' }, { of: [0, 1], dx: -26, dy: 6, anchor: 'end' }] });
   // This part of the page has the tint as its background, so the planes get the paper colour: the shaded square has to show.
   const sideBySide = `<div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center">${[before, after].map((svg) => svg.replace('<svg ', '<svg style="flex:1 1 250px;max-width:350px;margin:0;background:var(--paper);border-radius:12px" ')).join('')}</div>`;
   return figure(sideBySide, 'What a linear map does to the whole plane at once. This one sends (1, 0) to (2, 1), and (0, 1) to ({m:-1}, 1). Straight lines stay straight, and evenly spaced lines stay evenly spaced.');
