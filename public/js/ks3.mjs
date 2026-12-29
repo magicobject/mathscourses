@@ -822,7 +822,8 @@ const fitPictureText = (picture) => {
     const [minX, minY, width, height] = picture.getAttribute("viewBox").split(/\s+/).map(Number);
     const unitsPerPixel = Math.max(width / frame.width, height / frame.height);
     for (const label of labels) unwrapLabel(label);
-    if (phoneText.matches) floorText(sized());
+    // A pop-up is drawn small at every width, so it keeps the floor even where the page's own pictures do not need it.
+    if (phoneText.matches || picture.closest(".term-pop")) floorText(sized());
     for (const label of labels) {
       const extraPx = wrapLabel(label, frame);
       if (extraPx > 0) pushDownBelow(labels, label, extraPx);
@@ -841,6 +842,8 @@ const fitPictureText = (picture) => {
     // nothing crosses the edge, so another pass would find the same
     if (Math.max(overflow.left, overflow.right, overflow.top, overflow.bottom) <= 0.5) break;
     picture.setAttribute("viewBox", [minX - overflow.left * unitsPerPixel, minY - overflow.top * unitsPerPixel, width + (overflow.left + overflow.right) * unitsPerPixel, height + (overflow.top + overflow.bottom) * unitsPerPixel].map((value) => Math.round(value * 100) / 100).join(" "));
+    // a wider font needs a wider canvas, which shrinks every letter: a question picture is then drawn wider to match
+    widenForText(picture);
   }
 };
 const bookMain = document.querySelector("main.ks3");
