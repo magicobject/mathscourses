@@ -25,7 +25,7 @@ export const STARTERS = [
     },
     figure: {
       kind: 'svg',
-      viewBox: '0 0 560 230',
+      viewBox: '0 0 560 245',
       title: 'One degree is sixty minutes',
       desc: 'A bar standing for one degree, cut into six equal pieces, marked 0, 10, 20, 30, 40, 50 and 60 minutes. Below it, two nights of movement: night 1, 2 degrees 40 minutes; night 2, 1 degree 35 minutes; altogether a question mark.',
       body: '<text x="280" y="30" font-size="22" text-anchor="middle">1&#176; = 60&#8242;</text><rect x="40" y="50" width="480" height="40" class="st-soft"/><rect x="40" y="50" width="480" height="40" fill="none" stroke="currentColor" stroke-width="2"/><line x1="120" y1="50" x2="120" y2="90" stroke="currentColor" stroke-width="1.5"/><line x1="200" y1="50" x2="200" y2="90" stroke="currentColor" stroke-width="1.5"/><line x1="280" y1="50" x2="280" y2="90" stroke="currentColor" stroke-width="1.5"/><line x1="360" y1="50" x2="360" y2="90" stroke="currentColor" stroke-width="1.5"/><line x1="440" y1="50" x2="440" y2="90" stroke="currentColor" stroke-width="1.5"/><text x="40" y="118" font-size="22" text-anchor="middle">0&#8242;</text><text x="120" y="118" font-size="22" text-anchor="middle">10&#8242;</text><text x="200" y="118" font-size="22" text-anchor="middle">20&#8242;</text><text x="280" y="118" font-size="22" text-anchor="middle">30&#8242;</text><text x="360" y="118" font-size="22" text-anchor="middle">40&#8242;</text><text x="440" y="118" font-size="22" text-anchor="middle">50&#8242;</text><text x="520" y="118" font-size="22" text-anchor="middle">60&#8242;</text><text x="60" y="162" font-size="22" text-anchor="start">Night 1:  2&#176; 40&#8242;</text><text x="60" y="190" font-size="22" text-anchor="start">Night 2:  1&#176; 35&#8242;</text><line x1="60" y1="202" x2="260" y2="202" class="st-accent" stroke-width="2"/><text x="60" y="228" font-size="22" text-anchor="start">Altogether:  ?</text>',
@@ -483,10 +483,10 @@ export const STARTERS = [
     ],
     figure: {
       kind: 'svg',
-      viewBox: '0 0 560 230',
+      viewBox: '0 0 560 270',
       title: 'Two equally bright stars, one farther away',
-      desc: 'A telescope view from Earth. Star A is at distance d and looks 1 unit bright. Star B, equally bright in truth, is at an unknown distance, marked with a question mark, and looks one sixteenth as bright.',
-      body: '<circle cx="40" cy="110" r="10" fill="currentColor"/><text x="40" y="150" font-size="22" text-anchor="middle">Earth</text><line x1="52" y1="110" x2="500" y2="110" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/><circle cx="200" cy="110" r="26" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="200" y="118" font-size="22" text-anchor="middle">A</text><circle cx="480" cy="110" r="26" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="480" y="118" font-size="22" text-anchor="middle">B</text><text x="200" y="62" font-size="22" text-anchor="middle">looks 1</text><text x="480" y="62" font-size="22" text-anchor="middle">looks 1/16</text><line x1="40" y1="180" x2="200" y2="180" stroke="currentColor" stroke-width="2"/><text x="120" y="214" font-size="22" text-anchor="middle">d</text><line x1="200" y1="180" x2="480" y2="180" class="st-accent" stroke-width="3"/><text x="340" y="214" font-size="22" text-anchor="middle">?</text>',
+      desc: 'A view from Earth along a line to two stars. Star A is at distance d from Earth and looks 1 unit bright. Star B, equally bright in truth, is farther along the same line and looks one sixteenth as bright. Its distance from Earth is marked with a question mark.',
+      body: '<circle cx="40" cy="110" r="10" fill="currentColor"/><text x="40" y="150" font-size="22" text-anchor="middle">Earth</text><line x1="52" y1="110" x2="172" y2="110" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/><line x1="228" y1="110" x2="452" y2="110" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5"/><circle cx="200" cy="110" r="26" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="200" y="118" font-size="22" text-anchor="middle">A</text><circle cx="480" cy="110" r="26" class="st-soft" stroke="currentColor" stroke-width="2"/><text x="480" y="118" font-size="22" text-anchor="middle">B</text><text x="200" y="62" font-size="22" text-anchor="middle">looks 1</text><text x="480" y="62" font-size="22" text-anchor="middle">looks 1/16</text><line x1="40" y1="180" x2="200" y2="180" stroke="currentColor" stroke-width="2"/><line x1="40" y1="172" x2="40" y2="188" stroke="currentColor" stroke-width="2"/><line x1="200" y1="172" x2="200" y2="188" stroke="currentColor" stroke-width="2"/><text x="120" y="172" font-size="22" text-anchor="middle">d</text><line x1="40" y1="225" x2="480" y2="225" class="st-accent" stroke-width="3"/><line x1="40" y1="217" x2="40" y2="233" class="st-accent" stroke-width="3"/><line x1="480" y1="217" x2="480" y2="233" class="st-accent" stroke-width="3"/><text x="260" y="258" font-size="22" text-anchor="middle">?</text>',
       caption: 'Not to scale.',
     },
     discuss: 'Leavitt&rsquo;s pattern was found by looking carefully at ordinary-looking photographs. What other great discoveries might be hidden in plain data?',
@@ -717,7 +717,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Katherine Johnson (1918 to 2020) was a maths prodigy who started college at 15, in West Virginia, USA. From 1953 she worked for NACA, which became NASA, calculating by hand the paths of aircraft and then spacecraft. She worked out the path for Alan Shepard&rsquo;s flight in 1961, the first American in space.',
-      'In 1962 John Glenn was about to become the first American to orbit the Earth. The computers had calculated his path, but Glenn did not trust them on their own. &ldquo;Get the girl to check the numbers,&rdquo; he said, meaning Katherine Johnson.',
+      'In 1962 John Glenn was about to become the first American to orbit the Earth. The computers had calculated his path, but Glenn did not trust them on their own. He asked the engineers to &ldquo;get the girl&rdquo;, meaning Katherine Johnson, to check the numbers by hand before he would fly.',
       'In 2015 she was awarded the Presidential Medal of Freedom.',
     ],
     task: {

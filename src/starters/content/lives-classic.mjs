@@ -900,7 +900,7 @@ export const STARTERS = [
   {
     slug: 'euler-basel-problem-blind',
     title: 'Euler: still working when almost blind',
-    hook: 'Nearly blind, Euler did sums in his head that had beaten everyone. What is 1 + 1/4 + 1/9 + 1/16 + &hellip;?',
+    hook: 'Euler cracked a sum that had beaten everyone for decades. What is 1 + 1/4 + 1/9 + 1/16 + &hellip;?',
     theme: 'lives',
     topics: ['sequences', 'number'],
     level: 'ks3',
@@ -1565,8 +1565,8 @@ export const STARTERS = [
       kind: 'svg',
       viewBox: '0 0 560 200',
       title: 'The two coins and their four faces',
-      desc: 'Two coins, each shown from both sides. The normal coin has H on side 1 and T on side 2. The two-headed coin has H on side 1 and H on side 2.',
-      body: '<text x="150" y="30" font-size="22" text-anchor="middle">normal coin</text><text x="410" y="30" font-size="22" text-anchor="middle">two-headed coin</text><circle cx="88" cy="100" r="48" stroke="currentColor" stroke-width="4" fill="none" class="st-accent"/><text x="88" y="113" font-size="36" text-anchor="middle">H</text><text x="88" y="186" font-size="22" text-anchor="middle">side 1</text><circle cx="212" cy="100" r="48" stroke="currentColor" stroke-width="2" fill="none"/><text x="212" y="113" font-size="36" text-anchor="middle">T</text><text x="212" y="186" font-size="22" text-anchor="middle">side 2</text><circle cx="348" cy="100" r="48" stroke="currentColor" stroke-width="4" fill="none" class="st-accent"/><text x="348" y="113" font-size="36" text-anchor="middle">H</text><text x="348" y="186" font-size="22" text-anchor="middle">side 1</text><circle cx="472" cy="100" r="48" stroke="currentColor" stroke-width="4" fill="none" class="st-accent"/><text x="472" y="113" font-size="36" text-anchor="middle">H</text><text x="472" y="186" font-size="22" text-anchor="middle">side 2</text><line x1="280" y1="20" x2="280" y2="200" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/>',
+      desc: 'Two coins, a normal coin and a two-headed coin, each shown from both sides. Every face is marked with a question mark, for the class to fill in.',
+      body: '<text x="150" y="30" font-size="22" text-anchor="middle">normal coin</text><text x="410" y="30" font-size="22" text-anchor="middle">two-headed coin</text><circle cx="88" cy="100" r="48" stroke="currentColor" stroke-width="4" fill="none" class="st-accent"/><text x="88" y="113" font-size="36" text-anchor="middle">?</text><text x="88" y="186" font-size="22" text-anchor="middle">side 1</text><circle cx="212" cy="100" r="48" stroke="currentColor" stroke-width="2" fill="none"/><text x="212" y="113" font-size="36" text-anchor="middle">?</text><text x="212" y="186" font-size="22" text-anchor="middle">side 2</text><circle cx="348" cy="100" r="48" stroke="currentColor" stroke-width="4" fill="none" class="st-accent"/><text x="348" y="113" font-size="36" text-anchor="middle">?</text><text x="348" y="186" font-size="22" text-anchor="middle">side 1</text><circle cx="472" cy="100" r="48" stroke="currentColor" stroke-width="4" fill="none" class="st-accent"/><text x="472" y="113" font-size="36" text-anchor="middle">?</text><text x="472" y="186" font-size="22" text-anchor="middle">side 2</text><line x1="280" y1="20" x2="280" y2="200" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/>',
     },
     portraits: [
       {

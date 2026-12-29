@@ -345,7 +345,7 @@ export const STARTERS = [
     },
     figure: {
       kind: 'svg',
-      viewBox: '0 0 560 290',
+      viewBox: '0 0 560 296',
       title: 'Lap times with one stop',
       desc: 'A sketch graph of lap time against lap number for the one-stop plan. The lap time starts just above 90 seconds and rises steadily for 25 laps as the tyres wear. At the pit stop it drops back to the start, then rises steadily again for the last 25 laps.',
       body: '<line x1="70" y1="240" x2="540" y2="240" stroke="currentColor" stroke-width="2"/><line x1="70" y1="240" x2="70" y2="40" stroke="currentColor" stroke-width="2"/><line x1="79" y1="204.5" x2="295" y2="72.5" stroke="currentColor" stroke-width="4" class="st-accent"/><line x1="304" y1="204.5" x2="520" y2="72.5" stroke="currentColor" stroke-width="4" class="st-accent"/><line x1="299.5" y1="240" x2="299.5" y2="60" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 5"/><text x="299.5" y="50" text-anchor="middle" font-size="22">pit stop</text><text x="70" y="28" text-anchor="start" font-size="22">lap time</text><text x="70" y="266" text-anchor="middle" font-size="22">0</text><text x="295" y="266" text-anchor="middle" font-size="22">25</text><text x="520" y="266" text-anchor="middle" font-size="22">50</text><text x="420" y="286" text-anchor="middle" font-size="22">lap</text><text x="62" y="218" text-anchor="end" font-size="22">90 s</text>',
@@ -391,7 +391,7 @@ export const STARTERS = [
         src: 'jacob-bernoulli.jpg',
         width: 900,
         height: 1052,
-        alt: 'A painted portrait of Jacob Bernoulli, a man with long dark curly hair and a wide white ruff collar, resting one hand on a globe.',
+        alt: 'A painted portrait of Jacob Bernoulli, a man with long dark curly hair and a wide white ruff collar, resting one hand on a globe. His name is painted along the bottom.',
         caption: 'Jacob Bernoulli, painted by Niklaus Bernoulli in 1687',
         credit: 'Niklaus Bernoulli, via Wikimedia Commons (File:Jakob Bernoulli.jpg), public domain',
         licence: 'public domain',
