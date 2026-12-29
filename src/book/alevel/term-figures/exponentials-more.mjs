@@ -85,7 +85,7 @@ function logExpInverse() {
   p.line(-4, -4, 7, 7, { cls: 'guide' });
   p.curve(Math.exp);
   p.curve(Math.log, { from: 0.01, cls: 'curve-b' });
-  p.point(0, 1, { label: '(0, 1)', dx: -34, dy: -14, anchor: 'end' }).point(1, 0, { label: '(1, 0)', dx: 14, dy: 56, anchor: 'start' });
+  p.point(0, 1, { label: '(0, 1)', dx: -28, dy: -14, anchor: 'end' }).point(1, 0, { label: '(1, 0)', dx: 14, dy: 56, anchor: 'start' });
   p.point(1, E, { label: '(1, e)', dx: 14, dy: -4, anchor: 'start' }).point(E, 1, { label: '(e, 1)', dx: 14, dy: 28, anchor: 'start' });
   p.text(-3.9, 0.75, 'y = e^x', { cls: 'alt', anchor: 'start' }).text(5.6, 2.2, 'y = ln x', { anchor: 'middle' });
   return p.svg(opts('log-exp-inverse', 'Logarithm and exponential undo each other', 'The curves y equals e to the x (solid) and y equals ln x (dashed), with the dotted line y equals x between them. Each curve is the mirror image of the other in that line: the points (0, 1) and (1, 0) swap, and so do (1, e) and (e, 1). Taking a logarithm undoes raising to a power.'));
