@@ -168,6 +168,63 @@ test('/courses/ks1/y1-bonds-10.html: the mission\'s own message for a slip is sa
   await expect.poll(() => clips.some((url) => url.endsWith(`/${manifest[hashes[0]]}`))).toBe(true);
 });
 
+test('/courses/ks1/y1-bonds-10.html: the voice reads the clue the page opens, and the reason after "Here is why."', async ({ page }) => {
+  const manifest = JSON.parse(readFileSync('public/audio/book/manifest.json', 'utf8')) as Record<string, string>;
+  const clips: string[] = [];
+  page.on('request', (request) => { if (request.url().includes('/audio/book/') && request.url().endsWith('.ogg')) clips.push(request.url().split('/').pop()!); });
+  // A clip "plays" at once here, so the test hears the whole reading in order without waiting for the sound.
+  await page.addInitScript(() => { HTMLMediaElement.prototype.play = function play() { setTimeout(() => this.dispatchEvent(new Event('ended')), 20); return Promise.resolve(); }; });
+  await goToStep(page, 'Try it');
+  const question = page.locator('section.ks1-step:not([hidden]) .q').first();
+  const clipsFor = (locator: import('@playwright/test').Locator) => locator.evaluate(async (box) => {
+    const { spokenWords } = await import('/js/ks1-voice.mjs');
+    const { splitSentences, toSpoken } = await import('/js/book-speech.mjs');
+    const { hashText } = await import('/js/book-audio.mjs');
+    return splitSentences(toSpoken(spokenWords(box))).map((sentence: { text: string }) => hashText(sentence.text) as string);
+  });
+  const answer = question.getByLabel('Your answer');
+  const check = question.getByRole('button', { name: 'Check' });
+  for (const wrong of ['5', '6']) { await answer.fill(wrong); await check.click(); await expect(question.locator('.q-feedback')).toContainText('Have another go.'); }
+  const clue = question.locator('.rungs li').first();
+  await expect(clue).toBeVisible();
+  const clueClips = (await clipsFor(clue)).map((hash) => manifest[hash]);
+  expect(clueClips.every(Boolean), 'the clue has its recording').toBe(true);
+  await expect.poll(() => clips.includes(clueClips[0])).toBe(true);
+  const hereIsAClue = clips.indexOf(manifest[await page.evaluate(async () => (await import('/js/book-audio.mjs')).hashText('Here is a clue.') as string)]);
+  expect(hereIsAClue, '"Here is a clue." is said').toBeGreaterThanOrEqual(0);
+  expect(clips.indexOf(clueClips[0]), 'the clue comes after "Here is a clue."').toBeGreaterThan(hereIsAClue);
+
+  clips.length = 0;
+  await answer.fill((await question.getAttribute('data-answers'))!.split(';')[0]);
+  await check.click();
+  await expect(question.locator('.q-feedback')).toContainText('Here is why.');
+  const reason = question.locator('.solution');
+  await expect(reason).toBeVisible();
+  expect(Number.parseFloat(await reason.locator('p').first().evaluate((words) => getComputedStyle(words).fontSize)), 'the reason is not small print').toBeGreaterThanOrEqual(20);
+  const reasonClips = (await clipsFor(reason)).map((hash) => manifest[hash]);
+  expect(reasonClips.length).toBeGreaterThan(0);
+  expect(reasonClips.every(Boolean), 'every sentence of the reason has a recording').toBe(true);
+  await expect.poll(() => reasonClips.every((clip) => clips.includes(clip))).toBe(true);
+  const hereIsWhy = manifest[await page.evaluate(async () => (await import('/js/book-audio.mjs')).hashText('Here is why.') as string)];
+  expect(clips.indexOf(reasonClips[0]), 'the reason comes after "Here is why."').toBeGreaterThan(clips.indexOf(hereIsWhy));
+});
+
+test('/courses/ks1/y1-bonds-10.html: with Play off the page does not read the clue or the reason by itself', async ({ page }) => {
+  const clips: string[] = [];
+  page.on('request', (request) => { if (request.url().includes('/audio/book/') && request.url().endsWith('.ogg')) clips.push(request.url()); });
+  await goToStep(page, 'Try it');
+  await page.locator('.ks1-sound-switch').click();
+  await expect(page.locator('.ks1-sound-switch')).toHaveAttribute('aria-pressed', 'false');
+  const question = page.locator('section.ks1-step:not([hidden]) .q').first();
+  await question.getByRole('button', { name: /clue/i }).click();
+  await expect(question.locator('.rungs li').first()).toBeVisible();
+  await question.getByLabel('Your answer').fill((await question.getAttribute('data-answers'))!.split(';')[0]);
+  await question.getByRole('button', { name: 'Check' }).click();
+  await expect(question.locator('.solution')).toBeVisible();
+  await page.waitForTimeout(600);
+  expect(clips).toEqual([]);
+});
+
 test('/courses/ks1/feedback-preview.html: every sentence a mission can say to an answer has a recording', async ({ page }) => {
   const manifest = JSON.parse(readFileSync('public/audio/book/manifest.json', 'utf8')) as Record<string, string>;
   await page.goto(PREVIEW);

@@ -76,3 +76,8 @@ test('every live mission\'s clues and worked answers can be read, and none is mi
     assert.ok(messages.length >= clues + answers, `${mission.id}: ${messages.length} found for ${clues} clues and ${answers} worked answers`);
   }
 });
+
+test('a clue or a reason with a power or a fraction stops the build: the voice says those by a rule', () => {
+  assert.throws(() => helpMessages('<div class="solution"><p>2<sup>5</sup> is 32.</p></div>'), /write it in words/);
+  assert.throws(() => helpMessages('<ol class="ladder"><li>Find <span class="frac"><span class="fn">1</span><span class="fd">2</span></span>.</li></ol>'), /write it in words/);
+});

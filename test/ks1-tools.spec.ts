@@ -84,6 +84,14 @@ test('/courses/ks1/y1-add-20.html: "On this page" comes first, says what each pa
   await expect(page.locator('section.ks1-step:not([hidden]) h2')).toHaveText('Look and think');
   await expect(links.nth(2)).toHaveAttribute('aria-current', 'step');
   await expect(links.first()).not.toHaveAttribute('aria-current', 'step');
+  // After the first step the list stands aside, so the step itself is at the top of the screen; Back to the start shows it again.
+  await expect(contents).toBeHidden();
+  const heading = page.locator('section.ks1-step:not([hidden]) h2');
+  expect((await heading.boundingBox())!.y, 'the step starts at the top of the screen').toBeLessThan(120);
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(contents).toBeVisible();
+  await links.nth(2).click();
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(links.first()).not.toHaveAttribute('aria-current', 'step');
   await links.nth(3).click();
@@ -179,3 +187,20 @@ for (const scheme of ['light', 'dark'] as const) for (const path of ['/courses/k
     expect(await violations(page)).toEqual([]);
   });
 }
+
+test('/courses/ks1/y1-add-20.html: on a phone the side buttons never sit on Back and Next, and the print icons show on the first step only', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(PAGE);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  const printTools = page.locator('.ks1-print-tools');
+  await expect(printTools).toBeVisible();
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  await next.scrollIntoViewIfNeeded();
+  await expect(printTools, 'aside while Next is on the screen').toBeHidden();
+  await expect(page.locator('.to-top')).toBeHidden();
+  await next.click();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page.locator('section.ks1-step:not([hidden]) h2')).toBeVisible();
+  await expect(printTools, 'not over the work of a later step').toBeHidden();
+});

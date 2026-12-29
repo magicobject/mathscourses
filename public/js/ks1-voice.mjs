@@ -195,9 +195,9 @@ export function isReasonShown(solution) {
  */
 export function spokenWords(element) {
   const copy = element.cloneNode(true);
-  copy.querySelectorAll('svg, figure, .sr-only, .listen, button').forEach((node) => node.remove());
-  copy.querySelectorAll('p, li, div').forEach((node) => node.after(' '));
-  return copy.textContent.replace(/\s+/g, ' ').trim();
+  copy.querySelectorAll('svg, figure, .sr-only, button').forEach((node) => node.remove());
+  // The site's one reading of a piece of page (book-audio.mjs): powers, fractions and drawn formulas are said by its rules.
+  return unitText(copy);
 }
 
 /**

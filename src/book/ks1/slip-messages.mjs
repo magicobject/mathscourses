@@ -41,6 +41,9 @@ export function slipSentences(pageHtml) {
 }
 
 /** A piece of page HTML without its drawings: a picture's title and description are not words the voice says here. */
+/** Markup the page's voice says by a rule (a power, a fraction, a drawn formula): this reader takes only the words, so the
+ *  recording would not match what the page says. A clue or a reason is written in plain words. */
+const SAID_BY_RULE = /<(sup|sub|math)\b|class="[^"]*\bfrac\b/;
 const withoutPictures = (html) => html.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<figcaption[\s\S]*?<\/figcaption>/g, ' ');
 
 /**
@@ -51,6 +54,7 @@ export function helpMessages(pageHtml) {
   const found = [];
   const pattern = /<ol class="ladder"[^>]*>([\s\S]*?)<\/ol>|<div class="solution"[^>]*>([\s\S]*?)<\/div>/g;
   for (const match of pageHtml.matchAll(pattern)) {
+    if (SAID_BY_RULE.test(match[0])) throw new Error(`slip-messages: a clue or a reason has a power, a fraction or a formula in "${match[0].slice(0, 80)}"; write it in words`);
     if (match[1] !== undefined) for (const item of match[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)) found.push(plainText(withoutPictures(item[1])));
     else for (const part of withoutPictures(match[2]).split(/<\/p>/)) found.push(plainText(part));
   }
