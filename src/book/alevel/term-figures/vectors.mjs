@@ -4,7 +4,7 @@
 //
 // Vectors are drawn as arrows (arrow() below) on planes with the same scale on both axes. The three-dimensional pictures use a
 // simple oblique projection (see axes3d). Long labels go in a caption strip at the foot of the picture (cap()).
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const W = 360;
 const H = 346;

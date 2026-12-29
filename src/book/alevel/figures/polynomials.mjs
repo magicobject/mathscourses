@@ -2,7 +2,7 @@
 // Every curve is drawn from the polynomial that defines it, so a picture cannot disagree with the working.
 // The two axes do not share a scale (a cubic is steep), so each picture is a sketch: the points that matter are
 // labelled with their coordinates on the picture itself, and the equation sits in a band above the graph.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 /** A plane with no grid and no scale numbers. It leaves a band above the graph for the equation. */
 const sketch = (opts) => plane({ grid: false, ticks: false, tickLabels: false, top: 96, height: 520, ...opts });

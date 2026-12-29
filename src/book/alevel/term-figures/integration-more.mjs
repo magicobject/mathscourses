@@ -1,7 +1,7 @@
 // More pictures for integration glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/integration.mjs. Every graph is drawn from its function with graph(); strips and rectangles
 // are computed from the function too (heights are f at the left or right edge), so the sums printed in the notes are exact.
-import { graph, opts } from './draw.mjs';
+import { clearGraph as graph, opts } from './draw.mjs';
 
 const PI = Math.PI;
 const square = (x) => x * x;

@@ -1,7 +1,7 @@
 // Figures for the topic page differentiation-basics (Year 1, Differentiation).
 // Every graph is drawn from the function that defines it (plane() in ../figure-lib.mjs), so a picture cannot
 // disagree with its equation. Ids must start with "differentiation-basics-".
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const P = 'differentiation-basics-';
 const FP = "f\u2032(x)"; // f prime of x

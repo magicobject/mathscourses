@@ -2,7 +2,7 @@
 // Draw with plane() or numberLine() from ../figure-lib.mjs at a small size, for example plane({ width: 360, height: 250, ... }).svg({ cls: 'graph-svg term-svg', ... }).
 // Keys must be ids of terms in ../glossary/algebra.mjs. The title and desc describe the picture.
 // Every graph is drawn from its function. Figure ids are 'tf-' plus the term id.
-import { plane, numberLine } from '../figure-lib.mjs';
+import { clearPlane as plane, numberLine } from '../figure-lib.mjs';
 
 /** A pop-up sized plane. Tick labels are off by default: the key points are labelled on the picture instead. */
 const pop = (o) => plane({ width: 460, height: 320, left: 44, right: 40, top: 40, bottom: 34, tickLabels: false, ...o });

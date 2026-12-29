@@ -8,7 +8,7 @@
 //
 // test/alevel-binomial-general.spec.ts reads GEOM, CURVES and ITEMS to check each curve, each marked point and each label
 // against the page's own numbers, and checks that every label is nearest its own point.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 
 /** The size and range of each graph, kept so a test can turn a pixel back into graph coordinates. */

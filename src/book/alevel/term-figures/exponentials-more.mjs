@@ -1,7 +1,7 @@
 // More pictures for exponentials-and-logarithms glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/exponentials.mjs. Graphs are drawn from their functions with graph() and equal();
 // the logarithm laws are drawn as bars whose LENGTHS are the logarithms, so the picture is true to scale.
-import { frame, graph, equal, opts, text, rect, arrow, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, clearEqual as equal, opts, text, rect, arrow, TINT } from './draw.mjs';
 import { label } from '../figure-lib.mjs';
 
 const E = Math.E;

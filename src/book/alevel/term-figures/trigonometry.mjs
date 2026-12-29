@@ -1,7 +1,7 @@
 // Pictures for trigonometry glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Graphs are drawn from their functions with plane(); circles and triangles are drawn on a pixel canvas (see canvas()).
 // Keys must be ids of terms in ../glossary/trigonometry.mjs. The title and desc describe the picture.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const PI = Math.PI;
 const RAD = PI / 180;

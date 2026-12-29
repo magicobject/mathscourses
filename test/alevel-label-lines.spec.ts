@@ -2,7 +2,7 @@
 // at a phone and a desktop width, with the worked solutions open, and every term pop-up with a picture.
 import { test, expect } from './support/fixtures';
 import { ALEVEL_PAGES } from './support/alevel-pages';
-import { crossedLabelsIn, cutLabelsIn, overlappingLabelsIn, type LabelFault } from './support/crossed-labels';
+import { crossedLabelsIn, cutLabelsIn, hiddenDotsIn, overlappingLabelsIn, type LabelFault } from './support/crossed-labels';
 
 const WIDTHS_PX = [390, 1280];
 
@@ -29,7 +29,7 @@ for (const { path } of ALEVEL_PAGES) {
         });
       });
       const report = async (pictures: string, where: string) => {
-        const found = [...await page.locator(pictures).evaluateAll(crossedLabelsIn), ...await page.locator(pictures).evaluateAll(overlappingLabelsIn), ...await page.locator(pictures).evaluateAll(cutLabelsIn)];
+        const found = [...await page.locator(pictures).evaluateAll(crossedLabelsIn), ...await page.locator(pictures).evaluateAll(overlappingLabelsIn), ...await page.locator(pictures).evaluateAll(cutLabelsIn), ...await page.locator(pictures).evaluateAll(hiddenDotsIn)];
         problems.push(...found.filter((fault) => !isAllowed(fault)).map((fault) => `${width}px${where}: ${say(fault)}`));
       };
       await report('main svg[role="img"]:not(.term-pop svg)', '');

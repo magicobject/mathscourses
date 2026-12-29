@@ -1,7 +1,7 @@
 // More pictures for trigonometry glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/trigonometry.mjs. Graphs are drawn from their functions with graph() (angles in degrees on the
 // x-axis); triangles and the compass are drawn in pixel coordinates (y measured down) with the helpers of draw.mjs.
-import { frame, graph, opts, text, seg, ring, poly, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, opts, text, seg, ring, poly, TINT } from './draw.mjs';
 
 const RAD = Math.PI / 180;
 const THETA = '\u03b8';

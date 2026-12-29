@@ -1,7 +1,7 @@
 // More pictures for differentiation glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/differentiation.mjs. Curves and tangents are drawn from their functions with graph() and
 // equal(); a tangent is computed from the derivative, never placed by eye.
-import { frame, graph, equal, opts, text, rect, seg, ring, arrow, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, clearEqual as equal, opts, text, rect, seg, ring, arrow, box, TINT } from './draw.mjs';
 
 const E = Math.E;
 const PI = Math.PI;

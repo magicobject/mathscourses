@@ -4,7 +4,7 @@
 //
 // Graphs of sequences are dot plots drawn from their formulas. Tables, boxes and bars are drawn in pixel coordinates by the small
 // helpers below. Long labels go in a caption strip at the foot of the picture (cap()), so they never collide with the drawing.
-import { plane, numberLine, label } from '../figure-lib.mjs';
+import { clearPlane as plane, numberLine, label } from '../figure-lib.mjs';
 
 const W = 360;
 const H = 300;

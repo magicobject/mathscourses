@@ -1,7 +1,7 @@
 // More pictures for vector glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/vectors.mjs. Vectors are arrows (draw.mjs) on a plane with the same scale on both axes; the
 // cuboid uses a simple oblique projection with the hidden edges dashed.
-import { frame, equal, opts, text, seg, garrow, poly, TINT } from './draw.mjs';
+import { frame, clearEqual as equal, opts, text, seg, garrow, poly, TINT } from './draw.mjs';
 
 function parallelogramLaw() {
   const p = equal({ xmin: -1.5, xmax: 7.5, cy: 2, ticks: false, grid: false, axes: false });

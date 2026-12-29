@@ -4,7 +4,7 @@
 // path, each straight line and each marked point, and measures every label in a browser.
 // The pictures are 600 wide: at 320px the page shows a figure about 273px wide, so 27px text comes out at 12.3px.
 // Where a right angle matters (tangent and normal) the two axes use the same scale, so the right angle looks like one.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const W = 600;
 const LEFT = 64;

@@ -2,7 +2,7 @@
 // each other and off the dots. (test/alevel-label-lines.spec.ts looks at the finished pages.)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { plane } from '../src/book/alevel/figure-lib.mjs';
+import { plane as ordinaryPlane, clearPlane as plane } from '../src/book/alevel/figure-lib.mjs';
 
 const textsIn = (svg) => [...svg.matchAll(/<text class="([^"]*)" x="([^"]*)" y="([^"]*)"[^>]*>(.*?)<\/text>/g)]
   .map(([, classes, x, y, words]) => ({ classes, x: Number(x), y: Number(y), words }));
@@ -35,4 +35,13 @@ test('an axis number a dot would cover is moved clear of it', () => {
   const two = textsIn(drawn(p)).find((text) => text.words === '2' && text.classes.includes('small') && Math.abs(text.x - p.X(2)) <= 10);
   assert.ok(two, 'the number 2 is still on the x-axis');
   assert.ok(two.y < p.Y(0) || Math.abs(two.x - p.X(2)) >= 10, 'the number 2 is still under the dot');
+});
+
+test('a plane that does not ask for clear labels draws in the order asked for, as the other books expect', () => {
+  const p = ordinaryPlane();
+  p.text(1, 1, 'label');
+  p.curve((x) => x);
+  const svg = drawn(p);
+  assert.ok(svg.indexOf('>label</text>') < svg.indexOf('class="curve"'));
+  assert.doesNotMatch(svg, /on-top/);
 });

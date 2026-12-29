@@ -1,6 +1,6 @@
 // Pictures for numerical-methods glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Every graph is drawn from its function with plane(). Keys must be ids of terms in ../glossary/numerical.mjs.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const TERM = 'graph-svg term-svg';
 

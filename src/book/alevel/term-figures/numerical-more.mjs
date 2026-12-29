@@ -1,7 +1,7 @@
 // More pictures for numerical-methods glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/numerical.mjs. Curves are drawn from their functions with graph() and equal(); the numbers in
 // the iteration boxes are computed here from the formula, not typed.
-import { frame, graph, equal, opts, text, seg, arrow, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, clearEqual as equal, opts, text, seg, arrow, box, TINT } from './draw.mjs';
 
 const GOLDEN = (1 + Math.sqrt(5)) / 2;
 const square = (x) => x * x;

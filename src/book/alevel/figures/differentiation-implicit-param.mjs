@@ -10,7 +10,7 @@
 //
 // Angles are in radians throughout. test/alevel-differentiation-implicit-param.spec.ts reads CURVES and ITEMS to check each curve
 // and each marked point against the page's own equations.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const P = 'differentiation-implicit-param-';
 const W = 600;

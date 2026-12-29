@@ -13,7 +13,7 @@
 //
 // test/alevel-trig-reciprocal-inverse.spec.ts reads GEOM, CURVES and ITEMS to check each curve, each marked point, each
 // segment and each guide line against the page's own numbers, and checks that every label is nearest its own item.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 const DEG = String.fromCharCode(0xb0); // kept out of the source so the file stays plain ASCII
 const THETA = String.fromCharCode(0x3b8);

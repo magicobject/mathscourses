@@ -14,7 +14,7 @@
 // test/alevel-area-between-curves.spec.ts reads GEOM, CURVES and ITEMS to check each curve, each region, each strip and each marked
 // point against the page's own numbers, and checks that every label is nearest its own item, off every curve and every line,
 // on its own item's side of the axes and the guide lines, and 4px clear of every other label.
-import { plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, label } from '../figure-lib.mjs';
 
 /** The size and range of each picture, kept so a test can turn a pixel back into graph coordinates. */
 export const GEOM = {};

@@ -2,7 +2,7 @@
 //
 // A question figure: it shows which piece is the segment, and gives no area and no working.
 // The same scale is used on both axes, so the circle is round and the angle looks the size it is.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const WIDTH = 600;
 const RANGE = { xmin: -1.6, xmax: 11.6, ymin: -1.5, ymax: 11.4 };

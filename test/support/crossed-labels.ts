@@ -105,3 +105,23 @@ export function cutLabelsIn(found: Element[]): LabelFault[] {
     }).map((label) => ({ picture: name, label: (label.textContent ?? '').replaceAll('\u200b', '').trim().slice(0, 40), labelClass: label.getAttribute('class') ?? '', by: 'the edge of the picture' }));
   });
 }
+
+/** Dots hidden behind the outline of a label drawn after them. */
+export function hiddenDotsIn(found: Element[]): LabelFault[] {
+  return (found as SVGSVGElement[]).flatMap((picture, index) => {
+    if (picture.getBoundingClientRect().width === 0) return [];
+    const name = (picture.getAttribute('aria-labelledby') ?? `picture-${index}`).split(' ')[0].replace(/-t$/, '');
+    const dots = [...picture.querySelectorAll('circle.pt, circle.pt-open')].filter((dot) => dot.getClientRects().length);
+    return [...picture.querySelectorAll('text')].filter((label) => getComputedStyle(label).paintOrder.startsWith('stroke')).flatMap((label) => {
+      const box = label.getBoundingClientRect();
+      const isHidden = dots.some((dot) => {
+        const spot = dot.getBoundingClientRect();
+        const x = spot.left + spot.width / 2;
+        const y = spot.top + spot.height / 2;
+        return Boolean(dot.compareDocumentPosition(label) & Node.DOCUMENT_POSITION_FOLLOWING)
+          && x > box.left && x < box.right && y > box.top + 0.22 * box.height && y < box.bottom - 0.22 * box.height;
+      });
+      return isHidden ? [{ picture: name, label: (label.textContent ?? '').replaceAll('\u200b', '').trim().slice(0, 40), labelClass: label.getAttribute('class') ?? '', by: 'hides a dot' }] : [];
+    });
+  });
+}

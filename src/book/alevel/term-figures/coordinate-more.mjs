@@ -1,6 +1,6 @@
 // More pictures for coordinate-geometry glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/coordinate.mjs. Every curve is drawn from its equation or its parametric equations.
-import { graph, equal, opts, TINT } from './draw.mjs';
+import { clearGraph as graph, clearEqual as equal, opts, TINT } from './draw.mjs';
 
 const TWO_PI = 2 * Math.PI;
 

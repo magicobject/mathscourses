@@ -1,7 +1,7 @@
 // More pictures for algebra glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/algebra.mjs. Graphs are drawn from their functions with graph() (a 520 by 360 plane);
 // diagrams (Venn pictures, flow boxes, mapping diagrams) are drawn with the pixel helpers of draw.mjs.
-import { frame, graph, opts, text, ring, rect, seg, dot, arrow, garrow, numline, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, opts, text, ring, rect, seg, dot, arrow, garrow, numline, box, TINT } from './draw.mjs';
 
 const SQRT3 = Math.sqrt(3);
 const DEG = Math.PI / 180;

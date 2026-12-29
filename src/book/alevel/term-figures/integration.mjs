@@ -1,7 +1,7 @@
 // Pictures for integration glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Every graph is drawn from its function with plane() (../figure-lib.mjs); nothing is placed by hand.
 // Keys are ids of terms in ../glossary/integration.mjs. Figure ids start 'tf-' plus the term id.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const CLS = 'graph-svg term-svg';
 const small = (opts) => plane({ width: 520, height: 360, ...opts });

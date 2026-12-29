@@ -5,7 +5,7 @@
 // Every picture here has the SAME scale on both axes (so a right angle looks like one and a gradient looks like its
 // number). eq() builds such a plane. Lines and circles are drawn from their equations or from coordinates.
 // Long labels go in a caption strip at the foot of the picture (cap()), so they never collide with the drawing.
-import { plane } from '../figure-lib.mjs';
+import { clearPlane as plane } from '../figure-lib.mjs';
 
 const W = 360;
 const H = 346;
