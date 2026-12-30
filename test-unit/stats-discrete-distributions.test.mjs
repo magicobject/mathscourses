@@ -17,9 +17,10 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/stats/figures/discrete-distributions.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { readStatsPage } from './support/stats-page-source.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'discrete-distributions.html'), 'utf8');
+const SOURCE = readStatsPage(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'discrete-distributions.html'));
 
 // ---------- exact fractions ----------
 

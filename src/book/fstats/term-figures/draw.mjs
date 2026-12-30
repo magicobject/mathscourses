@@ -1,4 +1,4 @@
-// A small drawing kit for the Further Statistics glossary pictures (src/book/fstats/term-figures/*.mjs).
+// A small drawing kit for the glossary pictures of both statistics books (src/book/fstats/ and src/book/stats/, term-figures/*.mjs).
 // Every picture is 320 units wide with text of 14 to 16 units (the "term-big" size of docs/book-authoring.md, "Glossary
 // diagrams"), so it reads at 480px on the glossary page and 280px in the pop-up. Curves are drawn FROM their formulas
 // (maths.mjs and scripts/fstats-distributions.mjs), never placed by eye.
@@ -7,7 +7,7 @@
 //   c.axisX({ ticks: [[0, '0'], [5, '5']], name: 'number of events' });  c.bar(3, 0.22);  c.path(fn);
 //   return c.done('Bars for a Poisson distribution ...');           // the aria-label: describes, never answers
 //
-// Styles are in public/css/book-fstats.css (".graph-svg.term-big ..."): hatching is stripes, never colour alone; the
+// Styles are in public/css/book-stats.css, which both books load (".graph-svg.term-big ..."): hatching is stripes, never colour alone; the
 // second kind of hatch runs the other way and is drawn in the red of book.css. Colour pairs are listed there and
 // recomputed by test-unit/fstats-term-figures.test.mjs. Source files are plain ASCII: symbols come from SYM.
 import { label } from '../../alevel/figure-lib.mjs';

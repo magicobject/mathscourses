@@ -78,13 +78,13 @@
   <div class="wrap narrow">
     <h2>1. Random variables and their distributions</h2>
     <p><b>An example first.</b> Toss three fair coins and count the heads. Each coin is a head or a tail, and the coins do not affect each other, so each of the 8 outcomes HHH, HHT, HTH, THH, HTT, THT, TTH, TTT has probability {m:frac(1, 2)*frac(1, 2)*frac(1, 2)=frac(1, 8)}. The number of heads is 0 (TTT), 1 (three outcomes), 2 (three outcomes) or 3 (HHH).</p>
-    <p><b>Random variables.</b> A number that comes from chance, like this count of heads, is a <em>random variable</em>. It is written with a capital letter, {m:X}. A value it can take is written with a small letter, {m:x}. {m:P(X=2)} means &ldquo;the probability that {m:X} takes the value 2&rdquo;. In general it is {m:P(X=x)}.</p>
-    <p>{m:X} here is a <em>discrete</em> random variable: its values can be listed, with gaps between them. Counts are discrete. A variable that can take any value in a range, such as a time or a mass, is <em>continuous</em>. This page is about discrete random variables.</p>
+    <p><b>Random variables.</b> A number that comes from chance, like this count of heads, is a {term:random-variable|<em>random variable</em>}. It is written with a capital letter, {m:X}. A value it can take is written with a small letter, {m:x}. {m:P(X=2)} means &ldquo;the probability that {m:X} takes the value 2&rdquo;. In general it is {m:P(X=x)}.</p>
+    <p>{m:X} here is a {term:discrete-random-variable|<em>discrete</em>} random variable: its values can be listed, with gaps between them. Counts are discrete. A variable that can take any value in a range, such as a time or a mass, is {term:continuous-random-variable|<em>continuous</em>}. This page is about discrete random variables.</p>
     <div class="key">
-      <p><b>Key idea:</b> the <em>probability distribution</em> of a discrete random variable {m:X} gives every value {m:x} that {m:X} can take, with its probability {m:P(X=x)}.</p>
+      <p><b>Key idea:</b> the {term:probability-distribution|<em>probability distribution</em>} of a discrete random variable {m:X} gives every value {m:x} that {m:X} can take, with its probability {m:P(X=x)}.</p>
       <ul class="tick">
         <li>Each probability is between 0 and 1.</li>
-        <li>The probabilities add up to 1. The values are mutually exclusive ({m:X} cannot take two values at once), and between them they cover every outcome, so their probabilities add up to the probability of &ldquo;something happens&rdquo;, which is 1.</li>
+        <li>The probabilities add up to 1. The values are {term:mutually-exclusive-events|mutually exclusive} ({m:X} cannot take two values at once), and between them they cover every outcome, so their probabilities add up to the probability of &ldquo;something happens&rdquo;, which is 1.</li>
       </ul>
     </div>
     <div class="worked">
@@ -183,7 +183,7 @@
     <p><b>An example first.</b> {m:X} takes the values 1, 2, 3 and 4. {m:P(X=1)=0.15}, {m:P(X=2)=0.3} and {m:P(X=4)=0.2}. The probabilities add up to 1, so {m:P(X=3)=1-0.15-0.3-0.2=0.35}.</p>
     <p>Sometimes the table gives the probabilities in terms of an unknown number, often called {m:k}. Add them up, set the total equal to 1, and solve for {m:k}.</p>
     <div class="key">
-      <p><b>Key idea:</b> a table is a probability distribution only when</p>
+      <p><b>Key idea:</b> a table is a {term:probability-distribution|probability distribution} only when</p>
       <ul class="tick">
         <li>every probability is between 0 and 1, and</li>
         <li>the probabilities add up to 1.</li>
@@ -274,7 +274,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Distributions written as a formula</h2>
-    <p><b>An example first.</b> {m:P(X=x)=frac(x, 10)} for {m:x=1, 2, 3, 4}. Put each value into the formula: {m:P(X=1)=0.1}, {m:P(X=2)=0.2}, {m:P(X=3)=0.3} and {m:P(X=4)=0.4}. They add up to 1, so this is a probability distribution. The values after &ldquo;for&rdquo; are the only values {m:X} can take: {m:P(X=x)=0} for every other {m:x}.</p>
+    <p><b>An example first.</b> {m:P(X=x)=frac(x, 10)} for {m:x=1, 2, 3, 4}. Put each value into the formula: {m:P(X=1)=0.1}, {m:P(X=2)=0.2}, {m:P(X=3)=0.3} and {m:P(X=4)=0.4}. They add up to 1, so this is a {term:probability-distribution|probability distribution}. The values after &ldquo;for&rdquo; are the only values {m:X} can take: {m:P(X=x)=0} for every other {m:x}.</p>
     <p>A formula can hold an unknown, such as {m:P(X=x)=kx}. Then you find {m:k} in the same way as with a table. A formula may have {m:x} as the power, such as {m:k*2^x}. When {m:x=0} this needs {m:2^0}. Look at the pattern: {m:2^3=8}, {m:2^2=4} and {m:2^1=2}, and each is half the one before. So {m:2^0} is half of 2, which is 1.</p>
     <div class="key">
       <p><b>Key idea:</b> for a distribution given as a formula,</p>
@@ -368,14 +368,14 @@
 <section>
   <div class="wrap narrow">
     <h2>4. At most, at least and between</h2>
-    <p><b>An example first.</b> {m:X} has this distribution: {m:P(X=0)=0.08}, {m:P(X=1)=0.22}, {m:P(X=2)=0.35}, {m:P(X=3)=0.25} and {m:P(X=4)=0.1}. The probability that {m:X} is at most 2 is {m:P(X<=2)}, read &ldquo;the probability that {m:X} is less than or equal to 2&rdquo;. The values 0, 1 and 2 are mutually exclusive, so add:</p>
+    <p><b>An example first.</b> {m:X} has this distribution: {m:P(X=0)=0.08}, {m:P(X=1)=0.22}, {m:P(X=2)=0.35}, {m:P(X=3)=0.25} and {m:P(X=4)=0.1}. The probability that {m:X} is at most 2 is {m:P(X<=2)}, read &ldquo;the probability that {m:X} is less than or equal to 2&rdquo;. The values 0, 1 and 2 are {term:mutually-exclusive-events|mutually exclusive}, so add:</p>
     <p>{m:P(X<=2)=0.08+0.22+0.35=0.65}.</p>
-    <p>A probability such as {m:P(X<=x)}, which adds up every value up to and including {m:x}, is called a <em>cumulative probability</em>.</p>
+    <p>A probability such as {m:P(X<=x)}, which adds up every value up to and including {m:x}, is called a {term:cumulative-probability|<em>cumulative probability</em>}.</p>
     <figure class="figure-lg">{fig:discrete-distributions-at-most}<figcaption>At most 2: the hatched bars, at 0, 1 and 2. The end value 2 is counted.</figcaption></figure>
     <p><b>Less than.</b> {m:X} takes only the values in its table. So {m:X<2} means {m:X} is 0 or 1, and {m:P(X<2)=0.08+0.22=0.3}. It leaves out 2.</p>
     <p><b>Between.</b> {m:1<X<=4} is two conditions at once: {m:X} is more than 1, and {m:X} is at most 4. So it is the values 2, 3 and 4.</p>
     <figure class="figure-lg">{fig:discrete-distributions-between}<figcaption>Between: the hatched bars are the values of {m:1<X<=4}. The bar at 1 is left out and the bar at 4 is counted.</figcaption></figure>
-    <p><b>At least, using the complement.</b> {m:X>=3} is the values 3 and 4. Every other value is in {m:X<=2}. So {m:P(X>=3)=1-P(X<=2)=1-0.65=0.35}. Check: {m:0.25+0.1=0.35}. The complement is quicker when there are many values to add.</p>
+    <p><b>At least, using the {term:complement|complement}.</b> {m:X>=3} is the values 3 and 4. Every other value is in {m:X<=2}. So {m:P(X>=3)=1-P(X<=2)=1-0.65=0.35}. Check: {m:0.25+0.1=0.35}. The complement is quicker when there are many values to add.</p>
     <figure class="figure-lg">{fig:discrete-distributions-at-least}<figcaption>At least 3: the hatched bars. They are what is left when the bars for at most 2 are taken away.</figcaption></figure>
     <div class="data-region" role="region" aria-label="From words to symbols" tabindex="0">
     <table class="data-table columns-table">
@@ -487,7 +487,7 @@
     <h2>5. The discrete uniform distribution</h2>
     <p><b>An example first.</b> Roll a fair dice, and let {m:X} be the score. The six scores are equally likely, so {m:P(X=x)=frac(1, 6)} for {m:x=1, 2, 3, 4, 5, 6}. Every bar of its chart would be the same height.</p>
     <div class="key">
-      <p><b>Key idea:</b> a random variable has a <em>discrete uniform distribution</em> when it takes {m:n} different values, all equally likely. Then</p>
+      <p><b>Key idea:</b> a random variable has a {term:discrete-uniform-distribution|<em>discrete uniform distribution</em>} when it takes {m:n} different values, all equally likely. Then</p>
       <p>{m:P(X=x)=frac(1, n)} for each of the {m:n} values.</p>
       <ul class="tick">
         <li>The {m:n} probabilities of {m:frac(1, n)} add up to {m:n*frac(1, n)=1}.</li>
@@ -558,7 +558,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Distributions from experiments and from data</h2>
-    <p><b>An example first.</b> Roll two fair dice and let {m:D} be the larger of the two scores (if they are equal, {m:D} is that score). The table below shows {m:D} for each of the 36 pairs. The dice are independent, so each pair has probability {m:frac(1, 6)*frac(1, 6)=frac(1, 36)}.</p>
+    <p><b>An example first.</b> Roll two fair dice and let {m:D} be the larger of the two scores (if they are equal, {m:D} is that score). The table below shows {m:D} for each of the 36 pairs. The dice are {term:independent-events|independent}, so each pair has probability {m:frac(1, 6)*frac(1, 6)=frac(1, 36)}.</p>
     <div class="data-region" role="region" aria-label="The larger score for each pair of dice" tabindex="0">
     <table class="data-table">
       <caption>The larger score, for the first dice (rows) and the second dice (columns)</caption>
@@ -580,7 +580,7 @@
         <li>work out the value of the random variable for each outcome;</li>
         <li>for each value, add the probabilities of the outcomes that give it.</li>
       </ul>
-      <p>When a distribution comes from data, the probabilities are estimates: each one is the relative frequency, the number of times the value happened divided by the total.</p>
+      <p>When a distribution comes from data, the probabilities are estimates: each one is the {term:relative-frequency|relative frequency}, the number of times the value happened divided by the total.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the larger score</h3>
@@ -682,7 +682,7 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from cumulative probabilities back to the table</h2>
-    <p>So far you have used a table to find cumulative probabilities. Now turn it round: you are given cumulative probabilities, or a fact about a range, and you find the probabilities in the table.</p>
+    <p>So far you have used a table to find {term:cumulative-probability|cumulative probabilities}. Now turn it round: you are given cumulative probabilities, or a fact about a range, and you find the probabilities in the table.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the table to a cumulative probability: add the probabilities up to {m:x}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From cumulative probabilities to the table: take each one away from the next. {m:P(X=x)} is {m:P(X<=x)} minus the cumulative probability of the value before {m:x}.</p></div>
@@ -760,10 +760,10 @@
 <section>
   <div class="wrap narrow">
     <h2>When this model fails</h2>
-    <p>A probability distribution is a model. It is only as good as the assumptions used to build it. Check them in the context before you use it.</p>
+    <p>A {term:probability-distribution|probability distribution} is a model. It is only as good as the {term:modelling-assumption|assumptions} used to build it. Check them in the context before you use it.</p>
     <ul class="tick">
-      <li><b>Equally likely may not be true.</b> A uniform model, or a table built from equally likely outcomes, needs fair dice, coins or spinners. A spinner drawn by hand may have sectors of different sizes, so some scores turn up more often than the model says.</li>
-      <li><b>Independence may not be true.</b> Multiplying probabilities needs the events to be independent. Rain on Saturday makes rain on Sunday more likely, because weather systems last for days. So a table for the number of wet days in a weekend, built by multiplying, gives the wrong probabilities.</li>
+      <li><b>Equally likely may not be true.</b> A {term:discrete-uniform-distribution|uniform model}, or a table built from equally likely outcomes, needs fair dice, coins or spinners. A spinner drawn by hand may have sectors of different sizes, so some scores turn up more often than the model says.</li>
+      <li><b>Independence may not be true.</b> Multiplying probabilities needs the events to be {term:independent-events|independent}. Rain on Saturday makes rain on Sunday more likely, because weather systems last for days. So a table for the number of wet days in a weekend, built by multiplying, gives the wrong probabilities.</li>
       <li><b>Estimates from data may not carry over.</b> A distribution estimated from one time or place describes that time or place. Ice cream sales counted in August would make a poor model for December.</li>
       <li><b>The probabilities may change.</b> Using the same probabilities on every trial assumes that nothing changes from one trial to the next. A darts player who gets tired hits the target less often late in a long session than at the start, so a model that uses one hit probability for every throw is wrong.</li>
       <li><b>A value may be missing.</b> A table gives probability 0 to every value it leaves out. If a value outside the table can happen, the model is wrong about it.</li>
@@ -1024,12 +1024,12 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the probabilities add up to 1.</b> On any one trial, {m:X} takes exactly one value. So the events {m:X=x} are mutually exclusive, and you can add their probabilities. Between them they cover every outcome, so the total is the probability that something happens, which is 1.</li>
+      <li><b>Why the probabilities add up to 1.</b> On any one trial, {m:X} takes exactly one value. So the events {m:X=x} are {term:mutually-exclusive-events|mutually exclusive}, and you can add their probabilities. Between them they cover every outcome, so the total is the probability that something happens, which is 1.</li>
       <li><b>Why you add for a range.</b> &ldquo;{m:X} is at most 3&rdquo; means {m:X=1} or {m:X=2} or {m:X=3}. These are mutually exclusive, so the probability of the &ldquo;or&rdquo; is the sum.</li>
-      <li><b>Why the complement works.</b> Every value of {m:X} is either at least {m:a} or less than {m:a}, never both. So {m:P(X>=a)+P(X<a)=1}.</li>
+      <li><b>Why the {term:complement|complement} works.</b> Every value of {m:X} is either at least {m:a} or less than {m:a}, never both. So {m:P(X>=a)+P(X<a)=1}.</li>
       <li><b>Why each uniform probability is {m:frac(1, n)}.</b> The {m:n} values have the same probability, and the {m:n} probabilities add up to 1. So each one is 1 divided by {m:n}.</li>
-      <li><b>Why each pair of dice has probability {m:frac(1, 36)}.</b> The two dice are independent, so the probability of a pair is {m:frac(1, 6)*frac(1, 6)}. That is why you can count pairs in the table of 36.</li>
-      <li><b>Why cumulative probabilities can be undone.</b> {m:P(X<=x)} is {m:P(X=x)} plus the cumulative probability of the value before. Taking one away from the other leaves {m:P(X=x)}.</li>
+      <li><b>Why each pair of dice has probability {m:frac(1, 36)}.</b> The two dice are {term:independent-events|independent}, so the probability of a pair is {m:frac(1, 6)*frac(1, 6)}. That is why you can count pairs in the table of 36.</li>
+      <li><b>Why {term:cumulative-probability|cumulative probabilities} can be undone.</b> {m:P(X<=x)} is {m:P(X=x)} plus the cumulative probability of the value before. Taking one away from the other leaves {m:P(X=x)}.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">

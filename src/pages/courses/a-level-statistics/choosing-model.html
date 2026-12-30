@@ -93,14 +93,14 @@
     <h2>1. Uniform, binomial or normal?</h2>
     <p><b>An example first.</b> Here are three situations, each with its own model.</p>
     <ul class="tick">
-      <li>A spinner has 5 equal sectors, numbered 1 to 5. {m:S} is the score. The five scores are equally likely, so {m:S} has a discrete uniform distribution: {m:P(S=s)=frac(1, 5)=0.2} for {m:s=1, 2, 3, 4, 5}.</li>
+      <li>A spinner has 5 equal sectors, numbered 1 to 5. {m:S} is the score. The five scores are equally likely, so {m:S} has a {term:discrete-uniform-distribution|discrete uniform distribution}: {m:P(S=s)=frac(1, 5)=0.2} for {m:s=1, 2, 3, 4, 5}.</li>
       <li>12 bulbs are planted. Each one flowers with probability 0.85, independently of the others. {m:F} is the number that flower, so {m:F sim B(12, 0.85)}.</li>
-      <li>{m:T} is the time a commuter&rsquo;s train journey takes, in minutes. Times are measured, and records of past journeys have one peak, near 38 minutes, and are roughly symmetrical, with a standard deviation of about 2.5 minutes. So a normal model, {m:T sim N(38, 2.5^2)}, is a sensible choice.</li>
+      <li>{m:T} is the time a commuter&rsquo;s train journey takes, in minutes. Times are measured, and records of past journeys have one peak, near 38 minutes, and are roughly symmetrical, with a {term:standard-deviation|standard deviation} of about 2.5 minutes. So a {term:normal-distribution|normal model}, {m:T sim N(38, 2.5^2)}, is a sensible choice.</li>
     </ul>
     <figure class="figure-lg">{fig:choosing-model-uniform}<figcaption>The spinner&rsquo;s score {m:S}: five values, every bar the same height.</figcaption></figure>
     <figure class="figure-lg">{fig:choosing-model-binomial}<figcaption>{m:F sim B(12, 0.85)}: the whole numbers 0 to 12, with the tallest bars near {m:12*0.85=10.2}. It is lopsided because only {m:12*0.15=1.8} failures are expected (lesson 3 says why that matters).</figcaption></figure>
     <figure class="figure-lg">{fig:choosing-model-normal}<figcaption>{m:T sim N(38, 2.5^2)}: a smooth curve over every time, with one peak at the mean.</figcaption></figure>
-    <p>The three pictures show the first difference. The uniform and binomial models are <em>discrete</em>: they give a probability to each separate value. The normal model is <em>continuous</em>: it gives a probability to every interval of values.</p>
+    <p>The three pictures show the first difference. The uniform and binomial models are {term:discrete-random-variable|<em>discrete</em>}: they give a probability to each separate value. The normal model is {term:continuous-random-variable|<em>continuous</em>}: it gives a probability to every interval of values.</p>
     <div class="key">
       <p><b>Key idea:</b> the three models, and what each one needs.</p>
       <div class="qtable-wide" tabindex="0" role="region" aria-label="Table of the three models and their conditions">
@@ -117,7 +117,7 @@
       <p>To choose, ask three questions in order.</p>
       <ol>
         <li><b>Is the variable measured, or does it take separate values?</b> A measured quantity (a time, a mass, a length) is continuous: the normal model is the one to check. A count, a score or a number from a list takes separate values: it is discrete.</li>
-        <li><b>If it takes separate values, is it a count of successes in a fixed number of trials, or one value picked from a list?</b> A count of successes points to the binomial. One value picked from a list, all equally likely, points to the uniform.</li>
+        <li><b>If it takes separate values, is it a count of {term:success|successes} in a fixed number of {term:trial|trials}, or one value picked from a list?</b> A count of successes points to the binomial. One value picked from a list, all equally likely, points to the uniform.</li>
         <li><b>Do the conditions hold in this context?</b> Check each one and say why, using the situation&rsquo;s own words. If none of the three models fits, say so.</li>
       </ol>
       <p>A count can also be approximated by a normal model when it is binomial and {m:np} and {m:n(1-p)} are both more than 5 (lesson 3).</p>
@@ -229,15 +229,15 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Judging a model from data</h2>
-    <p><b>An example first.</b> A factory packs glasses in boxes of 10. For 200 boxes, the number of broken glasses in each box is counted. The counts have mean 1.4 and variance 3.6 (dividing by 200). Is a binomial model reasonable?</p>
-    <p>If each glass broke independently with the same probability {m:p}, the count would be {m:B(10, p)}, with mean {m:10p}. Matching the data&rsquo;s mean, {m:10p=1.4}, gives {m:p=0.14}. That binomial model has variance {m:10*0.14*0.86=1.204}. The data vary about three times as much as that. A dropped box breaks several glasses at once, so breakages in one box are not independent: the binomial model is not reasonable.</p>
+    <p><b>An example first.</b> A factory packs glasses in boxes of 10. For 200 boxes, the number of broken glasses in each box is counted. The counts have mean 1.4 and {term:variance|variance} 3.6 (dividing by 200). Is a {term:binomial-distribution|binomial model} reasonable?</p>
+    <p>If each glass broke independently with the same probability {m:p}, the count would be {m:B(10, p)}, with mean {m:10p}. Matching the data&rsquo;s mean, {m:10p=1.4}, gives {m:p=0.14}. That binomial model has variance {m:10*0.14*0.86=1.204}. The data vary about three times as much as that. A dropped box breaks several glasses at once, so breakages in one box are not {term:independent-events|independent}: the binomial model is not reasonable.</p>
     <div class="key">
       <p><b>Key idea:</b> use the data to check the model you chose.</p>
       <ul class="tick">
-        <li><b>A binomial model, for counts out of {m:n}.</b> Estimate {m:p} as the mean of the counts divided by {m:n}. Then work out {m:np(1-p)} and compare it with the variance of the data. A data variance much bigger than {m:np(1-p)} means the trials are not independent, or {m:p} differs from one group of trials (one box, bag or day) to another. If {m:p} changes from trial to trial in the same way inside every group, the variance does not show it: check that condition from the context.</li>
-        <li><b>A normal model, for measurements.</b> A histogram should have one peak and be roughly symmetrical. The mean and the median should be close. About 68% of the values should be within 1 standard deviation of the mean, and about 95% within 2. The model should not give a real chance to impossible values, such as negative ones.</li>
-        <li><b>A discrete uniform model.</b> Each value should turn up about equally often: with 6 values and 120 results, about 20 of each, but almost never exactly.</li>
-        <li><b>Discrete or continuous?</b> A count with only a few values, near 0, is not well modelled by a normal curve. For example, a help desk counts the calls it misses in each of 100 hours: none in 40 hours, 1 in 35, 2 in 20 and 3 in 5. The mean is 0.9 and the standard deviation 0.89, so 0 is only about one standard deviation below the mean. A normal curve with that mean and standard deviation puts about 16% of its area below 0, on impossible negative counts, and spreads the rest over every value, not only 0, 1, 2 and 3.</li>
+        <li><b>A binomial model, for counts out of {m:n}.</b> Estimate {m:p} as the {term:mean|mean} of the counts divided by {m:n}. Then work out {m:np(1-p)} and compare it with the variance of the data. A data variance much bigger than {m:np(1-p)} means the trials are not independent, or {m:p} differs from one group of trials (one box, bag or day) to another. If {m:p} changes from trial to trial in the same way inside every group, the variance does not show it: check that condition from the context.</li>
+        <li><b>A {term:normal-distribution|normal model}, for measurements.</b> A {term:histogram|histogram} should have one peak and be roughly symmetrical. The mean and the {term:median|median} should be close. About 68% of the values should be within 1 {term:standard-deviation|standard deviation} of the mean, and about 95% within 2. The model should not give a real chance to impossible values, such as negative ones.</li>
+        <li><b>A {term:discrete-uniform-distribution|discrete uniform model}.</b> Each value should turn up about equally often: with 6 values and 120 results, about 20 of each, but almost never exactly.</li>
+        <li><b>Discrete or {term:continuous-random-variable|continuous}?</b> A count with only a few values, near 0, is not well modelled by a normal curve. For example, a help desk counts the calls it misses in each of 100 hours: none in 40 hours, 1 in 35, 2 in 20 and 3 in 5. The mean is 0.9 and the standard deviation 0.89, so 0 is only about one standard deviation below the mean. A normal curve with that mean and standard deviation puts about 16% of its area below 0, on impossible negative counts, and spreads the rest over every value, not only 0, 1, 2 and 3.</li>
       </ul>
       <p>Data never fit a model exactly. Look for a clear failure, not a small difference. <a href="#s-why-it-works">Why it works</a> says why clustered trials spread the counts out.</p>
     </div>
@@ -375,11 +375,11 @@
 <section>
   <div class="wrap narrow">
     <h2>3. A normal approximation, or the exact binomial?</h2>
-    <p><b>An example first.</b> A count {m:X sim B(46, 0.35)} has {m:np=16.1} and {m:n(1-p)=29.9}. Both are more than 5, so its bars are close to symmetrical, and {m:N(16.1, 10.465)} is a reasonable approximation, because {m:16.1*0.65=10.465}. But your calculator can also give the exact value from the binomial cumulative distribution function. Which should you use?</p>
+    <p><b>An example first.</b> A count {m:X sim B(46, 0.35)} has {m:np=16.1} and {m:n(1-p)=29.9}. Both are more than 5, so its bars are close to symmetrical, and {m:N(16.1, 10.465)} is a reasonable approximation, because {m:16.1*0.65=10.465}. But your calculator can also give the exact value from the binomial {term:cumulative-distribution-function|cumulative distribution function}. Which should you use?</p>
     <div class="key">
       <p><b>Key idea:</b> for a count that is binomial,</p>
       <ul class="tick">
-        <li>if the question asks for a normal approximation, check that {m:np} and {m:n(1-p)} are both more than 5, then use {m:N(np, np(1-p))} with a continuity correction;</li>
+        <li>if the question asks for a {term:normal-approximation|normal approximation}, check that {m:np} and {m:n(1-p)} are both more than 5, then use {m:N(np, np(1-p))} with a {term:continuity-correction|continuity correction};</li>
         <li>if the question names no method, the binomial cumulative distribution function gives the exact value, which is better;</li>
         <li>if {m:np} or {m:n(1-p)} is 5 or less, do not use a normal approximation: the bars are lopsided, so use the binomial.</li>
       </ul>
@@ -503,8 +503,8 @@
       </div>
       <ul class="tick">
         <li>Binomial &ldquo;at least {m:x}&rdquo; is {m:1-P(X<=x-1)}; &ldquo;from {m:a} to {m:b}&rdquo; is {m:P(X<=b)-P(X<=a-1)}.</li>
-        <li>Normal: enter {m:sigma}, never the variance. For a value with an area {m:q} to its <em>right</em>, enter {m:1-q} as the area to the left.</li>
-        <li>A normal variable is continuous, so the probability of one exact value is 0: {m:P(Y=a)=0}. There is no function to use (<a href="#s-why-it-works">Why it works</a> says why).</li>
+        <li>Normal: enter {m:sigma}, never the {term:variance|variance}. For a value with an area {m:q} to its <em>right</em>, enter {m:1-q} as the area to the left.</li>
+        <li>A normal variable is {term:continuous-random-variable|continuous}, so the probability of one exact value is 0: {m:P(Y=a)=0}. There is no function to use (<a href="#s-why-it-works">Why it works</a> says why).</li>
       </ul>
     </div>
     <div class="worked">
@@ -610,9 +610,9 @@
     <div class="key">
       <p><b>Key idea:</b> reading a model,</p>
       <ul class="tick">
-        <li>{m:B(n, p)}: {m:n} trials, each a success with probability {m:p}, independently; the variable counts the successes, from 0 to {m:n}, with mean {m:np};</li>
+        <li>{m:B(n, p)}: {m:n} {term:trial|trials}, each a {term:success|success} with probability {m:p}, independently; the variable counts the successes, from 0 to {m:n}, with mean {m:np};</li>
         <li>{m:N(mu, sigma^2)}: a measured quantity centred on {m:mu}, with 95% of values within {m:1.96 sigma} of {m:mu} (the &ldquo;about 95% within 2&rdquo; of lesson 2 is this, rounded);</li>
-        <li>a discrete uniform model on the whole numbers from {m:a} to {m:b}: there are {m:b-a+1} values, each with probability {m:frac(1, b-a+1)}.</li>
+        <li>a {term:discrete-uniform-distribution|discrete uniform model} on the whole numbers from {m:a} to {m:b}: there are {m:b-a+1} values, each with probability {m:frac(1, b-a+1)}.</li>
       </ul>
     </div>
     <div class="worked">
@@ -704,11 +704,11 @@
     <p>Every model rests on assumptions. Choosing a model means checking them in the context, and saying which one fails if it does.</p>
     <ul class="tick">
       <li><b>Discrete uniform.</b> It needs every value to be equally likely. Anything that favours some values, such as a badly made dice or people&rsquo;s habits, breaks it.</li>
-      <li><b>Binomial.</b> It needs a fixed number of trials, two outcomes, the same {m:p} every time and independent trials. When trials cluster, or {m:p} differs from one set of trials to the next, counts spread out more than {m:np(1-p)} allows.</li>
-      <li><b>Normal.</b> It needs a measured quantity with one peak and a roughly symmetrical shape. A long tail, two peaks, a count with few values, or a limit such as 0 close to the mean break it.</li>
+      <li><b>Binomial.</b> It needs a fixed number of trials, two outcomes, the same {m:p} every time and {term:independent-events|independent} trials. When trials cluster, or {m:p} differs from one set of trials to the next, counts spread out more than {m:np(1-p)} allows.</li>
+      <li><b>Normal.</b> It needs a measured quantity with one peak and a roughly symmetrical shape. A long {term:tail|tail}, two peaks, a count with few values, or a limit such as 0 close to the mean break it.</li>
       <li><b>The normal approximation to a binomial.</b> It needs the binomial to hold first, and {m:np} and {m:n(1-p)} both more than 5.</li>
     </ul>
-    <p><b>A context where it is wrong.</b> A teacher models the number of the 25 pupils in a class who are absent on a given day as {m:B(25, p)}. But illnesses spread from pupil to pupil, so one absence makes others more likely: the pupils are not independent. And absences are more common in winter, so {m:p} is not the same every day. Days with many absences happen far more often than {m:B(25, p)} says, and a normal approximation built on it inherits the same faults.</p>
+    <p><b>A context where it is wrong.</b> A teacher models the number of the 25 pupils in a class who are absent on a given day as {m:B(25, p)}. But illnesses spread from pupil to pupil, so one absence makes others more likely: the pupils are not independent. And absences are more common in winter, so {m:p} is not the same every day. Days with many absences happen far more often than {m:B(25, p)} says, and a {term:normal-approximation|normal approximation} built on it inherits the same faults.</p>
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise a choice of model, name the model&rsquo;s assumption that fails, and say <em>why</em> it fails in the context. If another model fits better, name it and say why.</p>
     </div>
@@ -961,11 +961,11 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why measured or separate values comes first.</b> A count can only take whole numbers, so its model must give each whole number a probability: a discrete model. A score or a number from a list also takes separate values. A measurement can take any value in a range, so its model must give probabilities to intervals: a continuous model, such as the normal.</li>
-      <li><b>Why clustering makes the counts spread out.</b> When trials are independent, successes and failures mix, and the count stays near {m:np} with variance {m:np(1-p)}. When trials move together, as glasses in a dropped box do, a box tends to have many successes or very few. Counts far from the mean become more common, so the variance grows beyond {m:np(1-p)}.</li>
+      <li><b>Why measured or separate values comes first.</b> A count can only take whole numbers, so its model must give each whole number a probability: a {term:discrete-random-variable|discrete} model. A score or a number from a list also takes separate values. A measurement can take any value in a range, so its model must give probabilities to intervals: a {term:continuous-random-variable|continuous} model, such as the normal.</li>
+      <li><b>Why clustering makes the counts spread out.</b> When trials are {term:independent-events|independent}, successes and failures mix, and the count stays near {m:np} with {term:mean-and-variance-of-a-binomial|variance} {m:np(1-p)}. When trials move together, as glasses in a dropped box do, a box tends to have many successes or very few. Counts far from the mean become more common, so the variance grows beyond {m:np(1-p)}.</li>
       <li><b>Why a symmetrical shape has its mean close to its median.</b> In a symmetrical distribution, the values above the middle balance the values below it, so the mean and the median both sit at the middle. A long tail on one side pulls the mean towards it, but hardly moves the median.</li>
-      <li><b>Why uniform counts are rarely exactly equal.</b> Even with a fair dice, each roll is random, so the counts of the six scores differ by chance. A uniform model is doubtful only when the differences are large or follow a pattern.</li>
-      <li><b>Why the approximation needs {m:np>5} and {m:n(1-p)>5}.</b> Then the mean is more than {m:sqrt(5)} standard deviations from each end of the range 0 to {m:n}, so the bars are close to symmetrical and the curve gives little probability to impossible counts. The normal approximation to the binomial shows why.</li>
+      <li><b>Why uniform counts are rarely exactly equal.</b> Even with a fair dice, each roll is random, so the counts of the six scores differ by chance. A {term:discrete-uniform-distribution|uniform model} is doubtful only when the differences are large or follow a pattern.</li>
+      <li><b>Why the approximation needs {m:np>5} and {m:n(1-p)>5}.</b> Then the mean is more than {m:sqrt(5)} {term:standard-deviation|standard deviations} from each end of the range 0 to {m:n}, so the bars are close to symmetrical and the curve gives little probability to impossible counts. The {term:normal-approximation|normal approximation to the binomial} shows why.</li>
       <li><b>Why {m:P(Y=a)=0} for a normal {m:Y}.</b> A probability is an area under the curve, and a single point has no width, so no area.</li>
     </ul>
     <h2>Common traps</h2>

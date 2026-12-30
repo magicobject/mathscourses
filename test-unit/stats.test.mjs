@@ -62,13 +62,14 @@ test('no topic id equals a GCSE topic id that the book needs (ids are permanent 
   for (const topic of TOPICS) assert.ok(!neededGcseIds.includes(topic.id), topic.id);
 });
 
-test('every page file in the book folder belongs to a topic or to a hub page, and the glossary is empty', () => {
+test('every page file in the book folder belongs to a topic or to a hub page, and the glossary has its own page', () => {
   const folder = join(root, 'src/pages/courses/a-level-statistics');
   const pageIds = existsSync(folder) ? readdirSync(folder).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, '')) : [];
   const hubIds = STATS_PAGES.map((p) => p.slug.replace('courses/a-level-statistics/', ''));
   assert.ok(hubIds.includes('index'));
   assert.doesNotThrow(() => checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), hubIds, STATS));
-  assert.deepEqual(GLOSSARY, []);
+  assert.ok(hubIds.includes('glossary'));
+  assert.ok(GLOSSARY.length >= 100, `only ${GLOSSARY.length} glossary terms`);
 });
 
 // ---------- the "gcse:" prefix ----------

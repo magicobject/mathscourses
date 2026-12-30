@@ -13,9 +13,10 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/stats/figures/outliers-cleaning.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { readStatsPage } from './support/stats-page-source.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'outliers-cleaning.html'), 'utf8');
+const SOURCE = readStatsPage(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'outliers-cleaning.html'));
 const CLEAN = readFileSync(join(ROOT, 'src', 'book', 'stats', 'data-set', 'met-office-stations-v1.csv'), 'utf8');
 const RAW = readFileSync(join(ROOT, 'src', 'book', 'stats', 'data-set', 'met-office-stations-raw-v1.csv'), 'utf8');
 

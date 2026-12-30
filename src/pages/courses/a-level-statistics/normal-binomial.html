@@ -88,15 +88,15 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The variance of a binomial distribution</h2>
-    <p><b>An example first.</b> {m:X sim B(60, 0.4)} counts the successes in 60 trials. Its mean is {m:np=60*0.4=24}. To compare it with a normal curve you also need its spread. Its variance is</p>
+    <p><b>An example first.</b> {m:X sim B(60, 0.4)} counts the {term:success|successes} in 60 {term:trial|trials}. Its mean is {m:np=60*0.4=24}. To compare it with a {term:normal-distribution|normal curve} you also need its spread. Its {term:mean-and-variance-of-a-binomial|variance} is</p>
     <p>{m:np(1-p)=60*0.4*0.6=14.4},</p>
-    <p>so its standard deviation is {m:sqrt(14.4)=3.79}, to 3 significant figures. The count is usually within a few of 24.</p>
-    <p><b>Why {m:np(1-p)}?</b> Score one trial 1 for a success and 0 for a failure. Over many trials, a proportion {m:p} of the scores are 1, so their mean is {m:p}. Each score squared is itself, so the mean of the squares is {m:p} too. The variance, the mean of the squares minus the square of the mean, is {m:p-p^2=p(1-p)}. The recap question on eight scores shows this with {m:p=0.75}: {m:0.75*0.25=0.1875}. The count {m:X} adds up the scores of {m:n} independent trials, and the variances of independent scores add, so the variance of {m:X} is {m:n} times {m:p(1-p)}. That last fact is a result you can use: its proof is beyond this course.</p>
+    <p>so its {term:standard-deviation|standard deviation} is {m:sqrt(14.4)=3.79}, to 3 significant figures. The count is usually within a few of 24.</p>
+    <p><b>Why {m:np(1-p)}?</b> Score one trial 1 for a success and 0 for a failure. Over many trials, a proportion {m:p} of the scores are 1, so their mean is {m:p}. Each score squared is itself, so the {term:mean|mean} of the squares is {m:p} too. The variance, the mean of the squares minus the square of the mean, is {m:p-p^2=p(1-p)}. The recap question on eight scores shows this with {m:p=0.75}: {m:0.75*0.25=0.1875}. The count {m:X} adds up the scores of {m:n} {term:independent-events|independent} trials, and the variances of independent scores add, so the variance of {m:X} is {m:n} times {m:p(1-p)}. That last fact is a result you can use: its proof is beyond this course.</p>
     <div class="key">
       <p><b>Key idea:</b> if {m:X sim B(n, p)}, then</p>
       <ul class="tick">
         <li>the mean is {m:mu=np};</li>
-        <li>the variance is {m:sigma^2=np(1-p)}, where {m:1-p} is the probability of a failure;</li>
+        <li>the {term:mean-and-variance-of-a-binomial|variance} is {m:sigma^2=np(1-p)}, where {m:1-p} is the probability of a failure;</li>
         <li>the standard deviation is {m:sigma=sqrt(np(1-p))}.</li>
       </ul>
       <p>For one trial ({m:n=1}) the variance is {m:p(1-p)}. For example, {m:0.3*0.7=0.21}, {m:0.5*0.5=0.25} and {m:0.7*0.3=0.21}. In general {m:p(1-p)=0.25-(p-0.5)^2}, and the squared term is 0 only when {m:p=0.5}: so {m:p(1-p)} is largest when {m:p=0.5}, and it gets smaller as {m:p} moves away from 0.5 on either side. So for a fixed number of trials, the spread is largest when success and failure are equally likely.</p>
@@ -187,10 +187,10 @@
 <section>
   <div class="wrap narrow">
     <h2>2. When a normal approximation is reasonable</h2>
-    <p><b>An example first.</b> The first chart below is {m:B(16, 0.5)}. Its mean is 8 and its variance is {m:16*0.5*0.5=4}. The bars rise to one peak at 8 and fall away the same on each side: the shape of a normal curve. So the normal distribution with the same mean and variance, {m:N(8, 4)}, is a good model for it.</p>
+    <p><b>An example first.</b> The first chart below is {m:B(16, 0.5)}. Its mean is 8 and its {term:mean-and-variance-of-a-binomial|variance} is {m:16*0.5*0.5=4}. The bars rise to one peak at 8 and fall away the same on each side: the shape of a {term:normal-distribution|normal curve}. So the normal distribution with the same mean and variance, {m:N(8, 4)}, is a good model for it.</p>
     <figure class="figure-lg">{fig:normal-binomial-symmetric}<figcaption>{m:B(16, 0.5)}: one peak at the mean, 8, and symmetrical about it.</figcaption></figure>
     <figure class="figure-lg">{fig:normal-binomial-symmetric-curve}<figcaption>The curve of {m:N(8, 4)} over the same bars. It follows them closely.</figcaption></figure>
-    <p>The second chart is {m:B(16, 0.1)}. Its mean is only 1.6. The count cannot go below 0, so the bars pile up near 0 and run out in a long tail to the right. A symmetrical curve cannot follow that shape.</p>
+    <p>The second chart is {m:B(16, 0.1)}. Its mean is only 1.6. The count cannot go below 0, so the bars pile up near 0 and run out in a long {term:tail|tail} to the right. A symmetrical curve cannot follow that shape.</p>
     <figure class="figure-lg">{fig:normal-binomial-skewed}<figcaption>{m:B(16, 0.1)}: the bars pile up near 0, with a long tail to the right.</figcaption></figure>
     <figure class="figure-lg">{fig:normal-binomial-skewed-curve}<figcaption>The curve with the same mean and variance, {m:N(1.6, 1.44)}. It misses the bars, and some of its area is below 0, where there are no counts. (Bars above 8 are too short to see.)</figcaption></figure>
     <p>The further {m:p} is from 0.5, the more trials it takes for the bars to look symmetrical. A common rule checks that the expected numbers of successes and of failures are both big enough.</p>
@@ -291,17 +291,17 @@
     <h2>3. The continuity correction</h2>
     <p><b>An example first.</b> {m:X sim B(16, 0.5)} is approximated by {m:Y sim N(8, 4)}. {m:P(X<=7)} is the total height of the bars at 0, 1, 2, and so on up to 7: the hatched bars below.</p>
     <figure class="figure-lg">{fig:normal-binomial-at-most-bars}<figcaption>{m:P(X<=7)} for {m:X sim B(16, 0.5)}: the hatched bars, at 0 to 7.</figcaption></figure>
-    <p>Now picture each bar as a block 1 unit wide, centred on its whole number, as in a histogram. A block 1 unit wide has an area equal to its height, so the area of the block for 7 is {m:P(X=7)}, and the total area of the blocks for 0 to 7 is {m:P(X<=7)}. The block for 7 runs from 6.5 to 7.5, and the block for 8 from 7.5 to 8.5. So the blocks for 0 to 7 end at 7.5, and the matching area under the normal curve is the area to the left of 7.5.</p>
+    <p>Now picture each bar as a block 1 unit wide, centred on its whole number, as in a {term:histogram|histogram}. A block 1 unit wide has an area equal to its height, so the area of the block for 7 is {m:P(X=7)}, and the total area of the blocks for 0 to 7 is {m:P(X<=7)}. The block for 7 runs from 6.5 to 7.5, and the block for 8 from 7.5 to 8.5. So the blocks for 0 to 7 end at 7.5, and the matching area under the {term:normal-distribution|normal curve} is the area to the left of 7.5.</p>
     <figure class="figure-lg">{fig:normal-binomial-at-most-blocks}<figcaption>The same bars as blocks 1 unit wide. The hatched blocks, for 0 to 7, end at 7.5.</figcaption></figure>
     <p>In symbols, {m:P(X<=7)~=P(Y<7.5)}.</p>
     <figure class="figure-lg">{fig:normal-binomial-at-most-curve}<figcaption>{m:P(Y<7.5)} for {m:Y sim N(8, 4)}: the hatched area, over the outlines of the blocks. It stops at 7.5, the end of the block for 7. Stopping at the dashed line, at 7, would lose half of that block.</figcaption></figure>
-    <p><b>On your calculator.</b> Use the normal cumulative distribution function, as in The normal distribution. On this page its inputs are always listed in the same order: the lower value, the upper value, the standard deviation {m:sigma} and the mean {m:mu}. Read the labels on your screen and match each number to its label, and enter {m:sigma}, never the variance. There are two styles of input:</p>
+    <p><b>On your calculator.</b> Use the normal {term:cumulative-distribution-function|cumulative distribution function}, as in The normal distribution. On this page its inputs are always listed in the same order: the lower value, the upper value, the {term:standard-deviation|standard deviation} {m:sigma} and the mean {m:mu}. Read the labels on your screen and match each number to its label, and enter {m:sigma}, never the {term:variance|variance}. There are two styles of input:</p>
     <ul class="tick">
       <li><b>A lower and an upper value.</b> For &ldquo;less than&rdquo;, enter a lower value far below the mean, such as {m:-1000}. For &ldquo;more than&rdquo;, enter an upper value far above the mean, such as 1000.</li>
       <li><b>An upper value only.</b> Some calculators ask for one value {m:y} and give {m:P(Y<y)}. For &ldquo;more than&rdquo;, take the answer away from 1.</li>
     </ul>
     <p>Check yours on the example: lower value {m:-1000}, upper value 7.5, {m:sigma=2} and {m:mu=8} gives 0.401294. The exact binomial value, from the binomial cumulative distribution function with lower value 0 (if asked), upper value 7, {m:n=16} and {m:p=0.5}, is 0.401810: very close. Stopping at 7 instead of 7.5 gives {m:P(Y<7)=0.308538}, which misses half of the bar at 7.</p>
-    <p>Moving each boundary half a unit, so that the normal area covers the whole blocks you want, is called a <em>continuity correction</em>. The binomial counts in whole numbers; the normal variable is continuous, so its boundaries need not be whole numbers.</p>
+    <p>Moving each boundary half a unit, so that the normal area covers the whole blocks you want, is called a {term:continuity-correction|<em>continuity correction</em>}. The binomial counts in whole numbers; the normal variable is {term:continuous-random-variable|continuous}, so its boundaries need not be whole numbers.</p>
     <div class="key">
       <p><b>Key idea:</b> list the whole numbers you want, then go half a unit beyond the first and the last. With {m:X sim B(n, p)} approximated by {m:Y sim N(np, np(1-p))}, and whole numbers {m:a} and {m:b}:</p>
       <div class="qtable-wide" tabindex="0" role="region" aria-label="Table of the continuity correction for each kind of inequality">
@@ -420,20 +420,20 @@
 <section>
   <div class="wrap narrow">
     <h2>4. How close is the approximation?</h2>
-    <p><b>An example first.</b> In lesson 3 the approximation gave {m:P(X<=20)~=0.1782} for {m:X sim B(60, 0.4)}. Your calculator can find the exact value with the binomial cumulative distribution function, as in The binomial distribution. On this page its inputs are listed as: the lower value (if your calculator asks for one), the upper value, the number of trials {m:n} and the probability {m:p}. There are two styles:</p>
+    <p><b>An example first.</b> In lesson 3 the approximation gave {m:P(X<=20)~=0.1782} for {m:X sim B(60, 0.4)}. Your calculator can find the exact value with the binomial {term:cumulative-distribution-function|cumulative distribution function}, as in The binomial distribution. On this page its inputs are listed as: the lower value (if your calculator asks for one), the upper value, the number of trials {m:n} and the probability {m:p}. There are two styles:</p>
     <ul class="tick">
       <li><b>A lower and an upper value.</b> Enter 0 as the lower value for {m:P(X<=x)}.</li>
       <li><b>An upper value only.</b> The calculator gives {m:P(X<=x)} straight away.</li>
     </ul>
     <p>Check yours on lesson 3&rsquo;s first example: lower value 0 (if asked), upper value 7, {m:n=16}, {m:p=0.5} gives 0.401810. For {m:X sim B(60, 0.4)}, lower value 0, upper value 20, {m:n=60}, {m:p=0.4} gives 0.178570. The approximation, 0.1782, is out by about 0.0004.</p>
     <div class="key">
-      <p><b>Key idea:</b> the binomial cumulative distribution function gives the exact value of {m:P(X<=x)}; for &ldquo;more than {m:a}&rdquo; use {m:P(X>a)=1-P(X<=a)}, and for &ldquo;at least {m:a}&rdquo; use {m:P(X>=a)=1-P(X<=a-1)}, as in The binomial distribution. The normal approximation gives a value close to it when {m:np} and {m:n(1-p)} are both more than 5, and the continuity correction usually makes it closer still.</p>
+      <p><b>Key idea:</b> the binomial cumulative distribution function gives the exact value of {m:P(X<=x)}; for &ldquo;more than {m:a}&rdquo; use {m:P(X>a)=1-P(X<=a)}, and for &ldquo;at least {m:a}&rdquo; use {m:P(X>=a)=1-P(X<=a-1)}, as in The binomial distribution. The {term:normal-approximation|normal approximation} gives a value close to it when {m:np} and {m:n(1-p)} are both more than 5, and the {term:continuity-correction|continuity correction} usually makes it closer still.</p>
       <ul class="tick">
         <li>When a question asks for an approximation, give the approximation. When it asks for a probability and names no method, the exact value from the binomial function is better.</li>
         <li>The size of the difference, approximation minus exact value, shows how good the approximation is.</li>
       </ul>
     </div>
-    <p><b>Why the approximation is needed less now.</b> Without a binomial function, {m:P(X<=20)} for 60 trials means working out 21 separate probabilities and adding them. Printed tables of binomial probabilities, where a booklet has them, list only some values of {m:n} and {m:p}. The normal approximation needs one normal probability instead, so for a long time it was the practical method. A calculator with a binomial cumulative distribution function now gives the exact value in one step. The approximation still matters: it explains why so many counts have a bell-shaped histogram, it gives a quick estimate from {m:np} and {m:np(1-p)}, and your board may ask you to use it (see the top of the page).</p>
+    <p><b>Why the approximation is needed less now.</b> Without a binomial function, {m:P(X<=20)} for 60 trials means working out 21 separate probabilities and adding them. Printed tables of binomial probabilities, where a booklet has them, list only some values of {m:n} and {m:p}. The normal approximation needs one normal probability instead, so for a long time it was the practical method. A calculator with a binomial cumulative distribution function now gives the exact value in one step. The approximation still matters: it explains why so many counts have a bell-shaped {term:histogram|histogram}, it gives a quick estimate from {m:np} and {m:np(1-p)}, and your board may ask you to use it (see the top of the page).</p>
     <div class="worked">
       <h3>Worked example: with and without the continuity correction</h3>
       <p>{m:X sim B(60, 0.4)}. Compare the exact value of {m:P(X<=20)} with the normal approximation, with and without the continuity correction, each to 4 decimal places.</p>
@@ -510,7 +510,7 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from the normal model back to the binomial</h2>
-    <p>So far you have started with {m:B(n, p)} and found the normal approximation. Now turn it round: you are given the normal model, or a corrected normal probability, and you work back to the binomial.</p>
+    <p>So far you have started with {m:B(n, p)} and found the {term:normal-approximation|normal approximation}. Now turn it round: you are given the {term:normal-distribution|normal model}, or a corrected normal probability, and you work back to the binomial.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From {m:n} and {m:p} to the normal model: {m:mu=np} and {m:sigma^2=np(1-p)}. From a binomial inequality to a normal one: go half a unit beyond the first and the last whole number.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From {m:mu} and {m:sigma^2} to {m:p} and {m:n}: divide {m:sigma^2} by {m:mu}. From a normal boundary to the binomial: find the whole numbers on each side of it.</p></div>
@@ -520,7 +520,7 @@
       <p><b>Key idea:</b> working back to the binomial,</p>
       <ul class="tick">
         <li>{m:1-p=frac(sigma^2, mu)}, then {m:n=frac(mu, p)}; {m:n} must come out as a whole number;</li>
-        <li>given {m:n} and the variance instead, {m:p(1-p)} is the variance divided by {m:n}. That is a quadratic in {m:p} with two roots that add to 1: for example, {m:p(1-p)=0.16} has the roots {m:p=0.2} and {m:p=0.8}, since {m:0.2*0.8=0.16}. The question says which one to keep;</li>
+        <li>given {m:n} and the {term:mean-and-variance-of-a-binomial|variance} instead, {m:p(1-p)} is the variance divided by {m:n}. That is a quadratic in {m:p} with two roots that add to 1: for example, {m:p(1-p)=0.16} has the roots {m:p=0.2} and {m:p=0.8}, since {m:0.2*0.8=0.16}. The question says which one to keep;</li>
         <li>a boundary such as {m:c+0.5} sits between the whole numbers {m:c} and {m:c+1}. Decide which side holds the whole numbers you want, and write the binomial inequality with them.</li>
       </ul>
     </div>
@@ -606,12 +606,12 @@
     <h2>When this model fails</h2>
     <p>The approximation stacks one model on another. Check both before you use it.</p>
     <ul class="tick">
-      <li><b>The binomial model must hold.</b> A fixed number of trials, two outcomes, independent trials and the same {m:p} every time. If the count is not binomial, a normal curve with mean {m:np} and variance {m:np(1-p)} is built on the wrong numbers.</li>
+      <li><b>The binomial model must hold.</b> A fixed number of trials, two outcomes, {term:independent-events|independent} trials and the same {m:p} every time. If the count is not binomial, a {term:normal-distribution|normal curve} with mean {m:np} and {term:mean-and-variance-of-a-binomial|variance} {m:np(1-p)} is built on the wrong numbers.</li>
       <li><b>The shape must be close to symmetrical.</b> When {m:np} or {m:n(1-p)} is 5 or less, the bars pile up at one end and the curve fits badly.</li>
-      <li><b>The far tails are the weakest part.</b> Even when the rule holds, a very small probability, far from the mean, can be out by a large fraction of itself. For {m:X sim B(80, 0.15)}, where {m:np=12}, the exact {m:P(X>=24)=1-P(X<=23)} is 0.000494 (binomial cumulative distribution function, upper value 23, {m:n=80}, {m:p=0.15}), but the approximation {m:P(Y>23.5)} with {m:Y sim N(12, 10.2)} is 0.000159: about a third of it.</li>
+      <li><b>The far tails are the weakest part.</b> Even when the rule holds, a very small probability, far from the mean, can be out by a large fraction of itself. For {m:X sim B(80, 0.15)}, where {m:np=12}, the exact {m:P(X>=24)=1-P(X<=23)} is 0.000494 (binomial {term:cumulative-distribution-function|cumulative distribution function}, upper value 23, {m:n=80}, {m:p=0.15}), but the approximation {m:P(Y>23.5)} with {m:Y sim N(12, 10.2)} is 0.000159: about a third of it.</li>
       <li><b>The curve covers impossible counts.</b> A normal curve gives some probability to values below 0 and above {m:n}, which a count can never take.</li>
     </ul>
-    <p><b>A context where it is wrong.</b> In a storm, each of the 30 houses in a street is counted as flooded or not. Water that floods one house often floods the houses next to it, so the houses are not independent: once one floods, its neighbours are more likely to flood too. The count is not binomial, so neither {m:B(30, p)} nor its normal approximation is a fair model, however large {m:np} is.</p>
+    <p><b>A context where it is wrong.</b> In a storm, each of the 30 houses in a street is counted as flooded or not. Water that floods one house often floods the houses next to it, so the houses are not independent: once one floods, its neighbours are more likely to flood too. The count is not binomial, so neither {m:B(30, p)} nor its {term:normal-approximation|normal approximation} is a fair model, however large {m:np} is.</p>
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise the approximation, say which assumption fails and why, in the context: the trials are not independent, {m:p} changes, or too few successes or failures are expected for the bars to be symmetrical.</p>
     </div>
@@ -860,11 +860,11 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the variance is {m:np(1-p)}.</b> One trial, scored 1 or 0, has mean {m:p} and variance {m:p-p^2=p(1-p)} (lesson 1). The count adds the scores of {m:n} independent trials, and the variances of independent quantities add (a result proved beyond this course), so the variance is {m:np(1-p)}.</li>
+      <li><b>Why the {term:mean-and-variance-of-a-binomial|variance} is {m:np(1-p)}.</b> One trial, scored 1 or 0, has mean {m:p} and variance {m:p-p^2=p(1-p)} (lesson 1). The count adds the scores of {m:n} {term:independent-events|independent} trials, and the variances of independent quantities add (a result proved beyond this course), so the variance is {m:np(1-p)}.</li>
       <li><b>Why the bars become bell-shaped.</b> The count is a total of many independent scores of 0 or 1. Totals like that bunch around their mean, with fewer and fewer results further away on each side. When {m:p=0.5} the scores are balanced and the bars are symmetrical for any {m:n}; when {m:p} is near 0 or 1 the bars start lopsided, and it takes many more trials to even them out.</li>
-      <li><b>Why the rule uses 5.</b> The mean divided by the standard deviation is {m:frac(np, sqrt(np(1-p)))}. Since {m:np=sqrt(np)sqrt(np)}, one {m:sqrt(np)} cancels, leaving {m:frac(sqrt(np), sqrt(1-p))}. Dividing by {m:sqrt(1-p)}, a number below 1, makes it larger than {m:sqrt(np)}. So if {m:np>5}, the mean is more than {m:sqrt(5)=2.24} standard deviations above 0. In the same way {m:n(1-p)>5} puts the mean more than 2.24 standard deviations below {m:n}. Then the curve gives only a small probability to the impossible counts below 0 or above {m:n}. The number 5 is a rule of thumb, not a sharp line.</li>
+      <li><b>Why the rule uses 5.</b> The mean divided by the {term:standard-deviation|standard deviation} is {m:frac(np, sqrt(np(1-p)))}. Since {m:np=sqrt(np)sqrt(np)}, one {m:sqrt(np)} cancels, leaving {m:frac(sqrt(np), sqrt(1-p))}. Dividing by {m:sqrt(1-p)}, a number below 1, makes it larger than {m:sqrt(np)}. So if {m:np>5}, the mean is more than {m:sqrt(5)=2.24} standard deviations above 0. In the same way {m:n(1-p)>5} puts the mean more than 2.24 standard deviations below {m:n}. Then the curve gives only a small probability to the impossible counts below 0 or above {m:n}. The number 5 is a rule of thumb, not a sharp line.</li>
       <li><b>Why a half.</b> Each whole number {m:x} is a bar; drawn as a block of width 1 centred on {m:x}, it runs from {m:x-0.5} to {m:x+0.5}. Its width is 1, so its area equals its height, the probability of {m:x}, and the total area of the blocks is the probability you want. The normal area matches the blocks you want only if it starts and stops at their edges.</li>
-      <li><b>Why {m:P(X=a)} is not 0 but {m:P(Y=a)} is.</b> {m:X} is a count, so a single value has a bar with a height. {m:Y} is continuous, so a single value has no area under the curve. The block from {m:a-0.5} to {m:a+0.5} gives the area that matches the bar.</li>
+      <li><b>Why {m:P(X=a)} is not 0 but {m:P(Y=a)} is.</b> {m:X} is a count, so a single value has a bar with a height. {m:Y} is {term:continuous-random-variable|continuous}, so a single value has no area under the curve. The block from {m:a-0.5} to {m:a+0.5} gives the area that matches the bar.</li>
       <li><b>Why dividing {m:sigma^2} by {m:mu} gives {m:1-p}.</b> {m:frac(np(1-p), np)}: the {m:np} on the numerator and the denominator cancel.</li>
     </ul>
     <h2>Common traps</h2>
