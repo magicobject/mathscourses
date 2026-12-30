@@ -20,7 +20,7 @@ and reason again, and every new line is recorded before it is pushed.
    place of the missions.
 3. **Built 29 Dec 2026.** **The tools say their number (R7).** A counter moved, a square tapped or a hop made says the new number aloud when
    Play is on. All twelve tools speak; what each says is in `docs/ks1-design.md` section 12, item 13 (647 recordings).
-4. **Pictures inside the reasons (R4).** Where a reason says "count them" or "look at the frame", show the picture it
+4. **Pictures inside the reasons (R4).** Built 30 Dec 2026 for the 18 Year 1 number missions (124 reasons, PR #878); still to do for the other Year 1 missions and Year 2. Where a reason says "count them" or "look at the frame", show the picture it
    means, drawn from the same tokens as the page.
 5. **The number track on a phone (R22).** The squares are 56px tall but about 32px wide at 390px. Wrap the track onto
    two rows, or let it scroll with the square on show kept in view.
