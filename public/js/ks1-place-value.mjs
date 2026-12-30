@@ -8,6 +8,8 @@
 // place's buttons and both swap buttons are not made; counting in 10s fixes the ones at 0). The tool writes data-tens,
 // data-ones and data-total back on the element so a mission can read the state.
 
+import { numberSaying, sayFromTool } from './ks1-tool-says.mjs';
+
 export const MIN_MAX = 10;
 export const DEFAULT_MAX = 100;
 export const MAX_ONES = 20;
@@ -132,6 +134,7 @@ export function initPlaceValue(doc) {
       live.textContent = '';
       clearTimeout(announceTimer);
       if (announce) announceTimer = setTimeout(() => { live.textContent = placeValueWords(state, action, moved); }, 50);
+      if (announce) sayFromTool(tool, numberSaying(totalOf(state))); // a swap says the same number again
     };
     const actions = ACTIONS.filter((action) => {
       if (action.startsWith('swap')) return !fixedTens && !fixedOnes;

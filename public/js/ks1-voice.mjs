@@ -2,10 +2,11 @@
 // another, in the recorded Scottish voice (public/audio/book/, the same clips and the same lookup as the other courses'
 // Listen buttons, recorded slowly: docs/ks1-plan.md D3). A line with no recording is read by an on-device browser voice, exactly
 // as the other courses do; if there is none, that line is skipped. Nothing is fetched except this site's own clips.
-import { unitText, playClip, stopClip, loadManifest } from './book-audio.mjs';
+import { unitText, playClip, stopClip, isClipPlaying, loadManifest } from './book-audio.mjs';
 import { splitSentences, toSpoken } from './book-speech.mjs';
 import { bestVoice } from './book-voice.mjs';
 import { readSoundOff, deviceStorage } from './ks1-sounds.mjs';
+import { TOOL_SAYS_EVENT } from './ks1-tool-says.mjs';
 
 const READ_KEY = 'mc-ks1-read';
 
@@ -157,10 +158,31 @@ export function addStepListenButtons(root = document) {
     saidReasons.add(solution);
     return spokenWords(solution);
   };
+  // A tool says its new number after the child moves it (public/js/ks1-tool-says.mjs; docs/ks1-design.md section 12,
+  // item 13). It gives way to everything else: while a step is being read, or the page is saying its words to an answer,
+  // a clue or a reason, the tool stays quiet, and any of those starting ends what the tool is saying (they all call
+  // stopAll). A new press ends the last one's words, so quick presses say the latest number only.
+  let toolRun = -1; // the run in which a tool's words are being said
+  root.addEventListener(TOOL_SAYS_EVENT, async (event) => {
+    // Anything else speaking that is not a tool's own words: a step, the words to an answer, or another Listen button.
+    const others = playing !== null || (feedbackRun === run && waiting.length > 0)
+      || (toolRun !== run && isClipPlaying());
+    if (others || isPlayOff(root, deviceStorage)) return;
+    const sentences = toolSentences(event.detail);
+    if (sentences.length === 0) return;
+    stopAll();
+    const mine = run;
+    toolRun = mine;
+    for (const sentence of sentences) {
+      if (run !== mine) return;
+      await playLine(sentence, () => run === mine);
+    }
+    if (run === mine) toolRun = -1;
+  });
   // Turning Play off stops the page's own talk at once (a step being read by its Listen button carries on).
   root.addEventListener('click', (event) => {
     if (!(event.target instanceof Element) || !event.target.closest('.ks1-sound-switch')) return;
-    if (feedbackRun === run && isPlayOff(root, deviceStorage)) stopAll();
+    if ((feedbackRun === run || toolRun === run) && isPlayOff(root, deviceStorage)) stopAll();
   });
   const main = root.querySelector('main.ks1');
   if (!main) return;
@@ -209,6 +231,13 @@ export function addStepListenButtons(root = document) {
     }
     if ((changed.size > 0 || clues.size > 0) && !gathering) gathering = window.setTimeout(sayWhatChanged, 120);
   }).observe(main, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+}
+
+/** A tool's words as the voice says them: each a sentence, numerals in words by the site's rule. Anything but a list of
+ *  text says nothing. */
+export function toolSentences(detail) {
+  if (!Array.isArray(detail)) return [];
+  return detail.filter((text) => typeof text === 'string').flatMap((text) => splitSentences(toSpoken(text)).map((sentence) => sentence.text));
 }
 
 /** Whether a question's worked answer is on show: book.mjs opens it with a class, ks1-answers.mjs un-hides it. */

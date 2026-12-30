@@ -1,6 +1,7 @@
 // The KS1 turning tool (docs/ks1-plan.md section 7): an arrow and buttons that turn it by quarter turns. A "play first"
 // tool: no marks, no right answer, nothing kept and nothing sent anywhere. Nothing spins, so Calm has nothing to stop.
 
+import { pointsSaying, sayFromTool } from './ks1-tool-says.mjs';
 import { DIRECTIONS, arrowShapes } from './ks1-shapes.mjs';
 
 /** The way the arrow points after `quarters` quarter turns to the right (to the left when negative). */
@@ -36,6 +37,7 @@ export function initTurns(doc) {
       picture.innerHTML = `<svg class="ks1-figure ks1-arrow-picture" viewBox="0 0 ${width} ${height}" role="img" aria-label="${desc}">${body}</svg>`;
       live.textContent = announce ? `It points ${direction}.` : '';
       tool.dataset.points = direction;
+      if (announce) sayFromTool(tool, pointsSaying(direction));
     };
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
     tool.append(picture, row, live);

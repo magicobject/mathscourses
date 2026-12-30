@@ -9,6 +9,8 @@
 // button are not made; counting in 5s fixes the columns at 5). The tool writes data-rows, data-columns and data-total
 // back on the element so a mission can read the state.
 
+import { numberSaying, sayFromTool } from './ks1-tool-says.mjs';
+
 export const MIN_COUNT = 1;
 export const MAX_MAX = 10;
 export const DEFAULT_MAX = 10;
@@ -116,6 +118,7 @@ export function initArray(doc) {
       live.textContent = '';
       clearTimeout(announceTimer);
       if (announce) announceTimer = setTimeout(() => { live.textContent = arrayWords(shape, action, moved); }, 50);
+      if (announce) sayFromTool(tool, numberSaying(totalOf(shape))); // how many in all: turning it says the same number again
     };
     const actions = [];
     if (!fixedRows) actions.push('row-add', 'row-take');

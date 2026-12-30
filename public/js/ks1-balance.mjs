@@ -7,6 +7,8 @@
 // most a side can hold with data-max (1 to 20, default 10). The tool writes data-left, data-right and data-balance
 // ("same", "left-more" or "right-more") back on the element so a mission can read the state.
 
+import { numberSaying, sayFromTool } from './ks1-tool-says.mjs';
+
 export const MIN_MAX = 1;
 export const MAX_MAX = 20;
 export const DEFAULT_MAX = 10;
@@ -141,6 +143,7 @@ export function initBalance(doc) {
       live.textContent = '';
       clearTimeout(announceTimer);
       if (announce) announceTimer = setTimeout(() => { live.textContent = balanceWords(sides, side, change, moved); }, 50);
+      if (announce) sayFromTool(tool, numberSaying(sides[side])); // the side that was pressed
     };
     for (const side of SIDES) {
       for (const change of [1, -1]) {

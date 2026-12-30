@@ -6,6 +6,8 @@
 // Reusable: a mission reads `data-position` (the number the marker is on) from the tool element, and sets the line with
 // data-min, data-max (default 0 to 20), data-start (where the marker begins) and data-jump (1, 2, 5 or 10; default 1).
 
+import { numberSaying, sayFromTool } from './ks1-tool-says.mjs';
+
 export const DEFAULT_MIN = 0;
 export const DEFAULT_MAX = 20;
 export const LONGEST_LINE = 100;
@@ -136,6 +138,7 @@ export function initNumberLines(doc) {
       const previous = position;
       position = next;
       render(true, previous, hopped);
+      sayFromTool(tool, numberSaying(position)); // the number landed on is said: that is counting on
       focused.focus();
     }
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
