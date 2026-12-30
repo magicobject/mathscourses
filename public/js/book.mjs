@@ -4,7 +4,7 @@
 //
 // Privacy: progress lives in this browser's localStorage only. Nothing is sent
 // anywhere, and every storage call is wrapped because storage can be blocked.
-import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, hasSquaredBracket, squaredBracketMessage, questionOptions, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs';
+import { matches, rightValueWrongForm, splitList, diagnose, feedbackFor, feedbackOrDefault, decimalCommaTip, hasNonLinearBracket, hasSquaredBracket, squaredBracketMessage, questionOptions, parseAnswerMode, complexNearly, complexNudge, matrixNearly, matrixNudge, matrixCellStates, modArgNearly, modArgNudge, modArgOptions } from './book-answer.mjs';
 import { boxWideContent } from './wide-boxes.mjs';
 import { createMatrixGrid } from './book-matrix-grid.mjs';
 import { mathOptionName, mixedOptionName } from './book-option-name.mjs';
@@ -17,7 +17,7 @@ import { enhanceFaded } from './book-blanks.mjs';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs';
 import { parseRanges, rangeBanner } from './book-ranges.mjs';
 import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs';
-import { ks2Praise, ks1Praise, ks1Nudge, ks1OpensClue, routeTo, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from './book-praise.mjs';
+import { ks2Praise, ks2StretchPraise, ks2Nudge, ks2OpensClue, ks2PartEnding, ks1Praise, ks1Nudge, ks1OpensClue, routeTo, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from './book-praise.mjs';
 import { startExplain, clearNotesStore } from './book-explain.mjs';
 
 const REVIEW = isReviewMode(window.location.search);
@@ -163,6 +163,8 @@ function keysForAnswers(answers, questionText) {
 
 // KS2: how many right answers on this page took each route (book-praise.mjs), so the praise does not repeat itself.
 const praiseTurns = new Map();
+// KS2: how the child got to each answer on this visit (question id to route), for what the end of a part says.
+const solvedRoutes = new Map();
 const hashOf = (text) => [...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 /** A short code for a question's words and its answer key, so an answer saved for an older version of it is not shown (book-answer-state.mjs). */
@@ -544,11 +546,13 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   function nextPraise(praise) {
     const attempt = { wrongAnswers: wrongCount, usedClue, sawAnswer: hasSeenSolution || Boolean(solution?.classList.contains('open')) };
     const route = routeTo(attempt);
+    if (!solvedRoutes.has(qid)) solvedRoutes.set(qid, route); // the first time counts, not a second go
     const turn = praiseTurns.get(route) ?? 0;
     praiseTurns.set(route, turn + 1);
     return praise(attempt, turn, hashOf(pageKey()));
   }
-  const nextKs2Praise = () => nextPraise(ks2Praise);
+  const isStretch = Boolean(q.closest('section[data-challenge], section[data-push]'));
+  const nextKs2Praise = () => nextPraise(isStretch ? ks2StretchPraise : ks2Praise);
   // KS1: the same idea in the KS1 word list, with "Here is why." only when there is a worked answer to show.
   const nextKs1Praise = () => `${nextPraise(ks1Praise)}${solution ? ` ${KS1_HERE_IS_WHY}` : ''}`;
 
@@ -587,14 +591,22 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     // An empty message (nothing specific to say) still gets a nudge, so a wrong answer is never met with silence.
     say('q-feedback oops', message || genericNudge(wrongCount), html);
     // KS1: after the second wrong answer with no clue open, the first clue opens by itself, so help comes before the child gives up.
-    if (isKs1Mission && ks1OpensClue(wrongCount, rungsShown, authoredClueCount)) {
-      revealRung();
+    // KS2 the same, for a typed answer (a choice has its own reason for every option).
+    const opensClue = isKs1Mission ? ks1OpensClue(wrongCount, rungsShown, authoredClueCount)
+      : isKs2Mission && q.dataset.type !== 'mc' && ks2OpensClue(wrongCount, rungsShown, authoredClueCount);
+    if (opensClue) {
       remember((left) => ({ clueCount: Math.max(left.clueCount, 1) }));
+      // KS2: after say() has put its words in, so a screen reader hears "Here is a clue" before the clue.
+      if (isKs2Mission) setTimeout(() => { if (rungsShown === 0) revealRung(); }, 80);
+      else revealRung();
     }
   }
   /** What to say to a wrong answer the page has no message for; `wrongAnswers` counts this one. */
   function genericNudge(wrongAnswers) {
-    return isKs1Mission ? ks1Nudge(wrongAnswers, Math.min(rungsShown, authoredClueCount), authoredClueCount) : NUDGES[Math.min(wrongAnswers - 1, NUDGES.length - 1)];
+    const cluesShown = Math.min(rungsShown, authoredClueCount);
+    if (isKs1Mission) return ks1Nudge(wrongAnswers, cluesShown, authoredClueCount);
+    if (isKs2Mission) return ks2Nudge(wrongAnswers, cluesShown, authoredClueCount);
+    return NUDGES[Math.min(wrongAnswers - 1, NUDGES.length - 1)];
   }
 
   // The value is right but the form is not what was asked for: not a mistake, so no cross.
@@ -816,7 +828,8 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
         failure(null, specific.message);
       } else {
         // KS1: the checker's own guesses ("10 times too big, check the decimal point") are not words for a 5 year old.
-        failure(isKs1Mission ? '' : feedbackOrDefault(value, answers, unitContext));
+        // KS2 keeps the guesses, and has its own changing lines when there is none.
+        failure(isKs1Mission ? '' : isKs2Mission ? feedbackFor(value, answers, unitContext) : feedbackOrDefault(value, answers, unitContext));
       }
     });
     (q.querySelector(':scope > .qfig, :scope > .qfig-lg') ?? text ?? q).after(form);
@@ -2096,16 +2109,20 @@ function startTimed() {
 
 // "Set complete" under a Check-your-knowledge set once every question in it is done.
 function setDoneBanner(q) {
-  const section = q.closest('section.ckw');
+  const section = q.closest('section.ckw, main.ks2 section.flip-section'); // KS2's Flip it is a part of the sticker too
   if (!section) return;
   const qs = [...section.querySelectorAll('.q')];
   if (qs.length === 0 || !qs.every((x) => store.done[x.dataset.qid])) return;
   if (section.querySelector('.set-done')) return;
   const wrap = section.querySelector('.wrap') ?? section;
   const next = section.nextElementSibling?.querySelector('h2');
-  const banner = el('p', { class: 'set-done', role: 'status', text: `Set complete: ${qs.length} of ${qs.length} done. ` });
+  // KS2 says one true thing about how the part went, and ks2-rewards.mjs puts the filling sticker beside it.
+  const isKs2 = Boolean(q.closest('main.ks2'));
+  const words = isKs2 ? ks2PartEnding(qs.map((x) => solvedRoutes.get(x.dataset.qid))) : `Set complete: ${qs.length} of ${qs.length} done.`;
+  const banner = el('p', { class: 'set-done', role: 'status', text: `${words} ` });
   if (next?.id) banner.append(el('a', { href: `#${next.id}`, text: `Next: ${next.textContent.replace(/^\u270E\s*/, '').trim()}` }));
   wrap.append(banner);
+  if (isKs2) section.dispatchEvent(new CustomEvent('mc-part-done', { bubbles: true }));
 }
 
 // Anchors on every question (#q12), and ?q=5-12 shows only those questions (a homework link).
