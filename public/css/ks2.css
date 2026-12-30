@@ -512,3 +512,35 @@ body:has(main.ks2) .to-top { bottom: 14px; }
   .ks2 .ks2-qline text{font-size:31px;transform:translateY(4px);}
 }
 @media print { .ks2 .ks2-hero-sticker { display: none; } }
+
+/* ---- Picture puzzles (decision, 30 Dec 2026; docs/ks2-visual-challenges-plan.md). Drawings: src/book/ks2/pictures.mjs;
+   "Build it": public/js/ks2-build.mjs. Pictures use ink, paper, the year accent and its tint (pairings in docs/ks2-design.md);
+   red and blue tiles carry R and B, white on #b3261e 6.54:1 and on #1a5fb4 6.29:1, with an ink outline, in both modes. ---- */
+.ks2 .ks2-pictures { border-top: 6px solid var(--acc); border-bottom: 6px solid var(--acc); }
+.ks2 .ks2-pictures h2 { color: var(--acc); }
+.ks2 .ks2-pictures h2::before { content: none; }
+.ks2 .ks2-start-wrap { display: flex; flex-wrap: wrap; gap: .75rem; }
+.ks2 .ks2-start-wrap a.ks2-pictures-link:not(.btn):not(.term) { display: inline-flex; align-items: center; min-height: 56px; padding: .5rem 1.5rem;
+  font-size: 1.2rem; font-weight: 800; text-decoration: none; color: var(--ks2-ink); background: var(--tint); border: 4px solid var(--acc); border-radius: 999px; }
+.ks2 .ks2-start-wrap a.ks2-pictures-link:not(.btn):not(.term):hover { background: var(--acc); color: var(--ks2-paper); }
+.ks2 .ks2-start-wrap a:focus-visible { outline: 4px solid var(--white); outline-offset: 3px; }
+.ks2 .pz { display: block; width: 100%; max-width: var(--pz-width, 20rem); height: auto; overflow: visible; }
+.ks2 .qfig .pz { max-width: min(100%, calc(var(--pz-width) * 1.3)); margin-inline: auto; }
+.ks2 .pz-text { fill: var(--ks2-ink); font-weight: 800; }
+.ks2 .pz-on-colour { fill: #fff; font-weight: 800; pointer-events: none; }
+.ks2 .pz-ring { fill: var(--tint); stroke: var(--ks2-ink); stroke-width: 2.5; }
+.ks2 .pz-counter { fill: var(--acc); stroke: var(--ks2-ink); stroke-width: 1; }
+.ks2 .pz-ghost { fill: none; stroke: var(--ks2-ink); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.ks2 .pz-shaded { fill: var(--acc); stroke: var(--ks2-ink); stroke-width: 2.5; }
+.ks2 .pz-empty { fill: var(--ks2-paper); stroke: var(--ks2-ink); stroke-width: 2.5; }
+.ks2 .pz-tile { fill: var(--tint); stroke: var(--ks2-ink); stroke-width: 2; stroke-linejoin: round; }
+.ks2 .pz-red { fill: #b3261e; stroke: var(--ks2-ink); stroke-width: 2; }
+.ks2 .pz-blue { fill: #1a5fb4; stroke: var(--ks2-ink); stroke-width: 2; }
+.ks2 .pz-cloth { fill: #1a5fb4; stroke: var(--ks2-ink); stroke-width: 3; }
+.ks2 .pz-line { fill: none; stroke: var(--ks2-ink); stroke-width: 1.5; }
+.ks2 .pz-build { max-width: 26rem; margin: .5rem auto; cursor: pointer; pointer-events: bounding-box; touch-action: manipulation; }
+.ks2 .q-correct .pz-build { cursor: default; }
+.ks2 .pz-step { min-width: 64px; font-size: 1.6rem; }
+.ks2 .pz-step[aria-disabled="true"] { opacity: .55; }
+.ks2 .pz-builder .manip-row { justify-content: center; }
+@media print { .ks2 .pz-builder { display: none; } .ks2 .ks2-pictures-link { display: none !important; } .ks2 .pz * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

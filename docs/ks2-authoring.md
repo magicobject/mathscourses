@@ -92,6 +92,28 @@ A tool is `<div class="manip" data-manip="..."><p>fallback sentence</p></div>`: 
 
 Under every typed answer the page adds a big **number pad** (a button that opens big keys), so a tablet needs no keyboard.
 
+## Picture puzzles (optional, `pictures.html`)
+
+Decision, 30 Dec 2026 (`docs/ks2-visual-challenges-plan.md`): for children who think in pictures. A mission has them when its folder holds a `pictures.html`: the questions only, no section or heading. The build (`scripts/ks2-pictures-lib.mjs`) puts them in a "Picture puzzles" section in front of Flip it, adds the note and a link beside "Start the mission", and lists them as A, B and C in the answer key. They are extra: never needed for the sticker. Four missions are the pilot (`y3-tables-3-4-8`, `y4-fractions-add-sub`, `y5-factors-primes`, `y6-ratio`); no others until the owner has tried those.
+
+**Never move a picture puzzle into `page.html`.** Picture puzzles join the page after its questions are numbered, so they have ids of their own (the mission's id, then `-pic1`, `-pic2`, `-pic3`) and no saved tick moves. Run `node scripts/freeze-question-ids.mjs` for a new file; after that, add only at the end.
+
+Three questions, in this order, each 16 words at most:
+
+1. **Spot it**: a multiple choice question whose three options are pictures, such as `{pic:groups:5:4}`. Each wrong picture shows a real slip (the numbers swapped, one too few, the wrong size of part).
+2. **Build it**: a typed question the child answers by making the picture. The tool fills the answer box; Check marks it as usual. The attributes go after `data-mode="value"`:
+
+| `data-build` | Also needs | The answer is |
+|---|---|---|
+| `groups` | `data-each` (up to 8), `data-most` (up to 12) | how many groups |
+| `bars` | `data-parts` | how many parts are shaded on the second of two bars |
+| `rows` | `data-rows`, `data-total` | how many tiles are in each row (up to 12) |
+| `colour` | `data-total` | how many tiles are red |
+
+3. **Puzzle it**: a typed question about a picture with something missing, such as `{pic:cover:5:8:3:4}` on its own line under the question. One of the three should run the idea backwards; this one usually does.
+
+The drawings and what each number means are listed at the top of `src/book/ks2/pictures.mjs`. Each describes itself for a screen reader from the same numbers. Everything else is as for any question: at least two clues, a message for each likely slip (three or more), a worked answer, no answer in a clue or description, no numbers the page has already used, a recording, and the independent maths check. `test-unit/ks2-pictures.test.mjs` and `test/ks2-pictures.spec.ts` check them.
+
 ## The put-in-order answer (drag, buttons or keyboard)
 
 For "put these in order" and "which goes where" questions: the child rearranges a column of items, and the arrangement is written into the question's own answer box, so Check, the wrong-answer messages, the clues and the worked answer all work unchanged. Code: `public/js/ks2-order.mjs`.

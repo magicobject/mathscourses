@@ -122,3 +122,13 @@ From [ks2-visual-challenges-plan.md](ks2-visual-challenges-plan.md), section 2A.
 | paper on year accent | the star on the ribbon | 5.38 (Y4) or more | 8.35 (Y6) or more |
 | ink on `--t-right` | the part ending's words and link | 14.55 | 11.48 |
 | ink on paper | the sticker's box at the top of the mission. A box, not the bare hero: the dark theme's hero is pale, and empty slices looked filled on it | 16.82 | 16.59 |
+
+### Added 30 Dec 2026: picture puzzles (four pilot missions)
+Drawings: `src/book/ks2/pictures.mjs`. "Build it": `public/js/ks2-build.mjs`. How to write them: [ks2-authoring.md](ks2-authoring.md). No characters, coins, timers or scores: the picture is the maths. Colour never works alone: red and blue tiles carry R and B, and every shape has an ink outline.
+
+| Pairing | Where | Light | Dark |
+|---|---|---|---|
+| white on red `#b3261e` / blue `#1a5fb4` | R and B on the tiles, ? on the cloth | 6.54 / 6.29 | the same: these two fills do not change |
+| ink on year tint | the outline of rings and tiles; the "Picture puzzles" link beside Start | 13.35 or more | 12.98 (Y4) or more |
+| ink on paper | outlines and the words on a picture | 16.82 | 16.59 |
+| year accent beside paper | a shaded part next to an empty one | 5.38 (Y4) or more | 8.35 (Y6) or more |

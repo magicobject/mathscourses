@@ -1,0 +1,25 @@
+    <div class="q" data-type="mc">
+      <p class="qtext">Which picture shows 5 groups of 4?</p>
+      <ul class="options">
+        <li data-correct>{pic:groups:5:4}</li>
+        <li data-why="Count the rings first. This one has 4 groups, with 5 in each.">{pic:groups:4:5}</li>
+        <li data-why="Count the rings. This one has 4 groups, so it needs one more.">{pic:groups:4:4}</li>
+      </ul>
+      <ol class="ladder"><li>Each ring is one group. Count the rings first.</li><li>Now count the counters inside one ring.</li></ol>
+      <div class="solution"><p>There are 5 rings, with 4 counters in each. That is 5 groups of 4.</p></div>
+    </div>
+
+    <div class="q" data-answers="4" data-mode="value" data-build="groups" data-each="8" data-most="10">
+      <p class="qtext">Make 32 counters, with 8 in each group. How many groups?</p>
+      <ol class="ladder"><li>Add a group and count in 8s: 8, 16, &hellip;</li><li>Stop when you have 32 counters. Now count the groups.</li></ol>
+      <ul class="wrong"><li data-if="3">3 groups of 8 make 24. You need 32.</li><li data-if="5">5 groups of 8 make 40. That is more than 32.</li><li data-if="24">24 is 32 &minus; 8. Count how many groups of 8 make 32.</li></ul>
+      <div class="solution"><p>Count in 8s: 8, 16, 24, 32. That is 4 groups, so 4&nbsp;&times;&nbsp;8&nbsp;=&nbsp;32.</p></div>
+    </div>
+
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Some crates are under the cloth. How many crates are hidden?</p>
+      {pic:cover:5:8:3:4}
+      <ol class="ladder"><li>Every row has the same number of crates. How many are in the top row?</li><li>How many crates are there altogether? Then count the ones you can see.</li></ol>
+      <ul class="wrong"><li data-if="28">28 is how many you can see. How many are under the cloth?</li><li data-if="40">40 is all the crates. Some of them are not hidden.</li><li data-if="3">3 rows are partly hidden. How many crates are hidden in each one?</li><li data-if="4">4 are hidden in one row. How many rows are partly hidden?</li></ul>
+      <div class="solution"><p>5 rows of 8 make 40 crates. You can see 28. 40&nbsp;&minus;&nbsp;28&nbsp;=&nbsp;12. Another way: 3 rows each hide 4 crates, and 3&nbsp;&times;&nbsp;4&nbsp;=&nbsp;12.</p></div>
+    </div>

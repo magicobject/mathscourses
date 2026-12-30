@@ -2,7 +2,7 @@
 
 Owner's brief: "Some children need visual challenges and more positive feedback." NumBots was named as a cue for how visual practice can be, not as something to copy.
 
-Status: **waiting for the owner's go-ahead.** Nothing here is built.
+Status: **steps 1 to 4 built (30 Dec 2026):** the warmer feedback everywhere, and picture puzzles in the four pilot missions. **Paused for the owner to try them:** no other mission gets puzzles until then.
 
 ## 1. What the review found
 
