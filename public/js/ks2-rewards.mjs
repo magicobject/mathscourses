@@ -8,6 +8,8 @@ import {
 } from './ks2-stickers.mjs';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+// For going deeper: never needed for the sticker.
+const EXTRA_SECTIONS = 'section[data-challenge], section[data-push]';
 const yearOf = (el) => Number(/ks2-y([3-6])/.exec(el?.className ?? '')?.[1] ?? 3);
 
 // ---------- a mission page: "Your sticker" under the I can list, and the moment of winning it ----------
@@ -22,7 +24,7 @@ function missionSticker(page) {
 
   // The Challenge and "Push it!" sections are for going deeper, so a child who skips them still finishes the mission.
   const requiredIds = () => [...page.querySelectorAll('.q[data-qid]')]
-    .filter((q) => !q.closest('section[data-challenge], section[data-push]'))
+    .filter((q) => !q.closest(EXTRA_SECTIONS))
     .map((q) => q.dataset.qid);
   const remaining = () => {
     const finished = loadFinishedQuestions();
@@ -39,7 +41,8 @@ function missionSticker(page) {
       .filter((ids) => ids.length > 0);
     return { partCount: sections.length, partsDone: sections.filter((ids) => ids.every((id) => finished[id])).length };
   };
-  const partWords = () => { const { partsDone, partCount } = parts(); return `${partsDone} of ${partCount} parts coloured in.`; };
+  const partWords = () => { const { partsDone, partCount } = parts(); return `${partsDone} of ${partCount} parts coloured in.${ribbonWords()}`; };
+  const ribbonWords = () => (hasRibbon() ? ' You have the Challenge ribbon.' : '');
   const hasRibbon = () => loadRibbons().includes(missionId);
   const filling = () => fillingStickerSvg({ missionId, year, ...parts(), ribbon: hasRibbon() });
   const wonSticker = (options) => stickerSvg({ missionId, year, title, ribbon: hasRibbon(), ...options });
@@ -67,7 +70,7 @@ function missionSticker(page) {
     const content = [make('h3', { text: 'Your sticker' })];
     if (owned) {
       content.push(
-        make('div', { class: 'ks2-sticker-row' }, wonSticker(), make('p', { text: 'You finished this mission and won its sticker.' })),
+        make('div', { class: 'ks2-sticker-row' }, wonSticker(), make('p', { text: `You finished this mission and won its sticker.${ribbonWords()}` })),
         make('p', {}, make('a', { href: 'index.html#my-stickers', text: 'See all my stickers' })),
       );
     } else {
@@ -75,13 +78,14 @@ function missionSticker(page) {
     }
     panel.classList.toggle('is-earned', owned);
     panel.replaceChildren(...content);
-    heroSticker.replaceChildren(owned ? wonSticker({ named: false }) : filling(), make('p', { text: owned ? 'You have this sticker.' : `Your sticker: ${partWords()}` }));
+    heroSticker.replaceChildren(owned ? wonSticker({ named: false }) : filling(), make('p', { text: owned ? `You have this sticker.${ribbonWords()}` : `Your sticker: ${partWords()}` }));
   };
 
   // "Part finished!" (book.mjs) gets the sticker with its new slice beside the words.
   const addStickerToPartEndings = () => {
     for (const ending of page.querySelectorAll('.set-done:not(.ks2-part-done)')) {
       ending.classList.add('ks2-part-done');
+      if (ending.closest(EXTRA_SECTIONS)) continue; // the Challenge and "Push it!" colour in no slice
       ending.prepend(loadStickers().includes(missionId) ? wonSticker({ named: false }) : filling());
     }
   };
@@ -89,7 +93,7 @@ function missionSticker(page) {
   const win = (afterQuestion) => {
     if (!awardSticker(missionId)) return;
     draw();
-    if (afterQuestion) celebrate(afterQuestion, 'Mission done! You won a sticker. The Challenge is extra, if you want it.');
+    if (afterQuestion) celebrate(afterQuestion, hasRibbon() ? 'Mission done! You won a sticker, and it has your Challenge ribbon.' : 'Mission done! You won a sticker. The Challenge is extra, if you want it.');
   };
 
   const challengeIds = [...page.querySelectorAll('section[data-challenge] .q[data-qid]')].map((q) => q.dataset.qid);
@@ -149,7 +153,7 @@ function hubStickers(hub) {
     const { title, year } = details.get(card.dataset.mission);
     if (!earned.has(card.dataset.mission)) continue;
     card.classList.add('is-finished');
-    card.querySelector('.ks2-kid')?.before(make('p', { class: 'ks2-finished' }, make('span', { 'aria-hidden': 'true', text: '✓ ' }), 'Finished'));
+    card.querySelector('.ks2-kid')?.before(make('p', { class: 'ks2-finished' }, make('span', { 'aria-hidden': 'true', text: '✓ ' }), ribbons.has(card.dataset.mission) ? 'Finished, with a Challenge ribbon' : 'Finished'));
     card.prepend(make('span', { class: 'ks2-card-sticker' }, stickerSvg({ missionId: card.dataset.mission, year, title, named: false, ribbon: ribbons.has(card.dataset.mission) })));
   }
   const mine = [...earned].filter((id) => details.has(id));

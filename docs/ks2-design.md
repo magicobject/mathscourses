@@ -111,7 +111,7 @@ Text is 14 to 40 units (pop-up: shown 280px wide, so 14 units is about 12px; the
 ### Added 30 Dec 2026: warmer feedback, the filling sticker and the Challenge ribbon
 From [ks2-visual-challenges-plan.md](ks2-visual-challenges-plan.md), section 2A. The words are in `public/js/book-praise.mjs`, the drawings in `public/js/ks2-stickers.mjs`, and what happens when in `public/js/ks2-rewards.mjs`.
 - **A wrong typed answer.** The mission's own message for the slip comes first, then the checker's guess ("10 times too big"). With neither, the line changes with each try. After the second wrong answer with no clue open, the first clue opens by itself.
-- **The end of a part** says one thing that is true of how the child got there, and shows the sticker with one more slice coloured in. On a later visit the page does not know how each answer went, so it only counts the questions.
+- **The end of a part** says one thing that is true of how the child got there, and shows the sticker with one more slice coloured in. If any of the part was answered on an earlier visit the page does not know how it went, so it only says the questions are done. Flip it is a part too; the Challenge and "Push it!" get the line but no slice.
 - **The filling sticker** is at the top of the mission, in the "Your sticker" panel and beside each part ending. It has one slice for each part the sticker needs, and never empties. The words beside it always give the count, so it is never colour alone.
 - **The Challenge ribbon** is won by answering every Challenge question, and is never needed for the sticker. It is kept as `ribbons` beside `earned` in `mc-ks2-stickers-v1`, and "Clear my stickers and answers" clears it.
 - **The sparkle** is three small stars for under a second. It is not drawn at all under reduced motion.
@@ -121,4 +121,4 @@ From [ks2-visual-challenges-plan.md](ks2-visual-challenges-plan.md), section 2A.
 | year accent beside paper | a finished slice next to an unfinished one | 5.38 (Y4) or more | 8.35 (Y6) or more |
 | paper on year accent | the star on the ribbon | 5.38 (Y4) or more | 8.35 (Y6) or more |
 | ink on `--t-right` | the part ending's words and link | 14.55 | 11.48 |
-| `--white` on the hero | "Your sticker: 1 of 8 parts coloured in." | as the hero's intro paragraph | as the hero's intro paragraph |
+| ink on paper | the sticker's box at the top of the mission. A box, not the bare hero: the dark theme's hero is pale, and empty slices looked filled on it | 16.82 | 16.59 |

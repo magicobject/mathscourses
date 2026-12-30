@@ -84,15 +84,15 @@ export const KS2_STRETCH_PRAISE = Object.freeze({
     'You took on a tough one and got it.',
   ]),
   'after-clues': Object.freeze([
-    'A tough one! You put the clues together.',
-    'That was hard, and the clues got you moving.',
+    'A tough one! You used the help and worked it out.',
+    'That was hard. You got help to start, then you got there.',
   ]),
   'after-a-slip': Object.freeze([
     'That was a hard one, and you did not give up!',
     'A tough one! You stuck with it and got there.',
   ]),
   'after-the-answer': Object.freeze([
-    'Right. That was a hard one to follow, and you did.',
+    'Right. Reading how a hard one works is time well spent.',
     'That is right. Hard questions are worth a second look.',
   ]),
 });
@@ -116,7 +116,7 @@ export const KS2_NUDGES = Object.freeze({
   stillTrying: 'Good, you are still trying. Look at your clue again.',
   keepTrying: 'Good, you are still trying. Write down what you know so far.',
   nextClue: 'This is a tricky one. The next clue may help.',
-  drawIt: 'Not yet, but keep going. Try drawing a picture of it.',
+  sayIt: 'Not yet, but keep going. Say the question in your own words.',
 });
 
 /** Whether KS2 opens a clue for the child now. */
@@ -134,7 +134,7 @@ export function ks2Nudge(wrongAnswers, cluesShown, clueCount) {
   if (wrongAnswers <= 1) return cluesShown > 0 ? KS2_NUDGES.lookAtClue : KS2_NUDGES.lookAgain;
   if (ks2OpensClue(wrongAnswers, cluesShown, clueCount)) return KS2_NUDGES.hereIsAClue;
   if (wrongAnswers === KS2_CLUE_AFTER_WRONG) return cluesShown > 0 ? KS2_NUDGES.stillTrying : KS2_NUDGES.keepTrying;
-  if (wrongAnswers % 2 === 0) return KS2_NUDGES.drawIt;
+  if (wrongAnswers % 2 === 0) return KS2_NUDGES.sayIt;
   return cluesShown < clueCount ? KS2_NUDGES.nextClue : KS2_NUDGES.keepTrying;
 }
 
@@ -145,13 +145,14 @@ export function ks2Nudge(wrongAnswers, cluesShown, clueCount) {
  */
 export function ks2PartEnding(routes) {
   const count = routes.length;
-  const slips = routes.filter((route) => route === 'after-a-slip').length;
+  const retried = routes.filter((route) => route === 'after-a-slip').length; // questions, however many tries each one took
   const say = (words) => `Part finished! ${words}`;
+  if (routes.includes(undefined)) return say(count === 1 ? 'That question is done.' : `All ${count} questions are done.`);
   if (count > 0 && routes.every((route) => route === 'first-go')) return say(count === 1 ? 'You got it right first go.' : `You got all ${count} right first go.`);
-  if (slips === 1) return say('You had 1 slip and fixed it.');
-  if (slips > 1) return say(`You had ${slips} slips and fixed them ${slips === 2 ? 'both' : 'all'}.`);
-  if (routes.includes('after-clues')) return say('You used the clues well.');
-  return say(`${count} more ${count === 1 ? 'question' : 'questions'} done.`);
+  if (retried === 1) return say('1 question took another go, and you got it.');
+  if (retried > 1) return say(`${retried} questions took another go, and you got them ${retried === 2 ? 'both' : 'all'}.`);
+  if (routes.includes('after-clues')) return say('You used the help that was there, and used it well.');
+  return say(count === 1 ? 'That question is done.' : `All ${count} questions are done.`);
 }
 
 // ---- KS1 (ages 5 to 7): the same four routes, in words from the KS1 word list (docs/ks1-word-list.md), at most 8 words

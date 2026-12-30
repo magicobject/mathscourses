@@ -142,12 +142,14 @@ test('KS2: a nudge only speaks of a clue that is there', () => {
 test('KS2: the end of a part says one true thing about how the child got there', () => {
   assert.equal(partEndings[0], 'Part finished! You got all 3 right first go.');
   assert.equal(partEndings[1], 'Part finished! You got it right first go.');
-  assert.equal(partEndings[2], 'Part finished! You had 1 slip and fixed it.');
-  assert.equal(partEndings[3], 'Part finished! You had 2 slips and fixed them both.');
-  assert.equal(ks2PartEnding(['after-a-slip', 'after-a-slip', 'after-a-slip']), 'Part finished! You had 3 slips and fixed them all.');
-  assert.equal(partEndings[4], 'Part finished! You used the clues well.');
-  assert.equal(partEndings[5], 'Part finished! 2 more questions done.');
-  assert.equal(partEndings[6], 'Part finished! 1 more question done.');
+  assert.equal(partEndings[2], 'Part finished! 1 question took another go, and you got it.');
+  assert.equal(partEndings[3], 'Part finished! 2 questions took another go, and you got them both.');
+  assert.equal(ks2PartEnding(['after-a-slip', 'after-a-slip', 'after-a-slip']), 'Part finished! 3 questions took another go, and you got them all.');
+  assert.equal(partEndings[4], 'Part finished! You used the help that was there, and used it well.');
+  assert.equal(partEndings[5], 'Part finished! All 2 questions are done.');
+  assert.equal(partEndings[6], 'Part finished! That question is done.');
+  // One answer from an earlier visit is enough: the page does not know how that one went, so it claims nothing.
+  assert.equal(ks2PartEnding(['first-go', undefined, 'after-a-slip']), 'Part finished! All 3 questions are done.');
 });
 
 test('KS2: an extra question has its own praise, still true of the route', () => {

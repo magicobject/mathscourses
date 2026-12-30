@@ -595,8 +595,10 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     const opensClue = isKs1Mission ? ks1OpensClue(wrongCount, rungsShown, authoredClueCount)
       : isKs2Mission && q.dataset.type !== 'mc' && ks2OpensClue(wrongCount, rungsShown, authoredClueCount);
     if (opensClue) {
-      revealRung();
       remember((left) => ({ clueCount: Math.max(left.clueCount, 1) }));
+      // KS2: after say() has put its words in, so a screen reader hears "Here is a clue" before the clue.
+      if (isKs2Mission) setTimeout(() => { if (rungsShown === 0) revealRung(); }, 80);
+      else revealRung();
     }
   }
   /** What to say to a wrong answer the page has no message for; `wrongAnswers` counts this one. */
@@ -2107,7 +2109,7 @@ function startTimed() {
 
 // "Set complete" under a Check-your-knowledge set once every question in it is done.
 function setDoneBanner(q) {
-  const section = q.closest('section.ckw');
+  const section = q.closest('section.ckw, main.ks2 section.flip-section'); // KS2's Flip it is a part of the sticker too
   if (!section) return;
   const qs = [...section.querySelectorAll('.q')];
   if (qs.length === 0 || !qs.every((x) => store.done[x.dataset.qid])) return;

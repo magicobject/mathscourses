@@ -63,15 +63,34 @@ test('finishing a part says how it went and colours in one slice of the sticker'
   await answer(typed(warmUp).first(), '99999');
   await finish(warmUp);
   const ending = warmUp.locator('.set-done');
-  await expect(ending).toContainText('Part finished! You had 1 slip and fixed it.');
+  await expect(ending).toContainText('Part finished! 1 question took another go, and you got it.');
   await expect(ending.locator('.stk-slice.is-done')).toHaveCount(1);
   await expect(ending.getByRole('link')).toContainText('Next:');
   await expect(hero.locator('.stk-slice.is-done')).toHaveCount(1);
   await expect(page.locator('.ks2-sticker-panel')).toContainText(`1 of ${slices} parts coloured in.`);
   // Back later: the page does not know how each answer went, so it does not claim to.
   await page.reload();
-  await expect(warmUp.locator('.set-done')).toContainText('Part finished! 3 more questions done.');
+  await expect(warmUp.locator('.set-done')).toContainText('Part finished! All 3 questions are done.');
   await expect(warmUp.locator('.set-done .ks2-sticker')).toHaveCount(1);
+});
+
+test('starting the page again never claims a whole part was done on this visit', async ({ page }) => {
+  await page.goto(MISSION);
+  const warmUp = page.locator('section.ckw').first();
+  await finish(warmUp);
+  await page.reload();
+  page.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Start this page again' }).click()]);
+  const q = typed(warmUp).first();
+  await answer(q, await keyOf(q));
+  await expect(warmUp.locator('.set-done')).toContainText('All 3 questions are done.');
+});
+
+test('Flip it is a part: finishing it says so and colours in a slice', async ({ page }) => {
+  await page.goto(MISSION);
+  const flip = page.locator('section.flip-section');
+  await finish(flip);
+  await expect(flip.locator('.set-done .stk-slice.is-done')).toHaveCount(1);
 });
 
 test('the Challenge has its own praise, and answering all of it wins a ribbon that is never needed', async ({ page }) => {
@@ -83,6 +102,9 @@ test('the Challenge has its own praise, and answering all of it wins a ribbon th
   await finish(challenge);
   await expect(challenge.locator('.ks2-earned')).toContainText('Challenge done! You won a ribbon for this sticker.');
   await expect(challenge.locator('.ks2-earned .stk-ribbon')).toHaveCount(1);
+  await expect(challenge.locator('.set-done')).toContainText('Part finished!');
+  await expect(challenge.locator('.set-done .ks2-sticker')).toHaveCount(0); // no slice, so no sticker beside it
+  await expect(page.locator('.ks2-hero-sticker')).toContainText('You have the Challenge ribbon.');
   const saved = await page.evaluate(() => JSON.parse(window.localStorage.getItem('mc-ks2-stickers-v1') ?? '{}'));
   expect(saved).toEqual({ earned: [], ribbons: ['y3-tables-3-4-8'] });
   await page.evaluate(() => window.localStorage.setItem('mc-ks2-stickers-v1', JSON.stringify({ earned: ['y3-tables-3-4-8'], ribbons: ['y3-tables-3-4-8'] })));
