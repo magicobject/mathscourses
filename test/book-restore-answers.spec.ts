@@ -152,6 +152,9 @@ for (const { path, store } of TOPIC_PAGES) {
       records.push(await savedRecord(page, store, id));
       await page.reload();
       await expect(question.locator('.q-feedback.oops')).toHaveText('Your last answer was not right yet. Have another go.');
+      // Each wrong answer is a first try: a second try on KS2 opens a clue, which is saved, and would hide what is compared here.
+      page.once('dialog', (dialog) => dialog.accept());
+      await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Start this page again' }).click()]);
     }
     expect(messages[0], 'the slip has a message of its own').not.toBe(messages[1]);
     expect(records[0]).toEqual({ f: expect.any(String), a: 'w' });

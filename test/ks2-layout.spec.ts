@@ -200,7 +200,13 @@ for (const scheme of ['dark', 'light'] as const) {
         const hasOwnText = [...paragraph.childNodes].some((node) => node.nodeType === 3 && (node.textContent ?? '').trim());
         if (!hasOwnText) return [];
         const hero = paragraph.closest('.hero')!;
-        return [{ text: (paragraph.textContent ?? '').trim().slice(0, 40), color: getComputedStyle(paragraph).color, gradient: getComputedStyle(hero).backgroundImage }];
+        // Words in a box of their own (the sticker's) are read against that box, not the hero behind it.
+        let behind = getComputedStyle(hero).backgroundImage;
+        for (let box: Element | null = paragraph; box && box !== hero; box = box.parentElement) {
+          const fill = getComputedStyle(box).backgroundColor;
+          if (/^rgb\(/.test(fill)) { behind = fill; break; }
+        }
+        return [{ text: (paragraph.textContent ?? '').trim().slice(0, 40), color: getComputedStyle(paragraph).color, gradient: behind }];
       }));
       expect(paragraphs.length).toBeGreaterThan(0);
       for (const { text, color, gradient } of paragraphs) {
