@@ -122,6 +122,9 @@ export function initStage(doc, storage) {
     return row;
   });
   const isRight = (question) => question.classList.contains('q-correct');
+  // "Press Next" is shown, and read aloud, only while there is a Next button to press.
+  const nextLines = [...main.querySelectorAll('[data-next-words]')];
+  const renderNextLines = () => { for (const line of nextLines) line.hidden = plain || printing; };
   const renderQuestions = () => {
     questionsOf.forEach((questions, stepIndex) => {
       const row = dotsOf[stepIndex];
@@ -156,6 +159,7 @@ export function initStage(doc, storage) {
     });
     contentsLinks.forEach((link, index) => { if (index === current && !plain) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current'); });
     renderQuestions();
+    renderNextLines();
     const shownQuestions = plain ? 0 : questionsOf[current].length;
     const isLastQuestion = shownQuestions < 2 || questionAt[current] >= shownQuestions - 1;
     back.disabled = current === 0 && (shownQuestions < 2 || questionAt[current] === 0);
@@ -210,6 +214,7 @@ export function initStage(doc, storage) {
     window.addEventListener('beforeprint', () => {
       printing = true;
       renderQuestions();
+      renderNextLines();
       for (const step of steps) if (step.hidden) { hidden.add(step); step.hidden = false; }
     });
     window.addEventListener('afterprint', () => {
@@ -217,6 +222,7 @@ export function initStage(doc, storage) {
       for (const step of hidden) step.hidden = true;
       hidden.clear();
       renderQuestions();
+      renderNextLines();
     });
   }
   plainSwitch.addEventListener('click', () => {

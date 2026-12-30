@@ -130,7 +130,7 @@ test('/courses/ks1/y1-bonds-10.html: the last step shows a medal and leads on to
   await expect(ending.getByRole('heading', { level: 3, name: 'What comes next?' })).toBeVisible();
   await expect(ending.locator('svg.ks1-medal')).toBeVisible();
   expect(await ending.locator('.say').count(), 'a taste of the next mission').toBeGreaterThan(0);
-  const go = ending.getByRole('link', { name: /^Go to the next one/ });
+  const go = ending.getByRole('link', { name: /^Go to the next lesson/ });
   const box = await go.boundingBox();
   expect(box!.height).toBeGreaterThanOrEqual(56);
   await go.click();
