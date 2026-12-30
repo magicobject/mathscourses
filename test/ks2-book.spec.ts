@@ -241,7 +241,7 @@ for (const id of LIVE) {
     await q.locator('.ks2-key', { hasText: '7' }).click();
     await expect(q.locator('.q-form input')).toHaveValue('7');
     await q.getByRole('button', { name: 'Check' }).click();
-    const plus = page.locator('.manip .manip-btn').first();
+    const plus = page.locator('.manip .manip-btn:not([aria-disabled="true"])').first(); // "Build it" starts at 0, so its − is off
     if (await plus.count()) await plus.click();
     expect(await axe(page)).toEqual([]);
     await page.emulateMedia({ colorScheme: 'dark' });

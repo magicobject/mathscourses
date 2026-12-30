@@ -46,6 +46,9 @@ export function questionPages(root = repoRoot) {
     for (const page of readdirSync(join(root, folder)).sort()) {
       const file = `${folder}/${page}/page.html`;
       if (existsSync(join(root, file))) pages.push({ course, page, file });
+      // KS2's picture puzzles have a file of their own beside the page (scripts/ks2-pictures-lib.mjs).
+      const pictures = `${folder}/${page}/pictures.html`;
+      if (existsSync(join(root, pictures))) pages.push({ course, page: `${page}/pictures`, file: pictures });
     }
   }
   return pages;
