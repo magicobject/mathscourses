@@ -189,13 +189,20 @@ function approximation() {
 }
 
 function binomialExpansionRational() {
-  const p = graph({ xmin: -2, xmax: 2, ymin: -3, ymax: 6, xstep: 1, ystep: 1 });
+  // Numbers that a line or a curve would run through are moved off it (-1, 1 and -2) or left out (1 up the y-axis, where
+  // both curves start). The wording about the dashed curve and the range goes under the graph.
+  const p = graph({
+    xmin: -2, xmax: 2, ymin: -3, ymax: 6, xstep: 1, ystep: 1, height: 430, bottom: 122,
+    xtickFormat: (v) => (v === 2 ? '2' : ''), ytickFormat: (v) => (v === 1 ? '' : String(v).replace('-', '\u2212')),
+  });
   p.vline(-1).vline(1);
   p.curve((x) => 1 / (1 + x));
   p.curve((x) => 1 - x + x * x - x ** 3, { cls: 'curve-b' });
-  p.text(1.05, 5.4, 'valid for', { cls: 'alt small', anchor: 'start' }).text(1.05, 4.7, '-1 < x < 1', { cls: 'alt small', anchor: 'start' });
-  p.text(1.05, 3.4, 'dashed:', { cls: 'small', anchor: 'start' }).text(1.05, 2.7, '1 - x + x^2', { cls: 'small', anchor: 'start' }).text(1.05, 2.0, '- x^3', { cls: 'small', anchor: 'start' });
+  p.text(-2, 0, '-2', { cls: 'small', dy: -16 });
+  p.text(-1, 0, '-1', { cls: 'small', anchor: 'start', dx: 8, dy: 32 }).text(1, 0, '1', { cls: 'small', anchor: 'end', dx: -8, dy: 32 });
   p.text(1.95, 0.6, '1/(1 + x)', { cls: 'alt small', anchor: 'end', dy: -6 });
+  p.note(260, 376, 'dashed: 1 - x + x\u00b2 - x\u00b3', { cls: 'small', anchor: 'middle' });
+  p.note(260, 412, 'valid for -1 < x < 1', { cls: 'alt small', anchor: 'middle' });
   return p.svg(opts('binomial-expansion-rational', 'The expansion only works inside the range of validity', 'The curve y equals 1 over 1 plus x (solid) and the first four terms of its expansion, 1 minus x plus x squared minus x cubed (dashed). Between the dashed vertical lines at x equals minus 1 and x equals 1 the two curves lie close together, especially near x equals 0. Outside those lines the expansion drifts far from the curve.'));
 }
 
