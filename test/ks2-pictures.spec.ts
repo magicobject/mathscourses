@@ -4,10 +4,10 @@ import { violations } from './support/axe-violations';
 import type { Page } from '@playwright/test';
 
 const PILOTS = [
-  { id: 'y3-tables-3-4-8', build: 4, puzzle: 12, press: 4 },
-  { id: 'y4-fractions-add-sub', build: 2, puzzle: 4, press: 9 },
+  { id: 'y3-tables-3-4-8', build: 10, puzzle: 14, press: 10 },
+  { id: 'y4-fractions-add-sub', build: 2, puzzle: 7, press: 9 },
   { id: 'y5-factors-primes', build: 8, puzzle: 7, press: 8 },
-  { id: 'y6-ratio', build: 2, puzzle: 40, press: 2 },
+  { id: 'y6-ratio', build: 2, puzzle: 48, press: 2 },
 ] as const;
 const addressOf = (id: string) => `/courses/ks2/${id}.html`;
 const puzzleAt = (page: Page, n: number) => page.locator(`#pic${n}`);
@@ -91,9 +91,9 @@ test('tapping the picture builds it too, typing in the box draws it, and a wrong
   const box = await picture.boundingBox();
   if (!box) throw new Error('the picture is not drawn');
   await picture.click({ position: { x: box.width * 0.62, y: box.height * 0.15 } }); // the third group
-  await expect(build.locator('.manip-total')).toHaveText('3 groups of 8.');
+  await expect(build.locator('.manip-total')).toHaveText('3 groups of 3.');
   await build.getByRole('button', { name: 'Check' }).click();
-  await expect(build.locator('.q-feedback')).toContainText('3 groups of 8 make 24');
+  await expect(build.locator('.q-feedback')).toContainText('3 groups of 3 make 9');
   await build.locator('input.q-input').fill('5');
-  await expect(build.locator('.manip-total')).toHaveText('5 groups of 8.');
+  await expect(build.locator('.manip-total')).toHaveText('5 groups of 3.');
 });

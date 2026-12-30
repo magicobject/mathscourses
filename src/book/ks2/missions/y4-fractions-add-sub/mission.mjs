@@ -3,7 +3,7 @@ export const MISSION = {
   year: 4,
   strand: "fr",
   title: "Adding and subtracting fractions",
-  covers: "add and subtract fractions with the same denominator (answers beyond one whole only in the Challenge)",
+  covers: "add and subtract fractions with the same denominator (answers beyond one whole only in the picture puzzles and the Challenge)",
   kid: "Learn to add and take away fractions",
   needs: ["y3-fractions-add-sub"],
   words: ["fraction","numerator","denominator","whole"],

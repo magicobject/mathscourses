@@ -97,7 +97,7 @@ function cover(rows, columns, hiddenRows, hiddenColumns) {
   return {
     width: columns * size + 2 * TOP, height: rows * size + 2 * TOP, shapes,
     title: 'Rows of crates, some under a cloth',
-    desc: `${rows} equal rows of crates. The top row shows ${columns} crates. A cloth covers part of the bottom ${hiddenRows} rows, where only ${columns - hiddenColumns} crates in each row can be seen.`,
+    desc: `${rows} equal rows of crates. The top row shows ${columns} crates. A cloth covers part of the bottom ${hiddenRows} rows, where only ${plural(columns - hiddenColumns, 'crate')} in each row can be seen.`,
   };
 }
 
@@ -112,7 +112,7 @@ function take(parts, before, after) {
     width: BAR_WIDTH + 2 * TOP, height: endTop + count * rowGap - 10 + TOP,
     shapes: label(TOP + 30, 18, 'At first') + drawRows(before, startTop) + label(TOP + 42, endTop - 8, 'At the end') + drawRows(after, endTop),
     title: 'Shaded bars, at first and at the end',
-    desc: `${count} bars, each cut into ${parts} equal parts. Parts shaded at first: ${each(before)}. Parts shaded at the end: ${each(after)}.`,
+    desc: `${plural(count, 'bar')}, ${count === 1 ? '' : 'each '}cut into ${parts} equal parts. Parts shaded at first: ${each(before)}. Parts shaded at the end: ${each(after)}.`,
   };
 }
 
