@@ -46,7 +46,7 @@ export const MEDAL = '<svg class="ks1-medal" viewBox="0 0 96 112" width="96" hei
 /** The words of the ending that are not a mission's own (linted against the word list in the unit test). */
 export const ENDING_WORDS = Object.freeze({
   next: 'What comes next?',
-  go: 'Go to the next one',
+  go: 'Go to the next lesson',
   lastOne: 'That is the last one.',
 });
 
@@ -83,4 +83,20 @@ export function addEnding(stepsHtml, ending) {
   const at = stepsHtml.lastIndexOf('</section>');
   if (at === -1) throw new Error('ks1: a mission page needs at least one step');
   return `${stepsHtml.slice(0, at)}${ending}\n${stepsHtml.slice(at)}`;
+}
+
+/**
+ * The words "press Next" are only true while the stage shows its Next button. With "Show the whole page" chosen (it is
+ * remembered for every mission), with scripts off and on paper there is no such button, so each sentence that names it
+ * goes in a line of its own, hidden until the stage shows it (public/js/ks1-stage.mjs). Sentences are kept word for
+ * word, so their recordings still match.
+ * @param {string} stepsHtml
+ */
+export function markNextLines(stepsHtml) {
+  return stepsHtml.replace(/<p class="say">([^<]*\bpress Next\b[^<]*)<\/p>/gi, (line, words) => {
+    const sentences = words.match(/[^.!?]+[.!?]+/g)?.map((sentence) => sentence.trim()) ?? [words];
+    return sentences.map((sentence) => (/\bpress Next\b/i.test(sentence)
+      ? `<p class="say" data-next-words hidden>${sentence}</p>`
+      : `<p class="say">${sentence}</p>`)).join('\n  ');
+  });
 }

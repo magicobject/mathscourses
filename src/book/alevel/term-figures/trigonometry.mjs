@@ -119,12 +119,20 @@ function principalValueGraph() {
 function rFormGraph() {
   const f = (x) => 3 * sinDeg(x) + 4 * cosDeg(x);
   const alpha = Math.atan2(4, 3) / RAD; // 53.13 degrees
-  const p = degPlane({ ymin: -7, ymax: 7, ystep: 5 });
-  p.hline(5).hline(-5);
+  // The curve runs under the axis where 180 and 270 would be printed, so those two numbers go above it.
+  const above = [180, 270];
+  const p = plane({
+    width: 440, height: 340, left: 52, right: 44, top: 40, bottom: 92, xmin: -6, xmax: 400, ymin: -7, ymax: 7, xstep: 90, ystep: 5,
+    xtickFormat: (v) => (above.includes(v) ? '' : `${v}${DEG}`),
+  });
+  // The graph starts just left of the y-axis, so that no stub of gridline, and no dashed line, shows before a 5: either
+  // one reads as a minus sign.
+  p.line(0, 5, 400, 5, { cls: 'guide' }).line(0, -5, 400, -5, { cls: 'guide' });
   p.curve(f, { from: 0, to: 360 });
   p.point(90 - alpha, 5, { label: '(36.9\u00b0, 5)', dx: 14, dy: -12 });
   p.text(398, 5, 'R = 5', { cls: 'small alt', anchor: 'end', dy: -10 });
-  p.text(270, -6.3, '3 sin(x) + 4 cos(x)', { cls: 'alt small' });
+  for (const x of above) p.text(x, 0, `${x}${DEG}`, { cls: 'small', dy: -16 });
+  p.note(220, 322, '3 sin(x) + 4 cos(x)', { cls: 'alt small', anchor: 'middle' });
   return p.svg({ id: 'tf-r-form', title: 'The graph of 3 sin(x) + 4 cos(x)', desc: 'A single sine wave from 0 to 360 degrees that goes up and down between minus 5 and 5. Its highest point is at x equals 36.9 degrees, so the wave is a sine curve of amplitude R equals 5 moved to the left by 53.1 degrees.', cls: TERM });
 }
 
@@ -298,35 +306,45 @@ function cotangentGraph() {
 
 const piY = (v) => (Math.abs(v - PI / 2) < 1e-6 ? '\u03c0/2' : Math.abs(v + PI / 2) < 1e-6 ? '\u2212\u03c0/2' : Math.abs(v - PI) < 1e-6 ? '\u03c0' : String(Math.round(v * 100) / 100));
 
-function inversePlane({ ymin, ymax }) {
-  return plane({ width: 440, height: 300, left: 60, right: 44, top: 40, bottom: 52, xmin: -2.4, xmax: 2.4, ymin, ymax, xstep: 1, ystep: PI / 2, ytickFormat: piY });
+function inversePlane({ ymin, ymax, ytickFormat, origin = true }) {
+  return plane({ width: 440, height: 300, left: 60, right: 44, top: 40, bottom: 52, xmin: -2.4, xmax: 2.4, ymin, ymax, xstep: 1, ystep: PI / 2, ytickFormat, origin });
 }
 
 function arcsinGraph() {
-  const p = inversePlane({ ymin: -2.2, ymax: 2.2 });
-  p.hline(PI / 2).hline(-PI / 2);
+  // The curve goes through the origin, so there is no "O". Each dashed line runs from an end of the curve to the y-axis,
+  // and its height is printed on the other side of the axis.
+  const p = inversePlane({ ymin: -2.2, ymax: 2.2, origin: false, ytickFormat: (v) => (v > 0 ? piY(v) : '') });
+  p.line(0, PI / 2, 1, PI / 2, { cls: 'guide' }).line(-1, -PI / 2, 0, -PI / 2, { cls: 'guide' });
   p.curve(Math.asin, { from: -1, to: 1 });
   p.point(1, PI / 2, { label: '(1, \u03c0/2)', dx: 12, dy: -14, cls: 'small' });
   p.point(-1, -PI / 2, { label: '(\u22121, \u2212\u03c0/2)', dx: -12, dy: 30, anchor: 'end', cls: 'small' });
-  p.text(-1.4, 0.8, 'y = arcsin(x)', { cls: 'alt' });
+  p.text(0, -PI / 2, piY(-PI / 2), { cls: 'small', anchor: 'start', dx: 14, dy: 6 });
+  p.text(-1.45, 0.45, 'y = arcsin(x)', { cls: 'alt' });
   return p.svg({ id: 'tf-arcsin', title: 'Graph of y = arcsin(x)', desc: 'An S-shaped curve that starts at the point (minus 1, minus pi over 2), passes through the origin and ends at (1, pi over 2). It exists only for x between minus 1 and 1, and its values lie between minus pi over 2 and pi over 2.', cls: TERM });
 }
 
 function arccosGraph() {
-  const p = inversePlane({ ymin: -0.7, ymax: 3.9 });
-  p.hline(PI);
+  // The curve crosses the y-axis where pi/2 would be printed, so that point is marked and labelled instead.
+  const p = inversePlane({ ymin: -0.7, ymax: 3.9, ytickFormat: () => '' });
+  p.line(-1, PI, 0, PI, { cls: 'guide' });
   p.curve(Math.acos, { from: -1, to: 1 });
   p.point(-1, PI, { label: '(\u22121, \u03c0)', dx: -12, dy: -12, anchor: 'end', cls: 'small' });
+  p.point(0, PI / 2, { label: '(0, \u03c0/2)', dx: 12, dy: -10, cls: 'small' });
   p.point(1, 0, { label: '(1, 0)', dx: 12, dy: -14, cls: 'small' });
-  p.text(1.4, 2.4, 'y = arccos(x)', { cls: 'alt' });
+  p.text(0, PI, '\u03c0', { cls: 'small', anchor: 'start', dx: 14, dy: 6 });
+  p.text(-1.5, 1.1, 'y = arccos(x)', { cls: 'alt' });
   return p.svg({ id: 'tf-arccos', title: 'Graph of y = arccos(x)', desc: 'A falling curve that starts at the point (minus 1, pi), passes through (0, pi over 2) and ends at (1, 0). It exists only for x between minus 1 and 1, and its values lie between 0 and pi.', cls: TERM });
 }
 
 function arctanGraph() {
-  const p = plane({ width: 440, height: 300, left: 60, right: 44, top: 40, bottom: 52, xmin: -7, xmax: 7, ymin: -2.2, ymax: 2.2, xstep: 3, ystep: PI / 2, ytickFormat: piY });
+  // No "O", which the curve would run through. The two dashed lines are named by their equations, not by axis numbers
+  // that they would run through.
+  const p = plane({ width: 440, height: 300, left: 60, right: 44, top: 40, bottom: 52, xmin: -7, xmax: 7, ymin: -2.2, ymax: 2.2, xstep: 3, ystep: PI / 2, ytickFormat: () => '', origin: false });
   p.hline(PI / 2).hline(-PI / 2);
   p.curve(Math.atan);
-  p.text(-3.6, 0.9, 'y = arctan(x)', { cls: 'alt' });
+  p.text(-4, PI / 2, `y = ${piY(PI / 2)}`, { cls: 'small', dy: -10 });
+  p.text(4, -PI / 2, `y = ${piY(-PI / 2)}`, { cls: 'small', dy: 26 });
+  p.text(5.2, 0.6, 'y = arctan(x)', { cls: 'alt small' });
   return p.svg({ id: 'tf-arctan', title: 'Graph of y = arctan(x)', desc: 'An S-shaped curve through the origin. It rises for all values of x and gets closer and closer to the horizontal lines y equals pi over 2 and y equals minus pi over 2 without reaching them.', cls: TERM });
 }
 

@@ -15,12 +15,13 @@ const isKs1 = (f) => /^(src\/book\/ks1\/|src\/pages\/courses\/ks1\/|scripts\/bui
 const isKs2 = (f) => /^(src\/book\/ks2\/|src\/pages\/courses\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|public\/js\/ks2[-.]|test\/ks2-|test-unit\/ks2)/.test(f);
 const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/build-ks3\.mjs$|public\/css\/ks3\.css$|public\/js\/ks3\.mjs$|test\/ks3-|test\/support\/ks3-pages\.ts$|test-unit\/ks3|test-unit\/support\/ks3-)/.test(f);
 const isFurther = (f) => /^(src\/book\/further\/|src\/pages\/courses\/further-pure\/|scripts\/build-further\.mjs$|public\/css\/book-further\.css$|test\/further-|test\/support\/further-pages\.ts$|test-unit\/further)/.test(f);
-// The Statistics figure library and stylesheet are also used by Further Statistics, so a change to either is shared.
-const isSharedWithFstats = (f) => f === 'src/book/stats/figure-lib.mjs' || f === 'public/css/book-stats.css';
+// The Statistics figure library and stylesheet are also used by Further Statistics, and the Statistics glossary reuses the
+// Further Statistics glossary pictures and their drawing kit, so a change to any of these is shared.
+const isSharedWithFstats = (f) => f === 'src/book/stats/figure-lib.mjs' || f === 'public/css/book-stats.css' || f.startsWith('src/book/fstats/term-figures/');
 const isStats = (f) => !isSharedWithFstats(f) && /^(src\/book\/stats\/|src\/pages\/courses\/a-level-statistics\/|scripts\/build-stats\.mjs$|scripts\/stats-[a-z-]+\.mjs$|test\/stats-|test\/support\/stats-pages\.ts$|test-unit\/stats)/.test(f);
 // Further Statistics: every file and test is prefixed fstats (never further-stats or stats-further, which the two
 // patterns above would claim). docs/further-statistics-plan.md, section 4.
-const isFstats = (f) => /^(src\/book\/fstats\/|src\/pages\/courses\/further-statistics\/|scripts\/build-fstats\.mjs$|scripts\/fstats-[a-z-]+\.mjs$|public\/css\/book-fstats\.css$|test\/fstats-|test\/support\/fstats-|test-unit\/fstats|test-unit\/support\/fstats-)/.test(f);
+const isFstats = (f) => !isSharedWithFstats(f) && /^(src\/book\/fstats\/|src\/pages\/courses\/further-statistics\/|scripts\/build-fstats\.mjs$|scripts\/fstats-[a-z-]+\.mjs$|public\/css\/book-fstats\.css$|test\/fstats-|test\/support\/fstats-|test-unit\/fstats|test-unit\/support\/fstats-)/.test(f);
 // Further Mechanics: every file and test is prefixed fmech (never further-mech or mech-further, which the Further Pure
 // and Mechanics patterns would claim). docs/further-mechanics-plan.md, section 4.
 const isFmech = (f) => /^(src\/book\/fmech\/|src\/pages\/courses\/further-mechanics\/|scripts\/build-fmech\.mjs$|scripts\/fmech-[a-z-]+\.mjs$|public\/css\/book-fmech\.css$|test\/fmech-|test\/support\/fmech-|test-unit\/fmech|test-unit\/support\/fmech-)/.test(f);

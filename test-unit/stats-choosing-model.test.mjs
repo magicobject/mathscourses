@@ -19,10 +19,11 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { AT_LEAST_NINE, FIGURES, MISSED_CALLS, OXFORD_NOVEMBER_CLASSES, PRINTED_DICE_COUNTS } from '../src/book/stats/figures/choosing-model.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { readStatsPage } from './support/stats-page-source.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const PAGES = join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics');
-const SOURCE = readFileSync(join(PAGES, 'choosing-model.html'), 'utf8');
+const SOURCE = readStatsPage(join(PAGES, 'choosing-model.html'));
 
 // ---------- this file's own binomial distribution ----------
 

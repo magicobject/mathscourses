@@ -83,8 +83,8 @@ test('Statistics files with shared engine files or another course run everything
   }
 });
 
-test('the Statistics figure library and stylesheet are shared: Further Statistics uses them too, so a change runs everything', () => {
-  for (const shared of ['src/book/stats/figure-lib.mjs', 'public/css/book-stats.css']) {
+test('what the two statistics books share (figure library, stylesheet, glossary pictures) runs everything', () => {
+  for (const shared of ['src/book/stats/figure-lib.mjs', 'public/css/book-stats.css', 'src/book/fstats/term-figures/draw.mjs', 'src/book/fstats/term-figures/testing.mjs']) {
     assert.equal(testScopeFor([shared]).playwrightFilters, 'all', shared);
   }
 });

@@ -10,11 +10,12 @@
 // A repeat that is intended (a running example asked something genuinely new) goes in ALLOWED_REUSE with its reason.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOPICS } from '../src/book/stats/topics.mjs';
 import { problemTextOf, setupOfProblem } from './support/faded-examples.mjs';
+import { readStatsPage } from './support/stats-page-source.mjs';
 
 const pagesFolder = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'pages', 'courses', 'a-level-statistics');
 
@@ -285,14 +286,14 @@ const topicIds = new Set(TOPICS.map((t) => t.id));
 const livePages = existsSync(pagesFolder) ? readdirSync(pagesFolder).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, '')).filter((id) => topicIds.has(id)) : [];
 
 test('every live Statistics topic page keeps the no-repeat rules', () => {
-  const problems = livePages.flatMap((id) => noRepeatProblems(id, readFileSync(join(pagesFolder, `${id}.html`), 'utf8')));
+  const problems = livePages.flatMap((id) => noRepeatProblems(id, readStatsPage(join(pagesFolder, `${id}.html`))));
   assert.deepEqual(problems, [], problems.join('\n'));
 });
 
 test('every allowed reuse is still needed (an entry that no longer matches anything is removed)', () => {
   for (const entry of ALLOWED_REUSE) {
     assert.ok(entry.reason, `${entry.page}: an allowed reuse needs a reason`);
-    const html = readFileSync(join(pagesFolder, `${entry.page}.html`), 'utf8');
+    const html = readStatsPage(join(pagesFolder, `${entry.page}.html`));
     const withoutIt = noRepeatProblems(entry.page, html, ALLOWED_REUSE.filter((other) => other !== entry));
     assert.ok(withoutIt.length > noRepeatProblems(entry.page, html).length, `${entry.page}: "${entry.question}" is no longer needed`);
   }

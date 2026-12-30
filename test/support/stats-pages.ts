@@ -1,6 +1,6 @@
 // The A-level Statistics book (/courses/a-level-statistics/). Like the Further Pure book (further-pages.ts) it is kept
-// out of pages.ts. It was linked last (decision, 12 Dec 2026), from the home, Courses and A-level Pure pages, and its hub
-// and data page are in the sitemap (test/stats-book.spec.ts).
+// out of pages.ts. It was linked last (decision, 12 Dec 2026), from the home, Courses and A-level Pure pages, and its hub,
+// data page and glossary are in the sitemap (test/stats-book.spec.ts).
 //
 // Live topic pages are DERIVED, never listed by hand: a topic is live when src/pages/courses/a-level-statistics/<id>.html
 // exists (the same rule scripts/build-stats.mjs uses), so a topic's PR needs no edit here. The expected title and
@@ -16,6 +16,7 @@ export const STATS_BOOK_PATH = '/courses/a-level-statistics/';
 export const STATS_HUB_PAGES: BookPage[] = [
   { path: STATS_BOOK_PATH, titleContains: 'A-level Statistics, topic by topic', heading: /^A-level Statistics, topic by topic$/ },
   { path: `${STATS_BOOK_PATH}data-set.html`, titleContains: 'The practice data set', heading: /^The practice data set: weather at three UK stations$/ },
+  { path: `${STATS_BOOK_PATH}glossary.html`, titleContains: 'Statistics Glossary', heading: /^The language of A-level statistics$/ },
 ];
 
 const escapeForRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[-\\u2013]');

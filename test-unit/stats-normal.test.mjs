@@ -18,10 +18,11 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES, RICE_CLASSES, LEAF_CLASSES, OXFORD_RAIN_CLASSES } from '../src/book/stats/figures/normal.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { readStatsPage } from './support/stats-page-source.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const PAGE = join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'normal.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = readStatsPage(PAGE);
 
 // ---------- this file's own normal distribution ----------
 

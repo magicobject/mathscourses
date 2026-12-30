@@ -18,9 +18,10 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES, CARTONS, ONE_TAIL_CRITICAL, TWO_TAIL_CRITICALS, WHICH_LEVEL } from '../src/book/stats/figures/hypothesis-normal.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { readStatsPage } from './support/stats-page-source.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'hypothesis-normal.html'), 'utf8');
+const SOURCE = readStatsPage(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'hypothesis-normal.html'));
 
 // ---------- this file's own normal distribution ----------
 

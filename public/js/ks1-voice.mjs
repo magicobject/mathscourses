@@ -188,7 +188,7 @@ export function addStepListenButtons(root = document) {
   if (!main) return;
   // Moving to another step ends whatever is being said. Heard on the way down, before the stage moves: the new step is
   // then read (above), and that reading must not be the one stopped.
-  main.addEventListener('click', (event) => { if (event.target instanceof Element && event.target.closest('.ks1-nav, .ks1-contents a')) stopAll(); }, true);
+  main.addEventListener('click', (event) => { if (event.target instanceof Element && event.target.closest('.ks1-nav, .ks1-contents a, .ks1-plain-switch')) stopAll(); }, true);
   // What changed is gathered for a moment before it is said: a clue the page opens and the words about the answer
   // arrive as separate changes, in either order, and the reason is put on show just after its "Here is why."
   const changed = new Set();

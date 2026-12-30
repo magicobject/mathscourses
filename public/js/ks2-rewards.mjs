@@ -9,7 +9,7 @@ import {
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 // For going deeper: never needed for the sticker.
-const EXTRA_SECTIONS = 'section[data-challenge], section[data-push]';
+const EXTRA_SECTIONS = 'section[data-challenge], section[data-push], section[data-pictures]';
 const yearOf = (el) => Number(/ks2-y([3-6])/.exec(el?.className ?? '')?.[1] ?? 3);
 
 // ---------- a mission page: "Your sticker" under the I can list, and the moment of winning it ----------

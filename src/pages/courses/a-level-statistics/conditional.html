@@ -106,7 +106,7 @@
     </div>
     <p>One runner is chosen at random. {m:P(Q)=frac(96, 240)=0.4}.</p>
     <p>Now you are told that the runner trained with a club. Only the 90 club runners are possible now, and 54 of them finished in under 30 minutes. So the probability is {m:frac(54, 90)=0.6}. Knowing that {m:C} happened changed the probability of {m:Q} from 0.4 to 0.6.</p>
-    <p>This is written {m:P(Q given C)}, read &ldquo;the probability of {m:Q} given {m:C}&rdquo;. The bar is read &ldquo;given&rdquo;. It is called a <em>conditional probability</em>.</p>
+    <p>This is written {m:P(Q given C)}, read &ldquo;the probability of {m:Q} given {m:C}&rdquo;. The bar is read &ldquo;given&rdquo;. It is called a {term:conditional-probability|<em>conditional probability</em>}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:P(A given B)} is the probability that {m:A} happens when you know that {m:B} has happened.</p>
       <ul class="tick">
@@ -213,13 +213,13 @@
     <h2>2. The conditional probability formula</h2>
     <p><b>An example first.</b> In the fun run, {m:P(Q intersect C)=frac(54, 240)} and {m:P(C)=frac(90, 240)}. Divide one by the other:</p>
     <p>{m:frac(54, 240)/frac(90, 240)=frac(54, 90)=0.6}.</p>
-    <p>The 240s cancel, and the answer is {m:P(Q given C)} again. So a conditional probability is the probability of the overlap, divided by the probability of the event that is given. This works when you only have probabilities, not counts.</p>
+    <p>The 240s cancel, and the answer is {m:P(Q given C)} again. So a {term:conditional-probability|conditional probability} is the probability of the overlap, divided by the probability of the event that is given. This works when you only have probabilities, not counts.</p>
     <div class="key">
       <p><b>Key idea:</b> for events {m:A} and {m:B}, with {m:P(B)} not 0,</p>
       <p>{m:P(A given B)=frac(P(A intersect B), P(B))}.</p>
       <ul class="tick">
         <li>The numerator is the overlap. The denominator is the probability of the event after the bar.</li>
-        <li>If {m:A} and {m:B} are mutually exclusive, {m:P(A intersect B)=0}, so {m:P(A given B)=0}. For one roll of a dice, the score is never 1 given that it is even.</li>
+        <li>If {m:A} and {m:B} are {term:mutually-exclusive-events|mutually exclusive}, {m:P(A intersect B)=0}, so {m:P(A given B)=0}. For one roll of a dice, the score is never 1 given that it is even.</li>
         <li>If {m:B} lies inside {m:A} (every outcome in {m:B} is in {m:A}), then {m:A intersect B} is all of {m:B}, so {m:P(A given B)=1}. For one roll of a dice, the score is certainly even given that it is 4.</li>
       </ul>
     </div>
@@ -316,11 +316,11 @@
     <p>{m:frac(4, 10)*frac(3, 9)=frac(12, 90)=frac(2, 15)}.</p>
     <p>That product is the formula of lesson 2 turned round, with {m:A} and {m:B} swapped. Multiply both sides of {m:P(B given A)=frac(P(A intersect B), P(A))} by {m:P(A)}.</p>
     <div class="key">
-      <p><b>Key idea:</b> the <em>general multiplication rule</em> holds for any two events:</p>
+      <p><b>Key idea:</b> the {term:general-multiplication-rule|<em>general multiplication rule</em>} holds for any two events:</p>
       <p>{m:P(A intersect B)=P(A)P(B given A)}.</p>
-      <p>Exclusive and independent events gave the multiplication rule {m:P(A intersect B)=P(A)P(B)}, for independent events only. That is this rule when {m:P(B given A)=P(B)}, which is what independent means. This general version works for any two events.</p>
+      <p>Exclusive and independent events gave the {term:multiplication-rule|multiplication rule} {m:P(A intersect B)=P(A)P(B)}, for {term:independent-events|independent events} only. That is this rule when {m:P(B given A)=P(B)}, which is what independent means. This general version works for any two events.</p>
       <ul class="tick">
-        <li>On a tree diagram, each second-stage branch is a conditional probability: the probability given the branch before it.</li>
+        <li>On a {term:tree-diagram|tree diagram}, each second-stage branch is a {term:conditional-probability|conditional probability}: the probability given the branch before it.</li>
         <li>Multiply along a path. Different paths cannot both happen, so add across paths.</li>
         <li>Without replacement, the second-stage branches change with the first pick. The stages are then not independent.</li>
       </ul>
@@ -423,12 +423,12 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Independence and conditional probability</h2>
-    <p><b>An example first.</b> In the fun run, {m:P(Q)=0.4} but {m:P(Q given C)=0.6}. Knowing that the runner trained with a club changes the probability of a fast finish, so {m:Q} and {m:C} are not independent.</p>
+    <p><b>An example first.</b> In the fun run, {m:P(Q)=0.4} but {m:P(Q given C)=0.6}. Knowing that the runner trained with a club changes the probability of a fast finish, so {m:Q} and {m:C} are not {term:independent-events|independent}.</p>
     <p>Exclusive and independent events said that two events are independent when one happening does not change the probability of the other. Conditional probability says that in symbols.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:A} and {m:B} are independent when {m:P(A given B)=P(A)}.</p>
       <ul class="tick">
-        <li>Then the general multiplication rule gives {m:P(A intersect B)=P(B)P(A given B)=P(B)P(A)}: the test you already know.</li>
+        <li>Then the {term:general-multiplication-rule|general multiplication rule} gives {m:P(A intersect B)=P(B)P(A given B)=P(B)P(A)}: the test you already know.</li>
         <li>When {m:P(A)} and {m:P(B)} are both above 0, the three tests {m:P(A given B)=P(A)}, {m:P(B given A)=P(B)} and {m:P(A intersect B)=P(A)P(B)} all agree. Use whichever needs the least working.</li>
         <li>If {m:P(B given A)=P(B given A')}, knowing whether {m:A} happened makes no difference to {m:B}, so the events are independent. Why it works, at the end of the page, shows why.</li>
       </ul>
@@ -617,10 +617,10 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from a conditional probability back to a missing piece</h2>
-    <p>So far you have used the overlap and the given event to find a conditional probability. Now turn it round: you know a conditional probability, and you find a missing probability or a missing branch.</p>
+    <p>So far you have used the overlap and the given event to find a {term:conditional-probability|conditional probability}. Now turn it round: you know a conditional probability, and you find a missing probability or a missing branch.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From {m:P(A intersect B)} and {m:P(B)} to {m:P(A given B)}: divide.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From {m:P(A given B)} to a missing probability: write the general multiplication rule {m:P(A intersect B)=P(B)P(A given B)} with the numbers in, and solve it.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:P(A given B)} to a missing probability: write the {term:general-multiplication-rule|general multiplication rule} {m:P(A intersect B)=P(B)P(A given B)} with the numbers in, and solve it.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: the branch after A'</h3>
@@ -987,7 +987,7 @@
     <ul class="tick">
       <li><b>Why the formula divides by {m:P(B)}.</b> Think of 1000 repeats. {m:B} happens in about {m:1000P(B)} of them, and both happen in about {m:1000P(A intersect B)}. Among the repeats where {m:B} happened, the share where {m:A} happened is {m:frac(1000P(A intersect B), 1000P(B))=frac(P(A intersect B), P(B))}.</li>
       <li><b>Why {m:P(A' given B)=1-P(A given B)}.</b> {m:B} splits into {m:A intersect B} and {m:A' intersect B}, so {m:P(A intersect B)+P(A' intersect B)=P(B)}. Divide by {m:P(B)}: {m:P(A given B)+P(A' given B)=1}.</li>
-      <li><b>Why the general multiplication rule holds.</b> It is the formula {m:P(B given A)=frac(P(A intersect B), P(A))} with both sides multiplied by {m:P(A)}. That is why a path on a tree is the first branch times the conditional second branch.</li>
+      <li><b>Why the {term:general-multiplication-rule|general multiplication rule} holds.</b> It is the formula {m:P(B given A)=frac(P(A intersect B), P(A))} with both sides multiplied by {m:P(A)}. That is why a path on a tree is the first branch times the conditional second branch.</li>
       <li><b>Why {m:P(A given B)=P(A)} is the same test as {m:P(A intersect B)=P(A)P(B)}.</b> Multiply {m:P(A given B)=P(A)} by {m:P(B)}: the left side becomes {m:P(A intersect B)}. Divide the other way to go back.</li>
       <li><b>Why equal branches mean independence.</b> If {m:P(B given A)=P(B given A')=k}, the two paths to {m:B} give {m:P(B)=P(A)k+P(A')k=k(P(A)+P(A'))=k}. So {m:P(B)=P(B given A)}.</li>
       <li><b>Why {m:P(A given B)} and {m:P(B given A)} differ.</b> Both have the numerator {m:P(A intersect B)}. One divides by {m:P(B)}, the other by {m:P(A)}. When {m:P(A intersect B)} is not 0, they are equal only when {m:P(A)=P(B)}. When it is 0, both are 0.</li>

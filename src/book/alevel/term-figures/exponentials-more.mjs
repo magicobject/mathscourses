@@ -124,10 +124,11 @@ function rateConstant() {
 
 function limitingValue() {
   const p = graph({ xmin: -1, xmax: 10, ymin: -10, ymax: 110, xstep: 2, ystep: 20, xlabel: 't', ylabel: 'P' });
-  p.hline(20, { cls: 'curve-b' });
+  p.line(0, 20, 10, 20, { cls: 'curve-b' }); // from the y-axis, so that it does not run through the 20 there
   p.curve((t) => 20 + 80 * Math.exp(-0.5 * t), { from: 0 });
   p.text(9.8, 7, 'limiting value 20', { cls: 'alt', anchor: 'end' });
-  p.text(3.2, 92, 'P = 20 + 80e^(-0.5t)', { cls: 'alt', anchor: 'start' });
+  // Set larger than the other words, so that the small raised power can still be read on a phone.
+  p.raw(text(p.X(9.9), p.Y(92), 'P = 20 + 80e^(-0.5t)', { cls: 'alt', anchor: 'end', size: 34 }));
   return p.svg(opts('limiting-value', 'A limiting value', 'The curve P equals 20 plus 80 e to the minus 0.5t. It starts at 100 and falls, getting closer and closer to a dashed horizontal line at 20 without ever touching it. That level, 20, is the limiting value.'));
 }
 

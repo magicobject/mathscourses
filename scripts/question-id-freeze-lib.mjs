@@ -11,7 +11,12 @@ export const fixturePath = join(repoRoot, 'test-unit', 'fixtures', 'question-ids
 // Courses whose pages are plain files in src/pages/courses/<course>/ (University Maths: src/pages/university/). GCSE keeps its original bare keys.
 const pageCourses = ['gcse', 'a-level', 'a-level-statistics', 'a-level-mechanics', 'further-pure', 'further-statistics', 'university'];
 // KS2 and KS3 keep one page.html per mission/unit folder.
-const folderCourses = { ks2: 'src/book/ks2/missions', ks3: 'src/book/ks3/units' };
+// KS2's picture puzzles have a file and ids of their own (scripts/ks2-pictures-lib.mjs).
+const folderCourses = {
+  ks2: { folder: 'src/book/ks2/missions', file: 'page.html' },
+  'ks2-pictures': { folder: 'src/book/ks2/missions', file: 'pictures.html' },
+  ks3: { folder: 'src/book/ks3/units', file: 'page.html' },
+};
 
 /** The key a page has in the fixture. GCSE pages are keyed by bare name (as before), the rest by "course/page". */
 export const fixtureKey = (course, page) => (course === 'gcse' ? page : `${course}/${page}`);
@@ -23,7 +28,7 @@ const sourceFolderOf = (course) => (course === 'university' ? join(repoRoot, 'sr
 export function sourceFileForKey(key) {
   const [course, page] = key.includes('/') ? key.split('/') : ['gcse', key];
   return folderCourses[course]
-    ? join(repoRoot, folderCourses[course], page, 'page.html')
+    ? join(repoRoot, folderCourses[course].folder, page, folderCourses[course].file)
     : join(sourceFolderOf(course), `${page}.html`);
 }
 
@@ -36,10 +41,10 @@ export function allQuestionPageKeys() {
       if (questionTexts(readFileSync(join(dir, file), 'utf8')).length > 0) keys.push(fixtureKey(course, file.replace(/\.html$/, '')));
     }
   }
-  for (const [course, rel] of Object.entries(folderCourses)) {
-    const dir = join(repoRoot, rel);
+  for (const [course, source] of Object.entries(folderCourses)) {
+    const dir = join(repoRoot, source.folder);
     for (const page of readdirSync(dir).sort()) {
-      const file = join(dir, page, 'page.html');
+      const file = join(dir, page, source.file);
       if (existsSync(file) && questionTexts(readFileSync(file, 'utf8')).length > 0) keys.push(fixtureKey(course, page));
     }
   }

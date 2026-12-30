@@ -368,6 +368,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   }
   // A practice paper of long questions in parts (data-question, written by scripts/beyond-papers.mjs) numbers each part
   // by its question, so the four parts of question 2 all show 2 beside their labels (i) to (iv), never 5 to 8.
+  const spokenNumber = 'picture' in q.dataset ? `picture puzzle ${q.dataset.question}` : `question ${index + 1}`;
   const number = el('span', { class: 'qnum', 'aria-hidden': 'true', text: q.dataset.question ?? String(index + 1) });
   text?.prepend(number);
 
@@ -619,7 +620,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   if (q.dataset.type === 'mc' && optionList) {
     const source = [...optionList.children];
     const items = q.hasAttribute('data-fixed-order') ? [...source] : shuffle([...source]); // Always / Sometimes / Never keeps its order
-    const group = el('div', { class: 'mc', role: 'group', 'aria-label': `Choose one answer for question ${index + 1}` });
+    const group = el('div', { class: 'mc', role: 'group', 'aria-label': `Choose one answer for ${spokenNumber}` });
     const buttonAt = []; // the buttons in the written order
     const markRight = (btn) => {
       btn.classList.add('is-right');
@@ -770,7 +771,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
       // Not once the calculator sheet is open: centring the box would slide it back under the sheet.
       setTimeout(() => { if (!isCalculatorSheetOpen()) input.scrollIntoView({ block: 'center', behavior: scrollBehaviour() }); }, 250);
     });
-    const label = el('label', { class: 'sr-only', for: inputId, text: `Your answer to question ${index + 1}` });
+    const label = el('label', { class: 'sr-only', for: inputId, text: `Your answer to ${spokenNumber}` });
     const check = el('button', { type: 'submit', class: 'btn-check', text: 'Check' });
     const form = el('form', { class: 'q-form', novalidate: '' }, grid ? grid.element : label, input, check, ...(symbolList.length ? [symbols] : []));
     resetAnswer = () => {
@@ -1697,7 +1698,7 @@ function addListenButtons(root = document) {
     const number = node.querySelector('.qnum')?.textContent;
     const isEntry = node.classList.contains('g-entry');
     const entryName = isEntry ? node.querySelector('h3')?.firstChild?.textContent.trim() : '';
-    const btn = el('button', { type: 'button', class: 'listen', 'aria-pressed': 'false', 'data-label': isEntry ? `the glossary entry for ${entryName}` : number ? `question ${number}` : 'this key idea', text: 'Listen' });
+    const btn = el('button', { type: 'button', class: 'listen', 'aria-pressed': 'false', 'data-label': isEntry ? `the glossary entry for ${entryName}` : number ? `${node.closest('[data-picture]') ? 'picture puzzle' : 'question'} ${number}` : 'this key idea', text: 'Listen' });
     btn.setAttribute('aria-label', `Listen to ${btn.dataset.label}`);
     btn.addEventListener('click', async () => {
       // A press while a voice is loading is ignored, so three quick presses never give three overlapping clips.
@@ -2179,7 +2180,13 @@ function start() {
   initReadingTools();
   // A Beyond A-level practice paper in exam conditions (data-paper-kind="open") marks its own questions, all at once,
   // when the student presses "Check my paper" (public/js/beyond-paper.mjs), so they are left alone here.
-  document.querySelectorAll('.q').forEach((q, index) => { if (REVIEW || !q.closest('[data-paper-kind="open"]')) enhanceQuestion(q, index, { keepsAnswers: KEEPS_ANSWERS }); });
+  // KS2's picture puzzles (data-picture) have letters, so the questions after them keep the numbers the answer key prints.
+  let pictureCount = 0;
+  document.querySelectorAll('.q').forEach((q, place) => {
+    const index = place - pictureCount;
+    if ('picture' in q.dataset) pictureCount += 1;
+    if (REVIEW || !q.closest('[data-paper-kind="open"]')) enhanceQuestion(q, index, { keepsAnswers: KEEPS_ANSWERS });
+  });
   offerFreshStart();
   if (!REVIEW) document.querySelectorAll('.worked.faded').forEach(enhanceFaded);
   addListenButtons();

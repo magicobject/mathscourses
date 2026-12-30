@@ -16,7 +16,7 @@ import { loadShell } from './page-shell.mjs';
 import { readFileSync } from 'node:fs';
 import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
-import { nextMission, teaser, renderEnding, addEnding } from '../src/book/ks1/ending.mjs';
+import { nextMission, teaser, renderEnding, addEnding, markNextLines } from '../src/book/ks1/ending.mjs';
 import { slipSentences, helpSentences, choiceLines } from '../src/book/ks1/slip-messages.mjs';
 import { WORDS as ANSWER_WORDS, VERDICT_WORDS } from '../public/js/ks1-answers.mjs';
 import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from '../public/js/book-praise.mjs';
@@ -164,7 +164,7 @@ ${group.lines.map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
 // A live mission: its page.html holds the steps (<section class="ks1-step">); the build adds the stage around them.
 function renderMission(mission) {
   let stepNumber = 0;
-  const steps = addEnding(expandFigures(readFileSync(mission.pageFile, 'utf8').trimEnd(), mission.id), endingFor(mission))
+  const steps = markNextLines(addEnding(expandFigures(readFileSync(mission.pageFile, 'utf8').trimEnd(), mission.id), endingFor(mission)))
     .replace(/\{frac:([^}]+)\}/g, (_, body) => renderFraction(body))
     .replace(/<section class="ks1-step"/g, () => { stepNumber += 1; return `<section class="ks1-step" id="step-${stepNumber}"`; });
   return `<main class="book ks1 ks1-y${mission.year} ks1-stage" data-book-page="topic" data-topic="${mission.id}" data-ks1-stage>

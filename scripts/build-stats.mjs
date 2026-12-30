@@ -21,6 +21,7 @@ import { parseDataSet, renderDataTable, describeFileSize } from './stats-data-se
 import { STAGES, ROUTE_GROUPS } from '../src/book/stats/stages.mjs';
 import { renderRoute } from './book-route.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
+import { NEVER_AUTO } from './book-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOOK = 'a-level-statistics';
@@ -79,6 +80,9 @@ await buildTopicBook({
   courseName: 'A-level Statistics Course',
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-stats.css'],
   externalBooks: STATS_EXTERNAL_BOOKS,
+  searchGlossaryHref: 'glossary.html', // a glossary word in the search results opens its entry
+  // Everyday words a glossary entry may use in their ordinary sense ("3 significant figures"), so the build never links them by itself.
+  neverAutoLink: new Set([...NEVER_AUTO, 'significant', 'range', 'estimate', 'event', 'success', 'tail', 'experiment', 'mode', 'deviation', 'complement']),
   extraTokens: { ...dataTokens, route: renderStatsRoute },
   partListLabel: (part) => `Year ${part} topics`, // Part 1 is Year 1 (AS) and Part 2 is Year 2, as the hub says
   requireRoadmap: true, // the build refuses a topic page with no roadmap (owner's rollout, 14 Dec 2026)
