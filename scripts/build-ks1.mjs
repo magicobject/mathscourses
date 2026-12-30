@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, loadMissions } from '../src/book/ks1/load.mjs';
 import { buildGraph, renderFraction } from './book-lib.mjs';
+import { addCharacters } from '../src/book/ks1/characters.mjs';
 import { writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { loadShell } from './page-shell.mjs';
 import { readFileSync } from 'node:fs';
@@ -174,7 +175,7 @@ function renderMission(mission) {
 <h1 class="ks1-stage-title">${esc(mission.title)}</h1>
 <p class="progress-line" data-topic-progress aria-live="polite" hidden></p>
 ${renderContents(mission, steps)}
-${steps}
+${addCharacters(steps)}
 </main>`;
 }
 

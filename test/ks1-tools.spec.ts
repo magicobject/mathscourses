@@ -167,10 +167,10 @@ test('/courses/ks1/y1-bonds-10.html: the "Tap 3 squares" frame starts empty', as
 test('/courses/ks1/y2-count-steps.html: the number track buttons sit together above the squares', async ({ page }) => {
   await page.goto('/courses/ks1/y2-count-steps.html');
   await page.getByRole('button', { name: 'Show the whole page' }).click();
-  const panel = page.locator('.ks1-nt-panel');
+  const panel = page.locator('.ks1-nt-panel').first();
   for (const name of ['Count forwards', 'Count in 5s']) await expect(panel.getByRole('button', { name })).toBeVisible();
   const panelBox = (await panel.boundingBox())!;
-  expect(panelBox.y + panelBox.height).toBeLessThanOrEqual((await page.locator('.ks1-nt-grid').boundingBox())!.y);
+  expect(panelBox.y + panelBox.height).toBeLessThanOrEqual((await page.locator('.ks1-nt-grid').first().boundingBox())!.y);
 });
 
 for (const scheme of ['light', 'dark'] as const) for (const path of ['/courses/ks1/y1-add-20.html', '/courses/ks1/y2-md-problems.html', '/courses/ks1/y2-count-steps.html']) {

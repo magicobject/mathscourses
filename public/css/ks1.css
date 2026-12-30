@@ -130,6 +130,14 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-star[data-state="done"] svg polygon { fill: #ffc400; }
 .ks1-step { padding: .5rem 0; }
 .ks1-step h2 { font-size: 1.75rem; margin: 0 0 .75rem; color: var(--ks1-ink); }
+/* Pip, Dot or Duck beside the heading (src/book/ks1/characters.mjs): small, still, and never beside the child's own work. */
+.ks1-step h2.ks1-with-who { display: flex; align-items: center; gap: .75rem; }
+.ks1-who { flex: none; width: 72px; height: 72px; }
+.ks1-who-line { fill: none; stroke: var(--ks1-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.ks1-who-paper { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 4; }
+.ks1-who-year { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 4; stroke-linejoin: round; }
+.ks1-who-ink { fill: var(--ks1-ink); }
+.ks1-y2 .ks1-who-year { fill: var(--y2); }
 .ks1-step h2:focus { outline: none; }
 /* The sentences of a step sit close together, so they read as one piece under their picture (owner, 25 Dec 2026). */
 .ks1-step .say { font-size: 1.75rem; font-weight: 700; max-width: 20ch; line-height: 1.3; margin: .35rem 0; }
