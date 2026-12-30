@@ -60,7 +60,8 @@ export const BUILDERS = {
     draw: (n) => Array.from({ length: total }, (_, i) => {
       const x = 3 + (i % 8) * 33;
       const y = 3 + Math.floor(i / 8) * 33;
-      const letter = svg('text', { x: x + 15.5, y: y + 21.5, class: 'pz-on-colour', 'font-size': 16, 'text-anchor': 'middle' });
+      const letter = svg('text', { x: x + 15.5, y: y + 23, class: 'pz-on-colour', 'font-size': 21, // 12px or more on a 320px phone
+        'text-anchor': 'middle' });
       letter.textContent = i < n ? 'R' : 'B';
       return [rect(x, y, 31, 31, i < n ? 'pz-red' : 'pz-blue'), letter];
     }).flat(),

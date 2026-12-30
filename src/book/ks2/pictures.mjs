@@ -68,7 +68,9 @@ function tiles(count) {
   return { width: perRow * (size + 10) + 26, height: Math.ceil(count / perRow) * (size + 9) + 14, shapes, title: 'A heap of square tiles', desc: `${count} square tiles.` };
 }
 
-const colourTile = (x, y, size, red) => rect(x, y, size, size, red ? 'pz-red' : 'pz-blue') + label(x + size / 2, y + size / 2 + 5.5, red ? 'R' : 'B', 'pz-on-colour');
+// 20 units: a strip in an option is drawn at about 0.61 of its size on a 320px phone, and no letter may be under 12px there.
+const TILE_LETTER = 20;
+const colourTile = (x, y, size, red) => rect(x, y, size, size, red ? 'pz-red' : 'pz-blue') + label(x + size / 2, y + size / 2 + 7, red ? 'R' : 'B', 'pz-on-colour', TILE_LETTER);
 function strip(red, blue) {
   const size = 24;
   return {
