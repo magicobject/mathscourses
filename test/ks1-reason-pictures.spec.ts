@@ -31,8 +31,11 @@ for (const scheme of ['light', 'dark'] as const) {
         const drawn = reason.locator(':scope > svg');
         for (let i = 0; i < await drawn.count(); i += 1) {
           await expect(drawn.nth(i)).toBeVisible();
-          const box = (await drawn.nth(i).boundingBox())!;
-          const words = (await reason.locator('p').first().boundingBox())!;
+          // Both boxes in one go: the page may still be scrolling smoothly after the answer, so two reads do not compare.
+          const { box, words } = await drawn.nth(i).evaluate((picture) => ({
+            box: picture.getBoundingClientRect().toJSON() as DOMRect,
+            words: picture.parentElement!.querySelector('p')!.getBoundingClientRect().toJSON() as DOMRect,
+          }));
           expect(box.height).toBeGreaterThan(30);
           expect(box.y + box.height, 'above the words').toBeLessThanOrEqual(words.y + 1);
           expect(box.x + box.width, 'inside the screen').toBeLessThanOrEqual(320);
