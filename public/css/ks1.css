@@ -139,6 +139,13 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-who-ink { fill: var(--ks1-ink); }
 .ks1-y2 .ks1-who-year { fill: var(--y2); }
 .ks1-dot-faces { max-width: 14rem; }
+/* The corner finder (ks1-corners.mjs): a 56px button centred on each corner of the shape. */
+.ks1-corners { position: relative; width: 15rem; max-width: 100%; aspect-ratio: 1; margin: 0 auto .5rem; }
+.ks1-corners-shape { display: block; width: 100%; height: 100%; }
+.ks1-corner { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 3px dashed var(--ks1-ink); border-radius: 50%; background: var(--ks1-paper); cursor: pointer; touch-action: manipulation; }
+.ks1-corner[aria-pressed="true"] { border-style: solid; background: var(--y1); box-shadow: inset 0 0 0 6px var(--ks1-paper); }
+.ks1-corner:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+@media (forced-colors: active) { .ks1-corner[aria-pressed="true"] { background: Highlight; forced-color-adjust: none; } }
 .ks1-dot-name { fill: var(--ks1-ink); font-size: 14px; font-weight: 700; }
 .ks1-step h2:focus { outline: none; }
 /* The sentences of a step sit close together, so they read as one piece under their picture (owner, 25 Dec 2026). */

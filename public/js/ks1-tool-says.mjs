@@ -59,6 +59,16 @@ export function pointsSaying(direction) {
   return DIRECTIONS.includes(direction) ? [`It points ${direction}.`] : [];
 }
 
+/** The most corners a flat shape has here (a hexagon). */
+export const MOST_CORNERS = 6;
+
+/** The corners tapped so far: "2.", then "That is all 4 corners." for the last one. A round shape has none to tap. */
+export function cornersSaying(tapped, corners) {
+  if (corners === 0) return ['No corners here.'];
+  if (!isCount(corners, MOST_CORNERS) || !isCount(tapped, corners)) return [];
+  return tapped === corners ? [`That is all ${corners} corners.`] : numberSaying(tapped);
+}
+
 /** Every sentence a tool can say, each once, in groups for the page that lists them. */
 export function toolSayingGroups() {
   const upTo = (most, from = 0) => Array.from({ length: most - from + 1 }, (_, index) => from + index);
@@ -69,6 +79,7 @@ export function toolSayingGroups() {
     { heading: 'The tools: measuring', lines: Object.keys(GAUGES).flatMap((kind) => upTo(GAUGES[kind].max / GAUGES[kind].mark).flatMap((marks) => readingSaying(kind, marks * GAUGES[kind].mark))) },
     { heading: 'The tools: the clock', lines: upTo(12, 1).flatMap((hour) => upTo(11).flatMap((fives) => timeSaying(hour, fives * 5))) },
     { heading: 'The tools: the arrow', lines: DIRECTIONS.flatMap((direction) => pointsSaying(direction)) },
+    { heading: 'The tools: corners', lines: [cornersSaying(0, 0), ...upTo(MOST_CORNERS, 3).map((corners) => cornersSaying(corners, corners))].flat() },
   ];
 }
 
