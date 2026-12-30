@@ -77,7 +77,10 @@ and first column bold and shaded.
   Facts shared by the parts of an exam question are on each part's slide, and a question that says "the last
   question" carries that question, with its diagram, too.
 - One slide near the end, **"Where to review this lesson"**, gives the question numbers and the topic page's address to
-  use afterwards.
+  use afterwards, and any sets to come back to.
+- The last slide, **"Read ahead"**, is for a student who wants a head start: the next lesson's aims, with links to its
+  sections of the topic page. After the topic's last teaching lesson it links the topics it leads to instead. Links go
+  into the GCSE course only.
 - Sentences that say how to type an answer into the page are left off; "Type the value of x" reads "Write the value of x".
 
 ## Checking a change

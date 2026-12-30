@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { LESSON_MINUTES, checkLesson, checkLessonLinks, outlineTopicPage, pickMisconceptions, planLessons, renderLessonIndex, renderLessonPage, resolveQuestionRange, shortStem, splitMainMinutes } from '../scripts/lessons-lib.mjs';
+import { LESSON_MINUTES, checkLesson, checkLessonLinks, outlineTopicPage, pickMisconceptions, planLessons, checkEveryTopicHasLessons, renderLessonIndex, renderLessonPage, resolveQuestionRange, shortStem, splitMainMinutes } from '../scripts/lessons-lib.mjs';
 import { buildGraph } from '../scripts/book-lib.mjs';
 import { LESSONS } from '../src/book/lessons.mjs';
 import { TOPICS, STRANDS } from '../src/book/topics.mjs';
@@ -120,6 +120,12 @@ test('planLessons rejects a topic that is not live and a topic with no lessons',
   assert.throws(() => planLessons({ mid: [] }, planContext), /has no lessons/);
 });
 
+test('the build refuses a live topic without lesson plans', () => {
+  const live = new Map([['a', { id: 'a', status: 'live' }], ['b', { id: 'b', status: 'live' }], ['c', { id: 'c', status: 'planned' }]]);
+  assert.throws(() => checkEveryTopicHasLessons({ a: [goodLesson] }, live), /no lesson plans for b;/);
+  assert.doesNotThrow(() => checkEveryTopicHasLessons({ a: [goodLesson], b: [goodLesson] }, live));
+});
+
 // ---------- the real pilot data ----------
 
 const realGraph = buildGraph(TOPICS.map((t) => ({ ...t, strandName: STRANDS[t.strand].short })));
@@ -137,8 +143,8 @@ test('the pilot, the Number, Algebra, Ratio, Geometry and Statistics strands are
     'ratio', 'percentage-change', 'direct-inverse-proportion', 'compound-measures',
     'shapes-angles', 'area-perimeter', 'circles', 'similarity', 'trigonometry',
     'transformations', 'vectors', 'constructions-loci', 'bearings', 'sine-cosine-rules', 'solids', 'circle-theorems',
-    'probability-basics', 'averages', 'histograms-cumulative-frequency', 'conditional-probability', 'three-d-pythagoras-trig', 'circle-equation', 'proof', 'rates-of-change']);
-  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 10 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13 + 9 + 9 + 8 + 8 + 11 + 12 + 10 + 10 + 9 + 10 + 11 + 12 + 19 + 17 + 11 + 9 + 5 + 5 + 9 + 5 + 3); // the last 3: a mixed practice lesson each for circle-equation, rates-of-change and three-d-pythagoras-trig
+    'probability-basics', 'averages', 'histograms-cumulative-frequency', 'conditional-probability', 'three-d-pythagoras-trig', 'circle-equation', 'proof', 'rates-of-change', 'differentiation']);
+  assert.equal(realPlans.length, 5 + 6 + 5 + 4 + 5 + 5 + 5 + 5 + 6 + 7 + 8 + 6 + 5 + 5 + 4 + 4 + 6 + 10 + 6 + 8 + 6 + 5 + 5 + 7 + 5 + 7 + 13 + 9 + 9 + 8 + 8 + 11 + 12 + 10 + 10 + 9 + 10 + 11 + 12 + 19 + 17 + 11 + 9 + 5 + 5 + 9 + 5 + 8 + 3); // the last 3: a mixed practice lesson each for circle-equation, rates-of-change and three-d-pythagoras-trig
   for (const plan of realPlans) {
     assert.ok(plan.summary.objectives.length > 0, plan.slug);
     assert.ok(plan.main.misconceptions.length > 0, `${plan.slug} has misconceptions`);

@@ -48,15 +48,15 @@ export function runsOf(text) {
   return runs;
 }
 
-const runXml = (run, { size, bold, color, font }) => `<a:r><a:rPr lang="en-GB" sz="${size * 100}"${bold ? ' b="1"' : ''}${run.sup ? ' baseline="30000"' : ''}${run.sub ? ' baseline="-25000"' : ''} dirty="0"><a:solidFill><a:srgbClr val="${color}"/></a:solidFill>${font ? `<a:latin typeface="${font}"/>` : ''}</a:rPr><a:t>${xml(run.text)}</a:t></a:r>`;
+const runXml = (run, { size, bold, color, font, linkRel }) => `<a:r><a:rPr lang="en-GB" sz="${size * 100}"${bold ? ' b="1"' : ''}${run.sup ? ' baseline="30000"' : ''}${run.sub ? ' baseline="-25000"' : ''} dirty="0"><a:solidFill><a:srgbClr val="${color}"/></a:solidFill>${font ? `<a:latin typeface="${font}"/>` : ''}${linkRel ? `<a:hlinkClick r:id="${linkRel}"/>` : ''}</a:rPr><a:t>${xml(run.text)}</a:t></a:r>`;
 const textRuns = (text, style) => runsOf(text).map((r) => runXml(r, style)).join('');
 
-/** One paragraph: { text, size, bold, color, bullet, label } (label is a bold lead-in such as "A"). */
-function paragraphXml({ text, size = 24, bold = false, color = NAVY, bullet = false, label = '' }) {
+/** One paragraph: { text, size, bold, color, bullet, label, linkRel } (label is a bold lead-in such as "A"). */
+function paragraphXml({ text, size = 24, bold = false, color = NAVY, bullet = false, label = '', linkRel = '' }) {
   const indent = bullet ? ' marL="342900" indent="-342900"' : ' marL="0" indent="0"';
   const mark = bullet ? `<a:buClr><a:srgbClr val="${COLOURS.gold}"/></a:buClr><a:buChar char="&#8226;"/>` : '<a:buNone/>';
   const lead = label ? runXml({ text: `${label}  `, sup: false }, { size, bold: true, color }) : '';
-  return `<a:p><a:pPr${indent}><a:spcBef><a:spcPts val="${Math.round(size * 40)}"/></a:spcBef>${mark}</a:pPr>${lead}${textRuns(text, { size, bold, color })}</a:p>`;
+  return `<a:p><a:pPr${indent}><a:spcBef><a:spcPts val="${Math.round(size * 40)}"/></a:spcBef>${mark}</a:pPr>${lead}${textRuns(text, { size, bold, color, linkRel })}</a:p>`;
 }
 
 /** The height in EMU the paragraphs take in a box this wide: a cautious estimate from their length. */
@@ -240,8 +240,8 @@ function tableXml(id, { caption, rows }, { x, y, width, height, rowHeight, size 
 
 const slideTitle = (title, size, colour, type, box, anchor) => placeholder(2, 'Title', `type="${type}"`, box, `<a:p>${textRuns(title, { size, bold: true, color: colour })}</a:p>`, { anchor });
 
-function slideXml(slide, imageRel) {
-  const { paragraphs } = slide;
+function slideXml(slide, imageRel, links) {
+  const paragraphs = slide.paragraphs.map((p) => (p.link ? { ...p, linkRel: links.get(p.link) } : p));
   let shapes;
   if (slide.layout === 'title') {
     const lines = paragraphs.map((p) => paragraphXml({ ...p, size: 24, color: COLOURS.goldLight })).join('');
@@ -260,7 +260,7 @@ function slideXml(slide, imageRel) {
 
 const notesXml = (notes) => `${HEAD}<p:notes ${NS}>${tree(`<p:sp><p:nvSpPr><p:cNvPr id="2" name="Slide image"/><p:cNvSpPr/><p:nvPr><p:ph type="sldImg"/></p:nvPr></p:nvSpPr><p:spPr/></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Notes"/><p:cNvSpPr/><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/>${notes.map((line) => `<a:p>${textRuns(line, { size: 12, color: '000000' })}</a:p>`).join('')}</p:txBody></p:sp>`)}</p:notes>`;
 
-const relsXml = (rels) => `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels.map(([id, type, target]) => `<Relationship Id="${id}" Type="${REL}/${type}" Target="${target}"/>`).join('')}</Relationships>`;
+const relsXml = (rels) => `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels.map(([id, type, target, mode]) => `<Relationship Id="${id}" Type="${REL}/${type}" Target="${xml(target)}"${mode ? ` TargetMode="${mode}"` : ''}/>`).join('')}</Relationships>`;
 
 const CLR_MAP = 'bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"';
 
@@ -334,7 +334,14 @@ export function writePptx({ title, template = false, slides: entries }) {
       parts[`ppt/notesSlides/_rels/notesSlide${n}.xml.rels`] = relsXml([['rId1', 'notesMaster', '../notesMasters/notesMaster1.xml'], ['rId2', 'slide', `../slides/slide${n}.xml`]]);
       overrides.push([`ppt/notesSlides/notesSlide${n}.xml`, `${PML}.notesSlide+xml`]);
     }
-    parts[`ppt/slides/slide${n}.xml`] = slideXml(slide, 'rId2');
+    // A web address is a relationship of the slide that points outside the file.
+    const links = new Map();
+    for (const { link } of slide.paragraphs) {
+      if (!link || links.has(link)) continue;
+      links.set(link, `rIdLink${links.size + 1}`);
+      rels.push([links.get(link), 'hyperlink', link, 'External']);
+    }
+    parts[`ppt/slides/slide${n}.xml`] = slideXml(slide, 'rId2', links);
     parts[`ppt/slides/_rels/slide${n}.xml.rels`] = relsXml(rels);
     overrides.push([`ppt/slides/slide${n}.xml`, `${PML}.slide+xml`]);
   });

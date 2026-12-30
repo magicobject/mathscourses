@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { strFromU8, unzipSync } from 'fflate';
+import { SITE_HOST } from '../site.config.mjs';
 import { LESSONS } from '../src/book/lessons.mjs';
 import { checkCoverage, outlineTopicPage, rangesOf } from '../scripts/lessons-lib.mjs';
 import { deckQuestions, forSlides, forTheBoard, tableOf } from '../scripts/lesson-deck.mjs';
@@ -49,7 +50,12 @@ test('every plan has a set of slides that opens as a package: each part named, e
       if (part.endsWith('.xml') && !part.startsWith('[') && !types.includes(`PartName="/${part}"`)) problems.push(`${name}: ${part} has no content type`);
       if (!part.endsWith('.rels')) continue;
       const from = new URL(part.replace(/_rels\/([^/]*)\.rels$/, '$1'), 'file:///');
-      for (const [, target] of strFromU8(bytes).matchAll(/Target="([^"]*)"/g)) {
+      for (const [, target, mode] of strFromU8(bytes).matchAll(/Target="([^"]*)"( TargetMode="External")?/g)) {
+        // A web link may only lead into the GCSE course.
+        if (mode) {
+          if (!target.startsWith(`https://${SITE_HOST}/courses/gcse/`)) problems.push(`${name}: ${part} links out to ${target}`);
+          continue;
+        }
         const to = new URL(target, from).pathname.slice(1);
         if (!parts[to]) problems.push(`${name}: ${part} points at ${to}, which is missing`);
       }
@@ -242,7 +248,24 @@ test('each deck has one "Where to review this lesson" slide, just before the las
   for (const name of decks()) {
     const titles = slideXmlOf(name).sort(([a], [b]) => Number(/\d+(?=\.xml)/.exec(a)[0]) - Number(/\d+(?=\.xml)/.exec(b)[0])).map(([, xml]) => titleOf(xml));
     const at = titles.flatMap((title, i) => (title.startsWith('Where to review') ? [i] : []));
-    if (at.length !== 1 || titles[at[0] + 1] !== 'Next') problems.push(`${name}: slides ${at.join(', ')} of ${titles.length}`);
+    if (at.length !== 1 || titles[at[0] + 1] !== 'Read ahead' || at[0] + 2 !== titles.length) problems.push(`${name}: slides ${at.join(', ')} of ${titles.length}`);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('the last slide links a keen student to the next lesson, or on to the next topic, at places the page really has', () => {
+  const problems = [];
+  for (const name of decks()) {
+    const parts = partsOf(name);
+    const slides = Object.keys(parts).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n));
+    const rels = strFromU8(parts[`ppt/slides/_rels/slide${slides.length}.xml.rels`]);
+    const links = [...rels.matchAll(/Target="([^"]*)" TargetMode="External"/g)].map((m) => new URL(m[1]));
+    if (!links.length) problems.push(`${name}: no link on the last slide`);
+    for (const link of links) {
+      const page = new URL(`../public${link.pathname}`, import.meta.url);
+      if (!existsSync(page)) problems.push(`${name}: no page ${link.pathname}`);
+      else if (link.hash && !readFileSync(page, 'utf8').includes(`id="${link.hash.slice(1)}"`)) problems.push(`${name}: no heading ${link.hash}`);
+    }
   }
   assert.deepEqual(problems, []);
 });

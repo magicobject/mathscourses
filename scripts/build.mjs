@@ -26,7 +26,7 @@ import { ROUTES, EXTRA, nextInRoute } from '../src/book/route.mjs';
 import { TERM_FIGURES, figuresFor } from '../src/book/term-figures.mjs';
 import { EXTENSIONS } from '../src/book/extensions.mjs';
 import { LESSONS } from '../src/book/lessons.mjs';
-import { outlineTopicPage, planLessons, renderLessonIndex, renderLessonPage, lessonPlansCell } from './lessons-lib.mjs';
+import { outlineTopicPage, planLessons, checkEveryTopicHasLessons, renderLessonIndex, renderLessonPage, lessonPlansCell } from './lessons-lib.mjs';
 import { figureRenderer } from './deck-figures.mjs';
 import { deckQuestions, forSlides, lessonDeck, memoised } from './lesson-deck.mjs';
 import { writePptx } from './pptx-lib.mjs';
@@ -166,6 +166,7 @@ const outlineOf = (id) => {
   if (!outlines.has(id)) outlines.set(id, outlineTopicPage(read(`src/pages/courses/gcse/${id}.html`)));
   return outlines.get(id);
 };
+checkEveryTopicHasLessons(LESSONS, graph);
 const lessonPlans = planLessons(LESSONS, {
   graph,
   glossaryById,
