@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { nextMission, teaser, renderEnding, addEnding, ENDING_WORDS } from '../src/book/ks1/ending.mjs';
+import { nextMission, teaser, renderEnding, addEnding, ENDING_WORDS, HAND_OVER } from '../src/book/ks1/ending.mjs';
 import { loadMissions } from '../src/book/ks1/load.mjs';
 import { buildGraph } from '../scripts/book-lib.mjs';
 import { lintLine, allowedWordsFrom } from '../src/book/ks1/lint-lib.mjs';
@@ -47,14 +47,16 @@ test('a "Press Next" line before the question is left out', () => {
   assert.equal(taste, '<p class="say">How many?</p>');
 });
 
-test('the ending links to the next mission by name, and the last mission goes back to the list', () => {
+test('the ending links to the next mission by name, and the last mission hands over to the first KS2 one', async () => {
   const ending = renderEnding({ id: 'y1-bonds-10', title: 'Bonds <to> 10' }, '<p class="say">Pip has 10.</p>');
   assert.ok(ending.includes('href="y1-bonds-10.html"'));
   assert.ok(ending.includes('Bonds &lt;to&gt; 10'));
   assert.ok(ending.includes('<p class="say">Pip has 10.</p>'));
   assert.match(ending, /class="ks1-medal"[^>]*aria-hidden="true"/, 'the medal is decoration: the words say it');
   const last = renderEnding(null, '');
-  assert.ok(last.includes('href="index.html"'));
+  assert.ok(last.includes(`href="${HAND_OVER.href}"`));
+  const { MISSION } = await import('../src/book/ks2/missions/y3-ready/mission.mjs');
+  assert.equal(HAND_OVER.title, MISSION.title, 'the name is the KS2 mission\'s own');
   assert.ok(last.includes(ENDING_WORDS.lastOne));
   assert.ok(!last.includes('class="say"'));
 });
@@ -66,8 +68,7 @@ test('the ending goes inside the last step', () => {
 });
 
 test('the words of the ending are in the word list, and claim nothing the page cannot know', () => {
-  for (const [name, line] of Object.entries(ENDING_WORDS)) {
-    if (name === 'backToAll') { assert.equal(line, 'All missions', 'the same words as the button at the top of a mission'); continue; }
+  for (const line of Object.values(ENDING_WORDS)) {
     assert.deepEqual(lintLine(line, { year: 1, allowedWords }), [], line);
     assert.doesNotMatch(line, /\b(every|all)\b/i, `the page does not know what the child has finished: ${line}`);
   }

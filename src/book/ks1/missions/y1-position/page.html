@@ -89,19 +89,35 @@
     <div class="solution">{line:0-5:start=5:jumps=-1,-1}<p>Pip goes forwards from 0 to 5.</p><p>Then Pip goes back 2 steps.</p><p>5 take away 2 is 3.</p><p>So Pip is on 3.</p></div>
   </div>
   <div class="q" data-type="mc">
+    {dot-faces-you}
     <p class="qtext">Dot looks at you. Is Dot&rsquo;s left on your left?</p>
     <ul class="options">
       <li data-correct>No</li>
       <li data-why="Dot looks at you. The sides swap over.">Yes</li>
     </ul>
     <ol class="ladder"><li>Stand face to face.</li><li>Lift your hands and look.</li></ol>
-    <div class="solution"><p>No. Dot looks the other way.</p><p>So the sides swap over.</p><p>Dot&rsquo;s left is on your right.</p></div>
+    <div class="solution">{dot-faces-you:left}<p>No. Dot looks the other way.</p><p>So the sides swap over.</p><p>Dot&rsquo;s left is on your right.</p></div>
   </div>
   <div class="q" data-answers="1" data-mode="value">
     <p class="qtext">Pip goes forwards 4 steps. Now Pip is on 5. Which number did Pip start on?</p>
     <ol class="ladder"><li>Start on 5. Go backwards.</li><li>Go back 4 steps.</li></ol>
     <ul class="wrong"><li data-if="9">That goes forwards 4 more. Go back 4.</li><li data-if="4">That is how many steps. Go back from 5.</li></ul>
     <div class="solution">{line:0-5:start=5:jumps=-1,-1,-1,-1}<p>Pip is on 5 after 4 steps.</p><p>Go back 4 steps from 5.</p><p>5 take away 4 is 1.</p><p>So the start is 1.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Turn it" data-contents="Point the arrow at the fish.">
+  <h2>Point at the fish</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="points" data-target="right">
+    <div class="manip" data-manip="turn" data-start="up">
+      <p class="manip-fallback">An arrow pointing up. With scripts on, you can turn it.</p>
+    </div>
+    <p class="say">The arrow is by the bear.</p>
+    <p class="say">Press a button to turn the arrow.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">The bear is left of the fish. Point the arrow at the fish.</p>
+    <ul class="wrong"><li data-if="left">The bear is on the left. Find the fish.</li><li data-if="down">That points below the bear. Find the fish.</li></ul>
+    <ol class="ladder"><li>Picture the bear and the fish.</li><li>Which side of the bear is the fish?</li></ol>
+    <div class="solution">{scene:bear=1.2,fish=2.2}<p>The bear is left of the fish.</p><p>So the fish is right of the bear.</p><p>The arrow must point right.</p></div>
   </div>
 </section>
 

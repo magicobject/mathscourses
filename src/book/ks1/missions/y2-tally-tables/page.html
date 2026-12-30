@@ -86,14 +86,15 @@
     <div class="solution">{line:10-20:start=10:jumps=+1,+1,+1}<p>2 bundles make 10.</p><p>Count on 3 lines: 11, 12, 13.</p><p>So there are 13 ducks.</p></div>
   </div>
   <div class="q" data-type="mc">
+    {chart:tally:A=7,B=12,C=10}
     <p class="qtext">Pip sees 12 ducks. Which tally is right?</p>
     <ul class="options">
-      <li data-correct>2 bundles and 2 lines</li>
-      <li data-why="That shows 7.">1 bundle and 2 lines</li>
-      <li data-why="That shows far too many.">12 bundles</li>
+      <li data-correct>B</li>
+      <li data-why="That shows 7. You need another bundle.">A</li>
+      <li data-why="That shows 10. You need 2 more lines.">C</li>
     </ul>
     <ol class="ladder"><li>A bundle is 5.</li><li>Make 10 first.</li></ol>
-    <div class="solution">{chart:tally:ducks=12}<p>A bundle is 5. So 2 bundles make 10.</p><p>10 add 2 more lines makes 12.</p><p>So 12 is 2 bundles and 2 lines.</p></div>
+    <div class="solution">{chart:tally:ducks=12}<p>A bundle is 5. So 2 bundles make 10.</p><p>10 add 2 more lines makes 12.</p><p>So 12 is 2 bundles and 2 lines. That is B.</p></div>
   </div>
   <div class="q" data-answers="9" data-mode="value">
     {chart:tally:hens=9,pigs=3}
@@ -101,6 +102,22 @@
     <ol class="ladder"><li>Read the hens tally.</li><li>A bundle is 5.</li></ol>
     <ul class="wrong"><li data-if="5">Count the single lines too.</li><li data-if="3">That is the pigs.</li></ul>
     <div class="solution">{line:0-10:start=5:jumps=+1,+1,+1,+1}<p>Count the hens tally.</p><p>The bundle is 5. Count on: 6, 7, 8, 9.</p><p>So 9 goes with hens.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Show it" data-contents="Show how many buses there are.">
+  <h2>Show the buses</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="count" data-target="14">
+    {chart:tally:buses=14}
+    <div class="manip" data-manip="counters" data-total="20">
+      <p class="manip-fallback">Here are 20 counters. Tap one to move it to the mat. Tap it again to move it back.</p>
+    </div>
+    <p class="say">Put 1 counter out for each bus.</p>
+    <p class="say">Tap a counter to move it.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">The tally shows buses. How many are there?</p>
+    <ol class="ladder"><li>How many does 1 bundle show?</li><li>Count the bundles in 5s. Then the lines.</li></ol>
+    <ul class="wrong"><li data-if="6">A bundle is 5, not 1.</li><li data-if="9">Count both bundles.</li><li data-if="10">Add the single lines too.</li></ul>
+    <div class="solution">{ten-frame:14:split:10}<p>2 bundles make 10.</p><p>There are 4 single lines.</p><p>10 add 4 makes 14 buses.</p></div>
   </div>
 </section>
 

@@ -26,15 +26,24 @@ and reason again, and every new line is recorded before it is pushed.
    figures side by side, a ten exchanged for ten ones, bars up to 100 with a unit, a solid with every corner or edge numbered.
 5. **Built 30 Dec 2026.** **The number track on a phone (R22).** The squares were 33px wide at 390px. The track now takes the whole
    width of a phone, so they are 39px, with bigger numbers. It keeps rows of ten: "10 more" is the square below.
-6. **The tool is the answer (R15).** Where a question says "tap 3 squares" and then asks for a number, mark the tool
-   itself.
-7. **Questions waiting for a new picture or tool.** The shapes "Play first" tool; a cake and bun picture; a picture for
-   "Dot looks at you"; a cone seen from its base; tally pictures as the things to choose.
-8. **Pip, Dot and Duck are seen more (R18).** (Captain Count is in no KS1 mission; the hub no longer names him.) A small picture of who is speaking beside the story lines.
-9. **A check that a child is ready for Year 3**, linking on to the KS2 missions, as KS3 and GCSE have for their start.
+6. **Built 30 Dec 2026.** **The tool is the answer (R15).** Every mission now has at least one question answered by setting its tool
+   and pressing Check, in a step of its own; 48 were added. Many turn the idea round ("Start on 70. Get to 90 in 4 hops."). Each was
+   solved, and worked in a browser with the tool's own buttons, by someone other than its author. Left: "Tap 3 squares" in y1-bonds-10
+   still asks for a typed number (a "make" part-whole tool would do it).
+7. **Built 30 Dec 2026.** **Questions waiting for a new picture or tool.** "Which tally is right?" chooses between three drawn tallies.
+   "Dot looks at you" shows Dot face on, with Dot's left hand named in the reason. The Year 1 shapes "Play first" is a corner finder
+   (`public/js/ks1-corners.mjs`): tap each corner, hear the count, go on to a new shape. Looked at and left as they are: the cake and bun
+   (its reason has a number line) and the cone (its reason shows the round flat face).
+8. **Built 30 Dec 2026.** **Pip, Dot and Duck are seen more (R18).** One small, still picture beside the heading of the story, of "Pip shows
+   you" and of the last step, never beside the child's own work (`src/book/ks1/characters.mjs`). Dot beside a slip message is not built.
+9. **Built 30 Dec 2026.** **Ready for Year 3.** The check already existed: "Ready for Year 3?" (`/courses/ks2/y3-ready.html`), a warm-up on Year 2.
+   The last KS1 mission now hands over to it, and so does the parents' guide. Left (KS2 plan): a "Missed Year 2? Start here" link back.
 10. **Built 30 Dec 2026.** **"Hide the Listen buttons" in Reading options does nothing on a mission** (`.ks1 .ks1-step > .ks1-listen` in `ks1.css` outranked the shared rule). It works now.
 11. **Built 30 Dec 2026.** **Tidy up.** Removed the Courses page's unused "coming soon" card code (`data-double-click-href` in `main.js`, `.card-soon`
     in `style.css`), and "a work in progress" from the description of the course map on the Introduction page.
+12. **KS1 is missing from the main site's words; the owner to choose.** The footer says "courses for KS2, KS3, GCSE and A level, with a page
+    for teachers on every course", and the Teachers page and the 404 page say every course has one. KS1 has none. Either write a KS1
+    page for teachers and add KS1 to the footer, or change the wording in all three.
 
 ## 2. Needs a device
 
