@@ -45,21 +45,21 @@
     <p class="qtext">How many millilitres are in the jug?</p>
     <ol class="ladder"><li>Find the top of the water.</li><li>Then count on in 10s.</li></ol>
     <ul class="wrong"><li data-if="60">Count 1 more mark.</li><li data-if="7">Each mark is 10. Say the number.</li><li data-if="61">Each mark is 10, not 1.</li></ul>
-    <div class="solution"><p>The water is 1 mark past 60. Each mark is 10 more.</p><p>So there are 70 millilitres.</p></div>
+    <div class="solution">{line:0-100:start=60:jumps=+10:tick=10}<p>The water is 1 mark past 60. Each mark is 10 more.</p><p>So there are 70 millilitres.</p></div>
   </div>
   <div class="q" data-answers="30" data-mode="value">
     {gauge:jug:30}
     <p class="qtext">How many millilitres are in the jug?</p>
     <ol class="ladder"><li>Start at 20.</li><li>Count on 1 mark of 10.</li></ol>
     <ul class="wrong"><li data-if="20">Count 1 more mark.</li><li data-if="21">Each mark is 10, not 1.</li></ul>
-    <div class="solution"><p>Find 20 on the jug. The water is 1 mark more.</p><p>20 add 10 makes 30 millilitres.</p></div>
+    <div class="solution">{line:0-100:start=20:jumps=+10:tick=10}<p>Find 20 on the jug. The water is 1 mark more.</p><p>20 add 10 makes 30 millilitres.</p></div>
   </div>
   <div class="q" data-answers="35" data-mode="value">
     {gauge:thermometer:35}
     <p class="qtext">How many degrees is it?</p>
     <ol class="ladder"><li>Start at 30.</li><li>Count on 1 mark of 5.</li></ol>
     <ul class="wrong"><li data-if="30">Count 1 more mark.</li><li data-if="31">Each mark is 5, not 1.</li></ul>
-    <div class="solution"><p>The red is 1 mark past 30. Each small mark is 5 more.</p><p>So it is 35 degrees.</p></div>
+    <div class="solution">{line:0-50:start=30:jumps=+5:tick=5}<p>The red is 1 mark past 30. Each small mark is 5 more.</p><p>So it is 35 degrees.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which is a cold day?</p>
@@ -69,7 +69,7 @@
       <li data-why="That is very, very hot.">45 degrees</li>
     </ul>
     <ol class="ladder"><li>Cold means a small number.</li><li>Find the smallest one.</li></ol>
-    <div class="solution"><p>Cold means a small number. 5 is the smallest number here.</p><p>So 5 degrees is a cold day.</p></div>
+    <div class="solution">{gauge:thermometer:5}<p>Cold means a small number. 5 is the smallest number here.</p><p>So 5 degrees is a cold day.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">What holds about 5 millilitres?</p>
@@ -85,13 +85,13 @@
     <p class="qtext">It is 20 degrees. It gets 7 degrees colder. What now?</p>
     <ol class="ladder"><li>Colder means take away.</li><li>Take 7 from 20.</li></ol>
     <ul class="wrong"><li data-if="27">That is warmer. Take away 7.</li></ul>
-    <div class="solution"><p>Colder means take away. 20 take away 7 is 13.</p><p>So it is 13 degrees now.</p></div>
+    <div class="solution">{line:10-20:start=20:jumps=-7}<p>Colder means take away. 20 take away 7 is 13.</p><p>So it is 13 degrees now.</p></div>
   </div>
   <div class="q" data-answers="10" data-mode="value">
     <p class="qtext">It got 5 degrees warmer. Now it is 15 degrees. How many degrees was it before?</p>
     <ol class="ladder"><li>Go back to before it got warmer.</li><li>Take 5 from 15.</li></ol>
     <ul class="wrong"><li data-if="20">That is warmer again. Take away 5.</li></ul>
-    <div class="solution"><p>Warmer means it went up 5. So go back.</p><p>15 take away 5 is 10.</p><p>It was 10 degrees before.</p></div>
+    <div class="solution">{line:5-15:start=15:jumps=-5}<p>Warmer means it went up 5. So go back.</p><p>15 take away 5 is 10.</p><p>It was 10 degrees before.</p></div>
   </div>
 </section>
 

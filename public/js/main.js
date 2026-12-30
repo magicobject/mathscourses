@@ -11,13 +11,4 @@ document.addEventListener('DOMContentLoaded', function () {
     links[i].textContent = address;
     links[i].setAttribute('href', 'mailto:' + address);
   }
-
-  // A card marked data-double-click-href opens that page when it is double clicked, with no link or hint shown.
-  // Used for the KS1 card on /courses until the course opens (a private way in for review).
-  var doubleClickCards = document.querySelectorAll('[data-double-click-href]');
-  for (var g = 0; g < doubleClickCards.length; g++) {
-    (function (card) {
-      card.addEventListener('dblclick', function () { window.location.href = card.getAttribute('data-double-click-href'); });
-    })(doubleClickCards[g]);
-  }
 });

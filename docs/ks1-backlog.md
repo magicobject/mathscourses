@@ -20,19 +20,21 @@ and reason again, and every new line is recorded before it is pushed.
    place of the missions.
 3. **Built 29 Dec 2026.** **The tools say their number (R7).** A counter moved, a square tapped or a hop made says the new number aloud when
    Play is on. All twelve tools speak; what each says is in `docs/ks1-design.md` section 12, item 13 (647 recordings).
-4. **Pictures inside the reasons (R4).** Built 30 Dec 2026 for the 18 Year 1 number missions (124 reasons, PR #878); still to do for the other Year 1 missions and Year 2. Where a reason says "count them" or "look at the frame", show the picture it
-   means, drawn from the same tokens as the page.
-5. **The number track on a phone (R22).** The squares are 56px tall but about 32px wide at 390px. Wrap the track onto
-   two rows, or let it scroll with the square on show kept in view.
+4. **Built 30 Dec 2026.** **Pictures inside the reasons (R4).** The 18 Year 1 number missions (PR #878), then the other 48 missions.
+   Every picture was checked against its question by someone other than its author. A reason has no picture where one would only
+   repeat the question's, or where nothing can draw it yet. New kinds that would fill gaps: pairs past 10, the 12 months, two
+   figures side by side, a ten exchanged for ten ones, bars up to 100 with a unit, a solid with every corner or edge numbered.
+5. **Built 30 Dec 2026.** **The number track on a phone (R22).** The squares were 33px wide at 390px. The track now takes the whole
+   width of a phone, so they are 39px, with bigger numbers. It keeps rows of ten: "10 more" is the square below.
 6. **The tool is the answer (R15).** Where a question says "tap 3 squares" and then asks for a number, mark the tool
    itself.
 7. **Questions waiting for a new picture or tool.** The shapes "Play first" tool; a cake and bun picture; a picture for
    "Dot looks at you"; a cone seen from its base; tally pictures as the things to choose.
 8. **Pip, Dot and Duck are seen more (R18).** (Captain Count is in no KS1 mission; the hub no longer names him.) A small picture of who is speaking beside the story lines.
 9. **A check that a child is ready for Year 3**, linking on to the KS2 missions, as KS3 and GCSE have for their start.
-10. **"Hide the Listen buttons" in Reading options does nothing on a mission** (`.ks1 .ks1-step > .ks1-listen` in `ks1.css` outranks the shared rule). Make it work or take the option off KS1.
-11. **Tidy up.** The Courses page's unused "coming soon" card code (`data-double-click-href` in `main.js`, `.card-soon`
-    in `style.css`).
+10. **Built 30 Dec 2026.** **"Hide the Listen buttons" in Reading options does nothing on a mission** (`.ks1 .ks1-step > .ks1-listen` in `ks1.css` outranked the shared rule). It works now.
+11. **Built 30 Dec 2026.** **Tidy up.** Removed the Courses page's unused "coming soon" card code (`data-double-click-href` in `main.js`, `.card-soon`
+    in `style.css`), and "a work in progress" from the description of the course map on the Introduction page.
 
 ## 2. Needs a device
 

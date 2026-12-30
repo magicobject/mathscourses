@@ -44,21 +44,21 @@
     <p class="qtext">How many cats are there?</p>
     <ol class="ladder"><li>A bundle is 5.</li><li>Count on the single lines.</li></ol>
     <ul class="wrong"><li data-if="4">A bundle is 5, not 1.</li><li data-if="5">Count the single lines too.</li><li data-if="3">Count the bundle too.</li><li data-if="2">That is the dogs.</li></ul>
-    <div class="solution"><p>The cats have 1 bundle. That is 5.</p><p>Count on 3 single lines: 6, 7, 8.</p><p>There are 8 cats.</p></div>
+    <div class="solution">{line:0-10:start=5:jumps=+1,+1,+1}<p>The cats have 1 bundle. That is 5.</p><p>Count on 3 single lines: 6, 7, 8.</p><p>There are 8 cats.</p></div>
   </div>
   <div class="q" data-answers="9" data-mode="value">
     {chart:tally:cats=6,dogs=9}
     <p class="qtext">How many dogs are there?</p>
     <ol class="ladder"><li>A bundle is 5.</li><li>Count on from 5.</li></ol>
     <ul class="wrong"><li data-if="5">A bundle is 5. Count on 4 more.</li><li data-if="6">That is the cats.</li></ul>
-    <div class="solution"><p>Find the dogs. They have 1 bundle.</p><p>Then there are 4 single lines.</p><p>5 add 4 makes 9 dogs.</p></div>
+    <div class="solution">{bar:9:5,4}<p>Find the dogs. They have 1 bundle.</p><p>Then there are 4 single lines.</p><p>5 add 4 makes 9 dogs.</p></div>
   </div>
   <div class="q" data-answers="6" data-mode="value">
     {chart:tally:red=10,blue=4}
     <p class="qtext">How many more red cars than blue cars?</p>
     <ol class="ladder"><li>Find both numbers.</li><li>Take the small from the big.</li></ol>
     <ul class="wrong"><li data-if="14">That adds them. Find the gap.</li><li data-if="10">That is the red cars.</li><li data-if="4">That is the blue cars.</li></ul>
-    <div class="solution"><p>There are 10 red cars and 4 blue.</p><p>10 take away 4 is 6.</p><p>There are 6 more red cars.</p></div>
+    <div class="solution">{objects:counter:10:away:4}<p>There are 10 red cars and 4 blue.</p><p>10 take away 4 is 6.</p><p>There are 6 more red cars.</p></div>
   </div>
   <div class="q" data-answers="6" data-mode="value">
     {chart:table:frogs=3,fish=6}
@@ -76,14 +76,14 @@
       <li data-why="The cows have fewer lines.">cows</li>
     </ul>
     <ol class="ladder"><li>Look for the bundles first.</li><li>Then count single lines.</li></ol>
-    <div class="solution"><p>Pigs show 4 and cows show 6.</p><p>Hens show 8. That is the most.</p></div>
+    <div class="solution">{chart:table:pigs=4,hens=8,cows=6}<p>Pigs show 4 and cows show 6.</p><p>Hens show 8. That is the most.</p></div>
   </div>
   <div class="q" data-answers="13" data-mode="value">
     {chart:tally:ducks=13}
     <p class="qtext">2 bundles and 3 single lines. How many ducks?</p>
     <ol class="ladder"><li>A bundle is 5.</li><li>5 add 5, then 3 more.</li></ol>
     <ul class="wrong"><li data-if="5">A bundle is 5, not 1.</li><li data-if="8">Count both bundles.</li><li data-if="10">Add the 3 lines too.</li></ul>
-    <div class="solution"><p>2 bundles make 10.</p><p>Count on 3 lines: 11, 12, 13.</p><p>So there are 13 ducks.</p></div>
+    <div class="solution">{line:10-20:start=10:jumps=+1,+1,+1}<p>2 bundles make 10.</p><p>Count on 3 lines: 11, 12, 13.</p><p>So there are 13 ducks.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Pip sees 12 ducks. Which tally is right?</p>
@@ -93,14 +93,14 @@
       <li data-why="That shows far too many.">12 bundles</li>
     </ul>
     <ol class="ladder"><li>A bundle is 5.</li><li>Make 10 first.</li></ol>
-    <div class="solution"><p>A bundle is 5. So 2 bundles make 10.</p><p>10 add 2 more lines makes 12.</p><p>So 12 is 2 bundles and 2 lines.</p></div>
+    <div class="solution">{chart:tally:ducks=12}<p>A bundle is 5. So 2 bundles make 10.</p><p>10 add 2 more lines makes 12.</p><p>So 12 is 2 bundles and 2 lines.</p></div>
   </div>
   <div class="q" data-answers="9" data-mode="value">
     {chart:tally:hens=9,pigs=3}
     <p class="qtext">Pip makes a table. What number goes with hens?</p>
     <ol class="ladder"><li>Read the hens tally.</li><li>A bundle is 5.</li></ol>
     <ul class="wrong"><li data-if="5">Count the single lines too.</li><li data-if="3">That is the pigs.</li></ul>
-    <div class="solution"><p>Count the hens tally.</p><p>The bundle is 5. Count on: 6, 7, 8, 9.</p><p>So 9 goes with hens.</p></div>
+    <div class="solution">{line:0-10:start=5:jumps=+1,+1,+1,+1}<p>Count the hens tally.</p><p>The bundle is 5. Count on: 6, 7, 8, 9.</p><p>So 9 goes with hens.</p></div>
   </div>
 </section>
 
@@ -113,7 +113,7 @@
     <ul class="ks1-examples"><li data-fits="true">4 lines and 1 across</li><li data-fits="true">2 bundles show 10</li><li data-fits="true">3 bundles show 15</li></ul>
     <ul class="wrong"><li data-if="no">Count the lines in a bundle.</li><li data-if="depends">A bundle is always made of 5.</li></ul>
     <ol class="ladder"><li>Count the lines in one bundle.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>Yes. A bundle has 4 lines.</p><p>Then 1 line goes across.</p><p>4 add 1 makes 5.</p></div>
+    <div class="solution">{chart:tally:lines=5}<p>Yes. A bundle has 4 lines.</p><p>Then 1 line goes across.</p><p>4 add 1 makes 5.</p></div>
   </div>
 </section>
 

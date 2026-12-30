@@ -51,13 +51,13 @@
       <li data-why="Sunday comes 2 days after Friday.">Sunday</li>
     </ul>
     <ol class="ladder"><li>Say the days in order.</li><li>Stop after Friday.</li></ol>
-    <div class="solution"><p>Say the days in order.</p><p>Saturday comes after Friday.</p></div>
+    <div class="solution">{week:Saturday=next}<p>Say the days in order.</p><p>Saturday comes after Friday.</p></div>
   </div>
   <div class="q" data-answers="7" data-mode="value">
     <p class="qtext">How many days are in one week?</p>
     <ol class="ladder"><li>Say the days in order.</li><li>Count as you say them.</li></ol>
     <ul class="wrong"><li data-if="5">Count Saturday and Sunday too.</li><li data-if="12">That is months in a year.</li></ul>
-    <div class="solution"><p>Count the days, Monday to Sunday.</p><p>There are 7.</p><p>So a week has 7 days.</p></div>
+    <div class="solution">{week:Monday=first,Sunday=last}<p>Count the days, Monday to Sunday.</p><p>There are 7.</p><p>So a week has 7 days.</p></div>
   </div>
   <div class="q" data-answers="12" data-mode="value">
     <p class="qtext">How many months are in one year?</p>
@@ -73,7 +73,7 @@
       <li data-why="Friday is 2 days back.">Friday</li>
     </ul>
     <ol class="ladder"><li>Yesterday comes before today.</li><li>Go back one day.</li></ol>
-    <div class="solution"><p>Yesterday comes before today.</p><p>Go back one day from Sunday.</p><p>Yesterday was Saturday.</p></div>
+    <div class="solution">{week:Saturday=yesterday,Sunday=today:hops}<p>Yesterday comes before today.</p><p>Go back one day from Sunday.</p><p>Yesterday was Saturday.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which month comes after March?</p>
@@ -89,7 +89,7 @@
     <p class="qtext">How many days are in 2 weeks?</p>
     <ol class="ladder"><li>One week is 7 days.</li><li>Add 7 and 7.</li></ol>
     <ul class="wrong"><li data-if="7">That is 1 week. Add 7 more.</li><li data-if="9">That is 7 add 2. Add 7 and 7.</li></ul>
-    <div class="solution"><p>One week has 7 days.</p><p>2 weeks is 7 add 7.</p><p>7 add 7 makes 14 days.</p></div>
+    <div class="solution">{objects:counter:14:groups:2:ring:2}<p>One week has 7 days.</p><p>2 weeks is 7 add 7.</p><p>7 add 7 makes 14 days.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which comes first in a day?</p>
@@ -109,7 +109,7 @@
       <li data-why="Friday is tomorrow. Today is the day before.">Friday</li>
     </ul>
     <ol class="ladder"><li>Today comes before tomorrow.</li><li>Go back one day from Friday.</li></ol>
-    <div class="solution"><p>Today comes before tomorrow.</p><p>Thursday comes before Friday.</p><p>So today is Thursday.</p></div>
+    <div class="solution">{week:Thursday=today,Friday=tomorrow}<p>Today comes before tomorrow.</p><p>Thursday comes before Friday.</p><p>So today is Thursday.</p></div>
   </div>
 </section>
 
@@ -123,7 +123,7 @@
     <ul class="ks1-examples"><li data-fits="true">Today is Monday</li><li data-fits="true">Today is Wednesday</li><li data-fits="false">Today is Friday</li></ul>
     <ul class="wrong"><li data-if="yes">Think about Friday.</li><li data-if="no">Think about Monday.</li></ul>
     <ol class="ladder"><li>Find the day after each one.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>It depends on the day.</p><p>After Monday comes Tuesday, a school day.</p><p>After Friday comes Saturday. No school.</p></div>
+    <div class="solution">{week:Monday=today,Tuesday=tomorrow:hops}{week:Friday=today,Saturday=tomorrow:hops}<p>It depends on the day.</p><p>After Monday comes Tuesday, a school day.</p><p>After Friday comes Saturday. No school.</p></div>
   </div>
 </section>
 

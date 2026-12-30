@@ -4,7 +4,7 @@ import { violations } from './support/axe-violations';
 // The picture inside a reason (docs/ks1-recommendations.md R4), once it is on show on a small phone: seen, above the words,
 // inside the screen, and clean for a screen reader. One mission for each kind of picture. That each picture is of its own
 // sum is test-unit/ks1-reason-pictures.test.mjs.
-const missions = ['y1-bonds-10', 'y1-sub-20', 'y1-fact-families', 'y1-equal-groups', 'y1-quarters', 'y1-tens-ones', 'y1-compare', 'y1-count-100'];
+const missions = ['y1-bonds-10', 'y1-sub-20', 'y1-fact-families', 'y1-equal-groups', 'y1-quarters', 'y1-tens-ones', 'y1-compare', 'y1-count-100', 'y1-shapes-2d', 'y2-md-problems', 'y2-times-5', 'y2-money', 'y2-time-five-minutes', 'y2-tens-ones'];
 
 for (const scheme of ['light', 'dark'] as const) {
   for (const id of missions) {

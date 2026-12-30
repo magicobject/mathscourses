@@ -13,14 +13,15 @@ test('every card of the Courses page is read, with its name and address', () => 
   assert.equal(courses.find((course) => course.folder === 'ks2/').name, 'KS2 Maths Missions, Years 3 to 6');
 });
 
-test('the list links every open course once, KS1 among them, and leaves out University', () => {
+test('the list links every course once, KS1 among them, and leaves out University', () => {
   const list = renderCourseList(courses);
-  for (const course of courses.filter((candidate) => candidate.isOpen && !candidate.offList)) {
+  for (const course of courses.filter((candidate) => !candidate.offList)) {
     assert.equal(list.split(`href="courses/${course.folder}"`).length - 1, 1, course.name);
   }
   assert.match(list, /<li><a href="courses\/ks1\/">KS1 Maths Missions<\/a>, Years 1 and 2\.<\/li>/);
   assert.doesNotMatch(list, /work in progress|university/i);
-  assert.doesNotMatch(renderCourseMap(courses), /university|<a /i);
+  assert.doesNotMatch(renderCourseMap(courses), /work in progress|university|<a /i);
+  assert.throws(() => coursesFromCoursesPage('<div class="card"><h3>A course</h3></div>'), /no heading or no address/);
 });
 
 test('the boxes of the map stay inside it and do not overlap', () => {

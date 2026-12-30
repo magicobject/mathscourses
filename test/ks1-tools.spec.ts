@@ -489,3 +489,33 @@ for (const [mission, kind, presses, sayings] of TOOL_SAYS) {
     expect((await played(page)).slice(-clips.length), 'and nothing after it').toEqual(clips);
   });
 }
+
+for (const [width, narrowest] of [[320, 31], [390, 38], [430, 42], [480, 47]] as const) {
+  test(`/courses/ks1/y1-count-100.html: the number track is as wide as a ${width}px screen, still in rows of ten, with no sideways scroll`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/courses/ks1/y1-count-100.html');
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const square = (number: number) => page.getByRole('button', { name: `Start from ${number}`, exact: true });
+    const [one, ten, eleven, hundred] = await Promise.all([1, 10, 11, 100].map(async (number) => (await square(number).boundingBox())!));
+    expect(one.width).toBeGreaterThanOrEqual(narrowest);
+    expect(one.height).toBeGreaterThanOrEqual(56);
+    expect(ten.y, 'ten squares in a row').toBe(one.y);
+    expect(eleven.x, '10 more is the square below').toBeCloseTo(one.x, 0);
+    expect(one.x).toBeGreaterThanOrEqual(0);
+    expect(hundred.x + hundred.width).toBeLessThanOrEqual(width);
+    expect(await square(100).evaluate((cell) => cell.scrollWidth <= cell.clientWidth), '100 fits its square').toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
+test('/courses/ks1/y1-add-20.html: "Hide the Listen buttons" in Reading options hides them, one step at a time and with the whole page on show', async ({ page }) => {
+  await page.goto(PAGE);
+  const listen = page.getByRole('button', { name: /^Listen/ });
+  await expect(listen.first()).toBeVisible();
+  await page.locator('.ks1-controls summary', { hasText: 'Reading options' }).click();
+  await page.getByRole('button', { name: 'Hide the Listen buttons' }).click();
+  await expect(listen).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await expect(listen).toHaveCount(0);
+});

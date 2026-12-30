@@ -23,11 +23,12 @@ export function numbersDrawn(name, rest) {
     const [, start, jumps] = /start=(\d+):jumps=([+\-\d,]+)/.exec(rest);
     const steps = jumps.split(',').map(Number);
     const end = Number(start) + steps.reduce((sum, step) => sum + step, 0);
-    return [Number(start), end];
+    // Counting in equal steps from 0 ("Count in 2s up to 14.") need not say the 0 it starts from.
+    return start === '0' && steps.every((step) => step === steps[0]) ? [end] : [Number(start), end];
   }
   if (name === 'bar') return numbers(/^(\d+):(\d+),(\d+)$/);
   if (name === 'ten-frame' && rest.endsWith(':empty')) { const count = Number.parseInt(rest, 10); return [count, 10 - count, 10]; }
-  if (name === 'tens-ones') return numbers(/^(\d+):(\d+)$/);
+  if (name === 'tens-ones') { const both = numbers(/^(\d+):(\d+)$/); if (both) return [both[0] * 10 + both[1]]; }
   const away = numbers(/^[a-z]+:(\d+):away:(\d+)$/);
   if (away) return away[0] === away[1] ? [away[0]] : [...away, away[0] - away[1]];
   const split = numbers(/(\d+):split:(\d+)$/);
@@ -46,7 +47,7 @@ export function wayOf(name, rest) {
   return /:split:|jumps=\+/.test(rest) ? 'on' : '';
 }
 const SAYS_BACK = /take away|\bback\b|\bless\b|&minus;/i;
-const SAYS_ON = /\badd\b|\bon\b|\bmore\b|\bcounts? \d|\bcount up\b|\bcounts in\b|\bcomes\b/i;
+const SAYS_ON = /\badd\b|\bon\b|\bmore\b|\bcounts? \d|\bcount up\b|\bcounts? in\b|\bjumps?\b|\bgroups of\b|\bcomes\b/i;
 
 /** The questions of a page as { words, tokens }: what is said in the question and reason, and the pictures of the reason. */
 export function reasonsOf(html) {
