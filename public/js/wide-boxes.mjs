@@ -6,29 +6,44 @@
 const HOLDERS = 'p, li, td, th, div, figcaption, summary';
 const LABELS = { formula: 'Formula, scroll sideways to see all of it', table: 'Table, scroll sideways to see all of it' };
 
-// A pixel or two past the text column sits in the margin beside it and is not worth a box; anything past the page is.
-const SPILL_ALLOWED_PX = 2;
-
 const SMALLEST_FORMULA_PX = 12;
 
-// Judged by the content's own width, not where it happens to sit: a heading word too long for the phone can make a
-// paragraph wider than the screen, and a short formula on its far side needs no box.
-function isTooWide(contentWidthPx, holder) {
+// A formula a little wider than its text may use the space beside it, up to this close to the edge of its card or the
+// screen: seen whole there, it is better than in a box that hides its end.
+const CARDS = '.q, .worked, .flip-side, .key, .callout, .check-line, .g-entry, .scroll-own';
+const CLEAR_OF_EDGE_PX = 4;
+const SPILL_IN_A_CELL_PX = 2;
+
+function roomFor(holder) {
   const style = getComputedStyle(holder);
   const box = holder.getBoundingClientRect();
   const insideLeftPx = box.left + parseFloat(style.paddingLeft || '0');
-  const insideWidthPx = box.right - parseFloat(style.paddingRight || '0') - insideLeftPx;
-  return contentWidthPx > insideWidthPx + SPILL_ALLOWED_PX || contentWidthPx > document.documentElement.clientWidth - insideLeftPx;
+  // The next cell of a table is not spare space.
+  if (holder.closest('td, th')) return box.right - parseFloat(style.paddingRight || '0') - insideLeftPx + SPILL_IN_A_CELL_PX;
+  // A card with no padding of its own (a "Check my answer" fold in a worked example) shares the space of the one around it.
+  let card = holder.closest(CARDS);
+  while (card && parseFloat(getComputedStyle(card).paddingRight || '0') === 0) card = card.parentElement.closest(CARDS);
+  const cardRightPx = card?.getBoundingClientRect().right ?? Infinity;
+  return Math.min(cardRightPx, document.documentElement.clientWidth) - CLEAR_OF_EDGE_PX - insideLeftPx;
 }
 
-// Only attributes that change are written, so a box that stays a box keeps the keyboard focus.
+// Judged by the content's own width, not where it happens to sit: a heading word too long for the phone can make a
+// paragraph wider than the screen, and a short formula on its far side needs no box.
+const isTooWide = (contentWidthPx, holder) => contentWidthPx > roomFor(holder);
+
+const dropTabStop = (box) => ['tabindex', 'role', 'aria-label'].forEach((name) => box.removeAttribute(name));
+
+// Only attributes that change are written, so a box that stays a box keeps the keyboard focus. One that no longer scrolls
+// while it has the focus stays a Tab stop until the focus moves on.
 function setScrolling(box, scrolls, label) {
   box.classList.toggle('scroll-own', scrolls);
-  if (scrolls) {
+  if (scrolls && box.scrollWidth > box.clientWidth + 1) {
     box.setAttribute('tabindex', '0');
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', label);
-  } else ['tabindex', 'role', 'aria-label'].forEach((name) => box.removeAttribute(name));
+  } else if (document.activeElement === box) {
+    box.addEventListener('blur', () => { if (box.scrollWidth <= box.clientWidth + 1) dropTabStop(box); }, { once: true });
+  } else dropTabStop(box);
 }
 
 // Put `content` in a box the first time it is too wide; the box does nothing while it does not have the class.
@@ -38,6 +53,13 @@ function boxFor(content, tag) {
   box.dataset.wideBox = '';
   content.before(box);
   box.append(content);
+  // The full stop or comma after a formula stays with it, not alone on the next line.
+  const after = box.nextSibling;
+  const punctuation = tag === 'span' && after instanceof Text ? after.data.match(/^[.,;:?!]+/)?.[0] : undefined;
+  if (punctuation) {
+    after.deleteData(0, punctuation.length);
+    box.append(punctuation);
+  }
   return box;
 }
 
@@ -58,16 +80,23 @@ function fit(content, holder) {
   } else if (wrapper) setScrolling(wrapper, false, label);
 }
 
-// An answer button cannot hold a second Tab stop, so a formula too wide for one is drawn just small enough to fit.
-function shrinkIntoControl(math, control) {
-  if (!math.isConnected || !control.getClientRects().length) return;
-  math.style.removeProperty('font-size');
-  const style = getComputedStyle(control);
-  const roomPx = control.clientWidth - parseFloat(style.paddingLeft || '0') - parseFloat(style.paddingRight || '0');
-  const widthPx = Math.max(math.getBoundingClientRect().width, math.scrollWidth);
-  if (widthPx <= roomPx) return;
-  const fittingSizePx = parseFloat(getComputedStyle(math).fontSize) * (roomPx / widthPx) * 0.98;
-  math.style.setProperty('font-size', `${Math.max(SMALLEST_FORMULA_PX, Math.floor(fittingSizePx))}px`, 'important');
+// An answer button cannot hold a second Tab stop, so a formula too wide for one is drawn just small enough to fit. All the
+// answers to a question shrink together: one smaller than the rest would look like a hint.
+function shrinkIntoControls(controls) {
+  const formulas = controls.filter((control) => control.getClientRects().length)
+    .flatMap((control) => [...control.querySelectorAll('math, .ks3 .m')].map((formula) => ({ control, formula })));
+  formulas.forEach(({ formula }) => formula.style.removeProperty('font-size'));
+  const measured = formulas.map(({ control, formula }) => {
+    const style = getComputedStyle(control);
+    const roomPx = control.clientWidth - parseFloat(style.paddingLeft || '0') - parseFloat(style.paddingRight || '0');
+    const widthPx = Math.max(formula.getBoundingClientRect().width, formula.scrollWidth);
+    return { formula, sizePx: parseFloat(getComputedStyle(formula).fontSize), share: roomPx / widthPx };
+  });
+  const smallestShare = Math.min(1, ...measured.map(({ share }) => share));
+  if (smallestShare === 1) return;
+  measured.forEach(({ formula, sizePx }) => {
+    formula.style.setProperty('font-size', `${Math.max(SMALLEST_FORMULA_PX, Math.floor(sizePx * smallestShare * 0.98))}px`, 'important');
+  });
 }
 
 // A table that a page already keeps in a scrolling region of its own needs no second box.
@@ -112,7 +141,7 @@ export function boxWideContent(main) {
     within('math, .ks3 .m').forEach((math) => {
       const control = math.closest('button, label');
       if (control) {
-        watch(math, control, () => shrinkIntoControl(math, control));
+        watch(math, control, () => shrinkIntoControls([...(control.closest('.mc')?.querySelectorAll('button, label') ?? [control])]));
         return;
       }
       // A table and a display equation scroll as a whole, except an answer key's table, whose text columns stay in view.

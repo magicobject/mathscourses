@@ -35,10 +35,11 @@ h1,h2,h3,h4{
   font-weight:600;
 }
 /* A heading stops growing at a share of the screen's width: at the courses' larger reading sizes (book.css, .read-big1 to 3)
-   one long word would otherwise be wider than a phone. At the usual size that is never reached at 320px or wider. */
-h1{font-size:min(clamp(2.1rem,4vw,3.1rem),10.5vw);}
-h2{font-size:min(clamp(1.5rem,2.6vw,2rem),9vw);}
-h3{font-size:1.2rem;}
+   one long word would otherwise be wider than a phone. The usual size only reaches it below 354px, where "Transformations"
+   would not fit its line. Each level stays larger than the next. */
+h1{font-size:min(clamp(2.1rem,4vw,3.1rem),9.5vw);}
+h2{font-size:min(clamp(1.5rem,2.6vw,2rem),8.6vw);}
+h3{font-size:min(1.2rem,7.8vw);}
 p{margin:0 0 1em;color:var(--ink-soft);}
 a{color:var(--navy-mid);}
 a:hover{color:var(--gold);}

@@ -99,14 +99,14 @@
    Colours are existing pairings only (ink and ink-soft on white, the strand border). */
 /* "Why learn this?" (scripts/build-course-connections.mjs): body ink and the link colour on white, as in the roadmap. */
 .connect{background:var(--white);border:1px solid var(--line);border-top:6px solid var(--strand);border-radius:var(--radius);padding:12px 20px 14px;margin:20px 0;}
-.connect h2{font-size:1.3rem;margin:0 0 8px;}
+.connect h2{font-size:min(1.3rem,8.6vw);margin:0 0 8px;}
 .connect p{margin:.5em 0;}
 .connect-lead{font-size:1.15em;color:var(--navy);}
 .connect-story a{display:inline-block;padding:10px 0;}
 .connect summary{cursor:pointer;font-weight:600;padding:10px 0;}
 .connect ul{margin:0 0 .5em;padding-left:1.3em;}
 .roadmap{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--strand);border-radius:0 var(--radius) var(--radius) 0;padding:12px 20px 14px;margin:20px 0;}
-.roadmap h2{font-size:1.15rem;margin:0 0 8px;}
+.roadmap h2{font-size:min(1.15rem,8.6vw);margin:0 0 8px;}
 .roadmap ol{margin:0;padding-left:1.6em;}
 .roadmap li{margin:0;}
 .roadmap li a{font-weight:600;display:block;padding:6px 0;}
@@ -166,7 +166,7 @@
 
 /* ---------- before you start / unlocks ---------- */
 .bys{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--strand);border-radius:var(--radius);padding:8px 24px 14px;margin:22px 0;}
-.bys h2{font-size:1.2rem;margin-top:12px;}
+.bys h2{font-size:min(1.2rem,8.6vw);margin-top:12px;}
 .needs{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px;}
 .needs li{color:var(--ink);}
 .needs li.planned{color:var(--ink-soft);}
@@ -245,7 +245,11 @@
    not scroll sideways. Measured by test/support/scroll-boxes.ts. */
 .book .scroll-own{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 8px;background:var(--tint,var(--paper));border-radius:8px;}
 /* Screen-reader words inside a table are placed against its box, not the page, or they widen the page. */
-.book div.scroll-own{position:relative;padding:0;}
+.book div.scroll-own{position:relative;padding:0;container-type:inline-size;}
+/* The caption keeps to the box's width and stays in view while the table scrolls. */
+.book .scroll-own > table > caption{position:sticky;left:0;max-width:100cqw;box-sizing:border-box;}
+/* A narrow column breaks between words, never one letter to a line. */
+.book .data-table :is(th,td){overflow-wrap:break-word;}
 /* The page header is dark with pale words, so a box there keeps the header's own background. */
 .book .hero .scroll-own{background:transparent;}
 .book .hero .scroll-own:focus-visible{outline-color:var(--white);}
@@ -374,7 +378,7 @@ html.read-ruler-on .read-ruler{display:block;}
 .practice-topics input{width:20px;height:20px;accent-color:var(--navy);}
 .practice-status{color:var(--ink);font-weight:600;}
 .words-strip{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--c-term);border-radius:var(--radius);padding:8px 22px 12px;margin:18px 0;}
-.words-strip h2{font-size:1.15rem;margin-top:10px;}
+.words-strip h2{font-size:min(1.15rem,8.6vw);margin-top:10px;}
 .words-strip dl{margin:0;display:grid;gap:6px;}
 .words-strip dt{font-weight:700;}
 .words-strip dd{margin:0 0 4px;color:var(--ink);}
@@ -484,7 +488,7 @@ body nav.mainnav a{display:inline-flex;align-items:center;min-height:44px;}
 .dq{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:12px 0;}
 .dq .q-input{width:100%;max-width:260px;}
 .diag-results{margin:18px 0;}
-.diag-results h2{font-size:1.3rem;}
+.diag-results h2{font-size:min(1.3rem,8.6vw);}
 .diag-start{padding-left:1.4em;}
 .diag-start li{margin-bottom:6px;}
 .diag-list{list-style:none;margin:0 0 8px;padding:0;}
@@ -516,7 +520,7 @@ footer li a{display:inline-block;padding:.45rem .25rem;}
 .g-entry.strand-geometry{--strand:var(--c-geometry);}
 .g-entry.strand-probability{--strand:var(--c-probability);}
 .g-entry.strand-statistics{--strand:var(--c-statistics);}
-.g-entry h3{margin:.7em 0 .3em;font-size:1.3rem;color:var(--strand);}
+.g-entry h3{margin:.7em 0 .3em;font-size:min(1.3rem,7.2vw);color:var(--strand);}
 .g-entry p{color:var(--ink);margin-bottom:.5em;}
 .g-def{font-size:1.04rem;}
 .g-example{background:var(--paper);border-radius:8px;padding:8px 12px;}
@@ -977,7 +981,7 @@ section[hidden]{display:none !important;}
 
 /* A long one-word title ("Transformations: answers") is wider than a 320px phone at the hero's size, and the hero clips it. */
 @media (max-width:360px){
-  .book.gcse .hero h1{font-size:min(1.75rem,8.75vw);}
+  .book.gcse .hero h1{font-size:min(1.75rem,9.5vw);}
 }
 
 /* The same 12px floor above 480px, where the column is still narrow or two "Flip it" cards share it. GCSE only, and inside
