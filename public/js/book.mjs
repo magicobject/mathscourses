@@ -987,6 +987,25 @@ function enhanceChecklists() {
 
 // ---------- terms: tap a teal word for its meaning ----------
 
+/**
+ * A pop-up picture is a copy, so its stripes and clip shapes have the same ids as the hidden original. The browser
+ * finds the hidden one first and draws no stripes, or clips nothing. Give the copy's own fills and clips new ids.
+ */
+function giveOwnFillIds(pictureCopy, popUpId) {
+  const shapes = Array.from(pictureCopy.querySelectorAll('*'));
+  const definitions = new Map(shapes.filter((shape) => shape.id).map((shape) => [shape.id, shape]));
+  const usedIds = new Set();
+  for (const attribute of shapes.flatMap((shape) => Array.from(shape.attributes))) {
+    if (!attribute.value.includes('url(#')) continue;
+    attribute.value = attribute.value.replace(/url\(#([^)]+)\)/g, (reference, fillId) => {
+      if (!definitions.has(fillId)) return reference;
+      usedIds.add(fillId);
+      return `url(#${popUpId}-${fillId})`;
+    });
+  }
+  for (const fillId of usedIds) definitions.get(fillId).id = `${popUpId}-${fillId}`;
+}
+
 function enhanceTerms() {
   let open = null;
   let hideTimer = null;
@@ -1018,6 +1037,7 @@ function enhanceTerms() {
     if (fig) {
       const box = el('span', { class: 'term-pop-fig' });
       box.innerHTML = fig.innerHTML;
+      giveOwnFillIds(box, id);
       pop.append(box);
     }
     const more = el('a', { class: 'term-pop-more', href: link.getAttribute('href'), text: 'Full entry in the glossary \u2192' });
