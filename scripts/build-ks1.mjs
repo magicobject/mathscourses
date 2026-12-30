@@ -2,22 +2,25 @@
 // Builds the KS1 course (public/courses/ks1/) from src/book/ks1/. scripts/build.mjs runs this after the KS2 build.
 // Plan: docs/ks1-plan.md. Every mission is a folder (src/book/ks1/missions/<id>/); one with page.html is live and gets
 // its own page, the rest are shown on the hub as "coming soon". Nothing here is a hand-kept list.
-// Work in progress (owner decision, 20 Dec 2026): the hub and the missions written so far are built and linked from the
-// Courses page, marked as a work in progress, and stay noindex until the owner has reviewed the course.
+// Open (owner decision, 29 Dec 2026): the hub and every mission are indexed and linked like the other courses. The
+// preview pages below stay noindex and unlinked.
 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, loadMissions } from '../src/book/ks1/load.mjs';
 import { buildGraph, renderFraction } from './book-lib.mjs';
+import { addCharacters } from '../src/book/ks1/characters.mjs';
 import { writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { loadShell } from './page-shell.mjs';
 import { readFileSync } from 'node:fs';
 import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
 import { nextMission, teaser, renderEnding, addEnding } from '../src/book/ks1/ending.mjs';
-import { slipSentences } from '../src/book/ks1/slip-messages.mjs';
+import { slipSentences, helpSentences, choiceLines } from '../src/book/ks1/slip-messages.mjs';
+import { WORDS as ANSWER_WORDS, VERDICT_WORDS } from '../public/js/ks1-answers.mjs';
 import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from '../public/js/book-praise.mjs';
+import { toolSayingGroups } from '../public/js/ks1-tool-says.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOOK = 'ks1';
@@ -54,23 +57,29 @@ function renderYear(year) {
 }
 
 function renderHub() {
-  // The note follows the missions themselves, so it cannot say "still writing" once every mission is live.
-  const note = missions.every((mission) => mission.status === 'live')
-    ? 'All the missions are written. We are still checking them, so some may change.'
-    : 'We are still writing this course. The missions marked &ldquo;Coming soon&rdquo; are not ready yet, and the ones that are ready may change.';
   return `<main class="book ks1" data-book-page="hub">
   <section class="ks1-hero">
     <h1>Maths missions for Years 1 and 2</h1>
-    <p class="ks1-lead">Short, friendly maths missions for ages 5 to 7. Count, play and wonder with Pip, Dot, Duck and Captain Count.</p>
+    <p class="ks1-lead">Short, friendly maths missions for ages 5 to 7. Count, play and wonder with Pip, Dot and Duck.</p>
     <p>Your progress stays on this device. Nothing is sent anywhere.</p>
-    <p class="ks1-note ks1-wip"><strong>Work in progress.</strong> ${note}</p>
     <div class="ks1-controls" data-ks1-controls></div>
   </section>
+  <nav class="ks1-years ks1-adults" aria-label="For grown-ups">
+    <ul><li><a href="parents.html">For parents and carers</a></li></ul>
+  </nav>
   <nav class="ks1-years" aria-label="Jump to a year">
     <ul>${YEARS.map((year) => `<li><a href="#year-${year}">Year ${year}</a></li>`).join('')}</ul>
   </nav>
   ${YEARS.map(renderYear).join('\n  ')}
 </main>`;
+}
+
+// The guide for parents and carers (src/pages/courses/ks1/parents.html, as KS2 has): the counts come from the mission
+// folders, so the page never has a typed number of missions to go stale.
+function renderGrownUpPage(file) {
+  return readFileSync(join(root, `src/pages/courses/${BOOK}/${file}.html`), 'utf8').trimEnd()
+    .replaceAll('{mission-count}', () => String(missions.length))
+    .replace(/\{y(\d)-count\}/g, (_, year) => String(missions.filter((mission) => mission.year === Number(year)).length));
 }
 
 // The stage preview (plan phase 0 prototype): one hand-written page in src/book/ks1/preview/ that shows how a mission will
@@ -116,12 +125,19 @@ ${lines.map(sentences).join('\n')}
   </section>`;
   // A mission's own messages for the slips it expects, a sentence to a line, so each has its recording too.
   const slips = inCourseOrder.filter((mission) => mission.pageFile).map((mission) => {
-    const lines = slipSentences(expandFigures(readFileSync(mission.pageFile, 'utf8'), mission.id));
-    return lines.length === 0 ? '' : `  <section class="ks1-step" data-step-label="${esc(mission.title)}">
+    // Its clues and its worked answers are said aloud too (29 Dec 2026), so they are listed with the slip messages.
+    const page = expandFigures(readFileSync(mission.pageFile, 'utf8'), mission.id);
+    const lines = [...new Set([...slipSentences(page), ...helpSentences(page)])];
+    // The things to choose are read after the question (29 Dec 2026): each is a line too, with a fraction left as markup
+    // so that the voice is given what it is given on the mission page.
+    const said = new Set(lines);
+    const choices = choiceLines(page).filter((choice) => !said.has(choice)).map((choice) => choice.replace(/\{frac:([^}]+)\}/g, (_, body) => renderFraction(body)));
+    return lines.length + choices.length === 0 ? '' : `  <section class="ks1-step" data-step-label="${esc(mission.title)}">
     <h2>${esc(mission.title)}</h2>
-${lines.map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
+${[...lines.map((line) => `    <p class="say">${esc(line)}</p>`), ...choices.map((choice) => `    <p class="say">${choice}</p>`)].join('\n')}
   </section>`;
   }).filter(Boolean).join('\n');
+  // What a tool says after the child moves it (public/js/ks1-tool-says.mjs): every number and short phrase, a line each.
   return `<main class="book ks1 ks1-y1" data-book-page="topic" data-topic="ks1-feedback-preview">
 <header class="ks1-stage-bar">
   <a class="ks1-stage-back" href="index.html">All missions</a>
@@ -133,7 +149,15 @@ ${part('Right with a clue', KS1_PRAISE['after-clues'])}
 ${part('Right after another go', KS1_PRAISE['after-a-slip'])}
 ${part('Right after the answer was shown', [...KS1_PRAISE['after-the-answer'], KS1_HERE_IS_WHY])}
 ${part('Not right yet', [...KS1_NUDGES, KS1_STILL_STUCK])}
+  <section class="ks1-step" data-step-label="Is it true?">
+    <h2>Is it true?</h2>
+${[ANSWER_WORDS.claimQuestion, ANSWER_WORDS.exampleQuestion, ...Object.values(VERDICT_WORDS)].map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
+  </section>
 ${slips}
+${toolSayingGroups().map((group) => `  <section class="ks1-step" data-step-label="${esc(group.heading)}">
+    <h2>${esc(group.heading)}</h2>
+${group.lines.map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
+  </section>`).join('\n')}
 </main>`;
 }
 
@@ -149,17 +173,15 @@ function renderMission(mission) {
   <div class="ks1-controls" data-ks1-controls></div>
 </header>
 <h1 class="ks1-stage-title">${esc(mission.title)}</h1>
-<p class="ks1-wip-line">Work in progress</p>
 <p class="progress-line" data-topic-progress aria-live="polite" hidden></p>
 ${renderContents(mission, steps)}
-${steps}
+${addCharacters(steps)}
 </main>`;
 }
 
 const missionPages = missions.filter((mission) => mission.status === 'live').map((mission) => ({
   slug: `courses/${BOOK}/${mission.id}`,
   canonicalPath: `courses/${BOOK}/${mission.id}.html`,
-  robots: 'noindex, nofollow',
   unit: mission,
   title: `${mission.title} | KS1 Maths Missions | Maths Courses`,
   description: `${mission.kid}. Year ${mission.year}, ${mission.strandName}.`,
@@ -170,10 +192,15 @@ const pages = [
   {
     slug: `courses/${BOOK}/index`,
     canonicalPath: `courses/${BOOK}/`,
-    robots: 'noindex, nofollow', // until the pilot has passed (plan section 13)
     title: 'KS1 Maths Missions | Maths Courses',
-    description: 'Maths missions for Key Stage 1 (Years 1 and 2), a work in progress.',
+    description: 'Free maths missions for Key Stage 1 (Years 1 and 2, ages 5 to 7), read aloud, with counters, ten frames and number lines.',
     content: renderHub(),
+  },
+  {
+    slug: `courses/${BOOK}/parents`,
+    title: 'For parents and carers | KS1 Maths Missions | Maths Courses',
+    description: 'How the KS1 maths missions work, what the voice does, how to sit alongside your child, and what is kept on your device.',
+    content: renderGrownUpPage('parents'),
   },
   {
     slug: `courses/${BOOK}/answers-preview`,
@@ -213,7 +240,7 @@ const searchPages = writeBookPages({
     active: null,
     extraCss: ['css/book.css', 'css/ks1.css'],
     extraBootScripts: ['js/book-boot.js'],
-    extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs', 'js/ks1-number-line.mjs', 'js/ks1-part-whole.mjs', 'js/ks1-balance.mjs', 'js/ks1-array.mjs', 'js/ks1-place-value.mjs', 'js/ks1-number-track.mjs', 'js/ks1-coins.mjs', 'js/ks1-clock.mjs', 'js/ks1-gauge.mjs', 'js/ks1-turn.mjs', 'js/ks1-answers.mjs', 'js/ks1-sounds.mjs', 'js/ks1-rewards.mjs', 'js/ks1-help.mjs', 'js/ks1-voice.mjs'],
+    extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs', 'js/ks1-number-line.mjs', 'js/ks1-part-whole.mjs', 'js/ks1-balance.mjs', 'js/ks1-array.mjs', 'js/ks1-place-value.mjs', 'js/ks1-number-track.mjs', 'js/ks1-coins.mjs', 'js/ks1-clock.mjs', 'js/ks1-gauge.mjs', 'js/ks1-turn.mjs', 'js/ks1-corners.mjs', 'js/ks1-answers.mjs', 'js/ks1-number-keys.mjs', 'js/ks1-sounds.mjs', 'js/ks1-rewards.mjs', 'js/ks1-help.mjs', 'js/ks1-voice.mjs'],
   },
   unitKind: 'Mission',
   unitSub: (mission) => `Year ${mission.year}`,

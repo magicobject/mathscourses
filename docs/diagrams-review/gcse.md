@@ -145,3 +145,18 @@ Choices that differ from a finding's wording:
 - So that the pictures stay readable on a phone: GCSE-01 has three charts, GCSE-16 three galleries, GCSE-72 one small picture for each chord, and GCSE-67 and GCSE-69 stack their two pictures.
 - GCSE-45 draws no line of best fit, because the figure directly below shows one. GCSE-53 has a second picture, for adding.
 - Left as the finding asked, though later questions use the same facts: the diagonals and lines of symmetry pictures for GCSE-16. The table above them already states those facts.
+
+## Known faults still to fix: labels crossed with GitHub's wider lettering
+
+These labels are clear on the laptop, or were already crossed before the label sweep, and are crossed with the wider lettering the CI machines draw. None was made worse by the sweep. Each has its own entry in `ALLOWED_CROSSINGS` in `test/gcse-figure-text.spec.ts`; remove the entry when the picture is fixed, and check it with that lettering installed.
+
+| Page | Picture | Label | What crosses it |
+| --- | --- | --- | --- |
+| `functions-graphs.html` | `fg1`, `fg10`, `fg11`, `fg13`, `fg15` | "1" | the graph's line |
+| `functions-graphs.html` | `fg15` | "−1" | the graph's line |
+| `simultaneous-equations.html` | `sm-lq3` | "1" | a graph line |
+| `simultaneous-equations.html` | `sm-lq4` | "−1" | a graph line |
+| `trigonometry.html` | `tgg-7` | "Q" | a drawn line |
+| `vectors.html` | `ve3` | "b" | a drawn line |
+| `sequences.html` | pop-up "quadratic sequence" | "first differences", "second differences (the same)" | the edges of their boxes |
+| `circle-theorems.html` | pop-up "alternate segment theorem" | "Q" | the outline behind it hides the point beside it |

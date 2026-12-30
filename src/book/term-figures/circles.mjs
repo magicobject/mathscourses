@@ -41,7 +41,7 @@ export const FIGS = {
   'sector': (() => {
     const [a0, a1] = [15, 105];
     return fig('A circle with a slice shaded, like a slice of pie, between two radii and the part of the edge between them, labelled as a sector',
-      `${outline({ fill: '#fff' })}${sectorPath(C, R, a0, a1, { fill: FILL.pink, stroke: COL.pink, w: 4 })}${centre()}${txt(...ON(60, 40).map((n, i) => (i ? n + 5 : n)), 'sector', { color: COL.pink, size: 17, halo: false })}`);
+      `${outline({ fill: '#fff' })}${sectorPath(C, R, a0, a1, { fill: FILL.pink, stroke: COL.pink, w: 4 })}${centre()}${txt(...ON(60, 50).map((n, i) => (i ? n + 5 : n)), 'sector', { color: COL.pink, size: 17, halo: false })}`);
   })(),
 
   'segment': (() => {

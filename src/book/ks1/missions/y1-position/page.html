@@ -34,14 +34,11 @@
   <p class="say">Pip is back at the start.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 questions.">
   <h2>Try it</h2>
   <div class="q" data-type="mc">
     {scene:ball=2.2,cup=2.1,pen=2.3,sock=1.2}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">What is above the ball?</p>
     <ul class="options">
       <li data-correct>cup</li>
@@ -49,7 +46,7 @@
       <li data-why="The sock is left of the ball.">sock</li>
     </ul>
     <ol class="ladder"><li>Above means higher up.</li><li>Look over the ball.</li></ol>
-    <div class="solution"><p>The cup is above the ball.</p></div>
+    <div class="solution"><p>Above means higher up.</p><p>The cup is higher than the ball.</p><p>So the cup is above the ball.</p></div>
   </div>
   <div class="q" data-type="mc">
     {scene:tree=2.2,bird=1.2,frog=3.2,boat=2.3}
@@ -60,7 +57,7 @@
       <li data-why="The boat is below.">boat</li>
     </ul>
     <ol class="ladder"><li>Hold up your left hand.</li><li>Which side is that?</li></ol>
-    <div class="solution"><p>The bird is on the left.</p></div>
+    <div class="solution"><p>Look to the left side of the tree.</p><p>The bird is there.</p><p>So the bird is left of the tree.</p></div>
   </div>
   <div class="q" data-type="mc">
     {scene:hen=2.2,pig=2.3,cow=2.1,duck=3.2}
@@ -71,7 +68,7 @@
       <li data-why="The duck is right of the hen.">duck</li>
     </ul>
     <ol class="ladder"><li>Below means lower down.</li><li>Look under the hen.</li></ol>
-    <div class="solution"><p>The pig is below the hen.</p></div>
+    <div class="solution"><p>Below means lower down.</p><p>The pig is lower than the hen.</p><p>So the pig is below the hen.</p></div>
   </div>
   <div class="q" data-type="mc">
     {scene:shoe=2.2,hat=1.2,flower=3.2,apple=2.1}
@@ -82,22 +79,45 @@
       <li data-why="The apple is above.">apple</li>
     </ul>
     <ol class="ladder"><li>Hold up your right hand.</li><li>Look that way.</li></ol>
-    <div class="solution"><p>The flower is on the right.</p></div>
+    <div class="solution"><p>Look to the right side of the shoe.</p><p>You see the flower.</p><p>So the flower is right of the shoe.</p></div>
   </div>
   <div class="q" data-answers="3" data-mode="value">
-    <p class="qtext">Pip goes forwards 5 steps, back 2. How far now?</p>
-    <ol class="ladder"><li>Back takes steps away.</li><li>Take 2 from 5.</li></ol>
-    <ul class="wrong"><li data-if="7">That adds them. Back takes away.</li><li data-if="2">That is the way back.</li></ul>
-    <div class="solution"><p>5 take away 2 is 3.</p></div>
+    {line:0-5:start=0:jumps=+1,+1,+1,+1,+1}
+    <p class="qtext">Pip starts at 0. Pip goes forwards 5 steps, then back 2. Which number is Pip on now?</p>
+    <ol class="ladder"><li>Pip goes forwards from 0 to 5.</li><li>Now go back 2 steps from 5.</li></ol>
+    <ul class="wrong"><li data-if="7">That goes forwards 2 more. Go back 2.</li><li data-if="2">That is how many steps back. Start at 5.</li><li data-if="5">Pip is there first. Now go back 2.</li></ul>
+    <div class="solution">{line:0-5:start=5:jumps=-1,-1}<p>Pip goes forwards from 0 to 5.</p><p>Then Pip goes back 2 steps.</p><p>5 take away 2 is 3.</p><p>So Pip is on 3.</p></div>
   </div>
   <div class="q" data-type="mc">
+    {dot-faces-you}
     <p class="qtext">Dot looks at you. Is Dot&rsquo;s left on your left?</p>
     <ul class="options">
       <li data-correct>No</li>
-      <li data-why="Facing you, it swaps over.">Yes</li>
+      <li data-why="Dot looks at you. The sides swap over.">Yes</li>
     </ul>
     <ol class="ladder"><li>Stand face to face.</li><li>Lift your hands and look.</li></ol>
-    <div class="solution"><p>No. Their left is on your right.</p></div>
+    <div class="solution">{dot-faces-you:left}<p>No. Dot looks the other way.</p><p>So the sides swap over.</p><p>Dot&rsquo;s left is on your right.</p></div>
+  </div>
+  <div class="q" data-answers="1" data-mode="value">
+    <p class="qtext">Pip goes forwards 4 steps. Now Pip is on 5. Which number did Pip start on?</p>
+    <ol class="ladder"><li>Start on 5. Go backwards.</li><li>Go back 4 steps.</li></ol>
+    <ul class="wrong"><li data-if="9">That goes forwards 4 more. Go back 4.</li><li data-if="4">That is how many steps. Go back from 5.</li></ul>
+    <div class="solution">{line:0-5:start=5:jumps=-1,-1,-1,-1}<p>Pip is on 5 after 4 steps.</p><p>Go back 4 steps from 5.</p><p>5 take away 4 is 1.</p><p>So the start is 1.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Turn it" data-contents="Point the arrow at the fish.">
+  <h2>Point at the fish</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="points" data-target="right">
+    <div class="manip" data-manip="turn" data-start="up">
+      <p class="manip-fallback">An arrow pointing up. With scripts on, you can turn it.</p>
+    </div>
+    <p class="say">The arrow is by the bear.</p>
+    <p class="say">Press a button to turn the arrow.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">The bear is left of the fish. Point the arrow at the fish.</p>
+    <ul class="wrong"><li data-if="left">The bear is on the left. Find the fish.</li><li data-if="down">That points below the bear. Find the fish.</li></ul>
+    <ol class="ladder"><li>Picture the bear and the fish.</li><li>Which side of the bear is the fish?</li></ol>
+    <div class="solution">{scene:bear=1.2,fish=2.2}<p>The bear is left of the fish.</p><p>So the fish is right of the bear.</p><p>The arrow must point right.</p></div>
   </div>
 </section>
 
@@ -110,12 +130,15 @@
     <ul class="ks1-examples"><li data-fits="true">We both look the same way</li><li data-fits="true">We sit side by side</li><li data-fits="false">We look at each other</li></ul>
     <ul class="wrong"><li data-if="yes">Look at each other.</li><li data-if="no">Stand side by side.</li></ul>
     <ol class="ladder"><li>Think of the way you face.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>It depends which way we face.</p></div>
+    <div class="solution"><p>Some of the time.</p><p>Side by side, left is the same side.</p><p>Look at each other and it swaps.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can say where things are.">
   <h2>You did it!</h2>
+  {scene:toy=1.2,box=2.2}
   <p class="say">Well done!</p>
   <p class="say">You know left, right, above and below.</p>
+  <p class="say">Pip looks left of the box.</p>
+  <p class="say">The toy is there!</p>
 </section>

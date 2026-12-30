@@ -18,7 +18,7 @@
 
 /** @type {SmokeSet[]} */
 export const SMOKE_SETS = [
-  { app: 'ks1', home: '/courses/ks1/', topic: '/courses/ks1/y1-welcome.html', searchFor: 'welcome', otherPages: ['/courses/ks1/stage-preview.html'] },
+  { app: 'ks1', home: '/courses/ks1/', topic: '/courses/ks1/y1-welcome.html', searchFor: 'welcome', otherPages: ['/courses/ks1/parents.html', '/courses/ks1/stage-preview.html'] },
   { app: 'ks2', home: '/courses/ks2/', topic: '/courses/ks2/y3-column-add.html', searchFor: 'addition', otherPages: ['/courses/ks2/parents.html', '/courses/ks2/teachers.html', '/courses/ks2/glossary.html'] },
   { app: 'ks3', home: '/courses/ks3/', topic: '/courses/ks3/y7-averages.html', searchFor: 'averages', otherPages: ['/courses/ks3/glossary.html', '/courses/ks3/scheme.html', '/courses/ks3/tools.html'] },
   { app: 'gcse', home: '/courses/gcse/', topic: '/courses/gcse/fractions.html', searchFor: 'fractions', otherPages: ['/courses/gcse/glossary.html', '/courses/gcse/key/fractions.html', '/courses/gcse/diagnostic.html', '/courses/gcse/lessons/index.html'] },

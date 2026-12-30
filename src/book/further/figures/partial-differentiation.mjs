@@ -49,7 +49,7 @@ const ring = (height) => [(t) => Math.sqrt(height) * Math.cos(t), (t) => Math.sq
 export const FIGURES = {
   // ---- lesson 1: the surface that the slice is cut from ----
   'partial-differentiation-surface': () => {
-    const picture = surfacePicture({ f: bowl, x: [-2, 2], y: [-1.5, 1.5], lines: [8, 6], heightScale: 0.2, axes: { x: 2.9, y: 2.6, z: 12 } });
+    const picture = surfacePicture({ f: bowl, x: [-2, 2], y: [-1.5, 1.5], lines: [8, 6], heightScale: 0.2, axes: { x: 2.9, y: 3.4, z: 12 } });
     picture.cut({ y: SLICE_Y });
     picture.point(SLICE_TANGENT_X, SLICE_Y, { label: '(1, 1, 3)', dx: 0, dy: 44, anchor: 'middle' });
     picture.text([2, SLICE_Y, bowl(2, SLICE_Y)], 'y = 1', { anchor: 'start', dx: 14, dy: 4 });

@@ -43,9 +43,6 @@
   <div class="q" data-type="mc">
     {parts:square:4:3}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">How much of the square is pink?</p>
     <ul class="options">
       <li data-why="Count the pink parts again.">{frac:1/4}</li>
@@ -53,19 +50,19 @@
       <li data-why="A half is 2 of the 4 parts.">{frac:1/2}</li>
     </ul>
     <ol class="ladder"><li>Count all the equal parts.</li><li>Count the pink parts.</li></ol>
-    <div class="solution"><p>3 of the 4 equal parts are pink.</p></div>
+    <div class="solution"><p>The square has 4 equal parts. 3 parts are pink.</p><p>So 3 quarters is pink.</p></div>
   </div>
   <div class="q" data-answers="4" data-mode="value">
     <p class="qtext">What is 2 quarters of 8?</p>
     <ol class="ladder"><li>Make 4 equal groups.</li><li>Count 2 of the groups.</li></ol>
     <ul class="wrong"><li data-if="2">That is 1 quarter. Count 2 groups.</li><li data-if="6">That is 3 quarters. Count 2 groups.</li></ul>
-    <div class="solution"><p>1 quarter of 8 is 2. 2 quarters is 4.</p></div>
+    <div class="solution">{objects:counter:8:groups:4:ring:2}<p>Share 8 into 4 equal groups. Each group has 2. Count 2 groups.</p><p>That makes 4.</p></div>
   </div>
   <div class="q" data-answers="9" data-mode="value">
     <p class="qtext">What is 3 quarters of 12?</p>
     <ol class="ladder"><li>Make 4 equal groups.</li><li>Count 3 of the groups.</li></ol>
     <ul class="wrong"><li data-if="3">That is 1 quarter. Count 3 groups.</li><li data-if="6">That is 2 quarters. Count 3 groups.</li></ul>
-    <div class="solution"><p>1 quarter of 12 is 3. 3 quarters is 9.</p></div>
+    <div class="solution">{objects:counter:12:groups:4:ring:3}<p>Make 4 equal groups from 12. Each group has 3. 3 groups make 9.</p><p>So 3 quarters of 12 is 9.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext" data-say="Which is the same as 2 quarters?">Which is the same as {frac:2/4}?</p>
@@ -75,19 +72,36 @@
       <li data-correct>{frac:1/2}</li>
     </ul>
     <ol class="ladder"><li>Think of the cake.</li><li>Look at 2 of the 4 parts.</li></ol>
-    <div class="solution"><p>2 quarters is the same as 1 half.</p></div>
+    <div class="solution">{parts:circle:4:2}{parts:circle:2:1}<p>Think of a cake in 4 equal parts. 2 parts is half the cake.</p><p>So 2 quarters is 1 half.</p></div>
   </div>
   <div class="q" data-answers="1" data-mode="value">
     <p class="qtext">Pip eats 3 quarters of a cake. How many quarters are left?</p>
     <ol class="ladder"><li>A whole has 4 quarters.</li><li>Take away 3 of them.</li></ol>
     <ul class="wrong"><li data-if="3">That is how many Pip eats.</li><li data-if="4">That is the whole cake. Take away 3.</li></ul>
-    <div class="solution"><p>4 take away 3 is 1. 1 quarter is left.</p></div>
+    <div class="solution">{objects:counter:4:away:3}<p>A whole cake has 4 quarters. Pip eats 3. 4 take away 3 is 1.</p><p>So 1 quarter is left.</p></div>
   </div>
   <div class="q" data-answers="8" data-mode="value">
+    {objects:counter:6:groups:3}
     <p class="qtext">3 quarters of a number is 6. What is the number?</p>
-    <ol class="ladder"><li>Share 6 into 3 groups.</li><li>That tells you 1 quarter.</li><li>Count 4 groups that size.</li></ol>
+    <ol class="ladder"><li>The 3 rows show 3 quarters.</li><li>Each row is 1 quarter.</li><li>Count 4 rows that size.</li></ol>
     <ul class="wrong"><li data-if="6">That is 3 quarters. Add 1 more quarter.</li><li data-if="12">Count again. 1 quarter is 2.</li><li data-if="2">That is 1 quarter. Count 4 quarters.</li></ul>
-    <div class="solution"><p>1 quarter is 2. 4 quarters make 8.</p></div>
+    <div class="solution">{objects:counter:8:groups:4:ring:3}<p>The 3 rows of 2 make 6. So 1 quarter is 2.</p><p>4 quarters make 8.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Make 3 quarters of 20.">
+  <h2>Make 3 quarters</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="count" data-target="15">
+    <div class="manip" data-manip="counters" data-total="20" data-start="10">
+      <p class="manip-fallback">Here are 20 counters. 10 of them are on the mat. Tap one to move it to the mat. Tap it again to move it back.</p>
+    </div>
+    <p class="say">There are 20 counters.</p>
+    <p class="say">2 quarters of them are on the mat.</p>
+    <p class="say">Tap a counter to move it.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">Make it 3 quarters of 20.</p>
+    <ol class="ladder"><li>2 quarters is 10. How many is 1 quarter?</li><li>Put 1 more quarter on the mat.</li></ol>
+    <ul class="wrong"><li data-if="11">You put 1 more counter. Put 1 more quarter.</li><li data-if="20">That is 4 quarters. Take 1 quarter off.</li></ul>
+    <div class="solution">{objects:counter:20:groups:4:ring:3}<p>2 quarters of 20 is 10.</p><p>So 1 quarter of 20 is 5.</p><p>10 add 5 makes 15.</p></div>
   </div>
 </section>
 
@@ -97,15 +111,18 @@
   <p class="say">Then press Check.</p>
   <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes">
     <p class="qtext">Is it true? On one cake, 2 quarters make half.</p>
-    <ul class="ks1-examples"><li data-fits="true">With 8: 2 quarters is 4, half 4</li><li data-fits="true">With 20: 2 quarters is 10, half 10</li></ul>
-    <ul class="wrong"><li data-if="no">Look at both circles again.</li><li data-if="depends">Try it with 8 and with 20.</li></ul>
+    <ul class="ks1-examples"><li data-fits="true">A round cake in 4 equal parts</li><li data-fits="true">A square cake in 4 equal parts</li></ul>
+    <ul class="wrong"><li data-if="no">Think of a cake in 4 equal parts.</li><li data-if="depends">Try a round cake. Try a square cake.</li></ul>
     <ol class="ladder"><li>Cut each half into 2 parts.</li><li>Count the parts in 1 half.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>Each half has 2 quarters in it.</p></div>
+    <div class="solution">{parts:square:2:1}{parts:square:4:2}<p>Yes. Cut a half into 2 equal parts. Each part is 1 quarter.</p><p>So 2 quarters make half.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You know 3 quarters.">
   <h2>You did it!</h2>
+  {parts:circle:4:2}
   <p class="say">Well done!</p>
   <p class="say">You know 2 quarters and 3 quarters.</p>
+  <p class="say">Pip eats 2 quarters of the cake.</p>
+  <p class="say">That is half the cake.</p>
 </section>

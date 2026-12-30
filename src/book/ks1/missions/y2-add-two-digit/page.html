@@ -41,17 +41,14 @@
   <p class="say">30 add 13 makes 43.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 4 questions that add 2 big numbers.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 5 questions that add 2 big numbers.">
   <h2>Try it</h2>
   <p class="say">Answer each question.</p>
-  <p class="say">Type the number, or tap the answer.</p>
-  <p class="say">Then press Check.</p>
-  <p class="say">Need help? Press Give me a clue.</p>
   <div class="q" data-answers="67" data-mode="value">
     <p class="qtext">What is 43 + 24?</p>
     <ol class="ladder"><li>Add the tens. 40 add 20 makes how many?</li><li>Add the ones. 3 add 4 makes how many?</li></ol>
     <ul class="wrong"><li data-if="7">That is the ones only. Add the tens too.</li><li data-if="63">Add the 4 ones too.</li></ul>
-    <div class="solution"><p>40 add 20 makes 60. 3 add 4 makes 7. 60 add 7 makes 67.</p></div>
+    <div class="solution">{tens-ones:4:3:add:2:4}<p>40 add 20 makes 60. 3 add 4 makes 7. 60 add 7 makes 67.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">What is 51 + 38?</p>
@@ -61,19 +58,40 @@
       <li data-why="Add the tens. 50 add 30 makes 80.">19</li>
     </ul>
     <ol class="ladder"><li>Add the tens. Add the ones.</li><li>Add the tens and the ones.</li></ol>
-    <div class="solution"><p>50 add 30 makes 80. 1 add 8 makes 9. 80 add 9 makes 89.</p></div>
+    <div class="solution">{tens-ones:5:1:add:3:8}<p>50 add 30 makes 80. 1 add 8 makes 9. 80 add 9 makes 89.</p></div>
   </div>
   <div class="q" data-answers="62" data-mode="value">
     <p class="qtext">What is 38 + 24?</p>
     <ol class="ladder"><li>Add the tens. 30 add 20 makes how many?</li><li>Add the ones. 8 add 4 makes 12.</li><li>12 is 1 ten and 2 ones. Add it on.</li></ol>
     <ul class="wrong"><li data-if="52">8 add 4 makes 12. Add the 1 ten too.</li></ul>
-    <div class="solution"><p>30 add 20 makes 50. 8 add 4 makes 12. 50 add 12 makes 62.</p></div>
+    <div class="solution">{tens-ones:3:8:add:2:4:ring}<p>30 add 20 makes 50. 8 add 4 makes 12. 50 add 12 makes 62.</p></div>
   </div>
   <div class="q" data-answers="64" data-mode="value">
     <p class="qtext">What is 29 + 35?</p>
     <ol class="ladder"><li>Add the tens. 20 add 30 makes how many?</li><li>Add the ones. 9 add 5 makes how many?</li><li>14 is 1 ten and 4 ones.</li></ol>
     <ul class="wrong"><li data-if="54">9 add 5 makes 14. Add the 1 ten too.</li><li data-if="14">That is the ones only. Add the tens too.</li></ul>
-    <div class="solution"><p>20 add 30 makes 50. 9 add 5 makes 14. 50 add 14 makes 64.</p></div>
+    <div class="solution">{tens-ones:2:9:add:3:5:ring}<p>20 add 30 makes 50. 9 add 5 makes 14. 50 add 14 makes 64.</p></div>
+  </div>
+  <div class="q" data-answers="23" data-mode="value">
+    <p class="qtext" data-say="31 add what makes 54?">31 + ? = 54</p>
+    <ol class="ladder"><li>3 tens add what makes 5 tens?</li><li>1 one add what makes 4 ones?</li></ol>
+    <ul class="wrong"><li data-if="85">Do not add them. Look at the tens first.</li><li data-if="20">That is the tens. Find the ones too.</li></ul>
+    <div class="solution">{tens-ones:3:1:add:2:3}<p>3 tens add 2 tens makes 5 tens.</p><p>1 one add 3 ones makes 4 ones.</p><p>So 31 + 23 = 54.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Add 27 to 46.">
+  <h2>Make the total</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="total" data-target="73">
+    <div class="manip" data-manip="place-value" data-tens="4" data-ones="6" data-max="100">
+      <p class="manip-fallback">A number is made of tens and ones. Here there are 4 tens and 6 ones. That is 46 in all. With scripts on, you can add or take a ten or a one, and swap 10 ones for 1 ten.</p>
+    </div>
+    <p class="say">You start with 46.</p>
+    <p class="say">Press Add a ten or Add a one.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">Add 27 to 46. Make the total.</p>
+    <ol class="ladder"><li>Look at 27. How many tens? How many ones?</li><li>Add the tens first. Then add the ones.</li></ol>
+    <ul class="wrong"><li data-if="66">You have the tens. Add the 7 ones too.</li><li data-if="53">You have the ones. Add the 2 tens too.</li></ul>
+    <div class="solution">{tens-ones:4:6:add:2:7:ring}<p>40 add 20 makes 60.</p><p>6 add 7 makes 13.</p><p>60 add 13 makes 73.</p></div>
   </div>
 </section>
 
@@ -86,12 +104,15 @@
     <ul class="ks1-examples"><li data-fits="true">34 + 12: 4 add 2 makes 6</li><li data-fits="false">48 + 15: 8 add 5 makes 13</li></ul>
     <ul class="wrong"><li data-if="yes">Look at 48 + 15.</li><li data-if="no">Look at 34 + 12.</li></ul>
     <ol class="ladder"><li>Add the ones in each one.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>6 is less than 10. 13 is not. It is not always true.</p></div>
+    <div class="solution">{tens-ones:3:4:add:1:2}{tens-ones:4:8:add:1:5:ring}<p>Some of the time.</p><p>4 add 2 makes 6, less than 10.</p><p>But 8 add 5 makes 13.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can add big numbers.">
   <h2>You did it!</h2>
+  {tens-ones:2:5:add:1:2}
   <p class="say">Well done!</p>
   <p class="say">You can add big numbers.</p>
+  <p class="say">Pip had 25 apples and Dot had 12.</p>
+  <p class="say">25 + 12 makes 37 apples in all.</p>
 </section>

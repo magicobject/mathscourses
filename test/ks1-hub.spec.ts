@@ -2,7 +2,7 @@ import { test, expect } from './support/fixtures';
 import { violations } from './support/axe-violations';
 
 // The KS1 hub (/courses/ks1/): the Calm switch (docs/ks1-design.md section 5) and the hub's accessibility.
-// The hub is noindex and unlinked until the pilot has passed.
+// The hub is open and indexed (owner decision, 29 Dec 2026).
 
 test('/courses/ks1/: the hub is axe clean at 320px, light and dark', async ({ page }) => {
   for (const scheme of ['light', 'dark'] as const) {

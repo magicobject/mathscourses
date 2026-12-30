@@ -33,25 +33,22 @@
   <p class="say">It shows 30 grams.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 questions.">
   <h2>Try it</h2>
   <div class="q" data-answers="50" data-mode="value">
     {gauge:dial:50}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">How many grams does the scale show?</p>
     <ol class="ladder"><li>Find the number before the pointer.</li><li>Then count on in 10s.</li></ol>
     <ul class="wrong"><li data-if="40">You stopped early. Count 1 more mark.</li><li data-if="41">Each mark is 10, not 1.</li></ul>
-    <div class="solution"><p>40 add 10 is 50 grams.</p></div>
+    <div class="solution">{line:0-100:start=40:jumps=+10:tick=10}<p>The pointer is 1 mark past 40. Each mark is 10 more.</p><p>So it shows 50 grams.</p></div>
   </div>
   <div class="q" data-answers="90" data-mode="value">
     {gauge:dial:90}
     <p class="qtext">How many grams does the scale show?</p>
     <ol class="ladder"><li>Find the number before the pointer.</li><li>Then count on 10.</li></ol>
     <ul class="wrong"><li data-if="80">You stopped early. Count 1 more mark.</li><li data-if="81">Each mark is 10, not 1.</li></ul>
-    <div class="solution"><p>80 add 10 is 90 grams.</p></div>
+    <div class="solution">{line:0-100:start=80:jumps=+10:tick=10}<p>Find 80 on the scale. The pointer is 1 mark more.</p><p>80 add 10 makes 90 grams.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">What would you use to weigh a dog?</p>
@@ -61,19 +58,19 @@
       <li data-why="Metres tell how long.">Metres</li>
     </ul>
     <ol class="ladder"><li>A dog is heavy.</li><li>Which unit is for heavy things?</li></ol>
-    <div class="solution"><p>A dog is heavy, so use kilograms.</p></div>
+    <div class="solution"><p>A dog is heavy. We use kilograms for heavy things.</p><p>So use kilograms.</p></div>
   </div>
   <div class="q" data-answers="15" data-mode="value">
     <p class="qtext">A bag is 6 kilograms. A box is 9 kilograms. How heavy are both?</p>
-    <ol class="ladder"><li>Both means add.</li><li>Add 6 and 9.</li></ol>
+    <ol class="ladder"><li>Put the bag and box together.</li><li>Add 6 and 9.</li></ol>
     <ul class="wrong"><li data-if="3">That is the gap. Add them.</li></ul>
-    <div class="solution"><p>6 add 9 makes 15 kilograms.</p></div>
+    <div class="solution">{bar:15:6,9}<p>Put the bag and box together. 6 add 9 makes 15.</p><p>So both are 15 kilograms.</p></div>
   </div>
   <div class="q" data-answers="100" data-mode="value">
-    <p class="qtext">A plum is 60 grams. An apple is 40 grams more. How heavy?</p>
+    <p class="qtext">A plum is 60 grams. An apple is 40 grams more. How heavy is the apple?</p>
     <ol class="ladder"><li>More means add.</li><li>Add 60 and 40.</li></ol>
     <ul class="wrong"><li data-if="20">That takes away. More means add.</li></ul>
-    <div class="solution"><p>60 add 40 makes 100 grams.</p></div>
+    <div class="solution">{bar:100:60,40}<p>More means add. 60 add 40 makes 100.</p><p>So the apple is 100 grams.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which is the heaviest?</p>
@@ -83,7 +80,27 @@
       <li data-why="2 kilograms is more than 1.">1 kilogram</li>
     </ul>
     <ol class="ladder"><li>Look at the units first.</li><li>Kilograms are heavier than grams.</li></ol>
-    <div class="solution"><p>2 kilograms is the heaviest.</p></div>
+    <div class="solution">{seesaw:2 kilograms,1 kilogram,left}<p>Kilograms are heavier than grams. 2 kilograms is more than 1 kilogram.</p><p>So 2 kilograms is the heaviest.</p></div>
+  </div>
+  <div class="q" data-answers="8" data-mode="value">
+    <p class="qtext">A cat and dog are 12 kilograms together. The cat is 4 kilograms. How many kilograms is the dog?</p>
+    <ol class="ladder"><li>Both make 12. The cat is 4.</li><li>Take 4 from 12.</li></ol>
+    <ul class="wrong"><li data-if="16">That adds them. Take 4 from 12.</li><li data-if="4">That is the cat. Find the dog.</li></ul>
+    <div class="solution">{bar:12:4,8}<p>Together they are 12 kilograms. The cat is 4 kilograms.</p><p>12 take away 4 is 8.</p><p>So the dog is 8 kilograms.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Show how heavy the cup is.">
+  <h2>Show the cup</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="reading" data-target="70">
+    <div class="manip" data-manip="gauge" data-gauge="dial" data-start="0">
+      <p class="manip-fallback">A weighing scale. The pointer is at 0. With scripts on, you can make it more or less.</p>
+    </div>
+    <p class="say">Press More or Less to show it.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">A cup and spoon weigh 80 grams. The spoon weighs 10 grams. How heavy is the cup?</p>
+    <ol class="ladder"><li>Take the spoon off. Is it lighter now?</li><li>Each mark is 10 grams.</li></ol>
+    <ul class="wrong"><li data-if="80">That is both. Take off the spoon.</li><li data-if="90">That adds the spoon. Take it off.</li></ul>
+    <div class="solution">{gauge:dial:70}<p>Together they weigh 80 grams.</p><p>Take away 10 for the spoon.</p><p>So the cup weighs 70 grams.</p></div>
   </div>
 </section>
 
@@ -96,7 +113,7 @@
     <ul class="ks1-examples"><li data-fits="true">A grape and a melon</li><li data-fits="true">A sock and a chair</li><li data-fits="false">A stone and a big balloon</li></ul>
     <ul class="wrong"><li data-if="yes">Think of a balloon.</li><li data-if="no">Think of a grape and melon.</li></ul>
     <ol class="ladder"><li>Think of what is inside.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>It depends. Weigh it to know.</p></div>
+    <div class="solution">{seesaw:stone,balloon,left}<p>Some of the time. A grape is lighter than a melon.</p><p>But a stone is heavier than a balloon.</p></div>
   </div>
 </section>
 
@@ -104,4 +121,6 @@
   <h2>You did it!</h2>
   <p class="say">Well done!</p>
   <p class="say">You can read grams and kilograms.</p>
+  <p class="say">Pip puts the melon on a scale.</p>
+  <p class="say">The pointer shows how heavy it is.</p>
 </section>

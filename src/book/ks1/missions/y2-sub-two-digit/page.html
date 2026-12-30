@@ -37,17 +37,14 @@
   <p class="say">40 &minus; 4 makes 36.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 5 big take away questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 big take away questions.">
   <h2>Try it</h2>
   <p class="say">Answer each question.</p>
-  <p class="say">Type the number, or tap the answer.</p>
-  <p class="say">Then press Check.</p>
-  <p class="say">Need help? Press Give me a clue.</p>
   <div class="q" data-answers="35" data-mode="value">
     <p class="qtext">What is 59 &minus; 24?</p>
     <ol class="ladder"><li>Take away the tens first.</li><li>59 &minus; 20 is how many?</li><li>Now take away the 4 ones.</li></ol>
     <ul class="wrong"><li data-if="39">Take away the 4 ones too.</li><li data-if="83">That is more. Take away.</li></ul>
-    <div class="solution"><p>59 &minus; 20 = 39. 39 &minus; 4 = 35.</p></div>
+    <div class="solution">{tens-ones:5:9:away:2:4}<p>Take away the tens first. 59 &minus; 20 = 39.</p><p>Then take away the 4 ones. 39 &minus; 4 = 35.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">What is 86 &minus; 32?</p>
@@ -57,43 +54,67 @@
       <li data-why="Take away the 3 tens too.">84</li>
     </ul>
     <ol class="ladder"><li>Take away the tens first.</li><li>Then take away the ones.</li></ol>
-    <div class="solution"><p>86 &minus; 30 = 56. 56 &minus; 2 = 54.</p></div>
+    <div class="solution">{tens-ones:8:6:away:3:2}<p>Take away 3 tens. 86 &minus; 30 = 56.</p><p>Now take away 2 ones. 56 &minus; 2 = 54.</p></div>
   </div>
   <div class="q" data-answers="25" data-mode="value">
     <p class="qtext">What is 52 &minus; 27?</p>
     <ol class="ladder"><li>Take away 20 first.</li><li>For 32 &minus; 7, take away 2 first.</li><li>Take away 5 more.</li></ol>
     <ul class="wrong"><li data-if="35">You took 2 from 7. Take 7 from 32.</li><li data-if="30">Take away 5 more.</li></ul>
-    <div class="solution"><p>52 &minus; 20 = 32. 32 &minus; 2 = 30. 30 &minus; 5 = 25.</p></div>
+    <div class="solution"><p>Take away 20, then 2, then 5.</p><p>52 &minus; 20 = 32. 32 &minus; 2 = 30.</p><p>30 &minus; 5 = 25.</p></div>
   </div>
   <div class="q" data-answers="45" data-mode="value">
     <p class="qtext">What is 91 &minus; 46?</p>
     <ol class="ladder"><li>Take away 40 first.</li><li>For 51 &minus; 6, take away 1 first.</li><li>Take away 5 more.</li></ol>
     <ul class="wrong"><li data-if="55">Take 6 from 51, not 1 from 6.</li><li data-if="50">Take away 5 more.</li></ul>
-    <div class="solution"><p>91 &minus; 40 = 51. 51 &minus; 1 = 50. 50 &minus; 5 = 45.</p></div>
+    <div class="solution">{line:45-55:start=51:jumps=-1,-5}<p>91 &minus; 40 = 51.</p><p>Take 6 away as 1, then 5.</p><p>51 &minus; 1 = 50. 50 &minus; 5 = 45.</p></div>
   </div>
   <div class="q" data-answers="34" data-mode="value">
     <p class="qtext">What is 75 &minus; 41?</p>
     <ol class="ladder"><li>Take away 40 first.</li><li>35 &minus; 1 is how many?</li></ol>
     <ul class="wrong"><li data-if="35">Take away the 1 one too.</li><li data-if="36">That is 1 more. Take away 1.</li></ul>
-    <div class="solution"><p>75 &minus; 40 = 35. 35 &minus; 1 = 34.</p></div>
+    <div class="solution">{tens-ones:7:5:away:4:1}<p>41 is 4 tens and 1 one.</p><p>75 &minus; 40 = 35.</p><p>35 &minus; 1 = 34.</p></div>
+  </div>
+  <div class="q" data-answers="26" data-mode="value">
+    <p class="qtext" data-say="69 take away what number makes 43?">69 &minus; ? = 43</p>
+    <ol class="ladder"><li>Find the gap from 43 to 69.</li><li>Take 43 away from 69. Tens first.</li></ol>
+    <ul class="wrong"><li data-if="112">That adds them. Find the gap.</li><li data-if="29">Take away the 3 ones too.</li></ul>
+    <div class="solution">{tens-ones:6:9:away:4:3}<p>Find the gap from 43 to 69.</p><p>69 &minus; 40 = 29. Then 29 &minus; 3 = 26.</p><p>So 69 &minus; 26 = 43.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Find what add 17 makes 88.">
+  <h2>Make my number</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="total" data-target="71">
+    <div class="manip" data-manip="place-value" data-tens="8" data-ones="8" data-max="100">
+      <p class="manip-fallback">A number is made of tens and ones. Here there are 8 tens and 8 ones. That is 88 in all. With scripts on, you can add or take a ten or a one, and swap 10 ones for 1 ten.</p>
+    </div>
+    <p class="say">You start with 88.</p>
+    <p class="say">Press Take a ten or Take a one.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">My number add 17 makes 88. Make my number.</p>
+    <ol class="ladder"><li>Go back from 88.</li><li>Take the tens in 17. Then the ones.</li></ol>
+    <ul class="wrong"><li data-if="78">You took the ten. Take the 7 ones too.</li><li data-if="81">You took the ones. Take the ten too.</li></ul>
+    <div class="solution">{tens-ones:8:8:away:1:7}<p>Take away 17 to go back.</p><p>88 &minus; 10 = 78.</p><p>78 &minus; 7 = 71. So make 71.</p></div>
   </div>
 </section>
 
-<section class="ks1-step" data-step-label="What do you think?" data-contents="Do you always need to swap a ten?">
+<section class="ks1-step" data-step-label="What do you think?" data-contents="Do you always go back past a ten?">
   <h2>What do you think?</h2>
   <p class="say">Pick one answer. Then pick one that shows it.</p>
   <p class="say">Then press Check.</p>
   <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
-    <p class="qtext">Is it true? You need to swap a ten to take away.</p>
+    <p class="qtext">Is it true? Take away the ones. You always go past a ten.</p>
     <ul class="ks1-examples"><li data-fits="false">58 &minus; 23: 8 is more than 3</li><li data-fits="true">52 &minus; 27: 2 is less than 7</li></ul>
     <ul class="wrong"><li data-if="yes">Look at 58 &minus; 23.</li><li data-if="no">Look at 52 &minus; 27.</li></ul>
     <ol class="ladder"><li>Look at the ones in each one.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>52 &minus; 27 needs a swap. 58 &minus; 23 does not.</p></div>
+    <div class="solution"><p>Some of the time.</p><p>52 &minus; 27 goes back past 30. 2 is less than 7.</p><p>58 &minus; 23 does not.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can take away big numbers.">
   <h2>You did it!</h2>
+  {line:20-50:start=48:jumps=-20,-3}
   <p class="say">Well done!</p>
   <p class="say">You can take away big numbers.</p>
+  <p class="say">Pip had 48 apples and gave 23 away.</p>
+  <p class="say">25 apples are left.</p>
 </section>

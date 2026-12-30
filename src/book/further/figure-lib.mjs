@@ -34,6 +34,7 @@
 // A locus that lies wholly outside the axis ranges is an error: widen the ranges.
 import { plane, label } from '../alevel/figure-lib.mjs';
 import { clipParametric, circleArcsInRect, discPolygon, halfPlanePolygon, wedgePolygon, isInside, rectCorners, rectInsideCircle } from './loci-geometry.mjs';
+import { scaleNumbersOnTop } from './scale-numbers.mjs';
 
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 
@@ -318,8 +319,7 @@ export function argand({ re = [-4, 4], im = [-4, 4], step = 1, width = 600, hide
       const picture = p.svg({ id, title, desc, cls: 'graph-svg argand' });
       const height = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(picture)[1]);
       const legendHeight = LEGEND_ROW_HEIGHT * legend.length;
-      return picture
-        .replace(/<text [^>]*><\/text>/g, '') // a hidden tick number
+      return scaleNumbersOnTop(picture.replace(/<text [^>]*><\/text>/g, '')) // a hidden tick number
         .replace('<svg ', `<svg data-unit="${fmt(unit)}" `)
         .replace(/viewBox="0 0 ([\d.]+) [\d.]+"/, `viewBox="0 0 $1 ${fmt(height + legendHeight)}"`)
         .replace(/<\/svg>$/, `${legendMarkup(height)}</svg>`);
@@ -384,7 +384,7 @@ export function transform(matrix, { x = [-4, 4], y = [-4, 4], step = 1, width = 
     svg({ id, title, desc }) {
       if (!/^[a-z][a-z0-9-]*$/.test(id)) throw new Error('transform: id must be lower-case letters, digits and hyphens');
       requireTitleAndDescription('transform', title, desc);
-      return p.svg({ id, title, desc, cls: 'graph-svg transform' })
+      return scaleNumbersOnTop(p.svg({ id, title, desc, cls: 'graph-svg transform' }))
         .replace('<svg ', `<svg data-unit="${fmt(unit)}" data-matrix="${matrix.flat().map(number).join(',')}" `);
     },
   };

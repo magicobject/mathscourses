@@ -328,7 +328,7 @@ function shearFig() {
   shape(p, [[0, 0], [1, 0], [1, 1], [0, 1]], 'curve-b');
   garrow(p, 0, 1, 1.45, 1, { colour: 'red', width: 4 });
   p.line(-0.8, 0, 3.6, 0, { cls: 'curve' });
-  p.text(3.5, 0, 'fixed line', { cls: 'small alt', anchor: 'end', dy: 30 });
+  p.text(3.5, 0, 'fixed line', { cls: 'small alt', anchor: 'end', dy: -14 });
   p.text(0.7, 1, 'slides', { cls: 'small', dy: -16 });
   return p.svg(opts('shear', 'A shear', 'The unit square, drawn dashed, and its shaded image under a shear that keeps the x-axis fixed. The bottom edge, on the x-axis, does not move. The top edge slides to the right, shown by a red arrow, so the square becomes a parallelogram with the same base and the same height, and so the same area.'));
 }
@@ -377,7 +377,7 @@ function eigenvectorFig() {
   garrow(p, 0, 0, 1, 0, { colour: 'ink', width: 4 });
   garrow(p, 0, 0, 3, 2, { colour: 'ink', width: 3, dash: '8 6' });
   p.text(1, 1, 'v', { cls: 'big tangent-t', dx: 18, dy: 8, anchor: 'start' }).text(4, 4, 'Av = 4v', { cls: 'alt', dx: -14, dy: -12, anchor: 'end' });
-  p.text(1, 0, 'u', { cls: 'big', dy: 34 }).text(3, 2, 'Au', { cls: '', dx: 12, dy: 10, anchor: 'start' });
+  p.text(1, 0, 'u', { cls: 'big', dx: 12, dy: -12, anchor: 'start' }).text(3, 2, 'Au', { cls: '', dx: 12, dy: 10, anchor: 'start' });
   p.text(6, 0.6, 'u is turned', { cls: 'small', anchor: 'end' });
   return p.svg(opts('eigenvector', 'An eigenvector stays on its line', 'A matrix A acts on two vectors. The vector v points along a dashed line through the origin, and its image Av, four times as long, lies on the same line: v is an eigenvector. The vector u along the x-axis has an image Au that points in a different direction, so u is not an eigenvector.'));
 }

@@ -2,6 +2,7 @@
 // said in words. A "play first" tool: no marks, no right answer, nothing kept and nothing sent anywhere. Nothing sweeps,
 // so there is nothing to switch off in Calm.
 
+import { timeSaying, sayFromTool } from './ks1-tool-says.mjs';
 import { clockShapes, handWords, timeWords } from './ks1-draw.mjs';
 
 const STEP_NAMES = { 60: '1 hour', 30: 'half an hour', 15: 'quarter of an hour', 5: '5 minutes' };
@@ -48,6 +49,7 @@ export function initClocks(doc) {
       const said = timeWords(hour, minute);
       live.textContent = announce ? `${said.charAt(0).toUpperCase()}${said.slice(1)}.` : '';
       tool.dataset.minutes = String(minutes);
+      if (announce) sayFromTool(tool, timeSaying(hour, minute));
     };
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
     tool.append(picture, row, live);

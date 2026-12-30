@@ -40,20 +40,17 @@
 <section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 fraction questions.">
   <h2>Try it</h2>
   <p class="say">Answer each question.</p>
-  <p class="say">Type the number, or tap the answer.</p>
-  <p class="say">Then press Check.</p>
-  <p class="say">Need help? Press Give me a clue.</p>
   <div class="q" data-answers="7" data-mode="value">
     <p class="qtext" data-say="What is one half of 14?">What is {frac:1/2} of 14?</p>
     <ol class="ladder"><li>Make 2 equal groups.</li><li>Count 1 group.</li></ol>
     <ul class="wrong"><li data-if="14">That is all of them. Find 1 group.</li><li data-if="2">That is the number of groups. Count 1 group.</li></ul>
-    <div class="solution"><p>7 add 7 makes 14. Half of 14 is 7.</p></div>
+    <div class="solution">{objects:counter:14:groups:2:ring:1}<p>Share 14 into 2 equal groups. Each group has 7.</p><p>So half of 14 is 7.</p></div>
   </div>
   <div class="q" data-answers="5" data-mode="value">
     <p class="qtext" data-say="What is one third of 15?">What is {frac:1/3} of 15?</p>
     <ol class="ladder"><li>Make 3 equal groups.</li><li>Count 1 group.</li></ol>
     <ul class="wrong"><li data-if="3">That is the number of groups. Count 1 group.</li><li data-if="10">That is 2 thirds. Count 1 group.</li></ul>
-    <div class="solution"><p>5 add 5 add 5 makes 15. A third is 5.</p></div>
+    <div class="solution">{objects:counter:15:groups:3:ring:1}<p>Make 3 equal groups from 15. Each group has 5.</p><p>So a third of 15 is 5.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext" data-say="Which is one quarter of 16?">Which is {frac:1/4} of 16?</p>
@@ -63,25 +60,40 @@
       <li data-why="That is 3 quarters. Count 1 group.">12</li>
     </ul>
     <ol class="ladder"><li>Make 4 equal groups.</li><li>Count 1 group.</li></ol>
-    <div class="solution"><p>4 groups of 4 make 16. A quarter is 4.</p></div>
+    <div class="solution">{objects:counter:16:groups:4:ring:1}<p>A quarter means 4 equal groups. 4 groups of 4 make 16.</p><p>So a quarter of 16 is 4.</p></div>
   </div>
   <div class="q" data-answers="6" data-mode="value">
     <p class="qtext" data-say="What is three quarters of 8?">What is {frac:3/4} of 8?</p>
     <ol class="ladder"><li>Find 1 quarter first.</li><li>Then count 3 quarters.</li></ol>
     <ul class="wrong"><li data-if="2">That is 1 quarter. Count 3 quarters.</li><li data-if="4">That is 2 quarters. Count 3 quarters.</li></ul>
-    <div class="solution"><p>1 quarter of 8 is 2. 3 quarters is 6.</p></div>
+    <div class="solution">{objects:counter:8:groups:4:ring:3}<p>1 quarter of 8 is 2. Count 3 groups of 2.</p><p>3 quarters of 8 is 6.</p></div>
   </div>
   <div class="q" data-answers="4" data-mode="value">
     <p class="qtext">How many halves are there in 2 wholes?</p>
     <ol class="ladder"><li>1 whole has 2 halves.</li><li>Do that 2 times.</li></ol>
     <ul class="wrong"><li data-if="2">That is 1 whole. There are 2 wholes.</li><li data-if="3">Count again. 2 add 2.</li></ul>
-    <div class="solution"><p>2 add 2 makes 4 halves.</p></div>
+    <div class="solution">{bar:4:2,2}<p>1 whole has 2 halves. There are 2 wholes.</p><p>2 add 2 makes 4 halves.</p></div>
   </div>
   <div class="q" data-answers="10" data-mode="value">
     <p class="qtext">Half of a number is 5. What is the number?</p>
     <ol class="ladder"><li>A number has 2 halves.</li><li>Add 5 and 5.</li></ol>
     <ul class="wrong"><li data-if="5">That is 1 half. Add 1 more half.</li><li data-if="7">That is 5 add 2. Add 5 and 5.</li></ul>
-    <div class="solution"><p>5 add 5 makes 10. Half of 10 is 5.</p></div>
+    <div class="solution">{bar:10:5,5}<p>A number has 2 equal halves. Each half is 5.</p><p>5 add 5 makes 10.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="A third of a number is 6. Make the number.">
+  <h2>Make my number</h2>
+  <div class="ks1-q" data-ks1-answer="property" data-reads="rows,columns" data-rule="list:2,9;3,6;6,3;9,2" data-find="any">
+    <div class="manip" data-manip="array" data-rows="1" data-columns="6" data-max="10">
+      <p class="manip-fallback">An array has 1 row of 6. With scripts on, you can add or take a row or a column, or turn it.</p>
+    </div>
+    <p class="say">1 row is a third of my number.</p>
+    <p class="say">Press Add a row.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">A third of my number is 6. Make my number.</p>
+    <ol class="ladder"><li>How many thirds make 1 whole?</li><li>Each third is 1 row.</li></ol>
+    <ul class="wrong"><li data-if="2,6">That is 2 thirds. Add 1 more third.</li><li data-if="4,6">That is 4 rows. A whole has 3 thirds.</li></ul>
+    <div class="solution">{objects:counter:18:groups:3}<p>1 row is a third. It has 6.</p><p>3 thirds make the whole number.</p><p>6 add 6 add 6 makes 18.</p></div>
   </div>
 </section>
 
@@ -94,12 +106,15 @@
     <ul class="ks1-examples"><li data-fits="true">Share 6: 2, 2 and 2</li><li data-fits="true">Share 9: 3, 3 and 3</li><li data-fits="false">Share 7: 2, 2, 2 and 1 left</li></ul>
     <ul class="wrong"><li data-if="yes">Look at 7.</li><li data-if="no">Look at 6.</li></ul>
     <ol class="ladder"><li>Think of 3 equal groups.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>6 and 9 make equal groups. 7 does not.</p></div>
+    <div class="solution">{objects:counter:6:groups:3:ring:3}<p>Some of the time. 6 makes 2, 2 and 2.</p><p>But 7 has 1 left over.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You find fractions of numbers.">
   <h2>You did it!</h2>
+  {objects:apple:6:groups:2}
   <p class="say">Well done!</p>
   <p class="say">You can find fractions of numbers.</p>
+  <p class="say">Half of 6 apples is 3.</p>
+  <p class="say">So Pip gets 3 apples.</p>
 </section>

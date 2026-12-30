@@ -1,12 +1,12 @@
 // Pictures for exponentials and logarithms glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Every graph is drawn from its function with plane(). Keys must be ids of terms in ../glossary/exponentials.mjs.
-import { clearPlane as plane } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
 
 const TERM = 'graph-svg term-svg';
 const TIMES = '\u00d7';
 
 /** A standard pop-up sized graph. */
-const graph = (opts, lines = 1) => plane({ width: 440, height: 306 + 26 * (lines - 1), left: 56, right: 44, top: 40, bottom: 58 + 26 * (lines - 1), ...opts });
+const graph = (opts, lines = 1, factory = plane) => factory({ width: 440, height: 306 + 26 * (lines - 1), left: 56, right: 44, top: 40, bottom: 58 + 26 * (lines - 1), ...opts });
 /** One or more small lines of writing under the graph (use with graph(opts, lines)). */
 const notes = (p, ...lines) => lines.forEach((t, i) => p.note(220, 294 + 26 * i, t, { cls: 'small', anchor: 'middle' }));
 const note = (p, text) => notes(p, text);
@@ -68,8 +68,9 @@ function eulerNumberGraph() {
   return p.svg({ id: 'tf-euler-number', title: 'The curve y = e to the x', desc: 'The curve y equals e to the power x, rising from near zero on the left. A straight tangent is drawn at the point (0, 1). Its gradient is exactly 1, the same as the height of the curve there.', cls: TERM });
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function naturalExponentialGraph() {
-  const p = graph({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 9, xstep: 1, ystep: 4 }, 2);
+  const p = graph({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 9, xstep: 1, ystep: 4 }, 2, plainPlane);
   p.curve((x) => 3 ** x, { cls: 'curve-c' });
   p.curve((x) => 2 ** x, { cls: 'curve-b' });
   p.curve(Math.exp);
@@ -100,11 +101,12 @@ function naturalLogGraph(id, title, desc) {
 }
 
 function logGraph() {
-  const p = graph({ xmin: -1.5, xmax: 9.5, ymin: -3.3, ymax: 4, xstep: 2, ystep: 1 });
+  // Tall enough for each point's name to sit between the point and the x-axis.
+  const p = graph({ xmin: -1.5, xmax: 9.5, ymin: -3.3, ymax: 4, xstep: 2, ystep: 1, height: 440 });
   p.curve((x) => Math.log2(x), { from: 0.1 });
-  for (const [x, y] of [[1, 0], [2, 1], [4, 2], [8, 3]]) p.point(x, y, x === 1 ? {} : { label: `(${x}, ${y})`, dx: 10, dy: 24 });
+  for (const [x, y] of [[1, 0], [2, 1], [4, 2], [8, 3]]) p.point(x, y, x === 1 ? {} : { label: `(${x}, ${y})`, dx: 12, dy: 22 });
   p.text(1.2, -2.5, 'the y-axis is an asymptote', { cls: 'small', anchor: 'start' });
-  note(p, 'y = log_2 x passes through (1, 0)');
+  p.note(220, 428, 'y = log_2 x passes through (1, 0)', { cls: 'small', anchor: 'middle' });
   return p.svg({ id: 'tf-log-graph', title: 'Graph of y = log to the base 2 of x', desc: 'A curve that rises slowly to the right, passing through (1, 0), (2, 1), (4, 2) and (8, 3). It exists only to the right of the y-axis. As x gets close to 0 the curve drops down without ever touching the y-axis, which is an asymptote.', cls: TERM });
 }
 

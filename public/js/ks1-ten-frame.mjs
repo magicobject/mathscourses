@@ -1,7 +1,9 @@
 // The KS1 ten-frame tool (docs/ks1-plan.md section 7): ten places in two rows of five. A child taps a place to put a counter
-// on it or take it off. Every change is said in words in a live region (the voice comes with the sounds stage). It is a
+// on it or take it off. Every change is said in words in a live region (and its number is said aloud: ks1-tool-says.mjs). It is a
 // "play first" tool: no marks, no right answer, nothing kept and nothing sent anywhere. Calm: a counter only changes
 // colour and outline, so nothing needs to move (design section 5).
+
+import { numberSaying, sayFromTool } from './ks1-tool-says.mjs';
 
 export const PLACES = 10;
 
@@ -69,6 +71,7 @@ export function initTenFrames(doc) {
       });
       live.textContent = announce ? frameWords(frame) : '';
       tool.dataset.count = String(countOf(frame));
+      if (announce) sayFromTool(tool, numberSaying(countOf(frame)));
     };
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
     tool.append(grid, clear, live);

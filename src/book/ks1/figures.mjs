@@ -8,6 +8,7 @@
 // {objects:KIND:N:pairs}  N (2 to 10) in two rows, a loop round each pair and a dashed ring round one left over.
 // {coins:1p,10p,£1}  coins and notes in rows.  {clock:3:30}  a clock face, five minute steps.
 // {gauge:ruler|jug|thermometer|dial:N}  a measuring picture.  {strips:Pip=10,Dot=6}  strips to compare.
+// {dot-faces-you}  Dot looking at the child; {dot-faces-you:left} (a reason) with Dot's left hand up and named.
 // {seesaw:apple,leaf,left}  a balance, naming what is on each side and which side is down.
 // {shapes:circle,square}  {solids:cube,cone}  lettered shapes.  {mirror:triangle:down}  a shape and a dashed line.
 // {scene:cat=2.2,box=2.1}  named things, column.row.  {arrow:up}  an arrow.
@@ -15,6 +16,7 @@
 // {objects:KIND:N:split:A}  the first A things, a gap, then the rest as a second part (hollow counters, or a ring round each).
 // {objects:KIND:N:away:K}  N things, the last K crossed out.
 // {ten-frame:N:split:A}  A counters then the rest hollow; N past 10 fills two frames. With :away the first A are crossed out.
+// {ten-frame:N:empty}  one frame with a dashed ring in each empty square (for a reason: "2 squares are empty").
 // {ten-frame:30}  3 full frames.
 // {line:0-10:start=9:jumps=-1,-1}  a number line with a dot and jumps all one way; :tick=10 sets the step between marks.
 // {number-square:100:column=10}  the numbers from 1 in rows of ten, with a ring round one column.
@@ -46,6 +48,7 @@ import { foldShapes } from './fold-picture.mjs';
 import { countedShapes, sortedShapes } from './shape-pictures.mjs';
 import { chartShapes } from '../../../public/js/ks1-charts.mjs';
 import { shapeRow, mirrorLine, sceneShapes, arrowShapes } from '../../../public/js/ks1-shapes.mjs';
+import { dotFacesYouSvg } from './characters.mjs';
 import { moneyShapes, clockShapes, handWords, checkTime, gaugeShapes, gaugeWords, stripShapes, seesawShapes } from '../../../public/js/ks1-draw.mjs';
 
 const CELL = 56;
@@ -122,6 +125,21 @@ export function tenFramesSvg(count, id, { split = count, away = false } = {}) {
   if (split < count) desc = `${inFrames} with ${split} counters, then ${count - split} more drawn another way.`;
   if (away) desc += ` The first ${split} are crossed out.`;
   return pictureSvg('ks1-tenframe', { body: parts.join(''), width: 5 * FRAME_CELL + 4, height: frames * 2 * FRAME_CELL + (frames - 1) * PART_GAP + 4 }, id, frames === 1 ? 'A ten frame' : 'Ten frames', desc);
+}
+
+/** One ten frame with `count` counters and a dashed ring in each empty square, so that the empty squares can be counted. */
+function emptySquaresSvg(count, id) {
+  if (!Number.isInteger(count) || count < 0 || count > 9) throw new Error(`ten frame: empty needs a count of 0 to 9, got ${count}`);
+  const parts = [];
+  for (let place = 0; place < 10; place += 1) {
+    const [x, y] = [2 + (place % 5) * FRAME_CELL, 2 + Math.floor(place / 5) * FRAME_CELL];
+    const [cx, cy] = [x + FRAME_CELL / 2, y + FRAME_CELL / 2];
+    parts.push(`<rect class="ks1-tf-cell" x="${x}" y="${y}" width="${FRAME_CELL}" height="${FRAME_CELL}" rx="8"/>`);
+    parts.push(place < count ? `<circle class="ks1-tf-counter" cx="${cx}" cy="${cy}" r="17"/>` : `<circle class="ks1-left-over" cx="${cx}" cy="${cy}" r="17"/>`);
+  }
+  const empty = 10 - count;
+  const desc = `A ten frame with ${count} ${count === 1 ? 'counter' : 'counters'}. ${empty} ${empty === 1 ? 'square is' : 'squares are'} empty, with a dashed ring in ${empty === 1 ? 'it' : 'each'}.`;
+  return pictureSvg('ks1-tenframe', { body: parts.join(''), width: 5 * FRAME_CELL + 4, height: 2 * FRAME_CELL + 4 }, id, 'A ten frame', desc);
 }
 
 /** `count` objects of one kind, five to a row (so the child can see 5 and a bit), as a titled, described picture. */
@@ -266,12 +284,14 @@ export function expandFigures(html, prefix) {
     .replace(/\{(shapes|solids):([a-z,]+)\}/g, (_, kind, list) => { n += 1; return shapesSvg(list, `${prefix}-f${n}`, kind === 'solids'); })
     .replace(/\{mirror:([a-z]+):([a-z]+)\}/g, (_, name, direction) => { n += 1; return mirrorSvg(name, direction, `${prefix}-f${n}`); })
     .replace(/\{scene:([^}]+)\}/g, (_, list) => { n += 1; return sceneSvg(list, `${prefix}-f${n}`); })
+    .replace(/\{dot-faces-you(:left)?\}/g, (_, left) => { n += 1; return dotFacesYouSvg(`${prefix}-f${n}`, Boolean(left)); })
     .replace(/\{arrow:([a-z]+)\}/g, (_, direction) => { n += 1; return arrowSvg(direction, `${prefix}-f${n}`); })
     .replace(/\{gauge:([a-z]+):(\d+)\}/g, (_, kind, value) => { n += 1; return gaugeSvg(kind, Number(value), `${prefix}-f${n}`); })
     .replace(/\{strips:([^}]+)\}/g, (_, list) => { n += 1; return stripsSvg(list, `${prefix}-f${n}`); })
     .replace(/\{seesaw:([^,}]+),([^,}]+),([a-z]+)\}/g, (_, left, right, down) => { n += 1; return seesawSvg(left, right, down, `${prefix}-f${n}`); })
     .replace(/\{coins:([^}]+)\}/g, (_, names) => { n += 1; return coinsSvg(names.split(','), `${prefix}-f${n}`); })
     .replace(/\{clock:(\d+):(\d\d)\}/g, (_, hour, minute) => { n += 1; return clockSvg(Number(hour), Number(minute), `${prefix}-f${n}`); })
+    .replace(/\{ten-frame:(\d+):empty\}/g, (_, count) => { n += 1; return emptySquaresSvg(Number(count), `${prefix}-f${n}`); })
     .replace(/\{ten-frame:(\d+)(?::split:(\d+)(:away)?)?\}/g, (_, count, split, away) => { n += 1; const id = `${prefix}-f${n}`; return split || count > 10 ? tenFramesSvg(Number(count), id, { split: Number(split ?? count), away: Boolean(away) }) : tenFrameSvg(Number(count), id); })
     .replace(/\{parts:([a-z]+):(\d+):(\d+)(:unequal)?\}/g, (_, shapeName, parts, shaded, unequal) => { n += 1; return partsSvg(shapeName, Number(parts), Number(shaded), `${prefix}-f${n}`, { unequal: Boolean(unequal) }); })
     .replace(/\{objects:([a-z]+):(\d+)(:hide)?(?::groups:(\d+)(?::ring:(\d+))?)?(:pairs)?(?::split:(\d+))?(?::away:(\d+))?\}/g, (_, kind, count, hide, groups, ring, pairs, split, away) => { n += 1; return objectsSvg(kind, Number(count), `${prefix}-f${n}`, { hideCount: Boolean(hide), groups: Number(groups ?? 0), ringed: Number(ring ?? 0), pairs: Boolean(pairs), split: Number(split ?? 0), away: Number(away ?? 0) }); });

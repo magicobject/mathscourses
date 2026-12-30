@@ -37,32 +37,29 @@
   <p class="say">It is 25 degrees.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 questions.">
   <h2>Try it</h2>
   <div class="q" data-answers="70" data-mode="value">
     {gauge:jug:70}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">How many millilitres are in the jug?</p>
     <ol class="ladder"><li>Find the top of the water.</li><li>Then count on in 10s.</li></ol>
     <ul class="wrong"><li data-if="60">Count 1 more mark.</li><li data-if="7">Each mark is 10. Say the number.</li><li data-if="61">Each mark is 10, not 1.</li></ul>
-    <div class="solution"><p>60 add 10 is 70.</p></div>
+    <div class="solution">{line:0-100:start=60:jumps=+10:tick=10}<p>The water is 1 mark past 60. Each mark is 10 more.</p><p>So there are 70 millilitres.</p></div>
   </div>
   <div class="q" data-answers="30" data-mode="value">
     {gauge:jug:30}
     <p class="qtext">How many millilitres are in the jug?</p>
     <ol class="ladder"><li>Start at 20.</li><li>Count on 1 mark of 10.</li></ol>
     <ul class="wrong"><li data-if="20">Count 1 more mark.</li><li data-if="21">Each mark is 10, not 1.</li></ul>
-    <div class="solution"><p>20 add 10 is 30.</p></div>
+    <div class="solution">{line:0-100:start=20:jumps=+10:tick=10}<p>Find 20 on the jug. The water is 1 mark more.</p><p>20 add 10 makes 30 millilitres.</p></div>
   </div>
   <div class="q" data-answers="35" data-mode="value">
     {gauge:thermometer:35}
     <p class="qtext">How many degrees is it?</p>
     <ol class="ladder"><li>Start at 30.</li><li>Count on 1 mark of 5.</li></ol>
     <ul class="wrong"><li data-if="30">Count 1 more mark.</li><li data-if="31">Each mark is 5, not 1.</li></ul>
-    <div class="solution"><p>30 add 5 is 35 degrees.</p></div>
+    <div class="solution">{line:0-50:start=30:jumps=+5:tick=5}<p>The red is 1 mark past 30. Each small mark is 5 more.</p><p>So it is 35 degrees.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which is a cold day?</p>
@@ -72,7 +69,7 @@
       <li data-why="That is very, very hot.">45 degrees</li>
     </ul>
     <ol class="ladder"><li>Cold means a small number.</li><li>Find the smallest one.</li></ol>
-    <div class="solution"><p>5 degrees is a cold day.</p></div>
+    <div class="solution">{gauge:thermometer:5}<p>Cold means a small number. 5 is the smallest number here.</p><p>So 5 degrees is a cold day.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">What holds about 5 millilitres?</p>
@@ -82,13 +79,34 @@
       <li data-why="A bucket holds lots of litres.">A bucket</li>
     </ul>
     <ol class="ladder"><li>5 millilitres is very little.</li><li>Find the smallest thing.</li></ol>
-    <div class="solution"><p>A spoon holds about 5 millilitres.</p></div>
+    <div class="solution"><p>5 millilitres is very little water. A spoon is the smallest thing.</p><p>So a spoon holds about 5 millilitres.</p></div>
   </div>
   <div class="q" data-answers="13" data-mode="value">
     <p class="qtext">It is 20 degrees. It gets 7 degrees colder. What now?</p>
     <ol class="ladder"><li>Colder means take away.</li><li>Take 7 from 20.</li></ol>
     <ul class="wrong"><li data-if="27">That is warmer. Take away 7.</li></ul>
-    <div class="solution"><p>20 take away 7 is 13 degrees.</p></div>
+    <div class="solution">{line:10-20:start=20:jumps=-7}<p>Colder means take away. 20 take away 7 is 13.</p><p>So it is 13 degrees now.</p></div>
+  </div>
+  <div class="q" data-answers="10" data-mode="value">
+    <p class="qtext">It got 5 degrees warmer. Now it is 15 degrees. How many degrees was it before?</p>
+    <ol class="ladder"><li>Go back to before it got warmer.</li><li>Take 5 from 15.</li></ol>
+    <ul class="wrong"><li data-if="20">That is warmer again. Take away 5.</li></ul>
+    <div class="solution">{line:5-15:start=15:jumps=-5}<p>Warmer means it went up 5. So go back.</p><p>15 take away 5 is 10.</p><p>It was 10 degrees before.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Put in 60 more millilitres.">
+  <h2>Put in more</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="reading" data-target="80">
+    <div class="manip" data-manip="gauge" data-gauge="jug" data-start="20">
+      <p class="manip-fallback">A jug with marks. It holds 20 millilitres. With scripts on, you can make it more or less.</p>
+    </div>
+    <p class="say">The jug has 20 millilitres in it.</p>
+    <p class="say">Press More to pour in water.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">Pour in 60 more millilitres.</p>
+    <ol class="ladder"><li>Each mark is 10 more.</li><li>Count in 10s from 20 as you pour.</li></ol>
+    <ul class="wrong"><li data-if="60">That is 60 in all. You began with 20.</li><li data-if="30">That is 1 mark. Each mark is 10.</li></ul>
+    <div class="solution">{gauge:jug:80}<p>Each mark is 10 more.</p><p>60 is 6 marks. Press More 6 times.</p><p>20 add 60 makes 80 millilitres.</p></div>
   </div>
 </section>
 
@@ -98,15 +116,19 @@
   <p class="say">Then press Check.</p>
   <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
     <p class="qtext">Is it true? A tall cup holds more than a short one.</p>
-    <ul class="ks1-examples"><li data-fits="false">A tall thin glass and a wide pot</li><li data-fits="true">A tall jug and a short egg cup</li><li data-fits="true">A tall flask and a short thimble</li></ul>
+    <ul class="ks1-examples"><li data-fits="false">A tall thin glass and a wide pot</li><li data-fits="true">A tall jug and a short egg cup</li><li data-fits="true">A tall bottle and a short cup</li></ul>
     <ul class="wrong"><li data-if="yes">Think of a wide pot.</li><li data-if="no">Think of a jug and egg cup.</li></ul>
     <ol class="ladder"><li>Think how wide each one is.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>It depends. Width matters too.</p></div>
+    <div class="solution"><p>Some of the time. A wide pot holds lots.</p><p>A tall thin glass holds less.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can measure water and heat.">
   <h2>You did it!</h2>
+  {gauge:jug:40}
+  {gauge:thermometer:5}
   <p class="say">Well done!</p>
   <p class="say">You can read jugs and thermometers.</p>
+  <p class="say">Pip reads the jug. It has 40 millilitres.</p>
+  <p class="say">The thermometer says 5 degrees. The drink is cold.</p>
 </section>

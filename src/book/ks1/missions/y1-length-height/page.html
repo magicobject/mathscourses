@@ -35,28 +35,25 @@
   <p class="say">This pencil is 6 centimetres long.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 questions.">
   <h2>Try it</h2>
   <div class="q" data-type="mc">
     {strips:Pink=8,Green=13}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">Which strip is longer?</p>
     <ul class="options">
       <li data-correct>Green</li>
       <li data-why="Pink stops first. It is shorter.">Pink</li>
     </ul>
     <ol class="ladder"><li>Both start at the same line.</li><li>Which one goes further?</li></ol>
-    <div class="solution"><p>Green goes further, so it is longer.</p></div>
+    <div class="solution"><p>Both strips start at the same line.</p><p>Green goes further than Pink.</p><p>So Green is longer.</p></div>
   </div>
   <div class="q" data-answers="9" data-mode="value">
     {gauge:ruler:9}
     <p class="qtext">How many centimetres long is the pencil?</p>
     <ol class="ladder"><li>Find where the pencil ends.</li><li>Read the number there.</li></ol>
     <ul class="wrong"><li data-if="10">Look at the end again. Count from 0.</li><li data-if="8">Look at the end again. Count from 0.</li></ul>
-    <div class="solution"><p>It ends at 9. It is 9 centimetres.</p></div>
+    <div class="solution"><p>The pencil starts at 0.</p><p>It ends at 9.</p><p>So it is 9 centimetres long.</p></div>
   </div>
   <div class="q" data-type="mc">
     {strips:Dog=15,Cat=5,Hen=10}
@@ -67,7 +64,7 @@
       <li data-why="Cat stops before Hen.">Hen</li>
     </ul>
     <ol class="ladder"><li>Look where each strip stops.</li><li>Find the one that stops first.</li></ol>
-    <div class="solution"><p>Cat stops first. It is shortest.</p></div>
+    <div class="solution"><p>All 3 strips start at the same line.</p><p>Cat stops first.</p><p>So Cat is the shortest.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Pip is taller than Dot. Who is shorter?</p>
@@ -76,19 +73,40 @@
       <li data-why="Pip is the taller one.">Pip</li>
     </ul>
     <ol class="ladder"><li>Taller means higher up.</li><li>Who is not as high?</li></ol>
-    <div class="solution"><p>Pip is taller, so Dot is shorter.</p></div>
+    <div class="solution"><p>Pip is taller, so Pip is higher up.</p><p>Dot is not as high.</p><p>So Dot is shorter.</p></div>
   </div>
   <div class="q" data-answers="11" data-mode="value">
-    <p class="qtext">A pen is 8 centimetres. A pencil is 3 longer. How long is it?</p>
+    <p class="qtext">A pen is 8 centimetres. A pencil is 3 centimetres longer. How long is it?</p>
     <ol class="ladder"><li>Longer means add.</li><li>Start at 8. Count on 3.</li></ol>
     <ul class="wrong"><li data-if="5">That is shorter. Longer means add.</li><li data-if="8">That is the pen. Count on 3.</li></ul>
-    <div class="solution"><p>9, 10, 11. It is 11 centimetres.</p></div>
+    <div class="solution">{line:5-15:start=8:jumps=+1,+1,+1}<p>Longer means add, so start at 8.</p><p>Count on 3: 9, 10, 11.</p><p>The pencil is 11 centimetres long.</p></div>
   </div>
   <div class="q" data-answers="6" data-mode="value">
     <p class="qtext">A stick is 10 centimetres. Cut 4 off. How long now?</p>
     <ol class="ladder"><li>Cutting makes it shorter.</li><li>Take 4 from 10.</li></ol>
     <ul class="wrong"><li data-if="14">That is longer. Take away 4.</li><li data-if="4">That is the part cut off.</li></ul>
-    <div class="solution"><p>10 take away 4 is 6.</p></div>
+    <div class="solution">{line:0-10:start=10:jumps=-1,-1,-1,-1}<p>Cutting makes the stick shorter.</p><p>10 take away 4 is 6.</p><p>The stick is now 6 centimetres long.</p></div>
+  </div>
+  <div class="q" data-answers="12" data-mode="value">
+    <p class="qtext">Pip cuts 3 centimetres off a stick. Now it is 9 centimetres long. How long was it?</p>
+    <ol class="ladder"><li>The stick was longer before the cut.</li><li>Add 3 to 9.</li></ol>
+    <ul class="wrong"><li data-if="6">That is shorter. The stick was longer before.</li><li data-if="3">That is the part cut off.</li></ul>
+    <div class="solution">{line:5-15:start=9:jumps=+1,+1,+1}<p>The stick was longer before the cut.</p><p>So add the 3 back to 9.</p><p>9 add 3 makes 12 centimetres.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Make 2 pencils the same length.">
+  <h2>Make it as long</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="reading" data-target="7">
+    <div class="manip" data-manip="gauge" data-gauge="ruler" data-start="5">
+      <p class="manip-fallback">A pencil on a ruler. It is 5 centimetres long. With scripts on, you can make it more or less.</p>
+    </div>
+    <p class="say">This is the pencil Pip has.</p>
+    <p class="say">It is 2 centimetres shorter than Dot&rsquo;s.</p>
+    <p class="say">Press More or Less. Then press Check.</p>
+    <p class="qtext">Make it as long as Dot&rsquo;s pencil.</p>
+    <ul class="wrong"><li data-if="3">That is shorter. Dot&rsquo;s pencil is longer.</li><li data-if="6">That is 1 centimetre more. You need 2.</li></ul>
+    <ol class="ladder"><li>Pip has the shorter pencil.</li><li>So is Dot&rsquo;s pencil longer or shorter?</li></ol>
+    <div class="solution">{gauge:ruler:7}<p>Pip has the shorter pencil: 5 centimetres.</p><p>Dot&rsquo;s pencil is 2 centimetres longer.</p><p>5 add 2 makes 7 centimetres.</p></div>
   </div>
 </section>
 
@@ -98,15 +116,18 @@
   <p class="say">Then press Check.</p>
   <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes">
     <p class="qtext">Is it true? A tall thing is long when you lay it down.</p>
-    <ul class="ks1-examples"><li data-fits="true">A tall tree that falls down</li><li data-fits="true">A tall pen on its side</li><li data-fits="false">A short sock on its side</li></ul>
+    <ul class="ks1-examples"><li data-fits="true">A tall tree that falls down</li><li data-fits="true">A tall pen on its side</li><li data-fits="true">A tall hat on its side</li></ul>
     <ul class="wrong"><li data-if="no">Lay a tall pen on the mat.</li><li data-if="depends">Lay a tall pen down. Look again.</li></ul>
     <ol class="ladder"><li>Picture a tall thing lying down.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>Yes. The same size, but now we say long.</p></div>
+    <div class="solution"><p>Yes, every time.</p><p>A tall pen lying down is long.</p><p>The pen is the same size.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can compare lengths.">
   <h2>You did it!</h2>
+  {strips:Red=9,Blue=14}
   <p class="say">Well done!</p>
   <p class="say">You can tell which is longer.</p>
+  <p class="say">Blue goes further than Red.</p>
+  <p class="say">So Pip should take Blue.</p>
 </section>

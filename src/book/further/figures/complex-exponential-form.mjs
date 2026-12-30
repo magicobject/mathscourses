@@ -20,9 +20,11 @@ const tidy = (value) => Math.round(value * 1000) / 1000 + 0;
 export const FIGURES = {
   // ---- lesson 1: e^(i theta) is a point on the unit circle (the worked example gives the numbers, so the description does too) ----
   'complex-exponential-form-unit-circle': () => {
-    const diagram = argand({ re: [-2, 2], im: [-2, 2] });
+    // numbers at the edges: the circle passes through -i's own tick and would hide its minus sign
+    const diagram = argandWithEdgeNumbers({ re: [-2, 2], im: [-2, 2], keepOriginName: true, keepLowestName: true });
     diagram.circle([0, 0], 1);
-    diagram.vector(0.5, SQRT3 / 2, { label: 'z', side: 1 });
+    diagram.vector(0.5, SQRT3 / 2);
+    diagram.text(0.5, SQRT3 / 2, 'z', { dx: 16, dy: -8, anchor: 'start' }); // just outside the circle
     diagram.vector(0.5, 0, { side: -1 });
     diagram.vector(0, SQRT3 / 2, { from: [0.5, 0] });
     return diagram.svg({

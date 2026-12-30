@@ -37,21 +37,18 @@
   <p class="say">So the toy is heavier.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 8 questions.">
   <h2>Try it</h2>
   <div class="q" data-type="mc">
     {seesaw:leaf,apple,right}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">Which is heavier?</p>
     <ul class="options">
       <li data-correct>apple</li>
       <li data-why="The leaf side is up. It is lighter.">leaf</li>
     </ul>
     <ol class="ladder"><li>Look at which side is down.</li><li>The low side is heavier.</li></ol>
-    <div class="solution"><p>The apple side is down. It is heavier.</p></div>
+    <div class="solution"><p>The heavy side goes down.</p><p>The apple side is down.</p><p>So the apple is heavier.</p></div>
   </div>
   <div class="q" data-type="mc">
     {seesaw:boot,hat,left}
@@ -61,41 +58,45 @@
       <li data-why="The boot side is down. It is heavier.">boot</li>
     </ul>
     <ol class="ladder"><li>Look at which side is up.</li><li>The high side is lighter.</li></ol>
-    <div class="solution"><p>The hat side is up. It is lighter.</p></div>
+    <div class="solution"><p>The light side goes up.</p><p>The hat side is up.</p><p>So the hat is lighter.</p></div>
   </div>
   <div class="q" data-type="mc">
     {seesaw:cup,ball,level}
     <p class="qtext">The sides are level. What does that mean?</p>
     <ul class="options">
-      <li data-correct>One is as heavy as the other</li>
-      <li data-why="Then one side would be down.">One is heavier</li>
-      <li data-why="Level does not tell us that.">Both are empty</li>
+      <li data-correct>The cup is as heavy as the ball</li>
+      <li data-why="Then the cup side would be down.">The cup is heavier</li>
+      <li data-why="Then the ball side would be down.">The ball is heavier</li>
     </ul>
     <ol class="ladder"><li>Level means no side is down.</li><li>Is one heavier?</li></ol>
-    <div class="solution"><p>No side is down. They are as heavy.</p></div>
+    <div class="solution"><p>No side is down.</p><p>So the cup is not heavier.</p><p>It is as heavy as the ball.</p></div>
   </div>
   <div class="q" data-type="mc">
     {gauge:jug:80}
+    <p class="say">Pip has this jug.</p>
     {gauge:jug:30}
-    <p class="qtext">Which jug has more water in it?</p>
+    <p class="say">Dot has this jug.</p>
+    <p class="qtext">Who has more water?</p>
     <ul class="options">
-      <li data-correct>The first jug</li>
-      <li data-why="The second water line is lower.">The second jug</li>
+      <li data-correct>Pip</li>
+      <li data-why="The water in Dot&rsquo;s jug is lower.">Dot</li>
     </ul>
     <ol class="ladder"><li>Look at the top of the water.</li><li>Which is higher?</li></ol>
-    <div class="solution"><p>The first jug has more water.</p></div>
+    <div class="solution"><p>Look at the top of the water.</p><p>Pip has the higher water line.</p><p>So Pip has more water.</p></div>
   </div>
   <div class="q" data-answers="8" data-mode="value">
     <p class="qtext">1 jug fills 4 cups. How many cups do 2 jugs fill?</p>
     <ol class="ladder"><li>Do the 4 cups 2 times.</li><li>Add 4 and 4.</li></ol>
     <ul class="wrong"><li data-if="6">That is 4 add 2. Add 4 and 4.</li><li data-if="4">That is 1 jug. There are 2.</li></ul>
-    <div class="solution"><p>4 add 4 makes 8 cups.</p></div>
+    <div class="solution">{objects:counter:8:groups:2:ring:2}<p>1 jug fills 4 cups.</p><p>2 jugs fill 4 add 4.</p><p>4 add 4 makes 8 cups.</p></div>
   </div>
   <div class="q" data-answers="4" data-mode="value">
-    <p class="qtext">A cake is as heavy as 7 blocks. A bun is 3 blocks. How much heavier is the cake?</p>
+    <p class="say">A cake is as heavy as 7 bricks.</p>
+    <p class="say">A bun is as heavy as 3 bricks.</p>
+    <p class="qtext">How many bricks heavier is the cake?</p>
     <ol class="ladder"><li>Find the gap from 3 to 7.</li><li>Count up from 3.</li></ol>
     <ul class="wrong"><li data-if="10">That adds them. Find the gap.</li><li data-if="7">That is the cake. Find the gap.</li></ul>
-    <div class="solution"><p>Count up from 3. It is 4 blocks heavier.</p></div>
+    <div class="solution">{line:0-10:start=3:jumps=+1,+1,+1,+1}<p>Count up from 3 to 7.</p><p>4, 5, 6, 7. That is 4.</p><p>The cake is 4 bricks heavier.</p></div>
   </div>
   <div class="q" data-type="mc">
     {gauge:jug:50}
@@ -106,7 +107,33 @@
       <li data-why="An empty jug has no water.">Empty</li>
     </ul>
     <ol class="ladder"><li>Look at the water.</li><li>Is it at the top?</li></ol>
-    <div class="solution"><p>The water is half way up.</p></div>
+    <div class="solution"><p>The water is not at the top.</p><p>It is half way up the jug.</p><p>So the jug is half full.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">A rock is heavier than a sock. Pip puts them on a balance. Which side goes down?</p>
+    <ul class="options">
+      <li data-correct>The rock side</li>
+      <li data-why="The sock is lighter. The light side goes up.">The sock side</li>
+      <li data-why="Level means as heavy. The rock is heavier.">No side. They are level</li>
+    </ul>
+    <ol class="ladder"><li>Which one is heavier?</li><li>What does the heavy side do?</li></ol>
+    <div class="solution">{seesaw:rock,sock,left}<p>The rock is heavier than the sock.</p><p>The heavy side goes down.</p><p>So the rock side goes down.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Put in less water than Pip.">
+  <h2>Put in less water</h2>
+  <div class="ks1-q" data-ks1-answer="property" data-reads="reading" data-rule="list:10;20;30;40;50" data-find="any">
+    {gauge:jug:60}
+    <p class="say">Pip has this jug.</p>
+    <div class="manip" data-manip="gauge" data-gauge="jug" data-start="90">
+      <p class="manip-fallback">A jug with marks. The water is at 90. With scripts on, you can make it more or less.</p>
+    </div>
+    <p class="say">Dot has this jug.</p>
+    <p class="say">Press More or Less. Then press Check.</p>
+    <p class="qtext">Dot wants less water than Pip. Do not make the jug empty.</p>
+    <ul class="wrong"><li data-if="60">That is the same as Pip. Dot wants less.</li><li data-if="70;80;90;100">That is more than Pip. Dot wants less.</li><li data-if="0">That jug is empty. Pour some water in.</li></ul>
+    <ol class="ladder"><li>Look at the top of the water.</li><li>Is the water in Dot&rsquo;s jug lower?</li></ol>
+    <div class="solution">{gauge:jug:60}{gauge:jug:40}<p>Pip has the first jug.</p><p>Dot&rsquo;s water must be lower than that.</p><p>But some water must be left in.</p></div>
   </div>
 </section>
 
@@ -119,12 +146,15 @@
     <ul class="ks1-examples"><li data-fits="true">A big rock and a small sock</li><li data-fits="true">A big bag of bricks and a toy</li><li data-fits="false">A big balloon and a small rock</li></ul>
     <ul class="wrong"><li data-if="yes">Think of a balloon.</li><li data-if="no">Think of a big rock.</li></ul>
     <ol class="ladder"><li>Think of a balloon and a rock.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>It depends. Size does not tell you.</p></div>
+    <div class="solution">{seesaw:rock,sock,left}{seesaw:balloon,rock,right}<p>It is true some of the time.</p><p>A big rock is heavier than a sock.</p><p>A big balloon is lighter than a rock.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can compare heavy and full.">
   <h2>You did it!</h2>
+  {seesaw:brick,ball,left}
   <p class="say">Well done!</p>
   <p class="say">You know heavy, light, full and empty.</p>
+  <p class="say">The brick was hard to hold up.</p>
+  <p class="say">It is heavier than the ball.</p>
 </section>

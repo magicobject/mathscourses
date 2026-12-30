@@ -12,7 +12,7 @@ This is the only list of what is left. The sections below it are kept for their 
 3. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
 
 ### Waiting on the owner
-- **KS1 review.** All 66 missions are built. The course stays "Work in progress", `noindex` and unlinked from the home page until the owner has reviewed it; then the links stage.
+- **KS1.** Live and indexed since 29 Dec 2026 (owner decision). What is left to build, and the points for the owner to decide, are in `docs/ks1-recommendations.md`.
 - **Formula booklets:** open the AQA and Edexcel booklets by hand, to check the board claims on A-level and Further Pure pages (and whether any writes the vector product as a wedge b).
 - **`secret-guard`:** loosen it, or leave it.
 - **Draft pull requests from other sessions:** GCSE lesson plans (#580) and syncing progress across devices (#572).

@@ -114,7 +114,8 @@ export const FIGURES = {
   'argand-modulus-argument-sum': () => {
     const diagram = argand({ re: [-1, 5], im: [-1, 4] });
     diagram.vector(3, 1, { label: 'z', side: -1 });
-    diagram.vector(1, 2, { label: 'w' });
+    diagram.vector(1, 2);
+    diagram.text(1, 2, 'w', { dx: -14, dy: -8, anchor: 'end' }); // above the tip: beside the arrow the axis or z + w would run through it
     diagram.vector(1, 2, { from: [3, 1] });
     diagram.vector(3, 1, { from: [1, 2] });
     diagram.vector(4, 3, { label: 'z+w', side: -1 });

@@ -37,52 +37,80 @@
   <p class="say">There are 4 stars.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 4 questions. Show you can count.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 5 questions. Show you can count.">
   <h2>Try it</h2>
   <div class="q" data-answers="8" data-mode="value">
     {objects:apple:8:hide}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
+    <p class="say">Tap your answer.</p>
     <p class="say">Then press Check.</p>
     <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">How many apples are there?</p>
     <ol class="ladder"><li>Point to each apple once.</li><li>Say each number as you count.</li></ol>
     <ul class="wrong"><li data-if="7">Count again. Point to each apple once.</li><li data-if="9">Count again. Count each one once.</li></ul>
-    <div class="solution"><p>There are 8 apples.</p></div>
+    <div class="solution"><p>Point to each apple and count.</p><p>The last number you say is 8.</p><p>So there are 8 apples.</p></div>
   </div>
   <div class="q" data-type="mc">
     {objects:bird:7:hide}
-    {objects:bird:4:hide}
+    {objects:star:4:hide}
     <p class="qtext">Tap the group that has more.</p>
     <ul class="options">
-      <li data-correct>7 birds</li>
-      <li data-why="Count both. Which number is bigger?">4 birds</li>
+      <li data-correct>The birds</li>
+      <li data-why="Count both. Which number is bigger?">The stars</li>
     </ul>
-    <ol class="ladder"><li>Count the birds in each group.</li><li>Which number is more?</li></ol>
-    <div class="solution"><p>7 is more than 4. So 7 birds is more.</p></div>
+    <ol class="ladder"><li>Count the birds. Count the stars.</li><li>Which number is more?</li></ol>
+    <div class="solution">{line:0-10:start=4:jumps=+1,+1,+1}<p>There are 7 birds and 4 stars.</p><p>7 comes after 4 when you count.</p><p>So the birds group has more.</p></div>
   </div>
   <div class="q" data-answers="3" data-mode="value">
     {objects:counter:3:hide}
     <p class="qtext">How many counters are there?</p>
     <ol class="ladder"><li>Point to each counter once.</li><li>Count every counter.</li></ol>
     <ul class="wrong"><li data-if="2">Count again. Count every one.</li><li data-if="4">Count again. Count each one once.</li></ul>
-    <div class="solution"><p>There are 3 counters.</p></div>
+    <div class="solution"><p>Point and count: 1, 2, 3.</p><p>The last number is 3.</p><p>So there are 3 counters.</p></div>
   </div>
   <div class="q" data-type="mc">
     {objects:star:2:hide}
-    {objects:star:6:hide}
+    {objects:apple:6:hide}
     <p class="qtext">Tap the group that has fewer.</p>
     <ul class="options">
-      <li data-correct>2 stars</li>
-      <li data-why="Count both. Which number is smaller?">6 stars</li>
+      <li data-correct>The stars</li>
+      <li data-why="Count both. Which number is smaller?">The apples</li>
     </ul>
-    <ol class="ladder"><li>Count the stars in each group.</li><li>Which number is less?</li></ol>
-    <div class="solution"><p>2 is less than 6. So 2 stars is fewer.</p></div>
+    <ol class="ladder"><li>Count the stars. Count the apples.</li><li>Which number is less?</li></ol>
+    <div class="solution">{rods:2,6}<p>There are 2 stars and 6 apples.</p><p>2 is less than 6.</p><p>So the stars group has fewer.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    {objects:bird:6:hide}
+    {objects:counter:5:hide}
+    <p class="qtext">Pip counts one group and says 5. Which group is it?</p>
+    <ul class="options">
+      <li data-correct>The counters</li>
+      <li data-why="Count the birds again. There are 6.">The birds</li>
+    </ul>
+    <ol class="ladder"><li>Count the birds. Count the counters.</li><li>Which group has 5?</li></ol>
+    <div class="solution"><p>There are 6 birds and 5 counters.</p><p>Pip says 5.</p><p>So Pip counts the counters.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Put 9 counters on the mat.">
+  <h2>Make 9</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="count" data-target="9">
+    <div class="manip" data-manip="counters" data-total="10">
+      <p class="manip-fallback">Here are 10 counters. Tap one to move it to the mat. Tap it again to move it back.</p>
+    </div>
+    <p class="say">Tap a counter. It moves to the mat.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">Put 9 counters on the mat.</p>
+    <ul class="wrong"><li data-if="8">That is 8. Put 1 more on.</li><li data-if="10">That is all 10. Put 1 back.</li></ul>
+    <ol class="ladder"><li>Count each time you tap.</li><li>Stop when you say 9.</li></ol>
+    <div class="solution">{objects:counter:9}<p>Count each counter on the mat.</p><p>The last number you say is 9.</p><p>So there are 9 counters.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can count with Pip.">
   <h2>You did it!</h2>
+  {objects:apple:5}
   <p class="say">Well done!</p>
   <p class="say">You can count with Pip.</p>
+  <p class="say">Pip has 5 apples.</p>
+  <p class="say">Count them: 1, 2, 3, 4, 5.</p>
 </section>

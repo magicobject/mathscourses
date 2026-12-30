@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { readFileSync } from 'node:fs';
 import { violations } from './support/axe-violations';
 
 // KS1 mission pages (docs/ks1-design.md section 11): the page tools sit in one row, and Calm and Play explain themselves
@@ -84,6 +85,13 @@ test('/courses/ks1/y1-add-20.html: "On this page" comes first, says what each pa
   await expect(page.locator('section.ks1-step:not([hidden]) h2')).toHaveText('Look and think');
   await expect(links.nth(2)).toHaveAttribute('aria-current', 'step');
   await expect(links.first()).not.toHaveAttribute('aria-current', 'step');
+  // After the first step the list stands aside, so the step itself is at the top of the screen; Back to the start shows it again.
+  await expect(contents).toBeHidden();
+  await expect(page.locator('section.ks1-step:not([hidden]) h2')).toBeInViewport();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(contents).toBeVisible();
+  await links.nth(2).click();
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(links.first()).not.toHaveAttribute('aria-current', 'step');
   await links.nth(3).click();
@@ -159,10 +167,10 @@ test('/courses/ks1/y1-bonds-10.html: the "Tap 3 squares" frame starts empty', as
 test('/courses/ks1/y2-count-steps.html: the number track buttons sit together above the squares', async ({ page }) => {
   await page.goto('/courses/ks1/y2-count-steps.html');
   await page.getByRole('button', { name: 'Show the whole page' }).click();
-  const panel = page.locator('.ks1-nt-panel');
+  const panel = page.locator('.ks1-nt-panel').first();
   for (const name of ['Count forwards', 'Count in 5s']) await expect(panel.getByRole('button', { name })).toBeVisible();
   const panelBox = (await panel.boundingBox())!;
-  expect(panelBox.y + panelBox.height).toBeLessThanOrEqual((await page.locator('.ks1-nt-grid').boundingBox())!.y);
+  expect(panelBox.y + panelBox.height).toBeLessThanOrEqual((await page.locator('.ks1-nt-grid').first().boundingBox())!.y);
 });
 
 for (const scheme of ['light', 'dark'] as const) for (const path of ['/courses/ks1/y1-add-20.html', '/courses/ks1/y2-md-problems.html', '/courses/ks1/y2-count-steps.html']) {
@@ -179,3 +187,335 @@ for (const scheme of ['light', 'dark'] as const) for (const path of ['/courses/k
     expect(await violations(page)).toEqual([]);
   });
 }
+
+test('/courses/ks1/y1-add-20.html: on a phone the side buttons never sit on Back and Next, and the print icons show on the first step only', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(PAGE);
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  const printTools = page.locator('.ks1-print-tools');
+  await expect(printTools).toBeVisible();
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  await next.scrollIntoViewIfNeeded();
+  await expect(printTools, 'aside while Next is on the screen').toBeHidden();
+  await expect(page.locator('.to-top')).toBeHidden();
+  await next.click();
+  // The new step starts at the top of the screen: the child does not scroll down to find it.
+  await expect.poll(async () => (await page.locator('section.ks1-step:not([hidden]) h2').boundingBox())!.y).toBeLessThan(120);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page.locator('section.ks1-step:not([hidden]) h2')).toBeVisible();
+  await expect(printTools, 'not over the work of a later step').toBeHidden();
+});
+
+test('/courses/ks1/y1-bonds-10.html: a step shows one question at a time; Next and Back walk through them; the whole page and a printed sheet have them all', async ({ page }) => {
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  const back = page.getByRole('button', { name: 'Back', exact: true });
+  const step = page.locator('section.ks1-step[data-step-label="Try it"]');
+  for (let presses = 0; presses < 12 && !(await step.isVisible()); presses += 1) await next.click();
+  const questions = step.locator(':scope > .q, :scope > .ks1-q');
+  const count = await questions.count();
+  expect(count).toBeGreaterThan(1);
+  const onShow = step.locator(':scope > :is(.q, .ks1-q):not([hidden])');
+  const dots = step.locator('.ks1-q-dots li');
+  await expect(dots).toHaveCount(count);
+  await expect(onShow).toHaveCount(1);
+  await expect(questions.first()).toBeVisible();
+  await expect(dots.first()).toHaveAttribute('data-state', 'now');
+  await expect(dots.first()).toHaveText(`Question 1 of ${count}: you are here`);
+
+  // Right: the dot is done and Next stands out. Next brings the second question, in the same step.
+  await questions.first().getByLabel('Your answer').fill((await questions.first().getAttribute('data-answers'))!.split(';')[0]);
+  await questions.first().getByRole('button', { name: 'Check' }).click();
+  await expect(dots.first()).toHaveAttribute('data-state', 'done');
+  await expect(next).toHaveClass(/ks1-nav-go/);
+  await next.click();
+  await expect(step).toBeVisible();
+  await expect(onShow).toHaveCount(1);
+  await expect(questions.nth(1)).toBeVisible();
+  await expect(questions.nth(1).locator('.qtext')).toBeFocused();
+  await expect(next).not.toHaveClass(/ks1-nav-go/);
+  await expect(page.getByRole('status').filter({ hasText: `Question 2 of ${count}` })).toHaveCount(1);
+  // Next is never locked: a child may leave a question. Back returns to the first, still marked right.
+  await back.click();
+  await expect(questions.first()).toBeVisible();
+  await expect(questions.first()).toHaveClass(/q-correct/);
+  // After the last question, Next changes the step.
+  for (let at = 0; at < count - 1; at += 1) await next.click();
+  await expect(questions.last()).toBeVisible();
+  await next.click();
+  await expect(step).toBeHidden();
+  await back.click();
+  await expect(questions.last(), 'Back from the next step returns to the question that was on show').toBeVisible();
+
+  // A printed sheet has every question.
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+  await expect(onShow).toHaveCount(count);
+  await expect(step.locator('.ks1-q-dots')).toBeHidden();
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(onShow).toHaveCount(1);
+  // So does "Show the whole page".
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await expect(onShow).toHaveCount(count);
+});
+
+test('/courses/ks1/y1-bonds-10.html: a small answer is tapped on number buttons, with no phone keyboard, and the box still takes typing', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  const question = page.locator('section.ks1-step[data-step-label="Try it"] > .q[data-mode="value"]').first();
+  for (let presses = 0; presses < 12 && !(await question.isVisible()); presses += 1) await next.click();
+  const keys = question.getByRole('group', { name: 'Number buttons' }).getByRole('button');
+  await expect(keys).toHaveText(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']);
+  for (const key of await keys.all()) {
+    const box = (await key.boundingBox())!;
+    expect(Math.min(box.width, box.height), 'a 56px target').toBeGreaterThanOrEqual(56);
+  }
+  const answer = question.getByLabel('Your answer');
+  await expect(answer, 'the phone keyboard stays away').toHaveAttribute('inputmode', 'none');
+  const right = (await question.getAttribute('data-answers'))!.split(';')[0];
+  const wrong = right === '5' ? '6' : '5';
+  await keys.filter({ hasText: new RegExp(`^${wrong}$`) }).click();
+  await expect(answer).toHaveValue(wrong);
+  await expect(question.getByRole('button', { name: wrong, exact: true, pressed: true })).toHaveCount(1);
+  await question.getByRole('button', { name: 'Check' }).click();
+  await expect(question).not.toHaveClass(/q-correct/);
+  await answer.fill(right); // a keyboard can still type, and the buttons follow
+  await expect(question.getByRole('button', { name: right, exact: true, pressed: true })).toHaveCount(1);
+  await expect(question.getByRole('button', { pressed: true })).toHaveCount(1);
+  await question.getByRole('button', { name: 'Check' }).click();
+  await expect(question).toHaveClass(/q-correct/);
+  await expect(keys.first(), 'a right answer is kept').toBeDisabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('/courses/ks1/y2-add-two-digit.html: a bigger answer is tapped a digit at a time, and Rub out takes one back', async ({ page }) => {
+  await page.goto('/courses/ks1/y2-add-two-digit.html');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  const question = page.locator('.q[data-mode="value"]').first();
+  for (let presses = 0; presses < 12 && !(await question.isVisible()); presses += 1) await next.click();
+  const pad = question.getByRole('group', { name: 'Number buttons' });
+  await expect(pad.getByRole('button')).toHaveText(['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'Rub out']);
+  const answer = question.getByLabel('Your answer');
+  const right = (await question.getAttribute('data-answers'))!.split(';')[0];
+  await pad.getByRole('button', { name: '9', exact: true }).click();
+  await pad.getByRole('button', { name: '9', exact: true }).click();
+  await pad.getByRole('button', { name: '9', exact: true }).click();
+  await pad.getByRole('button', { name: '9', exact: true }).click();
+  await expect(answer, 'three digits at most').toHaveValue('999');
+  for (let i = 0; i < 3; i += 1) await pad.getByRole('button', { name: 'Rub out' }).click();
+  await expect(answer).toHaveValue('');
+  for (const digit of right) await pad.getByRole('button', { name: digit, exact: true }).click();
+  await expect(answer).toHaveValue(right);
+  await question.getByRole('button', { name: 'Check' }).click();
+  await expect(question).toHaveClass(/q-correct/);
+});
+
+test('/courses/ks1/y1-bonds-10.html: a mission has one Listen button on the screen, 56px, with a picture beside the word', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  const question = page.locator('section.ks1-step[data-step-label="Try it"] > .q').first();
+  for (let presses = 0; presses < 12 && !(await question.isVisible()); presses += 1) await next.click();
+  const shown = page.locator('main .listen:visible');
+  await expect(shown, 'the step\'s Listen reads the question too, so the question has no second one').toHaveCount(1);
+  const box = (await shown.boundingBox())!;
+  expect(box.height).toBeGreaterThanOrEqual(56);
+  expect(await shown.evaluate((button) => { const picture = getComputedStyle(button, '::before'); return picture.maskImage.includes('ks1-speaker.svg') && Number.parseFloat(picture.width) >= 24; }), 'a speaker picture').toBe(true);
+  expect((await page.request.get('/img/ks1-speaker.svg')).ok()).toBe(true);
+  // With the whole page on show, each question has its own again.
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await expect(question.locator('.listen')).toBeVisible();
+});
+
+// The tools say their number (docs/ks1-design.md section 12, item 13; public/js/ks1-tool-says.mjs). The browser's player
+// is stood in for: `__played` and `__paused` list the clips started and stopped, and a clip ends by itself after a moment
+// unless `__hold` is set, which keeps it "playing" so that the test can see what cuts it off.
+async function standInForThePlayer(page: import('@playwright/test').Page) {
+  await page.addInitScript(() => {
+    const record = window as unknown as { __played: string[]; __paused: string[]; __hold: boolean };
+    record.__played = [];
+    record.__paused = [];
+    record.__hold = false;
+    HTMLMediaElement.prototype.play = function play() {
+      record.__played.push(this.src.split('/').pop()!);
+      if (!record.__hold) setTimeout(() => this.dispatchEvent(new Event('ended')), 20);
+      return Promise.resolve();
+    };
+    HTMLMediaElement.prototype.pause = function pause() { record.__paused.push(this.src.split('/').pop()!); };
+  });
+}
+const played = (page: import('@playwright/test').Page) => page.evaluate(() => (window as unknown as { __played: string[] }).__played);
+const paused = (page: import('@playwright/test').Page) => page.evaluate(() => (window as unknown as { __paused: string[] }).__paused);
+const hold = (page: import('@playwright/test').Page, on: boolean) => page.evaluate((value) => { (window as unknown as { __hold: boolean }).__hold = value; }, on);
+/** The clip of a tool's words, looked up exactly as the page looks it up: one for each sentence. */
+async function clipsOf(page: import('@playwright/test').Page, sayings: string[]) {
+  const manifest = JSON.parse(readFileSync('public/audio/book/manifest.json', 'utf8')) as Record<string, string>;
+  const hashes = await page.evaluate(async (texts) => {
+    const { splitSentences, toSpoken } = await import('/js/book-speech.mjs');
+    const { hashText } = await import('/js/book-audio.mjs');
+    return texts.flatMap((text) => splitSentences(toSpoken(text)).map((sentence: { text: string }) => hashText(sentence.text) as string));
+  }, sayings);
+  const clips = hashes.map((hash) => manifest[hash]);
+  expect(clips.every(Boolean), `${sayings.join(' ')} has its recording`).toBe(true);
+  return clips;
+}
+const stepIsQuiet = (page: import('@playwright/test').Page) => expect(page.locator('.ks1-listen.is-playing')).toHaveCount(0);
+
+test('/courses/ks1/y1-add-20.html: with Play on a hop says the number landed on in the recorded voice; nothing is said on load; a quick second hop takes its place; a step being read is never talked over', async ({ page }) => {
+  await standInForThePlayer(page);
+  await page.goto('/courses/ks1/y1-add-20.html');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.waitForTimeout(400);
+  expect(await played(page), 'nothing is said before the child presses anything').toEqual([]);
+  const step = page.locator('section.ks1-step[data-step-label="Play first"]');
+  while (!(await step.isVisible())) await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await stepIsQuiet(page); // the new step is read first
+  const line = step.locator('[data-manip="number-line"]');
+  await expect(line).toHaveAttribute('data-position', '9');
+  const [nine, ten, eleven, twelve, thirteen, one] = await clipsOf(page, ['9.', '10.', '11.', '12.', '13.', '1.']);
+  await page.waitForTimeout(300);
+  expect(await played(page), 'a tool does not say where it starts').not.toContain(nine);
+
+  await line.getByRole('button', { name: 'Hop on', exact: true }).click();
+  await expect(line.getByRole('status')).toHaveText('Hop on 1. Now on 10.'); // the line a screen reader hears is as it was
+  await expect.poll(() => played(page), 'the hop says "ten"').toContain(ten);
+  await step.locator('[data-manip="counters"]').getByRole('button', { name: 'Counter 1 of 10' }).click();
+  await expect.poll(() => played(page), 'a counter on the mat says "one"').toContain(one);
+  await page.waitForTimeout(100);
+
+  // Two quick hops: the first is cut off and the second is said.
+  await hold(page, true);
+  await line.getByRole('button', { name: 'Hop on', exact: true }).click();
+  await expect.poll(() => played(page)).toContain(eleven);
+  await line.getByRole('button', { name: 'Hop on', exact: true }).click();
+  await expect.poll(() => paused(page), 'a new hop stops the last one').toContain(eleven);
+  await expect.poll(async () => (await played(page)).at(-1), 'and says the newest number').toBe(twelve);
+
+  // The step's own reading ends the tool's words, and the tool then stays quiet until the reading is over.
+  await step.locator('.ks1-listen').click();
+  await expect(step.locator('.ks1-listen')).toHaveText('Stop');
+  await expect.poll(() => paused(page)).toContain(twelve);
+  const sayingNow = (await played(page)).at(-1);
+  expect(sayingNow).not.toBe(twelve);
+  const stopped = (await paused(page)).length;
+  await line.getByRole('button', { name: 'Hop on', exact: true }).click();
+  await expect(line).toHaveAttribute('data-position', '13');
+  await page.waitForTimeout(300);
+  expect(await played(page), 'the tool does not talk over the step').not.toContain(thirteen);
+  expect((await paused(page)).length, 'and does not cut it off').toBe(stopped);
+  await expect(step.locator('.ks1-listen')).toHaveText('Stop');
+});
+
+test('/courses/ks1/y1-add-20.html: with Play off a tool says nothing, and its line of words still changes', async ({ page }) => {
+  await standInForThePlayer(page);
+  await page.goto('/courses/ks1/y1-add-20.html');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.locator('.ks1-sound-switch').click();
+  await expect(page.locator('.ks1-sound-switch')).toHaveAttribute('aria-pressed', 'false');
+  const step = page.locator('section.ks1-step[data-step-label="Play first"]');
+  while (!(await step.isVisible())) await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const line = step.locator('[data-manip="number-line"]');
+  await line.getByRole('button', { name: 'Hop on', exact: true }).click();
+  await line.getByRole('button', { name: 'Number 15' }).click();
+  await expect(line.getByRole('status')).toHaveText('Now on 15.');
+  await page.waitForTimeout(500);
+  expect(await played(page)).toEqual([]);
+  // Play back on: the next hop is said.
+  await page.locator('.ks1-sound-switch').click();
+  await line.getByRole('button', { name: 'Hop back', exact: true }).click();
+  const [fourteen] = await clipsOf(page, ['14.']);
+  await expect.poll(() => played(page)).toContain(fourteen);
+});
+
+test('/courses/ks1/y1-bonds-10.html: the words to an answer end what a tool is saying, and a tool does not talk over them', async ({ page }) => {
+  await standInForThePlayer(page);
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await stepIsQuiet(page);
+  const [six, seven] = await clipsOf(page, ['6.', '7.']);
+  const [anotherGo] = await clipsOf(page, ['Have another go.']);
+  const frame = page.locator('section.ks1-step[data-step-label="Play first"] [data-manip="ten-frame"]');
+  await hold(page, true);
+  await frame.getByRole('button', { name: 'Place 6 of 10' }).click();
+  await expect.poll(() => played(page), 'the frame says "six"').toContain(six);
+  const question = page.locator('section.ks1-step[data-step-label="Try it"] .q').first();
+  await question.getByLabel('Your answer').fill('5'); // no message of its own for 5
+  await question.getByRole('button', { name: 'Check' }).click();
+  await expect(question.locator('.q-feedback')).toHaveText('Have another go.');
+  await expect.poll(() => played(page)).toContain(anotherGo);
+  expect(await paused(page), 'the words to the answer end the tool’s').toContain(six);
+  const stopped = (await paused(page)).length;
+  await frame.getByRole('button', { name: 'Place 7 of 10' }).click();
+  await expect(frame).toHaveAttribute('data-count', '7');
+  await page.waitForTimeout(300);
+  expect(await played(page), 'the tool does not talk over them').not.toContain(seven);
+  expect((await paused(page)).length).toBe(stopped);
+});
+
+// Every kind of tool: one press, and what it says. [page, the tool, the buttons pressed in turn, the sentences it then says]
+const TOOL_SAYS: [string, string, string[], string[]][] = [
+  ['y1-bonds-10', 'ten-frame', ['Place 6 of 10'], ['6.']],
+  ['y1-bonds-10', 'part-whole', ['Move one to part 1'], ['6 and 4.']],
+  ['y1-add-20', 'part-whole', ['Add one to part 2'], ['7.']],
+  ['y1-equal-groups', 'counters', ['Add one to group 1', 'Add one to group 2', 'Add one to group 2'], ['2.']],
+  ['y1-equal-groups', 'array', ['Add a row'], ['12.']],
+  ['y1-add-sub-language', 'balance', ['Add one to the left side'], ['4.']],
+  ['y1-clocks', 'clock', ['half an hour on'], ['Half past 3.']],
+  ['y1-money', 'coins', ['Add 50p', 'Add 50p', 'Add 20p'], ['£1.', '20p.']],
+  ['y1-money', 'coins', ['Add 1p', 'Empty the purse'], ['The purse is empty.']],
+  ['y1-length-height', 'gauge', ['More'], ['6 centimetres.']],
+  ['y1-position', 'turn', ['Quarter turn right'], ['It points right.']],
+  ['y1-tens-ones', 'place-value', ['Add a ten'], ['23.']],
+  ['y1-count-100', 'number-track', ['Count in 10s', 'Count forwards'], ['10.']],
+];
+for (const [mission, kind, presses, sayings] of TOOL_SAYS) {
+  test(`/courses/ks1/${mission}.html: the ${kind} tool says "${sayings.join(' ')}" after ${presses.join(', ')}`, async ({ page }) => {
+    await standInForThePlayer(page);
+    await page.goto(`/courses/ks1/${mission}.html`);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.getByRole('button', { name: 'Show the whole page' }).click();
+    await stepIsQuiet(page);
+    const tool = page.locator(`[data-manip="${kind}"]`).first();
+    for (const press of presses) await tool.getByRole('button', { name: press, exact: true }).click();
+    const clips = await clipsOf(page, sayings);
+    await expect.poll(async () => (await played(page)).slice(-clips.length), `it says ${sayings.join(' ')}`).toEqual(clips);
+    await page.waitForTimeout(200);
+    expect((await played(page)).slice(-clips.length), 'and nothing after it').toEqual(clips);
+  });
+}
+
+for (const [width, narrowest] of [[320, 31], [390, 38], [430, 42], [480, 47]] as const) {
+  test(`/courses/ks1/y1-count-100.html: the number track is as wide as a ${width}px screen, still in rows of ten, with no sideways scroll`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/courses/ks1/y1-count-100.html');
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const square = (number: number) => page.getByRole('button', { name: `Start from ${number}`, exact: true });
+    const [one, ten, eleven, hundred] = await Promise.all([1, 10, 11, 100].map(async (number) => (await square(number).boundingBox())!));
+    expect(one.width).toBeGreaterThanOrEqual(narrowest);
+    expect(one.height).toBeGreaterThanOrEqual(56);
+    expect(ten.y, 'ten squares in a row').toBe(one.y);
+    expect(eleven.x, '10 more is the square below').toBeCloseTo(one.x, 0);
+    expect(one.x).toBeGreaterThanOrEqual(0);
+    expect(hundred.x + hundred.width).toBeLessThanOrEqual(width);
+    expect(await square(100).evaluate((cell) => cell.scrollWidth <= cell.clientWidth), '100 fits its square').toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    expect(await violations(page)).toEqual([]);
+  });
+}
+
+test('/courses/ks1/y1-add-20.html: "Hide the Listen buttons" in Reading options hides them, one step at a time and with the whole page on show', async ({ page }) => {
+  await page.goto(PAGE);
+  const listen = page.getByRole('button', { name: /^Listen/ });
+  await expect(listen.first()).toBeVisible();
+  await page.locator('.ks1-controls summary', { hasText: 'Reading options' }).click();
+  await page.getByRole('button', { name: 'Hide the Listen buttons' }).click();
+  await expect(listen).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await expect(listen).toHaveCount(0);
+});

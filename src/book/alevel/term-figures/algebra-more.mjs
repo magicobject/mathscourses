@@ -1,7 +1,7 @@
 // More pictures for algebra glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/algebra.mjs. Graphs are drawn from their functions with graph() (a 520 by 360 plane);
 // diagrams (Venn pictures, flow boxes, mapping diagrams) are drawn with the pixel helpers of draw.mjs.
-import { frame, clearGraph as graph, opts, text, ring, rect, seg, dot, arrow, garrow, numline, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, graph as plainGraph, opts, text, ring, rect, seg, dot, arrow, garrow, numline, box, TINT } from './draw.mjs';
 
 const SQRT3 = Math.sqrt(3);
 const DEG = Math.PI / 180;
@@ -11,35 +11,40 @@ const MINUS = '\u2212';
 
 function quadraticFormula() {
   const f = (x) => x * x - 2 * x - 2; // a = 1, b = -2, c = -2: the axis is x = 1 and each root is sqrt(12)/2 = sqrt(3) from it
-  const p = graph({ xmin: -2, xmax: 4, ymin: -5, ymax: 5, xstep: 1, ystep: 1 });
+  // No axis numbers: the formula is about any quadratic. The space above y = 6, right of the dashed line, holds the words.
+  const p = graph({ xmin: -2, xmax: 4, ymin: -4, ymax: 9, xstep: 1, ystep: 1, height: 440, tickLabels: false });
   p.vline(1);
   p.curve(f);
-  garrow(p, 1, 1.2, 1 + SQRT3 - 0.03, 1.2, { width: 4 });
-  garrow(p, 1, 1.2, 1 - SQRT3 + 0.03, 1.2, { width: 4 });
+  // dashed drops from the arrow tips, so each arrow is seen to reach its root
+  for (const root of [1 - SQRT3, 1 + SQRT3]) p.line(root, 0, root, 5, { cls: 'guide' });
+  garrow(p, 1, 5, 1 + SQRT3 - 0.03, 5, { width: 4 });
+  garrow(p, 1, 5, 1 - SQRT3 + 0.03, 5, { width: 4 });
   p.point(1 - SQRT3, 0, { label: 'root', dx: -8, dy: 58, anchor: 'end' }).point(1 + SQRT3, 0, { label: 'root', dx: 8, dy: 58, anchor: 'start' });
-  p.text(1.15, 2.3, '\u00b1\u221a(b^2 - 4ac) / 2a', { cls: 'alt', anchor: 'start' });
-  p.text(1, 4.55, 'x = -b / 2a', { cls: 'alt', anchor: 'start', dx: 10 });
-  return p.svg(opts('quadratic-formula', 'The quadratic formula on a graph', 'A parabola that opens upwards and crosses the x-axis at two points, both marked as roots. A dashed vertical line through the middle of the parabola is labelled x equals minus b over 2a. Two short arrows run from that line to the two roots, each labelled plus or minus the square root of b squared minus 4ac, over 2a: the roots are the same distance either side of the line.'));
+  p.text(1.15, 6.4, '\u00b1\u221a(b^2 - 4ac) / 2a', { cls: 'alt', anchor: 'start' });
+  p.text(1, 8.2, 'x = -b / 2a', { cls: 'alt', anchor: 'start', dx: 10 });
+  return p.svg(opts('quadratic-formula', 'The quadratic formula on a graph', 'A parabola that opens upwards and crosses the x-axis at two points, both marked as roots. A dashed vertical line through the middle of the parabola is labelled x equals minus b over 2a. Two arrows run from that line, one each way, to points above the two roots, with a dashed line dropping from each arrow tip to its root; they are labelled plus or minus the square root of b squared minus 4ac, over 2a: the roots are the same distance either side of the line.'));
 }
 
 function pointOfIntersection() {
-  const p = graph({ xmin: -1, xmax: 5, ymin: -2, ymax: 8, xstep: 1, ystep: 1 });
+  // Left out: y = -1 and 6 and x = 5, whose numbers a line would run through.
+  const p = graph({ xmin: -1, xmax: 5, ymin: -1.5, ymax: 8.5, xstep: 1, ystep: 1, height: 380, origin: false, xtickFormat: (v) => (v === 5 ? '' : String(v).replace('-', '\u2212')), ytickFormat: (v) => (v === -1 || v === 6 ? '' : String(v)) });
   p.curve((x) => 2 * x - 1);
   p.curve((x) => (12 - 3 * x) / 2, { cls: 'curve-b' });
-  p.point(2, 3, { label: '(2, 3)', dx: 14, dy: -14 });
+  p.point(2, 3, { label: '(2, 3)', dx: 34, dy: 7 });
   p.text(3.2, 6.1, 'y = 2x - 1', { cls: 'alt', anchor: 'end' });
   p.text(0.3, 7.4, '3x + 2y = 12', { anchor: 'start' });
   return p.svg(opts('point-of-intersection', 'A point of intersection', 'Two straight lines, y equals 2x minus 1 (solid) and 3x plus 2y equals 12 (dashed), drawn on one grid. They cross at one point, marked and labelled (2, 3). Its coordinates fit both equations.'));
 }
 
+// Drawn without outlined labels: no clear position exists, and a line touching a label is the smaller fault.
 function criticalValues() {
   const f = (x) => x * x - x - 6;
-  const p = graph({ xmin: -4, xmax: 5, ymin: -8, ymax: 8, xstep: 1, ystep: 2, ytickFormat: (v) => (v === -4 ? '' : String(v).replace('-', '\u2212')) });
+  const p = plainGraph({ xmin: -4, xmax: 5, ymin: -8, ymax: 8, xstep: 1, ystep: 2 });
   p.shade(() => 0, f, -2, 3);
   p.curve(f);
   p.point(-2, 0, { label: 'x = -2', dx: -8, dy: 60, anchor: 'end' }).point(3, 0, { label: 'x = 3', dx: 8, dy: 60, anchor: 'start' });
-  p.text(0.5, -4.1, 'x^2 - x - 6 < 0', { cls: 'alt small', anchor: 'middle' });
-  p.text(0.4, 6.6, 'y = x^2 - x - 6', { cls: 'alt', anchor: 'start' });
+  p.text(0.5, -2.2, 'x^2 - x - 6 < 0', { cls: 'alt' });
+  p.text(0.5, 6.6, 'y = x^2 - x - 6', { cls: 'alt' });
   return p.svg(opts('critical-values', 'Critical values on a graph', 'The parabola y equals x squared minus x minus 6 crosses the x-axis at x equals minus 2 and x equals 3. These two points, marked as the critical values, are where the curve changes from above the axis to below it. The part of the curve below the axis, between them, is shaded with its region.'));
 }
 
@@ -82,7 +87,8 @@ function multiplicity() {
 }
 
 function branch() {
-  const p = graph({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 2, xtickFormat: (v) => (v < 0 && v > -4 ? '' : String(v).replace('-', '\u2212')) });
+  const p = graph({ xmin: -4, xmax: 4, ymin: -4, ymax: 4, xstep: 1, ystep: 2, xtickFormat: (v) => (v < 0 && v > -4 ? '' : String(v).replace('-', '\u2212')), ytickFormat: (v) => (v < 0 ? '' : String(v)) });
+  for (const y of [-2, -4]) p.text(0, y, `\u2212${-y}`, { cls: 'small', anchor: 'start', dx: 12, dy: 8 });
   p.curve((x) => 1 / x);
   p.text(2.1, 3.0, 'one branch', { cls: 'alt', anchor: 'start' });
   p.text(-3.9, -2.7, 'the other', { cls: 'alt', anchor: 'start' }).text(-3.9, -3.5, 'branch', { cls: 'alt', anchor: 'start' });
@@ -148,10 +154,15 @@ function caseSplit() {
 }
 
 function excludedValue() {
-  const p = graph({ xmin: -5, xmax: 5, ymin: -4, ymax: 4, xstep: 1, ystep: 1 });
+  // x = -2 and x = 2 are named by the dashed lines' own labels. The curve runs below the axis left of -2, so -4 and -3 are
+  // written above it; it also crosses the places of "1" on the y-axis and "O".
+  const shown = (v) => String(v).replace('-', '\u2212');
+  const p = graph({ xmin: -5, xmax: 5, ymin: -4, ymax: 4, xstep: 1, ystep: 1, height: 440, origin: false, xtickFormat: (v) => ([1, 3, 4, 5].includes(v) ? shown(v) : ''), ytickFormat: (v) => (v === 1 ? '' : shown(v)) });
   p.vline(-2).vline(2);
-  p.curve((x) => (x - 3) / (x * x - 4));
-  p.text(-2.1, 3.4, 'x = -2', { cls: 'alt', anchor: 'end' }).text(2.1, -3.4, 'x = 2', { cls: 'alt', anchor: 'start' });
+  // sampled finely, so that the steep pieces beside x = 2 run to the edge of the grid
+  p.curve((x) => (x - 3) / (x * x - 4), { samples: 4000 });
+  for (const x of [-4, -3]) p.text(x, 0, shown(x), { cls: 'small', dy: -14 });
+  p.text(-2.15, 3.4, 'x = -2', { cls: 'alt', anchor: 'end' }).text(1.82, -3.5, 'x = 2', { cls: 'alt', anchor: 'end' });
   return p.svg(opts('excluded-value', 'Excluded values and vertical gaps', 'The graph of y equals x minus 3, over x squared minus 4. Two dashed vertical lines at x equals minus 2 and x equals 2 mark the excluded values, where the denominator is zero. The curve is in three separate pieces and never reaches either dashed line.'));
 }
 
@@ -164,9 +175,10 @@ function leadingTerm() {
   return p.svg(opts('leading-term', 'The leading term sets the overall shape', 'Two curves on one grid: y equals x cubed minus 3x (solid) and y equals its leading term x cubed alone (dashed). Near the middle the solid curve wiggles and the dashed one does not, but far to the left and right they almost coincide, because the leading term is far bigger than the others when x is large.'));
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function remainderTheorem() {
   const f = (x) => x ** 3 + 2 * x * x - 5 * x - 6;
-  const p = graph({ xmin: -3.5, xmax: 2.5, ymin: -12, ymax: 12, xstep: 1, ystep: 4 });
+  const p = plainGraph({ xmin: -3.5, xmax: 2.5, ymin: -12, ymax: 12, xstep: 1, ystep: 4 });
   p.curve(f);
   p.line(1, 0, 1, f(1), { cls: 'guide' });
   p.point(1, f(1), { label: 'f(1) = \u22128', dx: 14, dy: -10, anchor: 'start' });
@@ -174,9 +186,10 @@ function remainderTheorem() {
   return p.svg(opts('remainder-theorem', 'The remainder is the value of f at a', 'The graph of f of x equals x cubed plus 2x squared minus 5x minus 6. A dashed vertical line at x equals 1 runs from the x-axis down to the curve, ending at a marked point labelled f(1) equals minus 8. The height of the curve at x equals 1 is the remainder when f is divided by x minus 1.'));
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function sketchFigure() {
   const f = (x) => (x + 2) * (x - 1) * (x - 3);
-  const p = graph({ xmin: -2.6, xmax: 3.6, ymin: -13, ymax: 12, grid: false, ticks: false, tickLabels: false });
+  const p = plainGraph({ xmin: -2.6, xmax: 3.6, ymin: -13, ymax: 12, grid: false, ticks: false, tickLabels: false });
   p.curve(f);
   p.point(-2, 0, { label: '(-2, 0)', dx: -10, dy: 34, anchor: 'end' });
   p.point(1, 0, { label: '(1, 0)', dx: 4, dy: -16, anchor: 'start' });

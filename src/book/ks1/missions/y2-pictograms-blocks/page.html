@@ -33,18 +33,15 @@
   <p class="say">Red has 2. It has the fewest.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 questions.">
   <h2>Try it</h2>
   <div class="q" data-answers="7" data-mode="value">
     {chart:pictogram:apple=3,pear=7}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">How many children like pears?</p>
     <ol class="ladder"><li>Find the pear row.</li><li>Count the pictures.</li></ol>
     <ul class="wrong"><li data-if="3">That is the apples.</li><li data-if="10">Do not add. Count one row.</li></ul>
-    <div class="solution"><p>The pear row has 7 pictures.</p></div>
+    <div class="solution"><p>Find the pear row.</p><p>Count the pictures: there are 7.</p><p>So 7 children like pears.</p></div>
   </div>
   <div class="q" data-type="mc">
     {chart:blocks:red=2,green=8,blue=5}
@@ -55,21 +52,21 @@
       <li data-why="Green goes further than blue.">blue</li>
     </ul>
     <ol class="ladder"><li>Look at the rows.</li><li>Find the longest one.</li></ol>
-    <div class="solution"><p>Green has the longest row.</p></div>
+    <div class="solution"><p>Green has the longest row, 8 blocks.</p><p>Red has 2 and blue has 5.</p><p>So green has the most.</p></div>
   </div>
   <div class="q" data-answers="5" data-mode="value">
     {chart:blocks:cats=3,dogs=8}
     <p class="qtext">How many more dogs than cats?</p>
     <ol class="ladder"><li>Count both rows.</li><li>Find the gap.</li></ol>
     <ul class="wrong"><li data-if="11">That adds them. Find the gap.</li><li data-if="8">That is the dogs.</li><li data-if="3">That is the cats.</li></ul>
-    <div class="solution"><p>8 take away 3 is 5.</p></div>
+    <div class="solution">{objects:counter:8:away:3}<p>Dogs have 8 blocks and cats have 3.</p><p>Find the gap: 8 take away 3.</p><p>There are 5 more dogs.</p></div>
   </div>
   <div class="q" data-answers="9" data-mode="value">
     {chart:pictogram:sun=4,star=5}
     <p class="qtext">How many things are shown all together?</p>
     <ol class="ladder"><li>Count each row.</li><li>Then add them.</li></ol>
     <ul class="wrong"><li data-if="4">Count both rows.</li><li data-if="5">Count both rows.</li><li data-if="1">Do not take away. Add.</li></ul>
-    <div class="solution"><p>4 add 5 makes 9.</p></div>
+    <div class="solution">{bar:9:4,5}<p>There are 4 suns and 5 stars.</p><p>Add the two rows.</p><p>4 add 5 makes 9.</p></div>
   </div>
   <div class="q" data-type="mc">
     {chart:blocks:hens=3,cows=9,pigs=6}
@@ -80,14 +77,37 @@
       <li data-why="That is the chart order.">hens, cows, pigs</li>
     </ul>
     <ol class="ladder"><li>Find the longest row first.</li><li>Then the next longest.</li></ol>
-    <div class="solution"><p>Cows 9, pigs 6, hens 3.</p></div>
+    <div class="solution">{chart:blocks:cows=9,pigs=6,hens=3}<p>Cows have the most, 9.</p><p>Pigs are next with 6.</p><p>Hens have the fewest, 3.</p><p>So it is cows, pigs, hens.</p></div>
   </div>
   <div class="q" data-answers="6" data-mode="value">
-    {chart:pictogram:boat=4,car=6}
+    {chart:pictogram:boat=4,car=7}
     <p class="qtext">2 more boats come. How many boat pictures now?</p>
     <ol class="ladder"><li>Count the boat row.</li><li>Add 2 more.</li></ol>
-    <ul class="wrong"><li data-if="2">Add them to the boat row.</li><li data-if="4">Draw 2 more pictures.</li><li data-if="8">Look at the boat row.</li></ul>
-    <div class="solution"><p>4 add 2 is 6.</p></div>
+    <ul class="wrong"><li data-if="2">Add them to the boat row.</li><li data-if="4">Draw 2 more pictures.</li><li data-if="9">Look at the boat row.</li></ul>
+    <div class="solution">{objects:counter:6:split:4}<p>The boat row has 4 pictures.</p><p>Add 2 more boats.</p><p>4 add 2 makes 6.</p></div>
+  </div>
+  <div class="q" data-answers="4" data-mode="value">
+    <p class="say">A pictogram shows hens and ducks.</p>
+    <p class="qtext">There are 10 pictures all together. 6 are hens. How many are ducks?</p>
+    <ol class="ladder"><li>Start with all 10 pictures.</li><li>Take away the 6 hens.</li></ol>
+    <ul class="wrong"><li data-if="16">That adds them. Take away the hens.</li><li data-if="6">That is the hens. Find the ducks.</li></ul>
+    <div class="solution">{objects:counter:10:away:6}<p>There are 10 pictures all together.</p><p>6 are hens. Take them away.</p><p>10 take away 6 is 4. So 4 are ducks.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Show it" data-contents="Show how many bikes there are.">
+  <h2>Show the bikes</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="count" data-target="9">
+    {chart:blocks:bus=10,car=8}
+    <div class="manip" data-manip="counters" data-total="10">
+      <p class="manip-fallback">Here are 10 counters. Tap one to move it to the mat. Tap it again to move it back.</p>
+    </div>
+    <p class="say">Put 1 counter out for each bike.</p>
+    <p class="say">Tap a counter to move it.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">There are fewer bikes than buses. There are more bikes than cars. How many bikes?</p>
+    <ol class="ladder"><li>Count the buses. Count the cars.</li><li>Which number is between them?</li></ol>
+    <ul class="wrong"><li data-if="10">That is the buses. Bikes have fewer.</li><li data-if="8">That is the cars. Bikes have more.</li></ul>
+    <div class="solution">{chart:blocks:bus=10,bike=9,car=8}<p>There are 10 buses and 8 cars.</p><p>Sort them. Bikes go in the middle.</p><p>9 is between 10 and 8.</p></div>
   </div>
 </section>
 
@@ -100,12 +120,15 @@
     <ul class="ks1-examples"><li data-fits="false">Apple 3, then plum 5</li><li data-fits="true">Cows 9, then pigs 6</li><li data-fits="false">Red 2, then blue 6</li></ul>
     <ul class="wrong"><li data-if="yes">Look at apple 3, plum 5.</li><li data-if="no">Look at cows 9, pigs 6.</li></ul>
     <ol class="ladder"><li>Count each row.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>Some of the time. Count each row.</p></div>
+    <div class="solution">{chart:blocks:apple=3,plum=5}<p>Some of the time.</p><p>Cows 9 is more than pigs 6.</p><p>But apple 3 is less than plum 5.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can read charts.">
   <h2>You did it!</h2>
+  {chart:pictogram:apple=3,plum=5}
   <p class="say">Well done!</p>
   <p class="say">You can read pictograms and block diagrams.</p>
+  <p class="say">Pip shows the answers in a pictogram.</p>
+  <p class="say">5 like plums. That is the most.</p>
 </section>

@@ -9,6 +9,8 @@
 // buttons, and the parts need not make that number (so a wrong answer is possible). data-start and data-start-second say
 // where the two parts begin.
 
+import { numberSaying, partsSaying, sayFromTool } from './ks1-tool-says.mjs';
+
 export const MIN_WHOLE = 1;
 export const MAX_WHOLE = 20;
 export const DEFAULT_WHOLE = 10;
@@ -161,6 +163,8 @@ export function initPartWhole(doc) {
       // The text is cleared first, so the same words said twice are heard twice.
       live.textContent = '';
       if (announce) setTimeout(() => { live.textContent = isMake ? makeWords(parts, toPart, by, changed) : partWholeWords(parts, toPart, changed); }, 50);
+      // The voice says the two parts ("6 and 4"); a "make" tool says the part that was pressed, and never adds them up.
+      if (announce) sayFromTool(tool, isMake ? numberSaying(toPart === 2 ? parts.second : parts.first) : partsSaying(parts.first, parts.second));
     };
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
     tool.append(cherry, ...(isMake ? [] : [controls]), live);

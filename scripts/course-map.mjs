@@ -12,7 +12,7 @@ const INK = '#1d1b2e';
  * Courses, home and Beyond A-level pages may link to it (test/university.spec.ts).
  */
 export const PLACEMENTS = {
-  'ks1/': { level: 0, column: null, lines: ['KS1, Years 1–2', 'Work in progress'], fill: '#d6f5df' },
+  'ks1/': { years: 'Years 1 and 2', level: 0, column: null, lines: ['KS1, Years 1–2'], fill: '#d6f5df' },
   'ks2/': { years: 'Years 3 to 6', level: 1, column: null, lines: ['KS2, Years 3–6'], fill: '#d6f5df' },
   'ks3/': { years: 'Years 7 to 9', level: 2, column: null, lines: ['KS3, Years 7–9'], fill: '#d8e8ff' },
   'gcse/': { years: 'Years 10 and 11', level: 3, column: null, lines: ['GCSE, Years 10–11'], fill: '#d8e8ff', note: 'every topic, with Grade 7 to 9 stretch papers' },
@@ -36,18 +36,16 @@ const BUILDS_ON = [
 
 const plainText = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
-/** The cards of the Courses page, in the order shown. A card with no button (a course not open yet) has no link. */
+/** The cards of the Courses page, in the order shown. Every course is open, so a card with no button is a mistake. */
 export function coursesFromCoursesPage(coursesPageHtml) {
   const cards = coursesPageHtml.split(/<div class="card[ "]/).slice(1);
   return cards.map((card) => {
     const heading = card.match(/<h3>([\s\S]*?)<\/h3>/);
-    const buttonHref = card.match(/<a class="btn[^"]*" href="([^"]+)"/)?.[1] ?? null;
-    const folder = buttonHref ?? card.match(/data-double-click-href="([^"]+)"/)?.[1];
+    const folder = card.match(/<a class="btn[^"]*" href="([^"]+)"/)?.[1];
     if (!heading || !folder) throw new Error('course map: a card on the Courses page has no heading or no address');
     const name = plainText(heading[1].replace(/<span class="chip">[\s\S]*?<\/span>/, ''));
-    const comingWhen = buttonHref ? null : plainText(card.match(/<p><strong>([\s\S]*?)<\/strong>/)?.[1] ?? '').replace(/\.$/, '');
     if (!PLACEMENTS[folder]) throw new Error(`course map: "${name}" (${folder}) is on the Courses page but has no entry in scripts/course-map.mjs`);
-    return { folder, name, isOpen: buttonHref !== null, comingWhen, ...PLACEMENTS[folder] };
+    return { folder, name, ...PLACEMENTS[folder] };
   });
 }
 
@@ -55,7 +53,6 @@ const fromSiteRoot = (folder) => (folder.startsWith('../') ? folder.slice(3) : `
 
 export function renderCourseList(courses) {
   const items = courses.filter((course) => !course.offList).map((course) => {
-    if (!course.isOpen) return `      <li>${course.name}: work in progress${course.comingWhen ? `, ${course.comingWhen[0].toLowerCase() + course.comingWhen.slice(1)}` : ''}.</li>`;
     // A card's own "Years 1 and 2" means the two years of an A-level course: the list gives school years throughout.
     const title = course.name.replace(/, Years \d.*$/, '');
     const after = [course.years, course.note].filter(Boolean).map((part) => `, ${part}`).join('');
@@ -109,8 +106,7 @@ export function renderCourseMap(courses) {
     const middle = box.x + box.width / 2;
     const firstBaseline = box.y + box.height / 2 - ((box.lines.length - 1) * LINE_HEIGHT) / 2 + 5;
     const text = box.lines.map((line, index) => `<text x="${middle}" y="${firstBaseline + index * LINE_HEIGHT}"${index === 0 && box.lines.length > 1 ? ' font-weight="600"' : ''}>${line}</text>`);
-    const dashed = box.isOpen ? '' : ' stroke-dasharray="6 4"';
-    return `<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" rx="8" fill="${box.fill}" stroke="${INK}" stroke-width="1.5"${dashed}/>${text.join('')}`;
+    return `<rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" rx="8" fill="${box.fill}" stroke="${INK}" stroke-width="1.5"/>${text.join('')}`;
   });
   for (const strand of courses.filter((course) => course.strand)) {
     const middle = STRAND_LEFT + STRAND_WIDTH / 2;
@@ -120,7 +116,7 @@ export function renderCourseMap(courses) {
   return `<figure class="figure" style="margin:16px 0;">
       <svg viewBox="0 0 ${MAP_WIDTH} ${height}" role="img" aria-labelledby="course-map-title course-map-desc" style="display:block;margin:0 auto;width:100%;max-width:420px;height:auto;">
         <title id="course-map-title">How the courses build on each other</title>
-        <desc id="course-map-desc">A map read from the bottom up. KS1 in Years 1 and 2 (a work in progress) leads to KS2 in Years 3 to 6, then KS3 in Years 7 to 9, then GCSE in Years 10 and 11. From GCSE there are three A-level courses side by side: Statistics, Pure and Mechanics. Above each is its Further course: Further Statistics, Further Pure and Further Mechanics, all in Years 12 and 13. Statistics and Mechanics also use A-level Pure, and so do their Further courses. Beyond A-level sits at the top, after A-level Maths. Big Ideas runs alongside them all, for any age.</desc>
+        <desc id="course-map-desc">A map read from the bottom up. KS1 in Years 1 and 2 leads to KS2 in Years 3 to 6, then KS3 in Years 7 to 9, then GCSE in Years 10 and 11. From GCSE there are three A-level courses side by side: Statistics, Pure and Mechanics. Above each is its Further course: Further Statistics, Further Pure and Further Mechanics, all in Years 12 and 13. Statistics and Mechanics also use A-level Pure, and so do their Further courses. Beyond A-level sits at the top, after A-level Maths. Big Ideas runs alongside them all, for any age.</desc>
         <g font-size="14" text-anchor="middle" fill="${INK}">
           ${[...arrows, ...drawn].join('\n          ')}
         </g>

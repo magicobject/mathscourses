@@ -50,20 +50,17 @@
 <section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 add and take away questions.">
   <h2>Try it</h2>
   <p class="say">Answer each question.</p>
-  <p class="say">Type the number, or tap the answer.</p>
-  <p class="say">Then press Check.</p>
-  <p class="say">Need help? Press Give me a clue.</p>
   <div class="q" data-answers="15" data-mode="value">
     <p class="qtext">What is 9 + 6?</p>
     <ol class="ladder"><li>Make a ten first.</li><li>9 + 1 = 10.</li><li>Add the 5 that is left.</li></ol>
     <ul class="wrong"><li data-if="14">Count on again. Make a ten first.</li><li data-if="16">Count on again. That is 1 too many.</li></ul>
-    <div class="solution"><p>9 + 1 = 10. 10 + 5 = 15. So 9 + 6 = 15.</p></div>
+    <div class="solution">{bar:15:9,6}<p>9 + 1 = 10. 10 + 5 = 15. So 9 + 6 = 15.</p></div>
   </div>
   <div class="q" data-answers="8" data-mode="value">
     <p class="qtext">What is 14 &minus; 6?</p>
     <ol class="ladder"><li>Take away 4 to get to 10.</li><li>Now take away 2 more.</li></ol>
     <ul class="wrong"><li data-if="7">Count back again. Check each step.</li><li data-if="9">Count back again. Check each step.</li></ul>
-    <div class="solution"><p>14 &minus; 4 = 10. 10 &minus; 2 = 8. So 14 &minus; 6 = 8.</p></div>
+    <div class="solution">{line:5-15:start=14:jumps=-4,-2}<p>14 &minus; 4 = 10. 10 &minus; 2 = 8. So 14 &minus; 6 = 8.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">What is 30 + 40?</p>
@@ -73,19 +70,19 @@
       <li data-why="3 tens add 4 tens.">34</li>
     </ul>
     <ol class="ladder"><li>Think of 3 + 4.</li><li>3 tens add 4 tens makes 7 tens.</li></ol>
-    <div class="solution"><p>3 + 4 = 7. So 30 + 40 = 70.</p></div>
+    <div class="solution">{tens-ones:3:0:add:4:0}<p>3 tens add 4 tens makes 7 tens. 7 tens is 70.</p><p>So 30 + 40 = 70.</p></div>
   </div>
   <div class="q" data-answers="50" data-mode="value">
     <p class="qtext">What is 90 &minus; 40?</p>
     <ol class="ladder"><li>Think of 9 &minus; 4.</li><li>Then think of tens.</li></ol>
     <ul class="wrong"><li data-if="5">That is 9 &minus; 4. Now think of tens.</li><li data-if="130">Take away. Do not add.</li></ul>
-    <div class="solution"><p>9 &minus; 4 = 5. So 90 &minus; 40 = 50.</p></div>
+    <div class="solution">{tens-ones:9:0:away:4:0}<p>Take 4 tens from 9 tens. 5 tens are left.</p><p>So 90 &minus; 40 = 50.</p></div>
   </div>
   <div class="q" data-answers="6" data-mode="value">
     <p class="qtext">7 add what makes 13?</p>
     <ol class="ladder"><li>Hop on from 7 to 10.</li><li>Then hop on to 13.</li></ol>
     <ul class="wrong"><li data-if="7">Check it. Is 7 + 7 equal to 13?</li><li data-if="5">Check it. Is 7 + 5 equal to 13?</li></ul>
-    <div class="solution"><p>7 + 3 = 10. 10 + 3 = 13. So 7 + 6 = 13.</p></div>
+    <div class="solution">{line:5-15:start=7:jumps=+3,+3}<p>Hop on 3 from 7 to 10. Hop on 3 more to 13. 3 add 3 makes 6.</p><p>So 7 add 6 makes 13.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which one makes 60?</p>
@@ -95,7 +92,7 @@
       <li data-why="Add them. 5 tens add 2 tens makes 70.">50 + 20</li>
     </ul>
     <ol class="ladder"><li>Think of 6 as tens.</li><li>Check each one.</li></ol>
-    <div class="solution"><p>2 + 4 = 6. So 20 + 40 = 60.</p></div>
+    <div class="solution">{tens-ones:2:0:add:4:0}<p>60 is 6 tens. 2 tens add 4 tens makes 6 tens.</p><p>So 20 + 40 makes 60.</p></div>
   </div>
 </section>
 
@@ -110,7 +107,7 @@
     <p class="say">Then press Check.</p>
     <p class="qtext">Make 17 with 2 parts.</p>
     <ol class="ladder"><li>Add the 2 parts.</li><li>Too small? Press Add one.</li><li>Too big? Press Take one.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>The 2 parts make 17.</p></div>
+    <div class="solution">{bar:17:8,9}<p>Add the 2 parts. They make 17.</p><p>One way is 8 add 9.</p></div>
   </div>
 </section>
 
@@ -122,19 +119,22 @@
     <p class="qtext">Is it true? Add in any order. The total is the same.</p>
     <ul class="ks1-examples"><li data-fits="true">6 + 9 = 15 and 9 + 6 = 15</li><li data-fits="true">4 + 8 = 12 and 8 + 4 = 12</li><li data-fits="true">3 + 7 = 10 and 7 + 3 = 10</li></ul>
     <ol class="ladder"><li>Try it with 6 and 9.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>The total is the same.</p></div>
+    <div class="solution">{bar:15:6,9}{bar:15:9,6}<p>Yes. 6 + 9 = 15. And 9 + 6 = 15.</p><p>The total is the same.</p></div>
   </div>
   <div class="ks1-q" data-ks1-answer="claim" data-verdict="no">
     <p class="qtext">Is it true? 9 take away 5 is 5 take away 9.</p>
-    <ul class="ks1-examples"><li data-fits="false">9 &minus; 5 = 4</li><li data-fits="false">5 &minus; 9 is not 4</li></ul>
-    <ul class="wrong"><li data-if="yes">Start with 5. Can you take away 9?</li><li data-if="depends">Start with 5. Can you take away 9?</li></ul>
+    <ul class="ks1-examples"><li data-fits="false">Take 5 from 9 apples: 4 left</li><li data-fits="false">You cannot take 9 from 5 apples</li></ul>
+    <ul class="wrong"><li data-if="yes">Start with 5. Can you take away 9?</li><li data-if="depends">Try 9 take away 5. Then swap them.</li></ul>
     <ol class="ladder"><li>Try it with 9 and 5.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>9 &minus; 5 is not 5 &minus; 9.</p></div>
+    <div class="solution">{objects:apple:9:away:5}<p>No. 9 take away 5 is 4.</p><p>But you cannot take 9 from 5.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can add and take away fast.">
   <h2>You did it!</h2>
+  {ten-frame:15:split:8}
   <p class="say">Well done!</p>
   <p class="say">You can add and take away fast.</p>
+  <p class="say">Pip has 8 apples. Dot has 7.</p>
+  <p class="say">8 add 7 makes 15 in all.</p>
 </section>

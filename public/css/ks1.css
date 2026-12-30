@@ -48,6 +48,18 @@ html.read-tint .ks1 :is(.card, .q, .worked, .bys, .g-entry) { background: var(--
 .ks1-note { border: 3px dashed var(--ks1-ink); border-radius: 1rem; padding: .75rem 1rem; max-width: 40ch; }
 .ks1-years ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0; }
 .ks1-years a { display: inline-block; min-height: 56px; padding: .75rem 1.5rem; border-radius: 999px; border: 3px solid currentColor; font-weight: 700; color: inherit; }
+/* The guide for parents and carers (/courses/ks1/parents.html): adult prose at an adult size, in one narrow column. Ink on
+   paper only (16.82:1 light, 16.59:1 dark: docs/ks1-design.md section 2), links included, so it adds no colour pairing. */
+.ks1 .ks1-adults { padding-bottom: 0; }
+.ks1.ks1-adult-page { font-size: 1.125rem; }
+.ks1.ks1-adult-page > section { max-width: 46rem; }
+.ks1-adult-page .ks1-lead { font-size: 1.35rem; }
+.ks1-adult-eyebrow { font-weight: 700; margin: 0 0 .25rem; }
+.ks1-adult h2 { color: var(--ks1-ink); font-size: 1.6rem; margin: 2.25rem 0 .5rem; }
+.ks1-adult li { margin: .5rem 0; }
+.ks1-adult :is(.crumbs, .crumbs a, p a, li a) { color: var(--ks1-ink); text-decoration: underline; }
+.ks1-adult code { font-size: .95em; overflow-wrap: anywhere; }
+.ks1-adult .ks1-note { max-width: none; }
 .ks1-year h2 { color: var(--acc); font-size: 2.25rem; margin: 0; }
 .ks1-count { margin: .25rem 0 1rem; }
 .ks1-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
@@ -118,6 +130,23 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-star[data-state="done"] svg polygon { fill: #ffc400; }
 .ks1-step { padding: .5rem 0; }
 .ks1-step h2 { font-size: 1.75rem; margin: 0 0 .75rem; color: var(--ks1-ink); }
+/* Pip, Dot or Duck beside the heading (src/book/ks1/characters.mjs): small, still, and never beside the child's own work. */
+.ks1-step h2.ks1-with-who { display: flex; align-items: center; gap: .75rem; }
+.ks1-who { flex: none; width: 72px; height: 72px; }
+.ks1-who-line { fill: none; stroke: var(--ks1-ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.ks1-who-paper { fill: var(--ks1-paper); stroke: var(--ks1-ink); stroke-width: 4; }
+.ks1-who-year { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 4; stroke-linejoin: round; }
+.ks1-who-ink { fill: var(--ks1-ink); }
+.ks1-y2 .ks1-who-year { fill: var(--y2); }
+.ks1-dot-faces { max-width: 14rem; }
+/* The corner finder (ks1-corners.mjs): a 56px button centred on each corner of the shape. */
+.ks1-corners { position: relative; width: 15rem; max-width: 100%; aspect-ratio: 1; margin: 0 auto .5rem; }
+.ks1-corners-shape { display: block; width: 100%; height: 100%; }
+.ks1-corner { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 3px dashed var(--ks1-ink); border-radius: 50%; background: var(--ks1-paper); cursor: pointer; touch-action: manipulation; }
+.ks1-corner[aria-pressed="true"] { border-style: solid; background: var(--y1); box-shadow: inset 0 0 0 6px var(--ks1-paper); }
+.ks1-corner:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+@media (forced-colors: active) { .ks1-corner[aria-pressed="true"] { background: Highlight; forced-color-adjust: none; } }
+.ks1-dot-name { fill: var(--ks1-ink); font-size: 14px; font-weight: 700; }
 .ks1-step h2:focus { outline: none; }
 /* The sentences of a step sit close together, so they read as one piece under their picture (owner, 25 Dec 2026). */
 .ks1-step .say { font-size: 1.75rem; font-weight: 700; max-width: 20ch; line-height: 1.3; margin: .35rem 0; }
@@ -262,7 +291,20 @@ span.ks1-ct-counter { cursor: default; box-sizing: border-box; }
 .ks1-nt-cell[data-here="true"] { outline: 2px solid var(--ks1-paper); outline-offset: -4px; text-decoration: underline; }
 .ks1-nt-cell[data-here="true"]:not([data-landed="true"]) { outline-color: var(--ks1-ink); font-weight: 700; }
 .ks1-nt-cell[data-wide="true"] { font-size: .75rem; letter-spacing: -.05em; }
-@media (max-width: 400px) { .ks1-nt-cell { font-size: .75rem; } }
+/* On a phone the squares take the whole width of the screen, so each is as wide as ten in a row can be (39px at 390, 32px at
+   320) and its number is bigger. The rows stay ten long: "10 more" is the square below, which is what the track is for
+   (docs/ks1-recommendations.md R22). What is taken back each side is the padding of the page and of the step: 2rem, and 1rem on the smallest phones. */
+@media (max-width: 480px) {
+  .ks1-stage-on .ks1-nt-group { max-width: none; margin-inline: -2rem; }
+  .ks1-stage-on .ks1-nt-grid { gap: 0; padding: 0; border-inline: 0; border-radius: 0; }
+  .ks1-nt-cell { font-size: 1rem; }
+  .ks1-nt-cell[data-wide="true"] { font-size: .9rem; }
+  .ks1-stage-on .ks1-nt-said { padding-inline: 2rem; }
+}
+@media (max-width: 400px) {
+  .ks1-stage-on .ks1-nt-group { margin-inline: -1rem; }
+  .ks1-stage-on .ks1-nt-said { padding-inline: 1rem; }
+}
 .ks1-nt-said { font-size: 1.25rem; font-weight: 700; margin: .5rem 0 0; min-height: 2.4rem; overflow-wrap: anywhere; }
 .ks1-nt-panel { max-width: 26rem; margin: .75rem 0; padding: .5rem; border: 3px solid var(--ks1-ink); border-radius: 1rem; box-sizing: border-box; }
 .ks1-nt-controls, .ks1-nt-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
@@ -505,3 +547,65 @@ html.ks1-calm .ks1-sparkle { display: none; }
 .ks1-step:not([hidden]) .ks1-medal { animation: ks1-medal-pop .4s ease-out 1; }
 .ks1-calm .ks1-medal { animation: none; }
 @media (prefers-reduced-motion: reduce) { .ks1-medal { animation: none !important; } }
+
+/* Keep the work on the screen (docs/ks1-recommendations.md R8, R10, R12; 29 Dec 2026).
+   "On this page" comes before the work on the first step; later steps start with the step itself. */
+main.ks1.ks1-stage-on:not(.ks1-step-first) .ks1-contents { display: none; }
+/* The side buttons stand aside while Back and Next are on the screen, and on a phone the print icons show on the first step only:
+   fixed to the corner, they covered a question's last choice. */
+body.ks1-nav-in-view .to-top, body.ks1-nav-in-view .ks1-print-tools { display: none; }
+@media (max-width: 640px) { body:has(main.ks1.ks1-stage-on:not(.ks1-step-first)) .ks1-print-tools { display: none; } }
+/* The reason after "Here is why." is read at the size of the lesson's own lines, not as small print. */
+main.ks1 .q .solution, main.ks1 .ks1-q .solution { font-size: 1.5rem; line-height: 1.4; }
+/* A shape in a reason is a reminder of the question's, so it is small, and two to compare stand side by side. */
+main.ks1 .solution > .ks1-parts { display: inline-block; width: 45%; max-width: 9rem; margin-right: .5rem; vertical-align: top; }
+/* So do two shapes or two turns, and a tall group is held to 16rem, so that the words are not pushed off a phone's screen.
+   Clocks and rows of things keep the full width: at half of it their numbers and counters are too small to read. */
+main.ks1 .solution > .ks1-objects { max-height: 16rem; }
+main.ks1 .solution > :is(.ks1-counted, .ks1-turn-picture):is(:has(+ svg), svg + svg) { display: inline-block; width: 45%; margin-right: .5rem; vertical-align: top; }
+main.ks1 .q .solution p, main.ks1 .ks1-q .solution p { font-size: inherit; margin: .35rem 0; }
+main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.5rem; line-height: 1.4; }
+@media (max-width: 400px) { main.ks1 .q .solution, main.ks1 .ks1-q .solution, main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.25rem; } }
+
+/* One question at a time (docs/ks1-recommendations.md R9). A row of dots says how many questions the step has: a done one is
+   filled with a tick, the one on show has a thick ring, one still to do is a dotted ring, so none is told by colour alone.
+   Ink on paper or on the sky stage: 16.82 and 14.55 light, 16.59 and 13.86 dark (docs/ks1-design.md section 2). */
+.ks1-q-dots { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 1rem; padding: 0; }
+.ks1-q-dots[hidden] { display: none; }
+.ks1-q-dots li { box-sizing: border-box; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 3px dotted var(--ks1-ink); display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; line-height: 1; color: var(--ks1-paper); }
+.ks1-q-dots li[data-state="now"] { border: 6px solid var(--ks1-ink); }
+.ks1-q-dots li[data-state="done"] { border-style: solid; background: var(--ks1-ink); }
+.ks1-q-dots li[data-state="done"]::before { content: "\2713"; content: "\2713" / ""; }
+.ks1-q-dots li[data-state="done"][aria-current="step"] { outline: 3px solid var(--ks1-ink); outline-offset: 3px; }
+.ks1-nav-next.ks1-nav-go { border-width: 6px; padding: calc(.75rem - 3px) calc(1.5rem - 3px); }
+@media (forced-colors: active) { .ks1-q-dots li { border-color: CanvasText; color: Canvas; } .ks1-q-dots li[data-state="done"] { background: CanvasText; } }
+@media print { .ks1-q-dots { display: none !important; } }
+
+/* Number buttons (docs/ks1-recommendations.md R14): tap the answer, no phone keyboard. 56px targets; ink on paper 16.82
+   light and 16.59 dark, and the chosen one is paper on ink, with a thick ring so it is not told by colour alone. */
+.ks1-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 6px; max-width: 26rem; margin: .75rem 0; }
+.ks1-key { min-height: 56px; min-width: 56px; padding: 0; border: 3px solid var(--ks1-ink); border-radius: 12px; background: var(--ks1-paper); color: var(--ks1-ink); font: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer; }
+.ks1-key[aria-pressed="true"] { background: var(--ks1-ink); color: var(--ks1-paper); outline: 3px solid var(--ks1-ink); outline-offset: 2px; }
+.ks1-key-rub { grid-column: span 2; font-size: 1.25rem; }
+.ks1-key:disabled { opacity: .45; cursor: default; }
+.ks1 .ks1-key:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+.ks1 .q > .q-form .q-input { flex: 0 1 7rem; font-size: 1.5rem; font-weight: 700; text-align: center; }
+@media (forced-colors: active) { .ks1-key { border-color: ButtonText; } .ks1-key[aria-pressed="true"] { background: Highlight; color: HighlightText; } }
+@media print { .ks1-keys { display: none !important; } }
+
+/* The line or choice the voice is saying now (docs/ks1-recommendations.md R5): a thick ink ring, not a colour change. */
+.ks1 .ks1-said-now { outline: 4px solid var(--ks1-ink); outline-offset: 3px; border-radius: 8px; }
+
+/* Every Listen button in a mission is a 56px target with a speaker picture beside the word (docs/ks1-recommendations.md
+   R6): many of these children cannot read "Listen". Ink on paper (16.82 light, 16.59 dark); paper on ink while it plays. */
+.ks1 .listen { display: inline-flex; align-items: center; gap: .5rem; min-height: 56px; min-width: 56px; padding: .4rem 1.2rem; font-size: 1.25rem; border: 3px solid var(--ks1-ink); background: var(--ks1-paper); color: var(--ks1-ink); }
+.ks1 .ks1-step > .ks1-listen { display: flex; width: max-content; font-size: 1.25rem; padding: .4rem 1.2rem; }
+.ks1 .listen::before { content: ""; flex: none; width: 1.5em; height: 1.5em; background: currentColor; -webkit-mask: url("../img/ks1-speaker.svg") center / contain no-repeat; mask: url("../img/ks1-speaker.svg") center / contain no-repeat; }
+.ks1 .listen:hover { background: var(--ks1-paper); }
+/* "Hide the Listen buttons" in Reading options (book.css has the shared rule, which the rules above outrank). */
+.read-nolisten .ks1 .ks1-step .listen { display: none; }
+.ks1 .listen.is-playing { background: var(--ks1-ink); color: var(--ks1-paper); }
+@media (forced-colors: active) { .ks1 .listen::before { background: ButtonText; } }
+/* On the stage one Listen button reads the step and the question on show, so a question's own is put away (one button to
+   find, not two). With "Show the whole page" each question keeps its own. */
+main.ks1.ks1-stage-on .listen:not(.ks1-listen) { display: none; }

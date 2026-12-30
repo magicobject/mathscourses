@@ -1,7 +1,7 @@
 // Pictures for trigonometry glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Graphs are drawn from their functions with plane(); circles and triangles are drawn on a pixel canvas (see canvas()).
 // Keys must be ids of terms in ../glossary/trigonometry.mjs. The title and desc describe the picture.
-import { clearPlane as plane, label } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane, label } from '../figure-lib.mjs';
 
 const PI = Math.PI;
 const RAD = PI / 180;
@@ -20,23 +20,23 @@ function piLabel(x) {
 }
 
 /** A graph in degrees (x axis marked every 90 degrees). */
-function degPlane({ xmin = -40, xmax = 400, ymin = -1.5, ymax = 1.5, ystep = 1 } = {}) {
-  return plane({
+function degPlane({ xmin = -40, xmax = 400, ymin = -1.5, ymax = 1.5, ystep = 1, factory = plane } = {}) {
+  return factory({
     width: 440, height: 300, left: 52, right: 44, top: 40, bottom: 52, xmin, xmax, ymin, ymax, xstep: 90, ystep,
     xtickFormat: (v) => `${v}${DEG}`,
   });
 }
 
 /** A graph in radians (x axis marked every pi/2). */
-function radPlane({ xmin = -0.5, xmax: xhi = 2 * PI + 0.5, ymin = -1.5, ymax = 1.5, ystep = 1, xtickFormat = piLabel } = {}) {
-  return plane({
-    width: 440, height: 300, left: 52, right: 44, top: 40, bottom: 52, xmin, xmax: xhi, ymin, ymax, xstep: PI / 2, ystep, xtickFormat,
+function radPlane({ xmin = -0.5, xmax: xhi = 2 * PI + 0.5, ymin = -1.5, ymax = 1.5, ystep = 1, xtickFormat = piLabel, factory = plane, ...more } = {}) {
+  return factory({
+    width: 440, height: 300, left: 52, right: 44, top: 40, bottom: 52, xmin, xmax: xhi, ymin, ymax, xstep: PI / 2, ystep, xtickFormat, ...more,
   });
 }
 
 /** A blank drawing area in pixels (origin bottom-left, y up). Use p.line, p.text, p.parametric, p.raw ... in pixel units. */
-function canvas(w, h) {
-  return plane({ width: w, height: h, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: w, ymin: 0, ymax: h, grid: false, axes: false, ticks: false });
+function canvas(w, h, factory = plane) {
+  return factory({ width: w, height: h, left: 0, right: 0, top: 0, bottom: 0, xmin: 0, xmax: w, ymin: 0, ymax: h, grid: false, axes: false, ticks: false });
 }
 
 const polygon = (p, pts, cls) => p.raw(`<polygon class="${cls}" points="${pts.map(([x, y]) => `${p.X(x).toFixed(1)},${p.Y(y).toFixed(1)}`).join(' ')}"/>`);
@@ -92,9 +92,10 @@ function periodGraph() {
   return p.svg({ id: 'tf-period', title: 'One period of y = sin(x)', desc: 'The graph of y equals sin(x) from 0 to 360 degrees, with a bar above it from 0 to 360 degrees labelled one period equals 360 degrees. The graph repeats after that.', cls: TERM });
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function amplitudeGraph() {
   const f = (x) => 2 * sinDeg(x) + 1;
-  const p = degPlane({ ymin: -2, ymax: 4, ystep: 2 });
+  const p = degPlane({ ymin: -2, ymax: 4, ystep: 2, factory: plainPlane });
   p.hline(1);
   p.curve(f, { from: 0, to: 360 });
   p.line(90, 1, 90, 3);
@@ -257,8 +258,9 @@ function smallAngleGraph() {
 
 // ---------- reciprocal functions (radians) ----------
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function secantGraph() {
-  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2 });
+  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2, factory: plainPlane });
   p.vline(PI / 2).vline((3 * PI) / 2);
   p.curve(Math.cos, { cls: 'curve-b' });
   p.curve((x) => 1 / Math.cos(x));
@@ -268,18 +270,24 @@ function secantGraph() {
 }
 
 function cosecantGraph() {
-  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2, xtickFormat: (v) => (Math.abs(v - 1.5 * PI) < 1e-6 ? '' : piLabel(v)) });
+  // Placed by hand: pi and 2 pi beside their dashed lines, 3 pi/2 above the axis, and -2 and -4 right of the y-axis,
+  // clear of the branch left of it. No "O": the sine curve runs through its place.
+  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2, origin: false, xtickFormat: (v) => (Math.abs(v - PI / 2) < 1e-6 ? piLabel(v) : ''), ytickFormat: (v) => (v > 0 ? String(v) : '') });
   p.vline(PI).vline(2 * PI);
   p.curve(Math.sin, { cls: 'curve-b' });
   p.curve((x) => 1 / Math.sin(x));
+  p.text(PI, 0, piLabel(PI), { cls: 'small', anchor: 'end', dx: -8, dy: 32 });
+  p.text(2 * PI, 0, piLabel(2 * PI), { cls: 'small', anchor: 'start', dx: 8, dy: 32 });
   p.text(1.5 * PI, 0, piLabel(1.5 * PI), { cls: 'small', dy: -12 });
-  p.text(4.7, 2.6, 'y = cosec(x)', { cls: 'alt' });
+  for (const y of [-2, -4]) p.text(0, y, String(y).replace('-', '\u2212'), { cls: 'small', anchor: 'start', dx: 12, dy: 6 });
+  p.text(1.5 * PI, 2.6, 'y = cosec(x)', { cls: 'alt small' });
   p.note(220, 292, 'dashed: y = sin(x)', { cls: 'small', anchor: 'middle' });
   return p.svg({ id: 'tf-cosecant-function', title: 'Graph of y = cosec(x)', desc: 'The curve y equals cosec(x), drawn from a little below 0 to a little above 2 pi, with the dashed curve y equals sin(x) for comparison. Cosec(x) is at least 1 or at most minus 1. It has vertical asymptotes at 0, pi and 2 pi. It touches 1 at pi over 2 and minus 1 at 3 pi over 2.', cls: TERM });
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function cotangentGraph() {
-  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2 });
+  const p = radPlane({ ymin: -4, ymax: 4, ystep: 2, factory: plainPlane });
   p.vline(PI).vline(2 * PI);
   p.curve((x) => 1 / Math.tan(x));
   p.text(4.9, 2.6, 'y = cot(x)', { cls: 'alt' });
@@ -393,8 +401,9 @@ function ambiguousFigure() {
   return p.svg({ id: 'tf-ambiguous-case', title: 'The ambiguous case', desc: 'A base line from A, a side AC of length 10 at 30 degrees to it, and a dashed arc of radius 7 centred at C. The arc meets the base line at two points B and B-dash, so there are two triangles with the same given sides and angle: ABC and AB-dash C. Both have side BC of length 7.', cls: TERM });
 }
 
+// Drawn as before #861, without outlined labels: the outlines cut its lines.
 function exactValueFigure() {
-  const p = canvas(440, 270);
+  const p = canvas(440, 270, plainPlane);
   const s = 120;
   const base = 60;
   // 30-60-90: right angle at R1, short leg 1 (vertical), long leg root 3 (horizontal), longest side 2.

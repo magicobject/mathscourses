@@ -39,9 +39,6 @@
   <div class="q" data-type="mc" data-fixed-order>
     {shapes:hexagon,triangle,circle}
     <p class="say">Answer each question.</p>
-    <p class="say">Type the number, or tap the answer.</p>
-    <p class="say">Then press Check.</p>
-    <p class="say">Need help? Press Give me a clue.</p>
     <p class="qtext">Pip sorts by straight sides. Which one does not belong?</p>
     <ul class="options">
       <li data-why="That shape has straight sides.">A</li>
@@ -49,34 +46,35 @@
       <li data-correct>C</li>
     </ul>
     <ol class="ladder"><li>Look at each side.</li><li>Which one has a curved side?</li></ol>
-    <div class="solution"><p>C has a curved side.</p></div>
+    <div class="solution"><p>A and B have straight sides.</p><p>C is a circle. Its side is curved.</p><p>So C does not belong.</p></div>
   </div>
   <div class="q" data-answers="2" data-mode="value">
     {shapes:square,triangle,rectangle,circle}
     <p class="qtext">How many of these have 4 sides?</p>
     <ol class="ladder"><li>Count the sides of each.</li><li>Then count those with 4.</li></ol>
     <ul class="wrong"><li data-if="4">That is how many shapes.</li><li data-if="1">Look at the rectangle too.</li></ul>
-    <div class="solution"><p>The square and rectangle have 4.</p></div>
+    <div class="solution">{counted:square:sides}{counted:rectangle:sides}<p>The square has 4 sides.</p><p>The rectangle has 4 sides too.</p><p>So 2 shapes have 4 sides.</p></div>
   </div>
   <div class="q" data-type="mc">
     {solids:sphere,cylinder}
     <p class="qtext">Which rule puts these together?</p>
     <ul class="options">
       <li data-correct>They can roll</li>
-      <li data-why="A ball has no corners.">They have corners</li>
-      <li data-why="A ball is not flat.">They are flat</li>
+      <li data-why="A sphere has no corners.">They have corners</li>
+      <li data-why="A sphere is not flat.">They are flat</li>
     </ul>
-    <ol class="ladder"><li>Think of a ball and a tin.</li><li>What can both do?</li></ol>
-    <div class="solution"><p>Both can roll.</p></div>
+    <ol class="ladder"><li>A sphere is like a ball.</li><li>A cylinder is like a tin.</li><li>What can both do?</li></ol>
+    <div class="solution"><p>A sphere can roll. A cylinder can roll.</p><p>So the rule is they can roll.</p></div>
   </div>
   <div class="q" data-answers="2" data-mode="value">
     {solids:cube,sphere,cuboid}
     <p class="qtext">How many of these can stack?</p>
-    <ol class="ladder"><li>Stacking needs flat faces.</li><li>A ball cannot stack.</li></ol>
-    <ul class="wrong"><li data-if="3">A ball will roll off.</li><li data-if="1">A cube and a box both stack.</li></ul>
-    <div class="solution"><p>The cube and cuboid can stack.</p></div>
+    <ol class="ladder"><li>Stacking needs flat faces.</li><li>A sphere cannot stack.</li></ol>
+    <ul class="wrong"><li data-if="3">A sphere will roll off.</li><li data-if="1">A cube and a cuboid both stack.</li></ul>
+    <div class="solution"><p>The cube and cuboid have flat faces.</p><p>They can stack. The sphere will roll off.</p><p>So 2 can stack.</p></div>
   </div>
   <div class="q" data-type="mc">
+    {solids:cuboid,sphere,cone}
     <p class="qtext">A shoe box goes with which shape?</p>
     <ul class="options">
       <li data-correct>A cuboid</li>
@@ -84,13 +82,29 @@
       <li data-why="A cone has a point.">A cone</li>
     </ul>
     <ol class="ladder"><li>Picture a shoe box.</li><li>Count its flat faces.</li></ol>
-    <div class="solution"><p>A shoe box is a cuboid.</p></div>
+    <div class="solution">{solids:cuboid}<p>A shoe box has 6 flat faces.</p><p>It is not round like a sphere.</p><p>So it goes with a cuboid.</p></div>
   </div>
   <div class="q" data-answers="3" data-mode="value">
+    {shapes:circle,square,circle,triangle,circle}
     <p class="qtext">5 shapes. 2 have corners. How many have none?</p>
     <ol class="ladder"><li>Take 2 from 5.</li><li>Count the rest.</li></ol>
     <ul class="wrong"><li data-if="7">Do not add. Take away.</li><li data-if="2">That is how many have corners.</li></ul>
-    <div class="solution"><p>5 take away 2 is 3.</p></div>
+    <div class="solution">{sorted:circle,square,circle,triangle,circle}<p>Take the 2 with corners from 5.</p><p>5 take away 2 is 3.</p><p>So 3 shapes have no corners.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Count them" data-contents="Find how many shapes belong.">
+  <h2>Use the rule</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="count" data-target="4">
+    {shapes:hexagon,circle,square,pentagon,circle,triangle}
+    <div class="manip" data-manip="counters" data-total="10">
+      <p class="manip-fallback">Here are 10 counters. Tap one to move it to the mat. Tap it again to move it back.</p>
+    </div>
+    <p class="say">Put 1 counter out for each that belongs.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">The rule is: it has corners. How many shapes belong?</p>
+    <ol class="ladder"><li>Look at one shape at a time.</li><li>Does it have a corner?</li></ol>
+    <ul class="wrong"><li data-if="2">Those have no corners. Count the others.</li><li data-if="6">That is all of them. Look for corners.</li></ul>
+    <div class="solution">{shapes:hexagon,square,pentagon,triangle}<p>The 2 circles have no corners.</p><p>The other shapes all have corners.</p><p>Count them. 4 shapes belong.</p></div>
   </div>
 </section>
 
@@ -103,12 +117,15 @@
     <ul class="ks1-examples"><li data-fits="false">Pip sorts by corners, then by sides</li><li data-fits="true">Pip sorts by corners</li></ul>
     <ul class="wrong"><li data-if="yes">Try sorting by rolling.</li><li data-if="depends">You can always pick a new rule.</li></ul>
     <ol class="ladder"><li>Think of 2 different rules.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>No. You can pick many rules.</p></div>
+    <div class="solution"><p>No. Pip can sort by corners.</p><p>Then Pip can sort by sides.</p><p>So there are many ways to sort.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You can sort shapes.">
   <h2>You did it!</h2>
+  {sorted:circle,square,triangle,circle}
   <p class="say">Well done!</p>
   <p class="say">You can sort shapes by a rule.</p>
+  <p class="say">Pip sorts by corners into 2 boxes.</p>
+  <p class="say">No corners: A and D. Has corners: B and C.</p>
 </section>

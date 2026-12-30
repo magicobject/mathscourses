@@ -94,6 +94,12 @@
   .graph-svg.polar .svg-t{font-size:32px;}
 }
 
+/* Words on a graph sit on a halo in the paper colour, so that a gridline, ring, guide or shading behind them never runs through them:
+   a dashed line through "-1" reads as "+1". The colours are the ones already measured (--ink and --strand on --paper). The scale
+   numbers, drawn on top of everything, have a wider halo, to close the gap between a minus sign and its digit. */
+.graph-svg.argand text,.graph-svg.polar:where(:not(.as-written)) text,.graph-svg.transform text,.term-svg line.axis ~ text{paint-order:stroke;stroke:var(--paper);stroke-width:7px;stroke-linejoin:round;}
+.graph-svg text.scale-x,.graph-svg text.scale-y{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;}
+
 /* A "How to type" box that is a short list. */
 .key ul{margin:6px 0 0;padding-left:1.25em;color:var(--ink);}
 .key li + li{margin-top:4px;}
@@ -117,7 +123,8 @@
   .book[class*="strand-fp-"] .graph-svg[viewBox^="0 0 552 "] .svg-t{font-size:28px;}
   .book[class*="strand-fp-"] .graph-svg[viewBox^="0 0 778 "] .svg-t{font-size:35px;}
   /* The numbers under an x-axis move down with their size, clear of the tick above them: plane() writes each just after its tick. */
-  .book[class*="strand-fp-"] .graph-svg .tick + .svg-t[text-anchor="middle"]{dominant-baseline:middle;}
+  .book[class*="strand-fp-"] .graph-svg .tick + .svg-t[text-anchor="middle"],
+  .book[class*="strand-fp-"] .graph-svg .scale-x{dominant-baseline:middle;}
   /* Glossary pictures are small (520 wide): larger small text, and they use the width of their card or pop-up. */
   .book[class*="strand-fp-"] .term-svg .svg-t.small,.g-entry[class*="strand-fp-"] .term-svg .svg-t.small{font-size:26px;}
   .g-entry[class*="strand-fp-"] .g-fig{margin-left:-18px;margin-right:-18px;max-width:none;padding-left:0;padding-right:0;}

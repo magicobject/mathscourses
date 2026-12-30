@@ -9,6 +9,8 @@
 // Add one button that brings a counter from the tray. Tapping a counter in a group sends it back. data-count is still the
 // number of counters out of the tray.
 
+import { numberSaying, sayFromTool } from './ks1-tool-says.mjs';
+
 export const MIN_COUNTERS = 1;
 export const MAX_COUNTERS = 20;
 export const DEFAULT_COUNTERS = 10;
@@ -132,6 +134,7 @@ export function initCounters(doc) {
       focused?.focus();
       live.textContent = announce ? countersWords(counters, names) : '';
       tool.dataset.count = String(onMatCount(counters));
+      if (announce) sayFromTool(tool, numberSaying(onMatCount(counters))); // the voice says how many are on the mat
     };
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
     tool.append(tray.place, mat.place, clear, live);
@@ -158,7 +161,12 @@ function initGroups(doc, tool, total, groups, toolIndex) {
   const boxes = make('div', 'ks1-ct-groups');
   const live = make('p', 'ks1-ct-count');
   live.setAttribute('role', 'status');
-  const say = (text) => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 40); };
+  // `group` is the group that changed: the voice says how many it now has (none, after they all go back).
+  const say = (text, group) => {
+    live.textContent = '';
+    setTimeout(() => { live.textContent = text; }, 40);
+    sayFromTool(tool, numberSaying(places.filter((place) => place === group).length));
+  };
   const groupBoxes = Array.from({ length: groups }, (_, at) => {
     const box = makePlace('mat', `group${at + 1}`, `Group ${at + 1}`);
     const add = make('button', 'ks1-switch ks1-ct-add', 'Add one');
@@ -169,7 +177,7 @@ function initGroups(doc, tool, total, groups, toolIndex) {
       const changed = next !== places;
       places = next;
       render();
-      say(changed ? groupWords(places, at + 1) : `The tray is empty. ${groupWords(places, at + 1)}`);
+      say(changed ? groupWords(places, at + 1) : `The tray is empty. ${groupWords(places, at + 1)}`, at + 1);
     });
     box.place.append(add);
     boxes.append(box.place);
@@ -191,7 +199,7 @@ function initGroups(doc, tool, total, groups, toolIndex) {
           places = backToTray(places, index);
           render();
           groupBoxes[place - 1].add.focus();
-          say(groupWords(places, place));
+          say(groupWords(places, place), place);
         });
       } else counter.setAttribute('role', 'img');
       (place ? groupBoxes[place - 1].row : tray.row).append(counter);
@@ -200,7 +208,7 @@ function initGroups(doc, tool, total, groups, toolIndex) {
   };
   const clear = make('button', 'ks1-switch ks1-ct-clear', 'Put them all back');
   clear.type = 'button';
-  clear.addEventListener('click', () => { places = places.map(() => 0); render(); say(`${total} in the tray.`); });
+  clear.addEventListener('click', () => { places = places.map(() => 0); render(); say(`${total} in the tray.`, 1); });
   tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
   tool.append(tray.place, boxes, clear, live);
   render();

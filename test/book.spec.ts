@@ -24,21 +24,21 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
       }
       if (['/parents.html', '/parents-hate-maths.html', '/parents-homework.html', '/parents-how-children-learn.html'].includes(sitePage.path)) {
         // the owner's decision (15 Dec 2026): the Parents page is a way in for families. Outside the menu and footer it links
-        // only to the Courses page, the three parents' guides (KS2, KS3, GCSE) and the "ready" checks they name: no topic,
+        // only to the Courses page, the four parents' guides (KS1, KS2, KS3, GCSE) and the "ready" checks they name: no topic,
         // answer key or A-level page.
         const familyLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
-        const allowedFamilyLinks = new Set(['courses/', 'courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic']);
+        const allowedFamilyLinks = new Set(['courses/', 'courses/ks1/parents', 'courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic']);
         for (const href of familyLinks) expect(allowedFamilyLinks.has(href), `${sitePage.path} links to ${href}`).toBe(true);
         if (sitePage.path === '/parents.html') {
-          expect(familyLinks).toEqual(['courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic', 'courses/']);
+          expect(familyLinks).toEqual(['courses/ks1/parents', 'courses/ks2/parents', 'courses/ks3/parents', 'courses/gcse/parents', 'courses/ks3/y7-ready', 'courses/ks3/y9-ready-gcse', 'courses/gcse/diagnostic', 'courses/']);
         }
         continue;
       }
       if (sitePage.path === '/index.html') {
         // the owner's decision (6 Dec 2026): the home page's first section lists every live course, so outside the menu and
-        // footer it links to exactly the Courses page and the ten course home pages, never deeper into a course.
+        // footer it links to exactly the Courses page and the eleven course home pages, never deeper into a course.
         const homeLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-        expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/a-level-statistics/', 'courses/a-level-mechanics/', 'courses/further-pure/', 'courses/further-statistics/', 'courses/further-mechanics/', 'courses/beyond/', 'courses/']);
+        expect(homeLinks).toEqual(['courses/ks1/', 'courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/a-level-statistics/', 'courses/a-level-mechanics/', 'courses/further-pure/', 'courses/further-statistics/', 'courses/further-mechanics/', 'courses/beyond/', 'courses/']);
         continue;
       }
       if (PAGES_FREE_TO_LINK_TO_COURSES.includes(sitePage.path)) continue;
@@ -1012,17 +1012,16 @@ test.describe('stretch papers', () => {
 });
 
 test.describe('the Courses page', () => {
-  test('/courses: the KS1 card is watermarked and opens on two quick clicks; no card says New; the menu keeps its space', async ({ page }) => {
+  test('/courses: the KS1 card is open like the rest (owner decision, 29 Dec 2026); no card says New; the menu keeps its space', async ({ page }) => {
     await page.goto('/courses/');
     await expect(page.locator('.chip', { hasText: 'New' })).toHaveCount(0);
     const ks1 = page.locator('.card', { hasText: 'KS1 Maths Missions' });
-    await expect(ks1.locator('.card-watermark')).toHaveText('Coming January 2027');
-    await expect(ks1).toContainText('Coming January 2027');
-    await expect(ks1.getByRole('link')).toHaveCount(0); // no button and no hint: the card opens on a double click
-    await ks1.click();
-    await expect(page).toHaveURL(/\/courses\/$/);
-    await ks1.dblclick();
+    await expect(ks1).not.toContainText(/Work in progress|Coming/);
+    await expect(page.locator('.card-watermark')).toHaveCount(0);
+    await ks1.getByRole('link', { name: /Open the KS1 missions/ }).click();
     await expect(page).toHaveURL(/\/courses\/ks1\/$/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('main')).not.toContainText('Work in progress');
     // "Parents & Carers" kept its space where the menu links are flex items (phone width), where a space at the start of an inline child is dropped.
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto('/courses/');
@@ -1065,9 +1064,8 @@ test.describe('the Courses page', () => {
     await expect(furtherMechanics.getByRole('link')).toHaveCount(1);
     await expect(furtherMechanics.getByRole('link', { name: /Open the Further Mechanics topics/ })).toHaveAttribute('href', 'further-mechanics/');
     const ks1 = page.locator('.card', { hasText: 'KS1 Maths Missions' });
-    await expect(ks1).toContainText('Work in progress');
-    await expect(ks1.getByRole('link')).toHaveCount(0); // opens on a double click until the course opens
-    await expect(ks1).toHaveAttribute('data-double-click-href', 'ks1/');
+    await expect(ks1.getByRole('link')).toHaveCount(1);
+    await expect(ks1.getByRole('link', { name: /Open the KS1 missions/ })).toHaveAttribute('href', 'ks1/');
     const beyond = page.locator('.card', { hasText: 'Beyond A-level' });
     await expect(beyond.getByRole('link')).toHaveCount(1);
     await expect(beyond.getByRole('link', { name: /Open the Beyond A-level topics/ })).toHaveAttribute('href', 'beyond/');

@@ -4,7 +4,7 @@
 //
 // Vectors are drawn as arrows (arrow() below) on planes with the same scale on both axes. The three-dimensional pictures use a
 // simple oblique projection (see axes3d). Long labels go in a caption strip at the foot of the picture (cap()).
-import { clearPlane as plane } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
 
 const W = 360;
 const H = 346;
@@ -12,15 +12,18 @@ const o = (id, title, desc) => ({ id: `tf-${id}`, title, desc, cls: 'graph-svg t
 const f = (n) => (Math.round(n * 100) / 100).toString();
 const COLOUR = { ink: 'var(--ink)', strand: 'var(--strand,var(--navy))', red: 'var(--c-oops)' };
 
-function cap(p, ...lines) {
-  lines.forEach((t, i) => p.note(W / 2, H - 12 - (lines.length - 1 - i) * 28, t, { anchor: 'middle', cls: t.length > 27 ? 'small' : '' }));
+function captionLines(p, lines, sizeOf) {
+  lines.forEach((t, i) => p.note(W / 2, H - 12 - (lines.length - 1 - i) * 28, t, { anchor: 'middle', cls: sizeOf(t) }));
   return p;
 }
+const cap = (p, ...lines) => captionLines(p, lines, (t) => (t.length > 27 ? 'small' : ''));
+/** cap() as before #861: every line at full size. */
+const fullSizeCap = (p, ...lines) => captionLines(p, lines, () => '');
 
 /** A plane with the same scale on both axes: x runs from xmin to xmax and y is centred on cy. */
-function eq({ xmin, xmax, cy, left = 40, right = 36, top = 40, bottom = 72, ...rest }) {
+function eq({ xmin, xmax, cy, left = 40, right = 36, top = 40, bottom = 72, factory = plane, ...rest }) {
   const half = (((xmax - xmin) * (H - top - bottom)) / (W - left - right)) / 2;
-  return plane({ xmin, xmax, ymin: cy - half, ymax: cy + half, width: W, height: H, left, right, top, bottom, ...rest });
+  return factory({ xmin, xmax, ymin: cy - half, ymax: cy + half, width: W, height: H, left, right, top, bottom, ...rest });
 }
 const bare = (opts) => eq({ axes: false, grid: false, ticks: false, ...opts });
 
@@ -164,14 +167,15 @@ export const FIGS = {
     return p.svg(o('i-j-notation', 'The vectors i and j', 'Axes with grid lines. Two short arrows from the origin, i one unit along the x-axis and j one unit up the y-axis. A longer arrow goes 3 across and 2 up, which is 3i plus 2j.'));
   })(),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'unit-vector': (() => {
-    const p = eq({ xmin: -1, xmax: 5.4, cy: 2.2, grid: false, ticks: false });
+    const p = eq({ xmin: -1, xmax: 5.4, cy: 2.2, grid: false, ticks: false, factory: plainPlane });
     p.hline(0, { cls: 'axis' });
     arrow(p, 0, 0, 3, 4, { colour: 'ink' });
     arrow(p, 0, 0, 0.6, 0.8, { colour: 'red', width: 6 });
     p.text(1.6, 2.2, 'a', { cls: 'big', anchor: 'start', dx: 14, dy: 4 });
     p.text(0.3, 0.4, '\u00e2', { cls: 'big', anchor: 'end', dx: -12, dy: -8 });
-    cap(p, 'a = 3i + 4j has length 5', 'its unit vector \u00e2 has length 1');
+    fullSizeCap(p, 'a = 3i + 4j has length 5', 'its unit vector \u00e2 has length 1');
     return p.svg(o('unit-vector', 'A unit vector', 'A long arrow labelled a pointing up and to the right, with a very short arrow labelled a-hat along the same line. The short arrow has length 1: it is the unit vector in the direction of a.'));
   })(),
 
@@ -326,7 +330,7 @@ export const FIGS = {
     ];
     edges.forEach(([a, b]) => { r += seg(a, b, 'line'); });
     r += seg(v(sx, 0, 0), v(0, sy, sz), 'tangent');
-    r += t3(v(sx, sy / 2, 0), 'b', 0, 28, 'big') + t3(v(sx, 0, sz / 2), 'c', -16, 8, 'big') + t3(v(sx / 2, sy, 0), 'a', 16, 20, 'big') + t3(v(sx / 2, sy / 2, sz / 2), 'd', 30, 26, 'big');
+    r += t3(v(sx, sy / 2, 0), 'b', 0, 28, 'big') + t3(v(sx, 0, sz / 2), 'c', -16, 8, 'big') + t3(v(sx / 2, sy, 0), 'a', 16, 20, 'big') + t3(v(sx / 2, sy / 2, sz / 2), 'd', -17, -5, 'big');
     return box3('distance-in-3d', 'Distance in three dimensions', 'A box with edges a, b and c. A red line, labelled d, runs from one corner to the opposite corner through the inside of the box. Its length is the square root of a squared plus b squared plus c squared.', ['d = \u221a(a\u00b2 + b\u00b2 + c\u00b2)'], () => r);
   })(),
 };

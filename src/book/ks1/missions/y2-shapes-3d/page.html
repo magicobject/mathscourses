@@ -39,28 +39,26 @@
 <section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 questions.">
   <h2>Try it</h2>
   <p class="say">Answer each question.</p>
-  <p class="say">Type the number, or tap the answer.</p>
-  <p class="say">Then press Check.</p>
-  <p class="say">Need help? Press Give me a clue.</p>
   <div class="q" data-answers="6" data-mode="value">
+    {wire:cube}
     <p class="qtext">How many faces does a cube have?</p>
     <ol class="ladder"><li>Count top and bottom.</li><li>Then count the 4 around.</li></ol>
     <ul class="wrong"><li data-if="4">You missed the top and bottom.</li><li data-if="8">That is how many corners.</li></ul>
-    <div class="solution"><p>A cube has 6 faces.</p></div>
+    <div class="solution">{net:cube}<p>A cube has a top and a bottom.</p><p>It has 4 faces around the sides.</p><p>2 add 4 makes 6 faces.</p></div>
   </div>
   <div class="q" data-answers="8" data-mode="value">
     {wire:cube}
     <p class="qtext">How many corners does a cube have?</p>
     <ol class="ladder"><li>Count the top corners.</li><li>Then count the bottom ones.</li></ol>
     <ul class="wrong"><li data-if="4">That is only the top.</li><li data-if="6">That is how many faces.</li><li data-if="7">One corner hides at the back.</li><li data-if="12">That is how many edges.</li></ul>
-    <div class="solution"><p>4 on top add 4 below makes 8.</p></div>
+    <div class="solution"><p>Count 4 corners on top.</p><p>Count 4 corners at the bottom.</p><p>4 add 4 makes 8 corners.</p></div>
   </div>
   <div class="q" data-answers="12" data-mode="value">
     {wire:cube}
     <p class="qtext">How many edges does a cube have?</p>
     <ol class="ladder"><li>4 edges on top. 4 below.</li><li>Then 4 go up the sides.</li></ol>
     <ul class="wrong"><li data-if="8">You missed the 4 that go up.</li><li data-if="6">That is how many faces.</li><li data-if="9">3 edges hide at the back.</li></ul>
-    <div class="solution"><p>4 add 4 add 4 makes 12.</p></div>
+    <div class="solution"><p>4 edges are on top, 4 below.</p><p>4 more edges go up the sides.</p><p>4 add 4 add 4 makes 12.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">What shape is at the bottom of a cone?</p>
@@ -70,16 +68,17 @@
       <li data-why="A cone has a round bottom.">A triangle</li>
     </ul>
     <ol class="ladder"><li>Look at the flat face.</li><li>Is it round?</li></ol>
-    <div class="solution"><p>A cone has a circle at the bottom.</p></div>
+    <div class="solution">{solids:cone}<p>Look at the flat face of a cone.</p><p>It is round.</p><p>So the bottom is a circle.</p></div>
   </div>
   <div class="q" data-answers="5" data-mode="value">
     {wire:pyramid}
     <p class="qtext">A pyramid has a square base. How many faces?</p>
     <ol class="ladder"><li>Count the bottom face.</li><li>Then count the triangles.</li></ol>
     <ul class="wrong"><li data-if="4">Count the bottom too.</li><li data-if="6">That is a cube.</li></ul>
-    <div class="solution"><p>1 add 4 makes 5 faces.</p></div>
+    <div class="solution"><p>The base is 1 square face.</p><p>4 triangle faces go up from it.</p><p>1 add 4 makes 5 faces.</p></div>
   </div>
   <div class="q" data-type="mc">
+    {solids:sphere,cube,pyramid}
     <p class="qtext">Which shape has no edges?</p>
     <ul class="options">
       <li data-correct>A sphere</li>
@@ -87,7 +86,22 @@
       <li data-why="A pyramid has 8 edges.">A pyramid</li>
     </ul>
     <ol class="ladder"><li>An edge is where faces meet.</li><li>Which has no flat face?</li></ol>
-    <div class="solution"><p>A sphere has no edges.</p></div>
+    <div class="solution"><p>An edge is where 2 faces meet.</p><p>A sphere has only 1 curved face.</p><p>So a sphere has no edges.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Count them" data-contents="Count the edges of a pyramid.">
+  <h2>Count the edges</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="count" data-target="8">
+    {wire:pyramid}
+    <div class="manip" data-manip="ten-frame" data-start="0">
+      <p class="manip-fallback">A ten frame with 10 empty places. With scripts on, you can tap a place to put a counter on it or take it off.</p>
+    </div>
+    <p class="say">Put 1 counter for each edge.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">How many edges does this pyramid have?</p>
+    <ol class="ladder"><li>Count the edges round the bottom.</li><li>Then count the edges that go up.</li></ol>
+    <ul class="wrong"><li data-if="4">Now count the ones that go up too.</li><li data-if="5">That is how many faces. Count the edges.</li></ul>
+    <div class="solution">{ten-frame:8:split:4}<p>4 edges go round the bottom.</p><p>4 more edges go up and meet.</p><p>4 add 4 makes 8 edges.</p></div>
   </div>
 </section>
 
@@ -100,12 +114,15 @@
     <ul class="ks1-examples"><li data-fits="true">A cube has 8</li><li data-fits="true">A box of soap has 8</li><li data-fits="false">A ball has none</li></ul>
     <ul class="wrong"><li data-if="yes">Think of a ball.</li><li data-if="no">Think of a cube.</li></ul>
     <ol class="ladder"><li>Think of a ball and a box.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>It depends. A ball has no corners.</p></div>
+    <div class="solution">{solids:cube,sphere}<p>Some of the time.</p><p>A cube has 8 corners.</p><p>But a ball has no corners.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You know faces, edges and corners.">
   <h2>You did it!</h2>
+  {solids:cuboid}
   <p class="say">Well done!</p>
   <p class="say">You can count faces and edges.</p>
+  <p class="say">The box has 6 flat faces.</p>
+  <p class="say">Each face is a rectangle.</p>
 </section>

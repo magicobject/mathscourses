@@ -52,7 +52,7 @@ export const FIGS = {
   'face': (() => {
     const { f, svg } = cuboid({ faces: { front: FILL.pink } });
     return fig('A box shape with its front face shaded pink and labelled as one face; a face is one flat surface of a solid',
-      `${svg}${line(f.bl, f.br, { stroke: COL.pink, w: 4 })}${txt((f.bl[0] + f.br[0]) / 2, (f.bl[1] + f.tl[1]) / 2 + 6, 'face', { size: 22, color: COL.pink, halo: false })}`);
+      `${svg}${line(f.bl, f.br, { stroke: COL.pink, w: 4 })}${txt((f.bl[0] + f.br[0]) / 2, (f.bl[1] + f.tl[1]) / 2 + 6, 'face', { size: 22, color: COL.pink })}`);
   })(),
 
   'edge': (() => {
@@ -70,14 +70,14 @@ export const FIGS = {
   'prism': (() => {
     const p = prism({});
     return fig('A solid with a triangle at the front and the same triangle all the way along its length, so the sides are flat rectangles; the triangle end is shaded',
-      `${p.svg}${txt(96, 134, 'same', { size: 14, halo: false })}${txt(96, 150, 'shape', { size: 14, halo: false })}${txt(230, 176, 'all the way along', { size: 14, color: COL.grey, bold: false })}`);
+      `${p.svg}${txt(96, 134, 'same', { size: 14 })}${txt(96, 150, 'shape', { size: 14 })}${txt(230, 176, 'all the way along', { size: 14, color: COL.grey, bold: false })}`);
   })(),
 
   'cross-section': (() => {
     const p = prism({});
     const slice = p.a ? [p.a, p.b, p.c].map((q) => add(q, [92, -40], 0.5)) : [];
     return fig('A solid with a triangle at its end and a dashed slice cut through its middle parallel to the end; the slice is the same triangle, shaded, and is the cross-section',
-      `${p.svg}${poly(slice, { fill: FILL.pink, stroke: COL.pink, w: 3 })}${txt(12, 38, 'cross-section', { size: 16, color: COL.pink, anchor: 'start' })}${arrow([112, 34], [slice[2][0] - 4, slice[2][1] - 2], { stroke: COL.pink, w: 2.5 })}`);
+      `${p.svg}${poly(slice, { fill: FILL.pink, stroke: COL.pink, w: 3 })}${txt(12, 22, 'cross-section', { size: 16, color: COL.pink, anchor: 'start' })}${arrow([112, 34], [slice[2][0] - 4, slice[2][1] - 2], { stroke: COL.pink, w: 2.5 })}`);
   })(),
 
   'pyramid': (() => {
@@ -192,6 +192,6 @@ export const FIGS = {
   'surface-area': (() => {
     const { svg, f } = cuboid({ faces: { front: FILL.pink, top: FILL.blue, right: FILL.green } });
     return fig('A box shape with its front, top and right faces shaded in three different colours; the surface area is the total area of all the faces',
-      `${svg}${txt((f.bl[0] + f.br[0]) / 2, 128, 'front', { size: 17, color: COL.pink, halo: false })}${txt(168, 70, 'top', { size: 17, color: COL.blue, halo: false })}${txt(f.br[0] + 34, 116, 'side', { size: 17, color: COL.teal, halo: false })}${txt(160, 190, 'area of every face added up', { size: 14, color: COL.grey, bold: false, halo: false })}`);
+      `${svg}${txt((f.bl[0] + f.br[0]) / 2, 128, 'front', { size: 17, color: COL.pink })}${txt(168, 70, 'top', { size: 17, color: COL.blue })}${txt(f.br[0] + 34, 116, 'side', { size: 17, color: COL.teal, halo: false })}${txt(160, 190, 'area of every face added up', { size: 14, color: COL.grey, bold: false, halo: false })}`);
   })(),
 };

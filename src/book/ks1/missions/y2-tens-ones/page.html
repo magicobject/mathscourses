@@ -40,35 +40,32 @@
   <p class="say">4 tens and 7 ones is 47.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 tens and ones questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 8 tens and ones questions.">
   <h2>Try it</h2>
   <p class="say">Answer each question.</p>
-  <p class="say">Type the number, or tap the answer.</p>
-  <p class="say">Then press Check.</p>
-  <p class="say">Need help? Press Give me a clue.</p>
   <div class="q" data-answers="6" data-mode="value">
     <p class="qtext">How many tens are in 63?</p>
     <ol class="ladder"><li>63 has 2 digits.</li><li>Look at the digit on the left.</li></ol>
     <ul class="wrong"><li data-if="3">3 is the ones. Look at the left.</li><li data-if="63">That is the whole number.</li></ul>
-    <div class="solution"><p>63 is 6 tens and 3 ones.</p></div>
+    <div class="solution">{tens-ones:6:3}<p>The digit on the left is the tens.</p><p>In 63 that digit is 6.</p><p>So 63 has 6 tens.</p></div>
   </div>
   <div class="q" data-answers="5" data-mode="value">
     <p class="qtext">How many ones are in 85?</p>
     <ol class="ladder"><li>85 has 2 digits.</li><li>Look at the digit on the right.</li></ol>
     <ul class="wrong"><li data-if="8">8 is the tens. Look at the right.</li><li data-if="85">That is the whole number.</li></ul>
-    <div class="solution"><p>85 is 8 tens and 5 ones.</p></div>
+    <div class="solution">{tens-ones:8:5}<p>The digit on the right is the ones.</p><p>In 85 that digit is 5.</p><p>So 85 has 5 ones.</p></div>
   </div>
   <div class="q" data-answers="59" data-mode="value">
-    <p class="qtext">Make 5 tens and 9 ones. Type the number.</p>
+    <p class="qtext">Make 5 tens and 9 ones. Tap the number.</p>
     <ol class="ladder"><li>5 tens is 50.</li><li>Add 9 ones to 50.</li></ol>
     <ul class="wrong"><li data-if="95">That is 9 tens and 5 ones.</li><li data-if="14">That is 5 add 9. A ten is 10.</li></ul>
-    <div class="solution"><p>5 tens is 50. 50 add 9 is 59.</p></div>
+    <div class="solution">{tens-ones:5:9}<p>5 tens is 50. 9 ones is 9.</p><p>50 add 9 makes 59.</p></div>
   </div>
   <div class="q" data-answers="0" data-mode="value">
     <p class="qtext">How many ones are in 30?</p>
     <ol class="ladder"><li>30 has 2 digits.</li><li>Look at the digit on the right.</li></ol>
     <ul class="wrong"><li data-if="3">3 is the tens. Look at the right.</li><li data-if="30">That is the whole number.</li></ul>
-    <div class="solution"><p>30 is 3 tens and 0 ones.</p></div>
+    <div class="solution">{tens-ones:3:0}<p>Count 3 tens: 10, 20, 30.</p><p>There are no ones left.</p><p>So 30 has 0 ones.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which number has 2 tens and 8 ones?</p>
@@ -77,7 +74,7 @@
       <li data-why="82 is 8 tens and 2 ones.">82</li>
     </ul>
     <ol class="ladder"><li>2 tens is 20.</li><li>Add 8 ones to 20.</li></ol>
-    <div class="solution"><p>2 tens is 20. 20 add 8 is 28.</p></div>
+    <div class="solution">{tens-ones:2:8}<p>The tens digit goes on the left.</p><p>So write 2, then 8.</p><p>That makes 28.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which digit is the tens in 91?</p>
@@ -86,7 +83,7 @@
       <li data-why="1 is the ones. Look at the left.">1</li>
     </ul>
     <ol class="ladder"><li>The tens digit is on the left.</li><li>Look at 91.</li></ol>
-    <div class="solution"><p>91 is 9 tens and 1 one.</p></div>
+    <div class="solution">{tens-ones:9:1}<p>The tens digit is on the left.</p><p>In 91 the left digit is 9.</p><p>So 9 is the tens.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which number is more than 50?</p>
@@ -95,7 +92,27 @@
       <li data-why="38 has 3 tens. 50 has 5 tens.">38</li>
     </ul>
     <ol class="ladder"><li>Count the tens in each one.</li><li>50 has 5 tens.</li></ol>
-    <div class="solution"><p>61 has 6 tens. 6 tens is more than 5 tens.</p></div>
+    <div class="solution">{tens-ones:5:0}{tens-ones:6:1}<p>50 has 5 tens. 61 has 6 tens.</p><p>6 tens is more than 5 tens.</p><p>So 61 is more than 50.</p></div>
+  </div>
+  <div class="q" data-answers="64" data-mode="value">
+    <p class="qtext">A number has 4 ones. It has 2 more tens than ones. What is the number?</p>
+    <ol class="ladder"><li>The ones digit is 4.</li><li>Find 2 more than 4. That is the tens.</li></ol>
+    <ul class="wrong"><li data-if="46">That has 4 tens. The 4 is the ones.</li><li data-if="24">2 is not the tens. Find 2 more than 4.</li></ul>
+    <div class="solution">{tens-ones:6:4}<p>The number has 4 ones.</p><p>2 more than 4 is 6. So it has 6 tens.</p><p>6 tens and 4 ones is 64.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make one" data-contents="Make 1 more ten than ones.">
+  <h2>Make a number</h2>
+  <div class="ks1-q" data-ks1-answer="property" data-reads="tens,ones" data-rule="list:1,0;2,1;3,2;4,3;5,4;6,5;7,6;8,7;9,8" data-find="any">
+    <div class="manip" data-manip="place-value" data-tens="2" data-ones="5" data-max="100">
+      <p class="manip-fallback">A number is made of tens and ones. Here there are 2 tens and 5 ones. That is 25 in all. With scripts on, you can add or take a ten or a one, and swap 10 ones for 1 ten.</p>
+    </div>
+    <p class="say">Press the buttons to make a number.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">Make a number. Have 1 more ten than ones.</p>
+    <ol class="ladder"><li>Count the tens. Count the ones.</li><li>You need more tens than ones.</li></ol>
+    <ul class="wrong"><li data-if="2,3;3,4;4,5;5,6">There are more ones. Make more tens.</li></ul>
+    <div class="solution">{tens-ones:4:3}<p>One way is 43.</p><p>It has 4 tens and 3 ones.</p><p>4 is 1 more than 3.</p></div>
   </div>
 </section>
 
@@ -108,19 +125,22 @@
     <ul class="ks1-examples"><li data-fits="true">The 5 in 35</li><li data-fits="false">The 5 in 52</li></ul>
     <ul class="wrong"><li data-if="yes">Look at 52.</li><li data-if="no">Look at 35.</li></ul>
     <ol class="ladder"><li>Is the 5 on the left or right?</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>The 5 in 35 is 5 ones. The 5 in 52 is 5 tens.</p></div>
+    <div class="solution">{tens-ones:3:5}{tens-ones:5:2}<p>Some of the time.</p><p>In 35 the 5 is 5 ones.</p><p>In 52 the 5 is 5 tens.</p></div>
   </div>
   <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes">
     <p class="qtext">Is it true? A number with more tens is more.</p>
     <ul class="ks1-examples"><li data-fits="true">71 is more than 69</li><li data-fits="true">40 is more than 39</li><li data-fits="true">85 is more than 58</li></ul>
-    <ul class="wrong"><li data-if="no">Count the tens in each one.</li><li data-if="depends">Count the tens in each one.</li></ul>
+    <ul class="wrong"><li data-if="no">Look at 71 and 69. Which is more?</li><li data-if="depends">Try it with 85 and 58.</li></ul>
     <ol class="ladder"><li>Count the tens in each one.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>More tens makes the number more.</p></div>
+    <div class="solution">{tens-ones:7:1}{tens-ones:6:9}<p>Yes. 71 has 7 tens and 69 has 6.</p><p>1 ten is more than 9 ones.</p><p>So 71 is more.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You know tens and ones.">
   <h2>You did it!</h2>
+  {tens-ones:4:7}
   <p class="say">Well done!</p>
   <p class="say">You know tens and ones.</p>
+  <p class="say">Pip had 4 tens and 7 ones.</p>
+  <p class="say">The number is 47.</p>
 </section>

@@ -43,50 +43,47 @@
   <p class="say">Check it. 23 + 12 = 35.</p>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 add or take away questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 8 add or take away questions.">
   <h2>Try it</h2>
   <p class="say">Answer each question.</p>
-  <p class="say">Type the number, or tap the answer.</p>
-  <p class="say">Then press Check.</p>
-  <p class="say">Need help? Press Give me a clue.</p>
   <div class="q" data-answers="57" data-mode="value">
     <p class="qtext">Pip has 32 apples. Dot has 25 apples. How many in all?</p>
     <ol class="ladder"><li>Do we add or take away?</li><li>Add the tens. Then add the ones.</li></ol>
     <ul class="wrong"><li data-if="7">You took away. Add the apples.</li></ul>
-    <div class="solution"><p>32 + 25 = 57. There are 57 apples.</p></div>
+    <div class="solution">{tens-ones:3:2:add:2:5}<p>In all means add.</p><p>3 tens add 2 tens makes 5 tens.</p><p>2 ones add 5 ones makes 7 ones.</p><p>So 32 + 25 = 57 apples.</p></div>
   </div>
   <div class="q" data-answers="28" data-mode="value">
     <p class="qtext">Pip has 48 sweets. Pip gives Duck 20. How many sweets are left?</p>
     <ol class="ladder"><li>Pip has less. Take away.</li><li>Take 2 tens from 4 tens.</li></ol>
     <ul class="wrong"><li data-if="68">Pip gives some. Take away. Do not add.</li><li data-if="38">Check the tens. Take 2 tens from 4 tens.</li></ul>
-    <div class="solution"><p>48 &minus; 20 = 28. There are 28 sweets left.</p></div>
+    <div class="solution">{tens-ones:4:8:away:2:0}<p>Pip gives sweets away, so take away.</p><p>Take 2 tens from 4 tens.</p><p>So 48 &minus; 20 = 28 sweets left.</p></div>
   </div>
   <div class="q" data-type="mc">
-    <p class="qtext">Dot has 14 birds. 6 more come. Which one is right?</p>
+    <p class="qtext">Dot has 14 birds. 6 more come. Which one finds how many birds?</p>
     <ul class="options">
       <li data-correct>14 + 6</li>
       <li data-why="More come. There are more birds. So add.">14 &minus; 6</li>
     </ul>
     <ol class="ladder"><li>More birds come.</li><li>Is the total more or less?</li></ol>
-    <div class="solution"><p>More birds come. So 14 + 6 = 20.</p></div>
+    <div class="solution">{tens-ones:1:4:add:0:6}<p>More birds come, so there are more.</p><p>To get more, we add.</p><p>So 14 + 6 finds how many.</p></div>
   </div>
   <div class="q" data-answers="8" data-mode="value">
     <p class="qtext">Dot has 17 balls. Dot gives 9 to Pip. How many has Dot now?</p>
     <ol class="ladder"><li>Dot has less now.</li><li>Take 9 from 17.</li></ol>
     <ul class="wrong"><li data-if="26">Dot gives some. Take away. Do not add.</li><li data-if="9">Check it. 9 + 9 is not 17.</li></ul>
-    <div class="solution"><p>17 &minus; 9 = 8. Dot has 8 balls.</p></div>
+    <div class="solution">{objects:counter:17:away:9}<p>Dot gives 9 away, so take away.</p><p>17 &minus; 9 = 8.</p><p>Check it. 8 + 9 = 17.</p></div>
   </div>
   <div class="q" data-answers="90" data-mode="value">
     <p class="qtext">Duck has 60 pence. Duck gets 30 more pence. How many pence now?</p>
     <ol class="ladder"><li>Duck gets more. So add.</li><li>Think of 6 + 3.</li></ol>
     <ul class="wrong"><li data-if="30">Duck gets more. Add. Do not take away.</li><li data-if="9">That is 6 + 3. Now think of tens.</li></ul>
-    <div class="solution"><p>6 + 3 = 9. So 60 + 30 = 90 pence.</p></div>
+    <div class="solution">{tens-ones:6:0:add:3:0}<p>Duck gets more, so add.</p><p>6 tens add 3 tens makes 9 tens.</p><p>So 60 + 30 = 90 pence.</p></div>
   </div>
   <div class="q" data-answers="5" data-mode="value">
     <p class="qtext">Pip has 15 stars. Pip wants 20. How many more stars?</p>
     <ol class="ladder"><li>Hop on from 15 to 20.</li><li>15 add what makes 20?</li></ol>
     <ul class="wrong"><li data-if="35">Do not add. Find how many more to 20.</li><li data-if="4">Check it. Is 15 + 4 equal to 20?</li><li data-if="6">Check it. Is 15 + 6 equal to 20?</li></ul>
-    <div class="solution"><p>15 + 5 = 20. Pip needs 5 more.</p></div>
+    <div class="solution">{line:10-20:start=15:jumps=+1,+1,+1,+1,+1}<p>Count on from 15 to 20.</p><p>16, 17, 18, 19, 20.</p><p>That is 5 more stars.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which one is a take away?</p>
@@ -95,16 +92,31 @@
       <li data-why="Pip gets more. There are more apples. So add.">Pip has 9 apples. Dot gives Pip 5 more.</li>
     </ul>
     <ol class="ladder"><li>Who has less now?</li><li>Take away makes less.</li></ol>
-    <div class="solution"><p>Pip gives 5 away. Pip has 9 &minus; 5 = 4 left.</p></div>
+    <div class="solution">{objects:apple:9:away:5}<p>Pip gives 5 apples away.</p><p>So Pip has less, a take away.</p><p>9 &minus; 5 = 4.</p></div>
   </div>
   <div class="q" data-type="mc">
-    <p class="qtext">Pip says 23 + 14 = 37. Which one checks it?</p>
+    <p class="qtext">Pip says 37 &minus; 14 = 23. Which one checks it?</p>
     <ul class="options">
-      <li data-correct>37 &minus; 14</li>
-      <li data-why="Take away to check. Do not add.">37 + 14</li>
+      <li data-correct>23 + 14</li>
+      <li data-why="Add to check. Do not take away.">23 &minus; 14</li>
     </ul>
-    <ol class="ladder"><li>Take away to go back.</li><li>Start at 37.</li></ol>
-    <div class="solution"><p>37 &minus; 14 = 23. It is right.</p></div>
+    <ol class="ladder"><li>Add to go back.</li><li>Start at 23.</li></ol>
+    <div class="solution">{tens-ones:2:3:add:1:4}<p>Add the 14 to go back.</p><p>23 + 14 = 37.</p><p>That is the start. Pip is right.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Find how many stars Pip had first.">
+  <h2>Make the first number</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="total" data-target="42">
+    <div class="manip" data-manip="place-value" data-tens="5" data-ones="8" data-max="100">
+      <p class="manip-fallback">A number is made of tens and ones. Here there are 5 tens and 8 ones. That is 58 in all. With scripts on, you can add or take a ten or a one, and swap 10 ones for 1 ten.</p>
+    </div>
+    <p class="say">You start with 58.</p>
+    <p class="say">Press a button to change it.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">Dot gave Pip 16 stars. Now Pip has 58. Make the number Pip had first.</p>
+    <ol class="ladder"><li>Did Pip have more or less before?</li><li>Go back. Look at the tens and ones in 16.</li></ol>
+    <ul class="wrong"><li data-if="74">That is 16 more. Pip had less before.</li></ul>
+    <div class="solution">{tens-ones:5:8:away:1:6}<p>Pip got 16 and has 58.</p><p>To go back, take away 16.</p><p>58 &minus; 16 = 42. Pip had 42 first.</p></div>
   </div>
 </section>
 
@@ -117,7 +129,7 @@
     <ul class="ks1-examples"><li data-fits="true">5 + 3 = 8</li><li data-fits="true">20 + 10 = 30</li><li data-fits="false">5 + 0 = 5</li></ul>
     <ul class="wrong"><li data-if="yes">Look at 5 + 0.</li><li data-if="no">Look at 5 + 3.</li></ul>
     <ol class="ladder"><li>Try it with 5 + 3.</li><li>Try it with 5 + 0.</li></ol>
-    <div class="solution"><p>5 + 3 is more than 5. 5 + 0 is not.</p></div>
+    <div class="solution">{objects:counter:8:split:5}{objects:counter:5}<p>Some of the time.</p><p>5 + 3 is more than 5.</p><p>But 5 + 0 is 5 again.</p></div>
   </div>
 </section>
 
@@ -125,4 +137,6 @@
   <h2>You did it!</h2>
   <p class="say">Well done!</p>
   <p class="say">You can pick add or take away.</p>
+  <p class="say">Dot gave Pip more stars.</p>
+  <p class="say">Pip has more. So we add.</p>
 </section>

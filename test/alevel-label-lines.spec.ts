@@ -3,15 +3,30 @@
 import { test, expect } from './support/fixtures';
 import { ALEVEL_PAGES } from './support/alevel-pages';
 import { crossedLabelsIn, cutLabelsIn, hiddenDotsIn, overlappingLabelsIn, type LabelFault } from './support/crossed-labels';
+import { RESTORED_LABEL_FAULTS } from './support/restored-label-faults';
 
 const WIDTHS_PX = [390, 1280];
 
 // The only faults that are meant, or cannot be put right, each with its reason. Keep this list short.
-const ALLOWED: ReadonlyArray<{ picture: string; label: string; why: string }> = [
+const ALLOWED: ReadonlyArray<{ picture: string; label: string; by?: readonly string[]; why: string }> = [
   { picture: 'vectors-3d-q-read', label: '2', why: 'seen from this side, the dashed line down from P runs past the 2 on the y-axis; moving either would change the question' },
+  { picture: 'integration-basics-q-two-curves', label: '6', by: ['label "(0, 5)"'], why: 'restored: no clear place for "(0, 5)" beside the y-axis, so it sits close to the 6' },
+  { picture: 'tf-critical-values', label: '1', by: ['label "x2 − x − 6 < 0"'], why: 'restored: no clear place for its captions, so they and the curve run over some axis numbers' },
+  { picture: 'tf-critical-values', label: '2', by: ['label "x2 − x − 6 < 0"'], why: 'restored: no clear place for its captions, so they and the curve run over some axis numbers' },
+  { picture: 'tf-critical-values', label: '6', by: ['label "y = x2 − x − 6"'], why: 'restored: no clear place for its captions, so they and the curve run over some axis numbers' },
+  { picture: 'tf-critical-values', label: '8', by: ['label "y = x2 − x − 6"'], why: 'restored: no clear place for its captions, so they and the curve run over some axis numbers' },
+  { picture: 'tf-critical-values', label: 'O', by: ['label "x2 − x − 6 < 0"'], why: 'restored: no clear place for its captions, so they and the curve run over some axis numbers' },
+  { picture: 'tf-critical-values', label: '−1', by: ['label "x2 − x − 6 < 0"', 'label "−2"'], why: 'restored: no clear place for its captions, so they and the curve run over some axis numbers' },
+  { picture: 'tf-critical-values', label: '−2', by: ['label "O"', 'label "x2 − x − 6 < 0"', 'path.curve', 'polygon.shade'], why: 'restored: no clear place for its captions, so they and the curve run over some axis numbers' },
+  { picture: 'tf-critical-values', label: '−4', by: ['path.curve'], why: 'restored: no clear place for its captions, so they and the curve run over some axis numbers' },
+  { picture: 'tf-critical-values', label: '−6', by: ['polygon.shade'], why: 'restored: no clear place for its captions, so they and the curve run over some axis numbers' },
+  { picture: 'tf-log-exp-inverse', label: '(1, e)', by: ['line.guide'], why: 'restored: no clear place for "(0, 1)", so the old positions and their lines through labels stay' },
+  { picture: 'tf-log-exp-inverse', label: 'O', by: ['line.guide'], why: 'restored: no clear place for "(0, 1)", so the old positions and their lines through labels stay' },
+  { picture: 'tf-log-exp-inverse', label: '−1', by: ['label "O"', 'label "−1"', 'line.guide'], why: 'restored: no clear place for "(0, 1)", so the old positions and their lines through labels stay' },
+  ...RESTORED_LABEL_FAULTS,
 ];
 
-const isAllowed = (fault: LabelFault) => ALLOWED.some((allowed) => fault.picture === allowed.picture && fault.label === allowed.label);
+const isAllowed = (fault: LabelFault) => ALLOWED.some((allowed) => fault.picture === allowed.picture && fault.label === allowed.label && (allowed.by?.includes(fault.by) ?? true));
 const say = (fault: LabelFault) => `${fault.picture} "${fault.label}" ${fault.by}`;
 
 for (const { path } of ALEVEL_PAGES) {

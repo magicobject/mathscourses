@@ -51,33 +51,30 @@
     <ul class="ks1-examples"><li data-fits="true">The number 55</li><li data-fits="false">The number 17</li></ul>
     <ul class="wrong"><li data-if="yes">Look at 17. Swap the digits. What do you get?</li><li data-if="no">Look at 55. Swap the digits. What do you get?</li></ul>
     <ol class="ladder"><li>Try it with 55.</li><li>Try it with 17.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>55 is the same. 17 makes 71. Look at the digits.</p></div>
+    <div class="solution">{tens-ones:1:7}{tens-ones:7:1}<p>Some of the time.</p><p>Swap 55 and you get 55.</p><p>Swap 17 and you get 71.</p></div>
   </div>
 </section>
 
-<section class="ks1-step" data-step-label="Try it" data-contents="Answer 6 tens and ones questions.">
+<section class="ks1-step" data-step-label="Try it" data-contents="Answer 7 tens and ones questions.">
   <h2>Try it</h2>
   <p class="say">Answer each question.</p>
-  <p class="say">Type the number, or tap the answer.</p>
-  <p class="say">Then press Check.</p>
-  <p class="say">Need help? Press Give me a clue.</p>
   <div class="q" data-answers="62" data-mode="value">
     <p class="qtext">What number is 5 tens and 12 ones?</p>
     <ol class="ladder"><li>Swap 10 ones for 1 ten.</li><li>Count the tens. Count the ones.</li></ol>
     <ul class="wrong"><li data-if="17">5 tens is 50. It is not 5.</li><li data-if="52">Swap 10 ones for 1 ten. There are 2 ones left.</li></ul>
-    <div class="solution"><p>12 ones is 1 ten and 2 ones. So there are 6 tens and 2 ones. That is 62.</p></div>
+    <div class="solution">{tens-ones:5:12:ring}<p>12 ones is 1 ten and 2 ones.</p><p>5 tens add 1 ten makes 6 tens.</p><p>So there are 6 tens and 2 ones. That is 62.</p></div>
   </div>
   <div class="q" data-answers="77" data-mode="value">
     <p class="qtext">What is 10 more than 67?</p>
     <ol class="ladder"><li>Add 1 ten.</li><li>The ones are the same.</li></ol>
     <ul class="wrong"><li data-if="68">That is 1 more. Add 1 ten.</li><li data-if="57">That is 10 less. Find 10 more.</li></ul>
-    <div class="solution"><p>67 has 6 tens. 1 more ten makes 7 tens. The answer is 77.</p></div>
+    <div class="solution">{tens-ones:6:7:add:1:0}<p>67 has 6 tens. 1 more ten makes 7 tens. The answer is 77.</p></div>
   </div>
   <div class="q" data-answers="73" data-mode="value">
     <p class="qtext">What is 10 less than 83?</p>
     <ol class="ladder"><li>Take away 1 ten.</li><li>The ones are the same.</li></ol>
     <ul class="wrong"><li data-if="82">That is 1 less. Take away 1 ten.</li><li data-if="93">That is 10 more. Find 10 less.</li></ul>
-    <div class="solution"><p>83 has 8 tens. 1 ten less makes 7 tens. The answer is 73.</p></div>
+    <div class="solution">{tens-ones:8:3:away:1:0}<p>83 has 8 tens. 1 ten less makes 7 tens. The answer is 73.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which number has 6 tens and 3 ones?</p>
@@ -87,24 +84,48 @@
       <li data-why="9 is 6 + 3. Look at the tens and the ones.">9</li>
     </ul>
     <ol class="ladder"><li>The tens digit comes first.</li><li>The ones digit comes next.</li></ol>
-    <div class="solution"><p>6 tens is 60. 3 ones is 3. So 60 + 3 = 63.</p></div>
+    <div class="solution">{tens-ones:6:3}<p>6 tens is 60. 3 ones is 3. So 60 + 3 = 63.</p></div>
   </div>
   <div class="q" data-answers="94" data-mode="value">
     <p class="qtext">Use 4 and 9. What is the most you can make?</p>
     <ol class="ladder"><li>Make 2 numbers with the digits.</li><li>Which one has more tens?</li></ol>
     <ul class="wrong"><li data-if="49">49 is the least. Which number has more tens?</li><li data-if="13">13 is 4 + 9. Use the digits as tens and ones.</li></ul>
-    <div class="solution"><p>49 and 94 use the digits. 94 has 9 tens. So 94 is the most.</p></div>
+    <div class="solution">{tens-ones:4:9}{tens-ones:9:4}<p>49 and 94 use the digits. 94 has 9 tens. So 94 is the most.</p></div>
   </div>
   <div class="q" data-answers="58" data-mode="value">
     <p class="qtext">28, 38, 48. What comes next?</p>
     <ol class="ladder"><li>Look at how the numbers change.</li><li>Count in 10s.</li></ol>
     <ul class="wrong"><li data-if="49">That is 1 more. Count in 10s.</li><li data-if="50">Count in 10s. The ones are the same.</li></ul>
-    <div class="solution"><p>Each number is 10 more. 48 + 10 = 58.</p></div>
+    <div class="solution">{line:28-58:start=28:jumps=+10,+10,+10:tick=10}<p>Each number is 10 more.</p><p>The tens go up by 1.</p><p>So 48 + 10 = 58.</p></div>
+  </div>
+  <div class="q" data-answers="42" data-mode="value">
+    <p class="qtext">10 more than a number is 52. What is the number?</p>
+    <ol class="ladder"><li>The number is less than 52.</li><li>Take away 1 ten.</li></ol>
+    <ul class="wrong"><li data-if="62">That is 10 more than 52. Go back 10.</li><li data-if="51">That is 1 less. Go back 1 ten.</li></ul>
+    <div class="solution">{tens-ones:5:2:away:1:0}<p>The number add 10 makes 52.</p><p>So take 1 ten away from 52.</p><p>52 has 5 tens. 1 ten less makes 4 tens.</p><p>The number is 42.</p></div>
+  </div>
+</section>
+<section class="ks1-step" data-step-label="Make it" data-contents="Make 86 with 16 ones.">
+  <h2>Make 86</h2>
+  <div class="ks1-q" data-ks1-answer="build" data-reads="tens,ones" data-target="7|16">
+    <div class="manip" data-manip="place-value" data-tens="8" data-ones="6" data-max="100">
+      <p class="manip-fallback">A number is made of tens and ones. Here there are 8 tens and 6 ones. That is 86 in all. With scripts on, you can add or take a ten or a one, and swap 10 ones for 1 ten.</p>
+    </div>
+    <p class="say">The number is 86.</p>
+    <p class="say">Press a button to change it.</p>
+    <p class="say">Then press Check.</p>
+    <p class="qtext">Keep it 86. Make it have 16 ones.</p>
+    <ol class="ladder"><li>You need 10 more ones.</li><li>1 ten is the same as 10 ones.</li></ol>
+    <ul class="wrong"><li data-if="8|16">That is 96, not 86. Look at the tens.</li><li data-if="7|6">That is 76. Where did the ten go?</li></ul>
+    <div class="solution">{tens-ones:7:16}<p>Swap 1 ten for 10 ones.</p><p>Now there are 7 tens and 16 ones.</p><p>70 add 16 makes 86.</p></div>
   </div>
 </section>
 
 <section class="ks1-step" data-step-label="Sticker" data-contents="Well done. You know tens and ones.">
   <h2>You did it!</h2>
+  {tens-ones:4:4}
   <p class="say">Well done!</p>
   <p class="say">You know tens and ones.</p>
+  <p class="say">Pip had 3 tens and 14 ones.</p>
+  <p class="say">Swap 10 ones. The number is 44.</p>
 </section>

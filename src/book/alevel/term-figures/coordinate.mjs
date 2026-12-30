@@ -5,7 +5,7 @@
 // Every picture here has the SAME scale on both axes (so a right angle looks like one and a gradient looks like its
 // number). eq() builds such a plane. Lines and circles are drawn from their equations or from coordinates.
 // Long labels go in a caption strip at the foot of the picture (cap()), so they never collide with the drawing.
-import { clearPlane as plane } from '../figure-lib.mjs';
+import { clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
 
 const W = 360;
 const H = 346;
@@ -20,9 +20,9 @@ function cap(p, ...lines) {
 }
 
 /** A plane with equal scales on both axes: x runs from xmin to xmax and y is centred on cy. */
-function eq({ xmin, xmax, cy, left = 40, right = 36, top = 40, bottom = 72, ...rest }) {
+function eq({ xmin, xmax, cy, left = 40, right = 36, top = 40, bottom = 72, factory = plane, ...rest }) {
   const half = (((xmax - xmin) * (H - top - bottom)) / (W - left - right)) / 2;
-  return plane({ xmin, xmax, ymin: cy - half, ymax: cy + half, width: W, height: H, left, right, top, bottom, ...rest });
+  return factory({ xmin, xmax, ymin: cy - half, ymax: cy + half, width: W, height: H, left, right, top, bottom, ...rest });
 }
 /** A bare plane for geometry with no axes or numbers (circles, chords). */
 const bare = (opts) => eq({ axes: false, grid: false, ticks: false, ...opts });
@@ -63,8 +63,8 @@ const R = 2.8;
 const rad = (deg) => (deg * Math.PI) / 180;
 const onCircle = (deg) => [R * Math.cos(rad(deg)), R * Math.sin(rad(deg))];
 /** A circle with its centre dot C; `draw` adds the rest and `lines` is the caption. */
-function circleFig(id, title, desc, lines, draw, cLabel = { dx: -26, dy: 6 }) {
-  const p = bare({ xmin: -4.6, xmax: 4.6, cy: 0 });
+function circleFig(id, title, desc, lines, draw, cLabel = { dx: -26, dy: 6 }, factory = plane) {
+  const p = bare({ xmin: -4.6, xmax: 4.6, cy: 0, factory });
   p.parametric((t) => R * Math.cos(t), (t) => R * Math.sin(t), 0, 2 * Math.PI);
   p.point(0, 0, { label: 'C', ...cLabel });
   draw(p);
@@ -128,8 +128,9 @@ export const FIGS = {
     return p.svg(o('x-intercept', 'The x-intercept', 'A straight line crossing the x-axis at the point (3, 0), which is marked with a dot. The line is y equals x minus 3.'));
   })(),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'equation-of-a-line': (() => {
-    const p = axesOnly({ xmin: -2, xmax: 4, cy: 2.5 });
+    const p = axesOnly({ xmin: -2, xmax: 4, cy: 2.5, factory: plainPlane });
     lineIn(p, 2, 1, 'curve');
     p.point(0, 1, { label: 'c', dx: -22, dy: 22 });
     p.line(1, 3, 2, 3, { cls: 'guide' }).line(2, 3, 2, 5, { cls: 'guide' });
@@ -139,8 +140,9 @@ export const FIGS = {
     return p.svg(o('equation-of-a-line', 'y = mx + c', 'The line y equals 2x plus 1. It crosses the y-axis at 1, marked c. A dashed step shows that going 1 across takes the line 2 up, so the gradient m is 2.'));
   })(),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'point-gradient-form': (() => {
-    const p = axesOnly({ xmin: -1, xmax: 6, cy: 1 });
+    const p = axesOnly({ xmin: -1, xmax: 6, cy: 1, factory: plainPlane });
     lineIn(p, 2, -3, 'curve');
     p.point(2, 1, { label: '(x\u2081, y\u2081)', dx: 14, dy: 34 });
     cap(p, 'm = 2 through (2, 1)', 'y - 1 = 2(x - 2)');
@@ -218,8 +220,9 @@ export const FIGS = {
     return p.svg(o('perpendicular-bisector', 'Perpendicular bisector', 'A segment AB with its midpoint M. A dashed line through M crosses AB at a right angle, marked with a small square. Matching tick marks show that AM and MB are the same length.'));
   })(),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'linear-model': (() => {
-    const p = plane({ width: W, height: H, left: 44, right: 64, top: 40, bottom: 110, xmin: 0, xmax: 6, ymin: 0, ymax: 16, xstep: 2, ystep: 4, xlabel: 'km', ylabel: '\u00a3' });
+    const p = plainPlane({ width: W, height: H, left: 44, right: 64, top: 40, bottom: 110, xmin: 0, xmax: 6, ymin: 0, ymax: 16, xstep: 2, ystep: 4, xlabel: 'km', ylabel: '\u00a3' });
     p.curve((x) => 3 + 2 * x, { from: 0, to: 6 });
     p.point(0, 3, { label: '3', dx: 14, dy: -14 });
     cap(p, 'fare = 3 + 2 \u00d7 distance', 'start fee 3, then 2 per km');
@@ -283,6 +286,7 @@ export const FIGS = {
     p.point(-R, 0, { label: 'A', dx: -10, dy: 34, anchor: 'end' }).point(R, 0, { label: 'B', dx: 10, dy: 34 }).point(...P, { label: 'P', dx: 14, dy: -8 });
   }),
 
+  // Drawn as before #861, without outlined labels: the outlines cut its lines.
   'chord-bisector-property': circleFig('chord-bisector-property', 'A line from the centre, at right angles to a chord, bisects it', 'A circle with a chord AB. A dashed line from the centre C meets the chord at M at a right angle, marked with a small square. Matching tick marks show that AM and MB are equal.', ['AM = MB (tick marks)'], (p) => {
     const h = 1.6;
     const w = Math.sqrt(R * R - h * h);
@@ -293,7 +297,7 @@ export const FIGS = {
     tick(p, w / 2, h, [1, 0]);
     p.point(-w, h, { label: 'A', dx: -10, dy: -10, anchor: 'end' }).point(w, h, { label: 'B', dx: 10, dy: -10 });
     p.point(0, h, { label: 'M', dx: -8, dy: -16, anchor: 'end' });
-  }),
+  }, undefined, plainPlane),
 
   'tangent-radius-property': circleFig('tangent-radius-property', 'A tangent is perpendicular to the radius', 'A circle with a tangent touching it at the point T. The radius from the centre C to T is dashed. The radius and the tangent meet at T at a right angle, marked with a small square.', ['dashed: radius   red: tangent'], (p) => {
     const { x, y, d } = tangentAt(p, 30, 2);
@@ -331,7 +335,8 @@ export const FIGS = {
   })(),
 
   'circle-general-form': (() => {
-    const p = eq({ xmin: -3, xmax: 7, cy: 1, xstep: 2, ystep: 1, bottom: 100 });
+    // The circle crosses the y-axis near 3 and -1, the x-axis beside 4 and runs through where "O" would go: those are left off.
+    const p = eq({ xmin: -2.5, xmax: 6.5, cy: 1, xstep: 2, ystep: 1, bottom: 100, origin: false, xtickFormat: (v) => (v === 4 ? '' : String(v).replace('-', '\u2212')), ytickFormat: (v) => ([-2, 1, 4].includes(v) ? String(v).replace('-', '\u2212') : '') });
     p.parametric((t) => 2 + 3 * Math.cos(t), (t) => 1 + 3 * Math.sin(t), 0, 2 * Math.PI);
     p.line(2, 1, 2 + 3 * Math.cos(0.9), 1 + 3 * Math.sin(0.9), { cls: 'tangent' });
     p.point(2, 1);

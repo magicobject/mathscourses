@@ -909,8 +909,8 @@ test('order answer: a slip written on the page gets its own message, any other m
   await expect(q.locator('.q-feedback')).toContainText('That list goes from smallest to greatest. We want greatest first.');
   await press('126', 'down', 3); // 216, 261, 612, 126
   await q.getByRole('button', { name: 'Check' }).click();
-  await expect(q.locator('.q-feedback')).toContainText(/Not this one yet|Not yet|clue/);
-  await q.getByRole('button', { name: 'Give me a clue' }).click();
+  await expect(q.locator('.q-feedback')).toContainText('Good, you are still trying. Here is a clue.');
+  await expect(q.locator('.rungs li')).toHaveCount(1); // the second wrong answer opens it (docs/ks2-visual-challenges-plan.md)
   await expect(q.locator('.rungs li').first()).toContainText('Greatest first');
 });
 
