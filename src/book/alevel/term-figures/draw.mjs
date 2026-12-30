@@ -28,6 +28,12 @@ export function graph(o = {}) {
 /** A graph whose labels nothing is printed over: see `clearLabels` in ../figure-lib.mjs. The A-level Pure pictures use it. */
 export const clearGraph = (o = {}) => graph({ ...o, clearLabels: true });
 
+/**
+ * For a picture whose labels are all clear of its lines and curves: draws them without the outline, which can clip the letter
+ * before a raised one, and sets raised and lowered letters large enough to read in a pop-up.
+ */
+export const unoutlined = (svg) => svg.replace('<g class="on-top">', '<g>').replaceAll('font-size="72%"', 'font-size="100%"');
+
 /** A pixel picture: `body` is a string of the shapes below. */
 export function frame(id, title, desc, body, { width = WIDTH, height = 360 } = {}) {
   return `<svg class="${CLS}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="tf-${id}-t tf-${id}-d" xmlns="http://www.w3.org/2000/svg"><title id="tf-${id}-t">${esc(title)}</title><desc id="tf-${id}-d">${esc(desc)}</desc>${body}</svg>`;

@@ -1,7 +1,7 @@
 // More pictures for differentiation glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/differentiation.mjs. Curves and tangents are drawn from their functions with graph() and
 // equal(); a tangent is computed from the derivative, never placed by eye.
-import { frame, clearGraph as graph, clearEqual as equal, opts, text, rect, seg, ring, arrow, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, clearEqual as equal, opts, text, rect, seg, ring, arrow, box, TINT, unoutlined } from './draw.mjs';
 
 const E = Math.E;
 const PI = Math.PI;
@@ -165,18 +165,25 @@ function derivativeOfExponential() {
 }
 
 function derivativeOfAToTheX() {
-  const p = graph({ xmin: -2, xmax: 2, ymin: -1, ymax: 6, xstep: 1, ystep: 1 });
+  // 1 is left off the y-axis: all three curves and the tangent cross it there
+  const p = graph({ xmin: -2, xmax: 2, ymin: -1, ymax: 6, xstep: 1, ystep: 1, height: 520, bottom: 170, ytickFormat: (v) => (v === 1 ? '' : String(v).replace('-', '\u2212')) });
   p.curve((x) => 3 ** x, { cls: 'curve-c' });
   p.curve(Math.exp, { cls: 'curve-b' });
   p.curve((x) => 2 ** x);
   const slope = Math.LN2;
   p.line(-1.2, 1 - 1.2 * slope, 1.6, 1 + 1.6 * slope, { cls: 'tangent' });
-  p.point(0, 1).text(0.14, 0.35, '(0, 1)', { cls: 'small', anchor: 'start' });
-  p.line(1.2, 1.4, 1.5, 1.4, { cls: 'curve-c' }).text(1.6, 1.4, '3^x', { cls: 'small', anchor: 'start', dy: 7 });
-  p.line(1.2, 0.8, 1.5, 0.8, { cls: 'curve-b' }).text(1.6, 0.8, 'e^x', { cls: 'small', anchor: 'start', dy: 7 });
-  p.line(1.2, 0.2, 1.5, 0.2, { cls: 'curve' }).text(1.6, 0.2, '2^x', { cls: 'alt small', anchor: 'start', dy: 7 });
-  p.text(-1.9, 5.2, 'gradient at (0, 1)', { cls: 'small', anchor: 'start' }).text(-1.9, 4.4, 'of a^x is ln a;', { cls: 'small', anchor: 'start' }).text(-1.9, 3.6, 'ln 2 \u2248 0.69 here', { cls: 'alt small', anchor: 'start' });
-  return p.svg(opts('derivative-of-a-to-the-x', 'The gradient of a to the x at x = 0 is ln a', 'The curves y equals 2 to the x (solid), y equals e to the x (dashed) and y equals 3 to the x (dotted), all passing through the point (0, 1). A tangent to the solid curve at that point is drawn, with gradient the natural logarithm of 2, about 0.69. The note says that at (0, 1) the gradient of a to the x is the natural logarithm of a.'));
+  p.point(0, 1).text(0.22, 0.3, '(0, 1)', { cls: 'small', anchor: 'start' });
+  // the key and the note are under the graph, clear of the curves
+  const sample = (px, cls, words) => {
+    p.raw(`<line class="${cls}" x1="${px}" y1="382" x2="${px + 40}" y2="382"/>`);
+    p.note(px + 50, 390, words);
+  };
+  sample(80, 'curve-c', '3^x');
+  sample(220, 'curve-b', 'e^x');
+  sample(360, 'curve', '2^x');
+  p.note(260, 438, 'gradient at (0, 1) of a^x is ln a;', { anchor: 'middle' });
+  p.note(260, 478, 'ln 2 \u2248 0.69 here', { cls: 'alt', anchor: 'middle' });
+  return unoutlined(p.svg(opts('derivative-of-a-to-the-x', 'The gradient of a to the x at x = 0 is ln a', 'The curves y equals 2 to the x (solid), y equals e to the x (dashed) and y equals 3 to the x (dotted), all passing through the point (0, 1). A tangent to the solid curve at that point is drawn, with gradient the natural logarithm of 2, about 0.69. The note says that at (0, 1) the gradient of a to the x is the natural logarithm of a.')));
 }
 
 function derivativeOfLn() {

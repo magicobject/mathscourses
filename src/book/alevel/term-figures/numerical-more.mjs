@@ -1,7 +1,7 @@
 // More pictures for numerical-methods glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/numerical.mjs. Curves are drawn from their functions with graph() and equal(); the numbers in
 // the iteration boxes are computed here from the formula, not typed.
-import { frame, clearGraph as graph, clearEqual as equal, opts, text, seg, arrow, box, TINT } from './draw.mjs';
+import { frame, clearGraph as graph, clearEqual as equal, opts, text, seg, arrow, box, TINT, unoutlined } from './draw.mjs';
 
 const GOLDEN = (1 + Math.sqrt(5)) / 2;
 const square = (x) => x * x;
@@ -46,16 +46,19 @@ function tableOfValues() {
 
 function rearrangeToZero() {
   const root = 1.3066; // e^x = 5 - x
-  const p = graph({ xmin: -1, xmax: 3, ymin: -6, ymax: 8, xstep: 1, ystep: 2 });
+  // The dotted curve crosses the y-axis at -4, so that number is left out, and crosses below the 1 on the x-axis, so the 1 is
+  // written above its tick instead
+  const p = graph({ xmin: -1, xmax: 3, ymin: -6, ymax: 8, xstep: 1, ystep: 2, height: 540, bottom: 90, xtickFormat: (v) => (v === 1 ? '' : String(v).replace('-', '\u2212')), ytickFormat: (v) => (v === -4 ? '' : String(v).replace('-', '\u2212')) });
   p.curve(Math.exp);
   p.curve((x) => 5 - x, { cls: 'curve-b' });
   p.curve((x) => Math.exp(x) + x - 5, { cls: 'curve-c' });
   p.line(root, 0, root, Math.exp(root), { cls: 'guide' });
   p.point(root, Math.exp(root)).point(root, 0);
-  p.text(-0.95, 7.2, 'y = e^x', { cls: 'alt', anchor: 'start' });
-  p.text(0.1, -5.2, 'f(x) = e^x + x - 5 (dotted)', { cls: 'small', anchor: 'start' });
-  p.text(2.95, 2.05, 'y = 5 - x', { cls: 'small', anchor: 'end', dy: -16 });
-  return p.svg(opts('rearrange-to-zero', 'Two curves meeting is one curve crossing the axis', 'Three curves: y equals e to the x (solid), y equals 5 minus x (dashed), and f of x equals e to the x plus x minus 5 (dotted), which is the difference of the first two. The first two curves meet at a marked point. A dotted vertical line drops from it to the x-axis, where the third curve crosses the axis at the same x. Moving every term to one side turns where two graphs meet into a root.'));
+  p.text(1, 0, '1', { cls: 'small', dy: -12 });
+  p.text(1.55, 6.5, 'y = e^x', { cls: 'alt', anchor: 'end' });
+  p.text(3.15, 3.25, 'y = 5 - x', { anchor: 'end' });
+  p.note(260, 510, 'f(x) = e^x + x - 5 (dotted)', { anchor: 'middle' });
+  return unoutlined(p.svg(opts('rearrange-to-zero', 'Two curves meeting is one curve crossing the axis', 'Three curves: y equals e to the x (solid), y equals 5 minus x (dashed), and f of x equals e to the x plus x minus 5 (dotted), which is the difference of the first two. The first two curves meet at a marked point. A dashed vertical line drops from it to the x-axis, where the third curve crosses the axis at the same x. Moving every term to one side turns where two graphs meet into a root.')));
 }
 
 function iterationChain() {

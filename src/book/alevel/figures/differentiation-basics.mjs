@@ -2,6 +2,7 @@
 // Every graph is drawn from the function that defines it (plane() in ../figure-lib.mjs), so a picture cannot
 // disagree with its equation. Ids must start with "differentiation-basics-".
 import { clearPlane as plane, label } from '../figure-lib.mjs';
+import { unoutlined } from '../term-figures/draw.mjs';
 
 const P = 'differentiation-basics-';
 const FP = "f\u2032(x)"; // f prime of x
@@ -195,56 +196,64 @@ function splitThenDifferentiate() {
 // 9 and 10. The second derivative: the gradient rises (positive) or falls (negative).
 function secondDerivative(positive) {
   const f = positive ? (x) => x * x : (x) => 4 - x * x;
-  const p = plane({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: 6.5, xstep: 1, ystep: 1, height: 480, ytickFormat: noYNumbers });
-  p.curve(f, { from: -2.4, to: 2.4 });
+  // Where the curve crosses the x-axis, at -2 and 2, those numbers are left out.
+  const xNumber = (x) => (!positive && Math.abs(x) === 2 ? '' : String(x).replace('-', '\u2212'));
+  const p = plane({ xmin: -2.5, xmax: 2.5, ymin: -1, ymax: positive ? 5.5 : 6.5, xstep: 1, ystep: 1, width: 520, height: 520, bottom: 96, xtickFormat: xNumber, ytickFormat: noYNumbers });
+  p.curve(f);
   for (const x of [-1, 0, 1]) {
     const g = slope(f, x);
     p.line(x - 0.6, f(x) - g * 0.6, x + 0.6, f(x) + g * 0.6, { cls: 'tangent' });
     p.point(x, f(x), { label: '' });
   }
   const g = (x) => `gradient ${Math.round(slope(f, x)) < 0 ? '\u2212' : ''}${Math.abs(Math.round(slope(f, x)))}`;
+  // The middle point is on the y-axis, so its label stands beside the axis, joined to it by a dashed line.
   if (positive) {
-    say(p, -1.15, 0.6, g(-1), { anchor: 'end' });
-    say(p, 0, 0.95, g(0), { anchor: 'middle' });
-    say(p, 1.15, 0.6, g(1));
-    say(p, 0, 5.6, 'the gradient goes up: \u22122, 0, 2', { anchor: 'middle', cls: 'alt' });
+    p.text(-1.2, 0.5, g(-1), { anchor: 'end' });
+    p.line(0.06, 0.3, 0.4, 3.35, { cls: 'guide' });
+    p.text(0.12, 3.55, g(0), { anchor: 'start' });
+    p.text(1.2, 0.5, g(1), { anchor: 'start' });
+    p.note(260, 484, 'the gradient goes up: \u22122, 0, 2', { anchor: 'middle', cls: 'alt' });
   } else {
-    say(p, -1.2, 4.55, g(-1), { anchor: 'end' });
-    say(p, 0, 4.85, g(0), { anchor: 'middle' });
-    say(p, 1.2, 4.55, g(1));
-    say(p, 0, 5.8, 'the gradient goes down: 2, 0, \u22122', { anchor: 'middle', cls: 'alt' });
+    p.text(-1.2, 3.6, g(-1), { anchor: 'end' });
+    p.line(0.07, 4.2, 0.4, 5.3, { cls: 'guide' });
+    p.text(0.12, 5.5, g(0), { anchor: 'start' });
+    p.text(1.2, 3.6, g(1), { anchor: 'start' });
+    p.note(260, 484, 'the gradient goes down: 2, 0, \u22122', { anchor: 'middle', cls: 'alt' });
   }
-  return p.svg({
+  return unoutlined(p.svg({
     id: `${P}second-derivative-${positive ? 'positive' : 'negative'}`,
     title: positive ? 'A curve whose gradient increases: positive second derivative' : 'A curve whose gradient decreases: negative second derivative',
     desc: positive
       ? 'The curve y equals x squared with three tangents at x equals minus 1, 0 and 1. Their gradients are minus 2, 0 and 2. Moving to the right the gradient goes up each time, so the second derivative is positive and the curve bends upwards.'
       : 'The curve y equals 4 minus x squared with three tangents at x equals minus 1, 0 and 1. Their gradients are 2, 0 and minus 2. Moving to the right the gradient goes down each time, so the second derivative is negative and the curve bends downwards.',
-  });
+  }));
 }
 
 // 11. The sign of the gradient along a cubic.
 const cubic = (x) => (x * x * x) / 3 - x;
 function gradientSigns() {
-  const p = plane({ xmin: -3, xmax: 3, ymin: -3, ymax: 3, xstep: 1, ystep: 1, height: 480, ytickFormat: noYNumbers });
-  p.curve(cubic, { from: -2.4, to: 2.4 });
+  // -2 is left out: the tangent there crosses the x-axis beside it.
+  const xNumber = (x) => (x === -2 ? '' : String(x).replace('-', '\u2212'));
+  const p = plane({ xmin: -3, xmax: 3, ymin: -3, ymax: 3, xstep: 1, ystep: 1, width: 520, height: 520, xtickFormat: xNumber, ytickFormat: noYNumbers });
+  p.curve(cubic);
   for (const x of [-2, 0, 2]) {
     const g = slope(cubic, x);
     const s = 0.5;
     p.line(x - s, cubic(x) - g * s, x + s, cubic(x) + g * s, { cls: 'tangent' });
     p.point(x, cubic(x), { label: '' });
   }
-  p.line(-1.6, -1.65, -1.95, -0.85, { cls: 'guide' });
-  p.line(0, 1.15, 0, 0.1, { cls: 'guide' });
-  p.line(1.9, 1.95, 2, 0.8, { cls: 'guide' });
-  say(p, -1.6, -1.9, 'gradient positive', { cls: 'alt' });
-  say(p, 0, 1.45, 'gradient negative', { cls: 'alt', anchor: 'middle' });
-  say(p, 2.0, 2.2, 'gradient positive', { cls: 'alt', anchor: 'end' });
-  return p.svg({
+  p.line(-2.06, -1.7, -2.01, -0.85, { cls: 'guide' });
+  p.line(0.45, 0.8, 0.08, 0.18, { cls: 'guide' });
+  p.line(2.08, 1.95, 2.01, 0.85, { cls: 'guide' });
+  const lines = (x, y, words, anchor) => p.text(x, y, 'gradient', { cls: 'alt', anchor }).text(x, y - 0.4, words, { cls: 'alt', anchor });
+  lines(-2.15, -2.15, 'positive', 'start');
+  lines(0.14, 1.45, 'negative', 'start');
+  lines(2.15, 2.55, 'positive', 'end');
+  return unoutlined(p.svg({
     id: `${P}gradient-signs`,
     title: 'The sign of the gradient along a curve',
     desc: 'A cubic curve that rises, then falls, then rises again. Short tangents are drawn at three places. The first and third slope up and are labelled gradient positive. The middle one slopes down and is labelled gradient negative. Dashed lines join each label to its tangent.',
-  });
+  }));
 }
 
 // 12. f and its derivative together.
@@ -308,26 +317,28 @@ function gradientAtPoint() {
 
 // 15. Flip: three curves with the same derivative, 2x, differing only in height.
 function sameGradient() {
-  const p = plane({ xmin: -2.5, xmax: 5, ymin: -4, ymax: 11, xstep: 1, ystep: 2, height: 540, ytickFormat: noYNumbers });
-  p.curve((x) => x * x + 3, { cls: 'curve-c', from: -2.5, to: 2.7 });
-  p.curve((x) => x * x, { from: -2.5, to: 3.1 });
-  p.curve((x) => x * x - 3, { cls: 'curve-b', from: -2.5, to: 3.5 });
-  p.vline(1);
+  const p = plane({ xmin: -3, xmax: 3, ymin: -4, ymax: 11, xstep: 1, ystep: 2, width: 520, height: 570, bottom: 132, ytickFormat: noYNumbers });
+  p.curve((x) => x * x + 3, { cls: 'curve-c' });
+  p.curve((x) => x * x);
+  p.curve((x) => x * x - 3, { cls: 'curve-b' });
+  // the dashed line x = 1 breaks below the axis, to leave the number 1 clear
+  p.line(1, 0, 1, 11, { cls: 'guide' }).line(1, -4, 1, -1.65, { cls: 'guide' });
   for (const c of [3, 0, -3]) {
     p.line(0.5, 1 + c - 1, 1.5, 1 + c + 1, { cls: 'tangent' });
     p.point(1, 1 + c, { label: '' });
   }
-  [['y = x^2 + 3', 'curve-c', -1.5], ['y = x^2', 'curve', -2.4], ['y = x^2 \u2212 3', 'curve-b', -3.3]].forEach(([name, cls, y]) => {
-    p.line(2.1, y, 2.7, y, { cls });
-    say(p, 2.85, y, name, { cls: 'alt' });
+  // the key and the note are under the graph, clear of the curves
+  [['y = x\u00b2 + 3', 'curve-c', 16], ['y = x\u00b2', 'curve', 204], ['y = x\u00b2 \u2212 3', 'curve-b', 348]].forEach(([name, cls, px]) => {
+    p.raw(`<line class="${cls}" x1="${px}" y1="464" x2="${px + 32}" y2="464"/>`);
+    p.note(px + 40, 471, name, { cls: 'alt small' });
   });
-  say(p, -1.8, 10.3, 'the three tangents at x = 1');
-  say(p, -1.8, 9.3, 'are parallel: gradient 2');
-  return p.svg({
+  p.note(260, 514, 'the three tangents at x = 1', { anchor: 'middle' });
+  p.note(260, 546, 'are parallel: gradient 2', { anchor: 'middle' });
+  return unoutlined(p.svg({
     id: `${P}same-gradient`,
     title: 'Three curves with the same derivative',
-    desc: 'Three U-shaped curves, y equals x squared plus 3, y equals x squared and y equals x squared minus 3, drawn in three line styles. They are the same shape at three different heights. On a vertical line at x equals 1 each has a short tangent, and the three tangents are parallel, all with gradient 2. A key at the lower right names each curve.',
-  });
+    desc: 'Three U-shaped curves, y equals x squared plus 3, y equals x squared and y equals x squared minus 3, drawn in three line styles. They are the same shape at three different heights. On a vertical line at x equals 1 each has a short tangent, and the three tangents are parallel, all with gradient 2. A key under the graph names each curve.',
+  }));
 }
 
 // ---------------------------------------------------------------- question figures (the descriptions never give the answer)
