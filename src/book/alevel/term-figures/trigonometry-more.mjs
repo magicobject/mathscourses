@@ -65,8 +65,9 @@ function includedAngle() {
 }
 
 function quadrants() {
-  const p = graph({ xmin: -5, xmax: 5, ymin: -4, ymax: 4, xstep: 1, ystep: 1 });
-  p.text(4.3, 3.3, '1', { cls: 'big alt' }).text(-4.3, 3.3, '2', { cls: 'big alt' }).text(-4.3, -3.6, '3', { cls: 'big alt' }).text(4.3, -3.6, '4', { cls: 'big alt' });
+  // No O: it would sit beside -1 and read as -10. The quadrant numbers are well away from the points' names.
+  const p = graph({ xmin: -5, xmax: 5, ymin: -4, ymax: 4, xstep: 1, ystep: 1, height: 400, origin: false });
+  p.text(1.7, 2.9, '1', { cls: 'big alt' }).text(-1.7, 2.9, '2', { cls: 'big alt' }).text(-1.7, -3.2, '3', { cls: 'big alt' }).text(1.7, -3.2, '4', { cls: 'big alt' });
   p.point(3, 2, { label: '(3, 2)', dx: 12, dy: -10, anchor: 'start' }).point(-3, 2, { label: '(-3, 2)', dx: -12, dy: -10, anchor: 'end' });
   p.point(-3, -2, { label: '(-3, -2)', dx: -12, dy: 26, anchor: 'end' }).point(3, -2, { label: '(3, -2)', dx: 12, dy: 26, anchor: 'start' });
   return p.svg(opts('quadrant', 'The four quadrants', 'The x-axis and y-axis split the grid into four quarters, numbered 1 to 4 going anticlockwise from the top right: 1 top right, 2 top left, 3 bottom left and 4 bottom right. One point is marked in each quarter: (3, 2), (-3, 2), (-3, -2) and (3, -2).'));

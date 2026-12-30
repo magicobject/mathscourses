@@ -77,7 +77,7 @@ export function plane({
   xmin = -5, xmax = 5, ymin = -5, ymax = 5, xstep = 1, ystep = 1,
   width = 720, height = 440, left = 64, right = 48, top = 44, bottom = 52,
   grid = true, xlabel = 'x', ylabel = 'y', ticks = true, tickLabels = true, xtickFormat = null, ytickFormat = null, axes = true,
-  clearLabels = false, origin = true,
+  clearLabels = false, origin = true, omittedXTicks = [],
 } = {}) {
   const w = width - left - right;
   const h = height - top - bottom;
@@ -117,7 +117,8 @@ export function plane({
   };
   if (ticks) {
     for (let x = Math.ceil(xmin / xstep) * xstep; x <= xmax + 1e-9; x += xstep) {
-      if (Math.abs(x) < 1e-9) continue;
+      // a value in `omittedXTicks` has no tick and no number: for where a label takes their place beside the axis
+      if (Math.abs(x) < 1e-9 || omittedXTicks.includes(x)) continue;
       push(`<line class="tick" x1="${f(X(x))}" y1="${f(Y(ax0) - 6)}" x2="${f(X(x))}" y2="${f(Y(ax0) + 6)}"/>`);
       if (tickLabels) tickNumber({ x: X(x), y: Y(ax0) + 32, anchor: 'middle', text: xtickFormat ? xtickFormat(x) : String(Math.round(x * 1000) / 1000), elsewhere: [{ y: Y(ax0) - 16 }, { x: X(x) - 10, anchor: 'end' }, { x: X(x) + 10, anchor: 'start' }] });
     }

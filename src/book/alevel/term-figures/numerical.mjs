@@ -144,10 +144,13 @@ function newtonRaphsonGraph() {
 
 const g1 = (x) => 0.5 * x * x + 0.5;
 
-/** Draws y = g1 (x squared over 2, plus a half) with n trapezium strips from 0 to 4. */
-function trapeziaGraph({ hatch = false, lines = 1, n = 4 } = {}) {
+/**
+ * Draws y = g1 (x squared over 2, plus a half) with n trapezium strips from 0 to 4. `view` changes the window of the
+ * graph, and `curve` how far the curve is drawn.
+ */
+function trapeziaGraph({ hatch = false, lines = 1, n = 4, view = {}, curve = { from: 0, to: 4 } } = {}) {
   const xsStrips = Array.from({ length: n + 1 }, (_, i) => (4 * i) / n);
-  const p = graph({ xmin: -0.5, xmax: 4.6, ymin: -1, ymax: 9, xstep: 1, ystep: 4 }, lines);
+  const p = graph({ xmin: -0.5, xmax: 4.6, ymin: -1, ymax: 9, xstep: 1, ystep: 4, ...view }, lines);
   p.xsStrips = xsStrips;
   for (let i = 0; i < n; i += 1) {
     const a = xsStrips[i];
@@ -164,7 +167,7 @@ function trapeziaGraph({ hatch = false, lines = 1, n = 4 } = {}) {
     p.line(a, g1(a), b, g1(b), { cls: 'line' });
   }
   p.line(0, 0, 0, g1(0), { cls: 'guide' });
-  p.curve(g1, { from: 0, to: 4 });
+  p.curve(g1, curve);
   return p;
 }
 
@@ -175,11 +178,12 @@ function trapeziumRuleGraph() {
 }
 
 function stripWidthGraph() {
-  const p = trapeziaGraph();
-  p.line(1, 0.5, 2, 0.5).line(1, 0.3, 1, 0.7).line(2, 0.3, 2, 0.7);
-  p.text(1.5, 0.5, 'h', { cls: 'alt', dy: -10 });
-  p.note(220, 294, 'h = (b \u2212 a) / n', { cls: 'small alt', anchor: 'middle' });
-  return p.svg({ id: 'tf-strip-width', title: 'Strip width h', desc: 'The curve y equals half of x squared, plus a half with four trapezium strips under it. A short bar under the second strip shows its width, labelled h. All four strips have the same width.', cls: TERM });
+  // Tall, so that the bar and its h stay well under the curve; the grid starts at the y-axis.
+  const p = trapeziaGraph({ view: { xmin: 0, ymin: -0.5, height: 440 }, curve: { from: 0 } });
+  p.line(1, 0.35, 2, 0.35).line(1, 0.15, 1, 0.55).line(2, 0.15, 2, 0.55);
+  p.text(1.5, 0.35, 'h', { cls: 'alt', dy: -10 });
+  p.note(220, 428, 'h = (b \u2212 a) / n', { cls: 'small alt', anchor: 'middle' });
+  return p.svg({ id: 'tf-strip-width', title: 'Strip width h', desc: 'The curve y equals half of x squared, plus a half with four trapezium strips under it. A short bar at the foot of the second strip shows its width, labelled h. All four strips have the same width.', cls: TERM });
 }
 
 function ordinateGraph() {

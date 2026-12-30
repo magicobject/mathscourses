@@ -77,7 +77,8 @@ function sums(id, title, desc, { upper }) {
 }
 
 function integratingInY() {
-  const p = graph({ xmin: -0.5, xmax: 3.5, ymin: -0.5, ymax: 5, xstep: 1, ystep: 1 });
+  // The grid starts at the y-axis, and y = 1 and y = 4 are named on their lines, so the axis leaves those numbers out.
+  const p = graph({ xmin: 0, xmax: 3, ymin: -0.5, ymax: 5, xstep: 1, ystep: 1, height: 400, origin: false, ytickFormat: (v) => (v === 1 || v === 4 ? '' : String(v)) });
   const pts = [];
   for (let k = 0; k <= 60; k += 1) { const y = 1 + (3 * k) / 60; pts.push([Math.sqrt(y), y]); }
   pts.push([0, 4], [0, 1]);
@@ -85,9 +86,9 @@ function integratingInY() {
   p.curve((x) => x * x, { from: 0 });
   p.raw(`<polygon class="shade strip" points="${[[0, 2], [Math.SQRT2, 2], [Math.SQRT2, 2.3], [0, 2.3]].map(([x, y]) => `${p.X(x).toFixed(1)},${p.Y(y).toFixed(1)}`).join(' ')}"/>`);
   p.hline(1).hline(4);
-  p.text(1.75, 2.6, 'x = \u221ay', { cls: 'alt', anchor: 'start' });
-  p.text(0.1, 3.0, 'one thin strip', { cls: 'small', anchor: 'start' });
-  p.text(3.4, 4, 'y = 4', { cls: 'small', anchor: 'end', dy: -10 }).text(3.4, 1, 'y = 1', { cls: 'small', anchor: 'end', dy: -10 });
+  p.text(1.82, 2.6, 'x = \u221ay', { cls: 'alt', anchor: 'start' });
+  p.text(0.07, 2.55, 'one thin strip', { cls: 'small', anchor: 'start' });
+  p.text(2.95, 4, 'y = 4', { cls: 'small', anchor: 'end', dy: -10 }).text(2.95, 1, 'y = 1', { cls: 'small', anchor: 'end', dy: -10 });
   return p.svg(opts('integrating-in-y', 'Integrating in y: horizontal strips', 'The region between the y-axis and the curve y equals x squared, for x at least 0, from the line y equals 1 up to the line y equals 4, is shaded. The curve is also x equals the square root of y. One thin horizontal strip is picked out, running from the y-axis across to the curve, where x equals the square root of y. Adding up strips like this, with dy, gives the area.'));
 }
 

@@ -36,15 +36,17 @@ function pointOfIntersection() {
   return p.svg(opts('point-of-intersection', 'A point of intersection', 'Two straight lines, y equals 2x minus 1 (solid) and 3x plus 2y equals 12 (dashed), drawn on one grid. They cross at one point, marked and labelled (2, 3). Its coordinates fit both equations.'));
 }
 
-// Drawn without outlined labels: no clear position exists, and a line touching a label is the smaller fault.
 function criticalValues() {
   const f = (x) => x * x - x - 6;
-  const p = plainGraph({ xmin: -4, xmax: 5, ymin: -8, ymax: 8, xstep: 1, ystep: 2 });
+  // -2 and 3 are named beside their points, on the line of the x numbers, so the axis leaves them out. The names
+  // take the places of -3 and 4, whose ticks go too, so that each name is nearest its own point.
+  // The two expressions are written under the grid, clear of the curve and the numbers.
+  const p = graph({ xmin: -3.5, xmax: 4.5, ymin: -8, ymax: 8, xstep: 1, ystep: 4, height: 470, bottom: 110, origin: false, omittedXTicks: [-3, 4], xtickFormat: (v) => (v === -2 || v === 3 ? '' : String(v).replace('-', MINUS)) });
   p.shade(() => 0, f, -2, 3);
   p.curve(f);
-  p.point(-2, 0, { label: 'x = -2', dx: -8, dy: 60, anchor: 'end' }).point(3, 0, { label: 'x = 3', dx: 8, dy: 60, anchor: 'start' });
-  p.text(0.5, -2.2, 'x^2 - x - 6 < 0', { cls: 'alt' });
-  p.text(0.5, 6.6, 'y = x^2 - x - 6', { cls: 'alt' });
+  p.point(-2, 0, { label: 'x = -2', dx: -6, dy: 32, anchor: 'end' }).point(3, 0, { label: 'x = 3', dx: 6, dy: 32, anchor: 'start' });
+  p.note(260, 420, 'curve: y = x\u00b2 - x - 6', { cls: 'alt small', anchor: 'middle' });
+  p.note(260, 452, 'shaded: x\u00b2 - x - 6 < 0', { cls: 'alt small', anchor: 'middle' });
   return p.svg(opts('critical-values', 'Critical values on a graph', 'The parabola y equals x squared minus x minus 6 crosses the x-axis at x equals minus 2 and x equals 3. These two points, marked as the critical values, are where the curve changes from above the axis to below it. The part of the curve below the axis, between them, is shaded with its region.'));
 }
 
@@ -68,10 +70,11 @@ function polynomial() {
 }
 
 function endBehaviour() {
-  const p = graph({ xmin: -5, xmax: 5, ymin: -9, ymax: 9, xstep: 1, ystep: 3 });
+  // Every other x number, and no O, so that no number is on the curve where it passes the origin.
+  const p = graph({ xmin: -5, xmax: 5, ymin: -9, ymax: 9, xstep: 1, ystep: 3, origin: false, xtickFormat: (v) => (v % 2 === 0 ? String(v).replace('-', MINUS) : '') });
   p.curve((x) => x * x * x);
-  p.text(-4.9, -5.6, 'left end', { cls: 'alt', anchor: 'start' }).text(-4.9, -7.2, 'goes down', { cls: 'alt', anchor: 'start' });
-  p.text(4.9, 7.2, 'right end', { cls: 'alt', anchor: 'end' }).text(4.9, 5.6, 'goes up', { cls: 'alt', anchor: 'end' });
+  p.text(-2.5, -6.1, 'left end', { cls: 'alt', anchor: 'end' }).text(-2.5, -7.8, 'goes down', { cls: 'alt', anchor: 'end' });
+  p.text(2.5, 7.9, 'right end', { cls: 'alt', anchor: 'start' }).text(2.5, 6.2, 'goes up', { cls: 'alt', anchor: 'start' });
   return p.svg(opts('end-behaviour', 'The ends of a graph', 'The cubic y equals x cubed. At the far left the curve heads down, off the bottom of the picture, and at the far right it heads up, off the top. Each end is labelled.'));
 }
 
@@ -117,12 +120,13 @@ function largestDomain() {
 }
 
 function horizontalLineTest() {
-  const p = graph({ xmin: -3, xmax: 3, ymin: -1, ymax: 9, xstep: 1, ystep: 1 });
+  // y = 4 is named on its line, so the axis leaves that number out. The grid is wider than the curve, to hold that name.
+  const p = graph({ xmin: -3.6, xmax: 3.6, ymin: -1, ymax: 9, xstep: 1, ystep: 2, height: 440, bottom: 92, origin: false, ytickFormat: (v) => (v === 4 ? '' : String(v)) });
   p.curve((x) => x * x);
   p.hline(4, { cls: 'curve-b' });
   p.point(-2, 4, { label: '', dx: 0 }).point(2, 4, { label: '', dx: 0 });
-  p.text(2.9, 4.0, 'y = 4', { cls: 'small', anchor: 'end', dy: -14 });
-  p.text(0.15, 8.4, 'hits the curve', { cls: 'alt', anchor: 'start' }).text(0.15, 7.5, 'twice', { cls: 'alt', anchor: 'start' });
+  p.text(3.55, 4, 'y = 4', { cls: 'small', anchor: 'end', dy: -14 });
+  p.note(260, 424, 'the line meets the curve twice', { cls: 'alt', anchor: 'middle' });
   return p.svg(opts('horizontal-line-test', 'The horizontal line test', 'The parabola y equals x squared with the dashed horizontal line y equals 4 drawn across it. The line meets the curve at two marked points, x equals minus 2 and x equals 2. A function fails the test, and is not one-to-one, when a horizontal line can meet its graph more than once.'));
 }
 

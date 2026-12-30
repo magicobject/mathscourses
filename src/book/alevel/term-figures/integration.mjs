@@ -1,12 +1,30 @@
 // Pictures for integration glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Every graph is drawn from its function with plane() (../figure-lib.mjs); nothing is placed by hand.
 // Keys are ids of terms in ../glossary/integration.mjs. Figure ids start 'tf-' plus the term id.
-import { clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
+import { HATCH_STROKE, clearPlane as plane, plane as plainPlane } from '../figure-lib.mjs';
 
 const CLS = 'graph-svg term-svg';
 const small = (opts, factory = plane) => factory({ width: 520, height: 360, ...opts });
 
 const square = (x) => x * x;
+
+/** Diagonal stripes over the region between the x-axis and y = f(x), for f at or above the axis from x = `from` to `to`. */
+function stripesUnder(p, f, from, to, gap = 17) {
+  const isInside = (px, py) => {
+    const x = from + ((px - p.X(from)) / (p.X(to) - p.X(from))) * (to - from);
+    return x >= from && x <= to && py <= p.Y(0) && py >= p.Y(f(x));
+  };
+  const width = p.X(to) - p.X(from);
+  const height = p.Y(0) - p.Y(f(to));
+  let segments = '';
+  // each stripe climbs to the right at 45 degrees from a start on, or left of, the region's foot
+  for (let start = p.X(from) - height + gap; start < p.X(from) + width; start += gap) {
+    const inside = [];
+    for (let rise = 0; rise <= height; rise += 0.5) if (isInside(start + rise, p.Y(0) - rise)) inside.push([start + rise, p.Y(0) - rise]);
+    if (inside.length > 1) segments += `M${inside[0][0].toFixed(1)} ${inside[0][1].toFixed(1)}L${inside.at(-1)[0].toFixed(1)} ${inside.at(-1)[1].toFixed(1)}`;
+  }
+  return `<path d="${segments}" fill="none" stroke="${HATCH_STROKE}" stroke-width="2"/>`;
+}
 
 // The curves y = x^2 + c for c = -2, 0, 2: the family of solutions of dy/dx = 2x.
 function familyFigure({ id, title, desc, highlight }) {
@@ -49,16 +67,19 @@ export const FIGS = {
 
   'area-below-the-axis': (() => {
     const f = (x) => x * x - 4;
-    const p = small({ xmin: -1, xmax: 4, ymin: -5, ymax: 6, xstep: 1, ystep: 1 });
+    // The curve's lowest point is on the y-axis at -4, so that number stands just right of the axis, under the curve.
+    const p = small({ xmin: -1, xmax: 4, ymin: -5, ymax: 6, xstep: 1, ystep: 2, height: 460, origin: false, xtickFormat: (v) => (v === 2 ? '' : String(v).replace('-', '\u2212')), ytickFormat: (v) => (v === -4 ? '' : String(v)) });
     p.shade(() => 0, f, 0, 2);
-    // The class shade-hatch points at #hatch, but each figure's pattern has its own id, so fill the stripes by hand.
-    const stripes = Array.from({ length: 31 }, (_, k) => 2 + k / 30).map((x) => [x, f(x)]).concat([[3, 0], [2, 0]]);
-    p.raw(`<polygon fill="url(#tf-area-below-the-axis-hatch)" stroke="none" points="${stripes.map(([x, y]) => `${p.X(x).toFixed(1)},${p.Y(y).toFixed(1)}`).join(' ')}"/>`);
+    // Stripes drawn as lines, not as a pattern: a pattern's id is not found in the term's pop-up, which left the region blank.
+    p.shade(f, () => 0, 2, 3);
+    p.raw(stripesUnder(p, f, 2, 3));
     p.curve(f);
-    p.text(0.7, -2.4, 'negative', { cls: 'alt' });
-    p.line(3.05, 1.5, 2.7, 1.5, { cls: 'guide' });
-    p.text(3.1, 1.2, 'positive', { cls: 'alt', anchor: 'start' });
-    return p.svg({ id: 'tf-area-below-the-axis', title: 'Area below the axis counts as negative', desc: 'The curve y equals x squared minus 4 crosses the x-axis at x equals 2. From x equals 0 to 2 the region between the curve and the axis lies below the axis, and its integral is negative. From x equals 2 to 3 the region lies above the axis, shaded with stripes, and its integral is positive.', cls: CLS, hatch: true });
+    // the curve crosses the axis at 2, so that number stands just right of it
+    p.text(2, 0, '2', { cls: 'small', anchor: 'start', dx: 8, dy: 32 });
+    p.text(0.7, -1.95, 'negative', { cls: 'alt small' });
+    p.text(0, -4, '-4', { cls: 'small', anchor: 'start', dx: 10, dy: 24 });
+    p.text(3.1, 1.2, 'positive', { cls: 'alt small', anchor: 'start' });
+    return p.svg({ id: 'tf-area-below-the-axis', title: 'Area below the axis counts as negative', desc: 'The curve y equals x squared minus 4 crosses the x-axis at x equals 2. From x equals 0 to 2 the region between the curve and the axis lies below the axis, and its integral is negative. From x equals 2 to 3 the region lies above the axis, shaded with stripes, and its integral is positive.', cls: CLS });
   })(),
 
   // Drawn as before #861, without outlined labels: the outlines cut its lines.
