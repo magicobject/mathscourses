@@ -39,6 +39,19 @@ export function characterSvg(name) {
 }
 
 /**
+ * Dot facing the child, for a question about whose left is whose. With `showLeft`, Dot's left hand is raised and named: it is on
+ * the child's right. Without it, nothing in the picture or its words says which is which.
+ */
+export function dotFacesYouSvg(id, showLeft) {
+  const hands = limb('M18 72 Q8 74 5 82') + limb(showLeft ? 'M82 70 Q94 62 95 44' : 'M82 72 Q92 74 95 82');
+  const mark = showLeft
+    ? '<circle class="ks1-who-year" cx="95" cy="40" r="6"/><text class="ks1-dot-name" x="106" y="38">Dot’s</text><text class="ks1-dot-name" x="106" y="54">left</text>' : '';
+  const desc = showLeft ? 'Dot looks at you, with one hand up. The hand is Dot’s left hand. It is on your right.' : 'Dot looks at you. Dot has 2 hands, one on each side.';
+  return `<svg class="ks1-figure ks1-dot-faces" viewBox="0 0 150 100" role="img" aria-labelledby="${id}-title ${id}-desc">`
+    + `<title id="${id}-title">Dot</title><desc id="${id}-desc">${desc}</desc>${DRAWINGS.dot}${hands}${mark}</svg>`;
+}
+
+/**
  * Who stands beside a step's heading. The story step shows whoever its words name first, "Pip shows you" shows Pip pointing at
  * the lesson, and the last step shows Pip cheering. Every other step has no character: those are for the child's own work.
  */

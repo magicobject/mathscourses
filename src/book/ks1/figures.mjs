@@ -8,6 +8,7 @@
 // {objects:KIND:N:pairs}  N (2 to 10) in two rows, a loop round each pair and a dashed ring round one left over.
 // {coins:1p,10p,£1}  coins and notes in rows.  {clock:3:30}  a clock face, five minute steps.
 // {gauge:ruler|jug|thermometer|dial:N}  a measuring picture.  {strips:Pip=10,Dot=6}  strips to compare.
+// {dot-faces-you}  Dot looking at the child; {dot-faces-you:left} (a reason) with Dot's left hand up and named.
 // {seesaw:apple,leaf,left}  a balance, naming what is on each side and which side is down.
 // {shapes:circle,square}  {solids:cube,cone}  lettered shapes.  {mirror:triangle:down}  a shape and a dashed line.
 // {scene:cat=2.2,box=2.1}  named things, column.row.  {arrow:up}  an arrow.
@@ -47,6 +48,7 @@ import { foldShapes } from './fold-picture.mjs';
 import { countedShapes, sortedShapes } from './shape-pictures.mjs';
 import { chartShapes } from '../../../public/js/ks1-charts.mjs';
 import { shapeRow, mirrorLine, sceneShapes, arrowShapes } from '../../../public/js/ks1-shapes.mjs';
+import { dotFacesYouSvg } from './characters.mjs';
 import { moneyShapes, clockShapes, handWords, checkTime, gaugeShapes, gaugeWords, stripShapes, seesawShapes } from '../../../public/js/ks1-draw.mjs';
 
 const CELL = 56;
@@ -282,6 +284,7 @@ export function expandFigures(html, prefix) {
     .replace(/\{(shapes|solids):([a-z,]+)\}/g, (_, kind, list) => { n += 1; return shapesSvg(list, `${prefix}-f${n}`, kind === 'solids'); })
     .replace(/\{mirror:([a-z]+):([a-z]+)\}/g, (_, name, direction) => { n += 1; return mirrorSvg(name, direction, `${prefix}-f${n}`); })
     .replace(/\{scene:([^}]+)\}/g, (_, list) => { n += 1; return sceneSvg(list, `${prefix}-f${n}`); })
+    .replace(/\{dot-faces-you(:left)?\}/g, (_, left) => { n += 1; return dotFacesYouSvg(`${prefix}-f${n}`, Boolean(left)); })
     .replace(/\{arrow:([a-z]+)\}/g, (_, direction) => { n += 1; return arrowSvg(direction, `${prefix}-f${n}`); })
     .replace(/\{gauge:([a-z]+):(\d+)\}/g, (_, kind, value) => { n += 1; return gaugeSvg(kind, Number(value), `${prefix}-f${n}`); })
     .replace(/\{strips:([^}]+)\}/g, (_, list) => { n += 1; return stripsSvg(list, `${prefix}-f${n}`); })

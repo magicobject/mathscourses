@@ -30,8 +30,10 @@ and reason again, and every new line is recorded before it is pushed.
    and pressing Check, in a step of its own; 48 were added. Many turn the idea round ("Start on 70. Get to 90 in 4 hops."). Each was
    solved, and worked in a browser with the tool's own buttons, by someone other than its author. Left: "Tap 3 squares" in y1-bonds-10
    still asks for a typed number (a "make" part-whole tool would do it).
-7. **Questions waiting for a new picture or tool.** The shapes "Play first" tool; a cake and bun picture; a picture for
-   "Dot looks at you"; a cone seen from its base; tally pictures as the things to choose.
+7. **Questions waiting for a new picture or tool.** Built 30 Dec 2026: "Which tally is right?" chooses between three drawn tallies, and
+   "Dot looks at you" shows Dot face on, with Dot's left hand named in the reason. Looked at and left as they are: the cake and bun (its
+   reason has a number line) and the cone (its reason shows the round flat face). To build: a shapes "Play first" tool, where a child taps
+   the corners of a shape; the ten frame there now does not show corners.
 8. **Built 30 Dec 2026.** **Pip, Dot and Duck are seen more (R18).** One small, still picture beside the heading of the story, of "Pip shows
    you" and of the last step, never beside the child's own work (`src/book/ks1/characters.mjs`). Dot beside a slip message is not built.
 9. **Built 30 Dec 2026.** **Ready for Year 3.** The check already existed: "Ready for Year 3?" (`/courses/ks2/y3-ready.html`), a warm-up on Year 2.
