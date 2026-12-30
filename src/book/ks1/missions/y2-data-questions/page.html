@@ -40,7 +40,7 @@
     <p class="qtext">How many animals are there all together?</p>
     <ol class="ladder"><li>Count each row.</li><li>Add 4, 3 and 2.</li></ol>
     <ul class="wrong"><li data-if="4">That is one row. Add them all.</li><li data-if="7">Add the last row too.</li></ul>
-    <div class="solution"><p>The rows show 4, 3 and 2. Add them all.</p><p>4 add 3 add 2 makes 9.</p></div>
+    <div class="solution">{line:0-10:start=4:jumps=+3,+2}<p>The rows show 4, 3 and 2. Add them all.</p><p>4 add 3 add 2 makes 9.</p></div>
   </div>
   <div class="q" data-answers="3" data-mode="value">
     {chart:pictogram:apple=7,pear=4}
@@ -48,14 +48,14 @@
     <p class="qtext">How many more apples than pears?</p>
     <ol class="ladder"><li>Count both rows.</li><li>Find the gap.</li></ol>
     <ul class="wrong"><li data-if="11">That adds them. Find the gap.</li><li data-if="7">That is the apples.</li><li data-if="4">That is the pears.</li></ul>
-    <div class="solution"><p>There are 7 apples and 4 pears. Count up from 4 to 7.</p><p>That is 3 more apples.</p></div>
+    <div class="solution">{line:0-10:start=4:jumps=+1,+1,+1}<p>There are 7 apples and 4 pears. Count up from 4 to 7.</p><p>That is 3 more apples.</p></div>
   </div>
   <div class="q" data-answers="5" data-mode="value">
     {chart:table:red=4,blue=9}
     <p class="qtext">How many fewer red cars than blue cars?</p>
     <ol class="ladder"><li>Start at the red number.</li><li>Count up to the blue number.</li></ol>
     <ul class="wrong"><li data-if="13">That adds them.</li><li data-if="4">That is the red cars. Find the gap.</li></ul>
-    <div class="solution"><p>There are 4 red cars and 9 blue. Count up from 4 to 9.</p><p>That is 5 fewer red cars.</p></div>
+    <div class="solution">{line:0-10:start=4:jumps=+1,+1,+1,+1,+1}<p>There are 4 red cars and 9 blue. Count up from 4 to 9.</p><p>That is 5 fewer red cars.</p></div>
   </div>
   <div class="q" data-type="mc">
     {chart:blocks:car=7,bus=2,bike=5}
@@ -75,7 +75,7 @@
     <p class="qtext">How many children did Pip ask?</p>
     <ol class="ladder"><li>Each child has one line.</li><li>Add both rows.</li></ol>
     <ul class="wrong"><li data-if="2">That is the gap. Add them.</li><li data-if="6">That is one row.</li></ul>
-    <div class="solution"><p>Each line is one child. The rows show 6 and 4.</p><p>6 add 4 makes 10 children.</p></div>
+    <div class="solution">{bar:10:6,4}<p>Each line is one child. The rows show 6 and 4.</p><p>6 add 4 makes 10 children.</p></div>
   </div>
   <div class="q" data-type="mc">
     {chart:blocks:plum=3,apple=8}
@@ -93,7 +93,7 @@
     <p class="qtext">Dogs have 2 fewer than cats. How many dogs?</p>
     <ol class="ladder"><li>Read the cat row.</li><li>Take away 2.</li></ol>
     <ul class="wrong"><li data-if="8">Fewer means take away.</li><li data-if="2">That is the gap.</li></ul>
-    <div class="solution"><p>The cat row shows 6. Fewer means take away.</p><p>6 take away 2 is 4 dogs.</p></div>
+    <div class="solution">{objects:counter:6:away:2}<p>The cat row shows 6. Fewer means take away.</p><p>6 take away 2 is 4 dogs.</p></div>
   </div>
   <div class="q" data-type="mc">
     {chart:blocks:cat=8,dog=2}
@@ -104,7 +104,7 @@
       <li data-why="There are 2 dogs, not 6.">How many dogs are there?</li>
     </ul>
     <ol class="ladder"><li>Read both rows of the chart.</li><li>Work out each question.</li></ol>
-    <div class="solution"><p>There are 8 cats and 2 dogs. Count up from 2 to 8.</p><p>That is 6 more cats.</p></div>
+    <div class="solution">{line:0-10:start=2:jumps=+1,+1,+1,+1,+1,+1}<p>There are 8 cats and 2 dogs. Count up from 2 to 8.</p><p>That is 6 more cats.</p></div>
   </div>
 </section>
 

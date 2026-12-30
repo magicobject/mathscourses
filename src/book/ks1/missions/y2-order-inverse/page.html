@@ -54,7 +54,7 @@
     <p class="qtext">8 + 5 = 13. What is 5 + 8?</p>
     <ol class="ladder"><li>Swap the numbers.</li><li>Add in any order.</li></ol>
     <ul class="wrong"><li data-if="3">That is 8 &minus; 5. Add. Do not take away.</li><li data-if="12">Check it. Add 5 + 8 again.</li></ul>
-    <div class="solution"><p>The two numbers swap.</p><p>So the total is the same.</p><p>So 5 + 8 = 13.</p></div>
+    <div class="solution">{bar:13:8,5}{bar:13:5,8}<p>The two numbers swap.</p><p>So the total is the same.</p><p>So 5 + 8 = 13.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">Which is the same as 7 + 4?</p>
@@ -64,19 +64,19 @@
       <li data-why="That is a take away. 4 &minus; 7 is not 11.">4 &minus; 7</li>
     </ul>
     <ol class="ladder"><li>Swap the numbers.</li><li>Add makes the same total.</li></ol>
-    <div class="solution"><p>4 + 7 swaps the same two numbers.</p><p>Add in any order.</p><p>Both make 11.</p></div>
+    <div class="solution">{bar:11:7,4}{bar:11:4,7}<p>4 + 7 swaps the same two numbers.</p><p>Add in any order.</p><p>Both make 11.</p></div>
   </div>
   <div class="q" data-answers="12" data-mode="value">
     <p class="qtext">12 &minus; 5 = 7. Check it. What is 7 + 5?</p>
     <ol class="ladder"><li>Add to check.</li><li>Do you get back to 12?</li></ol>
     <ul class="wrong"><li data-if="2">That is 7 &minus; 5. Add to check.</li><li data-if="11">Count on again from 7.</li></ul>
-    <div class="solution"><p>Add back the 5 you took away.</p><p>7 + 5 = 12.</p><p>That is 12 again, so it is right.</p></div>
+    <div class="solution">{line:5-15:start=7:jumps=+5}<p>Add back the 5 you took away.</p><p>7 + 5 = 12.</p><p>That is 12 again, so it is right.</p></div>
   </div>
   <div class="q" data-answers="9" data-mode="value">
     <p class="qtext">What add 6 makes 15? Find the number.</p>
     <ol class="ladder"><li>Take away to go back.</li><li>Take 6 from 15.</li></ol>
     <ul class="wrong"><li data-if="21">Take away to go back. Do not add.</li><li data-if="8">Check it. Is 8 + 6 equal to 15?</li></ul>
-    <div class="solution"><p>Take away to go back.</p><p>15 &minus; 6 = 9.</p><p>Check: 9 + 6 = 15.</p></div>
+    <div class="solution">{line:5-15:start=15:jumps=-6}<p>Take away to go back.</p><p>15 &minus; 6 = 9.</p><p>Check: 9 + 6 = 15.</p></div>
   </div>
   <div class="q" data-type="mc">
     <p class="qtext">15 &minus; 8 = 7. Which one checks it?</p>
@@ -85,19 +85,19 @@
       <li data-why="Add the small numbers. Go back to 15.">15 + 8</li>
     </ul>
     <ol class="ladder"><li>Add to check.</li><li>You want to get back to 15.</li></ol>
-    <div class="solution"><p>We took 8 away and got 7.</p><p>So add the 8 back to 7.</p><p>7 + 8 goes back to 15.</p></div>
+    <div class="solution">{line:5-15:start=7:jumps=+8}<p>We took 8 away and got 7.</p><p>So add the 8 back to 7.</p><p>7 + 8 goes back to 15.</p></div>
   </div>
   <div class="q" data-answers="7" data-mode="value">
     <p class="qtext">18 take away what makes 11? Find it.</p>
     <ol class="ladder"><li>Hop back from 18 to 11.</li><li>Or add to check.</li></ol>
     <ul class="wrong"><li data-if="29">Take away. Do not add.</li><li data-if="8">Check it. Is 18 &minus; 8 equal to 11?</li></ul>
-    <div class="solution"><p>Hop back from 18 to 11.</p><p>That is 7 hops.</p><p>So 18 &minus; 7 = 11.</p></div>
+    <div class="solution">{line:10-20:start=18:jumps=-1,-1,-1,-1,-1,-1,-1}<p>Hop back from 18 to 11.</p><p>That is 7 hops.</p><p>So 18 &minus; 7 = 11.</p></div>
   </div>
   <div class="q" data-answers="40" data-mode="value">
     <p class="qtext">40 + 30 = 70. What is 70 &minus; 30?</p>
     <ol class="ladder"><li>Take away to go back.</li><li>Think of 7 &minus; 3.</li></ol>
     <ul class="wrong"><li data-if="100">Take away. Do not add.</li><li data-if="4">That is 7 &minus; 3. Now think of tens.</li></ul>
-    <div class="solution"><p>40 add 30 makes 70.</p><p>Take away 30 to go back.</p><p>So 70 &minus; 30 = 40.</p></div>
+    <div class="solution">{tens-ones:7:0:away:3:0}<p>40 add 30 makes 70.</p><p>Take away 30 to go back.</p><p>So 70 &minus; 30 = 40.</p></div>
   </div>
 </section>
 
@@ -112,7 +112,7 @@
     <p class="say">Do it again. Find every pair.</p>
     <p class="qtext">Make 9 with 2 parts. Find every one.</p>
     <ol class="ladder"><li>Move one to a part.</li><li>Start with 0 and 9.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>Start with 0 and 9.</p><p>Move one to get 1 and 8.</p><p>Go on to 9 and 0. Each pair makes 9.</p></div>
+    <div class="solution">{bar:9:1,8}<p>Start with 0 and 9.</p><p>Move one to get 1 and 8.</p><p>Go on to 9 and 0. Each pair makes 9.</p></div>
   </div>
 </section>
 
@@ -124,14 +124,14 @@
     <p class="qtext">Is it true? Add in any order. The total is the same.</p>
     <ul class="ks1-examples"><li data-fits="true">5 + 7 = 12. 7 + 5 = 12.</li><li data-fits="true">20 + 4 = 24. 4 + 20 = 24.</li><li data-fits="true">9 + 0 = 9. 0 + 9 = 9.</li></ul>
     <ol class="ladder"><li>Try it with 5 and 7.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>Yes. You add the same two parts.</p><p>5 + 7 = 12.</p><p>7 + 5 = 12 too.</p></div>
+    <div class="solution">{bar:12:5,7}{bar:12:7,5}<p>Yes. You add the same two parts.</p><p>5 + 7 = 12.</p><p>7 + 5 = 12 too.</p></div>
   </div>
   <div class="ks1-q" data-ks1-answer="claim" data-verdict="no">
     <p class="qtext">Is it true? 8 take away 3 is 3 take away 8.</p>
     <ul class="ks1-examples"><li data-fits="false">8 &minus; 3 = 5</li><li data-fits="false">3 &minus; 8 is not 5</li></ul>
     <ul class="wrong"><li data-if="yes">Start with 3. Can you take away 8?</li><li data-if="depends">Start with 3. Can you take away 8?</li></ul>
     <ol class="ladder"><li>Try it with 8 and 3.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution"><p>No. 8 &minus; 3 = 5.</p><p>But start with 3.</p><p>You cannot take away 8.</p></div>
+    <div class="solution">{objects:counter:8:away:3}<p>No. 8 &minus; 3 = 5.</p><p>But start with 3.</p><p>You cannot take away 8.</p></div>
   </div>
 </section>
 

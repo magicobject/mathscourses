@@ -274,7 +274,20 @@ span.ks1-ct-counter { cursor: default; box-sizing: border-box; }
 .ks1-nt-cell[data-here="true"] { outline: 2px solid var(--ks1-paper); outline-offset: -4px; text-decoration: underline; }
 .ks1-nt-cell[data-here="true"]:not([data-landed="true"]) { outline-color: var(--ks1-ink); font-weight: 700; }
 .ks1-nt-cell[data-wide="true"] { font-size: .75rem; letter-spacing: -.05em; }
-@media (max-width: 400px) { .ks1-nt-cell { font-size: .75rem; } }
+/* On a phone the squares take the whole width of the screen, so each is as wide as ten in a row can be (39px at 390, 32px at
+   320) and its number is bigger. The rows stay ten long: "10 more" is the square below, which is what the track is for
+   (docs/ks1-recommendations.md R22). What is taken back each side is the padding of the page and of the step: 2rem, and 1rem on the smallest phones. */
+@media (max-width: 480px) {
+  .ks1-stage-on .ks1-nt-group { max-width: none; margin-inline: -2rem; }
+  .ks1-stage-on .ks1-nt-grid { gap: 0; padding: 0; border-inline: 0; border-radius: 0; }
+  .ks1-nt-cell { font-size: 1rem; }
+  .ks1-nt-cell[data-wide="true"] { font-size: .9rem; }
+  .ks1-stage-on .ks1-nt-said { padding-inline: 2rem; }
+}
+@media (max-width: 400px) {
+  .ks1-stage-on .ks1-nt-group { margin-inline: -1rem; }
+  .ks1-stage-on .ks1-nt-said { padding-inline: 1rem; }
+}
 .ks1-nt-said { font-size: 1.25rem; font-weight: 700; margin: .5rem 0 0; min-height: 2.4rem; overflow-wrap: anywhere; }
 .ks1-nt-panel { max-width: 26rem; margin: .75rem 0; padding: .5rem; border: 3px solid var(--ks1-ink); border-radius: 1rem; box-sizing: border-box; }
 .ks1-nt-controls, .ks1-nt-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
@@ -529,6 +542,10 @@ body.ks1-nav-in-view .to-top, body.ks1-nav-in-view .ks1-print-tools { display: n
 main.ks1 .q .solution, main.ks1 .ks1-q .solution { font-size: 1.5rem; line-height: 1.4; }
 /* A shape in a reason is a reminder of the question's, so it is small, and two to compare stand side by side. */
 main.ks1 .solution > .ks1-parts { display: inline-block; width: 45%; max-width: 9rem; margin-right: .5rem; vertical-align: top; }
+/* So do two shapes or two turns, and a tall group is held to 16rem, so that the words are not pushed off a phone's screen.
+   Clocks and rows of things keep the full width: at half of it their numbers and counters are too small to read. */
+main.ks1 .solution > .ks1-objects { max-height: 16rem; }
+main.ks1 .solution > :is(.ks1-counted, .ks1-turn-picture):is(:has(+ svg), svg + svg) { display: inline-block; width: 45%; margin-right: .5rem; vertical-align: top; }
 main.ks1 .q .solution p, main.ks1 .ks1-q .solution p { font-size: inherit; margin: .35rem 0; }
 main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.5rem; line-height: 1.4; }
 @media (max-width: 400px) { main.ks1 .q .solution, main.ks1 .ks1-q .solution, main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.25rem; } }
@@ -568,6 +585,8 @@ main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.5rem; line
 .ks1 .ks1-step > .ks1-listen { display: flex; width: max-content; font-size: 1.25rem; padding: .4rem 1.2rem; }
 .ks1 .listen::before { content: ""; flex: none; width: 1.5em; height: 1.5em; background: currentColor; -webkit-mask: url("../img/ks1-speaker.svg") center / contain no-repeat; mask: url("../img/ks1-speaker.svg") center / contain no-repeat; }
 .ks1 .listen:hover { background: var(--ks1-paper); }
+/* "Hide the Listen buttons" in Reading options (book.css has the shared rule, which the rules above outrank). */
+.read-nolisten .ks1 .ks1-step .listen { display: none; }
 .ks1 .listen.is-playing { background: var(--ks1-ink); color: var(--ks1-paper); }
 @media (forced-colors: active) { .ks1 .listen::before { background: ButtonText; } }
 /* On the stage one Listen button reads the step and the question on show, so a question's own is put away (one button to
