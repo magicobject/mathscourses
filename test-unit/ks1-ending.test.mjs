@@ -68,8 +68,7 @@ test('the ending goes inside the last step', () => {
 });
 
 test('the words of the ending are in the word list, and claim nothing the page cannot know', () => {
-  for (const [name, line] of Object.entries(ENDING_WORDS)) {
-    if (name === 'backToAll') { assert.equal(line, 'All missions', 'the same words as the button at the top of a mission'); continue; }
+  for (const line of Object.values(ENDING_WORDS)) {
     assert.deepEqual(lintLine(line, { year: 1, allowedWords }), [], line);
     assert.doesNotMatch(line, /\b(every|all)\b/i, `the page does not know what the child has finished: ${line}`);
   }
