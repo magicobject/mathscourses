@@ -213,14 +213,16 @@ function derivativeOfSine() {
 }
 
 function derivativeOfTan() {
-  const q = graph({ xmin: -1.6, xmax: 1.6, ymin: -4, ymax: 4, xstep: 0.5, ystep: 1 });
+  // The curve runs under the axis where -0.5 would be printed, so that number goes above it.
+  const q = graph({ xmin: -1.6, xmax: 1.6, ymin: -4, ymax: 4, xstep: 0.5, ystep: 1, xtickFormat: (v) => (v === -0.5 ? '' : String(v).replace('-', '\u2212')) });
+  q.text(-0.5, 0, '-0.5', { cls: 'small', dy: -16 });
   const a = PI / 4;
   q.curve(Math.tan, { samples: 600 });
   q.line(a - 0.7, 1 - 2 * 0.7, a + 0.7, 1 + 2 * 0.7, { cls: 'tangent' });
   q.point(a, 1);
-  q.text(0.25, 2.4, 'gradient 2', { cls: 'small', anchor: 'start' });
+  q.text(1.03, 0.68, 'gradient 2', { cls: 'small tangent-t', anchor: 'start' });
   q.text(-1.5, 3.3, 'y = tan(x)', { cls: 'alt', anchor: 'start' });
-  q.text(1.55, -3.2, 'gradient = sec^2(x)', { cls: 'small', anchor: 'end' });
+  q.text(0, -3.2, 'gradient = sec\u00b2(x)', { cls: 'small', anchor: 'start', dx: 22 });
   return q.svg(opts('derivative-of-tan', 'The gradient of tan(x) is sec squared x', 'The curve y equals tan(x) for x from minus 1.6 to 1.6 radians, with a tangent at the marked point where x equals pi over 4 and y equals 1. The tangent has gradient 2, which is sec squared of pi over 4. The curve gets steeper and steeper towards the vertical gaps at either side.'));
 }
 

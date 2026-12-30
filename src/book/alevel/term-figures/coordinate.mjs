@@ -81,11 +81,14 @@ function tangentAt(p, deg, half, cls = 'tangent') {
 
 // ---------- parametric curves ----------
 function parabolaFig(id, title, desc, ...lines) {
-  const p = plane({ width: W, height: H, left: 20, right: 36, top: 40, bottom: 96, xmin: -4.5, xmax: 7.5, ymin: -2, ymax: 10, axes: true, grid: false, ticks: false });
+  // Wider and taller than the other pictures, so that each t fits beside its own point, clear of the axes and the curve.
+  const width = 420;
+  const height = 420;
+  const p = plane({ width, height, left: 20, right: 36, top: 40, bottom: 96, xmin: -6, xmax: 8, ymin: -1.8, ymax: 10, axes: true, grid: false, ticks: false });
   p.parametric((t) => 2 * t, (t) => t * t, -1.6, 3.1);
-  const where = { '-1': [-12, 28, 'end'], 0: [-12, 34, 'end'], 1: [10, 46, 'start'], 2: [14, 30, 'start'], 3: [-14, 8, 'end'] };
+  const where = { '-1': [-14, 16, 'end'], 0: [12, 34, 'start'], 1: [14, 16, 'start'], 2: [14, 20, 'start'], 3: [-14, 8, 'end'] };
   for (const t of [-1, 0, 1, 2, 3]) p.point(2 * t, t * t, { label: `t = ${t}`, dx: where[t][0], dy: where[t][1], anchor: where[t][2], cls: 'small' });
-  cap(p, ...lines);
+  lines.forEach((line, i) => p.note(width / 2, height - 12 - (lines.length - 1 - i) * 28, line, { anchor: 'middle' }));
   return p.svg(o(id, title, desc));
 }
 

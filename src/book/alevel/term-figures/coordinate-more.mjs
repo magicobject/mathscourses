@@ -70,11 +70,17 @@ function selfIntersection() {
 }
 
 function ellipseFigure() {
-  const p = equal({ xmin: -6.5, xmax: 6.5, cy: 0, xstep: 1, ystep: 1 });
+  // The same scale both ways, stopping short of 5 across and 4 up. The curve runs level through 3 and upright through 4,
+  // so those four numbers sit just outside it, beside their ticks. No "O", which would crowd the -1. The equation goes
+  // under the graph.
+  const atEnd = (end) => (v) => (Math.abs(v) === end ? '' : String(v).replace('-', '\u2212'));
+  const p = equal({ xmin: -4.9, xmax: 4.9, cy: 0, xstep: 1, ystep: 1, height: 460, bottom: 91, origin: false, xtickFormat: atEnd(4), ytickFormat: atEnd(3) });
   p.parametric((t) => 4 * Math.cos(t), (t) => 3 * Math.sin(t), 0, TWO_PI);
-  p.text(0.5, 4.1, 'x^2/16 + y^2/9 = 1', { cls: 'alt small', anchor: 'start' });
   p.point(4, 0, {}).point(0, 3, {});
-  return p.svg(opts('ellipse', 'An ellipse', 'An oval curve centred at the origin, 8 units wide and 6 units tall. It meets the x-axis at x equals 4 and minus 4 and the y-axis at y equals 3 and minus 3. Its equation, x squared over 16 plus y squared over 9 equals 1, is written beside it, outside the curve.'));
+  p.text(4, 0, '4', { cls: 'small', anchor: 'start', dx: 9, dy: 32 }).text(-4, 0, '-4', { cls: 'small', anchor: 'end', dx: -9, dy: 32 });
+  p.text(0, 3, '3', { cls: 'small', anchor: 'end', dx: -12, dy: -9 }).text(0, -3, '-3', { cls: 'small', anchor: 'end', dx: -12, dy: 25 });
+  p.note(260, 440, 'x\u00b2/16 + y\u00b2/9 = 1', { cls: 'alt', anchor: 'middle' });
+  return p.svg(opts('ellipse', 'An ellipse', 'An oval curve centred at the origin, 8 units wide and 6 units tall. It meets the x-axis at x equals 4 and minus 4 and the y-axis at y equals 3 and minus 3. Its equation, x squared over 16 plus y squared over 9 equals 1, is written underneath, outside the curve.'));
 }
 
 function trajectory() {
