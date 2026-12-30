@@ -359,6 +359,28 @@ export function planLessons(lessons, { graph, glossaryById, extensions, outlineO
   return plans;
 }
 
+/**
+ * What a keen student can read before next time: the next lesson's teaching sections, or, when the topic has no more to
+ * teach (the last lesson, or one that is all practice next), the topics it leads on to.
+ */
+function readAheadOf({ topic, entries, number, outline, bySectionId, graph, nextReasons }) {
+  const entry = entries[number];
+  const next = entry ? {
+    title: entry.title,
+    objectives: (entry.can ?? outline.checklist.map((_, i) => i + 1)).map((i) => outline.checklist[i - 1]),
+    sections: entry.sections
+      .filter((id) => !/^s-(check-your-knowledge|spot-the-mistake|exam-style)/.test(id))
+      .map((id) => ({ id, title: bySectionId.get(id).title.replace(/^\d+\.\s*/, '') })),
+  } : null;
+  if (next?.sections.length) return { next, topics: [] };
+  // What the topic unlocks; failing that, what its extension panel names.
+  const onward = (ids) => ids.filter((id) => graph.get(id)?.status === 'live' && !graph.get(id).internationalOnly);
+  const unlocked = onward(topic.unlocks);
+  const topics = (unlocked.length ? unlocked : onward(Object.keys(nextReasons))).slice(0, 3)
+    .map((id) => ({ id, title: graph.get(id).title, why: plainText(nextReasons[id] ?? '') }));
+  return { next, topics };
+}
+
 function planOneLesson({ later, topic, topicId, lesson, number, count, entries, graph, glossaryById, extension, outline, alevelTitles, outlineOf }) {
   const bySectionId = new Map(outline.sections.map((s) => [s.id, s]));
   const sections = outline.sections.filter((s) => lesson.sections.includes(s.id));
@@ -410,6 +432,7 @@ function planOneLesson({ later, topic, topicId, lesson, number, count, entries, 
     why: plainText(nextReasons[id] ?? alsoReasons[id] ?? ''),
   }));
   const alevel = (extension?.alevel ?? []).map((a) => alevelTitles.get(a.id)).filter(Boolean);
+  const readAhead = readAheadOf({ topic, entries, number, outline, bySectionId, graph, nextReasons });
   const canIndexes = lesson.can ?? outline.checklist.map((_, i) => i + 1);
   const next = number < count ? { title: entries[number].title, href: `${lessonSlug(topicId, number + 1)}.html` } : null;
 
@@ -435,6 +458,7 @@ function planOneLesson({ later, topic, topicId, lesson, number, count, entries, 
 
   return {
     topicId,
+    readAhead,
     number,
     count,
     slug: lessonSlug(topicId, number),

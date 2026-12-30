@@ -13,6 +13,8 @@ import { parseRanges } from '../public/js/book-ranges.mjs';
 const MOST_CHECK_SLIDES_PER_SECTION = 4;
 const MOST_PRACTICE_PER_SLIDE = 4;
 const LONGEST_SHARED_QUESTION = 90;
+// A taste of the next lesson, so that the last slide stays one slide.
+const MOST_AIMS_AHEAD = 3;
 const SVG = /<svg\b[\s\S]*?<\/svg>/;
 const LETTERS = 'ABCDEFGH';
 
@@ -130,6 +132,22 @@ const answerLines = (q) => [
   ...q.options.filter((o) => !o.correct && o.why).map((o) => `If "${o.text}": ${o.why}`),
 ].filter(Boolean);
 
+/** The last slide: where a keen student reads on, with links into the course (never anywhere else). */
+function readAheadLines({ readAhead: { next, topics }, topicId, topicTitle, count, number }) {
+  const course = `${SITE_HOST}/courses/gcse/`;
+  const linked = (text, path) => ({ text, bullet: true, link: `https://${course}${path}` });
+  const lines = paragraphs([next ? `Keen to get ahead? Next lesson: ${next.title}.` : `Keen to get ahead? That was the last of ${count} ${count === 1 ? 'lesson' : 'lessons'} on ${topicTitle}.`]);
+  if (next) lines.push({ text: next.sections.length ? 'You will learn to:' : 'You will practise how to:' }, ...bullets(next.objectives.slice(0, MOST_AIMS_AHEAD)));
+  if (next?.sections.length) {
+    lines.push({ text: 'Read it first:' }, ...next.sections.map((s) => linked(s.title, `${topicId}.html#${s.id}`)));
+  } else if (topics.length) {
+    lines.push({ text: 'Where the topic leads:' }, ...topics.map((t) => linked(`${t.title}: ${course}${t.id}.html`, `${t.id}.html`)));
+  } else {
+    lines.push({ text: 'Choose what to read next on the course map:' }, linked(`${course}index.html`, 'index.html'));
+  }
+  return lines;
+}
+
 /**
  * The deck of one lesson.
  * @param {object} plan an entry of planLessons
@@ -245,12 +263,14 @@ export function lessonDeck(plan, { outline, questionsOf, render }) {
   if (plenary.flip.text) add('Flip it', paragraphs([plenary.flip.text]), { notes: ['The topic turned round: ask which is harder, and why.'] });
   add('Can you do it now?', bullets(plenary.exitCheck), { notes: ['Students tick what they can do, then show you one example of each.'] });
   const page = `${SITE_HOST}/courses/gcse/${plan.topicId}.html`;
-  add('Where to review this lesson', paragraphs([`Questions for this lesson: ${summary.questions} on the topic page.`, page]), { notes: ['Nothing here is needed during the lesson: every question is on the slides.'] });
   const later = plenary.later.map((l) => `${l.title}: questions ${l.spec}`);
-  add('Next', [
-    ...paragraphs([plenary.next ? `Next lesson: ${plenary.next.title}.` : 'This is the last lesson of the topic.']),
+  add('Where to review this lesson', [
+    ...paragraphs([`Questions for this lesson: ${summary.questions} on the topic page.`, page]),
     ...(later.length ? [{ text: 'To come back to after a few days:' }, ...bullets(later)] : []),
-  ], { notes: plenary.links.map((l) => `Leads to: ${l.title}${l.why ? `. ${l.why}` : ''}`) });
+  ], { notes: ['Nothing here is needed during the lesson: every question is on the slides.'] });
+  add('Read ahead', readAheadLines(plan), {
+    notes: ['Optional, for anyone who wants a head start. Not part of this lesson.', ...plenary.links.map((l) => `Leads to: ${l.title}${l.why ? `. ${l.why}` : ''}`)],
+  });
 
   return { title: `${plan.topicTitle}, lesson ${plan.number}: ${plan.title}`, slides };
 }
