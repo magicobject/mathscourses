@@ -92,9 +92,13 @@
    screen to the other, wherever it sits (open page, worked example, question, "Flip it" box or glossary card): its labels grow with
    it and keep their places. In a box, the picture covers the box's border where it runs past it. */
 @media (max-width:480px){
+  /* "The screen" is the width of the section a picture is in (100cqw), which leaves out a scrollbar, as in book-alevel.css. */
+  .book:is([class*="strand-fm-"],[data-book-id="fmech"]) > section{container-type:inline-size;}
   .book[class*="strand-fm-"] :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg){position:relative;background:inherit;}
-  .book[class*="strand-fm-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg),.g-entry[class*="strand-fm-"] .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
+  .book[class*="strand-fm-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg),.g-entry[class*="strand-fm-"] .g-fig{width:100cqw;max-width:none;margin-left:calc(50% - 50cqw - var(--lean,0px));margin-right:calc(50% - 50cqw + var(--lean,0px));padding-left:0;padding-right:0;}
   .book[class*="strand-fm-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg) > figcaption{padding:0 calc(24px + var(--box-side,0px));}
+  /* A question answered correctly has a thicker left edge, which moves its middle. */
+  .book[class*="strand-fm-"] .q.q-correct{--lean:2.5px;}
   /* A picture is centred on its container. These containers are not centred on the screen, by --lean; a box's caption stays in line with its text. */
   .book[class*="strand-fm-"] ul.tick li{--lean:14px;}
   .g-entry[class*="strand-fm-"]{--lean:3px;}

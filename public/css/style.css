@@ -34,8 +34,10 @@ h1,h2,h3,h4{
   margin:0 0 .5em;
   font-weight:600;
 }
-h1{font-size:clamp(2.1rem,4vw,3.1rem);}
-h2{font-size:clamp(1.5rem,2.6vw,2rem);}
+/* A heading stops growing at a share of the screen's width: at the courses' larger reading sizes (book.css, .read-big1 to 3)
+   one long word would otherwise be wider than a phone. At the usual size that is never reached at 320px or wider. */
+h1{font-size:min(clamp(2.1rem,4vw,3.1rem),10.5vw);}
+h2{font-size:min(clamp(1.5rem,2.6vw,2rem),9vw);}
 h3{font-size:1.2rem;}
 p{margin:0 0 1em;color:var(--ink-soft);}
 a{color:var(--navy-mid);}

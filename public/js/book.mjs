@@ -2200,7 +2200,7 @@ function start() {
   startExplain(BOOK_ID);
   enhanceTerms();
   enhanceEquations();
-  if (BOOK_ID === 'a-level' || BOOK_ID === 'further') boxWideContent(document.querySelector('main.book'));
+  if (document.querySelector('main.book')) boxWideContent(document.querySelector('main.book'));
   enhanceGlossary();
   updateProgress();
   document.querySelector('[data-reset-progress]')?.addEventListener('click', () => {

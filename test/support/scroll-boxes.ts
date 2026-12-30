@@ -4,13 +4,23 @@ import type { BookPage } from './book-pages';
 // On the narrowest phone, or a narrow desktop window whose scrollbar takes some of the width, the page itself must not
 // scroll sideways: a formula or table that cannot wrap scrolls inside its own box instead, and that box is a Tab stop,
 // so a keyboard can reach the far end of it as well as a finger (public/js/wide-boxes.mjs).
-export function testNoSidewaysScroll(pages: BookPage[]): void {
+// With `largestText`, the reader has pressed "A+, bigger text" as far as it goes, and no heading is cut off either.
+export function testNoSidewaysScroll(pages: readonly Pick<BookPage, 'path'>[], { largestText = false } = {}): void {
   // Headless Chromium hides scrollbars, so it is told to show them.
   test.use({ viewport: { width: 320, height: 700 }, launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] } });
 
   for (const bookPage of pages) {
-    test(`${bookPage.path}: at 320px with every solution open the page does not scroll sideways`, async ({ page }) => {
+    test(`${bookPage.path}: at 320px with every solution open${largestText ? ' and the largest reading text' : ''} the page does not scroll sideways`, async ({ page }) => {
       await page.goto(bookPage.path);
+      if (largestText) {
+        // The button may be in a menu that is closed, so it is pressed by script.
+        await page.evaluate(() => {
+          const biggerText = document.querySelector<HTMLButtonElement>('button[aria-label="A+, bigger text"]');
+          for (let press = 0; press < 3; press += 1) biggerText?.click();
+        });
+        await expect(page.locator('html')).toHaveClass(/read-big3/);
+        await page.evaluate(() => Promise.all(Array.from(document.fonts, (face) => face.load())));
+      }
       await page.evaluate(() => {
         document.querySelectorAll('details').forEach((details) => { details.open = true; });
         document.querySelectorAll('main [hidden]').forEach((element) => { if (!element.closest('.calc-floating')) element.removeAttribute('hidden'); });
@@ -34,9 +44,20 @@ export function testNoSidewaysScroll(pages: BookPage[]): void {
           const end = box.getBoundingClientRect().right;
           return Array.from(box.querySelectorAll('math, table')).some((inside) => inside.getBoundingClientRect().left + inside.scrollWidth > end + 1);
         }).map((box) => box.textContent?.trim().slice(0, 40));
-        return { pagePastPx: document.documentElement.scrollWidth - document.documentElement.clientWidth, unreachable, cannotReachEnd };
+        // Words past the edge of a box that hides them, or of the screen. A heading 1px wide is for screen readers only.
+        const cutOffHeadings = Array.from(document.querySelectorAll<HTMLElement>('main :is(h1, h2, h3, h4)'))
+          .filter((heading) => heading.getBoundingClientRect().width > 1 && !heading.closest('.scroll-own'))
+          .filter((heading) => {
+            const words = document.createRange();
+            words.selectNodeContents(heading);
+            return Array.from(words.getClientRects()).some((line) => line.right > document.documentElement.clientWidth + 1);
+          }).map((heading) => heading.textContent?.trim().slice(0, 40));
+        const spillingButtons = Array.from(document.querySelectorAll<HTMLElement>('main :is(.mc-option, .ks1-switch, .ks1-nav)'))
+          .filter((button) => button.clientWidth > 1 && button.scrollWidth > button.clientWidth + 1)
+          .map((button) => button.textContent?.trim().slice(0, 40));
+        return { cutOffHeadings, spillingButtons, pagePastPx: document.documentElement.scrollWidth - document.documentElement.clientWidth, unreachable, cannotReachEnd };
       });
-      expect(result).toEqual({ pagePastPx: 0, unreachable: [], cannotReachEnd: [] });
+      expect(result).toEqual({ cutOffHeadings: [], spillingButtons: [], pagePastPx: 0, unreachable: [], cannotReachEnd: [] });
     });
   }
 }
