@@ -60,6 +60,15 @@ html.read-tint .ks1 :is(.card, .q, .worked, .bys, .g-entry) { background: var(--
 .ks1-adult :is(.crumbs, .crumbs a, p a, li a) { color: var(--ks1-ink); text-decoration: underline; }
 .ks1-adult code { font-size: .95em; overflow-wrap: anywhere; }
 .ks1-adult .ks1-note { max-width: none; }
+/* The teachers' page's tables (.key-table in book.css gives the look): a table too wide for the screen scrolls in its box. */
+.ks1-adult h3 { color: var(--ks1-ink); font-size: 1.3rem; margin: 1.5rem 0 .5rem; }
+.ks1-coverage { overflow-x: auto; max-width: 100%; }
+.ks1-coverage .key-table { min-width: 40rem; background: var(--ks1-paper); color: var(--ks1-ink); }
+.ks1-coverage .key-table :is(caption, tbody th, td, a) { color: var(--ks1-ink); }
+.ks1-coverage .key-table tbody th { background: var(--ks1-paper); }
+.ks1-coverage .key-table thead th { background: var(--ks1-ink); color: var(--ks1-paper); }
+.ks1-coverage a { text-decoration: underline; }
+@media print { .ks1-coverage { overflow: visible; } .ks1-coverage .key-table { min-width: 0; } }
 .ks1-year h2 { color: var(--acc); font-size: 2.25rem; margin: 0; }
 .ks1-count { margin: .25rem 0 1rem; }
 .ks1-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }

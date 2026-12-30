@@ -41,9 +41,12 @@ and reason again, and every new line is recorded before it is pushed.
 10. **Built 30 Dec 2026.** **"Hide the Listen buttons" in Reading options does nothing on a mission** (`.ks1 .ks1-step > .ks1-listen` in `ks1.css` outranked the shared rule). It works now.
 11. **Built 30 Dec 2026.** **Tidy up.** Removed the Courses page's unused "coming soon" card code (`data-double-click-href` in `main.js`, `.card-soon`
     in `style.css`), and "a work in progress" from the description of the course map on the Introduction page.
-12. **KS1 is missing from the main site's words; the owner to choose.** The footer says "courses for KS2, KS3, GCSE and A level, with a page
-    for teachers on every course", and the Teachers page and the 404 page say every course has one. KS1 has none. Either write a KS1
-    page for teachers and add KS1 to the footer, or change the wording in all three.
+12. **Built 30 Dec 2026 (owner's request).** **A page for teachers** (`/courses/ks1/teachers.html`): a mission as a lesson, the board, shared
+    devices, printing, what a screen cannot teach, and generated tables of what each mission covers and builds on. Linked from the KS1
+    home page and the Teachers page; the footer now names KS1. Every statement in it must stay true (`test/ks1-teachers.spec.ts`).
+13. **Print with answers leaves some out.** Questions answered with a tool and "Is it true?" print no answer (the page for teachers says
+    so). Print them, or make the answer keys the plan had (`docs/ks1-plan.md` section 11).
+14. **A mission does not grow on a wide screen**, as KS2's do at 1200px. The page for teachers says to use the browser's zoom.
 
 ## 2. Needs a device
 

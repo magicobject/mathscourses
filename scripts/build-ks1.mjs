@@ -65,7 +65,7 @@ function renderHub() {
     <div class="ks1-controls" data-ks1-controls></div>
   </section>
   <nav class="ks1-years ks1-adults" aria-label="For grown-ups">
-    <ul><li><a href="parents.html">For parents and carers</a></li></ul>
+    <ul><li><a href="parents.html">For parents and carers</a></li><li><a href="teachers.html">For teachers</a></li></ul>
   </nav>
   <nav class="ks1-years" aria-label="Jump to a year">
     <ul>${YEARS.map((year) => `<li><a href="#year-${year}">Year ${year}</a></li>`).join('')}</ul>
@@ -74,10 +74,25 @@ function renderHub() {
 </main>`;
 }
 
-// The guide for parents and carers (src/pages/courses/ks1/parents.html, as KS2 has): the counts come from the mission
-// folders, so the page never has a typed number of missions to go stale.
+// The teachers' page's tables, one a year, in the course's order, from the mission data: never typed, so they cannot
+// disagree with the missions page. `covers` is the curriculum wording; `needs` gives "Builds on".
+function renderCoverageTables() {
+  const titleOf = new Map(missions.map((mission) => [mission.id, mission.title]));
+  const link = (id) => `<a href="${id}.html">${esc(titleOf.get(id))}</a>`;
+  return YEARS.map((year) => `<h3 id="coverage-y${year}">Year ${year}</h3>
+  <div class="ks1-coverage" tabindex="0" role="region" aria-label="Year ${year} missions (scroll sideways if it does not fit)">
+  <table class="key-table"><caption>Year ${year} missions and what they cover</caption>
+  <thead><tr><th scope="col">Mission</th><th scope="col">Strand</th><th scope="col">Covers</th><th scope="col">Builds on</th></tr></thead>
+  <tbody>
+${inCourseOrder.filter((mission) => mission.year === year).map((mission) => `  <tr data-mission="${mission.id}"><th scope="row">${link(mission.id)}</th><td>${esc(STRANDS[mission.strand].name)}</td><td>${esc(mission.covers)}</td><td>${mission.needs.map(link).join(', ') || 'Nothing: start here'}</td></tr>`).join('\n')}
+  </tbody></table></div>`).join('\n  ');
+}
+
+// The guide for parents and carers and the page for teachers (src/pages/courses/ks1/, as KS2 has): the counts come from
+// the mission folders, so neither page has a typed number of missions to go stale.
 function renderGrownUpPage(file) {
   return readFileSync(join(root, `src/pages/courses/${BOOK}/${file}.html`), 'utf8').trimEnd()
+    .replaceAll('{coverage-tables}', () => renderCoverageTables())
     .replaceAll('{mission-count}', () => String(missions.length))
     .replace(/\{y(\d)-count\}/g, (_, year) => String(missions.filter((mission) => mission.year === Number(year)).length));
 }
@@ -201,6 +216,12 @@ const pages = [
     title: 'For parents and carers | KS1 Maths Missions | Maths Courses',
     description: 'How the KS1 maths missions work, what the voice does, how to sit alongside your child, and what is kept on your device.',
     content: renderGrownUpPage('parents'),
+  },
+  {
+    slug: `courses/${BOOK}/teachers`,
+    title: 'For teachers | KS1 Maths Missions | Maths Courses',
+    description: 'How to use the KS1 maths missions in class, on the board and on tablets, and what each mission covers in the National Curriculum for Years 1 and 2.',
+    content: renderGrownUpPage('teachers'),
   },
   {
     slug: `courses/${BOOK}/answers-preview`,

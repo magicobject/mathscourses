@@ -19,7 +19,7 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
         // the owner's decision (4 Dec 2026): the Teachers page is a second way in, for teachers only. Outside the menu and
         // footer it links to exactly the lesson plans and each course's teacher page: no topic, answer key or A-level page.
         const teacherLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-        expect(teacherLinks).toEqual(['courses/gcse/lessons/', 'courses/gcse/teachers', 'courses/ks3/teachers', 'courses/ks2/teachers']);
+        expect(teacherLinks).toEqual(['courses/gcse/lessons/', 'courses/gcse/teachers', 'courses/ks3/teachers', 'courses/ks2/teachers', 'courses/ks1/teachers']);
         continue;
       }
       if (['/parents.html', '/parents-hate-maths.html', '/parents-homework.html', '/parents-how-children-learn.html'].includes(sitePage.path)) {

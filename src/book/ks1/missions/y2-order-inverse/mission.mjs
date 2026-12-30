@@ -3,7 +3,7 @@ export const MISSION = {
   year: 2,
   strand: "as",
   title: "Any order, and doing it backwards",
-  covers: "addition can be done in any order (commutative) and subtraction cannot; inverse relationship used to check and to solve missing number problems",
+  covers: "show that addition can be done in any order (commutative) and subtraction cannot; use the inverse relationship to check and to solve missing number problems",
   kid: "Play and learn: any order, and doing it backwards",
   needs: [
     "y2-add-ones-tens",

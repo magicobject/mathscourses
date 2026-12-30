@@ -204,7 +204,8 @@ export function initStage(doc, storage) {
   }));
   back.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
-  // A printed worksheet has every step and every question, whatever is on the screen.
+  // Every step and question is open while printing, whatever is on the screen. book.css then keeps a worksheet to its
+  // typed questions ("Try it"); "Print with answers" has every step.
   if (typeof window !== 'undefined') {
     const hidden = new Set();
     window.addEventListener('beforeprint', () => {
