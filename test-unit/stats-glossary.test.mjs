@@ -69,6 +69,12 @@ test('no link is inside a heading, another link, a question, a faded example or 
   }
 });
 
+test('no link is inside a lesson\'s aim, because the plan at the top of the page repeats it as part of its own list of links', () => {
+  for (const topic of TOPICS) {
+    for (const [aim] of topicPage(topic.id).matchAll(/<p class="aim">[\s\S]*?<\/p>/g)) assert.ok(!aim.includes('{term:'), `${topic.id}: ${aim}`);
+  }
+});
+
 test('reading a page without its links leaves only its words', () => {
   assert.equal(withoutTermLinks('A {term:histogram|<b>histogram</b>} uses {term:frequency-density|frequency density}.'), 'A <b>histogram</b> uses frequency density.');
   for (const topic of TOPICS) assert.ok(!withoutTermLinks(topicPage(topic.id)).includes('{term:'), topic.id);
