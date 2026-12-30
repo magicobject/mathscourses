@@ -112,14 +112,17 @@ function logGraph() {
 
 function exponentialEquationGraph() {
   const x0 = Math.log2(10);
-  const p = graph({ xmin: -1.2, xmax: 5.2, ymin: -2, ymax: 18, xstep: 1, ystep: 5 });
+  // y = 10 is named on its line, so the axis leaves that number out.
+  const p = graph({ xmin: -1.2, xmax: 5.2, ymin: -2, ymax: 18, xstep: 1, ystep: 5, height: 400, bottom: 90, origin: false, ytickFormat: (v) => (v === 10 ? '' : String(v)) });
   p.curve((x) => 2 ** x);
   p.hline(10, { cls: 'curve-b' });
-  p.drop(x0, 10);
+  p.line(x0, 0, x0, 10, { cls: 'guide' });
+  // the drop line carries on below the axis, to the value it gives
+  p.raw(`<line class="guide" x1="${p.X(x0).toFixed(2)}" y1="${p.Y(0).toFixed(2)}" x2="${p.X(x0).toFixed(2)}" y2="${(p.Y(0) + 44).toFixed(2)}"/>`);
   p.point(x0, 10, {});
-  p.text(x0, 0, 'x = 3.32', { cls: 'small alt', dy: 56 });
-  p.text(0.4, 7, 'y = 2^x', { cls: 'alt', anchor: 'start' });
-  p.text(5.1, 10, 'y = 10', { cls: 'small', anchor: 'end', dy: -10 });
+  p.text(x0, 0, 'x = 3.32', { cls: 'small alt', dy: 66 });
+  p.text(3.3, 14, 'y = 2^x', { cls: 'alt big', anchor: 'end' });
+  p.text(0.3, 10, 'y = 10', { cls: 'small', anchor: 'start', dy: -12 });
   return p.svg({ id: 'tf-exponential-equation', title: 'Solving 2 to the x equals 10', desc: 'The curve y equals 2 to the power x and the dashed line y equals 10. They cross at the point where x is about 3.32, marked with a dashed drop line to the x-axis. That value of x is the solution of 2 to the x equals 10.', cls: TERM });
 }
 

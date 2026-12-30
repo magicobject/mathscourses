@@ -93,13 +93,14 @@ function logExpInverse() {
 }
 
 function linearising() {
-  const p = graph({ xmin: -1.0, xmax: 2.4, ymin: -1, ymax: 5.5, xstep: 0.5, ystep: 1, xlabel: 'log x', ylabel: 'log y', right: 84 });
+  // 440 wide, so that the power in y = a x^n stays readable in the pop-up.
+  const p = graph({ xmin: -1, xmax: 2.4, ymin: -1, ymax: 5.5, xstep: 1, ystep: 2, xlabel: 'log x', ylabel: 'log y', width: 440, height: 440, right: 84, origin: false });
   const f = (x) => 2 * x + Math.log10(3);
   p.curve(f);
-  p.point(0, Math.log10(3)).text(0, Math.log10(3), 'log a', { cls: 'small', anchor: 'end', dx: -14, dy: 4 });
+  p.point(0, Math.log10(3)).text(0, Math.log10(3), 'log a', { cls: 'small', anchor: 'end', dx: -14, dy: -2 });
   p.line(0.8, f(0.8), 1.8, f(0.8), { cls: 'guide' }).line(1.8, f(0.8), 1.8, f(1.8), { cls: 'guide' });
   p.text(1.3, f(0.8), 'across 1', { cls: 'small', dy: 30 }).text(1.8, (f(0.8) + f(1.8)) / 2, 'up n', { cls: 'small', anchor: 'start', dx: 12 });
-  p.text(0.15, 4.9, 'y = a x^n', { cls: 'alt', anchor: 'start' });
+  p.text(0.15, 4.9, 'y = a x^n', { cls: 'alt big', anchor: 'start' });
   return p.svg(opts('linearising', 'Logs turn a power law into a straight line', 'A graph with log x across and log y up. The relation y equals a times x to the power n, for example y equals 3 x squared, becomes a straight line. Its gradient is n, shown by a dashed step of 1 across and n up, and it crosses the vertical axis at log a, which is marked.'));
 }
 
@@ -143,15 +144,18 @@ function logArgument() {
 }
 
 function takingLogs() {
-  const p = graph({ xmin: -1, xmax: 4, ymin: -4, ymax: 40, xstep: 1, ystep: 10 });
+  // 440 wide, so that the power in y = 3^x stays readable in the pop-up. y = 20 is named on its line, not on the axis.
+  const p = graph({ xmin: -1, xmax: 4, ymin: -4, ymax: 40, xstep: 1, ystep: 10, width: 440, height: 400, bottom: 90, origin: false, ytickFormat: (v) => (v === 20 ? '' : String(v)) });
   const x = Math.log(20) / Math.log(3);
   p.curve((t) => 3 ** t);
   p.hline(20, { cls: 'curve-b' });
   p.line(x, 0, x, 20, { cls: 'guide' });
+  // the drop line carries on below the axis, to the value it gives
+  p.raw(`<line class="guide" x1="${p.X(x).toFixed(2)}" y1="${p.Y(0).toFixed(2)}" x2="${p.X(x).toFixed(2)}" y2="${(p.Y(0) + 44).toFixed(2)}"/>`);
   p.point(x, 20, { label: '', dx: 0 });
-  p.text(x, 0, 'x = ln 20 / ln 3', { cls: 'alt small', anchor: 'middle', dy: 60 });
-  p.text(-0.9, 20, 'y = 20', { cls: 'small', anchor: 'start', dy: -12 });
-  p.text(0.3, 34, 'y = 3^x', { cls: 'alt', anchor: 'start' });
+  p.text(x, 0, 'x = ln 20 / ln 3', { cls: 'alt small', anchor: 'middle', dy: 66 });
+  p.text(0.25, 20, 'y = 20', { cls: 'small', anchor: 'start', dy: -12 });
+  p.text(2.6, 30, 'y = 3^x', { cls: 'alt big', anchor: 'end' });
   return p.svg(opts('taking-logs', 'Solving 3 to the x equals 20', 'The curve y equals 3 to the power x and the dashed horizontal line y equals 20. They cross at a marked point, and a dotted line drops from it to the x-axis. Taking logarithms of both sides gives the x value at the crossing: x equals ln 20 over ln 3.'));
 }
 
