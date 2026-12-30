@@ -7,6 +7,7 @@
 import './ks2-rewards.mjs'; // stickers, the hub's filled-in map and "Start again" (backlog 15)
 import './ks2-scroll-hints.mjs'; // "Swipe sideways to see more" before a chart or number line that scrolls
 import { describeGroups, flipGroups, flipLabel, describeFlip } from './ks2-counters.mjs'; // the counters tool's words
+import { initBuild } from './ks2-build.mjs'; // the "Build it" picture puzzles
 import { initOrder } from './ks2-order.mjs'; // the drag-or-buttons "put in order" answer (backlog 7a)
 import { make, num, button, live, svg, initFolds, initStartFocus } from './ks-ui.mjs'; // helpers, phone folds and Start focus shared with KS3
 
@@ -278,7 +279,8 @@ function addPad(input) {
 }
 const padAll = () => {
   for (const question of document.querySelectorAll('.ks2 .q[data-order]')) initOrder(question); // its answer box is filled by the order tool, so no pad
-  for (const input of document.querySelectorAll('.ks2 .q:not([data-order]) .q-form input:not([type="hidden"]):not([data-pad])')) {
+  for (const question of document.querySelectorAll('.ks2 .q[data-build]')) initBuild(question);
+  for (const input of document.querySelectorAll('.ks2 .q:not([data-order], [data-build]) .q-form input:not([type="hidden"]):not([data-pad])')) {
     input.dataset.pad = '1';
     addPad(input);
   }
@@ -290,6 +292,7 @@ new MutationObserver(padAll).observe(document.querySelector('main.ks2') ?? docum
 // Phones: the grown-up parts fold away (UX review 30 Nov 2026), and "Start the mission" moves focus to the first lesson heading. Both live in ks-ui.mjs.
 initFolds('ks2');
 initStartFocus('ks2-start');
+initStartFocus('ks2-pictures-link');
 
 // ---------- the hub: one switch shows the curriculum wording on every card (for grown-ups) ----------
 const hub = document.querySelector('main.ks2[data-book-page="hub"]');

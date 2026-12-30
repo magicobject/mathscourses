@@ -1,0 +1,25 @@
+    <div class="q" data-type="mc">
+      <p class="qtext">Which picture shows 5 groups of 6?</p>
+      <ul class="options">
+        <li data-why="Count the rings first. This one has 6 groups, with 5 in each.">{pic:groups:6:5}</li>
+        <li data-correct>{pic:groups:5:6}</li>
+        <li data-why="Count the rings. This one has 4 groups, so it needs one more.">{pic:groups:4:6}</li>
+      </ul>
+      <ol class="ladder"><li>Each ring is one group. Count the rings first.</li><li>Now count the counters inside one ring.</li></ol>
+      <div class="solution"><p>There are 5 rings, with 6 counters in each. That is 5 groups of 6.</p></div>
+    </div>
+
+    <div class="q" data-answers="10" data-mode="value" data-build="groups" data-each="3" data-most="12">
+      <p class="qtext">Make 30 counters, with 3 in each group. How many groups?</p>
+      <ol class="ladder"><li>Add a group and count in 3s: 3, 6, 9, &hellip;</li><li>Stop when you have 30 counters. Now count the groups.</li></ol>
+      <ul class="wrong"><li data-if="9">9 groups of 3 make 27. You need 30.</li><li data-if="11">11 groups of 3 make 33. That is more than 30.</li><li data-if="27">27 is 30 &minus; 3. Count how many groups of 3 make 30.</li><li data-if="3">3 groups of 3 make 9. You need 30 counters.</li></ul>
+      <div class="solution"><p>Count in 3s: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30. That is 10 groups, so 10&nbsp;&times;&nbsp;3&nbsp;=&nbsp;30.</p></div>
+    </div>
+
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Some crates are under the cloth. How many crates are hidden?</p>
+      {pic:cover:5:9:2:7}
+      <ol class="ladder"><li>Every row has the same number of crates. How many are in the top row?</li><li>How many crates are there altogether? Then count the ones you can see.</li></ol>
+      <ul class="wrong"><li data-if="31">31 is how many you can see. How many are under the cloth?</li><li data-if="45">45 is all the crates. Some of them are not hidden.</li><li data-if="2">2 rows are partly hidden. How many crates are hidden in each one?</li><li data-if="7">7 are hidden in one row. How many rows are partly hidden?</li></ul>
+      <div class="solution"><p>5 rows of 9 make 45 crates. You can see 31. 45&nbsp;&minus;&nbsp;31&nbsp;=&nbsp;14. Another way: 2 rows each hide 7 crates, and 2&nbsp;&times;&nbsp;7&nbsp;=&nbsp;14.</p></div>
+    </div>
