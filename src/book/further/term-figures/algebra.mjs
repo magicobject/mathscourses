@@ -141,7 +141,7 @@ function graphBranch() {
 function holeInGraph() {
   const p = graph({ xmin: -3, xmax: 5, ymin: -2, ymax: 6, grid: false, ticks: false });
   p.straight(1, 1, { cls: 'curve' });
-  p.point(1, 2, { open: true, label: 'hole at (1, 2)', dx: 14, dy: -14 });
+  p.point(1, 2, { open: true, label: 'hole at (1, 2)', dx: 14, dy: 28 });
   p.text(-2.8, 5.2, 'y = (x^2 - 1)/(x - 1)', { cls: 'alt', anchor: 'start' });
   return p.svg(opts('hole-in-graph', 'A hole in a graph', 'A straight line rising to the right, with one point on it shown as an open circle. The point is missing from the graph, because the fraction is not defined there, although the line carries on through the gap on both sides.'));
 }
@@ -242,7 +242,7 @@ function conicFocus() {
     p.line(1, 0, 1, 2, { cls: 'line' });
     p.line(1, 2, -1, 2, { cls: 'line' });
     p.point(1, 0, { label: 'S', dx: 10, dy: 28, anchor: 'start' });
-    p.point(1, 2, { label: 'P', dx: 12, dy: -6, anchor: 'start' });
+    p.point(1, 2, { label: 'P', dx: 20, dy: 10, anchor: 'start' });
     p.point(-1, 2, { label: 'M', dx: -12, dy: -6, anchor: 'end' });
     p.text(-0.5, 1.45, 'PM', { cls: 'alt' });
     p.text(1.38, 1.0, 'PS', { cls: 'alt', anchor: 'start' });
@@ -264,7 +264,7 @@ function conicTangent() {
   const p = equal({ ...PARA, cy: 0, grid: false, ticks: false });
   p.parametric((t) => t * t, (t) => 2 * t, -1.12, 1.12);
   p.straight(1, 1, { cls: 'tangent' });
-  p.point(1, 2, { label: 'P', dx: 14, dy: -8, anchor: 'start' });
+  p.point(1, 2, { label: 'P', dx: 22, dy: 8, anchor: 'start' });
   p.text(-2.2, 0.3, 'tangent', { cls: 'alt', anchor: 'start' });
   return p.svg(opts('conic-tangent', 'A tangent to a conic', 'A parabola opening to the right and a straight line touching it at one point P and nowhere else. The line follows the direction of the curve at P, and the curve lies on one side of it. This is the tangent at P.'));
 }
@@ -274,7 +274,7 @@ function conicNormal() {
   p.parametric((t) => t * t, (t) => 2 * t, -1.12, 1.12);
   p.straight(1, 1, { cls: 'guide' });
   p.straight(-1, 3, { cls: 'curve-b' });
-  p.point(1, 2, { label: 'P', dx: 14, dy: -8, anchor: 'start' });
+  p.point(1, 2, { label: 'P', dx: 22, dy: 8, anchor: 'start' });
   p.text(2.4, -0.9, 'normal', { cls: 'alt', anchor: 'start' });
   p.text(-2.2, 0.3, 'tangent', { cls: 'small', anchor: 'start' });
   return p.svg(opts('conic-normal', 'A normal to a conic', 'A parabola with the tangent at a point P drawn as a dashed line and, through the same point P, a second line at right angles to the tangent, labelled normal. The normal crosses the axis of the parabola and carries on beyond it.'));
@@ -285,8 +285,8 @@ function focalChord() {
   p.parametric((t) => t * t, (t) => 2 * t, -1.6, 1.6);
   p.line(2.25, 3, 4 / 9, -4 / 3, { cls: 'line' });
   p.point(1, 0, { label: 'S', dx: 12, dy: 28, anchor: 'start' });
-  p.point(2.25, 3, { label: 'P', dx: 12, dy: -6, anchor: 'start' });
-  p.point(4 / 9, -4 / 3, { label: 'Q', dx: 12, dy: 26, anchor: 'start' });
+  p.point(2.25, 3, { label: 'P', dx: 20, dy: 10, anchor: 'start' });
+  p.point(4 / 9, -4 / 3, { label: 'Q', dx: 18, dy: 8, anchor: 'start' });
   p.text(3.3, 0.8, 'focal chord PQ', { cls: 'small', anchor: 'start' });
   return p.svg(opts('focal-chord', 'A focal chord', 'A parabola opening to the right with its focus S on the axis. A straight line joins two points P and Q of the parabola, one above the axis and one below, and passes exactly through the focus S. This chord through the focus is a focal chord.'));
 }
@@ -309,8 +309,8 @@ function hyperbolaFigure() {
   for (const s of [-1, 1]) p.parametric((u) => s * 5 * Math.cosh(u), (u) => 4 * Math.sinh(u), -1.15, 1.15);
   p.straight(0.8, 0, { cls: 'guide' });
   p.straight(-0.8, 0, { cls: 'guide' });
-  p.point(5, 0, { label: '(5, 0)', dx: 8, dy: 30, anchor: 'start' });
-  p.point(-5, 0, { label: '(-5, 0)', dx: -8, dy: 30, anchor: 'end' });
+  p.point(5, 0, { label: '(5, 0)', dx: -10, dy: 30, anchor: 'end' }); // between the branches, clear of both
+  p.point(-5, 0, { label: '(-5, 0)', dx: 10, dy: 30, anchor: 'start' });
   p.text(8.8, 5.3, 'asymptotes', { cls: 'small', anchor: 'end' });
   writeUnder(p, [['x^2/25 - y^2/16 = 1', 'alt']]);
   return p.svg(opts('hyperbola', 'The standard hyperbola', 'A hyperbola made of two separate branches, one opening to the right with its vertex at (5, 0) and one opening to the left with its vertex at (minus 5, 0). Two dashed straight lines through the origin, the asymptotes, are drawn, and each branch gets closer and closer to them without touching.'));
@@ -329,7 +329,7 @@ function translatedConic() {
   const p = equal({ xmin: -4.5, xmax: 8.5, cy: -0.5, grid: false, ticks: false });
   p.parametric((t) => 3 * Math.cos(t), (t) => 2 * Math.sin(t), 0, 2 * Math.PI, { cls: 'curve-b' });
   p.parametric((t) => 3 + 3 * Math.cos(t), (t) => -1 + 2 * Math.sin(t), 0, 2 * Math.PI);
-  p.point(3, -1, { label: '(3, -1)', dx: 10, dy: 30, anchor: 'start' });
+  p.point(3, -1, { label: '(3, -1)', dx: 14, dy: 8, anchor: 'start' });
   p.text(-4.3, 3.2, 'dashed: x^2/9 + y^2/4 = 1', { cls: 'small', anchor: 'start' });
   return p.svg(opts('translated-conic', 'A translated conic', 'An ellipse drawn dashed and centred on the origin, and the same ellipse drawn solid after it has been moved 3 units to the right and 1 unit down. The new centre is marked at (3, minus 1). The shape and size are unchanged; only the position has moved.'));
 }

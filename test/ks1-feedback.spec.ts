@@ -200,8 +200,11 @@ test('/courses/ks1/y1-bonds-10.html: the voice reads the clue the page opens, an
   await expect(clue).toBeVisible();
   const clueClips = (await clipsFor(clue)).map((hash) => manifest[hash]);
   expect(clueClips.every(Boolean), 'the clue has its recording').toBe(true);
-  await expect.poll(() => clips.includes(clueClips[0])).toBe(true);
-  const hereIsAClue = clips.lastIndexOf(manifest[await page.evaluate(async () => (await import('/js/book-audio.mjs')).hashText('Here is a clue.') as string)]);
+  // An earlier step has already said this clue's words, so wait for them to be said after "Here is a clue.", not only once.
+  const hereIsAClueClip = manifest[await page.evaluate(async () => (await import('/js/book-audio.mjs')).hashText('Here is a clue.') as string)];
+  await expect.poll(() => clips.includes(hereIsAClueClip), '"Here is a clue." is said').toBe(true);
+  await expect.poll(() => clips.lastIndexOf(clueClips[0]) > clips.lastIndexOf(hereIsAClueClip), 'the clue is said after it').toBe(true);
+  const hereIsAClue = clips.lastIndexOf(hereIsAClueClip);
   expect(hereIsAClue, '"Here is a clue." is said').toBeGreaterThanOrEqual(0);
   expect(clips.lastIndexOf(clueClips[0]), 'the clue comes after "Here is a clue."').toBeGreaterThan(hereIsAClue);
 

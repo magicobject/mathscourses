@@ -6,6 +6,7 @@
 // The figures that sit beside a question have titles and descriptions that do not give the answer; the others may give the numbers.
 import { plane } from '../../alevel/figure-lib.mjs';
 import { moveOriginName, ticksWithout, withoutEmptyText, yNameBesideAxis } from '../graph-marks.mjs';
+import { originNameClearOfCurves, scaleNumbersOnTop } from '../scale-numbers.mjs';
 
 const WIDTH = 720;
 const MARGIN = Object.freeze({ left: 64, right: 48, top: 44, bottom: 52 });
@@ -43,7 +44,7 @@ export const RANGES = Object.freeze({
 export const BOXES = Object.freeze({
   point: { x: [-1, 5], y: [-1, 5], radii: [1, 2, 3, 4, 5], rayLength: 7 },
   cardioid: { x: [-1, 2.5], y: [-1.5, 1.5], radii: [1, 2], rayLength: 3, hideY: [-1] },
-  limacon: { x: [-3, 5.5], y: [-4, 4], radii: [1, 2, 3, 4, 5], rayLength: 6 },
+  limacon: { x: [-3, 5.6], y: [-4, 4], radii: [1, 2, 3, 4, 5], rayLength: 6 },
   loop: { x: [-1, 3.5], y: [-2, 2], radii: [1, 2, 3], rayLength: 4 },
   rose: { x: [-2.5, 2.5], y: [-2.5, 2.5], radii: [1, 2], rayLength: 3, hideX: [2] },
   spiral: { x: [-4.5, 4.5], y: [-4.5, 4.5], radii: [1, 2, 3, 4], rayLength: 6 },
@@ -104,7 +105,15 @@ export function drawCurve(graph, equation, ranges, cls = 'curve') {
   }
 }
 
-export const finish = (graph, meta) => withoutEmptyText(graph.svg({ cls: 'graph-svg polar', ...meta }));
+/** `originName` moves the O from where plane() writes it, before it is kept clear of the curves. */
+export const finish = (graph, meta, originName = {}) => scaleNumbersOnTop(originNameClearOfCurves(moveOriginName(withoutEmptyText(graph.svg({ cls: 'graph-svg polar', ...meta })), originName)));
+
+/**
+ * A picture left as plane() writes it, with no label moved and no paper halo (class as-written, public/css/book-further.css):
+ * tried elsewhere, its labels read as belonging to something else or covered an axis number. A line through a label that plainly
+ * names the right thing is the smaller fault.
+ */
+const finishAsWritten = (graph, meta) => withoutEmptyText(graph.svg({ cls: 'graph-svg polar as-written', ...meta }));
 
 // ---- the four-quarter picture: four small polar grids, each placed where its quarter lies in the plane ----
 
@@ -401,7 +410,7 @@ export const FIGURES = {
     graph.point(2, 0, { label: '(2, 0)', dx: -12, dy: -14, anchor: 'end' });
     graph.point(0, 1, { label: '(1, \u03c0/2)', dx: 14, dy: -10 });
     graph.point(0, 0, { open: true });
-    return finish(graph, {
+    return finishAsWritten(graph, {
       id: 'polar-coordinates-cardioid',
       title: 'The cardioid r equals 1 plus cos theta, drawn on a polar grid',
       desc: 'A heart-shaped closed curve on a polar grid with dashed rings at distances 1 and 2. It is symmetrical about the initial line. It is furthest from the origin, at distance 2, on the positive x axis, where theta is 0. It passes through the point at distance 1 straight above the origin, where theta is pi over 2, and returns to the origin where theta is pi, with a point (a cusp) there. The curve is above and below the initial line in equal measure.',
@@ -433,8 +442,8 @@ export const FIGURES = {
       id: 'polar-coordinates-loop',
       title: 'The curve r equals 1 plus 2 cos theta, drawn only where r is not negative, for theta from minus 2 pi over 3 to 2 pi over 3',
       desc: 'A single rounded loop on a polar grid, symmetrical about the initial line. It starts at the origin, leaving along the ray at minus 120 degrees, sweeps round to the point at distance 3 on the positive x axis, where theta is 0, and comes back to the origin along the ray at 120 degrees (2 pi over 3). The origin is drawn as an open dot, because the curve passes through it at both ends.',
-    });
-    return yNameBesideAxis(moveOriginName(picture, { dx: -24 }));
+    }, { dx: -24 });
+    return yNameBesideAxis(picture);
   },
 
   // ---- lesson 4: the rose r = 2 cos(3 theta), three petals when r >= 0 ----
@@ -535,7 +544,7 @@ export const FIGURES = {
     const box = BOXES.readRose;
     const graph = polarPlane(box);
     drawCurve(graph, CURVES.readRose, RANGES.readRose);
-    const picture = finish(graph, {
+    const picture = finishAsWritten(graph, {
       id: 'polar-coordinates-read-rose',
       title: 'A curve of equal petals meeting at the origin, on a polar grid with rings at distances 1 to 4',
       desc: 'A curve made of equal petals that all meet at the origin, drawn on a polar grid with dashed rings at distances 1 to 4. The petals are evenly spaced round the origin and all the same size. The curve is drawn only where r is not negative.',

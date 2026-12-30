@@ -110,7 +110,7 @@ function symmetryOfAShape() {
   body += seg(cx, cy - r - 30, cx, cy + r / 2 + 40, 'guide-dot');
   ['A', 'B', 'C'].forEach((name, k) => {
     const [x, y] = corners[k];
-    body += text(x + (k === 0 ? 0 : k === 1 ? 24 : -24), y + (k === 0 ? -14 : 30), name, { cls: 'big' });
+    body += text(x + (k === 1 ? 24 : -24), y + (k === 0 ? -4 : 30), name, { cls: 'big' });
   });
   body += dot(cx, cy, 6, 'pt');
   body += arcArrow(cx, cy, 62, -Math.PI / 2 + 0.3, Math.PI / 6 + 0.1);

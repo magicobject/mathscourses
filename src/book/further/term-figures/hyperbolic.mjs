@@ -70,7 +70,7 @@ function hyperbolicIdentity() {
   p.parametric((t) => cosh(t), (t) => sinh(t), -1.4, 1.4, { cls: 'curve' });
   const t0 = 0.9;
   p.drop(cosh(t0), sinh(t0));
-  p.point(cosh(t0), sinh(t0), { label: '(cosh t, sinh t)', dx: 14, dy: -10 });
+  p.point(cosh(t0), sinh(t0), { label: '(cosh t, sinh t)', dx: 12, dy: 30 });
   p.note(24, 44, 'x^2 - y^2 = 1', { cls: 'big alt' });
   return p.svg(opts('hyperbolic-identity', 'The hyperbola behind cosh squared minus sinh squared equals one',
     'The right-hand branch of the hyperbola x squared minus y squared equals 1. A point on it has coordinates cosh t and sinh t, with dashed lines down to the axes. Because the point is on the hyperbola, cosh squared t minus sinh squared t equals 1.'));

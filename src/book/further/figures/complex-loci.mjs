@@ -108,7 +108,7 @@ export const FIGURES = {
   },
 
   'complex-loci-region-bisector': () => {
-    const diagram = argand({ re: [-3, 7], im: [-3, 3] });
+    const diagram = argandWithEdgeNumbers({ re: [-3, 7], im: [-3, 3], keepLowestName: true });
     diagram.line({ bisector: [[0, 0], [4, 0]] }, { strict: true, shade: 'first', label: '|z| < |z - 4|' });
     diagram.point(0, 0, { label: 'O', dx: -14, dy: 28, anchor: 'end' });
     diagram.point(4, 0, { label: '4', dx: 12, dy: 28 });
@@ -148,7 +148,7 @@ export const FIGURES = {
     const diagram = argand({ re: [-1, 7], im: [-1, 7] });
     diagram.circle([3, 4], 2, { label: '|z - 3 - 4i| = 2' });
     diagram.vector(3, 4, { label: 'a', side: -1 });
-    diagram.point(1.8, 2.4, { label: 'P', dx: 12, dy: 28 });
+    diagram.point(1.8, 2.4, { label: 'P', dx: 4, dy: 44 });
     diagram.point(4.2, 5.6, { label: 'Q', dx: 14, dy: -12 });
     return diagram.svg({
       id: 'complex-loci-nearest',
@@ -159,7 +159,7 @@ export const FIGURES = {
 
   // ---- questions: numbers are left out of the title and the description ----
   'complex-loci-find-centre': () => {
-    const diagram = argand({ re: [-6, 3], im: [-3, 5] });
+    const diagram = argandWithEdgeNumbers({ re: [-6, 3], im: [-3, 5], keepOriginName: true, keepLowestName: true });
     diagram.circle([-2, 1], 3);
     return diagram.svg({
       id: 'complex-loci-find-centre',
@@ -262,7 +262,7 @@ export const FIGURES = {
   },
 
   'complex-loci-choose-two-lines': () => {
-    const diagram = argand({ re: [-4, 4], im: [-3, 4] });
+    const diagram = argandWithEdgeNumbers({ re: [-4, 4], im: [-3, 4], keepOriginName: true, keepLowestName: true });
     diagram.line({ re: -1 }, { shade: 'right', label: SOLID_KEY });
     diagram.line({ im: 2 }, { strict: true, shade: 'below', label: DASHED_KEY });
     return diagram.svg({
