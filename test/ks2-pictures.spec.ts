@@ -49,7 +49,7 @@ for (const pilot of PILOTS) {
     const picture = await build.locator('.pz-build').innerHTML();
     await page.reload();
     await expect(section.locator('.q-correct')).toHaveCount(3);
-    expect(await build.locator('.pz-build').innerHTML()).toBe(picture); // the picture still shows the answer that was given
+    expect(await build.locator('.pz-build').innerHTML()).toBe(picture); // the picture shows the right answer
   });
 
   test(`${addressOf(pilot.id)} picture puzzles fit a 320px phone and pass axe in light and dark`, async ({ page }) => {

@@ -24,7 +24,7 @@ export const BUILDERS = {
         const y = 3 + Math.floor(g / 4) * 48;
         if (g >= n) { shapes.push(rect(x, y, 62, 42, 'pz-ghost', 12)); continue; }
         shapes.push(rect(x, y, 62, 42, 'pz-ring', 12));
-        for (let i = 0; i < each; i += 1) shapes.push(svg('circle', { cx: x + 10 + (i % 4) * 14, cy: y + 13 + Math.floor(i / 4) * 16, r: 5, class: 'pz-counter' }));
+        for (let i = 0; i < each; i += 1) shapes.push(svg('circle', { cx: x + 31 - (Math.min(each, 4) - 1) * 7 + (i % 4) * 14, cy: y + (each > 4 ? 13 : 21) + Math.floor(i / 4) * 16, r: 5, class: 'pz-counter' }));
       }
       return shapes;
     },
@@ -109,9 +109,8 @@ export function initBuild(question) {
     if (tapped === null) return;
     set(tapped === made ? made - 1 : tapped); // tapping the last one made takes it away
   });
-  // An answer that is already there (typed, or kept from an earlier visit) is drawn, so the box and the picture agree.
-  function drawWhatTheBoxSays() {
-    const typed = answerBox.value.trim();
+  // A number typed in the box is drawn too, so the box and the picture agree.
+  function drawAnswer(typed) {
     if (!/^\d+$/.test(typed)) return;
     if (tool.answer(made) === Number(typed)) return;
     let count = tool.most;
@@ -120,13 +119,13 @@ export function initBuild(question) {
     made = count;
     show();
   }
-  answerBox.addEventListener('input', drawWhatTheBoxSays);
-  const lock = () => { drawWhatTheBoxSays(); locked = true; for (const control of [less, more]) control.disabled = true; };
+  answerBox.addEventListener('input', () => drawAnswer(answerBox.value.trim()));
+  const lock = () => { locked = true; for (const control of [less, more]) control.disabled = true; };
   question.addEventListener('mc-solved', lock);
 
   form.before(make('div', { class: 'manip manip-ready pz-builder' },
     make('p', { class: 'manip-help', text: 'Press + and −, or tap the picture. Your number goes in the box.' }), picture, words, make('div', { class: 'manip-row' }, less, more), announce));
   show();
-  drawWhatTheBoxSays();
-  if (question.classList.contains('q-correct')) lock();
+  // Right on an earlier visit: only that is kept, never what was typed, so the picture is drawn from the question's answer.
+  if (question.classList.contains('q-correct')) { drawAnswer(question.dataset.answers ?? ''); lock(); }
 }
