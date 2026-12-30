@@ -1,7 +1,8 @@
 // More pictures for integration glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/integration.mjs. Every graph is drawn from its function with graph(); strips and rectangles
 // are computed from the function too (heights are f at the left or right edge), so the sums printed in the notes are exact.
-import { clearGraph as graph, graph as plainGraph, opts } from './draw.mjs';
+import { clearGraph as graph, graph as plainGraph, opts, unoutlined } from './draw.mjs';
+import { HATCH_STROKE } from '../figure-lib.mjs';
 
 const PI = Math.PI;
 const square = (x) => x * x;
@@ -21,14 +22,16 @@ const piTicks = (x) => {
 
 function integralFigure() {
   const f = (x) => 2 * x;
-  const p = graph({ xmin: -0.5, xmax: 4.5, ymin: -1, ymax: 10, xstep: 1, ystep: 2 });
+  // The line runs through the origin, so no "O" is written there.
+  const p = graph({ xmin: -0.5, xmax: 3.9, ymin: -1, ymax: 10, xstep: 1, ystep: 2, height: 440, bottom: 90, origin: false });
   p.shade(f, () => 0, 1, 3);
   p.curve(f);
-  p.vline(1).vline(3);
-  p.text(2, 2.0, 'integral = 8', { cls: 'alt' });
-  p.text(0.35, 9, 'y = 2x', { cls: 'alt', anchor: 'start' });
-  p.text(2, 9.2, 'from x = 1 to x = 3', { cls: 'small', anchor: 'start', dx: 60 });
-  return p.svg(opts('integral', 'An integral as an area', 'The straight line y equals 2x. The region under it and above the x-axis, between x equals 1 and x equals 3, is shaded. The value of the integral of 2x from 1 to 3 is the area of this region, which is 8.'));
+  // the limits start at the axis, so they do not run through the numbers below it
+  p.line(1, 0, 1, 10, { cls: 'guide' }).line(3, 0, 3, 10, { cls: 'guide' });
+  p.text(2.06, 0.8, 'integral = 8', { cls: 'alt' });
+  p.text(2.5, 6, 'y = 2x', { cls: 'alt', anchor: 'end' });
+  p.note(260, 414, 'from x = 1 to x = 3', { cls: 'small', anchor: 'middle' });
+  return unoutlined(p.svg(opts('integral', 'An integral as an area', 'The straight line y equals 2x. The region under it and above the x-axis, between x equals 1 and x equals 3, is shaded. The value of the integral of 2x from 1 to 3 is the area of this region, which is 8.')));
 }
 
 function antiderivativeFigure() {
@@ -90,15 +93,17 @@ function integratingInY() {
 }
 
 function fundamentalTheorem() {
-  const p = graph({ xmin: -0.5, xmax: 3.4, ymin: -3.5, ymax: 9.5, xstep: 1, ystep: 2 });
+  const p = graph({ xmin: -0.5, xmax: 3.2, ymin: -1, ymax: 7, xstep: 1, ystep: 2, height: 460, bottom: 100 });
   p.shade(square, () => 0, 0, 2);
-  p.shade(square, () => 0, 2, 2.3, { cls: 'shade-hatch' });
+  // the thin strip is striped with drawn lines: a pattern fill is blank in a term's pop-up
+  p.shade(square, () => 0, 2, 2.3, { cls: 'shade strip' });
+  for (let low = 0.15; low <= 3.9; low += 0.55) p.raw(`<line x1="${p.X(2).toFixed(1)}" y1="${p.Y(low).toFixed(1)}" x2="${p.X(2.3).toFixed(1)}" y2="${p.Y(low + 0.55).toFixed(1)}" style="stroke:${HATCH_STROKE};stroke-width:3"/>`);
   p.curve(square);
-  p.vline(2);
-  p.text(1.1, 1.0, 'A(x)', { cls: 'alt big' });
-  p.text(1.45, -2.8, 'striped strip: area \u2248 f(x) \u00d7 width', { cls: 'small' });
-  p.text(0.1, 8.5, "A'(x) = f(x)", { cls: 'alt', anchor: 'start' });
-  return p.svg(opts('fundamental-theorem-of-calculus', 'The area function and the fundamental theorem', 'The curve y equals x squared. The area under it from 0 up to a point x, here x equals 2, is shaded and labelled A of x. A thin striped strip is added just to the right of that point. Its area is about the height f of x times its width, so the area grows at a rate equal to f of x: the derivative of A is f. This links integrating and differentiating.'));
+  p.line(2, 0, 2, 7, { cls: 'guide' });
+  p.text(1.55, 0.55, 'A(x)', { cls: 'alt big' });
+  p.text(0.2, 5.6, "A'(x) = f(x)", { cls: 'alt', anchor: 'start' });
+  p.note(260, 424, 'striped strip: area \u2248 f(x) \u00d7 width', { cls: 'small', anchor: 'middle' });
+  return unoutlined(p.svg(opts('fundamental-theorem-of-calculus', 'The area function and the fundamental theorem', 'The curve y equals x squared. The area under it from 0 up to a point x, here x equals 2, is shaded and labelled A of x. A thin striped strip is added just to the right of that point. Its area is about the height f of x times its width, so the area grows at a rate equal to f of x: the derivative of A is f. This links integrating and differentiating.')));
 }
 
 function slopeField() {
@@ -165,13 +170,14 @@ function limitsFigure() {
 
 function integrandFigure() {
   const f = (x) => 3 * x * x + 1;
-  const p = graph({ xmin: -0.5, xmax: 3, ymin: -1, ymax: 15, xstep: 1, ystep: 3 });
+  const p = graph({ xmin: -0.5, xmax: 2.7, ymin: -1.5, ymax: 15, xstep: 1, ystep: 3, height: 450 });
   p.shade(f, () => 0, 0, 2);
   p.curve(f);
-  p.vline(2);
-  p.text(0.2, 13.6, 'integrand: 3x^2 + 1', { cls: 'alt', anchor: 'start' });
-  p.text(0.95, 2.4, 'area = 10', { cls: 'alt' });
-  return p.svg(opts('integrand', 'The integrand is the curve you integrate', 'The curve y equals 3 x squared plus 1, labelled integrand, with the area under it from x equals 0 to x equals 2 shaded. The integrand is the function drawn as the curve. Integrating it from 0 to 2 gives the shaded area, which is 10.'));
+  // from the axis up, so it does not run through the 2 below it
+  p.line(2, 0, 2, 15, { cls: 'guide' });
+  p.text(1.5, 11.6, 'integrand:', { cls: 'alt', anchor: 'end' }).text(1.5, 9.9, '3x\u00b2 + 1', { cls: 'alt', anchor: 'end' });
+  p.text(1.45, 1.6, 'area = 10', { cls: 'alt' });
+  return unoutlined(p.svg(opts('integrand', 'The integrand is the curve you integrate', 'The curve y equals 3 x squared plus 1, labelled integrand, with the area under it from x equals 0 to x equals 2 shaded. The integrand is the function drawn as the curve. Integrating it from 0 to 2 gives the shaded area, which is 10.')));
 }
 
 export const FIGS = {

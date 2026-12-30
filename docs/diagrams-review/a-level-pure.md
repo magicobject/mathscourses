@@ -192,3 +192,9 @@ Built differently from the finding:
 - ALP-107: positive gradients only.
 
 Since #808, a picture inside a worked example, a question or a "Flip it" box is as wide on a phone as one in the open page.
+
+## Known faults
+
+A picture goes here when two tries to redraw it did not pass the independent check, so it was left as it was.
+
+- `tf-derivative-of-exponential` (glossary picture "e to the x has gradient equal to its height"): the number 1 on the y-axis is printed across the curve and a tangent, and the letter e in "y = e^x" is clipped so it can read as a different letter. A redraw failed because the point labels could not be placed clearly beside their own points.
