@@ -104,3 +104,55 @@ test('KS1: the list for the recordings is every sentence, one each', () => {
   for (const sentence of spoken) assert.equal(sentence.match(/[.!?]/g).length, 1, sentence);
   for (const expected of ['Yes!', 'You did it first go.', 'Here is why.', 'Have another go.', 'Here is a clue.', 'Need more help?', 'Ask a friend.']) assert.ok(spoken.includes(expected), expected);
 });
+
+// ---- KS2: wrong answers, the end of a part, and the extra questions (docs/ks2-visual-challenges-plan.md) ----
+import { KS2_NUDGES, KS2_STRETCH_PRAISE, ks2Nudge, ks2OpensClue, ks2StretchPraise, ks2PartEnding } from '../public/js/book-praise.mjs';
+
+const partEndings = [
+  ks2PartEnding(['first-go', 'first-go', 'first-go']), ks2PartEnding(['first-go']),
+  ks2PartEnding(['after-a-slip', 'first-go']), ks2PartEnding(['after-a-slip', 'after-a-slip', 'after-clues']),
+  ks2PartEnding(['after-clues', 'first-go']), ks2PartEnding(['after-the-answer', 'first-go']), ks2PartEnding([undefined]),
+];
+
+test('KS2: every new line is short, plain and never about the child', () => {
+  for (const line of [...Object.values(KS2_NUDGES), ...Object.values(KS2_STRETCH_PRAISE).flat(), ...partEndings]) {
+    assert.ok(line.split(/\s+/).length <= 13, `too long for a 7 to 11 year old: ${line}`);
+    assert.doesNotMatch(line, /\b(just|simply|easy|easily|obviously|clearly|clever|genius|wrong)\b/i, line);
+    assert.match(line, /^[\x20-\x7e]+[.!]$/, line);
+  }
+});
+
+test('KS2: three wrong answers in a row get three different lines, and the second one opens a clue', () => {
+  // [wrong answers, clues open before this one]: the clue opened at the second is open by the third.
+  const lines = [ks2Nudge(1, 0, 2), ks2Nudge(2, 0, 2), ks2Nudge(3, 1, 2)];
+  assert.equal(new Set(lines).size, 3);
+  assert.match(lines[1], /Here is a clue/);
+  assert.deepEqual([1, 2, 3].map((wrong) => ks2OpensClue(wrong, 0, 2)), [false, true, false]);
+});
+
+test('KS2: a nudge only speaks of a clue that is there', () => {
+  assert.equal(ks2OpensClue(2, 1, 2), false, 'a clue is already open');
+  assert.doesNotMatch(ks2Nudge(2, 1, 2), /Here is a clue/);
+  assert.match(ks2Nudge(2, 1, 2), /your clue/);
+  assert.doesNotMatch(ks2Nudge(3, 2, 2), /next clue/, 'every clue is open');
+  for (const wrong of [1, 2, 3, 4, 5]) assert.doesNotMatch(ks2Nudge(wrong, 0, 0), /Here is a clue|your clue|next clue/, 'no clues at all');
+  for (const wrong of [3, 4, 5, 6]) assert.notEqual(ks2Nudge(wrong, 1, 3), ks2Nudge(wrong + 1, 1, 3), 'the line keeps changing');
+});
+
+test('KS2: the end of a part says one true thing about how the child got there', () => {
+  assert.equal(partEndings[0], 'Part finished! You got all 3 right first go.');
+  assert.equal(partEndings[1], 'Part finished! You got it right first go.');
+  assert.equal(partEndings[2], 'Part finished! You had 1 slip and fixed it.');
+  assert.equal(partEndings[3], 'Part finished! You had 2 slips and fixed them both.');
+  assert.equal(ks2PartEnding(['after-a-slip', 'after-a-slip', 'after-a-slip']), 'Part finished! You had 3 slips and fixed them all.');
+  assert.equal(partEndings[4], 'Part finished! You used the clues well.');
+  assert.equal(partEndings[5], 'Part finished! 2 more questions done.');
+  assert.equal(partEndings[6], 'Part finished! 1 more question done.');
+});
+
+test('KS2: an extra question has its own praise, still true of the route', () => {
+  assert.deepEqual(Object.keys(KS2_STRETCH_PRAISE).sort(), [...ROUTES].sort());
+  for (const route of ROUTES) for (const line of KS2_STRETCH_PRAISE[route]) assert.ok(!allLines.includes(line), line);
+  assert.ok(KS2_STRETCH_PRAISE['after-a-slip'].includes(ks2StretchPraise({ wrongAnswers: 1, usedClue: false, sawAnswer: false }, 0, 3)));
+  for (const line of KS2_STRETCH_PRAISE['after-the-answer']) assert.doesNotMatch(line, /worked it out|on your own|first go/);
+});

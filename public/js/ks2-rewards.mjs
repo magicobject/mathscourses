@@ -4,6 +4,7 @@
 import { make } from './ks-ui.mjs';
 import {
   loadStickers, awardSticker, clearEverything, loadFinishedQuestions, isMissionFinished, stickerSvg, confetti,
+  loadRibbons, awardRibbon, fillingStickerSvg, sparkle,
 } from './ks2-stickers.mjs';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -28,6 +29,25 @@ function missionSticker(page) {
     return requiredIds().filter((id) => !finished[id]).length;
   };
 
+  // The parts of the mission: every section with a question the sticker needs. One slice of the sticker is coloured in for
+  // each part finished (owner, 30 Dec 2026), so the reward is seen coming, and a slice never empties.
+  const parts = () => {
+    const finished = loadFinishedQuestions();
+    const required = new Set(requiredIds());
+    const sections = [...page.querySelectorAll('section')]
+      .map((section) => [...section.querySelectorAll('.q[data-qid]')].map((q) => q.dataset.qid).filter((id) => required.has(id)))
+      .filter((ids) => ids.length > 0);
+    return { partCount: sections.length, partsDone: sections.filter((ids) => ids.every((id) => finished[id])).length };
+  };
+  const partWords = () => { const { partsDone, partCount } = parts(); return `${partsDone} of ${partCount} parts coloured in.`; };
+  const hasRibbon = () => loadRibbons().includes(missionId);
+  const filling = () => fillingStickerSvg({ missionId, year, ...parts(), ribbon: hasRibbon() });
+  const wonSticker = (options) => stickerSvg({ missionId, year, title, ribbon: hasRibbon(), ...options });
+
+  // The same sticker at the top of the page, so a child sees what they are working towards before starting.
+  const heroSticker = make('div', { class: 'ks2-hero-sticker' });
+  page.querySelector('.ks2-mission-hero [data-topic-progress]')?.after(heroSticker);
+
   // Years 3 and 4 (ages 7 to 9): count down one part at a time, not the whole mission (decision, 1 Dec 2026, after the
   // tester saw "33 left" on a fresh page). A part is a section with its own heading; the Challenge never counts.
   const youngProgress = () => {
@@ -44,23 +64,42 @@ function missionSticker(page) {
 
   const draw = () => {
     const owned = loadStickers().includes(missionId);
-    const parts = [make('h3', { text: 'Your sticker' })];
+    const content = [make('h3', { text: 'Your sticker' })];
     if (owned) {
-      parts.push(
-        make('div', { class: 'ks2-sticker-row' }, stickerSvg({ missionId, year, title }), make('p', { text: 'You finished this mission and won its sticker.' })),
+      content.push(
+        make('div', { class: 'ks2-sticker-row' }, wonSticker(), make('p', { text: 'You finished this mission and won its sticker.' })),
         make('p', {}, make('a', { href: 'index.html#my-stickers', text: 'See all my stickers' })),
       );
     } else {
-      parts.push(make('p', { text: year <= 4 ? youngProgress() : `Finish every question except the Challenge to win this sticker. ${remaining()} left.` }));
+      content.push(make('div', { class: 'ks2-sticker-row' }, filling(), make('p', { text: partWords() })), make('p', { text: year <= 4 ? youngProgress() : `Finish every question except the Challenge to win this sticker. ${remaining()} left.` }));
     }
     panel.classList.toggle('is-earned', owned);
-    panel.replaceChildren(...parts);
+    panel.replaceChildren(...content);
+    heroSticker.replaceChildren(owned ? wonSticker({ named: false }) : filling(), make('p', { text: owned ? 'You have this sticker.' : `Your sticker: ${partWords()}` }));
+  };
+
+  // "Part finished!" (book.mjs) gets the sticker with its new slice beside the words.
+  const addStickerToPartEndings = () => {
+    for (const ending of page.querySelectorAll('.set-done:not(.ks2-part-done)')) {
+      ending.classList.add('ks2-part-done');
+      ending.prepend(loadStickers().includes(missionId) ? wonSticker({ named: false }) : filling());
+    }
   };
 
   const win = (afterQuestion) => {
     if (!awardSticker(missionId)) return;
     draw();
-    if (!afterQuestion) return;
+    if (afterQuestion) celebrate(afterQuestion, 'Mission done! You won a sticker. The Challenge is extra, if you want it.');
+  };
+
+  const challengeIds = [...page.querySelectorAll('section[data-challenge] .q[data-qid]')].map((q) => q.dataset.qid);
+  const winRibbon = (afterQuestion) => {
+    if (!isMissionFinished(challengeIds, loadFinishedQuestions()) || !awardRibbon(missionId)) return;
+    draw();
+    if (afterQuestion) celebrate(afterQuestion, loadStickers().includes(missionId) ? 'Challenge done! Your sticker now has a ribbon.' : 'Challenge done! You won a ribbon for this sticker. Finish the mission to win the sticker too.');
+  };
+
+  function celebrate(afterQuestion, message) {
     // A message directly under the "Well done" line, before the worked answer (so it is where the child is looking), with
     // confetti when motion is allowed. Reduced motion: no confetti, the same message. It is filled a moment after it is added
     // so a screen reader announces it.
@@ -73,19 +112,24 @@ function missionSticker(page) {
         panel.setAttribute('tabindex', '-1');
         panel.focus();
       });
-      banner.append(stickerSvg({ missionId, year, title, named: false }), make('p', { text: 'Mission done! You won a sticker. The Challenge is extra, if you want it.' }), link);
+      banner.append(loadStickers().includes(missionId) ? wonSticker({ named: false }) : filling(), make('p', { text: message }), link);
       banner.scrollIntoView({ block: 'center', behavior: 'instant' }); // instant: the page's smooth scrolling would leave it off-screen for a moment
     }, 60);
     confetti(page);
-  };
+  }
 
   // Finished earlier (before stickers existed, or on another visit): give it quietly, with no fuss.
   if (isMissionFinished(requiredIds(), loadFinishedQuestions())) awardSticker(missionId);
+  if (isMissionFinished(challengeIds, loadFinishedQuestions())) awardRibbon(missionId);
   draw();
+  addStickerToPartEndings();
+  page.addEventListener('mc-part-done', addStickerToPartEndings);
   // book.mjs saves a question as done just after it announces mc-solved, so look one tick later.
   page.addEventListener('mc-solved', (event) => {
     const question = event.target instanceof Element ? event.target.closest('.q') : null;
+    if (question) sparkle(question);
     window.setTimeout(() => {
+      winRibbon(question);
       if (isMissionFinished(requiredIds(), loadFinishedQuestions())) win(question);
       else draw();
     }, 0);
@@ -95,6 +139,7 @@ function missionSticker(page) {
 // ---------- the hub: finished missions fill with colour, "My stickers", and "Start again" ----------
 function hubStickers(hub) {
   const earned = new Set(loadStickers());
+  const ribbons = new Set(loadRibbons());
   const cards = [...hub.querySelectorAll('.ks2-card.live')];
   const details = new Map(cards.map((card) => [card.dataset.mission, {
     title: card.querySelector('h3')?.textContent.trim() ?? card.dataset.mission,
@@ -105,12 +150,12 @@ function hubStickers(hub) {
     if (!earned.has(card.dataset.mission)) continue;
     card.classList.add('is-finished');
     card.querySelector('.ks2-kid')?.before(make('p', { class: 'ks2-finished' }, make('span', { 'aria-hidden': 'true', text: '✓ ' }), 'Finished'));
-    card.prepend(make('span', { class: 'ks2-card-sticker' }, stickerSvg({ missionId: card.dataset.mission, year, title, named: false })));
+    card.prepend(make('span', { class: 'ks2-card-sticker' }, stickerSvg({ missionId: card.dataset.mission, year, title, named: false, ribbon: ribbons.has(card.dataset.mission) })));
   }
   const mine = [...earned].filter((id) => details.has(id));
   const list = make('ul', { class: 'ks2-sticker-list' }, ...mine.map((id) => {
     const { title, year } = details.get(id);
-    return make('li', { class: `ks2-y${year}` }, stickerSvg({ missionId: id, year, title }), make('span', { class: 'ks2-sticker-name', 'aria-hidden': 'true', text: title }));
+    return make('li', { class: `ks2-y${year}` }, stickerSvg({ missionId: id, year, title, ribbon: ribbons.has(id) }), make('span', { class: 'ks2-sticker-name', 'aria-hidden': 'true', text: title }));
   }));
   const summary = mine.length
     ? `You have ${plural(mine.length, 'sticker', 'stickers')}. Finish a mission to win another.`
