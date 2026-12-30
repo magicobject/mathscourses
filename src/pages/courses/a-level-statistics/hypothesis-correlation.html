@@ -93,18 +93,18 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Hypotheses for a correlation test</h2>
-    <p class="aim">The hypotheses are about {m:rho}, the correlation coefficient of the whole population, not about the sample&rsquo;s {m:r}.</p>
-    <p><b>An example first.</b> A coach wonders whether runners who train for longer run faster. She picks 10 runners from a large running club at random, and records each runner&rsquo;s hours of training a week and time for a 5 km run. The scatter diagram is below. For these 10 pairs, the product-moment correlation coefficient is {m:r=-0.578} (to 3 decimal places): more training goes with shorter times.</p>
+    <p class="aim">The hypotheses are about {m:rho}, the correlation coefficient of the whole {term:population|population}, not about the {term:sample|sample}&rsquo;s {m:r}.</p>
+    <p><b>An example first.</b> A coach wonders whether runners who train for longer run faster. She picks 10 runners from a large running club at random, and records each runner&rsquo;s hours of training a week and time for a 5 km run. The {term:scatter-diagram|scatter diagram} is below. For these 10 pairs, the {term:product-moment-correlation-coefficient|product-moment correlation coefficient} is {m:r=-0.578} (to 3 decimal places): more training goes with shorter times.</p>
     <figure class="figure-lg">{fig:hypothesis-correlation-runners}<figcaption>Ten runners: the points drift downwards from left to right, but they are far from a straight line.</figcaption></figure>
-    <p>But 10 runners are a sample. If the coach had picked 10 other runners, she would have got a different value of {m:r}. Even if, across the whole club, training and time had no link at all, a sample of only 10 could show a pattern like this by chance. A hypothesis test decides whether {m:r=-0.578} is too far from 0 to put down to chance.</p>
-    <p><b>Two correlation coefficients.</b> {m:r} belongs to the sample. The same measure for the whole population of pairs (every runner in the club) is written {m:rho}, the Greek letter rho (say &ldquo;roe&rdquo;). It is the <em>population correlation coefficient</em>. You never know {m:rho}: the test uses {m:r} to make an inference about it, as a binomial test uses a count to make an inference about {m:p}.</p>
+    <p>But 10 runners are a sample. If the coach had picked 10 other runners, she would have got a different value of {m:r}. Even if, across the whole club, training and time had no link at all, a sample of only 10 could show a pattern like this by chance. A {term:hypothesis-test|hypothesis test} decides whether {m:r=-0.578} is too far from 0 to put down to chance.</p>
+    <p><b>Two correlation coefficients.</b> {m:r} belongs to the sample. The same measure for the whole population of pairs (every runner in the club) is written {m:rho}, the Greek letter rho (say &ldquo;roe&rdquo;). It is the {term:population-correlation-coefficient|<em>population correlation coefficient</em>}. You never know {m:rho}: the test uses {m:r} to make an {term:inference|inference} about it, as a binomial test uses a count to make an inference about {m:p}.</p>
     <div class="key">
-      <p><b>Key idea:</b> a test for correlation has</p>
+      <p><b>Key idea:</b> a test for {term:correlation|correlation} has</p>
       <ul class="tick">
-        <li>the null hypothesis {m:H_0}: {m:rho=0}. The test assumes there is no linear correlation in the population;</li>
-        <li>an alternative hypothesis read from the words of the question: {m:H_1}: {m:rho>0} for positive correlation, {m:H_1}: {m:rho<0} for negative correlation (both one-tailed), or {m:H_1}: {m:rho!=0} for correlation with no direction given (two-tailed);</li>
-        <li>the test statistic {m:r}, the product-moment correlation coefficient of a random sample of pairs;</li>
-        <li>a significance level, chosen with the hypotheses before the data are collected.</li>
+        <li>the {term:null-hypothesis|null hypothesis} {m:H_0}: {m:rho=0}. The test assumes there is no linear correlation in the population;</li>
+        <li>an {term:alternative-hypothesis|alternative hypothesis} read from the words of the question: {m:H_1}: {m:rho>0} for positive correlation, {m:H_1}: {m:rho<0} for negative correlation (both one-tailed), or {m:H_1}: {m:rho!=0} for correlation with no direction given (two-tailed);</li>
+        <li>the {term:test-statistic|test statistic} {m:r}, the product-moment correlation coefficient of a random sample of pairs;</li>
+        <li>a {term:significance-level|significance level}, chosen with the hypotheses before the data are collected.</li>
       </ul>
       <p>Both hypotheses use {m:rho}, never {m:r}: they are about the population, not the sample.</p>
     </div>
@@ -179,8 +179,8 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Testing with a critical value</h2>
-    <p><b>An example first.</b> Back to the coach: {m:H_0}: {m:rho=0}, {m:H_1}: {m:rho<0}, at the 5% level, with 10 pairs. The table below gives <em>critical values</em> of {m:r}. Each one is the size that {m:r} must reach to be significant. It is worked out so that, if {m:rho=0}, a sample {m:r} goes that far from 0 in one direction with probability equal to the one-tailed level. Why it works, near the end of the page, says more.</p>
-    <p>Read the row for 10 pairs and the column for a one-tailed test at 5%: the critical value is 0.5494. {m:H_1} says negative, so the <em>critical region</em> is {m:r<=-0.5494}. The coach&rsquo;s {m:r=-0.578} is in it, so reject {m:H_0}. There is evidence at the 5% level to suggest that, in the club, more training goes with shorter 5 km times: negative correlation.</p>
+    <p><b>An example first.</b> Back to the coach: {m:H_0}: {m:rho=0}, {m:H_1}: {m:rho<0}, at the 5% level, with 10 pairs. The table below gives {term:critical-value|<em>critical values</em>} of {m:r}. Each one is the size that {m:r} must reach to be {term:significant|significant}. It is worked out so that, if {m:rho=0}, a sample {m:r} goes that far from 0 in one direction with probability equal to the one-tailed level. Why it works, near the end of the page, says more.</p>
+    <p>Read the row for 10 pairs and the column for a {term:one-tailed-test|one-tailed test} at 5%: the critical value is 0.5494. {m:H_1} says negative, so the {term:critical-region|<em>critical region</em>} is {m:r<=-0.5494}. The coach&rsquo;s {m:r=-0.578} is in it, so reject {m:H_0}. There is evidence at the 5% level to suggest that, in the club, more training goes with shorter 5 km times: {term:correlation|negative correlation}.</p>
     <figure class="figure-lg">{fig:hypothesis-correlation-one-tail}<figcaption>How {m:r} varies from sample to sample of 10 pairs if {m:rho=0}. Only 5% of samples give an {m:r} in the hatched tail, and the coach&rsquo;s is one of them.</figcaption></figure>
     <div class="data-region" role="region" aria-label="Table: critical values of the product-moment correlation coefficient" tabindex="0">
       <table class="data-table" id="critical-values">
@@ -204,8 +204,8 @@
         </tbody>
       </table>
     </div>
-    <p><b>Reading the columns.</b> Each column has two headings. A two-tailed test at 10% puts 5% in each tail, as in the binomial page, so it uses the same column as a one-tailed test at 5%. Find the level of your test in the right line of the heading. Your exam board&rsquo;s table may show more rows or columns: read it the same way.</p>
-    <p><b>A different kind of critical value.</b> The table prints each critical value as a positive number; for a negative {m:H_1}, the critical region starts at minus it. In a binomial test the critical value was a count inside the critical region. Here {m:r} can take any value between {m:-1} and 1, not just whole numbers, so the probability of the critical region is the level itself: there is no separate actual significance level.</p>
+    <p><b>Reading the columns.</b> Each column has two headings. A {term:two-tailed-test|two-tailed test} at 10% puts 5% in each {term:tail|tail}, as in the binomial page, so it uses the same column as a one-tailed test at 5%. Find the level of your test in the right line of the heading. Your exam board&rsquo;s table may show more rows or columns: read it the same way.</p>
+    <p><b>A different kind of critical value.</b> The table prints each critical value as a positive number; for a negative {m:H_1}, the critical region starts at minus it. In a binomial test the critical value was a count inside the critical region. Here {m:r} can take any value between {m:-1} and 1, not just whole numbers, so the probability of the critical region is the level itself: there is no separate {term:actual-significance-level|actual significance level}.</p>
     <div class="key">
       <p><b>Key idea:</b> to test {m:H_0}: {m:rho=0} with a table, find the row for the number of pairs, and the column for the level and the number of tails. Call the value there the critical value.</p>
       <ul class="tick">
@@ -306,13 +306,13 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Testing with a p-value</h2>
-    <p><b>An example first.</b> Software can find a p-value for the coach&rsquo;s sample instead. For 10 pairs with {m:r=-0.578}, it gives a one-tailed p-value of 0.040, to 3 decimal places. That is the probability, if {m:rho=0}, that a sample of 10 pairs gives an {m:r} of {m:-0.578} or less. It is less than 0.05, so the result is significant at 5%, as the table showed.</p>
+    <p><b>An example first.</b> Software can find a {term:p-value|p-value} for the coach&rsquo;s sample instead. For 10 pairs with {m:r=-0.578}, it gives a one-tailed p-value of 0.040, to 3 decimal places. That is the probability, if {m:rho=0}, that a sample of 10 pairs gives an {m:r} of {m:-0.578} or less. It is less than 0.05, so the result is {term:significant|significant} at 5%, as the table showed.</p>
     <figure class="figure-lg">{fig:hypothesis-correlation-p-one-tail}<figcaption>The p-value is the hatched area, 0.040. The coach&rsquo;s {m:r} is beyond the critical value, so this area is less than 5%.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> the p-value of a correlation test is the probability, if {m:rho=0}, of a sample {m:r} at least as extreme as the one observed, in the direction of {m:H_1}. If it is at most the significance level, reject {m:H_0}. Otherwise, do not reject {m:H_0}.</p>
+      <p><b>Key idea:</b> the p-value of a correlation test is the probability, if {m:rho=0}, of a sample {m:r} at least as extreme as the one observed, in the direction of {m:H_1}. If it is at most the {term:significance-level|significance level}, reject {m:H_0}. Otherwise, do not reject {m:H_0}.</p>
       <ul class="tick">
-        <li>For a one-tailed test, the p-value is one tail: {m:r} at least as far from 0 in the direction of {m:H_1}.</li>
-        <li>For a two-tailed test, the p-value counts both tails, so it is twice one tail. Compare it with the whole level.</li>
+        <li>For a {term:one-tailed-test|one-tailed test}, the p-value is one tail: {m:r} at least as far from 0 in the direction of {m:H_1}.</li>
+        <li>For a {term:two-tailed-test|two-tailed test}, the p-value counts both tails, so it is twice one tail. Compare it with the whole level.</li>
       </ul>
     </div>
     <p><b>Why the whole level for a two-tailed p-value?</b> In the binomial page you compared one tail with half the level. When {m:rho=0}, a sample is as likely to give {m:r} of 0.5 or more as {m:r} of {m:-0.5} or less, because nothing favours either direction. So the two tails are equal, and both together are twice one. A two-tailed p-value is twice that tail, so &ldquo;the p-value is at most the level&rdquo; is the same rule, with both sides doubled. Read the question carefully: it should say whether a p-value is for a one-tailed or a two-tailed test.</p>
@@ -389,8 +389,8 @@
 <section>
   <div class="wrap narrow">
     <h2>4. What a correlation test shows</h2>
-    <p><b>The conclusion.</b> As in every test, give the decision and then a conclusion in context that claims no more than the evidence: &ldquo;There is evidence at the 5% level to suggest negative correlation between hours of training and 5 km time for runners in the club&rdquo;. Never write that the test proves correlation, or that it shows there is none.</p>
-    <p><b>Significant is not the same as strong.</b> The critical values get smaller as the sample gets bigger, because a large sample&rsquo;s {m:r} stays closer to {m:rho}. So with many pairs, a weak correlation can be significant, and with few pairs a strong-looking one may not be.</p>
+    <p><b>The conclusion.</b> As in every test, give the decision and then a conclusion in context that claims no more than the evidence: &ldquo;There is evidence at the 5% level to suggest negative correlation between hours of training and 5 km time for runners in the club&rdquo;. Never write that the test proves {term:correlation|correlation}, or that it shows there is none.</p>
+    <p><b>Significant is not the same as strong.</b> The {term:critical-value|critical values} get smaller as the sample gets bigger, because a large sample&rsquo;s {m:r} stays closer to {m:rho}. So with many pairs, a weak correlation can be {term:significant|significant}, and with few pairs a strong-looking one may not be.</p>
     <div class="worked">
       <h3>Worked example: sample size changes the verdict</h3>
       <p>Two one-tailed tests of {m:H_1}: {m:rho>0} at the 5% level. Survey A has 50 pairs and {m:r=0.25}. Survey B has 6 pairs and {m:r=0.71}. Which is significant, and what does each result say?</p>
@@ -399,9 +399,9 @@
       <p>A significant result is evidence of some correlation in the population. It is not evidence that the correlation is strong.</p>
     </div>
     <p><b>Correlation is not cause.</b> A significant result is evidence that the two variables move together in the population. It is not evidence that one causes the other: a third variable may drive both, as in Scatter diagrams and correlation.</p>
-    <p><b>Straight lines only.</b> The test is about <em>linear</em> correlation. Two variables on a clear curve (rising and then falling, say) can have {m:r} near 0 and fail the test, even though they are closely related. Always look at the scatter diagram.</p>
+    <p><b>Straight lines only.</b> The test is about <em>linear</em> correlation. Two variables on a clear curve (rising and then falling, say) can have {m:r} near 0 and fail the test, even though they are closely related. Always look at the {term:scatter-diagram|scatter diagram}.</p>
     <figure class="figure-lg">{fig:hypothesis-correlation-arch}<figcaption>A clear pattern, but not a straight line: for these 12 points, {m:r=0.01} to 2 decimal places.</figcaption></figure>
-    <p><b>Rank correlation [MEI].</b> OCR MEI also includes <em>Spearman&rsquo;s rank correlation coefficient</em>, alongside the product-moment coefficient {m:r} (also called Pearson&rsquo;s). You rank each variable from smallest to largest, and measure how well the two rankings agree. It is the natural measure when the data are already ranks: for example, the finishing places of the same 8 runners in two races, when only the order was recorded, not the times. It is also 1 whenever one variable always goes up as the other goes up, even along a curve. For example, a young tree gains height each year but more and more slowly: the points lie on a curve that always rises, so the rank coefficient is 1 while {m:r} is less than 1. This page does not ask you to work it out or to test it; check your own board&rsquo;s specification.</p>
+    <p><b>Rank correlation [MEI].</b> OCR MEI also includes {term:spearmans-rank-correlation-coefficient|<em>Spearman&rsquo;s rank correlation coefficient</em>}, alongside the product-moment coefficient {m:r} (also called Pearson&rsquo;s). You rank each variable from smallest to largest, and measure how well the two rankings agree. It is the natural measure when the data are already ranks: for example, the finishing places of the same 8 runners in two races, when only the order was recorded, not the times. It is also 1 whenever one variable always goes up as the other goes up, even along a curve. For example, a young tree gains height each year but more and more slowly: the points lie on a curve that always rises, so the rank coefficient is 1 while {m:r} is less than 1. This page does not ask you to work it out or to test it; check your own board&rsquo;s specification.</p>
     <div class="key">
       <p><b>Key idea:</b> a significant correlation test gives evidence of <em>linear</em> correlation in the population, in context. It does not show the correlation is strong, it does not show cause, and a result that is not significant does not show there is no relationship.</p>
     </div>
@@ -541,7 +541,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Straight lines from logarithms</h2>
-    <p>Every board teaches this in Pure. It is taught fully in <a href="../a-level/exp-modelling.html">Exponential modelling</a> in the A-level Pure course (lessons 3 and 4, where the exponential model is written {m:y=A b^x}). Edexcel also asks it in statistics, with a regression line and a correlation coefficient, which is why it is here. If you have not met it yet, this lesson teaches what you need. A correlation coefficient and a regression line describe straight-line patterns. Two kinds of curve can be turned into straight lines with logarithms, and then a line tells you the numbers in the curve&rsquo;s equation.</p>
+    <p>Every board teaches this in Pure. It is taught fully in <a href="../a-level/exp-modelling.html">Exponential modelling</a> in the A-level Pure course (lessons 3 and 4, where the exponential model is written {m:y=A b^x}). Edexcel also asks it in statistics, with a {term:regression-line|regression line} and a correlation coefficient, which is why it is here. If you have not met it yet, this lesson teaches what you need. A correlation coefficient and a regression line describe straight-line patterns. Two kinds of curve can be turned into straight lines with logarithms, and then a line tells you the numbers in the curve&rsquo;s equation.</p>
     <p><b>An example first.</b> Take {m:y=5x^2}. When {m:x} is 1, 10 and 100, {m:y} is 5, 500 and 50000. Now take logarithms. {m:log x} is 0, 1 and 2, and {m:log y} is 0.699, 2.699 and 4.699. Each time {m:log x} goes up by 1, {m:log y} goes up by 2. So the points ({m:log x}, {m:log y}) lie on a straight line with gradient 2 and intercept {m:log 5=0.699}.</p>
     <p><b>Why.</b> Use the product law and then the power law of logarithms:</p>
     {md:log y=log(a x^n)}
@@ -650,9 +650,9 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from a decision back to the sample, and from a model back to the line</h2>
-    <p>So far you have started from a sample and ended with a decision, and started from a line and ended with a model. Now turn both round.</p>
+    <p>So far you have started from a {term:sample|sample} and ended with a decision, and started from a line and ended with a model. Now turn both round.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the number of pairs and {m:r} to a decision: read the critical value, and compare. From a line of {m:log y} to a model: undo the logarithms.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the number of pairs and {m:r} to a decision: read the {term:critical-value|critical value}, and compare. From a line of {m:log y} to a model: undo the logarithms.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From a value of {m:r} to the sample sizes that would make it significant: find the rows where the critical value is at most the size of {m:r}. From a model to its line: take logarithms.</p></div>
     </div>
     <div class="worked">
@@ -721,16 +721,16 @@
 <section>
   <div class="wrap narrow">
     <h2>When the test misleads</h2>
-    <p>The critical values in the table are worked out from a model of how {m:r} varies from sample to sample when {m:rho=0}. Check these in the context before you trust a test.</p>
+    <p>The {term:critical-value|critical values} in the table are worked out from a model of how {m:r} varies from sample to sample when {m:rho=0}. Check these in the context before you trust a test.</p>
     <ul class="tick">
       <li><b>The sample must be random.</b> The hypotheses are about a population, so the pairs must represent it. A gym that tests whether training time and fitness are correlated using only the members who enter a competition has a sample of its keenest members, and the test says nothing reliable about all members.</li>
       <li><b>The cloud of points should be an oval.</b> The table assumes that, in the population, the points form an oval or round cloud, thickest in the middle and thinning out evenly (statisticians call this a <em>bivariate normal distribution</em>). A curve, or a few points far from the rest, breaks that assumption. One shop far bigger than all the others in a survey of shop size and takings can make {m:r} large on its own.</li>
-      <li><b>One population, not several.</b> If the pairs come from distinct groups (adults and children measured together, say), the groups can make a correlation appear that is not there inside either group, as in Scatter diagrams and correlation.</li>
+      <li><b>One population, not several.</b> If the pairs come from distinct groups (adults and children measured together, say), the groups can make a {term:correlation|correlation} appear that is not there inside either group, as in Scatter diagrams and correlation.</li>
     </ul>
     <figure class="figure-lg">{fig:hypothesis-correlation-oval}<figcaption>An oval cloud, the shape the table assumes: thickest in the middle, thinning out evenly.</figcaption></figure>
     <figure class="figure-lg">{fig:hypothesis-correlation-two-groups}<figcaption>Two groups mixed. For all 20 points together {m:r} is above 0.9, but inside each group it is close to 0.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> when you are asked to criticise a correlation test, name the assumption that fails and say why it fails in this context: who could not be in the sample, which points are far from the rest, or which groups have been mixed.</p>
+      <p><b>Key idea:</b> when you are asked to criticise a correlation test, name the {term:modelling-assumption|assumption} that fails and say why it fails in this context: who could not be in the sample, which points are far from the rest, or which groups have been mixed.</p>
     </div>
     <div class="q" data-type="mc" data-context="animals">
       <p class="qtext">The diagram shows the surface area and the number of dragonfly species seen at 12 ponds. For all 12, {m:r=0.685}, which is significant at the 5% level (one-tailed, critical value 0.4973). Without the pond at (24, 24), the other 11 give {m:r=-0.108}. What is the main problem with the test?</p>
@@ -984,9 +984,9 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why a sample can show correlation that the population does not have.</b> {m:r} is worked out from the sample&rsquo;s pairs, so a different sample gives a different value. When {m:rho=0}, most samples give {m:r} near 0, but a few, by chance, give a value well away from it. The critical value marks where &ldquo;a few&rdquo; becomes rarer than the significance level.</li>
+      <li><b>Why a sample can show {term:correlation|correlation} that the population does not have.</b> {m:r} is worked out from the sample&rsquo;s pairs, so a different sample gives a different value. When {m:rho=0}, most samples give {m:r} near 0, but a few, by chance, give a value well away from it. The {term:critical-value|critical value} marks where &ldquo;a few&rdquo; becomes rarer than the {term:significance-level|significance level}.</li>
       <li><b>Why the critical values fall as the sample grows.</b> With more pairs, one unusual pair has less effect on {m:r}, so the values of {m:r} from samples with {m:rho=0} bunch more tightly around 0. A smaller distance from 0 is then already unusual.</li>
-      <li><b>Why a two-tailed column is a one-tailed column at half the level.</b> For a two-tailed test, a large positive {m:r} and a large negative {m:r} are two ways to reject a true {m:H_0}. Their probabilities add, so each tail gets half the level, as in the binomial page.</li>
+      <li><b>Why a two-tailed column is a one-tailed column at half the level.</b> For a {term:two-tailed-test|two-tailed test}, a large positive {m:r} and a large negative {m:r} are two ways to reject a true {m:H_0}. Their probabilities add, so each tail gets half the level, as in the binomial page.</li>
       <li><b>Where the table comes from.</b> If {m:rho=0} and the points form the oval cloud described in &ldquo;When the test misleads&rdquo;, mathematicians have worked out how {m:r} varies from sample to sample for each number of pairs. Each table entry is the value that {m:r} exceeds with probability equal to the one-tailed level. Every entry on this page was checked by computing it again from that result.</li>
       <li><b>Why logarithms straighten the curves.</b> The product law turns the multiplication in {m:a x^n} or {m:k b^x} into an addition, and the power law brings the power down to multiply: {m:log a+n log x} or {m:log k+x log b}. Each is a constant plus a constant times one variable, which is a straight line.</li>
     </ul>

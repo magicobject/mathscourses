@@ -87,15 +87,15 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Hypotheses and the language of a test</h2>
-    <p><b>An example first.</b> A coin might be biased towards heads. You cannot flip it for ever, so you flip it 20 times and count the heads. Let {m:p} be the probability that the coin lands heads. If the coin is fair, {m:p=0.5}, and you would expect about {m:20*0.5=10} heads. Getting 11 or 12 heads would not be surprising, but 19 heads would be. A hypothesis test decides how many heads is too many to go on believing that the coin is fair.</p>
-    <p>The test starts by assuming that the coin is fair. That assumption is the <em>null hypothesis</em>, written {m:H_0}: {m:p=0.5} (read &ldquo;H nought&rdquo;). What you suspect is the <em>alternative hypothesis</em>, {m:H_1}: {m:p>0.5}. The number of heads, {m:X}, is the <em>test statistic</em>: the number from the sample that you use to decide. If {m:H_0} is true, {m:X sim B(20, 0.5)}.</p>
-    <p>Before you flip, you also choose how unlikely a result must be before you reject {m:H_0}. This is the <em>significance level</em>, often 5%. A 5% level means: reject {m:H_0} only for the results most extreme in the direction of {m:H_1}, whose total probability, if {m:H_0} is true, is at most 5%. So if the coin really is fair, the test wrongly rejects {m:H_0} with probability at most 0.05. The significance level is the largest probability of wrongly rejecting {m:H_0} that you will accept.</p>
-    <p><b>Population and sample.</b> The 20 flips are a sample. The population is every flip the coin could make, and {m:p} describes the population. The test uses the sample to make an inference about the population, as in Populations and samples.</p>
+    <p><b>An example first.</b> A coin might be biased towards heads. You cannot flip it for ever, so you flip it 20 times and count the heads. Let {m:p} be the probability that the coin lands heads. If the coin is fair, {m:p=0.5}, and you would expect about {m:20*0.5=10} heads. Getting 11 or 12 heads would not be surprising, but 19 heads would be. A {term:hypothesis-test|hypothesis test} decides how many heads is too many to go on believing that the coin is fair.</p>
+    <p>The test starts by assuming that the coin is fair. That assumption is the {term:null-hypothesis|<em>null hypothesis</em>}, written {m:H_0}: {m:p=0.5} (read &ldquo;H nought&rdquo;). What you suspect is the {term:alternative-hypothesis|<em>alternative hypothesis</em>}, {m:H_1}: {m:p>0.5}. The number of heads, {m:X}, is the {term:test-statistic|<em>test statistic</em>}: the number from the {term:sample|sample} that you use to decide. If {m:H_0} is true, {m:X sim B(20, 0.5)}.</p>
+    <p>Before you flip, you also choose how unlikely a result must be before you reject {m:H_0}. This is the {term:significance-level|<em>significance level</em>}, often 5%. A 5% level means: reject {m:H_0} only for the results most extreme in the direction of {m:H_1}, whose total probability, if {m:H_0} is true, is at most 5%. So if the coin really is fair, the test wrongly rejects {m:H_0} with probability at most 0.05. The significance level is the largest probability of wrongly rejecting {m:H_0} that you will accept.</p>
+    <p><b>Population and sample.</b> The 20 flips are a sample. The {term:population|population} is every flip the coin could make, and {m:p} describes the population. The test uses the sample to make an {term:inference|inference} about the population, as in Populations and samples.</p>
     <div class="key">
       <p><b>Key idea:</b> a hypothesis test about a probability or proportion {m:p} has</p>
       <ul class="tick">
         <li>a null hypothesis, {m:H_0}, that gives {m:p} a single value. The test assumes it is true;</li>
-        <li>an alternative hypothesis, {m:H_1}, that says how {m:p} differs from that value: bigger or smaller for a <em>one-tailed test</em>, or not equal ({m:!=}) for a <em>two-tailed test</em>. Read it from the words: &ldquo;increased&rdquo; or &ldquo;more&rdquo; means bigger, &ldquo;decreased&rdquo; or &ldquo;fewer&rdquo; means smaller, and &ldquo;changed&rdquo; or &ldquo;different&rdquo;, with no direction, means not equal;</li>
+        <li>an alternative hypothesis, {m:H_1}, that says how {m:p} differs from that value: bigger or smaller for a {term:one-tailed-test|<em>one-tailed test</em>}, or not equal ({m:!=}) for a {term:two-tailed-test|<em>two-tailed test</em>}. Read it from the words: &ldquo;increased&rdquo; or &ldquo;more&rdquo; means bigger, &ldquo;decreased&rdquo; or &ldquo;fewer&rdquo; means smaller, and &ldquo;changed&rdquo; or &ldquo;different&rdquo;, with no direction, means not equal;</li>
         <li>a test statistic {m:X}, the number of successes in the sample. If {m:H_0} is true, {m:X sim B(n, p)} with the value of {m:p} from {m:H_0};</li>
         <li>a significance level, chosen with the hypotheses before the data are collected.</li>
       </ul>
@@ -203,14 +203,14 @@
     <figure class="figure-lg">{fig:hypothesis-binomial-p-value}<figcaption>15 heads or more: the observed bar and every bar further out. Together they have probability 0.0207.</figcaption></figure>
     <p><b>On your calculator.</b> Use the cumulative function with {m:n=20}, {m:p=0.5} and the upper value 14, in the order your calculator asks for them. If it also asks for a lower value, enter 0. It shows 0.979305&hellip;: check yours gives that. A calculator that asks for a lower and an upper value can also find {m:P(X>=15)} in one step: lower value 15, upper value 20 shows 0.0206947&hellip;. Write your working as:</p>
     <p>{m:X sim B(20, 0.5)}, {m:P(X>=15)=1-P(X<=14)=0.0207} (4 d.p.)</p>
-    <p>So if the coin were fair, a result this extreme would happen with probability 0.0207, about 2 times in 100. That is less than 0.05, so the result is <em>significant</em> at the 5% level, and you reject {m:H_0}. There is evidence at the 5% level to suggest that the coin is biased towards heads.</p>
+    <p>So if the coin were fair, a result this extreme would happen with probability 0.0207, about 2 times in 100. That is less than 0.05, so the result is {term:significant|<em>significant</em>} at the 5% level, and you reject {m:H_0}. There is evidence at the 5% level to suggest that the coin is biased towards heads.</p>
     <div class="key">
-      <p><b>Key idea:</b> the <em>p-value</em> is the probability, if {m:H_0} is true, of a result at least as extreme as the one observed, in the direction of {m:H_1}. For a one-tailed test with observed value {m:x} (lesson 4 shows two-tailed tests):</p>
+      <p><b>Key idea:</b> the {term:p-value|<em>p-value</em>} is the probability, if {m:H_0} is true, of a result at least as extreme as the one observed, in the direction of {m:H_1}. For a {term:one-tailed-test|one-tailed test} with observed value {m:x} (lesson 4 shows {term:two-tailed-test|two-tailed tests}):</p>
       <ul class="tick">
         <li>if {m:H_1} says {m:p} is bigger, the p-value is {m:P(X>=x)=1-P(X<=x-1)};</li>
         <li>if {m:H_1} says {m:p} is smaller, the p-value is {m:P(X<=x)}.</li>
       </ul>
-      <p>If the p-value is less than or equal to the significance level, the result is significant: reject {m:H_0}. Otherwise, do not reject {m:H_0}.</p>
+      <p>If the p-value is less than or equal to the {term:significance-level|significance level}, the result is significant: reject {m:H_0}. Otherwise, do not reject {m:H_0}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a result that is not significant</h3>
@@ -309,16 +309,16 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Critical values and critical regions</h2>
-    <p><b>An example first.</b> Back to the coin, with {m:H_1}: {m:p>0.5} at the 5% level. Instead of finding a p-value after the flips, you can decide before them which numbers of heads would make you reject {m:H_0}. Large numbers of heads are evidence for {m:H_1}, so work down from the top with the cumulative function ({m:n=20}, {m:p=0.5}):</p>
+    <p><b>An example first.</b> Back to the coin, with {m:H_1}: {m:p>0.5} at the 5% level. Instead of finding a {term:p-value|p-value} after the flips, you can decide before them which numbers of heads would make you reject {m:H_0}. Large numbers of heads are evidence for {m:H_1}, so work down from the top with the cumulative function ({m:n=20}, {m:p=0.5}):</p>
     <ul class="tick">
       <li>{m:P(X>=16)=1-P(X<=15)=0.005909}, at most 0.05;</li>
       <li>{m:P(X>=15)=1-P(X<=14)=0.020695}, at most 0.05;</li>
       <li>{m:P(X>=14)=1-P(X<=13)=0.057659}, more than 0.05.</li>
     </ul>
     <figure class="figure-lg">{fig:hypothesis-binomial-growing-region}<figcaption>Work down from the top. 16 or more and 15 or more are both under 0.05. With the bar at 14 as well, the total is over 0.05, so 14 stays out.</figcaption></figure>
-    <p>So 15 or more heads leads to rejecting {m:H_0}: {m:X>=15} is the <em>critical region</em>, and 15 is the <em>critical value</em>. The other values, {m:X<=14}, are the <em>acceptance region</em>. Adding 14 would push the probability over 0.05.</p>
+    <p>So 15 or more heads leads to rejecting {m:H_0}: {m:X>=15} is the {term:critical-region|<em>critical region</em>}, and 15 is the {term:critical-value|<em>critical value</em>}. The other values, {m:X<=14}, are the {term:acceptance-region|<em>acceptance region</em>}. Adding 14 would push the probability over 0.05.</p>
     <figure class="figure-lg">{fig:hypothesis-binomial-coin-region}<figcaption>The distribution of {m:X} if the coin is fair. The hatched bars, 15 to 20 heads, are the critical region: together they have probability 0.0207.</figcaption></figure>
-    <p>If {m:H_0} is true, the probability that {m:X} lands in the critical region is 0.0207. This is the <em>actual significance level</em>: the true probability of rejecting {m:H_0} when it is true. It is below 5% because {m:X} takes only whole numbers, so the tail probabilities go up in steps, and none is exactly 0.05.</p>
+    <p>If {m:H_0} is true, the probability that {m:X} lands in the critical region is 0.0207. This is the {term:actual-significance-level|<em>actual significance level</em>}: the true probability of rejecting {m:H_0} when it is true. It is below 5% because {m:X} takes only whole numbers, so the {term:tail|tail} probabilities go up in steps, and none is exactly 0.05.</p>
     <p>The 15 heads from lesson 2 are in the critical region, so you reject {m:H_0}: the same decision as the p-value gave. The two methods always agree, because the p-value {m:P(X>=x)} is at most 0.05 exactly when {m:x} is in the critical region.</p>
     <div class="key">
       <p><b>Key idea:</b> the <em>critical region</em> is the set of values of {m:X} that lead you to reject {m:H_0}. The <em>critical value</em> is the value in the region next to the acceptance region: the first value of {m:X>=c}, or the last value of {m:X<=c}. The <em>acceptance region</em> is every other value. Its name is traditional: a value there means do not reject {m:H_0}, not that {m:H_0} is accepted as true.</p>
@@ -435,16 +435,16 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Two-tailed tests</h2>
-    <p><b>An example first.</b> The games club from lesson 1 tests {m:H_0}: {m:p=frac(1, 6)} against {m:H_1}: {m:p!=frac(1, 6)}, with 30 rolls, at the 10% level. Too few sixes and too many sixes are both evidence against {m:H_0}, so the critical region has two parts, one in each tail. Split the level in half: 5% in each tail. Rejecting in the lower tail and rejecting in the upper tail are two ways to reject a true {m:H_0}, and their probabilities add, so halving keeps the total at most 10% (see Why it works, below).</p>
+    <p><b>An example first.</b> The games club from lesson 1 tests {m:H_0}: {m:p=frac(1, 6)} against {m:H_1}: {m:p!=frac(1, 6)}, with 30 rolls, at the 10% level. Too few sixes and too many sixes are both evidence against {m:H_0}, so the {term:critical-region|critical region} has two parts, one in each tail. Split the level in half: 5% in each tail. Rejecting in the lower tail and rejecting in the upper tail are two ways to reject a true {m:H_0}, and their probabilities add, so halving keeps the total at most 10% (see Why it works, below).</p>
     <ul class="tick">
       <li>Lower tail, from the cumulative function with {m:n=30}, {m:p=frac(1, 6)}: {m:P(X<=1)=0.029489}, at most 0.05, and {m:P(X<=2)=0.102790}, more than 0.05. So {m:X<=1}.</li>
       <li>Upper tail: {m:P(X>=10)=1-P(X<=9)=1-0.980294=0.019706}, at most 0.05, and {m:P(X>=9)=1-P(X<=8)=1-0.949434=0.050566}, more than 0.05. So {m:X>=10}.</li>
     </ul>
-    <p>The critical region is {m:X<=1} or {m:X>=10}. The actual significance level is the probability of both parts: {m:0.029489+0.019706=0.049195}, which is 0.0492.</p>
+    <p>The critical region is {m:X<=1} or {m:X>=10}. The {term:actual-significance-level|actual significance level} is the probability of both parts: {m:0.029489+0.019706=0.049195}, which is 0.0492.</p>
     <figure class="figure-lg">{fig:hypothesis-binomial-dice-regions}<figcaption>The distribution of the number of sixes if the dice is fair. Both hatched parts, 0 to 1 sixes and 10 or more sixes, make up the critical region.</figcaption></figure>
-    <p><b>With a p-value.</b> Suppose the club gets 9 sixes. That is above the mean, {m:30*frac(1, 6)=5}, so find the upper tail, {m:P(X>=9)=0.050566}, and compare it with half the level, 0.05. It is more, so do not reject {m:H_0}. Some books double the tail instead, {m:2*0.050566=0.101132}, and compare that with the whole level, 0.1. The decision is always the same.</p>
+    <p><b>With a {term:p-value|p-value}.</b> Suppose the club gets 9 sixes. That is above the {term:mean-and-variance-of-a-binomial|mean}, {m:30*frac(1, 6)=5}, so find the upper tail, {m:P(X>=9)=0.050566}, and compare it with half the level, 0.05. It is more, so do not reject {m:H_0}. Some books double the tail instead, {m:2*0.050566=0.101132}, and compare that with the whole level, 0.1. The decision is always the same.</p>
     <div class="key">
-      <p><b>Key idea:</b> a two-tailed test puts half the significance level in each tail.</p>
+      <p><b>Key idea:</b> a {term:two-tailed-test|two-tailed test} puts half the {term:significance-level|significance level} in each tail.</p>
       <ul class="tick">
         <li>The critical region has two parts: {m:X<=a}, where {m:a} is the largest value with {m:P(X<=a)} at most half the level, and {m:X>=b}, where {m:b} is the smallest value with {m:P(X>=b)} at most half the level.</li>
         <li>The actual significance level is {m:P(X<=a)+P(X>=b)}.</li>
@@ -547,18 +547,18 @@
     <h2>5. Conclusions in context</h2>
     <p>Every test follows the same steps, whichever method you use. Write each one down.</p>
     <div class="key">
-      <p><b>Key idea:</b> the steps of a hypothesis test.</p>
+      <p><b>Key idea:</b> the steps of a {term:hypothesis-test|hypothesis test}.</p>
       <ol>
-        <li>Say what {m:p} is in the context, and state {m:H_0}, {m:H_1} and the significance level.</li>
+        <li>Say what {m:p} is in the context, and state {m:H_0}, {m:H_1} and the {term:significance-level|significance level}.</li>
         <li>Give the distribution of {m:X} if {m:H_0} is true: {m:X sim B(n, p)}.</li>
-        <li>Find the p-value, or the critical region.</li>
-        <li>Compare: if the p-value is at most the level (in a two-tailed test, compare the tail with half the level), or {m:x} is in the critical region, reject {m:H_0}. Otherwise, do not reject {m:H_0}.</li>
+        <li>Find the {term:p-value|p-value}, or the {term:critical-region|critical region}.</li>
+        <li>Compare: if the p-value is at most the level (in a {term:two-tailed-test|two-tailed test}, compare the tail with half the level), or {m:x} is in the critical region, reject {m:H_0}. Otherwise, do not reject {m:H_0}.</li>
         <li>Write a conclusion in the context, which does not claim more than the evidence shows.</li>
       </ol>
     </div>
     <p><b>The conclusion.</b> A test uses one sample, so it can give evidence, but never proof. Start the conclusion with &ldquo;There is evidence at the 5% level to suggest that&rdquo; or &ldquo;There is not enough evidence at the 5% level to suggest that&rdquo;, and finish the sentence with the claim, in the words of the context. Do not write that {m:H_1} is proved, or that {m:H_0} is true or accepted: not rejecting {m:H_0} means only that the sample is not unusual enough to doubt it.</p>
-    <p><b>What the significance level means.</b> If {m:H_0} is true, the test rejects {m:H_0} with probability equal to the actual significance level, which is at most the stated level. A smaller level, such as 1%, makes that mistake less likely, but needs stronger evidence to reject {m:H_0}.</p>
-    <p><b>What this course does not need.</b> This page always uses the exact binomial distribution. OCR A and OCR MEI do not use a normal approximation inside a binomial test. Type I and Type II errors (the names for wrong decisions, and their probabilities) are not part of the A-level Mathematics content every board shares. Edexcel&rsquo;s specification leaves out Type I errors. For Type II errors, and for the other boards, check your own board&rsquo;s specification.</p>
+    <p><b>What the significance level means.</b> If {m:H_0} is true, the test rejects {m:H_0} with probability equal to the {term:actual-significance-level|actual significance level}, which is at most the stated level. A smaller level, such as 1%, makes that mistake less likely, but needs stronger evidence to reject {m:H_0}.</p>
+    <p><b>What this course does not need.</b> This page always uses the exact {term:binomial-distribution|binomial distribution}. OCR A and OCR MEI do not use a {term:normal-approximation|normal approximation} inside a binomial test. Type I and Type II errors (the names for wrong decisions, and their probabilities) are not part of the A-level Mathematics content every board shares. Edexcel&rsquo;s specification leaves out Type I errors. For Type II errors, and for the other boards, check your own board&rsquo;s specification.</p>
     <div class="worked">
       <h3>Worked example: a full test, written out</h3>
       <p>A battery maker says that 80% of its batteries last at least 300 hours. A tester thinks the proportion is lower. In a random sample of 40 of the maker&rsquo;s batteries, 27 last at least 300 hours. Carry out a test at the 5% level.</p>
@@ -630,9 +630,9 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from a result back to the level and the sample size</h2>
-    <p>So far you have started from a level and a sample, and ended with a decision. Now turn it round.</p>
+    <p>So far you have started from a level and a {term:sample|sample}, and ended with a decision. Now turn it round.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the level and the result to a decision: find the p-value, and compare. With 20 flips and 15 heads, the p-value is 0.0207, so the result is significant at 5%.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the level and the result to a decision: find the {term:p-value|p-value}, and compare. With 20 flips and 15 heads, the p-value is 0.0207, so the result is {term:significant|significant} at 5%.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From the result to the levels: the result is significant at every level at least as big as its p-value. From the level to the sample size: find the smallest {m:n} for which the test could ever reject {m:H_0}.</p></div>
     </div>
     <div class="worked">
@@ -651,8 +651,8 @@
       <p><b>Key idea:</b> the test can reject {m:H_0} only once its most extreme result is significant.</p>
       <ul class="tick">
         <li>If {m:H_1} says {m:p} is smaller, the most extreme result is no successes, with probability {m:(1-p)^n}.</li>
-        <li>If {m:H_1} says {m:p} is bigger, it is that every trial is a success, with probability {m:p^n}. For {m:H_0}: {m:p=0.85} against {m:H_1}: {m:p>0.85} at 5%: {m:0.85^18=0.053646} is too big and {m:0.85^19=0.045599} is not, so 19 trials.</li>
-        <li>In a two-tailed test, both extremes count, and each is compared with half the level: the test can reject once either one is at most half the level. For {m:H_0}: {m:p=0.65} against {m:H_1}: {m:p!=0.65} at 10%, no successes has probability {m:0.35^n}: {m:0.35^2=0.1225} is more than 0.05 and {m:0.35^3=0.042875} is not, so 3 trials (the other extreme, {m:0.65^n}, needs 7).</li>
+        <li>If {m:H_1} says {m:p} is bigger, it is that every {term:trial|trial} is a success, with probability {m:p^n}. For {m:H_0}: {m:p=0.85} against {m:H_1}: {m:p>0.85} at 5%: {m:0.85^18=0.053646} is too big and {m:0.85^19=0.045599} is not, so 19 trials.</li>
+        <li>In a {term:two-tailed-test|two-tailed test}, both extremes count, and each is compared with half the level: the test can reject once either one is at most half the level. For {m:H_0}: {m:p=0.65} against {m:H_1}: {m:p!=0.65} at 10%, no successes has probability {m:0.35^n}: {m:0.35^2=0.1225} is more than 0.05 and {m:0.35^3=0.042875} is not, so 3 trials (the other extreme, {m:0.65^n}, needs 7).</li>
       </ul>
     </div>
     <div class="worked faded">
@@ -715,15 +715,15 @@
 <section>
   <div class="wrap narrow">
     <h2>When this model fails</h2>
-    <p>A binomial test is only as good as the binomial model for {m:X} if {m:H_0} is true. Check each of these in the context before you trust a test.</p>
+    <p>A binomial test is only as good as the {term:binomial-distribution|binomial model} for {m:X} if {m:H_0} is true. Check each of these in the context before you trust a test.</p>
     <ul class="tick">
-      <li><b>The sample must be random.</b> The hypotheses are about a population, so the sample must represent it. A website that counts only the visitors who complete a feedback form has a self-selected sample: they may be the keenest visitors, and the test would say nothing reliable about all visitors.</li>
-      <li><b>The trials must be independent, with the same {m:p}.</b> If the trials affect each other (for example, friends who fill in a survey together and copy each other&rsquo;s answers), the spread of {m:X} is not binomial, and the p-value is wrong.</li>
-      <li><b>The test must be fixed before the data.</b> The hypotheses, the level and the sample size are chosen first. A researcher who adds people to a survey one at a time, and stops as soon as the result is significant, has many chances to reject {m:H_0}: the true probability of wrongly rejecting it is then much more than the stated level.</li>
+      <li><b>The sample must be random.</b> The hypotheses are about a population, so the sample must represent it. A website that counts only the visitors who complete a feedback form has a {term:self-selected-sample|self-selected sample}: they may be the keenest visitors, and the test would say nothing reliable about all visitors.</li>
+      <li><b>The {term:trial|trials} must be {term:independent-events|independent}, with the same {m:p}.</b> If the trials affect each other (for example, friends who fill in a survey together and copy each other&rsquo;s answers), the spread of {m:X} is not binomial, and the {term:p-value|p-value} is wrong.</li>
+      <li><b>The test must be fixed before the data.</b> The hypotheses, the level and the sample size are chosen first. A researcher who adds people to a survey one at a time, and stops as soon as the result is {term:significant|significant}, has many chances to reject {m:H_0}: the true probability of wrongly rejecting it is then much more than the stated level.</li>
     </ul>
     <p><b>A context where it is wrong.</b> A shop wants to test whether a new layout makes more visits to its website end in a purchase, so it counts the purchases in 40 visits made one evening. Several of those visits may be the same person coming back, so the visits are not independent. And evening shoppers may behave differently from daytime ones, so the sample does not represent all visits. A significant result could come from how the sample was chosen, not from the layout.</p>
     <div class="key">
-      <p><b>Key idea:</b> when you are asked to criticise a test, name the assumption that fails, and say <em>why</em> it fails in this context: who could not be in the sample, which trials affect each other, or what was decided after seeing the data.</p>
+      <p><b>Key idea:</b> when you are asked to criticise a test, name the {term:modelling-assumption|assumption} that fails, and say <em>why</em> it fails in this context: who could not be in the sample, which trials affect each other, or what was decided after seeing the data.</p>
     </div>
     <div class="q" data-type="mc" data-context="travel">
       <p class="qtext">A train company tests whether more than 20% of its passengers are unhappy with its seats. It uses the 40 passengers who wrote in last week to complain about a delay. What is the main problem with the test?</p>
@@ -1036,10 +1036,10 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the p-value is a tail, not one probability.</b> With many trials, every single count has a small probability, even the most likely one. What counts as evidence is being far from what {m:H_0} predicts. The tail collects your result and every result further away, so it measures how far out yours is.</li>
-      <li><b>Why the p-value and the critical region agree.</b> When {m:H_1} says {m:p} is bigger, the tail {m:P(X>=x)} gets smaller as {m:x} gets bigger. The critical region starts at the first {m:x} where that tail is at most the level. So {m:x} is in the region exactly when its p-value is at most the level.</li>
-      <li><b>Why the significance level is the chance of wrongly rejecting {m:H_0}.</b> If {m:H_0} is true, {m:X sim B(n, p)} with the value in {m:H_0}, and you reject exactly when {m:X} is in the critical region. So the probability of rejecting is the probability of that region: the actual significance level, which is at most the stated level.</li>
-      <li><b>Why a two-tailed test halves the level.</b> Rejecting in either tail are two separate ways to reject a true {m:H_0}. Their probabilities add, so to keep the total at most the level, each tail gets half.</li>
+      <li><b>Why the {term:p-value|p-value} is a tail, not one probability.</b> With many trials, every single count has a small probability, even the most likely one. What counts as evidence is being far from what {m:H_0} predicts. The tail collects your result and every result further away, so it measures how far out yours is.</li>
+      <li><b>Why the p-value and the {term:critical-region|critical region} agree.</b> When {m:H_1} says {m:p} is bigger, the tail {m:P(X>=x)} gets smaller as {m:x} gets bigger. The critical region starts at the first {m:x} where that tail is at most the level. So {m:x} is in the region exactly when its p-value is at most the level.</li>
+      <li><b>Why the {term:significance-level|significance level} is the chance of wrongly rejecting {m:H_0}.</b> If {m:H_0} is true, {m:X sim B(n, p)} with the value in {m:H_0}, and you reject exactly when {m:X} is in the critical region. So the probability of rejecting is the probability of that region: the {term:actual-significance-level|actual significance level}, which is at most the stated level.</li>
+      <li><b>Why a {term:two-tailed-test|two-tailed test} halves the level.</b> Rejecting in either tail are two separate ways to reject a true {m:H_0}. Their probabilities add, so to keep the total at most the level, each tail gets half.</li>
       <li><b>Why you choose {m:H_1} before the data.</b> If you looked first and then pointed {m:H_1} towards the result, a two-sided chance of rejecting would be tested as if it were one-sided, and the true chance of wrongly rejecting would be up to double the level.</li>
     </ul>
     <h2>Common traps</h2>

@@ -17,9 +17,10 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/stats/figures/binomial.mjs';
 import { isInPushIt } from './support/further-push-it.mjs';
+import { readStatsPage } from './support/stats-page-source.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-statistics', 'binomial.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = readStatsPage(PAGE);
 
 // ---------- this file's own binomial distribution ----------
 

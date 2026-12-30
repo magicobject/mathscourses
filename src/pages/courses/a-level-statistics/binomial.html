@@ -85,18 +85,18 @@
 <section>
   <div class="wrap narrow">
     <h2>1. When is a situation binomial?</h2>
-    <p><b>Random variables.</b> A random variable is a number that comes from chance, such as the number of sixes in 10 rolls of a dice. It is written with a capital letter, {m:X}. A value it can take is written with a small letter, {m:x}. {m:P(X=3)} means &ldquo;the probability that {m:X} takes the value 3&rdquo;. The probabilities of all the values add up to 1.</p>
-    <p><b>Trials and successes.</b> Each roll of the dice is a <em>trial</em>. Each trial has two outcomes: a six, which we call a <em>success</em>, or not a six, a <em>failure</em>. &ldquo;Success&rdquo; is only the name of the outcome you are counting. It need not be good: when you count faulty light bulbs, a faulty bulb is a success.</p>
-    <p><b>An example first.</b> Roll a fair dice 10 times, and let {m:X} be the number of sixes. There are 10 trials. Each one is a six (success) or not (failure). The probability of a six is {m:frac(1, 6)} on every roll. One roll does not change the next, so the rolls are <em>independent</em>. These four facts make {m:X} a binomial random variable.</p>
+    <p><b>Random variables.</b> A {term:random-variable|random variable} is a number that comes from chance, such as the number of sixes in 10 rolls of a dice. It is written with a capital letter, {m:X}. A value it can take is written with a small letter, {m:x}. {m:P(X=3)} means &ldquo;the probability that {m:X} takes the value 3&rdquo;. The probabilities of all the values add up to 1.</p>
+    <p><b>Trials and {term:success|successes}.</b> Each roll of the dice is a {term:trial|<em>trial</em>}. Each trial has two outcomes: a six, which we call a <em>success</em>, or not a six, a <em>failure</em>. &ldquo;Success&rdquo; is only the name of the outcome you are counting. It need not be good: when you count faulty light bulbs, a faulty bulb is a success.</p>
+    <p><b>An example first.</b> Roll a fair dice 10 times, and let {m:X} be the number of sixes. There are 10 trials. Each one is a six (success) or not (failure). The probability of a six is {m:frac(1, 6)} on every roll. One roll does not change the next, so the rolls are {term:independent-events|<em>independent</em>}. These four facts make {m:X} a binomial random variable.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:X} has a binomial distribution when it counts the successes in trials where</p>
+      <p><b>Key idea:</b> {m:X} has a {term:binomial-distribution|binomial distribution} when it counts the successes in trials where</p>
       <ul class="tick">
         <li>there is a fixed number of trials, {m:n};</li>
         <li>each trial has two outcomes, success or failure;</li>
         <li>the probability of success, {m:p}, is the same on every trial;</li>
         <li>the trials are independent: the outcome of one trial does not change the probability for any other.</li>
       </ul>
-      <p>Then you write {m:X sim B(n, p)}, read &ldquo;{m:X} has the binomial distribution with {m:n} trials and probability {m:p}&rdquo;. {m:X} can take the values {m:0, 1, 2, "..."~, n}. The numbers {m:n} and {m:p} are called the <em>parameters</em> of the distribution.</p>
+      <p>Then you write {m:X sim B(n, p)}, read &ldquo;{m:X} has the binomial distribution with {m:n} trials and probability {m:p}&rdquo;. {m:X} can take the values {m:0, 1, 2, "..."~, n}. The numbers {m:n} and {m:p} are called the {term:parameter|<em>parameters</em>} of the distribution.</p>
     </div>
     <div class="worked">
       <h3>Worked example: writing the distribution</h3>
@@ -188,7 +188,7 @@
   <div class="wrap narrow">
     <h2>2. The probability of exactly x successes</h2>
     <p><b>An example first.</b> A fair dice is rolled 4 times, and {m:X} is the number of sixes, so {m:X sim B(4, frac(1, 6))}. What is {m:P(X=2)}?</p>
-    <p>Write S for a six and F for any other score. One way to get two sixes is SSFF. The rolls are independent, so multiply: {m:frac(1, 6)*frac(1, 6)*frac(5, 6)*frac(5, 6)=frac(25, 1296)}.</p>
+    <p>Write S for a six and F for any other score. One way to get two sixes is SSFF. The rolls are {term:independent-events|independent}, so multiply: {m:frac(1, 6)*frac(1, 6)*frac(5, 6)*frac(5, 6)=frac(25, 1296)}.</p>
     <p>But SSFF is not the only order. The two sixes can be on any 2 of the 4 rolls: SSFF, SFSF, SFFS, FSSF, FSFS and FFSS. That is 6 orders, and each has the same probability, {m:frac(25, 1296)}. The number of orders is the number of ways to choose which 2 of the 4 rolls are sixes, {m:nCr(4, 2)=6}. It is the same counting as choosing brackets in a binomial expansion.</p>
     <figure class="figure-lg">{fig:binomial-six-orders}<figcaption>Every row has two sixes and two other scores, so every row has the same four factors, in a different order.</figcaption></figure>
     <p>So {m:P(X=2)=6*frac(25, 1296)=frac(150, 1296)=0.1157} to 4 decimal places.</p>
@@ -302,7 +302,7 @@
     <p>{m:P(X=0)=0.6^5=0.07776} and {m:P(X=1)=5*0.4*0.6^4=0.2592}.</p>
     <p>{m:P(X<=1)=0.07776+0.2592=0.33696}.</p>
     <figure class="figure-lg">{fig:binomial-five-trials}<figcaption>{m:X sim B(5, 0.4)}. {m:P(X<=1)} is the total height of the first two bars, at {m:x=0} and {m:x=1}.</figcaption></figure>
-    <p>A probability such as {m:P(X<=x)}, which adds up every value from 0 to {m:x}, is called a <em>cumulative probability</em>. With 30 trials, {m:P(X<=12)} would need 13 probabilities added. Your calculator does this in one step with its <b>binomial cumulative distribution function</b> (on this page, the binomial cumulative function). Enter the lower value (if your calculator asks for one), the upper value {m:x}, the number of trials {m:n} and the probability {m:p}, matching each number to its label. Some calculators also ask for a lower value: for {m:P(X<=x)}, enter 0 as the lower value. It gives {m:P(X<=x)}. Check yours on the example above: lower value 0 (if it asks), upper value 1, {m:n=5}, {m:p=0.4} shows 0.33696.</p>
+    <p>A probability such as {m:P(X<=x)}, which adds up every value from 0 to {m:x}, is called a {term:cumulative-probability|<em>cumulative probability</em>}. With 30 trials, {m:P(X<=12)} would need 13 probabilities added. Your calculator does this in one step with its <b>binomial {term:cumulative-distribution-function|cumulative distribution function}</b> (on this page, the binomial cumulative function). Enter the lower value (if your calculator asks for one), the upper value {m:x}, the number of trials {m:n} and the probability {m:p}, matching each number to its label. Some calculators also ask for a lower value: for {m:P(X<=x)}, enter 0 as the lower value. It gives {m:P(X<=x)}. Check yours on the example above: lower value 0 (if it asks), upper value 1, {m:n=5}, {m:p=0.4} shows 0.33696.</p>
     <p><b>Less than.</b> {m:X} only takes whole numbers. So {m:X<6} means {m:X} is 5 or less: {m:P(X<6)=P(X<=5)}. The binomial cumulative function only gives &ldquo;less than or equal to&rdquo;, so change a &ldquo;less than&rdquo; first.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:P(X<=x)=P(X=0)+P(X=1)+"..."+P(X=x)}. Get it from the binomial cumulative distribution function with {m:n}, {m:p} and the upper value {m:x}.</p>
@@ -399,7 +399,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. At least x, and more than x</h2>
-    <p>The binomial cumulative function only gives {m:P(X<=x)}. For &ldquo;at least&rdquo; and &ldquo;more than&rdquo;, use the <em>complement</em>: the outcomes that are left over.</p>
+    <p>The binomial cumulative function only gives {m:P(X<=x)}. For &ldquo;at least&rdquo; and &ldquo;more than&rdquo;, use the {term:complement|<em>complement</em>}: the outcomes that are left over.</p>
     <p><b>An example first.</b> Go back to {m:X sim B(5, 0.4)}. &ldquo;At least 2&rdquo; is {m:X>=2}: the values 2, 3, 4 and 5. Every other value, 0 or 1, is in {m:X<=1}. The two lists cover every value once, and all the probabilities add up to 1. So</p>
     <p>{m:P(X>=2)=1-P(X<=1)=1-0.33696=0.66304}.</p>
     <p>Notice that the complement of {m:X>=2} ends at 1, not 2. Ending it at 2 is a common slip.</p>
@@ -601,9 +601,9 @@
   <div class="wrap narrow">
     <h2>6. The mean of a binomial distribution</h2>
     <p><b>An example first.</b> A spinner lands on blue with probability 0.2, and it is spun 30 times. On average, one spin in every 5 is blue. So in 30 spins you expect about {m:30*0.2=6} blues. You will not get exactly 6 every time, but if the 30 spins were repeated many times, the average number of blues would be close to 6.</p>
-    <p>That long-run average is the <em>mean</em> of the distribution, written {m:mu} (the Greek letter mu). For any binomial distribution it is {m:n} times {m:p}. Why it works, at the end of the page, gives the reason.</p>
+    <p>That long-run average is the {term:mean-and-variance-of-a-binomial|<em>mean</em>} of the distribution, written {m:mu} (the Greek letter mu). For any {term:binomial-distribution|binomial distribution} it is {m:n} times {m:p}. Why it works, at the end of the page, gives the reason.</p>
     <div class="key">
-      <p><b>Key idea:</b> if {m:X sim B(n, p)}, the mean of {m:X} is {m:mu=np}.</p>
+      <p><b>Key idea:</b> if {m:X sim B(n, p)}, the {term:mean-and-variance-of-a-binomial|mean} of {m:X} is {m:mu=np}.</p>
       <ul class="tick">
         <li>The mean need not be a whole number: for {m:B(12, 0.35)} it is {m:12*0.35=4.2}, a value {m:X} can never take.</li>
         <li>How spread out a binomial distribution is has its own formula, taught in Part 2, in The normal approximation to the binomial.</li>
@@ -693,7 +693,7 @@
     <h2>Flip it: from a probability back to n or p</h2>
     <p>So far you have used {m:n} and {m:p} to find a probability. Now turn it round: you are given a probability, and you find {m:n} or {m:p}.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From {m:n} and {m:p} to a probability: put them into the formula or the calculator. With 3 trials and {m:p=0.2}, the probability of at least one success is {m:1-0.8^3=1-0.512=0.488}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From {m:n} and {m:p} to a probability: put them into the formula or the calculator. With 3 {term:trial|trials} and {m:p=0.2}, the probability of at least one {term:success|success} is {m:1-0.8^3=1-0.512=0.488}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From a probability to {m:n} or {m:p}: write an equation or inequality, then solve it, or try values of {m:n} one at a time. In general {m:P(X>=1)=1-(1-p)^n}, and you solve for the letter you do not know.</p></div>
     </div>
     <div class="worked">
@@ -779,11 +779,11 @@
 <section>
   <div class="wrap narrow">
     <h2>When this model fails</h2>
-    <p>A binomial model is only as good as its four conditions. Check each one in the context before you use it.</p>
+    <p>A {term:binomial-distribution|binomial model} is only as good as its four conditions. Check each one in the context before you use it.</p>
     <ul class="tick">
       <li><b>No fixed number of trials.</b> &ldquo;Roll until a six comes&rdquo; has no fixed {m:n}, so the number of rolls is not binomial.</li>
       <li><b>The probability changes.</b> Taking items without putting them back changes {m:p} after each one, as with the cards in lesson 1. If the group is very large, such as 20 light bulbs tested from a batch of 100&nbsp;000, removing a few changes {m:p} by a tiny amount, and the binomial is still a good model.</li>
-      <li><b>The trials are not independent.</b> One cold in a household makes the others more likely to catch it. Seeds in one tray share the same soil and water, so a dry tray can make many fail together.</li>
+      <li><b>The trials are not {term:independent-events|independent}.</b> One cold in a household makes the others more likely to catch it. Seeds in one tray share the same soil and water, so a dry tray can make many fail together.</li>
       <li><b>Not a count of successes.</b> The total score on 10 dice is not binomial: it adds up scores from 1 to 6, rather than counting how many trials gave one outcome. A trial with several outcomes is fine if you group them into two, such as &ldquo;a six&rdquo; and &ldquo;not a six&rdquo;, and count one kind.</li>
     </ul>
     <p><b>A context where it is wrong.</b> Count the rainy days in a week, and try {m:B(7, p)}. Rain on one day makes rain the next day more likely, because weather systems last for days, so the days are not independent. And the chance of rain changes with the season, so {m:p} is not the same all year. A binomial model would get the spread of the counts wrong: weeks with no rain and weeks with rain every day would both happen more often than the model says.</p>
@@ -1113,10 +1113,10 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why {m:nCr(n, x)} appears.</b> An outcome with {m:x} successes is a row of {m:n} letters, {m:x} of them S. Choosing which {m:x} places hold the S is choosing {m:x} things from {m:n}, which can be done in {m:nCr(n, x)} ways. Each row has the same probability {m:p^x(1-p)^(n-x)}, because the trials are independent, so you multiply that by the number of rows.</li>
+      <li><b>Why {m:nCr(n, x)} appears.</b> An outcome with {m:x} successes is a row of {m:n} letters, {m:x} of them S. Choosing which {m:x} places hold the S is choosing {m:x} things from {m:n}, which can be done in {m:nCr(n, x)} ways. Each row has the same probability {m:p^x(1-p)^(n-x)}, because the trials are {term:independent-events|independent}, so you multiply that by the number of rows.</li>
       <li><b>Why the probabilities add up to 1.</b> The terms {m:nCr(n, x)p^x(1-p)^(n-x)} are the terms of the binomial expansion of {m:(p+(1-p))^n}. That is {m:1^n=1}. This is where the distribution gets its name.</li>
       <li><b>Why {m:P(X<x)=P(X<=x-1)}.</b> {m:X} is a count, so it is a whole number. The whole numbers less than {m:x} are the ones up to {m:x-1}.</li>
-      <li><b>Why the complement works.</b> Every value of {m:X} is either at most {m:x-1} or at least {m:x}, never both. So {m:P(X<=x-1)+P(X>=x)=1}.</li>
+      <li><b>Why the {term:complement|complement} works.</b> Every value of {m:X} is either at most {m:x-1} or at least {m:x}, never both. So {m:P(X<=x-1)+P(X>=x)=1}.</li>
       <li><b>Why the mean is {m:np}.</b> Think of each trial as scoring 1 for a success and 0 for a failure. One trial scores 1 with probability {m:p}, so its average score is {m:1p+0(1-p)=p}. {m:X} is the total score of {m:n} trials. The average of a total is the total of the averages (over many repeats, every trial&rsquo;s scores add into the total), so the average of {m:X} is {m:n} lots of {m:p}: {m:np}.</li>
       <li><b>Why independence matters.</b> The formula multiplies the probabilities of the trials. You can only multiply like that when one trial does not change the others.</li>
     </ul>
