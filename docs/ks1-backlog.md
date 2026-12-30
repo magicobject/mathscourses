@@ -34,11 +34,14 @@ and reason again, and every new line is recorded before it is pushed.
    "Dot looks at you"; a cone seen from its base; tally pictures as the things to choose.
 8. **Built 30 Dec 2026.** **Pip, Dot and Duck are seen more (R18).** One small, still picture beside the heading of the story, of "Pip shows
    you" and of the last step, never beside the child's own work (`src/book/ks1/characters.mjs`). Dot beside a slip message is not built.
-9. **A check that a child is ready for Year 3**, linking on to the KS2 missions, as KS3 and GCSE have for their start.
+9. **Built 30 Dec 2026.** **Ready for Year 3.** The check already existed: "Ready for Year 3?" (`/courses/ks2/y3-ready.html`), a warm-up on Year 2.
+   The last KS1 mission now hands over to it, and so does the parents' guide. Left (KS2 plan): a "Missed Year 2? Start here" link back.
 10. **Built 30 Dec 2026.** **"Hide the Listen buttons" in Reading options does nothing on a mission** (`.ks1 .ks1-step > .ks1-listen` in `ks1.css` outranked the shared rule). It works now.
 11. **Built 30 Dec 2026.** **Tidy up.** Removed the Courses page's unused "coming soon" card code (`data-double-click-href` in `main.js`, `.card-soon`
     in `style.css`), and "a work in progress" from the description of the course map on the Introduction page.
-12. **The footer on every page leaves KS1 out** ("courses for KS2, KS3, GCSE and A level"). It is a shared template, so it runs every test.
+12. **KS1 is missing from the main site's words; the owner to choose.** The footer says "courses for KS2, KS3, GCSE and A level, with a page
+    for teachers on every course", and the Teachers page and the 404 page say every course has one. KS1 has none. Either write a KS1
+    page for teachers and add KS1 to the footer, or change the wording in all three.
 
 ## 2. Needs a device
 

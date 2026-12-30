@@ -48,8 +48,10 @@ export const ENDING_WORDS = Object.freeze({
   next: 'What comes next?',
   go: 'Go to the next one',
   lastOne: 'That is the last one.',
-  backToAll: 'All missions', // the same words as the button at the top of every mission
 });
+
+/** Where the last mission hands over: the first KS2 mission, a warm-up on Year 2 (docs/ks1-plan.md section 8). */
+export const HAND_OVER = Object.freeze({ title: 'Ready for Year 3?', href: '../ks2/y3-ready.html' });
 
 const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -62,7 +64,9 @@ export function renderEnding(next, taste) {
     return `<div class="ks1-ending">
   ${MEDAL}
   <p class="ks1-ending-lead">${ENDING_WORDS.lastOne}</p>
-  <p><a class="ks1-ending-go" href="index.html">${ENDING_WORDS.backToAll}</a></p>
+  <h3 class="ks1-ending-lead">${ENDING_WORDS.next}</h3>
+  <p class="ks1-ending-title">${esc(HAND_OVER.title)}</p>
+  <p><a class="ks1-ending-go" href="${HAND_OVER.href}">${ENDING_WORDS.go}<span class="ks1-visually-hidden">: ${esc(HAND_OVER.title)}</span></a></p>
 </div>`;
   }
   return `<div class="ks1-ending">
