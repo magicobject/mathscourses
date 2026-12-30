@@ -542,9 +542,10 @@ body.ks1-nav-in-view .to-top, body.ks1-nav-in-view .ks1-print-tools { display: n
 main.ks1 .q .solution, main.ks1 .ks1-q .solution { font-size: 1.5rem; line-height: 1.4; }
 /* A shape in a reason is a reminder of the question's, so it is small, and two to compare stand side by side. */
 main.ks1 .solution > .ks1-parts { display: inline-block; width: 45%; max-width: 9rem; margin-right: .5rem; vertical-align: top; }
-/* So do two groups, shapes, clocks or turns, and a tall group is held to 16rem, so that the words are not pushed off a phone's screen. */
+/* So do two shapes or two turns, and a tall group is held to 16rem, so that the words are not pushed off a phone's screen.
+   Clocks and rows of things keep the full width: at half of it their numbers and counters are too small to read. */
 main.ks1 .solution > .ks1-objects { max-height: 16rem; }
-main.ks1 .solution > :is(.ks1-objects, .ks1-counted, .ks1-clock, .ks1-turn-picture):is(:has(+ svg), svg + svg) { display: inline-block; width: 45%; margin-right: .5rem; vertical-align: top; }
+main.ks1 .solution > :is(.ks1-counted, .ks1-turn-picture):is(:has(+ svg), svg + svg) { display: inline-block; width: 45%; margin-right: .5rem; vertical-align: top; }
 main.ks1 .q .solution p, main.ks1 .ks1-q .solution p { font-size: inherit; margin: .35rem 0; }
 main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.5rem; line-height: 1.4; }
 @media (max-width: 400px) { main.ks1 .q .solution, main.ks1 .ks1-q .solution, main.ks1 .q-help .rungs li, main.ks1 .ks1-q .ladder li { font-size: 1.25rem; } }
