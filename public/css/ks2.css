@@ -350,6 +350,23 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 .ks2 .stk-paper { fill: var(--ks2-paper); stroke: var(--ks2-ink); stroke-width: 3; }
 .ks2 .stk-acc { fill: var(--acc); stroke: var(--ks2-ink); stroke-width: 3; stroke-linejoin: round; }
 .ks2 .stk-ink { fill: var(--ks2-ink); }
+/* The Challenge ribbon, and the sticker while it fills (30 Dec 2026): a finished slice is the year accent, the rest paper. */
+.ks2 .stk-ribbon { stroke-width: 2; }
+.ks2 .stk-star { fill: var(--ks2-paper); }
+.ks2 .stk-slice { fill: var(--ks2-paper); stroke: var(--ks2-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.ks2 .stk-slice.is-done { fill: var(--acc); }
+.ks2 .stk-middle { fill: var(--tint); stroke: var(--ks2-ink); stroke-width: 1.5; }
+.ks2 .ks2-hero-sticker { display: inline-flex; align-items: center; gap: .75rem; margin-top: .75rem; padding: .5rem 1rem .5rem .5rem; border-radius: 1.25rem; background: var(--ks2-paper); }
+.ks2 .ks2-hero-sticker .ks2-sticker { width: 4.5rem; height: 4.5rem; }
+.ks2 .ks2-hero-sticker p { margin: 0; color: var(--ks2-ink); font-weight: 700; }
+.ks2 .ks2-part-done { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; font-size: 1.15rem; color: var(--ks2-ink); }
+.ks2 .ks2-part-done .ks2-sticker { width: 4.5rem; height: 4.5rem; }
+.ks2 .ks2-part-done a:not(.btn):not(.term) { display: inline-block; min-height: 44px; padding: .5rem 0; color: var(--ks2-ink); }
+/* Drawn only when motion is allowed (ks2-stickers.mjs); it never sits over anything a child can press. */
+.ks2 .ks2-sparkle { position: absolute; top: 1.6rem; right: .75rem; width: 72px; height: 40px; pointer-events: none; opacity: 0; }
+.ks2 .ks2-sparkle polygon { fill: var(--acc); }
+@media (prefers-reduced-motion: no-preference) { .ks2 .ks2-sparkle { animation: ks2-sparkle .85s ease-out 1; } }
+@keyframes ks2-sparkle { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1) translateY(-6px); } }
 
 /* A mission page: the panel under the I can list, and the message under the last question. */
 .ks2 .ks2-sticker-panel, .ks2 .ks2-earned { margin: 1.25rem 0; padding: 1rem 1.25rem; border: 3px solid var(--acc); border-radius: 1.25rem; background: var(--tint); color: var(--ks2-ink); }
@@ -494,3 +511,4 @@ body:has(main.ks2) .to-top { bottom: 14px; }
   /* the larger digits sit a little lower, clear of the ticks */
   .ks2 .ks2-qline text{font-size:31px;transform:translateY(4px);}
 }
+@media print { .ks2 .ks2-hero-sticker { display: none; } }
