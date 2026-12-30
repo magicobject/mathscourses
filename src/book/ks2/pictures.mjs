@@ -33,7 +33,7 @@ function groups(count, each) {
   }
   return {
     width: perRow * (w + 10) - 10 + 2 * TOP, height: Math.ceil(count / perRow) * (h + 10) - 10 + 2 * TOP, shapes,
-    title: 'Rings with counters inside', desc: `Counters in each ring: ${Array(count).fill(each).join(', ')}.`,
+    title: 'Rings with counters inside', desc: `${plural(count, 'ring')}. Counters in each ring: ${Array(count).fill(each).join(', ')}.`,
   };
 }
 

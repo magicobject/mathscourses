@@ -38,16 +38,17 @@ export const BUILDERS = {
     tapped: (x, y) => (y > 52 ? parts : 0) + Math.min(parts - 1, Math.floor((x - 3) / (260 / parts))) + 1,
   }),
   rows: ({ rows, total }) => ({
-    most: Math.floor(total / rows), less: 'Take 1 tile from every row', more: 'Put 1 more tile in every row', answer: (n) => n,
-    words: (n) => `${rows} rows of ${n}. ${plural(total - n * rows, 'tile')} left over.`,
-    width: 266, height: rows * 24 + 26 + Math.ceil(total / 16) * 16,
+    // Room for more than there are tiles: stopping at the answer would give it away.
+    most: 12, less: 'Take 1 tile from every row', more: 'Put 1 more tile in every row', answer: (n) => n,
+    words: (n) => (n * rows > total ? `${rows} rows of ${n} need ${n * rows} tiles. You have ${total}.` : `${rows} rows of ${n}. ${plural(total - n * rows, 'tile')} left over.`),
+    width: 266, height: rows * 24 + 20 + Math.ceil(total / 12) * 21,
     draw(n) {
       const shapes = [];
       for (let r = 0; r < rows; r += 1) {
         shapes.push(rect(3, 3 + r * 24, 260, 22, 'pz-ghost'));
-        for (let c = 0; c < n; c += 1) shapes.push(rect(5 + c * 21, 4 + r * 24, 20, 20, 'pz-tile'));
+        for (let c = 0; c < n; c += 1) shapes.push(rect(5 + c * 21, 4 + r * 24, 20, 20, r * n + c < total ? 'pz-tile' : 'pz-ghost'));
       }
-      for (let i = 0; i < total - n * rows; i += 1) shapes.push(rect(5 + (i % 16) * 16, rows * 24 + 20 + Math.floor(i / 16) * 16, 13, 13, 'pz-tile'));
+      for (let i = 0; i < total - n * rows; i += 1) shapes.push(rect(5 + (i % 12) * 21, rows * 24 + 16 + Math.floor(i / 12) * 21, 18, 18, 'pz-tile'));
       return shapes;
     },
     tapped: (x, y) => (y <= rows * 24 + 3 ? Math.floor((x - 5) / 21) + 1 : null),
@@ -122,6 +123,13 @@ export function initBuild(question) {
   answerBox.addEventListener('input', () => drawAnswer(answerBox.value.trim()));
   const lock = () => { locked = true; for (const control of [less, more]) control.disabled = true; };
   question.addEventListener('mc-solved', lock);
+  // "I'm ready to try again": the box is cleared by book.mjs, and the picture starts from nothing too.
+  question.addEventListener('q-reset', () => {
+    locked = false;
+    for (const control of [less, more]) control.disabled = false;
+    made = 0;
+    show();
+  });
 
   form.before(make('div', { class: 'manip manip-ready pz-builder' },
     make('p', { class: 'manip-help', text: 'Press + and −, or tap the picture. Your number goes in the box.' }), picture, words, make('div', { class: 'manip-row' }, less, more), announce));

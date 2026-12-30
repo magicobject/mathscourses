@@ -83,6 +83,23 @@ test('answers saved before the picture puzzles came still tick the same question
   await expect(puzzleAt(page, 1).locator('.qnum')).toHaveText('A');
 });
 
+test('the tiles do not run out at the answer, and "I am ready to try again" gives back an empty picture', async ({ page }) => {
+  await page.goto(addressOf('y5-factors-primes'));
+  const build = puzzleAt(page, 2);
+  const more = build.locator('.pz-step').last();
+  for (let i = 0; i < 9; i += 1) await more.click();
+  await expect(build.locator('.manip-total')).toHaveText('4 rows of 9 need 36 tiles. You have 32.');
+  await build.getByRole('button', { name: 'Check' }).click();
+  await expect(build.locator('.q-feedback')).toContainText('4 rows of 9 need 36 tiles');
+  await build.locator('.pz-step').first().click();
+  await build.getByRole('button', { name: 'Check' }).click();
+  await expect(build).toHaveClass(/q-correct/);
+  await expect(more).toBeDisabled();
+  await build.evaluate((question) => question.dispatchEvent(new CustomEvent('q-reset')));
+  await expect(more).toBeEnabled();
+  await expect(build.locator('.manip-total')).toHaveText('4 rows of 0. 32 tiles left over.');
+});
+
 test('tapping the picture builds it too, typing in the box draws it, and a wrong one gets its own message', async ({ page }) => {
   await page.goto(addressOf('y3-tables-3-4-8'));
   const build = puzzleAt(page, 2);

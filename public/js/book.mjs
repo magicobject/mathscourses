@@ -1698,7 +1698,7 @@ function addListenButtons(root = document) {
     const number = node.querySelector('.qnum')?.textContent;
     const isEntry = node.classList.contains('g-entry');
     const entryName = isEntry ? node.querySelector('h3')?.firstChild?.textContent.trim() : '';
-    const btn = el('button', { type: 'button', class: 'listen', 'aria-pressed': 'false', 'data-label': isEntry ? `the glossary entry for ${entryName}` : number ? `question ${number}` : 'this key idea', text: 'Listen' });
+    const btn = el('button', { type: 'button', class: 'listen', 'aria-pressed': 'false', 'data-label': isEntry ? `the glossary entry for ${entryName}` : number ? `${node.closest('[data-picture]') ? 'picture puzzle' : 'question'} ${number}` : 'this key idea', text: 'Listen' });
     btn.setAttribute('aria-label', `Listen to ${btn.dataset.label}`);
     btn.addEventListener('click', async () => {
       // A press while a voice is loading is ignored, so three quick presses never give three overlapping clips.

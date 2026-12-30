@@ -292,6 +292,7 @@ new MutationObserver(padAll).observe(document.querySelector('main.ks2') ?? docum
 // Phones: the grown-up parts fold away (UX review 30 Nov 2026), and "Start the mission" moves focus to the first lesson heading. Both live in ks-ui.mjs.
 initFolds('ks2');
 initStartFocus('ks2-start');
+initStartFocus('ks2-pictures-link');
 
 // ---------- the hub: one switch shows the curriculum wording on every card (for grown-ups) ----------
 const hub = document.querySelector('main.ks2[data-book-page="hub"]');
