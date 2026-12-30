@@ -146,16 +146,16 @@ export const GLOSSARY_ENTRIES = [
   {
     id: 'class-boundary', term: 'Class boundary', strand,
     def: 'A value where one class of grouped data ends and the next begins. For values rounded to the nearest unit, it is half a unit beyond the numbers written.',
-    example: 'Masses to the nearest gram in the class 60–66 lie between the class boundaries 59.5 and 66.5.',
-    watch: 'Ages in completed years are not rounded: the class 60–66 years runs from 60 up to 67.',
+    example: 'Masses to the nearest gram in the class 80–86 lie between the class boundaries 79.5 and 86.5.',
+    watch: 'Ages in completed years are not rounded: the class 80–86 years runs from 80 up to 87.',
     aka: ['lower class boundary', 'upper class boundary'],
     see: ['class-width'],
   },
   {
     id: 'class-width', term: 'Class width', strand,
     def: 'The distance from the lower class boundary to the upper class boundary of a class.',
-    example: 'The class with boundaries 59.5 and 66.5 has width 66.5 − 59.5 = 7.',
-    watch: 'Use the boundaries, not the numbers written. For 60–66 to the nearest unit the width is 7, not 6.',
+    example: 'The class with boundaries 79.5 and 86.5 has width 86.5 − 79.5 = 7.',
+    watch: 'Use the boundaries, not the numbers written. For 80–86 to the nearest unit the width is 7, not 6.',
     see: ['class-boundary', 'frequency-density'],
   },
   {
