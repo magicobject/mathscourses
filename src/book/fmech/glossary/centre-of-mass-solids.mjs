@@ -32,7 +32,7 @@ export const GLOSSARY_ENTRIES = [
     id: 'density',
     term: 'Density',
     strand: 'fm-centres',
-    def: 'The mass of each cubic metre of a material, in kilograms per cubic metre, written rho. For a rod it can mean the mass of each metre of length. The mass of a piece is its density times its volume.',
+    def: 'The mass of each cubic metre of a material, in kilograms per cubic metre, written ρ (the Greek letter rho). For a rod it can mean the mass of each metre of length. The mass of a piece is its density times its volume.',
     example: 'A cone of volume 0.02 cubic metres made of a material of density 500 kilograms per cubic metre has a mass of 10 kilograms.',
     watch: 'When two parts have different densities, multiply each volume by its own density before using the table: the volumes alone are no longer in proportion to the masses.',
     see: ['uniform', 'centre-of-mass'],
