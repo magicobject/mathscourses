@@ -2,8 +2,8 @@ import { test, expect } from './support/fixtures';
 import { ALEVEL_PAGES } from './support/alevel-pages';
 
 // On a phone, a formula must not run past the edge of the block that holds it, or, a little wider than its text, past the
-// edge of the card around it: seen whole in the card's margin is better than in a box that hides its end. Long formulas are cut at their equals
-// signs (and long pieces at + or -) by the build, so they wrap; a formula that cannot wrap would show up here.
+// edge of the card around it: seen whole in the card's margin is better than in a box that hides its end.
+// Long formulas are cut at their equals signs (and long pieces at + or -) by the build, so they wrap; a formula that cannot wrap would show up here.
 // The page script hides hints, solutions, wrong-answer notes and options until a student asks, so they are forced
 // visible first, and closed "Check my answer" blocks are opened. A formula that still has no size is a failure,
 // not a skip: it was not measured.
@@ -29,11 +29,15 @@ for (const bookPage of ALEVEL_PAGES) {
         if (m.closest('.eq')) continue; // a display equation scrolls inside its own box
         const holder = (el.parentElement as HTMLElement).closest('p, li, figcaption, h2, h3, td, th, summary, div') as HTMLElement;
         const textRight = holder.getBoundingClientRect().right - parseFloat(getComputedStyle(holder).paddingRight || '0');
-        const card = scroller || holder.closest('td, th') ? null : holder.closest('.q, .worked, .flip-side, .key, .callout, .g-entry');
+        const mathBox = m.getBoundingClientRect();
+        // A <math> element can be narrower than what it draws, so its own scroll width counts too.
+        const mathRight = mathBox.left + Math.max(mathBox.width, m.scrollWidth);
+        const drawnRight = scroller ? box.right : Math.max(box.right, mathRight);
+        const card = scroller || m.closest('button, label') || holder.closest('td, th') ? null : holder.closest('.q, .worked, .flip-side, .key, .callout, .g-entry');
         // The full stop kept beside a formula may sit on the card's edge; the formula itself may not cross it.
-        const isInCard = card !== null && m.getBoundingClientRect().right <= card.getBoundingClientRect().right + 1;
-        const isPastScreen = box.right > document.documentElement.clientWidth + 1;
-        if ((box.right > textRight + 2 && !isInCard) || isPastScreen) out.push(`${Math.round(box.right - textRight)}px too wide: ${name}`);
+        const isInCard = card !== null && mathRight <= card.getBoundingClientRect().right + 1;
+        const isPastScreen = drawnRight > document.documentElement.clientWidth + 1;
+        if ((drawnRight > textRight + 2 && !isInCard) || isPastScreen) out.push(`${Math.round(drawnRight - textRight)}px too wide: ${name}`);
       }
       return out;
     });
