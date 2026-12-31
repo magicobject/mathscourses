@@ -163,8 +163,8 @@ function optionPicture(picture) {
   return `${openSvg(picture, 'aria-hidden="true" focusable="false"')}${picture.shapes}</svg><span class="sr-only">${picture.desc}</span>`;
 }
 
-function figurePicture(picture, id) {
-  return `<figure class="figure qfig">${openSvg(picture, `role="img" aria-labelledby="${id}-t ${id}-d"`)}<title id="${id}-t">${picture.title}</title><desc id="${id}-d">${picture.desc}</desc>${picture.shapes}</svg></figure>`;
+export function figurePicture(picture, id, cls = 'figure qfig') {
+  return `<figure class="${cls}">${openSvg(picture, `role="img" aria-labelledby="${id}-t ${id}-d"`)}<title id="${id}-t">${picture.title}</title><desc id="${id}-d">${picture.desc}</desc>${picture.shapes}</svg></figure>`;
 }
 
 /** Swap every {pic:...} for its drawing: inside a list item it is an option, anywhere else a figure. */

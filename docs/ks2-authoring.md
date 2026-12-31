@@ -114,6 +114,16 @@ Three questions, in this order, each 16 words at most:
 
 The drawings and what each number means are listed at the top of `src/book/ks2/pictures.mjs`. Each describes itself for a screen reader from the same numbers. Everything else is as for any question: at least two clues, a message for each likely slip (three or more), a worked answer, no answer in a clue or description, no numbers the page has already used, a recording, and the independent maths check. `test-unit/ks2-pictures.test.mjs` and `test/ks2-pictures.spec.ts` check them.
 
+## A picture in the worked answer (optional)
+
+A `div.solution` may end with one picture of its own sum, written as a token on its own line after the `</p>`: `{why:rows:4:40,7}`. It shows a child who got the answer wrong, or guessed, why it is right. The kinds, and what each number means, are listed at the top of `src/book/ks2/answer-pictures.mjs` (rows split into parts, lots and more lots, lots with some taken away, jumps, times as many, pairs, factor rectangles, rings of counters).
+
+- **Same numbers, same method.** Draw the method the words use, with the question's own numbers. `test-unit/ks2-answer-pictures.test.mjs` compares them.
+- **Only in a worked answer.** The picture shows the answer, so the build refuses one anywhere else.
+- **Drawn to one scale.** The build refuses a part too thin to label (40 and 1, say): leave that question without a picture.
+- Nothing here is read by Listen, so no recording changes, and no question id moves. The answer keys keep the words only.
+- Leave it out where it would add nothing (times 0 or 1, a step already drawn in the question).
+
 ## The put-in-order answer (drag, buttons or keyboard)
 
 For "put these in order" and "which goes where" questions: the child rearranges a column of items, and the arrangement is written into the question's own answer box, so Check, the wrong-answer messages, the clues and the worked answer all work unchanged. Code: `public/js/ks2-order.mjs`.
