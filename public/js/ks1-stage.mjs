@@ -1,3 +1,4 @@
+import { markDone } from './ks1-done.mjs';
 // The KS1 stage (docs/ks1-design.md section 4): a mission page shown one step at a time, with a path of stars.
 // The page is an ordinary scrolling page first; this only hides the steps that are not current. With scripts off,
 // or with "Show the whole page" chosen, every step is on show. Where the child got to is kept in this browser's
@@ -98,7 +99,16 @@ export function initStage(doc, storage) {
   nav.append(back, next);
   const plainSwitch = doc.createElement('button');
   plainSwitch.type = 'button'; plainSwitch.className = 'ks1-switch ks1-plain-switch';
-  bar.append(plainSwitch);
+  // Calm, Play, Reading options and the whole-page switch sit behind one Options button, so the lesson starts higher on a
+  // phone (owner decision, 31 Dec 2026). It starts closed on every visit. The CSS does the hiding; while the whole page is
+  // on show its "Show one step at a time" button stays out, so nobody is left without a way back.
+  const options = doc.createElement('button');
+  options.type = 'button'; options.className = 'ks1-switch ks1-options-switch'; options.textContent = 'Options';
+  options.setAttribute('aria-expanded', 'false');
+  options.addEventListener('click', () => {
+    options.setAttribute('aria-expanded', String(bar.classList.toggle('ks1-options-open')));
+  });
+  bar.append(options, plainSwitch);
   bar.after(path, status);
   main.append(nav);
 
@@ -151,6 +161,8 @@ export function initStage(doc, storage) {
       if (!finishedSteps.has(step) && isStepFinished(questions.length, step.querySelectorAll('.q.q-correct, .ks1-q.q-correct').length, index < current)) finishedSteps.add(step);
       return finishedSteps.has(step); // once finished a star stays lit, even if a question is tried again
     });
+    // Every step before the last has its star, and the child is on the last: the mission is finished (ks1-done.mjs).
+    if (current === steps.length - 1 && finished.slice(0, -1).every(Boolean)) markDone(storage, pageId);
     const states = starStates(current, finished);
     stars.forEach((star, index) => {
       star.dataset.state = states[index];

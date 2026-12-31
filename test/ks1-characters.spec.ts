@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { openOptions } from './support/ks1-options';
 import { violations } from './support/axe-violations';
 
 // Pip, Dot and Duck beside a step's heading (src/book/ks1/characters.mjs, docs/ks1-recommendations.md R18).
@@ -11,6 +12,7 @@ for (const [path, year] of [['/courses/ks1/y1-bonds-10.html', 'Year 1'], ['/cour
     const box = (await first.boundingBox())!;
     expect(Math.round(box.width)).toBe(72);
     await expect(page.getByRole('heading', { level: 2, name: /^Pip / }).first()).toBeVisible();
+    await openOptions(page);
     await page.getByRole('button', { name: 'Show the whole page' }).click();
     await expect(page.locator('.ks1-who')).toHaveCount(3);
     await expect(page.locator('[data-step-label="Try it"] .ks1-who')).toHaveCount(0);

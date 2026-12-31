@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { openOptions } from './support/ks1-options';
 import { violations } from './support/axe-violations';
 
 // The KS1 stage preview (/courses/ks1/stage-preview.html): one step at a time, a star path, Back and Next, a way back
@@ -34,6 +35,7 @@ test('/courses/ks1/stage-preview.html: the question is answered inside the stage
 
 test('/courses/ks1/stage-preview.html: "Show the whole page" shows every step, and the choice is kept', async ({ page }) => {
   await page.goto(PAGE);
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(page.locator('section.ks1-step:not([hidden])')).toHaveCount(await page.locator('section.ks1-step').count());
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeHidden();
@@ -577,6 +579,7 @@ test('/courses/ks1/stage-preview.html: there is a Play switch beside Calm, it is
   await countAudioContexts(page);
   await page.goto(PAGE);
   expect(await page.evaluate(() => (window as any).__audioContexts)).toBe(0);
+  await openOptions(page);
   const sound = page.getByRole('button', { name: /^Play: / });
   await expect(sound).toHaveText('Play: on');
   await expect(sound).toHaveAttribute('aria-pressed', 'true');
@@ -585,6 +588,7 @@ test('/courses/ks1/stage-preview.html: there is a Play switch beside Calm, it is
   await expect(sound).toHaveText('Play: off');
   await expect(page.getByRole('status').filter({ hasText: 'Play is off' })).toHaveCount(1);
   await page.reload();
+  await openOptions(page);
   await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();
   await page.evaluate(() => localStorage.clear());
 });
@@ -602,6 +606,7 @@ test('/courses/ks1/stage-preview.html: a right answer makes a chime and a sparkl
   await countAudioContexts(quiet);
   await quiet.addInitScript(() => localStorage.setItem('mc-ks1-sound-v1', 'off'));
   await quiet.goto(PAGE);
+  await openOptions(quiet);
   await expect(quiet.getByRole('button', { name: 'Play: off' })).toBeVisible();
   await answerRight(quiet);
   expect(await quiet.evaluate(() => (window as any).__audioContexts)).toBe(0);
@@ -610,6 +615,7 @@ test('/courses/ks1/stage-preview.html: a right answer makes a chime and a sparkl
 
 test('/courses/ks1/stage-preview.html: in Calm no sparkle is drawn, and the lit star has a shine mark that an unlit one lacks', async ({ page }) => {
   await page.goto(PAGE);
+  await openOptions(page);
   await page.getByRole('button', { name: /^Calm: / }).click();
   await answerRight(page);
   await expect(page.locator('.ks1-sparkle')).toHaveCount(0);

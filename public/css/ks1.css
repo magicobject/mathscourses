@@ -97,7 +97,10 @@ html.read-tint .ks1 :is(.card, .q, .worked, .bys, .g-entry) { background: var(--
    The row takes the whole width under "All missions"; Reading options is the same size and shape as the two switches.
    Help (hover, focus, tap) and the reading panel open as a box under the row, so the row never jumps. */
 .ks1-stage-bar .ks1-controls { position: relative; flex: 1 1 100%; order: 3; gap: .5rem; }
+.ks1-stage-bar .ks1-options-switch { order: 2; }
 .ks1-stage-bar .ks1-plain-switch { order: 2; }
+.ks1-options-switch[aria-expanded="true"] { background: var(--ks1-tint, var(--y1-tint)); }
+.ks1-stage-bar:not(.ks1-options-open) .ks1-controls, .ks1-stage-bar:not(.ks1-options-open) .ks1-plain-switch[aria-pressed="false"] { display: none; }
 .ks1-controls > .read-tools { order: 3; max-width: none; margin: 0; padding: 0; }
 .ks1 .ks1-controls .read-tools summary { box-sizing: border-box; min-height: 56px; min-width: 56px; padding: .75rem 1.5rem; border: 3px solid var(--ks1-ink); border-radius: 999px; background: var(--ks1-paper); color: var(--ks1-ink); font-size: 1.25rem; font-weight: 700; }
 .ks1 .ks1-controls .read-tools summary::before { content: none; }
@@ -661,3 +664,9 @@ main.ks1.ks1-stage-on .listen:not(.ks1-listen) { display: none; }
 .ks1 .ks1-q-yes-no { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 .ks1 .ks1-q-yes-no > legend { grid-column: 1 / -1; }
 .ks1 .ks1-q-yes-no > .ks1-q-choice { min-height: 80px; justify-content: center; font-size: 1.75rem; font-weight: 700; }
+
+/* The missions page: a finished mission is marked, and the next lesson offered (public/js/ks1-done.mjs). Ink on the
+   page tint, as the switches. */
+.ks1-done { display: inline-block; margin: 0 0 .5rem; padding: .1rem .8rem; border: 3px solid var(--ks1-ink); border-radius: 999px; background: var(--ks1-tint, var(--y1-tint)); color: var(--ks1-ink); font-weight: 700; }
+.ks1-carry-on { display: flex; flex-wrap: wrap; gap: .75rem; max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
+.ks1-carry-on a.ks1-next-lesson { display: inline-flex; align-items: center; text-decoration: none; }

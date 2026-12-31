@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { openOptions } from './support/ks1-options';
 
 const PAGE = '/courses/ks1/y1-one-more-less.html';
 
@@ -7,6 +8,7 @@ test(`${PAGE}: "Press Next" is said only while there is a Next button`, async ({
   const words = page.getByText('Press Next to go on.', { exact: true });
   await expect(words).toBeVisible();
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeVisible();
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeHidden();
   await expect(page.getByText(/press Next/i).filter({ visible: true })).toHaveCount(0);
@@ -19,6 +21,7 @@ for (const theme of ['light', 'dark'] as const) {
   test(`${PAGE}: a right answer is marked in green with a tick (${theme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme });
     await page.goto(PAGE);
+    await openOptions(page);
     await page.getByRole('button', { name: 'Show the whole page' }).click();
     const question = page.locator('.q', { hasText: 'What is 1 more than 8?' });
     await question.getByLabel('Your answer').fill('9');

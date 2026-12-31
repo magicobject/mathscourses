@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { openOptions } from './support/ks1-options';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { violations } from './support/axe-violations';
@@ -69,6 +70,7 @@ test(`${PAGE}: the tables list every mission on the hub once, and nothing comes 
 
 test(`${PAGE}: what it says about printing and shared devices is what a mission does`, async ({ page }) => {
   await page.goto('/courses/ks1/y1-welcome.html');
+  await openOptions(page);
   for (const name of ['Print worksheet (questions only)', 'Print with answers', 'Show the whole page', 'Play: on', 'Calm: off']) await expect(page.getByRole('button', { name, exact: true })).toHaveCount(1);
   for (let step = 0; step < 4; step += 1) await page.getByRole('button', { name: 'Next', exact: true }).click();
   const question = page.locator('.ks1-step:not([hidden]) .q:not([hidden])');
@@ -104,6 +106,7 @@ test(`${PAGE}: the worksheet prints the "Try it" questions and nothing else, and
   await expect(page.locator('main .solution:visible')).toHaveCount(0);
   await page.emulateMedia({ media: 'screen' });
   await page.reload();
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   const tool = page.locator('[data-ks1-answer="property"]');
   for (let clue = 0; clue < 6; clue += 1) { const more = tool.getByRole('button', { name: /clue/i }); if (await more.count() && await more.isEnabled()) await more.click(); }
