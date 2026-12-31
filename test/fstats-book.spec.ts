@@ -110,6 +110,21 @@ test.describe('the Further Statistics book sends nothing anywhere', () => {
 });
 
 test.describe('the Further Statistics hub', () => {
+  test('the "Words you will meet" box is in the middle of the page, in line with the section below it', async ({ page }) => {
+    for (const viewportWidth of [1280, 390]) {
+      await page.setViewportSize({ width: viewportWidth, height: 900 });
+      await page.goto(FSTATS_BOOK_PATH);
+      const gaps = await page.evaluate(() => {
+        const box = document.querySelector('.glossary-callout .callout-box')!.getBoundingClientRect();
+        const heading = document.querySelector('#route h2')!.getBoundingClientRect();
+        return { left: box.left, right: document.documentElement.clientWidth - box.right, contentLeft: heading.left };
+      });
+      expect(Math.abs(gaps.left - gaps.right), `${viewportWidth}px: gap on the left ${gaps.left}, on the right ${gaps.right}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(gaps.left - gaps.contentLeft), `${viewportWidth}px: in line with the content`).toBeLessThanOrEqual(1);
+    }
+    await expect(page.locator('.glossary-callout a.btn')).toHaveCSS('text-decoration-line', 'none');
+  });
+
   test('lists every topic in its part, with a pyramid node for each, and its hero says what the course is', async ({ page }) => {
     await page.goto(FSTATS_BOOK_PATH);
     await expect(page.locator('.year-list')).toHaveCount(3);

@@ -65,7 +65,11 @@ details .fstats-table{margin-top:12px;}
 
 /* The glossary call-out under the hero of the course home page: a white card with a navy outline. Heading navy on white
    15.59:1, text ink on white 15.65:1, and the button is the site's gold button (navy-dark #081627 on gold #c19a49, as in the hero). */
-.glossary-callout{padding:26px 0 0;}
+/* book-alevel.css (also loaded here) draws its own .glossary-callout as a narrow box with underlined links. Here the section is
+   only the full-width row and .callout-box inside it is the box, so that width, margin and background are undone, and the
+   button keeps its own look. */
+.glossary-callout{padding:26px 0 0;max-width:none;margin:0;background:none;border-radius:0;}
+.glossary-callout a.btn{display:inline-block;color:var(--navy-dark);font-size:inherit;text-decoration:none;}
 .glossary-callout .callout-box{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;background:var(--white);border:2px solid var(--navy);border-left-width:8px;border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);}
 .glossary-callout .callout-text{flex:1 1 320px;}
 .glossary-callout h2{margin:0 0 8px;font-size:1.35rem;color:var(--navy);}
