@@ -10,6 +10,7 @@ import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadMissions, loadGlossary } from '../src/book/ks2/load.mjs';
 import { buildGraph, expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderRoadmap, renderGlossaryPage, extractKey, renderKeyQuestion } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
+import { expandAnswerPictures, withoutAnswerPictures } from '../src/book/ks2/answer-pictures.mjs';
 import { addPictureSection, addPicturesLink, pictureQuestions } from './ks2-pictures-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { loadUnits as loadKs3Units } from '../src/book/ks3/load.mjs';
@@ -162,7 +163,7 @@ function renderMission(m) {
   let html = readFileSync(m.pageFile, 'utf8').trimEnd();
   checkClosedAttributes(html, `ks2 ${m.id}`);
   html = expandKnowMore(html, { entry: m.more, render: () => renderKnowMore(m.id, m.more, knowMoreContext), where: `ks2 ${m.id}`, entryFile: 'its more.mjs' });
-  html = addPictureSection(addQuestionIds(html, m.id), m)
+  html = addPictureSection(addQuestionIds(expandAnswerPictures(html, m.id), m.id), m)
     .replaceAll('{prereqs}', () => renderLivePrereqs(graph, m.id, wordingFor(m)))
     .replaceAll('{unlocks}', () => renderUnlocks(m.id, graph, wordingFor(m)))
     .replaceAll('{words}', () => renderWords(m.id, graph, glossaryById, wordingFor(m)));
@@ -177,7 +178,7 @@ function renderMission(m) {
   html = expandInline(html, { glossaryById, usage, page: m.id });
   html = addTermFigureBlock(html, termFigures);
   html = putTablesInScrollBoxes(html, m.id);
-  const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md)[:}]/);
+  const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md|why)[:}]/);
   if (leftover) throw new Error(`ks2 ${m.id}: unexpanded shorthand ${leftover[0]}`);
   return html;
 }
@@ -218,7 +219,7 @@ function renderYearKey(year) {
   const sections = yearMissions.map((m) => {
     // The picture puzzles have letters and come after the numbered questions.
     const pictures = extractKey(pictureQuestions(m)).map((r) => ({ ...r, n: String.fromCharCode(64 + r.n) }));
-    const rows = [...extractKey(readFileSync(m.pageFile, 'utf8')), ...pictures].map((r) => {
+    const rows = [...extractKey(withoutAnswerPictures(readFileSync(m.pageFile, 'utf8'))), ...pictures].map((r) => {
       const also = r.also.length ? ` <span class="muted">(also accept: ${esc(r.also.join(', '))})</span>` : '';
       const working = r.working ? `<div class="key-working"><b>Working:</b> ${esc(r.working)}</div>` : '';
       return `<tr id="${m.id}-q${r.n}"><th scope="row">${r.n}</th><td>${renderKeyQuestion(r)}</td><td><b>${esc(r.answer)}</b>${also}${working}</td></tr>`;

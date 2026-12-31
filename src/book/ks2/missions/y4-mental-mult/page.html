@@ -27,7 +27,9 @@
       <p class="qtext">What is 9 &times; 4?</p>
       <ol class="ladder"><li>9 &times; 4 means 9 lots of 4. Or 4 lots of 9.</li><li>10 lots of 4 is 40. Take away one lot of 4.</li></ol>
       <ul class="wrong"><li data-if="13">That adds 9 + 4. The sign says multiply.</li><li data-if="32">32 is 8 lots of 4. You need 9 lots.</li></ul>
-      <div class="solution"><p>10 &times; 4 = 40. 40 &minus; 4 = 36.</p></div>
+      <div class="solution"><p>10 &times; 4 = 40. 40 &minus; 4 = 36.</p>
+        {why:less:10:1:4}
+      </div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">What is 72 &divide; 9?</p>
@@ -39,7 +41,9 @@
       <p class="qtext">What is 11 &times; 4?</p>
       <ol class="ladder"><li>11 &times; 4 is 11 lots of 4. That is 10 lots of 4 and 1 more lot of 4.</li><li>The 11s up to 9 &times; 11 write the digit twice.</li></ol>
       <ul class="wrong"><li data-if="15">That adds 11 + 4. The sign says multiply.</li><li data-if="40">40 is 10 lots of 4. You need 1 more lot.</li></ul>
-      <div class="solution"><p>10 &times; 4 = 40. 40 + 4 = 44.</p></div>
+      <div class="solution"><p>10 &times; 4 = 40. 40 + 4 = 44.</p>
+        {why:lots:10,1:4}
+      </div>
     </div>
   </div>
 </section>
@@ -97,7 +101,7 @@
       <p class="qtext">Dot has 6 bags. There are 0 marbles in each bag. How many marbles does Dot have?</p>
       <ol class="ladder"><li>Make a multiplication: the number of bags times the marbles in each bag.</li><li>Add the marbles in bag 1, bag 2, bag 3 and so on, for every bag.</li></ol>
       <ul class="wrong"><li data-if="6">6 is the number of bags. How many marbles are in all of them?</li></ul>
-      <div class="solution"><p>6 &times; 0 = 0. There are no marbles.</p></div>
+      <div class="solution"><p>6 bags of 0 marbles is 0 + 0 + 0 + 0 + 0 + 0. That makes 0. So 6 &times; 0 = 0, and Dot has no marbles.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these is true?</p>
@@ -286,7 +290,9 @@
       <p class="qtext">How many factors does 10 have?</p>
       <ol class="ladder"><li>Find the pairs first. 1 &times; 10 is a pair.</li><li>Then try 2, then 3, then 4.</li></ol>
       <ul class="wrong"><li data-if="2">2 is the number of factor pairs. Each pair has two factors.</li></ul>
-      <div class="solution"><p>1 &times; 10 = 10 and 2 &times; 5 = 10. The factors are 1, 2, 5 and 10. That is 4 factors.</p></div>
+      <div class="solution"><p>1 &times; 10 = 10 and 2 &times; 5 = 10. The factors are 1, 2, 5 and 10. That is 4 factors.</p>
+        {why:rects:10}
+      </div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">What is the missing number? 4 &times; ? = 28</p>
@@ -302,19 +308,25 @@
         <li data-why="Multiply them. Do you get 15?">4 and 11</li>
       </ul>
       <ol class="ladder"><li>A factor pair multiplies to make the number.</li><li>Multiply each pair together.</li></ol>
-      <div class="solution"><p>3 &times; 5 = 15, so 3 and 5 are a factor pair of 15.</p></div>
+      <div class="solution"><p>3 &times; 5 = 15, so 3 and 5 are a factor pair of 15.</p>
+        {why:rects:15}
+      </div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">How many factor pairs does 16 have?</p>
       <ol class="ladder"><li>Start with 1 &times; 16. Then try 2, 3 and 4.</li><li>If both numbers in a pair are the same, it counts as one pair.</li></ol>
       <ul class="wrong"><li data-if="5">That counts the different factors: 1, 2, 4, 8 and 16. Count the pairs instead.</li></ul>
-      <div class="solution"><p>1 &times; 16, 2 &times; 8 and 4 &times; 4. That is 3 pairs.</p></div>
+      <div class="solution"><p>1 &times; 16, 2 &times; 8 and 4 &times; 4. That is 3 pairs.</p>
+        {why:rects:16}
+      </div>
     </div>
     <div class="q" data-answers="15" data-mode="value">
       <p class="qtext">What is the biggest factor of 30 that is smaller than 30?</p>
-      <ol class="ladder"><li>Look for a pair that starts with 2.</li><li>2 &times; ? = 30.</li></ol>
+      <ol class="ladder"><li>A big factor pairs with a small one. After 1, try 2.</li><li>2 &times; ? = 30.</li></ol>
       <ul class="wrong"><li data-if="10">10 is a factor of 30. Is there a bigger one?</li></ul>
-      <div class="solution"><p>2 &times; 15 = 30, so 15 is a factor. No bigger number below 30 divides 30 exactly.</p></div>
+      <div class="solution"><p>A big factor pairs with a small one. After 1, the smallest factor of 30 is 2. 2 &times; 15 = 30. So 15 is the biggest factor below 30.</p>
+        {why:rects:30}
+      </div>
     </div>
   </div>
 </section>
@@ -356,7 +368,7 @@
       <p class="qtext">Dot says: &ldquo;9 &times; 0 = 9, because there is a 9 in it.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-why="Make 0 groups of 9 counters. How many counters do you have?">Dot is right: a number times 0 stays the same.</li>
-        <li data-why="Adding a 0 is a trick for times 10, not for times 0.">Dot should have said 90: put a 0 on the end.</li>
+        <li data-why="Putting a 0 on the end works for a whole number times 10, not for times 0.">Dot should have said 90: put a 0 on the end.</li>
         <li data-correct>9 &times; 0 means 0 lots of 9, which is 0.</li>
       </ul>
       <ol class="ladder"><li>Say it as lots of.</li><li>How many 9s are there?</li></ol>
@@ -370,7 +382,9 @@
         <li data-correct>Dot forgot 8 itself. The factors of 8 are 1, 2, 4 and 8.</li>
       </ul>
       <ol class="ladder"><li>Write the factor pairs of 8.</li><li>1 &times; 8 is a pair. Did Dot use both numbers?</li></ol>
-      <div class="solution"><p>1 &times; 8 = 8 and 2 &times; 4 = 8. The factors are 1, 2, 4 and 8.</p></div>
+      <div class="solution"><p>1 &times; 8 = 8 and 2 &times; 4 = 8. The factors are 1, 2, 4 and 8.</p>
+        {why:rects:8}
+      </div>
     </div>
   </div>
 </section>
@@ -399,7 +413,9 @@
       <p class="qtext">How many factor pairs does 36 have?</p>
       <ol class="ladder"><li>Start with 1 &times; 36. Then try 2, 3, 4, 5 and 6.</li><li>A pair with the same number twice counts once.</li></ol>
       <ul class="wrong"><li data-if="4">Check 6 &times; 6. It is a pair too.</li><li data-if="9">That counts every different factor. Count the pairs instead.</li></ul>
-      <div class="solution"><p>1 &times; 36, 2 &times; 18, 3 &times; 12, 4 &times; 9 and 6 &times; 6. That is 5 pairs.</p></div>
+      <div class="solution"><p>1 &times; 36, 2 &times; 18, 3 &times; 12, 4 &times; 9 and 6 &times; 6. That is 5 pairs.</p>
+        {why:rects:36}
+      </div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">Three numbers multiply to make 84. Two of them are 2 and 6. What is the third number?</p>

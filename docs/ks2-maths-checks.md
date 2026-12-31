@@ -243,3 +243,11 @@ Before this file existed, each release PR recorded its check in one summary line
 | y4-fractions-add-sub | Picture puzzles A to C (new) | independent agent (did not write), checked twice | 30 Dec 2026 | goes past 1 whole, so clue 1 now explains it; three messages untrue for a child who built that number; a clue that gave the picture away: all changed | keys right |
 | y5-factors-primes | Picture puzzles A to C (new) | independent agent (did not write), checked twice | 30 Dec 2026 | A had the options of a question on the page: numbers changed; then pass | keys right |
 | y6-ratio | Picture puzzles A to C (new) | independent agent (did not write), checked twice | 30 Dec 2026 | one message untrue for a child who built that number: changed; then pass | keys right |
+| y3-tables-3-4-8 | Pictures in 17 worked answers; some clues, messages and worked answers reworded | independent agent (did not write) | 31 Dec 2026 | questions 20, 22 and 25 said the running total where the picture said the lot: reworded | keys unchanged |
+| y3-mult-2-by-1 | Pictures in 15 worked answers; some clues, messages and worked answers reworded | independent agent (did not write) | 31 Dec 2026 | pass | keys unchanged |
+| y3-divide | Pictures in 20 worked answers; some clues, messages and worked answers reworded | independent agent (did not write) | 31 Dec 2026 | a clue (question 14) was unclear: reworded | keys unchanged |
+| y3-md-problems | Pictures in 21 worked answers; some clues, messages and worked answers reworded | independent agent (did not write) | 31 Dec 2026 | pass | keys unchanged |
+| y4-tables-to-12 | Pictures in 16 worked answers; some clues, messages and worked answers reworded | independent agent (did not write) | 31 Dec 2026 | pass | keys unchanged |
+| y4-mental-mult | Pictures in 8 worked answers; some clues, messages and worked answers reworded | independent agent (did not write) | 31 Dec 2026 | pass | keys unchanged |
+| y4-short-mult | Pictures in 12 worked answers; some clues, messages and worked answers reworded | independent agent (did not write) | 31 Dec 2026 | pass | keys unchanged |
+| y4-md-problems | Pictures in 22 worked answers; some clues, messages and worked answers reworded | independent agent (did not write) | 31 Dec 2026 | pass | keys unchanged |
