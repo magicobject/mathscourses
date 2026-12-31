@@ -139,7 +139,8 @@ html.read-tint .ks2 :is(.card, .q, .worked, .bys, .g-entry) { background: var(--
 .ks2 .bm { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
 .ks2 .bm-row { display: flex; }
 /* A part's length is its number (flex-basis, set by ks2.mjs), so no side padding, minimum width or margin may change it. */
-.ks2 .bm-part { flex: 0 1 auto; min-width: 0; padding: .5rem 0; text-align: center; font-weight: 700; background: var(--ks2-paper); color: var(--ks2-ink); border: 2px solid var(--ks2-ink); }
+/* A label never breaks inside a word or number: one too wide for its part is written under the bar (placeBarLabels in ks2.mjs). */
+.ks2 .bm-part { overflow-wrap: normal; flex: 0 1 auto; min-width: 0; padding: .5rem 0; text-align: center; font-weight: 700; background: var(--ks2-paper); color: var(--ks2-ink); border: 2px solid var(--ks2-ink); }
 .ks2 .bm-part + .bm-part { border-left: 0; }
 /* Ink mixed into the paper. Ink text on it: 8.8:1 light, 7.9:1 tinted paper, 6.5:1 dark (WCAG AA 4.5:1). */
 .ks2 .bm-shaded { background: color-mix(in srgb, var(--ks2-ink) 30%, var(--ks2-paper)); }
