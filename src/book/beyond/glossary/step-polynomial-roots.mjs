@@ -12,9 +12,9 @@ export const GLOSSARY_ENTRIES = [
     id: 'symmetric-function-of-roots',
     term: 'symmetric function of the roots',
     strand: 'be-step',
-    def: 'An expression in the roots that does not change when two of the roots are swapped. Every one can be written using the sum and product of the roots, so it can be found without solving the equation.',
+    def: 'An expression in the roots that does not change whichever two of the roots are swapped. Every polynomial one can be written using the sums and products of the roots that the coefficients give, so it can be found without solving the equation.',
     example: 'For roots α and β (the Greek letters alpha and beta), α² + β² = (α + β)² − 2αβ, which is 49 − 20 = 29 for the roots of x² − 7x + 10 = 0.',
-    watch: 'An expression such as α² + 2β is not symmetric, and cannot be found this way.',
+    watch: 'An expression such as α + 2β is not symmetric. For x² − 7x + 10 = 0 it is 12 or 9, depending on which root is called α, so the sum and product alone do not fix it.',
   },
   {
     id: 'transformed-roots',
