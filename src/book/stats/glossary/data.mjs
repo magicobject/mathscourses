@@ -340,7 +340,7 @@ export const GLOSSARY_ENTRIES = [
   },
   {
     id: 'fence', term: 'Fence', strand,
-    def: 'One of the two limits in the 1.5 × IQR rule. The lower fence is 1.5 interquartile ranges below the lower quartile, and the upper fence is 1.5 interquartile ranges above the upper quartile. A value beyond a fence is an outlier.',
+    def: 'A limit used to decide which values are far enough from the rest to be called outliers. The 1.5 × IQR rule has two. The lower fence is 1.5 × IQR below the lower quartile, and the upper fence is 1.5 × IQR above the upper quartile. By this rule, any value beyond a fence is an outlier.',
     example: 'With quartiles 30 and 42 the interquartile range is 12, so the fences are 30 − 18 = 12 and 42 + 18 = 60.',
     watch: 'Measure from the quartiles, not from the median. A value exactly on a fence is not an outlier.',
     aka: ['lower fence', 'upper fence'],
