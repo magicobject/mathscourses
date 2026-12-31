@@ -42,6 +42,16 @@ test.describe('the A-level Statistics glossary', () => {
     await expect(link).toHaveAttribute('href', /^glossary(\.html)?#frequency-density$/);
   });
 
+  test('the Fence entry says what a fence is for, and its IQR link goes to the interquartile range entry', async ({ page }) => {
+    await page.goto(GLOSSARY_PATH);
+    const definition = page.locator('#fence .g-def');
+    await expect(definition).toContainText('used to decide which values');
+    await definition.getByRole('link', { name: 'IQR', exact: true }).click();
+    await page.locator('.term-pop').getByRole('link', { name: /Full entry in the glossary/ }).click();
+    await expect(page).toHaveURL(/#interquartile-range$/);
+    await expect(page.locator('#interquartile-range')).toBeInViewport();
+  });
+
   test('every term link on a topic page points at an entry, and none sits inside a question', async ({ page }) => {
     await page.goto(GLOSSARY_PATH);
     const entryIds = new Set(await page.locator('.g-entry').evaluateAll((nodes) => nodes.map((node) => node.id)));
