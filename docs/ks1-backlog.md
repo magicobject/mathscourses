@@ -29,7 +29,7 @@ and reason again, and every new line is recorded before it is pushed.
 6. **Built 30 Dec 2026.** **The tool is the answer (R15).** Every mission now has at least one question answered by setting its tool
    and pressing Check, in a step of its own; 48 were added. Many turn the idea round ("Start on 70. Get to 90 in 4 hops."). Each was
    solved, and worked in a browser with the tool's own buttons, by someone other than its author. Left: "Tap 3 squares" in y1-bonds-10
-   still asks for a typed number (a "make" part-whole tool would do it).
+   still asked for a typed number; it uses a "make" part-whole tool since 31 Dec 2026.
 7. **Built 30 Dec 2026.** **Questions waiting for a new picture or tool.** "Which tally is right?" chooses between three drawn tallies.
    "Dot looks at you" shows Dot face on, with Dot's left hand named in the reason. The Year 1 shapes "Play first" is a corner finder
    (`public/js/ks1-corners.mjs`): tap each corner, hear the count, go on to a new shape. Looked at and left as they are: the cake and bun
@@ -44,9 +44,9 @@ and reason again, and every new line is recorded before it is pushed.
 12. **Built 30 Dec 2026 (owner's request).** **A page for teachers** (`/courses/ks1/teachers.html`): a mission as a lesson, the board, shared
     devices, printing, what a screen cannot teach, and generated tables of what each mission covers and builds on. Linked from the KS1
     home page and the Teachers page; the footer now names KS1. Every statement in it must stay true (`test/ks1-teachers.spec.ts`).
-13. **Print with answers leaves some out.** Questions answered with a tool and "Is it true?" print no answer (the page for teachers says
+13. **Built 31 Dec 2026.** **Print with answers leaves some out.** Questions answered with a tool and "Is it true?" print no answer (the page for teachers says
     so). Print them, or make the answer keys the plan had (`docs/ks1-plan.md` section 11).
-14. **A mission does not grow on a wide screen**, as KS2's do at 1200px. The page for teachers says to use the browser's zoom.
+14. **Built 31 Dec 2026.** **A mission does not grow on a wide screen**, as KS2's do at 1200px. The page for teachers says to use the browser's zoom.
 
 ## 2. Needs a device
 

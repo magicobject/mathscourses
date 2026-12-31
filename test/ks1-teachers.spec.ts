@@ -80,7 +80,7 @@ test(`${PAGE}: what it says about printing and shared devices is what a mission 
   await expect(page.locator('.ks1-step:not([hidden]) h2')).toHaveText('Try it');
   await expect(page.locator('.q.q-correct')).toHaveCount(0);
   await expect(page.locator('[data-topic-progress]')).toContainText('You have finished 1 of');
-  // "Print with answers" shows a solution under each "Try it" question, and none under one answered another way.
+  // "Print with answers" shows a solution under every question, one answered with a tool or "Is it true?" too.
   // The print buttons are always on the first screen (they stand aside while Back and Next are in view).
   for (let step = 0; step < 4; step += 1) await page.getByRole('button', { name: 'Back', exact: true }).click();
   await page.evaluate(() => { window.scrollTo(0, 0); window.print = () => undefined; });
@@ -89,7 +89,8 @@ test(`${PAGE}: what it says about printing and shared devices is what a mission 
   await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
   const typed = page.locator('main .q');
   for (let index = 0; index < await typed.count(); index += 1) await expect(typed.nth(index).locator('.solution')).toBeVisible();
-  await expect(page.locator('main .ks1-q .solution:visible')).toHaveCount(0);
+  const other = page.locator('main .ks1-q');
+  for (let index = 0; index < await other.count(); index += 1) await expect(other.nth(index).locator('.solution')).toBeVisible();
   await expect(page.locator('main .ks1-step h2:visible').first()).not.toHaveText('Try it');
 });
 

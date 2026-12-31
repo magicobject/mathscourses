@@ -159,9 +159,13 @@ test('/courses/ks1/y1-equal-groups.html: two group boxes take counters and give 
   await expect(tool.getByRole('button', { name: 'Add one to group 1' })).toBeFocused();
 });
 
-test('/courses/ks1/y1-bonds-10.html: the "Tap 3 squares" frame starts empty', async ({ page }) => {
+test('/courses/ks1/y1-bonds-10.html: "Make 10. Part 1 is 3." is answered with the tool', async ({ page }) => {
   await page.goto('/courses/ks1/y1-bonds-10.html');
-  await expect(page.locator('.q [data-manip="ten-frame"]')).toHaveAttribute('data-count', '0');
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  const question = page.locator('.ks1-q[data-target="3|7"]');
+  for (let press = 0; press < 7; press += 1) await question.getByRole('button', { name: 'Add one to part 2' }).click();
+  await question.getByRole('button', { name: 'Check' }).click();
+  await expect(question).toHaveClass(/q-correct/);
 });
 
 test('/courses/ks1/y2-count-steps.html: the number track buttons sit together above the squares', async ({ page }) => {
@@ -518,4 +522,13 @@ test('/courses/ks1/y1-add-20.html: "Hide the Listen buttons" in Reading options 
   await expect(listen).toHaveCount(0);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(listen).toHaveCount(0);
+});
+
+test('/courses/ks1/y1-bonds-10.html: the lesson card grows on a big screen (a classroom board)', async ({ page }) => {
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  const cardWidth = async () => (await page.locator('main.ks1').boundingBox())!.width;
+  await page.setViewportSize({ width: 1000, height: 800 });
+  const usual = await cardWidth();
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  expect(await cardWidth()).toBeGreaterThan(usual * 1.2);
 });

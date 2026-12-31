@@ -151,6 +151,9 @@ test('/courses/ks1/y1-bonds-10.html: a wrong typed answer is shown in ink with a
   expect(await feedback.evaluate((box) => getComputedStyle(box).color), 'ink, as the rest of the page').toBe(ink);
   expect(await feedback.evaluate((box) => getComputedStyle(box, '::before').content), 'an arrow, not a colour, marks it').toContain('\u2192');
   const questionSize = () => question.locator('.qtext').evaluate((words) => getComputedStyle(words).fontSize);
+  // A big screen (1200px and over) is bigger still; the design's own size is for a tablet or laptop.
+  expect(await questionSize()).toBe('36px');
+  await page.setViewportSize({ width: 1000, height: 700 });
   expect(await questionSize()).toBe('28px');
   await page.setViewportSize({ width: 320, height: 640 });
   expect(await questionSize()).toBe('22px');
