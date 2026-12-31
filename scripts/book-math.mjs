@@ -3,7 +3,7 @@
 // One small, strict syntax, so a typo fails the build instead of shipping a broken equation:
 //   numbers            12   3.5
 //   letters            x  y  n        (one letter = one variable, drawn in italics)
-//   words              sin cos tan sec cosec cot arcsin arccos arctan sinh cosh tanh sech cosech coth arsinh arcosh artanh (and arcsinh arccosh arctanh) ln log exp lim   (upright)
+//   words              sin cos tan sec cosec cot arcsin arccos arctan sinh cosh tanh sech cosech coth arsinh arcosh artanh (and arcsinh arccosh arctanh) ln log exp lim   (upright, with a thin space around the name where print has one: "a sin x", but "sin(x)")
 //   greek              pi theta alpha beta gamma delta Delta lambda mu sigma phi omega
 //   operators          + - * = < > <= >= != ~= -> , ; : /     ("-" is drawn as a true minus, "*" as a times sign)
 //   congruence         17==3~"(mod 7)"        (drawn as \u2261, read "is congruent to"; "=" stays for numbers that are exactly equal)
@@ -253,8 +253,38 @@ function parse(src) {
 
 const esc = (t) => String(t).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
+// A named function is set off by a thin space, as in printed maths: "a sin ωt", never "asinωt", which reads as inverse sine.
+// The space is only drawn: the alttext and the plain-text form are made separately and do not have it.
+const THIN_SPACE = '<mspace width="0.1667em"></mspace>';
+const UNIT_WORD = 'rad';
+const withoutScripts = (n) => (n.k === 'sup' || n.k === 'sub' ? withoutScripts(n.base) : n);
+/** sin, ln, cosh ..., with or without a power or subscript of its own (sin^2, log_10). */
+const isNamedFunction = (n) => {
+  const base = withoutScripts(n);
+  return base.k === 'word' && base.v !== UNIT_WORD;
+};
+/** An operator, a typed gap, quoted text or a big sign (int, sum, lim): each already has the space it needs, or wants none. */
+const bringsItsOwnSpacing = (n) => {
+  const base = withoutScripts(n);
+  return base.k === 'op' || (base.k === 'named' && SYMS[base.name][2] === 'op') || base.k === 'space' || base.k === 'text'
+    || (base.k === 'func' && ['int', 'sum', 'lim'].includes(base.name));
+};
+/** A prime or a factorial sign ends the term it follows, like a letter: "y′ sin x", "n! ln x". */
+const endsTerm = (n) => n.k === 'op' && (n.prime === true || n.lin === '!');
+/** Brackets, modulus bars and matrices show where a function's argument starts, so sin(x) and ln|x| stay closed up. */
+const hasOwnFence = (n) => {
+  const base = withoutScripts(n);
+  return base.k === 'group' || base.k === 'matrix' || (base.k === 'func' && ['abs', 'col'].includes(base.name));
+};
+
+function needsThinSpaceBetween(before, after) {
+  if (bringsItsOwnSpacing(after) || (bringsItsOwnSpacing(before) && !endsTerm(before))) return false;
+  if (isNamedFunction(after)) return true;
+  return isNamedFunction(before) && !hasOwnFence(after);
+}
+
 function mlSeq(items) {
-  return items.map(ml).join('');
+  return items.map((item, i) => (i > 0 && needsThinSpaceBetween(items[i - 1], item) ? THIN_SPACE : '') + ml(item)).join('');
 }
 
 function ml(n) {

@@ -71,6 +71,38 @@ function boxFor(content, tag) {
   return box;
 }
 
+function textWidthPx(holder) {
+  const style = getComputedStyle(holder);
+  return holder.getBoundingClientRect().width - parseFloat(style.paddingLeft || '0') - parseFloat(style.paddingRight || '0');
+}
+
+// The build sets a function name off with thin spaces ("a sin x", never "asin x": scripts/book-math.mjs). A formula wider
+// than its text is drawn a few percent smaller, just enough to make up for those spaces: they never cost a reader a scroll
+// box, and never have to be left out.
+const FUNCTION_NAME_SPACE = 'mspace[width="0.1667em"]';
+const SIZE_STEPS = 6;
+const SIZE_STEP_PX = 0.25;
+
+function makeUpForFunctionSpaces(math, measureWidthPx, roomPx) {
+  if (math.dataset.drawnSmaller !== undefined) { // measure it at its full size
+    delete math.dataset.drawnSmaller;
+    math.style.removeProperty('font-size');
+  }
+  const spacesPx = [...math.querySelectorAll(FUNCTION_NAME_SPACE)].reduce((sumPx, space) => sumPx + space.getBoundingClientRect().width, 0);
+  if (spacesPx === 0) return;
+  const widthPx = measureWidthPx();
+  if (widthPx <= roomPx) return;
+  const targetPx = Math.max(roomPx, widthPx - spacesPx);
+  const fullSizePx = parseFloat(getComputedStyle(math).fontSize);
+  math.dataset.drawnSmaller = '';
+  // Browsers round the width of each letter, so a formula does not shrink exactly in step with its size: measure, and go on if need be.
+  for (let step = 0; step < SIZE_STEPS; step += 1) {
+    const sizePx = Math.max(SMALLEST_FORMULA_PX, fullSizePx * (targetPx / widthPx) - step * SIZE_STEP_PX);
+    math.style.setProperty('font-size', `${sizePx.toFixed(2)}px`, 'important');
+    if (measureWidthPx() <= targetPx) return;
+  }
+}
+
 function fit(content, holder) {
   if (!content.isConnected || !holder.getClientRects().length) return; // not shown: it is measured when it is
   const isTable = content.matches('table');
@@ -79,7 +111,9 @@ function fit(content, holder) {
   wrapper?.classList.remove('scroll-own'); // measure it as it would sit without the box
   const math = isTable ? null : content.matches('math') ? content : content.querySelector('math');
   // A <math> element can be narrower than what it draws, so its own scroll width counts too.
-  const widthPx = Math.max(content.getBoundingClientRect().width, math?.scrollWidth ?? (isTable ? content.scrollWidth : 0));
+  const measureWidthPx = () => Math.max(content.getBoundingClientRect().width, math?.scrollWidth ?? (isTable ? content.scrollWidth : 0));
+  if (math) makeUpForFunctionSpaces(math, measureWidthPx, textWidthPx(holder));
+  const widthPx = measureWidthPx();
   const label = isTable ? LABELS.table : LABELS.formula;
   if (isTooWide(widthPx - closingPunctuationPx(content, math, holder), holder)) {
     const box = boxFor(content, isTable ? 'div' : 'span');
@@ -119,6 +153,8 @@ function alreadyScrolls(table) {
 // be reachable by keyboard, including the ones inside a solution that is closed when the page loads.
 function reachScroller(scroller) {
   if (!scroller.getClientRects().length) return;
+  const equation = scroller.matches('.eq') ? scroller.querySelector('math') : null;
+  if (equation) makeUpForFunctionSpaces(equation, () => Math.max(equation.getBoundingClientRect().width, equation.scrollWidth), textWidthPx(scroller));
   const overflows = scroller.scrollWidth > scroller.clientWidth + 1;
   const madeReachableHere = scroller.dataset.reachable !== undefined;
   if (overflows && !scroller.hasAttribute('tabindex')) {
