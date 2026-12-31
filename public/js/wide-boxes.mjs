@@ -91,8 +91,9 @@ function makeUpForFunctionSpaces(math, measureWidthPx, roomPx) {
   const spacesPx = [...math.querySelectorAll(FUNCTION_NAME_SPACE)].reduce((sumPx, space) => sumPx + space.getBoundingClientRect().width, 0);
   if (spacesPx === 0) return;
   const widthPx = measureWidthPx();
-  if (widthPx <= roomPx) return;
-  const targetPx = Math.max(roomPx, widthPx - spacesPx);
+  const wholeRoomPx = Math.ceil(roomPx); // scrollWidth is a whole number: in 612.5px of room a formula that fits can report 613
+  if (widthPx <= wholeRoomPx) return;
+  const targetPx = Math.max(wholeRoomPx, widthPx - spacesPx);
   const fullSizePx = parseFloat(getComputedStyle(math).fontSize);
   math.dataset.drawnSmaller = '';
   // Browsers round the width of each letter, so a formula does not shrink exactly in step with its size: measure, and go on if need be.

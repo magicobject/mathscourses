@@ -38,6 +38,17 @@ for (const topic of ['second-order-homogeneous', 'polar-area']) {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto(path);
     await expect(page.locator('main math').first()).toBeVisible();
-    await expect(page.locator('main p > math[data-drawn-smaller]')).toHaveCount(0);
+    await expect(page.locator('main :is(p, .eq) > math[data-drawn-smaller]')).toHaveCount(0);
   });
 }
+
+// At 125% screen scaling a box can be a fraction of a pixel wide, and the browser then rounds its formula's width up: that is not "too wide".
+test('/courses/further-pure/second-order-homogeneous.html: an equation that fits a box of 612.5px keeps its full size', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/courses/further-pure/second-order-homogeneous.html');
+  await page.addStyleTag({ content: '.eq { box-sizing: content-box !important; width: 612.5px !important; }' });
+  const spacedEquations = page.locator('main .eq:visible > math:has(mspace)');
+  await expect.poll(() => spacedEquations.first().evaluate((formula) => formula.scrollWidth)).toBe(613);
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await expect(page.locator('main .eq > math[data-drawn-smaller]')).toHaveCount(0);
+});
