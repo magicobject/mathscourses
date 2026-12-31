@@ -635,15 +635,24 @@ main.ks1.ks1-stage-on .listen:not(.ks1-listen) { display: none; }
    (docs/ks1-backlog.md item 13). book.css does this for .q only. */
 @media print { .ks1.print-answers .ks1-q .solution { display: block !important; } }
 
-/* Big screens (classroom boards): a mission grows with the screen, as KS2's do (docs/ks1-backlog.md item 14). */
-@media screen and (min-width: 1200px) {
+/* Big screens (classroom boards): a mission grows with the screen, as KS2's do (docs/ks1-backlog.md item 14). Wide AND
+   tall: on a 1366 by 768 laptop bigger pictures would push Check and Next off the screen. Each picture grows by about the
+   same amount from its own size limit; the small ones inside a reason keep their own rules above. */
+@media screen and (min-width: 1200px) and (min-height: 850px) {
   .ks1.ks1-stage-on { font-size: 1.875rem; }
-  .ks1.ks1-stage-on .ks1-step { max-width: 62rem; }
-  .ks1.ks1-stage-on .ks1-step .say { font-size: 2.25rem; }
-  .ks1.ks1-stage-on .ks1-step .qtext { font-size: 2.25rem; }
-  .ks1.ks1-stage-on .ks1-figure { max-width: 32rem; }
-  .ks1.ks1-stage-on .ks1-tf-grid { max-width: 32rem; grid-template-columns: repeat(5, minmax(88px, 1fr)); }
   :is(.ks1.ks1-stage-on.ks1-stage, .ks1.ks1-stage-on .ks1-stage) { max-width: 52rem; }
-  .ks1.ks1-stage-on :is(.ks1-ct-place, .ks1-ct-groups, .ks1-pw-cherry) { max-width: 32rem; }
-  .ks1.ks1-stage-on :is(.ks1-bal-scale, .ks1-bal-beam, .ks1-bal-controls, .ks1-arr-group, .ks1-arr-controls, .ks1-pv-group) { max-width: 36rem; }
+  .ks1.ks1-stage-on .ks1-step { max-width: 62rem; }
+  .ks1.ks1-stage-on .ks1-step :is(.say, .qtext) { font-size: 2.25rem; }
+  main.ks1.ks1-stage-on :is(.solution, .q-help .rungs li, .ladder li) { font-size: 2rem; }
+  .ks1.ks1-stage-on :is(.ks1-figure, .ks1-objects, .ks1-money, .ks1-shapes, .ks1-scene) { max-width: 28rem; }
+  .ks1.ks1-stage-on .ks1-parts { max-width: 18rem; }
+  .ks1.ks1-stage-on :is(.ks1-clock, .ks1-gauge-dial, .ks1-counted) { max-width: 20rem; }
+  .ks1.ks1-stage-on :is(.ks1-gauge-jug, .ks1-gauge-thermometer) { max-width: 16rem; }
+  .ks1.ks1-stage-on .ks1-arrow-picture { max-width: 12rem; }
+  .ks1.ks1-stage-on .ks1-turn-picture { max-width: 15rem; }
+  .ks1.ks1-stage-on :is(.ks1-gauge-ruler, .ks1-strips) { max-width: 32rem; }
+  .ks1.ks1-stage-on .ks1-tf-grid { max-width: 28rem; grid-template-columns: repeat(5, minmax(80px, 1fr)); }
+  .ks1.ks1-stage-on :is(.ks1-ct-place, .ks1-ct-groups, .ks1-pw-cherry) { max-width: 28rem; }
+  .ks1.ks1-stage-on :is(.ks1-bal-scale, .ks1-bal-beam, .ks1-bal-controls, .ks1-arr-group, .ks1-arr-controls, .ks1-pv-group, .ks1-nt-group, .ks1-nt-panel) { max-width: 34rem; }
+  main.ks1.ks1-stage-on .solution > .ks1-parts { max-width: 9rem; }
 }

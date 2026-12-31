@@ -531,4 +531,7 @@ test('/courses/ks1/y1-bonds-10.html: the lesson card grows on a big screen (a cl
   const usual = await cardWidth();
   await page.setViewportSize({ width: 1600, height: 1000 });
   expect(await cardWidth()).toBeGreaterThan(usual * 1.2);
+  // A common laptop is wide but not tall: it keeps the usual size, so Check and Next stay on the screen.
+  await page.setViewportSize({ width: 1366, height: 768 });
+  expect(await cardWidth()).toBe(usual);
 });
