@@ -119,9 +119,13 @@ html.has-paper-bar{scroll-padding-top:calc(var(--paper-bar-height,52px) + 12px);
    places. */
 @media (max-width:480px){
   /* In a box, the picture covers the box's border where it runs out past it, so no line crosses a label. */
+  /* "The screen" is the width of the section a picture is in (100cqw), which leaves out a scrollbar, as in book-alevel.css. */
+  .book[data-book-id="beyond"] > section{container-type:inline-size;}
   .book[data-book-id="beyond"] :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig-lg):has(> svg){position:relative;background:inherit;}
-  .book[data-book-id="beyond"] :is(.figure,.figure-lg,.qfig-lg):has(> svg),.book[data-book-id="beyond"] .g-entry .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
+  .book[data-book-id="beyond"] :is(.figure,.figure-lg,.qfig-lg):has(> svg),.book[data-book-id="beyond"] .g-entry .g-fig{width:100cqw;max-width:none;margin-left:calc(50% - 50cqw - var(--lean,0px));margin-right:calc(50% - 50cqw + var(--lean,0px));padding-left:0;padding-right:0;}
   .book[data-book-id="beyond"] :is(.figure,.figure-lg,.qfig-lg):has(> svg) > figcaption{padding:0 calc(24px + var(--box-side,0px));}
+  /* A question answered correctly has a thicker left edge, which moves its middle. */
+  .book[data-book-id="beyond"] .q.q-correct{--lean:2.5px;}
   /* A picture is centred on its container. These containers are not centred on the screen, by --lean; a box's caption stays in line with its text. */
   .book[data-book-id="beyond"] ul.tick li{--lean:14px;}
   .book[data-book-id="beyond"] .g-entry{--lean:3px;}

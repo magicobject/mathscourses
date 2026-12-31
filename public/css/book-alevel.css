@@ -64,21 +64,9 @@ math{font-size:1.18em;font-family:"Cambria Math","STIX Two Math","Latin Modern M
 .eq math{font-size:1.4em;}
 .qtext math,.key math{font-size:1.2em;}
 @media print{.eq{background:none;border:1px solid #888;}}
-/* A checklist label is a flex row in book.css, which turns every <math> in it into a separate unbreakable column.
-   Here the text flows normally beside an absolutely placed box, so long lines wrap. */
-.book .checklist label{display:block;position:relative;padding-left:34px;}
-.book .checklist input{position:absolute;left:0;top:2px;margin:0;}
-/* A formula or table wider than its column scrolls in its own box (public/js/wide-boxes.mjs adds the class, in A-level Pure
-   and Further Pure only), so the page does not scroll sideways. Measured by test/support/scroll-boxes.ts. */
-.book .scroll-own{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 8px;background:var(--tint,var(--paper));border-radius:8px;}
-.book div.scroll-own{padding:0;}
-/* The page header is dark with pale words, so a box there keeps the header's own background. */
-.book .hero .scroll-own{background:transparent;}
-.book .hero .scroll-own:focus-visible{outline-color:var(--white);}
 /* The screen-reader words in a wide table are placed against its box, not the page, or they widen the page. */
 .book:is([class*="strand-al-"],[class*="strand-fp-"]) .qtable-wide{position:relative;}
 @media (max-width:480px){.book[class*="strand-fp-"] .mc-option math{font-size:1.05em;}}
-@media print{.book .scroll-own{overflow:visible;}}
 /* A wide equation cannot wrap, so on a phone the glossary examples use a smaller size for maths. */
 @media (max-width:480px){.book .g-example math{font-size:.9em;}}
 

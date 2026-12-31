@@ -62,7 +62,7 @@ html.read-tint .ks1 :is(.card, .q, .worked, .bys, .g-entry) { background: var(--
 .ks1-adult .ks1-note { max-width: none; }
 .ks1-year h2 { color: var(--acc); font-size: 2.25rem; margin: 0; }
 .ks1-count { margin: .25rem 0 1rem; }
-.ks1-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.ks1-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
 .ks1-card { position: relative; background: var(--tint); color: var(--ks1-ink); border-radius: 1.5rem; padding: 1rem 1.25rem; border: 4px solid var(--acc); }
 .ks1-card.planned { border-style: dashed; }
 .ks1-card h3 { font-size: 1.5rem; margin: 0 0 .25rem; }
@@ -152,8 +152,9 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-step .say { font-size: 1.75rem; font-weight: 700; max-width: 20ch; line-height: 1.3; margin: .35rem 0; }
 /* More room before the next picture, so each one reads with the words under it and not the words above. */
 .ks1-step .say + :not(.say) { margin-top: 2rem; }
-.ks1-stage-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
-.ks1-nav { min-height: 56px; min-width: 7rem; padding: .75rem 1.5rem; border-radius: 999px; border: 3px solid var(--ks1-ink); background: var(--ks1-paper); color: var(--ks1-ink); font: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer; }
+/* The two buttons stay side by side at the largest reading size on a 320px phone, so their widths stop growing there. */
+.ks1-stage-nav { display: flex; justify-content: space-between; gap: min(1rem, 5vw); margin-top: 1rem; }
+.ks1-nav { min-height: 56px; min-width: min(7rem, 36vw); padding: .75rem min(1.5rem, 7vw); border-radius: 999px; border: 3px solid var(--ks1-ink); background: var(--ks1-paper); color: var(--ks1-ink); font: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer; }
 .ks1-nav-next { background: var(--ks1-tint, var(--y1-tint)); }
 .ks1-nav:disabled { opacity: .45; cursor: default; }
 .ks1 .ks1-nav:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
@@ -174,7 +175,8 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-tf-count { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 .ks1-tf-clear { margin-top: .25rem; }
 @media (max-width: 400px) {
-  .ks1-stage { padding: .5rem; border-radius: 1rem; }
+  /* In px, so the room it takes does not grow with the reading size: five 56px places only just fit beside it. */
+  .ks1-stage { padding: 8px; border-radius: 1rem; }
   .ks1-tf-grid { gap: 2px; grid-template-columns: repeat(5, minmax(56px, 1fr)); }
 }
 
@@ -224,9 +226,9 @@ span.ks1-ct-counter { cursor: default; box-sizing: border-box; }
 .ks1-pw-title { display: block; font-size: 1.1rem; font-weight: 700; }
 .ks1-pw-number { display: block; font-size: 2rem; font-weight: 700; line-height: 1.2; }
 .ks1-pw-arms { height: 1.25rem; margin: 0 auto; width: 50%; border: 4px solid var(--ks1-ink); border-bottom: 0; border-radius: 1rem 1rem 0 0; }
-.ks1-pw-parts { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.ks1-pw-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .ks1-pw-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
-.ks1-pw-more { min-height: 56px; min-width: 56px; }
+.ks1 .ks1-pw-more { min-height: 56px; min-width: 56px; padding-inline: min(1.5rem, 7vw); }
 .ks1-pw-own { display: flex; flex-direction: column; gap: .5rem; margin: .5rem 0 .25rem; }
 .ks1-pw-words { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-pw-cell, .ks1-pw-arms { border-color: CanvasText; } }
@@ -242,7 +244,8 @@ span.ks1-ct-counter { cursor: default; box-sizing: border-box; }
 .ks1-bal-number { display: block; font-size: 2rem; font-weight: 700; line-height: 1.2; }
 .ks1-bal-beam { height: 0; max-width: 26rem; margin: 0 0 .5rem; border-top: 6px solid var(--ks1-ink); border-radius: 3px; }
 .ks1-bal-verdict { font-size: 1.25rem; font-weight: 700; min-height: 3.2rem; margin: .25rem 0; }
-.ks1-bal-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 26rem; }
+/* Two tool buttons side by side, or one above the other when the largest reading size leaves no room for their words. */
+.ks1-bal-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); gap: .75rem; max-width: 26rem; }
 .ks1-bal-column { display: flex; flex-direction: column; gap: .5rem; min-width: 0; padding: .5rem; border: 4px solid var(--ks1-ink); border-radius: 1rem; box-sizing: border-box; }
 .ks1-bal-column[data-side="right"] { border-style: dashed; }
 .ks1-bal-column-title { font-size: 1.1rem; font-weight: 700; text-align: center; }
@@ -258,7 +261,7 @@ span.ks1-ct-counter { cursor: default; box-sizing: border-box; }
 .ks1-arr-grid { display: grid; grid-template-columns: repeat(var(--ks1-arr-columns, 3), minmax(0, 2rem)); gap: .3rem; justify-content: start; padding: .5rem; border: 4px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); width: fit-content; max-width: 100%; box-sizing: border-box; }
 .ks1-arr-dot { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--ks1-ink); border: 2px solid var(--ks1-ink); }
 .ks1-arr-total { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0 0; }
-.ks1-arr-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 26rem; }
+.ks1-arr-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); gap: .75rem; max-width: 26rem; }
 .ks1-arr-button { min-height: 56px; min-width: 56px; }
 .ks1-arr-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-arr-grid { border-color: CanvasText; } .ks1-arr-dot { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; } }
@@ -274,7 +277,7 @@ span.ks1-ct-counter { cursor: default; box-sizing: border-box; }
 .ks1-pv-ones { display: grid; grid-template-columns: repeat(5, 1.2rem); gap: .3rem; }
 .ks1-pv-one { display: block; width: 1.2rem; height: 1.2rem; box-sizing: border-box; border-radius: 50%; background: var(--ks1-ink); border: 2px solid var(--ks1-ink); }
 .ks1-pv-total { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0 0; }
-.ks1-pv-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 26rem; }
+.ks1-pv-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); gap: .75rem; max-width: 26rem; }
 .ks1-pv-button { min-height: 56px; min-width: 56px; }
 .ks1-pv-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-pv-picture { border-color: CanvasText; } .ks1-pv-ten, .ks1-pv-one { border-color: CanvasText; forced-color-adjust: none; } .ks1-pv-ten { background: repeating-linear-gradient(to bottom, Canvas 0, Canvas calc(10% - 2px), CanvasText calc(10% - 2px), CanvasText 10%); } .ks1-pv-one { background: CanvasText; } }
@@ -297,17 +300,18 @@ span.ks1-ct-counter { cursor: default; box-sizing: border-box; }
 @media (max-width: 480px) {
   .ks1-stage-on .ks1-nt-group { max-width: none; margin-inline: -2rem; }
   .ks1-stage-on .ks1-nt-grid { gap: 0; padding: 0; border-inline: 0; border-radius: 0; }
-  .ks1-nt-cell { font-size: 1rem; }
-  .ks1-nt-cell[data-wide="true"] { font-size: .9rem; }
+  /* No bigger than the square: ten in a row leave 32px each on a 320px phone, at every reading size. */
+  .ks1-nt-cell { font-size: min(1rem, 6vw); }
+  .ks1-nt-cell[data-wide="true"] { font-size: min(.9rem, 4.5vw); }
   .ks1-stage-on .ks1-nt-said { padding-inline: 2rem; }
 }
 @media (max-width: 400px) {
-  .ks1-stage-on .ks1-nt-group { margin-inline: -1rem; }
+  .ks1-stage-on .ks1-nt-group { margin-inline: -16px; }
   .ks1-stage-on .ks1-nt-said { padding-inline: 1rem; }
 }
 .ks1-nt-said { font-size: 1.25rem; font-weight: 700; margin: .5rem 0 0; min-height: 2.4rem; overflow-wrap: anywhere; }
 .ks1-nt-panel { max-width: 26rem; margin: .75rem 0; padding: .5rem; border: 3px solid var(--ks1-ink); border-radius: 1rem; box-sizing: border-box; }
-.ks1-nt-controls, .ks1-nt-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.ks1-nt-controls, .ks1-nt-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); gap: .75rem; }
 .ks1-nt-steps { margin-top: .75rem; }
 .ks1-nt-button { min-height: 56px; min-width: 56px; }
 .ks1-nt-button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; box-shadow: inset 0 0 0 3px var(--ks1-ink); }

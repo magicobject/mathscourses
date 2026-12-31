@@ -95,9 +95,13 @@
    books (book-alevel.css). The text of the canvases, which is then still under 12px, gets a size in proportion to the width. */
 @media (max-width:480px){
   /* In a box, the picture covers the box's border where it runs out past it, so no line crosses a label. */
+  /* "The screen" is the width of the section a picture is in (100cqw), which leaves out a scrollbar, as in book-alevel.css. */
+  .book:is([data-book-id="stats"],[data-book-id="fstats"]) > section{container-type:inline-size;}
   .book:is([data-book-id="stats"],[data-book-id="fstats"]) :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig,.qfig-lg):has(> .graph-svg){position:relative;background:inherit;}
-  .book:is([data-book-id="stats"],[data-book-id="fstats"]) :is(.figure,.figure-lg,.qfig,.qfig-lg):has(> .graph-svg),.book:is([data-book-id="stats"],[data-book-id="fstats"]) .g-entry .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
+  .book:is([data-book-id="stats"],[data-book-id="fstats"]) :is(.figure,.figure-lg,.qfig,.qfig-lg):has(> .graph-svg),.book:is([data-book-id="stats"],[data-book-id="fstats"]) .g-entry .g-fig{width:100cqw;max-width:none;margin-left:calc(50% - 50cqw - var(--lean,0px));margin-right:calc(50% - 50cqw + var(--lean,0px));padding-left:0;padding-right:0;}
   .book:is([data-book-id="stats"],[data-book-id="fstats"]) :is(.figure,.figure-lg,.qfig,.qfig-lg):has(> .graph-svg) > figcaption{padding:0 calc(24px + var(--box-side,0px));}
+  /* A question answered correctly has a thicker left edge, which moves its middle. */
+  .book:is([data-book-id="stats"],[data-book-id="fstats"]) .q.q-correct{--lean:2.5px;}
   /* A picture is centred on its container. These containers are not centred on the screen, by --lean. */
   .book:is([data-book-id="stats"],[data-book-id="fstats"]) ul.tick li{--lean:14px;}
   .book:is([data-book-id="stats"],[data-book-id="fstats"]) .g-entry{--lean:3px;}
@@ -176,5 +180,5 @@
 /* The glossary callout near the top of the A-level Statistics home page (Further Statistics has its own, in book-fstats.css). Ink-soft
    #4a5568 on white 7.5:1, the heading link in ink #1b2430 on white 15.65:1. */
 .callout.glossary-callout{background:var(--white);border:2px solid var(--navy);border-radius:12px;padding:16px 20px;margin:8px 0;}
-.callout.glossary-callout h2{margin:0 0 6px;font-size:1.3rem;}
+.callout.glossary-callout h2{margin:0 0 6px;font-size:min(1.3rem,8.6vw);}
 .callout.glossary-callout p{margin:0;}

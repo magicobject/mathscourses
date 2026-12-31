@@ -65,7 +65,7 @@
 }
 
 /* A working table (masses, positions, moments): short cells that wrap, so it fits 320px; the region scrolls if a table is ever wider. */
-.data-region{overflow-x:auto;border:2px solid var(--navy);border-radius:8px;background:var(--white);margin:18px 0;}
+.data-region{overflow-x:auto;container-type:inline-size;border:2px solid var(--navy);border-radius:8px;background:var(--white);margin:18px 0;}
 .data-region:focus-visible{outline:3px solid var(--navy);outline-offset:3px;}
 .data-table{border-collapse:collapse;font-size:.92rem;width:100%;}
 .data-table caption{text-align:left;font-weight:700;padding:10px 12px;}
@@ -92,9 +92,13 @@
    screen to the other, wherever it sits (open page, worked example, question, "Flip it" box or glossary card): its labels grow with
    it and keep their places. In a box, the picture covers the box's border where it runs past it. */
 @media (max-width:480px){
+  /* "The screen" is the width of the section a picture is in (100cqw), which leaves out a scrollbar, as in book-alevel.css. */
+  .book:is([class*="strand-fm-"],[data-book-id="fmech"]) > section{container-type:inline-size;}
   .book[class*="strand-fm-"] :is(.worked,.flip-side,.q) > :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg){position:relative;background:inherit;}
-  .book[class*="strand-fm-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg),.g-entry[class*="strand-fm-"] .g-fig{width:100vw;max-width:none;margin-left:calc(50% - 50vw - var(--lean,0px));margin-right:calc(50% - 50vw + var(--lean,0px));padding-left:0;padding-right:0;}
+  .book[class*="strand-fm-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg),.g-entry[class*="strand-fm-"] .g-fig{width:100cqw;max-width:none;margin-left:calc(50% - 50cqw - var(--lean,0px));margin-right:calc(50% - 50cqw + var(--lean,0px));padding-left:0;padding-right:0;}
   .book[class*="strand-fm-"] :is(.figure,.figure-lg,.qfig-lg):has(> .graph-svg) > figcaption{padding:0 calc(24px + var(--box-side,0px));}
+  /* A question answered correctly has a thicker left edge, which moves its middle. */
+  .book[class*="strand-fm-"] .q.q-correct{--lean:2.5px;}
   /* A picture is centred on its container. These containers are not centred on the screen, by --lean; a box's caption stays in line with its text. */
   .book[class*="strand-fm-"] ul.tick li{--lean:14px;}
   .g-entry[class*="strand-fm-"]{--lean:3px;}
@@ -184,7 +188,7 @@
 
 /* The glossary callout near the top of the course home page: ink on white 15.65:1, links and the gold button as everywhere else in the book. */
 .glossary-callout{background:var(--white);border:2px solid var(--navy);border-radius:12px;padding:16px 22px;margin:8px 0;}
-.glossary-callout h2{margin-top:0;font-size:1.3rem;}
+.glossary-callout h2{margin-top:0;font-size:min(1.3rem,8.6vw);}
 .glossary-callout p:last-child{margin-bottom:0;}
 /* book-alevel.css (also loaded here) styles every link in a .glossary-callout as ink-coloured inherited text; that made the gold button's text ink-soft #4a5568 on gold #c19a49, 2.86:1 (needs 4.5:1). The button keeps its own colours: navy-dark #081627 on gold 6.92:1 (on the hover gold-light #e4c886 11.18:1). */
 .glossary-callout a.btn{display:inline-block;color:var(--navy-dark);font-size:inherit;text-decoration:none;}
