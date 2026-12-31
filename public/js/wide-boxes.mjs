@@ -8,10 +8,10 @@ const LABELS = { formula: 'Formula, scroll sideways to see all of it', table: 'T
 
 const SMALLEST_FORMULA_PX = 12;
 
-// A formula a little wider than its text may use the space beside it, up to this close to the edge of its card or the
-// screen: seen whole there, it is better than in a box that hides its end.
+// A formula a little wider than its text may use the space beside it, up to the edge of its card (give or take half a
+// pixel of rounding) or of the screen: seen whole there, it is better than in a box that hides its end.
 const CARDS = '.q, .worked, .flip-side, .key, .callout, .check-line, .g-entry, .scroll-own';
-const CLEAR_OF_EDGE_PX = 1;
+const CARD_EDGE_TOLERANCE_PX = 0.5;
 
 function roomFor(holder) {
   const style = getComputedStyle(holder);
@@ -23,7 +23,7 @@ function roomFor(holder) {
   let card = holder.closest(CARDS);
   while (card && parseFloat(getComputedStyle(card).paddingRight || '0') === 0) card = card.parentElement.closest(CARDS);
   const cardRightPx = card?.getBoundingClientRect().right ?? Infinity;
-  return Math.min(cardRightPx, document.documentElement.clientWidth) - CLEAR_OF_EDGE_PX - insideLeftPx;
+  return Math.min(cardRightPx + CARD_EDGE_TOLERANCE_PX, document.documentElement.clientWidth) - insideLeftPx;
 }
 
 // Judged by the content's own width, not where it happens to sit: a heading word too long for the phone can make a
