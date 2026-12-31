@@ -25,6 +25,11 @@ export const MAX_TOTAL = 100;
 /** The words on the three claim buttons (word list: listed words only; the plan's "Yes, always / No, here's one that isn't / It depends"). */
 export const VERDICT_WORDS = Object.freeze({ yes: 'Yes, every time', depends: 'Some of the time', no: 'No, not once' });
 
+/** Year 1 has two buttons, not three: a claim is true every time, or it is not (owner decision, 31 Dec 2026). The
+ *  question carries data-choices="yes-no", its verdict is yes or no, and there are no examples to pick. */
+export const YES_NO_WORDS = Object.freeze({ yes: 'Yes', no: 'No' });
+export const YES_NO_QUESTION = 'Yes or no?';
+
 /** Every sentence this module says to a child, in one place so a test can lint each one. */
 export const WORDS = Object.freeze({
   claimQuestion: 'What do you think?',
@@ -105,7 +110,10 @@ export function readConfig(data) {
   if (!ANSWER_TYPES.includes(type)) throw new Error(`data-ks1-answer="${type}" must be one of ${ANSWER_TYPES.join(', ')}`);
   if (type === 'claim') {
     if (!VERDICTS.includes(data.verdict)) throw new Error(`data-verdict="${data.verdict}" must be one of ${VERDICTS.join(', ')}`);
-    return { type, verdict: data.verdict };
+    if (data.choices !== undefined && data.choices !== 'yes-no') throw new Error(`data-choices="${data.choices}" must be yes-no, or left out`);
+    const yesNo = data.choices === 'yes-no';
+    if (yesNo && data.verdict === 'depends') throw new Error('a yes-no claim is yes or no, never depends');
+    return { type, verdict: data.verdict, yesNo };
   }
   const reads = parseNames(data.reads, type);
   if (type === 'build') {
@@ -277,17 +285,20 @@ function setUp(doc, question) {
       });
       return set;
     };
-    const verdictGroup = group(WORDS.claimQuestion, 'verdict', VERDICTS.map((verdict) => VERDICT_WORDS[verdict]));
+    const verdicts = config.yesNo ? Object.keys(YES_NO_WORDS) : VERDICTS;
+    const verdictWords = config.yesNo ? YES_NO_WORDS : VERDICT_WORDS;
+    const verdictGroup = group(config.yesNo ? YES_NO_QUESTION : WORDS.claimQuestion, 'verdict', verdicts.map((verdict) => verdictWords[verdict]));
+    if (config.yesNo) verdictGroup.classList.add('ks1-q-yes-no');
     const exampleGroup = examples.length ? group(WORDS.exampleQuestion, 'example', examples.map((example) => example.text)) : null;
     question.querySelector(':scope > ul.ks1-examples')?.remove();
     lead.push(verdictGroup, ...(exampleGroup ? [exampleGroup] : []));
     const picked = (name) => { const input = question.querySelector(`input[name="${id}-${name}"]:checked`); return input ? Number(input.value) : null; };
     marker = () => {
       const verdictAt = picked('verdict');
-      const outcome = markClaim(config, verdictAt === null ? null : VERDICTS[verdictAt], examples, picked('example'));
+      const outcome = markClaim(config, verdictAt === null ? null : verdicts[verdictAt], examples, picked('example'));
       switch (outcome.result) {
         case 'empty': return say('', WORDS.chooseFirst);
-        case 'wrong-verdict': return say('oops', `${WORDS.haveAnotherGo} ${authorMessage(VERDICTS[verdictAt]) || WORDS.lookAtEach}`);
+        case 'wrong-verdict': return say('oops', `${WORDS.haveAnotherGo} ${authorMessage(verdicts[verdictAt]) || WORDS.lookAtEach}`);
         case 'needs-example': return say('nearly', WORDS.verdictRightPickExample);
         case 'wrong-example': return say('nearly', WORDS.verdictRightWrongExample);
         default: return finish(WORDS.rightAnswer);

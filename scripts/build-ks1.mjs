@@ -18,7 +18,7 @@ import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 import { expandFigures } from '../src/book/ks1/figures.mjs';
 import { nextMission, teaser, renderEnding, addEnding, markNextLines } from '../src/book/ks1/ending.mjs';
 import { slipSentences, helpSentences, choiceLines } from '../src/book/ks1/slip-messages.mjs';
-import { WORDS as ANSWER_WORDS, VERDICT_WORDS } from '../public/js/ks1-answers.mjs';
+import { WORDS as ANSWER_WORDS, VERDICT_WORDS, YES_NO_QUESTION, YES_NO_WORDS } from '../public/js/ks1-answers.mjs';
 import { KS1_PRAISE, KS1_NUDGES, KS1_HERE_IS_WHY, KS1_STILL_STUCK } from '../public/js/book-praise.mjs';
 import { toolSayingGroups } from '../public/js/ks1-tool-says.mjs';
 
@@ -166,7 +166,7 @@ ${part('Right after the answer was shown', [...KS1_PRAISE['after-the-answer'], K
 ${part('Not right yet', [...KS1_NUDGES, KS1_STILL_STUCK])}
   <section class="ks1-step" data-step-label="Is it true?">
     <h2>Is it true?</h2>
-${[ANSWER_WORDS.claimQuestion, ANSWER_WORDS.exampleQuestion, ...Object.values(VERDICT_WORDS)].map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
+${[ANSWER_WORDS.claimQuestion, ANSWER_WORDS.exampleQuestion, ...Object.values(VERDICT_WORDS), YES_NO_QUESTION, ...Object.values(YES_NO_WORDS)].map((line) => `    <p class="say">${esc(line)}</p>`).join('\n')}
   </section>
 ${slips}
 ${toolSayingGroups().map((group) => `  <section class="ks1-step" data-step-label="${esc(group.heading)}">
