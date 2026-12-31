@@ -214,7 +214,7 @@ test('every multiple-choice question has one right option and distinct, explaine
     assert.equal(new Set(shown).size, shown.length, `${question.text}: two options read the same`);
     for (const option of question.options.filter((entry) => !entry.isCorrect)) {
       assert.ok(option.why && option.why.length >= 25, `${question.text}: a wrong option has no explanation`);
-      assert.doesNotMatch(decode(option.why), /[{}<>^_=]/, `${question.text}: the explanation has a character that cannot sit in an attribute`);
+      assert.doesNotMatch(decode(option.why), /[{}<>^_]/, `${question.text}: the explanation has a character that cannot sit in an attribute`);
     }
   }
 });

@@ -853,8 +853,8 @@
       <p class="qtext"><b>Cleo says:</b> {m:T_n=frac(1, n-1)+T_(n-2)}, so {m:T_2=1+frac(pi, 4)=1.785}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The sign is minus: {m:T_n=frac(1, n-1)-T_(n-2)}, so {m:T_2=1-frac(pi, 4)=0.215}.</li>
-        <li data-why="The boundary term, 1/(n &minus; 1), is correct. At the upper limit tan(&pi;/4) = 1, so the term is 1/1 when n is 2. The fault is in the sign in front of T_(n&minus;2).">The boundary term should be {m:frac(1, n)}, because the power falls by one at the limit</li>
-        <li data-why="The base value of T_0 is correct: the integral of 1 from 0 to &pi;/4 is &pi;/4. The error is the plus sign, which makes T_2 larger than T_0, which is impossible.">{m:T_0} should be {m:1}, because tan to the power 0 is 1 on the interval</li>
+        <li data-why="The boundary term, 1/(n &minus; 1), is correct. At the upper limit tan(&pi;/4) = 1, so the term is 1/1 when n is 2. The fault is in the sign in front of T n minus 2.">The boundary term should be {m:frac(1, n)}, because the power falls by one at the limit</li>
+        <li data-why="The base value of T 0 is correct: the integral of 1 from 0 to &pi;/4 is &pi;/4. The error is the plus sign, which makes T 2 larger than T 0, which is impossible.">{m:T_0} should be {m:1}, because tan to the power 0 is 1 on the interval</li>
       </ul>
       <ol class="ladder"><li>Write {m:tan^n x=tan^(n-2) x(sec^2 x-1)}. Which part is taken away?</li><li>Is {m:tan^2 x} bigger or smaller than {m:1} on the interval?</li></ol>
       <div class="solution"><p>{m:tan^n x=tan^(n-2) x sec^2 x-tan^(n-2) x}, so the second integral is taken away. {m:T_2=1-frac(pi, 4)}.</p></div>
@@ -874,7 +874,7 @@
       <ul class="options">
         <li data-correct>The formula needs {m:n>=2}. {m:S_1} is a base case, found directly</li>
         <li data-why="The multiplier is right for n equal to 1: it is 0 over 1. The trouble is that S minus 1 does not exist for the reduction, which only holds from n equal to 2. A value of 0 is also impossible, because sin x is above the axis.">The multiplier should be {m:frac(n, n-1)}, so that it does not become zero</li>
-        <li data-why="The integral of sin x from 0 to &pi;/2 is 1, not &pi;/2. The value &pi;/2 belongs to S_0, the integral of 1. S_1 is a base case with its own value.">{m:S_1} should be {m:frac(pi, 2)}, the area under a flat line</li>
+        <li data-why="The integral of sin x from 0 to &pi;/2 is 1, not &pi;/2. The value &pi;/2 belongs to S 0, the integral of 1. S 1 is a base case with its own value.">{m:S_1} should be {m:frac(pi, 2)}, the area under a flat line</li>
       </ul>
       <ol class="ladder"><li>The working uses {m:sin^(n-2) x}. For {m:n=1} that is a power of minus 1 of {m:sin x}, which is not defined at {m:x=0}.</li><li>Find {m:S_1} directly.</li></ol>
       <div class="solution"><p>The formula is only proved for {m:n>=2}. {m:S_1=int(0, pi/2) sin x dx=1}, which is why a second base case is needed.</p></div>

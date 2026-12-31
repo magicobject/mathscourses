@@ -802,7 +802,7 @@ test('the page covers what the syllabus lists for this topic and leaves the late
 
 test('the wording: a zero scalar product says why the angle is a right angle, the Find p hint reads 14-p, the cos 120 slip names the negative of sin, and the exam mark is softened', () => {
   assert.equal(SOURCE.includes('The scalar product is 0, which is zero'), false);
-  const rightAngleReason = 'A scalar product of 0 means cos theta = 0, so the angle is exactly 90 degrees, neither acute nor obtuse.';
+  const rightAngleReason = 'A scalar product of 0 means cos &theta; = 0, so the angle is exactly 90 degrees, neither acute nor obtuse.';
   assert.equal(SOURCE.split(`data-why="${rightAngleReason}"`).length - 1, 8);
   assert.equal(SOURCE.includes('-1p+14'), false);
   assert.equal(SOURCE.includes('-1p=-14'), false);
