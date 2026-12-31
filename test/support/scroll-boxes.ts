@@ -55,9 +55,25 @@ export function testNoSidewaysScroll(pages: readonly Pick<BookPage, 'path'>[], {
         const spillingButtons = Array.from(document.querySelectorAll<HTMLElement>('main :is(.mc-option, .ks1-switch, .ks1-nav)'))
           .filter((button) => button.clientWidth > 1 && button.scrollWidth > button.clientWidth + 1)
           .map((button) => button.textContent?.trim().slice(0, 40));
-        return { cutOffHeadings, spillingButtons, pagePastPx: document.documentElement.scrollWidth - document.documentElement.clientWidth, unreachable, cannotReachEnd };
+        // A table's caption stays within the part of the table on the screen, whether the page or the script made its region.
+        const cutOffCaptions = Array.from(document.querySelectorAll<HTMLElement>('main :is(.scroll-own, .qtable-wide, .qtable, .data-region) > table > caption'))
+          .filter((caption) => caption.getBoundingClientRect().width > 1)
+          .filter((caption) => {
+            const region = caption.closest<HTMLElement>('.scroll-own, .qtable-wide, .qtable, .data-region');
+            if (!region) return false;
+            region.scrollLeft = 0;
+            const words = document.createRange();
+            words.selectNodeContents(caption);
+            const regionRight = region.getBoundingClientRect().left + region.clientLeft + region.clientWidth;
+            return Array.from(words.getClientRects()).some((line) => line.right > regionRight + 1);
+          }).map((caption) => caption.textContent?.trim().slice(0, 40));
+        // A formula that fits needs no box, which could hide its end.
+        const needlessBoxes = Array.from(document.querySelectorAll<HTMLElement>('main span.scroll-own'))
+          .filter((box) => box.clientWidth > 0 && box.scrollWidth <= box.clientWidth && box.closest('td, th'))
+          .map((box) => box.textContent?.trim().slice(0, 40));
+        return { cutOffHeadings, cutOffCaptions, needlessBoxes, spillingButtons, pagePastPx: document.documentElement.scrollWidth - document.documentElement.clientWidth, unreachable, cannotReachEnd };
       });
-      expect(result).toEqual({ cutOffHeadings: [], spillingButtons: [], pagePastPx: 0, unreachable: [], cannotReachEnd: [] });
+      expect(result).toEqual({ cutOffHeadings: [], cutOffCaptions: [], needlessBoxes: [], spillingButtons: [], pagePastPx: 0, unreachable: [], cannotReachEnd: [] });
     });
   }
 }

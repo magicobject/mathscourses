@@ -241,15 +241,16 @@
 .q-feedback.ok::before{content:"\2713\00a0";}
 .q-feedback.oops{color:var(--c-oops);}
 .q-feedback.oops::before{content:none;}
+/* A cell that may break a word anywhere would leave room for only one digit of a number inside a formula. */
+.book math{overflow-wrap:normal;}
 /* A formula or table wider than its column scrolls in its own box (public/js/wide-boxes.mjs adds the class), so the page does
    not scroll sideways. Measured by test/support/scroll-boxes.ts. */
 .book .scroll-own{display:block;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 8px;background:var(--tint,var(--paper));border-radius:8px;}
+.book span.scroll-own{white-space:nowrap;} /* a full stop stays beside its formula */
 /* Screen-reader words inside a table are placed against its box, not the page, or they widen the page. */
 .book div.scroll-own{position:relative;padding:0;container-type:inline-size;}
 /* The caption keeps to the box's width and stays in view while the table scrolls. */
-.book .scroll-own > table > caption{position:sticky;left:0;max-width:100cqw;box-sizing:border-box;}
-/* A narrow column breaks between words, never one letter to a line. */
-.book .data-table :is(th,td){overflow-wrap:break-word;}
+.book :is(.scroll-own,.qtable-wide,.qtable,.data-region) table > caption{position:sticky;left:0;max-width:100cqw;box-sizing:border-box;}
 /* The page header is dark with pale words, so a box there keeps the header's own background. */
 .book .hero .scroll-own{background:transparent;}
 .book .hero .scroll-own:focus-visible{outline-color:var(--white);}
@@ -401,8 +402,8 @@ body nav.mainnav a{display:inline-flex;align-items:center;min-height:44px;}
 .read-tools[open] summary{background:var(--navy);color:var(--white);}
 .read-btn{min-height:44px;}
 .read-btn[aria-pressed="true"]::before{content:"\2713\00a0";}
-.read-btn[aria-pressed="false"]::before{content:"Off:\00a0";font-weight:400;}
-.read-btn[aria-pressed="true"]::before{content:"On:\00a0 \2713\00a0";font-weight:700;}
+.read-btn[aria-pressed="false"]::before{content:"Off: ";font-weight:400;}
+.read-btn[aria-pressed="true"]::before{content:"On: \2713  ";font-weight:700;}
 .read-size{align-self:center;font-weight:600;color:var(--ink);min-width:7.5em;}
 .read-reset{border-color:transparent;background:none;text-decoration:underline;}
 @media (max-width:560px){.read-row{display:grid;grid-template-columns:1fr 1fr;}}
@@ -419,6 +420,7 @@ body nav.mainnav a{display:inline-flex;align-items:center;min-height:44px;}
 .timed-status{font-weight:700;margin:2px 0 10px;}
 .diag-progress{font-weight:700;color:var(--navy);margin:12px 0 4px;}
 .qtable-wide{overflow-x:auto;max-width:100%;}
+:is(.qtable-wide,.qtable){container-type:inline-size;}
 .key-table{border-collapse:collapse;width:100%;font-size:.95rem;}
 .key-table caption{text-align:left;font-weight:700;color:var(--navy);padding:6px 0;}
 .key-table th,.key-table td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top;}

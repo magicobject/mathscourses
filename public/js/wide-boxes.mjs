@@ -11,15 +11,14 @@ const SMALLEST_FORMULA_PX = 12;
 // A formula a little wider than its text may use the space beside it, up to this close to the edge of its card or the
 // screen: seen whole there, it is better than in a box that hides its end.
 const CARDS = '.q, .worked, .flip-side, .key, .callout, .check-line, .g-entry, .scroll-own';
-const CLEAR_OF_EDGE_PX = 4;
-const SPILL_IN_A_CELL_PX = 2;
+const CLEAR_OF_EDGE_PX = 1;
 
 function roomFor(holder) {
   const style = getComputedStyle(holder);
   const box = holder.getBoundingClientRect();
   const insideLeftPx = box.left + parseFloat(style.paddingLeft || '0');
-  // The next cell of a table is not spare space.
-  if (holder.closest('td, th')) return box.right - parseFloat(style.paddingRight || '0') - insideLeftPx + SPILL_IN_A_CELL_PX;
+  // In a table the space ends at the cell's own edge: the next cell is not spare.
+  if (holder.closest('td, th')) return box.right - insideLeftPx;
   // A card with no padding of its own (a "Check my answer" fold in a worked example) shares the space of the one around it.
   let card = holder.closest(CARDS);
   while (card && parseFloat(getComputedStyle(card).paddingRight || '0') === 0) card = card.parentElement.closest(CARDS);
