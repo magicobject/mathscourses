@@ -246,8 +246,8 @@
       <p class="qtext">Which is the formula for {m:sin(theta)} in terms of {m:t=tan(theta/2)}?</p>
       <ul class="options">
         <li data-correct>{m:frac(2t, 1+t^2)}</li>
-        <li data-why="That is the formula for tan theta. It has 1 minus t squared in the denominator, and it comes from dividing the sine formula by the cosine formula.">{m:frac(2t, 1-t^2)}</li>
-        <li data-why="That is the formula for cos theta. Its numerator is 1 minus t squared, and a sine formula starts with 2t because sin theta is two times sine times cosine of the half angle.">{m:frac(1-t^2, 1+t^2)}</li>
+        <li data-why="That is the formula for tan &theta;. It has 1 &minus; t&sup2; in the denominator, and it comes from dividing the sine formula by the cosine formula.">{m:frac(2t, 1-t^2)}</li>
+        <li data-why="That is the formula for cos &theta;. Its numerator is 1 &minus; t&sup2;, and a sine formula starts with 2t because sin &theta; = 2 sin(&theta;/2) cos(&theta;/2).">{m:frac(1-t^2, 1+t^2)}</li>
       </ul>
       <ol class="ladder"><li>Which formula has {m:2t} in the numerator and a plus sign in the denominator?</li><li>Test {m:t=1}: then {m:theta=90deg} and {m:sin(theta)=1}.</li></ol>
       <div class="solution"><p>{m:sin(theta)=frac(2t, 1+t^2)}. At {m:t=1} it gives {m:frac(2, 2)=1}.</p></div>
@@ -391,8 +391,8 @@
       <p class="qtext">Which is equal to {m:frac(1-cos(theta), 1+cos(theta))}?</p>
       <ul class="options">
         <li data-correct>{m:t^2}</li>
-        <li data-why="That is the value of the quotient with sin theta on the numerator and 1 plus cos theta on the denominator. Here the numerator is 2t squared over 1 plus t squared, and dividing by 2 over 1 plus t squared leaves t squared.">{m:t}</li>
-        <li data-why="That turns the quotient upside down. The numerator, 1 minus cos theta, is the one with the t squared in it, so the answer is t squared and not one over t squared.">{m:frac(1, t^2)}</li>
+        <li data-why="That is the value of the quotient with sin &theta; on the numerator and 1 + cos &theta; on the denominator. Here the numerator is 2t&sup2;/(1 + t&sup2;), and dividing by 2/(1 + t&sup2;) leaves t&sup2;.">{m:t}</li>
+        <li data-why="That turns the quotient upside down. The numerator, 1 &minus; cos &theta;, is the one with the t&sup2; in it, so the answer is t&sup2; and not 1/t&sup2;.">{m:frac(1, t^2)}</li>
       </ul>
       <ol class="ladder"><li>{m:1-cos(theta)=frac(2t^2, 1+t^2)} and {m:1+cos(theta)=frac(2, 1+t^2)}.</li><li>Divide the first by the second.</li></ol>
       <div class="solution"><p>{m:frac(2t^2, 1+t^2)frac(1+t^2, 2)=t^2}.</p></div>
@@ -571,7 +571,7 @@
       <ul class="options">
         <li data-correct>{m:theta=180deg}, because {m:t} is undefined there</li>
         <li data-why="The angle 0 degrees gives t equal to 0, which is a perfectly good value, so the method already covers it. It is 180 degrees that cannot be written with t.">{m:theta=0deg}, because {m:t=0} is not allowed</li>
-        <li data-why="At 90 degrees, t equals 1, which is defined. The tangent of 90 degrees is a problem for tan theta itself, but the substitution uses tan of theta over 2, which is tan of 45 degrees.">{m:theta=90deg}, because {m:tan(theta)} is undefined there</li>
+        <li data-why="At 90 degrees, t = 1, which is defined. The tangent of 90 degrees is a problem for tan &theta; itself, but the substitution uses tan(&theta;/2), which is tan of 45 degrees.">{m:theta=90deg}, because {m:tan(theta)} is undefined there</li>
       </ul>
       <ol class="ladder"><li>Where is {m:tan(theta/2)} undefined?</li><li>{m:theta/2=90deg}.</li></ol>
       <div class="solution"><p>{m:tan(theta/2)} is undefined at {m:theta=180deg}, so any solution there is lost and has to be tested.</p></div>
@@ -591,7 +591,7 @@
       <ul class="options">
         <li data-correct>{m:306.9deg}</li>
         <li data-why="That is twice the inverse tangent, the doubled negative angle, which is outside the range from 0 to 360 degrees. Add 360 degrees: minus 53.1 plus 360 is 306.9.">{m:-53.1deg}</li>
-        <li data-why="That is the angle for t equal to plus one half. The value is minus one half, so the angle is in a different part of the circle, where sin theta is negative.">{m:53.1deg}</li>
+        <li data-why="That is the angle for t = +1/2. The value is &minus;1/2, so the angle is in a different part of the circle, where sin &theta; is negative.">{m:53.1deg}</li>
       </ul>
       <ol class="ladder"><li>{m:tan^(-1)(-frac(1, 2))=-26.57deg}. Add {m:180deg} to get {m:theta/2}.</li><li>{m:theta/2=153.43deg}.</li></ol>
       <div class="solution"><p>{m:theta/2=-26.57deg+180deg=153.43deg}, so {m:theta=306.9deg}.</p></div>
@@ -727,8 +727,8 @@
       <p class="qtext">The substitution is used on {m:int() frac(1, 5+cos(theta)) d theta}. What integral in {m:t} does it give?</p>
       <ul class="options">
         <li data-correct>{m:int() frac(1, 3+2t^2) dt}</li>
-        <li data-why="That keeps the 2 from d theta but not the factor of 2 in the denominator. For 5 plus cos theta the denominator is 6 plus 4t squared, and the 2 in the numerator cancels with one factor of 2 in it.">{m:int() frac(2, 5+t^2) dt}</li>
-        <li data-why="That has the wrong sign on the t squared term. The cosine is 1 minus t squared over 1 plus t squared, so 5 plus cos theta gives a plus sign on t squared in the denominator, not a minus.">{m:int() frac(1, 3-2t^2) dt}</li>
+        <li data-why="That keeps the 2 from d&theta; but not the factor of 2 in the denominator. For 5 + cos &theta; the denominator is 6 + 4t&sup2;, and the 2 in the numerator cancels with one factor of 2 in it.">{m:int() frac(2, 5+t^2) dt}</li>
+        <li data-why="That has the wrong sign on the t&sup2; term. The cosine is (1 &minus; t&sup2;)/(1 + t&sup2;), so 5 + cos &theta; gives a plus sign on t&sup2; in the denominator, not a minus.">{m:int() frac(1, 3-2t^2) dt}</li>
       </ul>
       <ol class="ladder"><li>{m:5+cos(theta)=frac(5+5t^2+1-t^2, 1+t^2)}.</li><li>The numerator is {m:6+4t^2}. Multiply the reciprocal by {m:frac(2, 1+t^2)}.</li></ol>
       <div class="solution"><p>{m:frac(1+t^2, 6+4t^2)frac(2, 1+t^2)=frac(2, 6+4t^2)=frac(1, 3+2t^2)}.</p></div>
@@ -737,8 +737,8 @@
       <p class="qtext">Why can the substitution {m:t=tan(theta/2)} not be used directly on an integral from {m:theta=0} to {m:theta=2 pi}?</p>
       <ul class="options">
         <li data-correct>{m:t} is undefined at {m:theta=pi}, inside the range</li>
-        <li data-why="The small piece d theta equals 2 over 1 plus t squared times dt, which is never zero. The difficulty is not with d theta but with t itself, which is not defined at one angle inside the range.">{m:d theta} is zero at some point of the range, so the integrand blows up</li>
-        <li data-why="The sign of cos theta plays no part. The substitution works for positive and negative cosines alike. What matters is that the range includes an angle where t is undefined.">{m:cos(theta)} is negative for part of the range, which the formulae do not allow</li>
+        <li data-why="The small piece d&theta; = 2/(1 + t&sup2;) dt is never zero. The difficulty is not with d&theta; but with t itself, which is not defined at one angle inside the range.">{m:d theta} is zero at some point of the range, so the integrand blows up</li>
+        <li data-why="The sign of cos &theta; plays no part. The substitution works for positive and negative cosines alike. What matters is that the range includes an angle where t is undefined.">{m:cos(theta)} is negative for part of the range, which the formulae do not allow</li>
       </ul>
       <ol class="ladder"><li>Where is {m:tan(theta/2)} undefined?</li><li>Is that angle between 0 and {m:2 pi}?</li></ol>
       <div class="solution"><p>{m:tan(theta/2)} is undefined at {m:theta=pi}, which lies between 0 and {m:2 pi}.</p></div>
@@ -892,7 +892,7 @@
       <p class="qtext">What kind of answer does {m:int() frac(1, 3+7cos(theta)) d theta} give?</p>
       <ul class="options">
         <li data-correct>A logarithm, because {m:10-4t^2} factorises</li>
-        <li data-why="An inverse tangent needs a sum of positive terms in the denominator. For 3 plus 7 cos theta the t squared term is negative, because 3 minus 7 is negative, so the denominator factorises.">An inverse tangent, because the denominator is a sum</li>
+        <li data-why="An inverse tangent needs a sum of positive terms in the denominator. For 3 + 7 cos &theta; the t&sup2; term is negative, because 3 &minus; 7 is negative, so the denominator factorises.">An inverse tangent, because the denominator is a sum</li>
         <li data-why="A single power of t appears when the denominator is a perfect square or a constant times t. Here the denominator is 10 minus 4 t squared, which is not a perfect square.">A power of {m:t}, because the denominator is a perfect square</li>
       </ul>
       <ol class="ladder"><li>The denominator in {m:t} is {m:(m+n)+(m-n)t^2}.</li><li>Is {m:m-n} positive or negative?</li></ol>
@@ -1043,7 +1043,7 @@
       <p class="qtext">{m:t=8} gives a certain value of {m:sin(theta)}. Which other value of {m:t} gives the same {m:sin(theta)}?</p>
       <ul class="options">
         <li data-correct>{m:frac(1, 8)}</li>
-        <li data-why="Changing the sign of t changes the sign of sin theta, because the numerator 2t changes sign and the denominator does not. It would give minus the sine, not the same sine.">{m:-8}</li>
+        <li data-why="Changing the sign of t changes the sign of sin &theta;, because the numerator 2t changes sign and the denominator does not. It would give &minus;sin &theta;, not the same sine.">{m:-8}</li>
         <li data-why="This is minus the reciprocal. It gives minus the sine as well, because the sign of the numerator is negative. The value that keeps the sine the same is the plain reciprocal.">{m:-frac(1, 8)}</li>
       </ul>
       <ol class="ladder"><li>Try each option in {m:sin(theta)=frac(2t, 1+t^2)}.</li><li>Two angles with the same sine add up to {m:180deg}. What do their halves add up to?</li></ol>
@@ -1053,7 +1053,7 @@
       <p class="qtext">Which value of {m:t} gives the same {m:cos(theta)} as a given {m:t}?</p>
       <ul class="options">
         <li data-correct>{m:-t}</li>
-        <li data-why="Taking the reciprocal changes cos theta, because t squared is replaced by one over t squared. For example t equal to 2 gives minus three fifths, but t equal to one half gives plus three fifths.">{m:frac(1, t)}</li>
+        <li data-why="Taking the reciprocal changes cos &theta;, because t&sup2; is replaced by 1/t&sup2;. For example t = 2 gives &minus;3/5, but t = 1/2 gives +3/5.">{m:frac(1, t)}</li>
         <li data-why="Adding 1 does not keep the cosine the same. The formula depends on t squared, so only a change of sign leaves it unaltered, and t plus 1 does not.">{m:t+1}</li>
       </ul>
       <ol class="ladder"><li>{m:cos(theta)=frac(1-t^2, 1+t^2)} depends on {m:t^2} only.</li><li>Which changes of {m:t} leave {m:t^2} the same?</li></ol>
@@ -1100,8 +1100,8 @@
       <p class="qtext"><b>Dan says:</b> {m:int(0, pi/2) frac(1, 1+cos(theta)) d theta=int(0, pi/2) 1 dt=pi/2}, because the integrand becomes 1. What went wrong?</p>
       <ul class="options">
         <li data-correct>The limits for {m:t} are {m:0} to {m:1}, so the value is {m:1}</li>
-        <li data-why="The integrand is right: 1 plus cos theta is 2 over 1 plus t squared, and d theta is 2 over 1 plus t squared times dt, so everything cancels to 1. The mistake is in the limits.">The integrand should not be 1, because the factors do not cancel</li>
-        <li data-why="The integral of 1 with respect to t is t, and that part is right. The value pi over 2 comes from putting the old limits into a variable that has new limits.">The integral of {m:1} is {m:0}, so the answer would be zero</li>
+        <li data-why="The integrand is right: 1 + cos &theta; = 2/(1 + t&sup2;), and d&theta; = 2/(1 + t&sup2;) dt, so everything cancels to 1. The mistake is in the limits.">The integrand should not be 1, because the factors do not cancel</li>
+        <li data-why="The integral of 1 with respect to t is t, and that part is right. The value &pi;/2 comes from putting the old limits into a variable that has new limits.">The integral of {m:1} is {m:0}, so the answer would be zero</li>
       </ul>
       <ol class="ladder"><li>The limits are values of {m:theta}. What are the values of {m:t}?</li><li>{m:t=tan(theta/2)} at {m:theta=frac(pi, 2)}.</li></ol>
       <div class="solution"><p>{m:theta=frac(pi, 2)} gives {m:t=tan(frac(pi, 4))=1}, so the integral is {m:[t]_0^1=1}.</p></div>
@@ -1190,8 +1190,8 @@
       <p class="qtext">Which of these is <b>not</b> correct?</p>
       <ul class="options">
         <li data-correct>{m:tan(theta)=frac(2t, 1+t^2)}</li>
-        <li data-why="This one is correct, so it is not the answer. Adding 1 and cos theta gives two over 1 plus t squared. The statement that is wrong uses the sine denominator for the tangent.">{m:1+cos(theta)=frac(2, 1+t^2)}</li>
-        <li data-why="This one is correct, so it is not the answer. Subtracting cos theta from 1 gives two t squared over 1 plus t squared. The statement that is wrong uses the sine denominator for the tangent.">{m:1-cos(theta)=frac(2t^2, 1+t^2)}</li>
+        <li data-why="This one is correct, so it is not the answer. Adding 1 and cos &theta; gives 2/(1 + t&sup2;). The statement that is wrong uses the sine denominator for the tangent.">{m:1+cos(theta)=frac(2, 1+t^2)}</li>
+        <li data-why="This one is correct, so it is not the answer. 1 &minus; cos &theta; = 2t&sup2;/(1 + t&sup2;). The statement that is wrong uses the sine denominator for the tangent.">{m:1-cos(theta)=frac(2t^2, 1+t^2)}</li>
       </ul>
       <ol class="ladder"><li>Test each statement with {m:t=1}, where {m:theta=90deg}.</li><li>{m:tan(90deg)} is undefined, so what should the denominator of {m:tan(theta)} be at {m:t=1}?</li></ol>
       <div class="solution"><p>{m:tan(theta)=frac(2t, 1-t^2)}. The denominator {m:1-t^2} is zero at {m:t=1}, which fits {m:tan(90deg)} being undefined.</p></div>

@@ -523,7 +523,7 @@
       <ul class="options">
         <li data-correct>One: the x-axis</li>
         <li data-why="The matrix minus 2 times the identity has the rows 0, 5 and 0, 0. Its only equation is 5y equals 0, which forces y to be 0. So only the x-axis qualifies, not two lines.">Two, because the eigenvalue is repeated, so there is one line for each copy of it</li>
-        <li data-why="Every line works only when the matrix minus lambda times the identity is the zero matrix. Here it has a 5 in it, so the equation 5y equals 0 forces y to be 0, and only the x-axis qualifies.">Every line through the origin, because the eigenvalue is repeated, as for an enlargement</li>
+        <li data-why="Every line works only when A &minus; &lambda;I is the zero matrix. Here it has a 5 in it, so the equation 5y = 0 forces y to be 0, and only the x-axis qualifies.">Every line through the origin, because the eigenvalue is repeated, as for an enlargement</li>
       </ul>
       <ol class="ladder"><li>Work out {m:A-2I}.</li><li>How many different directions solve {m:(A-2I)v=0}?</li></ol>
       <div class="solution"><p>{m:A-2I=mat(0, 5; 0, 0)} gives {m:5y=0}, so {m:y=0}: only the x-axis.</p></div>
@@ -1005,8 +1005,8 @@
       <p class="qtext"><b>Ben says:</b> For {m:A=mat(5, 2; 1, 4)} I took {m:lambda} from every entry, not only the diagonal: {m:dmat(5-lambda, 2-lambda; 1-lambda, 4-lambda)=18-6 lambda}. So {m:lambda=3}, and {m:A} has only one eigenvalue. What went wrong?</p>
       <ul class="options">
         <li data-correct>Only the diagonal entries lose {m:lambda}. Other entries stay. The equation is {m:(5-lambda)(4-lambda)-2=0}, which gives {m:lambda=3} and {m:lambda=6}</li>
-        <li data-why="Adding lambda finds the determinant of A plus lambda times the identity, which is zero when lambda is minus 3 or minus 6. Those are the negatives of the eigenvalues. For example A plus 3 times the identity has determinant 54, so minus 3 is not an eigenvalue of A.">He should have added {m:lambda} to the diagonal entries instead of taking it away, so that the eigenvalues are {m:-3} and {m:-6} for the matrix {m:A}, as that is the usual way to form the characteristic equation</li>
-        <li data-why="The eigenvalue equation is that the determinant is zero, because an eigenvector needs the matrix with lambda taken off the diagonal to have no inverse. The determinant of A minus 3 times the identity is zero, not the trace, which is 9.">He should have set the determinant equal to the trace, not to zero, when finding the eigenvalues of the matrix</li>
+        <li data-why="Adding &lambda; finds the determinant of A + &lambda;I, which is zero when &lambda; is &minus;3 or &minus;6. Those are the negatives of the eigenvalues. For example A + 3I has determinant 54, so &minus;3 is not an eigenvalue of A.">He should have added {m:lambda} to the diagonal entries instead of taking it away, so that the eigenvalues are {m:-3} and {m:-6} for the matrix {m:A}, as that is the usual way to form the characteristic equation</li>
+        <li data-why="The eigenvalue equation is that the determinant is zero, because an eigenvector needs the matrix with &lambda; taken off the diagonal to have no inverse. The determinant of A &minus; 3I is zero, not the trace, which is 9.">He should have set the determinant equal to the trace, not to zero, when finding the eigenvalues of the matrix</li>
       </ul>
       <ol class="ladder"><li>{m:A-lambda I} has {m:lambda} only down the main diagonal.</li><li>Expand {m:dmat(5-lambda, 2; 1, 4-lambda)}.</li></ol>
       <div class="solution"><p>{m:(5-lambda)(4-lambda)-2=lambda^2-9 lambda+18=(lambda-3)(lambda-6)}, so the eigenvalues are {m:3} and {m:6}. Ben&rsquo;s version has {m:lambda} in the wrong places and loses the eigenvalue 6.</p></div>

@@ -132,8 +132,8 @@
       <p class="qtext">A thin slice of a solid of revolution about the x-axis has radius {m:y} and thickness {m:delta x}. What is its volume, approximately?</p>
       <ul class="options">
         <li data-correct>{m:pi y^2 delta x}</li>
-        <li data-why="That uses the radius, not the radius squared. The area of a circle is pi times the radius squared.">{m:pi y delta x}</li>
-        <li data-why="Two pi times the radius is the distance round the edge of the disc. That would give the area of its curved side, not the volume.">{m:2 pi y delta x}</li>
+        <li data-why="That uses the radius, not the radius squared. The area of a circle is &pi; times the radius squared.">{m:pi y delta x}</li>
+        <li data-why="2&pi; times the radius is the distance round the edge of the disc. That would give the area of its curved side, not the volume.">{m:2 pi y delta x}</li>
       </ul>
       <ol class="ladder"><li>The slice is a short cylinder.</li><li>Its volume is the area of the circular face times the thickness.</li></ol>
       <div class="solution"><p>The circular face has area {m:pi y^2}, and the thickness is {m:delta x}, so the volume is {m:pi y^2 delta x}.</p></div>
@@ -268,7 +268,7 @@
       <ul class="options">
         <li data-correct>{m:pi int(0, 12) frac(y, 3) dy}</li>
         <li data-why="Dividing both sides of y = 3x squared by 3 gives x squared equals y over 3. Multiplying by 3 goes the wrong way.">{m:pi int(0, 12) 3y dy}</li>
-        <li data-why="x squared is already y over 3. It does not need squaring again: the disc area is pi times x squared.">{m:pi int(0, 12) frac(y^2, 9) dy}</li>
+        <li data-why="x&sup2; is already y/3. It does not need squaring again: the disc area is &pi;x&sup2;.">{m:pi int(0, 12) frac(y^2, 9) dy}</li>
       </ul>
       <ol class="ladder"><li>Make {m:x^2} the subject of {m:y=3x^2}.</li><li>Divide both sides by 3.</li></ol>
       <div class="solution"><p>{m:x^2=frac(y, 3)}, so {m:V=pi int(0, 12) frac(y, 3) dy}.</p></div>
@@ -296,7 +296,7 @@
       <ul class="options">
         <li data-correct>That formula is for the x-axis. About the y-axis the integrand is {m:x^2} written in terms of {m:y}, integrated with {m:dy}</li>
         <li data-why="The formula for the x-axis works only for the x-axis. About the y-axis the discs have radius x and are stacked along y, so the formula changes.">Nothing: {m:pi int() y^2 dx} works about either axis</li>
-        <li data-why="The disc volume formula already has pi and not 2 pi. The error is that the formula is for the x-axis.">The {m:pi} should be {m:2pi}</li>
+        <li data-why="The disc volume formula already has &pi; and not 2&pi;. The error is that the formula is for the x-axis.">The {m:pi} should be {m:2pi}</li>
       </ul>
       <ol class="ladder"><li>Which direction are the slices stacked in?</li><li>What is the radius of each disc?</li></ol>
       <div class="solution"><p>About the y-axis the radius of a disc is {m:x}, and the thickness is {m:dy}, so the volume is {m:pi int() x^2 dy}.</p></div>
@@ -361,7 +361,7 @@
       <p class="qtext">The region between {m:y=x} and {m:y=x^4} for {m:0<=x<=1} is spun about the x-axis. Which integral gives the volume?</p>
       <ul class="options">
         <li data-correct>{m:pi int(0, 1)(x^2-x^8) dx}</li>
-        <li data-why="This squares the difference of the heights. The ring has area pi y1 squared minus pi y2 squared, which is not pi times the square of y1 minus y2.">{m:pi int(0, 1)(x-x^4)^2 dx}</li>
+        <li data-why="This squares the difference of the heights. The ring has area &pi;(y_1)&sup2; &minus; &pi;(y_2)&sup2;, which is not &pi;(y_1 &minus; y_2)&sup2;.">{m:pi int(0, 1)(x-x^4)^2 dx}</li>
         <li data-why="This does not square the heights at all. The area of each ring has the radii squared.">{m:pi int(0, 1)(x-x^4) dx}</li>
       </ul>
       <ol class="ladder"><li>Outer radius {m:y_1=x}, inner radius {m:y_2=x^4}.</li><li>Subtract the squares of the two radii.</li></ol>
@@ -726,7 +726,7 @@
       <p class="qtext">The region under {m:y=sqrt(x)} between {m:x=0} and {m:x=4} has volume {m:8pi} when spun about the x-axis. Which check shows that the answer is reasonable?</p>
       <ul class="options">
         <li data-correct>The solid fits inside a cylinder of radius 2 and length 4, which has volume {m:16pi}, and {m:8pi} is less than that</li>
-        <li data-why="Being a whole number of pi says nothing about whether the size is right. A size check compares the answer with a simple shape that you can work out.">{m:8pi} is a whole number of {m:pi}</li>
+        <li data-why="Being a whole number of &pi; says nothing about whether the size is right. A size check compares the answer with a simple shape that you can work out.">{m:8pi} is a whole number of {m:pi}</li>
         <li data-why="The volume is not always half of the cylinder. Here it happens to be, but for y equal to x squared from 0 to 2 it is only a fifth of the cylinder.">The volume must always be exactly half of the cylinder round it</li>
       </ul>
       <ol class="ladder"><li>The largest value of {m:y} is {m:sqrt(4)=2}.</li><li>Compare with a cylinder of radius 2 and length 4.</li></ol>
@@ -744,7 +744,7 @@
       <ul class="options">
         <li data-correct>She did not square {m:y}. The integrand should be {m:y^2=x^4}</li>
         <li data-why="The limits 0 and 2 are the x values of the region, so they are right. The error is in the integrand.">The limits should be {m:y=0} and {m:y=4}</li>
-        <li data-why="The disc formula needs pi, so this is right. The error is that y was not squared: y is x squared, and y squared is x to the fourth.">The {m:pi} should not be there</li>
+        <li data-why="The disc formula needs &pi;, so this is right. The error is that y was not squared: y = x&sup2;, and y&sup2; = x^4.">The {m:pi} should not be there</li>
       </ul>
       <ol class="ladder"><li>What should the integrand be, before you integrate?</li><li>The integrand is {m:y^2}, and here {m:y=x^2}.</li></ol>
       <div class="solution"><p>The integrand is {m:y^2=(x^2)^2=x^4}, so {m:V=pi int(0, 2) x^4 dx=frac(32pi, 5)}.</p></div>
