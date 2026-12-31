@@ -44,7 +44,6 @@ await buildTopicBook({
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-university.css'],
   externalBooks: {},
   hasAnswerKeys: false,
-  searchGlossaryHref: 'glossary.html',
   requireRoadmap: true,
   // A word with an everyday meaning (Or, Some, Normal) would be linked wherever it is used in its everyday sense.
   neverAutoLink: new Set(GLOSSARY.filter((entry) => entry.watch).map((entry) => entry.id)),

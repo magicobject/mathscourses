@@ -87,7 +87,7 @@ export function writeBookPages({ root, shell, nav, bookId, pages, pageDefaults, 
 }
 
 export function writeSearchIndex({ root, bookId, searchPages, glossary, strands, liveCount, totalCount, unitWord }) {
-  const index = buildSearchIndex({ pages: searchPages, glossary, strands, glossaryHref: 'index.html', synonyms: {} });
+  const index = buildSearchIndex({ pages: searchPages, glossary, strands, glossaryHref: 'glossary.html', synonyms: {} });
   writeFileSync(join(root, `public/courses/${bookId}/search-index.json`), JSON.stringify(index));
   console.log(`built public/courses/${bookId}/search-index.json (${index.length} entries; ${liveCount} of ${totalCount} ${unitWord} live)`);
 }

@@ -51,7 +51,6 @@ import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
  * @property {(topicId: string) => string} [topicEndNote] html added at the foot of a topic page's last section (the "Going further" line); return '' for none
  * @property {string} [topicRobots] a robots line for every topic page (e.g. 'noindex, nofollow' while a course is an unlinked skeleton); none by default
  * @property {boolean} [hasAnswerKeys] build a teacher answer key for every topic page (default true)
- * @property {string} [searchGlossaryHref] the page a glossary word in the search results opens (default 'index.html')
  * @property {Set<string>} [neverAutoLink] ids of glossary terms the build must not link by itself in questions and glossary entries (default: the list in book-lib.mjs)
  * @property {(part: number) => string} [partListLabel] the accessible name of a part's topic list on the hub (default "Part N topics")
  */
@@ -61,7 +60,7 @@ export async function buildTopicBook(config) {
   const {
     root, book: BOOK, bookId: BOOK_ID, dataDir, topics: TOPICS, strands: STRANDS, parts: PARTS, boards: BOARDS = {}, boardParts = [],
     glossary: GLOSSARY, hubPages, topicTitle, topicDescription, courseName, extraCss, externalBooks, extraTokens = {},
-    folder: FOLDER = `courses/${BOOK}`, hasAnswerKeys = true, searchGlossaryHref = 'index.html', neverAutoLink,
+    folder: FOLDER = `courses/${BOOK}`, hasAnswerKeys = true, neverAutoLink,
     finishFigure = (svg) => svg, // a book's last step for every picture it draws (scripts/build-mech.mjs)
   } = config;
   const baseToSiteRoot = '../'.repeat(FOLDER.split('/').length);
@@ -262,7 +261,7 @@ export async function buildTopicBook(config) {
     console.log(`built public/${merged.slug}.html`);
   }
 
-  const searchIndex = buildSearchIndex({ pages: searchPages, glossary: GLOSSARY, strands: STRANDS, glossaryHref: searchGlossaryHref, synonyms: {} });
+  const searchIndex = buildSearchIndex({ pages: searchPages, glossary: GLOSSARY, strands: STRANDS, glossaryHref: 'glossary.html', synonyms: {} });
   writeFileSync(join(root, `public/${FOLDER}/search-index.json`), JSON.stringify(searchIndex));
   console.log(`built public/${FOLDER}/search-index.json (${searchIndex.length} entries)`);
   return { graph, liveTopics };
