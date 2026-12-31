@@ -3,7 +3,7 @@ export const MISSION = {
   year: 2,
   strand: "md",
   title: "The 10 times table",
-  covers: "recall and use multiplication and division facts for the 10 multiplication table, connected to place value",
+  covers: "recall and use multiplication and division facts for the 10 multiplication table; guidance: connect it to place value",
   kid: "Play and learn: the 10 times table",
   needs: [
     "y2-arrays-groups",

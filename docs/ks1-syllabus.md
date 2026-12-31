@@ -48,7 +48,7 @@ Each strand has at least one mission whose point is reasoning, not just fluency 
 | y1-count-20 | npv | Counting to 20 | count to and across 20; read and write numbers 1 to 20 in numerals and in words | y1-welcome |
 | y1-count-100 | npv | Counting to 100 | count to and across 100, forwards and backwards from any number; read and write numbers to 100 in numerals | y1-count-20 |
 | y1-one-more-less | npv | One more, one less | given a number, say one more and one less; represent numbers on a number line | y1-count-20 |
-| y1-tens-ones | npv | Tens and ones: a first look | identify and represent numbers using objects and pictures; begin to recognise place value in numbers beyond 20 (informal: groups of ten and some more; no digit-value questions) | y1-count-100 |
+| y1-tens-ones | npv | Tens and ones: a first look | identify and represent numbers using objects and pictures; guidance: begin to recognise place value in numbers beyond 20 (a first look: groups of ten and some more) | y1-count-100 |
 | y1-compare | npv | More, fewer, most and least | use the language of equal to, more than, less than (fewer), most, least | y1-count-20 |
 | y1-count-steps | npv | Counting in 2s, 5s and 10s | count in multiples of twos, fives and tens | y1-count-100 |
 | y1-add-sub-language | as | Adding, taking away and the equals sign | read, write and interpret statements with +, − and = | y1-count-20 |
@@ -59,18 +59,18 @@ Each strand has at least one mission whose point is reasoning, not just fluency 
 | y1-sub-20 | as | Taking away within 20 | subtract one-digit and two-digit numbers to 20, including zero | y1-add-20 |
 | y1-fact-families | as | Fact families and missing numbers | related addition and subtraction facts; missing number problems such as 7 = ? − 9 | y1-sub-20 |
 | y1-add-sub-problems | as | Story problems: add or take away? | solve one-step problems using concrete objects and pictures | y1-sub-20 |
-| y1-doubles-halves | md | Doubles and halves | preparation (non-statutory): doubling and halving with objects, before multiplication and division | y1-count-20 |
+| y1-doubles-halves | md | Doubles and halves | guidance: doubling and halving with objects, before multiplication and division | y1-count-20 |
 | y1-equal-groups | md | Equal groups, arrays and sharing | solve one-step multiplication and division problems using objects, pictures and arrays, with support | y1-count-steps, y1-doubles-halves |
 | y1-halves | fr | Halves | recognise, find and name a half as one of two equal parts of an object, shape or quantity | y1-doubles-halves |
 | y1-quarters | fr | Quarters | recognise, find and name a quarter as one of four equal parts of an object, shape or quantity | y1-halves |
 | y1-length-height | ms | Long and short, tall and short | compare, describe and solve practical problems for lengths and heights; measure and begin to record | y1-compare |
 | y1-mass-capacity | ms | Heavy and light, full and empty | compare, describe and solve practical problems for mass/weight and capacity/volume; measure and begin to record | y1-compare |
-| y1-days-months | ms | Days, weeks, months and years | sequence events in order; use the language of dates: days of the week, weeks, months, years; before, after, next, first, today, yesterday, tomorrow, morning, afternoon and evening | y1-welcome |
-| y1-clocks | ms | O’clock and half past | tell the time to the hour and half past the hour; draw the hands on a clock face; hours, minutes, seconds; quicker, slower, earlier, later | y1-days-months, y1-count-20 |
+| y1-days-months | ms | Days, weeks, months and years | sequence events in order; use the language of dates: days of the week, weeks, months and years; use words such as before, after, next, first, today, yesterday, tomorrow, morning, afternoon and evening | y1-welcome |
+| y1-clocks | ms | O’clock and half past | tell the time to the hour and half past the hour; draw the hands on a clock face; use the words hours, minutes, seconds, quicker, slower, earlier and later | y1-days-months, y1-count-20 |
 | y1-money | ms | Coins and notes | recognise and know the value of different denominations of coins and notes | y1-count-100 |
 | y1-shapes-2d | gs | Flat shapes | recognise and name common 2-D shapes: rectangles (including squares), circles and triangles; guidance: recognise and create repeating patterns with objects and shapes | y1-welcome |
 | y1-shapes-3d | gs | Solid shapes | recognise and name common 3-D shapes: cuboids (including cubes), pyramids and spheres | y1-shapes-2d |
-| y1-position | gp | Where is it? | describe position and direction: left, right, above, below, forwards, backwards | y1-welcome |
+| y1-position | gp | Where is it? | describe position and direction; guidance: use words such as left, right, above, below, forwards and backwards | y1-welcome |
 | y1-turns | gp | Turns and moves | describe movement, including whole, half, quarter and three-quarter turns | y1-position |
 
 ## Year 2
@@ -82,16 +82,16 @@ Each strand has at least one mission whose point is reasoning, not just fluency 
 | y2-compare-order | npv | Compare and order to 100 | compare and order numbers from 0 up to 100; use <, > and =; read and write numbers to at least 100 in numerals and in words | y2-tens-ones |
 | y2-place-value-problems | npv | Number puzzles to 100 | use place value and number facts to solve problems | y2-compare-order, y2-count-steps |
 | y2-facts-20 | as | Facts to 20, and tens facts to 100 | recall and use addition and subtraction facts to 20 fluently; derive and use related facts up to 100 | y1-bonds-20, y2-tens-ones |
-| y2-add-ones-tens | as | Adding ones or tens to a two-digit number | add a two-digit number and ones; a two-digit number and tens, using objects, pictures and mentally | y2-facts-20 |
+| y2-add-ones-tens | as | Adding ones or tens to a two-digit number | add a two-digit number and ones, and a two-digit number and tens, using objects, pictures and mentally | y2-facts-20 |
 | y2-sub-ones-tens | as | Taking away ones or tens | subtract ones or tens from a two-digit number, using objects, pictures and mentally | y2-add-ones-tens |
 | y2-add-two-digit | as | Adding two two-digit numbers | add two two-digit numbers, using objects, pictures and mentally | y2-add-ones-tens |
 | y2-sub-two-digit | as | Taking away two-digit numbers | subtract two-digit numbers, using objects, pictures and mentally | y2-sub-ones-tens, y2-add-two-digit |
 | y2-add-three | as | Adding three numbers | add three one-digit numbers | y2-facts-20 |
-| y2-order-inverse | as | Any order, and doing it backwards | addition can be done in any order (commutative) and subtraction cannot; inverse relationship used to check and to solve missing number problems | y2-add-ones-tens, y2-sub-ones-tens, y1-fact-families |
+| y2-order-inverse | as | Any order, and doing it backwards | show that addition can be done in any order (commutative) and subtraction cannot; use the inverse relationship to check and to solve missing number problems | y2-add-ones-tens, y2-sub-ones-tens, y1-fact-families |
 | y2-as-problems | as | Add or take away? Word problems | solve problems with addition and subtraction involving numbers, quantities and measures, applying increasing knowledge of mental and written methods | y2-sub-two-digit, y2-order-inverse |
 | y2-arrays-groups | md | Arrays and equal groups | solve multiplication and division problems using materials, arrays and repeated addition; first write them with the ×, ÷ and = signs | y1-equal-groups, y2-count-steps |
-| y2-times-2 | md | The 2 times table | recall and use multiplication and division facts for the 2 multiplication table (signs already met in y2-arrays-groups) | y2-arrays-groups |
-| y2-times-10 | md | The 10 times table | recall and use multiplication and division facts for the 10 multiplication table, connected to place value | y2-arrays-groups, y2-tens-ones |
+| y2-times-2 | md | The 2 times table | recall and use multiplication and division facts for the 2 multiplication table (the × and ÷ signs are met first in Arrays and equal groups) | y2-arrays-groups |
+| y2-times-10 | md | The 10 times table | recall and use multiplication and division facts for the 10 multiplication table; guidance: connect it to place value | y2-arrays-groups, y2-tens-ones |
 | y2-times-5 | md | The 5 times table | recall and use multiplication and division facts for the 5 multiplication table | y2-arrays-groups |
 | y2-odd-even | md | Odd and even | recognise odd and even numbers | y2-times-2 |
 | y2-md-facts | md | Writing times and divide | calculate statements within the tables; show that multiplication can be done in any order and division cannot | y2-times-2, y2-times-5, y2-times-10 |
@@ -111,7 +111,7 @@ Each strand has at least one mission whose point is reasoning, not just fluency 
 | y2-shapes-3d | gs | Solid shapes: faces, edges and corners | identify and describe the properties of 3-D shapes, including edges, vertices and faces; identify 2-D shapes on the surface of 3-D shapes | y1-shapes-3d, y2-shapes-2d |
 | y2-sort-shapes | gs | Sorting shapes and objects | compare and sort common 2-D and 3-D shapes and everyday objects | y2-shapes-3d |
 | y2-patterns | gp | Patterns and sequences | order and arrange combinations of mathematical objects in patterns and sequences | y2-shapes-2d, y2-count-steps |
-| y2-movement | gp | Moving and turning | describe position, direction and movement, including movement in a straight line, and distinguishing between rotation as a turn and in terms of right angles: quarter, half and three-quarter turns, clockwise and anticlockwise (connected to movement on a clock face) | y1-turns, y1-clocks |
+| y2-movement | gp | Moving and turning | describe position, direction and movement, including movement in a straight line, and distinguishing between rotation as a turn and in terms of right angles: quarter, half and three-quarter turns, clockwise and anticlockwise; guidance: connect turning with movement on a clock face | y1-turns, y1-clocks |
 | y2-tally-tables | st | Tally charts and tables | interpret and construct simple tally charts and simple tables; ask and answer questions by counting the number of objects in each category | y2-count-steps |
 | y2-pictograms-blocks | st | Pictograms and block diagrams | interpret and construct simple pictograms and block diagrams; sort the categories by quantity | y2-tally-tables |
 | y2-data-questions | st | Asking and answering questions about data | ask and answer questions about totalling and comparing categorical data (how many more, how many fewer) | y2-pictograms-blocks, y2-add-two-digit, y2-sub-ones-tens |
