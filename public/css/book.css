@@ -250,7 +250,7 @@
 /* Screen-reader words inside a table are placed against its box, not the page, or they widen the page. */
 .book div.scroll-own{position:relative;padding:0;container-type:inline-size;}
 /* The caption keeps to the box's width and stays in view while the table scrolls. */
-.book :is(.scroll-own,.qtable-wide,.qtable,.data-region) table > caption{position:sticky;left:0;max-width:100cqw;box-sizing:border-box;}
+.book :is(.scroll-own,.qtable-wide,.qtable,.data-region) table > caption:not(.sr-only){position:sticky;left:0;max-width:100cqw;box-sizing:border-box;}
 /* The page header is dark with pale words, so a box there keeps the header's own background. */
 .book .hero .scroll-own{background:transparent;}
 .book .hero .scroll-own:focus-visible{outline-color:var(--white);}

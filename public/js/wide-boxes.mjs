@@ -30,6 +30,15 @@ function roomFor(holder) {
 // paragraph wider than the screen, and a short formula on its far side needs no box.
 const isTooWide = (contentWidthPx, holder) => contentWidthPx > roomFor(holder);
 
+// A full stop or comma kept on the same line as its formula may sit in the last few pixels, beyond the room for the
+// formula itself: a box would hide far more than that. (It still may not widen the page.)
+function closingPunctuationPx(content, math, holder) {
+  if (!math || content === math || !/^[.,;:?!]+$/.test(content.textContent.slice(math.textContent.length))) return 0;
+  const punctuationPx = content.getBoundingClientRect().right - math.getBoundingClientRect().right;
+  const endsAtPx = holder.getBoundingClientRect().left + parseFloat(getComputedStyle(holder).paddingLeft || '0') + content.getBoundingClientRect().width;
+  return endsAtPx < document.documentElement.clientWidth ? punctuationPx : 0;
+}
+
 const dropTabStop = (box) => ['tabindex', 'role', 'aria-label'].forEach((name) => box.removeAttribute(name));
 
 // Only attributes that change are written, so a box that stays a box keeps the keyboard focus. One that no longer scrolls
@@ -72,7 +81,7 @@ function fit(content, holder) {
   // A <math> element can be narrower than what it draws, so its own scroll width counts too.
   const widthPx = Math.max(content.getBoundingClientRect().width, math?.scrollWidth ?? (isTable ? content.scrollWidth : 0));
   const label = isTable ? LABELS.table : LABELS.formula;
-  if (isTooWide(widthPx, holder)) {
+  if (isTooWide(widthPx - closingPunctuationPx(content, math, holder), holder)) {
     const box = boxFor(content, isTable ? 'div' : 'span');
     setScrolling(box, true, label);
     box.scrollLeft = scrolledToPx;
