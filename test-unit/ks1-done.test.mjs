@@ -27,3 +27,12 @@ test('the next lesson is the first one not finished, in the order listed', () =>
   assert.equal(nextToDo(['a', 'b', 'c'], new Set(['a'])), 'b');
   assert.equal(nextToDo(['a'], new Set(['a'])), null);
 });
+
+test('the stars earned in a mission are kept, and anything else stored is ignored', async () => {
+  const { keepStars, readStars, STARS_KEY } = await import('../public/js/ks1-done.mjs');
+  const storage = storageOf();
+  keepStars(storage, 'y1-bonds-10', [0, 2]);
+  assert.deepEqual([...readStars(storage, 'y1-bonds-10')], [0, 2]);
+  assert.equal(readStars(storageOf([[STARS_KEY, '["x"]']]), 'y1-bonds-10').size, 0);
+  assert.equal(readStars(storageOf([[STARS_KEY, '{"y1-bonds-10":[1,"2",-1,99]}']]), 'y1-bonds-10').size, 1);
+});

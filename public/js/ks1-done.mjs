@@ -4,6 +4,9 @@
 // tablet that several children use.
 
 export const DONE_KEY = 'mc-ks1-done-v1';
+export const STARS_KEY = 'mc-ks1-stars-v1';
+/** The stage's own key (ks1-stage.mjs, STAGE_KEY), cleared by "Start again" so a mission opens at its first step. */
+const STEP_KEY = 'mc-ks1-stage-v1';
 const MAX_KEPT = 200;
 const MISSION_ID = /^y[12]-[a-z0-9-]+$/;
 
@@ -22,6 +25,28 @@ export function markDone(storage, id) {
   if (!MISSION_ID.test(id) || done.has(id)) return;
   done.add(id);
   try { storage.setItem(DONE_KEY, JSON.stringify([...done])); } catch { /* storage may be unavailable */ }
+}
+
+function readAllStars(storage) {
+  try {
+    const kept = JSON.parse(storage.getItem(STARS_KEY) ?? '{}');
+    return kept && typeof kept === 'object' && !Array.isArray(kept) ? kept : {};
+  } catch {
+    return {};
+  }
+}
+
+/** The numbers of the steps of one mission whose star has been earned on this device. */
+export function readStars(storage, id) {
+  const kept = readAllStars(storage)[id];
+  return new Set(Array.isArray(kept) ? kept.filter((step) => Number.isInteger(step) && step >= 0 && step < 20) : []);
+}
+
+export function keepStars(storage, id, steps) {
+  if (!MISSION_ID.test(id) || steps.length === 0) return;
+  const all = readAllStars(storage);
+  all[id] = [...steps];
+  try { storage.setItem(STARS_KEY, JSON.stringify(all)); } catch { /* storage may be unavailable */ }
 }
 
 /** The first mission not yet finished, in the order the page lists them; null when there is none. */
@@ -59,12 +84,20 @@ export function initDone(doc, storage) {
   forget.className = 'ks1-switch ks1-forget';
   forget.textContent = 'Start again';
   forget.addEventListener('click', () => {
-    try { storage.removeItem(DONE_KEY); } catch { /* ignore */ }
+    // One press could be a slip: the first asks, the second clears.
+    if (forget.dataset.asked === undefined) {
+      forget.dataset.asked = '';
+      forget.textContent = 'Yes, start again';
+      return;
+    }
+    try { for (const key of [DONE_KEY, STARS_KEY, STEP_KEY]) storage.removeItem(key); } catch { /* ignore */ }
     for (const badge of main.querySelectorAll('.ks1-done')) badge.remove();
     const said = doc.createElement('p');
     said.setAttribute('role', 'status');
+    said.tabIndex = -1;
     box.replaceChildren(said);
     said.textContent = 'No missions are marked as done.';
+    said.focus();
   });
   box.append(forget);
   main.querySelector('nav.ks1-years:not(.ks1-adults)')?.after(box);

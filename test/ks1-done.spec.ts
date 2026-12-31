@@ -13,6 +13,7 @@ for (const scheme of ['light', 'dark'] as const) {
     await expect(page.locator('.ks1-next-lesson')).toHaveText(/^Next lesson: /);
     expect(await violations(page)).toEqual([]);
     await page.getByRole('button', { name: 'Start again' }).click();
+    await page.getByRole('button', { name: 'Yes, start again' }).click();
     await expect(page.locator('.ks1-done')).toHaveCount(0);
     expect(await page.evaluate(() => localStorage.getItem('mc-ks1-done-v1'))).toBeNull();
   });

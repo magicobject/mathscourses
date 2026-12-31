@@ -1,4 +1,4 @@
-import { markDone } from './ks1-done.mjs';
+import { keepStars, markDone, readStars } from './ks1-done.mjs';
 // The KS1 stage (docs/ks1-design.md section 4): a mission page shown one step at a time, with a path of stars.
 // The page is an ordinary scrolling page first; this only hides the steps that are not current. With scripts off,
 // or with "Show the whole page" chosen, every step is on show. Where the child got to is kept in this browser's
@@ -108,7 +108,12 @@ export function initStage(doc, storage) {
   options.addEventListener('click', () => {
     options.setAttribute('aria-expanded', String(bar.classList.toggle('ks1-options-open')));
   });
-  bar.append(options, plainSwitch);
+  const controls = bar.querySelector('[data-ks1-controls]');
+  if (controls) {
+    controls.id ||= 'ks1-controls';
+    options.setAttribute('aria-controls', controls.id);
+    controls.before(options, plainSwitch);
+  } else bar.append(options, plainSwitch);
   bar.after(path, status);
   main.append(nav);
 
@@ -117,7 +122,9 @@ export function initStage(doc, storage) {
   try { plain = storage.getItem(PLAIN_KEY) === 'on'; } catch { /* ignore */ }
 
   const contentsLinks = [...main.querySelectorAll('.ks1-contents a')];
-  const finishedSteps = new Set();
+  // Stars earned on an earlier visit stay lit (ks1-done.mjs): the answers themselves start fresh.
+  const earned = readStars(storage, pageId);
+  const finishedSteps = new Set(steps.filter((_, index) => earned.has(index)));
   // One question at a time: a step's questions, the one on show in each step, and a row of dots that says how many there are.
   const questionsOf = steps.map((step) => [...step.querySelectorAll(':scope > .q, :scope > .ks1-q')]);
   const questionAt = steps.map(() => 0);
@@ -161,6 +168,7 @@ export function initStage(doc, storage) {
       if (!finishedSteps.has(step) && isStepFinished(questions.length, step.querySelectorAll('.q.q-correct, .ks1-q.q-correct').length, index < current)) finishedSteps.add(step);
       return finishedSteps.has(step); // once finished a star stays lit, even if a question is tried again
     });
+    keepStars(storage, pageId, finished.flatMap((isFinished, index) => (isFinished ? [index] : [])));
     // Every step before the last has its star, and the child is on the last: the mission is finished (ks1-done.mjs).
     if (current === steps.length - 1 && finished.slice(0, -1).every(Boolean)) markDone(storage, pageId);
     const states = starStates(current, finished);

@@ -1,4 +1,4 @@
-import { DONE_KEY } from '../public/js/ks1-done.mjs';
+import { DONE_KEY, STARS_KEY } from '../public/js/ks1-done.mjs';
 import { readFileSync } from 'node:fs';
 import { openOptions } from './support/ks1-options';
 import { join } from 'node:path';
@@ -88,7 +88,7 @@ test(`${GUIDE}: names every storage key the course uses, and the course writes n
   await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   const written = await page.evaluate(() => Object.keys(window.localStorage).sort());
-  const known = [STAGE_KEY, PLAIN_KEY, CALM_KEY, SOUND_KEY, ...BOOK_KEYS].sort();
+  const known = [STAGE_KEY, STARS_KEY, PLAIN_KEY, CALM_KEY, SOUND_KEY, ...BOOK_KEYS].sort();
   // The finished-missions key is written when a mission is finished (test/ks1-done.spec.ts), which this visit does not do.
   expect(written, 'the keys a mission writes').toEqual(known);
 
