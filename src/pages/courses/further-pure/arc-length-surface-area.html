@@ -882,7 +882,7 @@
       <ul class="options">
         <li data-correct>{m:2 pi int(t_1, t_2) x sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}</li>
         <li data-why="This uses y as the distance from the axis, which is right for a spin about the x-axis. About the y-axis the distance is x, so x must go in front of the root.">{m:2 pi int(t_1, t_2) y sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}</li>
-        <li data-why="This is the volume formula, which adds up discs with area pi times x squared. A surface adds up bands, using the length element ds and a factor of 2 pi x.">{m:pi int(t_1, t_2) x^2 frac(dy, dt) dt}</li>
+        <li data-why="This is the volume formula, which adds up discs with area &pi;x&sup2;. A surface adds up bands, using the length element ds and a factor of 2&pi;x.">{m:pi int(t_1, t_2) x^2 frac(dy, dt) dt}</li>
       </ul>
       <ol class="ladder"><li>Which axis is the curve spun about? How far is a point from it?</li><li>The surface integral is always {m:2 pi} times that distance times {m:ds}.</li></ol>
       <div class="solution"><p>The distance from the {m:y}-axis is {m:x}, and {m:ds=sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}.</p></div>
@@ -1056,7 +1056,7 @@
       <p class="qtext"><b>Cleo says:</b> The curve {m:y=sqrt(2x)} for {m:0<=x<=12} is spun about the {m:x}-axis, so the surface area is {m:2 pi int(0, 12) x sqrt(1+(frac(dy, dx))^2) dx}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The distance from the {m:x}-axis is {m:y}, so {m:y} should replace {m:x}</li>
-        <li data-why="The factor of 2 pi is right for one full turn. The mistake is the distance from the axis, which for a spin about the x-axis is y, not x.">The {m:2 pi} should be {m:pi}, because the curve only turns through half a circle</li>
+        <li data-why="The factor of 2&pi; is right for one full turn. The mistake is the distance from the axis, which for a spin about the x-axis is y, not x.">The {m:2 pi} should be {m:pi}, because the curve only turns through half a circle</li>
         <li data-why="Surface area always uses the length element, with its square root. The volume formula is the one without a root. The fault is the distance from the axis.">The root should be left out</li>
       </ul>
       <ol class="ladder"><li>Which axis is the curve spun about?</li><li>How far is a point of the curve from that axis?</li></ol>
@@ -1077,7 +1077,7 @@
       <ul class="options">
         <li data-correct>The root is {m:2abs(cos(frac(theta, 2)))}, which is never negative</li>
         <li data-why="The cardioid has a definite length, which is not zero. The root is a length element, and a length element is never negative, so the integrand cannot be allowed to go below zero.">A closed curve has length 0, because the end of the path is where it began</li>
-        <li data-why="The limits of zero and two pi are the whole cardioid, and the question asks for that. The fault is that the root of a square is positive, which the working has not respected.">The limits should be 0 and {m:pi}</li>
+        <li data-why="The limits 0 and 2&pi; are the whole cardioid, and the question asks for that. The fault is that the root of a square is positive, which the working has not respected.">The limits should be 0 and {m:pi}</li>
       </ul>
       <ol class="ladder"><li>The root of {m:4cos^2(frac(theta, 2))} is always positive.</li><li>Is {m:cos(frac(theta, 2))} positive on all of {m:0<=theta<=2 pi}?</li></ol>
       <div class="solution"><p>The length is twice the first half: {m:2int(0, pi) 2cos(frac(theta, 2)) d theta=2[4sin(frac(theta, 2))]_0^pi=8}.</p></div>
@@ -1136,7 +1136,7 @@
       <p class="qtext">A curve is spun about the {m:x}-axis. Which pair gives the quantity added up for its volume and for its surface area?</p>
       <ul class="options">
         <li data-correct>Volume: {m:pi y^2 dx}. Surface area: {m:2 pi y ds}</li>
-        <li data-why="These are the wrong way round. The disc has area pi y squared and width dx, which is the volume. The band has circumference two pi y and width ds, which is the surface.">Volume: {m:2 pi y ds}. Surface area: {m:pi y^2 dx}</li>
+        <li data-why="These are the wrong way round. The disc has area &pi;y&sup2; and width dx, which is the volume. The band has circumference 2&pi;y and width ds, which is the surface.">Volume: {m:2 pi y ds}. Surface area: {m:pi y^2 dx}</li>
         <li data-why="The surface is made of bands, not discs, and its width is the length element ds, not dx. Using the same quantity for both would give a number that is not an area.">Volume: {m:pi y^2 dx}. Surface area: {m:pi y^2 ds}</li>
       </ul>
       <ol class="ladder"><li>A thin disc is flat. A thin band is a ring round the outside.</li><li>Which one has {m:ds} in it?</li></ol>

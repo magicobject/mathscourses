@@ -52,7 +52,7 @@
       <ul class="options">
         <li data-correct>{m:sec^2 x-1}</li>
         <li data-why="The sign is wrong. The identity is 1 plus tan squared x equals sec squared x, so tan squared x is sec squared x minus 1. At x equal to 0 the left side is 0, and sec squared x plus 1 would be 2.">{m:sec^2 x+1}</li>
-        <li data-why="This is the negative of the right answer. At x equal to 0, tan squared x is 0 and 1 minus sec squared x is also 0, but at x equal to pi over 4 the first is 1 and the second is minus 1.">{m:1-sec^2 x}</li>
+        <li data-why="This is the negative of the right answer. At x = 0, tan&sup2;x is 0 and 1 &minus; sec&sup2;x is also 0, but at x = &pi;/4 the first is 1 and the second is &minus;1.">{m:1-sec^2 x}</li>
       </ul>
       <ol class="ladder"><li>Start from {m:sin^2 x+cos^2 x=1} and divide every term by {m:cos^2 x}.</li><li>Check with {m:x=pi/4}, where {m:tan x=1} and {m:sec^2 x=2}.</li></ol>
       <div class="solution"><p>Dividing {m:sin^2 x+cos^2 x=1} by {m:cos^2 x} gives {m:tan^2 x+1=sec^2 x}, so {m:tan^2 x=sec^2 x-1}.</p></div>
@@ -81,7 +81,7 @@
       <ul class="options">
         <li data-correct>{m:1-sin^2 x}</li>
         <li data-why="This is the wrong way round. Sin squared plus cos squared equals 1, so cos squared is 1 minus sin squared. At x equal to 0 the first would be 0 but cos squared 0 is 1.">{m:sin^2 x-1}</li>
-        <li data-why="Sin squared x plus cos squared x is 1, so cos squared x cannot be 1 plus sin squared x. At x equal to pi over 2 that would give 2, but cos squared of pi over 2 is 0.">{m:1+sin^2 x}</li>
+        <li data-why="sin&sup2;x + cos&sup2;x = 1, so cos&sup2;x cannot be 1 + sin&sup2;x. At x = &pi;/2 that would give 2, but cos&sup2;(&pi;/2) = 0.">{m:1+sin^2 x}</li>
       </ul>
       <ol class="ladder"><li>Start from {m:sin^2 x+cos^2 x=1}.</li><li>Subtract {m:sin^2 x} from both sides.</li></ol>
       <div class="solution"><p>{m:cos^2 x=1-sin^2 x}. Check at {m:x=0}: {m:1=1-0}.</p></div>
@@ -405,8 +405,8 @@
       <p class="qtext">Why does the boundary term {m:[sin^(n-1) x cos x]_0^(pi/2)} equal 0 for {m:n>=2}?</p>
       <ul class="options">
         <li data-correct>{m:sin 0=0} at the lower limit, and {m:cos(pi/2)=0} at the upper limit</li>
-        <li data-why="Sin of pi over 2 is 1, not 0, so the sine factor does not vanish at the upper limit. It is the cosine factor that is zero there.">{m:sin(pi/2)=0} at the upper limit, and {m:cos 0=0} at the lower limit</li>
-        <li data-why="The function is not zero everywhere. At x equal to pi over 4 it is positive. The term vanishes only because of the values at the two ends, and the limits do not cancel each other.">The two limits cancel each other, whatever {m:n} is</li>
+        <li data-why="sin(&pi;/2) is 1, not 0, so the sine factor does not vanish at the upper limit. It is the cosine factor that is zero there.">{m:sin(pi/2)=0} at the upper limit, and {m:cos 0=0} at the lower limit</li>
+        <li data-why="The function is not zero everywhere. At x = &pi;/4 it is positive. The term vanishes only because of the values at the two ends, and the limits do not cancel each other.">The two limits cancel each other, whatever {m:n} is</li>
       </ul>
       <ol class="ladder"><li>Evaluate the product at {m:x=0}, then at {m:x=pi/2}.</li><li>Which factor is zero at each end?</li></ol>
       <div class="solution"><p>At {m:x=0}: {m:sin^(n-1) 0*cos 0=0*1=0}, because {m:n-1>=1}. At {m:x=pi/2}: {m:1*cos(pi/2)=0}.</p></div>
@@ -678,7 +678,7 @@
       <p class="qtext">Why is {m:T_n} smaller than {m:T_(n-1)} for every {m:n>=1}?</p>
       <ul class="options">
         <li data-correct>On {m:0<=x<=pi/4}, {m:0<=tan x<=1}, so {m:tan^n x<=tan^(n-1) x}</li>
-        <li data-why="Tan x is larger than 1 beyond pi over 4, but this integral stops at pi over 4, where tan x is exactly 1. On the interval used here the values are at most 1, and a number up to 1 gets smaller when it is multiplied by itself.">{m:tan x>1} on the interval, so higher powers are smaller</li>
+        <li data-why="tan x is larger than 1 beyond &pi;/4, but this integral stops at &pi;/4, where tan x is exactly 1. On the interval used here the values are at most 1, and a number up to 1 gets smaller when it is multiplied by itself.">{m:tan x>1} on the interval, so higher powers are smaller</li>
         <li data-why="The reduction formula links the index n to n minus 2, not to n minus 1, so it cannot show a comparison between consecutive terms. The reason is the size of tan x on the interval.">The reduction formula says {m:T_n=T_(n-1)-1} for every value of {m:n}</li>
       </ul>
       <ol class="ladder"><li>What are the smallest and largest values of {m:tan x} on {m:0<=x<=pi/4}?</li><li>What happens to a number between 0 and 1 when you multiply it by itself?</li></ol>
@@ -853,8 +853,8 @@
       <p class="qtext"><b>Cleo says:</b> {m:T_n=frac(1, n-1)+T_(n-2)}, so {m:T_2=1+frac(pi, 4)=1.785}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The sign is minus: {m:T_n=frac(1, n-1)-T_(n-2)}, so {m:T_2=1-frac(pi, 4)=0.215}.</li>
-        <li data-why="The boundary term, one over n minus 1, is correct. At the upper limit tan of pi over 4 is 1, so the term is 1 over 1 when n is 2. The fault is in the sign in front of T n minus 2.">The boundary term should be {m:frac(1, n)}, because the power falls by one at the limit</li>
-        <li data-why="The base value of T 0 is correct: the integral of 1 from 0 to pi over 4 is pi over 4. The error is the plus sign, which makes T 2 larger than T 0, which is impossible.">{m:T_0} should be {m:1}, because tan to the power 0 is 1 on the interval</li>
+        <li data-why="The boundary term, 1/(n &minus; 1), is correct. At the upper limit tan(&pi;/4) = 1, so the term is 1/1 when n is 2. The fault is in the sign in front of T n minus 2.">The boundary term should be {m:frac(1, n)}, because the power falls by one at the limit</li>
+        <li data-why="The base value of T 0 is correct: the integral of 1 from 0 to &pi;/4 is &pi;/4. The error is the plus sign, which makes T 2 larger than T 0, which is impossible.">{m:T_0} should be {m:1}, because tan to the power 0 is 1 on the interval</li>
       </ul>
       <ol class="ladder"><li>Write {m:tan^n x=tan^(n-2) x(sec^2 x-1)}. Which part is taken away?</li><li>Is {m:tan^2 x} bigger or smaller than {m:1} on the interval?</li></ol>
       <div class="solution"><p>{m:tan^n x=tan^(n-2) x sec^2 x-tan^(n-2) x}, so the second integral is taken away. {m:T_2=1-frac(pi, 4)}.</p></div>
@@ -874,7 +874,7 @@
       <ul class="options">
         <li data-correct>The formula needs {m:n>=2}. {m:S_1} is a base case, found directly</li>
         <li data-why="The multiplier is right for n equal to 1: it is 0 over 1. The trouble is that S minus 1 does not exist for the reduction, which only holds from n equal to 2. A value of 0 is also impossible, because sin x is above the axis.">The multiplier should be {m:frac(n, n-1)}, so that it does not become zero</li>
-        <li data-why="The integral of sin x from 0 to pi over 2 is 1, not pi over 2. The value pi over 2 belongs to S 0, the integral of 1. S 1 is a base case with its own value.">{m:S_1} should be {m:frac(pi, 2)}, the area under a flat line</li>
+        <li data-why="The integral of sin x from 0 to &pi;/2 is 1, not &pi;/2. The value &pi;/2 belongs to S 0, the integral of 1. S 1 is a base case with its own value.">{m:S_1} should be {m:frac(pi, 2)}, the area under a flat line</li>
       </ul>
       <ol class="ladder"><li>The working uses {m:sin^(n-2) x}. For {m:n=1} that is a power of minus 1 of {m:sin x}, which is not defined at {m:x=0}.</li><li>Find {m:S_1} directly.</li></ol>
       <div class="solution"><p>The formula is only proved for {m:n>=2}. {m:S_1=int(0, pi/2) sin x dx=1}, which is why a second base case is needed.</p></div>

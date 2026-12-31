@@ -74,7 +74,7 @@ test.describe('the de Moivre page marks answers as it promises', () => {
   test('a multiple-choice option explains itself, then the right one is marked', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Which of these is equal to' }).first();
     await q.locator('.mc button[data-letter="B"]').click();
-    await expect(q.locator('.q-feedback.oops')).toContainText('Take theta equal to pi over 4');
+    await expect(q.locator('.q-feedback.oops')).toContainText('Take θ = π/4');
     await q.locator('.mc button[data-letter="A"]').click();
     await expect(q).toHaveClass(/q-correct/);
   });

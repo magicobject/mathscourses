@@ -200,7 +200,7 @@
       <ul class="options">
         <li data-correct>{m:r=col(1, 2, 3)+lambda col(2, -1, 1)}</li>
         <li data-why="The point and the direction have been swapped. This line goes through (2, -1, 1) in the direction (1, 2, 3).">{m:r=col(2, -1, 1)+lambda col(1, 2, 3)}</li>
-        <li data-why="There is no lambda, so this is one single point (3, 1, 4), not a line.">{m:r=col(1, 2, 3)+col(2, -1, 1)}</li>
+        <li data-why="There is no &lambda;, so this is one single point (3, 1, 4), not a line.">{m:r=col(1, 2, 3)+col(2, -1, 1)}</li>
       </ul>
       <ol class="ladder"><li>The point goes first, as a position vector. The direction is multiplied by {m:lambda}.</li><li>{m:2i-j+k=col(2, -1, 1)}.</li></ol>
       <div class="solution"><p>The point is {m:A}, so {m:a=col(1, 2, 3)}, and the direction is {m:d=col(2, -1, 1)}. So {m:r=col(1, 2, 3)+lambda col(2, -1, 1)}.</p></div>
@@ -221,8 +221,8 @@
       <p class="qtext">The line {m:l} is {m:r=col(1, 2, -2)+lambda col(2, -1, 2)}. Is the point {m:P(5, 0, 3)} on {m:l}?</p>
       <ul class="options">
         <li data-correct>No: {m:lambda=2} fits the x and y components, but the z-component is then 2, not 3</li>
-        <li data-why="Checking two components is not enough. The same lambda must fit all three, and here lambda = 2 gives z = 2, not 3.">Yes: {m:lambda=2} fits the x and y components</li>
-        <li data-why="A negative number in the direction does not stop a point being on the line. Check the value of lambda in all three components instead.">No: the direction has a negative component</li>
+        <li data-why="Checking two components is not enough. The same &lambda; must fit all three, and here &lambda; = 2 gives z = 2, not 3.">Yes: {m:lambda=2} fits the x and y components</li>
+        <li data-why="A negative number in the direction does not stop a point being on the line. Check the value of &lambda; in all three components instead.">No: the direction has a negative component</li>
       </ul>
       <ol class="ladder"><li>The x-component gives {m:1+2lambda=5}. Find {m:lambda}.</li><li>Put that {m:lambda} into the y and z components.</li></ol>
       <div class="solution"><p>{m:1+2lambda=5} gives {m:lambda=2}. The y-component is {m:2-2=0}, which fits. The z-component is {m:-2+2*2=2}, but {m:P} has z-coordinate 3. So {m:P} is not on {m:l}.</p></div>
@@ -464,7 +464,7 @@
       <p class="qtext">{m:l_1} is {m:r=col(1, 2, 3)+lambda col(1, 2, -1)} and {m:l_2} is {m:r=col(3, 6, 1)+mu col(2, 4, -2)}. Which is true?</p>
       <ul class="options">
         <li data-correct>They are the same line</li>
-        <li data-why="They do share a point: (3, 6, 1) is on l1 when lambda = 2, so they cannot be different parallel lines.">They are parallel, but different lines</li>
+        <li data-why="They do share a point: (3, 6, 1) is on l1 when &lambda; = 2, so they cannot be different parallel lines.">They are parallel, but different lines</li>
         <li data-why="(2, 4, -2) is 2 times (1, 2, -1), so the directions are parallel.">They are not parallel</li>
       </ul>
       <ol class="ladder"><li>First compare the directions. Then test {m:(3, 6, 1)} on {m:l_1}.</li><li>{m:1+lambda=3} gives {m:lambda=2}.</li></ol>
@@ -475,7 +475,7 @@
       <p class="qtext">{m:l_1} is {m:r=col(0, 0, 1)+lambda col(1, 1, 1)} and {m:l_2} is {m:r=col(1, 2, 4)+mu col(2, 2, 2)}. Which is true?</p>
       <ul class="options">
         <li data-correct>They are parallel, but different lines</li>
-        <li data-why="They are not the same line. Testing (1, 2, 4) on l1: x gives lambda = 1, but then y = 1, not 2.">They are the same line</li>
+        <li data-why="They are not the same line. Testing (1, 2, 4) on l1: x gives &lambda; = 1, but then y = 1, not 2.">They are the same line</li>
         <li data-why="(2, 2, 2) is 2 times (1, 1, 1), so the directions are parallel.">They are not parallel</li>
       </ul>
       <ol class="ladder"><li>Compare the directions, then test {m:(1, 2, 4)} on {m:l_1}.</li><li>{m:0+lambda=1} gives {m:lambda=1}.</li></ol>
@@ -598,7 +598,7 @@
       <figure class="figure qfig">{fig:vector-lines-3d-which}</figure>
       <ul class="options">
         <li data-correct>The lines are skew</li>
-        <li data-why="The x and y equations give lambda = 0 and mu = 1, but then the z-components are 0 and 2, which are different. The lines do not meet.">The lines meet at {m:(1, 2, 0)}</li>
+        <li data-why="The x and y equations give &lambda; = 0 and &mu; = 1, but then the z-components are 0 and 2, which are different. The lines do not meet.">The lines meet at {m:(1, 2, 0)}</li>
         <li data-why="(1, 0, 1) is not a multiple of (1, 1, 0), so the lines are not parallel.">The lines are parallel</li>
       </ul>
       <ol class="ladder"><li>The x equation is {m:1+lambda=mu} and the y equation is {m:2=1+mu}.</li><li>They give {m:mu=1} and {m:lambda=0}. Test the z equation.</li></ol>
@@ -902,7 +902,7 @@
       <p class="qtext">{m:A(1, 0, 2)}, {m:B(2, 1, 3)}, {m:C(0, 3, 1)} and {m:D(1, 2, 3)}. Which is true of the lines {m:AB} and {m:CD}?</p>
       <ul class="options">
         <li data-correct>They are skew</li>
-        <li data-why="Solving the x and y equations gives lambda = 1 and mu = 2, but the z-components are then 3 and 5, which differ. A common point must fit all three equations.">They meet at a point</li>
+        <li data-why="Solving the x and y equations gives &lambda; = 1 and &mu; = 2, but the z-components are then 3 and 5, which differ. A common point must fit all three equations.">They meet at a point</li>
         <li data-why="The directions (1, 1, 1) and (1, -1, 2) are not multiples of each other.">They are parallel</li>
       </ul>
       <ol class="ladder"><li>Find the two directions {m:vec(AB)} and {m:vec(CD)} first.</li><li>Solve the x and y equations, then test z.</li></ol>
@@ -1037,8 +1037,8 @@
       <p class="qtext"><b>Ben says:</b> {m:r=col(0, 1, 2)+lambda col(1, 1, 1)} and {m:r=col(3, 0, 1)+mu col(1, -1, 1)} have {m:lambda=1} and {m:mu=-2} from the x and y equations, so they meet at {m:(1, 2, 3)}. What went wrong?</p>
       <ul class="options">
         <li data-correct>He did not test the z equation: it gives {m:3} on the first line and {m:-1} on the second, so the lines are skew</li>
-        <li data-why="When the lines are not parallel, two of the equations can be solved for lambda and mu. Only the third equation tests whether the lines really meet.">He is right: two equations are enough</li>
-        <li data-why="The values lambda = 1 and mu = -2 are correct: they satisfy both the x and the y equation.">He should have got different values of {m:lambda} and {m:mu}</li>
+        <li data-why="When the lines are not parallel, two of the equations can be solved for &lambda; and &mu;. Only the third equation tests whether the lines really meet.">He is right: two equations are enough</li>
+        <li data-why="The values &lambda; = 1 and &mu; = &minus;2 are correct: they satisfy both the x and the y equation.">He should have got different values of {m:lambda} and {m:mu}</li>
       </ul>
       <ol class="ladder"><li>He has used two of the three equations. What about the third?</li><li>Put {m:lambda=1} and {m:mu=-2} into the z equation.</li></ol>
       <div class="solution"><p>The z equation is {m:2+lambda=1+mu}. With {m:lambda=1} the left side is {m:3}, and with {m:mu=-2} the right side is {m:-1}. They are not equal, so there is no common point, and the lines are skew.</p></div>
@@ -1071,7 +1071,7 @@
       <ul class="options">
         <li data-correct>She used the position vector of {m:B} as the direction. The direction is {m:b-a=col(3, -2, -4)}</li>
         <li data-why="The point A is on the line, so it is a fine point to start from. The slip is in the direction.">She should have used a point other than {m:A}</li>
-        <li data-why="Her equation is wrong, so she is not right: with lambda = 1 it gives (5, 2, 2), which is not B.">She is right: any vector from the origin will do as a direction</li>
+        <li data-why="Her equation is wrong, so she is not right: with &lambda; = 1 it gives (5, 2, 2), which is not B.">She is right: any vector from the origin will do as a direction</li>
       </ul>
       <ol class="ladder"><li>Put {m:lambda=1} into her equation. Do you reach {m:B}?</li><li>The direction is the vector from {m:A} to {m:B}.</li></ol>
       <div class="solution"><p>{m:lambda=1} gives {m:col(1, 2, 3)+col(4, 0, -1)=col(5, 2, 2)}, not {m:B}. The direction must be {m:vec(AB)=b-a=col(4, 0, -1)-col(1, 2, 3)=col(3, -2, -4)}, so the line is {m:r=col(1, 2, 3)+lambda col(3, -2, -4)}.</p></div>
