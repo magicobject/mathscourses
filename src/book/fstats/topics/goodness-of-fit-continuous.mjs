@@ -7,7 +7,7 @@ export const TOPIC_EXTRAS = {
       'chi-squared-goodness-of-fit': 'the test statistic, the degrees of freedom, the table of critical values, the cost of an estimated parameter and the rule that every expected frequency is at least 5',
       'continuous-random-variables': 'a probability as the area under a density, found by integrating, and the cumulative distribution function',
       'continuous-uniform': 'the density of a continuous uniform distribution and its probabilities as widths',
-      'exponential-distribution': 'the exponential distribution, its cumulative distribution function 1 minus e to the power of minus lambda x, and its mean 1 over lambda',
+      'exponential-distribution': 'the exponential distribution, its cumulative distribution function 1 &minus; e<sup>-&lambda;x</sup>, and its mean 1/&lambda;',
       'st:normal': 'finding a probability for a normal distribution from its mean and standard deviation',
     },
     examBoards: 'OCR A only (section 5.06c, A-level only). Every lesson on this page is for OCR A. Check your own board&rsquo;s specification.',

@@ -17,7 +17,7 @@ export const GLOSSARY_ENTRIES = [
     id: 'large-sample-test',
     term: 'Large-sample test',
     strand: 'fs-testing',
-    def: 'A test of a population mean that uses the central limit theorem, so that the population need not be normal, and the estimate s in place of the unknown standard deviation sigma. It is reliable when the sample is random and large. The result is approximate.',
+    def: 'A test of a population mean that uses the central limit theorem, so that the population need not be normal, and the estimate s in place of the unknown standard deviation \u03c3 (the Greek letter sigma). It is reliable when the sample is random and large. The result is approximate.',
     example: 'A random sample of 100 values from a population of unknown shape and unknown standard deviation can be tested against a claimed mean with a large-sample test.',
     watch: 'Do not say that the population is normal because of the central limit theorem. The theorem says the sample mean is close to normal for a large sample. It says nothing about single values.',
     flip: 'Given the decision of a test, work back to the sample mean or the sample size that would have produced it.',
