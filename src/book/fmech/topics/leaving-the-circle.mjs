@@ -5,7 +5,7 @@ export const TOPIC_EXTRAS = {
   aka: 'complete circles leaving the circle string goes slack string slack tension zero rod thrust bead on a wire inside a track outside a sphere smooth hemisphere leaves the surface reaction zero least speed at the lowest point u squared greater than or equal to 5gr u squared greater than 4gr speed at the top root gr T greater than or equal to zero R greater than or equal to zero oscillates swings like a pendulum three outcomes cos theta two thirds projectile after leaving greatest height after the string goes slack peg loop the loop rollercoaster critical speed',
   facts: {
     buildsOn: {
-      'vertical-circles': 'the speed at any point from energy, and the radial equation T minus mg cos theta equals m v squared over r',
+      'vertical-circles': 'the speed at any point from energy, and the radial equation T &minus; mg cos &theta; = mv&sup2;/r',
       'me:projectiles': 'a projectile&rsquo;s velocity in two parts, and the greatest height from the vertical part',
       'al:inequalities': 'solving an inequality such as u squared at least 5gr, and keeping the direction of the sign',
     },
