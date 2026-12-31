@@ -22,9 +22,9 @@ export const GLOSSARY_ENTRIES = [
     id: 'population-correlation-coefficient',
     term: 'Population correlation coefficient',
     strand: 'fs-bivariate',
-    def: 'The product moment correlation coefficient of the whole population of pairs, written with the Greek letter rho. It is not known; a test uses a sample value of r to judge whether rho could be 0.',
-    example: 'H0: rho = 0 against H1: rho > 0 tests for positive correlation in the population.',
-    watch: 'Hypotheses are about rho, never about the sample value r.',
+    def: 'The product moment correlation coefficient of the whole population of pairs, written \u03c1 (the Greek letter rho). It is not known; a test uses a sample value of r to judge whether \u03c1 could be 0.',
+    example: 'H0: \u03c1 = 0 against H1: \u03c1 > 0 tests for positive correlation in the population.',
+    watch: 'Hypotheses are about \u03c1, never about the sample value r.',
   },
   {
     id: 'effect-size',

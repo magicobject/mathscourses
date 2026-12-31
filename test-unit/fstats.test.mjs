@@ -148,6 +148,15 @@ test('the glossary is gathered from one file per topic: its entries have a known
   }
 });
 
+test('a glossary entry writes a Greek letter as its symbol, with the name only where it says "(the Greek letter sigma)"', () => {
+  const spelledOutLetter = /\b(alpha|beta|theta|lambda|mu|nu|rho|sigma)\b/i;
+  for (const entry of GLOSSARY) {
+    for (const text of [entry.def, entry.example, entry.watch, entry.flip].flat().filter(Boolean)) {
+      assert.doesNotMatch(text.replace(/\(the Greek (capital )?letter \w+\)/g, ''), spelledOutLetter, entry.id);
+    }
+  }
+});
+
 test('every glossary term has a plain definition, an example, valid see-also links, and is linked on its own topic page', async () => {
   const ids = new Set(GLOSSARY.map((g) => g.id));
   for (const { topicId, entries } of GLOSSARY_BY_TOPIC) {

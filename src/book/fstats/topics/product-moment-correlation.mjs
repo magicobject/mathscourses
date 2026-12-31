@@ -6,7 +6,7 @@ export const TOPIC_EXTRAS = {
     buildsOn: {
       'st:bivariate': 'scatter diagrams, the correlation coefficient r from a calculator, and correlation not being cause',
       'st:measures': 'the mean, and spread measured from the mean',
-      'st:hypothesis-correlation': 'testing whether rho is zero with a table of critical values',
+      'st:hypothesis-correlation': 'testing whether &rho; (the Greek letter rho) is zero with a table of critical values',
     },
     examBoards: 'Edexcel Further Statistics 2, OCR A and OCR MEI (it is in the minor, and so in the major). Lesson 4, coding, is named by Edexcel. Lesson 7, r as an effect size, is for OCR MEI. Check your own board&rsquo;s specification.',
     calculator: { use: 'paired-data (two-variable) statistics, which give the sums and r directly, and sums, squares and square roots. Critical values come from the table of the product moment correlation coefficient printed on this page, in lesson 5' },
