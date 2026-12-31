@@ -494,7 +494,7 @@ test('the glossary terms are the page words this topic owns, they are used on th
   // the entries' examples: the carton interval, the width and the half-width
   assert.deepEqual(interval.example.match(/\d+(?:\.\d+)?/g), ['25', '330', '4', '95', '328.4', '331.6', '1']);
   assert.deepEqual(interval.example.includes('328.4 ml to 331.6 ml'), true);
-  assert.deepEqual(interval.def.includes('sigma/√n'), true);
+  assert.deepEqual(interval.def.includes('σ/√n'), true);
   const [lower, upper] = interval.example.match(/328\.4|331\.6/g).map(Number);
   assert.ok(near((lower + upper) / 2, 330, 1e-9) && near(upper - lower, 3.2, 1e-9) && near((upper - lower) / 2, 1.6, 1e-9));
   const width = GLOSSARY_ENTRIES.find((entry) => entry.id === 'width-of-an-interval');
