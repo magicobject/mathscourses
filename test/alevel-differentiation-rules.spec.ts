@@ -394,8 +394,8 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(whys('Ben says')).toContain('-29.6');
   expect(whys('Fay says')).toContain('1/6');
   expect(whys('Dee says')).toContain('1/3');
-  expect(whys('derivative of y=x sin(x)')).toContain('-pi');
-  expect(whys('derivative of y=frac(cos(x), x)')).toContain('-2/pi');
+  expect(whys('derivative of y=x sin(x)')).toContain('-π');
+  expect(whys('derivative of y=frac(cos(x), x)')).toContain('-2/π');
 });
 
 test('the blanks in every "Now you finish it" are recomputed', () => {
