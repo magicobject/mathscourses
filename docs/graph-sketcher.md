@@ -22,5 +22,26 @@ Never edit a file in `vendor/graph-sketcher/`. Change the app in its own repo, a
 ## Going back
 Undo the pull request that took in the release. To take the app off the site, undo the one that added it.
 
-## Still to come
-Links from equations in the lessons that open the app with that graph drawn.
+## Links from the lessons
+A lesson can open the app with its graph already drawn, and with sliders where a number is worth changing (owner's request, 1 January 2027).
+
+**What a student sees.** Under a picture, or under the line that introduces a graph: "Try it: move y = x² up and down (graph sketcher, new tab)". The words say what to do and differ for every link on a page, because a screen reader may read them on their own.
+
+**How to write one.** On a line of its own in the page's source:
+
+`{graph:y=x^2; y=x^2+a; a=3 | move {m:y=x^2} up and down}`
+
+- Before the bar: one to six curves, typed as in the app, with `;` between them. Then the slider letters that are used, with the value each starts at. Then, only if needed, `deg` or `rad`, and `window=left,right,bottom,top`.
+- After the bar: what to do, in a few plain words.
+- The last curve is the one selected when the app opens, so put the one to change last. `f(x)=...` followed by `y=f(x+a)` works, and draws both.
+- The level (GCSE, A-level or Further) comes from the course. A mistake in the line stops the build.
+
+**Where a link may go**
+- After the teaching it belongs to, beside a picture or a worked example.
+- Never inside a question, a warm-up, a hint or a faded example, and never where it would show an answer before it has been asked for. A worked solution may have one.
+- GCSE, A-level, Further and Beyond only. KS1, KS2 and KS3 have none.
+- At most one to an idea. A link to a graph that is no more use than the picture above it is left out: the point is to change something.
+
+**How they are checked.** The build makes the address and refuses a line it cannot read. `test/graph-sketcher.spec.ts` opens every lesson link in the app and fails if a curve is not drawn or a slider is missing. It is a smoke test, so it runs whenever any lesson changes.
+
+**So far:** one lesson at each level, to see how they are used. GCSE "Functions and graphs", A-level "Transformations of graphs", Further "Polar coordinates".
