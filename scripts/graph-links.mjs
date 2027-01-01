@@ -3,8 +3,9 @@
 //
 //   {graph:y=x^2; y=x^2+a; a=3 | move {m:y=x^2} up and down}
 //
-// Before the bar: one to six curves, then the starting value of each slider letter, then, only if needed, deg or rad
-// and window=left,right,bottom,top. After the bar: what to do, in plain words (they are the link's name for a screen
+// Before the bar: one to six curves, then the starting value of each slider letter, then, only if needed,
+// range=letter,from,to or range=letter,from,to,step for a slider that should not run from -5 to 5, deg or rad, and
+// window=left,right,bottom,top. After the bar: what to do, in plain words (they are the link's name for a screen
 // reader). The address is written the way the app writes its own (src/core/link.ts in the app's repo). Anything wrong stops the build. The app itself reads the curves, so what only
 // it can tell (a misplaced bracket) is caught by test/graph-sketcher.spec.ts, which opens every link.
 import { readdirSync, readFileSync } from 'node:fs';
@@ -26,6 +27,10 @@ const SLIDER_START = new RegExp(`^(${SLIDER_LETTERS.join('|')})\\s*=([^\\n]*)$`)
 const APP_NUMBER = /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i;
 const MAX_NUMBER_CHARACTERS = 64;
 const MAX_SLIDER_VALUE = 1e6;
+const MIN_RANGE_WIDTH_RATIO = 1e-6;
+const MAX_RANGE_STEPS = 1000;
+/** How far a count of steps may be out through binary fractions alone: 0 to 0.3 in 0.1s is 3 steps. */
+const STEP_COUNT_SLACK = 1e-6;
 const MIN_WINDOW_SIDE = 1e-7;
 const MAX_WINDOW_SIDE = 1e8;
 const MIN_WINDOW_SIDE_RATIO = 1e-10;
@@ -80,6 +85,27 @@ function readWindow(written, fail) {
   return parts.join(',');
 }
 
+/** A slider's ends, and its step if it has one: the letter, and the text for the address. */
+function readRange(written, fail) {
+  const [letter, ...numbers] = written.split(',').map((part) => part.trim());
+  const [from, to, step] = numbers.map(appNumber);
+  const furthest = Math.max(Math.abs(from), Math.abs(to));
+  const areEndsAllowed = furthest <= MAX_SLIDER_VALUE && to - from >= MIN_RANGE_WIDTH_RATIO * Math.max(1, furthest);
+  const stepCount = (to - from) / step;
+  const isStepAllowed = numbers.length === 2 || (step > 0 && stepCount >= 1 - STEP_COUNT_SLACK && stepCount <= MAX_RANGE_STEPS);
+  if (!SLIDER_LETTERS.includes(letter) || numbers.length < 2 || numbers.length > 3 || !areEndsAllowed || !isStepAllowed) {
+    fail(`range=${written} should be range=letter,from,to or range=letter,from,to,step, from less to more, in 1 to ${MAX_RANGE_STEPS} steps`);
+  }
+  return { letter, from, to, step, text: [letter, ...numbers].join(',') };
+}
+
+/** A slider starts within its ends and, if it has steps, on one: the student cannot drag it back to anywhere else. */
+function checkStartsInRange({ letter, from, to, step }, start, fail) {
+  if (!(start >= from && start <= to)) fail(`"${letter}" starts outside its range`);
+  const stepsFromLeft = (start - from) / step;
+  if (step && Math.abs(stepsFromLeft - Math.round(stepsFromLeft)) > STEP_COUNT_SLACK) fail(`"${letter}" does not start on one of its steps`);
+}
+
 /** What is between "{graph:" and its closing brace: the graph, and the words of the link. */
 function parseToken(body, fail) {
   const bar = body.lastIndexOf(' | ');
@@ -89,6 +115,7 @@ function parseToken(body, fail) {
   if (NOT_PLAIN_WORDS.test(words.replace(ALLOWED_ENTITIES, ''))) fail('the words of the link are plain words: no {m:...}, tags, superscript letters, or entities other than &theta; &sup2; &minus;');
   const curves = [];
   const sliders = new Map();
+  const ranges = new Map();
   const options = new Map();
   const items = body.slice(0, bar).split(';').map((item) => item.trim());
   if (items.length === 1 && !items[0]) fail('there is no curve');
@@ -101,11 +128,15 @@ function parseToken(body, fail) {
       if (sliders.has(letter)) fail(`"${letter}" is given twice`);
       if (!(Math.abs(appNumber(value)) <= MAX_SLIDER_VALUE)) fail(`the starting value of "${letter}" is not a number the app reads`);
       sliders.set(letter, value);
+    } else if (/^range=/.test(item)) {
+      const range = readRange(item.slice(6), fail);
+      if (ranges.has(range.letter)) fail(`the range of "${range.letter}" is given twice`);
+      ranges.set(range.letter, range);
     } else if (option) {
       if (options.has(option[0])) fail(`the ${option[0]} is given twice`);
       options.set(option[0], option[1]);
     } else {
-      if (sliders.size || options.size) fail(`the curves come first, before "${item}"`);
+      if (sliders.size || ranges.size || options.size) fail(`the curves come first, before "${item}"`);
       if (!item || item.length > MAX_CURVE_CHARACTERS) fail(`a curve must have 1 to ${MAX_CURVE_CHARACTERS} characters`);
       curves.push(item);
     }
@@ -115,20 +146,25 @@ function parseToken(body, fail) {
   const used = new Set(curves.flatMap((curve) => [...sliderLettersIn(curve, fail)]));
   for (const letter of used) if (!sliders.has(letter)) fail(`the slider letter "${letter}" has no starting value`);
   for (const letter of sliders.keys()) if (!used.has(letter)) fail(`the slider letter "${letter}" is not used in a curve`);
-  return { curves, sliders, unit: options.get('unit'), window: options.get('window'), words };
+  for (const range of ranges.values()) {
+    if (!sliders.has(range.letter)) fail(`"${range.letter}" has a range but no starting value`);
+    checkStartsInRange(range, appNumber(sliders.get(range.letter)), fail);
+  }
+  return { curves, sliders, ranges, unit: options.get('unit'), window: options.get('window'), words };
 }
 
 /** The same characters the app escapes: the separators, spaces, quotes, angle brackets and control characters. */
 const escapeValue = (text) => text.replace(/[%&#\s"<>`\u0000-\u001f\u007f-\u009f]/g, (character) => encodeURIComponent(character));
 
 /** The part of the app's address after "#". The last curve is the one selected. */
-function addressHash({ curves, sliders, unit, window }, level) {
+function addressHash({ curves, sliders, ranges, unit, window }, level) {
   const pairs = [['v', '1']];
   if (level !== 'a-level') pairs.push(['level', level]);
   if (unit && unit !== DEFAULT_ANGLE_UNIT[level]) pairs.push(['unit', unit]);
   for (const curve of curves) pairs.push(['line', curve]);
   if (curves.length > 1) pairs.push(['selected', String(curves.length - 1)]);
   for (const letter of SLIDER_LETTERS) if (sliders.has(letter)) pairs.push([letter, sliders.get(letter)]);
+  for (const letter of SLIDER_LETTERS) if (ranges.has(letter)) pairs.push(['range', ranges.get(letter).text]);
   if (window) pairs.push(['window', window]);
   // The lessons draw a polar curve only where r is not negative; the app would add the rest, dashed.
   if (curves.some((curve) => POLAR_CURVE.test(curve))) pairs.push(['negr', 'hide']);

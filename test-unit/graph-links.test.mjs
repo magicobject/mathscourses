@@ -49,7 +49,28 @@ test('slider values and window edges are numbers as the app reads them', () => {
   assert.equal(hashOf(expand('{graph:y=x+a; a=.5; window=-1e2,1e2,-5.,5 | x}')), 'v=1&line=y=x+a&a=.5&window=-1e2,1e2,-5.,5');
 });
 
+test('a slider may have its own ends, and a step, written after the values as the app writes them', () => {
+  assert.equal(hashOf(expand('{graph:y=k^x; k=2; range=k, 0.5, 5; window=-4,4,-1,9 | x}')), 'v=1&line=y=k^x&k=2&range=k,0.5,5&window=-4,4,-1,9');
+  assert.equal(hashOf(expand('{graph:y=a sin(nx); range=n,1,8,1; range=a,0,0.3,0.1; n=2; a=0.3 | x}')), 'v=1&line=y=a%20sin(nx)&a=0.3&n=2&range=a,0,0.3,0.1&range=n,1,8,1');
+});
+
 const REFUSED = [
+  ['{graph:y=x+a; a=2; range=a,5,1 | x}', /from less to more/],
+  ['{graph:y=x+a; a=2; range=a,1 | x}', /range=a,1 should be/],
+  ['{graph:y=x+a; a=2; range=a,0,5,1,2 | x}', /should be/],
+  ['{graph:y=x+a; a=2; range=a,0,five | x}', /should be/],
+  ['{graph:y=x+a; a=2; range=a,0,5, | x}', /should be/],
+  ['{graph:y=x+a; a=2; range=a,0,2000000 | x}', /should be/],
+  ['{graph:y=x+a; a=2; range=a,2,2.0000001 | x}', /should be/],
+  ['{graph:y=x+a; a=2; range=a,0,5,0 | x}', /should be/],
+  ['{graph:y=x+a; a=2; range=a,0,5,6 | x}', /1 to 1000 steps/],
+  ['{graph:y=x+a; a=2; range=a,0,5,0.001 | x}', /1 to 1000 steps/],
+  ['{graph:y=x+a; a=2; range=z,0,5 | x}', /should be/],
+  ['{graph:y=x+a; a=2; range=b,0,5 | x}', /"b" has a range but no starting value/],
+  ['{graph:y=x+a; a=2; range=a,0,5; range=a,0,6 | x}', /twice/],
+  ['{graph:y=x+a; a=7; range=a,0,5 | x}', /starts outside its range/],
+  ['{graph:y=x+a; a=2.5; range=a,0,5,1 | x}', /does not start on one of its steps/],
+  ['{graph:y=x+a; a=2; range=a,0,5; y=x | x}', /curves come first/],
   ['{graph:y=x^2}', /no " \| "/],
   ['{graph:y=x^2 | }', /what to do/],
   ['{graph: | move it}', /no curve/],

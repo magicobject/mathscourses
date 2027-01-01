@@ -69,12 +69,13 @@ test('/graph-sketcher/ opens in a new tab from the GCSE and A-level home pages, 
   }
 });
 
-/** What a link asks the app to draw: its lines, and the slider letters it sets. */
-function asked(hash: string): { lines: string[]; sliders: string[] } {
+/** What a link asks the app to draw: its lines, the slider letters it sets, and the ends it gives them. */
+function asked(hash: string): { lines: string[]; sliders: string[]; ranges: { letter: string; from: string; to: string; step?: string }[] } {
   const pairs = hash.split('&').map((pair) => [pair.slice(0, pair.indexOf('=')), decodeURIComponent(pair.slice(pair.indexOf('=') + 1))]);
   return {
     lines: pairs.filter(([name]) => name === 'line').map(([, value]) => value),
     sliders: pairs.filter(([name]) => /^[abcdhkmnpq]$/.test(name)).map(([name]) => name),
+    ranges: pairs.filter(([name]) => name === 'range').map(([, value]) => value.split(',')).map(([letter, from, to, step]) => ({ letter, from, to, step })),
   };
 }
 
@@ -122,7 +123,7 @@ test('/graph-sketcher/ draws every curve of every link in the lessons, with its 
   const box = page.getByRole('textbox', { name: 'Equation', exact: true });
   const wrong: string[] = [];
   for (const { path, hash } of links) {
-    const { lines, sliders } = asked(hash);
+    const { lines, sliders, ranges } = asked(hash);
     // A line of its own first, so that nothing left over from the link before can pass for this one.
     await page.evaluate(() => { location.hash = 'line=y=12345'; });
     await expect(box).toHaveValue('y=12345');
@@ -137,6 +138,14 @@ test('/graph-sketcher/ draws every curve of every link in the lessons, with its 
     ];
     for (const letter of sliders) {
       if ((await page.locator(`input[type="range"][aria-label="${letter}"]`).count()) !== 1) problems.push(`no slider ${letter}`);
+    }
+    for (const { letter, from, to, step } of ranges) {
+      const track = await page.locator(`input[type="range"][aria-label="${letter}"]`).evaluate((input) => {
+        const { min, max, step: move } = input as HTMLInputElement;
+        return { min, max, step: move };
+      });
+      const isAsAsked = Number(track.min) === Number(from) && Number(track.max) === Number(to) && (step === undefined || Number(track.step) === Number(step));
+      if (!isAsAsked) problems.push(`the slider ${letter} runs from ${track.min} to ${track.max}, not ${from} to ${to}`);
     }
     if (problems.length) wrong.push(`${path}: ${lines.join('; ')}: ${problems.join(', ')}`);
   }
