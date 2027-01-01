@@ -115,7 +115,7 @@ function table(rowsWritten) {
   });
   const columns = rows[0].cells.length;
   if (rows.length < 2 || columns < 2 || columns > 3 || rows.some((row) => row.cells.length !== columns)) fail(`"${rowsWritten}" needs 2 or more rows of the same 2 or 3 numbers`);
-  const names = 92;
+  const names = 108; // room for "Percentage" at the 12px a phone is given
   const w = (WIDTH - names - EDGE) / columns;
   const h = 38;
   const top = 42;
@@ -123,7 +123,7 @@ function table(rowsWritten) {
   const middleOf = (i) => names + (i + 0.5) * w;
   let shapes = '';
   rows.forEach((row, r) => {
-    shapes += drawName(row.name, EDGE, top + (r + 0.5) * h, names - 2 * EDGE);
+    shapes += drawName(row.name, EDGE, top + (r + 0.5) * h, 88);
     row.cells.forEach((cell, i) => {
       fits(cell.shown, w - 6);
       // the column for 1 is the unit amount: the speed, the density, the price of one
@@ -161,7 +161,7 @@ function parts(written, each) {
   if (!(size > 0)) fail(`"${each}" is not the size of a part`);
   const rows = readNames(written);
   const isTry = rows.some((row) => row.isHidden);
-  const names = 76;
+  const names = 86;
   const totals = 44;
   const w = Math.min(40, (WIDTH - names - totals) / Math.max(...rows.map((row) => row.count)));
   const partText = isTry ? '?' : each;
