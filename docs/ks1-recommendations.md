@@ -40,7 +40,7 @@ Where the question has a picture, the reason should point at it ("Look at the em
 - Show "On this page" on the first step only (it still comes before any work, as decided on 21 Dec 2026); on later steps the star path says where the child is.
 - On a mission page, drop the site search box and fold Show the whole page, Calm, Play and Reading options behind one "Options" button; keep All missions and the stars.
 - When Next is pressed, bring the step's heading to the top of the screen.
-Status: first and third points **built 29 Dec 2026**; the Options button is to do (it changes the owner's "tools in one row" decision of 21 Dec, so confirm first).
+Status: **built**. The first and third points on 29 Dec 2026; the Options button on 31 Dec 2026. The search box stays above the lesson.
 
 **R9. One question on the screen at a time.** Evidence: "Try it" shows four questions in one long scroll (about 2,500px on a phone), and the four lines of instructions sit above the first one only. The design (section 4) says one question per screen. What to do: show one question, then "Next question" when it is right; a row of dots shows how many are left. Status: **built 29 Dec 2026** (owner: "one question at a time"). A step with several questions shows one; the same Next and Back buttons walk through them before they change the step, so there is no new button to learn. A row of dots above the question says how many there are (done: filled with a tick; the one on show: a thick ring; to do: a dotted ring). Next gets a thicker edge once the question on show is right. Next is not locked: a child may move on from a question they cannot do, as before. Listen reads the question on show. "Show the whole page" and a printed sheet still have every question. Not built: R19 (the star filling a quarter at a time).
 
@@ -55,7 +55,7 @@ Status: first and third points **built 29 Dec 2026**; the Options button is to d
 - Year 1: two big buttons, Yes and No, with a picture of the case; no second pick. Keep "Some of the time" for Year 2 only.
 - Every statement is a general one that "every time" fits ("Take 1 from a number. Is it always smaller?").
 - The voice reads the statement and each choice (R5).
-Status: to do. This changes the owner's decision of 22 Dec 2026 on the three choices, so confirm before building.
+Status: **built 31 Dec 2026**: Year 1 is Yes or No; Year 2 keeps the three choices.
 
 **R14. Typing a number is hard at 5.** Evidence: 243 questions have a typing box. A phone keyboard covers half the screen, and the child has to find the box first. What to do: for answers 0 to 20, show number buttons to tap (a row of 0 to 10, a second row to 20) instead of the box; keep the box in Year 2 for bigger numbers, with a number pad of our own. Status: **built 29 Dec 2026** (owner: "number buttons"). Every one of the 243 typed answers is a whole number, so every typed question has buttons (`public/js/ks1-number-keys.mjs`): the numbers 0 to 10 when every answer and expected slip is 10 or less, 0 to 20 when 20 or less (one tap, the chosen one filled), and the digits 0 to 9 with "Rub out" for bigger numbers (three digits at most). The box stays and shows the number; a keyboard can still type in it; on a touch screen it no longer opens the phone keyboard. Check is still pressed.
 
@@ -64,7 +64,8 @@ Status: to do. This changes the owner's decision of 22 Dec 2026 on the three cho
 **R16. Run it backwards.** The owner's rule of 23 Dec 2026 (course-lessons section 2) asks for some questions that turn the idea on its head. KS1 has "3 + ? = 10" in places; each mission should have at least one ("I took some away and 4 are left. How many did I take?"). Status: **built 29 Dec 2026**. 38 missions gained one backwards question at the end of "Try it" (result given, start asked: "Dot adds 3 and gets 14. What number did Dot start with?"); the other 28 already had one. Each new question has clues, messages for the likely slips and a reason, was worked again by a reviewer who did not write it, and is recorded.
 
 ## Priority 4: wanting to come back
-**R17. The map does not know what the child has done.** Evidence: stars and answers start again on every visit (`book.mjs` keeps nothing for KS1), and the ending "does not know what the child has finished". A child who did four missions yesterday sees nothing for it today. What to do: keep finished missions on this device (`localStorage`, as KS2 does with `mc-ks2-v1`; nothing sent), show a medal on each finished mission on the hub, and open the hub at "Carry on" with the next one. Status: to do. Children's data rule: device only, no account; no security review is needed for `localStorage`, but say so on the Parents page.
+**R17. The map does not know what the child has done.** Evidence: stars and answers start again on every visit (`book.mjs` keeps nothing for KS1), and the ending "does not know what the child has finished". A child who did four missions yesterday sees nothing for it today. What to do: keep finished missions on this device (`localStorage`, as KS2 does with `mc-ks2-v1`; nothing sent), show a medal on each finished mission on the hub, and open the hub at "Carry on" with the next one.
+Status: **built 31 Dec 2026**: finished missions are marked Done and the next one is offered, kept on the device only.
 
 **R18. The characters are named but rarely seen.** Evidence: Pip is in almost every line of text; the pictures are counters, frames and stars. The design (section 1) has Pip, Dot, Duck and Captain Count with poses. What to do: Pip beside the spoken line on each step, pointing in "Pip shows you" and cheering on the last step; Dot beside a slip message ("Dot did that too."). Still pictures first; no new motion. Status: **built 30 Dec 2026** for the story, "Pip shows you" and the last step, as still pictures beside the heading (`src/book/ks1/characters.mjs`, from the KS2 sticker faces). Not built: Dot beside a slip message.
 
@@ -86,13 +87,10 @@ Status: to do. This changes the owner's decision of 22 Dec 2026 on the three cho
 2. Recordings for R1 to R3 (the reasons and clues, in the course voice): made in the same PR. A reason or clue edited later needs its clip made again, as for any spoken line.
 3. R3: done with step 1. R4, R16 and R20 (pictures in the reason, a backwards question, the hook answered) go with the page fixes listed in "Found while rewriting the reasons" below, mission by mission.
 4. R5, R6 (reading), R9 and R14 are built. R11 is built (the full instructions stay in the welcome mission only). R19 is largely met by the question dots of R9. R16 and R20 are built. R7 is built. Next: R4.
-5. R13 and R14 after the owner confirms them; then R15, R17, R18.
+5. R13, R14, R15, R17 and R18: built.
 
 ## Questions for the owner
-1. R13: Yes and No only for Year 1 claims?
-2. R8: fold Calm, Play and Reading options behind one Options button on a mission?
-3. R14: number buttons instead of the typing box for answers up to 20?
-4. R17: remember finished missions on the device, as KS2 does?
+All answered and built: Yes and No only for Year 1 claims (R13), one Options button (R8), number buttons (R14) and finished missions kept on the device (R17).
 
 ## Page fixes (29 Dec 2026)
 The six rewriters and three checkers of the reasons listed 89 things they saw on the pages and did not change. Those were then fixed, by three authors working on separate missions, and every changed line was checked against its question, answer, picture and tool by a reviewer who had not written it (five more corrections came from that check). 54 mission pages changed. The original list is in this file's history (PR 872).

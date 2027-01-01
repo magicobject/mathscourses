@@ -99,6 +99,18 @@ test('no page says just, simply, easy, easily, obviously or clearly more often t
   assert.deepEqual(overLimit, []);
 });
 
+test('no allowance in the known-wording file is higher than its page needs', () => {
+  const countsByFile = new Map(coursePages.map(({ file, html }) => [file, bannedWordCounts(html)]));
+  const tooHigh = [];
+  for (const [file, words] of Object.entries(knownWording)) {
+    for (const [word, allowed] of Object.entries(words)) {
+      const count = countsByFile.get(file)?.[word] ?? 0;
+      if (count < allowed) tooHigh.push(`${file}: "${word}" is allowed ${allowed} times and appears ${count}: lower the allowance`);
+    }
+  }
+  assert.deepEqual(tooHigh, []);
+});
+
 test('the known-wording file names real pages and real words, and never the A-level Mechanics book', () => {
   for (const [file, words] of Object.entries(knownWording)) {
     assert.ok(coursePages.some((page) => page.file === file), `${file} is not a course page`);

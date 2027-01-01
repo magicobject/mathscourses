@@ -53,9 +53,9 @@ and reason again, and every new line is recorded before it is pushed.
 - Sound on an iPad and an iPhone: the first tap must unlock the voice (R23). Not checked on a real device.
 - The pace of the voice, heard by a child.
 
-## 3. For the owner to decide
+## 3. Decided by the owner (built 31 Dec 2026)
 
-These change an earlier decision, so nothing is built until the owner says.
+The owner agreed the recommended change for each. The search box was not folded away with the other controls.
 
 - **R13.** "Is it true?" for Year 1: Yes or No only, in place of "always, sometimes, never".
 - **R8.** Fold Calm, Play and Reading options behind one Options button, so the lesson starts higher on a phone.
