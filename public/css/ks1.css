@@ -661,9 +661,10 @@ main.ks1.ks1-stage-on .listen:not(.ks1-listen) { display: none; }
 }
 
 /* Year 1 "Is it true?": two big buttons side by side (docs/ks1-recommendations.md R13). */
-.ks1 .ks1-q-yes-no { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+/* Side by side where they fit; one above the other on a small phone with large text. */
+.ks1 .ks1-q-yes-no { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .75rem; min-width: 0; }
 .ks1 .ks1-q-yes-no > legend { grid-column: 1 / -1; }
-.ks1 .ks1-q-yes-no > .ks1-q-choice { min-height: 80px; justify-content: center; font-size: 1.75rem; font-weight: 700; }
+.ks1 .ks1-q-yes-no > .ks1-q-choice { min-width: 0; min-height: 80px; justify-content: center; font-size: 1.75rem; font-weight: 700; }
 
 /* The missions page: a finished mission is marked, and the next lesson offered (public/js/ks1-done.mjs). Ink on the
    page tint, as the switches. */
