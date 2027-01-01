@@ -140,7 +140,9 @@ test('/graph-sketcher/ draws every curve of every link in the lessons, with its 
       if ((await page.locator(`input[type="range"][aria-label="${letter}"]`).count()) !== 1) problems.push(`no slider ${letter}`);
     }
     for (const { letter, from, to, step } of ranges) {
-      const track = await page.locator(`input[type="range"][aria-label="${letter}"]`).evaluate((input) => {
+      const slider = page.locator(`input[type="range"][aria-label="${letter}"]`);
+      if ((await slider.count()) !== 1) continue; // said above
+      const track = await slider.evaluate((input) => {
         const { min, max, step: move } = input as HTMLInputElement;
         return { min, max, step: move };
       });

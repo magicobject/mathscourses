@@ -30,7 +30,7 @@ const MAX_SLIDER_VALUE = 1e6;
 const MIN_RANGE_WIDTH_RATIO = 1e-6;
 const MAX_RANGE_STEPS = 1000;
 /** How far a count of steps may be out through binary fractions alone: 0 to 0.3 in 0.1s is 3 steps. */
-const STEP_COUNT_SLACK = 1e-6;
+const STEP_COUNT_SLACK = 1e-9;
 const MIN_WINDOW_SIDE = 1e-7;
 const MAX_WINDOW_SIDE = 1e8;
 const MIN_WINDOW_SIDE_RATIO = 1e-10;

@@ -70,6 +70,8 @@ const REFUSED = [
   ['{graph:y=x+a; a=2; range=a,0,5; range=a,0,6 | x}', /twice/],
   ['{graph:y=x+a; a=7; range=a,0,5 | x}', /starts outside its range/],
   ['{graph:y=x+a; a=2.5; range=a,0,5,1 | x}', /does not start on one of its steps/],
+  ['{graph:y=x+a; a=2.0000001; range=a,0,5,1 | x}', /does not start on one of its steps/],
+  ['{graph:y=x+a; a=0; range=a,0,1,1.0000005 | x}', /1 to 1000 steps/],
   ['{graph:y=x+a; a=2; range=a,0,5; y=x | x}', /curves come first/],
   ['{graph:y=x^2}', /no " \| "/],
   ['{graph:y=x^2 | }', /what to do/],
@@ -149,6 +151,11 @@ test('every link on a built page is in a course that may have one, outside every
     assert.equal(new Set(links.map((link) => link.words)).size, links.length, `${path}: two links with the same words`);
   }
   assert.ok(linkCount >= 15, `only ${linkCount} links found`);
+});
+
+test('the GCSE link to y = k^x has a slider for bases that make sense: its words no longer say which', () => {
+  const [hash] = graphLinksIn(readBuiltPage('public', 'courses/gcse/functions-graphs.html')).map(({ href }) => href).filter((href) => href.includes('line=y=k^x'));
+  assert.ok(hash?.includes('&amp;k=2&amp;range=k,0.5,5&amp;'), hash);
 });
 
 test('the only other links to the app are the card on the Courses page, and one button at the top of the GCSE and A-level home pages', () => {
