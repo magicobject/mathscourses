@@ -83,6 +83,7 @@ test('/graph-sketcher/ sends nothing that is typed, and keeps it only in the add
   await expect(page.locator('.card', { hasText: 'Graph sketcher' })).toContainText('Nothing you type is sent to us. Your graph is kept in the page’s address, so your browser’s history may remember it.');
   await page.goto('/privacy.html');
   await expect(page.locator('body')).toContainText('What you type in the graph sketcher is kept in that page’s address');
+  await expect(page.locator('body')).toContainText('To remove that, clear your browser’s history too.');
 });
 
 for (const width of [320, 1280]) {
