@@ -29,7 +29,9 @@ const MAX_SLIDER_VALUE = 1e6;
 const MIN_WINDOW_SIDE = 1e-7;
 const MAX_WINDOW_SIDE = 1e8;
 const MIN_WINDOW_SIDE_RATIO = 1e-10;
-/** Braces, tags, entities, and superscript letters: a screen reader loses or muddles each of them in a link's name. */
+/** The only entities the words may hold: characters that a page kept in plain ASCII cannot type. */
+const ALLOWED_ENTITIES = /&(theta|sup2|minus);/g;
+/** Braces, tags, any other entity, and superscript letters: a screen reader loses or muddles each of them in a link's name. */
 const NOT_PLAIN_WORDS = /[{}<>&\u02b0-\u02ff\u1d2c-\u1d6a\u1d9b-\u1dbf\u2071\u207f\u2090-\u209c]/;
 const POLAR_CURVE = /^r\s*=/i;
 
@@ -84,7 +86,7 @@ function parseToken(body, fail) {
   if (bar < 0) fail('there is no " | " before the words of the link');
   const words = body.slice(bar + 3).trim();
   if (!words) fail('say what to do after the " | "');
-  if (NOT_PLAIN_WORDS.test(words)) fail('the words of the link are plain words: no {m:...}, tags, entities or superscript letters');
+  if (NOT_PLAIN_WORDS.test(words.replace(ALLOWED_ENTITIES, ''))) fail('the words of the link are plain words: no {m:...}, tags, superscript letters, or entities other than &theta; &sup2; &minus;');
   const curves = [];
   const sliders = new Map();
   const options = new Map();

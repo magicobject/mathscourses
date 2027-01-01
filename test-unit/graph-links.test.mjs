@@ -29,6 +29,10 @@ test('the address is written as the app writes it: level, angle unit, selected l
   assert.equal(hash('{graph:y=sin x; rad; window=-7,7,-2,2 | x}', 'gcse'), 'v=1&level=gcse&unit=rad&line=y=sin%20x&window=-7,7,-2,2');
 });
 
+test('the words may spell the three characters an ASCII page needs', () => {
+  assert.match(expand('{graph:y=x | a = &minus;1, x&sup2; and &theta;}'), /Try it: a = &minus;1, x&sup2; and &theta; \(graph sketcher, new tab\)/);
+});
+
 test('a curve may hold a modulus', () => {
   const html = expand('{graph:y=|x-2| | open the V}');
   assert.equal(hashOf(html), 'v=1&line=y=|x-2|');
@@ -69,7 +73,8 @@ const REFUSED = [
   ['{graph:y=x; window=0,1e9,0,1 | x}', /window/],
   ['{graph:y=x | move {m:y=x}}', /plain words/],
   ['{graph:y=x | move <i>y</i>}', /plain words/],
-  ['{graph:y=x | move y = x&sup2;}', /plain words/],
+  ['{graph:y=x | move y&nbsp;now}', /plain words/],
+  ['{graph:y=x | this &amp; that}', /plain words/],
   ['{graph:y=x | move y = k\u02e3}', /plain words/],
   ['{graph:y=x | move y = x\u207f}', /plain words/],
 ];

@@ -32,7 +32,7 @@ A lesson can open the app with its graph already drawn, and with sliders where a
 `{graph:y=x^2; y=x^2+a; a=3 | move the parabola y = x² up and down}`
 
 - Before the bar: one to six curves, typed as in the app, with `;` between them. Then the slider letters that are used, with the value each starts at. Then, only if needed, `deg` or `rad`, and `window=left,right,bottom,top`.
-- After the bar: what to do, in plain words only. No `{m:...}`, no tags, no `&...;` entities and no superscript letters: type characters such as x², ×, θ and − as they are, and say "the base k" instead of writing a letter as a power.
+- After the bar: what to do, in plain words only. No `{m:...}`, no tags, and no superscript letters: say "the base k" instead of writing a letter as a power. The only entities are `&sup2;`, `&minus;` and `&theta;`, for the pages that are kept in plain ASCII.
 - Slider values and window numbers are ordinary decimals, and within what the app accepts (a slider from -1000000 to 1000000).
 - A polar curve (`r=...`) is drawn only where r is not negative, as the lessons draw it. The build adds that to the address.
 - The last curve is the one selected when the app opens, so put the one to change last. `f(x)=...` followed by `y=f(x+a)` works, and draws both. A range is typed with `for`, as in `r=a theta for 0<=theta<=4pi`.

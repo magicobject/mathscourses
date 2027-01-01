@@ -13,6 +13,8 @@ import { GRAPH_LINK_FOLDERS } from '../scripts/graph-links.mjs';
 const APP = '/graph-sketcher/';
 const TO_APP = 'a[href*="graph-sketcher"]';
 const PUBLIC = join(__dirname, '../public');
+/** What the entities a link's words may hold read as. */
+const ENTITY_CHARACTERS: Record<string, string> = { '&theta;': '\u03b8', '&sup2;': '\u00b2', '&minus;': '\u2212' };
 const sitePolicy = /Content-Security-Policy: (.+)/.exec(readFileSync(join(__dirname, '../public/_headers'), 'utf8'))?.[1] ?? '';
 
 /** Opens the app under the site's security policy, which the test server does not send, and notes anything that goes wrong. */
@@ -72,7 +74,7 @@ test('/graph-sketcher/ links in the lessons are named by the words of their sour
   for (const path of paths) {
     const source = readFileSync(join(__dirname, '../src/pages', path), 'utf8');
     const names = source.split('\n').map((line) => line.trim()).filter((line) => line.startsWith('{graph:'))
-      .map((line) => `Try it: ${line.slice(line.lastIndexOf(' | ') + 3, line.lastIndexOf('}'))} (graph sketcher, new tab)`);
+      .map((line) => `Try it: ${line.slice(line.lastIndexOf(' | ') + 3, line.lastIndexOf('}')).replace(/&\w+;/g, (entity) => ENTITY_CHARACTERS[entity] ?? entity)} (graph sketcher, new tab)`);
     expect(new Set(names).size, `${path}: two links with the same name`).toBe(names.length);
     await page.goto(`/${path}`);
     const links = page.locator('.try-graph a');
