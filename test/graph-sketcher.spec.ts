@@ -25,7 +25,7 @@ async function openApp(page: Page, hash = ''): Promise<string[]> {
   return trouble;
 }
 
-test('/graph-sketcher/ is linked once, from the Courses page, and opens in a tab of its own that is used again', { tag: '@site-links' }, async ({ page, context }) => {
+test('/graph-sketcher/ is linked once, from the Courses page, and opens in a new tab each time, so a graph already drawn is kept', { tag: '@site-links' }, async ({ page, context }) => {
   for (const { path } of ALL_PAGES.filter((candidate) => candidate.path !== '/courses/')) {
     const html = await (await page.request.get(path)).text();
     expect(html, `${path} links to the graph sketcher`).not.toMatch(/href="[^"]*graph-sketcher/);
@@ -38,13 +38,17 @@ test('/graph-sketcher/ is linked once, from the Courses page, and opens in a tab
   const app = await opening;
   await expect(app).toHaveURL(/\/graph-sketcher\//);
   await expect(app).toHaveTitle(/Graph sketcher/);
-  await app.evaluate(() => document.documentElement.setAttribute('data-first-visit', ''));
-  await expect(app.locator('html[data-first-visit]')).toHaveCount(1);
+  await app.getByRole('textbox', { name: 'Equation', exact: true }).fill('y = 7x - 3');
+  await expect(app).toHaveURL(/7x/);
+  const openingAgain = context.waitForEvent('page');
   await link.click();
-  // the same tab loads the app again, so the mark left in it is gone
-  await expect(app.locator('html[data-first-visit]')).toHaveCount(0);
-  await expect(app.locator('h1')).toBeVisible();
-  expect(context.pages()).toHaveLength(2);
+  await expect((await openingAgain).locator('h1')).toBeVisible();
+  expect(context.pages()).toHaveLength(3);
+  await expect(app).toHaveURL(/7x/);
+  await expect(app.getByRole('textbox', { name: 'Equation', exact: true })).toHaveValue('y = 7x - 3');
+  // and the way back, for anyone who came from a shared link
+  await app.getByRole('button', { name: 'Menu', exact: true }).click();
+  await expect(app.getByRole('link', { name: 'Free maths courses (new tab)' })).toHaveAttribute('href', 'https://mathscourses.uk/courses/');
 });
 
 test('/graph-sketcher/ draws what is typed under the security policy of this site, and asks no other site for anything', async ({ page }) => {
