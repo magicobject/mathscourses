@@ -36,7 +36,7 @@ A lesson can open the app with its graph already drawn, and with sliders where a
 - Slider values and window numbers are ordinary decimals, and within what the app accepts (a slider from -1000000 to 1000000).
 - A polar curve (`r=...`) is drawn only where r is not negative, as the lessons draw it. The build adds that to the address.
 - The last curve is the one selected when the app opens, so put the one to change last. `f(x)=...` followed by `y=f(x+a)` works, and draws both. A range is typed with `for`, as in `r=a theta for 0<=theta<=4pi`.
-- The level (GCSE, A-level or Further) comes from the course. A mistake in the line stops the build.
+- The level (GCSE, A-level or Further) comes from the course. Most mistakes in the line stop the build; a curve the app cannot draw is caught by the tests.
 
 **Where a link may go**
 - After the teaching it belongs to, beside a picture or a worked example.
@@ -44,6 +44,6 @@ A lesson can open the app with its graph already drawn, and with sliders where a
 - GCSE, A-level, Further and Beyond only. KS1, KS2 and KS3 have none.
 - At most one to an idea. A link to a graph that is no more use than the picture above it is left out: the point is to change something.
 
-**How they are checked.** The build makes the address and refuses a line it cannot read. `test/graph-sketcher.spec.ts` opens every lesson link in the app and fails if a curve has nothing in view or a slider is missing, and checks that each link's name on the page is the words in the source. Another test opens each link on a phone-sized screen and checks that its first slider is whole and in view. It is a smoke test, so it runs whenever any lesson changes.
+**How they are checked.** The build makes the address and refuses a line it cannot read, but it does not check the maths of a curve or where on the page the link is: the tests do. `test/graph-sketcher.spec.ts` opens every lesson link in the app and fails if a curve has nothing in view or a slider is missing, and checks that each link's name on the page is the words in the source. Another test opens each link on a phone-sized screen and checks that its first slider is whole and in view. It is a smoke test, so it runs whenever any lesson changes.
 
 **So far:** one lesson at each level, to see how they are used. GCSE "Functions and graphs", A-level "Transformations of graphs", Further "Polar coordinates".
