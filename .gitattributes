@@ -6,6 +6,9 @@
 # machine, so the file and its stated size are the same everywhere (docs/alevel-statistics-engine-design.md, section 5).
 src/book/stats/data-set/*.csv -text
 
+# The graph sketcher's release is checked against checksums of its exact bytes (scripts/graph-sketcher-lib.mjs).
+vendor/graph-sketcher/** -text
+
 # The Further Statistics unit tests read these sources as text and match on LF line breaks. Keep LF on every
 # machine (a Windows checkout with core.autocrlf would otherwise give CRLF, and 56 tests fail there only).
 src/pages/courses/further-statistics/** text eol=lf

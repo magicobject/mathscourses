@@ -31,6 +31,8 @@ export const SITE_APPS = /** @type {const} */ ([
   { id: 'bigideas', folder: 'big-ideas/', sourceFolders: ['src/pages/big-ideas/'], specPrefixes: ['big-ideas'] },
   // University Maths (docs/university-maths-plan.md): a guide to a maths degree, in its own folder and tested on its own. Its subjects are src/book/university/subjects.mjs.
   { id: 'university', folder: 'university/', sourceFolders: ['src/pages/university/', 'src/book/university/'], specPrefixes: ['university'] },
+  // The graph sketcher (docs/graph-sketcher.md): an app made in its own repo, kept here as a finished release.
+  { id: 'graph-sketcher', folder: 'graph-sketcher/', sourceFolders: ['vendor/graph-sketcher/'], specPrefixes: ['graph-sketcher'] },
   { id: 'site', folder: null, sourceFolders: [], specPrefixes: [] },
 ]);
 

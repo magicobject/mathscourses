@@ -37,6 +37,13 @@
 /js/book-*.mjs
   Cache-Control: no-cache
 
+# The graph sketcher's files have a code in their names that changes when they do (docs/graph-sketcher.md).
+/graph-sketcher/app-*
+  Cache-Control: public, max-age=31536000, immutable
+
+/graph-sketcher/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Recorded Listen audio. A clip's file name is a hash of the SENTENCE it says, not of the sound itself, so a
 # re-recording of the same sentence keeps its name and a clip cannot be marked "immutable".
 # The list of recordings (manifest.json) must never be stale: a browser holding an old copy does not know about

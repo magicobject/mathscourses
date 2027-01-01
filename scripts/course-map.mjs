@@ -25,6 +25,8 @@ export const PLACEMENTS = {
   'beyond/': { level: 6, column: null, lines: ['Beyond A-level', 'after A-level Maths'], fill: '#efdfff', note: 'for students finishing A-level Maths who want harder problems' },
   '../big-ideas/': { strand: true, lines: ['Big Ideas, for any age'], fill: '#e6e6ee', offList: true },
   '../university/': { offMap: true, offList: true },
+  // A tool, not a course.
+  '../graph-sketcher/': { offMap: true, offList: true },
 };
 
 /** Which box each box builds on: an arrow is drawn from the first up to the second. */
