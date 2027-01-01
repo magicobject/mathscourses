@@ -40,6 +40,7 @@ await buildTopicBook({
   // The hub's "Practice papers" list, from the one registry (src/book/beyond/papers.mjs; docs/beyond-papers-authoring.md).
   externalBooks: BEYOND_EXTERNAL_BOOKS,
   pageFacts: { externalBookNames: BEYOND_EXTERNAL_BOOK_NAMES },
+  graphSketcherLevel: 'a-level', // it starts from A-level; the level only sets the app's keypad and examples
   requireRoadmap: true,
   extraTokens: {
     ...routeTokens(),

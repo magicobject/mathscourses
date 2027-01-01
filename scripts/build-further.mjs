@@ -38,6 +38,7 @@ await buildTopicBook({
   topicTitle: furtherTopicTitle,
   topicDescription: furtherTopicDescription,
   courseName: 'Further Pure Maths Course',
+  graphSketcherLevel: 'further',
   requireRoadmap: true, // every topic page opens with "The plan for this page" (owner, 14 Dec 2026)
   extraTokens: { route: () => renderRoute(routeTopics, routeGlossaryById, STAGES, { groups: ROUTE_GROUPS, groupField: 'part' }) },
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-further.css'],

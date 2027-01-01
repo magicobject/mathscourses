@@ -64,6 +64,7 @@ Every new topic or mission page gets `{roadmap}` after its breadcrumb, with clea
 | `{prereqs}` / `{unlocks}` | the generated "Before you start" / "What this unlocks" boxes |
 | `{pyramid}` | the pyramid (hub only) |
 | `{qcount:fractions}` | the number of questions in a topic (computed) |
+| `{graph:y=x^2; y=x^2+a; a=3 \| move {m:y=x^2} up and down}` | on a line of its own: a "Try it" link that opens the graph sketcher with the graph drawn. GCSE, A-level, Further Pure and Beyond only; never in a question, warm-up, hint or faded example. The rules are in `docs/graph-sketcher.md`, "Links from the lessons" |
 
 Highlight a term on its **first use in each section**, not every time.
 

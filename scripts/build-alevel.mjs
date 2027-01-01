@@ -8,6 +8,7 @@
 // instead of Foundation / Higher, and maths written as native MathML ({m:...}).
 
 import { markPushSection } from './book-build-lib.mjs';
+import { expandGraphLinks, removeGraphLinks } from './graph-links.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -130,6 +131,7 @@ function renderBookContent(page, raw) {
   // {m:...} inside an attribute (data-why, data-answers, title ...) would put MathML and quotes inside the quotes and silently break the page.
   const inAttribute = html.match(/[\w-]+="[^"]*\{md?:[^"]*"/);
   if (inAttribute) throw new Error(`${page.slug}: maths shorthand inside an attribute (use plain text and entities there): ${inAttribute[0].slice(0, 80)}`);
+  html = expandGraphLinks(html, { where: page.slug, level: 'a-level', base: page.base });
   html = expandFigures(html, page.slug);
   // The roadmap ("The plan for this page"): every topic page must have one (docs/course-lessons.md, owner 14 Dec 2026).
   if (topic && !html.includes('{roadmap}')) throw new Error(`a-level ${topic.id}: a topic page needs {roadmap} after its breadcrumb`);
@@ -206,7 +208,7 @@ const searchPages = [];
 for (const page of ordered) {
   const merged = { ...pageDefaults, ...page };
   let content = merged.keyTopic
-    ? renderAnswerKey(graph.get(merged.keyTopic) ?? { id: merged.keyTopic, title: merged.keyTitle }, expandFigures(read(`${SRC}/${merged.keyTopic}.html`), merged.slug), {
+    ? renderAnswerKey(graph.get(merged.keyTopic) ?? { id: merged.keyTopic, title: merged.keyTitle }, expandFigures(removeGraphLinks(read(`${SRC}/${merged.keyTopic}.html`)), merged.slug), {
       openHref: `../${merged.keyTopic}.html`, backHref: '../index.html', backText: 'Back to the course', bookId: BOOK,
     })
     : read(`src/pages/${merged.slug}.html`).trimEnd();
