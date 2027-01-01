@@ -130,15 +130,14 @@
 
 <section class="ks1-step" data-step-label="What do you think?" data-contents="Is tomorrow a school day?">
   <h2>What do you think?</h2>
-  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Pick Yes or No.</p>
   <p class="say">Then press Check.</p>
   <p class="say">Saturday and Sunday are not school days.</p>
-  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
-    <p class="qtext">Is it true? Tomorrow will be a school day.</p>
-    <ul class="ks1-examples"><li data-fits="true">Today is Monday</li><li data-fits="true">Today is Wednesday</li><li data-fits="false">Today is Friday</li></ul>
-    <ul class="wrong"><li data-if="yes">Think about Friday.</li><li data-if="no">Think about Monday.</li></ul>
-    <ol class="ladder"><li>Find the day after each one.</li><li>Tell the duck why you think so.</li></ol>
-    <div class="solution">{week:Monday=today,Tuesday=tomorrow:hops}{week:Friday=today,Saturday=tomorrow:hops}<p>It depends on the day.</p><p>After Monday comes Tuesday, a school day.</p><p>After Friday comes Saturday. No school.</p></div>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="no" data-choices="yes-no">
+    <p class="qtext">Is it true? Tomorrow is always a school day.</p>
+    <ul class="wrong"><li data-if="yes">Think about Friday.</li></ul>
+    <ol class="ladder"><li>What day comes after Friday?</li><li>Tell the duck why you think so.</li></ol>
+    <div class="solution">{week:Monday=today,Tuesday=tomorrow:hops}{week:Friday=today,Saturday=tomorrow:hops}<p>No, not every day.</p><p>After Monday comes Tuesday, a school day.</p><p>After Friday comes Saturday. No school.</p></div>
   </div>
 </section>
 

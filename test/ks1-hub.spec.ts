@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { openOptions } from './support/ks1-options';
 import { violations } from './support/axe-violations';
 
 // The KS1 hub (/courses/ks1/): the Calm switch (docs/ks1-design.md section 5) and the hub's accessibility.
@@ -16,6 +17,7 @@ test('/courses/ks1/: the hub is axe clean at 320px, light and dark', async ({ pa
 
 test('/courses/ks1/: Calm is off by default, switches on with a tap, and is kept after a reload', async ({ page }) => {
   await page.goto('/courses/ks1/');
+  await openOptions(page);
   const calmSwitch = page.getByRole('button', { name: /^Calm:/ });
   await expect(calmSwitch).toHaveText('Calm: off');
   await expect(calmSwitch).toHaveAttribute('aria-pressed', 'false');
@@ -26,6 +28,7 @@ test('/courses/ks1/: Calm is off by default, switches on with a tap, and is kept
   await expect(page.locator('html')).toHaveClass(/ks1-calm/);
   await expect(page.getByRole('status').filter({ hasText: 'Calm is on' })).toHaveCount(1);
   await page.reload();
+  await openOptions(page);
   await expect(page.getByRole('button', { name: /^Calm:/ })).toHaveText('Calm: on');
   await expect(page.locator('html')).toHaveClass(/ks1-calm/);
 });
@@ -34,6 +37,7 @@ test('/courses/ks1/: a device that asks for less movement turns Calm on', async 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/courses/ks1/');
   await expect(page.locator('html')).toHaveClass(/ks1-calm/);
+  await openOptions(page);
   await expect(page.getByRole('button', { name: /^Calm:/ })).toBeDisabled();
 });
 

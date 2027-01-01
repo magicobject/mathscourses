@@ -3,6 +3,7 @@
 // Every title starts with the page it checks, which is how the CI gate knows whose test it is (scripts/site-apps.mjs).
 // Tagged @smoke so the whole set can be run on its own: `npx playwright test --grep @smoke`.
 import type { Page } from '@playwright/test';
+import { openOptions } from './support/ks1-options';
 import { test, expect } from './support/fixtures';
 import { violations } from './support/axe-violations';
 import { axeTimeoutMs } from './support/axe-timeout';
@@ -28,6 +29,7 @@ const expectedStatusOf = (path: string) => (path === '/404.html' ? [200, 404] : 
 
 /** A KS1 mission shows one step at a time; its "Show the whole page" button puts every question in reach. */
 async function showWholePage(page: import('@playwright/test').Page) {
+  await openOptions(page);
   const button = page.getByRole('button', { name: 'Show the whole page' });
   if (await button.count()) await button.click();
 }

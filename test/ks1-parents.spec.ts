@@ -1,4 +1,6 @@
+import { DONE_KEY, STARS_KEY } from '../public/js/ks1-done.mjs';
 import { readFileSync } from 'node:fs';
+import { openOptions } from './support/ks1-options';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { violations } from './support/axe-violations';
@@ -71,8 +73,11 @@ test(`${GUIDE}: the number of missions it gives is the number on the hub`, async
 test(`${GUIDE}: names every storage key the course uses, and the course writes no other`, async ({ page }) => {
   // Use a mission as a child would, and every control that keeps a choice, then read what the browser now holds.
   await page.goto('/courses/ks1/y1-welcome.html');
+  await openOptions(page);
   await page.getByRole('button', { name: /^Calm:/ }).click();
+  await openOptions(page);
   await page.getByRole('button', { name: /^Play:/ }).click();
+  await openOptions(page);
   await page.locator('summary', { hasText: 'Reading options' }).click();
   await page.getByRole('button', { name: 'A+, bigger text' }).click();
   for (let step = 0; step < 4; step += 1) await page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -80,24 +85,28 @@ test(`${GUIDE}: names every storage key the course uses, and the course writes n
   await question.locator('.ks1-key', { hasText: /^8$/ }).click();
   await question.getByRole('button', { name: 'Check' }).click();
   await expect(page.locator('.q.q-correct')).toHaveCount(1);
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   const written = await page.evaluate(() => Object.keys(window.localStorage).sort());
-  const known = [STAGE_KEY, PLAIN_KEY, CALM_KEY, SOUND_KEY, ...BOOK_KEYS].sort();
+  const known = [STAGE_KEY, STARS_KEY, PLAIN_KEY, CALM_KEY, SOUND_KEY, ...BOOK_KEYS].sort();
+  // The finished-missions key is written when a mission is finished (test/ks1-done.spec.ts), which this visit does not do.
   expect(written, 'the keys a mission writes').toEqual(known);
 
   await page.goto(GUIDE);
   const named = await page.locator('main code').allInnerTexts();
-  expect([...named].sort(), 'the keys the guide names').toEqual(known);
+  expect([...named].sort(), 'the keys the guide names').toEqual([...known, DONE_KEY].sort());
 });
 
 test(`${GUIDE}: the buttons and messages it names are the ones a mission shows`, async ({ page }) => {
   await page.goto(GUIDE);
   const guide = await page.locator('main').innerText();
   await page.goto('/courses/ks1/y1-welcome.html');
+  await openOptions(page);
   for (const name of ['Calm: off', 'Play: on', 'Show the whole page', 'Back', 'Next', 'Print worksheet (questions only)', 'Print with answers']) {
     expect(guide, name).toContain(name.replace(/: (off|on)$/, ''));
     await expect(page.getByRole('button', { name, exact: true })).toHaveCount(1);
   }
+  await openOptions(page);
   await expect(page.locator('summary', { hasText: 'Reading options' })).toHaveCount(1);
   expect(guide).toContain('Reading options');
   for (let step = 0; step < 4; step += 1) await page.getByRole('button', { name: 'Next', exact: true }).click();

@@ -101,29 +101,25 @@
     <div class="solution"><p>Make quarter turns from up.</p><p>Right, down, left, then up again.</p><p>4 quarter turns make a whole turn.</p></div>
   </div>
   <div class="q" data-type="mc">
-    <div class="manip" data-manip="turn" data-start="up">
-      <p class="manip-fallback">An arrow pointing up. With scripts on, you can turn it.</p>
-    </div>
+    {arrow:up}
     <p class="qtext">The arrow points up. Make 3 quarter turns right. Which way does it point now?</p>
     <ul class="options">
       <li data-correct>Left</li>
       <li data-why="That is 1 quarter turn.">Right</li>
       <li data-why="That is 2 quarter turns.">Down</li>
     </ul>
-    <ol class="ladder"><li>Press Quarter turn right 3 times.</li><li>Stop after 3.</li></ol>
+    <ol class="ladder"><li>Go round like the hands of a clock.</li><li>Count 3 turns.</li></ol>
     <div class="solution">{turn:up:three-quarter:right}<p>Make 3 quarter turns right from up.</p><p>The arrow goes right, down, then left.</p><p>So the arrow points left.</p></div>
   </div>
   <div class="q" data-type="mc">
-    <div class="manip" data-manip="turn" data-start="down">
-      <p class="manip-fallback">An arrow pointing down. With scripts on, you can turn it.</p>
-    </div>
+    {arrow:down}
     <p class="qtext">The arrow made a quarter turn right. Now it points down. Which way did it point first?</p>
     <ul class="options">
       <li data-correct>Right</li>
       <li data-why="A quarter turn right from left points up.">Left</li>
       <li data-why="A quarter turn right from up points right.">Up</li>
     </ul>
-    <ol class="ladder"><li>Turn back the other way.</li><li>Press Quarter turn left. Look at the arrow.</li></ol>
+    <ol class="ladder"><li>Turn back the other way.</li><li>A quarter turn left goes back.</li></ol>
     <div class="solution">{turn:down:quarter:left}<p>The arrow ends pointing down.</p><p>Turn it back a quarter turn left.</p><p>From down, that points right.</p><p>So it began pointing right.</p></div>
   </div>
 </section>
@@ -146,12 +142,11 @@
 
 <section class="ks1-step" data-step-label="What do you think?" data-contents="Do 2 turns always face you back?">
   <h2>What do you think?</h2>
-  <p class="say">Pick one answer. Then pick one that shows it.</p>
+  <p class="say">Pick Yes or No.</p>
   <p class="say">Then press Check.</p>
-  <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes">
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes" data-choices="yes-no">
     <p class="qtext">Is it true? 2 half turns get you back.</p>
-    <ul class="ks1-examples"><li data-fits="true">Start up, turn half, turn half</li><li data-fits="true">Start left, turn half, turn half</li><li data-fits="true">Start down, turn half, turn half</li></ul>
-    <ul class="wrong"><li data-if="no">Make 2 half turns.</li><li data-if="depends">Try it from left too.</li></ul>
+    <ul class="wrong"><li data-if="no">Make 2 half turns.</li></ul>
     <ol class="ladder"><li>Half add half makes a whole.</li><li>Tell the duck why you think so.</li></ol>
     <div class="solution">{turn:up:whole:right}<p>Yes, every time.</p><p>Half add half makes a whole.</p><p>A whole turn gets you back.</p></div>
   </div>

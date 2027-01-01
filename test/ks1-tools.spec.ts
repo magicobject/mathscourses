@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { openOptions } from './support/ks1-options';
 import { readFileSync } from 'node:fs';
 import { violations } from './support/axe-violations';
 
@@ -8,6 +9,7 @@ const PAGE = '/courses/ks1/y1-add-20.html';
 
 test('/courses/ks1/y1-add-20.html: Calm, Play and Reading options are in one row, each 56px tall', async ({ page }) => {
   await page.goto(PAGE);
+  await openOptions(page);
   const boxes = [] as { y: number; h: number }[];
   for (const locator of [page.getByRole('button', { name: /^Calm:/ }), page.getByRole('button', { name: /^Play:/ }), page.locator('.ks1-controls summary', { hasText: 'Reading options' })]) {
     const box = (await locator.boundingBox())!;
@@ -21,6 +23,7 @@ test('/courses/ks1/y1-add-20.html: Calm, Play and Reading options are in one row
 for (const [name, helpId, words] of [['Calm', 'ks1-help-1', /keeps the pictures still/], ['Play', 'ks1-help-2', /small sound/]] as const) {
   test(`/courses/ks1/y1-add-20.html: ${name} has help on hover, on focus and on a tap, read with the button`, async ({ page }) => {
     await page.goto(PAGE);
+    await openOptions(page);
     const button = page.getByRole('button', { name: new RegExp(`^${name}:`) });
     const help = page.locator(`#${helpId}`);
     await expect(help).toBeHidden();
@@ -47,8 +50,10 @@ for (const [name, helpId, words] of [['Calm', 'ks1-help-1', /keeps the pictures 
 for (const scheme of ['light', 'dark'] as const) test(`/courses/ks1/y1-add-20.html: the tools row and an open help line pass the accessibility check, ${scheme}`, async ({ page }) => {
   await page.emulateMedia({ colorScheme: scheme });
   await page.goto(PAGE);
+  await openOptions(page);
   await page.getByRole('button', { name: /^Calm:/ }).click();
   expect(await violations(page)).toEqual([]);
+  await openOptions(page);
   await page.locator('.ks1-controls summary', { hasText: 'Reading options' }).click();
   expect(await violations(page)).toEqual([]);
 });
@@ -56,12 +61,14 @@ for (const scheme of ['light', 'dark'] as const) test(`/courses/ks1/y1-add-20.ht
 test('/courses/ks1/y1-add-20.html: the tools row does not make the page wider than a 320px phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto(PAGE);
+  await openOptions(page);
   await page.locator('.ks1-controls summary', { hasText: 'Reading options' }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
 
 test('/courses/ks1/y1-add-20.html: there is no "Skip the basics" and no "Know the basics?" bar', async ({ page }) => {
   await page.goto(PAGE);
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(page.getByText('Skip the basics')).toHaveCount(0);
   await expect(page.getByText('Know the basics?')).toHaveCount(0);
@@ -92,6 +99,7 @@ test('/courses/ks1/y1-add-20.html: "On this page" comes first, says what each pa
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(contents).toBeVisible();
   await links.nth(2).click();
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(links.first()).not.toHaveAttribute('aria-current', 'step');
   await links.nth(3).click();
@@ -133,6 +141,7 @@ test('/courses/ks1/y1-add-20.html: the print buttons are two icons at the side, 
 for (const [path, total] of [['/courses/ks1/y1-add-20.html', 18], ['/courses/ks1/y2-facts-20.html', 17]] as const) {
   test(`${path}: "Make ${total}" can be got wrong, says why, and takes a right pair`, async ({ page }) => {
     await page.goto(path);
+    await openOptions(page);
     await page.getByRole('button', { name: 'Show the whole page' }).click();
     const question = page.locator('.ks1-q[data-ks1-answer="property"]');
     const check = question.getByRole('button', { name: 'Check' });
@@ -149,6 +158,7 @@ for (const [path, total] of [['/courses/ks1/y1-add-20.html', 18], ['/courses/ks1
 
 test('/courses/ks1/y1-equal-groups.html: two group boxes take counters and give them back', async ({ page }) => {
   await page.goto('/courses/ks1/y1-equal-groups.html');
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   const tool = page.locator('[data-manip="counters"]');
   await tool.getByRole('button', { name: 'Add one to group 1' }).click();
@@ -161,6 +171,7 @@ test('/courses/ks1/y1-equal-groups.html: two group boxes take counters and give 
 
 test('/courses/ks1/y1-bonds-10.html: "Make 10. Part 1 is 3." is answered with the tool', async ({ page }) => {
   await page.goto('/courses/ks1/y1-bonds-10.html');
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   const question = page.locator('.ks1-q[data-target="3|7"]');
   for (let press = 0; press < 7; press += 1) await question.getByRole('button', { name: 'Add one to part 2' }).click();
@@ -170,6 +181,7 @@ test('/courses/ks1/y1-bonds-10.html: "Make 10. Part 1 is 3." is answered with th
 
 test('/courses/ks1/y2-count-steps.html: the number track buttons sit together above the squares', async ({ page }) => {
   await page.goto('/courses/ks1/y2-count-steps.html');
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   const panel = page.locator('.ks1-nt-panel').first();
   for (const name of ['Count forwards', 'Count in 5s']) await expect(panel.getByRole('button', { name })).toBeVisible();
@@ -182,6 +194,7 @@ for (const scheme of ['light', 'dark'] as const) for (const path of ['/courses/k
     await page.emulateMedia({ colorScheme: scheme });
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto(path);
+    await openOptions(page);
     await page.getByRole('button', { name: 'Show the whole page' }).click();
     for (const name of ['Add one to group 1', 'Add one to part 1']) {
       const button = page.getByRole('button', { name }).first();
@@ -259,6 +272,7 @@ test('/courses/ks1/y1-bonds-10.html: a step shows one question at a time; Next a
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await expect(onShow).toHaveCount(1);
   // So does "Show the whole page".
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(onShow).toHaveCount(count);
 });
@@ -328,6 +342,7 @@ test('/courses/ks1/y1-bonds-10.html: a mission has one Listen button on the scre
   expect(await shown.evaluate((button) => { const picture = getComputedStyle(button, '::before'); return picture.maskImage.includes('ks1-speaker.svg') && Number.parseFloat(picture.width) >= 24; }), 'a speaker picture').toBe(true);
   expect((await page.request.get('/img/ks1-speaker.svg')).ok()).toBe(true);
   // With the whole page on show, each question has its own again.
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(question.locator('.listen')).toBeVisible();
 });
@@ -417,7 +432,9 @@ test('/courses/ks1/y1-add-20.html: with Play off a tool says nothing, and its li
   await page.goto('/courses/ks1/y1-add-20.html');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await openOptions(page);
   await page.locator('.ks1-sound-switch').click();
+  await openOptions(page);
   await expect(page.locator('.ks1-sound-switch')).toHaveAttribute('aria-pressed', 'false');
   const step = page.locator('section.ks1-step[data-step-label="Play first"]');
   while (!(await step.isVisible())) await page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -428,6 +445,7 @@ test('/courses/ks1/y1-add-20.html: with Play off a tool says nothing, and its li
   await page.waitForTimeout(500);
   expect(await played(page)).toEqual([]);
   // Play back on: the next hop is said.
+  await openOptions(page);
   await page.locator('.ks1-sound-switch').click();
   await line.getByRole('button', { name: 'Hop back', exact: true }).click();
   const [fourteen] = await clipsOf(page, ['14.']);
@@ -439,6 +457,7 @@ test('/courses/ks1/y1-bonds-10.html: the words to an answer end what a tool is s
   await page.goto('/courses/ks1/y1-bonds-10.html');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await stepIsQuiet(page);
   const [six, seven] = await clipsOf(page, ['6.', '7.']);
@@ -483,6 +502,7 @@ for (const [mission, kind, presses, sayings] of TOOL_SAYS) {
     await page.goto(`/courses/ks1/${mission}.html`);
     await page.evaluate(() => localStorage.clear());
     await page.reload();
+    await openOptions(page);
     await page.getByRole('button', { name: 'Show the whole page' }).click();
     await stepIsQuiet(page);
     const tool = page.locator(`[data-manip="${kind}"]`).first();
@@ -517,11 +537,40 @@ test('/courses/ks1/y1-add-20.html: "Hide the Listen buttons" in Reading options 
   await page.goto(PAGE);
   const listen = page.getByRole('button', { name: /^Listen/ });
   await expect(listen.first()).toBeVisible();
+  await openOptions(page);
   await page.locator('.ks1-controls summary', { hasText: 'Reading options' }).click();
   await page.getByRole('button', { name: 'Hide the Listen buttons' }).click();
   await expect(listen).toHaveCount(0);
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
   await expect(listen).toHaveCount(0);
+});
+
+test('/courses/ks1/y1-add-20.html: the controls sit behind Options, and the way back from the whole page stays on show', async ({ page }) => {
+  await page.goto(PAGE);
+  const options = page.getByRole('button', { name: 'Options', exact: true });
+  const calm = page.getByRole('button', { name: /^Calm:/ });
+  await expect(options).toHaveAttribute('aria-expanded', 'false');
+  await expect(calm).toBeHidden();
+  await options.click();
+  await expect(calm).toBeVisible();
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await options.click();
+  await expect(calm).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Show one step at a time' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Show one step at a time' })).toBeVisible();
+});
+
+test('/courses/ks1/y1-bonds-10.html: finishing every step is remembered on the device', async ({ page }) => {
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  const kept = () => page.evaluate(() => localStorage.getItem('mc-ks1-done-v1'));
+  expect(await kept()).toBeNull();
+  // Every question marked right (the stars read this), then on to the last step.
+  await page.evaluate(() => { for (const question of document.querySelectorAll('main .q, main .ks1-q')) question.classList.add('q-correct'); });
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  for (let presses = 0; presses < 20 && await next.isEnabled(); presses += 1) await next.click();
+  expect(await kept()).toBe('["y1-bonds-10"]');
 });
 
 test('/courses/ks1/y1-bonds-10.html: the lesson card grows on a big screen (a classroom board)', async ({ page }) => {

@@ -112,7 +112,9 @@ Left as they are, each needing a tool, a new kind of picture or a decision:
 - y1-bonds-20 "Find a new pair": a move and a move back leaves 10 and 10, which is accepted.
 - A written "?" with no spoken form remains in y1-bonds-10, y1-bonds-20, y1-add-sub-language and y1-fact-families (the voice reads "what"), and "Find every pair" in y1-bonds-10 and y1-add-sub-language does not say how many pairs there are.
 
-For the owner to decide:
+Decided 31 Dec 2026 (owner agreed the recommended change for each). Changed: 1 (the last two turn questions have a still arrow), 2, 3, 6, 7 (the time question), 8, 9, 11 and 13. Left as they were: 4 (the count of pairs helps), 5 (counting the picture is fair support), 7 (the chart question), 10 ("some of the time" is right with three choices), 12 (the page has "? x 2 = 18"), 14 (the ending answers the opening, and its pictures show the numbers).
+
+The points:
 1. y1-turns: with the tool in each question the child can press the turn and read where the arrow points. That is doing, not working out. Keep, or take the tool out of the last questions?
 2. y1-fact-families ends on "7 = ? − 9" (answer 16): too hard to end a Year 1 mission?
 3. y1-one-more-less claim "1 less than a number is always more than 5": the 5 is arbitrary; replace the claim?

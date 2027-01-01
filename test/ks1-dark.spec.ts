@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { openOptions } from './support/ks1-options';
 import { violations } from './support/axe-violations';
 import { faintText } from './support/faint-text';
 import type { Locator, Page } from '@playwright/test';
@@ -16,6 +17,7 @@ async function openDark(page: Page, id: string, way: (typeof WAYS)[number]) {
   // Every step shown at once, so each question can be answered where it is.
   await page.addStyleTag({ content: '.ks1-step[hidden]{display:block !important}' });
   // "Show the whole page" also puts every question of a step on show (the stage shows one at a time).
+  await openOptions(page);
   await page.getByRole('button', { name: 'Show the whole page' }).click();
 }
 

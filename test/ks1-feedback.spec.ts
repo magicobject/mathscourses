@@ -1,4 +1,5 @@
 import { test, expect } from './support/fixtures';
+import { openOptions } from './support/ks1-options';
 import { violations } from './support/axe-violations';
 import { readFileSync } from 'node:fs';
 
@@ -98,7 +99,9 @@ test('/courses/ks1/y1-bonds-10.html: feedback is said aloud from the start, and 
   await answerRight(0); // no Listen button has been pressed
   await expect.poll(() => clips.length, 'the praise is said without being asked').toBeGreaterThan(0);
 
+  await openOptions(page);
   await page.getByRole('button', { name: 'Play: on' }).click(); // the classroom's quiet switch
+  await openOptions(page);
   await expect(page.getByRole('button', { name: 'Play: off' })).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByRole('status').filter({ hasText: 'Play is off. Press Listen to hear the words.' })).toHaveCount(1);
   await page.waitForTimeout(300); // anything already asked for has been asked for by now
@@ -111,6 +114,7 @@ test('/courses/ks1/y1-bonds-10.html: feedback is said aloud from the start, and 
   await expect.poll(() => clips.length, 'with a later question on show, Listen reads that question').toBeGreaterThan(whenTurnedOff);
 
   await page.reload(); // the choice is kept on this device
+  await openOptions(page);
   await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();
 });
 
@@ -119,7 +123,9 @@ test('/courses/ks1/y1-bonds-10.html: turning Play off does not stop a step that 
   const listen = page.locator('section.ks1-step:not([hidden]) .ks1-listen');
   await listen.click();
   await expect(listen).toHaveText('Stop');
+  await openOptions(page);
   await page.getByRole('button', { name: 'Play: on' }).click();
+  await openOptions(page);
   await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();
   await expect(listen, 'the child asked for this reading').toHaveText('Stop');
 });
@@ -227,7 +233,9 @@ test('/courses/ks1/y1-bonds-10.html: with Play off the page does not read the cl
   const clips: string[] = [];
   page.on('request', (request) => { if (request.url().includes('/audio/book/') && request.url().endsWith('.ogg')) clips.push(request.url()); });
   await goToStep(page, 'Try it');
+  await openOptions(page);
   await page.locator('.ks1-sound-switch').click();
+  await openOptions(page);
   await expect(page.locator('.ks1-sound-switch')).toHaveAttribute('aria-pressed', 'false');
   await page.waitForTimeout(300); // the step was being read when Play went off: anything asked for has been asked for by now
   clips.length = 0;
@@ -319,17 +327,18 @@ test('/courses/ks1/y1-bonds-10.html: a new step is read without being asked, and
   await expect(page.locator('section.ks1-step:not([hidden]) .ks1-listen')).toHaveText('Listen');
   await expect(page.locator('.ks1-said-now'), 'nothing stays lit after the reading').toHaveCount(0);
 
-  // An "Is it true?" question: the three choices and every example are read too.
+  // An "Is it true?" question: what to choose is read too.
   const claim = page.locator('section.ks1-step > .ks1-q[data-ks1-answer="claim"]').first();
   await bringOn(page, claim);
   const claimParts = await claim.locator('.ks1-q-choices > legend, .ks1-q-choice > span').all();
-  expect(claimParts.length).toBeGreaterThan(4);
+  expect(claimParts.length, 'Year 1: the question, Yes and No').toBe(3);
   const claimClips: string[] = [];
   for (const part of claimParts) claimClips.push(manifest[await clipOf(part)]);
   expect(claimClips.every(Boolean), 'each choice and example has a recording').toBe(true);
   await expect.poll(() => claimClips.every((clip) => clips.includes(clip)), 'read unasked when the question comes on').toBe(true);
 
   // With Play off a new screen is not read.
+  await openOptions(page);
   await page.getByRole('button', { name: 'Play: on' }).click();
   await page.waitForTimeout(300);
   clips.length = 0;
