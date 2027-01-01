@@ -31,7 +31,8 @@ A lesson can open the app with its graph already drawn, and with sliders where a
 
 `{graph:y=x^2; y=x^2+a; a=3 | move the parabola y = x² up and down}`
 
-- Before the bar: one to six curves, typed as in the app, with `;` between them. Then the slider letters that are used, with the value each starts at. Then, only if needed, `deg` or `rad`, and `window=left,right,bottom,top`.
+- Before the bar: one to six curves, typed as in the app, with `;` between them. Then the slider letters that are used, with the value each starts at. Then, only if needed, `range=letter,from,to` or `range=letter,from,to,step`, `deg` or `rad`, and `window=left,right,bottom,top`.
+- A slider runs from -5 to 5 unless it has a `range`. Give one where a value in that stretch makes no sense: `range=k,0.5,5` for the base of y = k^x, or `range=n,1,8,1` for whole numbers only. The starting value must be in the range and on a step, and there may be 1 to 1000 steps.
 - After the bar: what to do, in plain words only. No `{m:...}`, no tags, and no superscript letters: say "the base k" instead of writing a letter as a power. The only entities are `&sup2;`, `&minus;` and `&theta;`, for the pages that are kept in plain ASCII.
 - Slider values and window numbers are ordinary decimals, and within what the app accepts (a slider from -1000000 to 1000000).
 - A polar curve (`r=...`) is drawn only where r is not negative, as the lessons draw it. The build adds that to the address.
