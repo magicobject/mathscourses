@@ -134,6 +134,19 @@ test('/graph-sketcher/ draws every curve of every link in the lessons, with its 
   expect(trouble).toEqual([]);
 });
 
+test('/graph-sketcher/ opened from any link in the lessons on a phone shows its first slider whole, as the words of the link say to change it', { tag: '@smoke' }, async ({ page }) => {
+  const hashes = builtPages(PUBLIC).flatMap((path) => graphLinksIn(readBuiltPage(PUBLIC, path)).map(({ href }) => href.slice(href.indexOf('#')).replaceAll('&amp;', '&')));
+  expect(hashes.length).toBeGreaterThanOrEqual(15);
+  test.setTimeout(30_000 + hashes.length * 2_000);
+  await page.setViewportSize({ width: 360, height: 640 });
+  for (const hash of hashes) {
+    // The app does this once, as it opens, so each link needs a page of its own.
+    await page.goto('about:blank');
+    await page.goto(APP + hash);
+    await expect(page.getByRole('slider').first(), hash).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test('/graph-sketcher/ draws what is typed under the security policy of this site, and asks no other site for anything', async ({ page }) => {
   expect(sitePolicy).toContain("default-src 'self'");
   const trouble = await openApp(page);

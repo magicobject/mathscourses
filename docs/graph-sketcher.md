@@ -44,6 +44,6 @@ A lesson can open the app with its graph already drawn, and with sliders where a
 - GCSE, A-level, Further and Beyond only. KS1, KS2 and KS3 have none.
 - At most one to an idea. A link to a graph that is no more use than the picture above it is left out: the point is to change something.
 
-**How they are checked.** The build makes the address and refuses a line it cannot read. `test/graph-sketcher.spec.ts` opens every lesson link in the app and fails if a curve has nothing in view or a slider is missing, and checks that each link's name on the page is the words in the source. It is a smoke test, so it runs whenever any lesson changes.
+**How they are checked.** The build makes the address and refuses a line it cannot read. `test/graph-sketcher.spec.ts` opens every lesson link in the app and fails if a curve has nothing in view or a slider is missing, and checks that each link's name on the page is the words in the source. Another test opens each link on a phone-sized screen and checks that its first slider is whole and in view. It is a smoke test, so it runs whenever any lesson changes.
 
 **So far:** one lesson at each level, to see how they are used. GCSE "Functions and graphs", A-level "Transformations of graphs", Further "Polar coordinates".
