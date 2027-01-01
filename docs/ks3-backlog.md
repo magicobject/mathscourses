@@ -37,3 +37,8 @@ Work top to bottom. Tick when merged. Plan: [ks3-plan.md](ks3-plan.md) (stages i
 24. [x] Year 8 (#182).
 25. [x] Year 9.
 26. [x] Teacher and parent pages, noindex answer keys per year, scheme-of-work view, `y9-ready-gcse` links, "Ready for KS3?" link from `y6-ready-secondary` and KS3 to GCSE (1 Dec 2026: `parents.html`, `teachers.html`, `scheme.html` and `key/y7..y9.html`, built by `scripts/build-ks3.mjs`; the term split is `splitIntoTerms` in `src/book/ks3/load.mjs`).
+
+## Pictures of a method
+27. [x] A picture in the worked examples and worked answers of five units that taught a method in words only (1 Jan 2027: `y8-expand-binomials`, `y9-factorise`, `y8-ratio-proportion`, `y8-compound-units`, `y8-money-interest`; `src/book/ks3/method-pictures.mjs`, [ks3-authoring.md](ks3-authoring.md)).
+28. [ ] The same for other units with no picture in the teaching: `y8-direct-proportion`, `y9-proportion-problems`, `y9-percentage-multipliers`, `y7-ratio-intro`, `y8-expand`, `y7-percent-of`.
+29. [ ] Worked answers that give only the sum, rewritten to give the reason, as in `y8-area-volume-units`: `y7-units-measures`, `y8-relative-frequency`, `y9-combined-events`, `y8-3d-shapes`, `y8-grouped-data`.
