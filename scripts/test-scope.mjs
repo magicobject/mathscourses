@@ -52,6 +52,8 @@ export const SITE_SPECS = ['accessibility-site', 'nav', 'footer', 'not-found', '
  * application still smoke tests the others. */
 export const SMOKE_SPEC = 'test/smoke.spec.ts';
 export const SMOKE_TAG = '@smoke';
+/** Opens every {graph:...} link of the lessons in the graph sketcher: run for a change to a course that may have one. */
+export const LESSON_LINKS_SPEC = 'test/graph-sketcher.spec.ts';
 export const SITE_LINKS_TAG = '@site-links';
 const neverSimplePages = new Set(['index', '404', 'privacy', 'contact']);
 const topLevelPageOf = (f) => f.match(/^src\/pages\/([a-z0-9-]+)\.html$/)?.[1];
@@ -164,7 +166,7 @@ export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {
   if (code.length && code.every(isKs2)) return { course: 'ks2', unitTests: 'test-unit/ks2.test.mjs', playwrightFilters: ['test/ks2-', SMOKE_SPEC] };
   if (code.length && code.every(isKs3)) return { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['test/ks3-', SMOKE_SPEC] };
   if (code.length && code.every(isFurther)) {
-    return { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-', SMOKE_SPEC] };
+    return { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-', LESSON_LINKS_SPEC, SMOKE_SPEC] };
   }
   if (code.length && code.every(isStats)) {
     return { course: 'stats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/stats-', SMOKE_SPEC] };
@@ -176,7 +178,7 @@ export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {
     return { course: 'fmech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fmech-', SMOKE_SPEC] };
   }
   if (code.length && code.every(isBeyond)) {
-    return { course: 'beyond', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/beyond-', SMOKE_SPEC] };
+    return { course: 'beyond', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/beyond-', LESSON_LINKS_SPEC, SMOKE_SPEC] };
   }
   if (code.length && code.every(isBigIdeas)) {
     return { course: 'bigideas', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/big-ideas', SMOKE_SPEC] };
@@ -195,10 +197,10 @@ export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {
       .map((topic) => `alevel-${topic}`)
       .filter((spec) => existsSync(`test/${spec}.spec.ts`));
     const specs = [...new Set([...topicSpecs, ...sharedAlevelSpecs])];
-    return { course: 'alevel', unitTests: 'test-unit/*.test.mjs', playwrightFilters: [...specs.map((spec) => `test/${spec}.spec.ts`), SMOKE_SPEC] };
+    return { course: 'alevel', unitTests: 'test-unit/*.test.mjs', playwrightFilters: [...specs.map((spec) => `test/${spec}.spec.ts`), LESSON_LINKS_SPEC, SMOKE_SPEC] };
   }
   if (code.length && code.every(isGcsePage)) {
-    return { course: 'gcse', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/book.spec.ts', 'test/book-search.spec.ts', 'test/gcse-figure-text.spec.ts', SMOKE_SPEC] };
+    return { course: 'gcse', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/book.spec.ts', 'test/book-search.spec.ts', 'test/gcse-figure-text.spec.ts', LESSON_LINKS_SPEC, SMOKE_SPEC] };
   }
   const hasPage = code.some((f) => topLevelPageOf(f));
   if (hasPage && code.every((f) => isSiteTestFile(f) || (topLevelPageOf(f) && isSimplePage(topLevelPageOf(f), otherSpecs)))) {

@@ -56,6 +56,7 @@ import { TEACHING_RESEARCH_PAGES, fillTeachingResearchPage } from './teaching-re
 import { bindThousandsInBuiltSite } from './thousands-spacing.mjs';
 import { cleanLinksInBuiltSite } from './clean-links.mjs';
 import { copyGraphSketcher } from './graph-sketcher-lib.mjs';
+import { expandGraphLinks, removeGraphLinks, findRawGraphTokens } from './graph-links.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -123,6 +124,7 @@ function renderBookContent(page, raw) {
       if (!questionCounts.has(id)) throw new Error(`qcount: "${id}" is not a live topic`);
       return String(questionCounts.get(id));
     });
+  html = expandGraphLinks(html, { where: page.slug, level: 'gcse', base: page.base });
   html = sizeWideDiagrams(renderRoadmap(addHeadingIds(html), page.slug));
   if (topic) html = html.replace(/<\/main>\s*$/, () => `${renderNextUp(topic.id)}</main>`);
   if (topic || ['practice', 'commands', 'diagnostic'].includes(page.book)) html = autoLinkQuestionTerms(html, autoPatterns);
@@ -164,7 +166,7 @@ const keyPages = [...liveTopics, ...PAPERS].map((t) => ({
 // src/book/lessons.mjs. The build fails if a lesson points at a section or question the page does not have.
 const outlines = new Map();
 const outlineOf = (id) => {
-  if (!outlines.has(id)) outlines.set(id, outlineTopicPage(read(`src/pages/courses/gcse/${id}.html`)));
+  if (!outlines.has(id)) outlines.set(id, outlineTopicPage(removeGraphLinks(read(`src/pages/courses/gcse/${id}.html`))));
   return outlines.get(id);
 };
 checkEveryTopicHasLessons(LESSONS, graph);
@@ -176,8 +178,8 @@ const lessonPlans = planLessons(LESSONS, {
   alevelTitles,
 });
 // The slides that go with each plan, from the same plan and page.
-const slideOutlineOf = memoised((id) => outlineTopicPage(forSlides(read(`src/pages/courses/gcse/${id}.html`))));
-const questionsOf = memoised((id) => deckQuestions(read(`src/pages/courses/gcse/${id}.html`)));
+const slideOutlineOf = memoised((id) => outlineTopicPage(forSlides(removeGraphLinks(read(`src/pages/courses/gcse/${id}.html`)))));
+const questionsOf = memoised((id) => deckQuestions(removeGraphLinks(read(`src/pages/courses/gcse/${id}.html`))));
 const render = figureRenderer(root);
 mkdirSync(join(root, 'public/courses/gcse/lessons'), { recursive: true });
 for (const plan of lessonPlans) {
@@ -291,7 +293,7 @@ for (const page of ordered) {
   let content = merged.lessonHtml
     ? merged.lessonHtml
     : merged.keyTopic
-    ? renderAnswerKey(graph.get(merged.keyTopic) ?? PAPERS.find((p) => p.id === merged.keyTopic), read(`src/pages/courses/gcse/${merged.keyTopic}.html`))
+    ? renderAnswerKey(graph.get(merged.keyTopic) ?? PAPERS.find((p) => p.id === merged.keyTopic), removeGraphLinks(read(`src/pages/courses/gcse/${merged.keyTopic}.html`)))
     : read(`src/pages/${merged.slug}.html`).trimEnd();
   // The GCSE book's own hook for its rules in public/css/book.css, which every other book loads too.
   if (isBook) content = content.replace(/<main class="book(?=[ "])/, '<main class="book gcse');
@@ -360,3 +362,7 @@ console.log(`added the Big Ideas line to ${addBigIdeaLines(root)} course topic p
 console.log(`pointed links at served addresses in ${cleanLinksInBuiltSite(root)} pages`); // after every step that adds a link
 console.log(`built public/sitemap-pages.xml (${writePagesSitemap(root)} pages)`); // after every page is built: it reads them all
 console.log(`copied the graph sketcher, ${copyGraphSketcher(root)}`); // last, so that no step above changes a file of the release
+
+// A {graph:...} left in any built page: a course that may not link to the app, or a builder that did not expand it.
+const rawGraphTokens = findRawGraphTokens(join(root, 'public'));
+if (rawGraphTokens.length) throw new Error(`a {graph: token was not expanded (docs/graph-sketcher.md) in: ${rawGraphTokens.join(', ')}`);

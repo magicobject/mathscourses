@@ -8,6 +8,7 @@
 // into another book (`externalBooks`); topics in `boardParts` carry the exam boards they are for; no voice output.
 
 import { markPushSection } from './book-build-lib.mjs';
+import { expandGraphLinks, removeGraphLinks } from './graph-links.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -44,6 +45,7 @@ import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
  * @property {(topic: object) => string} topicDescription
  * @property {string} courseName used in the answer keys' titles (e.g. 'Further Pure Maths Course')
  * @property {string[]} extraCss
+ * @property {'gcse' | 'a-level' | 'further'} [graphSketcherLevel] the level the app opens at from this book's {graph:...} links; left out, the book may not link to it
  * @property {Record<string, { topics: { id: string, title: string }[], isLive: (id: string) => boolean, hrefBase: string, label: string }>} externalBooks
  * @property {Record<string, (page: { topic: object | null, graph: Map<string, object> }) => string>} [extraTokens] `{name}` tokens this book's pages may use, e.g. { 'data-table': () => html }; each is given the topic whose page it is on (null on a hub page) and the topic graph
  * @property {{ externalBookNames?: Record<string, string>, wording?: import('./page-facts.mjs').PageFactsWording }} [pageFacts] opt in to {page-facts} on this book's topic pages (scripts/page-facts.mjs); externalBookNames: how a cross-book prerequisite names its book, by prefix; wording: the calculator and accuracy paragraphs (default: the Mechanics wording)
@@ -62,6 +64,7 @@ export async function buildTopicBook(config) {
     glossary: GLOSSARY, hubPages, topicTitle, topicDescription, courseName, extraCss, externalBooks, extraTokens = {},
     folder: FOLDER = `courses/${BOOK}`, hasAnswerKeys = true, neverAutoLink,
     finishFigure = (svg) => svg, // a book's last step for every picture it draws (scripts/build-mech.mjs)
+    graphSketcherLevel,
   } = config;
   const baseToSiteRoot = '../'.repeat(FOLDER.split('/').length);
   const label = BOOK_ID;
@@ -168,6 +171,7 @@ export async function buildTopicBook(config) {
     // {m:...} inside an attribute (data-why, data-answers, title ...) would put MathML and quotes inside the quotes and silently break the page.
     const inAttribute = html.match(/[\w-]+="[^"]*\{md?:[^"]*"/);
     if (inAttribute) throw new Error(`${page.slug}: maths shorthand inside an attribute (use plain text and entities there): ${inAttribute[0].slice(0, 80)}`);
+    html = expandGraphLinks(html, { where: page.slug, level: graphSketcherLevel, base: page.base });
     html = expandFigures(html, page.slug);
     html = addHeadingIds(html);
     if (html.includes('{page-facts}') && !config.pageFacts) throw new Error(`${page.slug}: {page-facts} is not switched on for this book`);
@@ -223,7 +227,7 @@ export async function buildTopicBook(config) {
   for (const page of orderedPages) {
     const merged = { ...pageDefaults, ...page };
     let content = merged.keyTopic
-      ? renderAnswerKey(graph.get(merged.keyTopic), expandFigures(read(`${SRC}/${merged.keyTopic}.html`), merged.slug), {
+      ? renderAnswerKey(graph.get(merged.keyTopic), expandFigures(removeGraphLinks(read(`${SRC}/${merged.keyTopic}.html`)), merged.slug), {
         openHref: `../${merged.keyTopic}.html`, backHref: '../index.html', backText: 'Back to the course', bookId: BOOK_ID,
       })
       : read(`src/pages/${merged.slug}.html`).trimEnd();

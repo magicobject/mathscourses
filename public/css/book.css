@@ -941,6 +941,15 @@ section[hidden]{display:none !important;}
 /* The whole box is screen-only: a child's notes are never printed (they stay on the device they were typed on), and the print and Word books skip it. */
 @media print{.explain-idea{display:none !important;}}
 
+/* "Try it" links to the graph sketcher ({graph:...}, scripts/graph-links.mjs): a button-like line under a picture, at
+   least 44px tall. Contrast, computed (WCAG relative luminance): navy #0f2440 on white 15.59; the border is the same
+   navy, against --paper #f8f5ee 14.32 and --paper-dim #efe9db 12.88; on hover navy-dark #081627 on --paper-dim 15.03.
+   Not for paper: the link cannot be pressed there (the Word worksheets leave it out too). */
+.try-graph{margin:10px 0 20px;text-align:center;}
+.book .try-graph a{display:inline-block;max-width:100%;box-sizing:border-box;min-height:44px;padding:9px 16px;border:2px solid var(--navy);border-radius:10px;background:var(--white);color:var(--navy);font-weight:700;line-height:1.5;text-decoration:none;}
+.book .try-graph a:hover{background:var(--paper-dim);color:var(--navy-dark);text-decoration:underline;}
+@media print{.try-graph{display:none !important;}}
+
 /* "Push it!": optional stretch questions (markPushSection, scripts/book-build-lib.mjs). The text keeps the page's own
    colours; only borders are added, so there is no new text and background pairing. */
 .push-it{border-top:6px solid var(--strand);border-bottom:6px solid var(--strand);}
