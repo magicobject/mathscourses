@@ -1,14 +1,18 @@
 // The graph sketcher (docs/graph-sketcher.md): an app from its own repo, where it is fully tested. These tests check
-// what belongs to this site: the one link to it, and that it runs here under this site's own security policy.
+// what belongs to this site: the links to it (the card on the Courses page, and the {graph:...} links in the lessons),
+// and that it runs here under this site's own security policy.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
 import { violations } from './support/axe-violations';
+import { builtPages, graphLinksIn, readBuiltPage } from '../test-unit/support/graph-link-pages.mjs';
+import { GRAPH_LINK_FOLDERS } from '../scripts/graph-links.mjs';
 
 const APP = '/graph-sketcher/';
 const TO_APP = 'a[href*="graph-sketcher"]';
+const PUBLIC = join(__dirname, '../public');
 const sitePolicy = /Content-Security-Policy: (.+)/.exec(readFileSync(join(__dirname, '../public/_headers'), 'utf8'))?.[1] ?? '';
 
 /** Opens the app under the site's security policy, which the test server does not send, and notes anything that goes wrong. */
@@ -25,10 +29,12 @@ async function openApp(page: Page, hash = ''): Promise<string[]> {
   return trouble;
 }
 
-test('/graph-sketcher/ is linked once, from the Courses page, and opens in a new tab each time, so a graph already drawn is kept', { tag: '@site-links' }, async ({ page, context }) => {
+test('/graph-sketcher/ is linked from the Courses page, and elsewhere only by a lesson link; the card opens a new tab each time, so a graph already drawn is kept', { tag: '@site-links' }, async ({ page, context }) => {
   for (const { path } of ALL_PAGES.filter((candidate) => candidate.path !== '/courses/')) {
     const html = await (await page.request.get(path)).text();
-    expect(html, `${path} links to the graph sketcher`).not.toMatch(/href="[^"]*graph-sketcher/);
+    const lessonLinks = graphLinksIn(html);
+    expect(html.match(/href="[^"]*graph-sketcher/g)?.length ?? 0, `${path} links to the graph sketcher`).toBe(lessonLinks.length);
+    if (lessonLinks.length) expect(GRAPH_LINK_FOLDERS.some((folder) => path.startsWith(`/${folder}`)), `${path} may not link to it`).toBe(true);
   }
   await page.goto('/courses/');
   await expect(page.locator(TO_APP)).toHaveCount(1);
@@ -49,6 +55,46 @@ test('/graph-sketcher/ is linked once, from the Courses page, and opens in a new
   // and the way back, for anyone who came from a shared link
   await app.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(app.getByRole('link', { name: 'Free maths courses (new tab)' })).toHaveAttribute('href', 'https://mathscourses.uk/courses/');
+});
+
+/** What a link asks the app to draw: its lines, and the slider letters it sets. */
+function asked(hash: string): { lines: string[]; sliders: string[] } {
+  const pairs = hash.split('&').map((pair) => [pair.slice(0, pair.indexOf('=')), decodeURIComponent(pair.slice(pair.indexOf('=') + 1))]);
+  return {
+    lines: pairs.filter(([name]) => name === 'line').map(([, value]) => value),
+    sliders: pairs.filter(([name]) => /^[abcdhkmnpq]$/.test(name)).map(([name]) => name),
+  };
+}
+
+test('/graph-sketcher/ draws every curve of every link in the lessons, with its sliders', { tag: '@smoke' }, async ({ page }) => {
+  const links = builtPages(PUBLIC).flatMap((path) => graphLinksIn(readBuiltPage(PUBLIC, path))
+    .map(({ href }) => ({ path, hash: href.slice(href.indexOf('#') + 1).replaceAll('&amp;', '&') })));
+  expect(links.length).toBeGreaterThanOrEqual(15);
+  test.setTimeout(30_000 + links.length * 1_000);
+  const trouble = await openApp(page);
+  const box = page.getByRole('textbox', { name: 'Equation', exact: true });
+  const wrong: string[] = [];
+  for (const { path, hash } of links) {
+    const { lines, sliders } = asked(hash);
+    // A line of its own first, so that nothing left over from the link before can pass for this one.
+    await page.evaluate(() => { location.hash = 'line=y=12345'; });
+    await expect(box).toHaveValue('y=12345');
+    await page.evaluate((next) => { location.hash = next; }, hash);
+    await expect(box).not.toHaveValue('y=12345');
+    const drawnCurves = () => page.locator('svg.graph path.curve').evaluateAll((paths) => new Set(paths.map((path) => /curve-\d/.exec(path.getAttribute('class') ?? '')?.[0])).size);
+    const isDrawn = await expect.poll(drawnCurves, { timeout: 2_000 }).toBe(lines.length).then(() => true, () => false);
+    const problems = [
+      ...(isDrawn ? [] : [`${await drawnCurves()} of ${lines.length} curves drawn`]),
+      ...((await box.getAttribute('aria-invalid')) === 'true' ? ['the selected line has a mistake'] : []),
+      ...((await page.getByText('A line in this link could not be read').count()) ? ['a line could not be read'] : []),
+    ];
+    for (const letter of sliders) {
+      if ((await page.locator(`input[type="range"][aria-label="${letter}"]`).count()) !== 1) problems.push(`no slider ${letter}`);
+    }
+    if (problems.length) wrong.push(`${path}: ${lines.join('; ')}: ${problems.join(', ')}`);
+  }
+  expect(wrong).toEqual([]);
+  expect(trouble).toEqual([]);
 });
 
 test('/graph-sketcher/ draws what is typed under the security policy of this site, and asks no other site for anything', async ({ page }) => {

@@ -76,6 +76,7 @@
     <figure class="figure-lg">{fig:graph-transformations-base}<figcaption>Look at the four marked points. The curve crosses the x-axis at {m:-1}, 1 and 3, and meets the y-axis at {m:(0, 3)}. Keep these points in mind. You will see where each one goes.</figcaption></figure>
     <p>First add a number <b>outside</b> the function: {m:y=f(x)+3}. Every y-value is 3 bigger. So every point goes up 3, and the whole graph moves up 3. For example, with the graph of {m:y=x^2}:</p>
     <figure class="figure-lg">{fig:graph-transformations-up}<figcaption>Look at the lowest points. The solid curve {m:y=x^2} has its lowest point at {m:(0, 0)}. The dashed curve {m:y=x^2+3} has its lowest point at {m:(0, 3)}. Every point has moved up 3.</figcaption></figure>
+    {graph:y=x^2; y=x^2+a; a=3; window=-6,6,-6,14 | move {m:y=x^2} up and down}
     <p>Now add a number <b>inside</b>, next to x: {m:y=f(x+1)}. The number changes the input. To get the same output as before, you need an input that is 1 smaller. So every point goes 1 to the left. A number inside the bracket moves the graph the opposite way to what you might expect.</p>
     <p>Check it with a point. The point {m:(1, 0)} is on {m:y=f(x)}, because {m:f(1)=0}. On {m:y=f(x+1)}, the input {m:x=0} gives {m:f(0+1)=f(1)=0}. So the point {m:(0, 0)} is on the new graph. The point moved from {m:x=1} to {m:x=0}, which is 1 to the left.</p>
     <div class="key">
@@ -112,6 +113,7 @@
         <li>Check with the brackets. To get {m:f(x+1)}, replace every x in {m:f(x)} by {m:x+1}. The brackets become {m:(x+2)}, {m:x} and {m:(x-2)}. So {m:f(x+1)=(x+2)(x)(x-2)}. The brackets are 0 at {m:x=-2}, {m:x=0} and {m:x=2}.</li>
       </ol>
       <figure class="figure-lg">{fig:graph-transformations-left}<figcaption>Look at the three marked points. The dashed curve is the solid curve moved 1 to the left. Its crossing points are {m:(-2, 0)}, {m:(0, 0)} and {m:(2, 0)}.</figcaption></figure>
+      {graph:f(x)=(x+1)(x-1)(x-3); y=f(x+a); a=1; window=-7,9,-10,10 | slide the cubic left and right with {m:f(x+a)}}
     </div>
     <div class="worked">
       <h3>Worked example: describing a translation</h3>
@@ -239,6 +241,7 @@
         <li>The y-intercept is doubled: {m:2*3=6}. The graph meets the y-axis at {m:(0, 6)}.</li>
       </ol>
       <figure class="figure-lg">{fig:graph-transformations-vstretch}<figcaption>Look at the point {m:(0, 6)}. The dashed curve is twice as tall as the solid curve. Both curves cross the x-axis at the same three points.</figcaption></figure>
+      {graph:f(x)=(x+1)(x-1)(x-3); y=a f(x); a=2; window=-3,5,-15,15 | stretch the cubic up and down, then try {m:a=-1}}
     </div>
     <div class="worked">
       <h3>Worked example: a stretch in the x-direction</h3>
@@ -248,6 +251,7 @@
         <li>The y-intercept does not move, because {m:2*0=0}. Check: {m:f(2*0)=f(0)=3}. The graph meets the y-axis at {m:(0, 3)}.</li>
       </ol>
       <figure class="figure-lg">{fig:graph-transformations-hstretch}<figcaption>Look at the three marked points on the x-axis. The dashed curve is squashed towards the y-axis. Every crossing point is half as far from the y-axis as before.</figcaption></figure>
+      {graph:f(x)=(x+1)(x-1)(x-3); y=f(a x); a=2; window=-4,6,-9,9 | squash and widen the cubic with {m:f(ax)}}
     </div>
     <div class="worked">
       <h3>Worked example: a scale factor bigger than 1 in the x-direction</h3>
@@ -480,6 +484,7 @@
         <li>x-intercept: put {m:y=0}. {m:frac(6, x-3)=-1}. Multiply both sides by {m:x-3}: {m:6=-(x-3)}. So {m:x-3=-6} and {m:x=-3}. The point is {m:(-3, 0)}.</li>
       </ol>
       <figure class="figure-lg">{fig:graph-transformations-recip-shift}<figcaption>Look at the two dashed lines. They are the asymptotes {m:x=3} and {m:y=1}. The dashed curve is the solid curve {m:y=frac(6, x)} moved 3 to the right and 1 up. The bottom left branch passes through {m:(-3, 0)} and {m:(0, -1)}.</figcaption></figure>
+      {graph:y=6/x; y=6/(x+b)+c; b=-3; c=1; window=-10,12,-9,11 | move {m:y=frac(6, x)} by changing b and c}
     </div>
     <div class="worked">
       <h3>Worked example: a negative number in the numerator</h3>
@@ -659,6 +664,7 @@
       <figure class="figure-lg">{fig:graph-transformations-step-up}<figcaption>Look at the lowest points. Step 3 moves every point 3 up, so {m:(1, 0)} goes to {m:(1, 3)}.</figcaption></figure>
       <p>Now compare the first curve with the last one.</p>
       <figure class="figure-lg">{fig:graph-transformations-combo-quad}<figcaption>Look at the lowest point {m:(1, 3)} of the dashed curve. It looks narrower than the solid curve, because every height above the lowest point is doubled. Its line of symmetry is {m:x=1}. It meets the y-axis at {m:(0, 5)}.</figcaption></figure>
+      {graph:y=x^2; y=a(x-b)^2+c; a=2; b=1; c=3; window=-6,7,-6,14 | change a, b and c in {m:y=a(x-b)^2+c}}
     </div>
     <div class="worked">
       <h3>Worked example: the order matters</h3>
@@ -783,6 +789,7 @@
         <li>The highest point {m:(90deg, 1)} goes to {m:(45deg, 1)}. The lowest point {m:(270deg, -1)} goes to {m:(135deg, -1)}.</li>
       </ol>
       <figure class="figure-lg">{fig:graph-transformations-sin-period}<figcaption>Look at the two marked points {m:(45deg, 1)} and {m:(135deg, -1)}. The dashed curve has the same height as the solid curve, but it repeats twice as often.</figcaption></figure>
+      {graph:y=sin x; y=a sin(bx); a=2; b=2; deg; window=-30,390,-5.5,5.5 | change the height of the wave and the number of waves}
     </div>
     <div class="worked">
       <h3>Worked example: a stretch and a translation together</h3>
@@ -814,6 +821,7 @@
         <li>x-intercept: put {m:y=0}. {m:2^x=2}, so {m:x=1}. The point is {m:(1, 0)}.</li>
       </ol>
       <figure class="figure-lg">{fig:graph-transformations-exp-shift}<figcaption>Look at the dashed line {m:y=-2}. The dashed curve gets closer and closer to it on the left. The point {m:(0, 1)} on the solid curve moves down to {m:(0, -1)}.</figcaption></figure>
+      {graph:y=2^x; y=2^x+c; c=-2; window=-6,5,-7,10 | move {m:y=2^x} up and down}
     </div>
     <div class="worked">
       <h3>Worked example: an exponential graph reflected in the y-axis</h3>

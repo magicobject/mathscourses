@@ -33,7 +33,7 @@ A lesson can open the app with its graph already drawn, and with sliders where a
 
 - Before the bar: one to six curves, typed as in the app, with `;` between them. Then the slider letters that are used, with the value each starts at. Then, only if needed, `deg` or `rad`, and `window=left,right,bottom,top`.
 - After the bar: what to do, in a few plain words.
-- The last curve is the one selected when the app opens, so put the one to change last. `f(x)=...` followed by `y=f(x+a)` works, and draws both.
+- The last curve is the one selected when the app opens, so put the one to change last. `f(x)=...` followed by `y=f(x+a)` works, and draws both. A range is typed with `for`, as in `r=a theta for 0<=theta<=4pi`.
 - The level (GCSE, A-level or Further) comes from the course. A mistake in the line stops the build.
 
 **Where a link may go**
