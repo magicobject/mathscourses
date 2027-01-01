@@ -1,6 +1,6 @@
 // The graph sketcher (docs/graph-sketcher.md): an app from its own repo, where it is fully tested. These tests check
 // what belongs to this site: the one link to it, and that it runs here under this site's own security policy.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
@@ -32,13 +32,16 @@ test('/graph-sketcher/ is linked once, from the Courses page, and opens in a tab
   }
   await page.goto('/courses/');
   await expect(page.locator(TO_APP)).toHaveCount(1);
+  const link = page.getByRole('link', { name: 'Open the graph sketcher (new tab)' });
   const opening = context.waitForEvent('page');
-  await page.getByRole('link', { name: 'Open the graph sketcher (new tab)' }).click();
+  await link.click();
   const app = await opening;
   await expect(app).toHaveURL(/\/graph-sketcher\//);
   await expect(app).toHaveTitle(/Graph sketcher/);
-  await page.getByRole('link', { name: 'Open the graph sketcher (new tab)' }).click();
-  await expect(app).toHaveURL(/\/graph-sketcher\//);
+  await app.evaluate(() => { document.title = 'the first visit'; });
+  await link.click();
+  // the same tab loads the app again, so the title is its own once more
+  await expect(app).toHaveTitle(/Graph sketcher/);
   expect(context.pages()).toHaveLength(2);
 });
 
@@ -61,11 +64,23 @@ test('/graph-sketcher/ opens with the graph that its address names', async ({ pa
   expect(trouble).toEqual([]);
 });
 
-test('/graph-sketcher/ keeps nothing on the device', async ({ page, context }) => {
-  await openApp(page, '#line=y=sin x');
+test('/graph-sketcher/ sends nothing that is typed, and keeps it only in the address, as the Courses and privacy pages say', async ({ page, context }) => {
+  const sent: string[] = [];
+  page.on('request', (request) => sent.push(`${request.method()} ${new URL(request.url()).pathname}${new URL(request.url()).search}`));
+  await openApp(page);
+  await page.getByRole('textbox', { name: 'Equation', exact: true }).fill('y = 31415x');
+  await expect(page).toHaveURL(/#.*31415/);
+  await page.reload();
   await expect(page.locator('h1')).toBeVisible();
+  expect(sent.length).toBeGreaterThan(2);
+  const ownFiles = readdirSync(join(__dirname, '../vendor/graph-sketcher'), { recursive: true }).map((file) => `GET ${APP}${String(file).replaceAll('\\', '/')}`);
+  for (const request of sent) expect([`GET ${APP}`, ...ownFiles]).toContain(request);
   expect(await page.evaluate(() => [localStorage.length, sessionStorage.length])).toEqual([0, 0]);
   expect(await context.cookies()).toEqual([]);
+  await page.goto('/courses/');
+  await expect(page.locator('.card', { hasText: 'Graph sketcher' })).toContainText('Nothing you type is sent to us. Your graph is kept in the page’s address, so your browser’s history may remember it.');
+  await page.goto('/privacy.html');
+  await expect(page.locator('body')).toContainText('What you type in the graph sketcher is kept in that page’s address');
 });
 
 for (const width of [320, 1280]) {

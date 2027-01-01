@@ -4,7 +4,7 @@
 // by accident stops the build.
 import { createHash } from 'node:crypto';
 import { cpSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 const VERSION_FILE = 'version.json';
 const VERSION_NUMBER = /^v\d+\.\d+\.\d+$/;
@@ -39,6 +39,7 @@ export function checkRelease(folder) {
 /** Puts a release's files in place of the one that is kept, with their checksums. */
 export function takeRelease({ builtFolder, version, vendorFolder }) {
   if (!VERSION_NUMBER.test(version)) throw new Error(`graph sketcher: "${version}" is not a version number, such as v1.0.0`);
+  if (resolve(builtFolder) === resolve(vendorFolder)) throw new Error('graph sketcher: unpack the new release in a folder of its own, not over the old one');
   const files = checksumsOf(builtFolder);
   const unexpected = Object.keys(files).find((path) => !EXPECTED_FILE.test(path));
   if (unexpected !== undefined || !('index.html' in files)) throw new Error(`graph sketcher: ${builtFolder} does not look like a built release (${unexpected ?? 'no index.html'})`);

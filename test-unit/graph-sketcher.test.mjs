@@ -38,6 +38,7 @@ test('only a built release with a version number can be taken in, and a refusal 
   withCopy((folder) => unlinkSync(join(folder, 'version.json')), (builtFolder) => {
     withCopy(() => {}, (vendorFolder) => {
       assert.throws(() => takeRelease({ builtFolder, version: 'latest', vendorFolder }), /version number/);
+      assert.throws(() => takeRelease({ builtFolder: vendorFolder, version: 'v9.9.9', vendorFolder }), /folder of its own/);
       assert.throws(() => takeRelease({ builtFolder: 'docs/templates', version: 'v9.9.9', vendorFolder }), /built release/);
       assert.equal(checkRelease(vendorFolder), checkRelease(VENDOR));
       takeRelease({ builtFolder, version: 'v9.9.9', vendorFolder });
