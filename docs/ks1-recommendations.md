@@ -87,13 +87,10 @@ Status: **built 31 Dec 2026**: finished missions are marked Done and the next on
 2. Recordings for R1 to R3 (the reasons and clues, in the course voice): made in the same PR. A reason or clue edited later needs its clip made again, as for any spoken line.
 3. R3: done with step 1. R4, R16 and R20 (pictures in the reason, a backwards question, the hook answered) go with the page fixes listed in "Found while rewriting the reasons" below, mission by mission.
 4. R5, R6 (reading), R9 and R14 are built. R11 is built (the full instructions stay in the welcome mission only). R19 is largely met by the question dots of R9. R16 and R20 are built. R7 is built. Next: R4.
-5. R13 and R14 after the owner confirms them; then R15, R17, R18.
+5. R13, R14, R15, R17 and R18: built.
 
 ## Questions for the owner
-1. R13: Yes and No only for Year 1 claims?
-2. R8: fold Calm, Play and Reading options behind one Options button on a mission?
-3. R14: number buttons instead of the typing box for answers up to 20?
-4. R17: remember finished missions on the device, as KS2 does?
+All answered and built: Yes and No only for Year 1 claims (R13), one Options button (R8), number buttons (R14) and finished missions kept on the device (R17).
 
 ## Page fixes (29 Dec 2026)
 The six rewriters and three checkers of the reasons listed 89 things they saw on the pages and did not change. Those were then fixed, by three authors working on separate missions, and every changed line was checked against its question, answer, picture and tool by a reviewer who had not written it (five more corrections came from that check). 54 mission pages changed. The original list is in this file's history (PR 872).
