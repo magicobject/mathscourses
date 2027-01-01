@@ -3,6 +3,9 @@
 // Run with: node --test test-unit/graph-links.test.mjs (after a build).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { expandGraphLinks, removeGraphLinks, findRawGraphTokens, GRAPH_LINK_FOLDERS } from '../scripts/graph-links.mjs';
 import { builtPages, graphLinksIn, isLinkAllowedIn, readBuiltPage } from './support/graph-link-pages.mjs';
 
@@ -11,25 +14,35 @@ const expand = (token, options = {}) => expandGraphLinks(token, { ...AT, ...opti
 const hashOf = (html) => /href="[^"#]*#([^"]*)"/.exec(html)[1].replaceAll('&amp;', '&');
 
 test('a token becomes a link to the app that opens in a new tab and says so', () => {
-  assert.equal(expand('{graph:y=x^2; y=x^2+a; a=3 | move {m:y=x^2} up and down}'),
+  assert.equal(expand('{graph:y=x^2; y=x^2+a; a=3 | move y = x\u00b2 up and down}'),
     '<p class="try-graph"><a href="../../graph-sketcher/#v=1&amp;line=y=x^2&amp;line=y=x^2+a&amp;selected=1&amp;a=3" target="_blank" rel="noopener">'
-    + 'Try it: move {m:y=x^2} up and down (graph sketcher, new tab)</a></p>');
+    + 'Try it: move y = x\u00b2 up and down (graph sketcher, new tab)</a></p>');
 });
 
 test('the address is written as the app writes it: level, angle unit, selected line, sliders and window', () => {
   const hash = (token, level) => hashOf(expand(token, { level }));
   assert.equal(hash('{graph:y=x^2 | draw it}', 'a-level'), 'v=1&line=y=x^2');
   assert.equal(hash('{graph:y=x^2 | draw it}', 'gcse'), 'v=1&level=gcse&line=y=x^2');
-  assert.equal(hash('{graph:r=2 | draw it}', 'further'), 'v=1&level=further&line=r=2');
+  assert.equal(hash('{graph:r=2 | draw it}', 'further'), 'v=1&level=further&line=r=2&negr=hide');
   assert.equal(hash('{graph:y=a sin(bx); b=2; a=1; deg | change the waves}', 'a-level'), 'v=1&unit=deg&line=y=a%20sin(bx)&a=1&b=2');
   assert.equal(hash('{graph:y=sin x; deg | x}', 'gcse'), 'v=1&level=gcse&line=y=sin%20x');
   assert.equal(hash('{graph:y=sin x; rad; window=-7,7,-2,2 | x}', 'gcse'), 'v=1&level=gcse&unit=rad&line=y=sin%20x&window=-7,7,-2,2');
 });
 
-test('a label may hold maths, and a curve may hold a modulus', () => {
-  const html = expand('{graph:y=|x-2| | open {m:y=abs(x-2)}}');
+test('a curve may hold a modulus', () => {
+  const html = expand('{graph:y=|x-2| | open the V}');
   assert.equal(hashOf(html), 'v=1&line=y=|x-2|');
-  assert.match(html, /Try it: open \{m:y=abs\(x-2\)\} \(graph sketcher, new tab\)/);
+  assert.match(html, /Try it: open the V \(graph sketcher, new tab\)/);
+});
+
+test('a polar curve is drawn as the lessons draw it, only where r is not negative', () => {
+  assert.equal(hashOf(expand('{graph:r = 1+2cos(theta) | x}', { level: 'further' })), 'v=1&level=further&line=r%20=%201+2cos(theta)&negr=hide');
+  assert.equal(hashOf(expand('{graph:y=x; r=a; a=2; window=-1,1,-1,1 | x}', { level: 'further' })), 'v=1&level=further&line=y=x&line=r=a&selected=1&a=2&window=-1,1,-1,1&negr=hide');
+  assert.doesNotMatch(hashOf(expand('{graph:y=x | x}')), /negr/);
+});
+
+test('slider values and window edges are numbers as the app reads them', () => {
+  assert.equal(hashOf(expand('{graph:y=x+a; a=.5; window=-1e2,1e2,-5.,5 | x}')), 'v=1&line=y=x+a&a=.5&window=-1e2,1e2,-5.,5');
 });
 
 const REFUSED = [
@@ -47,6 +60,18 @@ const REFUSED = [
   ['{graph:y=x; window=1,2,3 | move it}', /window/],
   ['{graph:y=x; window=0,1,0,1; window=0,1,0,1 | move it}', /twice/],
   ['{graph:y=x; deg; rad | move it}', /twice/],
+  ['{graph:y=x+a; a=0x10 | x}', /number/],
+  ['{graph:y=x+a; a=2e7 | x}', /number/],
+  ['{graph:y=x+a; a=two | x}', /number/],
+  ['{graph:y=x; window=0x0,1,0,1 | x}', /window/],
+  ['{graph:y=x; window=0,Infinity,0,1 | x}', /window/],
+  ['{graph:y=x; window=0,1e-8,0,1 | x}', /window/],
+  ['{graph:y=x; window=0,1e9,0,1 | x}', /window/],
+  ['{graph:y=x | move {m:y=x}}', /plain words/],
+  ['{graph:y=x | move <i>y</i>}', /plain words/],
+  ['{graph:y=x | move y = x&sup2;}', /plain words/],
+  ['{graph:y=x | move y = k\u02e3}', /plain words/],
+  ['{graph:y=x | move y = x\u207f}', /plain words/],
 ];
 for (const [token, message] of REFUSED) {
   test(`the build refuses ${token}`, () => assert.throws(() => expand(token), message));
@@ -75,6 +100,7 @@ test('the placement check catches a link in a question, a hint, a warm-up, a rec
   assert.ok(allowed(`<section class="ckw"><div class="q"><p class="qtext">?</p><div class="solution">${link}</div></div></section>`));
   for (const wrong of [
     `<div class="q"><p>?</p>${link}</div>`,
+    `<div class="dq"><p>?</p>${link}</div>`,
     `<ol class="ladder"><li>${link}</li></ol>`,
     `<section class="ckw"><div class="wrap">${link}</div></section>`,
     `<details class="recap">${link}</details>`,
@@ -92,6 +118,7 @@ test('every link on a built page is in a course that may have one, outside every
     linkCount += links.length;
     assert.ok(GRAPH_LINK_FOLDERS.some((folder) => path.startsWith(folder)), `${path} is in a course with no graph links`);
     assert.ok(!path.includes('/key/'), `${path} is an answer key`);
+    assert.ok(!path.includes('/lessons/'), `${path} is a lesson plan or its slides`);
     for (const link of links) assert.ok(isLinkAllowedIn(link), `${path}: a link inside ${link.inside.join(' > ')}: ${link.words}`);
     assert.equal(new Set(links.map((link) => link.words)).size, links.length, `${path}: two links with the same words`);
   }
@@ -105,6 +132,25 @@ test('the only other link to the app is the card on the Courses page', () => {
     const linksToApp = [...html.matchAll(/href="[^"]*graph-sketcher[^"]*"/g)].length;
     const expected = path === 'courses/index.html' ? 1 : graphLinksIn(html).length;
     assert.equal(linksToApp, expected, path);
+  }
+});
+
+test('every Further Pure link with a polar curve leaves out where r is negative, and no other link does', () => {
+  const hashes = pages.flatMap((path) => graphLinksIn(readBuiltPage('public', path)).map(({ href }) => href.split('#')[1].replaceAll('&amp;', '&')));
+  const isPolar = (hash) => hash.split('&').some((pair) => /^line=r(%20)*=/i.test(pair));
+  assert.ok(hashes.some((hash) => hash.includes('level=further') && isPolar(hash)));
+  for (const hash of hashes) assert.equal(hash.endsWith('&negr=hide'), isPolar(hash), hash);
+});
+
+test('a token written in other capitals or with a space is still found', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'graph-links-'));
+  try {
+    writeFileSync(join(folder, 'a.html'), '<p>{Graph:y=x | x}</p>');
+    writeFileSync(join(folder, 'b.html'), '<p>{ graph :y=x | x}</p>');
+    writeFileSync(join(folder, 'c.html'), '<p>a graph: {m:y=x}</p>');
+    assert.deepEqual(findRawGraphTokens(folder).sort(), ['a.html', 'b.html']);
+  } finally {
+    rmSync(folder, { recursive: true });
   }
 });
 

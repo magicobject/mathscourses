@@ -39,9 +39,10 @@ export function graphLinksIn(html) {
   return links;
 }
 
-/** The rule of docs/graph-sketcher.md: never in a question, warm-up, hint, recap or faded example. A solution may. */
+/** The rule of docs/graph-sketcher.md: never in a question (the GCSE diagnostic's are div.dq), warm-up, hint, recap or
+ * faded example. A solution may. */
 export function isLinkAllowedIn({ inside }) {
   const classes = inside.flatMap((element) => element.split('.').slice(1));
   if (['ladder', 'recap', 'faded', 'check-line'].some((name) => classes.includes(name))) return false;
-  return classes.includes('solution') || !['q', 'ckw'].some((name) => classes.includes(name));
+  return classes.includes('solution') || !['q', 'dq', 'ckw'].some((name) => classes.includes(name));
 }

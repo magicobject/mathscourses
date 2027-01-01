@@ -4,8 +4,8 @@
 //   {graph:y=x^2; y=x^2+a; a=3 | move {m:y=x^2} up and down}
 //
 // Before the bar: one to six curves, then the starting value of each slider letter, then, only if needed, deg or rad
-// and window=left,right,bottom,top. After the bar: what to do. The address is written the way the app writes its own
-// (src/core/link.ts in the app's repo). Anything wrong stops the build. The app itself reads the curves, so what only
+// and window=left,right,bottom,top. After the bar: what to do, in plain words (they are the link's name for a screen
+// reader). The address is written the way the app writes its own (src/core/link.ts in the app's repo). Anything wrong stops the build. The app itself reads the curves, so what only
 // it can tell (a misplaced bracket) is caught by test/graph-sketcher.spec.ts, which opens every link.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,12 +14,24 @@ import { join } from 'node:path';
 export const GRAPH_LINK_FOLDERS = Object.freeze(['courses/gcse/', 'courses/a-level/', 'courses/further-pure/', 'courses/beyond/']);
 
 const TOKEN_START = '{graph:';
+/** A token left in a built page, however it was typed. */
+const RAW_TOKEN = /\{\s*graph\s*:/i;
 const MAX_CURVES = 6;
 const MAX_CURVE_CHARACTERS = 200;
 /** The app's level names, and the angle unit it uses at each when the address names none. */
 const DEFAULT_ANGLE_UNIT = Object.freeze({ gcse: 'deg', 'a-level': 'rad', further: 'rad' });
 const SLIDER_LETTERS = Object.freeze(['a', 'b', 'c', 'd', 'h', 'k', 'm', 'n', 'p', 'q']);
-const SLIDER_START = new RegExp(`^(${SLIDER_LETTERS.join('|')})\\s*=\\s*(-?\\d+(?:\\.\\d+)?)$`);
+const SLIDER_START = new RegExp(`^(${SLIDER_LETTERS.join('|')})\\s*=([^\\n]*)$`);
+// The app's own rules for the numbers in an address (its core/link.ts): what it would ignore stops the build.
+const APP_NUMBER = /^[+-]?(\d+(\.\d*)?|\.\d+)(e[+-]?\d+)?$/i;
+const MAX_NUMBER_CHARACTERS = 64;
+const MAX_SLIDER_VALUE = 1e6;
+const MIN_WINDOW_SIDE = 1e-7;
+const MAX_WINDOW_SIDE = 1e8;
+const MIN_WINDOW_SIDE_RATIO = 1e-10;
+/** Braces, tags, entities, and superscript letters: a screen reader loses or muddles each of them in a link's name. */
+const NOT_PLAIN_WORDS = /[{}<>&\u02b0-\u02ff\u1d2c-\u1d6a\u1d9b-\u1dbf\u2071\u207f\u2090-\u209c]/;
+const POLAR_CURVE = /^r\s*=/i;
 
 const TRIG = ['sin', 'cos', 'tan', 'sec', 'cosec', 'csc', 'cot'];
 const HYPERBOLIC = ['sinh', 'cosh', 'tanh', 'sech', 'cosech', 'csch', 'coth'];
@@ -44,12 +56,24 @@ function sliderLettersIn(curve, fail) {
   return letters;
 }
 
+/** The number the app reads from this text, or NaN when it would ignore it. */
+function appNumber(written) {
+  const value = written.length <= MAX_NUMBER_CHARACTERS && APP_NUMBER.test(written) ? Number(written) : Number.NaN;
+  return Number.isFinite(value) ? value : Number.NaN;
+}
+
+/** Whether the app can show a window from `low` to `high` along one axis. */
+function isWindowSideUsable(low, high) {
+  const side = high - low;
+  return side >= MIN_WINDOW_SIDE && side <= MAX_WINDOW_SIDE && side >= MIN_WINDOW_SIDE_RATIO * Math.max(Math.abs(low), Math.abs(high));
+}
+
 /** The window as the four numbers of the address. Each side must go from less to more. */
-function readWindow(text, fail) {
-  const parts = text.split(',').map((part) => part.trim());
-  const [left, right, bottom, top] = parts.map(Number);
-  if (parts.length !== 4 || parts.some((part) => part === '' || !Number.isFinite(Number(part))) || !(left < right && bottom < top)) {
-    fail(`window=${text} should be window=left,right,bottom,top`);
+function readWindow(written, fail) {
+  const parts = written.split(',').map((part) => part.trim());
+  const [left, right, bottom, top] = parts.map(appNumber);
+  if (parts.length !== 4 || !isWindowSideUsable(left, right) || !isWindowSideUsable(bottom, top)) {
+    fail(`window=${written} should be window=left,right,bottom,top, each side from less to more`);
   }
   return parts.join(',');
 }
@@ -60,6 +84,7 @@ function parseToken(body, fail) {
   if (bar < 0) fail('there is no " | " before the words of the link');
   const words = body.slice(bar + 3).trim();
   if (!words) fail('say what to do after the " | "');
+  if (NOT_PLAIN_WORDS.test(words)) fail('the words of the link are plain words: no {m:...}, tags, entities or superscript letters');
   const curves = [];
   const sliders = new Map();
   const options = new Map();
@@ -69,8 +94,11 @@ function parseToken(body, fail) {
     const slider = SLIDER_START.exec(item);
     const option = /^(deg|rad)$/.test(item) ? ['unit', item] : /^window=/.test(item) ? ['window', readWindow(item.slice(7), fail)] : null;
     if (slider) {
-      if (sliders.has(slider[1])) fail(`"${slider[1]}" is given twice`);
-      sliders.set(slider[1], slider[2]);
+      const [, letter, written] = slider;
+      const value = written.trim();
+      if (sliders.has(letter)) fail(`"${letter}" is given twice`);
+      if (!(Math.abs(appNumber(value)) <= MAX_SLIDER_VALUE)) fail(`the starting value of "${letter}" is not a number the app reads`);
+      sliders.set(letter, value);
     } else if (option) {
       if (options.has(option[0])) fail(`the ${option[0]} is given twice`);
       options.set(option[0], option[1]);
@@ -100,10 +128,12 @@ function addressHash({ curves, sliders, unit, window }, level) {
   if (curves.length > 1) pairs.push(['selected', String(curves.length - 1)]);
   for (const letter of SLIDER_LETTERS) if (sliders.has(letter)) pairs.push([letter, sliders.get(letter)]);
   if (window) pairs.push(['window', window]);
+  // The lessons draw a polar curve only where r is not negative; the app would add the rest, dashed.
+  if (curves.some((curve) => POLAR_CURVE.test(curve))) pairs.push(['negr', 'hide']);
   return pairs.map(([name, value]) => `${name}=${escapeValue(value)}`).join('&');
 }
 
-/** Where each token starts and ends. The words may hold {m:...}, so braces are counted. */
+/** Where each token starts and ends. A curve may hold braces, so they are counted. */
 function tokensIn(html, where) {
   const tokens = [];
   for (let start = html.indexOf(TOKEN_START); start >= 0; start = html.indexOf(TOKEN_START, start + 1)) {
@@ -161,5 +191,5 @@ export function findRawGraphTokens(publicFolder) {
   return readdirSync(publicFolder, { recursive: true })
     .map((path) => String(path).replaceAll('\\', '/'))
     .filter((path) => /\.(html|json)$/.test(path) && !path.startsWith('graph-sketcher/'))
-    .filter((path) => readFileSync(join(publicFolder, path), 'utf8').includes(TOKEN_START));
+    .filter((path) => readFileSync(join(publicFolder, path), 'utf8').match(RAW_TOKEN));
 }

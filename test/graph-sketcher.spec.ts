@@ -66,6 +66,41 @@ function asked(hash: string): { lines: string[]; sliders: string[] } {
   };
 }
 
+test('/graph-sketcher/ links in the lessons are named by the words of their source, each unlike the others on its page', { tag: '@smoke' }, async ({ page }) => {
+  const paths = builtPages(PUBLIC).filter((path) => graphLinksIn(readBuiltPage(PUBLIC, path)).length);
+  expect(paths.length).toBeGreaterThanOrEqual(3);
+  for (const path of paths) {
+    const source = readFileSync(join(__dirname, '../src/pages', path), 'utf8');
+    const names = source.split('\n').map((line) => line.trim()).filter((line) => line.startsWith('{graph:'))
+      .map((line) => `Try it: ${line.slice(line.lastIndexOf(' | ') + 3, line.lastIndexOf('}'))} (graph sketcher, new tab)`);
+    expect(new Set(names).size, `${path}: two links with the same name`).toBe(names.length);
+    await page.goto(`/${path}`);
+    const links = page.locator('.try-graph a');
+    await expect(links).toHaveCount(names.length);
+    for (const [index, name] of names.entries()) await expect(links.nth(index)).toHaveAccessibleName(name);
+  }
+});
+
+/** The curves, by their number, that have some part inside the picture: one that is drawn wholly outside it is not. */
+function curvesInView(page: Page): Promise<number> {
+  return page.locator('svg.graph').evaluate((svg) => {
+    const { x, y, width, height } = (svg as SVGSVGElement).viewBox.baseVal;
+    const seen = new Set<string>();
+    for (const path of svg.querySelectorAll<SVGPathElement>('path.curve')) {
+      const length = path.getTotalLength();
+      const steps = Math.min(5_000, Math.ceil(length / 4));
+      for (let step = 0; step <= steps; step += 1) {
+        const point = path.getPointAtLength((length * step) / Math.max(steps, 1));
+        if (point.x >= x && point.x <= x + width && point.y >= y && point.y <= y + height) {
+          seen.add(/curve-\d/.exec(path.getAttribute('class') ?? '')?.[0] ?? '');
+          break;
+        }
+      }
+    }
+    return seen.size;
+  });
+}
+
 test('/graph-sketcher/ draws every curve of every link in the lessons, with its sliders', { tag: '@smoke' }, async ({ page }) => {
   const links = builtPages(PUBLIC).flatMap((path) => graphLinksIn(readBuiltPage(PUBLIC, path))
     .map(({ href }) => ({ path, hash: href.slice(href.indexOf('#') + 1).replaceAll('&amp;', '&') })));
@@ -81,10 +116,10 @@ test('/graph-sketcher/ draws every curve of every link in the lessons, with its 
     await expect(box).toHaveValue('y=12345');
     await page.evaluate((next) => { location.hash = next; }, hash);
     await expect(box).not.toHaveValue('y=12345');
-    const drawnCurves = () => page.locator('svg.graph path.curve').evaluateAll((paths) => new Set(paths.map((path) => /curve-\d/.exec(path.getAttribute('class') ?? '')?.[0])).size);
-    const isDrawn = await expect.poll(drawnCurves, { timeout: 2_000 }).toBe(lines.length).then(() => true, () => false);
+    const isDrawn = await expect.poll(() => curvesInView(page), { timeout: 2_000 }).toBe(lines.length).then(() => true, () => false);
     const problems = [
-      ...(isDrawn ? [] : [`${await drawnCurves()} of ${lines.length} curves drawn`]),
+      ...(isDrawn ? [] : [`${await curvesInView(page)} of ${lines.length} curves in view`]),
+      ...((await page.getByText(/The curve is out of view|I can.t find any points/).count()) ? ['the app says there is nothing to see'] : []),
       ...((await box.getAttribute('aria-invalid')) === 'true' ? ['the selected line has a mistake'] : []),
       ...((await page.getByText('A line in this link could not be read').count()) ? ['a line could not be read'] : []),
     ];
