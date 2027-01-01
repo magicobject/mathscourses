@@ -27,8 +27,8 @@ async function openApp(page: Page, hash = ''): Promise<string[]> {
 
 test('/graph-sketcher/ is linked once, from the Courses page, and opens in a tab of its own that is used again', { tag: '@site-links' }, async ({ page, context }) => {
   for (const { path } of ALL_PAGES.filter((candidate) => candidate.path !== '/courses/')) {
-    await page.goto(path);
-    await expect(page.locator(TO_APP), `${path} links to the graph sketcher`).toHaveCount(0);
+    const html = await (await page.request.get(path)).text();
+    expect(html, `${path} links to the graph sketcher`).not.toMatch(/href="[^"]*graph-sketcher/);
   }
   await page.goto('/courses/');
   await expect(page.locator(TO_APP)).toHaveCount(1);
@@ -38,10 +38,12 @@ test('/graph-sketcher/ is linked once, from the Courses page, and opens in a tab
   const app = await opening;
   await expect(app).toHaveURL(/\/graph-sketcher\//);
   await expect(app).toHaveTitle(/Graph sketcher/);
-  await app.evaluate(() => { document.title = 'the first visit'; });
+  await app.evaluate(() => document.documentElement.setAttribute('data-first-visit', ''));
+  await expect(app.locator('html[data-first-visit]')).toHaveCount(1);
   await link.click();
-  // the same tab loads the app again, so the title is its own once more
-  await expect(app).toHaveTitle(/Graph sketcher/);
+  // the same tab loads the app again, so the mark left in it is gone
+  await expect(app.locator('html[data-first-visit]')).toHaveCount(0);
+  await expect(app.locator('h1')).toBeVisible();
   expect(context.pages()).toHaveLength(2);
 });
 
