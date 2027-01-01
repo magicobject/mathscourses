@@ -48,7 +48,11 @@ test('only a built release with a version number can be taken in, and a refusal 
 });
 
 test('the page loads only files of the release, by relative addresses', () => {
-  const page = readFileSync(join(VENDOR, 'index.html'), 'utf8');
+  // The one thing that is not a file is the link to the courses, for a visitor without JavaScript: followed, never loaded.
+  const LINK_TO_COURSES = '<a class="courses-link" href="https://mathscourses.uk/courses/" target="_blank" rel="noopener noreferrer">';
+  const wholePage = readFileSync(join(VENDOR, 'index.html'), 'utf8');
+  assert.equal(wholePage.split(LINK_TO_COURSES).length, 2, 'one link to the courses');
+  const page = wholePage.replace(LINK_TO_COURSES, '');
   const addresses = [...page.matchAll(/(?:src|href)="([^"]+)"/g)].map((found) => found[1]);
   assert.ok(addresses.length >= 2);
   for (const address of addresses) assert.ok(address.replace(/^\.\//, '') in checksumsOf(VENDOR), address);
