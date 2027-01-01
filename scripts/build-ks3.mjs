@@ -15,6 +15,7 @@ import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-m
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
 import { loadShell } from './page-shell.mjs';
+import { expandMethodPictures, withoutMethodPictures } from '../src/book/ks3/method-pictures.mjs';
 import { orderForHub, yearCountText, renderLegend, isCheckUp, compactRanges, countQuestions } from './ks3-hub-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -139,7 +140,7 @@ function renderUnit(u) {
   let html = readFileSync(u.pageFile, 'utf8').trimEnd();
   checkClosedAttributes(html, `ks3 ${u.id}`);
   html = expandKnowMore(html, { entry: u.more, render: () => renderKnowMore(u.id, u.more, knowMoreContext), where: `ks3 ${u.id}`, entryFile: 'its more.mjs' });
-  html = keepTogether(html);
+  html = expandMethodPictures(keepTogether(html), u.id);
   html = addQuestionIds(html, u.id)
     .replaceAll('{prereqs}', () => renderLivePrereqs(graph, u.id).replace('The "Last time" questions below are a quick check of that base.', 'The Warm-up questions below check that base.'))
     .replaceAll('{unlocks}', () => renderUnlocks(u.id, graph))
@@ -158,7 +159,7 @@ function renderUnit(u) {
 </main>`);
   html = expandInline(html, { glossaryById, usage, page: u.id });
   html = addTermFigureBlock(html, termFigures);
-  const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md|nb)[:}]/);
+  const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md|nb|see)[:}]/);
   if (leftover) throw new Error(`ks3 ${u.id}: unexpanded shorthand ${leftover[0]}`);
   return html;
 }
@@ -233,7 +234,7 @@ function renderGrownUpPage(file) {
 function renderYearKey(year) {
   const yearUnits = teachingOrder.map((id) => unitById.get(id)).filter((u) => u.year === year && u.status === 'live');
   const sections = yearUnits.map((u) => {
-    const rows = extractKey(readFileSync(u.pageFile, 'utf8')).map((r) => {
+    const rows = extractKey(withoutMethodPictures(readFileSync(u.pageFile, 'utf8'))).map((r) => {
       const also = r.also.length ? ` <span class="muted">(also accept: ${esc(r.also.join(', '))})</span>` : '';
       const working = r.working ? `<div class="key-working"><b>Working:</b> ${esc(r.working)}</div>` : '';
       return `<tr id="${u.id}-q${r.n}"><th scope="row">${r.n}</th><td>${renderKeyQuestion(r)}</td><td><b>${esc(r.answer)}</b>${also}${working}</td></tr>`;

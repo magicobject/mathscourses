@@ -62,6 +62,15 @@ Totals: 28 to 36 questions (the pilots have 33). Headings are `h2` for sections 
 - **A figure's `title` and `desc` never say the multiple-choice answer.** The lint skips a right option of one or two characters (it would match a stray letter), and a `desc` that names every option label (A, B and C) is a list of labels, so it passes; one that names only the right label is flagged.
 - A figure goes right after the `qtext`: `<figure class="figure qfig">` with a `title` and `desc` that never give the answer.
 
+### A picture of the method (optional)
+
+Where the words describe a method that has a shape (a multiplication grid, a ratio table, equal parts), show it. Write a token on its own line straight after the `</ol>` of a worked or "Now you finish it" example, or after the `</p>` of a `solution` or a "Check my answer": `{see:table:Hours=3,1;Kilometres=270,90|The speed is the distance in the column for 1 hour.}`. The kinds, and what each part means, are at the top of `src/book/ks3/method-pictures.mjs`. The words after `|` are the caption.
+
+- **Same numbers, same method** as the words beside it. The build multiplies out each grid and stops if the rows of a ratio table do not change by the same number.
+- **"Now you finish it" shows the blank version** (`grid-try`, `grid-back`, or `~` before a hidden number). The build refuses a complete one before "Check my answer", and any picture outside a worked example or a worked answer.
+- Nothing here is read by Listen, so no recording changes, and no question number moves. The answer keys keep the words only.
+- Leave it out where it repeats a picture already there, or adds nothing. Checked by `test-unit/ks3-method-pictures.test.mjs` and `test/ks3-method-pictures.spec.ts`.
+
 ## Tone for 11 to 14 year olds
 
 Calm, respectful, plain adult English with short sentences. A little dry humour at most. "So", "because" and "therefore" are fine (define "hence" if you use it). No mascots, no baby talk, no exclamation marks (the test fails on `!`), no cheering ("Awesome", "Well done" in page text). Never "just", "simply", "easy" or "obviously": they make a student who is stuck feel worse.
