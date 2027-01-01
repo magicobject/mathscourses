@@ -7,7 +7,7 @@ Everything still to do, in the order I would do it. "PR" numbers are `magicobjec
 This is the only list of what is left. The sections below it are kept for their detail and history: where they differ from this list, this list is right.
 
 ### Next, in the order I would do it
-1. **Small content fixes left over** (the rest were done or found already fixed, 25 Dec): the A-level `area-between-curves` strip hatch at 375px (not reproduced in Chromium; Firefox and Safari not tried); two sine and cosine figures said to be in old proportions (not identified: the labelled triangles measured match their numbers, the bearing drawings were not measured); and the course map and banned-word items under "Small content fixes" below, which were not rechecked.
+1. **Small content fixes left over:** only the A-level `area-between-curves` strip hatch at 375px (not reproduced in Chromium; Firefox and Safari not tried).
 2. **Tests and tooling:** the personal-details timing test (`test-unit/personal-details.test.mjs`, "became") is unchanged and has failed on its own before; browser tests time out on a busy laptop; many old worktrees sit beside the repo (85 entries in `git worktree list`, some in use).
 3. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
 
@@ -365,16 +365,7 @@ Added 17 Dec 2026 so the backlog holds everything in one place. The detail is in
 
 ### Small content fixes
 
-- **Sine and cosine rules:**
-  - Two figures are still drawn to the old proportions (both say "Not drawn to scale").
-  - Two "Stretch: beyond GCSE" labels are left on 3D Pythagoras and trigonometry.
-- ~~**Circle equation Q56:** the figure description names a radius "OP" that the question never names.~~ **Done (25 Dec 2026).**
-- **Banned-word allowances:** a test should fail when an allowance is higher than its page needs, so the list keeps shrinking (tester's suggestion, #287).
-- **Course map:**
-  - Cards on phones could use the full width (pre-existing).
-  - The nav reads "Parents& Carers" (missing space).
-  - The A-level hub's intro could link to the map.
-- ~~**KS2 parents page:** it says every clue has a Listen button, but Listen reads only the question and the key ideas.~~ **Done (25 Dec 2026).**
+- Done: the two sine and cosine figures drawn to their numbers, the "beyond GCSE" labels, the banned-word allowance test, the map cards on phones, the A-level home page link to its map and the menu spacing.
 - **The cyclic quadrilateral proof on circle theorems** prints the proof that a later question asks for. The owner chose to keep it (17 Dec 2026). That question could be reworded to test something new.
 
 ### Owner decisions, 17 Dec 2026
