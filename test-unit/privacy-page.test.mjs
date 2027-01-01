@@ -75,6 +75,10 @@ test('the privacy page links only inside the site, and names the regulator as te
   assert.doesNotMatch(privacyHtml, /mailto:|@[a-z0-9-]+\.[a-z]/i, 'no email address on the page');
 });
 
+// Pages with no footer. The graph sketcher is a full-screen app that sends and keeps nothing (docs/graph-sketcher.md);
+// test/graph-sketcher.spec.ts checks that, and the Courses page that leads to it has the link.
+const PAGES_WITHOUT_A_FOOTER = ['404.html', 'graph-sketcher/index.html'];
+
 test('every course page links its form to the privacy page, and every page footer links to it', () => {
   const walk = (directory) => readdirSync(directory).flatMap((name) => {
     const full = join(directory, name);
@@ -87,7 +91,7 @@ test('every course page links its form to the privacy page, and every page foote
     const html = readFileSync(file, 'utf8');
     const depth = page.split('/').length - 1;
     const expectedLink = `href="${'../'.repeat(depth)}privacy"`;
-    if (page !== '404.html') assert.ok(/<footer[\s\S]*<\/footer>/.exec(html)?.[0].includes(expectedLink), `${page}: footer links to the privacy page`);
+    if (!PAGES_WITHOUT_A_FOOTER.includes(page)) assert.ok(/<footer[\s\S]*<\/footer>/.exec(html)?.[0].includes(expectedLink), `${page}: footer links to the privacy page`);
     if (feedbackCourseFor(page.replace(/\.html$/, ''))) {
       const form = /<section class="page-feedback"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
       assert.ok(form.includes(`${expectedLink}>What we keep</a>`), `${page}: the form links to the privacy page`);
