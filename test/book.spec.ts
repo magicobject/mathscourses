@@ -123,9 +123,9 @@ test.describe('the book is well formed', () => {
           const response = await request.get(url.pathname);
           expect(response.status(), `${bookPage.path} -> ${key}`).toBe(200);
           if (url.pathname === '/graph-sketcher/' && url.hash.length > 1) {
-            // Not a place on the page but the graph to draw: test/graph-sketcher.spec.ts opens every one of these.
-            const graph = new URLSearchParams(url.hash.slice(1));
-            expect([graph.get('v'), graph.has('line')], `${bookPage.path} -> ${key} (not a graph)`).toEqual(['1', true]);
+            // Not a place on the page but a graph to draw, or the level to open at: test/graph-sketcher.spec.ts opens every one.
+            const asked = new URLSearchParams(url.hash.slice(1));
+            expect([asked.get('v'), asked.has('line') || asked.has('level')], `${bookPage.path} -> ${key} (not for the graph sketcher)`).toEqual(['1', true]);
           } else if (url.hash.length > 1) {
             const body = await response.text();
             expect(body, `${bookPage.path} -> ${key} (no such id)`).toContain(`id="${url.hash.slice(1)}"`);

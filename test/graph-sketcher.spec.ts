@@ -1,5 +1,5 @@
 // The graph sketcher (docs/graph-sketcher.md): an app from its own repo, where it is fully tested. These tests check
-// what belongs to this site: the links to it (the card on the Courses page, and the {graph:...} links in the lessons),
+// what belongs to this site: the links to it (the card on the Courses page, a button on the GCSE and A-level home pages, and the {graph:...} links in the lessons),
 // and that it runs here under this site's own security policy.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -31,7 +31,7 @@ async function openApp(page: Page, hash = ''): Promise<string[]> {
   return trouble;
 }
 
-test('/graph-sketcher/ is linked from the Courses page, and elsewhere only by a lesson link; the card opens a new tab each time, so a graph already drawn is kept', { tag: '@site-links' }, async ({ page, context }) => {
+test('/graph-sketcher/ is linked from the Courses page, and from no other main page; the card opens a new tab each time, so a graph already drawn is kept', { tag: '@site-links' }, async ({ page, context }) => {
   for (const { path } of ALL_PAGES.filter((candidate) => candidate.path !== '/courses/')) {
     const html = await (await page.request.get(path)).text();
     const lessonLinks = graphLinksIn(html);
@@ -57,6 +57,16 @@ test('/graph-sketcher/ is linked from the Courses page, and elsewhere only by a 
   // and the way back, for anyone who came from a shared link
   await app.getByRole('button', { name: 'Menu', exact: true }).click();
   await expect(app.getByRole('link', { name: 'Free maths courses (new tab)' })).toHaveAttribute('href', 'https://mathscourses.uk/courses/');
+});
+
+test('/graph-sketcher/ opens in a new tab from the GCSE and A-level home pages, at the level of the course', async ({ page, context }) => {
+  for (const [course, level] of [['gcse', 'GCSE'], ['a-level', 'A-level']]) {
+    await page.goto(`/courses/${course}/`);
+    const opening = context.waitForEvent('page');
+    await page.locator('.hero-actions').getByRole('link', { name: 'Graph sketcher (new tab)', exact: true }).click();
+    const app = await opening;
+    await expect(app.getByRole('group', { name: 'Level' }).getByRole('button', { pressed: true })).toHaveText(level);
+  }
 });
 
 /** What a link asks the app to draw: its lines, and the slider letters it sets. */

@@ -130,13 +130,19 @@ test('every link on a built page is in a course that may have one, outside every
   assert.ok(linkCount >= 15, `only ${linkCount} links found`);
 });
 
-test('the only other link to the app is the card on the Courses page', () => {
+test('the only other links to the app are the card on the Courses page, and one button at the top of the GCSE and A-level home pages', () => {
+  // The GCSE one opens the app at GCSE: it would open at A-level, with examples such as e^x.
+  const COURSE_HOMES = { 'courses/gcse/index.html': '#v=1&amp;level=gcse', 'courses/a-level/index.html': '' };
   for (const path of pages) {
     if (path.startsWith('graph-sketcher/')) continue;
     const html = readBuiltPage('public', path);
     const linksToApp = [...html.matchAll(/href="[^"]*graph-sketcher[^"]*"/g)].length;
-    const expected = path === 'courses/index.html' ? 1 : graphLinksIn(html).length;
+    const expected = path === 'courses/index.html' || path in COURSE_HOMES ? 1 : graphLinksIn(html).length;
     assert.equal(linksToApp, expected, path);
+  }
+  for (const [path, level] of Object.entries(COURSE_HOMES)) {
+    const buttons = /<div class="hero-actions">([\s\S]*?)<\/div>/.exec(readBuiltPage('public', path))?.[1] ?? '';
+    assert.ok(buttons.includes(`<a class="btn btn-ghost" href="../../graph-sketcher/${level}" target="_blank" rel="noopener">Graph sketcher (new tab)</a>`), path);
   }
 });
 

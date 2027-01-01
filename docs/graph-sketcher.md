@@ -2,7 +2,7 @@
 
 A free app for sketching graphs, from GCSE to Further Maths. It is made and tested in its own public repo, called `graph-sketcher`. This repo keeps one finished release of it and never builds it (owner's go-ahead to put it live, 1 January 2027).
 
-**What a student sees.** The Courses page has a "Graph sketcher" card. It opens the app in a new tab each time, so the course stays where it was and a graph already drawn is never replaced. The app's Menu and Help link back to the Courses page, in a new tab.
+**What a student sees.** The Courses page has a "Graph sketcher" card. It opens the app in a new tab each time, so the course stays where it was and a graph already drawn is never replaced. The home pages of the GCSE and A-level Pure courses have a "Graph sketcher (new tab)" button beside their glossary button (owner's request, 1 January 2027). The GCSE one opens the app at GCSE level. The app's Menu and Help link back to the Courses page, in a new tab.
 
 **What it sends or keeps.** Nothing. It has no accounts, no cookies and no storage, and it asks no other site for anything. The graph is held in the page's address after the `#`, which a browser does not send to the site. The browser's own history may remember that address, so the card on the Courses page and the privacy page both say so.
 
