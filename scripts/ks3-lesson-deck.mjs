@@ -40,6 +40,8 @@ export function ks3LessonDeck(plan, { read, questions, render }) {
     const q = questions.get(n);
     add(title, [...(lead ? [para(lead)] : []), ...questionBody(q)], { ...picture(q.svg), table: q.table, ...(isPlain(q) && !lead ? { room: 'statement' } : {}), notes: [...answerLines(q), ...clueNotes(n), ...notes] });
   };
+  // A question for everyone that follows on from question n.
+  const asideAfter = (n) => plan.asides.filter((a) => a.after === n).forEach((a) => add(a.title, [para(a.q)], { room: 'statement', notes: ['Ask everyone. Give them a minute in pairs, then take answers.', a.a] }));
   // Short questions share a slide; one with a picture, a table or choices has its own.
   const askTogether = (title, numbers, { lead = '' } = {}) => {
     const plain = numbers.filter((n) => isPlain(questions.get(n)));
@@ -81,7 +83,10 @@ export function ks3LessonDeck(plan, { read, questions, render }) {
       });
     }
     const open = skill.inClass;
-    for (const n of open.slice(0, SHOW_ME_PER_SKILL)) ask('Show me: whiteboards', n);
+    for (const n of open.slice(0, SHOW_ME_PER_SKILL)) {
+      ask('Show me: whiteboards', n);
+      asideAfter(n);
+    }
     const more = open.slice(SHOW_ME_PER_SKILL);
     if (more.length) askTogether('One more, if you need it', more);
   }
@@ -102,7 +107,10 @@ export function ks3LessonDeck(plan, { read, questions, render }) {
   if (plan.mixed) {
     const { vote, spot, flip, challenge, push } = plan.mixed;
     stage = 'Main lesson: vote with your feet, 10 minutes';
-    for (const n of vote.numbers) ask('Vote with your feet', n, { notes: ['Three corners: Always, Sometimes, Never. Each corner argues its case with an example. Anyone may change corner.'] });
+    for (const n of vote.numbers) {
+      ask('Vote with your feet', n, { notes: ['Three corners: Always, Sometimes, Never. Each corner argues its case with an example. Anyone may change corner.'] });
+      asideAfter(n);
+    }
     stage = 'Main lesson: three routes, 30 minutes';
     add('Choose your start', [para('Finished? Move one card to the right.')], {
       cards: [
@@ -121,7 +129,7 @@ export function ks3LessonDeck(plan, { read, questions, render }) {
   // ---------- plenary ----------
   stage = `Plenary: ${KS3_MINUTES.plenary} minutes`;
   if (plan.exit.length) askTogether('Exit ticket', plan.exit, { lead: 'On your own, on paper.' });
-  add('Settle it', [para(plan.hook.payoff)], { notes: [`The question was: ${plan.hook.ask}`, 'Ask who would answer differently now, and why.'] });
+  add('Settle it', [para(plan.hook.ask, { label: 'The question:' }), para(plan.hook.payoff, { label: 'The answer:' })], { notes: ['Read the question out again and take a new vote before you show this slide. Ask who would answer differently now, and why.'] });
   if (plan.explain?.points.length) add('Explain it to your partner', [para(plan.explain.prompt)], { notes: ['Listen for:', ...plan.explain.points] });
   if (plan.isMixed) add('Can you do it now?', bullets(plan.can), { notes: ['Students tick what they can do, then show you one example of each.'] });
   add('Where to review this lesson', [

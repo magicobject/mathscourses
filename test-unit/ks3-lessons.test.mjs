@@ -47,6 +47,8 @@ test('a hand-written lesson with a part missing, or a unit with a skill missed, 
     [{ skills: [99] }, /which the page does not have/],
     [{ skills: [1, 2, 3] }, /teaches 1 to 2 skills/],
     [{ activity: undefined }, /needs an activity/],
+    [{ asides: [{ after: 99, title: 't', q: 'q', a: 'a' }] }, /whole class is not asked/],
+    [{ asides: [{ after: 4, title: 't', q: 'q', a: '' }] }, /aside without/],
     [{ routes: { ...first.routes, stretch: [] } }, /"Stretch it"/],
   ]) assert.throws(() => checkKs3Lesson(unit.id, 1, { ...first, ...change }, read), message);
   assert.throws(() => checkKs3Lesson(unit.id, 3, { ...mixed, deeper: undefined }, read), /something deeper/);
@@ -145,6 +147,13 @@ test('the slides open with the question, settle it at the end, and finish with w
     const shown = (text) => slides.findIndex((s) => plain(s).includes(plain(text)));
     assert.equal(shown(lesson.hook.ask), 1, `${name}: the opening question`);
     assert.equal(titles[shown(lesson.hook.payoff)], 'Settle it', `${name}: the payoff comes only at the end`);
+    const settle = slides.find((s) => titleOf(s) === 'Settle it');
+    assert.ok(plain(settle).includes(plain(lesson.hook.ask)), `${name}: the question is shown again with its answer`);
+    assert.ok(!titles.some((t) => /^Settle it \(continued/.test(t)), `${name}: the question and its answer share one slide`);
+    for (const aside of lesson.asides ?? []) {
+      assert.equal(titles[shown(aside.q)], aside.title, `${name}: ${aside.title}`);
+      assert.ok(plain(notes).includes(plain(aside.a)) && shown(aside.a) < 0, `${name}: the answer to "${aside.title}" is in the notes only`);
+    }
     assert.ok(notes.includes('Question '), `${name}: answers in the notes`);
     for (const route of Object.values(lesson.routes ?? {})) for (const task of route) assert.equal(titles[shown(task.q)], 'Choose your start', `${name}: ${task.q}`);
     assert.doesNotMatch(slides.join('\n') + notes, /\{[a-z-]+:|undefined|\[object|number line above|[?!]\.(\s|$)/, name);

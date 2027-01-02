@@ -11,6 +11,14 @@ export const LESSONS = [
       payoff: 'Exactly 400, which is 20². Start with 1 square. Wrap 3 round it in an L shape to make 2 by 2. Wrap 5 round that to make 3 by 3. After 20 odd numbers you have a 20 by 20 square.',
       see: { title: 'Add up the odd numbers. What do you get?', path: 'big-ideas/odd-numbers.html' },
     },
+    asides: [
+      {
+        after: 5,
+        title: 'Is 7 the only one?',
+        q: '7² = 49. Is there another number you can square to make 49?',
+        a: 'Yes, −7. A negative times a negative is positive, so (−7)² = −7 × −7 = 49. Two numbers square to 49, but the sign √ means the positive one, so √49 = 7. Keep the brackets when you type (−7)²: without them many calculators square the 7 first and show −49.',
+      },
+    ],
     activity: {
       title: 'wrap the square',
       kit: 'squared paper',
@@ -88,6 +96,14 @@ export const LESSONS = [
       options: ['6425', '7225', '8525'],
       payoff: '7225. Multiply the first digit by the next number up: 8 × 9 = 72. Then write 25. It works because you can cut a strip off an 85 by 85 square and turn it to make 90 by 80, which is 7200, with a 5 by 5 square left over.',
     },
+    asides: [
+      {
+        after: 27,
+        title: 'Is 12,345,678 a square number?',
+        q: 'Write the last digit of each square from 0² to 10². Which digits never appear? So is 12,345,678 a square number?',
+        a: 'No. The last digits are 0, 1, 4, 9, 6, 5, 6, 9, 4, 1, 0, so 2, 3, 7 and 8 never appear. Only the last digit of a number decides the last digit of its square, so this is true of every square, and 12,345,678 ends in 8. It works one way only: 26 ends in 6 and is not a square.',
+      },
+    ],
     deeper: {
       q: 'Does the trick for squaring numbers that end in 5 work for 105²? Find out, then explain why it works.',
       a: 'Yes: 10 × 11 = 110, so 105² = 11,025. Make one side 5 longer and the other 5 shorter: 110 × 100 = 11,000. That is always 25 less than the square.',

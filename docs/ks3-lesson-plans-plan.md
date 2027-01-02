@@ -33,6 +33,7 @@ beside the page:
 | `skills` | The one or two numbered sections it teaches, or `'mixed'` |
 | `can` | Which "I can" statements it is for, by position |
 | `hook` | `ask`, two to four `options`, `payoff` (the answer and why), and `see` (a Big Ideas page, if one fits) |
+| `asides` | Optional. `{ after, title, q, a }`: one more question for the whole class, on its own slide straight after page question `after` |
 | `activity` | `title`, `steps`, `listen`, `kit` if it needs anything. Not for a mixed lesson |
 | `routes` | `build`, `use`, `stretch`: two or more `{ q, a }` each. Not for a mixed lesson |
 | `deeper` | `{ q, a }`, for a mixed lesson only |

@@ -108,6 +108,12 @@ export function checkKs3Lesson(unitId, number, lesson, read) {
   if (!isText(hook?.ask) || !isText(hook?.payoff)) fail('needs a hook with something to ask and a payoff');
   if (!Array.isArray(hook.options) || hook.options.length < 2 || hook.options.length > 4 || !hook.options.every(isText)) fail('needs 2 to 4 options to choose from in its hook');
   if (!Array.isArray(can) || !can.length || can.some((i) => !read.outline.checklist[i - 1])) fail(`needs "can": some of the ${read.outline.checklist.length} "I can" statements on the page`);
+  // A question for everyone that follows on from one of the page's: only after one the whole class has just answered.
+  const askedOfAll = lesson.skills === 'mixed' ? read.vote?.questions.map((q) => q.n) ?? [] : (lesson.skills ?? []).flatMap((s) => read.skills[s - 1]?.check.questions.map((q) => q.n) ?? []);
+  for (const aside of lesson.asides ?? []) {
+    if (!isText(aside.title) || !isText(aside.q) || !isText(aside.a)) fail('has an aside without a title, a question or an answer');
+    if (!askedOfAll.includes(aside.after)) fail(`has an aside after question ${aside.after}, which the whole class is not asked in that lesson`);
+  }
   if (lesson.skills === 'mixed') {
     if (!isText(lesson.deeper?.q) || !isText(lesson.deeper?.a)) fail('needs something deeper, with what to look for');
     return;
@@ -201,6 +207,7 @@ export function planUnit(unit, { read, graph, glossaryById, gcseTitles }) {
       hook: lesson.hook,
       activity: lesson.activity ?? null,
       routes: lesson.routes ?? null,
+      asides: lesson.asides ?? [],
       deeper: lesson.deeper ?? null,
       notes: lesson.notes,
       can: lesson.can.map((c) => read.outline.checklist[c - 1]),
@@ -244,8 +251,10 @@ export const raised = (text) => esc(text).replace(/\^(\([^()]*\)|[\u2212-]?\w+)/
 
 const routeCards = (plan) => `<div class="lesson-facts ks3-routes">${ROUTES.map((route) => `<div class="lesson-fact"><h4>${route.name}</h4><p class="ks3-route-who">${route.who}</p><ol>${plan.routes[route.id].map((t) => `<li>${raised(t.q)} <b class="ks3-route-answer">${raised(t.a)}</b></li>`).join('')}</ol></div>`).join('')}</div>`;
 
+const asidesAfter = (plan, numbers) => plan.asides.filter((a) => numbers.includes(a.after)).map((a) => `<p class="ks3-aside"><b>After question ${a.after}, ask everyone:</b> ${raised(a.q)} ${raised(a.a)}</p>`).join('');
+
 function renderSkillsMain(plan) {
-  const sequence = plan.skills.map((s) => `<li>${link(s.href, s.title)}, <span class="lesson-minutes">${s.minutes} min</span>. Teach it, work the example, let the class finish the next one, then whiteboards: ${link(s.inClassHref, questionsSaid(s.inClass))}.${s.hasTool ? ' There is a hands-on tool on the page for this part: put it on the board.' : ''}${s.back.length ? ` <span class="ks3-back">Shaky? Go back to ${s.back.map((b) => link(b.href, b.title)).join(' or ')}.</span>` : ''}<p class="lesson-key"><b>Key idea:</b> ${raised(s.keyLines[0])}</p></li>`);
+  const sequence = plan.skills.map((s) => `<li>${link(s.href, s.title)}, <span class="lesson-minutes">${s.minutes} min</span>. Teach it, work the example, let the class finish the next one, then whiteboards: ${link(s.inClassHref, questionsSaid(s.inClass))}.${s.hasTool ? ' There is a hands-on tool on the page for this part: put it on the board.' : ''}${s.back.length ? ` <span class="ks3-back">Shaky? Go back to ${s.back.map((b) => link(b.href, b.title)).join(' or ')}.</span>` : ''}<p class="lesson-key"><b>Key idea:</b> ${raised(s.keyLines[0])}</p>${asidesAfter(plan, s.questions)}</li>`);
   const hinge = plan.hinge ? `<h3>Who starts where</h3>
     <p>Everyone answers ${link(`${plan.pageHref}?q=${plan.hinge.n}`, `question ${plan.hinge.n}`)} on a whiteboard: ${raised(plan.hinge.stem)} Right first time: start at Use it or Stretch it. A slip: start at Build it.</p>
     ${list(plan.hinge.responses.map((r) => `<b>${raised(r.answer.replace(/\.$/, ''))}:</b> ${raised(r.reply)}`), 'lesson-hinge')}` : '';
@@ -265,6 +274,7 @@ function renderMixedMain(plan) {
   const part = (section) => `${link(section.href, section.title)} (${link(`${plan.pageHref}?q=${rangesOf(section.numbers)}`, questionsSaid(section.numbers))})`;
   return `<h3>Vote with your feet (10 min)</h3>
     <p>Name three corners of the room Always, Sometimes and Never. Read each statement of ${part(vote)}. Students walk to a corner, then each corner argues its case with an example. Anyone may change corner.</p>
+    ${asidesAfter(plan, vote.numbers)}
     <h3>Three routes (30 min)</h3>
     <p>Students choose a start and move on when they are ready. Pairs work well: one explains, the other writes.</p>
     <ul>
@@ -369,6 +379,7 @@ export function renderKs3LessonPage(plan) {
     <h3>Exit ticket</h3>
     ${exit}
     <h3>Settle it</h3>
+    <p><b>Show the question again:</b> ${raised(plan.hook.ask)}</p>
     <p>${raised(plan.hook.payoff)}${plan.hook.see ? ` A Big Ideas page to go with it: ${link(`../../../${plan.hook.see.path}`, plan.hook.see.title)}${stopAfter(plan.hook.see.title)}` : ''}</p>
     ${explain}
     <h3>Going on ahead</h3>
