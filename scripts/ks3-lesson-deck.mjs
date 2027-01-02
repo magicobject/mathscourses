@@ -16,8 +16,10 @@ const course = (path) => `https://${SITE_HOST}/courses/${path}`;
 const para = (text, extra = {}) => ({ text, ...extra });
 // A short calculation stays on one line ("53 \u00d7 38", never "53 \u00d7" and then "38"); a long one may break.
 const LONGEST_UNBROKEN = 18;
-const CALCULATION = /\d[\d.,]*(?: [+\u2212\u00d7\u00f7] \(?\u2212?\d[\d.,]*\)?)+/g;
-export const keptTogether = (text) => text.replace(CALCULATION, (sum) => (sum.length > LONGEST_UNBROKEN ? sum : sum.replaceAll(' ', '\u00a0')));
+const CALCULATION = /\d[\d.,/]*(?: [+\u2212\u00d7\u00f7] \(?\u2212?\d[\d.,/]*\)?)+/g;
+// A mixed number too: "1 3/4" is one number.
+const MIXED_NUMBER = /(?<![\d/.,])(\d+) (?=\d+\/\d)/g;
+export const keptTogether = (text) => text.replace(MIXED_NUMBER, '$1\u00a0').replace(CALCULATION, (sum) => (sum.length > LONGEST_UNBROKEN ? sum : sum.replaceAll(' ', '\u00a0')));
 const asked = (numbers) => questionsSaid(numbers).replace(/^q/, 'Q');
 const bullets = (lines) => lines.map((text) => para(text, { bullet: true }));
 

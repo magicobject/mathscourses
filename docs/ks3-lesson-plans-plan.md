@@ -1,7 +1,8 @@
 # KS3: lesson plans for teachers (started 2 Jan 2027)
 
 A plan and a set of PowerPoint slides for every KS3 lesson, at `/courses/ks3/lessons/`, linked from the Teachers page, the
-KS3 teachers' guide and the scheme of work. Batch 1 (six Year 7 Number units, 18 lessons) is built; 88 units are left.
+KS3 teachers' guide and the scheme of work. Batches 1 and 2 (the twelve Year 7 Number units, 37 lessons) are built; 82 units
+are left.
 
 ## What a lesson is for
 - **Engaging from the first minute.** It opens with a question worth arguing about, everyone commits to an answer, and it
@@ -59,7 +60,9 @@ without one mixed lesson at its end; text that will not fit on a card at 20 poin
 ## Batches
 1. **Done:** `y7-place-value-decimals`, `y7-rounding-estimating`, `y7-written-methods`, `y7-negatives-calc`,
    `y7-order-ops`, `y7-powers-roots`.
-2. Next: the rest of Year 7, in the order of the scheme of work, about six units to a batch.
-3. Then Year 8, then Year 9.
+2. **Done:** `y7-factors-primes`, `y7-prime-factors`, `y7-fractions-equiv`, `y7-fractions-calc` (four lessons, as it has five
+   skills), `y7-fdp`, `y7-percent-of`.
+3. Next: the rest of Year 7, in the order of the scheme of work, about six units to a batch.
+4. Then Year 8, then Year 9.
 
 Nothing may say the plans were tried in a classroom until they have been.

@@ -107,6 +107,7 @@ test('every plan is noindex, has its parts in order, and never skips a heading l
     assert.deepEqual(h2s, ['At a glance', 'Starter', 'Main lesson', 'Plenary', 'Links into the course'], name);
     const levels = [...main.matchAll(/<h([1-4])\b/g)].map((m) => Number(m[1]));
     levels.forEach((level, i) => assert.ok(level - (levels[i - 1] ?? 0) <= 1, `${name}: heading ${i + 1} skips a level`));
+    assert.doesNotMatch(main, /Type (it like|the number)/, `${name}: an instruction for the website's answer box`);
     assert.doesNotMatch(main, /\{[a-z-]+:|undefined|\[object|NaN|[?!]<\/a>\./, name);
   }
 });
@@ -186,6 +187,15 @@ test('the small helpers: source shorthand, powers, full stops, calculations on o
   assert.equal(keptTogether('Work out 53 × 38.'), 'Work out 53\u00a0×\u00a038.');
   assert.equal(keptTogether('12 + 34 + 56 + 78 + 90 + 12'), '12 + 34 + 56 + 78 + 90 + 12');
   assert.deepEqual([[30], [4, 8], [12, 13, 14, 16]].map(questionsSaid), ['question 30', 'questions 4 and 8', 'questions 12-14 and 16']);
+  assert.equal(keptTogether('such as 1 3/4, or 1/5 − 1/6'), 'such as 1\u00a03/4, or 1/5\u00a0−\u00a01/6');
   const card = { heading: 'A', colour: '1C3A5E', lines: [{ text: 'too much text '.repeat(80) }] };
   assert.throws(() => writePptx({ title: 'T', slides: [{ title: 'Full', body: [], cards: [card, card, card] }] }), /does not fit at 20 points/);
+});
+
+test('each link to a Big Ideas page uses that page\'s own title', () => {
+  const plain = (text) => text.replace(/&hellip;/g, '…').replace(/&rsquo;/g, '’').replace(/<[^>]*>/g, '');
+  for (const { lesson, name } of plans.filter((p) => p.lesson.hook.see)) {
+    const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/.exec(readFileSync(join(PUBLIC, lesson.hook.see.path), 'utf8'))?.[1];
+    assert.equal(lesson.hook.see.title, plain(h1), name);
+  }
 });

@@ -9,6 +9,7 @@
 
 import { escapeAttr, plainText } from './book-lib.mjs';
 import { outlineTopicPage, pickMisconceptions, rangesOf, shortStem } from './lessons-lib.mjs';
+import { forTheBoard } from './lesson-deck.mjs';
 import { SITE_HOST } from '../site.config.mjs';
 
 /** Minutes of a 60-minute lesson. Half the main lesson or more is students working, not watching. */
@@ -145,7 +146,7 @@ function pickRoutingQuestion(skills, held) {
   const open = (skill) => skill.check.questions.filter((q) => !held.has(q.n) && q.responses.length >= 2);
   const fromLast = [...skills].reverse().map(open).find((list) => list.length) ?? [];
   const q = fromLast.at(-1);
-  return q ? { n: q.n, stem: withoutThePage(shortStem(q.stem)), responses: q.responses.slice(0, 3) } : null;
+  return q ? { n: q.n, stem: withoutThePage(shortStem(forTheBoard(q.stem))), responses: q.responses.slice(0, 3) } : null;
 }
 
 /** An exit question must stand on its own: not one that leans on the page's number line. */
@@ -216,11 +217,12 @@ export function planUnit(unit, { read, graph, glossaryById, gcseTitles }) {
       activityMinutes: KS3_MINUTES.main - KS3_MINUTES.routes - skillMinutes * skills.length,
       hinge,
       exit,
-      exitStems: exit.map((n) => ({ n, stem: withoutThePage(shortStem(read.outline.sections.flatMap((s) => s.questions).find((q) => q.n === n).stem)) })),
+      exitStems: exit.map((n) => ({ n, stem: withoutThePage(shortStem(forTheBoard(read.outline.sections.flatMap((s) => s.questions).find((q) => q.n === n).stem))) })),
       questions,
       questionSpec: rangesOf(questions),
       questionsHref: set(questions),
-      misconceptions: pickMisconceptions(sections, questions).slice(0, 4).map((m) => ({ ...m, stem: withoutThePage(m.stem), href: set([m.n]), keyHref: `${BOOK_HREF}/key/y${unit.year}.html#${unit.id}-q${m.n}` })),
+      // The replies to a vote are hints, not slips.
+      misconceptions: pickMisconceptions(sections.filter((s) => s !== read.vote), questions).slice(0, 4).map((m) => ({ ...m, stem: withoutThePage(forTheBoard(m.stem)), href: set([m.n]), keyHref: `${BOOK_HREF}/key/y${unit.year}.html#${unit.id}-q${m.n}` })),
       warmUp: number === 1 && read.warmUp ? { numbers: numbersIn(read.warmUp), href: set(numbersIn(read.warmUp)) } : null,
       previous: before ? { title: before.title, href: `${slug(number - 1)}.html`, recall, recallHref: set(recall) } : null,
       next: later(number),
