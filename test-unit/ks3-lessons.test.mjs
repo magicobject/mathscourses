@@ -127,7 +127,10 @@ test('every set of slides is a whole package whose links stay on this site, with
       }
     }
     for (const slide of inOrder(parts, 'slides').slice(1)) {
-      for (const shape of strFromU8(parts[slide]).split('<p:sp>').slice(1)) {
+      const xml = strFromU8(parts[slide]);
+      // A big table may go down to 16 points (docs/slide-standards.md, "Tables").
+      for (const [table] of xml.matchAll(/<p:graphicFrame>[\s\S]*?<\/p:graphicFrame>/g)) for (const [, size] of table.matchAll(/<a:rPr[^>]*\ssz="(\d+)"/g)) if (Number(size) < 1600) problems.push(`${name}: ${slide} has a table at ${size / 100} points`);
+      for (const shape of xml.replace(/<p:graphicFrame>[\s\S]*?<\/p:graphicFrame>/g, '').split('<p:sp>').slice(1)) {
         if (/name="(Stage|Footer|Scale note)[^"]*"/.test(shape)) continue;
         for (const [, size] of shape.matchAll(/<a:rPr[^>]*\ssz="(\d+)"/g)) if (Number(size) < 2000) problems.push(`${name}: ${slide} has text at ${size / 100} points`);
       }
@@ -144,7 +147,7 @@ test('the slides open with the question, settle it at the end, and finish with w
     const notes = inOrder(parts, 'notesSlides').map((n) => textOf(strFromU8(parts[n]))).join('\n');
     assert.equal(titles[1], 'Make your call', name);
     assert.deepEqual(titles.slice(-2), ['Where to review this lesson', 'Read ahead'], name);
-    const plain = (text) => text.replaceAll('^', '').replace(/\((\d+)\)/g, '$1').replace(/\s+/g, ' ');
+    const plain = (text) => text.replace(/[()^]/g, '').replace(/\s+/g, ' '); // powers are raised on a slide, without their brackets
     const shown = (text) => slides.findIndex((s) => plain(s).includes(plain(text)));
     assert.equal(shown(lesson.hook.ask), 1, `${name}: the opening question`);
     assert.equal(titles[shown(lesson.hook.payoff)], 'Settle it', `${name}: the payoff comes only at the end`);
@@ -155,9 +158,10 @@ test('the slides open with the question, settle it at the end, and finish with w
       assert.equal(titles[shown(aside.q)], aside.title, `${name}: ${aside.title}`);
       assert.ok(plain(notes).includes(plain(aside.a)) && shown(aside.a) < 0, `${name}: the answer to "${aside.title}" is in the notes only`);
     }
+    assert.ok(!slides.some((s) => /\(continued[^\n]*\n[A-D]\s/.test(s)), `${name}: the choices of a question are split over two slides`);
     assert.ok(notes.includes('Question '), `${name}: answers in the notes`);
     for (const route of Object.values(lesson.routes ?? {})) for (const task of route) assert.equal(titles[shown(task.q)], 'Choose your start', `${name}: ${task.q}`);
-    assert.doesNotMatch(slides.join('\n') + notes, /\{[a-z-]+:|undefined|\[object|number line above|\w[?!]\.(\s|$)/, name);
+    assert.doesNotMatch(slides.join('\n') + notes, /\{[a-z-]+:|undefined|\[object|(?:tiles|plotter|number line) above|\w[?!]\.(\s|$)/, name);
   }
 });
 
