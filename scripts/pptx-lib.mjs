@@ -7,7 +7,7 @@ export const SLIDE = Object.freeze({ width: 12192000, height: 6858000 });
 const EMU_PER_PT = 12700;
 
 // The look of the slides. The rules are in docs/slide-standards.md; the colours are those of public/css/style.css.
-export const COLOURS = Object.freeze({ navy: '0F2440', navyMid: '1C3A5E', gold: 'C19A49', goldLight: 'E4C886', paper: 'F8F5EE', inkSoft: '4A5568', line: 'DFD8C4', white: 'FFFFFF' });
+export const COLOURS = Object.freeze({ navy: '0F2440', navyMid: '1C3A5E', gold: 'C19A49', goldLight: 'E4C886', paper: 'F8F5EE', inkSoft: '4A5568', line: 'DFD8C4', white: 'FFFFFF', routeGreen: '1E7A46', routePurple: '6B3FA0' });
 const NAVY = COLOURS.navy;
 /** Georgia is the site's own fallback for its heading font; both faces come with PowerPoint, so nothing is embedded. */
 export const FONTS = Object.freeze({ heading: 'Georgia', body: 'Calibri' });
@@ -52,11 +52,11 @@ const runXml = (run, { size, bold, color, font, linkRel }) => `<a:r><a:rPr lang=
 const textRuns = (text, style) => runsOf(text).map((r) => runXml(r, style)).join('');
 
 /** One paragraph: { text, size, bold, color, bullet, label, linkRel } (label is a bold lead-in such as "A"). */
-function paragraphXml({ text, size = 24, bold = false, color = NAVY, bullet = false, label = '', linkRel = '' }) {
+function paragraphXml({ text, size = 24, bold = false, color = NAVY, bullet = false, label = '', linkRel = '', font = '', align = '' }) {
   const indent = bullet ? ' marL="342900" indent="-342900"' : ' marL="0" indent="0"';
   const mark = bullet ? `<a:buClr><a:srgbClr val="${COLOURS.gold}"/></a:buClr><a:buChar char="&#8226;"/>` : '<a:buNone/>';
-  const lead = label ? runXml({ text: `${label}  `, sup: false }, { size, bold: true, color }) : '';
-  return `<a:p><a:pPr${indent}><a:spcBef><a:spcPts val="${Math.round(size * 40)}"/></a:spcBef>${mark}</a:pPr>${lead}${textRuns(text, { size, bold, color, linkRel })}</a:p>`;
+  const lead = label ? runXml({ text: `${label}  `, sup: false }, { size, bold: true, color, font }) : '';
+  return `<a:p><a:pPr${indent}${align ? ` algn="${align}"` : ''}><a:spcBef><a:spcPts val="${Math.round(size * 40)}"/></a:spcBef>${mark}</a:pPr>${lead}${textRuns(text, { size, bold, color, font, linkRel })}</a:p>`;
 }
 
 /** The height in EMU the paragraphs take in a box this wide: a cautious estimate from their length. */
@@ -126,12 +126,15 @@ function withPicture(slide, paragraphs) {
     ?? sides.at(-1);
 }
 
+/** A slide with room to spare may ask for bigger text: `room: 'big'`, or 'statement' for one short question in the middle. */
+const ROOMY_SIZES = Object.freeze({ big: Object.freeze([44, 40]), statement: Object.freeze([72, 60, 54, 48, 44, 40]) });
+
 function withoutPicture(slide, paragraphs) {
   const roomUnder = (frame) => BODY.height - (frame ? frame.height + GAP : 0);
   let table = slide.table ? tableFrame(slide.table, BODY) : null;
   if (table && heightOf(paragraphs, BODY.width, TEXT.smallest) > roomUnder(table)) table = tableFrame(slide.table, BODY, true);
   const room = roomUnder(table);
-  const size = fitSize(paragraphs, { width: BODY.width, height: room });
+  const size = fitSize(paragraphs, { width: BODY.width, height: room }, [...(ROOMY_SIZES[slide.room] ?? []), ...TEXT.sizes, ...TEXT.tooLong]);
   const textHeight = table ? Math.min(room, heightOf(paragraphs, BODY.width, size)) : room;
   return { size, text: { ...BODY, height: textHeight }, table: table && { ...table, y: BODY.y + (paragraphs.length ? textHeight + GAP : 0) } };
 }
@@ -148,9 +151,32 @@ function pagesOf(slide) {
   return pages;
 }
 
+const CARD_HEADING = 411480;
+/** Points of text on a card; the big sizes are for a short choice, such as the options of an opening question. */
+const CARD_SIZES = Object.freeze({ tasks: Object.freeze([28, 24, 22, 20]), big: Object.freeze([44, 36, 32, 28, 24, 22, 20]) });
+
+/** Two to four cards side by side under the text, every card at the same size of text. Too much text is an error, not small print. */
+function withCards(slide, paragraphs) {
+  const { cards } = slide;
+  const width = Math.floor((BODY.width - GAP * (cards.length - 1)) / cards.length);
+  const sizes = cards.every((card) => card.isBig) ? CARD_SIZES.big : CARD_SIZES.tasks;
+  for (const size of [36, 32, 28, 24, TEXT.smallest]) {
+    const textHeight = paragraphs.length ? heightOf(paragraphs, BODY.width, size) : 0;
+    const top = BODY.y + textHeight + (paragraphs.length ? GAP : 0);
+    const room = BODY.y + BODY.height - top;
+    const inside = { width, height: room - CARD_HEADING - CARD_PADDING };
+    const cardSize = sizes.find((s) => cards.every((card) => heightOf(card.lines, width, s) <= inside.height));
+    // The cards are what the class works from, so the line above them gives way first.
+    if (!cardSize || (size > 24 && cardSize < 24)) continue;
+    return { size, text: { ...BODY, height: textHeight }, cardSize, cardBoxes: cards.map((_, i) => ({ x: BODY.x + i * (width + GAP), y: top, width, height: room })) };
+  }
+  throw new Error(`slide "${slide.title}": the text on its cards does not fit at ${TEXT.smallest} points; shorten "${cards.map((c) => c.lines.map((l) => l.text).join(' ')).sort((a, b) => b.length - a.length)[0].slice(0, 80)}..."`);
+}
+
 /** The slides one entry of a deck becomes, each with the places of its parts. The notes go with the first. */
 export function laidOut(slide) {
   if (slide.layout === 'title') return [{ ...slide, paragraphs: slide.body ?? [] }];
+  if (slide.cards) return [{ ...slide, paragraphs: slide.body ?? [], ...withCards(slide, slide.body ?? []) }];
   return pagesOf(slide).map((paragraphs, i) => ({
     ...slide,
     title: i ? `${slide.title} (continued)` : slide.title,
@@ -238,6 +264,21 @@ function tableXml(id, { caption, rows }, { x, y, width, height, rowHeight, size 
   return `<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="${id}" name="Table" descr="${xml(caption)}"/><p:cNvGraphicFramePr/><p:nvPr/></p:nvGraphicFramePr><p:xfrm><a:off x="${x}" y="${y}"/><a:ext cx="${width}" cy="${height}"/></p:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1"/><a:tblGrid>${widths.map((w) => `<a:gridCol w="${w}"/>`).join('')}</a:tblGrid>${body}</a:tbl></a:graphicData></a:graphic></p:graphicFrame>`;
 }
 
+const CARD_IDS = 20;
+/** A card: a coloured heading strip with its name in white, and its lines on white below. */
+function cardXml(card, i, box, size) {
+  const id = CARD_IDS + i * 4;
+  const strip = { ...box, height: CARD_HEADING };
+  const inside = { x: box.x, y: box.y + CARD_HEADING, width: box.width, height: box.height - CARD_HEADING };
+  const lines = card.lines.map((line) => paragraphXml({ size, font: FONTS.body, align: card.isBig ? 'ctr' : '', ...line })).join('');
+  return shape(id, `Card ${i + 1}`, box, { fill: COLOURS.white, line: { colour: card.colour, width: 19050 } })
+    + shape(id + 1, `Card ${i + 1} strip`, strip, { fill: card.colour })
+    + label(id + 2, `Card ${i + 1} heading`, strip, card.heading, { size: 22, color: COLOURS.white, bold: true, align: 'ctr', font: FONTS.heading })
+    + `<p:sp><p:nvSpPr><p:cNvPr id="${id + 3}" name="Card ${i + 1} text"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(inside)}${preset('rect')}<a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" anchor="${card.isBig ? 'ctr' : 't'}">${NO_SHRINK}</a:bodyPr><a:lstStyle/>${lines}</p:txBody></p:sp>`;
+}
+/** Which part of the lesson this is, at the foot of the slide on the right. */
+const STAGE_BOX = Object.freeze({ x: 6035040, y: FOOTER_BOX.y, width: 5745480, height: FOOTER_BOX.height });
+
 const slideTitle = (title, size, colour, type, box, anchor) => placeholder(2, 'Title', `type="${type}"`, box, `<a:p>${textRuns(title, { size, bold: true, color: colour })}</a:p>`, { anchor });
 
 function slideXml(slide, imageRel, links) {
@@ -248,12 +289,14 @@ function slideXml(slide, imageRel, links) {
     shapes = slideTitle(slide.title, coverSizeOf(slide.title), COLOURS.white, 'ctrTitle', COVER_TITLE, 'b')
       + (lines ? placeholder(3, 'Subtitle', 'type="subTitle" idx="1"', COVER_TEXT, lines) : '');
   } else {
-    const text = paragraphs.length ? placeholder(3, 'Text', 'type="body" idx="1"', slide.text, paragraphs.map((p) => paragraphXml({ size: slide.size, ...p })).join('')) : '';
+    const text = paragraphs.length ? placeholder(3, 'Text', 'type="body" idx="1"', slide.text, paragraphs.map((p) => paragraphXml({ size: slide.size, align: slide.room === 'statement' ? 'ctr' : '', ...p })).join(''), { anchor: slide.room === 'statement' ? 'ctr' : 't' }) : '';
     const picture = slide.image ? shape(6, 'Card', slide.card, { fill: COLOURS.white, line: { colour: COLOURS.line, width: 12700 } })
       + pictureXml(4, imageRel, slide.image.alt, slide.picture)
       + (slide.caption ? label(7, 'Scale note', slide.caption, slide.image.caption, { size: 14, color: COLOURS.inkSoft, align: 'ctr' }) : '') : '';
     const table = slide.table ? tableXml(5, slide.tableData, slide.table) : '';
-    shapes = slideTitle(slide.title, titleSizeOf(slide.title), COLOURS.white, 'title', TITLE_BOX, 'ctr') + text + table + picture;
+    shapes = slideTitle(slide.title, titleSizeOf(slide.title), COLOURS.white, 'title', TITLE_BOX, 'ctr') + text + table + picture
+      + (slide.cards ?? []).map((card, i) => cardXml(card, i, slide.cardBoxes[i], slide.cardSize)).join('')
+      + (slide.stage ? label(8, 'Stage', STAGE_BOX, slide.stage, { size: 12, color: COLOURS.inkSoft, align: 'r' }) : '');
   }
   return `${HEAD}<p:sld ${NS}>${tree(shapes)}<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
 }
@@ -302,7 +345,7 @@ const ZIP_DATE = new Date(Date.UTC(2020, 0, 1, 12));
 /**
  * A .pptx file, or with `template` a .potx one. A slide with layout "title" is a title slide; the others are laid out here,
  * and one whose text will not fit at a readable size carries on to another.
- * @param {{ title: string, template?: boolean, slides: { layout?: 'title', title: string, body?: object[], table?: { caption: string, rows: string[][] } | null, notes?: string[], image?: { png: Uint8Array, width: number, height: number, units?: number, alt: string, caption?: string } }[] }} deck
+ * @param {{ title: string, template?: boolean, slides: { layout?: 'title', title: string, body?: object[], table?: { caption: string, rows: string[][] } | null, notes?: string[], stage?: string, room?: 'big' | 'statement', cards?: { heading: string, colour: string, lines: object[], isBig?: boolean }[], image?: { png: Uint8Array, width: number, height: number, units?: number, alt: string, caption?: string } }[] }} deck
  * @returns {Uint8Array}
  */
 export function writePptx({ title, template = false, slides: entries }) {

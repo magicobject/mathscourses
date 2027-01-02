@@ -50,7 +50,7 @@ export function tableOf(html) {
 }
 
 /** Text of a fragment of page source, with a fill-in blank shown as a line rather than as its answer. */
-const text = (html) => plainText(String(html).replace(/<span class="blank"[^>]*>[\s\S]*?<\/span>/g, '_____')).replace(/\s+([.,;:?])/g, '$1');
+const text = (html) => plainText(String(html).replace(/<span class="blank"[^>]*>[\s\S]*?<\/span>/g, '_____')).replace(/\s+([.,;:?])(?!\d)/g, '$1');
 
 const paragraphs = (lines, extra = {}) => lines.filter(Boolean).map((line) => ({ text: line, ...extra }));
 const bullets = (lines) => paragraphs(lines, { bullet: true });
@@ -126,11 +126,20 @@ const contextLines = (blocks) => blocks.flatMap((b) => {
   return [];
 });
 
-const answerLines = (q) => [
+/** What the notes say about a question: its answer, its working and the reply to each wrong choice. */
+export const answerLines = (q) => [
   `Question ${q.n}: ${q.answer}`,
   q.working ? `Working: ${q.working}` : '',
   ...q.options.filter((o) => !o.correct && o.why).map((o) => `If "${o.text}": ${o.why}`),
 ].filter(Boolean);
+
+/** What a slide shows of a question: the facts before it, its words, any facts after it, and its choices by letter. */
+export const questionBody = (q) => [
+  ...contextLines(q.context.before),
+  ...paragraphs([forTheBoard(q.text)]),
+  ...contextLines(q.context.after),
+  ...q.options.map((o, i) => ({ text: o.text, label: LETTERS[i] })),
+];
 
 /** The last slide: where a keen student reads on, with links into the course (never anywhere else). */
 function readAheadLines({ readAhead: { next, topics }, topicId, topicTitle, count, number }) {
@@ -163,10 +172,7 @@ export function lessonDeck(plan, { outline, questionsOf, render }) {
 
   const questionSlide = (title, q, notes = [], lead = '') => add(title, [
     ...paragraphs([lead]),
-    ...contextLines(q.context.before),
-    ...paragraphs([forTheBoard(q.text)]),
-    ...contextLines(q.context.after),
-    ...q.options.map((o, i) => ({ text: o.text, label: LETTERS[i] })),
+    ...questionBody(q),
   ], { ...picture(q.svg), table: q.table, notes: [...answerLines(q), ...notes] });
 
   add(`${plan.topicTitle}: ${plan.title}`, paragraphs([`GCSE Maths, ${plan.strandName}. Lesson ${plan.number} of ${plan.count}.`, plan.internationalOnly ? `${INTERNATIONAL_ONLY_LABEL}: not part of English GCSE Maths.` : '', `${SITE_HOST}/courses/gcse/${plan.topicId}.html`]), {

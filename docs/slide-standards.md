@@ -1,7 +1,7 @@
 # Slide standards (the .pptx lesson slides)
 
 What every PowerPoint deck from Maths Courses looks like, and why. It covers the generated lesson slides
-(`/courses/gcse/lessons/<topic>-<n>.pptx`) and any deck made by hand.
+(`/courses/gcse/lessons/<topic>-<n>.pptx` and the KS3 ones, below) and any deck made by hand.
 
 The slides are read from the back of a classroom, projected, often with no internet connection. Everything below follows
 from that.
@@ -83,8 +83,23 @@ and first column bold and shaded.
   into the GCSE course only.
 - Sentences that say how to type an answer into the page are left off; "Type the value of x" reads "Write the value of x".
 
+## KS3 lessons
+The KS3 slides (`/courses/ks3/lessons/<unit>-<n>.pptx`, `scripts/ks3-lesson-deck.mjs`) follow everything above, with these
+additions. The GCSE slides do not use them.
+- **The opening question is on a slide** ("Make your call"), with its choices on cards marked A, B, C. It is written to the
+  class. Its answer is in the notes until the plenary slide "Settle it", which shows the question again above its answer: it was asked 50 minutes before.
+- **Cards:** two to four side by side, white, with a coloured strip and a white heading. Text on them is 20 points or more;
+  the build stops if it will not fit. Strip colours: navy `#1C3A5E` (11.5:1 with white), green `#1E7A46` (5.4:1), purple
+  `#6B3FA0` (7.4:1). The heading names the route, so the colour is never the only sign.
+- **Answers on a slide, once:** "Mark it, then move on" follows "Choose your start", so students mark their own work and go
+  on without waiting. Every other answer stays in the notes.
+- **Bigger text:** a short question alone on a slide is centred, at 40 to 72 points. Other slides go up to 44.
+- **The part of the lesson and its minutes** are at the foot, on the right (12 points, for the teacher).
+- A short calculation is kept on one line.
+- "Read ahead" may also link to a Big Ideas page and to the GCSE course, always on this site.
+
 ## Checking a change
-1. `npm run build`, then `node --test test-unit/lesson-slides.test.mjs`.
+1. `npm run build`, then `node --test test-unit/lesson-slides.test.mjs test-unit/ks3-lessons.test.mjs`.
 2. Open some decks in PowerPoint and page through them: one with diagrams (`circle-theorems-3`), one with tables
    (`averages-2`), one with a wide graph. Look at them at thumbnail size: if a label cannot be read, it is too small.
 3. No text may run out of its box or off the slide.
