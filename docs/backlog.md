@@ -10,6 +10,7 @@ This is the only list of what is left. The sections below it are kept for their 
 1. **Small content fixes left over:** only the A-level `area-between-curves` strip hatch at 375px (not reproduced in Chromium; Firefox and Safari not tried).
 2. **Tests and tooling:** the personal-details timing test (`test-unit/personal-details.test.mjs`, "became") is unchanged and has failed on its own before; browser tests time out on a busy laptop; many old worktrees sit beside the repo (85 entries in `git worktree list`, some in use).
 3. **Answer checker:** D5 in section 3 (a function argument with letters is compared by value).
+4. **KS3 lesson plans:** batch 1 (six Year 7 Number units) is built; 88 units are left, about six to a batch ([plan](ks3-lesson-plans-plan.md)).
 
 ### Waiting on the owner
 - **KS1.** Live and indexed since 29 Dec 2026 (owner decision). What is left to build, and the points for the owner to decide, are in `docs/ks1-recommendations.md`.

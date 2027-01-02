@@ -13,7 +13,7 @@ import { pathToFileURL } from 'node:url';
 const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
 const isKs1 = (f) => /^(src\/book\/ks1\/|src\/pages\/courses\/ks1\/|scripts\/build-ks1\.mjs$|public\/css\/ks1\.css$|public\/js\/ks1[-.]|test\/ks1-|test-unit\/ks1)/.test(f);
 const isKs2 = (f) => /^(src\/book\/ks2\/|src\/pages\/courses\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|public\/js\/ks2[-.]|test\/ks2-|test-unit\/ks2)/.test(f);
-const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/build-ks3\.mjs$|public\/css\/ks3\.css$|public\/js\/ks3\.mjs$|test\/ks3-|test\/support\/ks3-pages\.ts$|test-unit\/ks3|test-unit\/support\/ks3-)/.test(f);
+const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/build-ks3\.mjs$|scripts\/ks3-lesson[a-z-]*\.mjs$|public\/css\/ks3\.css$|public\/js\/ks3\.mjs$|test\/ks3-|test\/support\/ks3-pages\.ts$|test-unit\/ks3|test-unit\/support\/ks3-)/.test(f);
 const isFurther = (f) => /^(src\/book\/further\/|src\/pages\/courses\/further-pure\/|scripts\/build-further\.mjs$|public\/css\/book-further\.css$|test\/further-|test\/support\/further-pages\.ts$|test-unit\/further)/.test(f);
 // The Statistics figure library and stylesheet are also used by Further Statistics, and the Statistics glossary reuses the
 // Further Statistics glossary pictures and their drawing kit, so a change to any of these is shared.

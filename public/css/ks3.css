@@ -659,3 +659,19 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 /* A graph number that a plotted line has to run through is drawn over it, on a halo of the page's colour (set by ks3.mjs). */
 .ks3 .qfig-graph text.qfig-halo, .ks3 .gp-label { paint-order: stroke; stroke-linejoin: round; }
 .ks3 .gp-label { stroke: var(--ks3-paper); stroke-width: 5px; }
+
+/* ---------- teacher lesson plans (courses/ks3/lessons/): the parts the GCSE plans in book.css do not have ---------- */
+.ks3 .ks3-routes h4 { margin: .5em 0 0; color: var(--strand); font-size: 1.05rem; }
+.ks3 .ks3-routes ol { margin: .2em 0; padding-left: 1.3em; }
+.ks3 .ks3-route-who { margin: 0; font-size: .95rem; }
+.ks3 .ks3-route-answer { display: block; }
+.ks3 .ks3-lessons-link { display: inline-block; white-space: nowrap; }
+@media print {
+  /* This file loads after book.css, so the plan's own print size and spacing are said again here. */
+  .ks3.lesson-plan { font-size: 10pt; line-height: 1.2; }
+  .lesson-plan .ks3-routes { gap: 6px; }
+  .lesson-plan .ks3-routes h4 { font-size: 10.5pt; margin: 2px 0 0; }
+  .lesson-plan .ks3-route-who { font-size: 9.5pt; }
+  .lesson-plan .ks3-route-answer { display: inline; }
+  .lesson-plan .ks3-back { display: none; }
+}

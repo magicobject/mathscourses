@@ -68,6 +68,10 @@ export async function loadUnits() {
     if (typeof u.blurb !== 'string' || u.blurb.length > BLURB_MAX) throw new Error(`ks3: ${id} blurb must be a line of at most ${BLURB_MAX} characters`);
     const pageFile = join(dir, id, 'page.html');
     const more = await loadMore(join(dir, id), id);
+    // Teacher lesson plans, for the units that have them so far (docs/ks3-lesson-plans-plan.md).
+    const lessonsFile = join(dir, id, 'lessons.mjs');
+    const lessons = existsSync(lessonsFile) ? (await import(pathToFileURL(lessonsFile).href)).LESSONS : undefined;
+    if (existsSync(lessonsFile) && !(Array.isArray(lessons) && lessons.length)) throw new Error(`ks3: ${id} lessons.mjs must export LESSONS as a list`);
     units.push({
       id,
       ...u,
@@ -78,6 +82,7 @@ export async function loadUnits() {
       status: existsSync(pageFile) ? 'live' : 'planned',
       pageFile,
       more,
+      lessons,
       flip: u.flip ?? u.covers,
     });
   }

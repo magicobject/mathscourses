@@ -4,7 +4,7 @@
 // own page, the rest are shown on the hub as "coming soon". Nothing here is a hand-kept list. The parts shared with the
 // KS2 build (glossary folder, prerequisite rule, Start button, page writing, search index) are in book-build-lib.mjs.
 
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
@@ -16,6 +16,11 @@ import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
 import { loadShell } from './page-shell.mjs';
 import { expandMethodPictures, withoutMethodPictures } from '../src/book/ks3/method-pictures.mjs';
+import { outlineUnit, planUnit, renderKs3LessonIndex, renderKs3LessonPage } from './ks3-lessons-lib.mjs';
+import { ks3DeckQuestions, ks3LessonDeck } from './ks3-lesson-deck.mjs';
+import { forSlides } from './lesson-deck.mjs';
+import { figureRenderer } from './deck-figures.mjs';
+import { writePptx } from './pptx-lib.mjs';
 import { orderForHub, yearCountText, renderLegend, isCheckUp, compactRanges, countQuestions } from './ks3-hub-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -169,6 +174,27 @@ function renderUnit(u) {
 const questionCountOf = (u) => (readFileSync(u.pageFile, 'utf8').match(/<div class="q"/g) ?? []).length;
 const unitById = new Map(units.map((u) => [u.id, u]));
 
+// Teacher lesson plans and their slides, for every unit with a lessons.mjs (docs/ks3-lesson-plans-plan.md). Generated from
+// the unit's own page, so a plan cannot disagree with it.
+const lessonUnits = teachingOrder.map((id) => unitById.get(id)).filter((u) => u.status === 'live' && u.lessons);
+const lessonPlans = lessonUnits.flatMap((u) => {
+  const raw = withoutMethodPictures(readFileSync(u.pageFile, 'utf8'));
+  return planUnit(u, { read: outlineUnit(u, raw, glossaryById), graph, glossaryById, gcseTitles });
+});
+mkdirSync(join(root, `public/courses/${BOOK}/lessons`), { recursive: true });
+const renderFigure = figureRenderer(root);
+for (const u of lessonUnits) {
+  const read = outlineUnit(u, forSlides(expandMethodPictures(readFileSync(u.pageFile, 'utf8'), u.id)), glossaryById);
+  const questions = ks3DeckQuestions(read.source);
+  for (const plan of lessonPlans.filter((p) => p.unitId === u.id)) {
+    // The slides read the same page with its pictures of the method drawn, so the plan's sections are taken from there.
+    const withPictures = { ...plan, skills: plan.skills.map((s) => ({ ...s, section: read.skills[s.number - 1].section })) };
+    writeFileSync(join(root, `public/courses/${BOOK}/lessons/${plan.slug}.pptx`), writePptx(ks3LessonDeck(withPictures, { read, questions, render: renderFigure })));
+  }
+}
+console.log(`built ${lessonPlans.length} sets of KS3 lesson slides`);
+const lessonsLink = (u) => (u.lessons ? ` <a class="ks3-lessons-link" href="lessons/index.html#${u.id}" aria-label="${u.lessons.length} lesson plans for ${esc(u.title)}">${u.lessons.length} lesson plans</a>` : '');
+
 const BLOCK_NAMES = ['Block 1 (autumn)', 'Block 2 (spring)', 'Block 3 (summer)'];
 
 function renderSchemeYear(year) {
@@ -180,7 +206,7 @@ function renderSchemeYear(year) {
       const u = unitById.get(id);
       const title = u.status === 'live' ? `<a href="${u.id}.html">${esc(u.title)}</a>` : `${esc(u.title)} (coming soon)`;
       const tag = u.preview ? ' <span class="ks3-tag">Optional, GCSE topic</span>' : '';
-      return `<tr data-unit="${u.id}"><th scope="row">${u.number}</th><td>${title}${tag}</td><td>${esc(STRANDS[u.strand].short)}</td><td>${covers(u.covers)}</td></tr>`;
+      return `<tr data-unit="${u.id}"><th scope="row">${u.number}</th><td>${title}${tag}${lessonsLink(u)}</td><td>${esc(STRANDS[u.strand].short)}</td><td>${covers(u.covers)}</td></tr>`;
     }).join('');
     const termName = BLOCK_NAMES[termIndex];
     return `<h3 id="y${year}-term-${termIndex + 1}">${termName}: units ${firstNumber} to ${lastNumber}</h3>
@@ -224,6 +250,7 @@ const renderKeyLinks = () => `<ul class="ks3-key-links">${YEARS.map((y) => `<li>
 function renderGrownUpPage(file) {
   return readFileSync(join(root, `src/pages/courses/${BOOK}/${file}.html`), 'utf8').trimEnd()
     .replaceAll('{key-links}', () => renderKeyLinks())
+    .replaceAll('{lesson-count}', () => String(lessonPlans.length))
     .replaceAll('{live-count}', () => String(live.length))
     .replaceAll('{unit-count}', () => String(units.length))
     .replaceAll('{question-count}', () => String(live.reduce((total, u) => total + questionCountOf(u), 0)));
@@ -356,6 +383,15 @@ const pages = [
     description: `Answers and worked solutions for every question in the Year ${year} units.`,
     content: renderYearKey(year),
   })),
+  ...[
+    { slug: 'index', title: 'KS3 lesson plans | KS3 Maths | Maths Courses', description: 'Teacher lesson plans and slides for KS3 maths: a starter, a main lesson with three routes, and a plenary for each lesson.', content: renderKs3LessonIndex(lessonPlans, { unitCount: units.length }) },
+    ...lessonPlans.map((plan) => ({
+      slug: plan.slug,
+      title: `${plan.unitTitle}, lesson ${plan.number}: ${plan.title} | Teacher lesson plan | KS3 Maths | Maths Courses`,
+      description: `A teacher's lesson plan for ${plan.unitTitle}, lesson ${plan.number}: a starter, a main lesson with three routes and a plenary, with links into the course.`,
+      content: renderKs3LessonPage(plan),
+    })),
+  ].map((page) => ({ ...page, slug: `courses/${BOOK}/lessons/${page.slug}`, base: '../../../', robots: 'noindex, nofollow', isKey: true })), // like the GCSE plans: out of search and the sitemap
   ...live.map((u) => ({
     slug: `courses/${BOOK}/${u.id}`,
     title: `${u.title} | Year ${u.year} | KS3 Maths`,
