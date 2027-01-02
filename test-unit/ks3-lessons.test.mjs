@@ -160,6 +160,12 @@ test('the slides open with the question, settle it at the end, and finish with w
   }
 });
 
+test('each follow-up question comes straight after the page question it follows on from', () => {
+  const before = (name, title) => { const slides = slidesOf(partsOf(name)); return slides[slides.findIndex((t) => titleOf(t) === title) - 1]; };
+  assert.match(before('y7-powers-roots-1', 'Is 7 the only one?'), /square root of 81/);
+  assert.match(before('y7-powers-roots-3', 'Is 12,345,678 a square number?'), /ends in 2, 3, 7 or 8/);
+});
+
 test('an exit-ticket question is kept back: no whiteboard list or earlier slide has it', () => {
   for (const { lesson, name } of plans.filter((p) => p.lesson.skills !== 'mixed')) {
     const main = mainOf(htmlOf(name));

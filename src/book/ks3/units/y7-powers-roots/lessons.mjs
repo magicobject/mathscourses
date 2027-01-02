@@ -98,7 +98,7 @@ export const LESSONS = [
     },
     asides: [
       {
-        after: 27,
+        after: 26,
         title: 'Is 12,345,678 a square number?',
         q: 'Write the last digit of each square from 0² to 10². Which digits never appear? So is 12,345,678 a square number?',
         a: 'No. The last digits are 0, 1, 4, 9, 6, 5, 6, 9, 4, 1, 0, so 2, 3, 7 and 8 never appear. Only the last digit of a number decides the last digit of its square, so this is true of every square, and 12,345,678 ends in 8. It works one way only: 26 ends in 6 and is not a square.',
