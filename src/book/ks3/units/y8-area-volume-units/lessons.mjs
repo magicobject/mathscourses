@@ -37,7 +37,7 @@ export const LESSONS = [
         { q: 'A rectangle has an area of 500 mm². Its sides are whole numbers of cm. What are they?', a: '1 cm and 5 cm' },
       ],
     },
-    notes: 'The slip to expect is using 100 once, so that 4 m² becomes 400 cm². Sketch the square and write 100 cm on two sides of it. Then ask "will the number get bigger or smaller?" before any sum. Smaller units need more of them.',
+    notes: 'The slip to expect is using 100 once, so that 4 m² becomes 400 cm². Sketch the square and write 100 cm on two sides of it. Then ask "will the number get bigger or smaller?" before any sum. Smaller units need more of them. The opening question is also in "I want to know more" on the unit page, so keep that closed until the end.',
   },
   {
     title: 'Fill it up',

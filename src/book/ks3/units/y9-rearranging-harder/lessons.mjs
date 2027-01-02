@@ -37,7 +37,7 @@ export const LESSONS = [
         { q: 'A formula was rearranged to give k = √(T/4) − 1. What was it, with T as the subject?', a: 'T = 4(k + 1)²' },
       ],
     },
-    notes: 'The slip to expect is taking the root too soon, so y = x² + 9 becomes x = √y + 9. Ask "what was done to x last?" and undo that first. A number check settles any argument: pick x, work out y, then see whether the new formula gives x back.',
+    notes: 'The slip to expect is taking the root too soon, so y = x² + 9 becomes x = √y + 9. Ask "what was done to x last?" and undo that first. A number check settles any argument: pick x, work out y, then see whether the new formula gives x back. "I want to know more" on the unit page gives away the opening question, so keep that closed until the end.',
   },
   {
     title: 'Formulae in free fall',
