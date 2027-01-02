@@ -1,8 +1,7 @@
 # KS3: lesson plans for teachers (started 2 Jan 2027)
 
 A plan and a set of PowerPoint slides for every KS3 lesson, at `/courses/ks3/lessons/`, linked from the Teachers page, the
-KS3 teachers' guide and the scheme of work. Batches 1 and 2 (the twelve Year 7 Number units, 37 lessons) are built; 80 units
-are left. The two check-ups (`y7-ready`, `y9-ready-gcse`) get none: a check is taken, not taught.
+KS3 teachers' guide and the scheme of work. Every unit has them (92 units, from Year 7 to Year 9). The two check-ups (`y7-ready`, `y9-ready-gcse`) get none: a check is taken, not taught.
 
 ## What a lesson is for
 - **Engaging from the first minute.** It opens with a question worth arguing about, everyone commits to an answer, and it
@@ -69,6 +68,8 @@ without one mixed lesson at its end; text that will not fit on a card at 20 poin
 - **Numerator and denominator,** never top and bottom (`test-unit/course-notation-sweep.test.mjs`).
 - **The glossary pictures use some numbers on purpose** that no unit may use (`test-unit/ks3-term-figures.test.mjs`).
 - **An activity says what to do about a tie,** lists all its kit (calculators too), and fits its 5 or 10 minutes.
+- **Two units must not open with the same question.** List them all first: `grep -rn "ask:" src/book/ks3/units/*/lessons.mjs`.
+- **A question about something only the page shows** (its tiles or plotter) is left off the slides (`needsThePage`).
 - **Facts about the real world** are ones that can be checked and will not date. If in doubt, leave it out.
 - `node scripts/check-ks3-lessons.mjs <unit ids>` tries units in a second without building the site, and lists repeats to look at.
 
@@ -77,7 +78,7 @@ without one mixed lesson at its end; text that will not fit on a card at 20 poin
    `y7-order-ops`, `y7-powers-roots`.
 2. **Done:** `y7-factors-primes`, `y7-prime-factors`, `y7-fractions-equiv`, `y7-fractions-calc` (four lessons, as it has five
    skills), `y7-fdp`, `y7-percent-of`.
-3. Next: the rest of Year 7, in the order of the scheme of work.
-4. Then Year 8, then Year 9.
+3. **Done:** the other 19 Year 7 units, from `y7-units-measures` to `y7-averages`.
+4. **Done:** Year 8 (32 units) and Year 9 (29 units). A new KS3 unit gets its plans with its page.
 
 Nothing may say the plans were tried in a classroom until they have been.

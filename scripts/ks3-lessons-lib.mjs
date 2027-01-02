@@ -39,7 +39,13 @@ export const ks3Source = (html, glossaryById = new Map()) => html
 export const withoutThePage = (text) => text
   .replace(/^(?:Problem|Challenge)\s+(?=[A-Z])/, '')
   .replace(/^(Non-calculator|Calculator)\s+(?=[A-Z])/, '$1: ')
-  .replace(/\bUse the number line above\./g, 'Picture a number line.');
+  .replace(/\bUse the number line above\./g, 'Picture a number line.')
+  .replace(/\bOn the number line above, the marker\b/g, 'On a number line, a marker')
+  .replace(/\bOn the plotter above, trace\b/g, 'On a graph, trace')
+  .replace(/\bThe tiles above show (?=[^.]*\d)/g, 'Tiles show ');
+
+/** Still about something only the page shows, so it is no use on a slide. */
+export const needsThePage = (text) => /\b(?:tiles|plotter|number line|picture|diagram|table|graph) above\b/.test(withoutThePage(text));
 
 /** The clue ladder of each question, by number. */
 export function cluesOf(source) {
@@ -68,7 +74,8 @@ const numbersIn = (section) => section.questions.map((q) => q.n);
 export function outlineUnit(unit, raw, glossaryById) {
   const source = ks3Source(raw, glossaryById);
   const ican = /<ul class="ican"[^>]*>([\s\S]*?)<\/ul>/.exec(source)?.[1] ?? '';
-  const checklist = [...ican.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plainText(m[1]));
+  // "By the end, students can ...": the page's "I can" list, no longer said by the student.
+  const checklist = [...ican.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => plainText(m[1]).replace(/\bI\b/g, 'you').replace(/\bmy\b/g, 'your'));
   const outline = { ...outlineTopicPage(source), checklist };
   const where = `ks3 lessons: ${unit.id}`;
   const skills = [];
@@ -89,6 +96,7 @@ export function outlineUnit(unit, raw, glossaryById) {
     vote: closing(/^always, sometimes or never/i),
     spot: closing(/^spot the mistake/i),
     flip: closing(/^flip it/i),
+    more: closing(/more practice/i),
     challenge: closing(/^challenge/i),
     push: closing(/^push it/i),
   };
@@ -172,8 +180,8 @@ export function planUnit(unit, { read, graph, glossaryById, gcseTitles }) {
   const later = (n) => (lessons[n] ? { title: lessons[n].title, href: `${slug(n + 1)}.html`, can: lessons[n].can.map((i) => read.outline.checklist[i - 1]), skills: lessons[n].skills === 'mixed' ? [] : lessons[n].skills.map((s) => read.skills[s - 1]) } : null);
   // Where the unit leads: the KS3 units that stand on it, and the GCSE topics its "I want to know more" panel names.
   const onward = [
-    ...node.unlocks.filter((id) => graph.get(id)?.status === 'live').slice(0, 4).map((id) => ({ title: graph.get(id).title, href: `${BOOK_HREF}/${id}.html`, path: `ks3/${id}.html`, why: plainText(unit.more?.next?.[id] ?? '') })),
-    ...(unit.more?.gcse ?? []).filter((g) => gcseTitles.has(g.id)).slice(0, 2).map((g) => ({ title: `${gcseTitles.get(g.id)} (GCSE)`, href: `../../gcse/${g.id}.html`, path: `gcse/${g.id}.html`, why: plainText(g.why ?? '') })),
+    ...node.unlocks.filter((id) => graph.get(id)?.status === 'live').slice(0, 4).map((id) => ({ title: graph.get(id).title, href: `${BOOK_HREF}/${id}.html`, path: `ks3/${id}.html`, why: plainText(ks3Source(unit.more?.next?.[id] ?? '', glossaryById)) })),
+    ...(unit.more?.gcse ?? []).filter((g) => gcseTitles.has(g.id)).slice(0, 2).map((g) => ({ title: `${gcseTitles.get(g.id)} (GCSE)`, href: `../../gcse/${g.id}.html`, path: `gcse/${g.id}.html`, why: plainText(ks3Source(g.why ?? '', glossaryById)) })),
   ];
 
   return lessons.map((lesson, i) => {
@@ -182,7 +190,7 @@ export function planUnit(unit, { read, graph, glossaryById, gcseTitles }) {
     const skills = isMixed ? [] : lesson.skills.map((s) => read.skills[s - 1]);
     const exit = skills.map(exitOf);
     const held = new Set(exit);
-    const sections = isMixed ? [read.vote, read.spot, read.flip, read.challenge, read.push].filter(Boolean) : skills.flatMap((s) => [s.section, s.check]);
+    const sections = isMixed ? [read.vote, read.spot, read.flip, read.more, read.challenge, read.push].filter(Boolean) : skills.flatMap((s) => [s.section, s.check]);
     const questions = sections.flatMap(numbersIn).sort((a, b) => a - b);
     // On whiteboards: the check set without the exit question and the one that decides who starts where.
     const hinge = isMixed ? null : pickRoutingQuestion(skills, held);
@@ -192,7 +200,7 @@ export function planUnit(unit, { read, graph, glossaryById, gcseTitles }) {
     };
     const before = lessons[i - 1];
     // Last lesson from memory: the first question of each skill it taught.
-    const recall = before ? before.skills.map((s) => read.skills[s - 1].check.questions[0].n) : [];
+    const recall = before ? before.skills.map((s) => read.skills[s - 1].check.questions.find((q) => !needsThePage(q.stem)).n) : [];
     const skillMinutes = skills.length === 1 ? 15 : 10;
     const words = termsIn(isMixed ? '' : skills.map((s) => s.section.html).join('')).map((id) => glossaryById.get(id)).filter(Boolean).slice(0, 4);
     return {
@@ -228,7 +236,7 @@ export function planUnit(unit, { read, graph, glossaryById, gcseTitles }) {
       next: later(number),
       needs: node.needs.map((id) => graph.get(id)).filter((n) => n?.status === 'live').map((n) => ({ title: n.title, href: n.href ? `${BOOK_HREF}/${n.href}` : `${BOOK_HREF}/${n.id}.html`, isKs2: Boolean(n.href) })),
       onward,
-      mixed: isMixed ? Object.fromEntries(['vote', 'spot', 'flip', 'challenge', 'push'].filter((k) => read[k]).map((k) => [k, { title: read[k].title, numbers: numbersIn(read[k]), href: at(read[k]) }])) : null,
+      mixed: isMixed ? Object.fromEntries(['vote', 'spot', 'flip', 'more', 'challenge', 'push'].filter((k) => read[k]).map((k) => [k, { title: read[k].title, numbers: numbersIn(read[k]), href: at(read[k]) }])) : null,
       explain: read.outline.explain && { prompt: read.outline.explain.prompt, points: read.outline.explain.points.filter((p) => isMixed || skills.some((s) => s.section.id === p.back)).map((p) => p.text) },
       pageHref,
       pagePath: `ks3/${unit.id}.html`,
@@ -272,7 +280,7 @@ function renderSkillsMain(plan) {
 }
 
 function renderMixedMain(plan) {
-  const { vote, spot, flip, challenge, push } = plan.mixed;
+  const { vote, spot, flip, more, challenge, push } = plan.mixed;
   const part = (section) => `${link(section.href, section.title)} (${link(`${plan.pageHref}?q=${rangesOf(section.numbers)}`, questionsSaid(section.numbers))})`;
   return `<h3>Vote with your feet (10 min)</h3>
     <p>Name three corners of the room Always, Sometimes and Never. Read each statement of ${part(vote)}. Students walk to a corner, then each corner argues its case with an example. Anyone may change corner.</p>
@@ -281,7 +289,7 @@ function renderMixedMain(plan) {
     <p>Students choose a start and move on when they are ready. Pairs work well: one explains, the other writes.</p>
     <ul>
       <li><b>Build it.</b> ${part(spot)}. The working is there already: find where it goes wrong and say how to put it right.</li>
-      <li><b>Use it.</b> ${part(flip)}. The answer is given: find the question.</li>
+      <li><b>Use it.</b> ${part(flip)}. The answer is given: find the question.${more ? ` Then ${link(more.href, 'More practice')}, ${questionsSaid(more.numbers)}.` : ''}</li>
       <li><b>Stretch it.</b> ${part(challenge)}${push ? `, then ${part(push)}` : ''}.</li>
     </ul>
     <h3>Deeper still</h3>

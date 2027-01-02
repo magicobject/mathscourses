@@ -43,7 +43,7 @@ export const LESSONS = [
       stretch: [
         { q: 'Work out 1³ + 2³ + 3³. Then add 4³. What kind of number do you get each time?', a: '36 and 100: square numbers' },
         { q: 'Two square numbers add to 169. Neither is 0. Find them.', a: '25 and 144' },
-        { q: 'How many cube numbers are less than 2000?', a: '12 of them: 12³ is 1728 and 13³ is 2197' },
+        { q: 'How many cube numbers are there from 1 to 2000?', a: '12 of them: 12³ is 1728 and 13³ is 2197' },
       ],
     },
     notes: 'The slip to expect is 4² = 8. Draw the 4 by 4 square each time it happens: squaring is an area, not a doubling. In the same way √36 is the side of a square, not half of it. Students who finish early can look for numbers that are both square and cube. The opening puzzle is also in "I want to know more" on the unit page, so keep that closed until the end.',
@@ -81,7 +81,7 @@ export const LESSONS = [
       ],
       stretch: [
         { q: 'Which is greater, 2^(10) or 10^3?', a: '2^(10): 1024 beats 1000' },
-        { q: '16 is both 2^4 and 4^2. Write 256 as a power in three ways.', a: '2^8, 4^4 and 16^2' },
+        { q: '16 is both 2^4 and 4^2. Write 256 as a power in three ways.', a: 'For example, 2^8, 4^4 and 16^2' },
         { q: 'How many whole numbers have a square root between 5 and 6?', a: 'Ten: 26 to 35' },
       ],
     },
