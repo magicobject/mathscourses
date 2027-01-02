@@ -2,7 +2,7 @@
 // made from. The look and the rules are docs/slide-standards.md; what is particular to KS3 is in its "KS3 lessons" section.
 
 import { deckQuestions, examplesOf, forTheBoard, questionBody, answerLines } from './lesson-deck.mjs';
-import { KS3_MINUTES, ROUTES, ended, questionsSaid, withoutThePage } from './ks3-lessons-lib.mjs';
+import { KS3_MINUTES, ROUTES, ended, needsThePage, questionsSaid, withoutThePage } from './ks3-lessons-lib.mjs';
 import { SITE_HOST } from '../site.config.mjs';
 import { COLOURS } from './pptx-lib.mjs';
 
@@ -51,7 +51,8 @@ export function ks3LessonDeck(plan, { read, questions, render }) {
       const some = plain.slice(i, i + MOST_PER_SLIDE);
       add(title, [...(lead ? [para(lead)] : []), ...some.map((n) => para(forTheBoard(questions.get(n).text), { label: `${n}.` }))], { notes: some.flatMap((n) => [...answerLines(questions.get(n)), ...clueNotes(n)]) });
     }
-    for (const n of numbers.filter((m) => !plain.includes(m))) ask(`${title} (question ${n})`, n, { lead });
+    // Beside a table there is no room to spare: the lead goes in the notes, so the choices stay on one slide.
+    for (const n of numbers.filter((m) => !plain.includes(m))) ask(`${title} (question ${n})`, n, questions.get(n).table && lead ? { notes: [lead] } : { lead });
   };
 
   add(`${plan.unitTitle}: ${plan.title}`, [para(`KS3 Maths, Year ${plan.year}, ${plan.strandName}. Lesson ${plan.number} of ${plan.count}.`), para(`${SITE_HOST}/courses/${plan.pagePath}`)], {
@@ -65,7 +66,7 @@ export function ks3LessonDeck(plan, { read, questions, render }) {
     cards: plan.hook.options.map((text, i) => ({ heading: LETTERS[i], colour: COLOURS.navyMid, lines: [para(text)], isBig: true })),
     notes: ['Everyone commits to a letter on a whiteboard before anything is explained. Ask two people who disagree to say why.', 'Do not settle it yet. The answer comes at the end of the lesson:', plan.hook.payoff],
   });
-  if (plan.previous) askTogether('From last lesson, without notes', plan.previous.recall);
+  if (plan.previous) askTogether('Last lesson, without notes', plan.previous.recall);
   else if (plan.warmUp) askTogether('Warm-up: have a go', plan.warmUp.numbers, { lead: 'A guess is fine.' });
   add('By the end you can', bullets(plan.can), { notes: ['Come back to this slide at the end.'] });
   if (plan.words.length) add('Words you need', plan.words.map((w) => para(w.def, { label: `${w.term}:` })), { notes: ['Say each word together, then ask for an example of it.'] });
@@ -84,7 +85,7 @@ export function ks3LessonDeck(plan, { read, questions, render }) {
         notes: example.faded ? [`Answer: ${example.answer}`, 'In pairs: one says the next step, the other writes it. Swap.'] : ['Think aloud: say why each step is taken before you write it.'],
       });
     }
-    const open = skill.inClass;
+    const open = skill.inClass.filter((n) => !needsThePage(questions.get(n).text));
     for (const n of open.slice(0, SHOW_ME_PER_SKILL)) {
       ask('Show me: whiteboards', n);
       asideAfter(n);
@@ -107,7 +108,7 @@ export function ks3LessonDeck(plan, { read, questions, render }) {
     add('Mark it, then move on', [], { cards: cards('a'), notes: ['Show this when most of the class has finished a card. Students mark their own work and choose what to do next.'] });
   }
   if (plan.mixed) {
-    const { vote, spot, flip, challenge, push } = plan.mixed;
+    const { vote, spot, flip, more, challenge, push } = plan.mixed;
     stage = 'Main lesson: vote with your feet, 10 minutes';
     for (const n of vote.numbers) {
       ask('Vote with your feet', n, { notes: ['Three corners: Always, Sometimes, Never. Each corner argues its case with an example. Anyone may change corner.'] });
@@ -117,13 +118,14 @@ export function ks3LessonDeck(plan, { read, questions, render }) {
     add('Choose your start', [para('Finished? Move one card to the right.')], {
       cards: [
         { heading: 'Build it', colour: ROUTE_COLOURS.build, lines: [para('Spot the mistake. Find where the working goes wrong, then put it right.'), para(asked(spot.numbers), { bold: true })] },
-        { heading: 'Use it', colour: ROUTE_COLOURS.use, lines: [para('Flip it. Here is the answer: what was the question?'), para(asked(flip.numbers), { bold: true })] },
+        { heading: 'Use it', colour: ROUTE_COLOURS.use, lines: [para('Flip it. Here is the answer: what was the question?'), para(asked(flip.numbers), { bold: true }), ...(more ? [para('More practice.'), para(asked(more.numbers), { bold: true })] : [])] },
         { heading: 'Stretch it', colour: ROUTE_COLOURS.stretch, lines: [para('Problems with no method given. Try something, then check it.'), para(asked([...challenge.numbers, ...(push?.numbers ?? [])]), { bold: true })] },
       ],
       notes: ['The questions are on the next slides, and on the worksheet the plan links to. Print it, or put each route on a table.'],
     });
     for (const n of spot.numbers) ask(`Build it: question ${n}, spot the mistake`, n);
     askTogether('Use it: flip it', flip.numbers);
+    if (more) askTogether('Use it: more practice', more.numbers);
     for (const n of [...challenge.numbers, ...(push?.numbers ?? [])]) ask(`Stretch it: question ${n}`, n);
     add('Deeper still', [para(plan.deeper.q)], { notes: ['Look for:', plan.deeper.a] });
   }
