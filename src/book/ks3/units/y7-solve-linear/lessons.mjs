@@ -82,7 +82,7 @@ export const LESSONS = [
     hook: {
       ask: 'Some rabbits and some chickens are in a yard. There are 35 heads and 94 legs. How many rabbits are there?',
       options: ['12', '23', '24'],
-      payoff: '12. Tell every animal to lift two legs. That is 70 legs up and 24 still down. Every leg still down is a rabbit leg, two for each rabbit, so there are 12 rabbits. As an equation it is 2r + 70 = 94. Check: 12 rabbits and 23 chickens have 48 + 46 = 94 legs. A puzzle with these numbers is in a Chinese maths book that is well over a thousand years old.',
+      payoff: '12. Tell every animal to lift two legs. That is 70 legs up and 24 still down. Every leg still down is a rabbit leg, two for each rabbit, so there are 12 rabbits. As an equation it is 2r + 70 = 94. Check: 12 rabbits and 23 chickens have 48 + 46 = 94 legs. A puzzle with these numbers was written down in China well over a thousand years ago.',
     },
     deeper: {
       q: 'Some scales balance. One side has 5 bags and 3 marbles. The other has 2 bags and 18 marbles. Every bag holds the same number. How many? Now invent a set of bags and marbles that could never balance.',

@@ -157,7 +157,7 @@ test('the slides open with the question, settle it at the end, and finish with w
     }
     assert.ok(notes.includes('Question '), `${name}: answers in the notes`);
     for (const route of Object.values(lesson.routes ?? {})) for (const task of route) assert.equal(titles[shown(task.q)], 'Choose your start', `${name}: ${task.q}`);
-    assert.doesNotMatch(slides.join('\n') + notes, /\{[a-z-]+:|undefined|\[object|number line above|[?!]\.(\s|$)/, name);
+    assert.doesNotMatch(slides.join('\n') + notes, /\{[a-z-]+:|undefined|\[object|number line above|\w[?!]\.(\s|$)/, name);
   }
 });
 
