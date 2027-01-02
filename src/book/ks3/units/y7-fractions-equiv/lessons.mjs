@@ -6,7 +6,7 @@ export const LESSONS = [
     skills: [1, 2],
     can: [1, 2],
     hook: {
-      ask: 'Take 16/64. Cross out the 6 on the top and the 6 on the bottom, and you get 1/4. What has happened?',
+      ask: 'Take 16/64. Cross out the 6 in the numerator and the 6 in the denominator, and you get 1/4. What has happened?',
       options: ['The answer is wrong', 'The answer and the method are right', 'The answer is right but the method is wrong'],
       payoff: 'The answer is right but the method is wrong. Divide 16 and 64 by 16 and you do get 1/4. Crossing out a digit is not dividing: it turns 13/34 into 1/4 too, and that is not true. 16/64 is just lucky. So are 19/95, 26/65 and 49/98.',
     },
@@ -17,12 +17,12 @@ export const LESSONS = [
         'Under it write three more: two that are equal to it, and one impostor that is not.',
         'Swap papers. Find the impostor and say how you know.',
       ],
-      listen: 'a good impostor adds the same number to the top and the bottom, such as 2/5 and 4/7. Writing each fraction in its simplest form catches every one.',
+      listen: 'a good impostor adds the same number to the numerator and the denominator, such as 2/5 and 4/7. Writing each fraction in its simplest form catches every one.',
     },
     routes: {
       build: [
         { q: '4/9 = □/54: 9 × 6 = 54, so work out 4 × 6.', a: '24' },
-        { q: '30/45: divide the top and the bottom by 15.', a: '2/3' },
+        { q: '30/45: divide the numerator and the denominator by 15.', a: '2/3' },
         { q: '16/20: 4 divides into both. What is the simplest form?', a: '4/5' },
       ],
       use: [
@@ -32,11 +32,11 @@ export const LESSONS = [
       ],
       stretch: [
         { q: '3/6 = 7/□□ = 29/□□. Use each digit from 1 to 9 once.', a: '7/14 and 29/58' },
-        { q: 'A fraction equals 3/4. Its bottom is 7 more than its top. What is it?', a: '21/28' },
+        { q: 'A fraction equals 3/4. Its denominator is 7 more than its numerator. What is it?', a: '21/28' },
         { q: 'How many fractions equal to 2/3 have a denominator below 30? Count 2/3 too.', a: 'Nine: the denominators are 3, 6, 9 and on to 27' },
       ],
     },
-    notes: 'The slip to expect is adding the same number to the top and the bottom. Draw a bar to show that 1/2 and 2/3 are not the same size. When simplifying, any common factor is a start. Keep going until only 1 divides into both. The highest common factor gets there in one step.',
+    notes: 'The slip to expect is adding the same number to the numerator and the denominator. Draw a bar to show that 1/2 and 2/3 are not the same size. When simplifying, any common factor is a start. Keep going until only 1 divides into both. The highest common factor gets there in one step.',
   },
   {
     title: 'Which is bigger?',
@@ -55,7 +55,7 @@ export const LESSONS = [
         'Roll the dice. You both write that number in one of your own boxes. Roll again to fill the other.',
         'The bigger fraction wins, and the winner must prove it. If they are equal, nobody wins. Play again.',
       ],
-      listen: 'a big number on the top and a small one on the bottom. The quickest proof is often to compare with 1: 5/4 is more than 1 and 4/5 is less.',
+      listen: 'a big numerator and a small denominator. The quickest proof is often to compare with 1: 5/4 is more than 1 and 4/5 is less.',
     },
     routes: {
       build: [
@@ -87,7 +87,7 @@ export const LESSONS = [
       see: { title: 'Every counting number in one small gap', path: 'big-ideas/every-number-in-a-gap.html' },
     },
     deeper: {
-      q: 'Take two fractions, such as 1/2 and 3/4. Add the tops and add the bottoms: 4/6. Is the new fraction always between the two? Try some more.',
+      q: 'Take two fractions, such as 1/2 and 3/4. Add the numerators and add the denominators: 4/6. Is the new fraction always between the two? Try some more.',
       a: 'Yes, whenever the two are different. Think of scores: 1 out of 2, then 3 out of 4, is 4 out of 6 altogether. Your score overall must be between your worst and your best. This is not how to add fractions, though.',
     },
     notes: 'In question 27 the case to find is 5/5, which is equal to 1. In question 30, students may reach for a huge common denominator. Let them, then ask for a smaller one. The "Deeper still" question gives a neat way to find it. "I want to know more" on the unit page gives away the opening question, so keep that closed until the end.',

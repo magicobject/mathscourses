@@ -8,12 +8,12 @@ export const LESSONS = [
     hook: {
       ask: 'Do not work it out. Which number is 12/13 + 7/8 closest to?',
       options: ['1', '2', '19', '21'],
-      payoff: '2. 12/13 is nearly 1, and so is 7/8, so together they are nearly 2. When 13-year-olds in the United States were asked this in a big survey, more than half chose 19 or 21. They had added the tops or the bottoms. A quick look at the size would have told them.',
+      payoff: '2. 12/13 is nearly 1, and so is 7/8, so together they are nearly 2. When 13-year-olds in the United States were asked this in a big survey, more than half chose 19 or 21. They had added the numerators or the denominators. A quick look at the size would have told them.',
     },
     activity: {
       title: 'make exactly 1',
       steps: [
-        'A unit fraction has 1 on the top, such as 1/5. In pairs, find three different unit fractions that add up to exactly 1.',
+        'A unit fraction has a numerator of 1, such as 1/5. In pairs, find three different unit fractions that add up to exactly 1.',
         'Now find four different ones that add up to exactly 1. Is there more than one way?',
         'Prove each answer to another pair with a common denominator.',
       ],
@@ -36,7 +36,7 @@ export const LESSONS = [
         { q: 'A jug is 3/4 full. Pour out 1/6 of a jugful, then pour in 1/3 of a jugful. Does it overflow?', a: 'No: it is 11/12 full' },
       ],
     },
-    notes: 'The slip to expect is adding the tops and adding the bottoms. Test it: 1/2 + 1/2 would be 2/4, which is a half again. Ask "what size are the pieces?" before every sum. Any common denominator works. The lowest one keeps the numbers small.',
+    notes: 'The slip to expect is adding the numerators and adding the denominators. Test it: 1/2 + 1/2 would be 2/4, which is a half again. Ask "what size are the pieces?" before every sum. Any common denominator works. The lowest one keeps the numbers small.',
   },
   {
     title: 'Can dividing make it bigger?',
@@ -55,7 +55,7 @@ export const LESSONS = [
         'Turn it round. Fold it into four equal strips the other way, and shade three of those with lines.',
         'How many pieces are shaded twice, and out of how many? Which multiplication have you drawn?',
       ],
-      listen: '6 of the 12 pieces are shaded twice, so 2/3 × 3/4 = 6/12, which is 1/2. The tops multiply to count those pieces. The bottoms multiply to count all the pieces.',
+      listen: '6 of the 12 pieces are shaded twice, so 2/3 × 3/4 = 6/12, which is 1/2. The numerators multiply to count those pieces. The denominators multiply to count all the pieces.',
     },
     routes: {
       build: [

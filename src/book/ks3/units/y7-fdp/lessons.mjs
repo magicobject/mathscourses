@@ -22,7 +22,7 @@ export const LESSONS = [
     routes: {
       build: [
         { q: '19/20: 20 × 5 = 100, so work out 19 × 5. What percentage is it?', a: '95%' },
-        { q: '0.24 is 24/100. Divide the top and the bottom by 4.', a: '6/25' },
+        { q: '0.24 is 24/100. Divide the numerator and the denominator by 4.', a: '6/25' },
         { q: '9/4 means 9 ÷ 4. Write it as a decimal.', a: '2.25' },
       ],
       use: [
@@ -36,7 +36,7 @@ export const LESSONS = [
         { q: 'A fraction is equal to 36%. Its numerator and denominator add up to 102. What is it?', a: '27/75' },
       ],
     },
-    notes: 'A fraction is a division, so 3/8 is 3 ÷ 8. Students often divide the bigger number by the smaller, whichever is on top. Ask first: is this fraction more or less than 1? "Per cent" means "out of 100", so go through hundredths whenever the denominator allows it. The opening question is also in "I want to know more" on the unit page, so keep that closed until the end.',
+    notes: 'A fraction is a division, so 3/8 is 3 ÷ 8. Students often divide the bigger number by the smaller, whichever is the numerator. Ask first: is this fraction more or less than 1? "Per cent" means "out of 100", so go through hundredths whenever the denominator allows it. The opening question is also in "I want to know more" on the unit page, so keep that closed until the end.',
   },
   {
     title: 'Which is the best deal?',
